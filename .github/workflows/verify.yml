@@ -1,0 +1,43 @@
+name: Verify results
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    name: ${{ matrix.problem }} final check
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        problem: [problems/erdos/p40, problems/erdos/p200, problems/erdos/p1086, problems/erdos/p1162, problems/erdos/p1186]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools the gates use (pdftotext for quotation checks; kissat and cadical SAT solvers, whose sat/unsat answers the gates check)
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils kissat cadical
+      - run: python3 -m pip install -r .github/requirements.txt
+      - name: Fetch third-party sources (never committed)
+        working-directory: ${{ matrix.problem }}
+        continue-on-error: true
+        run: |
+          bash refs/fetch.sh
+          ls -la refs
+      - name: Build compiled helpers (scripts/build.sh, if the problem has any)
+        working-directory: ${{ matrix.problem }}
+        run: if [ -f scripts/build.sh ]; then bash scripts/build.sh; fi
+      - name: Gate (exit 0 = every committed claim re-derived)
+        working-directory: ${{ matrix.problem }}
+        run: python3 src/final_check.py
+  readme:
+    name: README problem table matches problem.toml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 .github/scripts/index.py --check
