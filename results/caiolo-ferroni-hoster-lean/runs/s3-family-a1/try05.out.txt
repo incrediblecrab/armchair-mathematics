@@ -1,0 +1,243 @@
+Submitted.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:62:66: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card, Finset.sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:88:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.size_coe`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:114:76: error: unsolved goals
+T : Type u_1
+inst✝ : Fintype T
+A : Set T
+j : ℕ
+S : Finset (Finset T) := Finset.powersetCard j (members A)
+e : { B // B ⊆ A ∧ auxSize B = j } ≃ ↥S :=
+  { toFun := fun B => ⟨members ↑B, ⋯⟩, invFun := fun b => ⟨↑↑b, ⋯⟩, left_inv := ⋯, right_inv := ⋯ }
+⊢ Fintype.card { x // x ⊆ members A ∧ x.card = j } = (auxSize A).choose j
+Submitted.lean:131:37: warning: This simp argument is unused:
+  members_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S, Nat.card_eq_fintype_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:157:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:158:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:157:6: warning: Unused tactic linter: `rw [Nat.mul_sub_left_distrib, mul_one, ← pow_add, he]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:6: warning: Unused tactic linter: `rw [mul_tsub, mul_one, ← pow_add, he]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:246:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:268:9: error: unsolved goals
+case zero
+F : Type u_1
+V : Type u_2
+inst✝³ : Field F
+inst✝² : AddCommGroup V
+inst✝¹ : Module F V
+inst✝ : FiniteDimensional F V
+U : Submodule F V
+l : Tuples V 0
+h : good 0 U l
+⊢ Module.finrank F ↥U = Module.finrank F ↥U
+Submitted.lean:288:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.vector_choices`:
+  [FiniteDimensional F V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:347:0: error: declaration `CFHStageThree.subspaces_below_count` contains universe level metavariables at the expression
+  Nat.card.{max ?u.96 u_2} (Words.{u_1, u_2, ?u.96} k ⊥ H)
+in the declaration body
+  fun {F} {V} [Field F] [AddCommGroup V] [Module F V] [Fintype F] [Fintype V] [FiniteDimensional F V] H k =>
+    let q := Fintype.card F;
+    have hq := Fintype.one_lt_card;
+    have hc :=
+      Trans.trans
+        (Trans.trans
+          (Eq.symm
+            (uniform_card.{u_2, max u_2 ?u.96} (fun S => Words.{u_1, u_2, ?u.96} k ⊥ ↑S) (draws q k k 0) fun S =>
+              id
+                (Eq.mp
+                  (congrArg (Eq (Nat.card.{max ?u.96 u_2} (Words.{u_1, u_2, ?u.96} k ⊥ ↑S)))
+                    (congr (congrFun' (congrArg (draws (Fintype.card F)) S.property.right) k) (finrank_bot F V)))
+                  (word_card.{u_1, u_2, ?u.96} k ⊥ (↑S) bot_le))))
+          (Nat.card_congr.{max u_2 ?u.96, max u_2 ?u.96} (wordPartition.{u_1, u_2, ?u.96} k H)))
+        (id
+          (Eq.mp
+            (congrArg (Eq (Nat.card.{max ?u.96 u_2} (Words.{u_1, u_2, ?u.96} k ⊥ H)))
+              (congrArg (draws (Fintype.card F) (Module.finrank F ↥H) k) (finrank_bot F V)))
+            (word_card.{u_1, u_2, ?u.96} k ⊥ H bot_le)));
+    have hs :=
+      Eq.mp
+        (congrFun' (congrArg Eq (Nat.mul_left_comm (Nat.card (SubspacesBelow H k)) (scale q k 0) (factors q k k 0)))
+          (scale q k 0 * factors q (Module.finrank F ↥H) k 0))
+        (Eq.mp
+          (congrArg (fun _a => Nat.card (SubspacesBelow H k) * (scale q k 0 * factors q k k 0) = _a)
+            (draws_factor hq (Module.finrank F ↥H) k 0))
+          (Eq.mp
+            (congrArg (fun _a => Nat.card (SubspacesBelow H k) * _a = draws q (Module.finrank F ↥H) k 0)
+              (draws_factor hq k k 0))
+            hc));
+    have hp := scale_pos (Decidable.byContradiction fun a => subspaces_below_count._proof_1_1 H k hq a) k 0;
+    have he := Nat.eq_of_mul_eq_mul_left hp hs;
+    id
+      (Eq.mpr (id (congrArg (fun _a => Nat.card (SubspacesBelow H k) = _a / factors q k k 0) (Eq.symm he)))
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => Nat.card (SubspacesBelow H k) = _a)
+              (Nat.mul_div_cancel (Nat.card (SubspacesBelow H k))
+                (factors_pos hq k k 0 (Decidable.byContradiction fun a => subspaces_below_count._proof_1_2 H k a)))))
+          (Eq.refl (Nat.card (SubspacesBelow H k)))))
+Submitted.lean:519:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.quartic_card`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:528:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:534:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.top_dim`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:616:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.block_weight`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:630:4: warning: Try `simp at hx` instead of `simpa using hx`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:636:0: warning: automatically included section variable(s) unused in theorem `CFHStageThree.common_block_weight`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:699:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.top_large`:
+  [Fintype F]
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:714:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.weight_mono`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:717:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.eq_of_weight`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:808:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:822:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:823:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:837:10: error: Type mismatch
+  ha i b
+has type
+  Nat.card.{max u_4 u_1} (Flags ρ rs ↑(e ⟨i, b⟩)) = a i
+but is expected to have type
+  Nat.card.{max u_5 u_1} (Flags ρ rs ↑(e ⟨i, b⟩)) = a i
+Submitted.lean:838:70: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card, Finset.sum_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1026:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1034:9: error: failed to infer universe levels in `have` declaration type
+  Nat.card.{max ?u.182 u_2} (Flags.{u_2, ?u.182} (flatRank F K) rs ↑(e ⟨k, b⟩)) =
+    alpha (Fintype.card F) rs (Module.finrank F ↥(↑↑(e ⟨k, b⟩)).1) (auxSize (↑↑(e ⟨k, b⟩)).2)
+'CFHStageThree.hull_of_generator' does not depend on any axioms
+'CFHStageThree.subsets_below_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.subspaces_below_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.below_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.agreement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.common_block_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.low_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.flat_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.rank_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.prefix_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.low_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.captured_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.old_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.hyperplane_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

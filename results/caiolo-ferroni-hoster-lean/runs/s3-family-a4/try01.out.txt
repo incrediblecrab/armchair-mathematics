@@ -1,0 +1,171 @@
+Submitted.lean:43:33: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Dir, Fintype.card_sigma, Fin.sum_univ_succ, gaussian]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:43:80: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:50:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:81:17: error: Application type mismatch: The argument
+  ha
+has type
+  ((if 1 = q ^ 3 then u else 0) + if q = q ^ 3 then v else 0) + a =
+    ((if 1 = q ^ 3 then i else 0) + if q = q ^ 3 then j else 0) + b
+but is expected to have type
+  (a, u, v, w).1 = (b, i, j, k).1
+in the application
+  Prod.ext ha
+Submitted.lean:81:30: error: Application type mismatch: The argument
+  hu
+has type
+  (((u + if q = 1 then v else 0) + if q = 1 then w else 0) + if q = 1 then a else 0) =
+    ((i + if q = 1 then j else 0) + if q = 1 then k else 0) + if q = 1 then b else 0
+but is expected to have type
+  (a, u, v, w).2.1 = (b, i, j, k).2.1
+in the application
+  Prod.ext hu
+Submitted.lean:81:43: error: Application type mismatch: The argument
+  hv
+has type
+  (((if 1 = q then u else 0) + v + if q ^ 2 = q then w else 0) + if q ^ 3 = q then a else 0) =
+    ((if 1 = q then i else 0) + j + if q ^ 2 = q then k else 0) + if q ^ 3 = q then b else 0
+but is expected to have type
+  (a, u, v, w).2.2.1 = (b, i, j, k).2.2.1
+in the application
+  Prod.ext hv
+Submitted.lean:90:2: error: unsolved goals
+case inl
+K : Type u_1
+inst✝ : Field K
+q D : ℕ
+c d : Code K
+h₁ : 1 ≤ D
+h₂ : q ≤ D
+h₃ : q ^ 2 ≤ D
+n : ℕ
+hn : D < n
+h : q ^ 3 ≤ D
+⊢ ((((if 1 = n then c.2.1 else 0) + if q = n then c.2.2.1 else 0) + if q ^ 2 = n then c.2.2.2 else 0) +
+        if q ^ 3 = n then c.1 else 0) -
+      ((((if 1 = n then d.2.1 else 0) + if q = n then d.2.2.1 else 0) + if q ^ 2 = n then d.2.2.2 else 0) +
+        if q ^ 3 = n then d.1 else 0) =
+    0
+Submitted.lean:91:2: error: unsolved goals
+case inr
+K : Type u_1
+inst✝ : Field K
+q D : ℕ
+c d : Code K
+h₁ : 1 ≤ D
+h₂ : q ≤ D
+h₃ : q ^ 2 ≤ D
+n : ℕ
+hn : D < n
+h : c.1 = d.1
+⊢ (((if 1 = n then c.2.1 else 0) + if q = n then c.2.2.1 else 0) + if q ^ 2 = n then c.2.2.2 else 0) -
+      (((if 1 = n then d.2.1 else 0) + if q = n then d.2.2.1 else 0) + if q ^ 2 = n then d.2.2.2 else 0) =
+    0
+Try this:
+  [apply] exact Multiset.toFinset_card_le p.roots
+Submitted.lean:146:38: error(lean.unknownIdentifier): Unknown constant `HasSubset.Subset.rfl`
+Submitted.lean:149:8: error: `inferInstanceAs` failed, expected type contains metavariables
+  ?m.2
+
+Note: `inferInstanceAs` requires full knowledge of the expected ("target") type to do its instance translation. If you do not intend to transport instances between two types, consider using `inferInstance` or `(inferInstance : expectedType)` instead.
+Submitted.lean:148:60: error: expected structure
+Submitted.lean:148:0: error: (kernel) declaration has metavariables 'CFHStageThree.instLatticeClosed'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:272:60: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+inst✝ : Fintype K
+⊢ Fintype.card F ^ 4 * ∑ x, Fintype.card F ^ ↑x + ∑ x, Fintype.card F ^ ↑x =
+    1 + Fintype.card F + Fintype.card F ^ 2 + Fintype.card F ^ 3 + Fintype.card F ^ 4 + Fintype.card F ^ 5 +
+        Fintype.card F ^ 6 +
+      Fintype.card F ^ 7
+Submitted.lean:274:16: warning: This simp argument is unused:
+  card_dir
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ground, ext_card e, gaussian]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:282:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:282:40: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:337:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:353:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:26: error: Tactic `clear` failed: target depends on 'h✝¹'
+
+case right
+F : Type u_1
+K : Type u_2
+inst✝³ : Field F
+inst✝² : Fintype F
+inst✝¹ : Field K
+inst✝ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+L H : Flats e
+hL : IsAtom (L, H).1
+hlt : (L, H).1 < (L, H).2
+c : Code K
+h✝¹ : newFlat e c = (L, H).2
+h✝ : newFlat e c = H
+⊢ ∃ a, mkFlag e a = ⟨(L, H), ⋯⟩
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:413:67: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+inst✝ : Fintype K
+⊢ Fintype.card F ^ 16 + Fintype.card F ^ 16 * ∑ x, Fintype.card F ^ ↑x =
+    Fintype.card F ^ 16 + Fintype.card F ^ 16 * gaussian (Fintype.card F) 4 1
+Submitted.lean:415:14: warning: This simp argument is unused:
+  card_dir
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Code, ext_card e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CFHStageThree.same_aux_agreement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.alpha_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.newFlat_isCoatom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.newFlat_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.block_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

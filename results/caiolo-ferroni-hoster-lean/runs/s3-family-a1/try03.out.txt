@@ -1,0 +1,374 @@
+Submitted.lean:81:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.size_coe`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:268:13: error: Type mismatch
+  imageChart f g ⋯ ⋯
+has type
+  Chart F (Fin (Module.finrank F ↥z.1) → F) (Fin (auxSize z.2)) (f.range, Set.range g)
+but is expected to have type
+  Chart F (Fin (Module.finrank F ↥(f.range, Set.range g).1) → F) (Fin (auxSize (f.range, Set.range g).2))
+    (f.range, Set.range g)
+Submitted.lean:281:64: error: Application type mismatch: The argument
+  OrderIso.apply_symm_apply C.iso ?m.163
+has type
+  C.iso (C.iso.symm ?m.163) = ?m.163
+but is expected to have type
+  ↑((fun x => ⟨⟨↑(C.iso ↑x), ⋯⟩, ⋯⟩)
+        ((fun y =>
+            let x := C.iso.symm ⟨↑↑y, ⋯⟩;
+            have he := ⋯;
+            ⟨x, ⋯⟩)
+          y)) =
+    ↑y
+in the application
+  congrArg Subtype.val (OrderIso.apply_symm_apply C.iso ?m.163)
+Submitted.lean:347:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.top_large`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:368:45: error: invalid `▸` notation, expected result type of cast is 
+  wt F (↑c i) < 4
+however, the equality 
+  c.property.right i
+of type 
+  (fun x => wt F x) (↑c i) = r i
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:422:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:425:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:426:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:439:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.vector_card`:
+  [FiniteDimensional F V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:442:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.zero_spaces`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:452:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.line_dim`:
+  [Fintype F]
+  [FiniteDimensional F V]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [FiniteDimensional F V] [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:486:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:488:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:509:14: error(lean.unknownIdentifier): Unknown identifier `hd`
+Submitted.lean:509:2: error: Type mismatch: After simplification, term
+  vector_card F K
+ has type
+  Fintype.card K = Fintype.card F ^ Module.finrank F K
+but is expected to have type
+  Fintype.card K = Fintype.card F ^ 4
+Submitted.lean:512:29: error(lean.unknownIdentifier): Unknown identifier `F`
+Submitted.lean:513:19: error(lean.unknownIdentifier): Unknown identifier `F`
+Submitted.lean:511:54: error: unsolved goals
+K : Type u_2
+inst✝¹ : Field K
+inst✝ : Fintype K
+hq : 1 < sorry
+⊢ 4 < Fintype.card K
+Submitted.lean:519:66: error: Function expected at
+  quartic_card F K
+but this term has type
+  Fintype.card K = Fintype.card F ^ 4
+
+Note: Expected a function because this term is being applied to the argument
+  hd
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:518:75: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁵ : Field F
+inst✝⁴ : Fintype F
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : Algebra F K
+inst✝ : FiniteDimensional F K
+⊢ Fintype.card K ^ 4 = Fintype.card F ^ 16
+Submitted.lean:526:27: error: Function expected at
+  quartic_card F K
+but this term has type
+  Fintype.card K = Fintype.card F ^ 4
+
+Note: Expected a function because this term is being applied to the argument
+  hd
+Submitted.lean:530:31: error: Function expected at
+  quartic_large F
+but this term has type
+  4 < Fintype.card F
+
+Note: Expected a function because this term is being applied to the argument
+  K
+Submitted.lean:524:78: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁵ : Field F
+inst✝⁴ : Fintype F
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : Algebra F K
+inst✝ : FiniteDimensional F K
+hv : Fintype.card (K × K) = Fintype.card F ^ 8
+h1 : Nat.card (Spaces F (K × K) 1) = (Fintype.card F ^ 8 - 1) / (Fintype.card F - 1)
+⊢ Nat.card { x // flatRank F K x = 1 } = (Fintype.card F ^ 8 - 1) / (Fintype.card F - 1) + Fintype.card F ^ 4
+Submitted.lean:592:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if True then a - a' else 0
+in the target expression
+  (a, u, v, w) = (a', u', v', w')
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Fintype K
+q : ℕ
+hq : 1 < q
+a u v w a' u' v' w' : K
+hne : (a, u, v, w) ≠ (a', u', v', w')
+h2 : q < q ^ 2
+h3 : q ^ 2 < q ^ 3
+h12 : 1 < q ^ 2
+h13 : 1 < q ^ 3
+h23 : q < q ^ 3
+f : Polynomial K := poly3 q (a - a') (u - u') (v - v') (w - w')
+he : f = 0
+hc : ∀ (i : ℕ), f.coeff i = 0
+ha : (if True then a - a' else 0) = 0
+hu : (if True then u - u' else 0) = 0
+hv : (if True then v - v' else 0) = 0
+hw : (if True then w - w' else 0) = 0
+⊢ (a, u, v, w) = (a', u', v', w')
+Submitted.lean:588:6: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, poly3, poly2, Polynomial.coeff_add, Polynomial.coeff_monomial, if_neg hq.ne, if_neg hq.ne',
+    if_neg h2.ne, if_neg h2.ne', if_neg h3.ne, if_neg h3.ne', if_neg h12.ne, if_neg h12.ne', if_neg h13.ne,
+    if_neg h13.ne', if_neg h23.ne, if_neg h23.ne', add_zero, zero_add, sub_eq_zero] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:591:26: warning: This simp argument is unused:
+  sub_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, poly3, poly2, Polynomial.coeff_add, Polynomial.coeff_monomial, if_pos rfl, if_neg hq.ne,
+    if_neg hq.ne', if_neg h2.ne, if_neg h2.ne', if_neg h3.ne, if_neg h3.ne', if_neg h12.ne, if_neg h12.ne',
+    if_neg h13.ne, if_neg h13.ne', if_neg h23.ne, if_neg h23.ne', add_zero, zero_add] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:703:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.block_weight`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:717:4: warning: Try `simp at hx` instead of `simpa using hx`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:747:53: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:747:89: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:747:53: warning: Unused tactic linter: `exact Nat.pow_lt_pow_right hq' hn` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:747:89: warning: Unused tactic linter: `gcongr` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:779:39: error: Function expected at
+  params_card F K
+but this term has type
+  Nat.card (Params K) = Fintype.card F ^ 16
+
+Note: Expected a function because this term is being applied to the argument
+  hd
+Submitted.lean:788:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.weight_mono`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:791:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.eq_of_weight`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:854:36: error: Function expected at
+  quartic_large F
+but this term has type
+  4 < Fintype.card F
+
+Note: Expected a function because this term is being applied to the argument
+  K
+Submitted.lean:859:32: error: Function expected at
+  quartic_large F
+but this term has type
+  4 < Fintype.card F
+
+Note: Expected a function because this term is being applied to the argument
+  K
+Submitted.lean:869:30: error: Function expected at
+  quartic_large F
+but this term has type
+  4 < Fintype.card F
+
+Note: Expected a function because this term is being applied to the argument
+  K
+Submitted.lean:922:2: error: Tactic `apply` failed: could not unify the conclusion of `disjointUnionEquiv fun x c => ?m.129 ≤ block F K c`
+  (c : Params K) × { x // ?m.129 ≤ block F K c } ≃ { x // ∃ c, ?m.129 ≤ block F K c }
+with the goal
+  (c : Params K) × { x // ↑x ≤ block F K c } ≃ { x // ∃ c, ↑x ≤ block F K c }
+
+Note: The full type of `disjointUnionEquiv fun x c => ?m.129 ≤ block F K c` is
+  (∀ (x : ?m.124) (c d : Params K), ?m.129 ≤ block F K c → ?m.129 ≤ block F K d → c = d) →
+    (c : Params K) × { x // ?m.129 ≤ block F K c } ≃ { x // ∃ c, ?m.129 ≤ block F K c }
+
+F : Type u_1
+K : Type u_2
+inst✝⁷ : Field F
+inst✝⁶ : Fintype F
+inst✝⁵ : Field K
+inst✝⁴ : Algebra F K
+inst✝³ : Fintype K
+inst✝² : FiniteDimensional F K
+p n : ℕ
+inst✝¹ : Fact (Nat.Prime p)
+inst✝ : CharP K p
+hq : Fintype.card F = p ^ n
+i j : ℕ
+hij : i + j = 4
+e : (c : Params K) → Cell F K Unit i j ≃ { x // ↑x ≤ block F K c } := ⋯
+E : Params K × Cell F K Unit i j ≃ (c : Params K) × { x // ↑x ≤ block F K c } := ⋯
+⊢ (c : Params K) × { x // ↑x ≤ block F K c } ≃ { x // ∃ c, ↑x ≤ block F K c }
+Submitted.lean:933:4: error: Function expected at
+  params_card F K
+but this term has type
+  Nat.card (Params K) = Fintype.card F ^ 16
+
+Note: Expected a function because this term is being applied to the argument
+  hd
+Submitted.lean:931:74: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁷ : Field F
+inst✝⁶ : Fintype F
+inst✝⁵ : Field K
+inst✝⁴ : Algebra F K
+inst✝³ : Fintype K
+inst✝² : FiniteDimensional F K
+p n : ℕ
+inst✝¹ : Fact (Nat.Prime p)
+inst✝ : CharP K p
+hq : Fintype.card F = p ^ n
+hd : Module.finrank F K = 4
+i j : ℕ
+hij : i + j = 4
+⊢ Nat.card (Params K) * Nat.card (Cell F K Unit i j) = Fintype.card F ^ 16 * (Nat.card (Spaces F K i) * Nat.choose 1 j)
+Submitted.lean:943:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:967:24: error: Function expected at
+  quartic_large F
+but this term has type
+  4 < Fintype.card F
+
+Note: Expected a function because this term is being applied to the argument
+  K
+Submitted.lean:966:19: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁷ : Field F
+inst✝⁶ : Fintype F
+inst✝⁵ : Field K
+inst✝⁴ : Algebra F K
+inst✝³ : Fintype K
+inst✝² : FiniteDimensional F K
+p n : ℕ
+inst✝¹ : Fact (Nat.Prime p)
+inst✝ : CharP K p
+hq : Fintype.card F = p ^ n
+hd : Module.finrank F K = 4
+c : Params K
+k : ℕ
+r : Fin k → ℕ
+hr : ∀ (i : Fin k), r i < 4
+⊢ Nat.card { v // ∀ (i : Fin k), ↑v i ≤ blockFlat F K c } = A F 4 1 r
+'CFHStageThree.hull_of_generator' does not depend on any axioms
+'CFHStageThree.slice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.low_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.low_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.prefix_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.low_singleton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.one_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.quartic_rank_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.agreement_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.block_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.common_block_weight' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.block_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.block_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.flat_cases' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.rank_four_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.captured_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.old_hyperplane_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.block_prefix_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

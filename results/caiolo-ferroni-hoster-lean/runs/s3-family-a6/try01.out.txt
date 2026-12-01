@@ -1,0 +1,139 @@
+Submitted.lean:33:8: error: `inferInstanceAs` failed, expected type contains metavariables
+  ?m.2
+
+Note: `inferInstanceAs` requires full knowledge of the expected ("target") type to do its instance translation. If you do not intend to transport instances between two types, consider using `inferInstance` or `(inferInstance : expectedType)` instead.
+Submitted.lean:32:47: error: expected structure
+Submitted.lean:32:0: error: unknown free variable `_fvar.521`
+Submitted.lean:82:2: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:79:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.coord_ne_zero`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:118:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.ordinary_bot`:
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:127:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.free_subset_iff`:
+  [Field F]
+  [Fintype F]
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [Fintype F] [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:215:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:216:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:215:8: warning: Unused tactic linter: `exact finrank_span_singleton F hn` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:216:8: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:277:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:277:33: warning: Unused tactic linter: `exact A.2.2 hl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:287:52: error(lean.unknownIdentifier): Unknown identifier `b.equivFun.toEquiv`
+Submitted.lean:296:64: error: Function expected at
+  extension_card
+but this term has type
+  Fintype.card ?m.101 = Fintype.card ?m.100 ^ 4
+
+Note: Expected a function because this term is being applied to the argument
+  b
+Submitted.lean:294:70: error: unsolved goals
+F : Type u_2
+K : Type u_3
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Algebra F K
+b : Basis (Fin 4) F K
+inst✝ : Fintype K
+⊢ Fintype.card K = Fintype.card F ^ 4
+Submitted.lean:296:46: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Point, Chart, Fintype.card_sigma, extension_card b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:319:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:320:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:319:8: warning: Unused tactic linter: `exact (Submodule.eq_of_le_of_finrank_eq bot_le (by simpa using hz.symm)).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:320:8: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:377:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.fourSize`:
+  [Field K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:402:44: error: Function expected at
+  extension_card
+but this term has type
+  Fintype.card ?m.48 = Fintype.card ?m.47 ^ 4
+
+Note: Expected a function because this term is being applied to the argument
+  b
+Submitted.lean:399:60: error: unsolved goals
+F : Type u_2
+K : Type u_3
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Algebra F K
+b : Basis (Fin 4) F K
+inst✝ : Fintype K
+⊢ (Fintype.card K).choose 4 = (Fintype.card F ^ 4).choose 4
+Submitted.lean:402:18: warning: This simp argument is unused:
+  Finset.card_powersetCard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FourSets, extension_card b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:409:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:430:78: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fiber, Nat.card_eq_fintype_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CFHStageThree.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.flag_one_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.free_four_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.booleanInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.fourEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_hyperplane_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_incidence_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

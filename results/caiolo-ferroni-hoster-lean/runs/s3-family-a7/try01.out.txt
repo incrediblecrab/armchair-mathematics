@@ -1,0 +1,104 @@
+Submitted.lean:48:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.inter_closed`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:56:8: error: `inferInstanceAs` failed, expected type contains metavariables
+  ?m.2
+
+Note: `inferInstanceAs` requires full knowledge of the expected ("target") type to do its instance translation. If you do not intend to transport instances between two types, consider using `inferInstance` or `(inferInstance : expectedType)` instead.
+Submitted.lean:55:50: error: expected structure
+Submitted.lean:55:0: error: unknown free variable `_fvar.3721`
+Submitted.lean:97:4: warning: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:123:35: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:123:35: warning: Unused tactic linter: `exact hx.2 hlt` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:162:82: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:33: error: unsolved goals
+F : Type u_2
+K : Type u_3
+inst✝ : Fintype K
+s : Finset K
+a : K
+⊢ (∃ a_1 ∈ s, { toFun := Sum.inr, inj' := ⋯ } a_1 = Sum.inr a) ↔ a ∈ s
+Submitted.lean:213:16: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.auxPart_old`:
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:245:41: error: unsolved goals
+F : Type u_2
+K : Type u_3
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+a : K
+⊢ Sum.inr a = { toFun := Sum.inr, inj' := ⋯ } a
+Submitted.lean:336:18: warning: This simp argument is unused:
+  Finset.card_powersetCard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [FourSets, aux_card e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:344:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (PointsBelow e ↑H)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:350:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype { a // ↑a < ↑H }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:353:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (PointsBelow e ↑H)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:354:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ((H : FourHyp e) × PointsBelow e ↑H)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:354:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (i : FourHyp e) → Fintype (PointsBelow e ↑i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:353:65: error: unsolved goals
+F : Type u_2
+K : Type u_3
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+fiber : ∀ (H : FourHyp e), sorry = 4
+⊢ ∑ i, Fintype.card (PointsBelow e ↑i) = ∑ H, sorry
+
+F : Type u_2
+K : Type u_3
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : (Fin 4 → F) ≃ₗ[F] K
+fiber : ∀ (H : FourHyp e), sorry = 4
+⊢ (i : FourHyp e) → Fintype (PointsBelow e ↑i)
+'CFHStageThree.geometric_point_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.rank_one_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_classification' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_hyperplane_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_point_hyperplane_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

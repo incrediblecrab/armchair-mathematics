@@ -1,0 +1,79 @@
+Submitted.lean:24:8: warning: automatically included section variable(s) unused in theorem `CFH.mem_below`:
+  [BoundedOrder P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BoundedOrder P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:37:20: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:125:42: error: unsolved goals
+P : Type u_1
+inst✝² : PartialOrder P
+inst✝¹ : BoundedOrder P
+inst✝ : Fintype P
+r : Ranking P
+b : P → A
+t : P
+v : P → A := solve r D b
+hd : act r D v = b
+⊢ v t - v t * X + ∑ x ∈ below t, G (r.rk t - r.rk x) * v x - ∑ x ∈ below t, X * G (r.rk t - r.rk x) * v x =
+    v t - v t * X + ∑ x ∈ below t, z (r.rk t - r.rk x) * v x - ∑ x ∈ below t, X * D (r.rk t - r.rk x) * v x
+Submitted.lean:126:60: warning: This simp argument is unused:
+  G_reduce
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [act, mul_add, Finset.mul_sum, ← mul_assoc, sub_mul, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:294:16: error: unsolved goals
+case cons
+V : Type u_2
+W : Type u_3
+inst✝³ : AddCommGroup V
+inst✝² : AddCommGroup W
+inst✝¹ : Module A V
+inst✝ : Module A W
+L : V →ₗ[A] W
+n : ℕ
+f : List Bool → V
+he : ∀ (u : List Bool), (ie u fun s => L (f s)) = L (ie u f)
+u : List Bool
+l : List (List Bool)
+ih :
+  (List.map (fun u => weight u • ie (word u) fun v => L (f v)) l).sum =
+    L (List.map (fun u => weight u • ie (word u) f) l).sum
+⊢ weight u • L (ie (word u) f) + (List.map (fun u => weight u • L (ie (word u) f)) l).sum =
+    weight u • L (ie (word u) f) + L (List.map (fun u => weight u • ie (word u) f) l).sum
+Submitted.lean:294:83: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, List.sum_cons, he, map_add, map_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:340:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:351:48: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:448:8: error(lean.unknownIdentifier): Unknown constant `List.map_congr_left.mpr`
+Submitted.lean:449:8: error: No goals to be solved
+Submitted.lean:468:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CFH.reduction_identity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFH.tile_width' depends on axioms: [propext, Quot.sound]
+'CFH.dualChow_from_flags' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFH.dualChow_rank_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

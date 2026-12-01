@@ -1,0 +1,307 @@
+Submitted.lean:182:16: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThree.mem_block_right`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:202:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThree.emptyGen`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:209:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThree.singleGen`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:222:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Preorder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:224:2: error: Tactic `constructor` failed: target is not an inductive datatype
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+x : Ground F K
+hbot : ⊥.val = ∅
+⊢ sorry
+Submitted.lean:240:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Preorder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:254:6: error: No goals to be solved
+Submitted.lean:260:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:264:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  PartialOrder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:271:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:310:68: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Top (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:318:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⊤.val
+in the target expression
+  A.val = ⊤.val
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+A : Flats e
+hp : A ≠ ⊤
+h4 : 4 ≤ (traceAux A.val).card
+hn : ¬∃ H, Generator e H ∧ A.val ⊆ H
+⊢ A.val = ⊤.val
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Generator e
+  has type
+    Set (Ground F K) → Prop
+  but is expected to have type
+    Set (Set (Ground F K))
+  in the application
+    @Moore.Flat.val (Ground F K) (Generator e)
+Submitted.lean:332:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Preorder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:334:2: error: Tactic `constructor` failed: target is not an inductive datatype
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+T : Finset K
+ht : T.card = 4
+⊢ sorry
+Submitted.lean:357:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Preorder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:365:26: error(lean.unknownIdentifier): Unknown identifier `fourAux_description`
+Submitted.lean:365:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Prop), (traceAux (↑A).val).card = 4
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+A : FourHyper e
+⊢ (traceAux (↑A).val).card = 4
+Submitted.lean:372:25: error(lean.unknownIdentifier): Unknown identifier `fourAux_description`
+Submitted.lean:372:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Prop), auxSet F (traceAux (↑A).val) = (↑A).val
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+A : FourHyper e
+⊢ auxSet F (traceAux (↑A).val) = (↑A).val
+Submitted.lean:395:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Preorder (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:406:66: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:408:12: warning: declaration uses `sorry`
+Submitted.lean:413:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:412:2: warning: Unused tactic linter: `change x ∈ H.val ↔ ({ x } : Set (Ground F K)) ⊆ H.val` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:413:2: warning: Unused tactic linter: `exact Set.singleton_subset_iff.symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:24: error(lean.unknownIdentifier): Unknown identifier `fourAux_description`
+Submitted.lean:438:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Prop), Nat.card (AtomsBelow e ↑H) = 4
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+H : FourHyper e
+⊢ Nat.card (AtomsBelow e ↑H) = 4
+Submitted.lean:445:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:446:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:449:58: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card, Fintype.card_sigma, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:454:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite (FourHyper e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:453:43: error: unsolved goals
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+⊢ Nat.card ((H : FourHyper e) × AtomsBelow e ↑H) = (Fintype.card F ^ 4).choose 4 * 4
+Submitted.lean:459:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE (Flats e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:461:12: warning: declaration uses `sorry`
+Submitted.lean:479:4: warning: declaration uses `sorry`
+Submitted.lean:479:4: warning: declaration uses `sorry`
+Submitted.lean:479:4: warning: declaration uses `sorry`
+Submitted.lean:495:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:487:16: warning: declaration uses `sorry`
+Submitted.lean:509:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:527:31: error: unsolved goals
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+k : ℕ
+rs : List ℕ
+ih : ∀ (T : Finset K) (ht : T.card ≤ 4), Nat.card (LowerFlags e rs (auxFlat e T ht)) = booleanCount rs T.card
+T : Finset K
+ht : T.card ≤ 4
+H : Flats e := auxFlat e T ht
+this : ∀ (A : Slice e H k), Finite (LowerFlags e rs ↑A) := fun A => finiteLowerFlags e rs ↑A
+hf : ∀ (A : Slice e H k), Nat.card (LowerFlags e rs ↑A) = booleanCount rs k
+⊢ Fintype.card { x // x ⊆ T ∧ x.card = k } = T.card.choose k
+Submitted.lean:528:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite (Slice e H k)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:527:66: warning: This simp argument is unused:
+  Finset.card_powersetCard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:533:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:535:26: error(lean.unknownIdentifier): Unknown identifier `fourAux_description`
+Submitted.lean:535:4: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Prop), Nat.card (LowerFlags e rs ↑H) = booleanCount rs 4
+
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+rs : List ℕ
+this : ∀ (H : FourHyper e), Finite (LowerFlags e rs ↑H) := fun H => finiteLowerFlags e rs ↑H
+H : FourHyper e
+⊢ Nat.card (LowerFlags e rs ↑H) = booleanCount rs 4
+Submitted.lean:542:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Finite (FourHyper e)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:532:59: error: unsolved goals
+F : Type u
+K : Type v
+inst✝⁴ : Field F
+inst✝³ : Fintype F
+inst✝² : Field K
+inst✝¹ : Fintype K
+inst✝ : Algebra F K
+e : Frame F K
+rs : List ℕ
+this : ∀ (H : FourHyper e), Finite (LowerFlags e rs ↑H) := fun H => finiteLowerFlags e rs ↑H
+hf : ∀ (H : FourHyper e), Nat.card (LowerFlags e rs ↑H) = booleanCount rs 4
+⊢ Nat.card ((H : FourHyper e) × LowerFlags e rs ↑H) = (Fintype.card F ^ 4).choose 4 * booleanCount rs 4
+'StageThree.flag_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Submitted.lean:550:14: error(lean.unknownIdentifier): Unknown constant `StageThree.fourAux_description`
+'StageThree.fourAux_coatom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.flag_four_aux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.auxInterval' depends on axioms: [propext, sorryAx, Quot.sound]
+'StageThree.atomsBelow_four_aux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.flag_one_four_aux' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.aux_flags' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.flag_four_aux_row' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

@@ -1,0 +1,166 @@
+Submitted.lean:31:11: error: unexpected token 'seal'; expected identifier
+Submitted.lean:33:41: error: unexpected token 'seal'; expected ')', '↑', '↥', '⇑' or term
+Submitted.lean:33:46: error(lean.unknownIdentifier): Unknown constant `G`
+Submitted.lean:33:47: error: unexpected token ')'; expected command
+Submitted.lean:34:21: error(lean.unknownIdentifier): Unknown constant `G`
+Submitted.lean:35:9: error: unexpected token ':='; expected command
+Submitted.lean:42:3: error(lean.unknownIdentifier): Unknown identifier `insertion`
+Submitted.lean:102:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.size_coe`:
+  [Fintype T]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype T] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:131:37: warning: This simp argument is unused:
+  Finset.card_powersetCard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card, B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:156:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  0 ≤ c ≤ 3
+  b ≥ 5
+  b - c ≥ 1
+  a ≥ 5
+where
+ a := ↑(Fintype.card K)
+ b := ↑(weight F K ⊤)
+ c := ↑(if True then 5 else min 4 (weight F K ⊤))
+Submitted.lean:155:29: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [flatRank, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:238:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:241:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:242:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact Module.card_eq_pow_finrank
+Submitted.lean:255:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.vector_card`:
+  [FiniteDimensional F V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:258:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.zero_spaces`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:268:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.line_dim`:
+  [Fintype F]
+  [FiniteDimensional F V]
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [FiniteDimensional F V] [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:270:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:270:80: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:270:44: warning: Unused tactic linter: `exact finrank_span_singleton F hv` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:270:80: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype { v // v ≠ 0 }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:303:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:305:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:300:8: warning: declaration uses `sorry`
+Submitted.lean:308:4: warning: Unused tactic linter: `rw [nonzero_card, vector_card F L.val, L.2, pow_one]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:310:4: warning: Unused tactic linter: `calc
+  _ = Fintype.card { v : V // v ≠ 0 } := (nonzero_card V).symm
+  _ = _ :=
+    (Fintype.card_congr (partitionNonzero F V)).trans
+      (by simp [Fintype.card_sigma, hf, Nat.card_eq_fintype_card])` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:78: error: unsolved goals
+F : Type u_1
+K : Type u_2
+inst✝⁵ : Field F
+inst✝⁴ : Fintype F
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : Algebra F K
+inst✝ : FiniteDimensional F K
+hd : Module.finrank F K = 4
+hm : Fintype.card K = Fintype.card F ^ 4
+hq : 1 < Fintype.card F
+hbig : 4 < Fintype.card K
+hv : Fintype.card (K × K) = Fintype.card F ^ 8
+h1 : Nat.card (Spaces F (K × K) 1) = (Fintype.card F ^ 8 - 1) / (Fintype.card F - 1)
+⊢ Fintype.card (Spaces F (K × K) 0) * Fintype.card F ^ 4 + Fintype.card (Spaces F (K × K) 1) =
+    Fintype.card F ^ 4 + (Fintype.card F ^ 8 - 1) / (Fintype.card F - 1)
+Submitted.lean:337:26: warning: This simp argument is unused:
+  zero_spaces
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.sum_univ_two, h1, hm, Nat.add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:337:39: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.sum_univ_two, zero_spaces, hm, Nat.add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CFHStageThree.hull_of_generator' does not depend on any axioms
+'CFHStageThree.slice_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.low_rank_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.low_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.bidegree_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.low_singleton_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.one_spaces' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.quartic_rank_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

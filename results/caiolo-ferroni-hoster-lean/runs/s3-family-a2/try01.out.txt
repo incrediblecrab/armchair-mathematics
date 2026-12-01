@@ -1,0 +1,143 @@
+Submitted.lean:42:33: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Dir, Fintype.card_sigma, Fin.sum_univ_succ, gaussianOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:97:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThree.hull_mono`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:116:8: error: `inferInstanceAs` failed, expected type contains metavariables
+  ?m.12
+
+Note: `inferInstanceAs` requires full knowledge of the expected ("target") type to do its instance translation. If you do not intend to transport instances between two types, consider using `inferInstance` or `(inferInstance : expectedType)` instead.
+Submitted.lean:115:44: error: expected structure
+Submitted.lean:115:0: error: unknown free variable `_fvar.16746`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:182:63: error: unsolved goals
+F K : Type
+inst✝⁴ : Field F
+inst✝³ : Field K
+inst✝² : Algebra F K
+inst✝¹ : Fintype F
+inst✝ : Fintype K
+e : Frame F K
+⊢ Fintype.card F ^ 4 * ∑ x, Fintype.card F ^ ↑x + ∑ x, Fintype.card F ^ ↑x =
+    1 + Fintype.card F + Fintype.card F ^ 2 + Fintype.card F ^ 3 + Fintype.card F ^ 4 + Fintype.card F ^ 5 +
+        Fintype.card F ^ 6 +
+      Fintype.card F ^ 7
+Submitted.lean:185:22: warning: This simp argument is unused:
+  dir_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ground, Geom, field_card e, gaussianOne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:191:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThree.mono_degree`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:195:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:195:4: warning: Unused tactic linter: `(by_cases h : a = 0) <;> simp [h, Polynomial.natDegree_monomial]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:244:54: error: unsolved goals
+F K : Type
+inst✝⁴ : Field F
+inst✝³ : Field K
+inst✝² : Algebra F K
+inst✝¹ : Fintype F
+inst✝ : Fintype K
+e : Frame F K
+a u v w u' v' w' : K
+h : block e (a, u, v, w) = block e (a, u', v', w')
+q : ℕ := Fintype.card F
+hq : 1 < q
+hq₂ : q < q ^ 2
+h₁₂ : 1 < q ^ 2
+P : Polynomial K := three q (u - u') (v - v') (w - w')
+ev : ∀ (p : Dir F), Polynomial.eval (e (coords p)) P = 0
+emb : Dir F ↪ K := { toFun := fun p => e (coords p), inj' := ⋯ }
+hn : ¬P = 0
+hs : Finset.map emb Finset.univ ⊆ P.roots.toFinset
+⊢ gaussianOne (Fintype.card F) 4 = ∑ x, Fintype.card F ^ ↑x
+Submitted.lean:244:63: warning: This simp argument is unused:
+  dir_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:258:46: warning: This simp argument is unused:
+  ne_of_gt h₁₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [P, three, Polynomial.coeff_monomial, ne_of_lt hq, ne_of_gt hq, ne_of_lt hq₂, ne_of_gt hq₂, ne_of_lt h₁₂,
+    sub_eq_zero] at hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:280:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:331:79: error: unsolved goals
+F K : Type
+inst✝⁴ : Field F
+inst✝³ : Field K
+inst✝² : Algebra F K
+inst✝¹ : Fintype F
+inst✝ : Fintype K
+e : Frame F K
+c : Coeff K
+⊢ ∑ x, Fintype.card F ^ ↑x = gaussianOne (Fintype.card F) 4
+Submitted.lean:334:8: warning: This simp argument is unused:
+  dir_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:340:70: error: unsolved goals
+F K : Type
+inst✝⁴ : Field F
+inst✝³ : Field K
+inst✝² : Algebra F K
+inst✝¹ : Fintype F
+inst✝ : Fintype K
+e : Frame F K
+fiber : (H : Selected e) → Below e ↑H ≃ Dir F ⊕ Unit :=
+  fun H =>
+    have he := ⋯;
+    ⋯.mpr (blockBelow e (Classical.choose ⋯)).symm
+split : BlockFlags e ≃ Selected e × (Dir F ⊕ Unit) :=
+  { toFun := fun z => (z.fst, (fiber z.fst) z.snd), invFun := fun z => ⟨z.1, (fiber z.1).symm z.2⟩, left_inv := ⋯,
+    right_inv := ⋯ }
+⊢ ∑ x, Fintype.card F ^ ↑x = gaussianOne (Fintype.card F) 4
+Submitted.lean:352:40: warning: This simp argument is unused:
+  dir_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'StageThree.rankOne_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.block_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.selected_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.atoms_per_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'StageThree.block_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

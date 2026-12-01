@@ -1,0 +1,154 @@
+Submitted.lean:103:29: error: Application type mismatch: The argument
+  t
+has type
+  Set P
+but is expected to have type
+  Finset P
+in the application
+  flags G rs t
+Submitted.lean:114:8: error: unsolved goals
+case nil
+P : Type u
+G : Set (Set P)
+s : Finset P
+hs : ∀ T ⊆ ↑s, hull G T ⊆ T
+⊢ {PUnit.unit}.card = 1
+Submitted.lean:121:43: error: Application type mismatch: The argument
+  (Finset.mem_powersetCard.mp ?m.68).left
+has type
+  ?m.64 ⊆ ?m.65
+but is expected to have type
+  t ⊆ ↑s
+in the application
+  hs t (Finset.mem_powersetCard.mp ?m.68).left
+Submitted.lean:114:17: warning: declaration uses `sorry`
+Submitted.lean:188:2: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:185:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.coord_ne_zero`:
+  [Fintype F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:233:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.ordinary_bot`:
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:242:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.ordinary_line`:
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:252:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.free_sub_mixed`:
+  [Field F]
+  [Fintype F]
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [Fintype F] [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:408:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.chart_card`:
+  [Field F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:413:39: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Chart, Fintype.card_sigma]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:469:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:469:8: warning: Unused tactic linter: `exact Submodule.eq_of_le_of_finrank_le hl he.ge` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:580:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.free_card`:
+  [Field F]
+  [Fintype F]
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [Fintype F] [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:585:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.mixed_card`:
+  [Field F]
+  [Fintype F]
+  [Field K]
+  [Algebra F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [Fintype F] [Field K] [Algebra F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:589:34: warning: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_eq_fintype_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:596:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.CFHStageThree.sized`:
+  [Field K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:666:6: error: Type mismatch: After simplification, term
+  count_boolean_interval (f a) (h a) rs
+ has type
+  (flags G rs (members (f a))).card = chooseFlags (Finset.filter (Membership.mem ↑(f a)) Finset.univ).card rs
+but is expected to have type
+  (flags G rs (members (f a))).card = chooseFlags 4 rs
+Submitted.lean:667:22: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:673:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:690:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'CFHStageThree.booleanInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.count_boolean_interval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.alphaOne_eq' depends on axioms: [propext]
+'CFHStageThree.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.flag_one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.free_four_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.mixed_three_isCoatom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.free_boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.mixed_boolean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.fourEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.threeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_hyperplane_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.three_mixed_hyperplane_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHStageThree.four_aux_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHStageThree.three_mixed_flag_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

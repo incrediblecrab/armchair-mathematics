@@ -1,0 +1,118 @@
+Submitted.lean:80:27: error: Application type mismatch: The argument
+  flagCount r v (j - 1)
+has type
+  P → ℕ
+but is expected to have type
+  P → ℤ
+in the application
+  visit r j (flagCount r v (j - 1))
+Submitted.lean:113:14: error: unsolved goals
+case succ
+P : Type u_1
+inst✝¹ : Fintype P
+inst✝ : PartialOrder P
+r : P → ℕ
+t : Poly
+f : Row P
+n : ℕ
+ih : memory r t (mobAct r t f) n = inverseMemory r t f n
+z : P
+⊢ t * (visit r n (mobAct r t f n) z + inverseMemory r t f n z) =
+    t * (visit r n (fun y => f n y - inverseMemory r t f n y) z + inverseMemory r t f n z)
+Submitted.lean:115:44: warning: This simp argument is unused:
+  mobAct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [memory, inverseMemory, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:197:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  scaledKernel r f = scaledKernel r g
+but is expected to have type
+  scaledOnAux r (mobAct r (-X) f) = scaledOnAux r (mobAct r (-X) g)
+Submitted.lean:234:44: warning: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [weight, factor, ih, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:250:14: warning: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:14: warning: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:250:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:252:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:270:63: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [width, decode, h_yes, h_no, e₁, e₂, visit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:281:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:299:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  value r (0 + width false) (List.map (List.cons false) (tiles 0)) z
+in the target expression
+  value r 1 (List.map (List.cons false) (tiles 0)) z = visit r (0 + 1) (auxRow r (0 + 1)) z - auxRow r (0 + 1) z
+
+case zero
+P : Type u_1
+inst✝¹ : Fintype P
+inst✝ : PartialOrder P
+r : P → ℕ
+z : P
+⊢ value r 1 (List.map (List.cons false) (tiles 0)) z = visit r (0 + 1) (auxRow r (0 + 1)) z - auxRow r (0 + 1) z
+Submitted.lean:304:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  value r (n + 1 + width false) (List.map (List.cons false) ?ts) ?z
+in the target expression
+  value r (n + 2) (List.map (List.cons false) (tiles (n + 1))) z +
+      value r (n + 2) (List.map (List.cons true) (tiles n)) z =
+    visit r (n + 1 + 1) (auxRow r (n + 1 + 1)) z - auxRow r (n + 1 + 1) z
+
+case succ
+P : Type u_1
+inst✝¹ : Fintype P
+inst✝ : PartialOrder P
+r : P → ℕ
+z : P
+n : ℕ
+⊢ value r (n + 2) (List.map (List.cons false) (tiles (n + 1))) z +
+      value r (n + 2) (List.map (List.cons true) (tiles n)) z =
+    visit r (n + 1 + 1) (auxRow r (n + 1 + 1)) z - auxRow r (n + 1 + 1) z
+Submitted.lean:396:29: warning: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tiles, decode, beta, map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:396:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'DualChow.zeta_mob' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DualChow.mob_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualChow.scaledKernel_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DualChow.dualRow_equation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DualChow.dualChow_rank_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DualChow.dualChow_flags' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'DualChow.dualChow_rank_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]
