@@ -1,0 +1,43 @@
+Submitted.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instAdd', which is 'noncomputable'
+Submitted.lean:47:32: error: linarith failed to find a contradiction
+case h1
+a b c : ℤ
+hd : b ^ 2 - 4 * a * c < 0
+P : ℂ[X] := map (Int.castRingHom ℂ) (gammaExpansion a b c)
+disc : ↑b ^ 2 - 4 * ↑a * ↑c < 0
+ev : ∀ (x : ℝ), eval (↑x) P = ↑(realValue a b c x)
+noReal : ∀ (x : ℝ), realValue a b c x ≠ 0
+h : P.natDegree = 0
+eqAt : ∀ (t : ℝ), realValue a b c t = realValue a b c 0
+hm : c = a
+h₁ : ↑a * 16 + ↑b * 4 + ↑c = ↑a
+a✝ : ↑c < ↑a
+⊢ False
+failed
+Submitted.lean:48:41: error: linarith failed to find a contradiction
+case h1
+a b c : ℤ
+hd : b ^ 2 - 4 * a * c < 0
+P : ℂ[X] := map (Int.castRingHom ℂ) (gammaExpansion a b c)
+disc : ↑b ^ 2 - 4 * ↑a * ↑c < 0
+ev : ∀ (x : ℝ), eval (↑x) P = ↑(realValue a b c x)
+noReal : ∀ (x : ℝ), realValue a b c x ≠ 0
+h : P.natDegree = 0
+eqAt : ∀ (t : ℝ), realValue a b c t = realValue a b c 0
+hm : c = a
+h₁ : ↑a * 16 + ↑b * 4 + ↑c = ↑a
+hc : ↑c = ↑a
+a✝ : ↑b < -4 * ↑a
+⊢ False
+failed
+Submitted.lean:51:68: error: Application type mismatch: The argument
+  nonconstant
+has type
+  P.natDegree ≠ 0
+but is expected to have type
+  P.degree ≠ 0
+in the application
+  IsAlgClosed.exists_root P nonconstant
+'CFHCertificate.nonreal_root_of_gamma_expansion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHCertificate.q17_quartic_has_nonreal_root' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

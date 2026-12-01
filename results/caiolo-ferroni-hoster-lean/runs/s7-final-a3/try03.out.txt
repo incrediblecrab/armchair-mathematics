@@ -1,0 +1,28 @@
+Submitted.lean:97:4: warning: Try `simp at e` instead of `simpa using e`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:154:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  history r c f n t
+in the target expression
+  (fun t => c * (history r c f n t + pick r n (f n) t)) t =
+    ∑ p, if r p < n + 1 ∧ p ≤ t then c ^ (n + 1 - r p) * f (r p) p else 0
+
+case succ
+P : Type u_1
+inst✝¹ : Fintype P
+inst✝ : PartialOrder P
+r : P → ℕ
+c : A
+f : ℕ → Row P
+t : P
+n : ℕ
+ih : history r c f n t = ∑ p, if r p < n ∧ p ≤ t then c ^ (n - r p) * f (r p) p else 0
+⊢ (fun t => c * (history r c f n t + pick r n (f n) t)) t =
+    ∑ p, if r p < n + 1 ∧ p ≤ t then c ^ (n + 1 - r p) * f (r p) p else 0
+Submitted.lean:208:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CFHBridge.negativeReduced_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CFHBridge.paper_eq_register' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CFHBridge.flat_root_transfer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

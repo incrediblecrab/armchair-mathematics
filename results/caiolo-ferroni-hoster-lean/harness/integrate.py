@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import formalize as F  # noqa: E402
 
 GOALS = {
+    "s7-final": ("Final file. Join the accepted s6-roots file that uses Mathlib's `Matroid` (s6-roots-a5) with an accepted s6-definition file into ONE file over the same types, proving: there is a matroid `M : Matroid` (Mathlib) on a finite ground set over ZMod 17 and GaloisField 17 4, of rank 5, and a complex number z with z.im != 0 that is a root of the paper's dual Chow polynomial of the lattice of flats of M, where 'the paper's dual Chow polynomial' is the definition built from the incidence algebra in the s6-definition file (not the recursion). State the theorem with the paper definition appearing explicitly in its type.", "caiolo_ferroni_hoster_7_3_false"),
     "s6-definition": ("Close the definitional gap found by the audit (runs/definition-audit.md): define in Lean the paper's construction of the dual Chow polynomial exactly as in its Definitions 2.8 and 3.1 (incidence algebra of the poset, zeta and Mobius functions, the characteristic kernel chi = mu * zeta^rev, the dual kernel (kappa^rev)^sgn, and the Chow function H*_P as the paper defines it), and prove that it equals the `dualChow` used in the accepted s5-final file, at least for every finite bounded graded poset (in particular every lattice of flats of a matroid).", "dualChow_eq_paper_def"),
     "s6-roots": ("Close the root gap: prove that if H*(x) = (1+x)^d * G(x/(1+x)^2) with G a quadratic with positive coefficients and negative discriminant, then H* has a root z in C with z.im != 0. Then combine with the accepted s5-final file to prove the negation of Conjecture 7.3: there is a matroid M (over ZMod 17 and GaloisField 17 4, of rank 5) whose dual Chow polynomial, as in that file, has a complex root that is not real.", "conjecture_7_3_false"),
     "s5-final": ("Final integration. Combine an accepted s4-matroid file (a Mathlib `Matroid` whose flats are order-isomorphic to the stage-3 lattice) with the accepted s4-end-to-end file (the dual Chow polynomial of that lattice at q = 17 has gamma discriminant < 0) into ONE file over the same types, proving: there is a matroid `M : Matroid (Ground (ZMod 17) (GaloisField 17 4))` of rank 5 such that the dual Chow polynomial of the lattice of flats of M, defined as in stage 2 via an order isomorphism to M's flats, has negative gamma discriminant. Reuse the accepted code; make the types line up.", "caiolo_ferroni_hoster_conjecture_false"),
@@ -28,7 +29,7 @@ def run_goal(goal, k, tries):
     text, name = GOALS[goal]
     d = F.TOP / "runs" / f"{goal}-a{k}"
     d.mkdir(parents=True, exist_ok=True)
-    accepted_files = "\n\n".join(f"===== ACCEPTED {p.parent.name}.lean =====\n{p.read_text()}" for p in sorted((F.TOP / "runs").glob("s[1234]-*/ACCEPTED.lean")))
+    accepted_files = "\n\n".join(f"===== ACCEPTED {p.parent.name}.lean =====\n{p.read_text()}" for p in sorted((F.TOP / "runs").glob("s[123456]-*/ACCEPTED.lean")))
     ctx = "\n\n".join(f"===== {f.name} =====\n{f.read_text(errors='replace')[:250000]}" for f in sorted((F.TOP / "inputs").glob("*")) if f.is_file())
     history = ""
     for t in range(1, tries + 1):

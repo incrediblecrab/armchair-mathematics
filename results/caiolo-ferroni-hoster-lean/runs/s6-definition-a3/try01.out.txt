@@ -1,0 +1,181 @@
+Submitted.lean:74:10: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:74:32: warning: This simp argument is unused:
+  Ne.symm hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.one_apply, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:125:8: warning: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:125:10: warning: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:224:6: error: unsolved goals
+case pos
+P : Type u_1
+R : Type u_2
+S : Type u_3
+inst✝³ : PartialOrder P
+inst✝² : Fintype P
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+r : P → ℕ
+hr : StrictMono r
+a : IA P R
+ha : ∀ (t : P), ↑a t t = 1
+g : P → P → R := fun s => solve r hr a (↑1 s)
+n : ℕ
+ih : ∀ m < n, ∀ (t : P), r t = m → ∀ (s : P), ¬s ≤ t → g s t = 0
+t : P
+ht : r t = n
+s : P
+hn : ¬s ≤ t
+p : P
+a✝ : p ∈ Finset.univ
+hp : p < t
+hh : r p < r t
+hsp : solve r hr a (↑1 s) p = 0
+⊢ solve r hr a (1 s) p * ↑a p t = 0
+Submitted.lean:227:18: warning: This simp argument is unused:
+  hsp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:308:10: warning: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:310:26: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff_monomial, Ne.symm hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:383:4: error: unsolved goals
+case pos
+P : Type u_1
+inst✝¹ : PartialOrder P
+inst✝ : Fintype P
+r : P → ℕ
+hr : StrictMono r
+s t : P
+n : ℕ
+hn : r t - r s < n
+w : P
+a✝ : w ∈ Finset.univ
+h : s ≤ w
+h' : w ≤ t
+hs : r s ≤ r w
+ne : r t - r w ≠ n
+⊢ { toFun := fun p => coeff p n, map_zero' := coeffAt._proof_1 } ((monomial (r t - r w)) (↑(mobius r hr) s w)) = 0
+Submitted.lean:386:21: warning: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeffAt, ne, Ne.symm ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:386:37: warning: This simp argument is unused:
+  ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeffAt, coeff_monomial, Ne.symm ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:386:41: warning: This simp argument is unused:
+  Ne.symm ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeffAt, coeff_monomial, ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:401:4: error: Type mismatch: After simplification, term
+  e
+ has type
+  @Eq Pol (↑(M r hr 1) t t) (if True then 1 else 0)
+but is expected to have type
+  @Eq Pol (↑(M r hr 1) t t) 1
+Submitted.lean:484:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  u.inv * ↑u
+in the target expression
+  -(↑u⁻¹ * ↑u) = -1
+
+case left
+P : Type u_1
+inst✝¹ : PartialOrder P
+inst✝ : Fintype P
+r : P → ℕ
+hr : StrictMono r
+κ : IA P Pol
+u : (IA P Pol)ˣ := reducedUnit r hr κ
+hu : ↑u = reduced κ
+⊢ -(↑u⁻¹ * ↑u) = -1
+Submitted.lean:486:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑u * u.inv
+in the target expression
+  -(↑u * ↑u⁻¹) = -1
+
+case right
+P : Type u_1
+inst✝¹ : PartialOrder P
+inst✝ : Fintype P
+r : P → ℕ
+hr : StrictMono r
+κ : IA P Pol
+u : (IA P Pol)ˣ := reducedUnit r hr κ
+hu : ↑u = reduced κ
+⊢ -(↑u * ↑u⁻¹) = -1
+Submitted.lean:565:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:592:78: error: unsolved goals
+P : Type u_1
+inst✝¹ : PartialOrder P
+inst✝ : Fintype P
+r : P → ℕ
+b : ℕ → P → Pol
+n : ℕ
+t : P
+p : Chow17.Layer r t n
+a✝ : p ∈ Finset.univ
+⊢ b n ↑p + (Chow17.write r b n).2 ↑p - (Chow17.write r b n).1 ↑p =
+    (b n + (Chow17.write r b n).2 - (Chow17.write r b n).1) ↑p
+Submitted.lean:611:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:658:4: error: Type mismatch: After simplification, term
+  e
+ has type
+  act (↑u * ↑u⁻¹) f = act (↑u * ↑u⁻¹) g
+but is expected to have type
+  f = g
+'PaperChow.mobius_inverse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.chi_degree' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.chi_kernel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.dualChi_factor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.dualChi_reducible' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.chow_inverse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.register_reduced_inverse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PaperChow.bottom_row' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'dualChow_eq_paper_def' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]
