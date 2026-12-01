@@ -1,0 +1,14 @@
+REPORT:
+
+No counterexample. All **28,895** matroids tested had exactly \(r-1\) distinct negative zeros of \(H^*\). The grid covered \(9\le r\le21\), \(2\le\dim W\le7\), \(q\in\{2,3,4,5,8\}\), and every unordered tuple of two or three positive branch dimensions summing to \(r-\dim W\) and not all equal. There were 5,720 empty-core cases, 17,455 partial-core cases, and 5,720 full-core cases. This construction looks unpromising as a source of counterexamples; the result does not prove Conjecture 7.3.
+
+**Partial deletion produced strict interlacing.** Write \(\Gamma_h\) for the gamma polynomial when \(\dim W_0=h\), and \(m=\lfloor(r-1)/2\rfloor\). Every \(\Gamma_h\) had square-free degree \(m\) and Sturm variations \((m,0,0)\) at \((-\infty,0,+\infty)\). In all **23,175** adjacent comparisons, the roots moved strictly left as \(h\) increased, with one new root to the left of the old smallest root and one in every gap between old roots. The same strict alternation held between \(h=0\) and \(h=\dim W\) in all **5,720** profiles. These were exact signed Euclidean-remainder computations: every pair was coprime with Cauchy index \(m\). Thus each tested profile admits a common strict interlacer across *all* retained-core dimensions.
+
+**For ranks 9, 10, and 11, the real-rootedness result extends to every prime power \(q\).** This covers respectively 76, 118, and 165 dimension tuples, counting \(h\). The incidence recurrence gives each gamma coefficient \(q\)-degree at most \(D=\binom r2\): a rank-\(s\) subflat multiplicity has degree at most \(s(r-s)\), and its lower-interval coefficients have degree at most \(\binom s2\). Hence the discriminant has degree at most \(N=(2m-2)D\). For every tuple, the constant coefficient, leading coefficient, and discriminant of \(\Gamma_h\) all had nonnegative coefficients in the Newton basis \(\binom{q-2}{j}\), with positive constant terms. They therefore stay positive on the real ray \(q\ge N+2\), where roots cannot collide, cross zero, or escape through a degree drop. Exact Sturm counts covered every integer from 2 through 234, 288, and 458 respectively, overlapping that ray in each rank.
+
+**Reproducible checks.** Direct binary flat enumeration verified the proposed lower-type multiplicity inside *every* upper flat for \(\dim W=2\), branches \((1,2)\) and \((1,1,1)\), and \(h=0,1,2\). For \((1,2)\) and \(h=1\), the 251-flat lattice gave \(H^*=224+2354x+4743x^2+2354x^3+224x^4\) by direct reversed, sign-twisted characteristic-kernel inversion. As a rank-nine example from the search, \(q=2\), \(\dim W=3\), \(h=1\), and branches \((1,2,3)\) gave
+\[
+\Gamma_1(t)=32\,772\,096+1\,531\,581\,328t+9\,353\,124\,676t^2
+ +10\,302\,822\,229t^3+1\,092\,189\,087t^4.
+\]
+Its Sturm variations were \((4,0,0)\). Each of its four negative roots gives two distinct negative reciprocal roots of \(H^*(x)=(1+x)^8\Gamma_1(x/(1+x)^2)\), accounting for all eight zeros.

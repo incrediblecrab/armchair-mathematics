@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with independent searches on sparse paving matroids, truncations of direct sums, graphic matroids, and finite geometries. Use flat symmetries to reach ranks beyond small catalogs. For each candidate, compute H* exactly by the stated convolution with the sign-twisted reversed characteristic kernel. Certify a hit by showing that the square-free part has fewer distinct roots in (\u2212\u221e,0] than its degree using Sturm's theorem; numerical roots alone do not count.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "Move to ranks 9 and 10, where \u0393 can be quartic. Test three families in parallel: (1) the two axes and diagonal in W\u2295W with dim W=5, reusing the rank-8 flat-count method; (2) parallel connections of PG(3,q) or PG(4,q) with AG(5,u) at a point, both retaining and deleting that point, varying q and u independently; (3) rank-9 and rank-10 Schubert matroids with several nested rank constraints, varying block sizes asymmetrically. The first test isolates the effect of rank; the others test flag distributions not covered by the cubic certificates. Prioritize explicit instances over parameter-wide exclusions. For any apparent hit, specify the matroid and parameters, recompute \u0393 exactly from DH*=V, and give a Sturm count showing that its square-free part has fewer distinct nonpositive roots than its degree. A lost separator alone is not a hit.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The rank-8 axes-and-diagonal family passed, but the log contains no rank-10 result. Increasing the arm dimension from 4 to 5 gives the first quartic gamma test for this family. The same computation can test asymmetric restrictions to individual flats, not just the symmetric full matroid.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The axes-and-diagonal search is covered through rank 18. Grid transversal matroids offer a different test: row and column supports cross, so varying their multiplicities changes flags at several ranks, yet clone symmetry keeps exact inversion tractable.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Duals of simple rank-three matroids offer a whole-class test at growing rank. Unlike the sampled Pappus extensions, this search can cover every realizable line-size distribution at a fixed ground-set size without enumerating matroids.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test whether the placement of dense flats matters, not just their sizes. In M(K\u2084), a triangle and a three-edge star have different ranks. Attaching the same three dense branches to each gives a controlled comparison beyond the common-point gluings already tested.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test a shared plane where the two branches see different incidences. In PG(2,q\u00b3), a line can contain no q-rational point, one, or a full q-rational line. These cases affect flat chains at several ranks and are absent from the equal-field and shared-point tests.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test cographic matroids with overlapping separators. Unlike the clique and modular-gluing tests, one computation here covers every bridgeless subgraph of a host, including asymmetric examples at no extra search depth.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The rank-three dual search succeeded by conditioning on the longest line. In rank four, line sizes alone miss a new variable: how many long lines lie in each large plane. That variable can be tested without enumerating the exponentially larger dual lattice for every candidate.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The two-plane exclusions stop just before the case where the intersection contains a line. That case has a useful search advantage: with both plane restrictions fixed, optional coplanarities can change the dual polynomial, and their compatibility can be checked exactly.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The two-plane exclusion gives a controlled baseline: add one point whose incidences destroy the cover. A large class of such extensions admits an exact optimization over realizable matroids, rather than a relaxation of the incidence counts.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test duals of rank-four matroids covered by three pairwise skew lines, each with at least three points. No two planes can cover such a matroid: each line would have to lie in one of the planes, but no plane contains two lines. This targets the gap in the last exclusion, and the incidence profiles can be enumerated without sampling.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Add a fourth skew support, but optimize its restriction rather than sampling it. At fixed size, the dual Chow polynomial is affine in the point indicators on one line. This makes the worst restriction at each separator exactly computable and targets the asymmetric long-line cases that gave the weakest margins.",
+  "confirmed": false,
+  "sandbox_runs": 65
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No counterexample is certified. The suggested old-long-line case is impossible as stated: if two planes cover the deletion, any line with at least three old points has two in one cover plane and lies in it. The untested case is an exterior point on an old two-point cross join, possibly on several at once.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ }
+]

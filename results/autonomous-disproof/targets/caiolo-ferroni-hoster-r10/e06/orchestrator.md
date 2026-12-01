@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether the placement of dense flats matters, not just their sizes. In M(K₄), a triangle and a three-edge star have different ranks. Attaching the same three dense branches to each gives a controlled comparison beyond the common-point gluings already tested.",
+  "hypothesis": {
+    "idea": "Start with M(K₄) and attach one branch to each edge by parallel connection at that edge, retaining all six attachment points. Put PG(2,q) on three edges and U(2,n) on the other three. Test all three placements of the projective branches up to symmetry: triangle, star, and three-edge path. Each resulting matroid has rank 12, so its gamma polynomial has degree at most five.",
+    "why": "Spanning two attachment points forces the third into the closure for a triangle but not for a star. Varying q and n independently changes how heavily those closure patterns contribute to flat chains, without changing the rank or the branch placement. This tests a specific mechanism for a root collision.",
+    "compute": "Index a flat by its central flat C and the six branch-flat dimensions d_e. The branch flat contains its marked point exactly when e belongs to C; the total rank is rk(C)+sum_e d_e−|C|. For each larger central flat, multiply the six local extension counts, using Gaussian binomials for projective planes and ordinary flat counts for uniform lines, split by marked-point membership. Solve DH*=V on these states. Start with q in {2,3,4,8,16} and n in {3,4,8,16,64,256}, then vary the parameters independently near the closest root pair. Count a hit only for explicit placement, q, and n, with exact gamma coefficients and a Sturm count giving fewer negative roots than the square-free degree; verify any hit independently by the Möbius/kernel recurrence."
+  }
+}

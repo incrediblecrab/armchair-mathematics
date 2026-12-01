@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "No family has been tested yet. Start with several structurally different families, using the same exact recurrence so any candidate can be checked independently.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "Test three new flat-incidence patterns in parallel at ranks 9\u201312, where \u0393 can be quartic or quintic: (1) cographic matroids of irregular graphs, enumerating flats as complements of bridgeless edge sets; (2) projective geometries with three hyperplanes deleted whose defining forms are independent, the first case outside a pencil; (3) nested matroids with several unequal rank jumps, using block symmetry to count flags. Prioritize a candidate whose square-free \u0393 has fewer negative roots than its degree. Certify it with an explicit matroid, independent recomputation by K\u207b\u00b9V, and an exact Sturm count; a repeated negative root alone is not a failure.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The projective-deletion tests varied eight patterns in a rank-three quotient. Moving to a binary rank-four quotient makes it feasible to test every spanning point pattern, not just complements of selected hyperplanes. The same computation can reach higher ranks without enumerating the full lattice.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Break the full-fiber condition by retaining just one column over selected points. This changes which flats occur, while preserving enough symmetry to test high ranks exactly without enumerating the flats.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Pivot from binary fibers to transversal matroids with crossing rank constraints. This tests a different source of root collisions, and block symmetry makes large disparities in block size cheap to explore.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The mixed-fiber search assumed every thin point had offset zero. A nonzero offset sum around a thin circuit cannot be removed by a linear shear. The first such case needs only one extra quotient dimension, so the existing exact recurrence still applies.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At the closest measured root pair, shifting a thin point changed the ratio by less than 2\u00d710\u207b\u00b9\u2070. Cutting a full fiber in half changes a fixed fraction of its points at every dimension, yet costs only one extra quotient bit in the exact recurrence.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At d=20 and 24, cutting only the fiber over 6 narrowed the closest root pair relative to the uncut control. Varying that fiber\u2019s density at fixed rank tests whether the pair moves closer still, without confusing the effect of the cut with crowding as the degree grows.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At d=41 all five tested densities share exact root separators, so the shrinking ratio alone is weak evidence of a collision. Three binary forms give a sharper test: two cuts of exactly the same density can have different affine geometry.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The binary fiber cuts share exact root separators at fixed rank. Pivot to paving matroids, where one can vary hyperplane sizes independently at fixed rank and every integer mixture in the proposed search corresponds to an explicit matroid.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The paving proof gives a new direction: duals of paving matroids need not be paving, but their exceptional circuits still satisfy a packing inequality. Test whether that inequality gives a common interlacer before searching individual matroids.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test the first class beyond copaving: matroids whose hyperplanes have at most r+1 elements. The new hyperplane restrictions have corank two, so their maximal chains can be counted exactly without enumerating their flats. This tests a new source of root collisions rather than refining a binary family that already has exact separators.",
+  "confirmed": false,
+  "sandbox_runs": 64
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "No candidate currently challenges the conjecture. Hyperplane excess three is the first untested case where three chain layers can interact, and a closure-chain formula makes it possible to test all rank-three dual types together.",
+  "confirmed": false,
+  "sandbox_runs": 76
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. The first wrong separator sign occurs in a partial sum, not in a matroid polynomial. For the corresponding rank-7 matroid at m=2, the actual cubic \u0393 takes values \u221257154, 4919, \u2212581/8, and 22 at \u22124, \u22121, \u22121/10, and 0, respectively. The three sign changes certify three distinct negative roots, so its dual Chow polynomial has only negative real zeros. All 2,290 families constructed from failed separator tests through rank 32 also passed for every integer m\u22651. The evidence favors Conjecture 7.3 but does not prove it."
+ }
+]

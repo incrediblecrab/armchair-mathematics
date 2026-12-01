@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. One untested family changes incidences below the hyperplanes at several ranks, yet admits an exact search over an unbounded parameter: the matroid of intersection lines of generic hyperplanes.",
+  "hypothesis": {
+    "idea": "Take n ≥ r coordinate-generic hyperplanes in dimension r, using the rows of an n-by-r matrix of algebraically independent indeterminates as normals. Let M(r,n) be the vector matroid on the intersection lines of all (r−1)-subsets of these hyperplanes. Test ranks 5 and 6 for every n before moving to rank 7.",
+    "why": "Several lines can share defining hyperplanes. Their span can contain additional lines even when no pair spans any additional line, so counting only pairwise overlaps misses flats. At fixed rank, the full overlap counts are polynomials in n; a finite grid need not stand in for the whole family.",
+    "compute": "Use the generic Dilworth-truncation flat description. A nonzero flat is encoded by unordered blocks C_i ⊆ [n] of defining hyperplanes, with d_i = r−|C_i| ≥ 1 and rank Σd_i. Require |∩_{i∈J} C_i| < r−Σ_{i∈J} d_i for every subfamily |J| ≥ 2. Count each size profile by grouping tuples by Venn-region sizes: a pattern using u labels contributes a constant times binom(n,u), after removing block-order multiplicities. The lower interval is the product of the flat lattices of M(d_i,n−|C_i|). Use these counts to compute b_empty=1, b_F=−Σ_{D<F} b_D A_{rk F−rk D}, then H*=Σ_F b_F(−x)^(r−rk F). In ranks 5 and 6, isolate the real roots of the quadratic gamma discriminant as a polynomial in n and check its sign on the integer ranges n≥r, including integer zeros. For any failure, specialize to explicit (r,n) and give H* and its square-free Sturm count. If all pass, check gamma coefficient signs to certify these ranks for every n."
+  }
+}

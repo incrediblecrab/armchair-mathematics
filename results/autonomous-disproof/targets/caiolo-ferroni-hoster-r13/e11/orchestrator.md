@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test restrictions of projective geometry defined by a quadratic form. Unlike the subspace deletions already tested, these distinguish flats of the same dimension and radical dimension by discriminant. That gives a new source of variation in flag counts while preserving an exact counting method.",
+  "hypothesis": {
+    "idea": "Over odd F_q, take a quadratic form Q on F_q^n and retain the projective points [v] for which Q(v) belongs to a chosen subset of {zero, nonzero square, nonsquare}. This is well-defined because rescaling v multiplies Q(v) by a square. Test truncations of the resulting vector matroid, starting at q=3 with square-only points, then varying the retained classes, discriminant, and radical dimension.",
+    "why": "At q=3 a square-only restriction can retain just one point of a projective line. Whether a subspace is spanned by retained points therefore depends on its form type, not just its dimension. The resulting changes at several ranks are not modeled by deleting a fixed collection of subspaces.",
+    "compute": "Group all subspaces by dimension, radical dimension, and discriminant of the nondegenerate quotient. Build the hyperplane-count matrix C: hyperplanes containing the radical come from perpendiculars of lines in the quotient, classified by norm; those missing the full radical reduce its dimension by one and preserve the quotient type. Then C^d/[d]_q! counts codimension-d subspaces, since each such interval has exactly [d]_q! saturated chains. Keep a type as a flat exactly when its retained-point count exceeds that of every hyperplane occurring in it; keep the zero space separately. Compute flag counts and G for truncation ranks 5–24 up to the actual span rank. For any apparent failure, give the diagonal form, field, retained classes, and truncation rank; recompute H* from the defining kernel and certify the root deficit by exact square-free Sturm counts."
+  }
+}

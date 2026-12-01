@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Fix dual rank 5 or 6, the first ranks where Γ can have nonreal zeros, and vary the primal rank rather than holding it at 4–6. The failed convex example uses a two-element circuit in the dual. Simplification preserves the flat lattice and corresponds to contraction in the paving primal, so the search can omit such circuits without losing a counterexample.",
+  "hypothesis": {
+    "idea": "Conditioning on a shortest circuit may exclude negative discriminants for realizable mixed-size profiles, or isolate a profile that can be constructed explicitly.",
+    "why": "In a rank-r dual of a paving matroid, two distinct nonspanning circuits have union of size at least r+2: their complements are primal hyperplanes intersecting in at most k−2 elements. Thus every (r+1)-set contains at most one nonspanning circuit. For example, at rank 5 a triangle is unique and every four-element circuit must avoid it. Unrestricted convex weights miss both constraints.",
+    "compute": "For r=5,6 and r+2≤n≤24, set k=n−r and anchor a shortest nonspanning circuit A of size p≥3; test the uniform case separately. Count other circuits by size q and intersection size t with A, requiring p+q−t≥r+2. For each j, count incidences with (r+1)-sets meeting A in j points: the circuits, including A, can occupy at most binom(p,j)binom(n−p,r+1−j) such sets. Use the existing Δ_{n−q} formula to project these constraints onto (u,v)=(γ₁/γ₀,γ₂/γ₀). Minimize u²−4v exactly along the upper boundary of the rational relaxation; a nonnegative minimum certifies the whole branch. Where it is negative, search integer profiles and realize them by selecting actual circuit supports with pairwise unions of size at least r+2. Report a counterexample only with those supports and a negative discriminant independently recomputed by reduced-kernel inversion on the flats."
+  }
+}

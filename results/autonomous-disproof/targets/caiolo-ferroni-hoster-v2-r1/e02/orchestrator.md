@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Adding generic points to a rank-3 flat is the first case not covered by the line-extension interlacing evidence. Three exact computations suffice to test every multiplicity, so there is no need to guess how large a parameter might cause a root collision.",
+  "hypothesis": {
+    "idea": "Test a plane that crosses two summands of unequal density. Take M₀ to be a rank-r truncation of PG(a−1,q) ⊕ PG(b−1,s), and let F be the union of a line in the first summand and a point in the second. Add m generic points on F. Prioritize r=9,10, where the gamma polynomial is quartic, and test both placements of the line when q and s differ.",
+    "why": "For old elements X and new elements J, the extended rank is min(r₀(X)+|J|, r₀(X∪F)). Thus a flat not containing F contains at most two new points, while a flat containing F contains all of them. In any chain, the new-point subsets before reaching F are nested. Grouping chains by the largest such subset shows that every flag count, and hence Gₘ(t), is quadratic in m in the binomial basis. Unlike the line case, the second difference need not vanish.",
+    "compute": "Compute G₀,G₁,G₂ exactly, grouping old flats by their ranks in each summand and their intersection ranks with the distinguished line and point. Form Gₘ=G₀+m(G₁−G₀)+binom(m,2)(G₂−2G₁+G₀). Start with a,b in {4,5,6}, r≤a+b, and q,s in {2,3,4,8,16}. For each base, isolate the nonnegative real zeros of the discriminant and leading coefficient in m; use square-free factorization first if the discriminant vanishes identically. Test one integer per resulting interval that contains integers, plus every integral boundary, by exact Sturm counts. For any failure, recompute H* at that explicit parameter by the defining kernel inversion and certify its nonreal pair directly."
+  }
+}

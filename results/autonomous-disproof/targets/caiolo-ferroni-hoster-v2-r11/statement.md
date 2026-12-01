@@ -1,0 +1,63 @@
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+1. **Matroid notation (§6.1).** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+   \[
+   \mathsf H^*_{\mathrm M}(x):=\mathsf H^*_{\mathrm L(\mathrm M)}(x).
+   \]”
+
+2. **Choice of kernel (§4; Definition 2.8).** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.” “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in I_\rho(P)\) defined by
+   \[
+   \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+   \]”
+
+3. **Dual Chow polynomial (Definition 3.1).** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathsf H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+   \[
+   \mathsf H^*_P(x)=\mathsf H^*_{\widehat 0\widehat 1}(x)
+   \]
+   the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+4. **Reversal and sign twist (§§2.2, 3.1).** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+   \[
+   (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+   \]”
+   “For an element \(a\in I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+   \[
+   (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+   \]”
+
+5. **Chow function (§2.3; Definition 2.4).** “Then, one defines the object \(\overline{\kappa}\in I_\rho(P)\) by
+   \[
+   \overline{\kappa}_{st}(x)=
+   \begin{cases}
+   \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+   -1&\text{if }s=t.
+   \end{cases}
+   \]”
+   “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathsf H\in I_\rho(P)\) defined by
+   \[
+   \mathsf H=-(\overline{\kappa})^{-1}.
+   \]”
+
+6. **Kernel (§2.2; Definition 2.2).** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(I(P)\):
+   \[
+   I_\rho(P)=\{a\in I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+   \]”
+   “An element \(\kappa\in I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+7. **Weak rank (§2.2).** “A weak rank function on \(P\) is a map
+   \[
+   \rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}
+   \]
+   such that the following two conditions hold:  
+   (i) If \(s<t\), then \(\rho_{st}>0\).  
+   (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).”
+
+8. **Incidence algebra, zeta function, and Möbius function (§2.1).** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\).” “The multiplication in \(I(P)\) is given by convolution:
+   \[
+   (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+   \]”
+   “A fundamental invertible element in \(I(P)\) is given by the zeta function \(\zeta\in I(P)\) that is defined by
+   \[
+   \zeta_{st}=1\qquad\text{for all }s\leq t.
+   \]
+   Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”

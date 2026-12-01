@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether the identification of a shared line matters, while keeping both summands fixed up to isomorphism. The earlier binary gluing used a projective summand symmetric on the shared triangle. It could not distinguish aligning two marked points from identifying them with different points. The existing evidence favors the conjecture, but does not cover this comparison.",
+  "hypothesis": {
+    "idea": "Over F_q let T=span(e1,e2) and V_i=T⊕U_i for i=1,2, with U_1,U_2 independent. Set D_1=span(e1), and choose D_2=span(e1) (aligned) or span(e2) (crossed). In V_i set H_i=D_i⊕U_i and W_i=D_i⊕span(the first k_i−1 basis vectors of U_i). Take every projective point outside H_i and every point of W_i. Form the vector matroid of the union of the two point sets, then delete the entire shared projective line P(T).",
+    "why": "On each side, D_i is the unique point at infinity on the shared line. Even after deleting the line, retained points can span its directions. Alignment changes which direction is distinguished on both sides without changing either summand's polynomial. This isolates an incidence effect rather than another change in density.",
+    "compute": "Start with q=2, 4≤dim V_i≤6 and independently 1≤k_i≤dim V_i−2; then test q=3,5 starting with the smallest dimensions. For a flat span X, record X_i=X∩V_i. Since X is spanned by retained columns, X=X_1+X_2. Enumerate pairs with equal trace on T and keep them exactly when the retained columns in their sum span that sum. Inclusion is componentwise. Compute H* by BH*=R with exact incidence multiplicities, and compare aligned versus crossed cases by square-free Sturm counts. For any deficit, report the parameters, exact polynomial and endpoint variations, verified by an independent flat enumeration."
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test two overlapping binary subgeometries in PG(4,4). Write ω²+ω+1=0 and P={[v]: 0≠v∈F₂⁵}. Retain P together with {[gv]: 0≠v∈F₂⁵, w·v=b}, where g=I+ωJ, J is nilpotent Jordan form of type (5), (3,2), or (2,2,1), w≠0 is binary, and b∈{0,1}.",
+    "why": "Every line of the first binary geometry retains at least three points, while a secant between copies can have only two. Changing w changes which planes those secants span. This targets line sizes and missing rank-3 flats together, rather than varying density in a core that already spans every line.",
+    "compute": "Precompute the 12,278 ambient vector subspaces and their inclusions once. For each of the 186 parameter choices, deduplicate projective points and keep a subspace U exactly when its retained points span U. Count the 16 rank-selected flags by inclusion DP and obtain Γ=A+Bz+Cz² from Theorem 4.9.",
+    "progress_signal": "Minimize B²/(4AC) by exact cross-multiplication. B²<8AC beats the rank-5 benchmark; only B²<4AC is a counterexample. For such a tuple, retain (J,w,b) and reproduce H* by signed reversed-kernel inversion on its retained flats."
+  },
+  {
+    "idea": "Test rank-7 transversal matroids with competing matching constraints. On slots 1,…,7 use six element types with neighborhoods 12, 34, 56, 237, 457, 617 (digits denote sets). Give them multiplicities (u,3,3,v,4,4) or (u,3,3,4,v,4), for integers u≥3, v≥4.",
+    "why": "The three triple neighborhoods compete for slot 7. The large pair meets the large triple in the first placement but is disjoint from it in the second. This isolates an overlap effect absent from laminar caps, while allowing both populations to grow independently.",
+    "compute": "Use maximum matching for rank and enumerate flats by type occupancies. A flat contains either the whole type or fewer elements than its neighborhood size. Thus a flag distinguishes at most one individual from the u-type and two from the v-type before taking those types in full. Every Γ coefficient has bidegree at most (1,2): recover it exactly from {3,4}×{4,5,6} for each placement, counting subflats of occupancy a inside b with weight ∏ᵢ binom(bᵢ,aᵢ). Scan the resulting cubic discriminant on 3≤u≤256, 4≤v≤256 and on widely separated powers of two.",
+    "progress_signal": "A negative cubic discriminant at an integer pair certifies a nonreal pair; verify the polynomial by kernel inversion with the same orbit multiplicities. Conversely, nonnegative coefficients of the discriminant after shifting u=3+U, v=4+V would exclude an entire placement, not just the sampled grid."
+  },
+  {
+    "idea": "Test a characteristic-dependent simplicial matroid. Let T={123,124,135,146,156,236,245,256,345,346}. Take the triangles in T∪(12)T, where (12) swaps vertices 1 and 2. For each four-set D⊂{1,…,6}, add triangles 7ij for all pairs i,j∈D. Represent triangles by their oriented edge-boundary columns over F₂ or F₃, then contract {123,124,345,346}.",
+    "why": "T and its relabeling triangulate the real projective plane. After contraction their remaining six-element sets are circuits over F₂ but independent over F₃. These changes occur at rank 5 inside a rank-9 matroid, not just at coatoms. The choice of D controls which tetrahedron boundaries meet the changed sets.",
+    "compute": "There are 30 field/four-set pairs and only 16 uncontracted columns per pair. Tabulate subset ranks by elimination after quotienting by the contracted span. On the flat covers use the §6.1 minimum-new-element labels: count chains by last label, ascent count, and whether the last comparison was an ascent. Reject consecutive ascents and a final ascent. The resulting ascent enumerator is Γ by Theorem 4.9.",
+    "progress_signal": "For Q=Γ/gcd(Γ,Γ′), compare the exact Sturm count on (−∞,0) with deg Q. A deficit detects nonreal roots because Γ has positive constant and nonnegative coefficients; a repeated negative root alone does not count. Preserve the field and D, and certify any deficit independently by computing H* from Definition 3.1 and applying Sturm directly to its square-free part."
+  }
+]

@@ -1,0 +1,8 @@
+SUCCESS: 1 epochs, 5 sandbox runs.
+
+LOG:
+Report 2 supplies a counterexample worth independent verification: the dominance cover (3,3) ≻ (3,2,1) in six variables at (σ,τ)=(1,3/2). Its separating functional has target margin −49/2131800. Crucially, the report checks the functional on products, not just individual Schur differences. Homogeneity and telescoping along dominance covers reduce the entire degree-six semiring to 127 product checks. The highest-value next step is to reproduce those checks independently; the alternant coefficient formula in the certificate provides a route distinct from the report’s power-sum calculation.
+
+The target sign is not an isolated numerical effect. For this cover the reported exact margin at τ=t is 7(t−2)(t−1)(t+2)(2t−1)/[120(3t+1)(5t+1)(5t+2)(6t+1)], negative throughout 1<t<2, with derivative −1/6720 at t=1.
+
+Two searches gave no competing candidate. For two-column covers (2^i,1^(d−2i)), all 4,449 tested coefficient tails were strictly positive: 1,483 each at (1/4,1/2), (1,3/2), and (4,16). Thus the tested differences already belong to the cone without products. For example, writing Δ_i(t) for the adjacent normalized difference at d=n=6, the exact identity is 2040Δ_3(3/2)=Δ_1(1)+66Δ_2(1)+1650Δ_3(1). At (σ,τ)=(0,1), the three-variable cubic-evaluation search ruled out a multiplicative separator on all 35 slices d=8,…,12 and u=2^(−k), k=2,…,8: every feasible real v with v²>4u³ gave strictly positive target cover differences, including at feasible roots of the sign-test polynomials. This last result excludes only that separator search, not nonmembership.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the shared-core tests retained only projective subspaces. An arbitrary point set in a projective plane breaks that symmetry, and one exact optimization can test many such restrictions at once.",
+  "hypothesis": {
+    "idea": "In the shared-core family, retain a spanning point set K in a plane PG(2,q) inside W. Test whether its gamma polynomial can escape the common interlacer of the empty-core and full-plane endpoints and acquire nonreal roots.",
+    "why": "For fixed ambient and branch dimensions, Gamma is affine in just three statistics of K: its point count p, its secant count L, and its point-secant incidence count I. Indeed, every flat flag starts with a possibly empty core-only prefix. The number of ways to complete that prefix through flats outside W depends only on its terminal rank, by ambient linear symmetry. The rank-three prefix flag counts are all among 1, p, L, and I.",
+    "compute": "Derive the affine coefficients from the flag recurrence. For each p let n_i count ambient plane lines meeting K in i points. Impose n_i >= 0, sum n_i = q^2+q+1, sum i*n_i = (q+1)p, and sum binom(i,2)*n_i = binom(p,2); then L = sum_{i>=2} n_i and I = sum_{i>=2} i*n_i. At rational separators from the two endpoints, minimize each signed gamma evaluation over this relaxation exactly: every vertex has at most three occupied line sizes. Strict margins certify every realizable K for those parameters. If a margin fails, target actual point sets with the extremal secant statistics; neither a fractional histogram nor a failed separator is a counterexample. Accept a hit only with explicit K and branch parameters, H* recomputed by incidence inversion, and a whole-line Sturm count below its square-free degree."
+  }
+}

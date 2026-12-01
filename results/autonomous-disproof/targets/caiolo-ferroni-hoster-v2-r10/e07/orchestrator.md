@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Test two families not covered by the reported exclusions, while resolving whether many compatible coatom changes can overturn the rank-six separator. These searches vary different features: series-class lengths, the order of free extensions, and the number of exceptional coatoms.",
+  "hypothesis": {
+    "idea": "1. Take duals of nonuniform parallel expansions of small matroids. 2. Test nested matroids with alternating runs of coloop additions and free extensions. 3. Optimize over rank-six coatom packings without the three-coatom cap.",
+    "why": "The first construction raises rank even with a fixed core; the second changes which ranks are affected by each extension. In the third, individual coatom corrections are additive, but only compatible collections are realizable.",
+    "compute": "1. Use cores U(2,4), M(K4), Fano and Vámos, with class sizes in {1,2,4,8} and dual rank at most 18, modulo core automorphisms. A dual flat is the complement of a cyclic set: for class counts c and support A, every singleton class must be a noncoloop of the core restriction to A. Its dual-flat rank is n−sum(c)+r(A)−r(core); count subprofiles by products of binomials. 2. Enumerate addition words through length 16, prioritizing ranks 7–12. Compute flags recursively: a coloop takes the lattice product with a two-element chain; a free extension does the same and then truncates to the old rank. 3. For a=3,5,7 build the coatom incompatibility graph and minimize −4G(−1/2) exactly over independent sets using the additive corrections. If the minimum is nonpositive, test feasible packings by the actual discriminant g₁²−4g₀g₂ rather than treating separator loss as failure. For any apparent counterexample, record the explicit parameters and independently recompute H* by twisted-kernel inversion with an exact Sturm certificate."
+  }
+}

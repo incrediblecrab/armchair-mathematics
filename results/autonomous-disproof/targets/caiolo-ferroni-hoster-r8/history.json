@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Search complementary explicit families: sparse paving matroids, truncations of direct sums of lines of unequal sizes, and graphic matroids. Compute H* by exact interval convolution, using rank or symmetry to group equivalent intervals. For each candidate, take the square-free part, remove any factor x, and use Sturm's theorem: fewer negative roots than the remaining degree certifies a counterexample. Retain the defining matroid parameters and exact polynomial.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The projective and Dowling searches already cover broad parameter ranges. Gluing unequal binary matroids along a triangle instead of a point tests a different interaction: flats of the same rank can have different contractions, and neighboring deletions let us track whether two negative roots actually collide.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Test three mechanisms beyond triangle gluing. (1) In nested matroids defined by |I\u2229A|\u2264a, |I\u2229B|\u2264b and |I|\u2264r for A\u2282B\u2282E, vary the three block sizes independently. Two active rank caps may disrupt interlacing; compute by block-count orbits with exact inclusion multiplicities. (2) In cographic matroids of K\u2083,\u2083, replace selected edges by unequal parallel bundles, comparing adjacent and disjoint placements. Enumerate flats as complements of bridgeless subgraphs, grouped by surviving bundle counts. (3) In the binary spike represented by [I | I+J] over F\u2082, with J all ones, relax the first t odd-parity transversal circuit-hyperplanes in lexicographic order. This gives an exact polynomial pencil H_t=H_0+t(H_1\u2212H_0): each relaxation makes the same local flag-count change, and no proper flag meets two hyperplanes. Scan integer t for a root collision rather than testing only the endpoints. For any hit, recompute from the explicit matroid and certify that, after removing factors of x, the square-free degree exceeds the Sturm count on (\u2212\u221e,0).",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The smallest reported root gap occurs for a rank-14 quadric at q=31. Changing one hyperplane section can perturb that example by far more than a single point deletion while preserving enough symmetry for an exact calculation. The gap identifies where to search; it is not evidence of a counterexample by itself.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The 128 transversal rays test only equal increments among the enlarged types. Unequal increments could change the sign of the discriminant, and one multivariate computation can test all seven sizes independently.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test whether the identification of a shared line matters, while keeping both summands fixed up to isomorphism. The earlier binary gluing used a projective summand symmetric on the shared triangle. It could not distinguish aligning two marked points from identifying them with different points. The existing evidence favors the conjecture, but does not cover this comparison.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Crossing the marked directions narrowed the root gap in every paired comparison, but the certified models share a rank-two flat, where two distinct directions always span the whole flat. A rank-three shared flat permits a controlled new comparison: three distinct marked lines can be concurrent or form a triangle, with all branch sizes and pairwise intersection dimensions unchanged.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The direct sum PG(8,q) \u2295 V\u2088 has a reported root collision at \u22121 only in the limit. Rather than increase q again, change the finite matroid one rank layer at a time while preserving its total rank. This tests whether coupling the summands splits those roots off the real axis.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A concurrent triple narrowed the reported root gap in 47 of 51 comparisons. The next test is whether two concurrent triples sharing a plane narrow the same gap or different ones. None of the certified families answers that.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The latest 324 shared-mark cases stayed well away from a collision, but masking a hyperplane narrowed a root gap in some rank-14 quadrics at q=3,5. Deleting one point tests a perturbation the mask grid did not cover.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. Of the 192 single-point deletions tested, only 12 narrowed an adjacent H* root gap. Those 12 provide a focused test: can a second deletion close the same gap?",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "All 112 second deletions passed the exact root test, so the evidence favors the conjecture. The minimizing pair still gives a focused next test: both deleted points belong to an explicit orthogonal family, allowing the deletion count to vary while the field, rank, and mask stay fixed.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture: all 12 deletion prefixes retained 13 distinct negative roots, and their total gap change was negligible. Test a family where two deletions jointly destroy many rank-two spans that survive either deletion alone.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No explicit counterexample was found. All 36 flag restrictions had reported exact Sturm counts of r\u22121 distinct negative roots, equal to the polynomial degree. At rank 14, the combined deletion destroyed spans that survived either deletion alone, yet left a wider root gap than deletion A alone. The evidence favors Conjecture 7.3 but does not prove it for all matroids."
+ }
+]

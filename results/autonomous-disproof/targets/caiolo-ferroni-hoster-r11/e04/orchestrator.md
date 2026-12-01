@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test duals of paving matroids. The Witt search varied hyperplanes in the primal lattice; after matroid duality, a single large hyperplane changes flats at several ranks. There is an exact reduction that makes this family cheap to search without assuming its roots interlace.",
+  "hypothesis": {
+    "idea": "A realizable mixture of large hyperplanes of different sizes in a rank-k paving matroid N may give a nonreal zero for M=N*. At fixed n and k, search by hyperplane sizes before constructing individual lattices.",
+    "why": "Let H₀ be the dual Chow polynomial of U_{k,n}*, and Hₛ the corresponding polynomial when N has just one exceptional hyperplane of size s, with k≤s≤n−2. If N has aₛ such hyperplanes of each size and no coloop, then H*=H₀+Σₛ aₛ(Hₛ−H₀). Indeed, dual flats are complements of cyclic sets C of N, with corank |C|−rk_N(C). Relative to uniform, a change in cyclicity or in the corank of a cyclic set requires C to contain at least k points of one exceptional hyperplane and at most one point outside it. Distinct hyperplanes meet in at most k−2 points, so two changed sets belonging to different hyperplanes cannot be nested. Every correction in the incidence-inverse chain expansion therefore belongs to just one hyperplane.",
+    "compute": "Start with dual ranks n−k=7,9,11 and k=3,…,8. Compute Hₛ by the exact KH*=B recurrence, grouping subsets by their sizes inside and outside the exceptional hyperplane. Screen size vectors using Σₛ aₛ binom(s,k−1)≤binom(n,k−1), prioritizing mixtures near a gamma-root collision. Use exact cubic discriminants or Sturm counts. A failing size vector alone is not a counterexample: exhibit blocks with pairwise intersections at most k−2, declare the bases of N to be the k-sets contained in no block, and verify H* and its root count independently on the resulting dual flat lattice."
+  }
+}

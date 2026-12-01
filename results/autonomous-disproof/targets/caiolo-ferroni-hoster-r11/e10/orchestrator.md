@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The Dowling search varied the group order but kept every edge bundle. Deleting bundles according to a graph changes which flat blocks can merge; deleting coordinate points changes which blocks can vanish. Both changes preserve an exact recurrence, so the search can cover whole parameter ranges rather than sample group orders.",
+  "hypothesis": {
+    "idea": "Test graph restrictions of cyclic Dowling matroids. For a graph G on r vertices, marked set A, and primitive m-th root ζ with m≥2, take the complex vector matroid on e_i for i∈A and e_i−ζ^a e_j for ij∈E(G), 0≤a<m. Exclude isolated unmarked vertices so the rank is r.",
+    "why": "Graphs with a dense region joined to a sparse region have flats of the same rank with very different contractions. However, every simplified contraction stays in the same graph-and-marks family, and its multiplicity is a monomial in m.",
+    "compute": "Enumerate a flat by its zero set Z and a partition π of the remaining vertices into connected blocks. Z is admissible exactly when every isolated vertex of G[Z] is marked: two different gains on an edge span both endpoint axes. For p=|π| the rank gap from the bottom is r−p, and there are m^(r−|Z|−p) phase choices. The contraction graph has one vertex per block, adjacent when an edge crosses between blocks. Mark a block if it contains a mark, contains an edge, or neighbors Z. Use these multiplicities in KH*=B, omitting the identity flat and counting the top once. Start with all unlabeled rank-7 graphs with no or all marks, then inequivalent partial markings. Compute the cubic gamma discriminant symbolically in m and use exact sign isolation to find any integer m≥2 where it is negative. If rank 7 passes, prioritize rank-9 clique–path and clique–clique joins with asymmetric markings. Confirm any hit at explicit (G,A,m) by independent Möbius convolution and an exact root count."
+  }
+}

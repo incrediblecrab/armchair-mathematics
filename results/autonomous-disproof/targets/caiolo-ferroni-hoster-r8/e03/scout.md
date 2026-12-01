@@ -1,0 +1,22 @@
+I don’t have a certified counterexample. The strongest reduction I see is for the transversal family: **22 masks and six interpolation values per mask suffice**, rather than 128 masks and twelve values. For the quadric family, there is also a small exact incidence check that can catch a wrong flat enumeration before any root testing.
+
+1. **Transversal matroids — Hall’s theorem, König’s theorem, and Edmonds–Fulkerson, *Transversals and Matroid Partition*.** For an occupancy vector \(c\), the minimum-vertex-cover formula gives the matching rank
+   \[
+   r(c)=\min_{J\subseteq[6]}\left(|J|+\sum_{i:S_i\not\subseteq J}c_i\right).
+   \]
+   This gives a 64-term integer oracle for both rank and flatness. The six slots can be viewed as the edges of \(K_4\): the triples are its four vertex stars and the pairs are its three perfect matchings. Thus \(S_4\) acts on the masks. Burnside’s count is \((128+6\cdot32+3\cdot32+8\cdot8+6\cdot8)/24=22\).
+
+   The sharper interpolation bound comes from **coloops in a flat restriction**. If a flat \(D\) contains some but not all copies of a type, every included copy is a coloop of \(M|D\). Otherwise, swap it in a circuit for an excluded copy of the same type; the resulting circuit puts the excluded copy in \(\operatorname{cl}(D)\), a contradiction. Consequently, in a flag step \(C<D\), the total number of newly chosen copies of types still partial in \(D\) is at most \(r(D)-r(C)\). This bounds the degree in \(t\) of the step’s binomial multiplicity; transitions to full types cost degree zero. The final step to \(E\) costs zero, so the degrees telescope to **at most 5**, the maximum proper-flat rank. The feasible occupancy patterns are independent of \(t\), since matching rank caps each type at its support size. Hence every rank-flag count, and therefore each of \(a,b,c\), has degree at most 5. Values at \(t=0,\ldots,5\) determine them exactly, and \(\deg(b^2-4ac)\le10\). A negative discriminant at an integer is decisive; to *clear* a ray using a nonnegative discriminant, also check the signs of the gamma roots.
+
+2. **Spikes — binary representations and circuit-hyperplane relaxation, as in Oxley’s *Matroid Theory*.** There is a direct audit of which transversals to relax. If \(s_i\) records the shifted choice on leg \(i\), the transversal matrix is \(I+us^\mathsf T\) over \(\mathbb F_2\). For odd \(s\) its kernel is exactly \(\langle u\rangle\), so the dependence uses every column. Its left nullvector is \(s\), and switching any one column adds \(u\), on which \(s^\mathsf T u=1\). Thus every unchosen column lies outside the span: the transversal really is a circuit-hyperplane. The affine interpolation in \(k\) is justified by **rank-flag counts**: a flag sees at most one changed coatom, and every relaxation makes the same local replacement. For endpoint gamma polynomials of equal degree and positive leading coefficient, the classical common-interlacer criterion is sufficient to prove real-rootedness of every mixture. Failure to find an interlacer is not a counterexample; use exact Sturm counts at the integer \(k\)’s.
+
+3. **Projective quadrics — finite orthogonal geometry, especially D. E. Taylor, *The Geometry of the Classical Groups*.** Use the classification of quadratic forms over odd finite fields by dimension and determinant square class. In **odd** vector dimension the two proposed \(\delta\)’s give isomorphic point matroids: scaling a form by a nonsquare switches its determinant class without changing its zero set. For the incidence calculation, do not substitute a table of *totally singular* subspaces for the flats. A hyperbolic plane, for example, is spanned by two singular points but is not totally singular.
+
+   An exact checkpoint at \((r,q)=(6,3)\), from the classical quadratic-form zero counts, is:
+   
+   | \(\delta\) | Quadric points | Tangent hyperplanes | Points per tangent section | Other hyperplanes | Points per other section |
+   |---|---:|---:|---:|---:|---:|
+   | 1 | 112 | 112 | 31 | 252 | 40 |
+   | 2 | 130 | 130 | 49 | 234 | 40 |
+
+   Here a tangent section has a one-dimensional radical and a four-dimensional nondegenerate quotient; a nontangent section is nondegenerate of dimension five. Both kinds are spanned by their singular points, so these are **matroid coatom incidences**, not just ambient counts. They check the radical transition and the determinant convention independently of the Chow recurrence. They are not root certificates, and none of these reductions by itself settles Conjecture 7.3.

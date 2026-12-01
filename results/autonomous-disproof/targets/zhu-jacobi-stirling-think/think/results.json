@@ -1,0 +1,227 @@
+[
+ {
+  "i": 0,
+  "result": {
+   "violates": true,
+   "parameters": "N=1000000",
+   "value": "-999998000001000000000000",
+   "construction": "JS[0,0]=1, with JS[n,k]=0 outside 0<=k<=n. For n>=1, JS[n,k]=JS[n-1,k-1]+(x*k*k+y*k)*JS[n-1,k]. Set A[n]=sum_{k=0}^n JS[n,k]*q^k. For I=(0,1,1000000), take the coefficient of x^2*y^0*q^2000000 in det([A[i+j]] for rows i in I and columns j in I, in that order)."
+  }
+ },
+ {
+  "i": 1,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=N=4",
+   "value": "-256",
+   "construction": "Start with JS[0,0]=1 and out-of-range entries zero. Use JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k]. Set A[n]=sum_{k=0}^n JS[n,k]*N^k, without factorial weights. Take det([A[i+j]]) with rows and columns both indexed by (0,1,2)."
+  }
+ },
+ {
+  "i": 2,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside the triangle; JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k] for n>=1. A[n]=sum_k JS[n,k]*t^k. Take det([A[i+j]]), with rows and columns both indexed by (0,1,2)."
+  }
+ },
+ {
+  "i": 3,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "det[A[i+j]] with rows and columns (0,1,2). A[n]=sum_k JS[n,k]*q^k, JS[0,0]=1, JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k] at this specialization, zero outside 0<=k<=n. A[0:5]=[1, 4, 20, 148, 1492]."
+  }
+ },
+ {
+  "i": 4,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=N=4",
+   "value": "-256",
+   "construction": "Start with JS[0,0]=1 and zero outside the triangle. Set JS[n,k]=JS[n-1,k-1]+(x*k*k+y*k)*JS[n-1,k]. Use A[n]=sum_k JS[n,k]*q^k without factorial weights. Take det([A[i+j]]) with rows and columns both (0,1,2). Before specialization its x^2*y^0*q^4 coefficient is -4."
+  }
+ },
+ {
+  "i": 5,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Take rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k, JS[0,0]=1, entries outside the triangle are zero, and JS[n,k]=JS[n-1,k-1]+(x*k*k+y*k)*JS[n-1,k]. Before specialization, [x^2*y^0*q^4] det(H[0:3,0:3])=-4."
+  }
+ },
+ {
+  "i": 6,
+  "result": {
+   "violates": true,
+   "parameters": "m=1000000",
+   "value": "-4000000000000000000000000000000000000",
+   "construction": "JS[0,0]=1, zero outside 0<=k<=n; for n>=1, JS[n,k]=JS[n-1,k-1]+(x*k*k+y*k)*JS[n-1,k]. A[n]=sum(JS[n,k]*q^k for 0<=k<=n); H[i,j]=A[i+j]. Take rows and columns (0,1000000,2000000) in that order. Extract the coefficient of x^2*y^0*q^5999998 in the determinant."
+  }
+ },
+ {
+  "i": 7,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=N=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside 0<=k<=n; for n>=1 use JS[n,k]=JS[n-1,k-1]+(x*k*k+y*k)*JS[n-1,k]. A[n]=sum_k JS[n,k]*q^k. Take det(A[i+j]) with rows and columns (0,1,2). Before specialization its coefficient of x^2*y^0*q^4 is -4."
+  }
+ },
+ {
+  "i": 8,
+  "result": {
+   "violates": true,
+   "parameters": "N=1000000, a=N, b=2N",
+   "value": "-4000000000000000000000000000000000000",
+   "construction": "JS[0,0]=1, with zero entries outside 0<=k<=n. For n>=1, JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k]. A[n]=sum_{k=0}^n JS[n,k]*q^k; H[i,j]=A[i+j]. I=(0,1000000,2000000); value is [x^2 y^0 q^5999998] det(H[I,I])."
+  }
+ },
+ {
+  "i": 9,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside 0<=k<=n; JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k] for n>=1. A[n]=sum_k JS[n,k]*q^k without factorial weights. Take det(A[i+j]) with rows and columns both (0,1,2). Before specialization its x^2*y^0*q^4 coefficient is -4."
+  }
+ },
+ {
+  "i": 10,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4; rows=columns=(0,1,2)",
+   "value": "-256",
+   "construction": "Set JS[0,0]=1 and JS[n,k]=0 outside 0<=k<=n. For n>=1 use JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k]. Set A[n]=sum_k JS[n,k]*q^k. Take det(A[i+j]) for i,j=0,1,2. Before specialization its x^2*y^0*q^4 coefficient is -4."
+  }
+ },
+ {
+  "i": 11,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside 0<=k<=n; JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k] for n>=1. A[n]=sum_k JS[n,k]*q^k. Take det(A[i+j]) with rows and columns both (0,1,2)."
+  }
+ },
+ {
+  "i": 12,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k, JS[0,0]=1, and JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k] with out-of-range entries zero."
+  }
+ },
+ {
+  "i": 13,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=m=4",
+   "value": "-256",
+   "construction": "Set JS[0,0]=1 and out-of-triangle entries to 0. For n=1..4 use JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k]. Set A[n]=sum_k JS[n,k]*m^k. Take det(A[i+j]) with rows and columns both indexed by (0,1,2)."
+  }
+ },
+ {
+  "i": 14,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4; rows=columns=(0,1,2)",
+   "value": "-256",
+   "construction": "Set JS[0,0]=1 and out-of-triangle entries to zero. For n=1..4 use JS[n,k]=JS[n-1,k-1]+k*(x*k+y)*JS[n-1,k]. Set A[n]=sum_k JS[n,k]*q^k. The value is det([A[i+j]] for i,j=0,1,2) at the stated parameters; before specialization its x^2*y^0*q^4 coefficient is -4."
+  }
+ },
+ {
+  "i": 15,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "D=det(A[i+j]) with rows and columns (0,1,2) in increasing order. A[n]=sum_k JS[n,k]*q^k, JS[0,0]=1, zero outside 0<=k<=n, JS[n,k]=JS[n-1,k-1]+k*(k*x+y)*JS[n-1,k]. Before specialization, [x^2 y^0 q^4]D=-4."
+  }
+ },
+ {
+  "i": 16,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "Rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k with no factorial weight; JS[0,0]=1, entries outside the triangle are zero, and JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k]. Before specialization, [x^2*y^0*q^4]det(H)=-4."
+  }
+ },
+ {
+  "i": 17,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside the triangle; JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k]. A[n]=sum_k JS[n,k]*t^k, with no factorial weight. Take det(A[i+j]) with rows and columns both (0,1,2)."
+  }
+ },
+ {
+  "i": 18,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Start with JS[0,0]=1 and zero outside the triangle. Set JS[n,k]=JS[n-1,k-1]+k*k*JS[n-1,k] and A[n]=sum_k JS[n,k]*q**k. Take the determinant of (A[i+j]) with rows and columns both (0,1,2)."
+  }
+ },
+ {
+  "i": 19,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k without factorial weights; JS[0,0]=1, entries outside 0<=k<=n are zero, and JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k]. Before specialization, [x^2 y^0 q^4]det(H)=-4."
+  }
+ },
+ {
+  "i": 20,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside the triangle; JS[n,k]=JS[n-1,k-1]+k*(x*k+y)*JS[n-1,k]. A[n]=sum_k JS[n,k]*q^k. D=det(A[i+j]) with rows and columns (0,1,2) in increasing order. Before specialization, [x^2 y^0 q^4]D=-4."
+  }
+ },
+ {
+  "i": 21,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "JS[0,0]=1, zero outside 0<=k<=n; for n>=1 use JS[n,k]=JS[n-1,k-1]+k^2*JS[n-1,k]. Set A[n]=sum_k JS[n,k]*q^k without factorial weights. Take det([A[i+j]]) with rows and columns both (0,1,2)."
+  }
+ },
+ {
+  "i": 22,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k, JS[0,0]=1, entries outside 0<=k<=n are zero, and JS[n,k]=JS[n-1,k-1]+k*(k*x+y)*JS[n-1,k]. Before specialization, [x^2 y^0 q^4]det(H[0:3,0:3])=-4."
+  }
+ },
+ {
+  "i": 23,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=t=4",
+   "value": "-256",
+   "construction": "Take rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k (no factorial), JS[0,0]=1, JS[n,k]=JS[n-1,k-1]+(x*k^2+y*k)*JS[n-1,k], and entries outside the triangle are zero. Before specialization, [x^2 y^0 q^4]det(H[0:3,0:3])=-4."
+  }
+ },
+ {
+  "i": 24,
+  "result": {
+   "violates": true,
+   "parameters": "x=1, y=0, q=4",
+   "value": "-256",
+   "construction": "Rows and columns (0,1,2) of H[i,j]=A[i+j], where A[n]=sum_k JS[n,k]*q^k without factorial weights. At these parameters A[0:5]=[1, 4, 20, 148, 1492]."
+  }
+ }
+]

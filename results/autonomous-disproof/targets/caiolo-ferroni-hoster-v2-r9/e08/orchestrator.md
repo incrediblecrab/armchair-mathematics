@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test mixed-rank split matroids. The paving exclusion handles many exceptional hyperplanes, and the nested tests handle a lower-rank flat. Neither settles what happens when both occur in the same matroid. Their corrections to the dual Chow polynomial can be computed separately and then combined exactly.",
+  "hypothesis": {
+    "idea": "Start with M₀, the rank-r truncation of U_{s,h} ⊕ U_{n−h,n−h}, with distinguished h-set H and 2 ≤ s ≤ r−2. Label the ground set by 0,…,n−1. In one residue class modulo n, take all r-sets C whose label sum lies in that class and with |C∩H| ≤ s−1. For the first j such sets in lexicographic order, impose the additional independence caps |I∩C| ≤ r−1.",
+    "why": "Distinct C in one residue class meet in at most r−2 points, and the bound on |C∩H| is exactly the split compatibility condition with H. Each selected C therefore gives an isolated circuit-hyperplane correction: H*_j(x) = H*₀(x) − j A_r(x), where A_r is the Eulerian polynomial. Unlike the paving case, the starting polynomial depends on a nonuniform restriction. Every integer j up to the class size is realized, so a root collision can be turned directly into an explicit matroid.",
+    "compute": "Compute H*₀ from WH*=Z(−x), grouping flats by their sizes inside and outside H. Count eligible sets in each residue class by subset-sum dynamic programming and use the largest class. Sweep ranks 5–16 first, varying h, s, and n subject to h>s and n−h≥r−s. For large class sizes, isolate the discriminant zeros in j of the gamma polynomial for H*₀−jA_r, also checking degree drops; use exact Sturm counts at attainable integers in each region and at integral boundaries. If failure appears, specify H, the residue, and j, then recompute from the resulting lattice without using the Eulerian correction."
+  }
+}

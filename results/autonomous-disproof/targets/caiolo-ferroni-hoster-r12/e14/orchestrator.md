@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No explicit counterexample emerged. For generic hyperplane-intersection matroids of ranks 5–7, exact certificates give only negative zeros for every n≥r. In the rank-six affine family, the normalized gamma discriminant approaches zero but remains strictly positive. The evidence favors Conjecture 7.3 without proving it.","hypothesis":null}

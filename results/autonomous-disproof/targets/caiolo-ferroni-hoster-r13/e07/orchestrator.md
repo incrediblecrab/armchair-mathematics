@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test overlapping dense blocks rather than a fourth direct summand. A gain-graph construction makes adjacent blocks interact while keeping exact flag counts tractable. It introduces incidences absent from both ordinary graphic matroids and the tested projective products.",
+  "hypothesis": {
+    "idea": "Split the coordinates into four nonempty classes A,B,C,D. Include every coordinate vector e_i. For pairs in AB, BC or CD include e_i−ω^k e_j for 0≤k<m, where ω is a primitive complex m-th root of unity; for every other pair include only e_i−e_j. Vary the four class sizes independently and truncate to rank r.",
+    "why": "On an all-gain pair, every phase ratio gives a dependency; on a single-gain pair, only equality does. The middle classes participate in two dense blocks each. Varying their sizes changes which dependencies coexist inside a flat, not just how many flats occur at each rank.",
+    "compute": "Start with class sizes 1–4, 7≤r≤min(14,n), and m=2,3,4,8,32. Count flats by their annihilators: choose the zero coordinates Z, then partition the rest into proportionality blocks. Within each block partition vertices by equal phase. For p phase classes the exact multiplicity is (m)_p/m, with (m)_p the falling factorial. Keep the block iff its active graph is connected: all-gain edges are always active, single-gain edges only within a phase class. The lower interval factors into the same construction on Z and graphic lattices of the active blocks. Use these factors to count flags, retaining only proper ranks below the truncation. Screen the resulting gamma polynomials by exact square-free Sturm counts. For any failure, report the class sizes, m and r, rebuild H* by the defining kernel recurrence, and certify its nonreal zeros directly."
+  }
+}

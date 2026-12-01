@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The coatom-merge tests varied only the top proper rank. Test simultaneous changes at several ranks, while independently checking whether a stronger flag inequality explains why rank 5 has resisted the search.",
+  "hypothesis": {
+    "idea": "Test three directions: mixed-rank split matroids, cographic matroids of growing rank, and a sufficient rank-5 flag inequality.",
+    "why": "Compatible rank caps can remove rank-3 and rank-4 flats in different proportions. Cographic matroids give a separate test where rank and corank both grow. At rank 5, writing u=β₂₃₄ and v=β₁₂₄, the inequality uv≥AC would imply B²≥4AC since B=u+v+β₁₃₄. A violation is not a counterexample, but identifies where the middle summand is essential.",
+    "compute": "1. On F_q² take rank-5 bases to be the 5-sets meeting each selected affine line in at most 3 points and each selected graph y=ax²+bx+c (a≠0) in at most 4. Distinct lines meet in at most one point and a line meets a quadratic graph in at most two, giving compatible caps. Compute the two single-cap flag corrections by size, verify additivity by split subdivision, then scan realizable cap counts and truncations of the graph domains. 2. Test M*(K_{3,n}) with additional parallel edges between a chosen pair of vertices on the three-vertex side. Complements of flats are bridgeless edge sets; compress them by counts of the five possible column types (empty, three pairs, full) and the number of retained extra edges. Use exact Sturm counts. 3. Compute uv−AC on the retained rank-5 families and on restrictions PG(4,q)∪PG(k,q²) inside PG(4,q²), with the added flat defined over F_q, k=1,2,3. Where uv<AC, optimize the actual discriminant rather than the proxy. Recompute any apparent failure by signed reversed-kernel inversion on the explicit matroid."
+  }
+}

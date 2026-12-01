@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search scaled Vámos matroids. Scaling preserves five intersecting exceptional pairs of legs but moves their rank constraints below the hyperplanes, where the paving exclusion no longer applies. Four clone classes keep exact computation practical.",
+  "hypothesis": {
+    "idea": "Label the legs A,B,C,D. Define v(empty)=0, v(singleton)=2, v(pair)=3 except v(CD)=4, and v(S)=4 for |S|>=3. Set p(S)=k v(S)+sum_{i in S} c_i for nonnegative integers c_i. Give leg i exactly m_i>=p({i}) elements. For a subset with occupancy vector a, set r(a)=min(R, min_S(p(S)+sum_{i not in S} a_i)). This is the rank of the natural matroid of an integral polymatroid, truncated to R. Test whether unequal leg sizes or offsets produce nonreal zeros.",
+    "why": "At k=1, c=0, m=(2,2,2,2), R=4 this recovers the paving Vámos matroid as a control. At k=2, c=0, R=8 the five exceptional pairs already have rank 6, not 7. Varying m changes their flag counts without removing their intersections. This tests a different mechanism from relaxing independent circuit-hyperplanes.",
+    "compute": "Start with k=2,3, c=0, m_i=p({i})+e_i for e_i in {0,1,2,3}, and 3k<R<=4k; then vary c_i in {0,1,2}, prioritizing asymmetric cases. Keep exactly the flat types a for which adding any available element raises rank. Compute H_a=H*(a,top) downward: H_top=1 and H_a=(-x)^D + sum_{flat b>a} N_ab (-1)^(j+1)(1+x+...+x^j) H_b, where D=R-r(a), j=r(b)-r(a), and N_ab=prod_i binom(m_i-a_i,b_i-a_i). This recurrence follows directly from (xV-U)H*=(x-1)V with V_st=(-x)^rho and U_st=(-1)^rho. Screen H_bottom by an exact square-free Sturm count. For any deficit of nonpositive roots, report the parameters, integer polynomial and Sturm variations, and independently recompute the polynomial by Möbius kernel inversion."
+  }
+}

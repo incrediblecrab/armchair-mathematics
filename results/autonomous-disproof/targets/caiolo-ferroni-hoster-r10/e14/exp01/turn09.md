@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample was found. Making several cross joins concurrent usually reduced the root-separation margins, but even when it reversed a separator’s sign, it did not destroy real-rootedness.
+
+The strongest test was a rank-56 dual on 60 elements. To rebuild its deletion \(D\) over \(\mathbb F_5(T)\), take the 50 projective points \(A_u=(u,1,0)\), \(B_u=(u,0,1)\) for \(u\in\mathbb F_5^2\). On the common line of the two cover planes, take \((0,1,0,0)\) and \((1,t,0,0)\) for \(t\in\mathbb F_5\cup\{T,T^2,T^3\}\). The minimal flats of the cut are the 25 lines \(A_uB_u\); adjoining \(e=(0,0,1,-1)\) makes them concurrent. Call the extension \(N\) and take \(M=N^\vee\).
+
+**The uniform separator at \(-2\) failed:** \(\Gamma_M(-2)<0<\Gamma_{U_{56,60}}(-2)\). I therefore rebuilt \(H^*_M\) by solving \(DH^*=V\) on the actual dual flats, with \(D_{ST}=(-1)^d(1+x+\cdots+x^d)\) and \(V_{ST}=(-x)^d\) for interval rank \(d\). There were exactly \(1{,}152{,}920{,}611{,}240{,}517{,}670\) dual flats, grouped by the closure and size of their cyclic complements. The square-free degree was **55**, and the Sturm variations at \((-\infty,0,+\infty)\) were **\((55,0,0)\)**. Thus all 55 roots were distinct and negative. The same rebuild and Sturm count passed for all 73 one-join profiles of this deletion, with 0 through 72 additional minimal planes.
+
+Across 28 sampled affine-layer deletions over \(q=2,3,4,5\), all **1,138** join and extra-plane-count profiles passed. Separately, for triangle-layer deletions of sizes 13, 17, and 21, I prioritized the three weakest of 35 realized deletion profiles at each size. All **872** modular-cut representatives passed exact alternating-sign tests. Concurrency is therefore an adverse change in the tested families, but a failed *uniform* separator is not evidence of a nonreal root. Conjecture 7.3 remains unresolved.

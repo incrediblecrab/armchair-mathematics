@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Search three complementary regimes: small matroids with enumerable flat lattices, high-rank families with symmetry, and matroids built by truncation, direct sum, or free extension. Compute H* exactly by incidence-algebra recursion. For each polynomial, use Sturm's theorem on its squarefree part to count distinct negative roots, treating zero separately so repeated roots cannot give a false counterexample. Recheck any failure directly from the definitions.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The existing certificates rule out several symmetric families, but not asymmetric gluings or mixtures of dependencies of different sizes. Three complementary searches can test those mechanisms without repeating the earlier sweeps.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The closest known approach to failure occurs in a disconnected rank-9 family. Adding a line that joins its two components makes the matroid connected while preserving enough symmetry to test arbitrarily large parameters rather than just small flat lattices.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The one-line coupling is ruled out for all parameters. A binary 3-sum couples two pieces along a rank-two flat instead, and inequivalent identifications can change the flag counts while keeping both pieces fixed.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The rank-9 near-collision survived adding a line between the summands. Instead, change the incidences inside the projective summand. A rank-3 projection makes this search inexpensive: the exact quartic depends on the plane configuration only through its point, line, and point\u2013line incidence counts.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "Test three mechanisms in parallel. (1) Combine plane thinning with joining-line extension in the rank-9 family. Test the joining point both in ker \u03c0 and above a retained point of N. For each explicit marked N, compute the gamma pencil G\u2080+t\u0394 from flag counts: a chain can single out at most one new line point. Search for a root collision at an admissible integer t. (2) Test higher-rank binary spikes with columns e\u1d62 and e\u1d62+\ud835\udfd9 over F\u2082. Every transversal choosing an odd number of shifted columns is a circuit-hyperplane. Relax the first k such transversals in lexicographic order. The flag-count change per relaxation is universal, so two flag computations give the exact gamma pencil for every integer 0\u2264k\u22642^(r\u22121), not just its endpoints. (3) Dualize parallel extensions of the Fano and non-Fano matroids, varying three point multiplicities independently on a line versus a basis. Compute dual flags as reverse chains of coloop-free primal subsets, grouped by the number of copies at each point. For any apparent failure, reconstruct the explicit matroid, recompute H* by kernel inversion, and certify that its squarefree part has fewer nonpositive roots than its degree.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The strongest near-collision has two exact exclusions: arbitrary plane thinning with no joining points, and arbitrary joining-line size with the full plane. Neither controls their interaction. The last round proposed testing it but reported no mixed case.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Replace the single joining line by an arbitrary rank-four configuration. This tests interacting dependencies, not just another line size, and admits an exhaustive first search: there are only 4096 binary point sets to consider before symmetry reduction.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The last search varied the core but kept every fiber on the projective side full. Varying which fibers are full, singletons, or absent tests a different source of root collisions. In rank nine this admits an exhaustive binary search up to symmetry, without enumerating the large flat lattices.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The last search exhausted full and singleton fibers, but it never put two incomparable positive-dimensional fibers in the same matroid. This tests that interaction exhaustively at rank nine with only 5^7 labeled assignments per dimension split.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The last two exhaustive fiber searches found common separators. Change the mechanism: test whether truncating two asymmetric branches separately, then truncating their sum, can force a root collision.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The last exclusion covers nested rank caps. A transversal matroid can impose three crossing caps while retaining an exact computation that does not enumerate labeled flats.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The earlier full/singleton search placed every singleton on the same linear section. Moving singleton lifts independently can destroy some Fano-line dependencies while preserving others. This changes incidences that the previous separators never tested, and the lift choices admit a small exact classification.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The lift searches varied dependencies outside the kernel but retained every kernel point. One final rank-nine search can thin both the kernel and the projection independently, without enumerating the resulting large flat lattices. The evidence so far favors the conjecture, but does not cover this interaction.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ }
+]

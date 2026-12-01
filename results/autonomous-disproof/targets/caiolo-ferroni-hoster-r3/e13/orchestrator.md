@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The earlier full/singleton search placed every singleton on the same linear section. Moving singleton lifts independently can destroy some Fano-line dependencies while preserving others. This changes incidences that the previous separators never tested, and the lift choices admit a small exact classification.",
+  "hypothesis": {
+    "idea": "Test rank-nine binary matroids in W⊕X, with dim W=5 and dim X=4. Retain all nonzero kernel points, full fibers over F, and singletons (a_v,v) over Q, where F and Q are disjoint and span X together. Exhaust the projection orbits with dim C≤4, where C=ker(F₂^Q→X) is the relation space of Q.",
+    "why": "The lift defect τ:C→W sends a relation c to Σ_v c_v a_v. Its kernel D records exactly which projected dependencies survive. Up to a linear shear and a change of basis in W, D classifies the lifts for fixed F,Q. The previous search tested only D=C; there are at most 67 subspaces D to test per projection orbit. Prioritize cases where one projected triangle survives and another does not.",
+    "compute": "For Y≤X and U⊆Q∩Y, let C_U be the relations supported on U and d=dim C_U−dim(D∩C_U). The number of ambient subspaces projecting to Y, meeting W in dimension s, and containing every singleton in U is [5−d choose s−d]₂·2^((5−s)(dim Y−rank U)), zero if s<d. Möbius-invert over U to count each exact visible set V. Keep it as a flat iff (F∩Y)∪V spans Y. Its restriction has kernel dimension s, full fibers F∩Y, singleton set V, and surviving relations D∩C_V, so the same count recurses on proper flats. Use these multiplicities to compute J=K⁻¹ and H*=JT with the logged rank-gap kernels. For any suspect, construct explicit columns by extending a map C→W with kernel D, recompute H* directly by Definition 2.4, and certify a Sturm root deficit against its square-free degree. A failed separator alone does not count."
+  }
+}

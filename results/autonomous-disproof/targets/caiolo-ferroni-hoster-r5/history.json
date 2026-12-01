@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with three complementary searches: uniform and projective-geometry matroids as baselines, sparse paving matroids that perturb the uniform case, and truncations of direct sums with unequal summand sizes. Compute the dual Chow polynomial by the stated interval recurrence, grouping equivalent intervals where possible. Certify any candidate by giving its matroid parameters, its exact polynomial, and a Sturm count showing that its square-free part has fewer distinct nonpositive roots than its degree.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "Target rank nine and above, where the gamma polynomial has degree at least four. Test three mechanisms in parallel: (1) duals of rank-three matroids on 12\u201316 points: prescribe long lines meeting pairwise in at most one point, fill uncovered pairs with two-point lines, and vary concurrency while holding line sizes fixed; (2) asymmetric V\u00e1mos lifts: on the four standard pairs, sum three permuted copies of the V\u00e1mos block-rank function to obtain f, then form a rank-12 matroid on blocks B_i of sizes 6\u20138 by imposing |I \u2229 B_A| \u2264 f(A) for every union B_A of blocks indexed by A; (3) transversal matroids with five element classes arranged on a pentagon, where each edge and one diagonal carry slots available to their two endpoint classes. Vary slot multiplicities and class sizes independently, retaining ranks 9\u201313. For the block families, count flags by class-size vectors with binomial multiplicities. Screen by exact Sturm counts on the square-free gamma polynomial; for any failure, record the full construction and independently compute H* by the defining incidence recurrence before claiming a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The bicircular and Dowling tests varied multiplicities or group order. Signed graphs allow a different experiment: hold the graph fixed and change which overlapping cycles are balanced. This changes flat incidences without adding elements, and a spanning-tree normalization makes the search exhaustive for each graph.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The common separators survived changes of signing and multiplicity. Successive nonprincipal single-element extensions test a different mechanism: a second extension can change the incidence of flats created by the first, while keeping rank fixed.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Free products let two projective geometries have independently tunable densities. Unlike a direct sum, the order of the factors matters: some lower intervals see the second factor as Boolean, while others retain its projective incidences. This gives a concrete test outside the bounded-corank exclusion.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test elementary split matroids with cyclic flats of different ranks. Unlike sparse paving, this allows several distinct changes to the gamma polynomial at once. The changes add exactly, so one can search for a root collision before constructing a large lattice of flats.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The mixed-cap exclusion relies on disjoint charging. Test a family where every two line constraints share a positive-rank cyclic flat, and where the rank of that intersection is strictly below the modular value.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. One mechanism remains worth testing: change the rank at which each element of a circuit begins to affect closure, rather than changing only the sizes of flats with fixed ranks.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The mixed-cap and page exclusions rely on a flag encountering at most one defect that needs a correction. Two-sided lattice path matroids allow several defects along one flag while retaining an exact computation with only a few block sizes.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target ranks five and six, where failure is equivalent to one exact discriminant inequality. A M\u00f6bius-weighted flag calculation identifies which flat incidences could make that discriminant negative, rather than relying on another sweep for root collisions.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The rank-five binary check is exhaustive, but the rank-six binary and rank-five ternary checks are not. Field reduction gives a tractable search in both gaps. It lets us vary whether many rank-two flats cluster inside the same rank-four flat, directly targeting the incidence correlation measured by M\u2082\u2084.",
+  "confirmed": false,
+  "sandbox_runs": 67
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The low-rank searches still favor the conjecture. Test a higher-rank family where one dependency space couples three projective geometries: its dimension can vary at fixed matroid rank, and every lower interval stays in the family, making an exact search practical.",
+  "confirmed": false,
+  "sandbox_runs": 70
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the ternary spread search retained or deleted whole lines. One tractable test remains: vary occupancy independently on 13 lines while keeping rank fixed.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No explicit counterexample was found. All 2^26 ternary mask pairs and all their single-point contractions had positive quadratic gamma coefficients and \u0394/g\u2081\u00b2 > 2/3, well clear of a root collision. Exact root counts also found only negative zeros in the diagonal-gluing tests through rank 24. The evidence favors Conjecture 7.3 but does not prove it."
+ }
+]

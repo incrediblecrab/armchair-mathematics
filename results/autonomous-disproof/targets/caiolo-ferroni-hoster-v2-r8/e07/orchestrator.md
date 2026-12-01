@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Duals of paving matroids beyond corank three remain open in the search. An additive formula can test whole classes at once, and Steiner designs give explicit matroids realizing the extreme profiles.",
+  "hypothesis": {
+    "idea": "For fixed ground-set size n and paving rank k, test whether the normalized single-hyperplane corrections for the dual gamma polynomial have a common interlacer.",
+    "why": "Let G₀=Γ(U_{n−k,n}), and let Δ_s=Γ(N_s*)−G₀, where the bases of N_s are the k-sets not contained in one fixed s-set. Put Δ_{k−1}=0. For a coloopless paving matroid N, a complement J whose dual-flat status or flat rank differs from uniform has at least k elements in an exceptional hyperplane H and at most one outside H. Nested complements cannot witness distinct H: those hyperplanes would share at least k−1 elements. Thus corrections add flag by flag. If h_s counts all size-s hyperplanes, Γ(N*)=G₀+Σh_sΔ_s. Since every (k−1)-set lies in exactly one hyperplane, this is a convex combination of T_s=G₀+[binom(n,k−1)/binom(s,k−1)]Δ_s.",
+    "compute": "Start with k=4,5,6 and k+4≤n≤60. Compute each Δ_s exactly from QH*=C, grouping subsets by their sizes inside and outside the fixed s-set. Test the T_s for negative roots and common interlacing by exact root isolation. A failed interlacing test is not a counterexample. To test realizable extremes, use the S(3,q+1,q²+1) blocks given by projective images of the F_q-subline for q=4,5,7, and the Witt S(4,7,23) and S(5,8,24) blocks. For each design test G₀+bΔ_s for every integer b from zero to the block count: retaining any b blocks defines a paving matroid by forbidding the k-sets they contain. If a polynomial fails, specify the retained blocks, recompute from the defining incidence recurrence, and give the exact polynomial and Sturm certificate."
+  }
+}

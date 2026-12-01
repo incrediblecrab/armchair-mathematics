@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The earlier four-block tests varied block sizes while keeping the exceptional pairs at codimension one. Varying the codimensions themselves changes which ranks of flags pass through overlapping pair flats. This can be tested exactly in ranks 10–14 without enumerating individual flats.",
+  "hypothesis": {
+    "idea": "Use four disjoint blocks B_i of sizes n_i≥k. Define p(∅)=0, p(i)=k, p(ij)=2k−d_ij, and p(I)=2k for |I|≥3. Choose nonnegative integer defects with d_ij+d_ih≤k for distinct i,j,h. These inequalities make p monotone and submodular, so its free expansion is a matroid with rank r(X)=min_I(p(I)+|X∖⋃_{i∈I}B_i|).",
+    "why": "Two incident pairs can have unequal defects whose sum is exactly k. Their ranks then sum to the rank of their union plus the rank of their shared block. Lowering one defect by one breaks that equality without changing the block sizes. Compare these neighboring cases to isolate the effect of overlapping pair flats.",
+    "compute": "Start with k=5,6,7, taking defect patterns up to block permutation and prioritizing unequal incident defects summing to k or k−1. Test equal block sizes first, then asymmetric sizes from {k,2k,8k}. Group flats by count vector a: it is flat iff every available unit increment raises rank. For a fixed flat of type a, the number of extensions of flat type b≥a is ∏_i binom(n_i−a_i,b_i−a_i). Compute just the top column of H*: the definitions give C H*=U under convolution, where C_ab=(−1)^d(1+x+⋯+x^d), U_ab=(−x)^d and d is rank difference. Thus descending substitution on flat types suffices. For any candidate, report the parameters and exact polynomial, independently recompute it by Möbius/kernel inversion, and certify fewer distinct real roots than the squarefree degree by Sturm count."
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "A forced counterexample is P=UUVV with C=WBB, D=WWBB, U=CD and V=DC. Its denominator degree is at most 21, whereas |P|=28.",
+    "why": "The cyclic white-run lengths are 1,2,1,2,2,1,2,1, which have least period 8, so P is primitive. At a BB|W boundary there is only one state from which a reverse history can extend past the boundary. Consequently CD and DC have the same continuation multiplier, even though they are different words.",
+    "compute": "For a root rotation with periodic bits b_i (B=1), label original row i by h=i-b_i, so its initial size is kp-h. At fixed depth and large k, newly created rows are too short to play. A reverse history is therefore a word with first label h<=2-b_p and successive labels h'<=h+2: surviving rows grow by one, and the played size becomes the new length. Label capacities are c_0=b_1 and c_h=1-b_h+b_{h+1} for h>=1. Count words by inserting labels in increasing order. If a,b copies of h-2,h-1 were used, j copies of h can be distributed among s=a+b+[h<=2-b_p] slots, with weight binom(s+j-1,j)x^j for 0<=j<=c_h (weight 1 for j=0; positive j requires s>0). The new state is (b,j). Beyond the initial allowance, a BB|W cut has only states (1,0) live and (0,0) dead. Starting live, the exact (dead weight E, live weight T) at the next cut is (1+x+x^2, x^2+2x^3) for C, and (1+x+x^2+x^3, x^2+2x^3+3x^4) for D, using capacities (2,1,0) and (1,2,1,0), respectively.",
+    "progress_signal": "Set T=T_C T_D, E_U=E_C+T_C E_D and E_V=E_D+T_D E_C. The continuation series F at the start of UUVV satisfies (1-T^4)F=E_U+T E_U+T^2 E_V+T^3 E_V=(1+T)(E_U+T^2 E_V). Thus (1-T)(1+T^2), of degree 21, is a denominator. From every root rotation, processing the finite prefix to this same cut gives a polynomial plus a polynomial multiple of F. Hence the same denominator works for H_P=(1-x) sum_s g_s. This is an exact degree-drop certificate; no fitted recurrence is needed."
+  },
+  {
+    "idea": "Look for a pole lost only when opposite rotations are summed: take P=U complement(U), with 3<=|U|<=8, retaining primitive necklaces with more than two color runs.",
+    "why": "Rotation by |U| exchanges colors. The paired root trees need not be isomorphic: the test is whether their pole contributions are negatives of each other. Unlike the 28-bead example, the factor sought here must survive in at least one individual tree.",
+    "compute": "At a BB|W cut use the label-count transfer above to compute the reduced continuation F=A/Q. Keep cases with deg Q=|P|. For each rotation s, process its prefix to that cut beyond the initial allowance, obtaining g_s=e_s+t_s F. Factor Q over the rationals and test each irreducible f other than 1-x for t_s+t_{s+|U|}=0 modulo f for every opposite pair.",
+    "progress_signal": "Output P, Q, f, the zero pair sums modulo f, and one nonzero t_s modulo f. Since gcd(A,Q)=1, these certify that f is a genuine individual-tree pole factor but cancels from H_P."
+  },
+  {
+    "idea": "Test a local cancellation in asymmetric two-run necklaces P=B^a W^b, with 2<=a,b<=20 and a!=b.",
+    "why": "There is only one black-to-white boundary per period, so neither reordering multiple passages nor pairing complementary half-turns explains a degree drop. Instead, the polynomial counting histories that terminate during this single passage could vanish at a root of its return denominator.",
+    "compute": "Start at the live BB|W cut (1,0), with the initial-slot allowance off. Process exactly b-1 capacities of 1, then 2, then a-1 capacities of 1, then 0. Read E from the dead state and T from the live state, and compute gcd(E,1-T) in Z[x] for each ordered pair (a,b). This needs only one period of polynomial transfers per pair.",
+    "progress_signal": "A nonconstant gcd f gives the explicit certificate (a,b,E,T,f): every rotation feeds the same continuation E/(1-T), so the denominator of H_P divides (1-T)/f, of degree strictly below a+b. Unit gcds throughout the scan rule out this local mechanism in the tested range."
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test paving matroids in which only the hyperplanes change. Take r in {9,11}, q in {17,31,101}, and E = F_q². Order the N = q^(r−1) polynomials of degree at most r−2 lexicographically by coefficient tuple. Among the first K = N or floor(N/2), keep the first a graphs whole and restrict the remaining K−a graphs to abscissae 0,...,r−1. Declare an r-set a basis exactly when no retained block contains it.",
+    "why": "Distinct graphs meet in at most r−2 points, so these blocks define valid paving matroids for every integer 0 ≤ a ≤ K. Increasing a merges many hyperplanes without changing any flat below rank r−1. This gives an affine family of gamma polynomials whose interior need not be real-rooted merely because its endpoints are.",
+    "compute": "There are a hyperplanes of size q, K−a of size r, and binom(q²,r−1)−a·binom(q,r−1)−(K−a)·r of size r−1. A hyperplane of size s restricts to U_(r−1,s). Thus Propositions 4.6–4.7 give H* affine in a without enumerating graphs. Isolate the real zeros in a of the gamma discriminant and leading coefficient; test one integer per intervening interval and every integral boundary separately.",
+    "progress_signal": "This can exclude every integer a in a pencil, not just a grid. For a failing a, report (r,q,K,a), the exact H*, and a whole-line Sturm count below its square-free degree."
+  },
+  {
+    "idea": "Test transversal matroids with crossing matching constraints. Partition the matching slots cyclically into four groups P_i with sizes (1,2,3,3) or (1,3,2,5). Each of n_i type-i elements may use any slot in N_i = P_i ∪ P_(i+1). Start at n_i = |N_i| and independently add 0, 3, or 31 elements to any two types.",
+    "why": "Neighboring pairs of types compete for shared slots. In particular, the constraints on types {1,2} and {2,3} overlap without either containing the other. Enlarging adjacent versus opposite types tests whether that competition changes root separation at the same rank, without using a marked-point sum.",
+    "compute": "For a vector b of selected counts, its rank is min over I ⊆ {1,2,3,4} of sum(i not in I)b_i + |union(i in I)N_i|. Keep b as a flat exactly when every available single-element addition raises rank. Only b_i < |N_i| or b_i = n_i need testing: |N_i| elements already span their type. This leaves at most 1,680 vectors. In the incidence recurrence, weight a subflat vector c ≤ b by product_i binom(b_i,c_i).",
+    "progress_signal": "Compute exact Sturm counts for each gamma polynomial. If adjacent and opposite enlargements lose a common separator but both remain real-rooted, that is evidence about separation only. Certify a counterexample on H* itself by comparing its distinct real-root count with its square-free degree."
+  },
+  {
+    "idea": "Test cographic matroids of asymmetric multigraphs. In K_(3,3), replace three edges by parallel bundles with lengths a permutation of (2,3,5) or (3,4,5). Place them on a vertex star, a three-edge path, or a perfect matching; leave the other six edges single. Use the matroid dual of the cycle matroid.",
+    "why": "The three placements have identical bundle sizes and dual rank, but a star is a bond and a matching is not. Bundle placement therefore changes the circuits of the tested matroid. This probes cut structure rather than the cycle lattices of the graphs in the log.",
+    "compute": "For a selected edge set F, its cographic rank is |F|+1−components(G−F), counting isolated vertices. It is a flat exactly when G−F has no bridge; two surviving parallel copies are not bridges. Enumerate counts per bundle, at most 6·5·4·2^6 = 7,680 vectors. Apply Propositions 4.6–4.7 with binomial subflat multiplicities, using rank-grouped subset sums rather than enumerating flags.",
+    "progress_signal": "Compare the star, path, and matching at fixed lengths using exact root counts on the resulting degree-10 or degree-12 H*. A deficit against square-free degree, together with the edge placement, bundle lengths, polynomial, and Sturm variations at both infinities, is a reproducible certificate. Full counts exclude only these placements and lengths."
+  }
+]

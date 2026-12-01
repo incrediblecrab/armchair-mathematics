@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with three complementary searches: nested matroids with unequal block sizes, truncations of direct sums of uniform matroids, and sparse paving matroids with explicit circuit-hyperplanes. For flats F<G of rank difference d, compute Q(F,G)=(-1)^d\u00b7[\u03a3_{F\u2264X\u2264G} \u03bc(F,X)x^{rk(X)-rk(F)}]/(x-1), then H(F,G)=\u03a3_{F<X\u2264G} Q(F,X)H(X,G) with H(G,G)=1. Certify any candidate by comparing the degree of the square-free part of H(bottom,top) with its exact Sturm count on (-\u221e,0], counting zero separately.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The rank-seven paving certificate rules out varying hyperplane sizes there. A rank-nine shared-axis construction instead lets three restrictions change flags at several ranks, while keeping exact flag counts tractable.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The binary-wing search varied fiber alignment without breaking a common separator. A free product changes which flats exist at several ranks, while retaining enough symmetry for an exact search at rank nine and above.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test duals of paving matroids. The rank-seven paving certificate does not cover their matroid duals, and an exact reduction makes it cheap to search many circuit-size distributions before constructing individual lattices.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test pencils whose axes form overlapping graphic circuits. Unlike the shared-axis wings, completing two pencils on a triangle can force the third axis into their span. The pencil sizes can vary independently, and all sizes can be searched from one exact interpolation.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The K\u2084 and wheel certificates allow arbitrary pencil sizes but require a private direction for each pencil. Bicircular matroids remove that restriction: doubling one edge saturates its two endpoints, which changes closure along every incident edge. Their flats still admit an exact subset recurrence.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search by binary corank rather than by a fixed graph. One computation then tests every contraction in a large family, including matroids with overlapping circuits that are neither paving nor copaving.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test spikes with independently tightened transversals. Their short circuits persist, but new circuit-hyperplanes couple every leg. Unlike a general relaxation search, the full feasible range of the perturbation is explicit and the dual Chow polynomial is affine in it.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test two independently scalable fiber sizes over a shared direction. Unlike the certified spike legs, the projected directions themselves contain circuits, so changing one fiber size can change which points from several other fibers lie in a flat.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The paving and tightened-leg searches varied hyperplanes with uniform restrictions. Merge hyperplanes that already contain short circuits instead. The change in the gamma polynomial is still additive, but different merges can now change its coefficients in different directions.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test unions of three projective subspaces. They allow pairwise overlaps and three-way dependencies to vary independently inside proper flats, unlike the common-axis constructions. Their restriction types also admit an exact search without listing every flat.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Four ordered projective subspaces can have identical pairwise intersection dimensions but different lattices of flats. A single matrix parameter isolates this variation and makes an exhaustive finite search possible.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The rank-seven paving argument can be tested in higher ranks without bounding the ground-set size. A finite set of polynomials per rank suffices to certify every paving matroid of that rank; where the certificate fails, the actual hyperplane sizes can guide a counterexample search.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but one tractable nonpaving family remains worth testing: gain arrangements in which the same parameter controls dependencies around every cycle. Their contractions stay in the family, so the search need not enumerate individual flats.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The rank-seven projective point gluing produced an actual limiting root collision, although it split along the real axis. Test whether that splitting persists when three attachments interact. Three collinear attachment points are the first case where the points are pairwise independent but jointly dependent; three independent points give a rank-matched control.",
+  "hypothesis": {
+    "idea": "Start with PG(5,q) and choose anchors represented by u₁,u₂,u₃, with u₃=u₁+u₂ in the collinear case. Over F_q(t), adjoin the vectors eᵢ+tʲuᵢ for 0≤j<mᵢ, where e₁,e₂,e₃ are new independent coordinate directions. This gives an explicit rank-nine matroid. For the control, use three independent core vectors as anchors and keep everything else fixed.",
+    "why": "The one-attachment collision occurred at m=q², so start near m₁=m₂=m₃=q² rather than scanning sizes uniformly. Unequal sizes can reveal a collision hidden on the symmetric slice. The single-attachment scaling is a search lead, not an assumption about the three-attachment limit.",
+    "compute": "Compute AH*=B by flat types. A flat consists of a core subspace U and, on each attachment, either no new point or a nonempty selection: exactly one of mᵢ points if uᵢ∉U, all mᵢ if uᵢ∈U. Its rank is dim U plus the number of nonempty attachments. With S=span(u₁,u₂,u₃), group U by dim U and U∩S; count extensions by Gaussian binomials and compatible point choices. First test mᵢ=cᵢq² for unequal positive rational cᵢ and prime powers q giving integral sizes. Then expand the exact quartic discriminant in q along promising parameter rays and test integer perturbations near any leading-term zero. For any apparent failure, report concrete q and sizes, the exact gamma quartic, and a square-free Sturm count on (−∞,0) strictly below its square-free degree."
+  }
+}

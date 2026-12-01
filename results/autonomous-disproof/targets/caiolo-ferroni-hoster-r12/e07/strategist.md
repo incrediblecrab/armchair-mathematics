@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test two successive nonprincipal extensions of U_{7,12}, with the second point placed in a flat created by the first.",
+    "why": "A flag can encounter both modifications at different ranks. This tests an interaction that changing the number of circuit-hyperplanes in a sparse paving matroid cannot produce.",
+    "compute": "Set A={1,2,3,4}, B={5,6,7,8,9}. Add p by the modular cut of flats containing A or B. For J={10} or {5,10}, set C=A∪J∪{p}. Add q by the cut of flats containing C or D, where D is a 5-subset of [12] containing neither A nor B and |(A∪J)∪D|≥9. These are valid cuts: in the second extension every proper flat has independent old part, so proper flats on opposite branches have modular defect at least 9−7−1=1. Enumerate D up to permutations preserving A,B,J. Each final rank table has only 2^14 entries; extract flats and compute H* by the logged A⁻¹Z recurrence.",
+    "progress_signal": "A negative discriminant of the gamma cubic certifies a counterexample: report J, D, the four integer coefficients, and the discriminant. If all discriminants are positive, the entire specified family passes by gamma-nonnegativity."
+  },
+  {
+    "idea": "Test the vector matroid of the points on a nondegenerate projective quadric, for both quadratic-form types in even rank.",
+    "why": "Unlike deleting a single projective flat, restricting to a quadric changes incidences at several ranks. Tangent and nontangent hyperplanes have different subflats, and the distinction persists down flags through the dimensions of their radicals.",
+    "compute": "Use ranks r=6,8,10 and primes q=3,5,11,31,101. Take one column per projective zero of diag(1,…,1,δ), with δ=1 or the least nonsquare. Avoid listing the points: classify subspaces by dimension, radical dimension, and determinant square class of the nonsingular quotient. Count hyperplanes by whether they contain the radical; those containing it correspond to normal lines in the quotient, whose norm classes are counted by convolving one-coordinate square counts. Iterate through ALL subspace types and divide length-j path counts by the Gaussian flag factorial [j]_q!. Only then retain flat endpoints: the restricted form is zero or its nonsingular quotient is isotropic. Use these subflat multiplicities to compute the bottom row of F=A⁻¹ from FA=I, then H*=FZ.",
+    "progress_signal": "At rank six, test the gamma quadratic discriminant; at ranks eight and ten, count real roots of the square-free gamma polynomial by Sturm. A deficit against its square-free degree, together with (r,q,δ) and the coefficients, is an exact witness. A repeated real root alone is not."
+  },
+  {
+    "idea": "Compare cographic matroids obtained by redistributing six edges between two hub pairs while keeping both rank and ground-set size fixed.",
+    "why": "Start with K_{3,m}, with hubs a,b,c. Moving edges from ab to ac changes the hub bonds but leaves every satellite's three-edge bond intact. The added parallel edges are in the graph, not in the tested matroid; dualizing makes their placement visible rather than removing it by simplification.",
+    "compute": "For m=3,…,6 add p edges ab and s edges ac, with (p,s)=(6,0),(5,1),(3,3). Test the bond matroid, of rank 2m+4. A flat F is the complement of a bridgeless spanning subgraph K and has rank |F|+1−components(K), counting isolates. Encode K by the satellite counts of types empty, ab, ac, bc, abc (retained hub neighborhoods), and by the two retained bundle sizes. There are at most binom(m+4,4)(p+1)(s+1) states before the bridge test. Count superflats by thinning each satellite type and each bundle with multinomial and binomial weights; feed the counts into A⁻¹Z.",
+    "progress_signal": "For each split, record the integer H* and the Sturm variations at both infinities for its square-free part. A real-root count below the square-free degree certifies that specific graph. Comparing splits at the same m distinguishes a change in root count caused by bond placement from one caused by increasing rank."
+  }
+]

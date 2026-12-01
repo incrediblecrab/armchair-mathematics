@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Start with three complementary searches: orbit-compressed recurrences for uniform and projective matroids at high rank; sparse paving matroids, where varying the circuit-hyperplanes changes the top interval; and explicit graphic matroids and their truncations. Use the same exact recurrence throughout: H*_{ss}=1 and H*_{st}=sum_{s<w<=t} ((chi^rev)^sgn)_{sw} H*_{wt}/(x-1). Screen candidates cheaply, but report a counterexample only with a specified matroid, its exact polynomial, and an exact root-count certificate, accounting for multiplicities.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Test connected paving matroids with two hyperplane sizes. This includes the untested sparse-paving direction but adds a second way to change the polynomial. Every parameter tested below has an explicit matroid witness.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The paving exclusion points to interactions between flats below hyperplane rank. Test three ways to create those interactions at rank 9 and above: crossing capacity constraints, dense flats sharing a common core, and unequal series extensions of a connected matroid. All three admit exact flat recurrences.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Test iterated matroid cones with optional apex deletion. Unlike a hyperplane replacement, deleting an apex before the next lift changes flats at several ranks, and a single flag can meet several of those changes. The extension counts remain exact even when the ground set is too large to enumerate.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test elongations of partition matroids. A single parameter changes flats at several ranks, and unequal block sizes let those changes occur in different orders. Unlike another lift sweep, this search has explicit thresholds at which to look for a loss of real-rootedness.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test competing truncations on two branches of the same flat lattice. Earlier truncations mostly imposed one rank cutoff; here a flag can saturate either branch first, and the two branches can have independently varying field sizes. This gives an exact way to search for a root collision without enumerating ground sets.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search connected rank-9-and-higher matroids that violate Ingleton\u2019s inequality. Four blocks suffice to impose crossing rank constraints that no linear representation can realize, while still allowing an exact flat recurrence. This tests a broader family than further lifts or truncations of a fixed V\u00e1mos block.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test five-block matroids in which contracting the fifth block changes which Ingleton inequality is violated. The four-block exclusions cover the deletion and contraction separately, but not the flags passing through partial subsets of the fifth block.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test elementary split matroids with constraints at several ranks. They extend the certified paving case, and their flag counts admit an additive formula that makes it practical to search many explicit matroids rather than sample a few.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Bicircular matroids offer a way to test overlapping constraints on arbitrary graphs without enumerating the graphs. Their flag counts admit a forest expansion with only one coefficient polynomial per integer partition of the rank. A failing coefficient can be turned into an explicit matroid candidate.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The bicircular search found a common sign rule for all tested graphs. Test what happens when an element has three possible matching vertices instead of two: two copies can then enter a flag before their support is spanned, an interaction absent from the forest expansion.",
+  "confirmed": false,
+  "sandbox_runs": 60
+ },
+ {
+  "epoch": 12,
+  "action": "synth",
+  "reason": "The bicircular and cyclic-transversal searches found the same Boolean-root signs. A joint expansion can test whether those signs survive arbitrary overlaps of triple supports, rather than testing another cyclic pattern.",
+  "confirmed": false,
+  "sandbox_runs": 82
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "No reported test contradicts the conjecture. The marked theta family varied one triple-balance count, and the ladder had only finitely many distinct matroids. Two overlapping cycles with independently variable gain groups give an unbounded test in which a balanced flat must satisfy both sets of constraints at once.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but rank 14 has a specific untested case: four-block profiles with Ingleton defect D=1 whose four triple ranks are not distinct and strictly below 14. Use the final round there rather than extending a gain-graph family already excluded for all group orders.",
+  "confirmed": false,
+  "sandbox_runs": 89
+ }
+]

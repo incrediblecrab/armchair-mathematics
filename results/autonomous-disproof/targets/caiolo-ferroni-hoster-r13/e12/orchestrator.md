@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search duals of arbitrary loopless rank-three matroids with parallel classes. This goes beyond the Fano and four-class tests: a large parallel class can lie on several large lines, and the same class sizes can support different line incidences. Yet the search needs only two integers per point–line flag.",
+  "hypothesis": {
+    "idea": "Concentrating large classes on one line versus distributing them across intersecting lines may produce incompatible root scales in a truncation of the dual.",
+    "why": "Fix ground-set size n and truncation rank r. Let c(a,b) count incident point–line pairs in the primal with a elements in the point and b in the line. Then the dual truncation's gamma polynomial is a linear combination Σ c(a,b)W(a,b). Indeed, c is the full rank-three catenary data; its change of basis to permutation rank-sequence counts is invertible, duality reverse-complements those sequences, and the target polynomial is linear in flag counts.",
+    "compute": "Recover all W exactly using nested rank-three matroids with P⊂L, |P|=a, |L|=b<n, and independence caps 1 on P, 2 on L, 3 overall. Their flag-profile matrix is triangular: no point exceeds a, no line exceeds b, and profile (a,b) occurs. Compute their dual truncations by three-block occupancies. Start with n≤40 and 5≤r≤n−3. At each (n,r), test for common rational separators of the weights; if certified with endpoint signs, this excludes every realizable histogram at once. Where separation fails, search explicit weighted point sets with designated lines meeting pairwise in at most one point and all uncovered pairs taken as two-point lines. Count a failure only after reconstructing H* from the defining kernel on that matroid and certifying fewer distinct nonpositive roots than its square-free degree by Sturm."
+  }
+}

@@ -1,0 +1,11 @@
+REPORT:
+
+No counterexample. **Every rank-7 graph restriction in the hypothesis has six distinct negative zeros for every integer \(m\ge2\).** At rank 9, all 80 tested clique–path and clique–clique graphs have eight distinct negative zeros for every marking and every \(m\ge2\).
+
+**Rank 7.** The 1,044 unlabeled graphs gave 74,168 admissible marking orbits: 888 unmarked, 1,044 fully marked, and 72,236 partially marked. They produced 74,020 distinct symbolic gamma cubics. For every cubic, its discriminant after substituting \(m=2+t\) had nonnegative integer coefficients and a strictly positive constant term. The smallest constant term was **4,032,080,640**. Thus every cubic has three distinct real roots throughout the parameter range. For integer \(m\ge2\), gamma-positivity and the positive constant coefficient make all three roots negative.
+
+**Rank 9.** The 80 graphs included cliques attached to paths at endpoint or interior vertices, barbells, and clique pairs joined at a vertex, by a matching, or by a complete bipartite graph on boundary subsets. Their 40,960 marking choices gave 10,666 distinct symbolic quartics \(\Gamma(y)=\sum_{i=0}^4g_i y^i\). After \(m=2+t\), every \(g_i\) and every \(g_i^2-4g_{i-1}g_{i+1}\), \(1\le i\le3\), had nonnegative coefficients and positive constant term. The three differences had respective minima at \(m=2\) of \(31{,}107{,}971{,}473\), \(4{,}725{,}009{,}227{,}197\), and \(34{,}488{,}063{,}799{,}613\). These strict factor-four inequalities certify four distinct negative roots, not merely a positive quartic discriminant.
+
+The computation used \(KH^*=B\) from the definitions, weighting each admissible zero set and connected partition by \(m^{r-|Z|-|\pi|}\), skipping the identity flat and counting the top once. As a reproducible asymmetric example, attach the path \(c-v_1-v_2-v_3-v_4\) to \(K_5\) at \(c\), mark exactly \(v_1,v_2,v_4\), and take \(m=2\). Its gamma vector is \((35280,4948723,59346896,107027660,16557120)\).
+
+Each negative gamma root gives two distinct negative reciprocal zeros of \(H^*\) under \(y=x/(1+x)^2\); these exhaust the degree in both ranks. The proposed mechanism is therefore ruled out at rank 7 and in the tested rank-9 families. This supports Conjecture 7.3 without settling it for other matroids.

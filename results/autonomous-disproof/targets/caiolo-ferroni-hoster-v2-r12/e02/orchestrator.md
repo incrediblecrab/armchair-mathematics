@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The targeted collision at −1 split into real roots, so increasing that parameter is unlikely to help. Test three families with overlapping flats in ranks 9–16, where the gamma polynomial has degree at least four.",
+  "hypothesis": {
+    "idea": "Test in parallel: (1) transversal matroids with four disjoint slot sets D_i arranged in a cycle, where each of n_i elements of type i can match any slot in D_i or D_{i+1}; (2) cycle matroids of two cliques sharing a triangle, with all three shared edges deleted; (3) affine point configurations (1,a,b,v) with (a,b,v) in A × B × F_q^(r−3), where A and B are subsets of F_q of size at least two.",
+    "why": "Each family permits asymmetric parameters without reducing to a direct sum. The cycle has four competing matching constraints, the clique construction couples two pieces through three vertices, and the affine grid imposes two crossing pencils of restrictions rather than one. The common root separators found for direct sums need not survive these couplings.",
+    "compute": "For (1), count flags by clone multiplicities, taking sum |D_i| = r and n_i ≥ |D_i|+|D_{i+1}|; vary both slot sizes and clone counts asymmetrically. For (2), count connected vertex partitions modulo permutations of the private vertices of each clique. For (3), count affine subspace flags by projection to the (a,b)-plane: a subspace contributes a flat of its full dimension exactly when its projected intersection with A × B spans its projection. Compute Q from exact flag counts and use a Sturm count on its square-free part, not just its discriminant. For any failure, record the finite parameters, independently recompute H* by the incidence-algebra triangular solve, and certify fewer distinct nonpositive roots than its square-free degree."
+  }
+}

@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The evidence favors Conjecture 7.3: the interlacing argument covers all paving matroids, and exact Sturm counts certify that every one of the 30,186 projective-block cases in the final search has only strictly negative zeros. These results do not prove the conjecture for arbitrary matroids.","hypothesis":null}

@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Search paving matroids and their duals by hyperplane size rather than one packing at a time. At fixed ground-set size and rank, the gamma polynomial is linear in an explicit size distribution. Common sign probes can therefore exclude a whole class; if a probe fails, the calculation identifies which hyperplane sizes to try realizing together.",
+  "hypothesis": {
+    "idea": "Test whether a large hyperplane together with many smaller ones can make the dual Chow polynomial nonreal-rooted, especially for the dual of a paving matroid.",
+    "why": "In a rank-s paving matroid on n elements, the first s−1 elements of a random permutation span a unique hyperplane. Its size is h with probability w_h=N_h·binom(h,s−1)/binom(n,s−1), where N_h counts size-h hyperplanes. Conditional on h, the probability of at least j more draws before the last rank increase is binom(h−s+1,j)/binom(n−s+1,j). Thus the entire rank-sequence distribution is linear in w. Reversing and complementing the sequences gives the distribution for the dual; the rank-sequence–catenary-data transform then gives flag counts linearly in either case.",
+    "compute": "Screen 9≤n≤26 and 3≤s≤n−3 in both orientations. Compute the formal gamma polynomials for unit weights w_h and seek common rational alternating-sign probes at each (n,s). Where this fails, fix the largest hyperplane size H and tighten the search: every other hyperplane has size at most n+s−2−H because two hyperplanes intersect in at most s−2 elements. Test surviving profiles with explicit block collections meeting that intersection bound; declare their s-subsets dependent and all other s-subsets bases. A formal weight vector or failed probe is not a counterexample. For any apparent failure, give the blocks, recompute H* by twisted-kernel inversion on the actual lattice, and certify a nonreal pair by exact Sturm count on the square-free part."
+  }
+}

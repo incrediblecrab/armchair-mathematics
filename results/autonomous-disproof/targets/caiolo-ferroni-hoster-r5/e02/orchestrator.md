@@ -1,0 +1,5 @@
+{
+  "action": "team",
+  "reason": "Target rank nine and above, where the gamma polynomial has degree at least four. Test three mechanisms in parallel: (1) duals of rank-three matroids on 12–16 points: prescribe long lines meeting pairwise in at most one point, fill uncovered pairs with two-point lines, and vary concurrency while holding line sizes fixed; (2) asymmetric Vámos lifts: on the four standard pairs, sum three permuted copies of the Vámos block-rank function to obtain f, then form a rank-12 matroid on blocks B_i of sizes 6–8 by imposing |I ∩ B_A| ≤ f(A) for every union B_A of blocks indexed by A; (3) transversal matroids with five element classes arranged on a pentagon, where each edge and one diagonal carry slots available to their two endpoint classes. Vary slot multiplicities and class sizes independently, retaining ranks 9–13. For the block families, count flags by class-size vectors with binomial multiplicities. Screen by exact Sturm counts on the square-free gamma polynomial; for any failure, record the full construction and independently compute H* by the defining incidence recurrence before claiming a counterexample.",
+  "hypothesis": null
+}

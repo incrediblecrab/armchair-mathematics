@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test duals of punctured 4-by-4 Segre grids, starting with cross-ratios (2,2) versus (2,3) over F₁₁.",
+    "why": "The two grids have identical line-size histograms. In the first, the four points t=2/s survive the punctures and are coplanar. In the second, no four points with distinct rows and columns are coplanar: 3 is outside the cross-ratio orbit {2,6,10} of 2. This changes plane incidences while holding fixed the statistic that controlled the rank-three search.",
+    "compute": "Take columns v(s)⊗v(t), where v(s)=(1,s), v(∞)=(0,1), s ranges over {∞,0,1,a}, and t over {∞,0,1,b}. Delete (∞,∞) and (0,0), optionally also (1,1). Sweep a∈{2,3} and b=2,…,10. Tabulate primal ranks on at most 2¹⁴ masks; use r_dual(F)=|F|−4+r_primal(E−F) to identify dual flats by the one-element rank-increase test. Apply the log's flat recurrence and extract Γ.",
+    "progress_signal": "Compare the two starting quartics at fixed punctures to measure the effect of the coplanar four-tuples. For a certificate, give (a,b), the punctures, Γ, and the Sturm variations at −∞ and 0 of Q=Γ/gcd(Γ,Γ′). A count below deg Q certifies failure; a repeated negative root alone does not."
+  },
+  {
+    "idea": "Search every relaxation count of the tipless binary spike in ranks 7 through 14, not just the unrelaxed and fully relaxed matroids.",
+    "why": "Four-element circuits formed by pairs of legs survive, while transversal circuit-hyperplanes can be relaxed independently. This gives an entire line segment of gamma polynomials whose integer parameter values are genuine matroids. Real-rooted endpoints need not imply a real-rooted interior.",
+    "compute": "Take pairs (eᵢ,eᵢ+𝟙) in F₂ʳ, with 𝟙 the all-ones vector. A transversal choosing the second column on an odd index set is a circuit-hyperplane. Add the first c such transversals in bitmask order to the bases. Each relaxation replaces one coatom by its r subsets of size r−1 without changing lower flats. Thus every rank-selected flag count changes by the same increment per relaxation, and Theorem 4.9 gives Γ_c=Γ₀+c(Γ_m−Γ₀)/m, m=2^(r−1). Compute the two endpoints by the flat recurrence, grouping partial transversals and unions of whole legs by size and treating intact transversal coatoms separately.",
+    "progress_signal": "Sturm-test the fewer than 17,000 integer cases across these ranks. A failing (r,c) specifies the matroid without a realization search. Conversely, rational points with alternating signs common to both endpoints certify the entire segment at that rank by linearity."
+  },
+  {
+    "idea": "Test planar rigidity matroids of two copies of K₄ sharing a hinge vertex, with two to four bars joining their other vertices.",
+    "why": "One crossbar removes the hinge motion, so every test graph has rigidity rank 11. Yet two bars incident to the same endpoint, together with its edge to the hinge, impose three constraints on that endpoint relative to the opposite rigid body. Disjoint bars do not create this local redundancy. The comparison varies where dependencies occur without changing rank or edge count.",
+    "compute": "Use cliques {v,a₁,a₂,a₃} and {v,b₁,b₂,b₃}. Enumerate sets of two to four edges aᵢbⱼ up to row permutations, column permutations, and transposition. There are at most 16 edges. Mark independent masks I by Laman's exact test: |I[U]|≤2|U|−3 for every vertex set U of size at least two. Compute ranks by largest independent submask, retain flats, and apply the flat recurrence to obtain Γ of degree at most five. No generic-coordinate sampling is needed.",
+    "progress_signal": "Compare the three-bar star and three-bar matching first, then test the remaining incidence patterns. A negative principal minor of the Newton-sum matrix (sᵢ₊ⱼ) for Γ, indexed from 0 to deg Γ−1, gives a short exact certificate alongside the bar list and polynomial. If every matrix is positive semidefinite, the whole specified family is excluded, consistent with the current evidence favoring the conjecture."
+  }
+]

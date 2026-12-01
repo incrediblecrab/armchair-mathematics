@@ -1,0 +1,19 @@
+I don’t know a pre-existing counterexample to Conjecture 7.3. The strongest shortcut I see is for the **relaxed spikes**: at each proposed rank, two endpoint computations and one exact interlacing test could settle all \(2^{r-1}+1\) parameter values. For the other families, there are exact structural checks worth making before interpreting any root gaps.
+
+1. **Relaxed binary spikes — circuit-hyperplane relaxation and flag enumeration.** Oxley’s *Matroid Theory* (2nd ed., 2011) is a source for spikes and relaxation; Stanley’s *Enumerative Combinatorics*, vol. 1, for rank-selected chain counts. Here is an independent check on the proposed perturbation. A relaxation changes no flag count whose prescribed proper ranks omit \(r-1\). For a flag that includes \(r-1\), let \(k\) be its largest prescribed rank below \(r-1\), or \(0\) if there is none. For the top two prescribed flats, the net change in choices is
+   \[
+   r\binom{r-1}{k}-\binom rk=(r-k-1)\binom rk.
+   \]
+   The first term counts a new hyperplane and a \(k\)-subset in it; the second counts a \(k\)-subset in the removed hyperplane. Each such \(k\)-set has the same Boolean interval below it. Thus **every flag-count increment is independent of which odd transversal is relaxed**; lexicographic order is immaterial.
+
+2. **Weighted Fano duals — series extensions and cocircuits.** By standard matroid duality (also in Oxley), these are series extensions of \(F_7^*\). Their circuits are exactly the unions of the four whole classes outside a Fano line. This gives a precise placement check: the dual girth is **\(4\)** for collinear heavy points and **\(a+3\)** for heavy points forming a basis. Indeed, the heaviest line has weight \(a+b+c\) in the first case and \(b+c+1\) in the second. For flat enumeration, the complement must be a **cyclic set**, not necessarily a cyclic flat: only a singleton class can lose binary rank on deleting one copy, and it does so exactly when its point is a coloop of the restriction to the support. These checks test both the placement and the count-vector implementation without using polynomial roots.
+
+3. **Braced cliques — Laman’s theorem and the pebble game.** Laman’s *On graphs and rigidity of plane skeletal structures* (1970) gives the exact independence test; Jacobs and Hendrickson’s *An Algorithm for Two-Dimensional Rigidity Percolation: The Pebble Game* (1997) gives a combinatorial alternative to enumerating independent submasks. The **one-brace control** has matroid \(U_{5,6}\oplus U_{5,6}\oplus U_{1,1}\): independent edge sets in the two cliques remain independent across their shared vertex, and the sole brace raises rank from ten to eleven, so it is a coloop. This checks more than total rank. For three braces, the star’s induced \(K_5\) must appear as a ten-edge rank-seven flat; the matching has no such clique.
+
+**Exact polynomial check.** Write \(Z(q)_{st}=q^{\rho_{st}}\) and \(d=\rho_{st}\). The supplied definitions give the twisted kernel \(Z(-x)^{-1}Z(-1)\), hence
+\[
+QH^*=Z(-x),\qquad Q_{st}=(-1)^d(1+x+\cdots+x^d).
+\]
+Expanding the unitriangular inverse of \(Q\) weights chains only by their rank jumps. This is why the spike flag calculation above certifies affine dependence of \(H_t^*\), and therefore of \(\Gamma_t\), on \(t\).
+
+For equal-degree endpoint gamma polynomials with positive leading coefficients, the classical common-interlacer criterion (see Chudnovsky–Seymour, 2007) certifies real-rootedness of every convex combination; nonpositive roots follow if the endpoints have only nonpositive roots, since then neither polynomial vanishes or changes sign on \(x>0\). **Failure to find a common interlacer is not a counterexample.** None of these structural checks supplies an instance with a squarefree Sturm deficit, so I would not report the conjecture as false.

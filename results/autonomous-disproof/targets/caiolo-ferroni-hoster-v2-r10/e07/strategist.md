@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test hypergraphic matroids with three variable edge multiplicities. On Z/nZ, n = 8 or 10, take the triples D_i = {i,i+1,i+3}. Give D_0,D_{−1},D_{−3} multiplicities a,b,c ≥ 2 and all others multiplicity one. Compare with thickening D_0,D_1,D_2 instead.",
+    "why": "The first three triples share a vertex; the second three meet pairwise at distinct vertices. This changes how their rank-two flats interact while preserving their individual sizes. The matroid has rank n−1: the pairs {i,i+1} from the first n−1 triples give a spanning path.",
+    "compute": "A hyperedge set I is independent exactly when every nonempty J ⊆ I touches at least |J|+1 vertices. Compute independence and ranks by subset DP, then flags and G by Theorem 4.9. Only eight evaluations, (a,b,c) in {2,3}³, are needed per template: two copies span their whole class, so a flat contains zero, one, or all copies. A flag that visits a singleton chooses its label exactly once. Thus every flag count, and G itself, is affine in each multiplicity separately.",
+    "progress_signal": "Use the interpolated G to test highly unequal integer multiplicities without rebuilding lattices. Verify any Sturm deficit by twisted-kernel inversion at that parameter. Conversely, rational alternating probes whose signed expansions in a−2,b−2,c−2 have nonnegative coefficients and positive constants can exclude an entire template, not just the interpolation grid."
+  },
+  {
+    "idea": "Compare series expansions of the dual Pappus and non-Pappus matroids. Start with the rank-three matroid on 1,…,9 whose dependent triples are 123,456,157,247,168,348,269,359, with 789 either dependent or independent. Replace 7,8,9 by parallel classes of sizes a,b,c before taking the matroid dual.",
+    "why": "The two base rank functions differ only on {7,8,9}. After expansion and dualization, they differ whenever the complement meets exactly those three classes. That condition now occurs at several ranks, so the experiment isolates one incidence change without reducing it to a single coatom correction.",
+    "compute": "Run both versions for all ordered (a,b,c) in {1,2,4}³. With class sizes m = (1,1,1,1,1,1,a,b,c), a subset of type k has dual rank sum(k)−3+r_base({i : k_i<m_i}). Test flatness by single-coordinate increments. For a fixed flat of type k, the number of supersets of flat type l is the product of binom(m_i−k_i,l_i−k_i). Use these weights in the incidence recurrence; even the largest case has only 8,000 subset types.",
+    "progress_signal": "Compare exact real-root counts for each matched pair. A witness is the triple, the choice for 789, the kernel-derived H*, and Sturm variations at both infinities whose difference is less than deg(P), where P is the square-free part of H*. A repeated real root alone is not a failure."
+  },
+  {
+    "idea": "Test additive lift matroids of the cube with diagonals 000–011 and 100–111. Use columns e_v−e_u+g_e z over F₃, with one shared coordinate z for every edge.",
+    "why": "Unlike a full-gain frame matroid, two vertex-disjoint unbalanced cycles contribute only one extra rank in total. Forcing both opposite square faces to be unbalanced makes this distinction unavoidable: their eight perimeter edges have rank seven, not eight.",
+    "compute": "Orient each opposite face as h00→h01→h11→h10→h00 for h = 0,1. Give the first three edges gain zero and the closing edge gain one. Give 000→100 gain zero; orient the remaining rungs from face 0 to face 1 and the diagonals h00→h11. Vary those five gains, first in {0,1}⁵, then in F₃⁵. For each of the 2¹⁴ edge subsets A, its rank is 8−c(A) plus one if A contains a cycle of nonzero signed gain, counting isolated vertices in c(A). Extract flats and compute G.",
+    "progress_signal": "The full rank is eight, so G has degree at most three. A negative cubic discriminant is decisive: record the five gains and integer gamma coefficients, then reproduce H* by kernel inversion using matrix ranks rather than the cycle test. If every cubic has positive discriminant, gamma positivity excludes all tested assignments without needing a common separator."
+  }
+]

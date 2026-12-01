@@ -1,0 +1,51 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "At epoch 1, test several distinct flat-lattice structures in parallel. Exact computation is cheap for families with few flat types, so the search need not be limited to small ground sets.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "One triangular solve tests not just the cographic matroid of a complete bipartite graph, but every bridgeless subgraph, including asymmetric ones. This probes a lattice structure not covered by the graphic truncation results.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The cographic search is exhausted, but gluing two projective geometries along a deleted line is untested. Its flats admit a three-index recurrence, so the search can vary field order, overlap dimension, and page imbalance without enumerating points.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The two-page search did not test a cycle of overlaps. Three coordinate blocks give an explicit cyclic family, and one ambient incidence computation can test several deletions without assuming that intervals in the flat lattice are uniform.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Duals of simple rank-three matroids offer a high-rank search controlled by just a line-size histogram. Unlike another field-size sweep, this tests nonrepresentable matroids too, and a common-separator result could exclude an entire corank-three class at each tested size.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 6,
+  "action": "extremes",
+  "reason": "The simple rank-three search ruled out two 12-point lines on 15 elements because they would share nine points. A parallel class of size nine makes exactly that overlap possible. This tests the obstruction behind the nonreal relaxed example without assuming its polynomial survives the change.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search nonpaving rank five with independently selectable hyperplanes. Unlike the relaxed large-line example, every integer edge count in this search is realizable. One incidence calculation can therefore test many matroids, including mixtures of projective planes of very different densities.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ }
+]

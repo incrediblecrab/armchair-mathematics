@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample.** All 112 second-deletion cases gave square-free \(H^*\) of degree 13, with Sturm variations \(V(-\infty)=13\), \(V(0)=0\), and \(H^*(0)>0\). Thus every polynomial had 13 distinct strictly negative roots. There were 32 distinct polynomials.
+
+The 12 recovered first deletions were exactly the two determinant classes, three normal norms \(Q(w)\in\{0,1,2\}\), and masks 3 and 5, with the first point \(p\in w^\perp\) in the mask’s retained **nonzero** norm class. In every case the closest roots were the second and third in order of increasing absolute value, tied with their reciprocal pair. I tested ordered-pair classes under isometries fixing \(w\) and \([p]\), covering every orbit of the masked configuration’s pointed stabilizer. The flat recurrence used exact incidence multiplicities; only flats of ranks 1–3 could lose span after the two deletions.
+
+The second deletion narrowed that same root ratio in **44** cases and widened it in **68**. The smallest ratio was strictly between \(1.214023634380534\) and \(1.214023634380535\). It is attained over \(\mathbb F_5^{14}\) by \(Q(y)=\sum_i y_i^2\), \(w=e_1\), mask 5, deleting \([e_2+e_3]\) and \([e_4+e_5]\). The predicted narrowing occurs, but the predicted collision is ruled out for all 12 starting cases. This supports Conjecture 7.3 on the tested family, not in general.

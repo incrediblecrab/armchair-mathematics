@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the corank-three search suggests a tractable next test: move to corank four, where nonrepresentable seeds such as the Vámos matroid occur. Unequal series-class sizes let different circuit-hyperplanes affect the polynomial differently.",
+  "hypothesis": {
+    "idea": "Take a rank-four sparse paving matroid N on 8–10 elements, replace each element i by a parallel class of size m_i, and dualize to obtain M. Test whether several circuit-hyperplanes together destroy real-rootedness when no single one does.",
+    "why": "At fixed multiplicities, H* is affine in the chosen circuit-hyperplanes. Relative to the uniform seed, a circuit-hyperplane H can change the rank or flat status of F only when the class support of its complement is H or H plus one element. Distinct circuit-hyperplanes intersect in at most two elements, so no nested chain of complement supports can encounter changes from two of them. The incidence chain sum therefore splits into the uniform baseline plus one correction per circuit-hyperplane.",
+    "compute": "Start with sorted m_i in {1,2,3} and 9≤rank(M)=Σm_i−4≤17. For complement class counts c and support S, use rank_M(F)=|F|−4+rank_N(S); F is flat exactly when deleting any singleton class from S preserves rank_N(S). Count subflats by binomial multiplicities. Compute the uniform polynomial and each one-hyperplane correction once. At rational separators, optimize the signed gamma value over collections of 4-sets with pairwise intersection at most two. If a separator fails, Sturm-test the actual optimizing matroid; the sign failure alone is not a witness. Confirm any hit by direct kernel inversion and report the multiplicities, circuit-hyperplanes, H*, square-free degree, and exact whole-line root count."
+  }
+}

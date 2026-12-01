@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Crossing the marked directions narrowed the root gap in every paired comparison, but the certified models share a rank-two flat, where two distinct directions always span the whole flat. A rank-three shared flat permits a controlled new comparison: three distinct marked lines can be concurrent or form a triangle, with all branch sizes and pairwise intersection dimensions unchanged.",
+  "hypothesis": {
+    "idea": "Over F_q take T=F_q^3 and attach branches T⊕U_i with independent U_i. Retain every projective point of T and, in branch i, precisely the points [t+u] with 0≠u∈U_i and t outside a marked plane D_i⊂T. Compare marks ker(t₁), ker(t₂), ker(t₁+t₂) against ker(t₁), ker(t₂), ker(t₃). Repeat selected branches with the same marks to amplify the incidence difference.",
+    "why": "Only the concurrent triple has a rank-one trace L contained in all three marks. At that trace all three branches simultaneously lose possible flats. This changes a specific term in the incidence recurrence rather than merely increasing the field size in an excluded family.",
+    "compute": "Start with q=2,3,5 and branch dimensions 1–3. Index flat types by the literal trace L⊆T and projection dimensions a_i in U_i. A branch is a graph A_i→T/L modulo L; when a_i>0 and L⊆D_i, its composite to T/D_i must be nonzero, since the retained lifts must span A_i. For an upper type L′⊇L, a′_i≥a_i, put b=a′_i−a_i and m=3−dim L′. The branch extension count is the Gaussian binomial [dim U_i−a_i choose b]_q times q^(mb); replace the latter factor by q^(mb)−q^((m−1)b) exactly when a_i=0<a′_i and L′⊆D_i. Multiply across branches and use BH*=R. Check the counts against literal flats for the smallest binary pair. For any hit, report the field, marks, branch dimensions, exact H*, and a Sturm count showing fewer distinct nonpositive roots than its square-free degree."
+  }
+}

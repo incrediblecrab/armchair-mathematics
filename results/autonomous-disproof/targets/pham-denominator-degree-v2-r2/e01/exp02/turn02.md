@@ -1,0 +1,5 @@
+REPORT: The opposite-rotation hypothesis fails throughout \(3\le |U|\le8\). There were **30** eligible primitive necklaces up to rotation: \(0,1,2,4,8,15\) at the six successive half-lengths. For every necklace, the reduced continuation denominator \(Q\) was irreducible over \(\mathbb Q\) and had degree \(2|U|\). **None of the 214 opposite-pair sums** \(t_s+t_{s+|U|}\) vanished modulo \(Q\).
+
+For example, \(P=\texttt{WBWWBWBB}\) gave \(Q=1-x^5-6x^6-14x^7-12x^8\), with all four pair sums nonzero modulo \(Q\).
+
+In fact, every \(H_P\) tested retains its full denominator. The one-period transfer denominator \(1-T\) has degree at most \(|P|\), so full degree gives \(Q=1-T\) after normalization. Since \(T\) has nonnegative integer coefficients and \(T(0)=0\), irreducibility rules out \(T(1)=1\): that would force \(T=x^{|P|}\). Thus \(Q\) has a root \(r\in(0,1)\). The prefix multipliers \(t_s\) have nonnegative coefficients and at least one is nonzero, so \(\sum_s t_s(r)>0\). Neither summing the roots nor multiplying by \(1-x\) cancels this pole. This family therefore supplies no counterexample, independently of the length-28 example in the notes.

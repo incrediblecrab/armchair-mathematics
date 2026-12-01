@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the split-matroid certificate relies on corrections adding independently. Test a family where choosing subspaces in two projective geometries forces points into a third. The interaction dimension is tunable, and its flats admit an exact recurrence.",
+  "hypothesis": {
+    "idea": "Over F_q, take three spaces V_i of dimensions a_i, each with an identified copy of a d-dimensional space D. In (V_1 ⊕ V_2 ⊕ V_3)/{(u,u,u): u ∈ D}, take all projective points from the images of the three coordinate spaces. Test this rank-(a_1+a_2+a_3−d) matroid and its truncations, especially with unequal a_i and large q.",
+    "why": "A flat is specified by slices B_i ≤ V_i. Writing T_i = B_i ∩ D, the flat condition is exactly that all three pairwise intersections T_i ∩ T_j equal their common intersection K: a diagonal relation lets any two slices force a vector into the third. The flat has rank Σ dim B_i − dim K. Its restriction is the same construction with spaces B_i and diagonal space K, so lower intervals depend only on four dimensions.",
+    "compute": "Count flats by these four dimensions. For fixed T_i of dimension t_i, the number of b_i-dimensional lifts B_i is the Gaussian binomial [a_i−d choose b_i−t_i]_q times q^((d−t_i)(b_i−t_i)). Count the T_i triples modulo K as pairwise disjoint subspaces, not necessarily a direct sum. Use the resulting lower-flat multiplicities to compute the bottom row of A⁻¹ by convolution, then H*=A⁻¹Z. For a truncation of rank s, retain the old flats of rank <s and add the new top. First cross-check the counts by explicit flat enumeration at q=2, a_i=d=2. Then scan 2≤d≤min a_i, full rank ≤18, all truncation ranks ≥7, and q=2,3,5,16,256. Accept a counterexample only with explicit parameters, the exact H*, and a square-free Sturm count certifying nonreal roots."
+  }
+}

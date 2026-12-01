@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test graphic matroids with two disjoint interfaces. Start with K₅ on vertices 1–5, attach a clique of a new vertices to the edge 12 and a clique of b new vertices to the triangle 345, completing each attachment to a clique. Then delete the edge 12 or retain it, and delete k edges of 345. Take a,b ≥ 1, a+b ∈ {3,4}, and k = 0,1,2,3.",
+    "why": "A flag of connected partitions can merge the edge endpoints before or after it merges the triangle vertices. Deleting interface edges changes which mergers require an outside vertex. This tests two interacting transitions rather than another single-interface sum.",
+    "compute": "There are 40 parameter choices up to relabeling the triangle, all on at most nine vertices. Enumerate partitions into connected blocks, ordered by refinement with rank n minus the block count. Apply Propositions 4.6–4.7 at x = 0,1,2,3. Interpolating H*(x)/(1+x)^(r−1) at z = x/(1+x)² recovers G exactly because r is 7 or 8.",
+    "progress_signal": "A negative cubic discriminant is decisive: report (a,b,k,edge-12 status), the integer gamma vector, and the discriminant after recomputing H* by defining-kernel inversion. If all discriminants are positive, compare disc(G)/(g₀g₃)² across deletion patterns; this comparison is invariant under rescaling G or z."
+  },
+  {
+    "idea": "Test rank-nine transversal matroids with four clone classes arranged in a cycle. Use nine slots g,p₀,…,p₃,q₀,…,q₃. Each element of class i can match to {g,pᵢ,qᵢ₋₁,qᵢ}, with indices modulo four. Compare class sizes (m,n,4,4) and (m,4,n,4) for m,n ∈ {4,5,8,16,64,256}.",
+    "why": "Adjacent full classes span rank six; opposite full classes span rank seven. Either pair extends to a rank-eight triple. Moving a large class from an adjacent to an opposite position therefore changes the ranks encountered by flags without changing the multiset of class sizes.",
+    "compute": "For a count vector c, compute rank as min over class sets I of |union of the slot neighborhoods in I| + sum of cⱼ for j outside I. Test flatness by adding one element from each nonfull class in turn. A nonfull class in a flat contains at most three elements, so there are at most 5⁴ candidate flat types regardless of m,n. For lower type u in fixed upper type t, use multiplicity ∏ᵢ binom(tᵢ,uᵢ) in the log's B⁻¹Z recurrence.",
+    "progress_signal": "Compare the adjacent and opposite placements by exact Sturm counts. A real-line count below deg(G/gcd(G,G′)) certifies a nonreal pair, even if the quartic discriminant is positive. Replay any deficit using the Möbius reduced signed kernel with the same subflat multiplicities; report the placement and (m,n)."
+  },
+  {
+    "idea": "Test triangle-boundary matroids in characteristics two and three. Start with the ten faces 123,124,135,146,156,236,245,256,345,346 of the six-vertex triangulation of the real projective plane. Add a set D of two to five of the ten missing triangles. For each chosen triangle i<j<k use column eⱼₖ−eᵢₖ+eᵢⱼ over the chosen field.",
+    "why": "The original ten columns form one circuit in characteristic two but are independent in characteristic three. Added faces can complete four-face tetrahedral circuits in both fields. For example, D = {134,234,125,126} completes tetrahedra 1234 and 1256. This pairs the same short circuits with and without the long dependence.",
+    "compute": "Reduce D to orbit representatives under the permutations of the six vertices preserving the ten original faces. Each matrix has at most 15 columns, so at most 32,768 subset ranks suffice to identify all flats by one-column extensions. Sum the recurrence of Propositions 4.6–4.7 over flat submasks and extract G using the actual matrix rank in each field.",
+    "progress_signal": "For each D, record the two square-free degrees and real-root Sturm counts side by side. A deficit in either field warrants direct interval Möbius-kernel inversion and publication of (D,field), G, and the exact Sturm variations. A difference between the fields without a root-count deficit is not a counterexample."
+  }
+]

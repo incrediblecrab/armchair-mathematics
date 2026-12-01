@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The rank-five binary check is exhaustive, but the rank-six binary and rank-five ternary checks are not. Field reduction gives a tractable search in both gaps. It lets us vary whether many rank-two flats cluster inside the same rank-four flat, directly targeting the incidence correlation measured by M₂₄.",
+  "hypothesis": {
+    "idea": "Choose a spanning point set D in PG(2,q²). Regard each selected one-dimensional F_{q²}-subspace as a two-dimensional F_q-subspace, and retain all its projective points in PG(5,q). This defines an explicit rank-six matroid. Collinear points of D give spread lines in a common rank-four flat; noncollinear triples span rank six. Test whether mixing dense lines of D with sparse points makes the gamma discriminant negative, either before or after a point contraction.",
+    "why": "For q=2 there are only 2²¹ subsets before symmetry reduction, so the rank-six experiment can be exhaustive within this family. For q=3, point contractions give rank-five ternary examples without requiring a complete affine restriction. A failed pair inequality is a diagnostic, not a counterexample.",
+    "compute": "Enumerate spanning D in PG(2,4) up to projective semilinear symmetry and check orbit sizes against the spanning-subset count. In PG(2,9), start with a Baer subplane or a nonsingular conic, adjoin one or two ambient lines in each incidence orbit, and test single-point additions and deletions. For each ternary construction also contract one retained point per stabilizer orbit. Compute A, B_i, B_ij and the exact discriminant g₁²−4Ag₂; record the minimum normalized pair ratios and discriminant separately. For any negative discriminant, publish coordinates for D and the contracted point if applicable, then independently compute H* by the defining incidence inverse and certify its nonreal roots by an exact Sturm count."
+  }
+}

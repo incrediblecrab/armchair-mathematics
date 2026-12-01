@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether three deleted binary subspaces can break real-rootedness while their dimensions and pairwise intersection dimensions stay fixed. This isolates an incidence parameter that neither the two-deletion tests nor the flag-layer exclusions address.",
+  "hypothesis": {
+    "idea": "Restrict PG(n−1,2) to the points outside U₁∪U₂∪U₃, then truncate to rank r. Compare triples with identical single and pairwise dimensions but different triple intersections. Start with 8≤n≤16, codimensions 2–4, and 7≤r≤min(n,12), retaining only spanning complements.",
+    "why": "The third intersection changes how many points survive inside a candidate flat and whether they span it. Binary triples also admit a compact exact enumeration: every triple decomposes into one-dimensional blocks indexed by membership in the three subspaces and two-dimensional blocks in which the three subspaces are the three distinct lines.",
+    "compute": "Enumerate block multiplicities up to permuting the deletions. For each type W, tabulate hyperplane types by grouping nonzero covectors blockwise: on repeated two-dimensional blocks the two binary covectors are both zero, exactly one is nonzero, they are equal and nonzero, or they are independent. Count surviving points by inclusion–exclusion; W is spanned exactly when no hyperplane has the same surviving count. Compute flag counts by descending hyperplane transitions, imposing the span test only at requested proper ranks. Across a gap of k ranks divide by ∏_{j=1}^k(2^j−1), the number of saturated refinements. Form G and screen by exact square-free Sturm counts. For any apparent failure, give explicit block multiplicities and r, rebuild H* by the defining Möbius/kernel recurrence, and certify that its square-free part has fewer nonpositive roots than its degree."
+  }
+}

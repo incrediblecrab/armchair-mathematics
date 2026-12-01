@@ -1,0 +1,9 @@
+{
+  "action": "synth",
+  "reason": "The bicircular and cyclic-transversal searches found the same Boolean-root signs. A joint expansion can test whether those signs survive arbitrary overlaps of triple supports, rather than testing another cyclic pattern.",
+  "hypothesis": {
+    "idea": "Use a transversal matroid with one private singleton per row and m_e copies of each pair or triple support e. Expand its gamma polynomial as G = Σ_H C_H ∏_e binom(m_e,k_e), where H records the k_e copies that enter a flag before all rows of their support are absorbed. Test overlapping tight subfamilies first: these have only one more supporting row than selected copies.",
+    "why": "The coefficient C_H depends on the selected support multihypergraph, not on the ambient multiplicities. Pair supports recover the forest expansion; triple supports allow two copies of one support and intersecting tight subfamilies. The cyclic search aggregated these contributions and could have hidden opposite signs.",
+    "compute": "For fixed H, assign each row an absorption step and each selected copy a birth strictly before its last support row is absorbed. At each step let C be the absorbed rows and U the born copies not yet absorbed. Require |N(W) minus C| > |W| for every nonempty W ⊆ U; the flat rank is |C|+|U|. Use these counts in the flag recurrence for C_H. Start with nonisomorphic connected patterns of at most six triples, including repeats, and add isolated rows to reach ranks 9–16. Screen at the Boolean gamma roots. For a missed sign, set unused multiplicities to zero and vary the remaining ones independently. Report a counterexample only for explicit finite multiplicities after recomputing H* by incidence inversion and certifying a real-root deficit by square-free factorization and Sturm counts."
+  }
+}

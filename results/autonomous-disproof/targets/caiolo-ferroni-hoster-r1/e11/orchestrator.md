@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The bicircular search found a common sign rule for all tested graphs. Test what happens when an element has three possible matching vertices instead of two: two copies can then enter a flag before their support is spanned, an interaction absent from the forest expansion.",
+  "hypothesis": {
+    "idea": "Use a rank-r transversal matroid with one private singleton per row of Z/r. For every i, add u elements supported on {i,i+1,i+3} and v on {i,i+2,i+3}, with indices modulo r. Start at r=9. The two cyclic orbits share pairs of rows, and varying u and v independently tests their interaction.",
+    "why": "The entire multiplicity plane is accessible exactly. A flat contains the private elements on some row set S and all elements supported inside S. Its remaining elements I satisfy strict Hall: every nonempty J contained in I has more than |J| neighbors outside S. Conversely this condition gives a flat, and the elements of I are coloops in its restriction. Along a flag, each copy selected before its support is absorbed therefore costs one rank increment at first selection. All such selections occur below the top, so flag counts, and hence G, have total degree at most r−1 in u,v.",
+    "compute": "Enumerate flats by S and strict-Hall occupancies, counting copy choices binomially. Use the paper's incidence recurrence on restrictions; cross-check r=9,u=v=1 by direct flat enumeration. Recover G in the basis binom(u,a)binom(v,b) by exact differences on u+v≤r−1. Test the coefficient polynomials at isolated Boolean gamma roots for common alternating signs. If a sign fails, use the offending coefficient to guide a search over integer u,v; report a counterexample only after recomputing that matroid's exact H* and certifying a root outside the nonpositive real axis by a multiplicity-aware Sturm count."
+  }
+}

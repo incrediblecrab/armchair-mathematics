@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The paving search varied only hyperplanes. Compatible rank caps can change flags at several ranks simultaneously, while retaining an exact additive formula. This makes it possible to search mixtures whose coefficients come from actual matroids.",
+  "hypothesis": {
+    "idea": "Search rank-6 through rank-12 elementary split matroids. Take as bases the r-subsets B satisfying |B∩H_i|≤s_i for every block, with |H_i∩H_j|≤s_i+s_j−r. Mix large lower-rank blocks with packings of smaller higher-rank blocks, varying the two block counts independently.",
+    "why": "For any permutation, its first r elements violate at most one cap by the intersection bound. If a cap changes the rank of any prefix relative to U(r,n), the first r elements violate that same cap. Thus the permutation rank-word distribution equals the uniform distribution plus the sum of the single-cap corrections. Rank-selected flat flag counts are linear in this distribution via catenary data, and the defining incidence inversion is a weighted flag sum. Hence the dual Chow polynomial itself has the same additive formula; this is not an assumption of additivity under matrix inversion.",
+    "compute": "Cache each single-cap correction by (r,n,|H|,s), using incidence inversion on the truncation of U(s,|H|) plus n−|H| free elements. Start with disjoint pools supporting polynomial evaluation graphs: degree at most 2s−r gives the required within-pool intersection bound when 2s≥r. Use different cap ranks in the two pools with s₁+s₂≥r. Every integer pair of prefix counts of the two graph lists is attainable. Scan those count rectangles for negative quadratic discriminants or deficient exact Sturm counts in higher degree. For any hit, specify the field, blocks and counts, then independently recompute the polynomial from flat flags."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The last exclusion changed only rank-five flats. Test two constructions that change lower-rank flags, and use a third track for ranks 9–12, where a gamma polynomial can lose real-rootedness even with positive discriminant.",
+  "hypothesis": {
+    "idea": "1. Mix rank-four and rank-five constraints in one rank-six split matroid. 2. Add points on selected lines through an apex above a dense projective hyperplane. 3. Search higher-rank nested matroids with several independently variable rank bounds.",
+    "why": "The split construction permits exact two-parameter mixing: a set of size below six cannot saturate two block bounds when their intersection has size at most the sum of the bounds minus six. The apex construction instead forces the new points to interact with existing projective flats. Nested matroids give a separate, inexpensive test beyond quadratic and cubic gamma polynomials.",
+    "compute": "1. On s rows over F_p, 6≤s≤p, cap selected evaluation graphs of degree at most two at rank four and selected graphs of degree exactly three at rank five; truncate at six. Polynomial root bounds give the required block intersections. Compute the baseline and both per-block flag corrections, also after adjoining PG(5,q) by direct sum and truncating back to six. Minimize the gamma discriminant over the feasible integer rectangle, including its interior. 2. Start with all (v,0) over PG(4,q) and the apex. For selected moment-curve representatives v=(1,t,t²,t³,t⁴), add every (v,a), a∈F_q. Enumerate flats by projection: a flat missing the apex is a graph of a linear functional on its projected span. 3. Enumerate nested constraints |I∩E_j|≤k_j in ranks 9–12, compress flats by block occupancies, and count negative roots of the square-free gamma polynomial by exact Sturm sequences. Recompute any failure from the defining kernel inversion before reporting it."
+  }
+}

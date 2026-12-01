@@ -1,0 +1,72 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Rank 5 gives a cheap exact test: for a reciprocal quartic with coefficients (a,b,c,b,a), all zeros are nonpositive real iff both roots of a y\u00b2+b y+c\u22122a are \u2264\u22122, using y=x+1/x. This makes it practical to search several families before committing to one.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The targeted collision at \u22121 split into real roots, so increasing that parameter is unlikely to help. Test three families with overlapping flats in ranks 9\u201316, where the gamma polynomial has degree at least four.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Break the full-fiber symmetry while retaining an exact computation. Replacing selected fibers by single points changes which subspaces are flats; unlike increasing q in the tested family, this perturbation is not covered by the universal root-splitting calculation.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The previous search had zero offset sum on every dependency among thin directions. A nonzero sum makes at least one projected circuit independent in the lift. This changes the flat lattice, yet the existing incidence solver can test it exactly by adding just one base dimension.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Changing thin offsets leaves every thick fiber parallel. Test two transverse thick-fiber directions instead. Both dimensions can grow while their interaction is controlled by a three-dimensional space, so an exact search need not enumerate the ambient flat lattice.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The shared root-separating cuts are evidence for the two-fiber family, not a universal interlacer: for fixed rank r, the full flag count of PG(r\u22121,q) and \u03b3\u2080=q^{r(r\u22121)/2} have the same leading term, so Q/\u03b3\u2080 tends to y^d. Test a construction that couples two independently varying flag distributions rather than another fiber overlap.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The ordered free products stayed well separated. Quadrics offer a different way to vary flag counts: two singular points span either a line with exactly two retained points or a line with all q+1 points. Both occur in the same matroid.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The paving tests varied block sizes but imposed every rank cap at the same rank. Compatible caps at different ranks give a new search direction: their corrections to Q add exactly, so we can test many realizable combinations without enumerating their flats.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test overlapping hyperplane deletions rather than another split profile. For the family below, one chromatic polynomial gives every flag count needed for the exact root test, so graphs with many dependent deletion constraints are practical to search.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Over F\u2084, deleting one edge from K_{a,b} adds exactly two points to the retained configuration. Both lie outside the spans of the two original affine geometries. This gives a controlled test beyond the graph-deletion density bound: compare the same matroid before and after adding those two points.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ }
+]

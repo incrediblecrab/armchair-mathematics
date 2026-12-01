@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test duals of simple rank-four matroids. This is the first case where two distinct earlier flag layers can both have excess size. The rank-three profile certificate extends to this case if the new profiles still share separators; if not, the incompatible profiles give a target for constructing a matroid.",
+  "hypothesis": {
+    "idea": "At fixed ground-set size n, the gamma polynomials contributed by maximal flags of duals of simple coloopless rank-four matroids have a common negative interlacer.",
+    "why": "The dual rank is r=n−4, so the layer sizes b₁,…,bᵣ have total excess four over singletons. The final layer is a primal circuit. Thus the only profiles end in 5; end in 4 with one earlier 2; or end in 3 with one earlier 3 or two earlier 2s. There are only quadratically many profiles, and a common interlacer controls every realizable mixture without enumerating matroids.",
+    "compute": "Start at n=9 and increase n, testing all profiles together at each n. Compute each profile contribution from AH*=Z: in the strict-chain expansion, distribute each partial flag over its maximal refinements. For a gap spanning layers i+1,…,j, weight the refinement by ∏_{k=i+1}^j b_k/(b_k+⋯+b_j), the probability that greedy selection in a random order follows that refinement. These weights sum to one per gap and permit a prefix dynamic program. Convert to gamma form and use exact root isolation to find common rational sign separators, rather than assuming a fixed separator grid. If separation fails, identify the conflicting profiles and test actual rank-four point sets on two planes sharing a line, varying the retained points on each plane and on the line independently. Report a counterexample only for explicit coordinates with an exact H* and a square-free Sturm count proving a nonreal pair; incompatible profiles alone are not a counterexample."
+  }
+}

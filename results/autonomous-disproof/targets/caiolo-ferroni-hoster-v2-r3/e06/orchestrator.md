@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Four rounds found no failure along the same Eulerian relaxation direction. Keep one test for overlapping spike extensions, but use the other two to change the flat lattice at several ranks without relying on relaxation.",
+  "hypothesis": {
+    "idea": "Test three families in parallel: spikes with two added points, one-step elongations of truncated projective geometries, and iterated finite-field cones with selected apices deleted.",
+    "why": "The spike test isolates support overlap. Elongation makes every formerly independent set a flat while retaining dense dependent flats. Cones allow the number of flats avoiding an apex to grow at a different rate at each step. All three admit exact incidence calculations without enumerating every labeled flat.",
+    "compute": "1. For spikes, enumerate the four support-cell sizes of two distinct new nonleg vectors w1,w2 with v,w1,w2 independent. Compute the base gamma polynomial and test integer relaxations 0≤h≤2^(r−3). 2. Set M=T_s(PG(d−1,q)), d≥s, and define N by r_N(X)=min(|X|,r_M(X)+1). Start at ranks 5≤s+1≤12. The flats of N are exactly the independent sets of M and its dependent flats; group by kind and rank, using independent-set extension counts and Gaussian binomials. 3. Start with a binary rank-four seed and cone over nested fields of orders 2,4,16, retaining or deleting each new apex. Over an old rank-k flat there are Q^k graph flats and one apex-containing flat; a fixed graph flat has Q^(j−k) graph extensions over each old rank-j extension. Deleting the apex removes only its singleton flat from this description. Apply the logged Wb recurrence in each branch. Report a counterexample only with explicit parameters, the exact Chow polynomial, and a Sturm count showing fewer distinct nonpositive roots than its squarefree degree; loss of common separators alone is not a failure."
+  }
+}

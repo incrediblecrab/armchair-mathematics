@@ -1,0 +1,5 @@
+{
+  "action": "team",
+  "reason": "Test three nonpaving families in parallel. (1) Search unequal complete bipartite graphs K_{a,b} and their matroid truncations. Every connected-partition quotient simplifies to K_{i,j} joined to a clique: i and j count unmerged vertices on each side, and each mixed block becomes universal. Group flag counts by that triple to reach highly unequal part sizes. (2) Search asymmetric graphic 3-sums: glue a wheel and a clique along a triangle, delete the shared edges, and vary both sizes. Test the cycle and bond matroids; the same graph gives two distinct flat-lattice searches. (3) Search laminar matroids obtained by separately truncating two sums of uniform matroids, then truncating their direct sum. This creates exceptional flats at several independently adjustable ranks. Group flats by leaf occupancy and count containments with products of binomial coefficients. Screen each gamma polynomial by an exact square-free Sturm count, not just its discriminant. For any deficit of negative real roots, retain the explicit parameters and independently recompute H* by the defining incidence-algebra inversion.",
+  "hypothesis": null
+}

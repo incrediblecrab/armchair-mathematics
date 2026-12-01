@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The eight-vertex census closes the simple cographic search, but not series extensions or repeated truncations. Test both at higher rank, while using the quadratic discriminant to decide which rank-six paving designs are worth constructing.",
+  "hypothesis": {
+    "idea": "Test three mechanisms in parallel: (1) unequal series extensions of the duals of M(K₄), Fano, and non-Fano; (2) matroids built by repeatedly truncating direct sums with unequal branch ranks and sizes; (3) rank-six paving matroids with hyperplane-size distributions outside the Witt family.",
+    "why": "The first compares graphic and nongraphic examples under the same operation. The second tests truncation both before and after joining branches, rather than only at the final rank. The third can exclude whole parameter ranges without enumerating matroids.",
+    "compute": "(1) Replace each base point by parallel copies, then dualize. Index cyclic restrictions by multiplicity vectors j. Their nullity is ν(j)=Σjᵢ−rk(supp j); a cyclic subvector k≤j occurs ∏binom(jᵢ,kᵢ) times and gives a flat of rank ν(j)−ν(k). Use QH*=C. (2) Start with uniform leaves and target ranks 8–16. Compute flag counts for each direct sum by splitting every requested rank into two weakly increasing component ranks, collapsing repeated ranks in each projection. Truncation preserves all flags strictly below the new top. (3) At fixed n express Γ as an affine function of hyperplane counts hⱼ and test feasibility of γ₁²<4γ₀γ₂ subject to Σbinom(j,5)hⱼ=binom(n,5). For a feasible integer vector, construct blocks of sizes ≥6 intersecting pairwise in at most four points; uncovered five-sets complete the design. Report a failure only with an explicit matroid and an exact discriminant or Sturm certificate."
+  }
+}

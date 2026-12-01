@@ -1,0 +1,5 @@
+{
+  "action": "team",
+  "reason": "Test three rank-9–14 families in parallel. (1) Delete two intersecting subspaces of unequal dimensions from PG(n−1,q), then truncate. For q≥3, count flags by inclusion-exclusion on their smallest member; for q=2, check that the surviving points span each proposed flat, since that shortcut can fail. (2) Search paving matroids with several large hyperplanes of unequal sizes. Flag counts are affine in the hyperplane-size counts, so screen mixtures cheaply, but require an explicit block packing with pairwise intersections of size at most r−2 for any candidate. (3) Replace elements of the Fano or Vámos matroid by parallel classes of unequal sizes, then dualize and optionally truncate. Compute flags by class occupancies: before truncation the dual rank of S is |S|−r(M)+r_M({i : class i is not contained in S}). These searches vary incidences not covered by the reported exclusions. Use exact square-free Sturm counts on the gamma polynomial; for any failure, independently reconstruct H* by the kernel recurrence and certify its root count.",
+  "hypothesis": null
+}

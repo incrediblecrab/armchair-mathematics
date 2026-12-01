@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Relax any k transversal circuit-hyperplanes of a binary spike of rank r, starting with 9 ≤ r ≤ 13.",
+    "why": "The spike has short circuits on pairs of legs and a separate parity constraint involving all r legs. Relaxation changes the latter without changing any flat below rank r−1. Every integer k from 0 to 2^(r−1) is realizable, so a root collision can be tested at actual matroids, not just at interpolation parameters.",
+    "compute": "Over F₂ take legs {e_i, e_i+v}, where v is the all-ones vector. The transversals choosing e_i+v an odd number of times are circuit-hyperplanes; relax the first k in lexicographic order. Before relaxation the proper flats are partial transversals of size at most r−2, unions of 1 through r−2 whole legs, and the odd transversals. Relaxing H replaces it by the r hyperplanes H minus one element. Thus flag counts, and hence G, satisfy G_k = G_0 + k(G_1−G_0) exactly. Compute those two polynomials by binomial counts of subflats and Sturm-test every integer k.",
+    "progress_signal": "A squarefree Sturm count below the squarefree degree gives a candidate (r,k); certify it with the kernel recurrence on the same flat types. If all counts are full, this excludes every choice of relaxed transversals at those ranks, not merely the lexicographic choices."
+  },
+  {
+    "idea": "Truncate the binary projective geometry remaining after deleting two intersecting subspaces A and B of unequal dimensions.",
+    "why": "Over F₂ there is an obstruction absent from single-subspace deletion: if W meets A and B in distinct hyperplanes of W, its retained vectors span only a hyperplane of W. Thus a flag can start with a retained point and still fail at a later rank.",
+    "compute": "Start in vector dimension n=10 with (dim A,dim B,dim(A∩B)) equal to (8,7,5) and (8,7,6), truncating to rank 9. Then test n=11,12 with codimension pairs (2,3) and (2,4), all feasible nonnested intersections, and truncation ranks 9 and 11. Count downward by the type (dim W,dim(W∩A),dim(W∩B),dim(W∩A∩B)). Hyperplane multiplicities follow by counting nonzero linear forms according to which intersections they annihilate. For a rank gap d, iterate unrestricted hyperplane steps and divide by the number of complete flags in F₂^d; filter only the requested flag ranks. Keep zero and the nonzero W spanned by retained points, then apply Theorem 4.9.",
+    "progress_signal": "Compare exact root-isolating intervals as the intersection dimension changes with n and both codimensions fixed. A narrowing gap identifies which profile to extend; only a squarefree Sturm deficit, confirmed by the type-weighted kernel recurrence at the stated dimensions, is a counterexample."
+  },
+  {
+    "idea": "Test rank-nine transversal matroids with three overlapping matching constraints of ranks 5, 6, and 7.",
+    "why": "Partition the matching slots into A, B, C of sizes 2, 3, 4. Elements allowed in A∪B, B∪C, or C∪A compete for shared slots. Increasing one class therefore changes flags through two neighboring constraints, unlike increasing the size of an independent summand.",
+    "compute": "Use six element classes with neighborhoods A, B, C, A∪B, B∪C, C∪A and sizes (3,4,5,u,v,w). Test permutations of (u,v,w)=(2,L,L²) for L=2,4,16,64. For a count vector t, matching gives rank(t)=min_J(|J| + sum of t_i over neighborhoods not contained in J), where J runs over the eight unions of slot blocks. A type is flat iff each available one-element increment raises rank. In a flat, each class count is either full or less than its neighborhood size, so even L=64 needs only a small type table. Count subflats s inside t with weight ∏ binom(t_i,s_i) and compute H* by Propositions 4.6–4.7.",
+    "progress_signal": "For quartic G, a negative 4γ₂²−9γ₁γ₃ already violates Newton’s middle inequality. Sturm-test the other cases too: passing Newton is not sufficient. For a failure, report the ordered six sizes, the kernel-recomputed polynomial, and its exact squarefree Sturm variations."
+  }
+]

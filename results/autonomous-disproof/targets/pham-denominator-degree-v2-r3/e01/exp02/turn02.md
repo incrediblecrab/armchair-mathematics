@@ -1,0 +1,4 @@
+REPORT:
+**The opposite-rotation cancellation hypothesis is ruled out for \(4\le |U|\le10\).** Exhausting primitive \(P=U\overline U\) up to rotation gave \(2,3,5,9,16,28,51\) necklaces at the seven respective half-lengths, **114 total**. In every case the reduced denominator of \(H_P\) had degree \(|P|\).
+
+I computed each \(g_t\) by the exact row-label insertion recurrence, formed \(h_t=g_t-xg_{t+1}\), and took \(L\) to be the least common denominator of the \(h_t\). Every \(L\) had degree \(|P|\), had just one distinct irreducible factor \(q\) over \(\mathbb Q\), and satisfied \(\gcd(L,\sum_t Lh_t)=1\). There was not even a single nontrivially cancelling opposite pair: \(L(h_t+h_{t+|U|})\equiv0\pmod q\) only when both summands vanished separately. Thus this search supplies no counterexample; the length-28 construction in the notes is separate.

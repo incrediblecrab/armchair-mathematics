@@ -1,0 +1,5 @@
+{
+  "action": "team",
+  "reason": "Test three mechanisms beyond triangle gluing. (1) In nested matroids defined by |I∩A|≤a, |I∩B|≤b and |I|≤r for A⊂B⊂E, vary the three block sizes independently. Two active rank caps may disrupt interlacing; compute by block-count orbits with exact inclusion multiplicities. (2) In cographic matroids of K₃,₃, replace selected edges by unequal parallel bundles, comparing adjacent and disjoint placements. Enumerate flats as complements of bridgeless subgraphs, grouped by surviving bundle counts. (3) In the binary spike represented by [I | I+J] over F₂, with J all ones, relax the first t odd-parity transversal circuit-hyperplanes in lexicographic order. This gives an exact polynomial pencil H_t=H_0+t(H_1−H_0): each relaxation makes the same local flag-count change, and no proper flag meets two hyperplanes. Scan integer t for a root collision rather than testing only the endpoints. For any hit, recompute from the explicit matroid and certify that, after removing factors of x, the square-free degree exceeds the Sturm count on (−∞,0).",
+  "hypothesis": null
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test duals of simple rank-three matroids. Their dual ranks can be large, yet the entire dual Chow polynomial is affine in the primal line-size counts. This makes it cheap to search heterogeneous line packings rather than vary multiplicities in one fixed configuration.",
+  "hypothesis": {
+    "idea": "A few long lines mixed with many short lines may destroy real-rootedness in the dual. On n labeled points, specify lines of size at least three by blocks meeting pairwise in at most one point; all uncovered pairs are two-point lines. Require every line to have size at most n−2 to exclude coloops.",
+    "why": "Dual flats are complements of cyclic sets. In a maximal chain of shrinking cyclic sets, either singleton deletions reach a spanning four-circuit, or a two-point deletion first drops the rank from three to two, leaving k collinear points. Thereafter singleton deletions reach a final triple. Thus only O(n) maximal-flag size profiles occur, regardless of the packing.",
+    "compute": "For dual flat-size increments (1^(n−4),4), the flag count is (n−4)! times the number of four-subsets containing no collinear triple. For (1^(n−k−2),2,1^(k−3),3), k≥3, it is (n−k−2)! k!/6 times Σ_L binom(|L|,k) binom(n−|L|,2). Convert these to coarse flag counts exactly: if s_i are cumulative sizes, weight each refined gap i→j by ∏_{a=i+1}^j (s_a−s_{a−1})/(s_j−s_{a−1}). These are greedy refinement probabilities and sum to one per coarse flag. Use a dynamic program over gap endpoints in the A⁻¹Z chain expansion. Precompute each line size's contribution at fixed n, then scan explicit packings, including successive additions of triples on unused pairs around one or two long lines. Accept a hit only with the labeled blocks, exact polynomial, and a Sturm count showing fewer real roots than the degree of its square-free part."
+  }
+}

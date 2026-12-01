@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "No family has been tested yet. Search rank-5 and rank-6 sparse paving matroids, truncations of direct sums with unequal summand ranks, and graphic matroids with dense and sparse blocks. In parallel, use flat symmetries to reach higher ranks in parameterized families. Compute H* by exact interval convolution, checking H*(0)=(-1)^r \u03bc(0,1) and the Boolean case against the Eulerian polynomial. Certify any candidate by comparing the degree of its squarefree part with its exact Sturm count of nonpositive roots.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Rank-nine 2-sums are untested. They give a quartic gamma polynomial and let us change the gluing point while holding both unpointed summands fixed.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The common separators exclude the 528 tested quartics, but do not justify another sweep of the same 2-sums. Test three distinct ways to make flag counts heterogeneous at ranks 9\u201313: (1) build laminar matroids by iterating direct sums and truncations, with unequal rank caps on different branches; (2) test split matroids with crossing constraints |I\u2229F\u1d62|\u2264k\u1d62 and |I|\u2264r, imposing |F\u1d62\u2229F\u2c7c|\u2264k\u1d62+k\u2c7c\u2212r to guarantee exchange; (3) test cographic matroids of small graphs with unequal parallel-edge bundles, counting flats up to bundle symmetry via the criterion that deleting a flat leaves no bridges. For each family, a failed normalized Newton inequality for \u0393 is an exact rejection, but passing Newton is inconclusive, so also run Sturm counts. Confirm any hit by reconstructing H* from the incidence recurrence and reporting the explicit matroid, polynomial, square-free degree, and exact real-root count.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "Test three hypotheses in parallel. (1) Complete the 360- and 840-row transversal expansions, starting with support four. If a signed row fails, inspect the full \u0393 at integer enlargements where that row has substantial weight; a failed separator alone is not a hit. (2) Test ranks 9\u201317 for truncations of PG(d\u22121,p\u1d43) \u2295 PG(e\u22121,p\u1d47) with unequal field-growth rates. Use Gaussian subspace counts to compare the degrees and leading coefficients of both sides of each normalized Newton inequality as p grows. A strict asymptotic violation gives a directed search for a finite prime witness. (3) Test the rank-r binary spike represented by [I | I+J] over GF(2), with J all ones. Relax the first k odd-parity transversal circuit-hyperplanes in lexicographic order, for 0 \u2264 k \u2264 2^(r\u22121). Each relaxation makes the same local flag-count change, so \u0393 is affine in k. Use its discriminant to locate root collisions and test integers on both sides, rather than testing only the endpoints. For any hit, specify the matroid and parameters, recompute H* by incidence convolution, and report its square-free degree and exact whole-line Sturm count.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test whether a sum of section polynomials loses real-rootedness even when every summand passes. A trace lift makes that sum the leading coefficient of an actual matroid family, so a nonreal limiting root gives a directed search for a finite witness.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The corank-three search tested three prescribed long lines. The incidence recurrence can cover every simple rank-three seed at fixed ground-set size by optimizing over line counts instead of enumerating matroids.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. A higher-rank overlap gives a test that direct sums and marked 2-sums miss: deleting the shared points removes flats inside the overlap while preserving flats that span it from outside. Both effects can be computed exactly without enumerating points.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the shared-core tests retained only projective subspaces. An arbitrary point set in a projective plane breaks that symmetry, and one exact optimization can test many such restrictions at once.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A spanning PG(3,q) core is the first untested case where point\u2013line\u2013plane flags matter. Averaging over ambient planes reduces the search to eight local profiles per parameter tuple, while q=2 allows an exhaustive check on actual restrictions.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. Rather than enlarge another shared core, test an asymmetric free product: nullity in two right-hand blocks determines which projective flats survive on the left. The two block sizes can grow at different rates while the number of flat types stays bounded at fixed rank.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the corank-three search suggests a tractable next test: move to corank four, where nonrepresentable seeds such as the V\u00e1mos matroid occur. Unequal series-class sizes let different circuit-hyperplanes affect the polynomial differently.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the 58 unresolved free-product triples leave a specific gap: the large-field results do not exclude a collision at a finite field and intermediate block sizes. An exact one-parameter test can cover every size of one block rather than sample a grid.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The 9,984 exact slice certificates still leave one concrete possibility: two block sizes growing together could cause a root collision that varying either size on a tested slice misses.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No explicit counterexample was found. Exact certificates establish distinct negative zeros for all 338 two-block free-product triples tested at ranks 9\u201317, for every prime power q\u22649 and all positive block offsets. Independent certificates for duals of all simple rank-three matroids on 8\u201340 points also support Conjecture 7.3. The evidence favors the conjecture but does not prove it for arbitrary matroids."
+ }
+]

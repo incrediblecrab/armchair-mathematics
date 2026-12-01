@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Join a Fano matroid and a non-Fano matroid through an m-point line whose two attachment points are deleted. Test all m, not just a grid.",
+    "why": "The end matroids survive as minors but require incompatible field characteristics. Deleting the attachment points also distinguishes this family from the projective parallel connections in the log. The line population gives a parameter that can move two gamma roots through a collision.",
+    "compute": "Take successive 2-sums L ⊕₂ U(2,m+2) ⊕₂ R at distinct points of the middle line, with L either Fano or its dual and R either non-Fano or its dual. Define non-Fano by relaxing the Fano line {100,010,110}. Fix any left mark and test every right mark. For each 2-sum, add the two subset ranks and subtract 1 exactly when both subsets span the deleted mark. Enumerate flats and solve CH*=A at m=1,2,3. For m≥2, a flat contains zero, one, or all surviving line points; these flat types are independent of m because two points span the line. A chain can use at most one singleton label, so every flag count, hence G by Theorem 4.9, is affine: G_m=G_2+(m−2)(G_3−G_2).",
+    "progress_signal": "The ranks are 6–8. Isolate the real zeros in m of the leading coefficient and discriminant, test an integer in each occupied interval, and check exceptional integers separately by square-free Sturm. A negative quadratic or cubic discriminant gives an explicit mark and integer m; otherwise the calculation can exclude the entire family."
+  },
+  {
+    "idea": "Test the cographic matroids of K(3,n) with extra edges among the three vertices on the small side, for 4≤n≤8.",
+    "why": "Unlike complete-graph graphic flats, these flats are controlled by which edges remain on cycles, not by a partition's block count. Adding just one edge among the three vertices changes which complementary subgraphs are bridgeless. The ranks reach 17 while exact incidence counts remain small.",
+    "compute": "Label the three vertices a,b,c and add the first k edges of (ab,bc,ca), for k=0,1,2,3. A set F is a cographic flat exactly when its complement B is bridgeless, and rk(F)=|F|+1−c(B), counting isolated vertices in c(B). Store the extra-edge mask of B and the histogram of its n neighborhood masks: empty, ab, ac, bc, abc. Filter for bridges on a representative. Count superflats by distributing each old mask among its allowed submasks with multinomial weights. This gives at most 3^k binom(n+11,11) nested mask allocations per instance before filtering. Use these multiplicities in CH*=A.",
+    "progress_signal": "For Q=G/gcd(G,G′), record deg(Q) and the Sturm variations at −∞ and 0. A variation drop smaller than deg(Q) certifies nonreal roots; return (n,k), the integer coefficients of G, and the variation pair. Full drops exclude exactly the 20 specified graphs."
+  },
+  {
+    "idea": "Look for a field-dependent failure in triangle-boundary matroids built from the six-vertex triangulation of the real projective plane.",
+    "why": "Its ten triangles form a circuit over F₂ but are independent over the rationals. Adding triangles can also complete four-face tetrahedron circuits. This lets one change a large dependence while retaining small local circuits, and compare the same labeled construction across fields.",
+    "compute": "For i<j<k use column e_ij−e_ik+e_jk. Start with T={123,124,135,146,156,236,245,256,345,346}. Add any set S of at most three of the ten remaining triangles. Contract C={123,124} or {123,345}, testing contractions of faces sharing an edge or only a vertex. Over each of F₂ and Q, use rk(X)=rank(columns indexed by X∪C)−2. Each instance has at most 11 surviving elements: enumerate all subset ranks, retain flats by the single-element rank-increase test, and solve CH*=A on the actual flats.",
+    "progress_signal": "These matroids have rank 7 or 8. A negative cubic discriminant, accompanied by the field, S, C, and exact G, certifies failure; verify that case independently by flag counts and Theorem 4.9. If none fails, report the smallest observed disc(G)/G(0)^4 among cubics and its parameters, treating any degree drop separately." 
+  }
+]

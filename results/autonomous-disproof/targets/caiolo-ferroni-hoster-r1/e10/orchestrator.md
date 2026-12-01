@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Bicircular matroids offer a way to test overlapping constraints on arbitrary graphs without enumerating the graphs. Their flag counts admit a forest expansion with only one coefficient polynomial per integer partition of the rank. A failing coefficient can be turned into an explicit matroid candidate.",
+  "hypothesis": {
+    "idea": "On n vertices, put one graph loop at each vertex and m_e copies of each ordinary edge e. Take the bicircular matroid: an edge set is independent iff each connected component has at most one cycle. Test whether the gamma polynomials in its forest expansion have a common interlacer, starting at rank 9.",
+    "why": "In a flat, the unsaturated components are trees; the saturated vertices contain all edges induced on them. Along a flag, record the ordinary edges that enter an unsaturated tree. They form a forest F and contribute weight ∏_{e∈F}m_e. Each tree of F, including each isolated vertex, has one saturation event strictly after all its edge births. Conversely these event times reconstruct the flag. Thus the coefficient depends only on the component sizes λ of F, not its shape.",
+    "compute": "For flag rank jumps d_1,…,d_k, compute the coefficient for λ as [y_1^{d_1}⋯y_k^{d_k}] ∏_{a∈λ} Σ_{j=1}^k y_j(y_1+⋯+y_{j−1})^{a−1}, using the empty zeroth power 1. Apply the paper's incidence-algebra chain expansion to obtain each gamma polynomial C_λ. Check the formula first against direct flat enumeration, then test exact common interlacing rank by rank. If C_λ has nonreal roots, take disjoint stars of sizes λ with every ordinary edge repeated M times: C_λ is the leading coefficient in M. Double M until the full polynomial fails, then certify it from the flat recurrence by exact Sturm counting with multiplicities. If only common interlacing fails, search realizable weighted graphs; that failure alone is not a counterexample."
+  }
+}

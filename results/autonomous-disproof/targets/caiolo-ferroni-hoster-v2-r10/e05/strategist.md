@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search rank-six erections with several different hyperplane types. Start with Q = M(K₄) ⊕ U₂,ₐ ⊕ U₄,₄ for a = 3, 5, 7. Choose up to three proper Q-flats of rank at least six whose pairwise intersections have Q-rank at most four.",
+    "why": "Unlike the spike relaxations, these changes need not move the gamma coefficients in a single direction: a new coatom can contain triangles from K₄, the long line, or both. Rank six makes the collision test a single quadratic discriminant.",
+    "compute": "Retain the Q-flats through rank four. Use the chosen flats as coatoms, together with every rank-five Q-flat not contained in a chosen flat; add a rank-six top. This satisfies the erection criterion: each basis of Tr₅(Q) lies in exactly one coatom, and each coatom contains the closures of its subsets of rank at most four. Starting from Tr₆(Q), cache each single-coatom change to G by Theorem 4.9. These changes add exactly because every affected flag contains just one coatom. Enumerate compatible triples by bitset intersections.",
+    "progress_signal": "Minimize (g₁²−4g₀g₂)/g₁² over the packings. A negative numerator is decisive: publish the selected flats, the three integer coefficients, and an independent reduced-kernel inversion on that lattice. A nonnegative minimum excludes the entire tested packing range."
+  },
+  {
+    "idea": "Test a characteristic-dependent circuit inside a flat of corank at least three. On vertices {∞} ∪ Z/5 take the ten triangles T = {{∞,i,i+1}, {i,i+1,i+3} : i ∈ Z/5}. Put D = {∞,0,1,2}. For L equal to K_D or K_D minus any one edge, add the triangles {v,i,j} for ij in L, with v a new vertex. Use oriented triangle-boundary columns over each of F₂ and F₃.",
+    "why": "T triangulates the projective plane: its ten columns form a circuit over F₂ but are independent over F₃. T remains a flat, and projecting the new columns onto edges incident to v gives a graph incidence matrix of rank three. Thus the dependence changes flags below the coatom level, not just the number of circuit-hyperplanes.",
+    "compute": "There are seven edge choices and at most sixteen columns. Per field, tabulate subset ranks once for the full configuration by modular elimination and reuse them for the deletions. Extract flats by the one-element rank-increase test. Compute H* bottom-up by Propositions 4.6–4.7, convert to G, and apply Sturm's algorithm to R = G/gcd(G,G′).",
+    "progress_signal": "Fewer than deg(R) distinct real roots certifies a nonreal pair, even if G has repeated roots. For a hit, retain the field, omitted edge, integer H*, and Sturm variations at both infinities; reproduce H* by Definition 3.1 inversion. A difference between the two fields alone is not a counterexample."
+  },
+  {
+    "idea": "Test elongations of a partition matroid with a shared nullity budget. Use five blocks of sizes (2,3,a,b,c), with a ≤ b ≤ c from {2,4,16,256,65536}, and k = 2, 3, 4. If s(A) counts occupied blocks, the rank is min(|A|,s(A)+k).",
+    "why": "A flag switches from arbitrary subsets to unions of whole blocks when |A|−s(A) reaches k. The switch can occur at different ranks along different flags. Unequal block sizes change their relative weights without reducing the construction to a single coatom correction.",
+    "compute": "Enumerate flat types by occupancy vectors. A set is flat exactly when |A|−s(A)<k or every occupied block is full. Thus even a block of size 65536 requires only small occupancies and one full-block state. For a fixed upper vector v, the number of lower flats of type u ≤ v is the product of binom(vᵢ,uᵢ). Use these downward multiplicities for flag counts and Theorem 4.9; the 105 parameter choices have gamma degree at most four.",
+    "progress_signal": "Test the principal minors of the Newton-sum Hermite matrix of G over the rationals. A negative minor gives an exact witness: record its index set and value, the block sizes and k, and verify H* by multiplicity-weighted kernel inversion. If all matrices are positive semidefinite, the grid is excluded, including cases with repeated roots."
+  }
+]

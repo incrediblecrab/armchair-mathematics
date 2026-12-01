@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test the one-leaf spider S(15,12,2,1), with arm lengths in edges. It gives a counterexample to both problems at n=31: all 6,842 partition types occur, and the coefficient is +7.",
+    "why": "Spiders lose no generality for Problem 4.6. Straightening each branch at a degree-4 vertex into a path preserves every realizable type: lay the noncentral blocks consecutively from each arm tip, leaving the unused prefixes for the central block. The chosen spider has just one leaf adjacent to its hub.",
+    "compute": "For each decreasing partition λ of 31, discard its largest part and pack the rest into capacities c=(15,12,2,1). Use B([],c)=1 and B([x]+R,c)=max B(R,c−x·unit_i) over i with c_i≥x, taking an empty maximum as 0. The unused prefixes plus the hub realize the discarded part. The exact coverage sum is 6,842=p(31). For the coefficient, let m_v count edges whose side away from v has even order, and I_v indicate that every branch at v has even order. Marking a vertex of the odd block in Theorem 4.1 gives C=Σ_v (−1)^(k+m_v)(1−I_v·2^deg(v)), k=(n−3)/2: eligible cut sets are subsets of those m_v edges, and the subtraction removes singleton marked blocks.",
+    "progress_signal": "The marked-vertex sum is −1+(30+2)−(22+2)=7. Retaining one successful bin choice per recursion step reconstructs an explicit edge-cut witness for every type."
+  },
+  {
+    "idea": "Test a caterpillar that satisfies the proposed leaf condition but violates the coefficient sign. Take a path with 8 edges left of a hub and 11 right of it; attach two leaves to the hub and one to its immediate right neighbor. This gives n=23 and coefficient +5.",
+    "why": "The extra leaf changes the parity contribution of the long right tail without removing the hub's cherry. Unlike the spider, this example separates Problem 4.9 from Problem 4.6.",
+    "compute": "For types with no ones, every attached leaf must stay with its neighbor. Contracting them gives a weighted path with exactly three forbidden boundary positions F={9,10,12}, measured from the left. For each part multiset M use D(empty)=true and D(M)=(sum(M) not in F) AND any(D(M−{x}) for x in M). This tests whether some ordering avoids every forbidden boundary. All p(23)−p(22)=253 no-singleton types pass. These suffice: merge any singleton parts into another part, realize the coarsening, then peel singleton leaves from that connected block. The marked-vertex formula in the first entry gives C=3−14−2+18=5.",
+    "progress_signal": "The 253 successful orderings certify CPET; each partial sum specifies a spine cut. The unique degree-4 vertex has two leaf neighbors, so +5 refutes 4.9 independently of the failure of 4.6."
+  },
+  {
+    "idea": "Search noncaterpillars obtained by forking both long arms of the known CPET spider S(6m,6m−2,1,1). Start at m=3: replace the 18-vertex arm by a stem of 7 edges ending in tines of 3 and 8 edges, and the 16-vertex arm by a stem of 1 edge ending in tines of 3 and 12 edges.",
+    "why": "This retains the known CPET branch sizes at the hub while changing the internal cut choices on both sides. The n=37 seed already has coefficient +15 by the marked-vertex sum; CPET is the only unresolved test. It cannot be checked by the caterpillar's boundary-ordering criterion.",
+    "compute": "Try m=2,3 and independently vary each stem length j over {1,3,5,7}, using tine lengths 3 and A−j−3 for arm size A and requiring the latter length to be at least 2. Reject missing two-part types first. For each remaining no-singleton target, run a rooted-tree DP storing the open root-component size and the multiset of closed sizes. At a child edge either join the open components or cut and record the child's size; discard states exceeding target multiplicities. At the root close the last component and require exact equality.",
+    "progress_signal": "For the seed, verify +15=3−4+16, where the last two terms are the forked-arm contributions. A successful root state for every target, with predecessor cuts retained, certifies a noncaterpillar counterexample; a single missing type rejects the parameter."
+  }
+]

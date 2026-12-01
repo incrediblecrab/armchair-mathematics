@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search connected rank-9-and-higher matroids that violate Ingleton’s inequality. Four blocks suffice to impose crossing rank constraints that no linear representation can realize, while still allowing an exact flat recurrence. This tests a broader family than further lifts or truncations of a fixed Vámos block.",
+  "hypothesis": {
+    "idea": "Use four disjoint blocks of sizes n_i and an integer-valued, normalized, monotone submodular function f on subsets of [4], with n_i ≥ f({i}). For occupancy s define R(s)=min_J(f(J)+Σ_{i∉J}s_i). This is the rank function of an explicit matroid. Target profiles with f(12)+f(13)+f(14)+f(23)+f(24) < f(1)+f(2)+f(34)+f(123)+f(124), varying the pair and triple capacities as well as the block sizes.",
+    "why": "The strict inequality guarantees nonrepresentability because the rank of each union of whole blocks J is exactly f(J). Unlike a search varying only block sizes, changing f can change which constraints remain active after contracting a flat. Prioritize profiles where two incomparable tight sets survive as distinct constraints in the contraction.",
+    "compute": "Start at rank 9 with f(J)=2v(J)+1 for nonempty J, where v is 2 on singletons, 3 on pairs except v(34)=4, and 4 on larger sets. Generate nearby feasible integer profiles in ranks 9–18, retaining strict Ingleton violation and breaking the seed symmetry. Enumerate flat occupancies s by requiring R(s+e_i)>R(s) whenever s_i<n_i; the number of extensions from s to u≥s is ∏_i binom(n_i−s_i,u_i−s_i). Use these counts in the logged incidence recurrence. Screen by gamma-root separation, but certify a failure only with explicit f and n, the exact H*, and a square-free Sturm count with multiplicities showing fewer than deg(H*) nonpositive real zeros."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The rank-seven Gaussian product passed, but its rank-nine analogue has a quartic gamma polynomial and remains untested. Run that controlled comparison alongside two families where unequal densities change flag counts in different ways.",
+  "hypothesis": {
+    "idea": "A failure may require unequal densities at different ranks or among hyperplanes of the same rank. Test Gaussian products, nested matroids, and paving matroids separately.",
+    "why": "Gaussian products allow two independent growth rates. Nested matroids concentrate elements along a chain of flats. Paving matroids keep every flat below rank r−1 unchanged while varying the hyperplanes, so any failure there can be traced to explicit flag-count corrections.",
+    "compute": "1. For the rank-nine truncation of PG(4,q) ⊕ PG(4,s), compute the gamma quartic by Gaussian flag counts. Test q=2^a, s=2^b for 1≤a≤b≤12, including unequal growth rates. 2. At ranks 7, 9, and 11, build nested matroids by adjoining one coloop at each rank and making free extensions at two or three selected ranks. Vary their counts independently over {1,2,4,8,16,32}; aggregate flags by block-permutation orbits. 3. At the same ranks, construct paving matroids with two unequal exceptional hyperplanes A,B, varying |A∩B| from 0 to r−2 and allowing elements outside their union. Count flags from the uniform matroid by replacing the (r−1)-subsets inside each block with one hyperplane. In all three searches, test the gamma polynomial for a negative principal Hermite minor, not just a negative discriminant: two nonreal conjugate pairs can give a positive discriminant. For any hit, retain the exact parameters and recompute H* by signed-reversed characteristic-kernel inversion before reporting the polynomial and minor."
+  }
+}

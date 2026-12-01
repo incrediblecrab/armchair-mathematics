@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The simple rank-three search stopped one point before its first quartic test. Run that benchmark alongside two families where a flag can encounter nested defects, a mechanism the single-line histogram cannot detect.",
+  "hypothesis": {
+    "idea": "Test duals of three families in parallel: simple rank-three matroids on 12 points, parallel extensions of rank-three matroids, and rank-four point configurations supported on two intersecting projective planes.",
+    "why": "The first branch can finish a bounded case. The second isolates the effect of multiplicity: doubling a point on a long line creates a rank-one cyclic flat inside a rank-two cyclic flat. The third tests nested line and plane defects without parallel elements. All three admit exact computations on modest ground sets.",
+    "compute": "1. Enumerate the surviving 12-point line histograms and count quartic gamma roots by Sturm's theorem. For any failure, realize the histogram as an explicit line system before claiming a candidate. 2. Start with the Fano plane and the two-long-line minimizers from the log. Vary parallel-class sizes, prioritizing the intersection point versus points on just one line. For class sizes a_i, encode a dual flat by complement counts b_i and support S. It is a flat exactly when no i with b_i=1 is a coloop of the core restricted to S. Its dual rank is sum(a_i-b_i)-3+rk(S); downward moves b to c have multiplicity product_i binom(b_i,c_i). Use these counts in the logged recurrence. 3. In PG(3,3), take 11–16 points from the planes X_0=0 and X_1=0, varying the number on their common line and the split off it. Use coordinate ranks to compute the dual flat lattice. For any candidate from any branch, recompute H* on the explicit labeled matroid and give an exact root count with multiplicities, not just a discriminant."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "log": "Conjecture 1 is false as written: feasibility of (24) does not imply attainment. The scalar report gives an exact counterexample. For B=[1/2] and H=[1], the feasible powers are precisely π>3, so their infimum is 3 and no optimizer exists. The corresponding source A=[2] is strictly unstable and satisfies the distinct-eigenvalue assumption. In (24), power is the objective; (20) identifies p=π in this instance.\n\nThe obstruction is general. At Π=0, substitution and uniqueness in (23) give J=−ΓᵀΓ, so every feasible allocation has positive trace. For fixed Γ, the unique Lyapunov solution depends continuously on Π. Thus if J≻0 at Π, it remains positive definite at tΠ for t<1 sufficiently close to 1, with strictly smaller trace.\n\nThis refutes optimizer existence, not the proposed sparsity principle: the scalar minimizing sequence is already sparse. The meaningful next question is whether requiring exactly one nonzero entry per column changes the infimum; the report supplies no counterexample to that reformulation.",
+  "candidate": {
+    "construction": "Take n=k=1, B=[1/2], H=[1], corresponding to A=[2]. Write Γ=[γ], Π=[π], and J=[j]. For each integer m≥1 choose γ=1 and π=3+1/m.",
+    "claimed_certificate": "Equation (23) becomes j=j/4−γ²/(1+π)+γ²/4, hence 3(1+π)j=(π−3)γ². For π≥0 this gives j>0 exactly when π>3 and γ≠0. The proposed sequence has j=1/[3(4m+1)]>0 and trace tending to 3. At π=3 every γ gives j=0, so the infimum is not attained."
+  }
+}

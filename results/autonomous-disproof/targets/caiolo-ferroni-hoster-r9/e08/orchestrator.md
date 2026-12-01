@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test spikes with unequal leg sizes and independently relaxed circuit-hyperplanes. Unlike the gain-cycle family, every two doubled legs form a four-circuit, even on disjoint supports. This gives nonpaving lower intervals while allowing an exponentially large family of relaxations to be tested through one affine polynomial pencil.",
+  "hypothesis": {
+    "idea": "Over F_p take independent vectors v_1,...,v_{r-1},t, put v_r=-sum_{i<r}v_i, and use columns v_i+a t for a in A_i={0,...,s_i-1}, with 2<=s_i<=p. Every transversal with sum_i a_i=0 is a circuit-hyperplane. If there are B such transversals, relax the first k in lexicographic order, for any integer 0<=k<=B.",
+    "why": "Each relaxation replaces one size-r hyperplane by its r facets and leaves all flats below rank r-1 unchanged. Thus G_k=G_0+k Delta_r exactly, even after multiple relaxations. A collision can occur at an interior k despite real-rooted endpoints, and unequal leg sizes vary G_0 without changing the direction Delta_r.",
+    "compute": "Start with ranks 7–20 and two leg sizes, 2 and p, varying the number of large legs. Compute G_0 by grouping proper flats according to whether their span contains t: those that do are unions of full legs; the others select at most one point per leg. For lower flag ranks T ending at j (j=0 for the empty flag), each relaxation adds (r-j-1) binom(r,j) times the gap multinomial to f(T union {r-1}); all flags omitting r-1 are unchanged. Isolate real zeros in k of the discriminant and leading coefficient of G_k, then test one feasible integer per cell and every feasible integral boundary. For any failure, reconstruct the specified relaxed matroid, compute H* independently via QH*=Z, and certify the root deficit by square-free Sturm counts."
+  }
+}
