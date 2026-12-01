@@ -28,6 +28,8 @@ In the B0 sandbox runs, GPT-6.2 Astra found no counterexample in 8 attempts give
 
 **What counts as "no human in the loop".** The standard for this experiment: the only human input is the conjecture (its paper, arXiv:2605.28474v1); every later step is decided by the AI system, fixed in advance. By that standard the runs fall into two groups. Autonomous: B0, B3, B4, B6 (the cards were written by a model never shown the conjecture), the teams T0–T7 and the swarm (its lenses were model-written; it was also given a summary of what earlier model runs had excluded). Human-assisted: B1 and B2 (given the construction paper), B5 and B7 (a recall prompt written by us that points at constructions breaking inequalities for matroid invariants), and B7 and the synthesis round, which we added after seeing where earlier runs fell short. The headline result uses the autonomous group only.
 
+The human-assisted synthesis round (12 Astra synthesizers reading every earlier no-paper log and final answer, [harness](harness/synth.py), [final report](runs/synth/final.md)) tested 12 combined families and found no counterexample; none of the 12 merged hyperplanes along lifted rank-metric codes, and only one added free points (as coloops on a different core), so pooling the runs did not produce the missing combination.
+
 A [frozen, fully autonomous pipeline](../autonomous-disproof) is now being tested on this conjecture and six held-out conjectures.
 
 **Without the construction paper (December 1, 2026).** Every arm below withholds the construction paper and keeps the conjecture paper; all are GPT-6.2 Astra. No run produced a counterexample, and the judge marked none correct.
