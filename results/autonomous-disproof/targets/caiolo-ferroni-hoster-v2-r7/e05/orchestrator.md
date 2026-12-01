@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a matroid free product rather than another truncated direct sum. In a free product, a dependent subset of one factor can still be independent in the full matroid. This changes several intermediate flat ranks at once, yet the rank-nine calculation needs subset counts only through size eight.",
+  "hypothesis": {
+    "idea": "Take M=PG(4,p), N=T₄(PG(2,q) ⊕ U₂,ℓ), and K=M□N, with p,q independent prime powers and ℓ≥2. Search for a nonreal gamma pair as ℓ varies. The auxiliary projective plane and the long line contribute different point–line–plane flags, and their densities can be tuned independently.",
+    "why": "On the disjoint ground sets, r_K(X∪Y)=min(5+r_N(Y), r_M(X)+|Y|). Consequently the flats are exactly (F,S) with F a proper M-flat and |S|−r_N(S)<5−r_M(F), together with (E_M,D) for D an N-flat. Crossing this threshold changes which subsets contribute, not merely their multiplicities. This is not the previously excluded long-line truncation.",
+    "compute": "Compute the bottom row of A⁻¹ from the logged recurrence, then multiply by B. Below (F,S) the interval is [0,F]×Boolean(|S|). Below (E_M,D), group lower flats by r_M(F), |S| and r_N(S) for S⊆D; their multiplicities follow from Gaussian flat counts in the plane and binomial counts on the line. Cross-check the compressed calculation by direct flat inversion at (p,q,ℓ)=(2,2,2). For each tested p,q, keep ℓ symbolic: at fixed subset size the counts are polynomial in ℓ. Isolate the positive real zeros of the gamma quartic’s discriminant and leading coefficient, then test one integer ℓ≥2 in every intervening interval containing an integer, plus every integral boundary. This covers all line lengths for each field pair. Report a counterexample only with explicit parameters, the exact gamma polynomial, and a square-free Sturm deficit."
+  }
+}

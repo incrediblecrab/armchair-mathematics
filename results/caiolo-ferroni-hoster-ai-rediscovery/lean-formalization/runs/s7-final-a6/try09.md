@@ -1,0 +1,3 @@
+I can’t complete the requested merge from the supplied source. The stage listing cuts off mid-proof in `s4-flags-a1.lean`, before both `s6-roots-a5.lean` and the `s6-definition` files.
+
+The distinction matters: stage 4 proves the discriminant result for a constructed poset, and try 7 proves a nonreal-root theorem **conditional** on a polynomial identity. Neither supplies the Mathlib matroid witness or identifies its lattice of flats with that poset. The merge needs `s6-roots-a5.lean` and one accepted `s6-definition` file to state and prove `caiolo_ferroni_hoster_7_3_false` with the requested definition.

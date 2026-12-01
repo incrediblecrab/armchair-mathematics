@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but gain expansions of incomplete graphs offer a new test: their leading gamma polynomial can be computed from an ordinary graphic matroid before constructing any expanded lattice. A nonreal root of that limit would guarantee a finite counterexample.",
+  "hypothesis": {
+    "idea": "For a connected simple graph D on n vertices, take the complex vector matroid on all e_i and all e_i−ζ^a e_j for ij in E(D), 0≤a<m, with ζ a primitive mth root of unity. Search for failure first on graphs with several internally disjoint paths of unequal lengths between two terminals.",
+    "why": "The coefficient of m^(n−1) in the gamma polynomial is L_D(t)=Σ_S β_D([n−2]∖S)t^|S|, over nonconsecutive S⊆[n−2], with β_D from the graphic flat lattice. Indeed, a flag attains phase degree n−1 only by reaching a coatom where all coordinates are proportional and none is forced to zero: merging k live blocks earns k−1 phase choices in the exponent, while forcing blocks to zero earns none. There are m^(n−1) such coatoms, each with lower interval L(M(D)). Unlike the ordinary graphic gamma test, L_D allows S to contain the last internal graphic rank.",
+    "compute": "Screen L_D by exact squarefree Sturm counts, starting with connected graph-atlas graphs and then unequal-path theta graphs through 12 vertices. If a limit fails, double integer m until the finite polynomial fails. Compute it from B⁻¹Z on flat types (zero set, partition of the remaining vertices into connected blocks): a coarsening has multiplicity ∏_C m^(k_C−1), where C runs over surviving coarse blocks and k_C counts their fine blocks. Also test finite m for repeated-root limits, where continuity alone is inconclusive. Report a counterexample only with D, m, the exact finite polynomial, and its Sturm certificate."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The three-line experiments varied only the number of triples. For duals of simple rank-three matroids, the entire search can be reduced to the line-size histogram. This makes it possible to test mixtures of many line sizes at growing rank without enumerating their lattices of flats.",
+  "hypothesis": {
+    "idea": "Test whether the gamma polynomials for different line sizes have a common interlacing at fixed ground-set size n. If not, search for a realizable line-size mixture with nonreal roots.",
+    "why": "The first two points of a permutation determine a unique line. Conditional on its size s, the third rank increase occurs at the first point outside that line, so the rank-sequence distribution depends only on the line counts b_s, with weights b_s·binom(s,2)/binom(n,2). Duality reverses and complements each rank sequence. Flag counts are linear in the rank-sequence distribution, and H*=L⁻¹Z is linear in flag counts.",
+    "compute": "Let U=U_{3,n}, let N_s be the rank-three matroid with one s-point line and all other lines of size two, and write G(M) for the dual Chow gamma polynomial of M (not of M*). Compute P=G(U*) and Q_s=P+[binom(n,2)/binom(s,2)]·(G(N_s*)−P), with Q_2=P. The two point classes of N_s suffice for exact orbit-compressed inversion. Test the Q_s for common negative-root separators: G(M*) is their convex combination with the weights above. If separation fails, search integer histograms, enforcing that after fixing a longest line of size l every other line has size at most n−l+1. Realize promising histograms by explicit blocks meeting pairwise in at most one point, filling uncovered pairs with two-point lines. Count a failure only after independent defining-kernel inversion on that matroid and an exact Sturm certificate."
+  }
+}

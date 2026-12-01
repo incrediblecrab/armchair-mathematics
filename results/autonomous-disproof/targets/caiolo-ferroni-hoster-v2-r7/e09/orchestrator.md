@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search rank-nine erections of a nonpaving truncation. A flag can detect both a low-rank dependency and the hyperplane containing it. Once the lower flats are fixed, the gamma polynomial is affine in the hyperplane choices, so an integer program can target a necessary condition for real-rootedness rather than another guessed separator.",
+  "hypothesis": {
+    "idea": "Start with N equal to the direct sum of three copies of the cycle matroid of K4 and three coloops. For each symmetry type of flat F of rank 4 through 7 meeting at least two summands, form the principal truncation Q with rank function r_Q(S)=min(r_N(S),r_N(S∪F)−1). Search for a failure among rank-nine matroids with truncation T₈(Q).",
+    "why": "In each K4, a triangle and a pair of disjoint edges are both rank-two flats but have different restrictions. The choice of F and the subsequent hyperplane choices can therefore vary which lower incidences occur inside a hyperplane, not just its rank.",
+    "compute": "Select proper Q-flats H of rank at least 9, with each rank-eight Q-flat contained in at most one selected H. Use the selected H and all uncovered rank-eight flats as hyperplanes. This gives a valid erection: each basis of T₈(Q) is covered exactly once, and every proposed hyperplane is closed under spans of rank at most seven. Compute the baseline G for T₉(Q) and the correction for each single H by incidence inversion; corrections add because a flag uses at most one hyperplane. At rational t<0, search over packings, signs s=±1 and positive rational λ for sG(t)>|G′(t)|/λ and sG″(t)>λ|G′(t)|. For fixed t,s,λ these are linear constraints and imply G′(t)²−G(t)G″(t)<0, impossible for a real-rooted polynomial. For any hit, record F and the selected flats, recompute G directly on the resulting lattice, and give the exact squarefree Sturm deficit. An infeasible grid is not an exclusion."
+  }
+}

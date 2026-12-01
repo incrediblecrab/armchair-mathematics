@@ -22,7 +22,7 @@ On that axis this run sits at the end no source above reaches: no human input af
 - The counterexample to Conjecture 7.3 of Caiolo, Ferroni and Hoster (arXiv:2605.28474) was found by people in November 2026 and recorded in [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster), adapting the construction of Bérczi, Coron, Eur and Li ([arXiv:2610.17135](https://arxiv.org/abs/2610.17135)). Our runs rediscover it; they do not discover it.
 - The real-rootedness of dual Chow polynomials of paving matroids, which several of our no-paper runs re-derived, is published: [arXiv:2611.40956](https://arxiv.org/abs/2611.40956).
 - Mining recent papers for open conjectures and attacking them with language models is established: the Find, Attempt and Recommend pipeline ([arXiv:2608.16977](https://www.alphaxiv.org/abs/2608.16977)), Count Ex Machina's library of model-found counterexamples ([arXiv:2608.29595](https://arxiv.org/pdf/2608.29595)), and case studies such as Goemans's unsplittable-flow conjecture ([arXiv:2611.23244](https://arxiv.org/pdf/2611.23244)). Our arXiv sweeps belong to this line.
-- A Lean formalization of this counterexample family is reported by solved-conjectures. Ours (../caiolo-ferroni-hoster-lean) is independent of it (its formalizers never saw that Lean), not first.
+- A Lean formalization of this counterexample family is reported by solved-conjectures. Ours (../caiolo-ferroni-hoster-ai-rediscovery/lean-formalization) is independent of it (its formalizers never saw that Lean), not first.
 
 ## Possibly new (no prior instance found)
 

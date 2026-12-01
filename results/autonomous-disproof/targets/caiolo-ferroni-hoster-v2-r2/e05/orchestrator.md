@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Duals of simple rank-3 matroids offer a high-rank search without high-rank lattice enumeration. At fixed ground-set size, the entire dual Chow polynomial is affine in the line-size histogram. This makes it possible to target root collisions rather than sample isolated arrangements.",
+  "hypothesis": {
+    "idea": "Look for a counterexample among M=N*, where N has one or two long lines and a variable packing of shorter lines. Specify the lines of size at least 3 by explicit blocks meeting pairwise in at most one point; all uncovered pairs are two-point lines. Require at least two points outside each line.",
+    "why": "A flat Z of M is the complement of a coloop-free subset S of N. If S spans N, the interval below Z is Boolean. If S consists of k≥3 points on an s-point line, then M restricted to Z is the direct sum of a free matroid on s−k points and U(n−s−1,n−s). Thus every proper-flat contribution depends only on n, k and s, not on the arrangement of the lines.",
+    "compute": "Write h_s for the number of s-point lines. For k≥4 the number of spanning coloop-free k-subsets is binom(n,k)−Σ_s h_s[binom(s,k)+(n−s)binom(s,k−1)]: a spanning k-subset with a coloop has exactly one, and its other points determine a unique line. Collinear cyclic k-subsets contribute h_s binom(s,k) for k≥3. Precompute D=C⁻¹ on the Boolean and free-plus-uniform intervals, then use H*=Σ_{Z<top} D_{0Z}(A_g−C_g), g=rank(M)−rank(Z). At each n this gives an affine gamma polynomial in h_s. Search realizable block packings by adding, removing or replacing blocks, prioritizing the smallest normalized gap between adjacent gamma roots. Test promising histograms by exact square-free Sturm counts. Confirm any failure with the explicit block list and a second incidence recursion."
+  }
+}

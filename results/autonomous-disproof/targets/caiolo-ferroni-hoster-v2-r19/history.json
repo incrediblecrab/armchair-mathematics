@@ -47,5 +47,26 @@
   "reason": "The proposed two-coordinate affine restriction is already covered by the empty-seed planar lift with T = {[1:a:b]}. Pointed spike relaxations offer a genuinely different test: two matroids with the same unpointed polynomial can affect a 2-sum differently, and the entire parameter range can be searched exactly.",
   "confirmed": false,
   "sandbox_runs": 48
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The paving result does not cover duals of paving matroids. Duals of simple rank-three matroids are a tractable high-rank test: their entire dual Chow polynomial is determined by the histogram of line sizes, so one computation can cover many nonisomorphic matroids.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The rank-three exclusion assumes N is simple. Two lines of a nonsimple rank-three matroid can share a large parallel class, so two actual 12-element lines can coexist on 15 elements. Simplifying N before dualizing would discard the resulting series extensions in N*. This tests the mechanism behind the fractional near-miss without treating its histogram as realizable.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The (9;3,3) pencil passes, but it has rank-four lifts with the same contraction and different flat lattices. Dualizing gives one-element extensions of the tested matroid without changing its rank. This isolates a change the pencil search could not detect.",
+  "confirmed": false,
+  "sandbox_runs": 59
  }
 ]

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Vary the number of points on each coordinate line according to a graph. Dense lines can form a clique, a cycle, or disjoint pairs, so graphs with the same number of dense lines give a controlled test of whether their intersections drive a root collision. Exact flat counts need not enumerate the points.",
+  "hypothesis": {
+    "idea": "For a graph D on [r] and positive integers d,u, let m=du and let C_k be the complex kth roots of unity. Take the column matroid of all e_i and all e_i−g e_j for i<j, with g ranging over C_m on edges of D and C_d on nonedges. Test every unlabeled D in ranks 5 and 6 first.",
+    "why": "The ratio u varies the density contrast independently of the baseline d. In ranks 5 and 6 the gamma polynomial is quadratic, so its discriminant gives an exact collision test. The flat multiplicities are polynomial in d and u, allowing large contrasts to be tested without building large lattices.",
+    "compute": "Describe a flat by its annihilator: coordinates vanish on a zero block; on each remaining block B they equal phases times one free variable. Partition B by equal phase cosets modulo C_d. For a fixed partition into k classes, the block is realizable exactly when D[B] together with the cliques on those classes is connected. Its multiplicity modulo common phase is d^(|B|−1) times the falling factorial (u−1)_(k−1). To enumerate lower flats, split each nonzero block into connected parts of this same graph, inheriting phases; independently refine the zero block using the original rule. Use rank r minus the number of nonzero blocks and the logged W inversion. Search the resulting quadratic discriminants in d,u, including their leading terms as u grows. For any negative value, rebuild H* from the explicit columns and certify the root deficit exactly; otherwise extend the closest graph patterns to ranks 7 and 8 and use Sturm counts."
+  }
+}

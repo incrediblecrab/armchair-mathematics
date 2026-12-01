@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the ordinary paving proof does not cover its finite-geometric analogue: the lower flats are projective rather than Boolean. This family permits an exact search over attainable hyperplane counts, not just a bound on the discriminant.",
+  "hypothesis": {
+    "idea": "Start with the rank-r truncation of PG(n−1,q), and put m=r−1. Choose k subspaces of vector dimension h>m meeting pairwise in dimension at most m−1. Replace all m-dimensional hyperplanes contained in each chosen subspace by that subspace as a single hyperplane. Keep all flats of dimension below m. This defines a matroid: every m-space lies in exactly one resulting hyperplane, so the hyperplanes above each (m−1)-flat partition the points outside it.",
+    "why": "For n≥2h, every integer k from 0 to q^{m(n−h)} is attainable. Take K=F_{q^{n−h}}, an h-dimensional F_q-subspace U of K, and use graphs in U⊕K of maps f(z)=Σ_{i=0}^{m−1}a_i z^{q^i}, with a_i in K. Distinct graphs intersect in dimension at most m−1 by the ordinary polynomial degree bound. Thus an integer parameter yielding a root deficit immediately specifies a witness: take the first k coefficient tuples in a fixed order.",
+    "compute": "Write C(a,m) for the Gaussian binomial and J_m(a) for the bottom-to-top entry of W⁻¹ on the rank-m truncation of PG(a−1,q). The hyperplane-minus-truncation identity gives H*=[C(n,m)−kC(h,m)]J_m(m)+kJ_m(h)−J_m(n). Compute J by Gaussian flat counts. Start with q=2,3,5, ranks 5–16, h=r,…,r+3 and n=2h,2h+1. For each tuple the gamma polynomial is affine in k: isolate the parameter values where its discriminant, leading coefficient or constant coefficient vanishes, then Sturm-test an attainable integer in each open cell and every attainable integral boundary separately. Require any failure to reproduce by direct W convolution on the specified flat types."
+  }
+}

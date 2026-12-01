@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a shared rank-two flat where the sparse blocks interact with each other, not just with the projective core. Two blocks can each span one direction on the shared line; whether those directions coincide changes the rank of their union. This gives a tunable interaction in an actual matroid, with an exact rank formula.",
+  "hypothesis": {
+    "idea": "Over F_q, q=2^k, take a core PG(d−1,q) with a distinguished vector plane L. Attach two rank-s binary spikes, represented by the columns e_i and e_i+1 where 1 is the all-ones vector. In each spike identify span(e_1+e_2,e_2+e_3) with L, keeping all dimensions outside L independent across blocks. Delete the core points on L. For s≥4 no spike column is deleted. Vary how many of the three binary directions on L coincide between the two spikes.",
+    "why": "A spike subset can meet L in zero, one of its three binary directions, or all of L. Any triple of distinct projective directions is realizable by choosing the identification with L, since PGL(2,q) is transitive on ordered triples. Thus overlap sizes from zero to three, when feasible, change mixed flags without changing either spike or the dense core.",
+    "compute": "Start with d=3,…,6, s=4,…,6, q=2,4,8,16, all feasible overlaps, and truncations from rank 6 through d+2(s−2). For a selected subset let W_i be its span in block i and T_i=W_i∩L, including the core as block 0. Its exact rank is Σ_i(dim W_i−dim T_i)+dim(Σ_i T_i). Enumerate spike closures directly; compress core subspaces by dimension and trace on L using Gaussian containment counts. Compute H* by the incidence recurrence and test G by exact Sturm counts, not discriminant sign alone above degree two. For any failure record the field, direction triples, truncation rank, polynomial, and an independent rank-selected flag check."
+  }
+}

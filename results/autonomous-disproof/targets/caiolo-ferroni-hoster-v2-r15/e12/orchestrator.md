@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a family where dense lines overlap according to an arbitrary graph. Unlike compatible splits, one flag can encounter several overlaps. The line size is an unbounded integer parameter, yet the upper intervals have an exact recursion on smaller graphs.",
+  "hypothesis": {
+    "idea": "For a simple graph G on r vertices and integer g≥1, take the complex vector matroid on the columns e_i and e_i−ζ^a e_j for ij∈E(G), 0≤a<g, with ζ a primitive g-th root of unity. Start at rank 9 with two cliques joined by a matching, two cliques sharing a clique, and complete bipartite graphs with selected edges added inside one part. These vary how the dense lines meet without changing rank.",
+    "why": "A flat is specified by a zero set Z and a partition of the remaining vertices into k blocks, each inducing a connected subgraph. Its rank is r−k. For fixed Z and partition there are exactly g^(r−|Z|−k) flats: vertex phases in each block are determined up to a common phase. Every one has the same simplified contraction, obtained by deleting Z and contracting each block to a vertex. Thus a single symbolic computation covers all g, including sizes far beyond explicit column enumeration.",
+    "compute": "Memoize H_G(x,g) by quotient graph, starting with H_empty=1. From AH*=V, start H_G at (−x)^r and subtract g^(r−|Z|−k)(−1)^(r−k)(1+x+⋯+x^(r−k))H_quotient for every pattern of positive rank, including the top. Convert to gamma and screen integer g by exact Sturm counts. For promising graphs, isolate the positive real zeros of the gamma discriminant and leading coefficient in g; test an integer in each resulting interval that contains one, plus exceptional integer parameters. A candidate must name G and g and reproduce the polynomial by direct reduced-kernel inversion, with a whole-line Sturm count below its squarefree degree."
+  }
+}

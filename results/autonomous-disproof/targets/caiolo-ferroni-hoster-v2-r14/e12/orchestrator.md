@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test projective geometries glued along a common flat, then delete the entire shared flat. This changes incidences at several ranks, unlike disjoint-leg packings, but still permits exact kernel inversion without enumerating points. The rank-one gluing also allows the field sizes on different branches to vary independently.",
+  "hypothesis": {
+    "idea": "Write V=S⊕A₁⊕⋯⊕Aₕ over F_q, with dim S=k and dim Aᵢ=aᵢ. Take M on the points of ⋃ᵢ PG(S⊕Aᵢ) outside PG(S). Test H* of M itself. For k=1 also use branch fields qᵢ=2^{eᵢ} inside a common extension, with a shared coordinate point. With two branches this deletion is a matroid 2-sum.",
+    "why": "Deletion removes exactly the nonzero flats lying wholly in S from the original flat poset: in any branch subspace not contained in S, its off-core points still span it. Thus the bottom interval changes, but every upper interval above a surviving nonzero flat is unchanged. This isolates the effect of deleting the core and gives an undeleted control at the same parameters.",
+    "compute": "Index original flats by t=dim(F∩S) and bᵢ=dim(proj_{Aᵢ} F), using F for the span. Their multiplicity is [k choose t]_q ∏ᵢ [aᵢ choose bᵢ]_q q^{(k−t)bᵢ}, with Gaussian binomials. For k=1 use qᵢ in each branch factor. For the deleted model retain the bottom and types with Σbᵢ>0. A surviving nonzero type has lower interval given by the deleted model (t;bᵢ) and upper interval by the undeleted model (k−t;aᵢ−bᵢ). Use these counts to compute μ, the reversed sign-twisted characteristic kernel, and H* by convolution. Start with two and three branches, ranks 5–24, k=1,2,3 and q=2,3,4; at k=1 prioritize unequal eᵢ in {1,2,4,8}, testing both a large field on a short branch and on a long one. Use exact Sturm counts on the squarefree part after stripping any zero root. For a deficit, report the smallest parameter tuple found, its polynomial, and the endpoint variations."
+  }
+}

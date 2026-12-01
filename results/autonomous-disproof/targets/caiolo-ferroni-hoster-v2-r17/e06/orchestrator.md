@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Change the hyperplanes rather than delete more points. A finite-field packing can merge nearly all rank-(r−1) flats while leaving every lower flat intact. Two block sizes give an exactly realizable triangle of gamma polynomials, so a failed real-root test need not be reverse-engineered into a matroid.",
+  "hypothesis": {
+    "idea": "Start with the rank-r truncation of PG(2h−1,q), with h≥r+1. In F_(q^h)^2 take the L=q^(h(r−1)) graphs of maps f(u)=Σ_{i=0}^{r−2} a_i u^(q^i). Keep a graphs whole, restrict b other graphs to a fixed (h−1)-dimensional domain, and discard the rest. Make each chosen block a hyperplane, replacing all ordinary (r−1)-spaces inside it. Test all mixtures a+b≤L, especially near full packing.",
+    "why": "Distinct graphs meet in dimension at most r−2 by the root bound for a nonzero linearized polynomial. Thus each independent (r−1)-set has a unique prescribed hyperplane: its block if covered, its span otherwise. This gives matroid augmentation and realizes every integer pair in the triangle. At full packing every (r−1)-space projecting injectively to the first coordinate is covered, so this is not a small perturbation.",
+    "compute": "Let F_d(J) count flags of dimensions J in a d-space, by Gaussian binomials. Flags avoiding rank r−1 are unchanged. For J⊆[r−2], each d-block changes f(J∪{r−1}) by F_d(J)−[d choose r−1]_q F_(r−1)(J). Compute the three vertex gamma polynomials using d=h,h−1. Start with q=2,3,5, ranks 5–16, and h=r+1,r+2,2r. An exact common interlacing certifies the whole triangle at once. Where it fails, isolate discriminant and leading-coefficient zeros along vertex edges and test integer parameters in the resulting intervals rather than sampling fractions of L. For any failure, specify the blocks by lexicographic coefficient order, recompute H* by kernel inversion, and certify a nonreal pair by a multiplicity-aware Sturm count."
+  }
+}

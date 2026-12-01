@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test Higgs lifts between projective geometries over two different fields. The lift parameter moves the first affected flat through the intermediate ranks, and both kinds of flats can occur at the same rank. Unlike a hyperplane perturbation, this changes several levels of incidence at once while permitting exact counting.",
+  "hypothesis": {
+    "idea": "Let K=GF(q^d) and take all GF(q)-rays in K^n as the ground set. For a subset X, let u(X) and v(X) be its span dimensions over GF(q) and K, respectively. Test the rank-(n+k) matroid with rank function min(u(X),k+v(X)), for 0<k<n(d−1). This is a Higgs lift: every flat of the K-span matroid is also a flat of the GF(q)-span matroid.",
+    "why": "A GF(q)-subspace W with u(W)−v(W)<k is a flat whose entire lower interval is an ordinary GF(q)-subspace lattice. At or above that threshold, W is a flat only if it is a K-subspace. Its lower interval then mixes both field sizes. The first such K-flat has K-dimension ceil(k/(d−1)), so varying k tests where that mixture first enters the Chow recurrence.",
+    "compute": "Start with (q,d,n,k)=(2,3,6,3), of rank nine. Write Q=q^d and [a:b]_q for a Gaussian binomial. Compute T(u,v)=[dv:u]_q−Σ_{j<v}[v:j]_Q T(u,j), the number of u-dimensional GF(q)-subspaces spanning K^v over K. Inside a K-flat of dimension b, count [b:v]_Q T(u,v) subflats of rank u for u−v<k; separately count [b:j]_Q K-subflats of rank k+j for (d−1)j≥k. These cases are disjoint. Use the counts for proper subflats to compute the bottom row of A⁻¹, then H*=(A⁻¹B)_{0,1}. Sweep q=2,3,5, d=2,…,8 and 9≤n+k≤30, including k just below, at, and above multiples of d−1. For any candidate, report the parameters, exact gamma polynomial G, and a Sturm count on (−∞,0) strictly below the degree of G/gcd(G,G′)."
+  }
+}
