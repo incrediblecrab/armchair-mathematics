@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the problem table in README.md from every problems/*/*/problem.toml (the single source of each problem's status).
+"""Write the problem table in README.md from every results/*/problem.toml (the single source of each folder's status).
 
   python3 .github/scripts/index.py          rewrite the table between the markers
   python3 .github/scripts/index.py --check  exit 1 if README.md is out of date (CI runs this)
@@ -14,7 +14,7 @@ START, END = "<!-- problems:start -->", "<!-- problems:end -->"
 
 def table():
     rows = ["| Problem | Source | Status | Lean | What this folder establishes |", "|---|---|---|---|---|"]
-    for f in sorted(ROOT.glob("problems/*/*/problem.toml"), key=lambda p: (p.parent.parent.name, int("".join(c for c in p.parent.name if c.isdigit()) or 0))):
+    for f in sorted(ROOT.glob("results/*/problem.toml"), key=lambda p: (p.parent.name.rstrip("0123456789"), int("".join(c for c in p.parent.name if c.isdigit()) or 0))):
         d = tomllib.loads(f.read_text())
         rel = f.parent.relative_to(ROOT).as_posix()
         est = " ".join(str(d.get("established", "")).split()).replace("|", "\\|")
