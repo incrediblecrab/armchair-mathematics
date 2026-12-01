@@ -39,6 +39,9 @@ def ask(prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
+    # Audit log (added December 1, 2026; logging only): the SHA-256 of every prompt at the moment it is sent, beside its answer.
+    with open(out.parent / "prompt-hashes.jsonl", "a") as log:
+        log.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "answer": out.name, "sha256": __import__("hashlib").sha256(prompt.encode()).hexdigest(), "chars": len(prompt)}) + "\n")
     for attempt in range(6):
         r = subprocess.run(["model-cli", "ask", "--model", MODEL, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
