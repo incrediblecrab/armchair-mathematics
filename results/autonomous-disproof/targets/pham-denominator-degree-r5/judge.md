@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"For the primitive necklace 0001001011, the certificate establishes that the reduced denominator of H_P is 1-x^3-4x^4-6x^5. Its degree is 5, not the necklace length 10, directly refuting Pham's exact-degree conjecture."}

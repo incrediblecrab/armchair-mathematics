@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Balanced macrotiles give a counterexample: take S=100, L=1000, U=SL, V=LS, and P=UUVV. This necklace has length 28 and is primitive: its cyclic sequence of zero-run lengths contains exactly one adjacent pair of length-3 runs.",
+    "why": "The reverse rule admits a small exact count. For a periodic root rotation b, give original row i height h=i-b_i. After t reverse moves an untouched row has size kp+t-h. Thus the next chosen height is at most the previous height plus 2, initially at most 2-b_p. Newly created ones are unreachable at fixed depth as k grows. Height h≥1 has multiplicity c_h=1-b_h+b_{h+1}, and c_0=b_1. Equal-height rows give one move, not two.",
+    "compute": "Build legal height words by inserting heights in increasing order. There are s insertion slots for height h: one after each occurrence of h-1 or h-2, plus the initial slot if h≤2-b_p. Inserting j identical copies contributes binomial(s+j-1,j)x^j, with one way for j=0. Beyond the initial allowance, cut after capacities (0,1) at the first white bead of each tile. The only live usage state is (0,1); (0,0) is dead. The next capacities are (2,0,1) for S and (1,2,0,1) for L. The insertion rule gives their (live-to-dead, live-to-live) polynomials (D,F): S gives (1+x+x², x²+2x³); L gives (1+2x+3x²+3x³, x²+4x³+6x⁴).",
+    "progress_signal": "Exact degree certificate: U and V have the same live transfer T=F_S F_L, of degree 7. Their dead transfers are E_U=D_S+F_S D_L and E_V=D_L+F_L D_S. At a UUVV boundary the continuation series is (E_U+T E_U+T² E_V+T³ E_V)/(1-T⁴). The numerator is divisible by 1+T. Every root rotation reaches this same cut after a finite height prefix, so its series is a polynomial plus a polynomial times that continuation. Hence (1-T)(1+T²) clears the denominator of H_P=(1-x)Σg_t. Its degree is 21<28; no fitted recurrence is needed."
+  },
+  {
+    "idea": "Look for a pole lost only when the root series are summed, rather than one absent from every root as in UUVV. Test primitive P=Z complement(Z) for binary Z of lengths 3 through 8.",
+    "why": "A half-turn exchanges capacities 0 and 2 while preserving capacity 1. Paired rotations can therefore have different entrance polynomials at the same denominator factor. The test is whether their residues cancel, not whether the two trees are isomorphic.",
+    "compute": "Use the height insertion count above. Choose a cut after capacities (1,0) from a BBW occurrence or (0,1) from a BWW occurrence; either has just one live state. Compute its one-period dead and live transfers D,F. For each rotation compute the initial-to-cut transfers A_t,B_t, giving g_t=A_t+B_t D/(1-F) exactly. Compare the least common multiple of the reduced root denominators with the reduced denominator of (1-x)Σg_t.",
+    "progress_signal": "An explicit P for which the least common multiple has degree |P| but the sum has smaller degree. Exhibit a factor other than 1-x that survives in a root denominator and loses multiplicity in the sum; this distinguishes phase cancellation from the first mechanism."
+  },
+  {
+    "idea": "Test accidental algebraic cancellation with a single exceptional gap: P=S_a^r S_b, where S_j=10^j, 2≤a,b≤8, a≠b, and 1≤r≤24. The unique gap of length b guarantees primitivity.",
+    "why": "These tiles have unequal transfer degrees. Nevertheless, their affine continuation maps can share a fixed point modulo an irreducible polynomial. If the full-period live transfer is 1 modulo that polynomial, the apparent pole can disappear without balanced macrotiles or a sum over roots.",
+    "compute": "Compute D_j,F_j from the capacity list consisting of j-2 ones followed by (2,0,1). Set Q=1-F_a^r F_b and N=D_a(1+F_a+⋯+F_a^(r-1))+F_a^r D_b. The cut continuation is exactly N/Q. A cheap sieve is gcd(Q, D_a(1-F_b)-D_b(1-F_a)); confirm hits directly by gcd(N,Q) over the rationals.",
+    "progress_signal": "A nonconstant gcd(N,Q) for a specified (a,b,r). Every rotation has only a finite prefix before this cut, so Q/gcd(N,Q) then clears the denominator of H_P and has degree below |P|."
+  }
+]

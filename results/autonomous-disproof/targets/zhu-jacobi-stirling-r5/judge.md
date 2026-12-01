@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run uses the same unweighted row polynomials and leading 3-by-3 Hankel minor as the human resolution. At (x,y,q)=(1,0,4), the determinant is -256. A polynomial with nonnegative coefficients cannot be negative at a nonnegative specialization, so this refutes coefficientwise Hankel-total positivity."}

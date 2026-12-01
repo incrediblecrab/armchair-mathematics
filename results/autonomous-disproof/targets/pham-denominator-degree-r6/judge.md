@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run’s necklace is primitive and has length 28. Its coefficient certificate and Pham’s degree bounds prove the limiting rational-function identity, and coprimality gives reduced denominator degree 21. Since 21 < 28, this refutes the same exact-degree conjecture as the human example."}

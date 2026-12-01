@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"Both results concern the unweighted row polynomials from (5.10). At (x,y,q)=(1,0,4), their leading 3×3 Hankel minor equals −256. Since all three inputs are nonnegative, the minor cannot have all coefficients nonnegative."}

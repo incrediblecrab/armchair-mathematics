@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run’s primitive necklace has length 28, but its limiting level generating function has reduced denominator degree 21. The 85 verified coefficients establish the rational identity because the cross-multiplied difference has degree at most 77. Thus 21 < 28 refutes the same exact-degree conjecture as the human example."}
