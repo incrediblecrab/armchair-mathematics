@@ -13,3 +13,5 @@ Success for a target: the pipeline's independent verifier confirms an explicit c
 Reported regardless of outcome: per target, success or failure, rounds, model calls, sandbox runs, and the closest attempt.
 
 Addendum (December 1, 2026, before the draw and before any run): each target is run as three independent replicates of the same frozen pipeline (separate target folders `<name>-r1`, `-r2`, `-r3`), to measure how often the system succeeds, not just whether it can. A target counts as solved if any replicate succeeds; the success rate across replicates is reported too.
+
+Addendum 2 (December 1, 2026, after the 21 runs started and before any result): the Caiolo–Ferroni–Hoster conjecture gates this project, so it gets ten more replicates (r4 to r13) of the same frozen pipeline, unchanged. Nothing in the pipeline is altered; only the number of independent attempts grows. Its success rate is reported over all thirteen. A confirmed counterexample will then be certified in Lean.
