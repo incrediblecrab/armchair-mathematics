@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test two independently variable block counts in a family where every integer profile is realizable. This avoids the obstruction that invalidated the earlier convex counterexample and tests both rank five and growing dual rank.",
+  "hypothesis": {
+    "idea": "Use a rank-five elementary split matroid on the disjoint union of an m-point set A and the affine plane F_q². Fix a point a in A. The bases are the five-sets meeting A in at most two points, each of i selected affine lines in at most three points, and each of j selected blocks {a} ∪ {(x,ux²+vx+w): x in F_q}, u ≠ 0, in at most four points. Test whether mixing the line and parabola constraints breaks real-rootedness in the matroid or its dual.",
+    "why": "Two lines meet in at most one point, a line meets a parabola in at most two, and two distinct parabola blocks share at most three points including a. Together with the intersections with A, these give |F ∩ G| ≤ k_F+k_G−5 for every pair of capped sets. Thus every pair of counts 0 ≤ i ≤ q(q+1), 0 ≤ j ≤ q²(q−1) is attainable, not merely a packing bound.",
+    "compute": "Start with q=4,5,7 and m=3,q,q²,2q². Compute Γ for the uniform matroid and each single cap by the paper's QH*=C recurrence, in both orientations. Justify adding the single-cap corrections: if a cap changes any prefix rank of a permutation, its first five elements violate that cap, and they cannot violate two. Hence rank-sequence counts add by single-cap corrections; flag counts are linear in those counts, also after duality. For rank five minimize b²−4ac over the integer (i,j) rectangle. For the dual, try common rational alternating-sign cuts at the four corners; if those fail, use exact Sturm counts on integer profiles. For any failure, specify the first i lines and j parabolas in an explicit field ordering and independently recompute the polynomial from its flat lattice."
+  }
+}

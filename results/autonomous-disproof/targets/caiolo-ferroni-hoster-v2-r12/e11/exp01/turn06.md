@@ -1,0 +1,77 @@
+```python
+from fractions import Fraction
+from itertools import combinations
+import sympy as sp
+
+# Entries are Q coefficients in descending order, from the flat inversions.
+rows = """
+4 4 2 2 7 2390508 87380338 268468842 57051618
+4 4 2 2 8 3228516 180039969 893591076 519358499
+4 4 2 3 7 22712697 707136436 1944972579 373830306
+4 4 2 3 8 38177622 1676621613 6973696842 3457939981
+4 4 3 3 7 667870245 16322589303 36984939470 5942978955
+4 4 3 3 8 1522734633 45440194026 142475525002 56428702364
+4 5 2 2 7 21046770 809691345 2601827963 579194699
+4 5 2 2 8 65753532 4234428085 24465090837 16964929061
+4 5 2 2 9 87512400 8185931232 69401648605 89483682167 9774888025
+4 5 2 3 7 133094745 4835065363 15003632778 3244858397
+4 5 2 3 8 524582352 31368522532 171319262106 112366191920
+4 5 2 3 9 830584692 68961591207 524995182133 605014205982 58737015145
+4 5 3 2 7 146289591 5357288219 16597893748 3573662339
+4 5 3 2 8 607597578 35709667705 191931735935 124264107155
+4 5 3 2 9 1007121276 79668184758 591479475229 673092567141 65172516577
+4 5 3 3 7 2494305261 82097481574 237342485669 48179337614
+4 5 3 3 8 14778403479 739781691557 3502523174874 1991341633943
+4 5 3 3 9 30725137674 1908102374953 11644034312297 11042939739238 931471321333
+4 5 3 4 7 66831391305 1803651119091 4508696349334 809103192599
+4 5 3 4 8 572087829915 20643883462574 77454332868942 36005451099524
+4 5 3 4 9 1427241187575 58294556355871 270221980400937 209824970166762 15991034968231
+4 5 2 4 7 1325735775 39903791646 110372017679 21845597804
+4 5 2 4 8 6421345875 303991323007 1436587507368 837367251125
+4 5 2 4 9 11597253570 725900235357 4631698561897 4646842757018 406617304951
+5 5 2 2 9 1807051680 203668258292 2036464486810 3120211624770 414370441530
+5 5 2 3 9 13981190328 1547807801069 15064305077382 22347067204843 2856821175594
+5 5 2 4 9 167785409610 15450440303591 134179039942138 181321226715639 21322843975620
+5 5 3 3 9 322570383156 31838513901438 281864912514490 378618789678040 43136744825298
+5 5 3 4 9 12148616070045 897656552645924 6576639877388714 7500664270777880 729634441663620
+5 5 4 4 9 1420623240956325 72508105616334509 408529654782163003 371062814367712302 29167470562439925
+"""
+y=sp.Symbol("y")
+cuts={7:(-5,-1),8:(-9,-2),9:(-20,-3,sp.Rational(-1,2))}
+intervals={}
+rank_counts={}
+for line in rows.strip().splitlines():
+    a,b,u,v,r,*g=map(int,line.split())
+    key=a,b,r,u,v
+    assert key not in intervals
+    q=sp.Poly.from_list(g,y,domain=sp.ZZ)
+    d=q.degree()
+    assert d==(r-1)//2 and q.gcd(q.diff()).degree()==0 and q.eval(0)>0
+    signs=[(-1)**d]+[int(sp.sign(q.eval(c))) for c in cuts[r]]+[1]
+    assert all(s*t==-1 for s,t in zip(signs,signs[1:]))
+    roots=q.intervals(eps=sp.Rational(1,10**6))
+    assert len(roots)==d and all(m==1 and h<0 for (l,h),m in roots)
+    intervals[key]=[i for i,m in roots]
+    rank_counts[r]=rank_counts.get(r,0)+1
+    if a==b==5 and u==v and u in (2,4):
+        # Outward rounding to hundredths; endpoints are exact rationals.
+        print("extreme",key,"isolating intervals in units of 1/100",
+              [(sp.floor(100*l),sp.ceiling(100*h)) for l,h in intervals[key]])
+        print("exact signs certificate Q(-20), Q(-3), 16*Q(-1/2), Q(0):",
+              [q.eval(-20),q.eval(-3),16*q.eval(sp.Rational(-1,2)),q.eval(0)])
+comparisons=0
+exceptions=[]
+for k1,k2 in combinations(sorted(intervals),2):
+    if k1[:3]!=k2[:3] or not all(i<=j for i,j in zip(k1[3:],k2[3:])):
+        continue
+    comparisons+=1
+    directions=[]
+    for (l,h),(L,H) in zip(intervals[k1],intervals[k2]):
+        assert h<L or H<l
+        directions.append(1 if h<L else -1)
+    if -1 in directions:
+        exceptions.append((k1,k2,directions))
+print("certified common cuts by rank:",cuts,"case counts:",rank_counts)
+print("comparable rectangle pairs:",comparisons,
+      "exceptions to all ordered Q roots moving toward zero:",exceptions)
+```

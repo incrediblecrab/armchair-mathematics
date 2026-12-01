@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The paving result does not cover duals of paving matroids. Duals of simple rank-three matroids are a tractable high-rank test: their entire dual Chow polynomial is determined by the histogram of line sizes, so one computation can cover many nonisomorphic matroids.",
+  "hypothesis": {
+    "idea": "Test whether concentrating pairs on long lines, or mixing two very different line sizes, destroys real-rootedness for the dual of a rank-three matroid. Start with duals of projective planes and their point deletions, which supply explicit objects and change several line counts at once.",
+    "why": "Let U be uniform of rank three on n points, and let N_l have just one line of size l≥3, with all other lines of size two. Write P(N)=H*_{L(N*)}. For a simple rank-three N with h_l lines of size l, the exact identity is P(N)=P(U)+Σ_l h_l[P(N_l)−P(U)]. Indeed, the dual rank of S differs from uniform exactly when its complement has at least three points on one line. Along a nested subset chain, all such complements belong to the same line. Thus the subset-chain expansion of each flat flag from the previous round splits additively by line.",
+    "compute": "Compute each correction by QH*=R on flat orbits (i,j), the selected counts inside and outside the exceptional line. Their dual rank is i+j−3+min(3,min(2,l−i)+n−l−j); test flatness by single-element additions and count extensions by binomial coefficients. For each n, first test whether the virtual vertices h=0 and h_l=binom(n,2)/binom(l,2) with all other counts zero share rational gamma-root separators. If so, the pair budget Σ_l h_l binom(l,2)≤binom(n,2) certifies every histogram at that n. If separators fail, use the implicated sizes to select explicit point restrictions or line packings; report a counterexample only with its point set or line list and an exact square-free Sturm deficit."
+  }
+}

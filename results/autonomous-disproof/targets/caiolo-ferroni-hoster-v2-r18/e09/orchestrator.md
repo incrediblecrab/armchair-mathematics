@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a rank-six family where the dense and sparse contributions have comparable scales before mixed flags are counted. The projective core has Möbius magnitude q^15, while q³+1 new support lines give Θ(q^15) choices of five distinct supports. The mixed flags, not a formal mixture of polynomials, decide the discriminant.",
+  "hypothesis": {
+    "idea": "View V=F_(q²)^3 as a six-dimensional F_q-space and take all points of PG(5,q). For each Hermitian isotropic direction [z] satisfying Σ z_i^(q+1)=0, add m generic points on the projective line corresponding to the F_q-plane F_(q²)z. Use algebraically independent coordinates on each support line over F_q. Test whether some prime power q and integer m≥1 give B²−4AC<0.",
+    "why": "The support lines are pairwise disjoint, but the F_q-span of any two has rank four and contains exactly q+1 support lines. Thus dependencies recur across many overlapping rank-four flats, unlike extensions on a fixed grid. The Hermitian symmetry also makes exact flag counting tractable for small q.",
+    "compute": "Start with q=2,3,4 (9, 28, 65 supports). For old points S and new labels J, use the generic-subspace rank formula min_W(dim_Fq(span_Fq(S)+W)+#{j in J : L_j is not contained in W}), where W runs over F_(q²)-subspaces of V and L_j is the support of j. Count proper flags modulo unitary symmetry and label permutations, then compute A,B,C by flat inversion. Keep m symbolic: any individually visible new label is a coloop of that flat's restriction, since otherwise the other points span its whole support by genericity. An adapted basis for a proper flag therefore contains all its visible labels, at most five, so flag counts have degree at most five in m. Isolate the real roots of D(m) exactly and check its sign on integer intervals; verify any negative case independently by rank-selected flags."
+  }
+}

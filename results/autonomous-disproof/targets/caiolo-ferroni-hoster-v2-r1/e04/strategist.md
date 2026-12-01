@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test two asymmetric planes whose join has rank five and whose mixed coefficient is provably nonzero. Start with the nine coordinate columns e₁,…,e₉. Add generic columns with supports {1,2}, {2,4,6,7}, and {1,3,5,7,8,9}, then m generic columns on A={1,2,3} and n on B={3,4,5}. Use algebraically independent entries on each specified support.",
+    "why": "A contains a triangle before extension; B does not. Unlike the shared-line example, the four new columns at (m,n)=(2,2) form an independent flat. Successive deletion–contraction of the Möbius number therefore gives D₂₂(0)=|μ(M₂,₂/four new columns)|>0. The interaction missing from the earlier search is guaranteed here.",
+    "compute": "Compute ranks by bipartite matching. The nine samples 0≤m,n≤2 have at most 16 columns and determine G=Σ binom(m,i)binom(n,j)Dᵢⱼ exactly: a flag exposes at most two labels of either kind before containing their whole plane, after which all remaining labels of that kind are forced. Compute the samples by Propositions 4.6–4.7, take finite differences, and scan both parameters over {0,…,32,64,256,1024}.",
+    "progress_signal": "Test the actual quartics on both fixed-n and fixed-m slices, not just D₂₂. A counterexample requires fewer negative roots of G/gcd(G,G′) than its degree; verify that parameter by kernel inversion on flat orbits under permutations of each label class."
+  },
+  {
+    "idea": "Search rank-five restrictions defined by determinant levels. In F_q ⊕ Mat₂(F_q), retain [(1,X)] when det X belongs to a nonempty set D. At infinity retain [(0,X)] when X has rank one and its column space is among the first s directions of P¹(F_q), ordered by slopes 0,…,q−1,∞.",
+    "why": "Two retained directions already span the hyperplane at infinity, and each supplies a full projective line, so the matroid has rank five and is nonpaving. An infinity line consisting of invertible matrices, obtained from the multiplication maps of F_(q²), loses every point. Thus these restrictions change line incidences, not merely point counts. At q=5, D={1,2} and D={1,4} give an equal-point-count comparison.",
+    "compute": "For q=3,5, test all nonempty D up to nonzero scaling and 2≤s≤q+1. Precompute ambient subspaces and containment once; there are 42,176 subspaces at q=5. Keep exactly the subspaces spanned by their retained points. Count the 16 proper-rank flag masks and use Theorem 4.9 to obtain G=A+Bt+Ct².",
+    "progress_signal": "Record the minimum exact B²/(AC) and its parameters. Below 8 beats the point-only thinning benchmark; only below 4 is a counterexample. In that case reproduce A,B,C by signed-reverse characteristic-kernel inversion."
+  },
+  {
+    "idea": "Amplify the single incidence distinguishing Pappus from non-Pappus by series extension in the dual. Take the simple rank-three matroid with three-point lines 123,456,157,247,168,348,269,359, with or without the additional line 789. Replace 7,8,9 by parallel classes of sizes a,b,c, then dualize.",
+    "why": "The two inputs differ in rank on just one support, {7,8,9}. After expansion and dualization, their rank functions differ on exactly abc subset-count vectors: those whose complement meets all three enlarged classes and none of the six singletons. This spreads one controlled incidence change across several ranks, with a representable and a nonrepresentable case to compare.",
+    "compute": "Test 1≤a≤b≤c with a+b+c≤12, reaching rank 15 with at most 8,000 count vectors per instance. For a subset X, use r(X)=|X|−3+r_base(support(E−X)); recognize flats by testing one addition per nonfull class. For each upper flat of count type u, the multiplicity of lower flats of type v≤u is ∏ᵢ binom(uᵢ,vᵢ). Use these weights in Propositions 4.6–4.7 rather than enumerating labeled chains.",
+    "progress_signal": "Compare the two square-free Sturm counts at identical lengths. If either count is deficient relative to its own square-free degree, report the line choice and (a,b,c), and independently recover H* by Möbius and reduced-kernel inversion on the count types. If neither fails, the grid gives a paired exclusion, not a verdict on the conjecture."
+  }
+]

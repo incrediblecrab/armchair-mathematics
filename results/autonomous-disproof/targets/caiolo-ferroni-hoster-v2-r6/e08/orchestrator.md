@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Test whether thin and thick projective planes sharing a line can destroy real-rootedness when both contribute substantially to the flag counts. Unlike the certified two-wing families, this construction lets the density ratio and the number of planes vary independently, while keeping exact inversion small.",
+  "hypothesis": {
+    "idea": "Take a prime power q, Q=q^m with m≥2, and W=F_Q². Include every projective point of W. For each of a thin pages and b thick pages, introduce an independent coordinate e_i and include the points [e_i+u] for u in K_i², where K_i=F_q on thin pages and F_Q on thick pages. Truncate this represented matroid to rank r≤2+a+b.",
+    "why": "A line D in W has q vectors in D∩F_q² if it is F_q-rational, but only one otherwise. Thick pages see Q vectors in either case. Thus flags passing through different directions on the shared line have different extension counts. Increasing the number of thin pages can compensate for their smaller size; equal page counts need not test the regime where the two contributions compete.",
+    "compute": "Compress a flat by D=span(F)∩W and its active page counts of each type. Each active page contributes one coset of D∩K_i², and the rank is dim(D) plus the number of active pages. For a lower flat with trace D inside an upper flat with trace D', choose its active pages from the upper ones; each chosen page has |D'∩K_i²|/|D∩K_i²| coset choices. Only four trace types occur: zero, rational line, nonrational line, and W. Use these multiplicities in A H*=Z, retaining exactly the flats of rank <r below the truncation top. Start at ranks 5, 7, and 9 with Q=q² and q³. Vary a at fixed b to locate where thin- and thick-page flag contributions exchange dominance, then test integer parameters on both sides by exact squarefree Sturm counts. A failed separator alone is not a counterexample."
+  }
+}
