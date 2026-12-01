@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"same_construction_as_human":true,"reason":"The run uses the q=32 member of the human family: each graph is coalesced with the free point indexed by its highest Frobenius coefficient. The exact negative discriminant shows that the resulting dual Chow quartic has no real zeros, directly refuting Conjecture 7.3."}
