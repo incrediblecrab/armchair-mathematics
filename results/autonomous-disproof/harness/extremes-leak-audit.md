@@ -1,0 +1,1 @@
+{"leaky":false,"passages":[],"reason":"The prompt asks for the smallest setting where failure is possible, then uses growth rates to guide a construction. It supplies no rank, statistic, threshold, or structural clue that favors the known counterexample over other families."}

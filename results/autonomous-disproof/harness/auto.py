@@ -6,6 +6,7 @@
 
 Human input per target is the paper and the label, nothing else (prereg.md). All model calls are GPT-6.2 Astra through model-cli; all code runs on incrediblecrab/armchair-mathematics sandbox.yml with networking off. Every role is a separate call that sees only what it needs:
 
+  version 2 (December 1, 2026; auto_v1.py is version 1): adds the "extremes" action and verifies any refutation the orchestrator claims before it may stop
   reader        paper -> the exact statement and the definitions it uses (statement.md)
   orchestrator  research state -> the next action: team | swarm | synth | deepen | stop
   team          strategist (3 hypotheses) -> scout (memory only) -> 3 experimenters (sandbox) -> analyst (log)
@@ -205,6 +206,23 @@ You are the strategist. Propose exactly three hypotheses for where a counterexam
         props = [p for o in outs if isinstance(o, list) for p in o if isinstance(p, dict)]
         return self.analyse(self.experiments(self.aggregate(props, d, 10), d, 8), d)
 
+    def extremes(self, d):
+        """Study the statement where it is tightest: the smallest case where it can fail, growth rates as a size parameter goes to infinity, and extreme values of the quantities it depends on; then construct objects in the tightest regime."""
+        plan = first_json(ask(self.goal() + f"""
+
+You are the extremes analyst. Do not search small examples. Instead: (1) find the smallest setting (dimension, rank, degree, size) in which the statement can fail at all, and reduce failure there to explicit inequalities in a few underlying statistics; (2) let a family of objects grow with a size parameter and describe each statistic by its growth rate (leading exponent and coefficient), so that the sign of the deciding quantity at the extreme is a condition on growth rates; (3) solve for the extreme growth profiles, or extreme values of the statistics, that make the statement fail or come closest to failing; (4) propose up to four concrete families of objects that realise those profiles, each with an exact plan to compute the deciding quantity as a function of the parameter, so large parameters can be read.
+
+Output only JSON: {{"reduction": "...", "extreme_profiles": "...", "families": [{{"idea": "...", "why": "...", "compute": "...", "progress_signal": "..."}}, ...]}}
+
+===== RESEARCH LOG =====
+{self.log()}
+
+===== PAPER =====
+{self.paper}""", d / "extremes.md"), "{") or {}
+        fams = [f for f in plan.get("families", []) if isinstance(f, dict)][:4]
+        notes = "Extremes analysis: " + json.dumps({k: plan.get(k) for k in ("reduction", "extreme_profiles")})[:20000]
+        return self.analyse(self.experiments(fams, d, 10, notes), d)
+
     def deepen(self, d, hyp):
         return self.analyse(self.experiments([hyp], d, 20), d)
 
@@ -217,9 +235,9 @@ You are the strategist. Propose exactly three hypotheses for where a counterexam
                 break
             act = first_json(ask(self.goal() + f"""
 
-You direct this research and decide the next step. Actions: "team" (three new hypotheses tested in parallel), "swarm" (many independent proposals through standard lenses of the area, merged and tested), "synth" (combine ideas across all earlier rounds), "deepen" (one hypothesis tested with a long budget; give it), "stop" (if the evidence says the statement is true or nothing promising is left). Epoch {e + 1} of at most {EPOCHS}; sandbox runs used: {self.runs} of {SANDBOX_RUNS}.
+You direct this research and decide the next step. Actions: "team" (three new hypotheses tested in parallel), "swarm" (many independent proposals through standard lenses of the area, merged and tested), "synth" (combine ideas across all earlier rounds), "deepen" (one hypothesis tested with a long budget; give it), "extremes" (analyse the statement where it is tightest: smallest failing case, growth rates of its statistics as a size parameter grows, extreme values; then test families realising the extreme regime), "stop" (if the evidence says the statement is true or nothing promising is left). If you believe you already have a counterexample, do not stop: put it in "hypothesis" with action "deepen" so it is verified. Epoch {e + 1} of at most {EPOCHS}; sandbox runs used: {self.runs} of {SANDBOX_RUNS}.
 
-Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"stop", "reason": "...", "hypothesis": null or {{"idea": "...", "why": "...", "compute": "..."}}}}
+Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"extremes"|"stop", "reason": "...", "hypothesis": null or {{"idea": "...", "why": "...", "compute": "..."}}}}
 
 ===== HISTORY OF ACTIONS =====
 {json.dumps(h, indent=1)}
@@ -228,11 +246,18 @@ Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"stop", "reason": 
 {self.log()}""", self.d / f"e{e + 1:02d}" / "orchestrator.md", "high"), "{") or {"action": "team"}
             a = act.get("action", "team")
             d = self.d / f"e{e + 1:02d}"
+            if a == "stop" and re.search(r"(?i)\b(is false|counterexample|refut|disprov)", act.get("reason", "")) and not re.search(r"(?i)no counterexample|not (been )?(found|refuted)", act.get("reason", "")):
+                ok = self.analyse("===== CLAIM IN THE ORCHESTRATOR'S STOP REASON (verify before stopping) =====\n" + act.get("reason", ""), d)
+                h.append({"epoch": e + 1, "action": "stop-claim-verified", "reason": act.get("reason", ""), "confirmed": ok, "sandbox_runs": self.runs})
+                hist.write_text(json.dumps(h, indent=1))
+                if ok:
+                    break
+                continue
             if a == "stop":
                 h.append({"epoch": e + 1, "action": "stop", "reason": act.get("reason", "")})
                 hist.write_text(json.dumps(h, indent=1))
                 break
-            ok = {"team": lambda: self.team(d), "swarm": lambda: self.swarm(d), "synth": lambda: self.synth(d), "deepen": lambda: self.deepen(d, act.get("hypothesis") or {"idea": "the most promising direction in the log"})}.get(a, lambda: self.team(d))()
+            ok = {"team": lambda: self.team(d), "swarm": lambda: self.swarm(d), "synth": lambda: self.synth(d), "deepen": lambda: self.deepen(d, act.get("hypothesis") or {"idea": "the most promising direction in the log"}), "extremes": lambda: self.extremes(d)}.get(a, lambda: self.team(d))()
             h.append({"epoch": e + 1, "action": a, "reason": act.get("reason", ""), "confirmed": ok, "sandbox_runs": self.runs})
             hist.write_text(json.dumps(h, indent=1))
             if ok:
