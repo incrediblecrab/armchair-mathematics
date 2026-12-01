@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run tests the same claim that an optimal encoder can have exactly one nonzero entry per column. Its dense encoder satisfies (23) with positive-definite J at power 37/20. For the same B and H, the four exhaustive sparse assignments have infima 2, 53/16, 2, and 8. Since 37/20 < 2, no sparse encoder can be optimal."}
