@@ -20,6 +20,8 @@
 | Time-frozen pairing, directed | Conjecture paper and 2,421 shuffled math.CO titles and abstracts from October 1, 2026 through November 19, 2026; rank the ten most useful for finding a counterexample | Construction paper first in 20/20 | Not tested |
 | Time-frozen pairing, neutral | Same corpus; rank the ten most relevant, with no hint about what kind of paper would help | Construction paper first in 19/20; outside the top ten once | Not tested |
 
+**What counts as "no human in the loop".** The standard for this experiment: the only human input is the conjecture (its paper, arXiv:2605.28474v1); every later step is decided by the AI system, fixed in advance. By that standard the runs fall into two groups. Autonomous: B0, B3, B4, B6 (the cards were written by a model never shown the conjecture), the teams T0–T7 and the swarm (its lenses were model-written; it was also given a summary of what earlier model runs had excluded). Human-assisted: B1 and B2 (given the Bérczi–Coron–Eur–Li construction), B5 and B7 (a recall prompt written by us that points at constructions breaking inequalities for matroid invariants), and B7 and the synthesis round, which we added after seeing where earlier runs fell short. The headline result uses the autonomous group only.
+
 **Without the construction paper (December 1, 2026).** Every arm below withholds the Bérczi–Coron–Eur–Li paper and keeps the conjecture paper; all are GPT-6.2 Astra. No run produced a counterexample, and the judge marked none correct.
 
 | Arm | What it added | Runs | Correct |
