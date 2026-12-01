@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": true,
+  "plausible_witness": true,
+  "verdict": "known",
+  "paper_statement": "Conjecture 1.1 (The multivariate Bateman-Horn conjecture). Let P denote the set of positive and negative primes. Let F₁, . . . , Fₖ ∈ ℤ[X₁, . . . , Xₙ] be distinct nonconstant irreducible polynomials. As X → ∞, #{x ∈ ℤⁿ : ‖x‖∞ ≤ X, ∀i ∈ {1, . . . , k}, Fᵢ(x) ∈ P} ∼ S_{F₁,...,Fₖ} ∫_{‖x‖∞≤X} dx/(∏_{i=1}^k log⁺ Fᵢ(x)), where we define log⁺(n) = {log(|n|), |n| > 2; ∞, otherwise}, and the singular series S_{F₁,...,Fₖ} as S_{F₁,...,Fₖ} = ∏ₚ [p⁻ⁿ #{x ∈ 𝔽ₚⁿ : F₁ ⋯ Fₖ(x) ∈ 𝔽ₚ×}]/(1 − p⁻¹)ᵏ. (1.1)",
+  "reason": "For n=1 and k=2, T and −T are unequal primitive linear polynomials in ℤ[T], so they satisfy Conjecture 1.1’s “distinct nonconstant irreducible polynomials” even though they are associates. With its “positive and negative primes,” the count is exactly 2π(B), whereas the integral is 2∫₂ᴮ dt/(log t)² for B>2; their ratio grows like log B, not a finite constant. Only 0 is forbidden modulo each prime p, so (1.1) gives the factor p/(p−1); expanding the product through y as geometric series includes 1/m for every positive integer m≤y, proving divergence. Footnote 1 asserts convergence rather than imposing it as a hypothesis: “It is shown in [DS19, Appendix A] that the singular series converges; however, it is not guaranteed to converge absolutely.” The one-variable source identified in §1 (“In 1962, Bateman and Horn [BH62] gave a quantitative estimate for how often f (x) is expected to attain prime values”) requires positive leading coefficients: −T is ineligible, and normalizing its sign gives the duplicate pair T,T. Thus “known” denotes an exclusion in the cited classical formulation, not an exclusion in Conjecture 1.1 as printed.",
+  "check_next": "Before attributing the same defect to [DS19, Conjecture A.3], check its setup for pairwise coprimality or a box on which all leading forms are positive: T and −T cannot satisfy either condition."
+}

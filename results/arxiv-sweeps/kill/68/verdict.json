@@ -1,0 +1,63 @@
+{
+ "status": "counterexample",
+ "checked": "Odd n ascending; normalized allocations have rank 0 red and the other h-1 red ranks in lexicographic combination order from 1..n. Completed feasible entries (n, number of initial allocations ruled out, successful red ranks): [(1, 0, (0,)), (3, 0, (0, 1)), (5, 1, (0, 1, 3)), (7, 7, (0, 1, 3, 6)), (9, 30, (0, 1, 3, 6, 7))]. Each such n>=3 also certifies n-1 by restriction with the same bound. At n=11, 462 initial normalized allocations ruled out; direct cover replay completed for the first 924 h-red-rank combinations in lexicographic order from 0..n.",
+ "witness": {
+  "n": 11,
+  "h": 6,
+  "code_ranges_by_block_count": {
+   "5": [
+    [
+     1022,
+     1022
+    ],
+    [
+     991,
+     991
+    ],
+    [
+     511,
+     511
+    ],
+    [
+     1019,
+     1019
+    ]
+   ],
+   "4": [
+    [
+     25,
+     25
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     58,
+     58
+    ],
+    [
+     57,
+     57
+    ]
+   ],
+   "3": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  "decoding": "For each block count m and code in its inclusive ranges, choose 0<=r[0]<...<r[m]<=n. Start every member with {1,...,r[0]}. Block j is {r[j]+1,...,r[j+1]} for 0<=j<m. For each 0<=u<2^m add one member containing exactly the additional blocks indexed by set bits of u, provided that for every such bit j, u contains all bits of (code >> (j*(j-1)//2)) & ((1<<j)-1). Use families of size h+1 through 2h. These templates cover every balanced rank allocation in at least one colour."
+ },
+ "note": "Every balanced rank colouring has a verified oversized monochromatic sublattice, and every other colouring has an oversized monochromatic chain.",
+ "exit": "0"
+}

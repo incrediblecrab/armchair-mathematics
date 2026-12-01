@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§1, Introduction (unnumbered): “We conjecture that our sufficient condition for non-identifiability is the true threshold in the non-uniform case.” Theorem 2.1, (1): “Let d ≥ 2 and fix ϵ > 0. Then, the lattice is non-identifiable with high probability if kᵈ ≤ (1 − ϵ) log nᵈ/H(π), where H(π) := −∑_{i=1}^r πᵢ log(πᵢ) denotes the entropy of π.” §5, Discussion on the Threshold: “In this section, we propose two possible values for the threshold and discuss why each might be the true threshold. One possible value for the threshold is kᵈ = log nᵈ/H(π).”",
+  "reason": "The extraction formalizes the upper side of the first candidate, not the proved lower side: d=2 and the five positive, non-uniform masses summing to (45+4)/49=1 satisfy §1’s model with “i.i.d. vertex labels (also called colors) from a fixed π.” The integer k lies in [1,n], and H=ln 49−(45/49)ln 45≈0.395906>(11/20)ln 2 gives k²≥4 log₂ n≥1.1 ln(n²)/H. On the stated subsequence k=2j, and the (n/(4j))² disjoint tiles have expected counts A=(2p⁸)^(2j²)/(16j²) and A/45 for the two patterns, with p=45/49. Since 2p⁸>1, A diverges, and independence across tiles bounds the probability that either pattern is absent by exp(−A)+exp(−A/45), which tends to zero. Every card containing either center lies wholly inside its tile and pairs by translation with the card at the same offset in the other tile, so swapping the centers changes the coloring but preserves the oriented deck. §5 anticipates the mechanism (“This could provide opportunities to swap two cards to create a different lattice but keep the same deck.”), but neither that observation nor the cited results as reported establish this witness or exclude its parameters.",
+  "check_next": "To verify the printed finite-j bound, check C=(4p¹⁶−1)²/1440 and retain the quadratic binomial term in (4p¹⁶)^(j²); the asymptotic refutation does not require C. For a priority claim beyond the supplied text, check Mossel and Ross [15] directly at q=2029/2401."
+}

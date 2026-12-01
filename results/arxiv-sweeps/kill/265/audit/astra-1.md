@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Conjecture 1.2. For every N there is a basis of ℂ[x₁, y₁, . . . , x_N, y_N], consisting of bihomogeneous polynomials, such that every Garsia–Haiman module GH^S_λ, λ ⊢ N, is spanned by a subset of this basis. Equivalently, the Garsia–Haiman modules GH^S_λ, λ ⊢ N, generate a distributive lattice of subspaces of ℂ[x₁, y₁, . . . , x_N, y_N].",
+  "reason": "Notation 2.1 specifies “0 ≤ b ≤ l, 0 ≤ a < λ_b”, and §2.3 defines the module as “the span of all partial derivatives of Δ_λ”; ordering the cells changes only the determinant’s sign. The shapes (5,1), (4,2), (3,3), (2,2,2) all partition 6, and summing their cell coordinates gives determinant bidegrees (10,1), (7,2), (6,3), (3,6), respectively, all componentwise at least (2,1). With A = D_(5,1) ∩ D_(4,2), B = D_(3,3), and C = D_(2,2,2), the checker reports dimensions 40 for A ∩ (B+C) and 31 for (A ∩ B)+(A ∩ C) in bidegree (2,1); since sums and intersections of bigraded spaces are computed degree by degree, this contradicts Conjecture 1.2. The reported 7 versus 4 in the common +1 eigenspace also suffices: averaging over the eight pair-swap permutations preserves each module and commutes with sums and intersections of these stable spaces. Section 1.3, immediately after Conjecture 1.2, says “proved for the diagrams with at most two rows”, “known for hook shapes after [ARR],[Arm]” and “verified by computer for N ≤ 5”; the three-row non-hook (2,2,2) at N=6 puts this family outside all three cases. The comparison with [BG] in §1.3 concerns diagrams “obtained by removing corners from one diagram”, whereas (3,3) and (2,2,2) alone have eight cells in their union and cannot both come from a seven-cell diagram.",
+  "check_next": "Form the four derivative matrices in the same 126-monomial basis x_i x_j y_k (i ≤ j), using respective differentiation orders (8,0), (5,1), (4,2), (1,5) in x and y. Exact row reduction over ℚ should reproduce 40 and 31 without any character projection."
+}

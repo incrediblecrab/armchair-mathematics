@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Hypothesis 3.2 (Almost Stacked Hypothesis). Let G be a finite connected graph.\n(2) If G is non-bipartite, then clear(G) is the least integer t ≥ 2 such that every almost stacked configuration in Conf t (G) is clearable.",
+  "reason": "Section 2 specifies “Let G be a finite simple graph”; the 12 listed edges are distinct and loopless, each vertex after 0 has a lower-numbered neighbor, and 0–1–2–0 is an odd cycle. The witness has size 2+14=16, but its two piles violate Definition 3.1’s condition “c(u) ≤ 1 for all u ∈ V(G) \\ {v₀}” for every choice of v₀. To check Definition 2.1’s target (“A configuration is cleared if its size is 1”), give each pebble at v weight 2^dist(7,v): the initial weight is 18, a single pebble has nonzero weight modulo 3, and only a move across edge 1–2 can change that residue. The first such crossing needs weight 16 at its source, so no earlier weight decrease was possible (each costs at least 3); the crossing leaves one pebble at its destination and either one at 4 or two at 7, neither of which can join it. Given the reported almost stacked obstructions at every size 2–15 and the passes for all 8·2⁷ = 1,024 almost stacked configurations at size 16, the almost stacked minimum is 16 but clear(G) is strictly greater. Section 1.1 says of the data in [12] that “they verify the stacking assertion of ASH for all connected graphs with at most seven vertices and its clearing assertion for all non-bipartite such graphs”; that verification does not cover this eight-vertex witness.",
+  "check_next": "Reproduce the 1,024 positive cases by choosing the pile vertex and the subset of the other seven vertices carrying singletons, then filling the pile to total 16. Use exact reachability with all eight unit configurations as successes and both directions of every edge; confirm that each listed obstruction at sizes 2–15 fails the same test."
+}

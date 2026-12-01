@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Hypothesis 3.2 (Almost Stacked Hypothesis). Let G be a finite connected graph. […] (2) If G is non-bipartite, then clear(G) is the least integer t ≥ 2 such that every almost stacked configuration in Confₜ(G) is clearable.",
+  "reason": "Section 2 specifies a “finite simple graph” and defines clear(G) using “every configuration in Confₜ(G) is clearable”; Definition 2.1 says “A configuration is cleared if its size is 1”, and Definition 3.1 requires “c(u) ≤ 1 for all u ∈ V(G) \\ {v₀}” for some v₀. The 12 edges are distinct and loop-free, each vertex 1–7 has a lower-numbered neighbor, and 0–1–2–0 is a triangle; the piles of 2 and 14 give a size-16 configuration that is not almost stacked. Giving vertex v weight 2^dist(7,v), the initial total is 18, no move increases it, and every move except a crossing of edge 1–2 preserves it modulo 3, so reaching a single pebble requires such a crossing. The first crossing needs two weight-8 pebbles, so the total immediately beforehand must still be 18; the remaining weight 2 is either one pebble at vertex 4 or two at leaf 7, which can only produce one at 4, leaving two stranded singletons. Given the reported almost stacked obstructions at every size 2–15 and success for all 8·2⁷ = 1,024 almost stacked configurations at size 16, the restricted minimum is 16 but clear(G) > 16. No such witness is identified in the supplied paper; §1.1 reports of [12] that “they verify the stacking assertion of ASH for all connected graphs with at most seven vertices and its clearing assertion for all non-bipartite such graphs.”",
+  "check_next": "Independently enumerate reverse pebbling moves from all eight one-pebble states through size 16. Verify that the reachable set includes all 1,024 almost stacked size-16 configurations but excludes the two-pile witness and each listed size-9 through size-15 obstruction; the size-2 through size-8 obstructions have no legal move."
+}

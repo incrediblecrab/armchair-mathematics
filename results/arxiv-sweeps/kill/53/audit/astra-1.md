@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Section 4, Concluding Remarks — Question: For r ≥ 3 and k ≤ 2r + 1, do the hypergraphs in H2 ∪ H3 maximize the number of edges over all r-uniform, n-vertex, 2-connected hypergraphs without Berge cycles of length k or longer?",
+  "reason": "Construction 4.2 specifies “n = t(r − 1) + 2” and Construction 4.3 says “For k = 2r + 1, let n = t(k − 3)/2 + 2”; r = 3, k = 7, t = 3 and n = 8 satisfy both, and the quoted Question has no sufficiently-large-n qualifier. The list contains 1 + 5 + 5 + 2 = 13 distinct triples covering all eight vertices, consistent with §1.1: “Unless stated otherwise, our hypergraphs are simple, that is, they do not contain multi-edges.” Construction 4.2’s “⌊(k−1)/2⌋ edges in {x, y} ∪ Vi” gives 3·3 = 9 for odd k = 7, while Construction 4.3’s “each {x, y} ∪ Vi induces a clique” gives 3·4 = 12. Under §3’s definition, “We say H is k-connected if its incidence bipartite graph I = I(H) is k-connected”: deleting any one node leaves the surviving vertices of S = {1,2,3} connected because each pair shares at least three triples, every surviving triple still meets S, and every surviving outside vertex retains at least one of its two or more incident triples. No triple contains two outside vertices, so each outside vertex on a Berge cycle has a distinct successor in S, bounding the length by six; the cycle 1,4,2,5,3,6,1 attains six using triples 134,124,125,135,136,126 in order. Section 4 says [18] “extended the bounds on r, k to k ≥ 2r + 2 ≥ 8”; that range excludes seven from the earlier result, not from this Question, and the supplied text does not report this witness.",
+  "check_next": "For priority, check [7] and [18] for an explicit application at cycle threshold seven. The related construction after Theorem 1.6 says “The edges consist of all r-sets with at least r − 1 vertices in L and at most one vertex from R”; at path parameter eight and L = {1,2,3}, this gives a 16-edge superfamily, not the listed 13-edge witness."
+}

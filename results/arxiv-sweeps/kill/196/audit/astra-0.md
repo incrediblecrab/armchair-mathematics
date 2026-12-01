@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§11.1(4): “For every m, find a learner for Intm that makes at most Ldim(Intm) mistakes against every adversary and, on a uniformly random target presented in uniformly random order, no more mistakes on average than the natural learner. Where N(m) = Ldim(Intm) the natural learner itself qualifies, so the question concerns the remaining m.”",
+  "reason": "At m=24 there are 1+24·25/2=301 equally likely targets under §8.1’s convention: “the target is drawn uniformly from Intm, including the empty interval, and the points of [m] arrive in uniformly random order”. After a positive, every possible left endpoint pairs with every possible right endpoint, so §8.1’s “more than half of the remaining candidates for that endpoint” is exactly a strict majority of consistent intervals. Allowing repeated adversarial queries is harmless: §3 says “a learner that remembers the labels it has seen makes no mistake on a repeated point, so repetitions change no mistake bound.” Theorem 1’s “max{d ≥ 0 : P(d) ≤ m + 1}” gives 7 because P(7)=20 ≤ 25 < 28=P(8), while Remark 25’s “1 + max{d : c(d) ≤ m + 1}” gives 8 because c(7)=24 ≤ 25 < 32=c(8), placing m=24 among the unresolved sizes. On the common denominator 805811446440, the reported constrained minimum exceeds the natural mean by (2506417370713 − 40·62525381384)/805811446440 = 5402115353/805811446440 > 0, so if the minimum is correct, this one size refutes the universal request. Table 4 compares “the optimal learner of Section 8.1 and the natural learner of Remark 25”; it does not record this impossibility for all seven-mistake learners.",
+  "check_next": "Verify that the minimization considers both predictions after seeing each query and rejects a prediction if either realizable label branch can exceed the remaining budget. Recompute both means using a uniform unseen point and label probabilities proportional to the counts of consistent intervals, with natural-learner ties going to 0."
+}

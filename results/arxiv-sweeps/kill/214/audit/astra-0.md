@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": true,
+  "plausible_witness": true,
+  "verdict": "known",
+  "paper_statement": "Question 6.6 (Minimal counterexamples). Both Examples 5.6 and 5.7 have n + 2 lattice points, normalised volume four, and an h∗-polynomial with coefficient zero in degree two. Call a counterexample minimal if it has no proper n-dimensional σ-invariant lattice subpolytope with the same fixed polytope, so that Proposition 6.3 gives no further reduction. Is a minimal counterexample forced to have these properties?",
+  "reason": "The witness answers Question 6.6 negatively, but it is already Example 9.2 (Counterexamples Ziegler [26]), whose second bullet specifies “Q = conv{0, e₁, . . . , e₉, (13, 13, 13, 13, 13, 13, 13, 13, 10, 14)}” and reports “The coefficient 3χ₀ − χ₁ of t⁷ is not effective.” Equation (1), “φ[t](e) = h∗_P(t) and φ[t](σ) = (1 − t)^p (1 + t)^q Ehr_{P^σ}(t)”, and Proposition 2.5, “A class c ∈ R(G) is effective if and only if |c(σ)| ≤ c(e)”, give exactly the extracted coefficient test. The vertices at h=1 form a join of dimension 10+2+1=13, and the integral involution preserves both height and the join, with fixed hyperplane 2x=u and (p,q)=(13,1). Any lattice subpolytope with the same fixed section contains the entire simplex at u=0 and the midpoints of the two square edges at y=0 and y=1; its intersection with each of those exposed unit edges is a lattice face containing the midpoint, so both endpoints are forced and no vertex can be omitted. For the simplex numerator S, the 14 fundamental-parallelepiped heights are 0,1,2,3,3,4,5,5,6,7,8,8,9,10, so S(−1)=0 and the join evaluation B=(1+t²)S/(1+t) is polynomial. With A=(1+t)S this gives [t⁷]B=4>2=[t⁷]A, while the lattice-point count is 14+[t]A=16 rather than 15, the normalised volume is A(1)=28 rather than four, and [t²]A=2 rather than zero.",
+  "check_next": "To reproduce the arithmetic independently, index the simplex’s parallelepiped points by their last coordinate j=0,…,13. Their heights are ⌈(9j+(4j mod 14))/14⌉; summing t to these powers gives S and hence both coefficient lists."
+}

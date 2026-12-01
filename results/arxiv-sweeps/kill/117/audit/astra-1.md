@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§II.B, immediately after Corollary 1: “For prime d, Corollary 1 follows from two entropy formulas of Osthus, who asked whether CSS states realize the entropy vectors of all stabilizer states [23, Ch. 6]; for every d, it answers this question for cones.” The conventions in §II.B are: “For a pure state on N the entropy vector assigns to every X ⊆ N the von Neumann entropy S(X) of the reduced state on X, in bits” and “each system may hold any number of qudits.”",
+  "reason": "The five-cycle answers the exact question negatively without contradicting Corollary 1: “Then 2S is the entropy vector of a CSS state of 2m qudits of dimension d.” Its five commuting graph generators are independent, so it is a pure qubit stabilizer state with vertex 0 as purifier; singleton cuts have rank one, and the representative pairs {0,1} and {0,2} have binary cut rows (001,100) and (101,110), respectively, giving two bits for every pair and all remaining entropies by purity. Extra local qubits cannot help: for any binary CSS code C, quotient each local projection Pᵢ by the subcode Kᵢ supported only at i; this subtracts Σᵢ∈X dim Kᵢ from each projection rank r(X), preserving every entropy r(X)+r(Xᶜ)−r(N) and leaving dim(Pᵢ/Kᵢ)=S(i)=1 coordinate per label. In the compressed code and its dual, maximal mixing of every pair forbids nonzero words of weight at most two, since each would give an X- or Z-stabilizer on that pair. One of these two codes has dimension at least three, so its disjoint radius-one Hamming balls would contain at least 8×6=48 words in a space of only 32; this independently excludes all 1+31+155+155+31+1=374 binary subspaces. I find no prior identification of this five-cycle obstruction in the supplied text.",
+  "check_next": "Check Osthus’s thesis [23], especially Ch. 6, for the original wording and any prior identification of the same obstruction under the name AME(5,2); the counting proof does not depend on either program."
+}

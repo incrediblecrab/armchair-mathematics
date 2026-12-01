@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Conjecture 1.2. For every N there is a basis of ℂ[x₁, y₁, …, x_N, y_N], consisting of bihomogeneous polynomials, such that every Garsia–Haiman module GH^S_λ, λ ⊢ N, is spanned by a subset of this basis. Equivalently, the Garsia–Haiman modules GH^S_λ, λ ⊢ N, generate a distributive lattice of subspaces of ℂ[x₁, y₁, …, x_N, y_N].",
+  "reason": "Notation 2.1 gives the cell bounds “0 ≤ b ≤ l, 0 ≤ a < λ_b”, and §2.3 defines the module as “the span of all partial derivatives of Δ_λ”; order zero gives Δ_λ itself, and reordering columns changes at most its sign. The shapes (5,1), (4,2), (3,3), (2,2,2) all partition 6, and summing their cell coordinates gives determinant bidegrees (10,1), (7,2), (6,3), (3,6), respectively, each at least (2,1) componentwise. Taking bidegree (2,1) preserves sums and intersections of these bigraded spaces, and taking the common +1 eigenspace does too, since the spaces are stable under the swaps and averaging over their eight products projects onto that eigenspace. For A = D_(5,1) ∩ D_(4,2), B = D_(3,3), C = D_(2,2,2), the reported dimensions 7 for A ∩ (B+C) and 4 for (A ∩ B)+(A ∩ C) therefore disprove distributivity; the checker also reports 40 versus 31 in the full bidegree. The paragraph following Conjecture 1.2 specifies “the diagrams with at most two rows (Corollary 4.24)” and says the conjecture “is known for hook shapes after [ARR],[Arm] and was verified by computer for N ≤ 5”; the three-row nonhook (2,2,2) at N = 6 puts this family outside all three cases. The same paragraph describes [BG] as concerning diagrams “obtained by removing corners from one diagram”, whereas a diagram containing even (5,1) and (3,3) must have at least eight cells, not seven.",
+  "check_next": "Form the four derivative spans over ℚ in the same 126-monomial basis of bidegree (2,1), using total differentiation orders (8,0), (5,1), (4,2), (1,5), respectively. Exact row reduction certifying 40 versus 31, or 7 versus 4 after averaging over the swaps, suffices."
+}

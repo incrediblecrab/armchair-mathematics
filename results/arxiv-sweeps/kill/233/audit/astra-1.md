@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Figure 6: “One possible conjecture for D∗”; plot label: “Frontier: 3d₂ = (1 − 4d₁)(1 + 2d₁)”. §5.2: “The case p = 2 would yield a particularly pleasant quadratic frontier, see Figure 6.” Definition 1.2 (Fractional-decomposition domain): “Let D∗ be the set of all pairs (d₁, d₂) ∈ (0, 1] × [0, 1] such that the following holds for every integer n large enough. Let (G, H) be a two-dimensional simplicial complex of order n satisfying δ(G) ≥ (1 − d₁)n, and ∆₂ᵐⁱˢˢ(H, G) ≤ d₂n. Then there exists a fractional triangle-decomposition of (G, H), that is a fractional triangle-decomposition of G using triangles in H.”",
+  "reason": "The witness refutes the particular Figure 6 candidate without assuming that frontier points belong to D∗. For every positive integer k, the simple complete seven-partite blow-up has n = 19k and minimum degree 16k; no two forbidden types share a class pair, so each edge loses at most 3k triangles, with equality on edges between classes 0 and 1. The negative class pairs form two disjoint triangles on {1,3,5} and {2,4,6}, both forbidden, so every remaining triangle has at most one negative edge and weight 0 or 192. The 99k² positive and 54k² negative edges have total weight 64·99k² − 128·54k² = −576k², which a fractional decomposition would express as a nonnegative sum of triangle weights. Thus every y ≥ 3/19 fails at x = 3/19 for arbitrarily large n, giving F(3/19) ≤ 171/1083 < 175/1083, the proposed value. No such witness is recorded in the supplied text: at the witness point, 2x + 3y = 15/19 satisfies Proposition 1.7’s “d₁ ≤ 1/4, 2d₁ + 3d₂ < 1”, while 4x + 3y = 21/19 lies outside the separate §5.1 conjecture’s “4d₁ + 3d₂ ≤ 1”.",
+  "check_next": "Independently check the 21 class pairs for edge multiplicities and forbidden completions, and the 35 class triples for retained triangle weights. No LP search is needed."
+}

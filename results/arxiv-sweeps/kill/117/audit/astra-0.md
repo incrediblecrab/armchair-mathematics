@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§II.B, after Corollary 1: “For prime d, Corollary 1 follows from two entropy formulas of Osthus, who asked whether CSS states realize the entropy vectors of all stabilizer states [23, Ch. 6]; for every d, it answers this question for cones.” §II.B specifies: “For a pure state on N the entropy vector assigns to every X ⊆ N the von Neumann entropy S(X) of the reduced state on X, in bits.”",
+  "reason": "The five commuting generators XᵢZᵢ₋₁Zᵢ₊₁ (indices modulo five) have independent X parts, so they fix a unique pure qubit state, with label 0 serving as purifier. Every singleton cut has rank one; the cut rows for {0,1} are 001 and 100, and for {0,2} they are 101 and 110, so rotation gives two bits on every pair and purity determines all remaining entropies. Although §II.B says “each system may hold any number of qudits”, any binary CSS code C compresses to one coordinate per label: quotient each local projection Pᵢ by the subspace Kᵢ of codewords supported only there, leaving width dim Pᵢ − dim Kᵢ = S(i) = 1 without changing any entropy, since the removed dimensions cancel in the projection-rank formula r(X) + r(Xᶜ) − r(N). The compressed length-five code and its dual have identical CSS entropies, but one has dimension at most two: two bits on every pair would require five distinct nonzero generator columns, and a binary space of dimension two has only three. This rules out S without contradicting Corollary 1: “Then 2S is the entropy vector of a CSS state of 2m qudits of dimension d.” I find no C₅ obstruction recorded in the supplied text; Example 1 is different: “But q₂ itself is not the entropy vector of any qubit or qutrit stabilizer state.”",
+  "check_next": "Check Osthus [23], Ch. 6 directly for the original wording and prior mention of this obstruction. To audit the enumeration, check for 1, 31, 155, 155, 31, 1 distinct binary subspaces in dimensions 0 through 5, not merely 374 iterations."
+}

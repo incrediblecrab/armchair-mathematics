@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§11.1(4): “For every m, find a learner for Intₘ that makes at most Ldim(Intₘ) mistakes against every adversary and, on a uniformly random target presented in uniformly random order, no more mistakes on average than the natural learner. Where N(m) = Ldim(Intₘ) the natural learner itself qualifies, so the question concerns the remaining m.”",
+  "reason": "The domain includes “[0] = ∅, so Int₀ = {∅}” (§1, Notation), the budget is the “optimal worst-case number of mistakes of a deterministic learner” (§2.1), and allowing repeated queries is harmless because “a learner that remembers the labels it has seen makes no mistake on a repeated point” (§3). Section 8.1 draws the target “uniformly from Intₘ, including the empty interval”, giving 1 + 24·25/2 = 301 equiprobable targets; after a positive, the endpoint choices range independently, so “more than half of the remaining candidates for that endpoint” gives exactly the extracted strict interval-majority rule. Theorem 1 gives “Ldim(Intₘ) = max{d ≥ 0 : P(d) ≤ m + 1}”, so P(7) = 20 ≤ 25 < 28 = P(8) confirms the budget of 7. Remark 25 gives “N(m) = 1 + max{d : c(d) ≤ m + 1}”, so c(7) = 24 ≤ 25 < 32 = c(8) gives N(24) = 8: the case is not excluded. The reported minimum under the seven-mistake budget exceeds the natural mean by exactly 5402115353/805811446440, so if it is the true minimum, no qualifying learner exists at m = 24. Table 4 compares “the optimal learner of Section 8.1 and the natural learner of Remark 25”, not all learners satisfying the budget; it does not already establish this impossibility.",
+  "check_next": "Verify that the exact minimization considers both predictions at each revealed point whenever feasible, retaining the remaining budget on a correct branch and subtracting one on an error, rather than requiring every continuation to be locally worst-case optimal. Recompute both means by weighting unqueried points uniformly without replacement and labels by the counts of consistent targets."
+}

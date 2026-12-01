@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§1, Introduction (definition): “Let s be a positive integer. A total edge irregular s-labeling of a finite simple graph G with vertex set V(G) and edge set E(G) is a mapping φ : V(G) ∪ E(G) → [1, s] := {1, 2, . . . , s} such that the edge weights φ(u) + φ(uv) + φ(v) are distinct for all uv ∈ E(G). The total edge irregularity strength of G, denoted by tes(G), is the least positive integer s for which such a labeling exists.” §1, scope of bound (1): “For every graph G with a nonempty edge set”. §1, unnumbered conjecture: “Subsequently, Ivančo and Jendrol’ [14] conjectured that this lower bound is attained by every graph except K₅. More precisely, they conjectured that tes(G) = max{⌈(|E(G)| + 2)/3⌉, ⌈(∆(G) + 1)/2⌉}, which they subsequently proved to hold for all trees.”",
+  "reason": "The witness is K₅ ⊔ K₁, a finite simple undirected graph with six vertices, ten edges and maximum degree four, so it is not isomorphic to K₅ and the formula gives max{4,3} = 4. The isolate changes no edge weight, but the Introduction’s “every graph except K₅” names only the five-vertex graph as an exception. With labels at most 4, ten distinct weights must use every integer from 3 through 12. The two edges of weights 3 and 4 must have all endpoints labeled at most 2, requiring at least three clique vertices; the two edges of weights 11 and 12 likewise require at least three other clique vertices labeled at least 3, impossible with only five. Labels up to 5 do suffice: clique labels (1,1,2,4,4) give sorted endpoint sums (2,3,3,5,5,5,5,6,6,8), and assigning weights 3 through 12 in that order gives edge labels (1,1,2,1,2,3,4,4,5,4).",
+  "check_next": "Before attributing this counterexample to the original 2006 conjecture rather than to the supplied paper’s wording, check [14] directly for a connectedness requirement, a no-isolates convention, or an exception stated up to deletion of isolated vertices."
+}

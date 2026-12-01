@@ -1,0 +1,85 @@
+{
+ "status": "counterexample",
+ "checked": "Affine cubes only, mask bits 0..6 = A,B,C,W,X,Y,Z; NF D=3 C3: projection masks 0..127, 0 mismatches; F D=4 C4: projection masks 0..127, 2 mismatches; F D=4 C2xC2: projection masks 0..127, 0 mismatches; NF D=5 C5: projection masks 0..127, 0 mismatches; NF D=7 C7: projection masks 0..127, 0 mismatches; F D=8 C8: projection masks 0..127, 2 mismatches; F D=8 C4xC2: projection masks 0..127, 2 mismatches; F D=8 C2xC2xC2: projection masks 0..127, 0 mismatches; NF D=9 C9: projection masks 0..127, 0 mismatches; NF D=9 C3xC3: projection masks 0..127, 0 mismatches; NF D=9 C9 vs C3xC3: three-copy counts 59049 vs 531441; NF D=9 C9: direct decoder masks 0..127; C9: full contraction independently counted; NF D=9 C3xC3: direct decoder masks 0..127; C3xC3: full contraction independently counted",
+ "witness": {
+  "D": 9,
+  "pattern": "NF",
+  "sites": [
+   "A",
+   "B",
+   "C",
+   "W",
+   "X",
+   "Y",
+   "Z"
+  ],
+  "points_in_site_order": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "subspace_definition": "For each listed group G (direct product of cyclic factors), span the vectors indexed by r in G: D^(-3/2) times the sum over u,v,w in G of the seven-site basis ket whose entry at point (i,j,k) is r+i*u+j*v+k*w in G. Encode group elements in mixed radix with the first factor least significant.",
+  "codes": [
+   {
+    "cyclic_factors": [
+     9
+    ],
+    "matching_count": 59049,
+    "normalized_contraction": "1/4782969"
+   },
+   {
+    "cyclic_factors": [
+     3,
+     3
+    ],
+    "matching_count": 531441,
+    "normalized_contraction": "1/531441"
+   }
+  ],
+  "invariant": "Contract three ket and three bra copies of the purification with r at R; bra site i of copy t equals ket site i of copy (t+shift[i]) mod 3.",
+  "shifts_in_RABCWXYZ_order": [
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   0
+  ]
+ },
+ "note": "Both subspaces have the required access pattern, but their site-unitary invariant differs.",
+ "exit": "0"
+}

@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Hypothesis 3.2 (Almost Stacked Hypothesis). Let G be a finite connected graph.\n(2) If G is non-bipartite, then clear(G) is the least integer t ≥ 2 such that every almost stacked configuration in Conf t (G) is clearable.",
+  "reason": "Section 2 specifies “Let G be a finite simple graph”; the 12 listed edges are distinct nonloops, each vertex after 0 has an earlier neighbor, and 0–1–2–0 is an odd cycle. The piles of 2 and 14 sum to 16 but violate Definition 3.1’s “c(u) ≤ 1 for all u ∈ V (G) \\ {v0 }”; the target is exactly Definition 2.1’s “A configuration is cleared if its size is 1.” Weight each pebble at v by 2^dist(7,v): the initial weight is 14+2·2=18, and until a move crosses edge 1–2 the weight never increases and stays divisible by 3, ruling out a single pebble. A first crossing needs two weight-8 pebbles, so the weight immediately beforehand must still be 18; afterward there is one pebble at the opposite endpoint and either one at 4 or two at 7, with no further move possible except 7⇒4 in the latter case. Given the reported almost stacked obstructions at every size 2–15 and the pass for all 8·2⁷=1,024 almost stacked configurations at 16, the restricted minimum is 16, whereas Section 2’s requirement that “every configuration in Conf t (G) is clearable” fails through 16. Section 1.1 says of the data in [12] that “they verify the stacking assertion of ASH for all connected graphs with at most seven vertices and its clearing assertion for all non-bipartite such graphs”; this is a verification range, not a restriction on the hypothesis or a record of this eight-vertex witness.",
+  "check_next": "Reproduce the restricted minimum by marking all one-pebble states, then marking a larger state exactly when a legal move reaches a marked state. Verify that every listed obstruction at sizes 2–15 is unmarked and that all 1,024 choices of pile vertex and off-pile singleton subset at size 16 are marked."
+}

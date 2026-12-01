@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§5.2: “The case p = 2 would yield a particularly pleasant quadratic frontier, see Figure 6.” Figure 6: “One possible conjecture for D∗”; “Frontier: 3d₂ = (1 − 4d₁)(1 + 2d₁)”. Definition 1.2 (Fractional-decomposition domain): “Let D∗ be the set of all pairs (d₁, d₂) ∈ (0, 1] × [0, 1] such that the following holds for every integer n large enough. Let (G, H) be a two-dimensional simplicial complex of order n satisfying δ(G) ≥ (1 − d₁)n, and Δ₂ᵐⁱˢˢ(H, G) ≤ d₂n. Then there exists a fractional triangle-decomposition of (G, H), that is a fractional triangle-decomposition of G using triangles in H.”",
+  "reason": "The extraction targets Figure 6’s specific candidate, without assuming that the frontier itself belongs to D∗. For every positive integer k, the simple complete seven-partite graph with one part of size k and six of size 3k has n = 19k and minimum degree 16k = (1 − 3/19)n. No class pair occurs in two forbidden types, so each edge loses at most 3k triangles, with equality for an edge between classes 1 and 3. The negative class pairs form two disjoint triangles, {1,3,5} and {2,4,6}, both forbidden, so every allowed triangle has at most one negative edge and weight at least 64 + 64 − 128 = 0. Yet the total edge weight is (99·64 − 54·128)k² = −576k², ruling out a fractional decomposition for arbitrarily large n and hence for every load allowance y ≥ 3/19; thus F(3/19) ≤ 3/19 = 171/1083 < 175/1083, the proposed value. No such witness is reported in the supplied discussion, and Proposition 1.7’s “D∗ ⊆ Q” does not exclude it: the point satisfies both defining inequalities “d₁ ≤ 1/4, 2d₁ + 3d₂ < 1”, with 2d₁ + 3d₂ = 15/19.",
+  "check_next": "To verify the obstruction without the LP, multiply each unit edge-coverage equation by its edge weight and sum: the result would equate −576k² with a nonnegative weighted sum of allowed triangle weights."
+}

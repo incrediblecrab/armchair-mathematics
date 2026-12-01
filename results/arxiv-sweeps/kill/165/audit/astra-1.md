@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Remark Appendix B.22: “Guided by it, we record the following reduction framework, valid for any affine group G = V ⋊ H ≤ AGL(d, 2) with V ≅ F₂ᵈ and ∆ = {0, u, v}, W = span(∆).” Part (a): “Let K = G_∆ and X = Fix_V(K) \\ W. For w ∈ X we have K ≤ C_w := G_{∆∪{w}}, t(w) = 1 and r(w) = [C_w : K]; hence r(w) = 1 if and only if C_w = K.” Part (b): “With N = K_(W) and K/N ≤ GL(W) ≅ S₃ one distinguishes” … “(II) 1 < N < K (with K/N ≅ C₂ or C₃);” … “the expected conclusion is that, absent a fixed-point veto, a K-orbit on V \\ W of length at least 4 arises.”",
+  "reason": "Remark Appendix B.22 says “valid for any affine group”, so reducibility of H is no exclusion; the extracted bound d ≥ 3 is automatic because N would be trivial if W = V. Here a = e₀ and b = e₁ are independent, and the six generators give exactly the 64 shears A_f(x) = x + f(x)a as f ranges over linear forms with f(a) = 0. Since D is W minus a+b, an affine lift stabilizing D must fix a+b, giving exactly one lift per shear: g_f(x) = x + (f(x)+f(b))a. This lift fixes W pointwise exactly when f(b) = 0, so |N| = 32, |K| = 64 and K/N ≅ C₂. For every w outside W, a coordinate functional in a nonzero bit of w above bit 1 moves w to w+a, while no lift can send it anywhere else but w or w+a; thus every outside orbit has size exactly two, defeating both alternatives. The supplied text does not record this witness: Remark Appendix B.22(d) reports “the computational verification of dimension 6” and distinguishes the main theorem, for which “the affine exclusion required by Corollary 2.30 concerns only the 2-homogeneous rows”.",
+  "check_next": "Independently conjugate K by translation by a+b: it becomes H, whose common fixed space is exactly ⟨a⟩ inside W. The cosets of ⟨a⟩ form a nontrivial block system for G, so this refutes the intermediate-kernel expectation, not Bradley’s conjecture."
+}

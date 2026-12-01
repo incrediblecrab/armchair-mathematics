@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": true,
+  "plausible_witness": true,
+  "verdict": "known",
+  "paper_statement": "§2.2, p. 38 (unnumbered): “The author ignores if the condition a < 0 is still necessary in the case dim R ≥ 2, if the assumption that R be generated in degree one is dropped.”",
+  "reason": "The extraction retains the hypotheses of Proposition 2.2.21 (“Let k be an algebraically closed field and R be a standard graded Gorenstein k-algebra of dim R ≥ 2, having at most isolated singularities”) except for the degree-one generation explicitly dropped in the question. The proposed ring is a finitely generated positively graded commutative hypersurface with R₀ = ℂ, hence Gorenstein of dimension two, and its gradient (2x, 3y², 7z⁶) vanishes only at the origin. All three monomials have degree 42, so ω_R ≅ R(42−21−14−6) = R(1); since R₁ = 0, tilting answers the question negatively without contradicting the proposition. The kernel M is the MCM second syzygy of ℂ, and the graded Tate resolution gives one basis map for each pair of box summands whose index difference is (0,0), (1,0), (0,1) or (1,1), all in suspension zero: 12+6+10+5 = 33. For prior examples, §2.1, p. 36 says “Finally, we refer to [55] for more examples of graded Gorenstein algebras admitting tilting objects”; the Geigle–Lenzing complete-intersection tilting theorem surveyed there covers this Brieskorn–Pham family in its maximal grading. For (2,3,7) that grading group ⟨e₁,e₂,e₃ | 2e₁=3e₂=7e₃⟩ maps isomorphically to ℤ by the stated weights (the relation minors 6, 14 and 21 have gcd 1), so tilting was already known for this very ℤ-graded ring, independently of the proposed object.",
+  "check_next": "Verify generation for this particular T, not just existence of some tilting object: filter the perfect quotients R/(y,z), R/(x,z) and R/(x,y) by powers of the surviving variable to recover every internal shift of the stabilized residue field from the box. Then use the Koszul complex on the partial derivatives to show that these shifts generate the entire graded stable category."
+}

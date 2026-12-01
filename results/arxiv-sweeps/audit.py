@@ -59,7 +59,7 @@ def main(argv):
             v = json.loads((d / "verdict.json").read_text())
             vv = d / "verify" / "verdict.json"
             prompt = AUDIT.format(label=c.get("label", ""), posed_by=c.get("posed_by", ""), statement=c["statement"], verdict=json.dumps(v)[:30000], checker=vv.read_text()[:5000] if vv.exists() else "(no checker verdict yet)", paper=c["paper"], paper_text=text.read_text(errors="replace")[:900000])
-            return ask("gpt-6.2-astra", prompt, d / "audit" / f"astra-{r}.md", "max")
+            return ask("gpt-6.2-astra", prompt, d / "audit" / f"astra-{r}.md", "xhigh")
         with cf.ThreadPoolExecutor(par) as pool:
             fs = [pool.submit(one, i, c, d, r) for i, c, d in claims for r in range(reps)]
             print("audit", sum(1 for f in cf.as_completed(fs) if f.result()), "of", len(fs), flush=True)

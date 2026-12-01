@@ -1,0 +1,10 @@
+{
+  "faithful": false,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Introduction (unnumbered conjecture): “In [15, Section 4.1], Moroz conjectured that, for every sequence P (denoted by P in [15]) determining a pair of positive and alternating Perron expansions, the associated map F_P is nowhere monotone, has jump discontinuities at points of a countable exceptional set IS^{P⁻}, and is continuous elsewhere.” §3.2, before Theorem 3.5: “Recall that the exceptional set IS^{P⁻} in Moroz’s conjecture [15, Section 4.1] is the countable set of numbers in (0, 1] without an alternating Perron representation (see [15, Section 2]).”",
+  "reason": "The extraction explicitly exempts 1 where the Introduction does not; this difference is harmless at 2/3, and Remark 3.7 states that “for every P, the map F_P is left-continuous on (0, 1] and is continuous away from the right endpoints of the positive P-cylinders.” For the constant Lüroth rule r = 1, every proposed digit exceeds 1; the restriction “2 ≤ m₁ < m₂ < · · ·” is for the modified Engel expansion (§2.2, (2.2)), not this rule. The constant word of 2s has positive value 1 and alternating value 2/3, the respective fixed points of A₂ and H₂, so the interior point 2/3 lies outside the exceptional set. The positive cylinder with prefix (2,4) has right endpoint A₂(A₄(1)) = 2/3, whose image is H₂(H₄(2/3)) = 31/36. For k ≥ 2, X_k = 2/3 + 1/[12(k−1)] decreases to 2/3, but F(X_k) = 3/4 + (k−2/3)/[12k(k−1)] tends to 3/4 ≠ 31/36; this disproves continuity without needing to establish a jump. No such witness is identified in the supplied text; Remark 3.7 says, “The nowhere monotonicity and the analysis of the jumps are established here only for the pair of modified Engel and Pierce expansions.”",
+  "check_next": "Check Moroz [15, §§2, 4.1] directly for the constant-rule branch and endpoint conventions and for any prior mention or exclusion of this Lüroth example; only Ahn’s account of [15] was supplied."
+}

@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": true,
+  "plausible_witness": true,
+  "verdict": "known",
+  "paper_statement": "Question 6.6 (Minimal counterexamples). Both Examples 5.6 and 5.7 have n + 2 lattice points, normalised volume four, and an h∗-polynomial with coefficient zero in degree two. Call a counterexample minimal if it has no proper n-dimensional σ-invariant lattice subpolytope with the same fixed polytope, so that Proposition 6.3 gives no further reduction. Is a minimal counterexample forced to have these properties?",
+  "reason": "The witness answers Question 6.6 negatively, but Example 9.2 (Counterexamples Ziegler [26]) already gives the identical simplex apex “(13, 13, 13, 13, 13, 13, 13, 13, 10, 14)” and says its join’s series “is a degree eleven polynomial”. Equation (1) gives “φ[t](e) = h∗_P(t)” and “φ[t](σ) = (1 − t)ᵖ (1 + t)ᑫ Ehr_{P^σ}(t)”, exactly A and B; since A is always polynomial, polynomiality reduces to B, and Proposition 2.5 states “A class c ∈ R(G) is effective if and only if |c(σ)| ≤ c(e).” The height-one lattice join has dimension 10+2+1=13, and the integral involution preserves height, fixes the simplex, reflects the square, and has fixed hyperplane 2x=u, giving (p,q)=(13,1). Any lattice subpolytope with the same fixed section must contain all 11 simplex vertices and the midpoints of the two square edges at y=0 and y=1; each midpoint lies on an exposed edge whose only lattice points are its endpoints, forcing all four square vertices and proving minimality. Example 9.2 states “The coefficient 3χ₀ − χ₁ of t⁷ is not effective”: its values are A₇=3−1=2 and B₇=3+1=4. All three proposed properties fail: 14+[t]A=16 lattice points rather than 15, A(1)=28 rather than 4, and [t²]A=2 rather than 0.",
+  "check_next": "For an independent arithmetic check, enumerate the 14 lattice points in the half-open fundamental parallelepiped of the homogenized simplex Q, then compute A=(1+t)h∗_Q and B=(1+t²)h∗_Q/(1+t), checking exact cancellation. Use the full ambient lattice: every vertex has z₁₀ divisible by 14, but the listed nonvertex has z₁₀=1."
+}

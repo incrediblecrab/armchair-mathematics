@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§1, Introduction (unnumbered): “We conjecture that our sufficient condition for non-identifiability is the true threshold in the non-uniform case.” Theorem 2.1: “Let d ≥ 2 and fix ϵ > 0. Then, the lattice is non-identifiable with high probability if kᵈ ≤ (1 − ϵ) log nᵈ / H(π)”. §5, Discussion on the Threshold: “One possible value for the threshold is kᵈ = log nᵈ / H(π).”",
+  "reason": "The extraction formalizes the upper side of the first candidate, not Theorem 2.1 itself: §1 specifies “i.i.d. vertex labels (also called colors) from a fixed π” and cards for which “the coloring and orientation are observed, but the location is not”; the log base cancels. Here d=2, r=5, the fixed law is positive and non-uniform with total mass one, 1≤k(n)≤n, and H=ln 49−(45/49)ln 45≈0.39591>11 ln 2/20 gives k²≥4 log₂ n≥1.1 ln(n²)/H. On the stated subsequence k=2j, the (n/(4j))² independent tiles give expected counts μ=(4p¹⁶)^(j²)/(16j²) and μ/45 for the two types, where p=45/49; since 2p⁸≈1.012>1, the probability either type is absent is at most exp(−μ)+exp(−μ/45)→0. Every card containing a swapped center lies wholly inside its tile and exchanges patterns with its translate in the other tile, so the coloring changes, every oriented deck multiplicity is preserved, and identifiability tends to zero along the subsequence. §5 anticipates the mechanism—“This could provide opportunities to swap two cards to create a different lattice but keep the same deck”—but does not record this witness or exclude its parameters. The result attributed to [15] in §1 is instead “a sufficient condition for identifiability in which all (k − 1)-cards are unique”.",
+  "check_next": "For the printed finite bound, verify C=(4p¹⁶−1)²/1440 by clearing denominators; the quadratic binomial term then gives μ/45≥C(j²−1). Check [15] directly before making a priority claim beyond what the supplied paper reports."
+}

@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§II.A, unnumbered after Theorem 1: “For D ≥ 3 we do not know whether the codes of Theorem 1 are unique up to local unitaries.” Supplementary Note 10.7 explicitly includes NF: “we do not know whether the codes are unique up to local unitaries; nor do we know it for ΓNF.”",
+  "reason": "The extraction preserves the domain: §II.A specifies that “D is the dimension of the encoded system and of every site, with nothing else assumed about them” and gives “powers of 2 for Steane’s pattern and odd dimensions for that of the color code.” For either group of order nine, the site values give r=A+B−W and then (u,v,w)=(A−r,B−r,C−r), so the nine logical vectors have disjoint supports of 729 terms each, with amplitude 1/27, on seven dimension-nine sites. Both have exact NF recovery and privacy: the first is the cyclic cube, for which Supplementary Note 10.5 states “for odd d the cube state over Zd is ideal for ΓNF”; the second factors site by site into two qutrit cubes, and Supplementary Note 10.2 states that “a tensor product of schemes for the same access structure is a scheme for it.” The matching count is 9⁴|G[3]|², where G[3]={g:3g=0} has size 3 in C9 and 9 in C3×C3; dividing by 9¹² gives 1/4782969 and 1/531441, respectively. The zero shift at R traces each purification to the normalized code projector, and each site's copy permutation commutes with its tripled unitary, so the unequal values distinguish subspaces, not logical bases. The constructions are known, but their inequivalence is not recorded as such: it answers the quoted question negatively for NF at D=9, without contradicting Theorem 1 or settling F.",
+  "check_next": "Verify the count directly from the stated shifts, with copy indices modulo three: matching W,X,Y forces the increments of the A,B,C values from copy t to t+1 to equal a common h_t, and matching Z forces 3h_t=0. Then h₂=−h₀−h₁ and r_{t+2}−r_t=2h_{t+1}; check that the four initial values at R,A,B,C and the two choices h₀,h₁ in G[3] determine exactly one full match."
+}
