@@ -2,14 +2,14 @@
 
 A base is a colouring of Z_b off the subgroup F = (b/f)Z_b (translating a
 coset to F is free, so F is always the subgroup here).  It feeds the wildcard
-recursion of NOTES.md section 3 when
+recursion of notes.md section 3 when
 
     (H1) every k-AP of Z_b with nonzero difference and no term in F is
          non-monochromatic, and
     (H2) every k-AP with terms both in and outside F is non-constant on its
          terms outside F (cosetprobe.safe_coset).
 
-Colours on F never enter either condition.  NOTES.md section 3 proves that
+Colours on F never enter either condition.  notes.md section 3 proves that
 (H1)+(H2) give m_k(Z_bt) = ((b-f) + f^2 m_k(Z_ft)) / b^2 for every t and every
 colouring of Z_ft, hence
 
@@ -28,7 +28,7 @@ and by cosetprobe.safe_coset, which was written independently of this file.
 --symbreak L adds lex-leader constraints on the first L free positions for
 every affine map x -> u*x + s (u a unit mod b, s in F).  Those maps fix F and
 permute the clauses, so the constraints only discard symmetric copies; the
-answer is unchanged, which the scans in NOTES.md check against the plain run.
+answer is unchanged, which the scans in notes.md check against the plain run.
 
     python src/safesat.py 6 221 --above 228 --symbreak 24 --solver kissat404
 """

@@ -8,7 +8,7 @@ R = prod_i R_{b_i} transitive on every block with their Sylow numbers s_{b_i}, a
 
     c(type) = prod_i n_2(b_i) * sum_H 1 / prod_i s_{b_i}(H|O_i),     n_2(b) = b!/2^(b-1),
 
-exactly as two_subgroups.py does (NOTES.md §9.8).  t(k) for k <= 14 is read from
+exactly as two_subgroups.py does (notes.md §9.8).  t(k) for k <= 14 is read from
 data/two_subgroups.json, so T(16) and T(17) follow; odd n adds no new orbit type.
 
 A transitive 2-subgroup is Frattini-closed (FC) by definition (its one orbit gives N = Phi(H)),
@@ -27,7 +27,7 @@ Checks (exit 1 if any fails):
     block_families.order_distribution; 2-subgroups + |S_3(n)| <= f(n) = A005432(n);
   * exactly the orbit types with two or more orbits of length >= 4 have subgroups that are not FC;
   * d(P) <= 6 for every transitive P <= R_16, the bound b/4 + 2 of [RoTr25] Prop. 5.3 as quoted
-    in NOTES.md §9.7.
+    in notes.md §9.7.
 
 elemab.py and block_families.py are imported only to compare final numbers.  The independent
 recount is src/verify_two_subgroups16.py, which shares no code with this file or census16.c.

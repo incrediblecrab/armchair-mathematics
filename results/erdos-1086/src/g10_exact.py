@@ -7,7 +7,7 @@
 
 Needs kissat on PATH (Homebrew) and python-sat. Conventions are those of g7_exact.py and g9_exact.py: an "edge" is a
 triangle of doubled area exactly 1 after one scaling map, C(n, t) is the set of n-point sets with at least t edges up
-to affine maps of determinant +-1, and the written steps are in NOTES.md section 4.
+to affine maps of determinant +-1, and the written steps are in notes.md section 4.
 
 Growth rules. A rule starts from a class C(m, t_m) that is already classified completely and adds points one at a
 time; step k says that the new point has at least a_k edges with pairs of the earlier points and that the k-point
@@ -318,7 +318,7 @@ def main(argv):
     in_top = canonical(pts10) in top and stored10["count"] == 48
     print(f"control: the stored 10-point configuration with 48 is one of them: {in_top}")
     ok &= not ten and best == 48 and in_top
-    # the classification statistics NOTES.md states, so that the prose and the gate cannot drift apart
+    # the classification statistics notes.md states, so that the prose and the gate cannot drift apart
     stats = (len(eight), len(exact24), len(nine), nine_regular, mult, len(top))
     stated = (24, 18, 3, 0, {"eight": 4, "nine": 4}, 1)
     print(f"stated statistics (|C(8, 24)|, exactly 24, |C(9, 35)|, 9-regular, line multiplicities, 48-classes): "

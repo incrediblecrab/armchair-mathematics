@@ -16,7 +16,7 @@ failure mode mechanically: `#assert_axioms` walks the full transitive dependency
 `propext`, `Classical.choice` and `Quot.sound`, the three axioms of Lean's standard logic.
 
 It does *not* certify the second failure mode.  For that, compare the statements against
-`../../NOTES.md` by hand; `erdos_200_variants_upper` is stated to match
+`../../notes.md` by hand; `erdos_200_variants_upper` is stated to match
 `Erdos200.erdos_200.variants.upper` in `FormalConjectures` verbatim except for the `PNT`
 hypothesis.
 -/

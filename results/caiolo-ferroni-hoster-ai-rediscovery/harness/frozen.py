@@ -3,7 +3,7 @@
 
   python3 -I harness/frozen.py [--reps N] [run] [report]
 
-Each call gets the Caiolo–Ferroni–Hoster paper (arXiv:2605.28474v1) and the title and abstract of every math.CO paper on arXiv from October 1, 2026 to November 19, 2026 (the day before the counterexample was reported), shuffled with a per-call seed, and ranks the ten papers most useful for finding a counterexample to Conjecture 7.3. Nothing in the prompt names the answer. Outputs runs/frozen/<rep>.md and FROZEN.md.
+Each call gets the Caiolo–Ferroni–Hoster paper (arXiv:2605.28474v1) and the title and abstract of every math.CO paper on arXiv from October 1, 2026 to November 19, 2026 (the day before the counterexample was reported), shuffled with a per-call seed, and ranks the ten papers most useful for finding a counterexample to Conjecture 7.3. Nothing in the prompt names the answer. Outputs runs/frozen/<rep>.md and frozen.md.
 """
 import concurrent.futures as cf
 import json
@@ -15,7 +15,7 @@ from pathlib import Path
 
 TOP = Path(__file__).resolve().parent.parent
 REPO = TOP.parent.parent
-LISTING = REPO / "results" / "arxiv-sweeps" / "arxiv" / "listing-math.CO.json"
+LISTING = REPO / "results" / "arxiv-sweeps" / "arxiv" / "listing-math-co.json"
 FREEZE = "2026-11-20T00:00:00Z"
 TARGET = "2610.17135"
 OUT = TOP / "runs" / "frozen"
@@ -87,7 +87,7 @@ def main(argv):
     lines += ["", f"In the top ten in {len(hit)} of {reps} calls; ranked first in {sum(1 for x in hit if x == 1)}; median rank when present {sorted(hit)[len(hit) // 2] if hit else '-'}."]
     if NEUTRAL:
         lines[2] = lines[2].replace("ranked the ten most useful for a counterexample to Conjecture 7.3", "ranked the ten most relevant to Conjecture 7.3 (neutral prompt: no hint at what kind of paper helps)")
-    (TOP / ("FROZEN-NEUTRAL.md" if NEUTRAL else "FROZEN.md")).write_text("\n".join(lines) + "\n")
+    (TOP / ("frozen-neutral.md" if NEUTRAL else "frozen.md")).write_text("\n".join(lines) + "\n")
     print("\n".join(lines[-reps - 2:]))
 
 

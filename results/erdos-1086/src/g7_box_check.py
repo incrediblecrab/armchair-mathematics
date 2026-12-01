@@ -14,7 +14,7 @@ Three checks, all exact integer arithmetic:
    configurations are a 2 x 3 grid and a centrally symmetric hexagon.
 
 The box scan is a finite search, so it can only refute the classification, never confirm it; the proof is the
-written argument in NOTES.md section 4 together with the enumeration in g7_exact.py.
+written argument in notes.md section 4 together with the enumeration in g7_exact.py.
 """
 import itertools
 import json

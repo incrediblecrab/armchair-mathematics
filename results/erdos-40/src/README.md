@@ -1,6 +1,6 @@
 # `src/` — the computations and the gate
 
-**Objective.** The scripts behind [`../NOTES.md`](../NOTES.md) §4, §6 and §8. Each exits 1 when one of its checks fails, and `--plant` gives each a defect it must catch. `../scripts/reproduce.sh` runs them all.
+**Objective.** The scripts behind [`../notes.md`](../notes.md) §4, §6 and §8. Each exits 1 when one of its checks fails, and `--plant` gives each a defect it must catch. `../scripts/reproduce.sh` runs them all.
 
 **Inputs.** `greedy_check.py` compiles `greedy_b2g.c` with the system C compiler and compares its output for $g=1$ with the OEIS b-file in `../refs/`. `final_check.py` reads `../results/`, the documentation, the sources in `../lean/` and, when they are present, the files in `../refs/`.
 

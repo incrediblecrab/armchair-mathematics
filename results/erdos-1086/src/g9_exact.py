@@ -6,7 +6,7 @@
 Everything is exact. As in g7_exact.py, an "edge" is a triangle of doubled area exactly 1: one affine map of
 determinant 1/D first scales the common doubled area D to 1, and after that equivalence and the canonical form use
 only affine maps of determinant +-1. C(n, t) denotes the n-point sets with at least t edges, up to those maps.
-The written steps are in NOTES.md section 4; this script carries out the finite parts.
+The written steps are in notes.md section 4; this script carries out the finite parts.
 
 Averaging. A set of n points with e edges has a point of degree at most floor(3e/n), so deleting it leaves at least
 e - floor(3e/n) edges, and e - floor(3e/n) does not decrease as e grows. Hence for t = 16, 25, 37 every member of

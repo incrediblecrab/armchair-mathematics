@@ -50,7 +50,7 @@ coefficient is 1/2 + c_2/4, maximised at c_2 = 1.
                  guessed exponent is kept here as a rejected hypothesis; the
                  exponent is selected by held-out error, not asserted.  The
                  first version also said "off 4-orbits"; eps is the 2-orbit
-                 fraction.  NOTES.md section 9.2 derives the value 1/2
+                 fraction.  notes.md section 9.2 derives the value 1/2
                  heuristically from the saddle point of the count M(n) of set
                  partitions into blocks of size 2 and 4: eps ~ sqrt(6/n), and
                  A_local = 3/4 - (sqrt6/8) n^-1/2 + O(n^-3/2).]

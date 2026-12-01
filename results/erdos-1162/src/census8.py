@@ -14,7 +14,7 @@ So this script
   4. checks, for every n <= 8, the per-order totals and the number of
      S_n-conjugacy classes per order against data/lattice_n{n}.json, written
      by the independent C enumerator src/subgroups.c, checks the
-     elementary abelian totals against elemab.py and NOTES.md, and checks the
+     elementary abelian totals against elemab.py and notes.md, and checks the
      transitive classes of degree 8 against the TransitiveGroups library.
 
 From that list it records
@@ -46,7 +46,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEG = 8
 ID = tuple(range(DEG))
 
-# Elementary abelian 2-subgroups of S_8 by rank, NOTES.md section 2.2
+# Elementary abelian 2-subgroups of S_8 by rank, notes.md section 2.2
 # (rank_counts(8)); e(n) for n <= 7 is recomputed from elemab.py below.
 EXPECTED_RANKS_N8 = [1, 763, 6685, 4440, 350]
 
@@ -416,7 +416,7 @@ def main() -> int:
     got8 = [
         Counter(row["order"].bit_length() - 1 for row in rows if row["exp2"])[k] for k in range(5)
     ]
-    check(got8 == EXPECTED_RANKS_N8, "n=8 ranks equal NOTES.md [1, 763, 6685, 4440, 350]")
+    check(got8 == EXPECTED_RANKS_N8, "n=8 ranks equal notes.md [1, 763, 6685, 4440, 350]")
 
     # ---- census of transitive 2-subgroups of S_b
     print("\n== transitive 2-subgroups of S_b ==")

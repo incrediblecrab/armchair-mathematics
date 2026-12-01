@@ -1,6 +1,6 @@
 # refs/
 
-**Objective.** Record the primary sources behind `NOTES.md`, which cites them by tag. **Inputs.** `sh refs/fetch.sh` downloads them here, checks each PDF against its SHA-256 from September 23, 2026, and carries the full citations. Nothing is redistributed: `.gitignore` excludes everything here but this file and `fetch.sh`.
+**Objective.** Record the primary sources behind `notes.md`, which cites them by tag. **Inputs.** `sh refs/fetch.sh` downloads them here, checks each PDF against its SHA-256 from September 23, 2026, and carries the full citations. Nothing is redistributed: `.gitignore` excludes everything here but this file and `fetch.sh`.
 
 | tag | link | used for |
 |---|---|---|

@@ -1,6 +1,6 @@
 # `results/` — certified artifacts
 
-The colourings and bases here are the inputs to `src/final_check.py`, which re-derives each bound from the stored colouring in exact arithmetic. Stored `phi`/`psi` fields and base `bound` fields are **recomputed, never trusted**: corrupting one bit of a word makes the check exit 1. The SAT records are the exception. The gate re-checks every SAT word in `apfree_k*.json`; `results/lrat_check.json` records external LRAT checks for the UNSAT answers in `safesat_k*.json`: every UNSAT instance for $k=3,4,5,6$, 1122 in all, was accepted by `lrat-check`. These SAT results support only the optimality statements in `NOTES.md` §5 and the negative results in §7, and no bound depends on them.
+The colourings and bases here are the inputs to `src/final_check.py`, which re-derives each bound from the stored colouring in exact arithmetic. Stored `phi`/`psi` fields and base `bound` fields are **recomputed, never trusted**: corrupting one bit of a word makes the check exit 1. The SAT records are the exception. The gate re-checks every SAT word in `apfree_k*.json`; `results/lrat_check.json` records external LRAT checks for the UNSAT answers in `safesat_k*.json`: every UNSAT instance for $k=3,4,5,6$, 1122 in all, was accepted by `lrat-check`. These SAT results support only the optimality statements in `notes.md` §5 and the negative results in §7, and no bound depends on them.
 
 ## The claims
 
@@ -16,7 +16,7 @@ The colourings and bases here are the inputs to `src/final_check.py`, which re-d
 | `wildcard_k6_deep.json` | the $k=6$ chain, $m=3698$ |
 | `n_k{3,4,5}.json` | block colourings of $\{1,\dots,n\}$ |
 | `zp_k{4..7}*.json` | block colourings of $\mathbb{F}_p$, keyed by $m$, from the equal-block grid searches |
-| `zp_k{4,5,6,7}_c.json` | $\mathbb{F}_p$ colourings with freely placed colour changes, rounded to equal blocks by `src/circleopt.py`: $m=496, 600$ (November 1, `NOTES.md` §11) and $m=2998, 2969, 974, 973$ (`--wide`, November 2, §11.1), the current records for $k = 4, \dots, 7$ |
+| `zp_k{4,5,6,7}_c.json` | $\mathbb{F}_p$ colourings with freely placed colour changes, rounded to equal blocks by `src/circleopt.py`: $m=496, 600$ (November 1, `notes.md` §11) and $m=2998, 2969, 974, 973$ (`--wide`, November 2, §11.1), the current records for $k = 4, \dots, 7$ |
 | `two_k{3,4,5}*.json` | two-scale colourings, incl. the best finite-level $\delta_4$, $2917/209088$ |
 | `safebase_k{4..8}.json` | the recursion bases behind the $\delta_4$ to $\delta_8$ claims, written by `src/bases.py` |
 | `apfree_k5.json`, `apfree_k6.json` | SAT search for moduli admitting a cyclic $k$-AP-free 2-colouring ($k=6$: $87 \le m \le 240$) |
@@ -35,15 +35,15 @@ Record schema: `k`, `m`, `phi`, `psi`, `psi_float`, `word` (the colouring, as a 
 - `apfree_k6.log` concatenates its three shards, each under its command line.
 - `safesat_selftest.log` holds the symmetry-breaking self-test, the same test with a planted defect, and the stored bases re-solved under symmetry breaking.
 - `verify_base_crosscheck.log` compares `src/verify_base` with `safesat.violations` on 21 base variants, 14 of them corrupted.
-- `verify_base_k9_12.log` checks the $k = 9, \dots, 12$ words of `NOTES.md` §4, with two controls that must fail.
+- `verify_base_k9_12.log` checks the $k = 9, \dots, 12$ words of `notes.md` §4, with two controls that must fail.
 - `verify_lift_k6_25538.log` counts one level of the $k=6$ recursion directly, with a control.
 - `verify_two_k6_226.log` and `verify_two_k6_3698.log` hold the $\{1,\dots,n\}$ residual measurements.
 - `circleopt_k4.log` and `circleopt_k5.log` are the November 1 `src/circleopt.py` transcripts behind the $m=496$ and $m=600$ words, and `circleopt_k{4,5,6,7}_wide.log` the November 2 `--wide` transcripts behind the current records, with every start's seed and result. Their floating-point values are search output; only the final `certified` line is a certificate, re-derived by the gate.
 - `exact_phi_oneoff.log` measures `exact.phi`'s time and memory at $m = 1000$ to $1500$, and records the one-off `exact.phi` runs on the $k = 6, 7$ records, which agree with the gate's `exact.phi_bits`.
 - `verify_zpx_selftest.log` compares the bitset `src/verify_zpx` with the plain-loop version of commit 26818ce on 16 stored words, then runs two planted defects (exit 1) and a control (exit 0).
-- `circlestat_k4.log` and `circlestat_k5.log` hold the exact stationary points behind the $k = 4, 5$ records (`NOTES.md` §11.1); nothing in them is a claim.
-- `twofree_k3_m1.log`, `twofree_k3.log` and `twofree_k4.log` are the free-breakpoint searches on $\{1,\dots,n\}$ (`NOTES.md` §6), floating point throughout, with no result stored.
-- `planted_defects_2026-11-02.log` holds the five defects planted on November 2, 2026 (`NOTES.md` §10), each with the gate's exit code, its FAIL lines and the byte-identity check after restoring.
+- `circlestat_k4.log` and `circlestat_k5.log` hold the exact stationary points behind the $k = 4, 5$ records (`notes.md` §11.1); nothing in them is a claim.
+- `twofree_k3_m1.log`, `twofree_k3.log` and `twofree_k4.log` are the free-breakpoint searches on $\{1,\dots,n\}$ (`notes.md` §6), floating point throughout, with no result stored.
+- `planted_defects_2026-11-02.log` holds the five defects planted on November 2, 2026 (`notes.md` §10), each with the gate's exit code, its FAIL lines and the byte-identity check after restoring.
 - `final_check_full.log` is the complete validation run.
 
 The `verify_*` logs, `safesat_selftest.log`, `planted_defects_2026-11-02.log`, `exact_phi_oneoff.log`, `circlestat_k*.log`, `twofree_*.log` and the November 1 `circleopt_k4.log` and `circleopt_k5.log` are one-off runs, not regenerated by `scripts/reproduce.sh`; the `circleopt_k*_wide.log` runs are (stage 5a). Each records its command in a `$` line, except `verify_two_k6_3698.log`, which predates that convention.

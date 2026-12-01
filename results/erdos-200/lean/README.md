@@ -1,6 +1,6 @@
 # `lean/` — machine-checked upper bound for Erdős #200
 
-**What this is.** A Lean 4 + Mathlib formalisation of Propositions 1 and 2 of [`../NOTES.md`](../NOTES.md) and the asymptotic upper bound they imply. DeepMind's [FormalConjectures](https://github.com/google-deepmind/formal-conjectures) states Erdős 200 in `FormalConjectures/ErdosProblems/200.lean` and leaves **both** declarations as `sorry`. This discharges the second one, `Erdos200.erdos_200.variants.upper`, modulo an explicit prime-number-theorem hypothesis — which [`../lean-pnt/`](../lean-pnt/) then removes.
+**What this is.** A Lean 4 + Mathlib formalisation of Propositions 1 and 2 of [`../notes.md`](../notes.md) and the asymptotic upper bound they imply. DeepMind's [FormalConjectures](https://github.com/google-deepmind/formal-conjectures) states Erdős 200 in `FormalConjectures/ErdosProblems/200.lean` and leaves **both** declarations as `sorry`. This discharges the second one, `Erdos200.erdos_200.variants.upper`, modulo an explicit prime-number-theorem hypothesis — which [`../lean-pnt/`](../lean-pnt/) then removes.
 
 **What this is not.** Erdős 200 asks whether $L(N) = o(\log N)$. That remains open and is untouched here. Everything below is the *known* upper bound $L(N)\le(1+o(1))\log N$, which Erdős and Graham already attribute to the prime number theorem. The contribution is that it is now checked by a machine rather than asserted.
 
@@ -11,7 +11,7 @@ Write `L n` for `Erdos200.longestPrimeArithmeticProgressions n`.
 | theorem | statement | file |
 |---|---|---|
 | `structure_of_primeAP` | $k\ge3$, $d\ge1$, all of $a,\dots,a+(k-1)d$ prime $\implies$ ($k<a$ and $W_k\mid d$) or ($k$ prime, $a=k$, $W_k\mid kd$) | `Structure.lean` |
-| `primorial_dvd_mul_iff` | for $k$ prime, $W_k\mid kd \iff (W_k/k)\mid d$ — the form in `NOTES.md` | `Structure.lean` |
+| `primorial_dvd_mul_iff` | for $k$ prime, $W_k\mid kd \iff (W_k/k)\mid d$ — the form in `notes.md` | `Structure.lean` |
 | `mul_primorial_lt` | $(k-1)\,W_k < kN$ | `Bound.lean` |
 | `theta_lt_sharp` | $\theta(k) < \log N + 1/(k-1)$ | `Bound.lean` |
 | `upper_unconditional` | $L(n) \le (1/\log 2 + o(1))\log n$ — **no hypotheses** | `Asymptotic.lean` |

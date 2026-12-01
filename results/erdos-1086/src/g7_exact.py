@@ -6,7 +6,7 @@
 Everything is exact rational arithmetic. "Edge" means a triangle of doubled area exactly 1. Normalisation: if the
 common doubled area is D, one affine map of determinant 1/D (for instance (x, y) -> (x / D, y)) first makes it 1;
 after that, equivalence and the canonical form use only affine maps of determinant +-1, which preserve areas. The
-argument has one written lemma and three enumeration steps; NOTES.md section 4 gives the proofs.
+argument has one written lemma and three enumeration steps; notes.md section 4 gives the proofs.
 
 Lemma (four points). Four distinct points span at most 4 edges. If they span 4 they form a parallelogram. If they
 span exactly 3, three of them form a triangle of doubled area 3 and the fourth is its centroid.

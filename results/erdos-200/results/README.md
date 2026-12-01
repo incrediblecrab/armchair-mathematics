@@ -1,6 +1,6 @@
 # results
 
-Measured artifacts behind [`../NOTES.md`](../NOTES.md), which [`../src/final_check.py`](../src/final_check.py) re-checks. The scripts are in [`../src/`](../src/), and [`../scripts/reproduce.sh`](../scripts/reproduce.sh) reruns them, except where the table says otherwise.
+Measured artifacts behind [`../notes.md`](../notes.md), which [`../src/final_check.py`](../src/final_check.py) re-checks. The scripts are in [`../src/`](../src/), and [`../scripts/reproduce.sh`](../scripts/reproduce.sh) reruns them, except where the table says otherwise.
 
 | file | written by | contents |
 |---|---|---|

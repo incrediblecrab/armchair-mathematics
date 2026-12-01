@@ -1,6 +1,6 @@
 """Exact certificate that 5 points in the plane span at most 7 triangles of one nonzero area, i.e. g(5) <= 7.
 
-Independent of the hand proof in NOTES.md.  Suppose 5 points span >= K triangles of doubled area s != 0.  An affine
+Independent of the hand proof in notes.md.  Suppose 5 points span >= K triangles of doubled area s != 0.  An affine
 map sends one of those triangles to (0,0), (1,0), (0,1); affine maps scale every signed doubled area by the same
 nonzero factor, so afterwards s = 1 and the other two points are P3 = (x3, y3), P4 = (x4, y4).  At least K - 1 of
 the other 9 triangles t have det_t = +1 or -1.  For every choice S of K - 1 of them and every sign vector, the

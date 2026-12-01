@@ -1,6 +1,6 @@
 # `refs/` — the sources, fetched and not committed
 
-**Objective.** Local copies of the sources quoted in [`../NOTES.md`](../NOTES.md), against which `../src/final_check.py` checks each quotation and fact. Only this README and `fetch.sh` are committed.
+**Objective.** Local copies of the sources quoted in [`../notes.md`](../notes.md), against which `../src/final_check.py` checks each quotation and fact. Only this README and `fetch.sh` are committed.
 
 **Inputs.** `sh fetch.sh` downloads them and prints their hashes. Since October 6, 2026 the site shows no statuses, so they come from `teorth_problems.yaml`.
 

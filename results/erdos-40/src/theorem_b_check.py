@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Numeric checks of the constants in the Theorem B reconstruction (NOTES.md, section 4).
+"""Numeric checks of the constants in the Theorem B reconstruction (notes.md, section 4).
 
-The proofs in NOTES.md are short analytic arguments; this script only guards against a slip in the constants they state. It checks, in floating point with a reported margin:
+The proofs in notes.md are short analytic arguments; this script only guards against a slip in the constants they state. It checks, in floating point with a reported margin:
 
 1. the sum bound S(n, α) = Σ_{a=1}^{n-1} (a(n-a))^{-α} ≤ 2^{2α} n^{1-2α} / (1-α), for 1/2 < α < 1 and every 2 ≤ n ≤ N_MAX;
 2. the mean bound μ_n = Σ_{1 ≤ a < n/2} (a(n-a))^{-1/2-ε} ≤ 2^{2ε} n^{-2ε} / (1/2 - ε), for every 3 ≤ n ≤ N_MAX;

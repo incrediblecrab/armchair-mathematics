@@ -8,7 +8,7 @@ rank     merge, drop resolved or imprecise ones, score, keep the top K (default 
 scripts  GPT-6.2 Astra writes one self-contained exact search script per queued conjecture (out/kill/<n>/search.py)
 collect  retired: discovery/dispatch.py runs every script without a verdict on the public repository incrediblecrab/armchair-mathematics (search.yml) and writes discovery/kill/<n>/verdict.json and .../verify/verdict.json
 verify   for every claimed counterexample, GPT-6.2 Astra, in a separate call, writes an independent checker from the statement and the witness alone; discovery/dispatch.py runs it
-report   discovery/REPORT.md
+report   discovery/report.md
 """
 import concurrent.futures as cf
 import json
@@ -245,7 +245,7 @@ def main(argv):
             v = json.loads((d / "verdict.json").read_text()) if (d / "verdict.json").exists() else {}
             vv = json.loads((d / "verify/verdict.json").read_text()) if (d / "verify/verdict.json").exists() else {}
             lines.append(f"| {i} | {c['paper']} | {c.get('label', '')} | {c['score']} | {v.get('status', '-')} | {str(v.get('checked', ''))[:80]} | {('refutes' if vv.get('refutes') else 'does not refute') if vv else ''} |")
-        (OUT / "REPORT.md").write_text("\n".join(lines) + "\n")
+        (OUT / "report.md").write_text("\n".join(lines) + "\n")
         print("\n".join(lines[-len(queue):]) if queue else "no queue")
 
 

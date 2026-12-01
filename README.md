@@ -27,7 +27,7 @@ external-checks/     pinned third-party Lean projects whose theorems we check
 .github/workflows/   lean.yml, verify.yml, sandbox.yml, search.yml, external.yml
 ```
 
-Each folder holds `README.md` (the hypothesis or problem, its source, and what the folder establishes), `problem.toml` (status, Lean coverage, topics), the write-up (`NOTES.md` or `RESULTS.md`, every claim labelled `[Lean]`, `[written]`, `[source]` or `[computation]`), `src/` with the code and `final_check.py`, the gate, `results/` (data written only by scripts), `scripts/reproduce.sh`, `refs/` (`README.md` and `fetch.sh` for the sources; papers are fetched, never redistributed), and `lean/` where a Lean proof exists. Generated code that tests a hypothesis runs here too, in `sandbox.yml` or `search.yml`, so every run is public.
+Each folder holds `README.md` (the hypothesis or problem, its source, and what the folder establishes), `problem.toml` (status, Lean coverage, topics), the write-up (`notes.md` or `results.md`, every claim labelled `[Lean]`, `[written]`, `[source]` or `[computation]`), `src/` with the code and `final_check.py`, the gate, `results/` (data written only by scripts), `scripts/reproduce.sh`, `refs/` (`README.md` and `fetch.sh` for the sources; papers are fetched, never redistributed), and `lean/` where a Lean proof exists. Generated code that tests a hypothesis runs here too, in `sandbox.yml` or `search.yml`, so every run is public.
 
 ## Checks
 

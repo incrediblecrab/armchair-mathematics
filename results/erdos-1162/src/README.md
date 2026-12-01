@@ -1,8 +1,8 @@
 # src/
 
-The programs behind `NOTES.md`. `scripts/reproduce.sh` runs them in order, and its header says which stage writes which file; `NOTES.md` §10 has the timings.
+The programs behind `notes.md`. `scripts/reproduce.sh` runs them in order, and its header says which stage writes which file; `notes.md` §10 has the timings.
 
-| file | what it does | `NOTES.md` |
+| file | what it does | `notes.md` |
 | --- | --- | --- |
 | `subgroups.c` | every subgroup of $S_n$, found class by class and then expanded to the whole class. `reproduce.sh` compiles it to `src/subgroups`, which is not committed, and runs it for $n \le 8$ into `data/lattice_n*.json` | §2.1 |
 | `elemab.py` | the exact number $a(n,k)$ of elementary abelian 2-subgroups of $S_n$ of rank $k$, by the exponential formula and $q$-binomial inversion, and the Galois numbers $G_r$ | §2.2 |
@@ -18,6 +18,6 @@ The programs behind `NOTES.md`. `scripts/reproduce.sh` runs them in order, and i
 | `census16.c` | the subgroups of the Sylow subgroup of one orbit type of up to 16 points, blocks of size 2 to 16, transitive on every block, with $d$ and the Sylow numbers $s_b$ of their projections from nests of blocks; `reproduce.sh` compiles it to `src/census16`, which is not committed; exits 2 if an invariant fails | §9.8 |
 | `two_subgroups16.py` | every 2-subgroup of $S_{16}$ and $S_{17}$: runs `census16` on the ten orbit types of 16 points, weights them and adds the stored $t(k)$, $k \le 14$; writes `data/two_subgroups16.json`; exits 1 if a check fails | §9.8 |
 | `verify_two_subgroups16.py` | the same counts without `census16.c`: the orbit types with orbits of at most 8 points by `count_type()` of `two_subgroups.py`, the type (16) by extending each subgroup of type $(8, 8)$ by an element that swaps the halves, with $s_{16}$ from the literal definition of a block, and the regular subgroups of $S_{16}$ without weights; writes `results/verify_two_subgroups16.json` | §9.8 |
-| `final_check.py` | the gate: checks the artifacts and compares the decimal numbers in `NOTES.md` with fresh values; exit 0 = pass, and `--coverage` lists the numbers it does not compare | §10 |
+| `final_check.py` | the gate: checks the artifacts and compares the decimal numbers in `notes.md` with fresh values; exit 0 = pass, and `--coverage` lists the numbers it does not compare | §10 |
 
 `final_check.py` imports `asymptotics.py`, `elemab.py`, `block_families.py` and `orbit_model.py`, so a change to any of them changes what it checks. It reruns `census8.py`, `nilpotent8.py`, `block_families.py`, `two_subgroups.py --n-max 12` and `census16.c` on the orbit type (16), which it compiles with `cc` in a temporary directory, and reads the stored output of `verify_two_subgroups.py` and `verify_two_subgroups16.py` without rerunning them.

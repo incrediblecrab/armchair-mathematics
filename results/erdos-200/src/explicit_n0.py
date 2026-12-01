@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""explicit_n0.py -- the explicit pieces of the conditional threshold N_0(k) of NOTES.md section 7.1.
+"""explicit_n0.py -- the explicit pieces of the conditional threshold N_0(k) of notes.md section 7.1.
 
-NOTES.md section 7.1 shows that no published source states the constants needed to turn
+notes.md section 7.1 shows that no published source states the constants needed to turn
 Tao-Teraevaeinen's Theorem 1.6 (arXiv:2107.02158v4) into an explicit N_0(k).  It writes the
 threshold as
 
@@ -23,7 +23,7 @@ pieces that ARE explicit:
 It also checks numerically, on the range computed, the elementary bound
 log(1/S_k) <= 4 k log k (all k >= 3) used in the tower-height lemma of section 7.1.
 
-Nothing here evaluates C_k, c_k or N_1(k): no source states them (NOTES.md section 7.1).
+Nothing here evaluates C_k, c_k or N_1(k): no source states them (notes.md section 7.1).
 Writes results/explicit_n0.json.  src/final_check.py section H recomputes every value
 independently, in floating point without mpmath, and does not import this file.
 """

@@ -7,4 +7,4 @@ bash scripts/reproduce.sh          # the full run
 FAST=1 bash scripts/reproduce.sh   # the same stages at smaller n
 ```
 
-Both overwrite `data/` and `results/`; run `FAST=1` in a copy of the repository if the committed artifacts matter. The timings are in `NOTES.md` §10.
+Both overwrite `data/` and `results/`; run `FAST=1` in a copy of the repository if the committed artifacts matter. The timings are in `notes.md` §10.

@@ -1,6 +1,6 @@
 # `scripts/` — reproduction
 
-**Objective.** `reproduce.sh` reruns every computation behind [`../NOTES.md`](../NOTES.md), the Lean checks and their planted defects, and last the gate, `../src/final_check.py`. It stops at the first failure.
+**Objective.** `reproduce.sh` reruns every computation behind [`../notes.md`](../notes.md), the Lean checks and their planted defects, and last the gate, `../src/final_check.py`. It stops at the first failure.
 
 **Inputs.** Its header lists the stages and the tools they need: bash, curl, a C compiler, poppler's `pdftotext`, elan, and a Python 3 with numpy and mpmath, which `$PY` selects.
 

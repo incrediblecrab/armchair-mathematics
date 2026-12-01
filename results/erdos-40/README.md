@@ -8,7 +8,7 @@ This repository studies Erdős problem 40, how dense a set must be to force unbo
 
 **Files:**
 
-- [`NOTES.md`](NOTES.md): statement, formal version, proofs, literature, computation and validation record
+- [`notes.md`](notes.md): statement, formal version, proofs, literature, computation and validation record
 - [`lean/`](lean/README.md): Lean 4 proofs against formal-conjectures definitions and planted-defect checks
 - [`src/`](src/README.md): Theorem B constant check, greedy $B_2[g]$ computation and final gate
 - [`scripts/`](scripts/README.md): reproduction script
@@ -40,7 +40,7 @@ A set whose counts stay bounded cannot be very dense. If no count is above $C$, 
 
 ## Findings
 
-Labels as in `NOTES.md`: [Lean] is machine-checked, [written] is a written proof, [computation] is a finite computation.
+Labels as in `notes.md`: [Lean] is machine-checked, [written] is a written proof, [computation] is a finite computation.
 
 * **Theorem A** [Lean]. $\mathcal{G}$ is nonempty if and only if the strong form holds, the statement that $\lvert A\cap\{1,\ldots,N\}\rvert\gg N^{1/2}$ already implies $\limsup 1_A\ast 1_A(n)=\infty$. So formal-conjectures' `erdos_40.variants.weaker` is equivalent to the strong form. The statements are checked, as Lean expressions, against formal-conjectures' `erdos_40` and `erdos_40.variants.weaker`, and the strong form implies its `erdos_28` (§2).
 * **The $B_2[g]$ form** [Lean]. The strong form holds if and only if every $B_2[g]$ set, for every $g$, has $\liminf A(N)/\sqrt N=0$; at $g=2$ that is the right side of formal-conjectures' `erdos_158`, less the hypothesis that $A$ is infinite (§3).
@@ -50,15 +50,15 @@ Labels as in `NOTES.md`: [Lean] is machine-checked, [written] is a written proof
 * **A conflict in the literature**, very probably a slip: a sharper liminf for Sidon sets, with the weight $(\log N)^{1/2}$, is reported as bounded on the problem 1191 page, in formal-conjectures, in O'Bryant's account of Stöhr and in two MathSciNet reviews, and as $=0$ by Pliego, who cites a theorem that O'Bryant reports in the bounded form. This rests on secondary sources only, and problem 40 does not depend on it (§3).
 * **Upstream** [written]. formal-conjectures restated problems 40 and 158 after the pin, dropping `answer(sorry) ↔` from the yes-or-no forms. The checks here are for the pinned commit; a reading of the change, not a run, says the theorems would still match, though the audit's comparison code would need adjusting (§1.2).
 
-**Stated plainly.** Problem 40 is open. The machine-checked results are reductions and one exclusion: the existence half of problem 40 is the strong form of the Erdős–Turán conjecture, which in turn is a statement about $B_2[g]$ sets of which problem 158 is the case $g=2$; and no power of $N$ is in $\mathcal{G}$, a known result of Erdős and Rényi checked here in a variant form. The computation is illustrative. I did not look for Theorem A beyond the sources in `NOTES.md` §9, so no claim of novelty is made.
+**Stated plainly.** Problem 40 is open. The machine-checked results are reductions and one exclusion: the existence half of problem 40 is the strong form of the Erdős–Turán conjecture, which in turn is a statement about $B_2[g]$ sets of which problem 158 is the case $g=2$; and no power of $N$ is in $\mathcal{G}$, a known result of Erdős and Rényi checked here in a variant form. The computation is illustrative. I did not look for Theorem A beyond the sources in `notes.md` §9, so no claim of novelty is made.
 
-Read [`NOTES.md`](NOTES.md).
+Read [`notes.md`](notes.md).
 
 ## File reference
 
 | path | contents |
 |---|---|
-| `NOTES.md` | the statement and its formal version, the proofs, the literature, the computation, and how each claim was checked |
+| `notes.md` | the statement and its formal version, the proofs, the literature, the computation, and how each claim was checked |
 | `lean/` | Lean 4 proofs of Theorem A, the $B_2[g]$ reductions and Theorem B against formal-conjectures' definitions; `verify.sh`, and `plants.py`, which plants defects to test it |
 | `src/theorem_b_check.py` | a numerical check of the constants in the written reconstruction of Theorem B |
 | `src/greedy_b2g.c`, `src/greedy_check.py` | the greedy $B_2[g]$ computation, and the checks that do not share its code |
@@ -73,7 +73,7 @@ $A(N)=\lvert A\cap\{1,\ldots,N\}\rvert$, and $1_A\ast 1_A(n)$, written $r_A(n)$ 
 
 ## Attribution
 
-The question at the top is quoted from [erdosproblems.com/40](https://www.erdosproblems.com/40), maintained by Thomas Bloom, whose companion repository [teorth/erdosproblems](https://github.com/teorth/erdosproblems) is licensed Apache 2.0. The Lean statements quoted in `NOTES.md` come from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), licensed Apache 2.0, which `lean/` imports rather than copies.
+The question at the top is quoted from [erdosproblems.com/40](https://www.erdosproblems.com/40), maintained by Thomas Bloom, whose companion repository [teorth/erdosproblems](https://github.com/teorth/erdosproblems) is licensed Apache 2.0. The Lean statements quoted in `notes.md` come from [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures), licensed Apache 2.0, which `lean/` imports rather than copies.
 
 No third-party paper, page or file is redistributed here. `refs/fetch.sh` retrieves them, and `refs/README.md` records which claim each one supports.
 

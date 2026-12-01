@@ -1,6 +1,6 @@
 # `results/` — the committed outputs
 
-**Objective.** The outputs that [`../NOTES.md`](../NOTES.md) reports, committed so that `../src/final_check.py` can check the documentation against them without rerunning anything.
+**Objective.** The outputs that [`../notes.md`](../notes.md) reports, committed so that `../src/final_check.py` can check the documentation against them without rerunning anything.
 
 **Inputs.** The stages of `../scripts/reproduce.sh`, each of which overwrites its files.
 

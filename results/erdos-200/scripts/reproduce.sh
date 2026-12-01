@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Reproduce every computational claim in NOTES.md for Erdős problem #200.
+# Reproduce every computational claim in notes.md for Erdős problem #200.
 #
 # Stages:
 #   1. fetch primary sources          (refs/fetch.sh; nothing is redistributed)

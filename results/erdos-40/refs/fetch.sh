@@ -1,5 +1,5 @@
 #!/bin/sh
-# Download the sources that NOTES.md and README.md quote, for Erdős problem 40. None is redistributed here: the site pages belong to erdosproblems.com, the formal-conjectures files are Apache-2.0 (© Google LLC) and fetched from the pinned commit, the three papers are copyright their authors, and the Zenodo note is CC BY 4.0. .gitignore excludes everything this writes. src/final_check.py checks every quotation against these files and reports a quotation whose source is missing as skipped, not passed.
+# Download the sources that notes.md and README.md quote, for Erdős problem 40. None is redistributed here: the site pages belong to erdosproblems.com, the formal-conjectures files are Apache-2.0 (© Google LLC) and fetched from the pinned commit, the three papers are copyright their authors, and the Zenodo note is CC BY 4.0. .gitignore excludes everything this writes. src/final_check.py checks every quotation against these files and reports a quotation whose source is missing as skipped, not passed.
 set -e
 cd "$(dirname "$0")"
 
@@ -27,7 +27,7 @@ curl -sfL "https://www.erdosproblems.com/forum/thread/blog:9" -o blog_9.html
 # The LaTeX source of problem 40, against which the statement in README.md is diffed.
 curl -sfL "https://www.erdosproblems.com/latex/40" -o site_latex_40.html
 
-# The site's bibliography entries for the problem's two sources, which its page loads from /bibs/: the titles, pages and MathSciNet numbers in NOTES.md §9. Neither source itself was read.
+# The site's bibliography entries for the problem's two sources, which its page loads from /bibs/: the titles, pages and MathSciNet numbers in notes.md §9. Neither source itself was read.
 for k in Er95 Er97c; do
   curl -sfL "https://www.erdosproblems.com/bibs/$k" -o "bib_$k.html"
 done

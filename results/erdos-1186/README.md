@@ -8,7 +8,7 @@ This repository studies Erdős problem 1186, monochromatic $k$-term arithmetic p
 
 **Files:**
 
-- [`NOTES.md`](NOTES.md): normalisation, reproductions, the recursion theorem, family limits, negative results, validation and provenance caveats
+- [`notes.md`](notes.md): normalisation, reproductions, the recursion theorem, family limits, negative results, validation and provenance caveats
 - [`src/`](src/): search, certification, exact arithmetic and independent C cross-checks
 - [`scripts/reproduce.sh`](scripts/reproduce.sh): full and fast reproduction entry point
 - [`results/`](results/README.md): certified colourings, stored bases, search logs and `claims.json`
@@ -44,7 +44,7 @@ python3 src/openai_transfer.py --plant interface  # must print FAIL and exit 1
 
 For any cyclic $k$-AP-free two-coloring of modulus $m$, its periodic extension has an increasing monochromatic progression exactly when its difference is divisible by $m$. [`PeriodicTransfer.lean`](src/PeriodicTransfer.lean) proves this equivalence and a nonvacuous example using only Lean's `Std`. The existing shared Erdős axiom probe and an independent kernel replay accept its declarations; [`results/periodic-lean.json`](results/periodic-lean.json) records the source and verifier hashes and the existing toolchain used. No `.lake` directory, Mathlib build, or new toolchain is needed.
 
-The exact finite count, including difference zero as the existing computational gate does, is derived in [the periodic-transfer argument](PERIODIC-TRANSFER.md). It recovers the known upper bound $\delta_k\le1/(2(k-1)m)$ without a safe coset. Applying this to the [published cyclic theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/build/sections/06-perturbation.tex) gives, **conditional on that theorem**, $\delta_k\le1/(2(k-1)k^{k/100000})$ for all sufficiently large $k$, hence $\delta_k^{1/k}\to0$.
+The exact finite count, including difference zero as the existing computational gate does, is derived in [the periodic-transfer argument](periodic-transfer.md). It recovers the known upper bound $\delta_k\le1/(2(k-1)m)$ without a safe coset. Applying this to the [published cyclic theorem](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Quantitative-Superexponential-Bounds-for-van-der-Waerden-Numbers-September-23-2026/build/sections/06-perturbation.tex) gives, **conditional on that theorem**, $\delta_k\le1/(2(k-1)k^{k/100000})$ for all sufficiently large $k$, hence $\delta_k^{1/k}\to0$.
 
 The local bridge is checked; OpenAI's large-coloring theorem is not independently verified here. The selected Comparator challenge states an interval van der Waerden bound, which alone is not the cyclic premise used in this deduction. No explicit threshold, improved small-$k$ record, asymptotic equality, or priority claim is established. The earlier safe-coset counterexample remains valid.
 
@@ -57,7 +57,7 @@ The Lean checker reuses ``$LEAN_CORPORA/scripts/verify_lean.py` (a separate, pri
 
 ## Findings
 
-Comparing the optimal periodic colourings at $m=88$ and $m=132$ showed both reduce to one 44-bit base with a free coset of size 4. Generalising gives a **wildcard recursion**, proved here as a theorem ([`NOTES.md`](NOTES.md) §3.1). Its case $f=1$ is not new: it is the "unrolling" of Butler, Graham and Lu [BGL14, Theorem 6], which these notes did not cite before November 2, 2026. A *base* is a colouring of $\mathbb{Z}_b$ with a proper coset $F$ of size $f<b$ such that every $k$-AP of nonzero difference that avoids $F$ is non-monochromatic, and every one that meets both $F$ and its complement is non-constant outside $F$. Every base gives
+Comparing the optimal periodic colourings at $m=88$ and $m=132$ showed both reduce to one 44-bit base with a free coset of size 4. Generalising gives a **wildcard recursion**, proved here as a theorem ([`notes.md`](notes.md) §3.1). Its case $f=1$ is not new: it is the "unrolling" of Butler, Graham and Lu [BGL14, Theorem 6], which these notes did not cite before November 2, 2026. A *base* is a colouring of $\mathbb{Z}_b$ with a proper coset $F$ of size $f<b$ such that every $k$-AP of nonzero difference that avoids $F$ is non-monochromatic, and every one that meets both $F$ and its complement is non-constant outside $F$. Every base gives
 
 $$m_k(\mathbb{Z}_{bt}) \le \frac{(b-f)+f^2 m_k(\mathbb{Z}_{ft})}{b^2}, \qquad \delta_k \le \frac{1}{2(k-1)(b+f)} .$$
 
@@ -132,15 +132,15 @@ python src/final_check.py          # re-derive every claim; exit 0 = pass
 | `src/final_check.py` | re-derives every claim; exit 0 = pass |
 | `results/claims.json` | the asserted bounds, machine-checked |
 | `results/` | certified colourings and search logs |
-| `NOTES.md` | normalisation, reproductions, the recursion theorem, the family's limits, negative results, validation |
+| `notes.md` | normalisation, reproductions, the recursion theorem, the family's limits, negative results, validation |
 
-Read [`NOTES.md`](NOTES.md) for the derivation, the failure of the $k=4$ family, and the provenance caveats.
+Read [`notes.md`](notes.md) for the derivation, the failure of the $k=4$ family, and the provenance caveats.
 
 ## Attribution
 
 The question quoted at the top is from [erdosproblems.com/1186](https://www.erdosproblems.com/1186), maintained by Thomas Bloom, whose companion repository [teorth/erdosproblems](https://github.com/teorth/erdosproblems) is licensed Apache 2.0. The attribution there is to Erdős, *A survey of problems in combinatorial number theory*, Ann. Discrete Math. **6** (1980), 89–115, at p. 93 [Er80].
 
-Short quotations from [LuPe12] in `NOTES.md` are cited in place and used to fix the normalisation and to record which published values were reproduced. No third-party paper or web page is redistributed here: `refs/fetch.sh` retrieves them and `refs/README.md` records which claim each one supports.
+Short quotations from [LuPe12] in `notes.md` are cited in place and used to fix the normalisation and to record which published values were reproduced. No third-party paper or web page is redistributed here: `refs/fetch.sh` retrieves them and `refs/README.md` records which claim each one supports.
 
 ## License
 

@@ -4,7 +4,7 @@ Run:  python3 src/sieve_limits.py [--plant larger|dusart|collapse]
 
 Exit 0 means every check passed. Each --plant option introduces a known defect, and the run must then exit 1; nothing is written when a defect is planted.
 
-Reads data/records.json, results/barrier.json and src/barrier.py (imported for B(k,N) and the Hardy-Littlewood count), plus the tracker database $ERDOS_TRACKER_DB, opened read-only, if it is present. Writes results/sieve_limits.json, which src/final_check.py re-checks. NOTES.md sections 6 and 8.1 are the write-up.
+Reads data/records.json, results/barrier.json and src/barrier.py (imported for B(k,N) and the Hardy-Littlewood count), plus the tracker database $ERDOS_TRACKER_DB, opened read-only, if it is present. Writes results/sieve_limits.json, which src/final_check.py re-checks. notes.md sections 6 and 8.1 are the write-up.
 
 Sections
   1. corpus    neighbours of #200 in the tracker, and the techniques it records for solved problems tagged 'primes'
@@ -40,7 +40,7 @@ P0 = 2 * 10 ** 8      # primes are enumerated exactly up to here
 EXACT_E10 = 10 ** 4   # at N = 10^e with e <= this, T0 is computed in exact integer arithmetic
 XI_SMALL = 20000      # the DFS is cross-checked against brute force at this xi
 
-ap = argparse.ArgumentParser(description="Limits of sieve methods on Erdős #200; see NOTES.md section 6.")
+ap = argparse.ArgumentParser(description="Limits of sieve methods on Erdős #200; see notes.md section 6.")
 ap.add_argument("--plant", choices=["larger", "dusart", "collapse"], default=None,
                 help="introduce a known defect; the run must then exit 1")
 PLANT = ap.parse_args().plant

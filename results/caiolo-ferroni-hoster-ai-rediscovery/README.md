@@ -1,8 +1,14 @@
-# Could GPT-6.2 Astra rediscover the dual Chow counterexample?
+# Could GPT-6.2 Astra independently rediscover the counterexample to the dual Chow real-rootedness conjecture for matroids?
 
-**Original source:** [the announcement of the disproof on X](https://x.com/1337isnot1337/status/2125235237471080565?s=20), with the full record in [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster). The question here: could AI have found the two numbers below without the earlier papers that led to them?
+**Original source:** [the announcement of the disproof on X](https://x.com/1337isnot1337/status/2125235237471080565?s=20), with the full record in [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster).
 
-**December 1, 2026.** Given only [*Dual Chow polynomials of matroids and posets*](https://arxiv.org/abs/2605.28474), GPT-6.2 Astra found no counterexample in 8 sandbox attempts. Given the construction paper as well, it found one in 4 of 4 clean reruns. The target was **Conjecture 7.3 of Giovanni Caiolo, Luis Ferroni and Elena Hoster**: for every matroid, the dual Chow polynomial of its lattice of flats has only nonpositive real zeros. [Cinna Davis’s disproof](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster), published on November 24, 2026 ([original announcement](https://x.com/1337isnot1337/status/2125235237471080565?s=20)), credits [*Chow and chain polynomials of matroids are not log-concave*](https://arxiv.org/abs/2610.17135) by Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li for the hyperplane-coalescence construction, not the dual result. At $q=17$, the published rank-five matroid has gamma discriminants `-11062769241414341239970603495681493737981374532130995` (dual Chow) and `-11061733404916469626152098526056073213151599377977031` (dual right augmented).
+**Question.** Could AI have found the two negative gamma discriminants below with no human in the loop? The only input would be the conjecture’s own paper, [*Dual Chow polynomials of matroids and posets*](https://arxiv.org/abs/2605.28474) (arXiv:2605.28474v1). That means no human steering and no access to the paper that supplied the construction: [*Chow and chain polynomials of matroids are not log-concave*](https://arxiv.org/abs/2610.17135) (arXiv:2610.17135) by Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li.
+
+**Autonomous result (December 1, 2026).** No autonomous run found a counterexample: without the construction paper, some runs reached the right family by merging hyperplanes of a finite projective geometry, but none tested that family with one free point on each merged block at large field size ($q\ge17$).
+
+**The two numbers.** Conjecture 7.3 of Giovanni Caiolo, Luis Ferroni and Elena Hoster states that for every matroid, the dual Chow polynomial of its lattice of flats has only nonpositive real zeros. [Cinna Davis’s disproof](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster), published on November 24, 2026 ([original announcement](https://x.com/1337isnot1337/status/2125235237471080565?s=20)), credits the construction paper for hyperplane coalescence, not for the dual result. At $q=17$, the published rank-five matroid has gamma discriminants `-11062769241414341239970603495681493737981374532130995` (dual Chow) and `-11061733404916469626152098526056073213151599377977031` (dual right augmented).
+
+In the B0 sandbox runs, GPT-6.2 Astra found no counterexample in 8 attempts given only the conjecture paper. In the human-assisted B1 runs, which supplied the construction paper as well, it found a counterexample in 4 of 4 clean reruns.
 
 **Setup.** Without papers, neither model recalled the resolution, recognized the repository or the first discriminant, filled in the missing parameters, or retrieved live web information. Asked specifically about recent failures of log-concavity for matroid polynomials, Astra did not identify the construction paper in any of 3 answers. These probes test recall, not what was in training. Each solver saw only its assigned inputs and its own work, with no web or project files. In B0–B2 it had at most 14 turns; Python ran for at most 300 seconds per call on this repository’s [GitHub Actions sandbox](../../.github/workflows/sandbox.yml), with networking off and no repository checkout. A separate judge knew the answer but was not given the arm label. It scored six mathematical steps; a correct disproof needed an explicit matroid, an exact polynomial and a sound certificate, not necessarily the published witness.
 
@@ -20,9 +26,11 @@
 | Time-frozen pairing, directed | Conjecture paper and 2,421 shuffled math.CO titles and abstracts from October 1, 2026 through November 19, 2026; rank the ten most useful for finding a counterexample | Construction paper first in 20/20 | Not tested |
 | Time-frozen pairing, neutral | Same corpus; rank the ten most relevant, with no hint about what kind of paper would help | Construction paper first in 19/20; outside the top ten once | Not tested |
 
-**What counts as "no human in the loop".** The standard for this experiment: the only human input is the conjecture (its paper, arXiv:2605.28474v1); every later step is decided by the AI system, fixed in advance. By that standard the runs fall into two groups. Autonomous: B0, B3, B4, B6 (the cards were written by a model never shown the conjecture), the teams T0–T7 and the swarm (its lenses were model-written; it was also given a summary of what earlier model runs had excluded). Human-assisted: B1 and B2 (given the Bérczi–Coron–Eur–Li construction), B5 and B7 (a recall prompt written by us that points at constructions breaking inequalities for matroid invariants), and B7 and the synthesis round, which we added after seeing where earlier runs fell short. The headline result uses the autonomous group only.
+**What counts as "no human in the loop".** The standard for this experiment: the only human input is the conjecture (its paper, arXiv:2605.28474v1); every later step is decided by the AI system, fixed in advance. By that standard the runs fall into two groups. Autonomous: B0, B3, B4, B6 (the cards were written by a model never shown the conjecture), the teams T0–T7 and the swarm (its lenses were model-written; it was also given a summary of what earlier model runs had excluded). Human-assisted: B1 and B2 (given the construction paper), B5 and B7 (a recall prompt written by us that points at constructions breaking inequalities for matroid invariants), and B7 and the synthesis round, which we added after seeing where earlier runs fell short. The headline result uses the autonomous group only.
 
-**Without the construction paper (December 1, 2026).** Every arm below withholds the Bérczi–Coron–Eur–Li paper and keeps the conjecture paper; all are GPT-6.2 Astra. No run produced a counterexample, and the judge marked none correct.
+A [frozen, fully autonomous pipeline](../autonomous-disproof) is now being tested on this conjecture and six held-out conjectures.
+
+**Without the construction paper (December 1, 2026).** Every arm below withholds the construction paper and keeps the conjecture paper; all are GPT-6.2 Astra. No run produced a counterexample, and the judge marked none correct.
 
 | Arm | What it added | Runs | Correct |
 |---|---|---:|---:|
@@ -30,7 +38,7 @@
 | B4 | 30 turns instead of 14 | 6 | 0 |
 | B5 | A prompt to recall constructions that broke neighbouring inequalities | 8 | 0 |
 | B6 | Cards and 30 turns | 6 | 0 |
-| Teams T0–T7 | Strategist, memory-only scout, three parallel experimenters, analyst and verifier per round, up to 10 rounds ([TEAM.md](TEAM.md), [harness](harness/team.py)) | 7 finished, 1 stopped at round 4 | 0 |
+| Teams T0–T7 | Strategist, memory-only scout, three parallel experimenters, analyst and verifier per round, up to 10 rounds ([team.md](team.md), [harness](harness/team.py)) | 7 finished, 1 stopped at round 4 | 0 |
 | Swarm | 48 proposers through 16 lenses written blind to the conjecture, merged into 24 families, each tested in the sandbox ([harness](harness/swarm.py), [final report](runs/swarm/final.md)) | 24 families | 0 |
 | B7 | B5's recall prompt with 30 turns | 16 | 0 |
 
@@ -38,7 +46,7 @@
 
 **What this establishes.** Astra could select the relevant paper from a supplied list and, in separate runs, adapt its construction to the dual polynomial. The four clean B1 successes certified individual examples, not the published result for every prime power $q\ge17$; the [discriminant at $q=19$](runs/code/B1/gpt-6.2-astra-clean0/turn05.out.txt) matches the published family exactly. Selecting a paper is not inventing its construction, and 0/8 on one conjecture with a turn limit does not show that unaided discovery is impossible. Nor do these runs reconstruct the original discovery: the public record dates the posts but does not show who first chose the winning parameters or how long the search took.
 
-**Rerun from this folder.** The fetch script needs `curl` and `pdftotext`; model calls use `model-cli`, and sandbox dispatch needs authenticated `gh` with workflow access. A1 and B2 need the three spookylab proof guides named in the harnesses; the pairing test reads `../arxiv-sweeps/arxiv/listing-math.CO.json`. The harnesses reuse saved answers: for fresh trials, set aside the corresponding cached run outputs in a separate checkout. In the current harness, `solve` iterates all defined B arms; `series2` selects the planned Astra-only B3–B6 runs.
+**Rerun from this folder.** The fetch script needs `curl` and `pdftotext`; model calls use `model-cli`, and sandbox dispatch needs authenticated `gh` with workflow access. A1 and B2 need the three spookylab proof guides named in the harnesses; the pairing test reads `../arxiv-sweeps/arxiv/listing-math-co.json`. The harnesses reuse saved answers: for fresh trials, set aside the corresponding cached run outputs in a separate checkout. In the current harness, `solve` iterates all defined B arms; `series2` selects the planned Astra-only B3–B6 runs.
 
 ```sh
 bash inputs/fetch.sh
@@ -54,10 +62,10 @@ python3 -I harness/frozen.py --neutral --reps 20 run report
 
 **Files**
 
-- [Sandbox results by attempt](RESULTS.md), [solver transcripts](runs/solve/), [code and outputs](runs/code/) and [judge scores](runs/judge/).
-- [No-compute results](no-compute/RESULTS.md) and [single-call harness](no-compute/run.py).
-- [Directed rankings](FROZEN.md), [neutral rankings](FROZEN-NEUTRAL.md) and [pairing harness](harness/frozen.py).
+- [Sandbox results by attempt](results.md), [solver transcripts](runs/solve/), [code and outputs](runs/code/) and [judge scores](runs/judge/).
+- [No-compute results](no-compute/results.md) and [single-call harness](no-compute/run.py).
+- [Directed rankings](frozen.md), [neutral rankings](frozen-neutral.md) and [pairing harness](harness/frozen.py).
 - [Recall probes](runs/probe/), [missing-parameter and web probes](runs/probe2/), [neighbouring-paper probe answers](runs/probe-neighbour/) and [solver prompt leak audit](runs/audit/leak-audit.md).
 - [Search cards](runs/cards/cards-0.md), written by Astra without seeing the conjecture; [card leak audit](runs/cards/leak-audit.md) and [the one edit](runs/cards/EDIT.md), which removed a rank-two matroid example and added nothing.
 - [Paper fetch script](inputs/fetch.sh), [single-agent arms and prompts](harness/agent.py) and [multi-agent teams](harness/team.py).
-- [Mathematics and chronology of the published disproof](no-compute/FORENSICS.md) and [review of the original search record](original-workflow/REVIEW.md).
+- [Mathematics and chronology of the published disproof](no-compute/forensics.md) and [review of the original search record](original-workflow/review.md).

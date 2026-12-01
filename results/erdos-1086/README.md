@@ -8,7 +8,7 @@ This repository studies Erdős problem 1086, "many triangles of one area," by re
 
 **Files:**
 
-- [`NOTES.md`](NOTES.md): proofs, caveats, source disagreements and the derivation behind the stated findings
+- [`notes.md`](notes.md): proofs, caveats, source disagreements and the derivation behind the stated findings
 - [`src/`](src/README.md): code and build steps for the grid counts, certificates and checks
 - [`results/`](results/README.md): claims, data and logs, including exact grid counts and small-$n$ results
 - [`refs/`](refs/README.md): source list and fetch script
@@ -23,7 +23,7 @@ This repository studies Erdős problem 1086, "many triangles of one area," by re
 
 ## Findings
 
-Proofs and caveats are in [`NOTES.md`](NOTES.md).
+Proofs and caveats are in [`notes.md`](notes.md).
 
 - The square grid gives $g(n)\ge(6e^\gamma/\pi^2-o(1))\,n^2\log\log n$, where $6e^\gamma/\pi^2=1.08276\ldots$, and no area does asymptotically better there. The proof is informal and unreviewed, and no novelty is claimed.
 - $g(5)=7$ by hand and by certificate; $g(6)=12$, $g(7)=18$, $g(8)=28$, $g(9)=36$ and $g(10)=48$ computer-assisted, so $60\le g(11)\le66$. Exactly two six-point sets span 12 triangles of one area, the $2\times3$ grid and the affine regular hexagon; no seven-point set spans 19; the only eight-point set spanning 28, up to affine maps, is the $3\times3$ grid minus its centre; and exactly two nine-point sets span 36. The step to $g(10)$ uses a lemma about hypergraphs proved by SAT solving, with LRAT proofs checked by drat-trim's `lrat-check`; it is computer-assisted, not formally verified.

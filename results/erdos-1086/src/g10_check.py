@@ -233,7 +233,7 @@ def main(argv):
     ok &= [unit_count(*b) for b in start["b4"]] == [4, 3]
     mine8 = {profile(p, u) for p, u in levels["eight_points_at_least_24"]}
     mine8 |= {profile(*to_integers(e)) for e in g9["eight_points_at_least_25"]}
-    ok &= len(mine8) == 23  # 24 listed configurations, two sharing a profile (NOTES.md section 4)
+    ok &= len(mine8) == 23  # 24 listed configurations, two sharing a profile (notes.md section 4)
     if len(mine8) != len(levels["eight_points_at_least_24"]):
         print(f"  note: {len(levels['eight_points_at_least_24']) - len(mine8)} profile collision(s) among the listed "
               f"8-point configurations, which profile comparisons cannot tell apart")
@@ -269,7 +269,7 @@ def main(argv):
     with ThreadPoolExecutor(THREADS) as ex:
         ctrl = list(ex.map(lambda c: lemma_case(c, ("a3", "b5"), exe), cases))
     print(f"control: without rule b4, {sum(ctrl)} of the {len(cases)} cases are satisfiable")
-    ok &= sum(ctrl) == 17  # the recorded control value (NOTES.md section 4); any change needs a look
+    ok &= sum(ctrl) == 17  # the recorded control value (notes.md section 4); any change needs a look
 
     if box:
         r = subprocess.run([str(ROOT / "src" / "box_scan"), "6", "6", "8", "24", str(THREADS)], capture_output=True,

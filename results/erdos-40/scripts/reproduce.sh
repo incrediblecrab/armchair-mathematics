@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Reproduce every result in NOTES.md for Erdős problem #40, then run the gate.
+# Reproduce every result in notes.md for Erdős problem #40, then run the gate.
 #
 # Usage: bash scripts/reproduce.sh [STAGE ...]. With no arguments every stage runs, in this order:
 #   fetch   refs/fetch.sh downloads the sources; nothing is redistributed. Not fatal: offline, src/final_check.py reports the checks that need refs/ as skipped, and a skip is not a pass.

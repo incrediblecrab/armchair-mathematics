@@ -4,7 +4,7 @@
   python3 -I harness/auto.py TARGET_DIR run      (TARGET_DIR holds target.json: {"arxiv_id", "label"}; the paper text is fetched to paper.txt)
   python3 -I harness/auto.py TARGET_DIR probe    contamination probe only
 
-Human input per target is the paper and the label, nothing else (PREREG.md). All model calls are GPT-6.2 Astra through model-cli; all code runs on incrediblecrab/armchair-mathematics sandbox.yml with networking off. Every role is a separate call that sees only what it needs:
+Human input per target is the paper and the label, nothing else (prereg.md). All model calls are GPT-6.2 Astra through model-cli; all code runs on incrediblecrab/armchair-mathematics sandbox.yml with networking off. Every role is a separate call that sees only what it needs:
 
   reader        paper -> the exact statement and the definitions it uses (statement.md)
   orchestrator  research state -> the next action: team | swarm | synth | deepen | stop

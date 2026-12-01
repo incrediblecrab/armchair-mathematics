@@ -1,6 +1,6 @@
 """Free coarse breakpoints for colourings of {1,...,n}: a search for delta_3, delta_4.
 
-The F_p bounds of NOTES.md section 11 improved when the colour changes of the
+The F_p bounds of notes.md section 11 improved when the colour changes of the
 circle were freed from the equal-block grid.  This asks whether the same idea
 helps on {1,...,n}, in two families:
 

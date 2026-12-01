@@ -36,7 +36,7 @@ elementary abelian, and by whether it is Frattini-closed (FC): H >= Phi(H|O)
 for every orbit O, tested as "every restricted square (h^2)|O lies in H".
 
 For n <= 15 every orbit has size at most 8 (the next power of 2 is 16), so
-the FC subgroups with an orbit longer than 8 -- premise (c) of NOTES.md §9.8 --
+the FC subgroups with an orbit longer than 8 -- premise (c) of notes.md §9.8 --
 do not exist in this range; the census cannot test (c).
 
 Checks (exit 1 if any fails):

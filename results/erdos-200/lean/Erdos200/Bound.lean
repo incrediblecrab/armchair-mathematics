@@ -14,7 +14,7 @@ From the structure theorem we get, for a `k`-term AP of primes inside `[1, N]` w
 * hence `primorial k < 2 * N`,
 * hence `θ(k) < log N + log 2`, and the sharper `θ(k) < log N + 1/(k-1)`.
 
-This is Proposition 2 of `../../NOTES.md`.  The factor `k/(k-1)` is exactly the loss incurred
+This is Proposition 2 of `../../notes.md`.  The factor `k/(k-1)` is exactly the loss incurred
 by Case B of the structure theorem; Case A alone would give `primorial k ≤ N`.
 -/
 

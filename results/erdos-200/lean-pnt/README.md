@@ -22,7 +22,7 @@ holds with no hypothesis. That is the statement `formal-conjectures` leaves as `
 
 ## What this does and does not settle
 
-It does **not** touch Erdős 200. The open question is whether the bound can be improved to `o(log N)`; see [`../NOTES.md`](../NOTES.md) §6 and §8 for why that is out of reach of sieve methods. This is the *known* half of the problem, formalised — a transcription of the classical argument, not new mathematics.
+It does **not** touch Erdős 200. The open question is whether the bound can be improved to `o(log N)`; see [`../notes.md`](../notes.md) §6 and §8 for why that is out of reach of sieve methods. This is the *known* half of the problem, formalised — a transcription of the classical argument, not new mathematics.
 
 ## Why PNT+ contains `sorry`, and why it does not matter here
 

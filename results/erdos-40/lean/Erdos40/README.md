@@ -12,4 +12,4 @@
 | `TheoremB.lean` | Theorem B, `exists_dense_bounded` and `rpow_not_mem_answerSet`: no power `N^ε` is in the answer set |
 | `Audit.lean` | fails the build if a listed theorem uses another axiom or a statement differs, as an `Expr`, from the formal-conjectures declaration it should match |
 
-`Audit.lean` runs inside the environment it checks, so `../Probe.lean` repeats its checks from a separate process; `../../NOTES.md` §8 describes both.
+`Audit.lean` runs inside the environment it checks, so `../Probe.lean` repeats its checks from a separate process; `../../notes.md` §8 describes both.

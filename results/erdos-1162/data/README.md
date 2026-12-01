@@ -1,6 +1,6 @@
 # data/
 
-Artifacts written by the programs in `src/`. `scripts/reproduce.sh` regenerates all of them, and `src/final_check.py` checks them (`NOTES.md` §10). `FAST=1` overwrites most of them with smaller runs, so run it in a copy of the repository if the committed files matter.
+Artifacts written by the programs in `src/`. `scripts/reproduce.sh` regenerates all of them, and `src/final_check.py` checks them (`notes.md` §10). `FAST=1` overwrites most of them with smaller runs, so run it in a copy of the repository if the committed files matter.
 
 | file | written by | contents |
 | --- | --- | --- |
@@ -16,4 +16,4 @@ Artifacts written by the programs in `src/`. `scripts/reproduce.sh` regenerates 
 | `two_subgroups16.json` | `two_subgroups16.py` | every 2-subgroup of $S_{16}$ and $S_{17}$, in the fields of `two_subgroups.json`, with $\lvert S_3(n)\rvert$ and $B(n)$; for each orbit type of 16 points the list length, by order, and the weighted counts; and the transitive 2-subgroups of $S_{16}$ by order and by $d$, with the subgroups of $R_{16}$ listed by $s_{16}$ and by $d$ |
 | `block_families.json` | `block_families.py` | the §9 family: $\log_2 B(n)$ for $n \le 512$, its order statistics, $F_8$, $S_3(n)/B(n)$, the comparisons of §9.2 and §9.3, and the fractions of $f(n)$ in §9.8 for $n \le 18$ |
 
-The statistics in `elemab_stats.json` are computed through floating-point logarithms and are much less precise than their doubles (`NOTES.md` §3); `sd_precision.json` has the sd computed exactly.
+The statistics in `elemab_stats.json` are computed through floating-point logarithms and are much less precise than their doubles (`notes.md` §3); `sd_precision.json` has the sd computed exactly.

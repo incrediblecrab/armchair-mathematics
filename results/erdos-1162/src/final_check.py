@@ -1,4 +1,4 @@
-"""Re-derive the numbers quoted in NOTES.md from the artifacts.
+"""Re-derive the numbers quoted in notes.md from the artifacts.
 
 Exit status 0 means every check below passed.  Any non-zero exit means at
 least one stated number or checked claim is wrong; the failing check is
@@ -9,9 +9,9 @@ Two kinds of check.  The first half tests the mathematics: each check
 recomputes a quantity rather than reading it back from a file that the
 narrative also quotes, except where the point of the check is exactly that a
 stored file agrees with a fresh computation.  The second half tests the prose:
-it finds numbers printed in NOTES.md by the text just before them and compares
+it finds numbers printed in notes.md by the text just before them and compares
 each with a fresh computation, to the precision printed.  The summary line
-says how many of the decimal numbers in NOTES.md were compared; `--coverage`
+says how many of the decimal numbers in notes.md were compared; `--coverage`
 lists the rest (timings, identifiers, and the wrong values that correction
 notes quote on purpose).
 
@@ -68,14 +68,14 @@ from orbit_model import (  # noqa: E402
 A000638 = [1, 1, 2, 4, 11, 19, 56, 96, 296, 554]  # n = 0..9
 # (n, k, j) -> exact number of homomorphisms F_2^k -> S_n all of whose orbits
 # have size exactly 2^j, obtained by enumerating k-tuples of pairwise
-# commuting elements of order dividing 2 (NOTES.md §6 Check 1)
+# commuting elements of order dividing 2 (notes.md §6 Check 1)
 BRUTE_HOM = {
     (4, 1, 1): 3, (4, 1, 2): 0, (4, 2, 1): 27, (4, 2, 2): 6,
     (4, 3, 1): 147, (4, 3, 2): 42, (6, 1, 1): 15, (6, 2, 1): 405,
     (6, 3, 1): 5145, (8, 1, 1): 105, (8, 1, 2): 0, (8, 1, 3): 0,
     (8, 2, 1): 8505, (8, 2, 2): 1260, (8, 2, 3): 0,
 }
-ORBIT_TOL = 2e-9  # sum_m m E[#orbits_m] = n, float rounding (NOTES.md §6 Check 2)
+ORBIT_TOL = 2e-9  # sum_m m E[#orbits_m] = n, float rounding (notes.md §6 Check 2)
 
 FAILURES: list[str] = []
 CHECKS = 0
@@ -127,7 +127,7 @@ def section(title: str) -> None:
 
 
 def check_closed_forms() -> None:
-    section("closed forms quoted in NOTES.md")
+    section("closed forms quoted in notes.md")
     check(
         "Galois constant log2(theta/(1/2;1/2)_inf) = 2.882049965",
         close(GALOIS_CONST, 2.882049965, 5e-10),
@@ -347,7 +347,7 @@ def check_stored_rows() -> None:
     fresh = {r["n"]: rank_stats(r["n"], rank_counts(r["n"], hom)) for r in rows if r["n"] <= cheap}
     if FULL:
         fresh[512] = rank_stats(512, list(rc(512)))
-    # asymptotics.ratio divides through float logarithms in the thousands and the variance then cancels about 4 digits, so a stored sd carries float noise of up to about 2e-8 near n = 512 (NOTES.md section 3), which another libm need not reproduce.
+    # asymptotics.ratio divides through float logarithms in the thousands and the variance then cancels about 4 digits, so a stored sd carries float noise of up to about 2e-8 near n = 512 (notes.md section 3), which another libm need not reproduce.
     byn = {r["n"]: r for r in rows}
     bad = [n for n in fresh if not _same(dict(fresh[n], seconds=0), byn[n], rel=1e-6)]
     bits = all(fresh[n] == {k: v for k, v in byn[n].items() if k != "seconds"} for n in fresh)
@@ -638,14 +638,14 @@ def check_quotes() -> None:
     for q in quotes:
         PDF_RESULTS[q] = " ".join(q.split()) in flat
         check(f'quote present: "{q[:56]}"', PDF_RESULTS[q])
-    # NOTES.md §8: [RoTr25] does not state Theorem 9.1 or name the group
+    # notes.md §8: [RoTr25] does not state Theorem 9.1 or name the group
     for pat in ("7/8", "0.875", "extra.{0,3}special"):
         PDF_RESULTS[pat] = re.search(pat, flat, re.IGNORECASE) is None
         check(f"absent from the paper: {pat!r}", PDF_RESULTS[pat])
 
 
 def check_quotes_sa26() -> None:
-    section("verbatim quotations from [Sa26] (NOTES.md §9.8)")
+    section("verbatim quotations from [Sa26] (notes.md §9.8)")
     files = {
         "forum": ROOT / "refs" / "erdosproblems_1162_proof_claims.html",
         "spec": ROOT / "refs" / "sarid_SPEC_b1f33ddf.md",
@@ -685,16 +685,16 @@ def check_quotes_sa26() -> None:
         check(f'[Sa26] quote present: "{q[:56]}"', q in flat[k])
 
 
-# ------------------------------------------------------ numbers in NOTES.md
+# ------------------------------------------------------ numbers in notes.md
 # The second half.  Each number is found by the text just before it (an anchor
-# that must occur exactly once in NOTES.md) and compared with a fresh value to
+# that must occur exactly once in notes.md) and compared with a fresh value to
 # the precision printed: "0.2305" must lie within 5e-5 of the value and
 # "1.0e-17" within 5e-19.  A number followed by \ldots is a truncation and may
 # lie anywhere in the interval it truncates.  An integer printed against an
 # integer value must be equal.
 
 getcontext().prec = 100
-NOTES = (ROOT / "NOTES.md").read_text("utf-8")
+NOTES = (ROOT / "notes.md").read_text("utf-8")
 # \mathbf{0.75057} and \{0.08 hide a number behind a brace; the scan copy
 # blanks both wrappers and keeps every offset
 _SCAN = NOTES.replace("\\mathbf{", " " * 8).replace("\\{", "  ")
@@ -830,7 +830,7 @@ def mark(kind: str, anchor: str, k: int = 1) -> None:
 
 
 def text(label: str, s: str) -> None:
-    """An exact string, built from fresh values, is present in NOTES.md."""
+    """An exact string, built from fresh values, is present in notes.md."""
     i = NOTES.find(s)
     if i >= 0:
         for off, _ in NUMS[bisect.bisect_left(NUM_POS, i) :]:
@@ -1096,7 +1096,7 @@ def holdout() -> dict | None:
 
 
 def notes_s2() -> None:
-    section("NOTES.md §2: exact counts")
+    section("notes.md §2: exact counts")
     lat = {n: load(f"data/lattice_n{n}.json") for n in range(1, 9)}
     if all(lat.values()):
         text(
@@ -1122,7 +1122,7 @@ def notes_s2() -> None:
 
 
 def notes_s3() -> None:
-    section("NOTES.md §3: the rank distribution")
+    section("notes.md §3: the rank distribution")
     rows = table("| $n$ | mode | mean$/n$ | sd |")
     for n in (64, 128, 256, 512):
         s = rank_stats(n, rc(n)) if full(n) else {}
@@ -1182,7 +1182,7 @@ def notes_s3() -> None:
 
 
 def notes_s4() -> None:
-    section("NOTES.md §4: Galois numbers")
+    section("notes.md §4: Galois numbers")
     compare("§4 log2(theta/eta)", r"\log_2\!\frac{\vartheta}{\eta} = ", D_GAL)
     compare("§4 log2(theta'/eta)", r"\log_2(\vartheta'/\eta) = ", D_GAL_ODD)
     compare("§4 theta'", r"2^{-(j+1/2)^2} = ", D_THETA_ODD)
@@ -1211,7 +1211,7 @@ def rising(label: str, values: list) -> None:
 
 
 def notes_s5() -> None:
-    section("NOTES.md §5: lower bounds for alpha")
+    section("notes.md §5: lower bounds for alpha")
     ns = (16, 32, 64, 128, 256, 512)
     al = bf_alpha()
     ae = [alpha(l2(e(n)), n) if full(n) else None for n in ns]
@@ -1231,7 +1231,7 @@ def notes_s5() -> None:
 
 
 def notes_s6() -> None:
-    section("NOTES.md §6: the second-order term")
+    section("notes.md §6: the second-order term")
     rows = table("| $j$ | orbit size |")
     for j in (1, 2, 3, 4):
         compare_fracs(
@@ -1305,7 +1305,7 @@ def notes_s6() -> None:
 
 
 def notes_s7() -> None:
-    section("NOTES.md §7: the constants of [RoTr25] Theorem 6")
+    section("notes.md §7: the constants of [RoTr25] Theorem 6")
     nu = Decimal(1) / 2 - Decimal(3).sqrt() / 4
     compare("§7 nu = 1/2 - sqrt3/4", r"\tfrac{\sqrt3}{4} = ", nu)
     check("NOTES: §7 that nu solves nu(1 - nu) = 1/16", abs(nu * (1 - nu) - Decimal(1) / 16) < Decimal("1e-95"), "residual < 1e-95")
@@ -1344,7 +1344,7 @@ def sp(k: int) -> str:
 
 
 def notes_s8() -> None:
-    section("NOTES.md §8: small-n data")
+    section("notes.md §8: small-n data")
     pats = ("7/8", "0.875", "extra.{0,3}special")
     if all(p in PDF_RESULTS for p in pats):
         # check_quotes has searched the paper for each pattern; this ties the sentence to that search
@@ -1399,7 +1399,7 @@ def gn_degree8() -> tuple[dict[int, int], str] | None:
 
 
 def notes_s9_1() -> None:
-    section("NOTES.md §9.1: the census")
+    section("notes.md §9.1: the census")
     rcode, passes, cen = census_fresh()
     compare("§9 census8.py check count", r"for $n \le 8$, ", passes if cen else None, ints=True)
     rb, pb, bfd = bf_fresh()
@@ -1470,7 +1470,7 @@ def notes_s9_1() -> None:
 
 
 def notes_s9_2() -> None:
-    section("NOTES.md §9.2: e(n) against G M(n)")
+    section("notes.md §9.2: e(n) against G M(n)")
     ns = (8, 16, 32, 64, 128, 256, 512)
     res = {n: l2(Fraction(e(n), galois_number(n // 2) * M(n))) if full(n) else None for n in ns}
     rows = table(r"| $\log_2 e(n) - \log_2 G_{n/2}M(n)$ |")
@@ -1506,7 +1506,7 @@ def tv(n: int) -> Fraction:
 
 
 def notes_s9_3() -> None:
-    section("NOTES.md §9.3: the rank law against a random subspace")
+    section("notes.md §9.3: the rank law against a random subspace")
     ns = (16, 32, 64, 128, 256)
     t = {n: tv(n) for n in ns}
     scaled = {n: l2(t[n]) + Decimal(n) / 4 - 2 * l2(n) for n in ns}
@@ -1532,7 +1532,7 @@ C8 = Decimal(3) / 8 - Decimal(7) / 8 / LN2 - l2(384) / 8  # the linear coefficie
 
 
 def notes_s9_4() -> None:
-    section("NOTES.md §9.4: Theorem 9.1")
+    section("notes.md §9.4: Theorem 9.1")
     check("NOTES: §9.4 8!/105 = 384", factorial(8) == 105 * 384)
     compare("§9.4 the constant c", r"\frac18\log_2 384 = ", C8)
     br = lambda m: 1 - 15 * m * D2 ** (Decimal(1 - 4 * m) / 2)  # noqa: E731
@@ -1569,7 +1569,7 @@ def notes_s9_4() -> None:
 
 
 def notes_s9_5() -> None:
-    section("NOTES.md §9.5: Proposition 9.2")
+    section("notes.md §9.5: Proposition 9.2")
     check("NOTES: §9.5 7/8 - 3/4 = 1/8", Fraction(7, 8) - Fraction(3, 4) == Fraction(1, 8))
     check("NOTES: §9.5 j/2^j is 1/2 for j = 1, 2 and at most 3/8 for 3 <= j <= 256", Fraction(1, 2) == Fraction(2, 4) and all(Fraction(j, 2**j) <= Fraction(3, 8) for j in range(3, 257)))
     grid = all(
@@ -1624,7 +1624,7 @@ def notes_s9_5() -> None:
 
 
 def notes_s9_6() -> None:
-    section("NOTES.md §9.6: order statistics in the family")
+    section("notes.md §9.6: order statistics in the family")
     bfd = bf_fresh()[2]
     os_ = dig(bfd, "order_stats") or {}
     ns = (8, 16, 32, 64, 128, 256, 512)
@@ -1673,7 +1673,7 @@ def notes_s9_6() -> None:
 
 
 def notes_s9_7() -> None:
-    section("NOTES.md §9.7: odd n")
+    section("notes.md §9.7: odd n")
     bfd = bf_fresh()[2]
     odd = (9, 17, 33, 65, 129, 257, 511)
     rows = table("| $n$ | 9 | 17 |")
@@ -1692,7 +1692,7 @@ def notes_s9_7() -> None:
 
 
 def notes_s9_8() -> None:
-    section("NOTES.md §9.8: Conjecture 9.3")
+    section("notes.md §9.8: Conjecture 9.3")
     cen, bfd = census_fresh()[2], bf_fresh()[2]
     if cen is None:
         NOTES_SKIPPED.append("§9.8 (census8.py failed)")
@@ -1747,7 +1747,7 @@ def notes_s9_8() -> None:
 
 
 def notes_s9_8_census() -> None:
-    section("NOTES.md §9.8: the census of all 2-subgroups, n <= 15")
+    section("notes.md §9.8: the census of all 2-subgroups, n <= 15")
     ts, cen = load("data/two_subgroups.json"), load("data/census8.json")
     if ts is None or cen is None:
         NOTES_SKIPPED.append("§9.8 the census (data/two_subgroups.json missing)")
@@ -1807,7 +1807,7 @@ def notes_s9_8_census() -> None:
 
 
 def notes_s9_8_census16() -> None:
-    section("NOTES.md §9.8: the census at n = 16 and 17")
+    section("notes.md §9.8: the census at n = 16 and 17")
     ts, t16, ver, cen = load("data/two_subgroups.json"), load("data/two_subgroups16.json"), load("results/verify_two_subgroups16.json"), load("data/census8.json")
     if ts is None or t16 is None or cen is None:
         NOTES_SKIPPED.append("§9.8 n = 16, 17 (data/two_subgroups16.json missing)")
@@ -1909,7 +1909,7 @@ def tfrac(q: Fraction) -> str:
 
 
 def notes_s9_9() -> None:
-    section("NOTES.md §9.9: the double root, redone")
+    section("notes.md §9.9: the double root, redone")
     cen = census_fresh()[2]
     if cen is None:
         NOTES_SKIPPED.append("§9.9 (census8.py failed)")
@@ -1945,7 +1945,7 @@ def mark_table(kind: str, anchor: str) -> None:
 
 
 def notes_s10() -> None:
-    section("NOTES.md §10 and the opening paragraphs")
+    section("notes.md §10 and the opening paragraphs")
     mark("historical", "was wrong (")
     compare("opening: alpha from e(128), as the correction quotes it", "(0.5276; the value is ", alpha(l2(e(128)), 128))
     text("§10 9!", f"$9! = {factorial(9)}$")
@@ -2002,7 +2002,7 @@ def s3_count(n: int, F) -> int:
 
 
 def check_two_subgroups() -> None:
-    section("two_subgroups.py: every 2-subgroup of S_n, n <= 15 (NOTES.md §9.8)")
+    section("two_subgroups.py: every 2-subgroup of S_n, n <= 15 (notes.md §9.8)")
     ts, ver, cen = load("data/two_subgroups.json"), load("results/verify_two_subgroups.json"), load("data/census8.json")
     if ts is None or cen is None:
         SKIPPED.append("data/two_subgroups.json or data/census8.json missing (run src/two_subgroups.py)")
@@ -2110,7 +2110,7 @@ def census16_fresh_transitive():
 
 
 def check_two_subgroups16() -> None:
-    section("two_subgroups16.py: every 2-subgroup of S_16 and S_17 (NOTES.md §9.8)")
+    section("two_subgroups16.py: every 2-subgroup of S_16 and S_17 (notes.md §9.8)")
     ts, t16, ver, cen = load("data/two_subgroups.json"), load("data/two_subgroups16.json"), load("results/verify_two_subgroups16.json"), load("data/census8.json")
     if ts is None or t16 is None or cen is None:
         SKIPPED.append("data/two_subgroups16.json missing (run src/two_subgroups16.py)")
@@ -2213,7 +2213,7 @@ def _orbit_types16(k: int, top: int = 16):
 
 
 def coverage(listing: bool) -> None:
-    section("NOTES.md: which decimal numbers were compared")
+    section("notes.md: which decimal numbers were compared")
     decs = [(off, s) for off, s in NUMS if is_dec(s)]
     kinds = Counter(COVERED.get(off, "not compared") for off, _ in decs)
     print(f"  {kinds['compared']} of {len(decs)} decimal numbers compared; {kinds['historical']} quoted from first versions, {kinds['timing']} timings, {kinds['not compared']} not compared")
@@ -2239,7 +2239,7 @@ NOTES_SECTIONS = (
 
 def main() -> int:
     listing = "--coverage" in sys.argv[1:]
-    print("final_check.py -- re-deriving the numbers in NOTES.md from the artifacts")
+    print("final_check.py -- re-deriving the numbers in notes.md from the artifacts")
     check_closed_forms()
     check_elemab_against_bruteforce()
     check_involutions()

@@ -8,7 +8,7 @@ This repository studies Erdős problem 1162, the number of subgroups of $S_n$ an
 
 **Files:**
 
-- [`NOTES.md`](NOTES.md): proofs, heuristics, source checks, caveats and the numbered sections cited below
+- [`notes.md`](notes.md): proofs, heuristics, source checks, caveats and the numbered sections cited below
 - [`src/`](src/README.md): exact counters, lattice enumerators, asymptotic checks and verification code
 - [`scripts/`](scripts/README.md): the reproduction script
 - [`data/`](data/README.md): exact lattice, rank-count and model data
@@ -51,7 +51,7 @@ The catch, and it is a real one: the larger family is not known to be typical ei
 - **A larger family,** the Frattini-closed 2-subgroups with every orbit of size at most 8, counted exactly for every $n \le 512$ (§9.1, §9.6). Inside it the mean of $\log_2|H|/n$ is 0.3835 at $n = 512$ and falling toward $3/8$, and the sd grows like $n^{1/4}$. The limits come from a saddle-point heuristic, not a proof.
 - **Conjecture 9.3** replaces 7.2: $\log_2 f(n) = n^2/16 + \tfrac78 n\log_2 n + O(n)$, and a random subgroup has $\log_2|H| = (\tfrac38 + o(1))n$ in probability (§9.8). It rests on three unproved premises, which together say that the subgroups outside this family and its odd-$n$ companion $S_3(n)$ are negligible. A census of every 2-subgroup of $S_n$ for $n \le 17$ (§9.8, November 1 and 2, 2026) gives mixed evidence at small $n$. The 2-subgroups that are not Frattini-closed rise from 4.8% of all 2-subgroups at $n = 8$ to 20.9% at $n = 16$, against premise (b). Premise (c) can first be tested at $n = 16$, where the Frattini-closed subgroups with an orbit of 16 points are 0.91% of all Frattini-closed 2-subgroups; that is one data point and shows no trend. The subgroups that are neither 2-groups nor in $S_3(n)$ are between 42% and 56% of all subgroups for $8 \le n \le 17$, falling at the last steps of both parities but not small. A proof claim posted on the problem's forum on October 1, 2026, unrefereed and not checked here, asserts that $f(n)$ is asymptotic to the formula these premises give, which would imply Conjecture 9.3(i) (§9.8).
 
-Stated plainly: the first family is proved atypical, and the second is not known to be typical. For $6 \le n \le 18$ roughly half of all subgroups lie outside it and its companion, the ratios of $f(n)$ to the formula the premises would give are still drifting, and for $4 \le n \le 8$ the mean of $\log_2|H|/n$ over all subgroups is between 0.47 and 0.51, above both $1/4$ and $3/8$. The asymptotic statements proved here are Theorem 9.1 and Propositions 9.2 and 9.4. The limit laws of both families, and the approximation $e(n) \approx G_{n/2}M(n)$ behind the first, rest on exact computation at each $n$ and on heuristic arguments, not on proofs. See [`NOTES.md`](NOTES.md) §8 and §9.8.
+Stated plainly: the first family is proved atypical, and the second is not known to be typical. For $6 \le n \le 18$ roughly half of all subgroups lie outside it and its companion, the ratios of $f(n)$ to the formula the premises would give are still drifting, and for $4 \le n \le 8$ the mean of $\log_2|H|/n$ over all subgroups is between 0.47 and 0.51, above both $1/4$ and $3/8$. The asymptotic statements proved here are Theorem 9.1 and Propositions 9.2 and 9.4. The limit laws of both families, and the approximation $e(n) \approx G_{n/2}M(n)$ behind the first, rest on exact computation at each $n$ and on heuristic arguments, not on proofs. See [`notes.md`](notes.md) §8 and §9.8.
 
 ## File reference
 
@@ -70,7 +70,7 @@ Stated plainly: the first family is proved atypical, and the second is not known
 | [`src/verify_two_subgroups.py`](src/verify_two_subgroups.py) | the same census on explicit permutations, sharing no code with it |
 | [`src/census16.c`](src/census16.c), [`src/two_subgroups16.py`](src/two_subgroups16.py) | every 2-subgroup of $S_{16}$ and $S_{17}$, including the transitive ones of degree 16 (§9.8) |
 | [`src/verify_two_subgroups16.py`](src/verify_two_subgroups16.py) | the same counts by another route, sharing no code with them |
-| [`src/final_check.py`](src/final_check.py) | checks the artifacts and compares every decimal number in `NOTES.md` with a fresh computation, apart from the timings and the marked first-version values; exit 0 = pass |
+| [`src/final_check.py`](src/final_check.py) | checks the artifacts and compares every decimal number in `notes.md` with a fresh computation, apart from the timings and the marked first-version values; exit 0 = pass |
 | [`scripts/reproduce.sh`](scripts/reproduce.sh) | regenerates every artifact, then runs `final_check.py` |
 | [`data/`](data/README.md) and [`results/`](results/README.md) | exact lattices, rank counts, measured artifacts and logs; each folder's README lists its files |
 | [`refs/`](refs/README.md) | fetch script and source ledger |

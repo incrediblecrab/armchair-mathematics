@@ -1,6 +1,6 @@
 """Assemble the wildcard-recursion bases behind the claims into results/.
 
-Each base is a colouring of Z_b with a safe coset F = r + (b/f)Z_b (NOTES.md
+Each base is a colouring of Z_b with a safe coset F = r + (b/f)Z_b (notes.md
 section 3).  The words come from two sources:
 
   * Rabung's quadratic-residue colourings (src/rabung.c), with F = {0} for a

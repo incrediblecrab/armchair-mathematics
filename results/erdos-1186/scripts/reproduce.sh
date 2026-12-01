@@ -59,7 +59,7 @@ chain src/chain.py --k 6 --b 86 --f 2 --r 33 \
     --store results/wildcard_k6_deep.json > results/chain_k6.log 2>&1 || die "k=6 chain"
 tail -4 results/chain_k5.log results/chain_k6.log
 
-# The bases behind the recursion limits (NOTES.md sections 3-5): quadratic-residue words from src/rabung plus B_44 and B_86 from results/zm_k*.json, each re-checked before it is written. The self-test confirms that symmetry breaking changes no SAT answer and that its comparison can see a changed one.
+# The bases behind the recursion limits (notes.md sections 3-5): quadratic-residue words from src/rabung plus B_44 and B_86 from results/zm_k*.json, each re-checked before it is written. The self-test confirms that symmetry breaking changes no SAT answer and that its comparison can see a changed one.
 if "$PY" -c 'import pysat' 2>/dev/null; then
   "$PY" src/bases.py || die "bases"
   "$PY" src/safesat.py --self-test || die "safesat.py self-test"
@@ -84,7 +84,7 @@ for k in 4 5 6 7; do
 done
 wait
 
-# 5a'. free breakpoints on the circle (NOTES.md section 11.1), each run with four workers, so one at a time.
+# 5a'. free breakpoints on the circle (notes.md section 11.1), each run with four workers, so one at a time.
 #      The November 1 runs (results/circleopt_k4.log, circleopt_k5.log) are kept as one-offs.
 for spec in "6 --bmax 36 --random 6 --keep 10 --hops 60 --bmax-hop 48 --mmax 1000" \
             "7 --bmax 36 --random 6 --keep 10 --hops 60 --bmax-hop 48 --mmax 1000" \
@@ -130,7 +130,7 @@ if "$PY" -c 'import pysat' 2>/dev/null; then
       > results/apfree_k5.log 2>&1
   run src/apfree.py 6 87-240 --budget 3000000 --store results/apfree_k6.json \
       > results/apfree_k6.log 2>&1
-  # Every (b, f) whose b + f beats the best base, up to the cap and for k <= 5 beyond it (NOTES.md section 5). --store merges on each write, so the k=6 runs must stay sequential. b=221 needs symmetry breaking; nothing else does.
+  # Every (b, f) whose b + f beats the best base, up to the cap and for k <= 5 beyond it (notes.md section 5). --store merges on each write, so the k=6 runs must stay sequential. b=221 needs symmetry breaking; nothing else does.
   run src/safesat.py 3 2-60 --above 4 --store results/safesat_k3.json \
       > results/safesat_k3.log 2>&1
   run src/safesat.py 4 2-150 --above 12 --store results/safesat_k4.json \

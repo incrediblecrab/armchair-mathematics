@@ -19,7 +19,7 @@ Needs src/box_scan built (see README.md) and z3. Four checks:
    doubled area 1 are exactly those edges. As a control, the hexagon's 12-edge hypergraph must be satisfiable.
 
 Checks 2 and 4 are finite searches or solver calls that can refute the classification; the proof is the written
-argument in NOTES.md section 4 together with the enumeration in g9_exact.py.
+argument in notes.md section 4 together with the enumeration in g9_exact.py.
 """
 import itertools
 import json

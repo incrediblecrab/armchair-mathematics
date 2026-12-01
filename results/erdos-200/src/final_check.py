@@ -1,13 +1,13 @@
-"""final_check.py -- re-derive every claim in NOTES.md from the stored artifacts.
+"""final_check.py -- re-derive every claim in notes.md from the stored artifacts.
 
 This is the trusted validation path.  It shares no code with apsearch.c and does not
 use heuristic.py; it re-tests primality independently, re-checks the structure theorem
 against all 26 known records, re-checks the rigorous upper bound against them, and
 re-derives the range of N over which L(N) has been independently determined here.
 
-Section H re-derives the explicit pieces of the conditional threshold N_0(k) of NOTES.md section 7.1 from results/explicit_n0.json, without importing src/explicit_n0.py or mpmath, checks the numerals that section prints, and, when refs/ is populated and pdftotext is installed, checks each quotation of that section against the cited page of the fetched PDF.
+Section H re-derives the explicit pieces of the conditional threshold N_0(k) of notes.md section 7.1 from results/explicit_n0.json, without importing src/explicit_n0.py or mpmath, checks the numerals that section prints, and, when refs/ is populated and pdftotext is installed, checks each quotation of that section against the cited page of the fetched PDF.
 
-Section G re-derives the sieve-limit claims of NOTES.md sections 6 and 8.1 from data/records.json, results/barrier.json and results/sieve_limits.json, without importing src/sieve_limits.py or numpy: it has its own prime sieve up to sqrt(a(26)), which makes it the slow part of this script.
+Section G re-derives the sieve-limit claims of notes.md sections 6 and 8.1 from data/records.json, results/barrier.json and results/sieve_limits.json, without importing src/sieve_limits.py or numpy: it has its own prime sieve up to sqrt(a(26)), which makes it the slow part of this script.
 
 Exit code is nonzero if any check fails.
 """
@@ -86,7 +86,7 @@ def primes_array(n):
 
 
 def log_EJ(J, S):
-    """log sum_{j<=J} S^j/j!, the closed-form bound of NOTES.md section 6.1."""
+    """log sum_{j<=J} S^j/j!, the closed-form bound of notes.md section 6.1."""
     if J == 0:
         return 0.0
     t = [j * math.log(S) - math.lgamma(j + 1) for j in range(J + 1)]
@@ -95,7 +95,7 @@ def log_EJ(J, S):
 
 
 def section_g():
-    print("\nG. limits of sieve methods (NOTES.md sections 6 and 8.1), re-derived without src/sieve_limits.py")
+    print("\nG. limits of sieve methods (notes.md sections 6 and 8.1), re-derived without src/sieve_limits.py")
     path = os.path.join(ROOT, "results", "sieve_limits.json")
     if not os.path.exists(path):
         check("results/sieve_limits.json present", False, "missing")
@@ -335,7 +335,7 @@ def section_g():
     print("     section G took %.0fs" % (time.time() - t0))
 
 
-# Section H: (source in refs/, page of that PDF, text as pdftotext prints it, the same passage as NOTES.md section 7.1 prints it).
+# Section H: (source in refs/, page of that PDF, text as pdftotext prints it, the same passage as notes.md section 7.1 prints it).
 # A source that is not a PDF is read as one page, its text as is.
 QUOTES = [
     ("tao_teravainen_2107.02158.pdf", 1, "The implied constants will be effective, except when otherwise stated",
@@ -383,8 +383,8 @@ QUOTES = [
 
 
 def section_h(notes):
-    """NOTES.md section 7.1: the explicit pieces of the conditional N_0(k), its numerals, and its quotations."""
-    print("\nH. the conditional threshold N_0(k) of NOTES.md section 7.1, re-derived without src/explicit_n0.py or mpmath")
+    """notes.md section 7.1: the explicit pieces of the conditional N_0(k), its numerals, and its quotations."""
+    print("\nH. the conditional threshold N_0(k) of notes.md section 7.1, re-derived without src/explicit_n0.py or mpmath")
     path = os.path.join(ROOT, "results", "explicit_n0.json")
     if not os.path.exists(path):
         check("results/explicit_n0.json present", False, "missing")
@@ -633,7 +633,7 @@ def main():
                  max(int(r["measured"]) for r in comp)))
         print("     geometric mean pred/obs = %.4f, geometric sd = %.4f, range %.4f..%.4f"
               % (gm, gsd, min(ratios), max(ratios)))
-        # the claim made in NOTES.md section 4
+        # the claim made in notes.md section 4
         check("geometric mean within 3% of 1", abs(gm - 1.0) < 0.03, "%.4f" % gm)
         check("every point within 15% of prediction",
               max(max(ratios), 1 / min(ratios)) < 1.15,
@@ -643,7 +643,7 @@ def main():
               and all(v["caseB_count"] == 0 for v in raw.values()), "")
 
     section_g()
-    section_h(open(os.path.join(ROOT, "NOTES.md")).read())
+    section_h(open(os.path.join(ROOT, "notes.md")).read())
 
     print("\n%s" % ("ALL CHECKS PASSED" if not FAIL else "FAILURES: %s" % FAIL))
     return 1 if FAIL else 0

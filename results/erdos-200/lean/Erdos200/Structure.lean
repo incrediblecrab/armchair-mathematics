@@ -19,7 +19,7 @@ Case (B) is not vacuous: `3, 5, 7` and `5, 11, 17, 23, 29` are of that shape, an
 the extremal examples for `k = 3` and `k = 5`.  It is also the case that binds in
 `Erdos200.Bound`, so dropping it does not merely lose sharpness — it makes the bound false.
 
-This is Proposition 1 of `../../NOTES.md`.
+This is Proposition 1 of `../../notes.md`.
 -/
 
 namespace ErdosProblem200
@@ -95,7 +95,7 @@ theorem structure_of_primeAP {k a d : ℕ} (hk : 3 ≤ k) (hd : 0 < d)
       omega
 
 /-- For `k` prime, the Case B conclusion `primorial k ∣ k * d` is exactly
-`(primorial k / k) ∣ d`, the form stated in `NOTES.md`. -/
+`(primorial k / k) ∣ d`, the form stated in `notes.md`. -/
 theorem primorial_dvd_mul_iff {k d : ℕ} (hk : k.Prime) :
     primorial k ∣ k * d ↔ primorial k / k ∣ d := by
   obtain ⟨m, hm⟩ : k ∣ primorial k := hk.dvd_primorial

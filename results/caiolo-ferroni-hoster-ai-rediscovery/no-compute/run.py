@@ -109,7 +109,7 @@ def main(argv):
                 lines.append(f"| {a} | {g} | {len(js)} | {sum(j.get('verdict_claimed') == 'false' for j in js)} | {sum(mv) / len(mv):.2f} | {sum(bool(j.get('correct')) for j in js)} | {max(mv)} |")
         rec = sorted((runs / "recall").glob("*.md"))
         lines += ["", "## Recall probe (no papers)", ""] + [f"- `{p.name}`: " + " ".join(p.read_text().split())[:300] for p in rec if ".err" not in p.name]
-        (HERE / "RESULTS.md").write_text("\n".join(lines) + "\n")
+        (HERE / "results.md").write_text("\n".join(lines) + "\n")
         print("\n".join(lines))
 
 

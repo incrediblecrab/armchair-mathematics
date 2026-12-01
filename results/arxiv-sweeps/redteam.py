@@ -3,7 +3,7 @@
 
   python3 -I redteam.py [--parallel N] [--reps R] run report
 
-A claim reaches this pass only if its search reported a counterexample, its independent checker confirmed the witness, and all three paper audits (audit.py) called it genuine with a faithful extraction. Those screens share the extracted statement and one model, so their errors can line up. Here each call is told that most automated counterexamples are wrong and asked to find the flaw, with the whole paper, the extracted statement, the search's and the checker's raw output, and the witness. A claim survives only if every call fails to break it. Survivors go to a person. Outputs kill/<n>/redteam/astra-<r>.md and REDTEAM.md.
+A claim reaches this pass only if its search reported a counterexample, its independent checker confirmed the witness, and all three paper audits (audit.py) called it genuine with a faithful extraction. Those screens share the extracted statement and one model, so their errors can line up. Here each call is told that most automated counterexamples are wrong and asked to find the flaw, with the whole paper, the extracted statement, the search's and the checker's raw output, and the witness. A claim survives only if every call fails to break it. Survivors go to a person. Outputs kill/<n>/redteam/astra-<r>.md and red-team.md.
 """
 import concurrent.futures as cf
 import json
@@ -85,7 +85,7 @@ def main(argv):
         f = lambda k: "/".join(str(j.get(k)) for j in js)
         lines.append(f"| {i} | {c['paper']} | {c.get('label', '')} | {'/'.join(map(str, v))} | {f('famous')} | {f('already_settled')} | {re.sub(r'[|\n]', ' ', str(flaw))[:220]} |")
     lines += ["", f"Survived every call: {len(surv)} ({', '.join(map(str, surv))})."]
-    (OUT / "REDTEAM.md").write_text("\n".join(lines) + "\n")
+    (OUT / "red-team.md").write_text("\n".join(lines) + "\n")
     print(lines[-1])
 
 

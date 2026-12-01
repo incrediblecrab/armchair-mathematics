@@ -1,6 +1,6 @@
 # refs/
 
-Primary sources for every external claim in `NOTES.md`. **Nothing here is committed** — the Monthly article, the Green–Tao note, the six arXiv papers and OpenAI's preprint of NOTES §7.1 are copyright their authors and publishers, and the OEIS and Luhn pages carry their own terms. Run `sh fetch.sh` to populate this directory locally; `.gitignore` excludes the downloads.
+Primary sources for every external claim in `notes.md`. **Nothing here is committed** — the Monthly article, the Green–Tao note, the six arXiv papers and OpenAI's preprint of NOTES §7.1 are copyright their authors and publishers, and the OEIS and Luhn pages carry their own terms. Run `sh fetch.sh` to populate this directory locally; `.gitignore` excludes the downloads.
 
 | File | Supports |
 |---|---|
@@ -27,4 +27,4 @@ Two of these must be read from a **render, not the PDF text layer**, which mangl
 pdftoppm -png -r 400 -f 3 -l 3 granville_PrimePatterns.pdf gran
 ```
 
-The Granville text layer renders eq. (2.1) as `(e1<0x00>γk/2)k/2` and the tower as the flat string `22222222100k`; `green_tao_envelope.pdf` has a broken font encoding in which `(` is the glyph `2`. The readings in `NOTES.md` were taken from 400 dpi page images.
+The Granville text layer renders eq. (2.1) as `(e1<0x00>γk/2)k/2` and the tower as the flat string `22222222100k`; `green_tao_envelope.pdf` has a broken font encoding in which `(` is the glyph `2`. The readings in `notes.md` were taken from 400 dpi page images.

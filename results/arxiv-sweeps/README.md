@@ -4,7 +4,7 @@ These sweeps search for counterexamples to conjectures in recent arXiv papers. `
 
 ## Status on December 1, 2026
 
-The [pilot report](REPORT.md) records 915 candidate papers and the first 50 conjectures. The [queue](queue.json) now has 300 entries. The counts below come from `kill/*/verdict.json` only: `counterexample` means the search reported a witness, and `none_found` applies only to the range searched.
+The [pilot report](report.md) records 915 candidate papers and the first 50 conjectures. The [queue](queue.json) now has 300 entries. The counts below come from `kill/*/verdict.json` only: `counterexample` means the search reported a witness, and `none_found` applies only to the range searched.
 
 | Sweep | Queue indices | Queued | `counterexample` | `none_found` | `error` | No verdict |
 |---|---|---:|---:|---:|---:|---:|
@@ -13,11 +13,11 @@ The [pilot report](REPORT.md) records 915 candidate papers and the first 50 conj
 | 3 | 150–299 | 150 | 0 | 0 | 0 | 150 |
 | Total | 0–299 | 300 | 39 | 43 | 2 | 216 |
 
-The [paper-level audit](AUDIT.md) covers the 22 claims from sweep 1. Thirteen received three `genuine` judgments; one more received two, with no third judgment recorded. Five were unanimously marked `known`, one `misformalized`, and one `unclear`; the remaining claim split between `misformalized` and `unclear`.
+The [paper-level audit](audit.md) covers the 22 claims from sweep 1. Thirteen received three `genuine` judgments; one more received two, with no third judgment recorded. Five were unanimously marked `known`, one `misformalized`, and one `unclear`; the remaining claim split between `misformalized` and `unclear`.
 
 ## Two unrefereed leads
 
-[LEADS.md](LEADS.md) records two witnesses checked by hand against the rendered papers. Neither is a refereed result.
+[leads.md](leads.md) records two witnesses checked by hand against the rendered papers. Neither is a refereed result.
 
 - **Entry 17: Zhiyong Gan, Zhiliang Tan, and Yi Huang's Conjecture 1.7 on a degree threshold forcing a long path** ([arXiv:2611.22824v1](https://arxiv.org/abs/2611.22824v1)). With $k=d=9$, the complete bipartite graph $K_{4,9}$ has four vertices of degree at least nine, exceeding the threshold $254/73$. A path alternates between the parts, so the longest has nine vertices rather than the required ten.
 - **Entry 34: Josephine Hlavinka's Conjecture 5.5 that weak $k$-booleanness is a pattern avoidance condition** ([arXiv:2611.12751v1](https://arxiv.org/abs/2611.12751v1)). The permutation $(5,6,4,3,7,11,10,9,8,2,1)$ has a reduced word using each of its ten generators exactly three times. Deleting the entry 7 leaves a pattern with 28 inversions, but nine generators used at most three times allow only 27 swaps. Thus the permutation is weakly 3-boolean and its pattern is not.

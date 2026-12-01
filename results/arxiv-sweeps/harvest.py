@@ -62,7 +62,7 @@ def main(argv):
     args = dict(zip(argv[::2], argv[1::2]))
     cat, frm, to = args.get("--cat", "math.CO"), args.get("--from", "20261001"), args.get("--to", "20261130")
     # One listing per category (listing-<cat>.json, cached); candidates.json is the union over every listing, so harvesting a new category never drops an old one.
-    lst_path = ARXIV / f"listing-{cat}.json"
+    lst_path = ARXIV / f"listing-{cat.lower().replace('.', '-')}.json"
     papers = json.loads(lst_path.read_text()) if lst_path.exists() else listing(cat, frm, to)
     lst_path.write_text(json.dumps(papers, indent=1))
     union = {}

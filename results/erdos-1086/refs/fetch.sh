@@ -1,9 +1,9 @@
 #!/bin/sh
-# Re-download the primary sources cited in NOTES.md into refs/.
+# Re-download the primary sources cited in notes.md into refs/.
 #
 # Nothing fetched here is redistributed in this repository: the PDFs are copyright their authors and publishers. The repository .gitignore excludes everything in refs/ except this script and refs/README.md.
 #
-# Three sources the problem page cites were not fetched or read, so NOTES.md takes nothing from them except what the papers below say about them:
+# Three sources the problem page cites were not fetched or read, so notes.md takes nothing from them except what the papers below say about them:
 #   [PaSh92] Pach, Sharir, JCTA 59 (1992) 12-22.  DOI 10.1016/0097-3165(92)90094-B
 #   [Pu74]   Purdy, Discrete Math. 7 (1974) 305-315.  DOI 10.1016/0012-365X(74)90041-7
 #   [Ap13]   Apfelbaum, Ph.D. thesis, Tel Aviv University (2013).  No link found.
@@ -38,7 +38,7 @@ curl -sL "https://archive.org/download/jstor-1988773/1988773.pdf" -o gronwall13.
 # The problem statement itself. Not hash-checked: the page embeds the access date.
 curl -sL "https://www.erdosproblems.com/1086" -o erdos1086.html
 
-# The PDFs read for NOTES.md on September 23, 2026 had these hashes. A mismatch means the source changed since then.
+# The PDFs read for notes.md on September 23, 2026 had these hashes. A mismatch means the source changed since then.
 shasum -a 256 -c <<'EOF'
 7b4b8d25d052d970a4b794e88d15dfd31639f2081c53a054082d1ea33f0073cb  erpu71.pdf
 fc1b5966a19a3e0a0eebbc65ae277037f5d3f818e1b1c45f0fe525564a5d32cf  er75f.pdf

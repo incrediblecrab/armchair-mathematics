@@ -5,11 +5,11 @@ Each check is a function of a context that holds the documentation, the committe
 
 The greedy list is rechecked here in a third implementation, sharing no code with src/greedy_b2g.c or src/greedy_check.py: a B2[2] test by sorting all pairwise sums a <= b as uint32, the greedy rule for the first RULE_TERMS terms against a table of counts, and the checkpoints recomputed in exact decimal arithmetic. The Theorem B constants are recomputed with mpmath at the recorded minimising n and at sample points, and the table of k in exact rationals.
 
-In the prose of the documentation every numeral must be accounted for: decimals and integers of three or more digits everywhere, formulas included, and smaller integers outside formulas. A numeral is accounted for when it is compared with a fresh value (ANCHORS); lies inside a text that a source backs (FACTS, QUOTES) or a worded claim that the records back (CLAIMS, whose number word is compared with a count); names a problem that refs/fetch.sh downloads, a section of NOTES.md, or a lemma or step that NOTES.md defines; is an exit status, 0 or 1; is the major version of Lean in lean/lean-toolchain or of the Python running this script; is an identifier that refs/fetch.sh fetches; is an ordered-list marker; or lies in one of the PROVENANCE labels, which are printed as unchecked. Small integers inside formulas are mathematics, which the proofs check and this scan does not. Code, links and generated tables are exempt from the scan; the generated tables must equal a fresh rendering instead.
+In the prose of the documentation every numeral must be accounted for: decimals and integers of three or more digits everywhere, formulas included, and smaller integers outside formulas. A numeral is accounted for when it is compared with a fresh value (ANCHORS); lies inside a text that a source backs (FACTS, QUOTES) or a worded claim that the records back (CLAIMS, whose number word is compared with a count); names a problem that refs/fetch.sh downloads, a section of notes.md, or a lemma or step that notes.md defines; is an exit status, 0 or 1; is the major version of Lean in lean/lean-toolchain or of the Python running this script; is an identifier that refs/fetch.sh fetches; is an ordered-list marker; or lies in one of the PROVENANCE labels, which are printed as unchecked. Small integers inside formulas are mathematics, which the proofs check and this scan does not. Code, links and generated tables are exempt from the scan; the generated tables must equal a fresh rendering instead.
 
 Problem statuses are not read from the site, which has shown none since October 6, 2026: check_status compares each status the documentation claims (STATUS_CLAIMS) with teorth/erdosproblems' data/problems.yaml and, when present, the tracker database.
 
-formal-conjectures is read at two commits: the pin, which lean/ builds against, and the later main-branch commit FC_HEAD that refs/fetch.sh downloads beside it for NOTES.md §1.2. An excerpt marked fc: must be in the pinned file, one marked fchead: in the main-branch file, and check_upstream compares the two sets of files.
+formal-conjectures is read at two commits: the pin, which lean/ builds against, and the later main-branch commit FC_HEAD that refs/fetch.sh downloads beside it for notes.md §1.2. An excerpt marked fc: must be in the pinned file, one marked fchead: in the main-branch file, and check_upstream compares the two sets of files.
 
 Usage: python src/final_check.py [--write] [--strict] [--plant NAME] [--list]
   --write       regenerate the generated tables in the documentation, then exit
@@ -40,7 +40,7 @@ import mpmath
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ("README.md", "NOTES.md", "lean/README.md", "lean/Erdos40/README.md", "src/README.md", "results/README.md", "refs/README.md", "scripts/README.md")
+DOCS = ("README.md", "notes.md", "lean/README.md", "lean/Erdos40/README.md", "src/README.md", "results/README.md", "refs/README.md", "scripts/README.md")
 SUBFOLDER_WORD_LIMIT = 200
 FC_PKG = ROOT / "lean" / ".lake" / "packages" / "formal_conjectures"
 FC_FILES = {
@@ -49,7 +49,7 @@ FC_FILES = {
     "fc_158.lean": "FormalConjectures/ErdosProblems/158.lean",
     "fc_Convolution.lean": "FormalConjecturesForMathlib/Combinatorics/Additive/Convolution.lean",
 }
-# formal-conjectures' main branch at FC_HEAD in refs/fetch.sh, against the pinned files: NOTES.md §1.2 says the first two are unchanged and the last two changed.
+# formal-conjectures' main branch at FC_HEAD in refs/fetch.sh, against the pinned files: notes.md §1.2 says the first two are unchanged and the last two changed.
 FCHEAD_SAME = {"fchead_28.lean": "fc_28.lean", "fchead_Convolution.lean": "fc_Convolution.lean"}
 FCHEAD_CHANGED = {"fchead_40.lean": "fc_40.lean", "fchead_158.lean": "fc_158.lean"}
 # The tracker database of the collection this repository came from; not part of the repository, compared only when present.
@@ -230,40 +230,40 @@ def repo_files(ctx):
 
 # (document, source in refs/, quotation). Each must appear in the document in straight double quotes and, squashed, in the source.
 QUOTES = [
-    ("NOTES.md", "blog_9.html", "The site will not display the statuses of any problems"),
-    ("NOTES.md", "site_40.html", r"This is a stronger form of the Erdős-Turán conjecture [28] (since establishing this for any function $g(N)\to \infty$ would imply a positive solution to [28])."),
-    ("NOTES.md", "site_28.html", r"If $A\subseteq \mathbb{N}$ is such that $A+A$ contains all but finitely many integers then $\limsup 1_A\ast 1_A(n)=\infty$."),
-    ("NOTES.md", "site_28.html", r"Another stronger conjecture would be that the hypothesis $\lvert A\cap [1,N]\rvert \gg N^{1/2}$ for all large $N$ suffices."),
-    ("NOTES.md", "thread_28.html", r"I'd rather leave it ambiguous whether $0\in \mathbb{N}$ - sometimes this makes sense, sometimes not."),
-    ("NOTES.md", "site_39.html", "Erdős proved that for every infinite Sidon set $A$ we have"),
-    ("NOTES.md", "site_158.html", "If we replace $2$ by $1$ then $A$ is a Sidon set, for which Erdős proved this is true."),
-    ("NOTES.md", "fc_158.lean", "This is proved in [ESS94]."),
-    ("NOTES.md", "site_1191.html", "Erdős proved (see for example [HaRo66]) that if $A$ is an infinite Sidon set then"),
-    ("NOTES.md", "site_1191.html", "for some constant $c>0$."),
-    ("NOTES.md", "pliego_2405.04154v1.pdf", "The above though was proved when g = 1 by Erdős [18, §2 Theorem 8] by showing that in fact any Sidon sequence A satisfies"),
-    ("NOTES.md", "obryant_math0407117v1.tex", "can be made more precise: Every infinite Sidon set has a counting function $A(n)$ satisfying"),
-    ("NOTES.md", "obryant_math0407117v1.pdf", "These results are also reported as Theorems 8 and 9 of [31, Chapter II]."),
-    ("NOTES.md", "obryant_math0407117v1.tex", "The first author has proved that if $A$ is a Sidon sequence then"),
-    ("NOTES.md", "obryant_math0407117v1.tex", "showed that the counting function $A(n)$ of these sequences satisfies"),
-    ("NOTES.md", "pliego_2405.04154v1.pdf", "would in turn follow from the stronger conjectural statement (see Erdős and Fuchs [11])"),
-    ("NOTES.md", "pliego_2405.04154v1.pdf", "for any g ≥ 2 then every B2[g] sequence A ⊂ N has the property that"),
-    ("NOTES.md", "pliego_2405.04154v1.pdf", "since asymptotic bases of order 2 cannot satisfy (1.4)"),
-    ("NOTES.md", "cilleruelo_2008_B2g.pdf", "it is an old open problem to decide whether"),
-    ("NOTES.md", "cilleruelo_2008_B2g.pdf", "cannot hold for B2[g] sequences with g ≥ 2 either."),
-    ("NOTES.md", "site_39.html", r"Erdős and Rényi have constructed, for any $\epsilon>0$, a set $A$ such that"),
-    ("NOTES.md", "site_39.html", r"for all large $N$ and $1_A\ast 1_A(n)\ll_\epsilon 1$ for all $n$."),
-    ("NOTES.md", "obryant_math0407117v1.pdf", "The seminal paper of Erdős & Rényi [13] introducing the probabilistic method to combinatorial number theory"),
-    ("NOTES.md", "obryant_math0407117v1.pdf", "P. Erdős and A. Rényi, Additive properties of random sequences of positive integers, Acta Arith. 6 (1960), 83–110."),
-    ("NOTES.md", "cilleruelo_2008_B2g.pdf", "applying the Borel-Cantelli lemma to conclude that with probability 1, the sequences satisfy the B2[g] property after removing a finite number of elements."),
-    ("NOTES.md", "cilleruelo_2008_B2g.pdf", "The exponent 2 + 1/g improves the previous, 2 + 2/g, obtained by Erdős and Renyi in 1960."),
-    ("NOTES.md", "pliego_2405.04154v1.pdf", "For any g ≥ 2 there is a B2[g] sequence A ⊂ N satisfying for large x the estimate"),
-    ("NOTES.md", "thread_158.html", "I posted a computational note on greedy $B_2[2]$ sets here:"),
-    ("NOTES.md", "thread_158.html", "$a_{2000}=7{,}445{,}662$"),
-    ("NOTES.md", "thread_158.html", r"stays around $0.7$ in this range (e.g. $\approx 0.733$ at $N=a_{2000}$)"),
-    ("NOTES.md", "thread_158.html", r"This supports the possibility that $\liminf_{N\to\infty}|A\cap[1,N]|/\sqrt{N}>0$, i.e. a counterexample to Problem 158 may exist."),
-    ("NOTES.md", "zenodo_18452185_v7.pdf", "decreases from 1.8974 at N = 10 to 0.7330 at N = 7,445,662"),
-    ("NOTES.md", "zenodo_18452185_v7.pdf", "This behavior is consistent with the possibility that the liminf equals 0, but it is far from conclusive"),
-    ("NOTES.md", "oeis_A005282.txt", "Mian-Chowla sequence (a B_2 sequence)"),
+    ("notes.md", "blog_9.html", "The site will not display the statuses of any problems"),
+    ("notes.md", "site_40.html", r"This is a stronger form of the Erdős-Turán conjecture [28] (since establishing this for any function $g(N)\to \infty$ would imply a positive solution to [28])."),
+    ("notes.md", "site_28.html", r"If $A\subseteq \mathbb{N}$ is such that $A+A$ contains all but finitely many integers then $\limsup 1_A\ast 1_A(n)=\infty$."),
+    ("notes.md", "site_28.html", r"Another stronger conjecture would be that the hypothesis $\lvert A\cap [1,N]\rvert \gg N^{1/2}$ for all large $N$ suffices."),
+    ("notes.md", "thread_28.html", r"I'd rather leave it ambiguous whether $0\in \mathbb{N}$ - sometimes this makes sense, sometimes not."),
+    ("notes.md", "site_39.html", "Erdős proved that for every infinite Sidon set $A$ we have"),
+    ("notes.md", "site_158.html", "If we replace $2$ by $1$ then $A$ is a Sidon set, for which Erdős proved this is true."),
+    ("notes.md", "fc_158.lean", "This is proved in [ESS94]."),
+    ("notes.md", "site_1191.html", "Erdős proved (see for example [HaRo66]) that if $A$ is an infinite Sidon set then"),
+    ("notes.md", "site_1191.html", "for some constant $c>0$."),
+    ("notes.md", "pliego_2405.04154v1.pdf", "The above though was proved when g = 1 by Erdős [18, §2 Theorem 8] by showing that in fact any Sidon sequence A satisfies"),
+    ("notes.md", "obryant_math0407117v1.tex", "can be made more precise: Every infinite Sidon set has a counting function $A(n)$ satisfying"),
+    ("notes.md", "obryant_math0407117v1.pdf", "These results are also reported as Theorems 8 and 9 of [31, Chapter II]."),
+    ("notes.md", "obryant_math0407117v1.tex", "The first author has proved that if $A$ is a Sidon sequence then"),
+    ("notes.md", "obryant_math0407117v1.tex", "showed that the counting function $A(n)$ of these sequences satisfies"),
+    ("notes.md", "pliego_2405.04154v1.pdf", "would in turn follow from the stronger conjectural statement (see Erdős and Fuchs [11])"),
+    ("notes.md", "pliego_2405.04154v1.pdf", "for any g ≥ 2 then every B2[g] sequence A ⊂ N has the property that"),
+    ("notes.md", "pliego_2405.04154v1.pdf", "since asymptotic bases of order 2 cannot satisfy (1.4)"),
+    ("notes.md", "cilleruelo_2008_B2g.pdf", "it is an old open problem to decide whether"),
+    ("notes.md", "cilleruelo_2008_B2g.pdf", "cannot hold for B2[g] sequences with g ≥ 2 either."),
+    ("notes.md", "site_39.html", r"Erdős and Rényi have constructed, for any $\epsilon>0$, a set $A$ such that"),
+    ("notes.md", "site_39.html", r"for all large $N$ and $1_A\ast 1_A(n)\ll_\epsilon 1$ for all $n$."),
+    ("notes.md", "obryant_math0407117v1.pdf", "The seminal paper of Erdős & Rényi [13] introducing the probabilistic method to combinatorial number theory"),
+    ("notes.md", "obryant_math0407117v1.pdf", "P. Erdős and A. Rényi, Additive properties of random sequences of positive integers, Acta Arith. 6 (1960), 83–110."),
+    ("notes.md", "cilleruelo_2008_B2g.pdf", "applying the Borel-Cantelli lemma to conclude that with probability 1, the sequences satisfy the B2[g] property after removing a finite number of elements."),
+    ("notes.md", "cilleruelo_2008_B2g.pdf", "The exponent 2 + 1/g improves the previous, 2 + 2/g, obtained by Erdős and Renyi in 1960."),
+    ("notes.md", "pliego_2405.04154v1.pdf", "For any g ≥ 2 there is a B2[g] sequence A ⊂ N satisfying for large x the estimate"),
+    ("notes.md", "thread_158.html", "I posted a computational note on greedy $B_2[2]$ sets here:"),
+    ("notes.md", "thread_158.html", "$a_{2000}=7{,}445{,}662$"),
+    ("notes.md", "thread_158.html", r"stays around $0.7$ in this range (e.g. $\approx 0.733$ at $N=a_{2000}$)"),
+    ("notes.md", "thread_158.html", r"This supports the possibility that $\liminf_{N\to\infty}|A\cap[1,N]|/\sqrt{N}>0$, i.e. a counterexample to Problem 158 may exist."),
+    ("notes.md", "zenodo_18452185_v7.pdf", "decreases from 1.8974 at N = 10 to 0.7330 at N = 7,445,662"),
+    ("notes.md", "zenodo_18452185_v7.pdf", "This behavior is consistent with the possibility that the liminf equals 0, but it is far from conclusive"),
+    ("notes.md", "oeis_A005282.txt", "Mian-Chowla sequence (a B_2 sequence)"),
 ]
 
 # Needles shared by several facts: the Halberstam–Roth entries of Pliego's and O'Bryant's bibliographies; GitHub's record of the October 14, 2026 commits to formal-conjectures' 40.lean and 158.lean, each the commit date followed by the first line of the message; and the Mathlib entry of a lake manifest.
@@ -277,56 +277,56 @@ MATHLIB_REV = '"rev": "0df444a360eaa60ab8c11dca51a86af692955474", "name": "mathl
 
 # (document or "*", text in the document, [(source, needles, absent)]). A needle prefixed raw: is searched in the unnormalised file, and one prefixed page:N: only in page N of a PDF; a source prefixed repo: is read from the repository. The numbers inside the document text are accounted for by the fact.
 FACTS = [
-    ("NOTES.md", r"offers a prize of \$500", [("site_40.html", ["$500"], [])]),
-    ("NOTES.md", "Its discussion thread has no comments.", [("thread_40.html", ["Comments (0)"], [])]),
-    ("NOTES.md", "Its sources are [Er95] and [Er97c]", [("site_40.html", ["#40 : [Er95] [Er97c]"], [])]),
-    ("NOTES.md", "The files for problems 28, 40 and 158 carry no `formal_proof` attribute", [("fc_28.lean", [], ["formal_proof"]), ("fc_40.lean", [], ["formal_proof"]), ("fc_158.lean", [], ["formal_proof"])]),
-    ("NOTES.md", "the site's page for problem 40 says its statement is formalised and links this file on the main branch", [("site_40.html", ["Formalised statement? Yes", "raw:formal-conjectures/blob/main/FormalConjectures/ErdosProblems/40.lean"], [])]),
-    ("NOTES.md", "Thomas Bloom wrote in the problem 28 thread", [("thread_28.html", ["I'd be interested to know. Thomas Bloom —"], [])]),
+    ("notes.md", r"offers a prize of \$500", [("site_40.html", ["$500"], [])]),
+    ("notes.md", "Its discussion thread has no comments.", [("thread_40.html", ["Comments (0)"], [])]),
+    ("notes.md", "Its sources are [Er95] and [Er97c]", [("site_40.html", ["#40 : [Er95] [Er97c]"], [])]),
+    ("notes.md", "The files for problems 28, 40 and 158 carry no `formal_proof` attribute", [("fc_28.lean", [], ["formal_proof"]), ("fc_40.lean", [], ["formal_proof"]), ("fc_158.lean", [], ["formal_proof"])]),
+    ("notes.md", "the site's page for problem 40 says its statement is formalised and links this file on the main branch", [("site_40.html", ["Formalised statement? Yes", "raw:formal-conjectures/blob/main/FormalConjectures/ErdosProblems/40.lean"], [])]),
+    ("notes.md", "Thomas Bloom wrote in the problem 28 thread", [("thread_28.html", ["I'd be interested to know. Thomas Bloom —"], [])]),
     ("*", "October 6, 2026", [("blog_9.html", ["By Thomas Bloom on 6 October 2026", "No problem statuses : The site will not display the statuses of any problems (e.g. open, solved, etc.)."], [])]),
-    ("NOTES.md", "his Conjecture 1.1", [("pliego_2405.04154v1.pdf", ["Conjecture 1.1"], [])]),
-    ("NOTES.md", "(1.4)", [("pliego_2405.04154v1.pdf", ["(1.4)"], [])]),
-    ("NOTES.md", "Pliego's Corollary 1.2", [("pliego_2405.04154v1.pdf", ["Corollary 1.2. For any g ≥ 2 there is a B2 [g] sequence"], [])]),
-    ("NOTES.md", "read from a render of p. 3", [("pliego_2405.04154v1.pdf", ["page:3:Corollary 1.2. For any g ≥ 2 there is a B2 [g] sequence"], [])]),
-    ("NOTES.md", "Pliego, p. 2:", [("pliego_2405.04154v1.pdf", ["page:2:The above though was proved when g = 1 by Erdős [18, §2 Theorem 8]"], [])]),
-    ("NOTES.md", "I read (1.4) from a render of p. 2.", [("pliego_2405.04154v1.pdf", ["page:2:(1.4)", "page:2:since asymptotic bases of order 2 cannot satisfy (1.4)"], [])]),
-    ("NOTES.md", "Cilleruelo, p. 1, writes", [("cilleruelo_2008_B2g.pdf", ["page:1:it is an old open problem to decide whether"], [])]),
-    ("NOTES.md", "His reference [18] is Halberstam and Roth's *Sequences*, in the second edition of 1983; [HaRo66] is the first.", [("pliego_2405.04154v1.pdf", [PLIEGO_18], []), ("site_1191.html", ["[HaRo66]"], []), ("fchead_1191.lean", ["[HaRo66] Halberstam, H. and Roth, K. F., *Sequences. Vol. I*. (1966)"], [])]),
-    ("NOTES.md", "the first edition, [HaRo66] on the site, and the second, of 1983, which Pliego cites as [18] and O'Bryant as [31]", [("pliego_2405.04154v1.pdf", [PLIEGO_18, "Erdős [18, §2 Theorem 8]"], []), ("obryant_math0407117v1.pdf", [OBRYANT_31], [])]),
-    ("NOTES.md", "where Pliego's [18] had been taken for a paper of Erdős", [("pliego_2405.04154v1.pdf", [PLIEGO_18], [])]),
-    ("NOTES.md", "O'Bryant's annotation of Stöhr's survey of 1955 reports Stöhr's remark that Erdős's", [("obryant_math0407117v1.tex", ["\\bib{1955.Stohr}{article}{", "date={1955}", "Every infinite Sidon set has a counting function $A(n)$ satisfying\n$\\liminf \\frac{A(n)}{\\sqrt{n}}=0$", "He also notes that the second statement (and its\nproof) can be made more precise", "\\frac{A(n)\\sqrt{\\log n } }{\\sqrt{n}} \\ll 1$"], [])]),
-    ("NOTES.md", "His reference [31] is the edition of 1983 that Pliego cites", [("obryant_math0407117v1.pdf", [OBRYANT_31], []), ("pliego_2405.04154v1.pdf", [PLIEGO_18], [])]),
-    ("NOTES.md", "Two MathSciNet reviews that O'Bryant's LaTeX source carries, and that its PDF does not print", [("obryant_math0407117v1.tex", ["\\newcommand{\\mathreview}[2]{}%", "\\mathreview{B. Garrison}", "\\mathreview{Wen Peng Zhang}"], []), ("obryant_math0407117v1.pdf", [], ["Garrison", "Wen Peng Zhang"])]),
-    ("NOTES.md", "B. Garrison, reviewing a paper of Erdős and Freud", [("obryant_math0407117v1.tex", ["author={Freud, R\\'{o}bert}", "review={\\MR{85g:11018}},\n}\n\n\\mathreview{B. Garrison}{An infinite sequence $A$ of positive integers is called here a Sidon\nsequence", "$\\liminf\\sb {x\\to\\infty}A(x)/\\sqrt x=0$ and $\\liminf\\sb {x\\to\\infty}A(x)/\\sqrt{x/\\log x}<\\infty$", "[see A. St\\\"{o}hr , J. Reine Angew. Math. 194 (1955)"], [])]),
-    ("NOTES.md", "Wen Peng Zhang, reviewing a paper of Nash", [("obryant_math0407117v1.tex", ["\\bib{1989.Nash}{article}{", "review={\\MR{91e:11025}},\n}\n\n\\mathreview{Wen Peng Zhang}{", "P. Erdos (see a paper by A. St\\\"{o}hr", "$$\\liminf A(n)(\\log\\sp {1/2}n)/n\\sp {1/2}<\\infty.$$"], [])]),
-    ("NOTES.md", "added on October 19, 2026, after the pin", [("fchead_log_1191.json", ['"date": "2026-10-19T21:07:11Z"}, "message": "feat(ErdosProblems/1191): add Erdős Problem 1191 (#7167)'], [])]),
-    ("NOTES.md", "tags the bound $\\le c$ `research solved` in `erdos_1191.variants.liminf_le`, whose proof there is `sorry`, and tags the question whether the liminf is $0$ `research open` in `erdos_1191.parts.i`", [("fchead_1191.lean", ["@[category research solved, AMS 5 11]\ntheorem erdos_1191.variants.liminf_le", "ENNReal.ofReal c := by\n  sorry", "@[category research open, question, AMS 5 11]\ntheorem erdos_1191.parts.i", "log x ^ (1 / 2 : ℝ))) atTop = 0 := by"], [])]),
-    ("NOTES.md", "A MathSciNet review by Péter Kiss, of Cilleruelo's *$B_2[g]$ sequences whose terms are squares* (1995), which O'Bryant's LaTeX source carries, states their theorem in the form of Theorem B", [("obryant_math0407117v1.tex", ["\\bib{1995.Cilleruelo}{article}{", "title={$B\\sb 2[g]$ sequences whose terms are squares}", "\\mathreview{P\\'{e}ter Kiss}{", "P. Erdos and A. R\\'{e}nyi [Acta Arith. 6 (1960), 83--110;\nMR 22:10970] proved that for any $\\epsilon>0$ there exists a natural number $g$ and a $B\\sb 2[g]$ sequence\n${\\cal A}$ such that $a\\sb j\\ll j\\sp {2+\\epsilon}$"], [])]),
-    ("NOTES.md", "the statements of problems 40 and 158 changed on October 14, 2026: `40.lean` in pull requests 6740, 6762, 7319 and 7327, and `158.lean` in 6740 and 6762", [("fchead_log_40.json", [PR_6740, PR_6762, PR_7319, PR_7327], []), ("fchead_log_158.json", [PR_6740, PR_6762], [PR_7319, PR_7327])]),
-    ("NOTES.md", "The first and third add the attributes `question` and `question value`.", [("fchead_40.lean", ["@[category research open, question value, AMS 11]\ntheorem erdos_40 :", "@[category research open, question, AMS 11]\ntheorem erdos_40.variants.weaker"], []), ("fchead_log_40.json", ["with the question attribute (#6740)", "write value questions as `@[question value]` (#7319)"], [])]),
-    ("NOTES.md", "Pull request 6762 removes `answer(sorry) ↔` from the yes-or-no statements", [("fchead_log_40.json", [PR_6762], []), ("fc_40.lean", ["answer(sorry) ↔ ∃ g"], []), ("fc_158.lean", ["answer(sorry) ↔ ∀ A"], []), ("fchead_40.lean", [], ["answer(sorry)"]), ("fchead_158.lean", [], ["answer(sorry)"])]),
-    ("NOTES.md", "Pull request 7327 replaces the hole in `erdos_40` with a definition whose body is `sorry`", [("fchead_log_40.json", [PR_7327], [])]),
-    ("NOTES.md", "a descendant of the pin", [("fchead_compare.json", ['"status": "ahead"', '"behind_by": 0', '"sha": "e5f428182a3ee32dde401eceb4a94ba0382e8434"'], [])]),
-    ("NOTES.md", "The new commit's `lake-manifest.json` pins the same Mathlib revision as `lean/lake-manifest.json`.", [("fchead_lake-manifest.json", [MATHLIB_REV], []), ("repo:lean/lake-manifest.json", [MATHLIB_REV], [])]),
-    ("NOTES.md", "note's Table 1", [("zenodo_18452185_v7.pdf", ["Table 1: Greedy B2 [2] set"], [])]),
-    ("NOTES.md", "on February 1, 2026, R. Zeraoulia wrote", [("thread_158.html", ["counterexample to Problem 158 may exist. Zeraoulia Rafik — 23:05 on 01 Feb 2026"], [])]),
-    ("NOTES.md", "linking a Zenodo record (DOI 10.5281/zenodo.18452185)", [("thread_158.html", ["raw:https://zenodo.org/records/18452185"], []), ("zenodo_18452185.json", ['"doi": "10.5281/zenodo.18452185"'], [])]),
+    ("notes.md", "his Conjecture 1.1", [("pliego_2405.04154v1.pdf", ["Conjecture 1.1"], [])]),
+    ("notes.md", "(1.4)", [("pliego_2405.04154v1.pdf", ["(1.4)"], [])]),
+    ("notes.md", "Pliego's Corollary 1.2", [("pliego_2405.04154v1.pdf", ["Corollary 1.2. For any g ≥ 2 there is a B2 [g] sequence"], [])]),
+    ("notes.md", "read from a render of p. 3", [("pliego_2405.04154v1.pdf", ["page:3:Corollary 1.2. For any g ≥ 2 there is a B2 [g] sequence"], [])]),
+    ("notes.md", "Pliego, p. 2:", [("pliego_2405.04154v1.pdf", ["page:2:The above though was proved when g = 1 by Erdős [18, §2 Theorem 8]"], [])]),
+    ("notes.md", "I read (1.4) from a render of p. 2.", [("pliego_2405.04154v1.pdf", ["page:2:(1.4)", "page:2:since asymptotic bases of order 2 cannot satisfy (1.4)"], [])]),
+    ("notes.md", "Cilleruelo, p. 1, writes", [("cilleruelo_2008_B2g.pdf", ["page:1:it is an old open problem to decide whether"], [])]),
+    ("notes.md", "His reference [18] is Halberstam and Roth's *Sequences*, in the second edition of 1983; [HaRo66] is the first.", [("pliego_2405.04154v1.pdf", [PLIEGO_18], []), ("site_1191.html", ["[HaRo66]"], []), ("fchead_1191.lean", ["[HaRo66] Halberstam, H. and Roth, K. F., *Sequences. Vol. I*. (1966)"], [])]),
+    ("notes.md", "the first edition, [HaRo66] on the site, and the second, of 1983, which Pliego cites as [18] and O'Bryant as [31]", [("pliego_2405.04154v1.pdf", [PLIEGO_18, "Erdős [18, §2 Theorem 8]"], []), ("obryant_math0407117v1.pdf", [OBRYANT_31], [])]),
+    ("notes.md", "where Pliego's [18] had been taken for a paper of Erdős", [("pliego_2405.04154v1.pdf", [PLIEGO_18], [])]),
+    ("notes.md", "O'Bryant's annotation of Stöhr's survey of 1955 reports Stöhr's remark that Erdős's", [("obryant_math0407117v1.tex", ["\\bib{1955.Stohr}{article}{", "date={1955}", "Every infinite Sidon set has a counting function $A(n)$ satisfying\n$\\liminf \\frac{A(n)}{\\sqrt{n}}=0$", "He also notes that the second statement (and its\nproof) can be made more precise", "\\frac{A(n)\\sqrt{\\log n } }{\\sqrt{n}} \\ll 1$"], [])]),
+    ("notes.md", "His reference [31] is the edition of 1983 that Pliego cites", [("obryant_math0407117v1.pdf", [OBRYANT_31], []), ("pliego_2405.04154v1.pdf", [PLIEGO_18], [])]),
+    ("notes.md", "Two MathSciNet reviews that O'Bryant's LaTeX source carries, and that its PDF does not print", [("obryant_math0407117v1.tex", ["\\newcommand{\\mathreview}[2]{}%", "\\mathreview{B. Garrison}", "\\mathreview{Wen Peng Zhang}"], []), ("obryant_math0407117v1.pdf", [], ["Garrison", "Wen Peng Zhang"])]),
+    ("notes.md", "B. Garrison, reviewing a paper of Erdős and Freud", [("obryant_math0407117v1.tex", ["author={Freud, R\\'{o}bert}", "review={\\MR{85g:11018}},\n}\n\n\\mathreview{B. Garrison}{An infinite sequence $A$ of positive integers is called here a Sidon\nsequence", "$\\liminf\\sb {x\\to\\infty}A(x)/\\sqrt x=0$ and $\\liminf\\sb {x\\to\\infty}A(x)/\\sqrt{x/\\log x}<\\infty$", "[see A. St\\\"{o}hr , J. Reine Angew. Math. 194 (1955)"], [])]),
+    ("notes.md", "Wen Peng Zhang, reviewing a paper of Nash", [("obryant_math0407117v1.tex", ["\\bib{1989.Nash}{article}{", "review={\\MR{91e:11025}},\n}\n\n\\mathreview{Wen Peng Zhang}{", "P. Erdos (see a paper by A. St\\\"{o}hr", "$$\\liminf A(n)(\\log\\sp {1/2}n)/n\\sp {1/2}<\\infty.$$"], [])]),
+    ("notes.md", "added on October 19, 2026, after the pin", [("fchead_log_1191.json", ['"date": "2026-10-19T21:07:11Z"}, "message": "feat(ErdosProblems/1191): add Erdős Problem 1191 (#7167)'], [])]),
+    ("notes.md", "tags the bound $\\le c$ `research solved` in `erdos_1191.variants.liminf_le`, whose proof there is `sorry`, and tags the question whether the liminf is $0$ `research open` in `erdos_1191.parts.i`", [("fchead_1191.lean", ["@[category research solved, AMS 5 11]\ntheorem erdos_1191.variants.liminf_le", "ENNReal.ofReal c := by\n  sorry", "@[category research open, question, AMS 5 11]\ntheorem erdos_1191.parts.i", "log x ^ (1 / 2 : ℝ))) atTop = 0 := by"], [])]),
+    ("notes.md", "A MathSciNet review by Péter Kiss, of Cilleruelo's *$B_2[g]$ sequences whose terms are squares* (1995), which O'Bryant's LaTeX source carries, states their theorem in the form of Theorem B", [("obryant_math0407117v1.tex", ["\\bib{1995.Cilleruelo}{article}{", "title={$B\\sb 2[g]$ sequences whose terms are squares}", "\\mathreview{P\\'{e}ter Kiss}{", "P. Erdos and A. R\\'{e}nyi [Acta Arith. 6 (1960), 83--110;\nMR 22:10970] proved that for any $\\epsilon>0$ there exists a natural number $g$ and a $B\\sb 2[g]$ sequence\n${\\cal A}$ such that $a\\sb j\\ll j\\sp {2+\\epsilon}$"], [])]),
+    ("notes.md", "the statements of problems 40 and 158 changed on October 14, 2026: `40.lean` in pull requests 6740, 6762, 7319 and 7327, and `158.lean` in 6740 and 6762", [("fchead_log_40.json", [PR_6740, PR_6762, PR_7319, PR_7327], []), ("fchead_log_158.json", [PR_6740, PR_6762], [PR_7319, PR_7327])]),
+    ("notes.md", "The first and third add the attributes `question` and `question value`.", [("fchead_40.lean", ["@[category research open, question value, AMS 11]\ntheorem erdos_40 :", "@[category research open, question, AMS 11]\ntheorem erdos_40.variants.weaker"], []), ("fchead_log_40.json", ["with the question attribute (#6740)", "write value questions as `@[question value]` (#7319)"], [])]),
+    ("notes.md", "Pull request 6762 removes `answer(sorry) ↔` from the yes-or-no statements", [("fchead_log_40.json", [PR_6762], []), ("fc_40.lean", ["answer(sorry) ↔ ∃ g"], []), ("fc_158.lean", ["answer(sorry) ↔ ∀ A"], []), ("fchead_40.lean", [], ["answer(sorry)"]), ("fchead_158.lean", [], ["answer(sorry)"])]),
+    ("notes.md", "Pull request 7327 replaces the hole in `erdos_40` with a definition whose body is `sorry`", [("fchead_log_40.json", [PR_7327], [])]),
+    ("notes.md", "a descendant of the pin", [("fchead_compare.json", ['"status": "ahead"', '"behind_by": 0', '"sha": "e5f428182a3ee32dde401eceb4a94ba0382e8434"'], [])]),
+    ("notes.md", "The new commit's `lake-manifest.json` pins the same Mathlib revision as `lean/lake-manifest.json`.", [("fchead_lake-manifest.json", [MATHLIB_REV], []), ("repo:lean/lake-manifest.json", [MATHLIB_REV], [])]),
+    ("notes.md", "note's Table 1", [("zenodo_18452185_v7.pdf", ["Table 1: Greedy B2 [2] set"], [])]),
+    ("notes.md", "on February 1, 2026, R. Zeraoulia wrote", [("thread_158.html", ["counterexample to Problem 158 may exist. Zeraoulia Rafik — 23:05 on 01 Feb 2026"], [])]),
+    ("notes.md", "linking a Zenodo record (DOI 10.5281/zenodo.18452185)", [("thread_158.html", ["raw:https://zenodo.org/records/18452185"], []), ("zenodo_18452185.json", ['"doi": "10.5281/zenodo.18452185"'], [])]),
     ("README.md", "the one computation posted on the closely related problem 158", [("site_158.html", ["Comments (1)"], []), ("thread_158.html", ["Zeraoulia Rafik — 23:05 on 01 Feb 2026"], [])]),
-    ("NOTES.md", "P. Erdős and A. Rényi (1960)", [("obryant_math0407117v1.pdf", ["P. Erdős and A. Rényi, Additive properties of random sequences of positive integers, Acta Arith. 6 (1960)"], [])]),
+    ("notes.md", "P. Erdős and A. Rényi (1960)", [("obryant_math0407117v1.pdf", ["P. Erdős and A. Rényi, Additive properties of random sequences of positive integers, Acta Arith. 6 (1960)"], [])]),
     ("README.md", "maintained by Thomas Bloom", [("site_40.html", ["T. F. Bloom, Erdős Problem #40"], []), ("thread_28.html", ["Thomas Bloom —"], [])]),
-    ("NOTES.md", "The site is maintained by Thomas Bloom.", [("site_40.html", ["T. F. Bloom, Erdős Problem #40"], []), ("thread_28.html", ["Thomas Bloom —"], [])]),
+    ("notes.md", "The site is maintained by Thomas Bloom.", [("site_40.html", ["T. F. Bloom, Erdős Problem #40"], []), ("thread_28.html", ["Thomas Bloom —"], [])]),
     ("README.md", "[teorth/erdosproblems](https://github.com/teorth/erdosproblems) is licensed Apache 2.0", [("license_teorth_erdosproblems.txt", ["Apache License", "Version 2.0, January 2004"], [])]),
     ("README.md", "licensed Apache 2.0, which `lean/` imports", [("license_formal_conjectures.txt", ["Apache License", "Version 2.0, January 2004"], [])]),
-    ("NOTES.md", "*On the Erdős-Turán Conjecture and the growth of $B_{2}[g]$ sequences*", [("arxiv_2405.04154.xml", ["<title>On the Erdős-Turán Conjecture and the growth of $B_{2}[g]$ sequences</title>"], [])]),
-    ("NOTES.md", "(v1, May 7, 2024; the only version, with no journal reference)", [("arxiv_2405.04154.xml", ["raw:<id>http://arxiv.org/abs/2405.04154v1</id>", "raw:<published>2024-05-07T09:46:01Z</published>", "raw:<updated>2024-05-07T09:46:01Z</updated>"], ["raw:journal_ref", "raw:2405.04154v2"])]),
-    ("NOTES.md", "*Probabilistic constructions of B2[g] sequences*, preprint dated June 3, 2008, from the author's page at the Universidad Autónoma de Madrid", [("cilleruelo_2008_B2g.pdf", ["Probabilistic constructions of B2[g] sequences", "June 3, 2008", "Universidad Autónoma de Madrid"], [])]),
-    ("NOTES.md", "*A Complete Annotated Bibliography of Work Related to Sidon Sequences*", [("obryant_math0407117v1.pdf", ["A Complete Annotated Bibliography of Work Related to Sidon Sequences"], [])]),
-    ("NOTES.md", "(v1, July 8, 2004)", [("obryant_math0407117v1.pdf", ["arXiv:math/0407117v1 [math.NT] 8 Jul 2004"], [])]),
-    ("NOTES.md", "*Computational Evidence for Erdős Problem #158 via the Greedy B2[2] Construction*, Zenodo, February 1, 2026", [("zenodo_18452185.json", ["Computational Evidence for Erd\u02ddos Problem #158 via the Greedy B2[2] Construction", '"publication_date": "2026-02-01"'], [])]),
-    ("NOTES.md", "the file `erdos_problem_158_greedy_computation_note_v7.pdf`", [("zenodo_18452185.json", ['"key": "erdos_problem_158_greedy_computation_note_v7.pdf"'], [])]),
-    ("NOTES.md", "*Some of my favourite problems in number theory, combinatorics, and geometry*, Resenhas (1995), 165-186, MR 1370501", [("bib_Er95.html", ["Some of my favourite problems in number theory, combinatorics, and geometry", "Resenhas (1995), 165-186.", "raw:mr=1370501"], [])]),
-    ("NOTES.md", "*Some of my favorite problems and results*, The mathematics of Paul Erdős, I (1997), 47-67, MR 1425174", [("bib_Er97c.html", ["Some of my favorite problems and results", "The mathematics of Paul Erdős, I (1997), 47-67.", "raw:mr=1425174"], [])]),
-    ("NOTES.md", "Problem C9 of Guy's collection, [Gu04] on the site, which the problem 39 page cites", [("site_39.html", ["problem C9 of Guy's collection [Gu04]"], [])]),
+    ("notes.md", "*On the Erdős-Turán Conjecture and the growth of $B_{2}[g]$ sequences*", [("arxiv_2405.04154.xml", ["<title>On the Erdős-Turán Conjecture and the growth of $B_{2}[g]$ sequences</title>"], [])]),
+    ("notes.md", "(v1, May 7, 2024; the only version, with no journal reference)", [("arxiv_2405.04154.xml", ["raw:<id>http://arxiv.org/abs/2405.04154v1</id>", "raw:<published>2024-05-07T09:46:01Z</published>", "raw:<updated>2024-05-07T09:46:01Z</updated>"], ["raw:journal_ref", "raw:2405.04154v2"])]),
+    ("notes.md", "*Probabilistic constructions of B2[g] sequences*, preprint dated June 3, 2008, from the author's page at the Universidad Autónoma de Madrid", [("cilleruelo_2008_B2g.pdf", ["Probabilistic constructions of B2[g] sequences", "June 3, 2008", "Universidad Autónoma de Madrid"], [])]),
+    ("notes.md", "*A Complete Annotated Bibliography of Work Related to Sidon Sequences*", [("obryant_math0407117v1.pdf", ["A Complete Annotated Bibliography of Work Related to Sidon Sequences"], [])]),
+    ("notes.md", "(v1, July 8, 2004)", [("obryant_math0407117v1.pdf", ["arXiv:math/0407117v1 [math.NT] 8 Jul 2004"], [])]),
+    ("notes.md", "*Computational Evidence for Erdős Problem #158 via the Greedy B2[2] Construction*, Zenodo, February 1, 2026", [("zenodo_18452185.json", ["Computational Evidence for Erd\u02ddos Problem #158 via the Greedy B2[2] Construction", '"publication_date": "2026-02-01"'], [])]),
+    ("notes.md", "the file `erdos_problem_158_greedy_computation_note_v7.pdf`", [("zenodo_18452185.json", ['"key": "erdos_problem_158_greedy_computation_note_v7.pdf"'], [])]),
+    ("notes.md", "*Some of my favourite problems in number theory, combinatorics, and geometry*, Resenhas (1995), 165-186, MR 1370501", [("bib_Er95.html", ["Some of my favourite problems in number theory, combinatorics, and geometry", "Resenhas (1995), 165-186.", "raw:mr=1370501"], [])]),
+    ("notes.md", "*Some of my favorite problems and results*, The mathematics of Paul Erdős, I (1997), 47-67, MR 1425174", [("bib_Er97c.html", ["Some of my favorite problems and results", "The mathematics of Paul Erdős, I (1997), 47-67.", "raw:mr=1425174"], [])]),
+    ("notes.md", "Problem C9 of Guy's collection, [Gu04] on the site, which the problem 39 page cites", [("site_39.html", ["problem C9 of Guy's collection [Gu04]"], [])]),
     ("refs/README.md", "The Zenodo record spells Erdős with U+02DD.", [("zenodo_18452185.json", ["Erd\u02ddos Problem #158"], [])]),
     ("refs/README.md", "The note's reference [2] attributes arXiv:math/0407117, O'Bryant's bibliography, to Ruzsa.", [("zenodo_18452185_v7.pdf", ["[2] I. Z. Ruzsa, Erdős and Sidon sets, arXiv:math/0407117"], []), ("obryant_math0407117v1.pdf", ["arXiv:math/0407117v1", "A Complete Annotated Bibliography of Work Related to Sidon Sequences"], [])]),
 ]
@@ -335,8 +335,8 @@ FACTS = [
 ANCHORS = [
     ("README.md", "Carried to the ", "terms"),
     ("README.md", "the ratio falls to ", "last_ratio"),
-    ("NOTES.md", "the ratio keeps falling, to ", "last_ratio"),
-    ("NOTES.md", "0.515 at the ", "terms"),
+    ("notes.md", "the ratio keeps falling, to ", "last_ratio"),
+    ("notes.md", "0.515 at the ", "terms"),
 ]
 
 # The sessions that did the work: the model, the CLI of the first session, and the dates of the three; the second added the Lean proof of Theorem B, the third a literature check and the reading of formal-conjectures' main branch. No script can check them, so the gate prints them. The date has no lasting record: a rerun of scripts/reproduce.sh overwrites the logs, and the site stamps each page with the date of the fetch in its own time zone, which read 2026-09-24 for a fetch at 20:57 on September 23, US Eastern time.
@@ -395,9 +395,9 @@ def _modules(ctx):
 
 
 def _step_count(ctx):
-    """The steps verify.sh echoes, if they are numbered from 0 and NOTES.md lists the same numbers after naming the count."""
+    """The steps verify.sh echoes, if they are numbered from 0 and notes.md lists the same numbers after naming the count."""
     steps = re.findall(r'^echo "== (\d+)\. ', ctx.text("lean/verify.sh"), re.M)
-    m = re.search(r"`lean/verify\.sh` runs \w+ steps and stops at the first failure\.\n\n((?:\d+\. .*\n)+)", ctx.docs["NOTES.md"])
+    m = re.search(r"`lean/verify\.sh` runs \w+ steps and stops at the first failure\.\n\n((?:\d+\. .*\n)+)", ctx.docs["notes.md"])
     listed = re.findall(r"^(\d+)\. ", m.group(1), re.M) if m else []
     return len(steps) if steps == [str(i) for i in range(len(steps))] == listed else None
 
@@ -431,21 +431,21 @@ def _passes_steps(ctx, phrase, names):
 CLAIMS = [
     ("README.md", "carried to five times as many elements", "count", lambda c: Fraction(_greedy(c)["g2"]["terms"], _greedy(c)["thread_claim"]["k"]), "the terms computed over the thread's k"),
     ("README.md", "Its ratio $A(N)/\\sqrt N$ keeps falling", "holds", lambda c, p: _decreasing(_ratios(c)), "the checkpoint ratios decrease"),
-    ("NOTES.md", "Past the range of the comment the ratio keeps falling", "holds", lambda c, p: _decreasing(_ratios(c)), "the checkpoint ratios decrease"),
+    ("notes.md", "Past the range of the comment the ratio keeps falling", "holds", lambda c, p: _decreasing(_ratios(c)), "the checkpoint ratios decrease"),
     ("README.md", "the local growth exponent of the terms is above $2$ at every checkpoint", "holds", lambda c, p: all(e > phrase_numerals(p)[0] for e in _exponents(c)), "every local exponent exceeds the phrase's number"),
-    ("NOTES.md", "rises slowly and is above $2$ at every checkpoint", "holds", lambda c, p: _increasing(_exponents(c)) and all(e > phrase_numerals(p)[0] for e in _exponents(c)), "the local exponents increase and exceed the phrase's number"),
-    ("NOTES.md", "within each window the smallest ratio is close to the ratio at the window's right end", "holds", lambda c, p: all(x["min_ratio_in_window"] >= 0.97 * x["ratio_at_a_k"] for x in _greedy(c)["g2"]["checkpoints"]), "each window minimum is at least 0.97 times the ratio at a_k"),
-    ("NOTES.md", "when lowered to one second", "count", lambda c: _greedy(c)["checks"]["cpu_limit"]["trip_limit_s"] if _greedy(c)["checks"]["cpu_limit"]["ok"] else None, "cpu_limit.trip_limit_s, if the lowered limit stopped the run"),
-    ("NOTES.md", "`lean/verify.sh` runs five steps", "count", _step_count, "the steps verify.sh echoes, numbered from 0 as the list in NOTES.md is"),
-    ("NOTES.md", "compares eight statements", "count", lambda c: len(parse_verify_log(c)["statements"]), "the statements line of results/lean_verify.log"),
-    ("NOTES.md", "every constant the four modules add", "count", lambda c: len(_modules(c)), "MODULES in lean/verify.sh"),
-    ("NOTES.md", "covers this project's four modules", "count", lambda c: len(_modules(c)), "MODULES in lean/verify.sh"),
-    ("NOTES.md", "for the two cases that alter it", "count", lambda c: sum(1 for x in _cases(c).values() if x["expect_step"] == 0), "the cases expected to stop at step 0"),
-    ("NOTES.md", "The six statement cases also run the probe alone", "count", lambda c: sum(1 for x in _cases(c).values() if "probe" in x), "the cases with a probe run"),
-    ("NOTES.md", "`sorry_unlisted`, `axiom_unlisted` and `statement_hijack` pass steps 1 and 2", "holds", lambda c, p: _passes_steps(c, p, ("sorry_unlisted", "axiom_unlisted", "statement_hijack")), "each case stopped at the step after the phrase's last"),
-    ("NOTES.md", "`kernel_off` passes steps 1 to 3 and is caught only by the kernel replay", "holds", lambda c, p: _passes_steps(c, p, ("kernel_off",)), "the case stopped at the step after the phrase's last"),
-    ("NOTES.md", "the four formal-conjectures files these notes rely on", "count", _fc_count, "the formal-conjectures files refs/fetch.sh downloads, if they are the ones FC_FILES names"),
-    ("NOTES.md", "the note prints its ratios to four places", "count", _note_places, "the decimal places of the ratios in the note's Table 1"),
+    ("notes.md", "rises slowly and is above $2$ at every checkpoint", "holds", lambda c, p: _increasing(_exponents(c)) and all(e > phrase_numerals(p)[0] for e in _exponents(c)), "the local exponents increase and exceed the phrase's number"),
+    ("notes.md", "within each window the smallest ratio is close to the ratio at the window's right end", "holds", lambda c, p: all(x["min_ratio_in_window"] >= 0.97 * x["ratio_at_a_k"] for x in _greedy(c)["g2"]["checkpoints"]), "each window minimum is at least 0.97 times the ratio at a_k"),
+    ("notes.md", "when lowered to one second", "count", lambda c: _greedy(c)["checks"]["cpu_limit"]["trip_limit_s"] if _greedy(c)["checks"]["cpu_limit"]["ok"] else None, "cpu_limit.trip_limit_s, if the lowered limit stopped the run"),
+    ("notes.md", "`lean/verify.sh` runs five steps", "count", _step_count, "the steps verify.sh echoes, numbered from 0 as the list in notes.md is"),
+    ("notes.md", "compares eight statements", "count", lambda c: len(parse_verify_log(c)["statements"]), "the statements line of results/lean_verify.log"),
+    ("notes.md", "every constant the four modules add", "count", lambda c: len(_modules(c)), "MODULES in lean/verify.sh"),
+    ("notes.md", "covers this project's four modules", "count", lambda c: len(_modules(c)), "MODULES in lean/verify.sh"),
+    ("notes.md", "for the two cases that alter it", "count", lambda c: sum(1 for x in _cases(c).values() if x["expect_step"] == 0), "the cases expected to stop at step 0"),
+    ("notes.md", "The six statement cases also run the probe alone", "count", lambda c: sum(1 for x in _cases(c).values() if "probe" in x), "the cases with a probe run"),
+    ("notes.md", "`sorry_unlisted`, `axiom_unlisted` and `statement_hijack` pass steps 1 and 2", "holds", lambda c, p: _passes_steps(c, p, ("sorry_unlisted", "axiom_unlisted", "statement_hijack")), "each case stopped at the step after the phrase's last"),
+    ("notes.md", "`kernel_off` passes steps 1 to 3 and is caught only by the kernel replay", "holds", lambda c, p: _passes_steps(c, p, ("kernel_off",)), "the case stopped at the step after the phrase's last"),
+    ("notes.md", "the four formal-conjectures files these notes rely on", "count", _fc_count, "the formal-conjectures files refs/fetch.sh downloads, if they are the ones FC_FILES names"),
+    ("notes.md", "the note prints its ratios to four places", "count", _note_places, "the decimal places of the ratios in the note's Table 1"),
     ("scripts/reproduce.sh", "on fourteen planted defects", "count", lambda c: len(_cases(c)) - 1, "the cases in results/lean_plants.json besides the control"),
 ]
 
@@ -453,8 +453,8 @@ CLAIMS = [
 # (document, phrase, problem, state): statuses claimed in the documentation. The site has shown none since October 6, 2026, so each is compared with status.state in teorth/erdosproblems' data/problems.yaml and, when the tracker database is present, with its status_base and ext_status_state.
 STATUS_CLAIMS = [
     ("README.md", "**Status: open.**", 40, "open"),
-    ("NOTES.md", "Problem 40 is open in the site's companion repository, teorth/erdosproblems, whose `data/problems.yaml` records `status.state: \"open\"` for it", 40, "open"),
-    ("NOTES.md", "the problem, which teorth/erdosproblems lists as open,", 1191, "open"),
+    ("notes.md", "Problem 40 is open in the site's companion repository, teorth/erdosproblems, whose `data/problems.yaml` records `status.state: \"open\"` for it", 40, "open"),
+    ("notes.md", "the problem, which teorth/erdosproblems lists as open,", 1191, "open"),
 ]
 
 
@@ -569,7 +569,7 @@ def render_lean_env(ctx, doc):
 
 RENDERERS = {"theorem_b": render_theorem_b, "greedy_table": render_greedy_table, "note_table": render_note_table,
              "lean_summary": render_lean_summary, "plants_table": render_plants_table, "lean_env": render_lean_env}
-PLACEMENT = {name: "NOTES.md" for name in RENDERERS}
+PLACEMENT = {name: "notes.md" for name in RENDERERS}
 
 
 def regenerate(ctx, doc):
@@ -584,21 +584,21 @@ def regenerate(ctx, doc):
 
 def check_statement_docs(ctx):
     problems = []
-    notes = ctx.docs["NOTES.md"]
+    notes = ctx.docs["notes.md"]
     m = re.search(r"<!-- statement: site_latex_40\.html -->\n```latex\n(.*?)\n```", notes)
     if not m:
-        return ["NOTES.md has no statement block after <!-- statement: site_latex_40.html -->"]
+        return ["notes.md has no statement block after <!-- statement: site_latex_40.html -->"]
     stmt = m.group(1)
     q = re.search(r"^> (For what functions.*)$", ctx.docs["README.md"], re.M)
     want = " ".join(stmt.replace("\\[", " $").replace("\\]", "$ ").split())
     if not q or " ".join(q.group(1).split()) != want:
-        problems.append("README.md's quoted question differs from the statement in NOTES.md with \\[ \\] read as $ $")
+        problems.append("README.md's quoted question differs from the statement in notes.md with \\[ \\] read as $ $")
     if TRACKER_DB.exists():
         con = sqlite3.connect(f"file:{TRACKER_DB}?mode=ro", uri=True)
         row = con.execute("SELECT statement FROM problems WHERE id = 40").fetchone()
         con.close()
         if not row or row[0].strip() != stmt.strip():
-            problems.append("the statement in NOTES.md differs from the tracker database's")
+            problems.append("the statement in notes.md differs from the tracker database's")
     return problems
 
 
@@ -608,9 +608,9 @@ def check_statement_site(ctx):
     if not m:
         return ["refs/site_latex_40.html: no content div"]
     site = m.group(1).strip()
-    notes = re.search(r"<!-- statement: site_latex_40\.html -->\n```latex\n(.*?)\n```", ctx.docs["NOTES.md"])
+    notes = re.search(r"<!-- statement: site_latex_40\.html -->\n```latex\n(.*?)\n```", ctx.docs["notes.md"])
     if not notes or notes.group(1) != site:
-        return ["the statement in NOTES.md is not byte for byte the content of refs/site_latex_40.html"]
+        return ["the statement in notes.md is not byte for byte the content of refs/site_latex_40.html"]
     return []
 
 
@@ -630,7 +630,7 @@ def check_status(ctx):
 
 def check_excerpts(ctx):
     problems, unchecked = [], 0
-    notes = ctx.docs["NOTES.md"]
+    notes = ctx.docs["notes.md"]
     for name, rel in FC_FILES.items():
         pkg = FC_PKG / rel
         ref = ROOT / "refs" / name
@@ -642,7 +642,7 @@ def check_excerpts(ctx):
         block = block.rstrip("\n")
         if kind == "src":
             if block not in ctx.text(name):
-                problems.append(f"a Lean block in NOTES.md is not in {name}")
+                problems.append(f"a Lean block in notes.md is not in {name}")
             continue
         if kind == "fchead":
             # formal-conjectures' main branch, which only refs/ holds: lean/ builds against the pin
@@ -674,7 +674,7 @@ def check_excerpts(ctx):
     blocks = re.findall(r"```lean\n", notes)
     marked = re.findall(r"<!-- (?:fc|fchead|src): \S+ -->\n```lean\n", notes)
     if len(blocks) != len(marked):
-        problems.append(f"{len(blocks) - len(marked)} Lean block(s) in NOTES.md carry no source marker")
+        problems.append(f"{len(blocks) - len(marked)} Lean block(s) in notes.md carry no source marker")
     if unchecked and not problems:
         raise Skip(f"{unchecked} formal-conjectures excerpt(s) unchecked: their refs/fc_*.lean or refs/fchead_*.lean file, or the built formal-conjectures package, is absent")
     return problems
@@ -766,7 +766,7 @@ def check_numbers(ctx):
     values = fresh_values(ctx)
     fetched = ctx.fetched_problems()
     fetch = ctx.text("refs/fetch.sh")
-    notes = ctx.docs["NOTES.md"]
+    notes = ctx.docs["notes.md"]
     top = re.findall(r"^## (\d+)\. ", notes, re.M)
     sections = set(top) | set(re.findall(r"^### (\d+\.\d+) ", notes, re.M))
     defined = set(re.findall(r"^\*(Lemma|Step) (\d+)\.?\*", notes, re.M))
@@ -774,7 +774,7 @@ def check_numbers(ctx):
     contents = re.search(r"^\| § \| contents \| label \|\n\|---\|---\|---\|\n((?:\|.*\|\n)+)", notes, re.M)
     listed = re.findall(r"^\| (\d+) \|", contents.group(1), re.M) if contents else []
     if listed != top:
-        problems.append(f"NOTES.md: the contents table lists sections {listed}, but the headings are {top}")
+        problems.append(f"notes.md: the contents table lists sections {listed}, but the headings are {top}")
     rows = contents.span(1) if contents else (0, 0)
     for doc, text in ctx.docs.items():
         covered = []
@@ -810,11 +810,11 @@ def check_numbers(ctx):
             where = f"{doc}:{text.count(chr(10), 0, pos) + 1}"
             if short and not text[line_start:pos].strip() and text.startswith(". ", m.end()):
                 continue  # an ordered-list marker
-            if doc == "NOTES.md" and rows[0] <= pos < rows[1] and text[line_start:pos] == "| ":
+            if doc == "notes.md" and rows[0] <= pos < rows[1] and text[line_start:pos] == "| ":
                 continue  # the contents table, compared with the headings above
             if before.endswith("§"):
                 if tok not in sections:
-                    problems.append(f"{where}: §{tok} names no section of NOTES.md")
+                    problems.append(f"{where}: §{tok} names no section of notes.md")
                 continue
             if re.search(r"(?i)(?:\bproblems?\s+|#)(?:\d+(?:,\s*|\s+and\s+))*$", before):
                 if not re.fullmatch(r"\d+", tok) or int(tok) not in fetched:
@@ -823,7 +823,7 @@ def check_numbers(ctx):
             ref = re.search(r"\b(Lemma|Step)s?\s+(?:\d+(?:,\s*|\s+and\s+|\s+to\s+))*$", before)
             if ref:
                 if (ref.group(1), tok) not in defined:
-                    problems.append(f"{where}: {ref.group(1)} {tok} is not defined in NOTES.md")
+                    problems.append(f"{where}: {ref.group(1)} {tok} is not defined in notes.md")
                 continue
             if re.search(r"\bexit(?:s|ed)?\s+$", before):
                 if tok not in ("0", "1"):
@@ -847,19 +847,19 @@ def check_numbers(ctx):
 
 
 def check_upstream(ctx):
-    """NOTES.md §1.2: FC_HEAD is a commit other than the pin, at which 28.lean and Convolution.lean equal the pinned files and 40.lean and 158.lean do not."""
+    """notes.md §1.2: FC_HEAD is a commit other than the pin, at which 28.lean and Convolution.lean equal the pinned files and 40.lean and 158.lean do not."""
     problems = []
     head = ctx.fc_head()
     if head is None:
         return ["refs/fetch.sh sets no FC_HEAD"]
     if head == ctx.fc_pin():
-        problems.append("FC_HEAD in refs/fetch.sh is the pin, but NOTES.md §1.2 describes a later commit")
+        problems.append("FC_HEAD in refs/fetch.sh is the pin, but notes.md §1.2 describes a later commit")
     for new, old in FCHEAD_SAME.items():
         if ctx.ref_bytes(new) != ctx.ref_bytes(old):
-            problems.append(f"refs/{new} differs from refs/{old}, which NOTES.md §1.2 says is unchanged")
+            problems.append(f"refs/{new} differs from refs/{old}, which notes.md §1.2 says is unchanged")
     for new, old in FCHEAD_CHANGED.items():
         if ctx.ref_bytes(new) == ctx.ref_bytes(old):
-            problems.append(f"refs/{new} equals refs/{old}, which NOTES.md §1.2 says changed")
+            problems.append(f"refs/{new} equals refs/{old}, which notes.md §1.2 says changed")
     return problems
 
 
@@ -884,8 +884,8 @@ def check_hex_versions(ctx):
         for m in re.finditer(r"(?<![\w.])v(\d+\.\d+\.\d+)(?![\w.])", text):
             if f"v{m.group(1)}" not in inputs:
                 problems.append(f"{doc}:{text.count(chr(10), 0, m.start()) + 1}: version v{m.group(1)} is neither the Lean release nor a manifest input")
-        if pin not in text and doc == "NOTES.md":
-            problems.append("NOTES.md does not name the formal-conjectures pin")
+        if pin not in text and doc == "notes.md":
+            problems.append("notes.md does not name the formal-conjectures pin")
     return problems
 
 
@@ -1255,15 +1255,15 @@ def plant_number(ctx):
 
 
 def plant_unregistered(ctx):
-    _doc_sub(ctx, "NOTES.md", "An exploratory run for more terms", "An exploratory run for 20,000 terms")
+    _doc_sub(ctx, "notes.md", "An exploratory run for more terms", "An exploratory run for 20,000 terms")
 
 
 def plant_short_number(ctx):
-    _doc_sub(ctx, "NOTES.md", "Its discussion thread has no comments.", "Its discussion thread has no comments. Its page cites 3 sources.")
+    _doc_sub(ctx, "notes.md", "Its discussion thread has no comments.", "Its discussion thread has no comments. Its page cites 3 sources.")
 
 
 def plant_section(ctx):
-    _doc_sub(ctx, "README.md", "`NOTES.md` §9, so no claim of novelty is made", "`NOTES.md` §11, so no claim of novelty is made")
+    _doc_sub(ctx, "README.md", "`notes.md` §9, so no claim of novelty is made", "`notes.md` §11, so no claim of novelty is made")
 
 
 def plant_problem_ref(ctx):
@@ -1271,23 +1271,23 @@ def plant_problem_ref(ctx):
 
 
 def plant_lemma_ref(ctx):
-    _doc_sub(ctx, "NOTES.md", "By Lemmas 2 and 3,", "By Lemmas 2 and 4,")
+    _doc_sub(ctx, "notes.md", "By Lemmas 2 and 3,", "By Lemmas 2 and 4,")
 
 
 def plant_generated(ctx):
-    _gen_sub(ctx, "NOTES.md", "greedy_table", "| 0.5154 |", "| 0.5155 |")
+    _gen_sub(ctx, "notes.md", "greedy_table", "| 0.5154 |", "| 0.5155 |")
 
 
 def plant_quote(ctx):
     global QUOTES
     q = "Mian-Chowla sequence (a B_2 sequence)"
     bad = "Mian-Chowla sequence (a B_3 sequence)"
-    _doc_sub(ctx, "NOTES.md", f'"{q}"', f'"{bad}"')
+    _doc_sub(ctx, "notes.md", f'"{q}"', f'"{bad}"')
     QUOTES = [(d, s, bad if x == q else x) for d, s, x in QUOTES]
 
 
 def plant_unquoted(ctx):
-    _doc_sub(ctx, "NOTES.md", "Its discussion thread has no comments.", 'Its discussion thread has no comments. The page also says "this was checked by computer".')
+    _doc_sub(ctx, "notes.md", "Its discussion thread has no comments.", 'Its discussion thread has no comments. The page also says "this was checked by computer".')
 
 
 def plant_statement(ctx):
@@ -1316,12 +1316,12 @@ def plant_status_tracker(ctx):
 
 
 def plant_excerpt(ctx):
-    _doc_sub(ctx, "NOTES.md", "(fun N : ℕ ↦ √N / g N) =O[atTop]", "(fun N : ℕ ↦ √N / g N) =o[atTop]")
+    _doc_sub(ctx, "notes.md", "(fun N : ℕ ↦ √N / g N) =O[atTop]", "(fun N : ℕ ↦ √N / g N) =o[atTop]")
 
 
 def plant_excerpt_head(ctx):
     """The main-branch excerpt restated as at the pin: it is in fc_40.lean but must be found in fchead_40.lean."""
-    _doc_sub(ctx, "NOTES.md", "Erdos40For g} = erdos_40.answer := by", "Erdos40For g} = answer(sorry) := by")
+    _doc_sub(ctx, "notes.md", "Erdos40For g} = erdos_40.answer := by", "Erdos40For g} = answer(sorry) := by")
 
 
 def plant_upstream(ctx):
@@ -1335,7 +1335,7 @@ def plant_upstream_changed(ctx):
 
 def plant_hex_head(ctx):
     head = ctx.fc_head()
-    _doc_sub(ctx, "NOTES.md", f"the main branch was at `{head}`", f"the main branch was at `{head[:-1]}{'0' if head[-1] != '0' else '1'}`")
+    _doc_sub(ctx, "notes.md", f"the main branch was at `{head}`", f"the main branch was at `{head[:-1]}{'0' if head[-1] != '0' else '1'}`")
 
 
 def plant_fact_absent(ctx):
@@ -1353,27 +1353,27 @@ def plant_fact(ctx):
 
 def plant_hex(ctx):
     pin = ctx.fc_pin()
-    _doc_sub(ctx, "NOTES.md", f"At the pinned commit `{pin}`", f"At the pinned commit `{pin[:-1]}{'0' if pin[-1] != '0' else '1'}`")
+    _doc_sub(ctx, "notes.md", f"At the pinned commit `{pin}`", f"At the pinned commit `{pin[:-1]}{'0' if pin[-1] != '0' else '1'}`")
 
 
 def plant_claim(ctx):
     """The document and the registry changed together: the number word must still be compared with the count."""
     global CLAIMS
-    _doc_sub(ctx, "NOTES.md", "`lean/verify.sh` runs five steps", "`lean/verify.sh` runs six steps")
+    _doc_sub(ctx, "notes.md", "`lean/verify.sh` runs five steps", "`lean/verify.sh` runs six steps")
     CLAIMS = [(r, p.replace("runs five steps", "runs six steps"), k, t, w) for r, p, k, t, w in CLAIMS]
 
 
 def plant_claim_numeral(ctx):
     global CLAIMS
     old = "`kernel_off` passes steps 1 to 3"
-    _doc_sub(ctx, "NOTES.md", old, "`kernel_off` passes steps 1 to 4")
+    _doc_sub(ctx, "notes.md", old, "`kernel_off` passes steps 1 to 4")
     CLAIMS = [(r, p.replace(old, "`kernel_off` passes steps 1 to 4"), k, t, w) for r, p, k, t, w in CLAIMS]
 
 
 def plant_page(ctx):
     """The document and the registry moved a quotation to the wrong page of its source."""
     global FACTS
-    _doc_sub(ctx, "NOTES.md", "Cilleruelo, p. 1, writes", "Cilleruelo, p. 2, writes")
+    _doc_sub(ctx, "notes.md", "Cilleruelo, p. 1, writes", "Cilleruelo, p. 2, writes")
     FACTS = [(d, "Cilleruelo, p. 2, writes", [(s, [n.replace("page:1:", "page:2:") for n in ns], a) for s, ns, a in srcs]) if t == "Cilleruelo, p. 1, writes" else (d, t, srcs) for d, t, srcs in FACTS]
 
 

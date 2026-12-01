@@ -3,7 +3,7 @@
 
   python3 -I discovery/audit.py [--parallel N] [--reps R] [run] [report]
 
-The search and its independent checker both work from the statement as extracted, so a misstated extraction fools both. Here R separate GPT-6.2 Astra calls (no shared context) each read the whole paper, the extracted statement, the search verdict and the checker verdict, and judge the claim against the paper itself. Outputs discovery/kill/<n>/audit/astra-<r>.md and discovery/AUDIT.md.
+The search and its independent checker both work from the statement as extracted, so a misstated extraction fools both. Here R separate GPT-6.2 Astra calls (no shared context) each read the whole paper, the extracted statement, the search verdict and the checker verdict, and judge the claim against the paper itself. Outputs discovery/kill/<n>/audit/astra-<r>.md and discovery/audit.md.
 """
 import concurrent.futures as cf
 import json
@@ -71,7 +71,7 @@ def main(argv):
         chk = json.loads(vv.read_text()).get("refutes") if vv.exists() else None
         f = lambda k: "/".join(str(j.get(k)) for j in js)
         lines.append(f"| {i} | {c['paper']} | {c.get('label', '')} | {chk} | {f('verdict')} | {f('faithful')} | {f('refutes_paper')} | {f('known')} |")
-    (OUT / "AUDIT.md").write_text("\n".join(lines) + "\n")
+    (OUT / "audit.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[6:]))
 
 

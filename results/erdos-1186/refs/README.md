@@ -2,7 +2,7 @@
 
 Primary sources for Erdős problem #1186. **Nothing in this directory is redistributed** — the PDFs are copyright their authors and publishers. Run `sh refs/fetch.sh` to populate it locally; the repository `.gitignore` keeps everything here out of git except this file and `fetch.sh`.
 
-| Tag | Source | Used in NOTES.md for | Obtainable |
+| Tag | Source | Used in notes.md for | Obtainable |
 |---|---|---|---|
 | [PRS08] | Parrilo, Robertson, Saracino, *JCTA* **115** (2008) 185–192. [DOI](https://doi.org/10.1016/j.jcta.2007.03.006) · [arXiv:math/0609532](https://arxiv.org/abs/math/0609532) | δ₃ ≤ 117/2192 and the 12-block word re-certified in `final_check.py` | yes |
 | [LuPe12] | Lu, Peng, *JCTA* **119** (2012) 1048–1065. [DOI](https://doi.org/10.1016/j.jcta.2011.12.004) · [arXiv:1107.2888](https://arxiv.org/abs/1107.2888) | δ̃₄ ≤ 17/300, the B₂₀ bit string, δ̃₄ ≥ 7/192, k=5 and integer k=4,5 bounds | yes |
@@ -22,6 +22,6 @@ Primary sources for Erdős problem #1186. **Nothing in this directory is redistr
 
 `fetch.sh` also saves `erdos1186.html`, the problem statement as posted.
 
-Two sources could not be obtained legitimately ([Wo10], [BCG10]). Every number taken from them is marked in NOTES.md with how it was corroborated — in both cases by two or more independent citing papers that agree on the value. Sci-Hub and similar were deliberately not used.
+Two sources could not be obtained legitimately ([Wo10], [BCG10]). Every number taken from them is marked in notes.md with how it was corroborated — in both cases by two or more independent citing papers that agree on the value. Sci-Hub and similar were deliberately not used.
 
 For UNSAT proof checking, `src/prove_unsat.py` expects a local clone of Marijn Heule's `drat-trim` in `refs/drat-trim/`, which `fetch.sh` clones at the pinned commit and builds, and which is ignored with the rest of `refs/*`. The run recorded in `results/lrat_check.json` used commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`, built with `clang drat-trim.c -std=c99 -O2 -o drat-trim` and `clang lrat-check.c -std=c99 -DLONGTYPE -O2 -o lrat-check`.

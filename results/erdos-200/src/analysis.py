@@ -4,7 +4,7 @@
 Produces:
   * the exact values of L(N) on its 26 known jump points,
   * the extremal ratio L(N)/log N,
-  * an explicit rigorous upper bound on L(N) (see NOTES.md, Prop. 1-2),
+  * an explicit rigorous upper bound on L(N) (see notes.md, Prop. 1-2),
   * comparison with Granville's heuristic a(k) ~ (e^(1-gamma) k/2)^(k/2)
     and with the Hardy-Littlewood "expected count = 1" threshold,
   * extrapolation of the conjectured decay rate of L(N)/log N.
@@ -117,7 +117,7 @@ def main():
     print()
     print("=" * 108)
     print("TABLE 2.  Rigorous upper bound vs truth, and the conjectured decay rate.")
-    print("  rigorous:  L(N) <= max{k : min_last_lower_bound(k) <= N}   (Prop. 2, NOTES.md)")
+    print("  rigorous:  L(N) <= max{k : min_last_lower_bound(k) <= N}   (Prop. 2, notes.md)")
     print("  conjecture (Granville):  L(N)/log N ~ 2 / (log(L/2) + 1 - gamma)")
     print("=" * 108)
     print(f"{'log10 N':>9} {'log N':>10} {'rigorous L<=':>13} {'bound/logN':>11} "

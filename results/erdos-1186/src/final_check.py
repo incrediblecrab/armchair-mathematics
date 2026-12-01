@@ -133,7 +133,7 @@ FAMILY_NAME = {
     "base": "wildcard chain limit",
 }
 
-# The claims actually made in README.md and NOTES.md.  Every one is asserted
+# The claims actually made in README.md and notes.md.  Every one is asserted
 # below against the independently re-certified records, so a claim that drifts
 # ahead of the artifacts fails the check rather than being quietly published.
 # "beats" is the published value the claim is asserted to strictly improve on;
@@ -358,7 +358,7 @@ def normalise(fam, k, key, entry):
         if not all(x in entry for x in ("b", "f", "r", "word")):
             return None
         b, f = entry["b"], entry["f"]
-        # the value is the recursion's limit 1/(b+f), proved in NOTES.md
+        # the value is the recursion's limit 1/(b+f), proved in notes.md
         # section 3.1 from the two conditions recertify() checks; the stored
         # "bound" field is never read
         return {"fam": fam, "k": k, "key": key, "word": entry["word"],
@@ -625,7 +625,7 @@ def lift(c, f, r, h):
 
 
 def check_bases(ck, results):
-    """The recursion limit is a theorem (NOTES.md section 3.1) given H1 and
+    """The recursion limit is a theorem (notes.md section 3.1) given H1 and
     H2, which check C re-verified.  Here H2 is re-tested by the older,
     independently written cosetprobe.safe_coset, the stored word (colours on
     F included) is confirmed cyclic k-AP-free by src/verify_zm, and the
@@ -822,7 +822,7 @@ def check_records(ck, results):
     if not claims:
         print("\n  (results/claims.json absent -- no claims to assert)")
         return
-    print("\n  assertions on the claims made in README.md / NOTES.md:")
+    print("\n  assertions on the claims made in README.md / notes.md:")
     for (prob, k), claim in sorted(claims.items()):
         rec = best.get((prob, k))
         name = "delta~_%d" % k if prob == "zp" else "delta_%d" % k
