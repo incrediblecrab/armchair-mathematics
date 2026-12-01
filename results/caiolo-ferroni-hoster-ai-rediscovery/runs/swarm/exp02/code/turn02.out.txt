@@ -1,0 +1,20 @@
+rank 9 gamma(3,0) [31381059609, 868383608814, 3198456298800, 2118156054912, 138422753280] gamma(3,3) [84313871352, 3634636848948, 20030142851049, 19127294261427, 1693590768768]
+cert format: number checked, negative, zero, constant, least positive
+gamma 0 (161, 0, 56, 31381059609, 1)
+gamma 1 (161, 0, 56, 868383608814, 184)
+gamma 2 (161, 0, 56, 3198456298800, 2409)
+gamma 3 (161, 0, 57, 2118156054912, 4545)
+gamma 4 (161, 0, 59, 138422753280, 723)
+Kurtz k 1 K=4 (585, 0, 203, 352606300979128917809796, 44758560)
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 91, in <module>
+    admissible = [K for K in range(4,17) if strong(K)[1] == 0 and strong(K)[3] > 0]
+                                            ^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 89, in strong
+    return cert([[g[k]**2-K*g[k-1]*g[k+1] for g in row] for row in grid])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 75, in cert
+    table[0][0],min(c for c in coeff if c > 0))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+[exit 1]

@@ -1,0 +1,6 @@
+REPORT:
+**H1 is ruled out in the specified box.** All 16,220,089 attainable \((r,n,h,k)\) tuples gave dual Chow polynomials with strictly negative real zeros. The calculation also rules out every other placement of the circuit-hyperplanes with the same block sizes, not just the modular construction.
+
+For each of the 1,150 triples \((r,n,h)\), I computed the gamma polynomial \(G_k\) by flag inversion and Theorem 4.9. I certified the entire real interval \(0\le k\le U\), where \(U=\lfloor(\binom n{r-1}-\binom h{r-1})/r\rfloor\) is the packing bound. The endpoint polynomials had strictly positive coefficients and full degree. Every coefficient of \(\operatorname{disc}_t(G_0(t)+zG_U(t))\) was strictly positive. Since \(G_k=(G_0+zG_U)/(1+z)\) for \(k=Uz/(1+z)\), the discriminant stays positive throughout. Thus each quadratic or cubic \(G_k\) has only negative real zeros, and so does \(H^*\).
+
+Adding circuit-hyperplanes strictly decreased the raw discriminant on every nontrivial interval, but did not approach a sign change in rank six: the **minimum** of \(\operatorname{disc}(G_k)/[t^1]G_k\,^2\), meaning the discriminant divided by the square of the linear coefficient, was \(31591347197/41843773472>3/4\). It occurred at \((r,n,h,k)=(6,30,29,0)\), with \(G=20475+578576t+1001458t^2\). This supports Conjecture 7.3 for this family without settling it in general.

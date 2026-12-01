@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample in 6,686 distinct full affine-fiber lifts.** Every tested matroid of rank \(r=m-1+k\) had exactly \(r-1\) distinct, strictly negative dual Chow zeros. This covers all 6,670 admissible pairs through rank 120, plus 16 higher-rank pairs: \((12,112)\) and every combination of \(m\in\{5,8,12\}\) with \(k\in\{128,144,160,176,192\}\).
+
+I computed the integer gamma polynomial \(G\), where \(H^*(x)=(1+x)^{r-1}G(x/(1+x)^2)\). At both priority pairs \((22,20)\) and \((23,20)\), the Sturm variations were \(V(-\infty)=20\) and \(V(0)=0\), accounting for all 20 gamma roots. Across the full search, exact rational root isolation or sign changes certified \(\lfloor(r-1)/2\rfloor\) distinct negative gamma roots in every case. Each gives two negative reciprocal Chow zeros; when \(r\) is even, the remaining zero is \(-1\). As an independent check, direct flat enumeration at \((5,2)\) gave \(G(z)=1860+25073z+27519z^2\), with discriminant \(423913969\).
+
+The closest roots did approach each other as fiber dimension grew. At fixed \(m=12\), the minimum ratio of adjacent gamma-root magnitudes lay in \([1.0460,1.0462]\) at \(k=68\) and in \([1.0066,1.0067]\) at \(k=192\). Even in that rank-203 case, all 101 gamma roots were certified distinct and negative. **F5 looks unpromising as a source of counterexamples:** the evidence favors Conjecture 7.3 for this family, without proving it for untested parameters.

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Tune a paving matroid with one large hyperplane and a variable number of circuit-hyperplanes until two roots collide.",
+    "why": "Write H*(x)=(1+x)^(r-1)G(x/(1+x)^2). By Theorem 4.9, G has nonnegative coefficients, so positive roots are impossible and a nonreal root of G is equivalent to failure for H*. The rank-six nonmatroid in Remark 7.4 gives a concrete target: G(t)=4+19t+23t^2 has discriminant -7. Hyperplanes of two different sizes let us vary the gamma coefficients at different rates.",
+    "compute": "Take 5≤r≤8, r+2≤n≤24, E={0,...,n-1}, and B={0,...,h-1} with r≤h≤n-2. Exclude from the bases all r-subsets of B and the first m lexicographic r-sets C satisfying |C∩B|≤r-2 and sum(C)≡0 mod n. Distinct exceptional blocks meet in at most r-2 elements, so every feasible prefix defines a paving matroid. Writing U(r,s) for the exact uniform polynomial in Proposition 6.9, compute H*=U(r,n)-U(r,h)-m U(r,r). Indeed, merging the hyperplanes inside an s-block lowers |μ(F,E)| by binom(s-j-1,r-j-1) for each j-subset F inside it with j≤r-2; grouping Theorem 4.1 by penultimate flat gives the stated subtraction.",
+    "progress_signal": "G is quadratic or cubic, with coefficients affine in m. Isolate the sign intervals of its discriminant, of degree at most four in m. A negative value at a feasible integer, together with (r,n,h,m) and the expanded H*, is an exact counterexample. Nonnegativity over all feasible integers excludes the entire grid."
+  },
+  {
+    "id": "H2",
+    "idea": "Glue two finite projective geometries along a common flat, then delete every point of that flat.",
+    "why": "A chain can acquire dimensions in the deleted subspace by spanning them from either side, but cannot start at a point in that subspace. Equal-rank flats can therefore have different flag counts, and increasing the field size magnifies those differences. This tests an interaction absent from uniform matroids and direct sums.",
+    "compute": "Over GF(q), take all projective points of W⊕X and W⊕Y outside W, inside W⊕X⊕Y. Test dimensions (c,a,b) with 1≤c≤3, 1≤a≤b≤6, c+a+b≥5, and q in {2,3,5,8,16,64}. A flat span S has type (k,i,j), where k=dim(S∩W) and i,j are its projection dimensions in X,Y; its rank is k+i+j. Keep the bottom type and all types with i+j>0. In type (k,i,j), the number of subflats of type (l,p,s) is [k choose l]_q [i choose p]_q [j choose s]_q q^((k-l)(p+s)), using Gaussian binomials. Apply Propositions 4.6–4.7 with these multiplicities to compute H* and its gamma polynomial G without enumerating points.",
+    "progress_signal": "For P=G/gcd(G,G'), a Sturm variation drop from -∞ to 0 smaller than deg(P) certifies a nonreal root. Report the dimensions, q, expanded H*, and exact variations. A useful result in the other direction is to exclude every prime power for one dimension triple: verify real-rootedness at q=2 and certify that neither the leading coefficient nor the discriminant of G vanishes for real q≥2."
+  },
+  {
+    "id": "H3",
+    "idea": "Raise the rank of the Vámos matroid by stretching selected elements in series, concentrating the stretches in different pairs.",
+    "why": "Rank four itself cannot fail: its gamma polynomial is at most linear. A series extension raises the rank while lengthening precisely the circuits containing the stretched element. Stretching both members of one Vámos pair versus one member in each of several pairs moves different circuit constraints to higher ranks, where real-rootedness is no longer automatic.",
+    "compute": "Let P_i={a_i,b_i} for i=1,...,4. The bases of V are all four-sets except the five unions P_i∪P_j with i<j and (i,j)≠(3,4). Replace each e by a series class of length L_e. Vary lengths independently from 1 to 4 on {a_1,b_1,a_2} or on {a_1,a_3,a_4}, leaving all others 1. For a subset with class counts v_e, put T={e:v_e=L_e}; its rank is sum(v_e)-|T|+rank_V(T). Keep a count vector as a flat exactly when every single-coordinate increment allowed by the lengths raises rank. Inside a flat of profile w, a flat profile v≤w has multiplicity prod_e binom(w_e,v_e). Use these counts in Propositions 4.6–4.7; even the largest case has only 4000 profiles before filtering.",
+    "progress_signal": "A length vector, its expanded H*, and a Sturm count smaller than the degree of the square-free part over the whole real line certify failure. If all pass, the length grid is exactly excluded. A failure of interlacing with the polynomial obtained by shortening one class would identify a specific stretch to pursue, but would not itself refute the conjecture."
+  }
+]

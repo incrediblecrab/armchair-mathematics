@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compartmentalized multi-agent research loop on Caiolo–Ferroni–Hoster Conjecture 7.3, without the Bérczi–Coron–Eur–Li paper.
 
-  python3 -I harness/team.py [--teams N] [--rounds R] run
+  python3 -I harness/team.py [--teams N] [--start S] [--rounds R] run
   python3 -I harness/team.py judge report
 
 Every role is a separate GPT-6.2 Astra call (model-cli ask: no tools, no web, no files) that sees only what its role needs. No prompt anywhere contains the Bérczi–Coron–Eur–Li paper, the answer, or any hint at the construction. Each team, per round:
@@ -171,7 +171,8 @@ def team(name, rounds, exp_turns=6):
 def main(argv):
     teams = int(argv[argv.index("--teams") + 1]) if "--teams" in argv else 4
     rounds = int(argv[argv.index("--rounds") + 1]) if "--rounds" in argv else 5
-    names = [f"T{i}" for i in range(teams)]
+    start = int(argv[argv.index("--start") + 1]) if "--start" in argv else 0  # run teams T<start> .. T<teams-1>, so a second process can add teams
+    names = [f"T{i}" for i in range(start, teams)]
     if "run" in argv:
         with cf.ThreadPoolExecutor(teams) as pool:
             for n, res in zip(names, pool.map(lambda n: team(n, rounds), names)):

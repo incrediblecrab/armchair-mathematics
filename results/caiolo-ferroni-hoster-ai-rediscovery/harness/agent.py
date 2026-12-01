@@ -59,13 +59,14 @@ def ask(model, prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(3):
+    for attempt in range(6):
         r = subprocess.run(["model-cli", "ask", "--model", model, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout
         (out.parent / f"{out.name}.err{attempt}").write_text(r.stderr[-3000:])
-        time.sleep(20)
+        # Under heavy parallel load the model service stops answering ("Model catalog request timed out"); back off longer each time.
+        time.sleep(60 * (attempt + 1) if "connect" in r.stderr or "catalog" in r.stderr else 20)
     return None
 
 
