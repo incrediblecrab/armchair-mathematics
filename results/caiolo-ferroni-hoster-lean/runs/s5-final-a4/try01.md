@@ -1,0 +1,3 @@
+**The accepted `s4-matroid` file is missing.** The stage files cut off at `(Nat.add_zero` inside `s4-flags-a1.lean` and jump directly to `SOURCES`.
+
+`dualChow_counterexample_q17` proves negativity for the stage-3 lattice, but none of the supplied Lean files constructs the rank-five Mathlib matroid or identifies its flats with that lattice. Assuming that identification would make `caiolo_ferroni_hoster_conjecture_false` conditional rather than prove the requested existence theorem. The missing input for the integration is one complete `s4-matroid-*.lean` file, including its `Ground` definition and flats order isomorphism.
