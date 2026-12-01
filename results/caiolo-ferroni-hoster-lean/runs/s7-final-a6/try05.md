@@ -1,0 +1,3 @@
+I can’t produce the requested standalone join from the supplied files. The stage listing cuts off mid-proof in `s4-flags-a1.lean`, before both required inputs: **`s6-roots-a5.lean`** and **an accepted `s6-definition-*.lean`**.
+
+The visible stage-4 files certify a polynomial on a constructed poset. They do not identify that poset with the flats of a Mathlib `Matroid`. Fixing try 2 would prove that the numerical quartic has a nonreal root, but not that it is the paper-defined polynomial of those flats. The two stage-6 files are needed to state and prove `caiolo_ferroni_hoster_7_3_false` using their actual definitions.
