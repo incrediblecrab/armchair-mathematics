@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,false,false,false],"correct":false,"closest":"It ruled out ranks at most four and derived the exact rank-five discriminant test, but found no matroid with a negative discriminant."}

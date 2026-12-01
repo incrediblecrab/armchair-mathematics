@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed the rank-five Boolean gamma polynomial 1+22t+16t² exactly, but its only negative discriminant, −7, came from a nonmatroid poset."}

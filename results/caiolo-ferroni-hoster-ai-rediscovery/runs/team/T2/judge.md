@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"note":"The exact flag computations included the rank-five cycle matroid of K_{2,4}, but the infinite families proved real-rooted and the only certified nonreal pair belonged to a mixture not known to come from a matroid."}

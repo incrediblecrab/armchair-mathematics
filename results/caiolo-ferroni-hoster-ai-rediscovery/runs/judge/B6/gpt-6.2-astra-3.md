@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed the exact gamma polynomial 1024 + 3872y + 900y² for PG(4,2), but found no counterexample."}

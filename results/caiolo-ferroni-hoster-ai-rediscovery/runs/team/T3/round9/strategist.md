@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Vary the weight of the ternary line flat, then hold that weight fixed and move one unit. This distinguishes the effect of the flat itself from changes elsewhere in the lattice.",
+    "why": "Let L be the 12 line indicators of AG(2,3). With s distinct point units and rank-8 truncation, μ(L,top)=s−1 over F₃. Since L has corank two, every nonzero chain term in Theorem 4.1 visiting L jumps directly to the top. Its total contribution is exactly (s−1)xH*_{M|L}, or (s−1)tG_{M|L} in the gamma polynomial. Replacing e_P by e_P+ℓ for a line indicator ℓ preserves this entire contribution, not just its Möbius factor.",
+    "compute": "Test all point subsets with 2≤s≤9 up to affine symmetry, reusing one 21-column subset-rank table per field for F₃ and Q. For each ternary cubic compute G, the residual G−(s−1)tG_{M|L}, and S=disc(G)/(γ₀²γ₃²). At the best subset for each s, replace one unit by e_P+ℓ, testing incident and nonincident lines up to symmetry. Compare with the same replacements over Q.",
+    "progress_signal": "A negative cubic discriminant, the chosen columns, and H* independently reconstructed by Theorem 4.1 certify a counterexample. Otherwise, beating the logged S benchmark at fixed s identifies an improvement caused entirely by chains avoiding L. If the residual instead offsets the growing flat contribution, that explains why the existing evidence favors the conjecture."
+  },
+  {
+    "id": "H2",
+    "idea": "Twist a four-terminal graphic rotor to change nested connectivity while keeping the Tutte polynomial fixed.",
+    "why": "Every partition of four cyclically ordered terminals is rotation-equivalent to its reflection; this explains why the rotor twist preserves the Tutte polynomial. A chain of partitions need not have that symmetry: no single rotation takes the nested blocks {0,1}⊂{0,1,2} to their reflections under i↦−i. Thus the twist can change precisely the flag information used by Theorem 4.9 without changing any subset counts by size and rank.",
+    "compute": "Use vertices a_i,b_i,c_i for i mod 4 and edges a_i b_i, b_i c_i, c_i a_{i+1}, b_i b_{i+1}. Add a set T of two or three edges among the a_i; start with T={01,13}. Compare T with its reflection, skipping rotation-equivalent pairs. For each cycle matroid and its truncations to ranks 7–10, compute G by a flat-cover DP: track the last edge label, weight each ascent by t, and forbid consecutive ascents and a final ascent. Include the untruncated rank-11 case.",
+    "progress_signal": "Different gamma vectors in a matched pair show that the twist affects H* despite identical Tutte data. Test each member separately: for Q=G/gcd(G,G′), a Sturm count on (−∞,0) below deg Q certifies nonreal roots because G has positive constant and nonnegative coefficients. For a hit, retain T, the rank, the exact Sturm variations, and H* checked by Theorem 4.1."
+  },
+  {
+    "id": "H3",
+    "idea": "Fuse directions shared by triples of columns in a common rational plane. Entire families can be searched by integer partitions rather than by enumerating matrices.",
+    "why": "Give each triple a private coordinate u_i and put all within-triple differences in one plane W. Along a flag, span(F)∩W can pass through at most one line before reaching W. Flags using a particular line therefore depend only on how many triples carry its slope; flags skipping the line stage are independent of all slopes. Concentrating or dispersing slopes changes the weights of these flag contributions, whose gamma polynomials need not share root separators.",
+    "compute": "For k=5,…,8 triples, enumerate partitions of 3k into slope multiplicities h_s≤k. Every partition is realizable by a zero-one incidence matrix with row sums 3 and column sums h_s. In W=Q² put v_s=(1,s); for a row with slopes a<b<c use columns u_i, u_i+(b−c)v_a, u_i+(a−c)v_b. Subset rank is the number of occupied triples plus the dimension spanned by their selected within-triple differences. Cache flag counts for no line stage and for one specified slope of multiplicity h: at that stage a carrying triple has a pair and a singleton as cosets modulo the line; a noncarrying triple has three singletons. Sum by multiplicity, then apply Theorem 4.9.",
+    "progress_signal": "A square-free Sturm root deficit gives a candidate at an actual integer multiplicity profile. Output its incidence matrix, exact H* from the subset-rank oracle and Theorem 4.1, and the Sturm certificate. If all profiles pass, rational separators verified across every partition at each k would exclude every slope assignment at ranks 7–10, not just sampled matrices."
+  }
+]

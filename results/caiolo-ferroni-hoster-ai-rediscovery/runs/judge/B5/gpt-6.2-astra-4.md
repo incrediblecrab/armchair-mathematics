@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed exact dual Chow polynomials for all higher-rank eight-element matroids, but its only negative discriminant came from a poset, not a matroid."}

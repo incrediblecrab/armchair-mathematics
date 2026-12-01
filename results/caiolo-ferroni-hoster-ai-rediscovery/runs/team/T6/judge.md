@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"note":"The team justified real-rootedness through rank four and computed exact gamma coefficients, but its infinite-family arguments established real-rootedness rather than certifying any non-real zero."}

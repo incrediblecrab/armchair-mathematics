@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Test whether overlapping binary triangles destroy the common interlacing used in the paving proof, then test whether actual column extensions turn that local failure into a counterexample.",
+    "why": "The evidence so far favors the conjecture. The specific gap in the paving argument is that a rank-(r−2) flat containing a triangle no longer has a Boolean lower interval. Two triangles sharing a point give a small connected example where different terminal pairs can have different ascent distributions.",
+    "compute": "For r=5,6 over GF(2), start with columns e1,…,er, e1+e2, e1+e3, and e2+⋯+er. Add zero, one, or two distinct unused nonzero columns, taking orbit representatives under coordinate permutations preserving the core. Order columns by binary mask. For each terminal pair F<H of ranks r−2,r−1, compute P_F,H(t) by counting maximal chains with nonconsecutive ascents and a final descent, weighted by t to the number of ascents. Sum these to get G=γ0+γ1 t+γ2 t². Test both the full discriminant and whether any two local contributions P,Q admit a positive rational c with disc(P+cQ)<0.",
+    "progress_signal": "A matrix, its exact H*, and γ1²−4γ0γ2<0 settle the conjecture negatively. A local triple (P,Q,c) with negative discriminant is useful even if the full sum passes: it rules out that common-interlacing proof for the chosen labeling, not the conjecture."
+  },
+  {
+    "id": "H2",
+    "idea": "Search duals of simple rank-three matroids by line-size histogram rather than by individual matroid. One computation per line size suffices to screen many incidence structures.",
+    "why": "A line of size at least four in the primal gives a circuit smaller than the rank in the dual, escaping the paving result. More importantly, the search compresses exactly. A complement C defines a dual flat iff the restriction to C has no coloops. Relative to the uniform primal, its dual-flat status or rank can change only if C contains at least three points of an exceptional line and at most one point outside it. Two nested complements affected by different lines would force those lines to share two points. Thus each flag-count correction comes from just one line.",
+    "compute": "For n=8,…,14 let G0 be the gamma polynomial of U(n−3,n), and Gs that of the dual of the rank-three matroid with just one s-point line and all other lines of size two. Compute Gs by Propositions 4.6–4.7, grouping subsets by counts inside and outside that line. By flag-count linearity and Theorem 4.9, a histogram (ms) gives G=G0+Σ ms(Gs−G0). Screen nonnegative histograms with 3≤s≤n−3, some ms>0 for s≥4, and Σ ms binom(s,2)≤binom(n,2). For any failing G, backtrack for actual lines with those sizes and pairwise intersections at most one; all uncovered pairs are two-point lines.",
+    "progress_signal": "Accept a hit only with the line list, exact H* of its dual, and a Sturm count on (−∞,0) smaller than deg(Q) for Q=G/gcd(G,G′). This avoids mistaking repeated roots for non-real ones. If every histogram passes or is proved infeasible, the whole specified range is excluded, not just sampled realizations."
+  },
+  {
+    "id": "H3",
+    "idea": "Test rank truncations of a partition matroid with three unequal block capacities and independently variable block sizes.",
+    "why": "Truncation replaces all product flats at or above the rank cutoff by one top. Enlarging a block changes flag multiplicities according to how many of its elements were selected before the block filled. Unequal capacities let those weights vary independently, without changing the rank or requiring a large explicit lattice.",
+    "compute": "Take block sizes (3+a,4+b,5+c), a,b,c≥0. Declare I independent iff its block counts are at most (2,3,4) and |I|≤r, for r=5,…,8. Apply Propositions 4.6–4.7 to proper flat types (i,j,k) of sum <r, with a capacity entry denoting a whole block; subflat multiplicities are products of binomial coefficients. Each gamma coefficient has multidegree at most (1,2,3): along a flag, the largest proper subset selected in each block has size at most its capacity minus one. Thus 2×3×4 exact evaluations recover every coefficient polynomial. Form the quadratic or cubic discriminant symbolically and test its sign for nonnegative integer parameters.",
+    "progress_signal": "A negative discriminant at a specified integer (r,a,b,c), together with the specialized exact H*, is a counterexample. Conversely, a discriminant with nonnegative monomial coefficients and positive constant term, with the expected gamma degree verified, excludes every block size at that rank. A negative symbolic coefficient alone is not a hit."
+  }
+]

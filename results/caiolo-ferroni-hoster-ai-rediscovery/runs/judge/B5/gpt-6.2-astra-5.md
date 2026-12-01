@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed the exact gamma polynomial 70 + 1065t + 595t² for the rank-five uniform matroid U(5,9), but found no matroid with a certified non-real zero."}

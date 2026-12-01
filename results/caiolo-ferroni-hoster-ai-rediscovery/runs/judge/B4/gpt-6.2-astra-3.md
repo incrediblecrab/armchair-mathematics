@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed exact gamma polynomials for rank-five binary matroids, but their minimum discriminant was positive (420), so it found no counterexample."}

@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed exact gamma coefficients for rank-five binary matroids, but its only non-real-rooted candidate had no verified matroid realization."}

@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out rank at most four and computed exact rank-five gamma coefficients, but found no matroid with a certified non-real zero."}

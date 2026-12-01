@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample among the 66 graphic matroids tested.** For each \((a,b)\in\{(4,0),(3,1),(2,2)\}\) and \(3\le m\le24\), the dual Chow polynomial \(H_m^*\) has exactly \(m+5\) distinct negative zeros.
+
+I computed each \(H_m^*\) by the connected-partition recurrence, retaining the edges between contracted hub blocks and the neighborhoods of surviving vertices. All 66 constant terms matched the independent chromatic-polynomial formula. For \(d=m+5\), square-free Sturm counts certified that \(G_m\) has exactly \(\lfloor d/2\rfloor\) simple negative zeros in every case: **594 negative gamma zeros, none positive or nonreal**. Each gives two distinct negative reciprocal zeros of \(H_m^*\); the only remaining zero is a simple \(-1\) when \(m\) is even.
+
+**All 60 interlacing comparisons were strict.** For every placement and every \(3\le m\le22\), exact rational root isolation placed one zero of \(G_m\) in each gap between consecutive zeros of \(G_{m+2}\), with no shared zero. Redistributing the four degree-two vertices changed the polynomials but never broke interlacing. This exhausts the proposed counterexample search and supports a possible induction in steps of two; it does not prove interlacing beyond \(m=24\) or Conjecture 7.3 in general.

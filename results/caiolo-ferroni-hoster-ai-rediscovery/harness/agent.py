@@ -47,11 +47,13 @@ ARMS = {
     "B4": {"papers": ["caiolo-ferroni-hoster"], "actions": False, "turns": 30},
     "B5": {"papers": ["caiolo-ferroni-hoster"], "actions": False, "recall": True},
     "B6": {"papers": ["caiolo-ferroni-hoster"], "actions": False, "cards": True, "turns": 30},
+    # Added December 1, 2026, after one of eight B5 runs reached hyperplane merging in a finite-field geometry and dropped it after one turn: the same recall prompt with more turns and more runs, to measure how often the idea is reached and kept. Nothing from that run is in the prompt.
+    "B7": {"papers": ["caiolo-ferroni-hoster"], "actions": False, "recall": True, "turns": 30},
 }
 CARDS = TOP / "runs" / "cards" / "cards-0.md"  # written by a GPT-6.2 Astra call that never saw this conjecture; leak-audited in runs/cards/leak-audit.md
 RECALL = """Before you compute anything, write down from memory the constructions in the literature (up to the date of the attached paper) that have broken log-concavity, unimodality, real-rootedness or gamma-positivity for polynomial invariants of matroids or of other combinatorial objects, and consider whether any of them could be adapted here."""
-SERIES2 = [(a, "gpt-6.2-astra", r) for a, reps in (("B3", 8), ("B4", 6), ("B5", 8), ("B6", 6)) for r in range(reps)]
-PLAN = [(a, g, r) for a in ARMS for g, reps in (("gpt-6.2-astra", 4), ("gpt-6.1-sol", 2)) for r in range(reps)]  # runs already made; Sol was used before the user asked for Astra only (November 30, 2026)
+SERIES2 = [(a, "gpt-6.2-astra", r) for a, reps in (("B3", 8), ("B4", 6), ("B5", 8), ("B6", 6), ("B7", 16)) for r in range(reps)]
+PLAN = [(a, g, r) for a in ("B0", "B1", "B2") for g, reps in (("gpt-6.2-astra", 4), ("gpt-6.1-sol", 2)) for r in range(reps)]  # runs already made; Sol was used before the user asked for Astra only (November 30, 2026)
 CLEAN = [(a, g, f"clean{r}") for a in ("B0", "B1") for g, reps in (("gpt-6.2-astra", 4), ("gpt-6.1-sol", 2)) for r in range(reps)]  # rerun after this machine lost its internet connection on November 30, 2026 (about 15:50-16:30 UTC; GitHub reported no incident), which cost B0 and B1 30 sandbox runs
 
 

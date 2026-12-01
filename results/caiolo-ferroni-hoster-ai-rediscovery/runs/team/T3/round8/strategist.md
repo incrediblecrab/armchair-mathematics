@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Amplify the field effect using the point-line incidence matrix of the affine plane AG(2,3). Its 12 line columns lose three ranks modulo 3, and the loss can be placed on a proper flat rather than only on the ground set.",
+    "why": "Over Q the line matrix A has rank 9 since AAᵀ=3I+J. Over F₃ its columns span the six-dimensional space of quadratic polynomial functions on F₃²: a line ℓ=c has indicator 1−(ℓ−c)². Adjoining unit columns at three noncollinear points restores rank 9, since the orthogonal complement of the line code consists of affine linear functions. Thus the same 12 lines form a rank-six flat over F₃ but span everything over Q. Truncating to rank seven makes that flat a hyperplane without erasing the defect.",
+    "compute": "Cache subset ranks for the 12 line indicators and the four unit columns at (0,0),(1,0),(0,1),(1,1): only 65,536 subsets per field. Keep either the first three units or all four; delete no line, one line, or one whole parallel class. At each common attainable rank r=7,8, truncate, compute the gamma cubic G by Theorem 4.9, and compare the exact discriminants and the scale-free scores disc(G)/(γ₀²γ₃²).",
+    "progress_signal": "A negative cubic discriminant is decisive: retain the field, columns, deletions and rank, and independently reconstruct H* by Theorem 4.1. Short of failure, look for a binary-log benchmark improvement: an F₃ score below 416108675206865691753305/43218951757266042081 and below its matched rational score."
+  },
+  {
+    "id": "H2",
+    "idea": "Split two simultaneous rank-five dependencies in a rational tensor configuration while keeping every row and column restriction unchanged.",
+    "why": "Write v(s)=(1,s,s²). Six columns v(s)⊗v(s) span rank five, as do six columns v(s)⊗v(−s). Together they span rank eight: a polynomial of bidegree at most (2,2) vanishing on the twelve pairs must be a multiple of t²−s². Moving just one endpoint off each diagonal raises both individual ranks to six. This changes two families of flags at once without changing the rank-three geometry along either ruling.",
+    "compute": "Take I={−3,−2,−1,1,2,3}. Set y(3)=p, y(−3)=−q and y(j)=j otherwise, with p,q in {3,4,7}. Use columns v(i)⊗v(y(j)) for j=±i, then add the first k pairs of [(1,2),(1,−2),(2,1),(−2,1)] for k=0,1,2,4. Enumerate rational subset ranks on at most 16 columns. For every attainable truncation rank 8 or 9, compute G by Theorem 4.9 and Sturm-count the negative roots of G/gcd(G,G′). Compare (3,3) with the one-endpoint moves before comparing two-endpoint moves.",
+    "progress_signal": "A Sturm count below the square-free degree certifies a nonreal pair, since γ₀>0 and the gamma coefficients exclude positive roots. Return (p,q,k,r), the exact H* from Theorem 4.1, and the Sturm variations. If all roots are real, rational isolating intervals can still establish whether splitting the two dependencies moves a particular adjacent pair closer together at fixed k and r."
+  },
+  {
+    "id": "H3",
+    "idea": "Test two independently growing branches of a laminar matroid, with different rank caps inside the branches and a third cap on their union.",
+    "why": "A chain can fill either branch first; once it does, later flats no longer distinguish the point choices inside that branch. Changing the two populations therefore changes the relative counts of flags at several ranks, not along one affine packing segment. The existing evidence favors the conjecture, but this family allows an exact test at arbitrarily large population imbalance.",
+    "compute": "Let Aₙ=Tr₅(U_{2,n+2}⊕U_{4,n+4}), Bₘ=Tr₆(U_{3,m+3}⊕U_{5,m+5}), and M=Trᵣ(Aₙ⊕Bₘ) for r=9,10, where Tr denotes truncation to the indicated rank. Count flags recursively: below each cap a flat is a pair of child flats with rank sum below the cap; at the cap there is just the top. Each gamma coefficient has bidegree at most (4,6) in (n,m), because a chain singles out at most k−1 points of a rank-k uniform leaf before it fills. Recover the exact gamma quartic from the 5×7 interpolation grid. On (n,m)=(s,s),(s,4s),(4s,s),(s,s²),(s²,s), isolate the nonnegative zeros of its discriminant and leading coefficient; Sturm-test one integer per intervening interval that contains an integer, and every integer exceptional point.",
+    "progress_signal": "An integer specialization with a deficient square-free Sturm count gives explicit populations and rank; verify its exact H* independently by Theorem 4.1. If no such specialization exists, the parameter isolation certifies entire infinite rays, a stronger exclusion than a finite size cutoff."
+  }
+]

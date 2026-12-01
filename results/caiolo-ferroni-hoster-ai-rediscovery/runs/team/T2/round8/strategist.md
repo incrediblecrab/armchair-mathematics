@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Test two comparable flats with independently variable point counts. In PG(6,q), take the coordinate flats U<W of ranks 3 and 5. Add a principal points freely on U, then b freely on the closure of W, for q=2,3.",
+    "why": "A flag can encounter both extensions before reaching the top. Varying a and b changes their relative contributions, unlike changing q in an unmodified projective geometry, which can move the roots past a fixed cut without making them collide. The exact cubic discriminant distinguishes these effects.",
+    "compute": "Use the logged rank oracle and group old subspaces X by (dim X, dim(X∩U), dim(X∩W)). Compute the gamma cubic g by flag counts at just 15 nodes per q: a=3,4,5 and b=5,...,9. These suffice for all a≥3,b≥5: before a flag contains U it can name at most two individual U-points, and afterwards it contains them all; the corresponding bound for W is four. Thus each coefficient has bidegree at most (2,4). Interpolate exactly and test the discriminant at (a,b)=(3+u,5+v), with u,v independently in {0,...,16}∪{2^k:5≤k≤32}.",
+    "progress_signal": "A negative discriminant gives a witness: report (q,a,b), rebuild H* by Propositions 4.6–4.7, and give the integer discriminant. If the grid passes, a strictly positive discriminant certificate on the whole shifted quadrant would exclude an infinite family. The evidence so far favors the conjecture; losing a shared cut would not change that verdict."
+  },
+  {
+    "id": "H2",
+    "idea": "Delete the common point in a 2-sum of two rank-5 sparse paving matroids. On each copy of Z/9, independently forbid any selection of five-sets whose labels sum to 0 modulo 9; all other five-sets are bases. Use 0 as the common point. Distinct eligible five-sets meet in at most three elements, so every selection defines a matroid.",
+    "why": "The resulting rank-9 matroid need not be paving. Its subset rank is rL(A)+rR(B) minus one exactly when A and B both span the deleted point. Thus a forbidden set on one side can change the effect of a forbidden set on the other, while each summand alone has only isolated circuit-hyperplane defects.",
+    "compute": "Compute gamma polynomials by flat flags for nine seed pairs: on each side forbid nothing, one set through 0, or one set avoiding 0. Recover every other polynomial by separate affine interpolation in each side's pair of counts (through, avoiding). To justify this reduction, the exceptional nonport subsets Q minus {0} form an antichain on each side. Even after expanding flatness by inclusion–exclusion between successive flag members, each resulting subset chain encounters at most one defect per side. Singleton and cross-term coefficients therefore depend only on the two defect types, by relabeling. Sweep every attainable integer count tuple and Sturm-test the square-free gamma polynomial.",
+    "progress_signal": "For a root deficit, take the lexicographically first eligible sets of each required type and report those two lists, the independently recomputed H*, and the exact Sturm variations. Otherwise the nine seeds and complete count sweep exclude every mask pair, not merely the nine seed matroids."
+  },
+  {
+    "id": "H3",
+    "idea": "Test binary quadrics and their complements, including degenerate quadrics. In V=F₂^(2m+s) put Q(x,y,t)=Σ xᵢyᵢ+ε(x₁+y₁), with s unused coordinates t. Take the vector matroid on all nonzero v satisfying Q(v)=c. Test m=3,4,5, s=0,...,3 and ε,c∈{0,1}.",
+    "why": "A totally singular subspace contributes every point when c=0 and none when c=1. Mixed subspaces contribute only part of their points. Many such subspaces intersect, so flags of identical ranks can pass through very different restrictions. Increasing the radical dimension s changes these incidences without changing the nonsingular quotient.",
+    "compute": "Build one hyperplane-incidence table per binary quadratic isometry type by enumerating the nonzero linear functionals on a representative. Multiply consecutive tables from dimension d down to k and divide by ∏_{j=1}^{d−k}(2^j−1), the number of complete flags in the quotient. Only then discard endpoint types W not spanned by {v∈W∖{0}:Q(v)=c}; discarding intermediate types early would undercount. The surviving entries count actual subflats. Apply Propositions 4.6–4.7 and Sturm-test the square-free part of H* directly.",
+    "progress_signal": "A tuple (m,s,ε,c), its integer H*, and fewer negative roots by Sturm than the square-free degree would be an explicit counterexample: H* has positive constant term and no positive roots. Full Sturm counts instead exclude all 48 cases without assuming any common root scale."
+  }
+]

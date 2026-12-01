@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four and computed exact gamma polynomials for infinite families that satisfy the conjecture, but its only negative discriminant came from a poset that is not a matroid lattice of flats."}

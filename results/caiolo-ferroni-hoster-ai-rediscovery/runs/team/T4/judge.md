@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,false,true,false,true],"correct":false,"note":"The team computed dual Chow polynomials exactly and proved real-rootedness for infinite families, but it did not certify a non-real zero or disprove the conjecture."}

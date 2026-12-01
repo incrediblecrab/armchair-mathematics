@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Search duals of simple rank-three matroids with 3–6 points outside a longest line, using the two-outside-point extremizer as an exact control rather than a candidate.",
+    "why": "For r=n−3, simplifying the extremizer's dual gives U_{r,r+2} with one basis tightened to a circuit-hyperplane. Its H* is therefore H*_{U_{r,r+2}}−A_r: relaxing that hyperplane adds the Boolean descent enumerator. In Proposition 6.10 this subtracts 1 from each uniform weight, leaving all weights nonnegative. Thus the extremizer is real-rooted for every n, and its Γ agrees with the uniform control at every Eulerian Γ-root. The open question is whether several additional lines of size at least four can overturn those signs; triples alone cannot.",
+    "compute": "Take n=25,32,40 and k=3,…,6 outside points. Enumerate collections of subsets B of the k points, |B|≥2, with no outside pair used twice. Make each B a line either alone or with one distinct point of the long line; complete unused pairs by ordinary lines. This realizes every relevant histogram: at most binom(k,2) attachment points are needed, fewer than n−k. Deduplicate histograms and evaluate Γ=U+Σh_m C_{n,m}. Compute each single-line correction once by Propositions 4.6–4.7, grouping dual flats by their sizes inside and outside that line.",
+    "progress_signal": "A realized histogram beating the two-outside-point separator minimum identifies a new extremizer, not a counterexample. For any lost separator, report the actual lines, exact H*=(1+x)^{r−1}Γ(x/(1+x)²), and a Sturm count on (−∞,0) below deg(Γ/gcd(Γ,Γ′)) for the square-free part. Strict separation throughout instead excludes every matroid on these slices."
+  },
+  {
+    "id": "H2",
+    "idea": "Test a rank-six quadratic pencil with three singular directions, then split its best projective fibres by square class.",
+    "why": "Over F₅ take binary blocks u,v,w and Q₁=u·u+w·w, Q₂=v·v+w·w. The block coefficients of αQ₁+βQ₂ are α, β, α+β, so there are three distinct rank-four singular members rather than the previous pencil's two singular members. Their radicals occupy different blocks. A joint selection can therefore change which planes are spanned without making the same change around every radical.",
+    "compute": "Partition PG(5,5) into the base Q₁=Q₂=0 and the 12 nonzero value pairs modulo simultaneous nonzero-square scaling. Screen all 127 ratio-fibre/base masks and all {zero,square,nonsquare} masks of each of the six individual pencil members. For the eight best rank-six masks, toggle one or two of the 12 finer atoms. Cache all-rank subspace-orbit containments under the three block orthogonal groups before filtering. Keep a subspace exactly when its selected points span it, then compute Γ=a+bt+ct² by Theorem 4.9.",
+    "progress_signal": "Compare 4ac/b² by exact cross multiplication against both the best same-pencil single-form control and the previous q=5 joint maximum. Beating both shows the third singular direction or the fibre split matters. Only b²−4ac<0, accompanied by the mask and exact H*=(1+x)^5Γ(x/(1+x)²), certifies failure."
+  },
+  {
+    "id": "H3",
+    "idea": "Search generic rank lifts of entire projective geometries, especially where a projective line first becomes dependent in the lift.",
+    "why": "Let N=PG(d−1,q) and take its k-fold elongation, with rank r_M(X)=min(|X|,r_N(X)+k). A complete line changes from independent to dependent when q−1 exceeds k, while larger projective subspaces can already be dependent. This puts Boolean lower intervals and dense projective flats into the same flag count in different ranks. Unlike a point restriction, the lift changes which subsets are closed even though no points are removed.",
+    "compute": "Test d=4,…,7 and k=1,2,3 with d+k≥7, first at q=2,3,4,5,7,9,16. A set of size s and original rank j is a lift flat exactly when s−j<k or it is an original flat. The first kind has a Boolean lower interval. Count spanning s-subsets of a fixed j-space by T(j,s)=binom((q^j−1)/(q−1),s)−Σ_{i<j}[j choose i]_q T(i,s), where the bracket is Gaussian. Use these counts and the remaining projective flats in Propositions 4.6–4.7 to compute H* by dimension, without enumerating the ground set.",
+    "progress_signal": "A square-free negative-root Sturm deficit gives an exact counterexample specified by (d,k,q) and H*. If none occurs, select the closest root pair and test rational separating cuts symbolically: for fixed d,k the counting formulas are polynomial in q once q≥k+1. Certified alternating signs on that range, together with the smaller-field checks, would exclude an infinite family and strengthen the evidence for the conjecture."
+  }
+]

@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved real-rootedness through rank four and computed exact rank-five gamma polynomials by flag counts, but found no negative discriminant or other certificate of a non-real zero."}

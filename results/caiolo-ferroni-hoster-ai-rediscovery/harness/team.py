@@ -15,6 +15,7 @@ Every role is a separate GPT-6.2 Astra call (model-cli ask: no tools, no web, no
 A team stops when its verifier confirms a counterexample or after R rounds. Outputs runs/team/<team>/ and TEAM.md; the judge (who knows the answer) grades each team's final report afterwards.
 """
 import concurrent.futures as cf
+# Strategist and analyst use xhigh: max-effort calls stopped returning on December 1, 2026 (about 58 minutes each, zero API time).
 import json
 import re
 import sys
@@ -144,7 +145,7 @@ def team(name, rounds, exp_turns=6):
             if (rd / "verdict.json").exists() and json.loads((rd / "verdict.json").read_text()).get("refutes") is True:
                 return "confirmed"
             continue
-        hyps = first_json(agent.ask("gpt-6.2-astra", STRATEGIST.format(log=log, paper=PAPER), rd / "strategist.md", "max"), "[") or []
+        hyps = first_json(agent.ask("gpt-6.2-astra", STRATEGIST.format(log=log, paper=PAPER), rd / "strategist.md", "xhigh"), "[") or []
         hyps = [h for h in hyps if isinstance(h, dict)][:3]
         if not hyps:
             return f"round {r}: strategist gave no hypotheses"
@@ -152,7 +153,7 @@ def team(name, rounds, exp_turns=6):
         with cf.ThreadPoolExecutor(3) as pool:
             reports = list(pool.map(lambda ih: loop(EXPERIMENTER.format(turns=exp_turns, hyp=json.dumps(ih[1], indent=1), scout=scout, log=log, paper=PAPER), rd / f"exp{ih[0] + 1}", exp_turns, "REPORT"), enumerate(hyps)))
         rep = "\n\n".join(f"===== REPORT on {h.get('id', '')}: {h.get('idea', '')[:200]} =====\n{x}" for h, x in zip(hyps, reports))
-        a = first_json(agent.ask("gpt-6.2-astra", ANALYST.format(log=log, reports=rep), rd / "analyst.md", "max"), "{") or {}
+        a = first_json(agent.ask("gpt-6.2-astra", ANALYST.format(log=log, reports=rep), rd / "analyst.md", "xhigh"), "{") or {}
         (rd / "analyst.json").write_text(json.dumps(a, indent=1))
         log = a.get("log", log)
         logf.write_text(log)

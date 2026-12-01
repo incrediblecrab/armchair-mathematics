@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"The attempt ruled out ranks at most four and used exact gamma computations to exclude matroids with at most 16 points after simplification, but it found no counterexample."}

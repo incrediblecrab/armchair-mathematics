@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks at most four, computed the dual Chow polynomial of PG(4,2) exactly, and derived the rank-five discriminant test, but never exhibited a matroid with a certified non-real zero."}

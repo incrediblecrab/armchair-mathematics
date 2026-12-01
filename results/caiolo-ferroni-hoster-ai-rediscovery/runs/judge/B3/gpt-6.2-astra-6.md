@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved real-rootedness in ranks at most four and used exact gamma computations to rule out all matroids on at most eight elements, but it found no counterexample."}

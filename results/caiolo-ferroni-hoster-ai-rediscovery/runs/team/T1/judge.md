@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,false,true,false,false],"correct":false,"note":"The team computed dual Chow polynomials exactly, but its negative discriminant came from a flag-row sum that was not a matroid polynomial, so it certified no counterexample."}

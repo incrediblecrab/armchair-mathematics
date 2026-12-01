@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out failure in ranks at most four and used exact gamma counts to exclude rank-five counterexamples with at most 64 points after simplification, but it found no matroid with a non-real zero."}

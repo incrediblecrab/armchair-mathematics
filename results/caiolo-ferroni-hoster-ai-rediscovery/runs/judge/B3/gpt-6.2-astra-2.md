@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out failure through rank four and computed exact gamma coefficients for test cases, but its numerical candidate had four distinct negative gamma roots, so it found no counterexample."}

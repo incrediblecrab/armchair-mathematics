@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"note":"The exact computations include rank-five 2-sums at a=b=3, but the infinite families proved real-rooted are not counterexamples, and the only negative discriminant came from a mixture that is not a matroid."}

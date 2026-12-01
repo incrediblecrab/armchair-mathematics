@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It ruled out ranks below five and computed exact gamma discriminants for all 1,326 rank-five binary matroid orbits, but their minimum was 420, so none gave a counterexample."}

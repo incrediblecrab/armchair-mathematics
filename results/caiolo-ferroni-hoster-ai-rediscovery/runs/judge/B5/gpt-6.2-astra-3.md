@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It computed exact rank-five gamma polynomials from flag counts and tested hyperplane coalescences using lifted rank-metric codes, but found no negative discriminant or other certificate of a non-real zero."}

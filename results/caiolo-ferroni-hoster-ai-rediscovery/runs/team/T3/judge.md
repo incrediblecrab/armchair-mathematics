@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,true],"correct":false,"note":"The team treated rank five and computed exact dual Chow polynomials, but its all-q argument proves real-rootedness for a different family and certifies no counterexample."}

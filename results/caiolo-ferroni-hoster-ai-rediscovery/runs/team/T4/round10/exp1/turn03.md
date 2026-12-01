@@ -1,0 +1,9 @@
+REPORT:
+
+**H1 is ruled out.** For every odd prime power \(q\), every \(n\ge 0\), and every eligible packing of seven-subsets in the free block of \(\operatorname{Tr}_7(Q_7(q)\oplus B_n)\), the tightened matroid’s dual Chow polynomial has **six distinct negative roots**. The discriminant stays positive even for packing sizes that need not be realizable.
+
+I recovered the untightened gamma cubic \(G_{n,q}\) from the seven product-flat flag rows \(n=0,\ldots,6\) using Theorem 4.9. An independent calculation using Propositions 4.6–4.7 recovered the coefficients in the \(\binom nj\) basis directly and confirmed the loss per tightened basis, \(a(t)=1+114t+720t^2+272t^3\).
+
+The exact certificate uses \(D(k)=\operatorname{disc}_t(G_{n,q}-ka)\) and the counting bound \(P=\binom n6/7\). At each requested order \(q=3,5,9,27,49,81\), all 125 coefficients of \((1+z)^4D(Pz/(1+z))\) in \(n-9,z\) were positive. More strongly, setting \(q=3+u,\ n=7+v\) gave a polynomial of multidegree \((78,24,4)\) in \(u,v,z\). Each of its five \(z\)-coefficients has exactly **1,262 positive monomials**, a positive constant term in \(u,v\), and no negative coefficients. The smallest nonzero coefficient overall is \(2536691/43893964800\). This proves \(D(k)>0\) on \(0\le k<P\); the \(z^4\) coefficient is \(D(P)\), so the endpoint passes too.
+
+All four gamma coefficients are positive at \(k=0,P\) and affine in \(k\). Thus the cubic has three distinct real roots and none is nonnegative. Each gives two distinct negative reciprocal Chow roots. For \(n<7\) no tightening is possible, and all seven untightened cases passed the same gamma-sign and discriminant tests symbolically in \(q-3\). Varying the field order therefore cannot produce the proposed crossing. This supports Conjecture 7.3 without settling it for other matroids.

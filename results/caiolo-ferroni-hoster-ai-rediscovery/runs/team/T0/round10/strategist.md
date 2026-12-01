@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Test hyperplane packings on the untested disjoint-line parent M₀ = T₅(P ⊕ U₂,₃), including blocks of ambient rank six. Here P has ternary columns (1,s,u,v,w) for s ≠ 0 and all u,v,w, together with e₃.",
+    "why": "Unlike a point attachment, the disjoint line creates three kinds of rank-four flats, according as their line component has rank 0, 1, or 2. A packing must respect all three budgets, but the fractional bound from either attachment does not transfer. The existing evidence favors the conjecture; this tests whether the changed incidences actually matter.",
+    "compute": "Write N = P ⊕ U₂,₃. Enumerate all proper blocks of N-rank at least five closed under spans of subsets of size at most four. These factor as a four-closed subset of P and a flat of U₂,₃. For each block compute the flag-count correction from replacing its contained rank-four flats by one hyperplane. For G(t)=A+Bt+Ct², maximize G(s) by rational LP at the parent's s=−B/(2C), allowing each rank-four flat in at most one block. If the bound is positive, search labeled integral packings, not just unions of orbits. Discard C=0; for each survivor with B²≥4AC, impose the necessary strict cut G(−B/(2C))>0 on subsequent packings, using that survivor's fixed evaluation point.",
+    "progress_signal": "A rational LP dual bound ≤0 excludes every packing on this parent. A counterexample requires a labeled packing with B²−4AC<0; rebuild its flats and independently recover the quartic A(1+x)⁴+Bx(1+x)²+Cx². A positive fractional optimum is not a near miss."
+  },
+  {
+    "id": "H2",
+    "idea": "Force a short circuit and a short cocircuit to overlap in controlled ways in minors of the extended binary Golay matroid.",
+    "why": "Every Golay octad is both a circuit and a cocircuit. Shrinking two octads on opposite sides of a minor lets their surviving sizes stay fixed while their intersection changes. In rank eight this compares disjoint four-sets, four-sets meeting twice, and one four-set that is simultaneously a circuit and a cocircuit. Those configurations constrain different flags without changing rank or ground-set size.",
+    "compute": "Use the 12×24 binary matrix whose rows are the 23 coefficients of zⁱ(z¹¹+z⁹+z⁷+z⁶+z⁵+z+1), for 0≤i<12, followed by an even-parity bit. List weight-eight row-space supports. For each j=0,2,4 take the lexicographically first ordered octad pair O₁,O₂ meeting in j points. Contract c=3 or 4 elements of O₁−O₂ and delete four of O₂−O₁. Start with the lexicographically first choices in each of the six cases; then enumerate choices modulo the pair stabilizer. On the remaining 16 or 17 columns, compute flats by binary rank, G by Theorem 4.9, and the negative-root count of its square-free part by Sturm's theorem.",
+    "progress_signal": "Fewer negative roots than the square-free degree is an exact failure: publish the contraction and deletion masks, the Sturm variations, and the full H* independently recomputed by Propositions 4.6–4.7. Otherwise, exhausting the stabilizer orbits excludes the specified minors, not merely six sample matrices."
+  },
+  {
+    "id": "H3",
+    "idea": "Search graphic matroids of growing rank with three hubs and a fixed number of degree-two vertices. Use hubs u,v,w with no hub edges, m vertices adjacent to all three, a adjacent only to u,v, and b adjacent only to v,w. Test (a,b)=(4,0),(3,1),(2,2) and 3≤m≤24.",
+    "why": "At each m the three graphs have identical rank, edge count, and degree counts outside the hubs. What changes is whether the four degree-two paths reinforce one hub pair or two different pairs. As rank grows to 30, the gamma polynomial acquires new roots; a collision need not be visible in the fixed-rank graphic elongations already tested.",
+    "compute": "Compute H=H* by connected vertex partitions. Propositions 4.6–4.7 give H_G=(−x)^r−Σπ (−1)^k(1+x+⋯+x^k)H_{G/π}, summing over nondiscrete connected partitions, with k=|V|−|π| and H=1 at rank zero. Every nonsingleton block contains a hub. Enumerate the hub partition and how many vertices of each type join each block, weight by multinomial coefficients, and memoize the simplified quotient graphs. Convert each exact H to G and apply square-free Sturm counting.",
+    "progress_signal": "A Sturm deficit yields an explicit graph parameter, its exact H*, and a nonreal-root certificate. If all pass, test whether G at m interlaces G at m+2 for each fixed (a,b): exact interlacing would support a rank-inductive explanation, while its failure would identify where that explanation breaks without falsely rejecting Conjecture 7.3."
+  }
+]

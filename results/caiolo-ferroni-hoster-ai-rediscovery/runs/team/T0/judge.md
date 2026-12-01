@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"note":"The team computed exact rank-five dual Chow polynomials, but its infinite-family arguments excluded candidates rather than producing a counterexample with a certified non-real zero."}

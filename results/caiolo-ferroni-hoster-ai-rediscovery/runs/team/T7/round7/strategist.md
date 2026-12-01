@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Change the hyperplanes of the rank-six incompatible example while keeping all flats through rank four fixed. The question is whether any legal erection removes the compensation seen in the original binary matroid.",
+    "why": "The evidence favors the conjecture: incompatibility occurred locally, but the full polynomial stayed real-rooted. Erections test whether that compensation is forced by the lower flats, without assigning artificial weights to hyperplanes.",
+    "compute": "Write ij for the binary column e_i+e_j. Take 16,01,23,45,24,12,02,13,34,26 and e_0+e_1+e_2+e_4, plus any two of 03,14,25,35,46,56. For each of these 15 seeds, form its rank-five truncation T. Enumerate proper spanning blocks H containing cl_T(I) for every independent I inside H of size at most four. Rank-six erections are exact covers of the bases of T by the bases inside selected blocks. Flag counts omitting rank five are fixed; those using rank five add over selected blocks. Thus the full gamma coefficients A,B,C are affine in the block indicators. Maximize 81A−9B+C by rational LP. On unresolved branches try the cut A−qB+q²C at q=B/(2C) from an integral completion, then enumerate surviving triples.",
+    "progress_signal": "A selected cover with B²−4AC<0 gives the explicit matroid and certifies non-real zeros of H*=(1+x)^5(A+Bt+Ct²), t=x/(1+x)². Otherwise, cuts with nonpositive upper bounds or exhaustive discriminant checks certify every erection of the tested truncations. Failure at q=1/9 alone is not a counterexample."
+  },
+  {
+    "id": "H2",
+    "idea": "Test the ordered free product of the rank-three Fano matroid F with a multigraph matroid B_k. In K5 replace two edges by parallel classes of sizes k and 2k, for k≥1; test both adjacent and disjoint edge pairs.",
+    "why": "In the free product, unused Fano rank absorbs nullity from the graph. The lattice above the Fano flat is unchanged as k grows, but flags below it can use several copies of an edge. Adjacent and disjoint classes give two different ways for those flags to meet the same upper lattice.",
+    "compute": "Use the rank oracle r(X,Y)=r_F(X)+r_B(Y)+min(3−r_F(X),|Y|−r_B(Y)). A flat either has X=E(F) and Y flat in B_k, or has X a proper Fano flat and |Y|−r_B(Y)<3−r_F(X). Count flags by clone multiplicities rather than labelled subsets. At the last flat of a flag with X proper, the two clone counts a,b satisfy a+b≤4; afterwards each class is all or none. Thus each flag type has multiplicity proportional to binom(k,a)binom(2k,b), and every full gamma coefficient has degree at most four in k. Compute k=1,…,5 and interpolate exactly. Isolate the real zeros of the cubic gamma discriminant and leading coefficient to test every integer k≥1, checking degree drops separately.",
+    "progress_signal": "An integer k with negative cubic discriminant gives a witness: report the edge pair, k, and H*=(1+x)^6G(x/(1+x)²) with the exact G and discriminant. Otherwise this finite computation can certify both infinite families, not just the interpolation samples."
+  },
+  {
+    "id": "H3",
+    "idea": "Search all single-row gain lifts of the 3-by-3 vertex grid across field characteristics. Start in characteristic three with circulation 1 around each of the four square faces.",
+    "why": "In this assignment all four L-shaped three-face boundaries are balanced, yet no one- or two-face boundary is balanced. Those four simultaneous balance conditions force zero circulation in characteristic zero. This changes several overlapping long circuits at once and tests a rank-nine gamma quartic outside the binary corank-four census.",
+    "compute": "Append a gain row to the reduced oriented incidence matrix of the grid and add a column p supported only in that row, with entry 1. The 13 simple cycles have gains given, up to sign, by the sums over their enclosed faces. Enumerate the flats of these 13 four-entry indicator vectors over Q, F2 and F3: a flat records exactly which sums vanish for a gain vector, allowing a field extension if needed. These characteristics suffice because every nonzero minor has absolute value at most three. For each pattern, rank an edge subset by its graphic rank plus one if it contains an unbalanced cycle; when p is included, use graphic rank plus one regardless. There are only 8192 subsets per pattern. Compute the full H* by Propositions 4.6–4.7 and extract G.",
+    "progress_signal": "If the square-free part of G has fewer negative roots by Sturm count than its degree, gamma positivity certifies a non-real zero. Give face gains realizing that pattern, the exact H*, and the Sturm variations. If every pattern passes, the exclusion covers every gain assignment on this grid over every field."
+  }
+]
