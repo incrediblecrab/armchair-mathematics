@@ -1,0 +1,47 @@
+name: Lean sandbox
+run-name: lean ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Unique tag identifying this run to the caller"
+        required: true
+      code:
+        description: "One Lean file, gzip-compressed then base64-encoded"
+        required: true
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            lean
+            results/erdos-40/lean
+            results/erdos-200/lean
+      - name: Install elan and fetch the pinned Mathlib cache (network on only for this step)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd lean && lake exe cache get > /dev/null
+      - name: Compile the submitted file with networking switched off, 30-minute limit
+        env:
+          CODE: ${{ inputs.code }}
+        run: |
+          cd lean
+          printf '%s' "$CODE" | base64 -d | gunzip > Submitted.lean
+          LAKE="$(command -v lake)"
+          set +e
+          # shellcheck disable=SC2024  # the output file is meant to be written by the runner user, not root
+          sudo unshare --net -- sudo -u "$(id -un)" env PATH="$PATH" HOME="$HOME" timeout 1800 "$LAKE" env lean Submitted.lean > "$RUNNER_TEMP/out.txt" 2>&1
+          echo "[exit $?]" >> "$RUNNER_TEMP/out.txt"
+          tail -c 3000 "$RUNNER_TEMP/out.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.tag }}
+          path: ${{ runner.temp }}/out.txt
+          retention-days: 90
