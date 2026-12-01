@@ -1,0 +1,212 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints.
+
+You are an experimenter. Test exactly one hypothesis, below, by exact computation. Each turn, reply with EITHER exactly one ```python fenced block to run OR a reply whose first line is REPORT: followed by what you computed, the exact results, trends, whether the hypothesis looks promising or dead, and any candidate counterexample stated so someone else can rebuild it from scratch. At most 6 turns; the last must be REPORT.
+
+===== HYPOTHESIS =====
+{
+ "idea": "Vary the number of large hyperplanes in the rank-seven polynomial-graph paving matroids.",
+ "why": "Only flags reaching rank six change. One quartic sign calculation tests up to q\u2076 distinct matroids at once, without constructing their flat lattices.",
+ "compute": "For prime q\u22657 select the first m degree-at-most-five polynomials over F_q in lexicographic coefficient order, 1\u2264m\u2264q\u2076. Their graphs in F_q\u00b2 are hyperplanes, together with all six-sets not contained in a selected graph; distinct graphs meet in at most five points. Start with Boolean subset-flag counts through rank six on q\u00b2 points. For a flag ending at rank six, add m times the difference between the lower flag count in a q-set and binom(q,6) times that in a six-set. Transform these counts to the cubic \u0393.",
+ "progress_signal": "At each q, isolate the negative intervals of disc(\u0393) as a polynomial of degree at most four in m. An integer in such an interval gives an explicit matroid and a negative cubic discriminant; if no interval contains an admissible integer, all m at that q are cleared."
+}
+
+===== NOTES =====
+(none)
+
+===== RESEARCH LOG =====
+Verdict: Conjecture 7.3 is false. The report gives an explicit rank-five matroid at q=32 whose dual Chow polynomial has no real zeros. It is worth independently reproducing the exact coefficients below. The sign can also be checked without trusting those large integers. Rank five is minimal: through rank four, Theorem 4.9 gives a constant or linear gamma polynomial with nonnegative coefficients, so apart from factors 1+x the only possible nonconstant factor is a(1+x)²+bx, with discriminant b(4a+b)≥0.
+
+Why the construction is a matroid: two distinct graph hyperplanes with the same mark intersect in projective vector dimension at most two, since the nonzero difference polynomial has degree at most q². With different marks the bound is three, and there is no shared mark. Thus each old rank-four flat belongs to exactly one final hyperplane: its declared container, if any, or itself. Distinct final hyperplanes intersect in old rank at most three. For every old rank-three flat F and point p outside F, the unique hyperplane containing cl_B(F∪{p}) is the unique cover of F containing p. Below rank three the covers are unchanged. This verifies intersection closure and the flats covering-partition axiom.
+
+Independent sign check at q=32. Write [d:k] for a Gaussian binomial. For a rank-four lattice P put T(P)=(β(123), β(12)+β(13)+β(23), β(2)), where β is inclusion-exclusion of proper-rank flag counts. Let D be the rank-four truncation of B. Theorem 4.9 and splitting flags according to their rank-four member give (a,b,c)=Σ_H T([0,H])−T(L(D)), summing over final hyperplanes. These local flag h-numbers are nonnegative because the lattices are geometric.
+
+Let W_i count rank-i flats of D. The counts in the construction give W₁<2q⁷, W₂<2q¹², W₃<2q¹⁶. The old Möbius value at type (d,s) is (−1)^(d+s) q^binom(d,2), so T₁(L(D))≤W₁+q³W₃. Summing the same Möbius values below one graph hyperplane gives T₁=q³[4:1]. Consequently a≥q¹⁹[4:1]−W₁−q³W₃>q²². An ordinary two-mark hyperplane has T₃=2q+3, whence c≥(2q+3)q¹² binom(q⁴,2)−W₂>q²¹.
+
+For b, put U=[4:2], V=[4:1]. The middle coordinate of T is f₁₂+f₁₃+f₂₃−2(f₁+f₂+f₃)+3. For a graph hyperplane and then ordinary hyperplanes with 0,1,2,3,4 marks, respectively, this gives ((5q+3)U−4V+1, (3q+1)U−4V+3, (3q+1)[3:1]−1, 7q+4, 11, 11). The Gaussian product gives q^(k(d−k))≤[d:k]≤(31/30)q^(k(d−k)). Thus the ordinary counts n₀,n₁,n₂,n₃+n₄ are bounded above by q¹⁶/30, q¹⁹/480, 31q²⁰/60, q¹⁹; the second bound uses V>(1+1/q)q³. Substitution yields 0≤b/q²¹<11/2+4/30+4q/480+8·31/60+11/q²<11. Hence b²−4ac<(121−4q)q⁴²<0. The report also obtains a negative discriminant at q=2²⁰, with floors of (a/q²²,b/q²¹,c/q²¹) equal to (1,8,1); q=2,4,8,16 did not work.
+
+Earlier negative searches remain useful as subclass results, not evidence against this example. Common sign separators certified all tested pencil-deletion densities in PG(5,q), parallel affine slices in PG(6,q), and rank-seven truncations of the columns e_i+j e₀. Shifted discriminants or forward differences certified the plane-extension, truncation, shared-point, direct-sum, and equal-size polynomial-graph paving families in the previous search. For degree-four gamma polynomials, discriminant positivity alone was not sufficient: base-point Sturm counts and nonvanishing leading and constant coefficients were essential. Full projective geometries were certified for all field orders through rank 32 and for q=2,3 through rank 48. The graphic search covered 2,455 parameter triples, not all graphic matroids.
+
+Priority: reproduce the q=32 triple with the incidence recurrence below, independently of flag inversion. For a smaller example, vary the number of marks or thin the graph family while preserving the intersection bound. The useful structural signal is that the numerous marked graph hyperplanes make a exceed q²² while b stays below 11q²¹; common root separation from the earlier families does not survive this construction.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]
+
+===== YOUR TURN 1 =====
+```python
+from math import comb, prod
+from itertools import product
+import sympy as sp
+
+ranks = [tuple(i + 1 for i in range(6) if mask >> i & 1) for mask in range(64)]
+W = [[0] * 64 for _ in range(4)]
+for S in range(32):
+    if S & (S << 1):
+        continue
+    T = 63 ^ S
+    for U in range(64):
+        if U & ~T == 0:
+            W[S.bit_count()][U] += (-1)**(T.bit_count() - U.bit_count())
+
+def flags(n, R):
+    return prod(comb(b, a) for a, b in zip(R, R[1:] + (n,)))
+
+def gammas(q):
+    f = [flags(q*q, R) for R in ranks]
+    df = [flags(q, R[:-1]) - comb(q, 6)*flags(6, R[:-1])
+          if R and R[-1] == 6 else 0 for R in ranks]
+    def transform(v):
+        return tuple(sum(a*b for a, b in zip(row, v)) for row in W)
+    A, L = transform(f), transform(df)
+    assert A[0] == comb(q*q - 1, 6) and L[0] == -comb(q - 1, 6)
+    return A, L
+
+# Ordinary power coefficients of disc_z(sum_i (A_i + y B_i) z^i).
+def mixed_disc(A, B):
+    terms = [(1, (1,1,2,2)), (-4, (0,2,2,2)), (-4, (1,1,1,3)),
+             (-27, (0,0,3,3)), (18, (0,1,2,3))]
+    out = [0]*5
+    for k, indices in terms:
+        for choices in product(range(2), repeat=4):
+            out[sum(choices)] += k*prod((A,B)[b][i] for i,b in zip(indices,choices))
+    return out
+
+def differences(v):
+    out = []
+    while v:
+        out.append(v[0])
+        v = [b-a for a,b in zip(v,v[1:])]
+    return out
+
+# B is the endpoint at m=q^6. With m=q^6*y/(1+y), the discriminant
+# multiplied by (1+y)^4 is the quartic with coefficients mixed_disc(A,B).
+# Each coefficient is polynomial in q of degree <=48. Forward differences
+# at q=7 give its exact coefficients in the binomial(q-7,k) basis.
+rows = []
+for q in range(7, 57):
+    A, L = gammas(q)
+    B = tuple(a + q**6*l for a,l in zip(A,L))
+    rows.append((*mixed_disc(A,B), *A, *B))
+    if q == 7:
+        print("q=7: gamma intercept, slope, endpoint:", A, L, B)
+        print("q=7: disc in m, ascending coefficients:", mixed_disc(A,L))
+
+certified = True
+for name, col in zip([f"D{j}" for j in range(5)] +
+                     [f"A{i}" for i in range(4)] + [f"B{i}" for i in range(4)],
+                     zip(*rows)):
+    ds = differences(list(col))
+    assert ds[49] == 0
+    deg = max(i for i,c in enumerate(ds) if c)
+    bad = [i for i,c in enumerate(ds) if c < 0]
+    print(name, "degree", deg, "value at 7", ds[0],
+          "min difference through degree", min(ds[:deg+1]), "negative indices", bad)
+    certified &= ds[0] > 0 and not bad
+
+print("strict positivity certificate for every integer q>=7 and real 0<=m<=q^6:", certified)
+if not certified:
+    m = sp.Symbol("m")
+    for q in sp.primerange(7, 1000):
+        A, L = gammas(q)
+        D = sp.Poly.from_list(mixed_disc(A,L)[::-1], m)
+        N = q**6
+        roots = D.intervals(eps=sp.Rational(1,4), inf=0, sup=N)
+        tests = {1, N}
+        for (lo,hi), mult in roots:
+            tests.update(range(int(sp.floor(lo))-1, int(sp.ceiling(hi))+2))
+        neg = next((k for k in sorted(tests) if 1 <= k <= N and D.eval(k) < 0), None)
+        if roots or q in (7,11,997):
+            print("q", q, "isolating intervals in [0,q^6]", roots, "negative integer", neg)
+        if neg is not None:
+            print("witness gamma", tuple(a+neg*l for a,l in zip(A,L)), "disc", D.eval(neg))
+            break
+    else:
+        print("no negative discriminant at any admissible integer for primes 7<=q<1000")
+```
+
+
+===== SANDBOX OUTPUT 1 =====
+q=7: gamma intercept, slope, endpoint: (12271512, 749578279, 3133155311, 851954571) (-1, -114, -720, -272) (12153863, 736166293, 3048448031, 819954043)
+q=7: disc in m, ascending coefficients: [3009680917310748369597673484287613773, -2279324241476961529315341728222, 651222966391181119484325, -83093773560077952, 4032080640]
+D0 degree 48 value at 7 3009680917310748369597673484287613773 min difference through degree 3009680917310748369597673484287613773 negative indices []
+D1 degree 47 value at 7 11770563451557470431428273298166865014 min difference through degree 11770563451557470431428273298166865014 negative indices []
+D2 degree 46 value at 7 17262618614917628585087170228117536729 min difference through degree 17262618614917628585087170228117536729 negative indices []
+D3 degree 45 value at 7 11252135233375072431603753786129613060 min difference through degree 11252135233375072431603753786129613060 negative indices []
+D4 degree 44 value at 7 2750399925175139945289495112380624212 min difference through degree 2750399925175139945289495112380624212 negative indices []
+A0 degree 12 value at 7 12271512 min difference through degree 665280 negative indices []
+A1 degree 12 value at 7 749578279 min difference through degree 37920960 negative indices []
+A2 degree 12 value at 7 3133155311 min difference through degree 153014400 negative indices []
+A3 degree 12 value at 7 851954571 min difference through degree 40582080 negative indices []
+B0 degree 11 value at 7 12153863 min difference through degree 1164240 negative indices []
+B1 degree 11 value at 7 736166293 min difference through degree 56049840 negative indices []
+B2 degree 11 value at 7 3048448031 min difference through degree 205571520 negative indices []
+B3 degree 11 value at 7 819954043 min difference through degree 50727600 negative indices []
+strict positivity certificate for every integer q>=7 and real 0<=m<=q^6: True
+[exit 0]
+
+
+===== TURN 2 of 6 (5 left) =====

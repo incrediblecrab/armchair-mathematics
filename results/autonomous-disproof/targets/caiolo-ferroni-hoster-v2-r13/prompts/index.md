@@ -1,0 +1,72 @@
+# Prompts sent to the model
+
+Rebuilt by `replay.py` from cached answers; the paper text is replaced by its marker (SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9).
+
+| # | Answer file | Prompt SHA-256 | Characters |
+|---:|---|---|---:|
+| 0 | statement.md | 85e780fcb61a0a27 | 118,811 |
+| 1 | e01/orchestrator.md | 37cf9c17736b658f | 9,251 |
+| 2 | e01/area.md | 206ce9f6be11485d | 4,014 |
+| 3 | e01/lenses.md | 94c29c1f9c971070 | 264 |
+| 4 | e01/proposers/p02.md | efd4683169afacf9 | 127,347 |
+| 5 | e01/proposers/p00.md | 0e90d9777a28a966 | 127,336 |
+| 6 | e01/proposers/p01.md | 13ffb036759a06c0 | 127,340 |
+| 7 | e01/proposers/p05.md | b87f99235b298e84 | 127,335 |
+| 8 | e01/proposers/p03.md | fe82bef165b8a8d6 | 127,352 |
+| 9 | e01/proposers/p04.md | 091f17c1ecff99e2 | 127,335 |
+| 10 | e01/proposers/p06.md | a438acf18258f688 | 127,357 |
+| 11 | e01/proposers/p10.md | 0093061732cd3071 | 127,359 |
+| 12 | e01/proposers/p11.md | 06dac60d25ca19c4 | 127,366 |
+| 13 | e01/proposers/p09.md | 81a2b532d1413081 | 127,344 |
+| 14 | e01/proposers/p14.md | efd4683169afacf9 | 127,347 |
+| 15 | e01/proposers/p08.md | 24e45edcb96d8017 | 127,321 |
+| 16 | e01/proposers/p12.md | 0e90d9777a28a966 | 127,336 |
+| 17 | e01/proposers/p07.md | 3445d74214b7f83f | 127,356 |
+| 18 | e01/proposers/p13.md | 13ffb036759a06c0 | 127,340 |
+| 19 | e01/proposers/p16.md | 091f17c1ecff99e2 | 127,335 |
+| 20 | e01/proposers/p20.md | 24e45edcb96d8017 | 127,321 |
+| 21 | e01/proposers/p15.md | fe82bef165b8a8d6 | 127,352 |
+| 22 | e01/proposers/p17.md | b87f99235b298e84 | 127,335 |
+| 23 | e01/proposers/p19.md | 3445d74214b7f83f | 127,356 |
+| 24 | e01/proposers/p18.md | a438acf18258f688 | 127,357 |
+| 25 | e01/proposers/p21.md | 81a2b532d1413081 | 127,344 |
+| 26 | e01/proposers/p22.md | 0093061732cd3071 | 127,359 |
+| 27 | e01/proposers/p23.md | 06dac60d25ca19c4 | 127,366 |
+| 28 | e01/aggregator.md | 8204d3fd09566a9e | 51,554 |
+| 29 | e01/exp02/turn01.md | 0e32f1f814b7704e | 128,482 |
+| 30 | e01/exp02/turn02.md | 2dd7b6fb43d90eb2 | 134,032 |
+| 31 | e01/exp01/turn01.md | 233c070c6fa12ff7 | 128,988 |
+| 32 | e01/exp01/turn02.md | 9dae34ea2c68d594 | 133,569 |
+| 33 | e01/exp01/turn03.md | 52240cf97a28a19f | 136,294 |
+| 34 | e01/exp03/turn01.md | 74c189b1ecd5bedb | 128,681 |
+| 35 | e01/exp03/turn02.md | 721b7202f3a633d3 | 134,037 |
+| 36 | e01/exp04/turn01.md | 36d7985e5efac99a | 128,723 |
+| 37 | e01/exp04/turn02.md | 127c005f63b59d18 | 134,240 |
+| 38 | e01/exp05/turn01.md | 63406aed90f503ca | 128,907 |
+| 39 | e01/exp05/turn02.md | adccd3be8e9e6338 | 134,153 |
+| 40 | e01/exp06/turn01.md | 38641171f4c955a1 | 128,652 |
+| 41 | e01/exp06/turn02.md | 239c4520995c19c5 | 133,144 |
+| 42 | e01/exp07/turn01.md | f3b218a2dca85395 | 128,822 |
+| 43 | e01/exp07/turn02.md | 236bcea11ffa31fa | 135,111 |
+| 44 | e01/exp08/turn01.md | 8fe914c18f94fcc7 | 128,520 |
+| 45 | e01/exp08/turn02.md | a181f02dfae16d07 | 133,389 |
+| 46 | e01/exp10/turn01.md | ec269185f8a92393 | 128,723 |
+| 47 | e01/exp10/turn02.md | 2caf4064f89edb18 | 135,776 |
+| 48 | e01/exp10/turn03.md | e806c08155ae9488 | 141,616 |
+| 49 | e01/exp10/turn04.md | 6ed6a7c96151a2ee | 148,820 |
+| 50 | e01/exp11/turn01.md | b17378c60784aea5 | 128,476 |
+| 51 | e01/exp11/turn02.md | bed0e0dae98e0911 | 132,805 |
+| 52 | e01/exp11/turn03.md | 0fd728442dc74798 | 136,060 |
+| 53 | e01/exp11/turn04.md | 25fbc563062f0277 | 140,347 |
+| 54 | e01/exp11/turn05.md | d4eb8e09689053ef | 148,669 |
+| 55 | e01/exp11/turn06.md | 0c43e4b94c2f954a | 152,253 |
+| 56 | e01/exp09/turn01.md | e8ceff3ffb51d518 | 128,796 |
+| 57 | e01/exp09/turn02.md | d266867d983eb068 | 134,477 |
+| 58 | e01/analyst.md | ed7b4bcbca2937b6 | 35,158 |
+| 59 | e02/orchestrator.md | e998e3e006d66602 | 11,073 |
+| 60 | e02/extremes.md | 4019dd3685276a87 | 129,348 |
+| 61 | e02/exp01/turn01.md | 1fac74901cad89d5 | 134,378 |
+| 62 | e02/exp01/turn02.md | d9d81c9d03a9b48a | 139,295 |
+| 63 | e02/analyst.md | bdcb8368694ff914 | 14,403 |
+| 64 | e02/verifier/turn01.md | 277fe501e99ad94b | 125,307 |
+| 65 | e02/verifier/turn02.md | ae0d182d87023edf | 128,284 |

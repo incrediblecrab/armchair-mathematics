@@ -1,0 +1,227 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints.
+
+You are an experimenter. Test exactly one hypothesis, below, by exact computation. Each turn, reply with EITHER exactly one ```python fenced block to run OR a reply whose first line is REPORT: followed by what you computed, the exact results, trends, whether the hypothesis looks promising or dead, and any candidate counterexample stated so someone else can rebuild it from scratch. At most 10 turns; the last must be REPORT.
+
+===== HYPOTHESIS =====
+{
+ "idea": "Take V=K\u2295K over F_q, where K=F_(q\u2074). Start with the direct sum B of PG(7,q) on the points of V and the free matroid on m marked points e_t indexed by distinct t\u2208K. For each t and each \u03b1,\u03b2,\u03b3\u2208K, let U be the 4-dimensional graph of u\u21a6\u03b1u+\u03b2u^q+\u03b3u^(q\u00b2)+tu^(q\u00b3). Declare the projective points of U together with e_t to be one hyperplane. Keep as other hyperplanes all rank-4 flats of B not contained in a declared hyperplane. Keep all flats of B of ranks 0 through 3 and add the whole ground set as top. For the counterexample take q=2^20 and m=q\u2074, using every t\u2208K.",
+ "why": "This defines a matroid. Two distinct graphs of the same color t intersect in vector dimension at most 2, since their difference polynomial has degree at most q\u00b2. Different colors give intersection dimension at most 3 and share no mark. Thus distinct declared hyperplanes intersect in B-rank at most 3, and every old rank-4 flat lies in exactly one new hyperplane. For any old rank-3 flat F and point p outside it, the old closure of F\u222a{p} selects that unique hyperplane. This gives the covering-partition axiom for flats at rank 3; at lower ranks it is inherited from B. The decisive asymmetry is that one graph hyperplane absorbs many old hyperplanes containing one mark, whereas every old hyperplane containing two marks survives.",
+ "compute": "Write [d:k] for a Gaussian binomial at q, zero for k>d. For the rank-4 truncation of PG(d\u22121,q) plus s free points (empty projective part if d=0), put P=[d:1], L=[d:2], D=[d:3], T=P\u00b7binom(s,2)+binom(s,3). Its required flag triple is J(d,s)=(q\u00b3D+qsL+T\u2212qL\u2212sP\u2212binom(s,2)+P+s\u22121, 2(q\u00b2+q)D+(q\u22121)L+2(q+1)sL+4T\u22122(P+s)+3, L+sP+binom(s,2)\u22121). Indeed these entries are \u03b2\u2081\u2082\u2083, \u03b2\u2082\u2083+\u03b2\u2081\u2083+\u03b2\u2081\u2082, and \u03b2\u2082; the rank-3 flats consist of D projective planes, sL lines with one mark, and T Boolean planes. Flag inclusion-exclusion at rank 4 says to sum J over hyperplanes and subtract J for the truncation of the whole matroid: flags containing rank 4 are counted by their unique last hyperplane. Hence the exact (a,b,c) is \u03a3_{j=0}^4 binom(m,j)[8:4\u2212j]J(4\u2212j,j) \u2212 J(8,m) + m q\u00b9\u00b2 (J(4,1)\u2212J(4,0)\u2212[4:3]J(3,1)). The correction replaces one ordinary projective hyperplane and its [4:3] one-mark hyperplanes by each graph hyperplane.",
+ "progress_signal": "Exact sign certificate at q=2^20, m=q\u2074: a\u2265q\u00b2\u00b2\u221216q\u00b9\u2078>q\u00b2\u00b2/2, c\u2265q\u00b2\u00b9/2\u22128q\u00b9\u00b2>q\u00b2\u00b9/4, and b<512q\u00b2\u00b9. For the first bound, the q\u00b9\u2076 graph hyperplanes each contribute at least q\u2076; for the second, the [8:2]binom(m,2) two-mark hyperplanes each contribute 2q+3. The subtracted J(8,m) costs at most 16q\u00b9\u2078 and 8q\u00b9\u00b2 in those coordinates, respectively, by the displayed formula. For the b bound, group hyperplanes into projective-or-graph, surviving one-mark, two-mark, and at-least-three-mark. Their counts are bounded respectively by 4q\u00b9\u2076, 48q\u00b9\u2077, 2q\u00b2\u2070, 3q\u00b9\u2079, and their individual b contributions by 32q\u2075, 6q\u00b3, 9q, 11. The only count needing cancellation is the one-mark count: per mark it is [8:3]\u2212q\u00b9\u00b2[4:3]=[4:1][4:2](q\u2076+q\u00b2)+[4:3], counting 3-spaces meeting the second K summand nontrivially. All bounds use [d:k]\u22644q^(k(d\u2212k)). Consequently b\u00b2\u22124ac<(2^18\u2212q/2)q^42=\u22122^18 q^42. This certifies four nonreal zeros in the minimum possible degree, 4, without numerical root finding."
+}
+
+===== NOTES =====
+Extremes analysis: {"reduction": "Conjecture 7.3 is false, and rank 5 is the minimum possible rank. The family below gives an explicit rank-5 matroid at q=2^20 whose dual Chow polynomial has no real zeros. By Theorem 4.9, H*(x)=(1+x)^(r\u22121)G(x/(1+x)^2), where G has nonnegative coefficients and positive constant term. Through rank 4, G is at most linear, which forces every zero of H* to be negative. At rank 5, write G(z)=a+bz+cz\u00b2. In flag-h notation, a=\u03b2\u2081\u2082\u2083\u2084, b=\u03b2\u2082\u2083\u2084+\u03b2\u2081\u2083\u2084+\u03b2\u2081\u2082\u2084, and c=\u03b2\u2082\u2084. Failure is exactly b\u00b2<4ac: then G is positive on the real axis and H*(\u22121)=c>0. The exact certificate below gives b\u00b2\u22124ac<\u22122^18 q^42.", "extreme_profiles": "If (a,b,c)\u223c(Aq^u,Bq^v,Cq^w) componentwise, failure is eventual when 2v<u+w; on the boundary it is eventual if B\u00b2<4AC. The construction suppresses flags involving one marked point without suppressing flags involving two. With m\u223c\u03b7q\u2074 marked points, 0<\u03b7\u22641, its profile is a\u223cq\u00b2\u00b2, b\u223c(3+2\u03b7+7\u03b7\u00b2/2)q\u00b2\u00b9, c\u223c\u03b7\u00b2q\u00b2\u00b9. Thus b\u00b2/(4ac) tends to zero, not merely to a value just below one. Within this scaling its leading coefficient is minimized at \u03b7=\u221a(6/7), giving b\u00b2/(4ac)\u223c(2+\u221a42)\u00b2/(4q). The onset is already visible at m\u223c\u03bbq^(7/2): there (a,b,c)\u223c(q\u00b2\u00b2,3q\u00b2\u00b9,(1+\u03bb\u00b2)q\u00b2\u2070), so (b\u00b2\u22124ac)/q\u2074\u00b2 tends to 5\u22124\u03bb\u00b2. These profiles follow from the exact counts below."}
+
+===== RESEARCH LOG =====
+Verdict: No report exhibits a counterexample. The evidence favors Conjecture 7.3, particularly for geometries and matroids assembled from them. The symbolic certificates below cover whole parameter ranges; the graphic search has finite coverage. Neither settles arbitrary matroids.
+
+Reusable exact test. For an interval of rank j set A=(-x)^j and B=(-1)^j. The definitions give the dual kernel K=A⁻¹B and the convolution identity QH*=A, where Q=(xA−B)/(x−1) has interval entry (−1)^j(1+x+⋯+x^j). This computes the dual polynomial directly from flats, without a kernel convention ambiguity. An independent route is H*=(1+x)^(r−1)G(x/(1+x)^2): by Theorem 4.9, the coefficient g_k of G is the sum of β([r−1] minus S) over k-subsets S of [r−2] with no consecutive elements. Here β is subset Möbius inversion of the proper-rank flag counts. The g_k are nonnegative and g_0=|μ(bottom,top)|>0. Each negative G-root gives two negative reciprocal H*-roots; remaining roots are −1. Thus the search is for nonreal G-roots. A positive discriminant suffices for a quadratic or cubic of full degree, not for a quartic.
+
+Reported family-wide certificates:
+
+• Pencil deletion in PG(5,q): delete a codimension-two center and t of its pencil hyperplanes, 0≤t≤q−1. G is affine in t. At both endpoints −9G(−q/3) has strictly positive coefficients in q−2 (respective minima 13 and 1). The common negative test value separates the quadratic roots for every t, even when the discriminant minimum is interior. Adding m generic points on one plane of PG(5,q) also fails: flag counts are quadratic in m, and 4 disc(G) has nonnegative coefficients in q−2,m, giving disc(G)≥19,508,629,504 for q≥2, m≥0.
+
+• Rank-six truncation of PG(4,q) ⊕ U(2,n): disc(G)=A(n−3)^2+B(n−3)+C, with A,B,C strictly positive coefficientwise in q−2. The minimum is 3,048,864,400 at (2,3); balancing the hyperplane types at n=q²+1 moves away from it.
+
+• Shared-point constructions: PG(2,q) 2-summed with PG(3,s); rank-six truncation of the parallel connection of PG(3,q), PG(3,s); and parallel connection of PG(5,q), U(2,m+1). Their shifted discriminants have respectively 91, 166, 295 nonzero coefficients, all positive (q,s≥2; m≥1). For direct sums PG(2,q) ⊕ PG(3,s), PG(6,q) ⊕ U(2,n), AG(6,q) ⊕ U(2,n), every shifted discriminant coefficient is positive (325, 875, 875 coefficients; parameters ≥2). Crucially, base-point Sturm variations are (3,0), (4,0), (4,0). Nonvanishing leading and constant coefficients and discriminant preserve these negative-root counts throughout the quadrant.
+
+• Rank-seven paving matroids on the q² affine points with m selected degree-at-most-five polynomial graphs as large hyperplanes (prime q≥7, 0≤m≤q⁶): only flags ending at rank six change, affinely in m. For endpoint cubics A,B, every coefficient of y^j in disc(A+yB) has strictly positive forward differences at q=7 through degree 48−j (235 entries total). This certifies the whole interpolation, not just its endpoints.
+
+• In PG(6,p), retain the hyperplane at infinity and t parallel affine a-spaces inside one affine (a+1)-space, 0≤a≤5, 1≤t≤p. Counting by smallest affine flag member makes G affine between the one-slice and full-slice cubics E_a,E_(a+1). All 30 coefficients in v of the six discriminants disc(E_a+vE_(a+1)) have nonnegative coefficients in p−2 and positive constants. No intermediate slice density breaks real-rootedness.
+
+• Rank-seven truncation of the rational columns e_i+j e_0 (1≤i≤n, 1≤j≤q; n≥7, q≥3): all 625 coefficients of 720⁴ disc(G) in n−7,q−3 are positive. More informatively, the three roots always occupy separate intervals cut by −1 and −1/5 on the negative axis. Rank-seven truncations of PG(5,q) plus n free points (direct sum, n≥1), and of m copies of U(2,s) plus n triangles (s≥4, m,n≥1, m+n≥4), also have positive cubic discriminants. Exact forward differences are nonnegative with positive constants at origins (q,n)=(2,1) and (s,m,n)=(4,1,3),(4,2,2),(4,3,1), covering all admissible integer parameters.
+
+• Full PG(r−1,q): with H_0=1, H_r=Σ_j [r choose j]_q H_(r−j) ∏_(a=1)^(j−1)(q^a x−1), summing 1≤j≤r. Sturm counts and nonvanishing rescaled discriminants certify r−1 distinct negative roots for every field order through rank 32; fixed q=2,3 were certified through rank 48. No higher rank was certified.
+
+Finite graphic search: 2,455 triples for (K_(a,b)) joined to K_c, including every 2≤a≤b, c≥0 with 7≤a+b+c≤32, and all K_(2,n) for 5≤n≤100. Every tested H* had its full degree in distinct negative roots. For K_(2,5) its ascending coefficients are (31,1096,4921,4921,1096,31). This is not an all-parameter graphic result.
+
+Next directions: The strongest structural signal is common root separation across an entire interpolation, not just positivity at sampled endpoints. For a proof, look for interlacing or common sign separators for refined flag polynomials. For a counterexample search, vary two independent flag contributions: for example, use rank-seven paving hyperplanes of two different sizes with pairwise intersections at most five. Their rank-six flag corrections add, so mixtures are cheap to test and are not cleared by the equal-size graph certificate. Also prioritize asymmetric higher-rank matroids outside product and pencil constructions. Verify any hit by rebuilding H* via QH*=A and comparing the exact negative Sturm count with the degree of H*/gcd(H*,H*′); a repeated negative root alone is not a counterexample.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]
+
+===== YOUR TURN 1 =====
+```python
+from math import comb
+from functools import cache
+import sympy as sp
+
+def experiment(q):
+    m = q**4
+
+    @cache
+    def gauss(d, k):
+        if not 0 <= k <= d:
+            return 0
+        if k == 0 or k == d:
+            return 1
+        return gauss(d-1, k-1) + q**k * gauss(d-1, k)
+
+    # Type (rank, projective vector dimension, number of marks).
+    types = [(r, r-s, s) for r in range(5) for s in range(r+1)]
+    graph = (4, 4, 1)
+    top = (5, 8, m)
+    types += [graph, top]
+    n = len(types)
+    ng = m*q**12
+    hyp = {(4, 4-s, s): comb(m, s)*gauss(8, 4-s) for s in range(5)}
+    hyp[4, 4, 0] -= ng
+    hyp[4, 3, 1] -= ng*gauss(4, 3)
+    hyp[graph] = ng
+    assert min(hyp.values()) >= 0
+
+    # Z[i,j] counts flats of type i below one fixed flat of type j.
+    # Matrix products aggregate incidence convolutions by the intermediate type.
+    Z = [[int(i == j) for j in range(n)] for i in range(n)]
+    for j, (R, D, S) in enumerate(types):
+        for i, (r, d, s) in enumerate(types[:j]):
+            if r < R:
+                Z[i][j] = hyp[types[i]] if r == 4 else gauss(D, d)*comb(S, s)
+
+    mu = [[int(i == j) for j in range(n)] for i in range(n)]
+    for j in range(n):
+        for i in range(j):
+            mu[i][j] = -sum(mu[i][k]*Z[k][j] for k in range(i, j))
+
+    ranks = [t[0] for t in types]
+    def H(x):
+        h = [1] + [0]*(n-1)
+        for j in range(1, n):
+            for i in range(j):
+                if not Z[i][j]:
+                    continue
+                # chi = mu*zeta^rev, so chi^rev = mu^rev*zeta.
+                K = (-1)**(ranks[j]-ranks[i])*sum(
+                    mu[i][k]*x**(ranks[k]-ranks[i])*Z[k][j]
+                    for k in range(i, j+1))
+                reduced, rem = divmod(K, x-1)
+                assert rem == 0
+                h[j] += h[i]*reduced  # H*(-bar K) = I
+        return h[-1]
+
+    # Five distinct evaluations determine the polynomial, whose degree is at most 4.
+    a, c, hm2 = H(0), H(-1), H(-2)
+    b, rem = divmod(a + 4*c - hm2, 2)
+    assert rem == 0
+    def quartic(x):
+        return a*(1+x)**4 + b*x*(1+x)**2 + c*x*x
+    assert all(H(x) == quartic(x) for x in (2, 3))
+
+    # Check the proposed flag-triple calculation independently.
+    def J(d, s):
+        P, L, D = (gauss(d, k) for k in (1, 2, 3))
+        T = P*comb(s, 2) + comb(s, 3)
+        return (q**3*D + q*s*L + T - q*L - s*P - comb(s, 2) + P+s-1,
+                2*(q*q+q)*D + (q-1)*L + 2*(q+1)*s*L + 4*T - 2*(P+s)+3,
+                L + s*P + comb(s, 2)-1)
+    flags = tuple(sum(count*J(d, s)[k] for (_, d, s), count in hyp.items())
+                  - J(8, m)[k] for k in range(3))
+    assert flags == (a, b, c), (q, flags, (a, b, c))
+    return a, b, c
+
+x = sp.symbols("x")
+first_negative = True
+for q in (2, 4, 8, 16, 32, 64, 256, 2**20):
+    a, b, c = experiment(q)
+    delta = b*b - 4*a*c
+    print("q =", q, "sign(delta) =", (delta > 0) - (delta < 0),
+          "floor(100*delta/q^43) =", (100*delta)//q**43)
+    if (delta < 0 and first_negative) or q == 2**20:
+        first_negative = False
+        p = sp.Poly(a*(1+x)**4 + b*x*(1+x)**2 + c*x*x, x)
+        print("gamma =", (a, b, c))
+        print("delta =", delta)
+        print("squarefree degree =", p.sqf_part().degree(),
+              "real roots =", p.count_roots(-sp.oo, sp.oo))
+        print("floors of a/q^22, b/q^21, c/q^21 =",
+              (a//q**22, b//q**21, c//q**21))
+```
+
+
+===== SANDBOX OUTPUT 1 =====
+q = 2 sign(delta) = 1 floor(100*delta/q^43) = 91024
+q = 4 sign(delta) = 1 floor(100*delta/q^43) = 5116
+q = 8 sign(delta) = 1 floor(100*delta/q^43) = 803
+q = 16 sign(delta) = 1 floor(100*delta/q^43) = 18
+q = 32 sign(delta) = -1 floor(100*delta/q^43) = -224
+gamma = (1405486307538418223883163866497024, 371180584979238058222096046358528, 45394531344820923244879350170624)
+delta = -117430542303548018103137705342159346505144713419746443957234565120
+squarefree degree = 4 real roots = 0
+floors of a/q^22, b/q^21, c/q^21 = (1, 9, 1)
+q = 64 sign(delta) = -1 floor(100*delta/q^43) = -319
+q = 256 sign(delta) = -1 floor(100*delta/q^43) = -381
+q = 1048576 sign(delta) = -1 floor(100*delta/q^43) = -400
+gamma = (2839220536004454970454177284624623862217116528597081919528369726555575100208580424964368955023200219107456015193213243937067571871744, 23015374963372012643669315855810006784678370324433486936149339997421928935839327746705559207416635717262429318831541654722183168, 2707694286062416110984077409407373386633199426503089952267402812466132369125487732441013758043241669465700745426969232203055104)
+delta = -30750435181356627781234062689751324696724357337502731470905198410489932692805983913424534889530038786196182730894173160361240078186607802815687847318048733304878486099897513531674197637202764048065927056901558978771063100411122060628435595791312859937667809280
+squarefree degree = 4 real roots = 0
+floors of a/q^22, b/q^21, c/q^21 = (1, 8, 1)
+[exit 0]
+
+
+===== TURN 2 of 10 (9 left) =====

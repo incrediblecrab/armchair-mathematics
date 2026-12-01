@@ -1,0 +1,217 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints.
+
+You are an experimenter. Test exactly one hypothesis, below, by exact computation. Each turn, reply with EITHER exactly one ```python fenced block to run OR a reply whose first line is REPORT: followed by what you computed, the exact results, trends, whether the hypothesis looks promising or dead, and any candidate counterexample stated so someone else can rebuild it from scratch. At most 6 turns; the last must be REPORT.
+
+===== HYPOTHESIS =====
+{
+ "idea": "Truncate rational lines through an omitted common point to rank seven.",
+ "why": "This non-product family has only twelve proper-flat types. It is inexpensive to vary both the number of lines and their length.",
+ "compute": "Use columns e_i+j e\u2080 for 1\u2264i\u2264n, 1\u2264j\u2264q, with n\u22657, q\u22653, and truncate the vector rank at seven. Proper flats are transversals on i\u22646 lines, or unions of s whole lines with 1\u2264s\u22645. Their top-level counts are binom(n,i)q^i and binom(n,s). Inside a transversal use ordinary subset counts; inside a whole-line union use binom(s,i)q^i for transversals and binom(s,t) for smaller whole-line unions. Multiply these counts along flags and transform to \u0393.",
+ "progress_signal": "For fixed line length q, isolate disc(\u0393) in n, including its unbounded sign interval. An integer n\u22657 with negative discriminant certifies failure; q here is a line length, not a field order."
+}
+
+===== NOTES =====
+(none)
+
+===== RESEARCH LOG =====
+Verdict: Conjecture 7.3 is false. The report gives an explicit rank-five matroid at q=32 whose dual Chow polynomial has no real zeros. It is worth independently reproducing the exact coefficients below. The sign can also be checked without trusting those large integers. Rank five is minimal: through rank four, Theorem 4.9 gives a constant or linear gamma polynomial with nonnegative coefficients, so apart from factors 1+x the only possible nonconstant factor is a(1+x)²+bx, with discriminant b(4a+b)≥0.
+
+Why the construction is a matroid: two distinct graph hyperplanes with the same mark intersect in projective vector dimension at most two, since the nonzero difference polynomial has degree at most q². With different marks the bound is three, and there is no shared mark. Thus each old rank-four flat belongs to exactly one final hyperplane: its declared container, if any, or itself. Distinct final hyperplanes intersect in old rank at most three. For every old rank-three flat F and point p outside F, the unique hyperplane containing cl_B(F∪{p}) is the unique cover of F containing p. Below rank three the covers are unchanged. This verifies intersection closure and the flats covering-partition axiom.
+
+Independent sign check at q=32. Write [d:k] for a Gaussian binomial. For a rank-four lattice P put T(P)=(β(123), β(12)+β(13)+β(23), β(2)), where β is inclusion-exclusion of proper-rank flag counts. Let D be the rank-four truncation of B. Theorem 4.9 and splitting flags according to their rank-four member give (a,b,c)=Σ_H T([0,H])−T(L(D)), summing over final hyperplanes. These local flag h-numbers are nonnegative because the lattices are geometric.
+
+Let W_i count rank-i flats of D. The counts in the construction give W₁<2q⁷, W₂<2q¹², W₃<2q¹⁶. The old Möbius value at type (d,s) is (−1)^(d+s) q^binom(d,2), so T₁(L(D))≤W₁+q³W₃. Summing the same Möbius values below one graph hyperplane gives T₁=q³[4:1]. Consequently a≥q¹⁹[4:1]−W₁−q³W₃>q²². An ordinary two-mark hyperplane has T₃=2q+3, whence c≥(2q+3)q¹² binom(q⁴,2)−W₂>q²¹.
+
+For b, put U=[4:2], V=[4:1]. The middle coordinate of T is f₁₂+f₁₃+f₂₃−2(f₁+f₂+f₃)+3. For a graph hyperplane and then ordinary hyperplanes with 0,1,2,3,4 marks, respectively, this gives ((5q+3)U−4V+1, (3q+1)U−4V+3, (3q+1)[3:1]−1, 7q+4, 11, 11). The Gaussian product gives q^(k(d−k))≤[d:k]≤(31/30)q^(k(d−k)). Thus the ordinary counts n₀,n₁,n₂,n₃+n₄ are bounded above by q¹⁶/30, q¹⁹/480, 31q²⁰/60, q¹⁹; the second bound uses V>(1+1/q)q³. Substitution yields 0≤b/q²¹<11/2+4/30+4q/480+8·31/60+11/q²<11. Hence b²−4ac<(121−4q)q⁴²<0. The report also obtains a negative discriminant at q=2²⁰, with floors of (a/q²²,b/q²¹,c/q²¹) equal to (1,8,1); q=2,4,8,16 did not work.
+
+Earlier negative searches remain useful as subclass results, not evidence against this example. Common sign separators certified all tested pencil-deletion densities in PG(5,q), parallel affine slices in PG(6,q), and rank-seven truncations of the columns e_i+j e₀. Shifted discriminants or forward differences certified the plane-extension, truncation, shared-point, direct-sum, and equal-size polynomial-graph paving families in the previous search. For degree-four gamma polynomials, discriminant positivity alone was not sufficient: base-point Sturm counts and nonvanishing leading and constant coefficients were essential. Full projective geometries were certified for all field orders through rank 32 and for q=2,3 through rank 48. The graphic search covered 2,455 parameter triples, not all graphic matroids.
+
+Priority: reproduce the q=32 triple with the incidence recurrence below, independently of flag inversion. For a smaller example, vary the number of marks or thin the graph family while preserving the intersection bound. The useful structural signal is that the numerous marked graph hyperplanes make a exceed q²² while b stays below 11q²¹; common root separation from the earlier families does not survive this construction.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]
+
+===== YOUR TURN 1 =====
+```python
+from functools import cache
+from math import comb, factorial
+from fractions import Fraction
+import sympy as sp
+from sympy.polys.rings import ring
+
+R, u, v = ring("u,v", sp.ZZ)
+n, q = 7 + u, 3 + v
+one, zero = R.one, R.zero
+
+@cache
+def below(kind, s, mask):
+    if not mask:
+        return one
+    d = mask.bit_length()
+    rest = mask ^ (1 << (d - 1))
+    f = zero
+    if d <= s:
+        count = comb(s, d) * (q**d if kind == "W" else 1)
+        f += count * below("T", d, rest)
+    if kind == "W" and 1 <= d - 1 < s:
+        f += comb(s, d - 1) * below("W", d - 1, rest)
+    return f
+
+# B[i] = 720 binom(n,i); the common scale keeps every coefficient integral.
+B = []
+falling = one
+for i in range(7):
+    B.append((720 // factorial(i)) * falling)
+    falling *= n - i
+
+h = [720 * one]
+for mask in range(1, 64):
+    d = mask.bit_length()
+    rest = mask ^ (1 << (d - 1))
+    f = B[d] * q**d * below("T", d, rest)
+    if d >= 2:
+        f += B[d - 1] * below("W", d - 1, rest)
+    h.append(f)
+
+for i in range(6):
+    for m in range(64):
+        if m & (1 << i):
+            h[m] = h[m] - h[m ^ (1 << i)]
+
+# Thm 4.9: complement is in [6], stable set is in [5].
+G = [zero for _ in range(4)]
+for s in range(32):
+    if not (s & (s << 1)):
+        k = s.bit_count()
+        G[k] = G[k] + h[63 ^ s]
+
+d, c, b, a = G
+D = b*b*c*c - 4*a*c**3 - 4*b**3*d - 27*a*a*d*d + 18*a*b*c*d
+
+def summary(P):
+    return (len(P), sum(z < 0 for z in P.values()), min(P.values()), P.get((0, 0), 0))
+
+print("In u=n-7,v=q-3: (#terms,#negative,min nonzero coefficient,constant)")
+for i, p in enumerate(G):
+    print("720 gamma", i, summary(p))
+print("720^4 disc", summary(D), "bidegree", D.degree(u), D.degree(v))
+
+def at(P, U, V):
+    return sum(int(z) * U**i * V**j for (i,j), z in P.items())
+
+print("gamma(7,3), ascending:", [at(p,0,0)//720 for p in G])
+print("disc(7,3):", at(D,0,0)//720**4)
+
+# Look for two simple rational sign separators valid simultaneously on the quadrant.
+rats = sorted({Fraction(j,k) for j in range(1,21) for k in range(1,33)},
+              key=lambda r:(r.numerator+r.denominator, r.denominator, r.numerator))
+pos, neg = [], []
+for r in rats:
+    j, k = r.numerator, r.denominator
+    p = sum((G[i] * ((-j)**i * k**(3-i)) for i in range(4)), zero)
+    if p.get((0,0), 0) > 0 and min(p.values()) > 0:
+        pos.append(r)
+    if p.get((0,0), 0) < 0 and max(p.values()) < 0:
+        neg.append(r)
+pair = next(((p,m) for p in pos for m in neg if p > m), None)
+print("universal separators (-p gives positive, -m negative):", pair)
+
+N = sp.Symbol("N")
+for Q in [3, 4, 10]:
+    coeff = [0] * (D.degree(u) + 1)
+    for (i,j), z in D.items():
+        coeff[i] += int(z) * (Q-3)**j
+    P = sp.Poly.from_list(coeff[::-1], N, domain=sp.ZZ).shift(-7).primitive()[1]
+    iso = P.intervals(eps=sp.Rational(1,100))
+    print("q", Q, "all real disc roots in n (interval,multiplicity):", iso,
+          "sign at +infinity:", sp.sign(P.LC()))
+    for ((lo,hi), _) in iso:
+        for t in range(max(7,int(sp.floor(lo))-1), max(7,int(sp.ceiling(hi))+2)):
+            if P.eval(t) < 0:
+                print("COUNTEREXAMPLE n,q:", t,Q, "gamma:", [at(g,t-7,Q-3)//720 for g in G],
+                      "disc:", at(D,t-7,Q-3)//720**4)
+```
+
+
+===== SANDBOX OUTPUT 1 =====
+In u=n-7,v=q-3: (#terms,#negative,min nonzero coefficient,constant)
+720 gamma 0 (49, 0, 1, 3669840)
+720 gamma 1 (49, 0, 57, 215980560)
+720 gamma 2 (49, 0, 230, 901700640)
+720 gamma 3 (49, 0, 61, 246908880)
+720^4 disc (625, 0, 92311321, 20369271900819710746297062236160000) bidegree 24 24
+gamma(7,3), ascending: [5097, 299973, 1252362, 342929]
+disc(7,3): 75795866067079137233961
+universal separators (-p gives positive, -m negative): (Fraction(1, 1), Fraction(1, 5))
+q 3 all real disc roots in n (interval,multiplicity): [((-1/187, -1/188), 1), ((-1/188, 0), 1), ((0, 1/1054), 1), ((1/1054, 1/1053), 1), ((272/273, 273/274), 1), ((273/274, 1), 1), ((1, 435/434), 1), ((435/434, 434/433), 1), ((77/39, 79/40), 1), ((211/106, 2), 1), ((38/13, 41/14), 1), ((68/23, 71/24), 1), ((5, 5), 4)] sign at +infinity: 1
+q 4 all real disc roots in n (interval,multiplicity): [((-1/1070, -1/1071), 1), ((-1/1071, 0), 1), ((0, 1/6087), 1), ((1/6087, 1/6086), 1), ((1056/1057, 1057/1058), 1), ((1057/1058, 1), 1), ((1, 1702/1701), 1), ((1702/1701, 1701/1700), 1), ((239/120, 241/121), 1), ((241/121, 2), 1), ((110/37, 113/38), 1), ((179/60, 182/61), 1), ((5, 5), 4)] sign at +infinity: 1
+q 10 all real disc roots in n (interval,multiplicity): [((-1/263762, -1/263763), 1), ((-1/263763, 0), 1), ((0, 1/1520910), 1), ((1/1520910, 1/1520909), 1), ((88269/88270, 88270/88271), 1), ((88270/88271, 1), 1), ((1, 143252/143251), 1), ((143252/143251, 143251/143250), 1), ((9095/4548, 9097/4549), 1), ((9097/4549, 2), 1), ((2213/738, 2216/739), 1), ((2630/877, 3), 1), ((5, 5), 4)] sign at +infinity: 1
+[exit 0]
+
+
+===== TURN 2 of 6 (5 left) =====

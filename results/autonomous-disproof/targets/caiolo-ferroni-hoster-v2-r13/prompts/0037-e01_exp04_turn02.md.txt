@@ -1,0 +1,238 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints.
+
+You are an experimenter. Test exactly one hypothesis, below, by exact computation. Each turn, reply with EITHER exactly one ```python fenced block to run OR a reply whose first line is REPORT: followed by what you computed, the exact results, trends, whether the hypothesis looks promising or dead, and any candidate counterexample stated so someone else can rebuild it from scratch. At most 6 turns; the last must be REPORT.
+
+===== HYPOTHESIS =====
+{
+ "idea": "Enlarge one plane of PG(5,q) by m generic points.",
+ "why": "Unlike a line-size perturbation, this changes flag counts on two scales, m and binom(m,2). Only three exact computations per q are needed to recover every gamma coefficient for all m.",
+ "compute": "Add [1:s_i:t_i:0:0:0] with algebraically independent coordinates in the distinguished plane D. A flat either has rational span W containing D and includes all labels, or has rational part W and a label set I with dim(W\u2229D)+|I|<3. Count flags by rational dimension, intersection dimension and nested label sets. Inside W of dimension w with dim(W\u2229D)=s, the count of u-spaces meeting D in dimension v is q^((u\u2212v)(s\u2212v))[s:v]_q[w\u2212s:u\u2212v]_q. Before a flag first spans D it has used at most two labels; afterward there are no label choices. Interpolate each \u03b3 coefficient at m=0,1,2, not the discriminant itself.",
+ "progress_signal": "Isolate the negative intervals of the resulting quartic-or-lower \u0394(q,m)=\u03b3\u2081\u00b2\u22124\u03b3\u2080\u03b3\u2082. A nonnegative integer m in one, together with the specialized quadratic \u0393, certifies failure."
+}
+
+===== NOTES =====
+(none)
+
+===== RESEARCH LOG =====
+Verdict: Conjecture 7.3 is false. The report gives an explicit rank-five matroid at q=32 whose dual Chow polynomial has no real zeros. It is worth independently reproducing the exact coefficients below. The sign can also be checked without trusting those large integers. Rank five is minimal: through rank four, Theorem 4.9 gives a constant or linear gamma polynomial with nonnegative coefficients, so apart from factors 1+x the only possible nonconstant factor is a(1+x)²+bx, with discriminant b(4a+b)≥0.
+
+Why the construction is a matroid: two distinct graph hyperplanes with the same mark intersect in projective vector dimension at most two, since the nonzero difference polynomial has degree at most q². With different marks the bound is three, and there is no shared mark. Thus each old rank-four flat belongs to exactly one final hyperplane: its declared container, if any, or itself. Distinct final hyperplanes intersect in old rank at most three. For every old rank-three flat F and point p outside F, the unique hyperplane containing cl_B(F∪{p}) is the unique cover of F containing p. Below rank three the covers are unchanged. This verifies intersection closure and the flats covering-partition axiom.
+
+Independent sign check at q=32. Write [d:k] for a Gaussian binomial. For a rank-four lattice P put T(P)=(β(123), β(12)+β(13)+β(23), β(2)), where β is inclusion-exclusion of proper-rank flag counts. Let D be the rank-four truncation of B. Theorem 4.9 and splitting flags according to their rank-four member give (a,b,c)=Σ_H T([0,H])−T(L(D)), summing over final hyperplanes. These local flag h-numbers are nonnegative because the lattices are geometric.
+
+Let W_i count rank-i flats of D. The counts in the construction give W₁<2q⁷, W₂<2q¹², W₃<2q¹⁶. The old Möbius value at type (d,s) is (−1)^(d+s) q^binom(d,2), so T₁(L(D))≤W₁+q³W₃. Summing the same Möbius values below one graph hyperplane gives T₁=q³[4:1]. Consequently a≥q¹⁹[4:1]−W₁−q³W₃>q²². An ordinary two-mark hyperplane has T₃=2q+3, whence c≥(2q+3)q¹² binom(q⁴,2)−W₂>q²¹.
+
+For b, put U=[4:2], V=[4:1]. The middle coordinate of T is f₁₂+f₁₃+f₂₃−2(f₁+f₂+f₃)+3. For a graph hyperplane and then ordinary hyperplanes with 0,1,2,3,4 marks, respectively, this gives ((5q+3)U−4V+1, (3q+1)U−4V+3, (3q+1)[3:1]−1, 7q+4, 11, 11). The Gaussian product gives q^(k(d−k))≤[d:k]≤(31/30)q^(k(d−k)). Thus the ordinary counts n₀,n₁,n₂,n₃+n₄ are bounded above by q¹⁶/30, q¹⁹/480, 31q²⁰/60, q¹⁹; the second bound uses V>(1+1/q)q³. Substitution yields 0≤b/q²¹<11/2+4/30+4q/480+8·31/60+11/q²<11. Hence b²−4ac<(121−4q)q⁴²<0. The report also obtains a negative discriminant at q=2²⁰, with floors of (a/q²²,b/q²¹,c/q²¹) equal to (1,8,1); q=2,4,8,16 did not work.
+
+Earlier negative searches remain useful as subclass results, not evidence against this example. Common sign separators certified all tested pencil-deletion densities in PG(5,q), parallel affine slices in PG(6,q), and rank-seven truncations of the columns e_i+j e₀. Shifted discriminants or forward differences certified the plane-extension, truncation, shared-point, direct-sum, and equal-size polynomial-graph paving families in the previous search. For degree-four gamma polynomials, discriminant positivity alone was not sufficient: base-point Sturm counts and nonvanishing leading and constant coefficients were essential. Full projective geometries were certified for all field orders through rank 32 and for q=2,3 through rank 48. The graphic search covered 2,455 parameter triples, not all graphic matroids.
+
+Priority: reproduce the q=32 triple with the incidence recurrence below, independently of flag inversion. For a smaller example, vary the number of marks or thin the graph family while preserving the intersection bound. The useful structural signal is that the numerous marked graph hyperplanes make a exceed q²² while b stays below 11q²¹; common root separation from the earlier families does not survive this construction.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]
+
+===== YOUR TURN 1 =====
+```python
+from functools import cache
+from math import comb
+import sympy as S
+from sympy.polys.rings import ring
+
+R, Q = ring("q", S.ZZ)
+q = Q.as_expr()
+m = S.Symbol("m")
+
+@cache
+def gaussian(n, k):
+    if not 0 <= k <= n:
+        return R.zero
+    if k == 0 or k == n:
+        return R.one
+    return gaussian(n-1, k-1) + Q**k * gaussian(n-1, k)
+
+def rank(A):
+    w, s, i = A
+    return w + max(0, i)
+
+def below(A, B, labels):
+    # Number of B-flats in one A-flat. Index -1 means the flat spans D.
+    w, s, i = A
+    u, v, j = B
+    if not (v <= s and 0 <= u-v <= w-s):
+        return R.zero
+    cap = labels if i == -1 else i
+    if j > cap:
+        return R.zero
+    choices = 1 if j == -1 else comb(cap, j)
+    return choices * Q**((u-v)*(s-v)) * gaussian(s, v) * gaussian(w-s, u-v)
+
+def gamma(labels):
+    states = sorted(((w, s, i)
+                     for s in range(4) for w in range(s, s+4)
+                     for i in ([-1] if s == 3 else range(min(labels, 2-s)+1))),
+                    key=rank)
+    # From the definitions: U=(zeta^rev)^sgn, Z=zeta^sgn, K=U^{-1} Z.
+    # H*=(1-x)(K-x delta)^{-1}=B^{-1} U, B=(Z-x U)/(1-x).
+    # Thus B_XY=(-1)^d(1+x+...+x^d), U_XY=(-x)^d.
+    F = {}
+    for A in states:
+        r = rank(A)
+        f = [R.zero for _ in range(r+1)]
+        if r == 0:
+            f[0] = R.one
+        for T, ft in F.items():
+            d = r-rank(T)
+            if d <= 0:
+                continue
+            weight = (-1)**d * below(A, T, labels)
+            if weight:
+                for k, c in enumerate(ft):
+                    term = weight*c
+                    for j in range(k, k+d+1):
+                        f[j] = f[j] - term
+        F[A] = f
+    top = (6, 3, -1)
+    h = [R.zero for _ in range(7)]
+    for T, ft in F.items():
+        d = 6-rank(T)
+        weight = (-1)**d * below(top, T, labels)
+        for k, c in enumerate(ft):
+            h[d+k] = h[d+k] + weight*c
+    assert not h[6] and h[:6] == h[5::-1]
+    a = h[0]
+    b = h[1]-5*a
+    return a, b, h[2]-10*a-3*b
+
+rows = [gamma(i) for i in range(3)]
+assert rows[0][0] == Q**15
+G = []
+for k in range(3):
+    a, b, c = (row[k] for row in rows)
+    coeff = [v.as_expr() for v in (a, b-a, c-2*b+a)]
+    print("gamma", k, "in basis 1,m,binom(m,2):", [S.factor(v) for v in coeff])
+    G.append(coeff[0] + m*coeff[1] + m*(m-1)*coeff[2]/2)
+D = S.Poly(4*(G[1]**2-4*G[0]*G[2]), m, q, domain=S.ZZ)
+print("q=2 gamma:", [S.factor(v.subs(q, 2)) for v in G])
+print("q=2 discriminant:", S.factor(D.as_expr().subs(q, 2)/4))
+
+# Exact coefficient-positivity certificates, first in powers of m and
+# then in binom(m,j). The latter also tests monotonicity on integers.
+certified = False
+for shift in (0, 2):
+    E = S.Poly(D.as_expr().subs(q, q+shift), m)
+    vals = [E.eval(i) for i in range(5)]
+    differences = []
+    while vals:
+        differences.append(vals[0])
+        vals = [b-a for a, b in zip(vals, vals[1:])]
+    for name, coeffs in (("powers", [E.nth(i) for i in range(5)]),
+                         ("binomial", differences)):
+        pol = [S.Poly(v, q) for v in coeffs]
+        minima = [min(p.coeffs(), default=0) for p in pol]
+        print("q shift", shift, name, "min nonzero coefficients by m-degree:", minima)
+        if min(minima) >= 0 and pol[0].eval(2-shift) > 0:
+            certified = True
+print("Strict positivity certified for all prime powers q and integers m>=0:", certified)
+
+if not certified:
+    fields = [n for n in range(2, 101) if len(S.factorint(n)) == 1]
+    fields += [127, 256, 1024, 65537, 2**24, 2**48]
+    for n in fields:
+        p = S.Poly(D.as_expr().subs(q, n), m)
+        intervals = p.intervals(eps=S.Rational(1, 8))
+        candidates = {0}
+        for (lo, hi), mult in intervals:
+            for z in range(int(S.floor(lo))-1, int(S.ceiling(hi))+2):
+                if z >= 0:
+                    candidates.add(z)
+        hits = sorted(z for z in candidates if p.eval(z) < 0)
+        if hits:
+            z = hits[0]
+            print("COUNTEREXAMPLE q,m:", n, z, "isolated roots of 4*Delta:", intervals)
+            print("gamma:", [v.subs({q:n, m:z}) for v in G], "Delta:", p.eval(z)/4)
+            break
+    else:
+        print("Exact root isolation found no failing integer m for q =", fields)
+```
+
+
+===== SANDBOX OUTPUT 1 =====
+gamma 0 in basis 1,m,binom(m,2): [q**15, q**13*(q + 1), q**12]
+gamma 1 in basis 1,m,binom(m,2): [q**6*(4*q**8 + 7*q**7 + 8*q**6 + 10*q**5 + 8*q**4 + 7*q**3 + 4*q**2 + 3*q + 1), q**4*(q**2 + q + 1)*(4*q**8 + 6*q**7 + 5*q**6 + 5*q**5 + 2*q**4 + q**3 + q + 1), q**3*(10*q**9 + 8*q**8 + 8*q**7 + q**3 + q**2 + q + 1)]
+gamma 2 in basis 1,m,binom(m,2): [q**3*(q + 1)**2*(3*q**8 + 2*q**7 + 6*q**6 + 5*q**5 + 7*q**4 + 4*q**3 + 4*q**2 + 2*q + 1), q**3*(6*q**10 + 17*q**9 + 26*q**8 + 30*q**7 + 25*q**6 + 17*q**5 + 11*q**4 + 9*q**3 + 10*q**2 + 6*q + 3), q**3*(6*q**9 + 16*q**8 + 16*q**7 + 5*q**6 + 4*q**3 + 4*q**2 + 4*q + 1)]
+q=2 gamma: [2048*(m**2 + 11*m + 16), 4*(8207*m**2 + 56613*m + 47344), 4*(9593*m**2 + 45989*m + 31194)]
+q=2 discriminant: 16*(47708385*m**4 + 618949206*m**3 + 2567867257*m**2 + 3150865760*m + 1219289344)
+q shift 0 powers min nonzero coefficients by m-degree: [4, -8, -5, -2, 1]
+q shift 0 binomial min nonzero coefficients by m-degree: [4, 4, 4, 24, 24]
+q shift 2 powers min nonzero coefficients by m-degree: [16, 32, 64, 112, 76]
+q shift 2 binomial min nonzero coefficients by m-degree: [16, 96, 128, 672, 1824]
+Strict positivity certified for all prime powers q and integers m>=0: True
+[exit 0]
+
+
+===== TURN 2 of 6 (5 left) =====

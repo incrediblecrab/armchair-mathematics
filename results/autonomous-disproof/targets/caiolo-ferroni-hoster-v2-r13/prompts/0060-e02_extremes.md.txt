@@ -1,0 +1,96 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+You are the extremes analyst. Do not search small examples. Instead: (1) find the smallest setting (dimension, rank, degree, size) in which the statement can fail at all, and reduce failure there to explicit inequalities in a few underlying statistics; (2) let a family of objects grow with a size parameter and describe each statistic by its growth rate (leading exponent and coefficient), so that the sign of the deciding quantity at the extreme is a condition on growth rates; (3) solve for the extreme growth profiles, or extreme values of the statistics, that make the statement fail or come closest to failing; (4) propose up to four concrete families of objects that realise those profiles, each with an exact plan to compute the deciding quantity as a function of the parameter, so large parameters can be read.
+
+Output only JSON: {"reduction": "...", "extreme_profiles": "...", "families": [{"idea": "...", "why": "...", "compute": "...", "progress_signal": "..."}, ...]}
+
+===== RESEARCH LOG =====
+Verdict: No report exhibits a counterexample. The evidence favors Conjecture 7.3, particularly for geometries and matroids assembled from them. The symbolic certificates below cover whole parameter ranges; the graphic search has finite coverage. Neither settles arbitrary matroids.
+
+Reusable exact test. For an interval of rank j set A=(-x)^j and B=(-1)^j. The definitions give the dual kernel K=A⁻¹B and the convolution identity QH*=A, where Q=(xA−B)/(x−1) has interval entry (−1)^j(1+x+⋯+x^j). This computes the dual polynomial directly from flats, without a kernel convention ambiguity. An independent route is H*=(1+x)^(r−1)G(x/(1+x)^2): by Theorem 4.9, the coefficient g_k of G is the sum of β([r−1] minus S) over k-subsets S of [r−2] with no consecutive elements. Here β is subset Möbius inversion of the proper-rank flag counts. The g_k are nonnegative and g_0=|μ(bottom,top)|>0. Each negative G-root gives two negative reciprocal H*-roots; remaining roots are −1. Thus the search is for nonreal G-roots. A positive discriminant suffices for a quadratic or cubic of full degree, not for a quartic.
+
+Reported family-wide certificates:
+
+• Pencil deletion in PG(5,q): delete a codimension-two center and t of its pencil hyperplanes, 0≤t≤q−1. G is affine in t. At both endpoints −9G(−q/3) has strictly positive coefficients in q−2 (respective minima 13 and 1). The common negative test value separates the quadratic roots for every t, even when the discriminant minimum is interior. Adding m generic points on one plane of PG(5,q) also fails: flag counts are quadratic in m, and 4 disc(G) has nonnegative coefficients in q−2,m, giving disc(G)≥19,508,629,504 for q≥2, m≥0.
+
+• Rank-six truncation of PG(4,q) ⊕ U(2,n): disc(G)=A(n−3)^2+B(n−3)+C, with A,B,C strictly positive coefficientwise in q−2. The minimum is 3,048,864,400 at (2,3); balancing the hyperplane types at n=q²+1 moves away from it.
+
+• Shared-point constructions: PG(2,q) 2-summed with PG(3,s); rank-six truncation of the parallel connection of PG(3,q), PG(3,s); and parallel connection of PG(5,q), U(2,m+1). Their shifted discriminants have respectively 91, 166, 295 nonzero coefficients, all positive (q,s≥2; m≥1). For direct sums PG(2,q) ⊕ PG(3,s), PG(6,q) ⊕ U(2,n), AG(6,q) ⊕ U(2,n), every shifted discriminant coefficient is positive (325, 875, 875 coefficients; parameters ≥2). Crucially, base-point Sturm variations are (3,0), (4,0), (4,0). Nonvanishing leading and constant coefficients and discriminant preserve these negative-root counts throughout the quadrant.
+
+• Rank-seven paving matroids on the q² affine points with m selected degree-at-most-five polynomial graphs as large hyperplanes (prime q≥7, 0≤m≤q⁶): only flags ending at rank six change, affinely in m. For endpoint cubics A,B, every coefficient of y^j in disc(A+yB) has strictly positive forward differences at q=7 through degree 48−j (235 entries total). This certifies the whole interpolation, not just its endpoints.
+
+• In PG(6,p), retain the hyperplane at infinity and t parallel affine a-spaces inside one affine (a+1)-space, 0≤a≤5, 1≤t≤p. Counting by smallest affine flag member makes G affine between the one-slice and full-slice cubics E_a,E_(a+1). All 30 coefficients in v of the six discriminants disc(E_a+vE_(a+1)) have nonnegative coefficients in p−2 and positive constants. No intermediate slice density breaks real-rootedness.
+
+• Rank-seven truncation of the rational columns e_i+j e_0 (1≤i≤n, 1≤j≤q; n≥7, q≥3): all 625 coefficients of 720⁴ disc(G) in n−7,q−3 are positive. More informatively, the three roots always occupy separate intervals cut by −1 and −1/5 on the negative axis. Rank-seven truncations of PG(5,q) plus n free points (direct sum, n≥1), and of m copies of U(2,s) plus n triangles (s≥4, m,n≥1, m+n≥4), also have positive cubic discriminants. Exact forward differences are nonnegative with positive constants at origins (q,n)=(2,1) and (s,m,n)=(4,1,3),(4,2,2),(4,3,1), covering all admissible integer parameters.
+
+• Full PG(r−1,q): with H_0=1, H_r=Σ_j [r choose j]_q H_(r−j) ∏_(a=1)^(j−1)(q^a x−1), summing 1≤j≤r. Sturm counts and nonvanishing rescaled discriminants certify r−1 distinct negative roots for every field order through rank 32; fixed q=2,3 were certified through rank 48. No higher rank was certified.
+
+Finite graphic search: 2,455 triples for (K_(a,b)) joined to K_c, including every 2≤a≤b, c≥0 with 7≤a+b+c≤32, and all K_(2,n) for 5≤n≤100. Every tested H* had its full degree in distinct negative roots. For K_(2,5) its ascending coefficients are (31,1096,4921,4921,1096,31). This is not an all-parameter graphic result.
+
+Next directions: The strongest structural signal is common root separation across an entire interpolation, not just positivity at sampled endpoints. For a proof, look for interlacing or common sign separators for refined flag polynomials. For a counterexample search, vary two independent flag contributions: for example, use rank-seven paving hyperplanes of two different sizes with pairwise intersections at most five. Their rank-six flag corrections add, so mixtures are cheap to test and are not cleared by the equal-size graph certificate. Also prioritize asymmetric higher-rank matroids outside product and pencil constructions. Verify any hit by rebuilding H* via QH*=A and comparing the exact negative Sturm count with the degree of H*/gcd(H*,H*′); a repeated negative root alone is not a counterexample.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]

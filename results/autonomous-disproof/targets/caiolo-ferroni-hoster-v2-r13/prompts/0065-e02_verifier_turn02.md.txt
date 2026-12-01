@@ -1,0 +1,175 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints.
+
+You independently verify a claimed counterexample. Do not trust the claim: rebuild the object from the construction alone, compute everything from the paper's definitions with your own exact code, and decide. Each turn, reply with EITHER one ```python fenced block OR a reply whose first line is VERDICT: followed by JSON {"refutes": true|false, "reason": "...", "certificate": "..."}. At most 8 turns; the last must be VERDICT.
+
+===== CLAIMED CONSTRUCTION =====
+Take q=32, K=GF(q⁴), m=q⁴. Over GF(q), regard V=K⊕K as eight-dimensional. Let B be PG(7,q) on the one-dimensional subspaces of V, direct-summed with the free matroid on marks {e_t:t∈K}. For each α,β,γ,t∈K form the graph subspace of u↦αu+βu^q+γu^(q²)+tu^(q³). Declare its projective points together with e_t to be a hyperplane. Also retain as hyperplanes all rank-four flats of B not contained in any declared hyperplane. The other flats are precisely the old flats of ranks 0–3 and the whole ground set, ordered by inclusion; the resulting matroid has rank five.
+
+===== CLAIMED CERTIFICATE (do not trust) =====
+H*(x)=a(1+x)⁴+b x(1+x)²+c x², with a=1405486307538418223883163866497024, b=371180584979238058222096046358528, c=45394531344820923244879350170624. Then b²−4ac=−117430542303548018103137705342159346505144713419746443957234565120. Thus 4aH*=(2a(1+x)²+bx)²+(4ac−b²)x² is strictly positive on the real axis, including at zero.
+
+Exact reconstruction from the definitions: index types by (new rank r, vector dimension d, mark count s). Old proper types have r=d+s≤4; the graph type is (4,4,1), and the top is (5,8,m). Let Z_ij count type-i flats below a fixed type-j flat. Use diagonal 1, zero for other non-increasing ranks, and [d_j:d_i] binom(s_j,s_i) for increasing ranks, except for hyperplanes below the top. There are N=q¹⁶ graph hyperplanes. For ordinary hyperplanes with s marks start with [8:4−s] binom(m,s); subtract N at s=0 and N[4:3] at s=1. With h=r_j−r_i, set A_ij=Z_ij(−x)^h and Q_ij=Z_ij(−1)^h(1+x+⋯+x^h) on supported entries. The defining reversed, sign-twisted kernel gives H*=(Q⁻¹A)_{bottom,top}. Using the rank-five gamma form, integer triangular solves at x=0,−1,1 recover a=H*(0), c=H*(−1), b=(H*(1)−16a−c)/4.
+
+===== PAPER =====
+[PAPER: the text of caiolo-ferroni-hoster-v2-r13/paper.txt, first 400,000 characters; full file SHA-256 ae87d413461bdc54312eec1eed6c43068b7c6b0d506e785609982ad0d46f25c9]
+
+===== YOUR TURN 1 =====
+```python
+from functools import cache
+from itertools import accumulate
+from math import comb
+from sympy import Poly, ZZ, symbols
+
+q = 32
+m = q**4
+N = m**4
+x = symbols("x")
+X = Poly(x, x, domain=ZZ)
+one = X**0
+zero = 0 * X
+
+@cache
+def gaussian(n, k):
+    if not 0 <= k <= n:
+        return 0
+    if k == 0 or k == n:
+        return 1
+    return gaussian(n-1, k-1) + q**k * gaussian(n-1, k)
+
+@cache
+def old_flags(d, s, ranks):
+    if not ranks:
+        return 1
+    r = ranks[-1]
+    return sum(gaussian(d, k) * comb(s, r-k) * old_flags(k, r-k, ranks[:-1])
+               for k in range(max(0, r-s), min(r, d)+1))
+
+def new_flags(ranks):
+    count = old_flags(8, m, ranks)
+    if 4 in ranks:
+        # Distinct marked graphs share no old rank-4 flat: a difference
+        # has kernel dimension <=3, or <=2 when the mark is shared.
+        # Remove flags ending at absorbed flats, then add the graph flags.
+        count += N * (old_flags(4, 1, ranks[:-1]) - old_flags(4, 1, ranks))
+    return count
+
+def compositions(n):
+    if n == 0:
+        yield ()
+    for k in range(1, n+1):
+        for tail in compositions(n-k):
+            yield (k,) + tail
+
+# A word w denotes the incidence function counting chains with rank
+# jumps w. Convolution concatenates words, since the split flat is unique.
+words = [w for n in range(6) for w in compositions(n)]
+
+def multiply(a, b):
+    return {w: sum((a[w[:i]] * b[w[i:]] for i in range(len(w)+1)), zero)
+            for w in words}
+
+def inverse(a):
+    assert a[()] in (one, -one)
+    b = {(): a[()]}
+    for w in words[1:]:
+        b[w] = -b[()] * sum((a[w[:i]] * b[w[i:]]
+                              for i in range(1, len(w)+1)), zero)
+    return b
+
+def rev(a):
+    return {w: Poly.from_list([a[w].nth(i) for i in range(sum(w)+1)],
+                              gens=x, domain=ZZ) for w in words}
+
+zeta = {w: one if len(w) <= 1 else zero for w in words}
+chi = multiply(inverse(zeta), rev(zeta))
+kernel = {w: (-1)**sum(w) * p for w, p in rev(chi).items()}
+bar = {w: p.exquo(X-one) if w else -one for w, p in kernel.items()}
+H = {w: -p for w, p in inverse(bar).items()}
+
+P = sum((H[w] * new_flags(tuple(accumulate(w))[:-1])
+         for w in compositions(5)), zero)
+a = P.nth(0)
+b = P.nth(1) - 4*a
+c = P.nth(2) - 6*a - 2*b
+assert P == a*(one+X)**4 + b*X*(one+X)**2 + c*X**2
+print("coefficients, low to high:", P.all_coeffs()[::-1])
+print("a, b, c:", a, b, c)
+print("b^2 - 4ac:", b*b - 4*a*c)
+print("real root count (exact):", P.count_roots())
+```
+
+
+===== SANDBOX OUTPUT 1 =====
+coefficients, low to high: [1405486307538418223883163866497024, 5993125815132910953754751512346624, 9220673546533806382988054641869824, 5993125815132910953754751512346624, 1405486307538418223883163866497024]
+a, b, c: 1405486307538418223883163866497024 371180584979238058222096046358528 45394531344820923244879350170624
+b^2 - 4ac: -117430542303548018103137705342159346505144713419746443957234565120
+real root count (exact): 0
+[exit 0]
+
+
+===== TURN 2 of 8 (7 left) =====

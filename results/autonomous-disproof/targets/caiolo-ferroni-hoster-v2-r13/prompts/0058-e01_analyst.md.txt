@@ -1,0 +1,328 @@
+Research goal: decide whether the following statement from the paper below is false, by finding an explicit counterexample. A counterexample counts only with an explicit object (or an explicit family and parameter) and an exact certificate computed from the paper's definitions. It is entirely possible that the statement is true; if the evidence points that way, say so.
+
+===== STATEMENT =====
+> **Conjecture 7.3** For every matroid \(\mathrm M\), the dual Chow polynomial of \(\mathrm L(\mathrm M)\) has only nonpositive real zeros.
+
+- **Matroid notation (§6.1):** “Let \(\mathrm M\) be a matroid of rank \(r\) on the ground set \(E\). We write \(\mathrm L(\mathrm M)\) for its lattice of flats, and we abbreviate
+  \[
+  \mathrm H^*_{\mathrm M}(x):=\mathrm H^*_{\mathrm L(\mathrm M)}(x).
+  \]”
+
+- **Choice of kernel (§4):** “In this section we shall be concerned only with the case in which \(\kappa=\chi\) is the characteristic function of \((P,\rho)\), and all the Chow functions, dual Chow functions, and KLS functions alluded to in this section refer only to this case.”
+
+- **Dual Chow polynomial (Definition 3.1):** “Let \(\kappa\) be a \((P,\rho)\)-kernel on a poset of rank \(r\). The dual Chow function associated to \(\kappa\), denoted by \(\mathrm H^*\), is the Chow function associated with the kernel \((\kappa^{\mathrm{rev}})^{\mathrm{sgn}}\). If \(P\) is bounded, we call
+  \[
+  \mathrm H^*_P(x)=\mathrm H^*_{\hat 0\hat 1}(x)
+  \]
+  the dual \(\kappa\)-Chow polynomial of \(P\).”
+
+- **Chow function (§2.3, Definition 2.4):** “Then, one defines the object \(\bar\kappa\in\mathrm I_\rho(P)\) by
+  \[
+  \bar\kappa_{st}(x)=
+  \begin{cases}
+  \dfrac{1}{x-1}\kappa_{st}(x)&\text{if }s<t\\
+  -1&\text{if }s=t.
+  \end{cases}
+  \]”
+  “Let \(\kappa\) be a \((P,\rho)\)-kernel. The Chow function associated to \(\kappa\), or the \(\kappa\)-Chow function, is defined as the element \(\mathrm H\in\mathrm I_\rho(P)\) defined by
+  \[
+  \mathrm H=-(\bar\kappa)^{-1}.
+  \]”
+
+- **Characteristic function (Definition 2.8):** “The characteristic function associated with \((P,\rho)\) is the element \(\chi\in\mathrm I_\rho(P)\) defined by
+  \[
+  \chi=\mu\cdot\zeta^{\mathrm{rev}}=\zeta^{-1}\cdot\zeta^{\mathrm{rev}}.
+  \]”
+
+- **Reversal and sign twist (§§2.2, 3.1):** “On this subalgebra there is a natural involution \(a\mapsto a^{\mathrm{rev}}\), defined interval-wise by
+  \[
+  (a^{\mathrm{rev}})_{st}(x)=x^{\rho_{st}}a_{st}(x^{-1}).
+  \]”
+  “For an element \(a\in\mathrm I_\rho(P)\), define its sign twist \(a^{\mathrm{sgn}}\) by
+  \[
+  (a^{\mathrm{sgn}})_{st}(x)=(-1)^{\rho_{st}}a_{st}(x).
+  \]”
+
+- **Kernel (§2.2, Definition 2.2):** “Given a weak rank function \(\rho\) on a locally finite poset \(P\), we consider the following subalgebra of \(\mathrm I(P)\):
+  \[
+  \mathrm I_\rho(P)=\{a\in\mathrm I(P):\deg a_{st}(x)\leq\rho_{st}\text{ for all }s\leq t\text{ in }P\}.
+  \]”
+  “An element \(\kappa\in\mathrm I_\rho(P)\) is said to be a \((P,\rho)\)-kernel if \(\kappa_{ss}(x)=1\) for all \(s\in P\) and \(\kappa^{-1}=\kappa^{\mathrm{rev}}\).”
+
+- **Interval rank (§§2.2, 2.6):** “A weak rank function on \(P\) is a map \(\rho:\operatorname{Int}(P)\to\mathbb Z_{\geq 0}\) such that the following two conditions hold: (i) If \(s<t\), then \(\rho_{st}>0\). (ii) If \(s\leq w\leq t\), then \(\rho_{st}=\rho_{sw}+\rho_{wt}\).” For graded intervals, “\(\rho_{st}\) is the length of a maximal chain in \([s,t]\).”
+
+- **Incidence algebra and convolution (§2.1):** “The set of all closed intervals of \(P\) will be denoted \(\operatorname{Int}(P)\). The incidence algebra of \(P\), which we denote by \(\mathrm I(P)\), is the free \(\mathbb Z[x]\)-module with basis \(\operatorname{Int}(P)\). Equivalently, an element \(a\in\mathrm I(P)\) assigns to each interval \([s,t]\) a polynomial \(a_{st}(x)\in\mathbb Z[x]\).” “The multiplication in \(\mathrm I(P)\) is given by convolution:
+  \[
+  (ab)_{st}(x)=\sum_{s\leq w\leq t}a_{sw}(x)\,b_{wt}(x),\qquad\text{for every }s\leq t\text{ in }P.
+  \]”
+
+- **Zeta and Möbius functions (§2.1):** “A fundamental invertible element in \(\mathrm I(P)\) is given by the zeta function \(\zeta\in\mathrm I(P)\) that is defined by
+  \[
+  \zeta_{st}=1\qquad\text{for all }s\leq t.
+  \]
+  Its inverse, known as the Möbius function, is denoted by \(\mu=\zeta^{-1}\).”
+
+
+You are the analyst. Below are the research log and the latest reports. Write the updated research log (established facts with exact evidence, dead ends and why, strongest signals, most promising next directions; under 1,500 words; it is the team's only memory), and say whether any report contains a candidate counterexample worth independent verification.
+
+Output only JSON: {"log": "...", "candidate": null or {"construction": "<everything needed to rebuild it>", "claimed_certificate": "..."}}
+
+===== RESEARCH LOG =====
+Verdict: Conjecture 7.3 is false. The report gives an explicit rank-five matroid at q=32 whose dual Chow polynomial has no real zeros. It is worth independently reproducing the exact coefficients below. The sign can also be checked without trusting those large integers. Rank five is minimal: through rank four, Theorem 4.9 gives a constant or linear gamma polynomial with nonnegative coefficients, so apart from factors 1+x the only possible nonconstant factor is a(1+x)²+bx, with discriminant b(4a+b)≥0.
+
+Why the construction is a matroid: two distinct graph hyperplanes with the same mark intersect in projective vector dimension at most two, since the nonzero difference polynomial has degree at most q². With different marks the bound is three, and there is no shared mark. Thus each old rank-four flat belongs to exactly one final hyperplane: its declared container, if any, or itself. Distinct final hyperplanes intersect in old rank at most three. For every old rank-three flat F and point p outside F, the unique hyperplane containing cl_B(F∪{p}) is the unique cover of F containing p. Below rank three the covers are unchanged. This verifies intersection closure and the flats covering-partition axiom.
+
+Independent sign check at q=32. Write [d:k] for a Gaussian binomial. For a rank-four lattice P put T(P)=(β(123), β(12)+β(13)+β(23), β(2)), where β is inclusion-exclusion of proper-rank flag counts. Let D be the rank-four truncation of B. Theorem 4.9 and splitting flags according to their rank-four member give (a,b,c)=Σ_H T([0,H])−T(L(D)), summing over final hyperplanes. These local flag h-numbers are nonnegative because the lattices are geometric.
+
+Let W_i count rank-i flats of D. The counts in the construction give W₁<2q⁷, W₂<2q¹², W₃<2q¹⁶. The old Möbius value at type (d,s) is (−1)^(d+s) q^binom(d,2), so T₁(L(D))≤W₁+q³W₃. Summing the same Möbius values below one graph hyperplane gives T₁=q³[4:1]. Consequently a≥q¹⁹[4:1]−W₁−q³W₃>q²². An ordinary two-mark hyperplane has T₃=2q+3, whence c≥(2q+3)q¹² binom(q⁴,2)−W₂>q²¹.
+
+For b, put U=[4:2], V=[4:1]. The middle coordinate of T is f₁₂+f₁₃+f₂₃−2(f₁+f₂+f₃)+3. For a graph hyperplane and then ordinary hyperplanes with 0,1,2,3,4 marks, respectively, this gives ((5q+3)U−4V+1, (3q+1)U−4V+3, (3q+1)[3:1]−1, 7q+4, 11, 11). The Gaussian product gives q^(k(d−k))≤[d:k]≤(31/30)q^(k(d−k)). Thus the ordinary counts n₀,n₁,n₂,n₃+n₄ are bounded above by q¹⁶/30, q¹⁹/480, 31q²⁰/60, q¹⁹; the second bound uses V>(1+1/q)q³. Substitution yields 0≤b/q²¹<11/2+4/30+4q/480+8·31/60+11/q²<11. Hence b²−4ac<(121−4q)q⁴²<0. The report also obtains a negative discriminant at q=2²⁰, with floors of (a/q²²,b/q²¹,c/q²¹) equal to (1,8,1); q=2,4,8,16 did not work.
+
+Earlier negative searches remain useful as subclass results, not evidence against this example. Common sign separators certified all tested pencil-deletion densities in PG(5,q), parallel affine slices in PG(6,q), and rank-seven truncations of the columns e_i+j e₀. Shifted discriminants or forward differences certified the plane-extension, truncation, shared-point, direct-sum, and equal-size polynomial-graph paving families in the previous search. For degree-four gamma polynomials, discriminant positivity alone was not sufficient: base-point Sturm counts and nonvanishing leading and constant coefficients were essential. Full projective geometries were certified for all field orders through rank 32 and for q=2,3 through rank 48. The graphic search covered 2,455 parameter triples, not all graphic matroids.
+
+Priority: reproduce the q=32 triple with the incidence recurrence below, independently of flag inversion. For a smaller example, vary the number of marks or thin the graph family while preserving the intersection bound. The useful structural signal is that the numerous marked graph hyperplanes make a exceed q²² while b stays below 11q²¹; common root separation from the earlier families does not survive this construction.
+
+===== REPORTS =====
+===== REPORT on {"idea": "Delete a pencil of hyperplanes from PG(5,q), including the Bose\u2013Burton boundary case.", "why": "One quadratic inequality tests every pencil size at a fixed field order. The same calculation covers PG(5,q) minus PG(3,q), so it needs no separate search.", "compute": "Fix a codimension-t =====
+REPORT:
+
+**No member of this family is a counterexample.** For every prime power \(q\ge2\) and every \(0\le t\le q-1\), including deletion of \(D\) alone, the dual Chow polynomial has only negative real zeros. The key certificate is a single inequality valid for every pencil size: \(\Gamma_t(-q/3)<0\).
+
+I computed \(H^*\) from the incidence-algebra definitions. Write \({n\brack j}_q\) for a Gaussian binomial. The upper-triangular matrix \(Z\) counting rank-\(j\) flats above a fixed rank-\(i\) flat has \(Z_{00}=1\) and
+\[
+Z_{0j}={6\brack j}_q-t{5\brack j}_q+(t-1){4\brack j}_q\quad(j>0),
+\qquad Z_{ij}={6-i\brack j-i}_q\quad(1\le i\le j).
+\]
+Indeed, at least two directions survive in the quotient by \(D\), so every subspace not contained in the deleted locus is spanned by its retained points. Thus every superspace of a nonempty flat survives.
+
+To reproduce the calculation, set \(U=Z^{-1}\), \(K_{ii}=1\), and
+\[
+K_{ij}=\frac{(-1)^{j-i+1}}{x-1}\sum_{k=i}^j U_{ik}Z_{kj}x^{k-i}\quad(i<j).
+\]
+Then \(H^*=(K^{-1})_{06}\). Extract \(\Gamma_t(z)=a+bz+cz^2\) by writing \(H^*=a(1+x)^5+bx(1+x)^3+cx^2(1+x)\). Only the off-diagonal first row depends on \(t\), and it does so affinely throughout both inversions. Hence it suffices to check \(F_t(q)=-9\Gamma_t(-q/3)\) at the two endpoints.
+
+| \(t\) | \((a,b,c)\) at \(q=2\) | \(\deg F_t\) | Smallest coefficient of \(F_t(2+u)\), from constant through leading |
+|---|---:|---:|---:|
+| \(0\) | \((19530,133820,106838)\) | 14 | 13 |
+| \(q-1\) | \((9765,81252,78335)\) | 15 | 1 |
+
+Both endpoint polynomials are therefore strictly positive for every \(q\ge2\), proving the certificate for all \(t\). Moreover, \(a=(q-t)\prod_{i=2}^{5}(q^i-1)>0\). Since \(\Gamma_t\) has nonnegative coefficients by Theorem 4.9 and degree at most two, its negative value at \(-q/3\) forces all its zeros to be real and negative. Each such zero \(z\) gives two negative real solutions of \(x/(1+x)^2=z\); the remaining zeros of \(H^*\) are at \(-1\).
+
+The discriminant minimum does move into the interior as \(q\) grows: for \(q=16,64,1024\), the minimizing \(t\) is respectively \(14,52,820\). The common sign certificate rules out those interior minima as well. This clears the pencil-deletion hypothesis, not Conjecture 7.3 in general.
+
+
+===== REPORT on {"idea": "Balance the two hyperplane types in Tr\u2086(PG(4,q) \u2295 U\u2082,\u2099).", "why": "The competing hyperplane counts coincide at n=q\u00b2+1. This gives a specific scale to test, while the full line-size search still costs only a quadratic inequality.", "compute": "For each flag of prope =====
+REPORT:
+
+**The entire proposed family satisfies Conjecture 7.3.** For \(M=\operatorname{Tr}_6(\mathrm{PG}(4,q)\oplus U_{2,n})\), the negative interval of \(\Delta(q,n)\) is empty for every prime power \(q\ge2\) and every \(n\ge3\). At each fixed \(q\), the discriminant is strictly increasing in \(n\): balancing at \(n=q^2+1\) moves it *away* from its minimum.
+
+I computed all 32 proper-rank flag counts by summing Gaussian subspace-flag counts over compatible line ranks, with weight \(n\) exactly when line rank 1 occurs. Boolean inclusion–exclusion gives the flag \(h\)-vector \(\beta\); Theorem 4.9 then gives \(\gamma_k=\sum_S\beta([5]\setminus S)\) over stable \(k\)-subsets \(S\subseteq[4]\).
+
+The exact sign certificate is below. Write \(z=n-3\) and \(\Delta=\gamma_1^2-4\gamma_0\gamma_2=A(q)z^2+B(q)z+C(q)\). The last column is the minimum over **all** coefficients from degree zero through the stated degree.
+
+| Polynomial \(p(q)\) | Degree | \(p(2)\) | Smallest coefficient of \(p(2+u)\) |
+|---|---:|---:|---:|
+| \(\Delta(q,q^2+1)\) | 24 | 8,996,075,664 | 16 |
+| \(A(q)\) | 20 | 393,439,632 | 16 |
+| \(B(q)\) | 20 | 2,186,726,368 | 96 |
+| \(C(q)\) | 20 | 3,048,864,400 | 144 |
+
+Thus the global minimum is **\(\Delta(2,3)=3,048,864,400>0\)**. All three \(\gamma_k\) are positive on the admissible range, so the gamma quadratic has two distinct negative roots. Each such root \(y\) gives two negative reciprocal roots of \(H^*_M\) via \(x/(1+x)^2=y\); the fifth root is \(-1\). This rules out the hypothesis as a source of counterexamples, without settling the conjecture for other matroids.
+
+
+===== REPORT on {"idea": "Vary the number of large hyperplanes in the rank-seven polynomial-graph paving matroids.", "why": "Only flags reaching rank six change. One quartic sign calculation tests up to q\u2076 distinct matroids at once, without constructing their flat lattices.", "compute": "For prime q\u22657 sel =====
+REPORT:
+
+**No counterexample exists in the proposed family.** For every prime \(q\ge7\), the cubic discriminant is strictly positive on the entire real interval \(0\le m\le q^6\). Thus there are no negative-discriminant intervals, and every admissible matroid in this family has six distinct negative dual Chow zeros. This rules out the hypothesis, not counterexamples to Conjecture 7.3 elsewhere.
+
+I computed \(\Gamma_{q,m}\) from the flag counts using Theorem 4.9. A flag ending at rank six gains the lower flags in one \(q\)-set and loses those in \(\binom q6\) six-sets per selected graph; all other flag counts are unchanged. For example, at \(q=7\) the coefficients of \(\Gamma_{7,m}\), in ascending order, are exactly
+\[
+(12271512,749578279,3133155311,851954571)-m(1,114,720,272).
+\]
+
+**Certificate for all \(q\).** Let \(A=\Gamma_{q,0}\), \(B=\Gamma_{q,q^6}\), and write \(\operatorname{disc}_z(A(z)+yB(z))=\sum_{j=0}^4D_j(q)y^j\). The flag counts give degree at most 12 in \(q\) for each cubic coefficient, hence at most 48 for each \(D_j\). Exact forward differences at \(q=7\), computed from \(q=7,\ldots,56\), gave \(\deg D_j=48-j\). All 235 differences \(\Delta^kD_j(7)\) for \(0\le k\le48-j\) were strictly positive; the smallest was \(2750399925175139945289495112380624212\). Newton’s expansion in \(\binom{q-7}{k}\) therefore proves \(D_j(q)>0\) for every integer \(q\ge7\). The same check for the coefficients of \(A\) and \(B\) gave strictly positive differences through their degrees, with minimum \(665280\).
+
+For \(m<q^6\), set \(y=m/(q^6-m)\). Affine dependence on \(m\) gives \(\Gamma_{q,m}=(A+yB)/(1+y)\), so its discriminant is \(\sum_jD_j(q)y^j/(1+y)^4>0\); at \(m=q^6\) it is \(D_4(q)>0\). Its coefficients are positive, so its three distinct real roots are all negative. Each such root \(z\) gives two distinct negative roots of \(H^*\) via \(x/(1+x)^2=z\).
+
+
+===== REPORT on {"idea": "Enlarge one plane of PG(5,q) by m generic points.", "why": "Unlike a line-size perturbation, this changes flag counts on two scales, m and binom(m,2). Only three exact computations per q are needed to recover every gamma coefficient for all m.", "compute": "Add [1:s_i:t_i:0:0:0] with algeb =====
+REPORT: The generic-plane extension gives **no counterexample**. For every prime power \(q\ge2\) and every integer \(m\ge0\), its rank-six dual Chow polynomial has five distinct negative real zeros. This rules out the proposed family, not a counterexample from another family.
+
+Write \(H^*(x)=(1+x)^5\Gamma(x/(1+x)^2)\), with \(\Gamma(z)=\gamma_0+\gamma_1z+\gamma_2z^2\). I computed the three coefficients from the incidence-algebra definitions: with \(Z=\zeta^{\mathrm{sgn}}\) and \(U=(\zeta^{\mathrm{rev}})^{\mathrm{sgn}}\), those definitions give
+\[
+H^*=\left(\frac{Z-xU}{1-x}\right)^{-1}U.
+\]
+I evaluated this triangular inverse by flat type for \(m=0,1,2\), keeping \(q\) symbolic. Interpolation in \(1,m,\binom m2\) is exact: before a flag first spans the distinguished plane, its nested label sets use at most two labels; afterward there are no label choices. For example, the resulting constant gamma coefficient is
+\[
+\gamma_0=q^{15}+q^{13}(q+1)m+q^{12}\binom m2.
+\]
+
+**Exact sign certificate.** Let \(\Delta=\gamma_1^2-4\gamma_0\gamma_2\) and write \(4\Delta(2+s,m)=\sum_{j=0}^4 c_j(s)m^j\). In order \(j=0,\ldots,4\), the smallest nonzero integer coefficients of the five \(c_j(s)\) are respectively
+\[
+16,\quad 32,\quad 64,\quad 112,\quad 76.
+\]
+Thus every monomial coefficient is nonnegative. At \(q=2\) the exact gamma vector is
+\[
+\bigl(2048(m^2+11m+16),\;
+4(8207m^2+56613m+47344),\;
+4(9593m^2+45989m+31194)\bigr).
+\]
+Consequently \(\Delta(q,m)\ge\Delta(2,0)=19{,}508{,}629{,}504>0\): **there is no negative discriminant interval even for real \(m\ge0\)**.
+
+For integer \(m\ge0\), all three computed gamma coefficients are positive, so \(\Gamma\) has two distinct negative roots. Each root \(z<0\) gives two distinct negative reciprocal solutions of \(z(1+x)^2=x\); the fifth zero of \(H^*\) is \(-1\).
+
+
+===== REPORT on {"idea": "Use one shared-point flat calculation for projective 2-sums, truncated gluings and a geometry with an attached line.", "why": "Keeping, deleting or truncating at the shared point changes interval weights without requiring a new enumeration method. Start with the rank-six cases, where a qua =====
+REPORT:
+
+**No counterexample occurs in any of the three families.** The exact \(\Gamma\)-discriminant is strictly positive throughout each admissible parameter range. Thus there is no negative-discriminant interval to check for field orders or line sizes. This rules out the shared-point hypothesis as a source of counterexamples, but does not settle Conjecture 7.3 for other matroids.
+
+Let \(D(q,s)=\operatorname{disc}_t\Gamma(t)\), with \(s=m\) for the attached line. The certificate is the expansion of \(D(2+u,s_0+v)\): **every nonzero coefficient is positive**, so the constant shown is an attained global lower bound for \(u,v\ge0\).
+
+| Family | \(s_0\) | \(\Gamma\) coefficients at \((q,s)=(2,2)\), ascending | Positive / nonzero coefficients of shifted \(D\) | \(D(2,s_0)\) |
+|---|---:|---|---:|---:|
+| \(\mathrm{PG}(2,q)\oplus_2\mathrm{PG}(3,s)\) | 2 | \(496,\ 7760,\ 9657\) | 91 / 91 | \(41\,058\,112\) |
+| Rank-six truncation of the point connection of \(\mathrm{PG}(3,q)\) and \(\mathrm{PG}(3,s)\) | 2 | \(7168,\ 104752,\ 121384\) | 166 / 166 | \(7\,492\,659\,456\) |
+| Point connection of \(\mathrm{PG}(5,q)\) and \(U_{2,m+1}\) | 1 | \(65536,\ 1082176,\ 1992704,\ 292860\) | 295 / 295 | \(157\,905\,323\,098\,848\,906\,706\,944\) |
+
+To reproduce the calculation, let \(A_v(T)\) count chains of rank set \(T\) strictly below a fixed flat of type \(v\). Start with \(A_v(\varnothing)=1\). For \(k=\max T\), sum \(N_v(w)A_w(T\setminus\{k\})\) over lower types \(w\) of rank \(k\), where \(N_v(w)\) is the product of the two shared-bit subspace counts. Omit only the shared singleton for the 2-sum; omit all interior ranks \(\ge6\) for the truncation. Subset Möbius inversion of \(A_{\hat1}\) gives the flag \(h\)-vector, and Theorem 4.9 gives \(\Gamma\) by summing \(h([r-1]\setminus S)t^{|S|}\) over stable \(S\subseteq[r-2]\). All calculations were in \(\mathbb Z[q,s]\).
+
+The positive discriminants give real roots for both quadratics and the cubic. Matroid flag \(h\)-nonnegativity precludes positive \(\Gamma\)-roots. Since \(H^*(x)=(1+x)^{r-1}\Gamma(x/(1+x)^2)\), each negative \(\Gamma\)-root gives two negative real \(H^*\)-roots, with any remaining factor coming from \(1+x\).
+
+
+===== REPORT on {"idea": "Search direct products of two geometries, including the projective-line and affine-line variants.", "why": "Independent parameters cost only 20 or 24 rank-pair states. PG(2,q) \u2295 PG(3,s) has the cheaper cubic test; PG(6,q) \u2295 U\u2082,\u2099 and AG(6,q) \u2295 U\u2082,\u2099 have a  =====
+REPORT: No counterexample exists in any of the three proposed families. The exact computation covers **all** prime powers \(q,s\ge2\) and integers \(n\ge2\), not just a finite grid. This rules out the proposed families, but does not settle Conjecture 7.3 for other matroids.
+
+Let \(G(t)=\sum_j\gamma_jt^j\) be the gamma polynomial of \(H^*\). Set \(q=2+u\) and \(s=2+v\) or \(n=2+v\). The table gives the gamma coefficients at \(u=v=0\) in ascending order. The last two columns describe the **full symbolic discriminant** \(D=\operatorname{disc}_t(G)\) for the cubic and \(D=27\operatorname{disc}_t(G)\) for the quartics.
+
+| Matroid | Gamma coefficients at \((2,2)\) | Bidegree of \(D\) in \((u,v)\) | Smallest coefficient of \(D\) |
+|---|---|---:|---:|
+| \(\mathrm{PG}(2,q)\oplus\mathrm{PG}(3,s)\) | \(512,16912,52098,11475\) | \((12,24)\) | \(7537\) |
+| \(\mathrm{PG}(6,q)\oplus U_{2,n}\) | \(2097152,114913280,747999008,833289048,86132160\) | \((124,6)\) | \(357574500\) |
+| \(\mathrm{AG}(6,q)\oplus U_{2,n}\) | \(615195,40552817,318954676,431072567,53983474\) | \((124,6)\) | \(357574500\) |
+
+**Why this certifies every parameter.** Every monomial in each displayed bidegree rectangle has positive coefficient: 325 monomials for the cubic discriminant and 875 for each quartic discriminant. Thus \(D>0\) throughout \(u,v\ge0\). The leading and constant coefficients of \(G\) also have nonnegative shifted coefficients and positive values at the origin. At the origin, the exact Sturm variation pairs \((V(-\infty),V(0))\) are respectively \((3,0),(4,0),(4,0)\). Hence all roots start simple and negative. Along a segment from the origin to any parameter pair, no roots can collide, cross zero, or escape to infinity. This is why the quartic conclusion does **not** rely on the discriminant sign alone.
+
+To reproduce the gamma coefficients, let \(F_{ij}(T)\) count flags of internal ranks \(T\) below a flat of rank pair \((i,j)\). Start with \(F_{ij}(\varnothing)=1\). For \(k=\max T\), use the factor subflat counts \(A_{ih},B_{j\ell}\) from the hypothesis to compute
+\[
+F_{ij}(T)=\sum_{\substack{h+\ell=k\\0\le h\le i,\;0\le\ell\le j}}
+ A_{ih}B_{j\ell}F_{h\ell}(T\setminus\{k\}).
+\]
+At the top rank pair, Boolean Möbius inversion of \(F(T)\) gives the flag \(h\)-vector \(\beta(T)\). Theorem 4.9 then gives \(\gamma_j\) by summing \(\beta([r-1]\setminus S)\) over stable \(j\)-subsets \(S\subseteq[r-2]\).
+
+Finally, \(H^*(x)=(1+x)^{r-1}G(x/(1+x)^2)\). Each negative root \(t\) of \(G\) gives two negative reciprocal roots of \(H^*\): their product is \(1\) and their sum is \(1/t-2<-2\). These account for all \(r-1\) roots in each family.
+
+
+===== REPORT on {"idea": "Retain a full projective hyperplane and parallel affine slices, including unions of hyperplanes from a pencil.", "why": "Slice density gives an affine interpolation of the gamma coefficients, not merely two endpoint tests. Taking the slices themselves to be affine hyperplanes also covers t =====
+REPORT:
+**The parallel-slice family has no counterexample.** The dual Chow polynomial has only negative real zeros for every prime power \(p\), every slice dimension \(0\le a\le5\), and every integer \(1\le t\le p\). This includes both \(a=2\) and the retained hyperplane pencil \(a=5\). The discriminant is strictly positive even throughout the *real* interpolation \(1\le t\le p\), so there are no negative intervals to test for integers. This rules out the hypothesis, not counterexamples among other matroids.
+
+**Exact certificate.** Let \(E_a(p,z)\) be the gamma polynomial for infinity together with one affine \(a\)-space. For each direction \(W\), the number of its cosets meeting the retained slices is constant in \(t\) if \(e\in U+W\), and proportional to \(t\) otherwise. Counting flags by their smallest affine member therefore makes every flag count, and hence every gamma coefficient, affine in \(t\). At \(t=p\) the slices fill an \((a+1)\)-space, so the gamma polynomial is exactly
+\[
+\Gamma_{a,p,t}(z)=\frac{(p-t)E_a(p,z)+(t-1)E_{a+1}(p,z)}{p-1}.
+\]
+I expanded the cubic discriminant over \(\mathbb Z[u,v]\):
+\[
+\operatorname{disc}_z\!\left(E_a(2+u,z)+vE_{a+1}(2+u,z)\right)
+=\sum_{j=0}^4 C_{a,j}(u)v^j.
+\]
+Across all 30 polynomials \(C_{a,j}\), **no coefficient was negative**, and the smallest constant term was \(157905323098848906706944>0\). Thus
+\[
+(p-1)^4\operatorname{disc}_z(\Gamma_{a,p,t})
+=\sum_{j=0}^4 C_{a,j}(p-2)(p-t)^{4-j}(t-1)^j>0
+\]
+on the entire interval, including both endpoints. Since the matroid gamma coefficients are nonnegative, the gamma zeros are real and nonpositive. Each negative gamma zero \(z\) gives two negative dual Chow zeros through \(x=z(1+x)^2\); any remaining zeros are at \(-1\).
+
+**Reproducing the computation.** For one affine \(a\)-space, the number of affine \(k\)-flats meeting it is
+\[
+N_{a,k}=\sum_{j=\max(0,k+a-6)}^{\min(a,k)}
+{a\brack j}_p{6-a\brack k-j}_p\,p^{(a-j)(k-j+1)},
+\]
+where \(j=\dim(U\cap W)\). For each of the 64 rank sets \(R\subseteq[6]\), count its infinity-only flags in dimension six. For each possible smallest affine rank \(r\in R\), add \(N_{a,r-1}\) times the lower flag count in dimension \(r-1\) and the upper flag count in dimension \(7-r\), shifting the upper ranks down by \(r\). Boolean Möbius inversion gives the flag \(h\)-vector; Theorem 4.9 gives \(E_a\). As an interior check, at \((p,a,t)=(3,2,2)\) the gamma coefficients in ascending order were \((258280326,2023023843,1964403252,174606048)\), with discriminant \(815410822311337332688608355379856\) after dividing out their common gcd.
+
+
+===== REPORT on {"idea": "Truncate rational lines through an omitted common point to rank seven.", "why": "This non-product family has only twelve proper-flat types. It is inexpensive to vary both the number of lines and their length.", "compute": "Use columns e_i+j e\u2080 for 1\u2264i\u2264n, 1\u2264j\u2264q, wit =====
+REPORT:
+
+**The proposed family contains no counterexample.** For every integer \(n\ge 7\) and line length \(q\ge 3\), the rank-seven truncation has six distinct, strictly negative dual Chow zeros. This rules out the hypothesis, not counterexamples from other matroids.
+
+I counted flags by multiplying the specified flat-containment counts. With \(f_T\) the number of flags of rank set \(T\) and \(f_\varnothing=1\), Theorem 4.9 gives \(\Gamma(t)=\sum_{k=0}^3\gamma_k t^k\), where
+\[
+\gamma_k=
+\sum_{\substack{S\subseteq[5]\ \mathrm{stable}\\|S|=k}}
+\ \sum_{T\subseteq[6]\setminus S}(-1)^{6-k-|T|}f_T.
+\]
+
+**Exact sign certificate.** In \(u=n-7,\ v=q-3\), the polynomial \(720^4\operatorname{disc}_t(\Gamma)\) has bidegree \((24,24)\). All 625 coefficients are strictly positive; the smallest is \(92{,}311{,}321\). Thus the discriminant is positive throughout the admissible quadrant. At fixed \(q=3,4,10\), exact real-root isolation in \(n\) gives the same largest discriminant zero: \(n=5\), of multiplicity four, with positive sign on \((5,\infty)\). As a numerical-parameter check, at \((n,q)=(7,3)\) the exact result is
+\[
+\Gamma(t)=5097+299973t+1252362t^2+342929t^3,\qquad
+\operatorname{disc}(\Gamma)=75795866067079137233961.
+\]
+
+The cubic roots are uniformly separated: coefficient signs in \(u,v\) certify \(\gamma_3>0\), \(\Gamma(-1)>0\), \(\Gamma(-1/5)<0\), and \(\Gamma(0)>0\). Hence there is one root in each of \((-\infty,-1)\), \((-1,-1/5)\), and \((-1/5,0)\). Since \(H^*(x)=(1+x)^6\Gamma(x/(1+x)^2)\), each such root \(t<0\) gives two distinct negative reciprocal roots of \(H^*\) through \(x=t(1+x)^2\).
+
+
+===== REPORT on {"idea": "Test the remaining rank-seven truncations of direct sums: a projective hyperplane plus free points, and mixtures of long lines and triangles.", "why": "Both use the same coefficient extraction because truncation preserves every flag through rank six. The projective variant has a limiting c =====
+REPORT:
+
+**Neither family contains a counterexample.** For every admissible parameter choice in both rank-seven truncation families, the dual Chow polynomial has **six distinct negative real zeros**. The computation covers the full integer parameter ranges, not just the sampled grids. It does not settle Conjecture 7.3 for other matroids.
+
+I computed the cubic gamma polynomial \(G(t)=\sum_{j=0}^3 g_jt^j\) by Theorem 4.9: for each stable \(S\subseteq[5]\), I added the flag \(h\)-number \(\beta([6]\setminus S)\) to \(g_{|S|}\), using inclusion–exclusion on flag counts. For the projective family, the counts split each rank increment between a Gaussian subspace flag and a subset flag. For the line family, they are the prescribed coefficients of \(L_s^mL_3^n\).
+
+The exact certificate is for \(D=\operatorname{disc}_t G\). At each origin \(o\) below, I computed every coefficient \(c_\alpha=(\Delta^\alpha D)(o)\) in the forward-difference expansion
+\[
+D(o+u)=\sum_\alpha c_\alpha\prod_i\binom{u_i}{\alpha_i}.
+\]
+
+| Parameters | Origin \(o\) | Coordinate degree bounds | Positive \(c_\alpha\) | Zero \(c_\alpha\) | Negative \(c_\alpha\) | \(D(o)\) |
+|---|---|---|---:|---:|---:|---:|
+| Projective \((q,n)\) | \((2,1)\) | \((60,24)\) | 1044 | 481 | 0 | 157905323098848906706944 |
+| Lines \((s,m,n)\) | \((4,1,3)\) | \((24,24,24)\) | 5055 | 10570 | 0 | 26017061898715456 |
+| Lines \((s,m,n)\) | \((4,2,2)\) | \((24,24,24)\) | 5265 | 10360 | 0 | 90990061669357497 |
+| Lines \((s,m,n)\) | \((4,3,1)\) | \((24,24,24)\) | 5401 | 10224 | 0 | 317642318322759376 |
+
+These tables are exhaustive: a projective flag count has \(q\)-degree at most \(\binom62=15\); through rank six, a flag uses at most six free points or six active line blocks. The cubic discriminant is quartic in the gamma coefficients. Thus the displayed degree bounds suffice, and **\(D(o+u)\ge D(o)>0\)** for every nonnegative integer vector \(u\). The three line origins cover exactly \(m,n\ge1,\ m+n\ge4,\ s\ge4\).
+
+Finally, the gamma coefficients are nonnegative, with \(g_0,g_3>0\): ordering a basis first in the flat labeling realizes every descent set of a permutation of that basis. Hence \(D>0\) gives three distinct negative gamma roots. Each lifts to two distinct negative roots of \(H^*(x)=(1+x)^6G(x/(1+x)^2)\). The proposed limiting collision therefore never produces a counterexample at an admissible parameter.
+
+
+===== REPORT on {"idea": "Search graphic matroids of K\u2090,\u1d66 joined to a clique K_c, treating K\u2082,\u2099 as a fast subfamily.", "why": "The imbalance and clique size can vary independently. The supplied exact quadratics already clear K\u2082,\u2084 and K\u2083,\u2083, so neither needs retesting.", "compu =====
+REPORT:
+
+**No counterexample among 2,455 distinct triples.** For every tested \(G=(K_{a,b})\vee K_c\), the dual Chow polynomial of its graphic matroid had \(d=a+b+c-2\) distinct, strictly negative roots. Thus \(H/\gcd(H,H')\) had degree \(d\) and Sturm variations \((V(-\infty),V(0))=(d,0)\) in every case.
+
+The search covered **every** \(2\le a\le b,\ c\ge0\) with \(7\le a+b+c\le32\), every \(K_{2,n}\) for \(5\le n\le100\), and larger parameter contrasts including \((22,22,6)\) and \((3,8,70)\). Representative exact results are:
+
+| \((a,b,c)\) | Coefficients of \(H\), constant term first | \((V(-\infty),V(0))\) |
+|---|---|---|
+| \((2,5,0)\) | \(31,1096,4921,4921,1096,31\) | \((5,0)\) |
+| \((3,3,1)\) | \(230,5848,23346,23346,5848,230\) | \((5,0)\) |
+| \((4,4,0)\) | \(675,33079,230655,422487,230655,33079,675\) | \((6,0)\) |
+
+**Connection to the definitions.** Set \(A_{st}=(-x)^{\rho_{st}}\) and \(B_{st}=(-1)^{\rho_{st}}\). The sign-twisted reverse characteristic kernel is \(K=A^{-1}B\), and \(\bar K=(K-xI)/(x-1)\), including on the diagonal. Hence \(H=-\bar K^{-1}\) satisfies
+\[
+\frac{xA-B}{x-1}\,H=A.
+\]
+The left factor on an interval of rank \(j\) is \((-1)^j(1+x+\cdots+x^j)\). Grouping this convolution by connected-block partition and quotient type gives the stated recurrence for the **dual**, not augmented, polynomial.
+
+Root counts used exact integer Sturm remainders or exact dyadic sign changes: after removing \(1+x\) in odd degree, half the remaining degree in sign changes on \((-1,0)\) certifies all remaining roots by reciprocity. Neither increasing imbalance nor increasing clique size produced a repeated root or a deficit in the negative-root count. **This family looks unpromising as a source of counterexamples; the evidence supports Conjecture 7.3 but does not prove it.**
+
+
+===== REPORT on {"idea": "Sweep full projective geometries PG(r\u22121,q), prioritizing q=2,3 and increasing rank.", "why": "This is the cheapest baseline, but less promising at large q: at fixed rank the rescaled gamma polynomial tends to a path matching polynomial with simple negative zeros.", "compute": "Set H\u =====
+REPORT:
+
+**No counterexample was found.** For every full projective geometry \(\mathrm{PG}(r-1,q)\) of rank \(1\le r\le32\), the exact computation certifies that \(H^*\) has \(r-1\) distinct negative zeros for **every prime power \(q\ge2\)**. For \(q=2,3\), the same result was certified through rank \(48\). The higher-rank run did not finish, so no result beyond rank \(48\) is claimed.
+
+I computed \(H_0=1\) and
+\[
+H_r(x)=\sum_{j=1}^r {r\brack j}_q\,H_{r-j}(x)\prod_{a=1}^{j-1}(q^a x-1).
+\]
+Here the Gaussian coefficient counts rank-\(j\) flats, and the product is the paper’s reduced sign-twisted reverse characteristic kernel for that interval. Writing \(H_r(x)=(1+x)^{r-1}\Gamma_{r,q}(x/(1+x)^2)\) and \(d=\lfloor(r-1)/2\rfloor\), the exact Sturm variations of \(\Gamma_{r,q}\) at \((-\infty,0)\) were **\((d,0)\)** at every tested rank for \(q=2,3\), with no repeated roots. For example, \(\mathrm{PG}(4,2)\) gave \(\Gamma_{5,2}(t)=1024+3872t+900t^2\).
+
+The all-field-order result is not an extrapolation from those two samples. With \(p=1/q\), I computed the discriminant \(D_r(p)\) of the monic polynomial
+\[
+F_r(y,p)=p^{\binom r2}y^d\Gamma_{r,1/p}\!\left(\frac1{py}\right).
+\]
+Through rank \(16\), the polynomial \((s+2)^{\deg D_r}D_r(1/(s+2))\), with \(s=q-2\), had positive constant term and zero coefficient sign changes. At ranks \(17\)–\(32\), \(D_r(p)\) itself had positive constant term and zero sign changes, up to degree \(11732\) at rank \(32\). Thus there were **no exceptional parameters** on \(q\ge2\). The constant term of \(F_r\) also stayed positive, so no root could collide or cross zero; the Sturm count at \(q=2\) applies throughout. Each negative gamma root gives two distinct negative reciprocal roots of \(H_r\), with one additional root at \(-1\) when \(r\) is even.
+
+Full projective geometries therefore look **unpromising as a source of counterexamples**. The computation does not settle arbitrary rank or Conjecture 7.3 for other matroids.
