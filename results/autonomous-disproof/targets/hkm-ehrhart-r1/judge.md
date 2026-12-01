@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run refutes both clauses of Conjecture 4.10. For (3,3,3,3), four of the eleven Ehrhart roots lie off R. Shortening a largest part of (3,3,3,3,2) gives (3,3,3,2,2) after reordering. Both polynomials have all roots on R, but they have five versus three roots above the same cut, which rules out interlacing."}

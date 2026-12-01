@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The claim concerns labels, so an orbit-size calculation cannot refute it. An exact counterexample would be a passage labelling a statement “the main conjecture” or assigning the orbit-size conjecture a different number. No paper or citation was supplied, so the claim remains undetermined.","hypothesis":null}

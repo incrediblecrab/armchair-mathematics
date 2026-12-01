@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run uses the same five-variable witness as the human resolution: σ=1, τ=3/2, and (3,2) majorizes (3,1,1). Its functional is nonnegative on every degree-five source generator product but equals −24/323 on the normalized Jack difference, ruling out membership in the semiring required by Conjecture 4."}

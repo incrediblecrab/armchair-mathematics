@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No paper, citation, or link was supplied. A counterexample would require an exact quotation in which the paper labels a specific statement “the main conjecture,” together with its location. Without the source, the claim remains unresolved.","hypothesis":null}

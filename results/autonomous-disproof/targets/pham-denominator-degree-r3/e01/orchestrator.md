@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No paper, title, or citation was supplied, and “Conjecture 6.2” does not uniquely identify a paper. Without the source, neither a conflicting label nor the claimed absence of one can be verified. The statement remains undecided.","hypothesis":null}

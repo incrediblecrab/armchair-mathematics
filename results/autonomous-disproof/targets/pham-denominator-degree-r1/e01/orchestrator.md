@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No paper, title, or citation is supplied. An exact quotation showing a statement labelled “the main conjecture” or a numbered conjecture other than 6.2 would refute the claim. Without the source, the claim remains unresolved.","hypothesis":null}

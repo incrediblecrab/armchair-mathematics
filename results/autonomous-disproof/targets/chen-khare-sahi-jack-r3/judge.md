@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run uses the same five-variable witness as the human resolution: (3,2) majorizes (3,1,1). Its linear functional is nonpositive on every degree-five product of the σ=1 semiring generators but equals 1/4522 on the normalized τ=3/2 Jack difference. This rules out exactly the semiring membership asserted in (4.5)."}

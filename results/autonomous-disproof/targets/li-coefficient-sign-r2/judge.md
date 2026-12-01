@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"Both results refute Problem 4.9 and the first question of Problem 4.6 as stated: neither excludes spiders. The run’s 31-vertex CPET spider has coefficient +7, contradicting strict negativity, and its only degree-4 vertex has just one leaf neighbor. It does not refute the separate count prediction for non-spider trees."}

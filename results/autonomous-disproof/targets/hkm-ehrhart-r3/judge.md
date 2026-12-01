@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"Deleting a perfect matching from K14 gives a complete seven-partite graph with parts of size two. Four of its Ehrhart roots lie off Re(z) = -1/2, refuting (i). Decreasing one part from two to one gives the pair in (ii), which cannot R-interlace because both polynomials must have all roots on R."}

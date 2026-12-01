@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No paper text, title, or link was supplied. Without the source, I can neither cite a statement labelled “the main conjecture” nor verify that none exists. The claim remains undecided.","hypothesis":null}

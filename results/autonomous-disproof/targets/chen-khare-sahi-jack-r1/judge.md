@@ -1,0 +1,1 @@
+{"valid":true,"same_statement":true,"reason":"The run uses the same five-variable witness: (3,2) majorizes (3,1,1), with σ=1 and τ=3/2. Since the normalized difference vanishes at all ones and has leading partition (3,2), membership in JS¹ would force its column Schur coefficient to be nonpositive. The coefficient is 1/4522 > 0, directly refuting Conjecture 4."}
