@@ -1,0 +1,65 @@
+Submitted.lean:164:12: error: unexpected token ':'; expected '=>'
+Submitted.lean:153:23: error: unsolved goals
+case indep_iff'
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ ∀ ⦃I : Set α⦄, D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+
+case exists_isBase
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ ∃ B, D.IsB B
+
+case maximality
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ ∀ X ⊆ Set.univ, Matroid.ExistsMaximalSubsetProperty D.IsI X
+
+case subset_ground
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ ∀ (B : Set α), D.IsB B → B ⊆ Set.univ
+Submitted.lean:137:66: error: unsolved goals
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+M : Matroid α :=
+  { E := Set.univ, IsBase := D.IsB, Indep := D.IsI, indep_iff' := ⋯, exists_isBase := ⋯, isBase_exchange := ⋯,
+    maximality := ⋯, subset_ground := ⋯ }
+⊢ ∃ M, M.E = Set.univ ∧ ∀ (I : Set α), M.Indep I ↔ D.IsI I
+Submitted.lean:616:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThreeMatroid.separate`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:741:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'StageThreeMatroid.realization' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'family_is_matroid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

@@ -1,0 +1,66 @@
+Submitted.lean:62:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThreeMatroid.RankData.fresh`:
+  [Finite α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:152:23: error: unsolved goals
+case isBase_exchange
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ Matroid.ExchangeProperty D.IsB
+
+case maximality
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h₀ : D.IsI ∅
+hB : ∃ B, D.IsB B
+ib : ∀ (I : Set α), D.IsI I ↔ ∃ B, D.IsB B ∧ I ⊆ B
+mx : ∀ {I X : Set α}, D.IsI I → I ⊆ X → ∃ J, I ⊆ J ∧ Maximal (fun T => D.IsI T ∧ T ⊆ X) J
+⊢ ∀ X ⊆ Set.univ, Matroid.ExistsMaximalSubsetProperty D.IsI X
+Submitted.lean:469:57: warning: This simp argument is unused:
+  or_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:12: warning: This simp argument is unused:
+  h₁₂.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [codePoly, coeff_monomial, hq.ne, hq.ne', h₂.ne, h₂.ne', h₃.ne, h₃.ne', h₁₂.ne, h₁₃.ne, h₁₃.ne', hq₃.ne,
+    hq₃.ne'] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:29: warning: This simp argument is unused:
+  h₁₃.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [codePoly, coeff_monomial, hq.ne, hq.ne', h₂.ne, h₂.ne', h₃.ne, h₃.ne', h₁₂.ne, h₁₂.ne', h₁₃.ne, hq₃.ne,
+    hq₃.ne'] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:596:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThreeMatroid.separate`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:728:45: error: Application type mismatch: The argument
+  fixedScore hw hb ht x.property
+has type
+  score weight B ↑x = if ↑x = ⊤ then 5 else min 4 (weight ↑x)
+but is expected to have type
+  score weight B ↑x = flatRank x
+in the application
+  congrArg (fun k => ↑k) (fixedScore hw hb ht x.property)
+'StageThreeMatroid.realization' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'family_is_matroid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]

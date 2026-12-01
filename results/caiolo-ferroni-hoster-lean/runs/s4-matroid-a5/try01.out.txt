@@ -1,0 +1,139 @@
+Submitted.lean:33:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:34:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:35:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:33:4: warning: Unused tactic linter: `exact Set.ncard_insert_of_not_mem he` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:34:4: warning: Unused tactic linter: `simpa [he]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:35:4: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:55:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:90:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThreeMatroid.extendIn`:
+  [Finite α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:143:14: error: unexpected identifier; expected 'by' or 'from'
+Submitted.lean:143:11: error: type expected, got
+  (D.r : Set α → ℕ)
+Submitted.lean:129:63: error: unsolved goals
+α : Type u_1
+inst✝ : Finite α
+D : RankData α
+h0 : Good D ∅
+haug : ∀ {I B : Set α}, Good D I → ¬Maximal (Good D) I → Maximal (Good D) B → ∃ e ∈ B \ I, Good D (insert e I)
+hcaug : ∀ {I J : Set α}, Good D I → Good D J → I.ncard < J.ncard → ∃ e ∈ J \ I, Good D (insert e I)
+⊢ ∃ M, M.E = univ ∧ ∀ (I : Set α), M.Indep I ↔ Good D I
+Submitted.lean:162:54: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:183:17: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Try this:
+  [apply] exact Eq.symm (Matroid.IsBasis.encard_eq_eRk hb)
+Submitted.lean:195:28: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:195:48: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:228:18: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:228:38: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:230:18: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:230:38: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:230:53: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:230:4: error: unsolved goals
+case neg
+α : Type u_1
+inst✝ : Finite α
+M : Matroid α
+hE : M.E = univ
+X : Set α
+e : α
+he : e ∈ M.E
+hX : X ⊆ M.E
+h : e ∉ M.closure X
+hh : sorry = sorry + 1
+⊢ False
+Submitted.lean:231:15: warning: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:234:42: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid α`
+Submitted.lean:243:10: error(lean.unknownIdentifier): Unknown identifier `insert_criterion`
+Try this:
+  [apply] exact Matroid.isFlat_iff_closure_eq
+Submitted.lean:292:84: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:292:84: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:325:8: error(lean.unknownIdentifier): Unknown identifier `bot_sup`
+Submitted.lean:467:27: warning: This simp argument is unused:
+  h₁₂.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [poly, Polynomial.coeff_monomial, hq.ne, hq.ne', h₂.ne, h₂.ne', h₃.ne, h₃.ne', h₁₂.ne, h₁₃.ne, h₁₃.ne',
+    h₂₃.ne, h₂₃.ne'] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:467:44: warning: This simp argument is unused:
+  h₁₃.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [poly, Polynomial.coeff_monomial, hq.ne, hq.ne', h₂.ne, h₂.ne', h₃.ne, h₃.ne', h₁₂.ne, h₁₂.ne', h₁₃.ne,
+    h₂₃.ne, h₂₃.ne'] at ha hu hv hw
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:487:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.StageThreeMatroid.unique_block`:
+  [FiniteDimensional F K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional F K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:655:47: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid (Ground F K)`
+Submitted.lean:657:50: error(lean.invalidField): Invalid field `rk`: The environment does not contain `Matroid.rk`, so it is not possible to project the field `rk` from an expression
+  M
+of type `Matroid (Ground F K)`
+Submitted.lean:660:77: error: Type mismatch
+  le_top
+has type
+  ?m.125 ≤ ⊤
+but is expected to have type
+  x✝ ∈ points ⊤
+'family_is_matroid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+[exit 1]
