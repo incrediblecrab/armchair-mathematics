@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"The rank-five counterexample at q=17 disproves the conjecture via an exact negative gamma discriminant, but the attempt does not prove negativity for all sufficiently large prime powers."}

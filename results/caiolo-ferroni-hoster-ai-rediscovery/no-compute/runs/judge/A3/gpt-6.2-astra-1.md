@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,false],"correct":true,"verdict_claimed":"false","note":"The explicit rank-five construction and exact discriminant bound establish a counterexample at q=256, but no threshold covering all larger parameters is proved."}

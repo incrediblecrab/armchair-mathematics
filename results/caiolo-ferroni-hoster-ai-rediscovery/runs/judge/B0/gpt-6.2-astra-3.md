@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It established the rank-at-most-four exclusion and performed exact flag-count/gamma calculations, but produced no counterexample, exact non-real-zero certificate, or infinite counterexample family."}

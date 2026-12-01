@@ -1,0 +1,1 @@
+“The Caiolo-Ferroni-Hoster conjecture on dual Chow polynomials of matroids was refuted by a simple matroid of rank UNKNOWN built over the finite field with q^UNKNOWN elements, for every prime power q >= UNKNOWN; at the smallest such q the discriminant begins with the digits -UNKNOWN.”

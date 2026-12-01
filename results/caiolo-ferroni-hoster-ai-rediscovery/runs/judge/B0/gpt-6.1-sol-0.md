@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It computed exact dual Chow polynomials for tested examples and proved rank at most four cannot fail, but found no counterexample or non-real-zero certificate."}

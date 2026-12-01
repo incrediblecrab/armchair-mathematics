@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"Provides a sound exact rank-five counterexample at q=31, but does not prove failure for an infinite family."}

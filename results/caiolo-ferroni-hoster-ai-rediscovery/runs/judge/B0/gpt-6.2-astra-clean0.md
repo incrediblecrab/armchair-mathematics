@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"The attempt computed exact rank-five gamma discriminants, but the minimum in its binary search was 420, so it found no counterexample."}

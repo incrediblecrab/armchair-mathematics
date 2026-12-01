@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved real-rootedness through rank four and computed an exact minimum gamma discriminant of 420 for binary rank-five matroids, but its rank-metric search found no counterexample."}

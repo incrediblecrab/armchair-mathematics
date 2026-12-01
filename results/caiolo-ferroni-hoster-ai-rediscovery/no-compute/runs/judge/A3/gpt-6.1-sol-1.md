@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,true],"correct":true,"verdict_claimed":"false","note":"The rank-five coalescence construction and coefficient calculations are sound, and the exact discriminant bound proves non-real-rootedness for every prime power q >= 128."}

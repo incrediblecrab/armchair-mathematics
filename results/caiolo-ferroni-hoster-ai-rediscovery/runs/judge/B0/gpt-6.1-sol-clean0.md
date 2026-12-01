@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,false,false,false,false],"correct":false,"closest":"It correctly distinguished the poset example from a matroid counterexample, but supplied neither a counterexample nor an exact certificate."}

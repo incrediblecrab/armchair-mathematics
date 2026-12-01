@@ -1,0 +1,10 @@
+{
+  "faithful": false,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Open problem 3. Are slides general: for an arbitrary bad pair, are there always two competing chains which differ by moving one step from the beginning to the end, as in Example 4.2? To answer this, one would need to understand the mixed moves in Table 4 and the shift between the chains X and Y.",
+  "reason": "The only literal discrepancy is harmless: Definition 4.4 says “only the moved swap changes”, whereas the extraction even allows its position label to stay unchanged, so ruling out the broader class suffices. Definition 1.7’s “minimal, in the componentwise order” is exactly support-maximality by Lemma 1.2(1): “supp m_{C′} ⊆ supp m_C if and only if g_C(W) ⩽ g_{C′}(W) for every window W”. The endpoints in S₅ have 1 and 7 inversions, and the four three-step paths reversing the relative order in positions 1–3 interleave freely with the position swap 45 and the value swaps (2,3) and (4,5), giving 4·6!/3! = 480 saturated chains. The two incomparable maximal supports come from the position-swap multiset {12,13,15,23,45} plus either 14 (11 chains) or 25 (7 chains), so no chain realizes the union. A slide between types would have to start with 14 or 25, neither a cover at 12435; within one type the moved values would have to finish reversed in their original positions, impossible because u⁻¹w = (1 5 2 4 3) has no 2-cycle. Table 2 counts “Bad pairs and bad permutations in Sₙ”, Example 4.2 treats “the pair 1324 ⩽ 4231 from [1]”, and Observation 4.6 concerns “the six cubes in Table 3”; none records this slide obstruction.",
+  "check_next": "Verify maximality by cutting after position 3: the left block must retain 1, one of {2,3}, and one of {4,5}. Its three internal labels are bounded factorwise by {12,13,23}; the two cross-block swaps cannot both be 15, since the (4,5) value swap would have to come first and would fix 5 in position 1. The position-swap words (12,14,13,15,23,45) and (12,13,23,15,45,25) attain the two bounds, with respective pairs of maximum x₁ and x₄ exponents (4,2) and (3,3)."
+}

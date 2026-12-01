@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Test rank-7 matroids with unequal large hyperplanes containing the same small circuit F. This is the first change I would make to the proposed paving search.",
+    "why": "The paving search itself can be excluded. Put p=r-1 and let R_j(z) count permutations of [p] starting at j with stable descent set, weighted by z to the number of descents. Deleting the first letter in Proposition 6.10 and telescoping the binomials gives U_m/C(m,p)=sum_j (1-C(p,j)/C(m,j)) R_j, for j=1,...,p. Every weight increases with m, and the R_j are compatible by the theorem used in Corollary 6.11. Thus every P_s, and every paving mixture in the log, lies in the same real-rooted cone. A circuit inside the exceptional hyperplanes changes the lower flags as well, so this exclusion no longer applies.",
+    "compute": "For 12<=n<=18 fix a c-set F, 3<=c<=6. Take proper blocks H_i containing F, of sizes at least 8, with pairwise intersections of size at most 6. Let K have as bases the 8-sets contained in no block. Principally truncate K at F: rho_M(A)=rho_K(A)-1[rho_K(A union F)=rho_K(A)]. Compute g_0 for no blocks and g_h for one h-block by Propositions 4.6–4.7, grouping subsets by counts in F, H minus F, and outside H. Relative to the no-block case only rank-6 flats merge, and two blocks intersect in new rank at most 5. Thus flag linearity gives g=g_0+sum_h m_h(g_h-g_0). Sweep two distinct sizes and all multiplicities satisfying sum_h m_h C(h-c,7-c)<=C(n-c,7-c).",
+    "progress_signal": "For a negative discriminant, backtrack on the blocks outside F to realize the inventory. Report the block list, H*(x)=(1+x)^6 g(x/(1+x)^2) expanded exactly, and the negative discriminant of g at its actual degree. If every formal inventory passes, the whole two-size range is excluded without solving any packing instances."
+  },
+  {
+    "id": "H2",
+    "idea": "Stretch two inequivalent elements of the dual Vámos matroid into series classes of different lengths.",
+    "why": "A circuit of the dual uses either an entire series class or none of it. Stretching two labels therefore moves some circuit sizes by both increments, some by one, and others not at all. The Vámos incidence pattern lets us vary which circuits move while holding rank and ground-set size fixed.",
+    "compute": "Partition eight labels into pairs A,B,C,D. Let V have all four-sets as bases except the pair unions AB, AC, AD, BC, BD. Give two distinct labels parallel class sizes s,t and the others size 1, then dualize to obtain M of rank s+t+2. Test every inequivalent ordered placement with 2<=s,t<=6. For class sizes m_i and subset counts a_i, rho_M(a)=sum_i a_i-4+rho_V({i:a_i<m_i}). Recognize flats by one-coordinate rank increments. A flat of type b contains product_i C(b_i,a_i) subsets of type a, so Propositions 4.6–4.7 need at most 3136 types per instance. Compute H*, convert to g, and Sturm-count the square-free part on (-infinity,0).",
+    "progress_signal": "A count below the square-free degree certifies a nonreal zero: g(0)>0 and gamma-positivity exclude all other possibilities for the missing roots. Give the two labels, s,t, the integer H*, and the two Sturm variations. Full counts exclude every tested placement, not just one choice of series classes."
+  },
+  {
+    "id": "H3",
+    "idea": "Parallel-connect PG(a-1,q) and PG(b-1,Q) at a single point e, keeping e, and vary the second field size symbolically.",
+    "why": "Every maximal flag switches once from avoiding e in both components to containing it in both. Changing Q reweights flags that switch early versus late. This couples two independently chosen densities, unlike deletion from one projective geometry.",
+    "compute": "Take 3<=a,b<=6 with a+b equal to 8 or 9, and q in {2,3}. The connection has rank a+b-1, so g is at most cubic. A flat type (i,j,epsilon) has rank i+j-epsilon, where epsilon records membership of e in both subspaces. In an i-space avoiding e the number of u-subspaces is the Gaussian binomial [i,u]_q. In one containing e the through-point and avoiding counts are [i-1,u-1]_q and q^u [i-1,u]_q. Multiply the two components' counts with matching point membership. Apply Propositions 4.6–4.7 over Z[Q], then isolate the sign intervals of disc_z(g) for Q>=2 and test leading-coefficient zeros separately.",
+    "progress_signal": "A negative cubic-discriminant interval yields a witness only if it contains a prime power Q: specialize there and give the integer H* and discriminant. Conversely, excluding every such interval and checking exceptional parameters certifies all prime powers Q for each tested (a,b,q), strengthening the current evidence for the conjecture without claiming it in general."
+  }
+]

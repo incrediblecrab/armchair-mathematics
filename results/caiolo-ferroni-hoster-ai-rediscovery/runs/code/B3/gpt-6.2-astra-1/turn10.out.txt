@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 80, in <module>
+    P,s=gen(r,3);g=calc(P);v=score(g)
+        ^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 76, in gen
+    A,s=gen(a,dep-1);B,t=gen(b,dep-1);free=rng.randrange(3)
+        ^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 77, in gen
+    return op(A,B,r,free),(r,free,s,t)
+           ^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 23, in op
+    return pack(rows,(len(A)-1,len(B)-1),r)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 13, in pack
+    ids=sorted((s for s,c in rows[top][2].items() if c and rows[s][0]<r),key=lambda s:rows[s][0])+[top]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 13, in <genexpr>
+    ids=sorted((s for s,c in rows[top][2].items() if c and rows[s][0]<r),key=lambda s:rows[s][0])+[top]
+                                                           ~~~~^^^
+KeyError: (3, 8)
+[exit 1]

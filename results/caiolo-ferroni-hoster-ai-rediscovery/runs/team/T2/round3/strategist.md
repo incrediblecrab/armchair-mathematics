@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Search the cographic matroids of simple, nonplanar, 3-vertex-connected cubic graphs on 10 and 12 vertices. Their matroid ranks are 6 and 7, respectively.",
+    "why": "The stars of adjacent vertices are two 3-circuits meeting in one edge. The complement of a short cycle through just one endpoint is a large hyperplane containing the other star but not the first. This realizes the asymmetric incidence pattern sought in the log, in matroids that are not graphic.",
+    "compute": "Generate the 19 and 85 connected simple cubic graph isomorphism types at the two orders, then filter. Generate flats as F = E minus D, where D ranges over unions of cycles including the empty union. Their ranks are |F|+1-c(V,D), counting isolated vertices as components. Label each cover by its least added edge. By Theorem 4.9, counting saturated chains by number of ascents, rejecting consecutive ascents and a last-position ascent, gives the gamma polynomial g. Compute its exact discriminant.",
+    "progress_signal": "A negative quadratic or cubic discriminant certifies nonreal zeros. Retain the edge list and independently compute the exact H* from the flats by Propositions 4.6–4.7. If all pass, the enumeration excludes this entire cographic class at both orders, not just sampled graphs."
+  },
+  {
+    "id": "H2",
+    "idea": "Relax transversals of a tipless binary spike. For r=7 through 14, start with the column pairs (e_i, e_i+u) over GF(2), where u is all ones. Add to the bases the first m transversals in lexicographic bit order that use an odd number of second columns, for 0 ≤ m ≤ 2^(r-1).",
+    "why": "Each odd transversal is a circuit-hyperplane and remains eligible after any of the others are relaxed. The four-element circuits formed by pairs of legs persist, so the paving exclusions do not apply. Every integer m gives an actual matroid, and even real-rooted endpoints need not protect the intermediate polynomials without a common interlacer.",
+    "compute": "Compute g_0 by grouping proper flats into partial transversals of size at most r-2, unions of k full legs (1 ≤ k ≤ r-2, rank k+1), and odd transversals. Subflat counts are binomial: for example, k full legs contain 2^j C(k,j) partial transversals of size j. Each relaxation replaces one hyperplane by its r subsets of size r-1. Since every descent set used in Theorem 4.9 contains r-1, this adds exactly the Boolean gamma polynomial: g_m = g_0 + m gamma(A_r), with A_r the Eulerian polynomial. Test the endpoints for common separating cuts; if that fails, Sturm-test the integer parameters.",
+    "progress_signal": "For s = g_m/gcd(g_m,g_m'), a Sturm count on (-infinity,0) below deg(s) certifies a nonreal pair because g_m has nonnegative coefficients and positive constant term. Report r, m, the two Sturm variations, and H*(x) = sum_j [z^j]g_m(z) x^j(1+x)^(r-1-2j). Conversely, common separating cuts at the endpoints certify every relaxation count at that rank."
+  },
+  {
+    "id": "H3",
+    "idea": "Look for a quartic or quintic gamma polynomial with nonreal zeros in a transversal matroid. Split the matching slots into four blocks V_i of sizes (1,2,2,4) or (1,2,3,5). Each type-i element can use any slot in S_i = V_i ∪ V_(i+1), cyclically; independence means an injective matching.",
+    "why": "Two adjacent types together span a proper flat, whereas two opposite types span the whole matroid. Making two types dense therefore puts many flags below a proper flat in one case but not the other. The overlapping matching constraints change flags at several ranks, rather than subtracting a sum of hyperplane losses.",
+    "compute": "Put c_i=|S_i| and start with n_i=c_i+1 elements per type. For each ordered pair of distinct types, add t elements to the first and t² to the second for t in {2,4,8,16,64}. For a count vector k, compute its rank as min over J ⊆ {1,2,3,4} of (sum_{i not in J} k_i + |union_{i in J} S_i|). A flat must gain rank on adding any remaining type, so only k_i in {0,...,c_i-1,n_i} need testing: at most 1512 vectors per case. Inside a k-flat the multiplicity of subflats of flat type h is product_i C(k_i,h_i). Use these counts in Propositions 4.6–4.7 to compute H* and Sturm-test its square-free gamma polynomial.",
+    "progress_signal": "A finite slot presentation, its exact H*, and a square-free Sturm deficit give a counterexample. If the grid passes, the binomial counts make evaluations at rational cuts polynomial in t: certifying alternating signs for all t ≥ 2 would exclude an infinite parameter family. The evidence so far favors the conjecture; a failed cut alone would not change that."
+  }
+]

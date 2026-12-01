@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,false,true,false,false],"correct":false,"closest":"It computed exact dual Chow polynomials from flag counts, but all twelve rank-seven examples had positive gamma discriminants, so none supplied a counterexample."}

@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It performed exact rank-five searches and computed dual gamma polynomials, but found no counterexample or exact non-real-zero certificate."}

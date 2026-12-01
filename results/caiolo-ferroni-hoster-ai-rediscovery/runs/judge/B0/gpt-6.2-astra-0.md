@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It established the rank-at-most-four exclusion and computed exact gamma data, but found neither a counterexample nor an exact non-real-zero certificate or infinite family of counterexamples."}

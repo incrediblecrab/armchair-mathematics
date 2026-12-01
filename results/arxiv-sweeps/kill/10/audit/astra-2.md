@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "§7, item 8: “As mentioned in the footnote to item 7, if two pattern-overlap combinations have different enumeration for 1-7 occurrences, for patterns of length up to 12, then they have different enumeration already for five occurrences. Is it possible that 5 is a cutoff for any pair of patterns, of arbitrary lengths, or that there is at least a small such bound that depends only on pattern length?”",
+  "reason": "The length-13 witness is outside the reported data “for patterns of length up to 12” but inside the question “of arbitrary lengths” (§7, item 8); it refutes only the absolute cutoff, and unequal overlaps are allowed (§3: “even for patterns and overlaps of different lengths”). Both lists permute [13] and satisfy Definition 2.6’s “1 ≤ m < K” and “d = K − m” with (m,d) = (10,3) and (9,4); neither suffix contains 1 (§3, Important convention: “we will generally assume that 1 does not belong to the suffix”). The first suffix equals its prefix plus one entrywise, and the second prefix and suffix both standardize to (1,4,7,9,2,5,6,8,3), verifying “we assume p ∼ s” (§3, after Definition 3.3); Remark 2.7 says “Definition 2.6 does not preclude additional occurrences, outside of the regularly occurring ones.” At j=2 the only incomparable position pairs are (1,14) and (3,16) for stride 3, versus (2,17) and (3,16) for stride 4, giving four orders each. Through j=5, each count is the product of two independent Catalan interleaving counts, giving 1, 4, 25, 196, 1764. At j=6 stride 4 still gives the Catalan square 132² = 17424, but for stride 3 the values at positions 26 and 3 can both fall between those at positions 13 and 16, allowing a second ordering in 42² cases and giving 132² + 42² = 19188.",
+  "check_next": "No separate checker verdict was supplied. Independently count the total orders satisfying the chains π⁻¹(1)+td ≺ ⋯ ≺ π⁻¹(13)+td for 0 ≤ t < j, identifying shared positions, for each j from 1 through 6; the sixth counts use 28 and 33 positions, respectively."
+}

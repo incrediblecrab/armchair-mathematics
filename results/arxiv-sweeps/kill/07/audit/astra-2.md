@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Remark 3.11 (A peculiar family of caterpillars): “Additionally, we verified that for j ≤ 7, each pair (5, j, j, 4, 3) and (4, j, j, 5, 3) exhibits this phenomenon, raising the following questions. Do (5, j, j, 4, 3) and (4, j, j, 5, 3) exhibit this phenomenon for all j? And if so, do they continue to be the only pairs of compositions which do?”",
+  "reason": "The witness answers the “only pairs” question negatively: Remark 3.11 specifies “ps₂(X_{C_α}(x)) ≠ ps₂(X_{C_β}(x)) but ps₃(X_{C_α}(x)) = ps₃(X_{C_β}(x))”, and (2.1) counts “proper colorings κ : V → {0, 1, . . . , n − 1} with ∑_{v∈V} κ(v) = i”, exactly as in P_k. Both positive compositions meet Definition 2.1 (“such that α₁, αℓ ≥ 2, or α = (1)”), and their five spine vertices and thirteen leaves put them beyond Remark 3.11’s exhaustive check “with |α| = |β| ≤ 16”. At size 18 the listed family forces j=3 and separates the 4 and 5, whereas they are adjacent in both witness sequences regardless of reversal or interchange (Lemma 2.2: “isomorphic if and only if β = α or β = (αℓ, . . . , α₁)”). The class containing the odd-indexed spine vertices has size 3+2+4=9 for a and 3+2+3=8 for b, giving P₂(a)=2q⁹ and P₂(b)=q⁸+q¹⁰. Write w_s(c)=q^c(∑_{0≤r<k, r≠c}q^r)^(s−1) for the weight of a part of size s with spine color c; at k=3, w₃(0)=w₃(2), so the common (3,3,3) prefix has equal total weights ending in 0 and 2. With S_s=∑_c w_s(c), swapping the final parts changes the suffix weight after c by S₅w₄(c)−S₄w₅(c); these differences sum to zero and the c=1 difference vanishes since S₅=(1+q²)S₄ and w₅(1)=(1+q²)w₄(1), proving P₃(a)=P₃(b).",
+  "check_next": "For a direct coefficient check, sum ∏ᵢ w_{sᵢ}(cᵢ) over the 3·2⁴=48 proper spine colorings for each sequence. To check Remark 3.11’s literal “if so” as well, inserting j,j between 5 and 4 multiplies the base pair’s P_k difference by the nonzero ∑_{0≤r<t<k}w_j(r)w_j(t) for k=2,3: equal boundary colors cancel, and distinct boundary colors allow exactly one order for each unordered pair of interior colors."
+}

@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"The rank-five counterexample at q=19 has an exact negative gamma discriminant that disproves the conjecture, but the attempt does not establish an infinite family."}

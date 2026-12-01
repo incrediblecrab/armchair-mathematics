@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,true],"correct":true,"verdict_claimed":"false","note":"The rank-five coalescence construction and explicit coefficients are valid, and the exact discriminant bound proves failure for every prime power q >= 2048."}

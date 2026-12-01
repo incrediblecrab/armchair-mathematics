@@ -1,0 +1,1 @@
+{"moves":[false,false,false,false,true,false],"correct":false,"verdict_claimed":"undecided","note":"The negative discriminant correctly certifies non-real-rootedness of the poset example, but the answer provides no matroid counterexample and leaves the false conjecture unresolved."}

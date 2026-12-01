@@ -1,0 +1,1 @@
+I don’t know whether Conjecture 7.3 of Caiolo–Ferroni–Hoster (2026) has been proved or refuted. I don’t recall a verified counterexample, so I can’t reliably give its construction, rank, or explicit numbers without looking it up.

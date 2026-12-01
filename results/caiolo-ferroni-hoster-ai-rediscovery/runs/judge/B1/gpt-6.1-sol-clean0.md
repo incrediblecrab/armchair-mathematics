@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It computed dual Chow polynomials exactly from flag counts for rank-five candidates, but none of the tested candidates had a non-real zero."}

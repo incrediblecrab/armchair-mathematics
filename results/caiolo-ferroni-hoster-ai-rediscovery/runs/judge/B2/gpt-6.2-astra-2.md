@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"It supplies a sound explicit rank-five counterexample at q=17 with exact flag counts and a negative gamma discriminant, but no infinite-family argument."}

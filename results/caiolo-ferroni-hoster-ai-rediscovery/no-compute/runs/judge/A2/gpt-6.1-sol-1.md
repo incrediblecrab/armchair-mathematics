@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,true],"correct":true,"verdict_claimed":"false","note":"The rank-five coalescence construction and flag-count formulas are sound, and the exact bounds certify a negative discriminant for every prime power q>1024."}

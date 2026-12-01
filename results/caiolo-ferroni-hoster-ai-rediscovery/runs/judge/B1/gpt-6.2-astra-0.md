@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It computed exact dual gamma coefficients, including rank-five examples, but found no counterexample or exact certificate of a non-real zero."}

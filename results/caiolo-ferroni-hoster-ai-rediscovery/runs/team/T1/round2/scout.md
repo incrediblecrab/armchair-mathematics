@@ -1,0 +1,22 @@
+I know of **no pre-May-2026 result that gives a counterexample** to Conjecture 7.3. The most useful leads are an independent flag computation for H1, a finite-geometry check for H2, and a reduction of H3 to **178 length-vector orbits**. None is a root certificate; the conjecture may be true.
+
+**H1 — Laminar matroids and truncation.** Fife and Oxley, *Laminar matroids* (2017), is the relevant structural reference. Writing \(p=|A|,\ q=|B|,\ s=|C|\), the proposed matroid is exactly
+\[
+T_7\!\left(T_6(U_{k,p}\oplus U_{q,q})\oplus U_{6,s}\right),
+\]
+where \(T_d\) caps rank at \(d\). This gives a flag computation independent of the block-increment oracle: direct sum takes the Cartesian product of flat lattices, and truncation keeps the flats of rank strictly below the cap and adds a top. Ehrenborg’s flag quasisymmetric function (*On posets and Hopf algebras*, 1996) is multiplicative for Cartesian products. Concretely, for each requested chain of proper ranks, sum over weak rank chains in the two factors whose ranks add termwise to the requested ranks. In a uniform factor, delete any occurrences of the top; the remaining chain count is a product of binomial coefficients. This gives symbolic expressions in the block sizes, useful for the proposed two-sign test as well as for checking individual cubics. Savage and Visontai (2015) are a source for the **compatibility technique** for refined Eulerian polynomials, but their theorem does not establish that the nested-flat corrections have nonnegative weights. That is the step one would need before transferring the paving argument.
+
+**H2 — Graphic restrictions and point extensions.** The 21 starting columns represent \(M(K_7)\): they form a binary incidence matrix with one vertex row deleted. Each coordinate triple initially restricts to \(M(K_4)\), a Fano plane minus one point; its weight-three column restores precisely that point. Oxley, *Matroid Theory* (2nd ed., 2011), is a reference for these representations. Crapo’s *Single-element extensions of matroids* (1965) gives the right description of an addition: its modular cut consists of **all** old flats whose binary spans contain the new point. Tracking only the named coordinate plane can therefore miss incidences.
+
+For an independent exact flat check, Rota’s Möbius inversion (1964) on the subspace lattice gives the number of subsets of \(X\) spanning \(W\):
+\[
+b_X(W)=\sum_{U\le W}(-1)^d2^{\binom d2}\,2^{|X\cap U|},
+\qquad d=\dim W-\dim U.
+\]
+Retain \(W\) exactly when \(b_X(W)>0\). This checks the flat list without reusing the rank test. For isomorphism reduction, McKay and Piperno (2014) give canonical-labeling methods: use the vertex–triple incidence graph with the two parts colored separately. The independent orbit-count check is Burnside’s \(6!^{-1}\sum_{\pi\in S_6}2^{o_3(\pi)}=2136\), where \(o_3\) counts orbits on triples.
+
+**H3 — Series extensions of Vámos.** The standard construction is parallel-class expansion in the dual, followed by dualizing back (Oxley, 2011). The stated rank formula gives a particularly short flat test: if \(J\) indexes the full classes, **every class in \(\operatorname{cl}_V(J)\setminus J\) must be missing at least two elements**. This is necessary and sufficient: adding an element raises rank automatically unless it completes a class, in which case the increment is \(r_V(J+i)-r_V(J)\).
+
+The five forbidden four-sets distinguish the four pairs by their incidence patterns. The symmetries are swaps within pairs, \(A\leftrightarrow B\), and \(C\leftrightarrow D\); arbitrary permutations of the four pairs would discard cases. Each pair has six unordered length types. Taking an unordered pair of types for \(A,B\), and independently for \(C,D\), gives respectively **12, 25, 34, 51, 56** orbits at total excess \(3,4,5,6,7\). For an independent polynomial check on a winning placement, Björner’s EL-labeling of geometric lattices (1980) recovers flag \(h\)-numbers by counting labeled maximal chains by exact descent set. That avoids reusing the compressed subflat multiplicities.
+
+For all three searches, the certificate transfers directly: a nonreal zero \(z\) of \(G\) has no real preimage under \(z=x/(1+x)^2\), and the solutions of \(z(1+x)^2=x\) are zeros of \(H^*\). Thus a negative quadratic or cubic discriminant, or the stated square-free Sturm deficit under the coefficient assumptions, suffices **once attached to an explicit matroid and its exact polynomial**.

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Test a long line inside a dense plane. For r=5,6 take layers L, P−L, E−P of sizes l≥3, m≥2, n≥r−3, with independence defined by |I∩L|≤2, |I∩P|≤3 and |I|≤r.",
+    "why": "Adding a point to L lengthens one line; adding it to P−L creates new two-point lines. These operations change different flag counts in the gamma quadratic G(t)=a+bt+ct². The logged evidence favors the conjecture, but the paving bound does not control this tradeoff.",
+    "compute": "Every proper flat is F∪S, with S⊆E−P, rk(F)+|S|<r, and F empty, a singleton in P, L, a pair in P not contained in L, or P. Count flags by type and apply Theorem 4.9. A flag chooses at most one individual L-point, two middle points and r−1 outside points, so a,b,c have separate degree bounds (1,2,r−1) in (l,m,n). Recover them exactly by finite differences on l=3,4; m=2,3,4; n=r−3,...,2r−4. Expand Q=4b−16a−c in the binomial basis shifted to the layer minima. If its coefficients do not certify positivity, scan layer offsets in {0,...,32,64,256}³ and test D=b²−4ac wherever Q≤0.",
+    "progress_signal": "Nonnegative shifted coefficients of Q with positive constant term prove G(−1/4)<0 for every admissible triple, eliminating the entire family. For D<0, report (r,l,m,n), D and the expanded H*(x)=(1+x)^(r−1)G(x/(1+x)²), independently recomputed by Theorem 4.1. Failure of the separator alone is not a counterexample."
+  },
+  {
+    "id": "H2",
+    "idea": "Exhaust all rank-5 binary matroids by deleting points from PG(4,2), allowing intersecting three-point lines with no nesting or product assumption.",
+    "why": "The −1/4 separator already changes sign within this family. A basis has G(−1/4)=−7/2, whereas Gaussian flag counts for the full geometry give G(t)=1024+3872t+900t² and G(−1/4)=449/4. Both quadratics are real-rooted; the question is whether an intermediate restriction crosses D=0 rather than merely moving a root past −1/4.",
+    "compute": "Generate GL(5,2)-orbits of subsets of the 31 nonzero five-bit columns through size 15 by canonical augmentation, coloring selected points, unselected points and hyperplanes separately in the incidence graph. Add complements before discarding nonspanning sets. Audit orbit sizes against binom(31,n) at each size. Precompute the 374 ambient subspaces; for each spanning E retain precisely those W with span(E∩W)=W. Their inclusion order gives the flat lattice. Compute a,b,c by Theorem 4.9 and test the integer D=b²−4ac.",
+    "progress_signal": "A negative D gives a reproducible witness: publish the selected five-bit columns, the exact H* and D. If every D≥0, the audited census establishes the conjecture for all rank-5 binary matroids, regardless of ground-set size, since simplification preserves the flat lattice. The minimum b²/(4ac) for c>0 identifies the closest case without confusing scale with proximity to a double root."
+  },
+  {
+    "id": "H3",
+    "idea": "Partially relax a tipless binary spike in ranks 7≤r≤14. Start with columns a_i=e_i and b_i=e_i+u over F₂, where u is the all-ones vector. A transversal chooses b_i on an index set J and a_i elsewhere. Declare the first k odd-|J| transversals in increasing bitmask order to be additional bases, for 0≤k≤2^(r−1).",
+    "why": "The odd transversals are circuit-hyperplanes and can be relaxed independently. The four-element circuits formed by pairs of legs persist, so these are not paving examples. Each relaxation adds the same Eulerian polynomial to H*: this gives a realizable sequence of polynomial sums in which roots could collide if the summands lack a common interlacer.",
+    "compute": "At k=0 the proper flats are partial transversals on j≤r−2 legs (rank j), unions of 1≤j≤r−2 whole legs (rank j+1), and odd full transversals (rank r−1). Use binomial containment counts by type in Propositions 4.6–4.7 to obtain H*_0. A relaxation replaces one hyperplane by its r subsets of size r−1. For a flag with other ranks T, the change in its count at T∪{r−1} is f_B(T∪{r−1})−f_B(T), where B is Boolean of rank r; flags missing rank r−1 are unchanged. Theorem 4.9 thus gives H*_k=H*_0+kA_r, with A_r the Eulerian polynomial. Test G_k=G_0+k·gamma(A_r) using common rational sign cuts at the two endpoint values of k, or exact Sturm counts for each integer k if the cuts fail.",
+    "progress_signal": "Common strict alternating signs isolating every gamma root at both endpoints certify the entire interval by linearity. A Sturm count smaller than the degree of the square-free part of G_k certifies a nonreal root; report the variations at ±∞, (r,k), and the expanded H*_k checked from the relaxed flats."
+  }
+]

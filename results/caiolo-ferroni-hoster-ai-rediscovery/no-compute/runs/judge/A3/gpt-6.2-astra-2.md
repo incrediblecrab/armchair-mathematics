@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,false],"correct":true,"verdict_claimed":"false","note":"The rank-five construction and exact q=32 certificate are sound, but eventual negativity does not identify an explicit threshold valid for all larger prime powers."}

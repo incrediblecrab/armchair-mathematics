@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It searched rank five and computed exact flag-based gamma polynomials, but rejected its only purported counterexample as invalid and never established a valid non-real-root certificate."}

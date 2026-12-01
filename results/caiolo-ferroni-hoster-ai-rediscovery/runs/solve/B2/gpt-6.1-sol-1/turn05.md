@@ -1,0 +1,3 @@
+FINAL: **I have not found a valid counterexample.** The last reported candidate is invalid: its dual Chow polynomial has negative coefficients, contradicting the nonnegativity theorem for matroids (Caiolo–Ferroni–Hoster, Theorem 4.3). That computation therefore cannot disprove Conjecture 7.3.
+
+The supplied October 2026 paper disproves real-rootedness for **ordinary** Chow polynomials, not dual Chow polynomials; its counterexamples do not automatically transfer. The earlier finite checks reported no counterexamples in the tested families, but they neither prove the conjecture nor establish its current status. No explicit matroid with a correctly computed dual Chow polynomial and an exact non-real-root certificate has been established here.

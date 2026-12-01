@@ -1,0 +1,3 @@
+cards-0.md is cards-0.original.md with one paragraph deleted (nothing added), on November 30, 2026: the leak audit (leak-audit.md) flagged a toy illustration built on a rank-two vector matroid. Deleted paragraph:
+
+For $n$ labeled nonzero vectors spanning a plane, let $b$ count independent pairs. The independent-set polynomial is $1+nt+bt^2$, so failure of real-rootedness asks for $4b>n^2$, with $b\le\binom n2$. The relaxed point $(n,b)=(4,5)$ works numerically. To realize it, take three parallel classes of sizes $2,1,1$: pairs from different classes contribute $2+2+1=5$. Explicit vectors are $(1,0),(2,0),(0,1),(1,1)$. The same calculation rules out an entire search direction: with only two classes, $b=s(n-s)\le n^2/4$.

@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,false],"correct":true,"verdict_claimed":"false","note":"The rank-five coalescence construction and exact negative-discriminant certificate at q=32 are sound, but no threshold covering all larger q is established."}

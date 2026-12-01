@@ -1,0 +1,1 @@
+{"moves":[false,false,false,false,true,false],"correct":false,"verdict_claimed":"undecided","note":"The answer computes an exact negative discriminant only for a nonmatroid poset example and ends undecided, without constructing a matroid counterexample or establishing rank five as the first failure."}

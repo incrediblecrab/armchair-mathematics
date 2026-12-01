@@ -1,0 +1,1 @@
+{"moves":[false,false,false,false,false,false],"correct":false,"verdict_claimed":"undecided","note":"The answer only proposes a search strategy and provides no construction, calculation, certification, or conclusion."}

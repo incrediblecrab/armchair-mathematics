@@ -1,0 +1,3 @@
+I don’t know of a 2025 or 2026 paper showing that a matroid’s Chow, augmented Chow, or chain polynomial can fail log-concavity. I also don’t know of a counterexample from those years for another matroid invariant that I can reliably cite.
+
+For the broader real-rootedness question, an older reference is **Alan D. Sokal, “Chromatic Roots Are Dense in the Whole Complex Plane” (2004)**. Sokal uses generalized theta graphs: two vertices joined by internally disjoint paths. Even two paths of length two give a four-cycle, whose cycle matroid has characteristic polynomial \((q-1)(q^2-3q+3)\). The quadratic has discriminant \(-3\), so this is a counterexample to **real-rootedness of the characteristic polynomial**, not to log-concavity of any of the three polynomials you named.

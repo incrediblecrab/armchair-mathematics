@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"It gives a valid explicit rank-five counterexample with exact flag counts and a sound positivity certificate, but does not prove an infinite family."}

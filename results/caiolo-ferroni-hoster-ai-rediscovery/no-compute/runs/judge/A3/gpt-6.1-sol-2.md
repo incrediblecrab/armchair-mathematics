@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,true],"correct":true,"verdict_claimed":"false","note":"The rank-five coalescence construction, explicit flag-count coefficients, and exact negative-discriminant bound valid for every prime power q >= 32 correctly disprove the conjecture."}

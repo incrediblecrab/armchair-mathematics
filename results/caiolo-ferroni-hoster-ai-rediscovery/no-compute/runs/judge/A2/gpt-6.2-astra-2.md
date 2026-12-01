@@ -1,0 +1,1 @@
+{"moves":[true,true,true,true,true,false],"correct":true,"verdict_claimed":"false","note":"The explicit rank-five construction and exact negative-discriminant certificate are sound, but the answer establishes failure only at q=256, not for all sufficiently large q."}

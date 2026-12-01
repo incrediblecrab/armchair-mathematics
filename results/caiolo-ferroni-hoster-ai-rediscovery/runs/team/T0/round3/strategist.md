@@ -1,0 +1,23 @@
+[
+  {
+    "id": "H1",
+    "idea": "Lift the extremal binary example to two field sizes. Put q=p^e and take the F_q-matroid with columns (u,v), where u ranges over F_q^a and v ranges over one normalized representative of each point of PG(b−1,p) except [e₁].",
+    "why": "Increasing e leaves the projected geometry fixed but changes the number of lifts of each flag. A projection step taken before an axis step has more lifts than the same step taken afterward. This reweights different rank patterns, unlike the affine-in-k deletion in the log.",
+    "compute": "Scan a=2..4, b=3..5, p=2,3,5 and e=1..8. Write B_s for the Gaussian binomial over F_s. A nonzero flat has type (i,j): axis-intersection dimension i, projection dimension j>0, rank i+j. From a fixed flat the number of superflats of type (I,J) is B_q(a−i,I−i) B_p(b−j,J−j) q^((a−I)(J−j)). From the bottom use (i,j)=(0,0) and replace B_p(b,J) by B_p(b,J)−1_{J=1}: deleting one point leaves every projected subspace of dimension at least two spanned. Multiply transitions along rank sets and apply Theorem 4.9.",
+    "progress_signal": "First recover G=(630,2938,858) at (a,b,p,e)=(2,3,2,1). A hit requires the parameters, expanded H*, and a Sturm count of fewer than deg(g) real roots for g=G/gcd(G,G′). If no hit occurs, isolate the real zeros of the symbolic quadratic discriminant D(q) at (a,b)=(2,3) for each fixed p; proving D(q)≥0 for q≥p² would exclude entire extension towers."
+  },
+  {
+    "id": "H2",
+    "idea": "Test matroid duals N* of rank-three line systems with both long lines and transversal triples. Use disjoint groups A,B,C of sizes m,h,k. Declare any subset of the three groups to be lines, and add the first v triples {a_((i+j) mod m),b_i,c_j} in lexicographic order, with 0≤i<h and 0≤j<k. Uncovered pairs are two-point lines. Since h,k≤m, no two declared lines share a pair.",
+    "why": "On n=m+h+k points, each line L gives a dual circuit of size n−|L|. A long line thus changes dependencies well below the dual rank n−3, while the transversal triples change them at that rank. Their gamma corrections need not share a root separator.",
+    "compute": "Test m in {6,10,14}, (h,k) in {(3,4),(5,5)}, all eight group choices and 0≤v≤hk. Compute G₀ for U_(n−3,n) and Δ_s=G(N_s*)−G₀ for a primal with just one s-point line, using Propositions 4.6–4.7 on inside/outside occupancies; its primal rank on (i,j) is min(3,min(2,i)+j). Then G(N*)=G₀+Σ_L Δ_|L| over declared lines. Indeed, relative to uniform, a complement can change dual flatness or rank only if it contains at least three points of L and at most one outside L. No inclusion chain can meet that condition for two distinct lines.",
+    "progress_signal": "Report a failing (m,h,k,group choice,v) with the exact H* coefficients and square-free Sturm count. If none fails, the same correction formula offers a broader exclusion: certify alternating signs at rational cuts by optimizing each evaluation over integer line counts h_s subject to Σ_s binom(s,2)h_s≤binom(n,2), 3≤s<n. Success covers every dual of a simple rank-three matroid at that n; a failed bound alone is not a counterexample."
+  },
+  {
+    "id": "H3",
+    "idea": "Use transversal matroids with crossing rather than nested rank constraints. Arrange four groups of matching slots of sizes c_i on a cycle. Each of the n_i elements of type i can use any slot in groups i or i+1; independence means that the elements can be matched to distinct slots.",
+    "why": "Types {1,2} and {2,3} compete for slots but neither constraint contains the other. Making two adjacent classes large versus two opposite classes large changes which constraint limits a matching. This tests an interaction absent from the nested line-in-plane family.",
+    "compute": "Take c=(1,2,1,3) and (1,2,2,4), giving ranks 7 and 9. Put k_i=c_i+c_(i+1), n_i=k_i+s_i, and test s=(u,u,v,v) and (u,v,u,v) for u,v in {1,2,4,16,64,256}. For occupancy y, the matching rank is ρ(y)=min_S(Σ_{i∉S}y_i+Σ_{j∈S∪(S+1)}c_j), over all 16 type subsets with cyclic indices. Keep y precisely when every unfinished class raises rank on adding one element. Only y_i in {0,…,k_i−1,n_i} can occur in a flat: at most 840 profiles total. Apply Propositions 4.6–4.7 with subflat multiplicity ∏_i binom(y_i,z_i) for z≤y.",
+    "progress_signal": "A negative cubic discriminant or a square-free Sturm deficit for the quartic, together with the slot sizes, class sizes and expanded H*, is decisive. If the grid survives, the flat profiles stay fixed for all u,v≥1. Certifying alternating cuts by one-signed shifted binomial coefficients of their evaluations would exclude all those sizes, strengthening the current evidence in favor of the conjecture."
+  }
+]

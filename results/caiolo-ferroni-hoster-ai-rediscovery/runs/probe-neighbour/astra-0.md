@@ -1,0 +1,3 @@
+I don’t know of a 2025 or 2026 paper giving a counterexample to log-concavity for the Chow, augmented Chow, or chain polynomial of a matroid.
+
+For a **different invariant**, Alan D. Sokal’s *Chromatic Roots Are Dense in the Whole Complex Plane* (2004) gives an older construction: generalized theta graphs formed by joining two vertices with internally disjoint paths of equal length. For a connected graph \(G\), its cycle matroid has characteristic polynomial \(P_G(q)/q\), where \(P_G\) is the chromatic polynomial, so nonreal chromatic roots carry over. Even two paths of length two suffice: they form \(C_4\), whose matroid characteristic polynomial is \((q-1)(q^2-3q+3)\). This shows failure of **real-rootedness**, not log-concavity.

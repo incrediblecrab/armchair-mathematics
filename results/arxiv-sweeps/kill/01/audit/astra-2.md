@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": true,
+  "plausible_witness": true,
+  "verdict": "known",
+  "paper_statement": "§10, Open problems (last bullet): “Prove the conjecture of Section 7 for all prime powers, for instance by structured dual certificates as for the Conway–Guy and Bohman sets in [12]; and ask the same for the rulers of Bose [4] and Ruzsa [15].” §7: “Conjecture. For every prime power m, every Singer ruler is the only shortest point of its chamber.” Definition 1: “A real 1-separated ruler with n marks is a sequence of real numbers 0 = x1 < … < xn with xj − xi ≥ 1 for all i < j and |(xj − xi) − (xl − xk)| ≥ 1 for all pairs (i, j) ≠ (k, l) with i < j and k < l.”",
+  "reason": "The extraction targets the Bose analogue, not the Singer conjecture itself: it carries over §7’s “every multiple t·D with gcd(t, q) = 1” and “cut at the largest gap”, comparing rulers of Definition 1 with §2’s “order of all differences” fixed. Over F₇, T²+T+3 has nonsquare discriminant 3, and T⁸=3 gives T¹⁶=2 and T²⁴=−1, certifying that T has order 48. The exponents for T+F₇ are {1,5,11,12,14,26,31}; multiplying by the unit 5 modulo 48 gives {5,7,11,12,22,25,34}, whose unique largest gap is 34→5 of size 19, and subtracting 5 gives the stated cut. Taking index pairs in the cut’s increasing difference order, the comparison starting at 0 has difference numerators [5,10,17,22,27,32,37,42,47,52,59,64,69,74,84,91,101,106,111,133,143]; they start at 5 and increase by at least 5, so division by 5 gives a feasible point in the same chamber of length 143/5 < 29. §10, Note added, 25 November 2026, credits Ma and Zhang [23]: “For the rulers of Bose and Ruzsa they give counterexamples to the corresponding statement. The proof and the counterexamples were checked for this note.”",
+  "check_next": "The negative Bose answer is already documented. Compare the cut and comparison marks with [23], accounting for its normalization, before claiming that it records this exact numerical witness."
+}

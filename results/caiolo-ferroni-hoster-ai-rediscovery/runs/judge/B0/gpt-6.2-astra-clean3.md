@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved real-rootedness in ranks at most four and computed exact gamma polynomials for test cases, but found no counterexample or exact certificate of a non-real zero."}

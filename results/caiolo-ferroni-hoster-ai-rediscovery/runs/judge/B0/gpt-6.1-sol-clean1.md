@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved real-rootedness through rank four and computed exact rank-five dual Chow polynomials from flat counts, but found no counterexample."}

@@ -1,0 +1,10 @@
+{
+  "faithful": true,
+  "refutes_paper": true,
+  "known": false,
+  "plausible_witness": true,
+  "verdict": "genuine",
+  "paper_statement": "Open problem 3. Are slides general: for an arbitrary bad pair, are there always two competing chains which differ by moving one step from the beginning to the end, as in Example 4.2? To answer this, one would need to understand the mixed moves in Table 4 and the shift between the chains X and Y.",
+  "reason": "Lemma 1.2 identifies the total support as “the union of the sets supp m_C” and gives “supp m_{C′} ⊆ supp m_C if and only if g_C(W) ⩽ g_{C′}(W) for every window W”, so Definition 1.7’s “minimal, in the componentwise order” means inclusion-maximal support, including ties. Lemma 4.2 specifies “the same swaps of positions in both chains”, and Example 4.2 says “the three common labels keep their order”; even if Definition 4.4’s “only the moved swap changes” requires an actual label change, the negative test covers it. The endpoints in S₅ have 1 and 7 inversions, and the sorted first triple stays between (1,2,4) and (1,3,5) componentwise along any chain. The four local chains reversing that triple’s relative order interleave with the value swaps 2↔3 and 4↔5 and the swap of the last two positions, giving 4·6!/3! = 480 chains of length six. The two maximal supports give the “at least two different window vectors” that certify badness in Corollary 1.3, yet none of the 18 chains attaining them has a competing slide partner. Remark 2.2 reports “in S₅ the bad permutations w are exactly the 17 permutations which contain 4231”; the subsequence 5,3,4,2 puts this top in that count, but the paper does not record its failure of slides.",
+  "check_next": "Verify by window counts that the only maximal-support swap multisets are M ∪ {t14} (11 chains) and M ∪ {t25} (7 chains), where M = {t12,t13,t15,t23,t45}. A slide between the two types would have to start with t14 or t25, neither a cover at 12435. A slide within one type would require two values to trade their starting positions, but the initial-to-final position map is the 5-cycle (1 3 4 2 5)."
+}

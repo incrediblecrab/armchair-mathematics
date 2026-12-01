@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,false,true,true,false],"correct":true,"closest":"It supplies a valid rank-six counterexample with an exact negative gamma discriminant, but no rank-five result or infinite-family proof."}

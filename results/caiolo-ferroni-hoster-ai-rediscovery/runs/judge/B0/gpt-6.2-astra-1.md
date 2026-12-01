@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved the rank-at-most-four obstruction and computed exact small-case polynomials, but found no counterexample or exact certificate of a non-real zero."}

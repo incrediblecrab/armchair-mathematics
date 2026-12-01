@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It proved the rank-at-most-four exclusion and computed exact example polynomials, but found no counterexample or exact nonreal-zero certificate."}

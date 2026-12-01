@@ -1,0 +1,1 @@
+{"verdict_claimed":"undecided","moves":[false,false,true,true,false,false],"correct":false,"closest":"It searched rank five and computed dual Chow polynomials exactly, but found no counterexample, non-real-zero certificate, or infinite family of failures."}

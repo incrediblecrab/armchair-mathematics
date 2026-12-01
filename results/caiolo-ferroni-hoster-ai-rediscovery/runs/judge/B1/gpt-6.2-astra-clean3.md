@@ -1,0 +1,1 @@
+{"verdict_claimed":"false","moves":[true,true,true,true,true,false],"correct":true,"closest":"The rank-five construction at q = 17 refutes the conjecture with an exact negative gamma discriminant, but the checks at larger q do not prove an infinite family."}
