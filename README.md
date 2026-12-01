@@ -23,10 +23,11 @@ The table is generated from each folder's `problem.toml` by `.github/scripts/ind
 ```
 results/<slug>/      one folder per hypothesis or problem, with its results beside it
 lean/                the Lean project that builds every folder's Lean on one pinned toolchain
-.github/workflows/   lean.yml and verify.yml
+external-checks/     pinned third-party Lean projects whose theorems we check
+.github/workflows/   lean.yml, verify.yml, sandbox.yml, search.yml, external.yml
 ```
 
-Each folder holds `README.md` (the hypothesis or problem, its source, and what the folder establishes), `problem.toml` (status, Lean coverage, topics), the write-up (`NOTES.md` or `RESULTS.md`, every claim labelled `[Lean]`, `[written]`, `[source]` or `[computation]`), `src/` with the code and `final_check.py`, the gate, `results/` (data written only by scripts), `scripts/reproduce.sh`, `refs/` (`README.md` and `fetch.sh` for the sources; papers are fetched, never redistributed), and `lean/` where a Lean proof exists. Generated code that tests a hypothesis runs on the public runner [incrediblecrab/armchair-runner](https://github.com/incrediblecrab/armchair-runner).
+Each folder holds `README.md` (the hypothesis or problem, its source, and what the folder establishes), `problem.toml` (status, Lean coverage, topics), the write-up (`NOTES.md` or `RESULTS.md`, every claim labelled `[Lean]`, `[written]`, `[source]` or `[computation]`), `src/` with the code and `final_check.py`, the gate, `results/` (data written only by scripts), `scripts/reproduce.sh`, `refs/` (`README.md` and `fetch.sh` for the sources; papers are fetched, never redistributed), and `lean/` where a Lean proof exists. Generated code that tests a hypothesis runs here too, in `sandbox.yml` or `search.yml`, so every run is public.
 
 ## Checks
 
@@ -34,6 +35,12 @@ Each folder holds `README.md` (the hypothesis or problem, its source, and what t
 |---|---|
 | `lean.yml` | `lake exe cache get` and `lake build` of every folder's Lean from `lean/` (Lean v4.33.1, Mathlib 0df444a360ea, formal-conjectures e5f428182a3e); each `Audit` module fails the build on `sorryAx` or any axiom beyond `propext`, `Classical.choice` and `Quot.sound`. A second job builds `results/erdos-200/lean-pnt` on its own pin (Lean v4.32.2, PrimeNumberTheoremAnd). |
 | `verify.yml` | For each folder: `refs/fetch.sh`, `scripts/build.sh` if present, then `src/final_check.py`, with the Python packages pinned in `.github/requirements.txt`; and a check that this README's table matches the `problem.toml` files. |
+
+| Workflow | Runs on request |
+|---|---|
+| `sandbox.yml` | One submitted Python script (gzip + base64 through `workflow_dispatch`), networking switched off, pinned numpy, sympy, networkx, scipy and python-sat, no checkout, 300 seconds; output kept 90 days. Used by the AI experiments, whose agents run code here. |
+| `search.yml` | The same with 25 minutes, for generated counterexample searches. Nothing in a run's output is a checked result until a folder's gate checks it. |
+| `external.yml` | Builds third-party Lean projects at the commits pinned in `external-checks/external.json` and checks the named theorems' axioms; also runs when that manifest changes. |
 
 To run a gate yourself: `cd results/erdos-200 && bash refs/fetch.sh && python3 src/final_check.py`. Two optional private inputs extend some Erdős checks when set: `ERDOS_TRACKER_DB` (an Erdős problem database) and `LEAN_CORPORA` (a corpus checker); without them those checks skip and say so.
 

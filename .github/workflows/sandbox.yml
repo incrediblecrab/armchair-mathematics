@@ -1,0 +1,40 @@
+name: Sandbox (300 s)
+run-name: sandbox ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Unique tag identifying this run to the caller"
+        required: true
+      code:
+        description: "Python script, gzip-compressed then base64-encoded"
+        required: true
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # No checkout: the runner holds nothing but the submitted script and pinned packages.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -q numpy==2.5.4 sympy==1.14.0 networkx==3.7 scipy==1.18.1 python-sat==1.9.dev17
+      - name: Run the script with networking switched off (own network namespace), 300-second limit
+        env:
+          CODE: ${{ inputs.code }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/w" && cd "$RUNNER_TEMP/w"
+          printf '%s' "$CODE" | base64 -d | gunzip > script.py
+          PY="$(command -v python3)"
+          set +e
+          # shellcheck disable=SC2024  # the output file is meant to be written by the runner user, not root
+          sudo unshare --net -- sudo -u "$(id -un)" env HOME="$RUNNER_TEMP/w" timeout 300 "$PY" -I script.py > out.txt 2>&1
+          echo "[exit $?]" >> out.txt
+          tail -c 3000 out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.tag }}
+          path: ${{ runner.temp }}/w/out.txt
+          retention-days: 90

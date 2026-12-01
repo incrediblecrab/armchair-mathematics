@@ -1,0 +1,35 @@
+name: External Lean checks
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated check names from external-checks/external.json (empty = all)"
+        required: false
+  push:
+    paths: [external-checks/external.json, external-checks/check.py, .github/workflows/external.yml]
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: python3 external-checks/check.py --matrix "${{ inputs.only }}" >> "$GITHUB_OUTPUT"
+  check:
+    needs: plan
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch at the pinned commit, build, and audit axioms
+        run: python3 external-checks/check.py --run "${{ matrix.name }}"
