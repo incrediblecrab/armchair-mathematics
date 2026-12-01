@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"On this connected eight-vertex graph containing the triangle 0–1–2, exhaustive checking gives 16 as the least size passing the almost stacked test, yet the size-16 configuration with 2 on vertex 4 and 14 on vertex 7 is not clearable."}

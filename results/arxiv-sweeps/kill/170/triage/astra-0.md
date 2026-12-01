@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact counts give 16 ∤ 24 at ℓ = 2, the intended first link after the normalizer step, so the witness rules out a proposed proof strategy rather than refuting an asserted theorem."}

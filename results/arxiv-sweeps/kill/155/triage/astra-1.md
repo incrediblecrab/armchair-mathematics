@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The ellipse may depend on the parameters, but the claim requires one for every admissible choice, and here the six certified zeros have an invertible quadratic evaluation matrix, ruling out any ellipse through them."}

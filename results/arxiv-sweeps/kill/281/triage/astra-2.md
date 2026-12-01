@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At the explicitly included t2 = 1, the named triple’s quotient polynomial satisfies p(5) = 175 and p(6) = -144, so an eigenvalue lies strictly between 5 and 6, refuting the all-t2 example but not the infinitude claim."}

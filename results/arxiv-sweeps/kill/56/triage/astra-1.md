@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":true,"note":"With B = G, exactly one vertex lies outside B, ruling out a pair there; the paper asks whether Y always exists rather than asserting that it does."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The two length-13 examples agree through five occurrences but differ at six (19188 versus 17424), refuting the proposed universal cutoff of 5 without contradicting the observation for lengths up to 12 or ruling out a length-dependent bound."}

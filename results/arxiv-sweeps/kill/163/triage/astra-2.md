@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact check of all 18 choices rules out a general rank-two extension, which the authors explicitly considered but did not assert; it leaves rank three and the proved cases untouched."}

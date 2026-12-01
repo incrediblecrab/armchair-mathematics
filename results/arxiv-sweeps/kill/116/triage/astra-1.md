@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"Infinite q-log-convexity requires every defined iterate to have nonnegative coefficients, but at the interior index n=5 the third iterate has exact q^27 coefficient -2761419280."}

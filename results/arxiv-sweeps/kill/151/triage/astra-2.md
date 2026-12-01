@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The author does not assert the implication, and although the witness computes the Tor obstruction exactly, it establishes finite regularity for all modules by a bound."}

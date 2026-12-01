@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The criterion allows the graph-independent choice M(G)=I, yet the nonisomorphic threshold graphs P₃ and K₃ both have M-spectrum [1,1,1], refuting the affine-to-determining direction."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":false,"note":"For one fixed, full-support non-uniform law, the subsequence bound forces identifiability probability to zero where the entropy candidate predicts convergence to one."}

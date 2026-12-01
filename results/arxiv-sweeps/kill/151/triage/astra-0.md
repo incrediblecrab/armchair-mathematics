@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The witness answers one direction of an open question rather than refuting an asserted implication: the Tor computation is exact, but finiteness of regularity for all modules relies on a bar-resolution bound."}

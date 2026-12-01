@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"Adding an isolated vertex to the excluded K5 produces a different graph without changing any edge weights, so the exact computation gives tes(G) = 5 rather than the conjectured 4."}

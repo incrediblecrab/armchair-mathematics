@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The witness is the connected graph K₄,₉, with exactly four degree-9 vertices (4 > 254/73) and a longest simple path on exactly nine vertices, so it has no P₁₀."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The proposed converse is universal, but this strictly convex pentagon satisfies ϕ0₅ < 99/100 < ϕ₅ while its fourth vertex has squared distance 41, not 50, from the circumcenter of the first three."}

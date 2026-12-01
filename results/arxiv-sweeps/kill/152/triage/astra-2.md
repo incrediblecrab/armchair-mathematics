@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":true,"note":"The two-cycle has s² = id and Hom(O,M) = 0, so it answers the general question negatively; the remark does not assert an unconditional result, and its degree-one generation hypothesis fails because S₁ = 0 while S₂ ≠ 0."}

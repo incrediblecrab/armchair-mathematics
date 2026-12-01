@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The conjecture covers every prime, but at the smallest prime, n = 2, the sole necklace has representatives 01 and 10 whose pairwise Hamming distances are only 0 or 2, so no distance-one edge closes the cycle."}

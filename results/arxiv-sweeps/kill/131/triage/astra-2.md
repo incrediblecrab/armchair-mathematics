@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The paper speculates about the existence of an encoding; the disjoint-card argument rules out subquadratic deck entropy for a nondegenerate family by an asymptotic bound, not a finite computation."}

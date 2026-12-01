@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the minimum allowed n = |V(H)| = 14, the 15 exact matching-union checks certify an H-intersecting family of 2,390,480 graphs, exceeding the predicted maximum of 2,097,152 for this vertex-transitive H."}

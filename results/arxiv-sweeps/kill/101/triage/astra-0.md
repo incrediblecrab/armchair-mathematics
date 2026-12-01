@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The graph has rank 2 and three distinct neighbourhoods, but vertex 3 is isolated, so the graph is not reduced and cannot establish m(2) ≥ 3."}

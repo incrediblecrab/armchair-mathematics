@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The reduced word for w uses each generator exactly three times, but deleting its fifth entry (7) from w gives a pattern with 28 inversions, one more than its nine generators can realize in three uses each."}

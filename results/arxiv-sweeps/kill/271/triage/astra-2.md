@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The paper offers a guess rather than a universal assertion; the triangular prism is nondegenerate, but the exact fraction comparison does not establish the claimed lower bound for all feasible balanced two-block SBMs."}

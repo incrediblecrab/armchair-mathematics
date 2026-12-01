@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The rank and neighbourhood count are correct, but vertex 3 is isolated, so the graph is not a reduced graph counted by m(2) and does not refute the conjecture."}

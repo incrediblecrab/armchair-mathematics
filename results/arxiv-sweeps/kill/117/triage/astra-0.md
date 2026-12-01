@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the smallest prime d=2, the exact 374-subspace check answers the unscaled question negatively but does not refute the universal cone claim: twice the vector is CSS-realizable, so the vector itself lies in the CSS cone."}

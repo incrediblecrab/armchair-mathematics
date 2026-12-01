@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the smallest prime, p=2, the exact 374-subspace check answers Osthus’s unscaled question negatively, but the doubled vector puts the witness in the CSS cone, so it does not refute the universal cone claim."}

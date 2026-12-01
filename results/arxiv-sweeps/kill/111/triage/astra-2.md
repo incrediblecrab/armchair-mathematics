@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the boundary m = n - 1, every tree attains the maximum of one spanning tree, but this star violates almost-regularity because its maximum and minimum degrees differ by two."}

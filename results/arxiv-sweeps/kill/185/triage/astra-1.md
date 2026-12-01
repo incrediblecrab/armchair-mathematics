@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The quadric has an isolated singularity, but the witness uses the trivial range e > d₀, where both indices contribute, all floors vanish, and the asserted inequality becomes 2/3 ≥ 5/3."}

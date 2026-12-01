@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At the explicitly included t2 = 1, the named triple’s quotient polynomial changes sign between −10 and −9, so it has a noninteger root; this refutes the all-t2 example, not the claim of infinitely many solutions."}

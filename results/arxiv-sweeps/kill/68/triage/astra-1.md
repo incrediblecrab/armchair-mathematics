@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At the nonboundary value n = 11, exact enumeration of all 924 balanced rank colourings gives f(11) ≥ 7, contradicting the predicted value 6."}

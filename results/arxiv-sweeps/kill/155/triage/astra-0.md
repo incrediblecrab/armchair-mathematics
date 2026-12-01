@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"A general ellipse formula must cover this admissible n=7 instance, but exact disk bounds certify that six zeros have a nonsingular quadratic evaluation matrix, so no conic passes through them."}

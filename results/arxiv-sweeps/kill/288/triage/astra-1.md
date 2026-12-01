@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The unequal exact invariants rule out uniqueness at D = 9, but the quoted statement poses an open question rather than asserting uniqueness."}

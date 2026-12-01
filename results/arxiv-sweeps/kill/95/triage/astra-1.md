@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The dimension-one semigroup with sole gap 1 is a boundary case, but its atoms are 2 and 3 and only 0 precedes 1 in the semigroup, so the printed inequality requires 2 ≥ 3."}

@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact counts show that 16 does not divide 24 at the intended transition from length 2 to 3, ruling out the proposed approach rather than refuting an asserted theorem."}

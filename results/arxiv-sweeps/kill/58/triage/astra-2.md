@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The allowed but degenerate choice M(G) = I gives the nonisomorphic threshold graphs P3 and K3 the same exact spectrum [1,1,1], refuting the claim that the affine form suffices."}

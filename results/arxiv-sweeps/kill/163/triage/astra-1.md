@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The authors explicitly contemplate n = 2 but do not assert the extension; the exact check of all 18 choices rules it out at n = 2 without settling n = 3 or contradicting the theorem for n ≥ 4."}

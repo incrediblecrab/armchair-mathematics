@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At the named triple (7,5,6), the reduced cubic changes sign on each of (-10,-9), (5,6), and (26,27), so its roots are nonintegral regardless of t2; this refutes the named example, not the claim of infinitely many solutions."}

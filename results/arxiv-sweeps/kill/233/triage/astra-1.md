@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The claimed D∗ frontier would guarantee feasibility at (3/19, 3/19), since 3/19 = 171/1083 < 175/1083, but every blow-up has nonnegative weight on each allowed triangle and total edge weight −576k²."}

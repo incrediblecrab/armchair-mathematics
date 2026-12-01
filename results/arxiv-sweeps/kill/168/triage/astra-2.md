@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The paper asks whether concavity holds rather than asserting it, and the exact certificate answers that question negatively at the interior value p = 1/16."}

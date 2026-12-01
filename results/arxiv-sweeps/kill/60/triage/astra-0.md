@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The witness answers the “always” subquestion negatively: the single quotient satisfies the stated monotonicity condition, but the double quotient has coefficient -1 at degree 11, neither 1 nor 65."}

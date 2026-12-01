@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At n = |V(H)| = 14, the smallest allowed n for this connected vertex-transitive H, checking all 15 matching-union types certifies an H-intersecting family of size 2,390,480, exceeding the proposed maximum of 2,097,152."}

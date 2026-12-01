@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The “natural guess” is a heuristic, the triangular prism is nondegenerate, and the exact rational comparison does not certify the claimed lower bound over all feasible balanced two-block models."}

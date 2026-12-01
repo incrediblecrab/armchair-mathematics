@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The witness exploits the smallest field, F_2, where two of the three vertex dot products must agree, forcing triangle vanishing; the exact identity probe matrix then refutes uniqueness, not existence."}

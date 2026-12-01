@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"Exact enumeration gives 16 ∤ 24 at ℓ = 2, the intended first link from bound 2 to bound 3, so the witness rules out a suggested proof strategy rather than refuting an asserted theorem."}

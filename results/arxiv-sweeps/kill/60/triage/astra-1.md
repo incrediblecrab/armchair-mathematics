@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The witness refutes the “always” subquestion: the single quotient is weakly increasing from degree 1 through degree 38, but the double quotient has coefficient -1 at degree 11, not one of the permitted degrees 1 and 65."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"Taking B = G leaves exactly 4 − 3 = 1 vertex for a Y that requires two, so this boundary case answers the universal existence question negatively without contradicting the conditional ridge criterion."}

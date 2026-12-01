@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The connected facet graph and vertex links (paths or a 4-cycle) certify normality, the flag vertex links and minimal nonface {0,1,3} give fd = 1, and breadth-first search gives endpoint distance 5 > 7 − 3 = 4."}

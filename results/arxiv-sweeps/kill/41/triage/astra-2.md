@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The reported coefficient of −2 in an ordinary 2×2 minor refutes the proposed requirement that every joint coefficient be nonnegative, not the fixed-q theorem."}

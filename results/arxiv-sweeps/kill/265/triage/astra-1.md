@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The conjecture requires distributivity for every N, but at the nonboundary value N=6 the reported exact dimensions 7 and 4 differ on the two sides of the distributive law."}

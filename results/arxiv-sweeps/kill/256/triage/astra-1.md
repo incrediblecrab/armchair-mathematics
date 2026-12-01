@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"At the minimum k=3 and endpoint r=k/2, ruling out every candidate F requires an argument using two infinite host families and an extremal bound, not a finite computation."}

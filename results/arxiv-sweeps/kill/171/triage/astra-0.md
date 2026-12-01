@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The strictly convex pentagon satisfies ϕ₅⁰ < 99/100 < ϕ₅ but is noncyclic, since its fourth vertex has squared distance 41 rather than 50 from the center of the circle through the first three."}

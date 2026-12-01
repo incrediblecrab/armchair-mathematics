@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At k = 2, the first case the question explicitly leaves open, the completed link of {0,1} consists of the two disjoint edges {6,7} and {8,9}, so the completion is not normal."}

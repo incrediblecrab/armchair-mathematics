@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The complex is normal with fd = 1, and breadth-first search in its facet graph gives endpoint distance 5, exceeding the Hirsch bound of 4."}

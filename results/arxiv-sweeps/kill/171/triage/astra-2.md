@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The paper asks whether the converse holds for every polygon, and this strictly convex pentagon answers no: it is noncyclic yet satisfies ϕ₅⁰ < ϕ₅ by exact computation."}

@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"The witness uses a single monomial, and although its count is exact, the claimed refutation of the asymptotic order depends on a ratio tending to zero as k grows."}

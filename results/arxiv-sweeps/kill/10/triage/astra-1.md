@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The length-13 pair agrees through five occurrences but has counts 19188 and 17424 at six, ruling out a universal cutoff of five without contradicting the observation for lengths up to 12 or excluding a length-dependent bound."}

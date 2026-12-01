@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The conjecture quantifies over every qualifying k, but k = 2 is the smallest eligible positive parameter and is periodic from the start; the exact values z = 9 and µ = 0 give 9 rather than 6."}

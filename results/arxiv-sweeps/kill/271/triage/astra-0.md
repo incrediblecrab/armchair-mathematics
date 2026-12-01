@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The paper frames the claim as a guess, the triangular prism is nondegenerate, and the exact comparison of the two rationals does not certify the claimed lower bound for every feasible balanced two-block SBM."}

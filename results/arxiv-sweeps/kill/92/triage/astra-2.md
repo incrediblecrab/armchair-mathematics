@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The exhaustive check refutes the literal statement using the disconnected graph K4 ⊔ Petersen: K4 must split 2–2, leaving the Petersen component to admit a 2-bisection, which it does not."}

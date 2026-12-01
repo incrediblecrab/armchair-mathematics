@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The cup square evaluates to 1 mod 2 on the product of two Klein bottles, but this answers the extension question negatively rather than refuting a claim that the extension holds."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The affine rule M(G)=I ignores the graph, giving the nonisomorphic threshold graphs P₃ and K₃ the same exact spectrum [1,1,1] and refuting the sufficiency direction as stated."}

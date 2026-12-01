@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"Adding an isolated vertex makes the witness distinct from the excluded K5 without changing any edge-weight constraints, so the exact computation gives 5 rather than the conjectured 4."}

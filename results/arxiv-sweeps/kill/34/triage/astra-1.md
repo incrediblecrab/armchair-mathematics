@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The supplied reduced word produces w using each generator exactly three times, but deleting position 5 yields a pattern requiring 28 adjacent swaps when its nine generators permit at most 27, so pattern closure fails."}

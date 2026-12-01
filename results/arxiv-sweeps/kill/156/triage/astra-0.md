@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact mismatch at (5,0) rules out every Q for the substituted matrices, but it refutes the paper’s existence claim only if those are the matrices in question."}

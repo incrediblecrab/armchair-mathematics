@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"The 5-cycle has no distance-3 pairs, so the claimed refutation relies on letting the unconstrained parameter c grow without bound; no single fixed c rules out a suitable C₃."}

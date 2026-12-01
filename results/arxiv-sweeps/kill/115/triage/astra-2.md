@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At fixed s=3 and length 131072, both codes have rank 47, but their kernel dimensions (9 and 10) prove inequivalence, refuting classification by rank alone without refuting classification by the pair of invariants."}

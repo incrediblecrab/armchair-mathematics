@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the minimum allowed n = |V(H)| = 14, the exact check of all 15 union types certifies an H-intersecting family of size 2,390,480 > 2,097,152 for this vertex-transitive H."}

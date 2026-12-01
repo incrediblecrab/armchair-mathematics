@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":true,"note":"The paper asks rather than asserts the universal proposition; the witness checks all 60 ordered triples of distinct reflections exactly, but its mirrors all pass through the interior point [0:0:1]."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The reported coefficient 0 - 2 = -2 in a nontrivial 2-by-2 minor refutes the proposed joint coefficientwise positivity without contradicting positivity for fixed q."}

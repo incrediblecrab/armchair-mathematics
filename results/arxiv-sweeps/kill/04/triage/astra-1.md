@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the smallest allowed value k=2, (G2) holds vacuously, and exact facet enumeration shows that the link of {0,1} in the completion consists of two disjoint edges, {6,7} and {8,9}, refuting the universal implication."}

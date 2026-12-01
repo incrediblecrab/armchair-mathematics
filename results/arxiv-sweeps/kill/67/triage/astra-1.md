@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":false,"note":"A symbolic argument gives ratio zero for the identity type at every g ≥ 2, so this boundary family refutes the all-types assertion without deciding the special limit Rg → 1."}

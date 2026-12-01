@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"If the equation is the exact frontier of D∗, the witness contradicts it at d₁ = 3/19: d₂ = 171/1083 is below 175/1083, yet every allowed triangle has nonnegative weight and the total edge weight is −576k² in every blow-up."}

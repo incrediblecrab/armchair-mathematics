@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The reported exact coefficient of -2 in a nontrivial 2-by-2 minor refutes the proposed joint coefficientwise positivity, not the fixed-q theorem."}

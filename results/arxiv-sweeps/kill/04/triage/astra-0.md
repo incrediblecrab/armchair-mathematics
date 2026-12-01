@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The witness uses the minimum k=2 and satisfies (G₂) vacuously, but it refutes an affirmative answer: the completed link of {0,1} consists of the disjoint edges {6,7} and {8,9}."}

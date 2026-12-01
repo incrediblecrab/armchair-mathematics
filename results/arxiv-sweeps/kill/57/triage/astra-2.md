@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The conjecture covers every prime, but at the smallest prime n = 2 only one necklace remains, and its representatives have Hamming distances 0 or 2, never the 1 needed to close the cycle."}

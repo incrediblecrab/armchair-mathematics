@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the smallest prime d=2, exact enumeration rules out an unscaled CSS realization, but realizing twice the vector puts it in the CSS cone, so the witness answers Osthus’s question negatively without refuting the universal cone claim."}

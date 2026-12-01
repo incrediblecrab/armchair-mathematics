@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The question is existential in Q; the exact (5,0) mismatch rules out every Q for this instance only if the substituted series gives the entry of the stated right-hand side."}

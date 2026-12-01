@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"The 5-cycle has no distance-3 pairs, so the condition on c is vacuous and the refutation requires unbounded c, not a single finite instance ruling out every C₃."}

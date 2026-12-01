@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The statement suggests that an encoding may exist, and the witness rules it out for a nondegenerate two-dimensional family by an entropy bound rather than a finite exact computation."}

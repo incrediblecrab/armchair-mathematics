@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The two wide partitions differ only in the permitted fifth row of six, and the reported exact counts of 64 and 88 reverse the conjectured inequality."}

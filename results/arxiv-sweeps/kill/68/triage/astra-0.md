@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At n=11, an unbalanced maximal chain gives seven monochromatic members, while the finite template check covers all 924 balanced rank colourings, forcing f(11) ≥ 7 rather than 6."}

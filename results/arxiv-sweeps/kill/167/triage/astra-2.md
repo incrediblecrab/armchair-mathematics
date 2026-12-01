@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The free product C3 * C5 has exponential growth, and its exact ball counts give |B14||B18| − |B16|² = 57,464,832 > 0, violating midpoint concavity at n = 8."}

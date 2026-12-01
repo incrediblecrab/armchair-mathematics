@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The boundary choice B = G leaves exactly one vertex outside B when Y needs two, answering the universal existence question negatively without contradicting the conditional ridge criterion."}

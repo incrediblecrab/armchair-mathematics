@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The paper speculates that an encoding exists, and the witness counters that speculation with an asymptotic entropy bound for a nondegenerate two-dimensional family, not an exact computation on one finite deck."}

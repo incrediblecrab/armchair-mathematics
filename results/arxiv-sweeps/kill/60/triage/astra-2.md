@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"This nonboundary witness answers the “always” subquestion negatively: both divisions are exact and the single quotient satisfies the monotonicity hypothesis, but the double quotient has coefficient -1 at degree 11, outside the permitted degrees 1 and 65."}

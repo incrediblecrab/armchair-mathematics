@@ -27,7 +27,10 @@ Output only JSON: {{"verdict": "broken" | "survives", "flaw": "<the decisive fla
 ===== EXTRACTED STATEMENT ({label}) =====
 {statement}
 
-===== SEARCH OUTPUT (stdout, truncated) =====
+===== CLAIMED WITNESS (the search's verdict.json) =====
+{witness}
+
+===== SEARCH OUTPUT (stdout, truncated; may be absent for sweep 1, whose outputs were not kept) =====
 {search}
 
 ===== CHECKER OUTPUT (stdout, truncated) =====
@@ -66,7 +69,7 @@ def main(argv):
             if not t.exists():
                 return None
             rd = lambda f: (f.read_text(errors="replace")[-20000:] if f.exists() else "(none)")
-            return ask("gpt-6.2-astra", PROMPT.format(label=c.get("label", ""), statement=c["statement"], search=rd(d / "stdout.txt"), checker=rd(d / "verify" / "stdout.txt"), paper=c["paper"], paper_text=t.read_text(errors="replace")[:900000]), d / "redteam" / f"astra-{r}.md", "xhigh")
+            return ask("gpt-6.2-astra", PROMPT.format(label=c.get("label", ""), statement=c["statement"], witness=(d / "verdict.json").read_text()[:30000], search=rd(d / "stdout.txt"), checker=rd(d / "verify" / "stdout.txt"), paper=c["paper"], paper_text=t.read_text(errors="replace")[:900000]), d / "redteam" / f"astra-{r}.md", "xhigh")
         with cf.ThreadPoolExecutor(par) as pool:
             fs = [pool.submit(one, i, c, d, r) for i, c, d in claims for r in range(reps)]
             print("redteam", sum(1 for f in cf.as_completed(fs) if f.result()), "of", len(fs), flush=True)

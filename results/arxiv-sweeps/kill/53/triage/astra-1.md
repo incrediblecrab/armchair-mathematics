@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the minimum r = 3 and maximum k = 2r + 1, the witness has longest Berge cycle 6 and 13 edges, one more than the reported construction maximum of 12."}

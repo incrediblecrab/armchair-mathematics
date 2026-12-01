@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The finite certificate counts the nonatom 6 = 3 + 3; with the minimal generators {3, 8, 10}, L(30) = {3, 5, 6, 10}, so the allegedly missing gap 2 occurs."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The cocycle is constant in τ, a degenerate analytic case, but its exact trace at n=1 is −1/4, which refutes universal integrality without violating (3)."}

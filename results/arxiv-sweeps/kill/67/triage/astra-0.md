@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":false,"note":"The identity-type family forces the ratio to be zero for every g ≥ 2, so a symbolic argument, not a single finite computation, refutes the all-types formula without deciding whether Rg → 1."}

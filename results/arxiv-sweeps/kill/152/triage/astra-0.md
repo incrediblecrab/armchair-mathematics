@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"Since s² is the identity and Hom(O,M)=0, the witness answers the unconditional question negatively, but the remark makes no unconditional claim and its generation hypothesis fails because S1=0 while S2 is nonzero."}

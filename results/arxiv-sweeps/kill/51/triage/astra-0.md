@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The finite periodicity check rules out a 19-gap run for k = 77, but the remark poses universal attainment as an open question and reports sharpness for other k."}

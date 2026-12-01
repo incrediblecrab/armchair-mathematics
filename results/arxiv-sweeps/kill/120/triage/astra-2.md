@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"Exhaustive search gives 12 > 11 for both graphs, and their different triangle counts (6 and 3) ensure that at least one is not the exceptional trilobite."}

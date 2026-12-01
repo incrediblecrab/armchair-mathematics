@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The property under question is universal, but the exact enumeration of 60 ordered triples concerns a degenerate finite dihedral group whose five mirrors all meet at the interior point [0:0:1]."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The conjecture is universal, but k = 2 is the smallest eligible positive parameter and is already periodic at μ = 0; the exact calculation gives z − μ = 9 ≠ 6."}

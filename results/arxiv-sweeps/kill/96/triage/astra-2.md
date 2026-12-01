@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"Over F₂, the smallest field, the three factors on an equal-vector triangle sum to zero and cannot all be 1, while the exact identity probe matrix refutes uniqueness, not existence."}

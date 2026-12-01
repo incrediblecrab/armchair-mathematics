@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":true,"note":"The paper asks rather than asserts the universal claim, and the exact enumeration tests its affirmative answer in a degenerate case where all five mirrors contain the interior point [0:0:1]."}

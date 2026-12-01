@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The finite prefix-and-period check at k = 77 refutes the possibility that maximal runs always occur, which the remark raises but does not assert."}

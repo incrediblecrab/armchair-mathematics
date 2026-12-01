@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"The 5-cycle has no distance-3 pairs, so the argument rules out a uniform C₃ by letting c grow without bound, not by checking one fixed parameter tuple."}

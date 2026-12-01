@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The quadric has an isolated singularity at the origin, but the witness uses the trivial range e = 3 > d0 = 2, where both floors vanish and the inequality becomes 2/3 ≥ 5/3."}

@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact mismatch at (5,0) rules out every Q for the substituted matrices, but the quoted question asks for existence and does not quantify universally over θ or P."}

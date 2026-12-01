@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":false,"note":"The asymptotic bound for one fixed, full-support nonuniform law rules out the entropy candidate as a universal threshold, but it refutes the quoted conjecture only if that candidate is the threshold specified by the paper’s sufficient condition."}

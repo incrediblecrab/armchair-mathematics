@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the smallest admissible parameter k = 2, the sequence is periodic from the start, and the exact computation gives z − µ = 9 rather than 6."}

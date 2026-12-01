@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":false,"note":"The trivial identity-type family has ratio 0 for every g ≥ 2, so the all-g argument refutes the all-types assertion without settling Rg → 1."}

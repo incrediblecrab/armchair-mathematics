@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At the same length and fixed s=3, the two codes have rank 47 but different kernel dimensions (9 and 10), so they are inequivalent and refute classification by rank alone, not by rank and kernel dimension together."}

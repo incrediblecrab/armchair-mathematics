@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The qualifying 4-cycle refutes the proposed universal inertness property because its exact coefficient is 2−1=1 despite w(5)=3≠5, without contradicting the reported checks for 2- and 3-cycles."}

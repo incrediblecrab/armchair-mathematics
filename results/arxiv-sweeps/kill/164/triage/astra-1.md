@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":false,"note":"The identity cover is a degenerate case: its trivial deck group forces both groups to equal BB_M by a structural argument, while the unequal cardinalities of S and T rule out an affine isometry."}

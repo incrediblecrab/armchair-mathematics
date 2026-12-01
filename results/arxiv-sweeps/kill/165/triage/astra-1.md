@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"Every off-plane orbit in this case (II) example is exactly {v, v XOR 1}, but the paper only expects, rather than asserts, an orbit of length at least four."}

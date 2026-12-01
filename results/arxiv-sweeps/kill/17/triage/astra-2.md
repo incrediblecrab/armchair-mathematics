@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The witness is K₄,₉, with exactly four degree-9 vertices (4 > 254/73) and a longest path of exactly nine vertices, attained by alternating five vertices from the larger part with all four from the smaller part."}

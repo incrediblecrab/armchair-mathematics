@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":true,"note":"The claim is existential, but at the minimum values n = 3 and m = 2, K3 is the only eligible graph and exhaustive enumeration gives χla(2K3) = 4, not 5."}

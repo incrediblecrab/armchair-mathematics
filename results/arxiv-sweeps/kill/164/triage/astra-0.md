@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":false,"note":"For the identity cover, both groups equal BB_M by the trivial-deck-group argument, but no affine isometry can send a singleton onto a two-element set."}

@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The cup square evaluates to 1 mod 2 on the product of two Klein bottles, so the witness rules out an extension of Proposition 3.4 that the paper asks about but does not assert."}

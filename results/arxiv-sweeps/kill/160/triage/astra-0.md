@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The finite computation counts the redundant generator 6 = 3 + 3, but using only atoms gives L(30) = {3, 5, 6, 10}, so the allegedly missing gap 2 occurs."}

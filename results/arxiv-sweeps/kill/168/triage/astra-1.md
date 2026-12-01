@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The certified inequality at p = 1/16 answers the concavity question negatively, but the quoted statement does not assert universal concavity."}

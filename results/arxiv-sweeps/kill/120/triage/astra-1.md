@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"Exhaustive subset search gives 12 > 11 for both connected cubic graphs, and their different triangle counts (6 versus 3) ensure that at least one is not the trilobite and therefore refutes the conjecture."}

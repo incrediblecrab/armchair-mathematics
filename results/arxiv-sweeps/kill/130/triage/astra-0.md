@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"For a non-uniform law with full support, the subsequence bound rules out the suggested entropy formula, but the quote does not assert that formula universally and the refutation is asymptotic rather than a finite computation."}

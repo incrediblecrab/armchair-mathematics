@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The parity argument at (3,18) answers the sharpness question negatively; it does not refute the claim about the preceding constructions."}

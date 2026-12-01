@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The parity argument for (3,18) gives an upper bound that addresses the question of universal sharpness, not a counterexample to the stated attainment claim."}

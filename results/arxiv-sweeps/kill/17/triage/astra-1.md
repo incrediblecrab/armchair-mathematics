@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The connected graph K_{4,9} has 4 vertices of degree 9, and 4 > 254/73, yet its longest simple path alternates between 5 vertices of the larger part and 4 of the smaller part, totaling 9 rather than 10."}

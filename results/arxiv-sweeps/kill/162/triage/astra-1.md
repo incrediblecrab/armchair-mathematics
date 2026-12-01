@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact mod-2 cup-square evaluation on the product of two Klein bottles answers the extension question negatively; the quoted passage does not assert that the extension holds."}

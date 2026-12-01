@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"The claim concerns an asymptotic order, and the single-monomial witness refutes it by a limit as k grows, not by any finite exact count."}

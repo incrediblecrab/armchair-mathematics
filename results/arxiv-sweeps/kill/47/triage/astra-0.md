@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact coefficient 2−1=1 with w(5)=3 refutes the proposed inertness property, but the paper presents it tentatively and reports checks only for 2- and 3-cycles."}

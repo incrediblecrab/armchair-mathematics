@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The witness exploits the smallest field, F₂, where three triangle factors summing to zero cannot all be nonzero, and the identity probe matrix refutes uniqueness, not existence."}

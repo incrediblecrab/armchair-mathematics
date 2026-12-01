@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"An affirmative answer requires an ellipse for every admissible choice, but exact disk bounds at n = 7 certify that six zeros lie on no common conic."}

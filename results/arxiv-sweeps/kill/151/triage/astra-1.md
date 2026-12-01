@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":false,"note":"The author asks whether the implication holds rather than asserting it; the off-diagonal Tor component is computed exactly, but finiteness of regularity for every module follows from a bound."}

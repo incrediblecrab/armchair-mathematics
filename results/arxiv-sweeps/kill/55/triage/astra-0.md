@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"Both wide partitions satisfy the nonfinal-row condition at row 5 without relying on a trivial case, and the reported exact counts give LT(λ) = 64 < 88 = LT(µ), reversing the conjectured inequality."}

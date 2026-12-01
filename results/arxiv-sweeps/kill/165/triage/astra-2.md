@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The witness falls squarely in case (II), where every off-plane orbit is exactly the pair {x, x XOR 1}, but the quoted length-four lower bound is only an expectation."}

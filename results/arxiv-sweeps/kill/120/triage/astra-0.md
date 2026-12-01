@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"Exhaustive subset search gives γ1,2 = 12 > 11 = cind for both connected cubic graphs of order 18, and their different triangle counts (6 and 3) ensure that at least one is not the trilobite."}

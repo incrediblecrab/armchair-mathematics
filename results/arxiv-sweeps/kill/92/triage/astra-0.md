@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The exhaustive check is exact, but the witness is degenerate: it is the disjoint union of K4 and the Petersen graph, and K4 must split 2–2, forcing a 2-bisection of the excluded Petersen component."}

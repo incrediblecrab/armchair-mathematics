@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The witness has the smallest allowed dimension and a single gap, but it satisfies the hypotheses and refutes the printed inequality since 1 × 2 < (1 + 1) + 1."}

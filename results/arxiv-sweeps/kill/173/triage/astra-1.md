@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The cocycle is constant in tau but nontrivial, and since its gamma matrix has determinant 1 and trace -1/4, integrality fails at both n=1 and n=2, where the trace is (-1/4)^2 - 2 = -31/16."}

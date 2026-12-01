@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"All 124 off-plane points in this case (II) witness form 62 orbits of size 2, but the paper describes an orbit of length at least 4 as an expectation, not a guarantee."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"The witness uses a nontrivial representation but a cocycle constant in τ, whose exact n=1 trace of −1/4 refutes the universal integrality clause without violating (3)."}

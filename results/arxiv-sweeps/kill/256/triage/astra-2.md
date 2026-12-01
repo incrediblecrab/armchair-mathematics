@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":true,"computed":false,"note":"At the minimum k=3 and endpoint r=k/2, the checker argues that no such F exists using two infinite host families and a linear upper bound, not a finite computation."}

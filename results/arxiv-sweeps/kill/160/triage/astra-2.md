@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At h=2, the smallest value above 1, the finite certificate establishes the mismatch for the listed generators only: it counts 6 as one factor even though 6=3+3 is not an atom."}

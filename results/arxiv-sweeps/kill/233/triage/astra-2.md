@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The nondegenerate witness gives an exact weight obstruction at 3/19 = 171/1083 < 175/1083, but the quoted equation alone does not assert that every point below the curve belongs to D∗."}

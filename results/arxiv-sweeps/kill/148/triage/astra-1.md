@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"On this connected non-bipartite graph, the reported exact checks place the almost stacked minimum at 16, but the non-clearable configuration with 14 pebbles on vertex 7 and two on vertex 4 rules out clear(G) = 16."}

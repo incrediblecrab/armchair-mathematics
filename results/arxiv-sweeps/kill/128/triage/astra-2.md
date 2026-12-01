@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The dual graph is connected, every vertex link is a path or a 4-cycle, and {0,1,3} is a missing triangle, so the complex is normal with fd = 1; breadth-first search gives endpoint distance 5, exceeding the Hirsch bound of 4."}

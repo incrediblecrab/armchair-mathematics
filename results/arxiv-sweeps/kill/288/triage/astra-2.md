@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The unequal exact contractions at D=9 answer the uniqueness question negatively, but the paper reports an open question rather than asserting uniqueness."}

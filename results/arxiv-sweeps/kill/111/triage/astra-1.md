@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"At the minimum edge count for connectivity (m = n - 1), every tree ties for the maximum of one spanning tree, but this star’s degrees differ by two."}

@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"The qualifying 4-cycle gives coefficient 2−1=1 for a permutation with w(5)=3≠5, refuting the proposed universal inertness property without contradicting the reported checks for 2- and 3-cycles."}

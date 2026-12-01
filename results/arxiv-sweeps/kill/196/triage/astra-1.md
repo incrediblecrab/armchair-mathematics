@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"At m = 24, the reported exact minimum mean over all learners with the seven-mistake guarantee exceeds the natural learner's mean, so no learner meets both requirements at that m."}

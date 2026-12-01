@@ -1,0 +1,1 @@
+{"universal":false,"degenerate":false,"computed":true,"note":"The exact check of all 18 candidates rules out a general extension to n = 2, a case the authors explicitly considered but did not assert, and leaves the n ≥ 4 result untouched."}

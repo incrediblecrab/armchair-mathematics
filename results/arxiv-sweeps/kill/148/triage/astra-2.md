@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":false,"computed":true,"note":"For this connected graph containing the triangle 0–1–2, the reported exact check gives 16 as the least size at which every almost stacked configuration is clearable, yet the size-16 configuration with 2 at vertex 4 and 14 at vertex 7 is not clearable."}

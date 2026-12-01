@@ -1,0 +1,1 @@
+{"universal":true,"degenerate":true,"computed":true,"note":"In Q(√−11), A = 3 is the smallest admissible bound: the origin disc contains four primes of norm 3, while the disc at 1 contains two each of norms 3 and 5 plus the inert prime 2."}
