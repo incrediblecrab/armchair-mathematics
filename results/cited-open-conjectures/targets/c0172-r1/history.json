@@ -82,5 +82,17 @@
   "reason": "The single-interface cap test leaves a specific gap: two faces of the same untouched core can constrain the same core vertices. Their exterior color labels can be permuted independently, so an exact test can distinguish a genuine conflict from one caused by fixing the relative labels.",
   "confirmed": false,
   "sandbox_runs": 109
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Simultaneous edge flips give a way to test interacting cycles without treating their interfaces independently. One flip can certify both endpoints: if the faces at uv are uva and uvb, replacing uv by ab makes {a,v,b} and {a,u,b} triangles. A proper four-coloring after the flip therefore satisfies both original neighborhood demands.",
+  "confirmed": false,
+  "sandbox_runs": 116
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No tested graph has zero valid colorings under the paper\u2019s definition. The 13-vertex example has no proper solution but has exactly 679,776 valid labeled colorings. All 4,812,616,428,720 tested disk\u2013mask cases also admit valid colorings. The evidence favors the conjecture on the tested families; it does not prove the general statement."
  }
 ]

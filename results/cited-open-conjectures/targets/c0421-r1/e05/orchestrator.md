@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. The reported exact scan found a surviving nonresidue for every odd prime p ≤ 131072. Even at p = 71363, where the first 13 nonresidues failed, c = 32 gave ∏_{r=0}^{35681} Q_r(32) ≡ 875 ≠ 0 (mod 71363). No counterexample was found; larger primes remain unresolved.","hypothesis":null}

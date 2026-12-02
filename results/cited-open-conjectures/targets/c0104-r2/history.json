@@ -54,5 +54,19 @@
   "reason": "Search every x-layer at growing rank, rather than only layers near either edge. Fixing the minority exponent v makes this practical: an exact factor reduces the interpolation degree to the sum of the v largest column indices.",
   "confirmed": false,
   "sandbox_runs": 27
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The growing-rank searches leave a specific gap: coefficients with both exponents above 8 and total layer m well above d+6. Compact minors with two omitted columns reach this region without large index gaps, and all choices of omissions can be tested from the same matrix.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The two-hole search reached interior coefficients but kept gaps small; the two-block search allowed large gaps but stopped at minority exponent 8. Test two independently growing gaps and let the minority exponent grow with them. Rechecking rank five at m=12,13 would not improve the counterexample search: the Littlewood\u2013Richardson reduction already covers those layers.",
+  "confirmed": false,
+  "sandbox_runs": 31
  }
 ]

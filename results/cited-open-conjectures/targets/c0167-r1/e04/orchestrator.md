@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A chromatic-number bound may prove the conjecture rather than just exclude another family. It supplies the missing unit in the negative-square-energy filter whenever the two sign components are not both equal cliques.",
+  "hypothesis": {
+    "idea": "Prove that every connected noncomplete graph H satisfies S₋(H) ≥ χ(H). Writing k=χ(H) and ρ=ρ(H), the Ando–Lin inequality also gives S₋(H) ≥ ρ²/(k−1) ≥ 2ρ−k+1. Averaging the two bounds gives S₋(H) ≥ ρ+1/2.",
+    "why": "For t=λ₂>0, choose one connected component from each sign support of a t-eigenvector. Each has radius at least t. If both are noncomplete, their negative square energies sum to at least 2t+1, ruling out a violation by the trace filter. If one is a clique of radius b and the other is noncomplete with chromatic number k, the other contributes at least b+1 when k>b, and at least 2t−k+1 when k≤b; either way the sum suffices. Two unequal cliques suffice because their radii are distinct integers at least t.",
+    "compute": "Verify the lemma in two cases. If H has no K_k, a vertex-critical k-chromatic subgraph has at least k+2 vertices (on k+1 vertices, minimum degree k−1 forces the complement to be a matching; two missing edges would allow k−1 colors). Thus Ando–Lin gives S₋≥2e(H)/k≥(k+2)(k−1)/k≥k. If H contains K_k, take an outside neighbor with s neighbors in the clique, 1≤s<k. Compress to the clique contrasts and that vertex: the negative eigenvalues are −1 repeated k−2 times and −(1+√(1+4s(k−s)/k))/2. Their squares sum to at least k for k≥3; for k=2 use the induced P₃. Finally, for two equal K_a sign components, any extra vertex adjacent to either clique raises that part's certificate from a−1 to at least a, by the same calculation or by forming K_{a+1}. Connectedness guarantees such a neighbor if extra vertices exist. Otherwise n=2a and the existing minimum-degree filter applies for a≥3; check a=2 directly."
+  }
+}

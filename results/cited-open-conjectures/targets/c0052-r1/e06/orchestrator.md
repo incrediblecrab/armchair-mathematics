@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Focus on appending a double block, the first unresolved insertion. For this operator, testing products of nonnegative linear forms is sufficient to decide preservation on the entire homogeneous stable cone, not just a heuristic test on special prefixes.",
+  "hypothesis": {
+    "idea": "B₂ preserves stability in both prefix parities. On each pencil, reduce this to a common-interlacer problem with explicit variance bounds.",
+    "why": "Write a stable H, up to scale, as det(XA+YB+ZC), with A,B,C positive semidefinite and A+B+C=I, by the ternary determinantal representation theorem. For fixed w, diagonalize wA+B−C. Replacing A,B,C by their diagonals in that basis preserves H and all three first partials along (s+w,s+1,s−1), by the cofactor formula. It therefore preserves all s-derivatives there as well. The replacement polynomial is a product of nonnegative linear forms, and these are exactly the data B₂ needs.",
+    "compute": "Let D=∂X+∂Y+∂Z, S=X+Y+Z, L_e=1+2XD and L_o=(Y+Z)+2YZD. Verify by second-order expansion that the parity-stripped double insertion satisfies 2T_pH=L_opposite L_pH+c_pH+2Σ_i X_i(S−X_i)∂_iH, with c_e=Y+Z and c_o=2X+Y+Z. For each normalized linear factor, its three coefficients give probabilities on (w,1,−1); denote their mean by μ_j and variance by v_j. On the pencil, h=∏_j(s+μ_j), and the sum term divided by 2h is Σ_j(2s+w−μ_j−v_j/(s+μ_j)). At fixed means the output polynomial is affine in the variances. Their feasible intervals are independent, with endpoints attained on at most two offsets. Test the endpoint polynomials for a common interlacer using exact rational cases, then seek a uniform interlacer: their convex hull is the entire variance box image. If preservation fails, use the failing pencil to target reachable prefixes ending in 2; only report a conjecture counterexample after extracting an actual row and certifying its nonreal zeros."
+  }
+}

@@ -1,0 +1,26 @@
+private parity -1 Schur [[-d/(x - 1), d], [d, -d*(x - 1)]] det 0
+private parity 1 Schur [[d*(2*x - 1)/(x - 1), 2 - d], [2 - d, -d*x + d + 2]] det -2*(d**2*x**2 - d**2*x - 4*d*x + 3*d + 2*x - 2)/(x - 1)
+even det upper bound for x>=3: -5/8
+shared even det / 2: -(-t**2 + t*x + x - 3)/(x - 3)
+R certificate polynomial: y**2 + 6*y + 4
+R certificate polynomial: 4*y**2 + 27*y + 29
+R certificate polynomial: y**2 + 5*y + 2
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 79, in <module>
+    small(K,S0,0,a,b)
+  File "/home/runner/work/_temp/w/script.py", line 68, in small
+    signs=[S.sign(c) for c in P.shift(1+Rlo-S.Rational(2,5)).all_coeffs() if c]
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polytools.py", line 3109, in shift
+    return f.per(f.rep.shift(a))
+                 ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polyclasses.py", line 902, in shift
+    return f._shift(f.dom.convert(a))
+                    ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/domain.py", line 456, in convert
+    return self.from_sympy(element)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/integerring.py", line 76, in from_sympy
+    raise CoercionFailed("expected an integer, got %s" % a)
+sympy.polys.polyerrors.CoercionFailed: expected an integer, got 21627453439/10737418240
+[exit 1]

@@ -61,5 +61,31 @@
   "reason": "Test ordinary stable-set polytopes of chordal graphs with equal-size maximal cliques. Unlike the earlier hulls augmented by negative unit vectors, these have a different Ehrhart numerator. Both geometric hypotheses hold before counting, and a single central clique allows crossing separator patterns without an expensive triangulation search.",
   "confirmed": false,
   "sandbox_runs": 96
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The central-clique proof settles depth one, but it does not cover a leaf whose separator uses a vertex private to its parent. Test depth two while keeping both geometric hypotheses guaranteed and the Ehrhart count exact.",
+  "confirmed": false,
+  "sandbox_runs": 99
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test facet splitting starting from a non-Gorenstein base. Unlike the earlier interval lifts, this construction guarantees Gorensteinness only at the final stage. It also reduces both expensive checks to a polygon: certify the triangulation on the base and compute the lifted Ehrhart counts by a weighted sum over base lattice points.",
+  "confirmed": false,
+  "sandbox_runs": 101
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test ordinary stable-set polytopes just outside the chordal result. The proposed cores have h*=(1+t)^q, so every higher \u03b3-coefficient starts at zero. Overlapping attachments preserve both hypotheses without forcing the graph to be chordal.",
+  "confirmed": false,
+  "sandbox_runs": 104
+ },
+ {
+  "epoch": 13,
+  "action": "stop",
+  "reason": "No counterexample survived verification. The explicit polytope with \u03b3\u2083 = \u22124 has a forced clique of normalized volume 5, ruling out a unimodular flag triangulation. The latest proof establishes \u03b3-nonnegativity for the entire stable-set attachment family, not just the tested parameters. The evidence favors the conjecture, but the general case remains open."
  }
 ]
