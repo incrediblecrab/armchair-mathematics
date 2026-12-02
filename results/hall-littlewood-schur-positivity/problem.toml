@@ -1,0 +1,10 @@
+title = "Schur positivity of Makhlin's Hall–Littlewood polynomials at −t"
+source = "Richard Stanley, comment of December 21, 2014 on MathOverflow question 190646 by Igor Makhlin (https://mathoverflow.net/questions/190646); cited as open in Bhattacharya, Dai, Hou and Tong, arXiv:2610.41155v1, §1.3 (https://arxiv.org/abs/2610.41155v1)"
+question = "If λ = (λ₁, …, λₙ) has every gap at least 2, are the Schur coefficients of the n-variable polynomial P_λ(x; −t) polynomials in t with nonnegative coefficients?"
+insight = "[computation] No: in six variables, λ = (10, 8, 6, 4, 2, 0) gives the coefficient t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ on s_(6,6,6,4,4,4). [Lean] Its t¹¹ coefficient is −1, which is enough to refute the conjecture. Makhlin's weaker monomial-positivity question is not refuted."
+statement = "For nonnegative integers $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ with $\\lambda_i\\ge\\lambda_{i+1}+2$, let $P_\\lambda(x_1,\\ldots,x_n;t)=\\sum_{\\sigma\\in S_n}\\sigma\\big(x^\\lambda\\prod_{i<j}\\frac{x_i-tx_j}{x_i-x_j}\\big)$. Then the Schur expansion of $P_\\lambda(x;-t)$ has coefficients in $\\mathbb N[t]$."
+status = "disproved"
+established = "[Lean] For $n=6$, $\\lambda=(10,8,6,4,2,0)$, any expansion $P_\\lambda(x;-t)=\\sum_\\mu c_\\mu(t)s_\\mu$ over partitions has $[t^{11}]c_{(6,6,6,4,4,4)}=-1$. [computation] $c_{(6,6,6,4,4,4)}=t^8+2t^9+3t^{10}-t^{11}$, the only negative coefficient among the 247 Schur terms; the $t^{11}$ term is $26-27$ over the 1365 four-element sets of pairs."
+lean = "full"
+topics = ["algebraic combinatorics", "symmetric functions", "Hall–Littlewood polynomials"]
+gate = "src/final_check.py"
