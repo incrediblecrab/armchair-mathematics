@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 50, in <module>
+    p = p*sp.Poly(a-(b+1+i),a).mul_ground(sp.Rational(1,i+1))+sp.Poly(diffs[i],a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polytools.py", line 1329, in mul_ground
+    result = f.rep.mul_ground(coeff)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polyclasses.py", line 489, in mul_ground
+    return f._mul_ground(f.dom.convert(c))
+                         ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/domain.py", line 456, in convert
+    return self.from_sympy(element)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/integerring.py", line 76, in from_sympy
+    raise CoercionFailed("expected an integer, got %s" % a)
+sympy.polys.polyerrors.CoercionFailed: expected an integer, got 1/33
+[exit 1]

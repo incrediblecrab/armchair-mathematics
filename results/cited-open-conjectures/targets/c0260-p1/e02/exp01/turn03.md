@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample occurs in the proposed family.** Every dot product formed from the Petersen graph, either Blanuša snark, \(J_5\), or \(J_7\) admits a \((1^2,2^4)\)-packing edge-coloring. The search covered all 1,821 left cuts, 141 right cuts, and 24 port bijections: **6,162,264 labeled construction choices**, not necessarily distinct graphs.
+
+One boundary pattern certifies them all. For **every labeled cut**, SAT found a fragment coloring in which all four stubs have ordinary color 0, and the two internal edges at port \(i\) have colors \(\{1,2+i\}\), for \(i=0,1,2,3\). Each witness was checked directly: every color class was a matching, and the endpoints of each strong class induced exactly that class. For any bijection \(\pi\), rename right strong color \(2+\pi(i)\) to \(2+((i+1)\bmod 4)\), then color every join 0. The joins form a matching with no internal 0 at their endpoints, and the strong colors at opposite ends of each join differ. This rules out every new same-color distance-two conflict.
+
+**Rebuildable certificate:** Take two Petersen copies with outer cycle \(0,1,2,3,4\), spokes \((i,5+i)\), and inner edges \((5+i,5+((i+2)\bmod5))\). On the left delete edges \((0,1),(3,8)\), ordering the ports \(0,1,3,8\). On the right delete vertices \(0,1\), ordering the ports \(4,5,2,6\). In lexicographic endpoint-pair order, the surviving edges have color strings `1231154301501` and `4110231510`, respectively. All 24 gluings of these two strings were independently checked on the assembled graph after the palette renaming above.
+
+The obstruction hypothesis is **ruled out for these bases**, not for arbitrary snark fragments. This supports but does not prove the universal \((1^2,2^4)\) conjecture. The separate \((1,2^7)\) question is answered affirmatively by the cited Liu–Santana–Short theorem.

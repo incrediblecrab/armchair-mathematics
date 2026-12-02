@@ -1,0 +1,6 @@
+REPORT:
+No counterexample exists for \(k=3\) with five outdegree-3 vertices \(X\), five disjoint indegree-3 vertices \(Y\), and one vertex \(z\) high in both degrees. **The obstruction is minimality:** all 90 trees that survived the preliminary screen admitted a strongly 3-connected completion, but none admitted one in which all 11 heavy arcs were critical.
+
+The exhaustive enumeration found 4,329 side-preserving tree classes with distinguished nonadjacent copies of \(z\). The required incidences between \(z\) and unmatched vertices eliminated 287 classes; a separator-feasibility screen eliminated 3,952 more. For the remaining 90, the exact solver imposed the degrees and the two-arc \(X\to Y\) matching, then tested all \(55(2^9-2)=28{,}050\) ordered nonempty cuts after two vertex deletions. Strong connectivity requires an arc across every cut; criticality of \(u\to v\) requires a cut whose **only** crossing arc is \(u\to v\). The identity between the copies of \(z\) was not a digraph arc.
+
+Even allowing a **different** strongly 3-connected completion for each heavy arc, the numbers of individually witnessable arcs were 0, 1, 2, and 4 for 56, 30, 2, and 2 trees, respectively. Eleven were required in a single completion. This excludes only the specified parameter case; it neither proves the higher-\(k\) analogue nor challenges the quoted \(k=2\) theorem.

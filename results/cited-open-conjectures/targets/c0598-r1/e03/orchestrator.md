@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=6, three different moves from the same cop position force the robber to have three distinct exits. This gives a necessary local configuration for a counterexample without assuming a dominating hexagon or a Petersen refuge.",
+  "hypothesis": {
+    "idea": "Test whether the forced three-exit configuration can persist under further cop moves in a P6-free graph.",
+    "why": "Start three cops together and grow an induced path a-b-c toward the robber, leaving one cop behind at each step. At each extension, choose a neighbor of the tip that touches the robber’s safe component; if the robber survives, connectivity supplies the next such neighbor inside the previous component. Thus, with the robber at r in a component R of G−N[{a,b,c}], there is a vertex z adjacent to c, to neither a nor b, and to some vertex of R. In fact z sees all of R: otherwise an edge uv in R with z adjacent only to u gives the induced P6 a-b-c-z-u-v. The cops can now occupy {b,c,z}, {a,c,z}, or {a,b,z}. Each move forces r to leave R. Its reply must therefore see the unique vacated vertex and avoid the other two vertices and z. Hence r has distinct neighbors w_a,w_b,w_c with exactly those three private adjacencies to the path. Together with zr they give induced cycles of lengths 6, 5, and 4 sharing the same edge zr.",
+    "compute": "Seed the search with these eight vertices. Only the three edges among the exits are unspecified, so test all eight masks for induced P6. For surviving masks, branch on exact robber replies to further legal cop moves, allowing new vertices rather than treating the seed as the whole graph. Prioritize moves that force incompatible replies. Treat a size or depth cutoff as inconclusive; certify any completed candidate by exhaustive induced-P6 exclusion and the full three-cop fixed point for every initial triple."
+  }
+}
