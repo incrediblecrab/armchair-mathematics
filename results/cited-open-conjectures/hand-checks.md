@@ -20,7 +20,7 @@ Verdicts:
 
 | Run | Conjecture, where cited | Verdict |
 |---|---|---|
-| c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | HOLDS |
+| c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | HOLDS (survived an adversarial check; a smaller C₃ triple fails the same way) |
 | c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | HOLDS (very small margin; also refutes that paper's own Conjecture 6.2) |
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | HOLDS against the wording printed in 2610.36127v1; Saegusa's original paper could not be read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
@@ -65,6 +65,32 @@ Three items hold outright. All checks were done by a non-specialist using exact 
     - King, "Stretched Newell–Littlewood coefficients" (arXiv:2101.00984), rendered page 10, says the positivity of the coefficients of P_e(t) and P_o(t), "first proposed by De Loera and McAllister in Conjecture 4.7", is supported by data but "far from being proved". He reports no failure.
     - His coefficients equal type-C multiplicities only in high rank (page 26). This witness is in rank 4 with ℓ(λ) + ℓ(ν) = 8, outside that range.
     - A search for a B/C/D triple with c(1) = 0 and c(odd) > 0 in the saturation literature found none. If one exists, the semigroup argument above would already have refuted the conjecture, and the verdict would become KNOWN.
+  - *Adversarial check (added on December 2, 2026, at the coordinator's request).* The refutation is elementary, so I asked why De Loera and McAllister would have missed it.
+    - *Versions read.* math/0501446 has only version 1, and the copy on De Loera's UC Davis page is the same 21-page January 2005 text. The journal version (Experimental Mathematics 15 (2006), 7–19, doi:10.1080/10586458.2006.10128948) could not be fetched: Taylor & Francis and Project Euclid serve a bot wall.
+    - *Nothing in the wording excludes the witness.*
+      - Conjecture 4.7 (page 15) covers any "highest weights λ, µ, ν" of type A_r–D_r.
+      - It claims nonnegativity of "the coefficients of each polynomial f_i" in the plain variable n. There is no genericity, saturation, polynomial-case or shifted-variable condition.
+      - Page 14 defines e(n) for every n ≥ 1 as the Ehrhart quasi-polynomial of the BZ polytope. That count is exact for all n ≥ 1, not only for large n.
+      - Figures 5–7 (pages 17–19) print the constituents in the monomial basis of n.
+      - Even under a "large n only" reading, the C₄ witness fails. Its odd constituent (t − 1)(t + 1)(t + 3)/48 is proved for every odd t by the Pieri count, not inferred from t = 1.
+    - *The authors considered saturation failures and kept them in scope.* Page 15 discusses the Kapovich–Leeb–Millson B₂ triple (0 for odd n, 1 for even n). It says the conjecture "is not contradicted by the failure of the saturation property … it is possible for them to evaluate to zero for some nonnegative integer while still having all nonnegative coefficients."
+      - That remark only allows a constituent that vanishes identically.
+      - The witness is a zero inside a nonvanishing constituent (c(1) = 0, c(3) = 1). The paper does not address this case.
+    - *How the authors read it today.* McAllister co-authored 2610.42038v2. Its Example 1.6 (page 4) declares the G₂ analogue false because the t ≡ 1 mod 6 constituent is t/6 − 1/6: zero at t = 1 and positive at t = 7.
+      - That is exactly the mechanism used here, so our reading is the authors' reading.
+      - The paper calls Conjecture 1 open for all classical types (page 4).
+    - *No earlier triple of this shape was found.*
+      - All 15 B₃, C₃ and D₄ triples in DM06's Figures 5–7 have c(1) > 0: the odd constituents have positive constant terms such as 75/128 and 3/4.
+      - King (arXiv:2101.00984) lists the type-A-like saturation statement E(i) as open (page 3) and says on page 26 that "there is still room for a counterexample". His only zero examples, (1.12) on page 3 and (6.11) on page 26, vanish on every odd t.
+      - So neither paper gives a B/C/D triple with c(1) = 0 < c(t) in a nonvanishing class.
+    - *Why they could have missed it.* I ran an exhaustive search on the search runner (Freudenthal and Brauer–Klimyk, as above). It covered all triples with fundamental-weight coordinates at most 6 in B₂ and C₂, at most 3 in B₃ and C₃, and at most 1 in C₄.
+      - Triples with c(1) = 0 < c(3): none in B₂, C₂, B₃ or C₄; 9 of 59621 triples in C₃.
+      - All nine have λ = 3ω₃.
+      - The smallest is λ = 3ω₃ = (3, 3, 3), ν = ω₂ + 2ω₃ = (3, 3, 2) and µ = 2ω₁ + 2ω₂ + ω₃ = (5, 3, 1) in e-coordinates. Here c(t) for t = 1, …, 21 is 0, 3, 1, 6, 3, 10, 6, 15, 10, 21, ….
+      - The odd values fit (t² − 1)/8 at all 11 odd points, and the even values fit (t + 2)(t + 4)/8. The semigroup certificate applies as before: c(1) = 0, c(2) = 3, c(3) = 1.
+      - This triple lies inside DM06's own C₃ range (entries up to 50, 60, 80). Such triples are rare, though (9 in 59621 here), and DM06 does not say how its "many hundreds" of B/C/D examples were chosen.
+      - So the most likely explanation is sampling. That is an inference: the paper does not describe its selection.
+    - *Outcome.* The verdict stays HOLDS. The same failure also occurs in a smaller C₃ triple. A C₃ counterexample with entries at most 3 is very elementary, which makes it more likely that someone has met it unpublished; the web search found nothing. This should be checked with McAllister before any headline.
 
 - **c0105, arXiv:2611.01064v1 (Ma and Zhang, posted October 31, 2026), §1. The conjecture is due to Atashpendar, Roscoe and Ryan (2015), as restated in arXiv:1802.00703v2.**
   - *Statement in the original.* Read from rendered page 2 of 1802.00703v2: "in the same work it is conjectured that the constant subsequences consisting of all 1's or all 0's … and the alternating 1's and 0's (i.e., x = 1010… and x = 0101…), minimize and maximize the said entropy, respectively."
