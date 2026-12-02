@@ -1,4 +1,6 @@
-# Monotonicity and the sign pattern of double q-binomial quotients
+# Already known: monotonicity does not force the sign pattern of double q-binomial quotients
+
+**Already known.** Mirzavaziri and Yaqubi's Problem 7.2 was answered negatively, with the same witness (N, k, a, b) = (30, 3, 7, 10) and the coefficient −1 at q^11, an infinite family N = 30 + 420m, and a Lean proof, in the public repository the-omega-institute/trureturing: [issue #21322](https://github.com/the-omega-institute/trureturing/issues/21322) (October 25, 2026), settled by [pull request #22568](https://github.com/the-omega-institute/trureturing/pull/22568) (merged October 27, 2026). We found the witness independently on December 2, 2026. The Lean proof below is our own independent check of that known answer; this folder claims nothing new.
 
 **In plain words:** Some polynomials built from q-binomial coefficients turn out to have almost all coefficients positive, with exactly two −1s near the ends. A recent paper asks whether a simple condition, that an intermediate polynomial's coefficients never decrease up to its middle, always guarantees this pattern. A computer check finds a case, N = 30, k = 3, a = 7, b = 10, where the condition holds but four −1s appear instead of two. So the answer to that question is no.
 
@@ -20,6 +22,30 @@ Take (N, k, a, b) = (30, 3, 7, 10).
 So the answer to the "in particular" question is **no**.
 
 This is consistent with the paper's own sufficient condition. The remark after Problem 7.2 says the answer is affirmative when, in addition, the coefficients of q^b and q^{b+1} in U are distinct. Here u_10 = u_11 = 3, so its Lemma 4.1 does not apply.
+
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `QBinomialDoubleQuotient/Main.lean` states the "in particular" question as `QBinomial72.Question72`, a `Prop` over `ℤ[X]` built from the paper's own definitions:
+
+- [n]_q is `∑ i < n, X^i`.
+- The Gaussian polynomial is given by the product formula of page 1, without division: `G · ∏_{j<k} (1 − X^{j+1}) = ∏_{j<k} (1 − X^{N−j})`.
+- "[N k]_q/[a]_q" is a `U` with `G = [a]_q · U`. "Weakly increasing from q¹ to its middle coefficient" is `u_s ≤ u_{s+1}` for 1 ≤ s and 2(s+1) ≤ deg U + 1. For odd degree this reaches both middle coefficients.
+- The conclusion asks for a polynomial `P` with `G = [a]_q [b]_q P` in which every negative coefficient is −1 and sits at q¹ or q^{D−1}, where D = deg P. Neither −1 is required to be present.
+- The question is restricted to the paper's Section 7 search range: 2 ≤ k ≤ N/2 and 2 ≤ a ≤ b ≤ N.
+
+Each reading choice (the stronger hypothesis, the weaker conclusion, the restricted range) makes the question easier to answer yes. The negation below therefore refutes every reading.
+
+`QBinomial72.not_question72 : ¬ Question72` takes (N, k, a, b) = (30, 3, 7, 10). The kernel multiplies coefficient lists (`decide +kernel`), and a proved homomorphism `toPoly` carries the lists to `ℤ[X]`. The proof checks:
+
+- the product identity for [30 3]_q;
+- [30 3]_q = [7]_q · U, with U weakly increasing from u₁ to u₃₈ and deg U = 75;
+- U = [10]_q · P, with deg P = 66 and coefficient −1 at q¹¹.
+
+Because ℤ[X] is a domain, any P allowed by the question equals this one. `QBinomialDoubleQuotient/Audit.lean` fails the build if the theorem depends on `sorryAx` or on any axiom other than the three standard ones. Output of the audit, on GitHub Actions (lean-sandbox.yml, December 2, 2026):
+
+```
+QBinomial72.not_question72 depends on: [propext, Classical.choice, Quot.sound]
+```
 
 ## How it was checked
 
