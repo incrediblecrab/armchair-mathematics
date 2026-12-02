@@ -1,0 +1,10 @@
+title = "Already known: concavity of the logarithm of even-radius ball sizes fails"
+source = "Antoine Gournay, arXiv:2610.16834v1, Question 6.9 (https://arxiv.org/abs/2610.16834v1)"
+question = "In a group of exponential growth, is n -> ln|B_2n|, the logarithm of the size of the ball of radius 2n, always concave?"
+insight = "The answer was already known before we found it: a refutation on paper of Gournay's Question 6.9 (arXiv:2610.16834v1), with a different group, is in the public preregistration issue #28822 of the-omega-institute/trureturing (opened November 10, 2026; not machine-checked there). Our witness in Z/3 * Z/5 is different and our Lean proof builds on GitHub Actions with the standard axioms only, but the answer itself is not new."
+statement = "Assume $G$ is a group of exponential growth. Is the function $n\\mapsto H_0(P^{2n})$ concave? In other words, is the function $n\\mapsto\\ln|B_{2n}|$ (where $B_n$ are the balls of radius $n$) concave?"
+status = "known"
+established = "[Lean] For $G=\\mathbb{Z}/3*\\mathbb{Z}/5$ and $S=\\{x,x^2,y,y^4\\}$: $|B_{14}|=576071$, $|B_{16}|=3271239$, $|B_{18}|=18575943$ and $|B_{14}||B_{18}|-|B_{16}|^2=57464832>0$, so $n\\mapsto\\ln|B_{2n}|$ is not concave at $n=8$; the group has exponential growth ($|B_n|\\ge 2^n$). [written] For $P$ lazy with support $S\\cup\\{e\\}$, $H_0(P^{2n})=\\ln|B_{2n}|$ (the paper, page 18)."
+lean = "full"
+topics = ["geometric group theory", "growth of groups", "random walks"]
+gate = "src/final_check.py"
