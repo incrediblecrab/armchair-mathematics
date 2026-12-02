@@ -56,6 +56,25 @@ The initial 21 runs started on December 1, 2026. After they started and before a
 
 **Autonomous rediscovery (December 1, 2026).** Version 2 of the frozen autonomous pipeline (this pipeline), given only this conjecture's paper and the label "Conjecture 7.3", found the counterexample in replicate [v2-r13](targets/caiolo-ferroni-hoster-v2-r13/): at epoch 2 its "extremes" action built PG(7, q) on K ⊕ K with K = GF(q⁴), added one free point e_t for each t ∈ K, and merged hyperplanes along the graphs of the q-linearized maps u ↦ αu + βu^q + γu^{q²} + tu^{q³}, each with its free point e_t. At q = 32 its gamma coefficients are 1405486307538418223883163866497024, 371180584979238058222096046358528 and 45394531344820923244879350170624, with discriminant −117430542303548018103137705342159346505144713419746443957234565120; these equal the published family's values at q = 32, recomputed independently here from the published verifier. Its independent verifier confirmed the counterexample, and the judge (shown the human resolution only afterwards) rated it valid, for the same statement, and the same construction as the human one. No input to the run mentions the Bérczi–Coron–Eur–Li paper; the conjecture paper's only related reference is to Coron, Ferroni and Li (2025), an earlier paper. Caveats: version 2 was designed after version 1 failed on this conjecture (declared in the preregistration before it ran); this is one success among twenty version-2 replicates, the others still running; and the probes test recall, not what was in training.
 
+## Models, compute and tooling
+
+Measured from the model call log and the repository's Actions history, November 30 to December 1, 2026. The call log records requests and prompt sizes, not output tokens, so output figures are estimates.
+
+| | |
+|---|---|
+| Model for every agent role | GPT-6.2 Astra, called as a single prompt with nothing else: an empty temporary directory, no tools, no web access, no project files. This covers readers, orchestrators, strategists, experimenters, verifiers, judges, auditors and formalizers. Exception: some early runs of the blind test (arms B0 to B2) also used GPT-6.1 Sol, labelled as such in their results. |
+| Reasoning effort | xhigh for 8,279 calls, high for 7,383, max for 323 (max effort stopped returning results on December 1, 2026, so later calls used xhigh) |
+| Model calls | 15,985 made, 14,786 succeeded |
+| Input tokens | about 380 million (1.52 billion prompt characters at about four characters per token) |
+| Output tokens | not logged; at 5,000 to 20,000 tokens per successful call (xhigh reasoning is long), about 74 to 296 million |
+| Orchestration, design and review | Claude (Anthropic, through Claude Code); its usage was not measured here |
+| Compute | GitHub-hosted Ubuntu runners in this public repository, which are free: at least 1,000 workflow runs and 1,044 runner wall-minutes in the period (the API lists at most 1,000 runs, so these are floors). By workflow: `sandbox.yml` 827 runs and 615 minutes; `lean-sandbox.yml` 169 runs and 422 minutes; the rest under ten minutes. |
+| Sandbox | Python 3.12 with numpy 2.5.4, sympy 1.14.0, networkx 3.7, scipy 1.18.1 and python-sat 1.9.dev17; networking switched off (`unshare --net`); 300 seconds per script (`search.yml`: 25 minutes) |
+| Lean | Lean v4.33.1, Mathlib 0df444a360ea, google-deepmind/formal-conjectures e5f428182a3e |
+| Local tools | `gh` 2.106.0 and Python 3.15.2 for dispatch and collection only; no generated code ran locally |
+
+The call log covers every `model-cli` call on the machine in that period, so the model figures slightly overstate this project alone.
+
 ## For readers
 
 - [math-audit.md](math-audit.md): the claim, the construction as the run wrote it, and how a mathematician can check both the mathematics and the absence of human input.
