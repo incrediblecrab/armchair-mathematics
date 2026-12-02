@@ -17,7 +17,7 @@ def table():
     def key(f):
         name = f.parent.name
         num = "".join(c for c in name if c.isdigit())
-        return (not name.startswith("erdos-"), name.rstrip("0123456789"), int(num or 0))
+        return (name.startswith("erdos-"), name.rstrip("0123456789"), int(num or 0))
     for f in sorted(ROOT.glob("results/*/problem.toml"), key=key):
         d = tomllib.loads(f.read_text())
         rel = f.parent.relative_to(ROOT).as_posix()
