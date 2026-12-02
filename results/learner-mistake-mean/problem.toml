@@ -1,9 +1,9 @@
-title = "A worst-case-optimal interval learner that is also good on average"
+title = "No deterministic interval learner is both worst-case optimal and as good on average as the natural learner (m = 24)"
 source = "Miit Daga and Swarna Priya Ramu, arXiv:2611.28727v1, Section 11.1, problem (4) (https://arxiv.org/abs/2611.28727v1)"
 question = "For every number of points m, is there an online learner for intervals that never makes more than the optimal worst-case number of mistakes and, on random targets in random order, makes no more mistakes on average than the simple wait-then-binary-search learner?"
-insight = "Not yet verified in Lean, so not yet a validated result. [computation] Not for every m: at m = 24, 25 and 26 every learner held to Ldim mistakes averages more mistakes on random streams than the natural learner (at m = 24, about 3.11043 against about 3.10372; the exact values are fractions)."
+insight = "[Lean] Not for every m: at m = 24 every deterministic learner held to Ldim mistakes against every adversary averages more mistakes on random streams than the natural learner (at m = 24, about 3.11043 against about 3.10372; the exact values are fractions)."
 statement = "For every $m$, find a learner for $\\mathrm{Int}_m$ that makes at most $\\mathrm{Ldim}(\\mathrm{Int}_m)$ mistakes against every adversary and, on a uniformly random target presented in uniformly random order, no more mistakes on average than the natural learner."
-status = "counterexample-lean-pending"
+status = "answered"
 established = "[computation] At $m=24$, $\\mathrm{Ldim}=7$ and $N(24)=8$; the natural learner averages $62525381384/20145286161\\approx 3.10372$ mistakes, and every learner with at most 7 mistakes against every adversary averages at least $2506417370713/805811446440\\approx 3.11043$ (exact dynamic programming, two methods, brute force for $m\\le 7$). The same holds at $m=25,26$. [written] The constrained minimum is over all deterministic learners and all randomising learners whose bound holds surely."
 lean = "full"
 topics = ["learning theory", "online learning", "combinatorics"]

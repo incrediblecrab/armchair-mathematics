@@ -1,6 +1,6 @@
-# A worst-case-optimal interval learner that is also good on average
+# No deterministic interval learner is both worst-case optimal and as good on average as the natural learner (m = 24)
 
-**Witness:** m = 24: the natural learner averages 62525381384/20145286161 ≈ 3.10372 mistakes on a random stream, below 2506417370713/805811446440 ≈ 3.11043, the least average of any learner that never exceeds Ldim = 7 mistakes. Computation; Lean pending.
+**Witness:** m = 24: the natural learner averages 62525381384/20145286161 ≈ 3.10372 mistakes on a random stream, below 2506417370713/805811446440 ≈ 3.11043, the least average of any deterministic learner that never exceeds Ldim = 7 mistakes. Lean-validated on this branch (GitHub Actions run 46956535990) for deterministic learners; the extension to randomising learners whose bound holds surely is a written argument.
 
 **In plain words:** A learner sees the points 1, …, m one at a time and must guess, for each, whether it lies in a hidden interval; after each guess it is told the answer. The best possible guarantee against an adversary is a known number of mistakes, Ldim(Int_m). A simple "wait for a positive, then binary-search both ends" learner sometimes needs one more mistake than that in the worst case, but on random targets in random order it makes fewer mistakes on average. A recent paper asked for a learner that has both: the best worst-case guarantee and an average no worse than the simple learner's. For m = 24 (and 25 and 26) no such learner exists, by exact computation (Lean pending). At m = 24, every learner that keeps the worst-case guarantee averages at least about 3.11043 mistakes, while the simple learner averages about 3.10372. Both decimals are rounded; the exact values are the fractions in the witness line.
 
@@ -26,7 +26,7 @@ At m = 24, Ldim(Int₂₄) = 7 and N(24) = 8.
 - Every deterministic learner that never makes more than 7 mistakes averages at least **2506417370713/805811446440 ≈ 3.110427**. This minimum is attained.
 - The difference is 5402115353/805811446440 ≈ 0.006704 > 0.
 
-So no learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer (Lean pending). The same holds at m = 25 and m = 26. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
+So no learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer, proved in Lean for deterministic learners at m = 24. The same holds at m = 25 and m = 26 by computation. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
 
 The means in the table are rounded to six decimal places.
 
