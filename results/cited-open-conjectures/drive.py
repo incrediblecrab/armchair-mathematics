@@ -80,7 +80,8 @@ def remote(code, name, workflow="sandbox.yml"):
     try:
         tag = f"{name}-{uuid.uuid4().hex[:10]}"
         for attempt in range(8):
-            r = subprocess.run(["gh", "workflow", "run", workflow, "-R", auto.REPO, "-f", f"tag={tag}", "-f", f"code={payload}"], capture_output=True, text=True)
+            ref = ["--ref", os.environ["WORKFLOW_REF"]] if os.environ.get("WORKFLOW_REF") and workflow != "sandbox.yml" else []  # run a check or Lean workflow as defined on a branch
+            r = subprocess.run(["gh", "workflow", "run", workflow, "-R", auto.REPO, *ref, "-f", f"tag={tag}", "-f", f"code={payload}"], capture_output=True, text=True)
             if r.returncode == 0:
                 break
             time.sleep(30 * (attempt + 1))
