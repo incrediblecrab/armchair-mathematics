@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample occurs inside the proposed strata.** Exact computation certified **25,771,570,858 consecutive pairs** across \(n=23,29,31,37,41,43,47,53,59,61,101,103\). Every pair passed the stronger test: its *first-occurrence words* differed in one bit. Counts of all necklaces in each tested rank interval matched the number constructed, ruling out interleaving.
+
+The result extends to every stated \(n=3L+2d\). In prefix-parity order, a rotation starting at an even gap beats one starting at an odd gap, and a shorter even gap beats a longer one: at the first differing parity bit, the winner has 0. Thus the shortest-even-gap stratum is contiguous. Its number of even gaps is odd and less than five, so it has either one or three.
+
+With \(A=01^{L-1}, B=01, T=11\), the three-gap first words come first. For \(d=1\) their order is \(A^3B,A^3T\). For \(d=2\) it is \(A^3XY\) followed by \(A^2XAY\), each with \(XY=BT,BB,TB,TT\) in that order. These exhaust the placements of the spare pairs. Starting at the longest consecutive string of \(A\)'s minimizes rank: after a common \(A\)-prefix the parity is zero, so another \(A\) beats either \(B\) or \(T\). Within each group only one bit changes. At the group boundary, \(A^3TT\to A^2BAT\) changes only the third bit after \(A^2\).
+
+The remaining first words are \(AB\{B,T\}^{f}\), where \(f=L+d-1\). In either entering parity, each free pair produces exactly the two base-4 rank digits 1 and 2. A carry over \(t\) trailing high digits therefore has equal cut offsets \(i=j=(4^t-1)/3\) and Gray XOR \(2^{2t+1}\). At the bridge into the first such word, \(ABT^f\), only the last zero of the preceding word changes; the offsets are \(i=j=(2^{L+1}-1)/3\).
+
+For an exact full-order bridge certificate, take \(n=103,L=33,d=2\). The first words \(A^2TAT\) and \(ABT^{34}\) have minimum rotation ranks `3380401600215081197073951533738` and `3380401600215081197085404779861`. Cyclic forbidden-prefix counting gave \(H(r+1)=H(s)=34{,}359{,}738{,}369\): none of the **11,453,246,122** interior ranks is a first occurrence. Yet \(g(r)\oplus g(s)=2^{34}\). The predicted large gaps are real, but these strata are ruled out as a source of internal counterexamples; the unrestricted conjecture remains open.

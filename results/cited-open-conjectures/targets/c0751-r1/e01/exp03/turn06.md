@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample was found. One consecutive height band per site, with a common step, is ruled out on \(S_{14}\) and \(S_{16}\) for arbitrary positive lengths and arbitrary starting phases.** This exclusion has no height cutoff.
+
+The exact calculation used footprint directions determined by just two pairs of sites. In such a direction, each lifted secant slope must occur an even number of times: otherwise a generic normal perpendicular to that lifted secant gives odd \(m_S\). Matching the slope-generating polynomials over \(\mathbb F_2\) for the 20 such directions of \(S_{14}\), or the 28 of \(S_{16}\), left four parameter families in each case. Imposing the additional slope identity for \((1,-2)\) left one family each. Every original \(S_{14}\) band was forced to be a singleton, and the two added \(S_{16}\) bands were forced to have equal lengths.
+
+The remaining midpoint equations give an odd plane direction in every surviving case. All columns over antipodally paired footprint sites together form a set centrally symmetric about some \(O\). The two remaining sites, \((-1,-1)\) and \((-1,1)\), carry one point each; let \(E\) be their midpoint. Choose any point \(p\) of the symmetric part and a nonzero \(u\) perpendicular to both \(E-O\) and \(p-O\). The distinct projected values are symmetric about \(\langle O,u\rangle\), and \(p\) attains that value. Every other value is paired, so \(m_S(u)\) is odd.
+
+The finite search also rejected **all 6,963,200 assignments** in the five shift, clip, split, halve, and spoke templates across the four footprints. After the total-size check, at most 18, 31, 43, and 52 tested normals sufficed for \(S_{14},S_{16},S_{18},A_1\), respectively. One reproducible asymmetric rejection: on \(S_{14}\), give the four corners and \((-1,\pm1)\) integer heights \(0,\ldots,7\), and every other site heights \(0,\ldots,4\). This gives 88 points on eight heights, but the values of \(2x+z\) are exactly the integers in \([-10,8]\cup[10,17]\). Thus \(m_S(2,0,1)=27\).
+
+The evidence favors the paper’s statement within this construction. Unbounded one-band searches on \(S_{18}\) and \(A_1\), and unrestricted two-band or residue-mask choices, remain unresolved; the timed-out runs supply no exclusion.

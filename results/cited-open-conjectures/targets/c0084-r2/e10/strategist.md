@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Look in folded F4 intervals where two commuting E6 reflection edges survive individually but their product, the corresponding F4 reflection, does not.",
+    "why": "There is an exact seed for this mechanism. In the paper's E6 numbering, put b=s2s4 and c=s3. Below bcb, both cs2c and cs4c occur: braid them to s2cs2 and s4cs4 to see the subwords. Their product cbc is not below bcb. The folded interval is dihedral and regular, so this is not a counterexample; it identifies a specific way an ambient detector can disappear.",
+    "compute": "Enumerate the 1,152 elements of F4 with folded generators (s1s5,b,c,s6). For each full-support top w, use all 24 folded reflections to compute degrees in its ideal. Propagate positive witnesses downward over covers. For each flat start x with a witness, take K=D_R(x)∩D_R(w) and count all positive upward reflection endpoints retaining K. Check the E6 commuting pairs separately to identify which starts exhibit the seed mechanism.",
+    "progress_signal": "A zero detector count gives a certificate: output x,w,K, a positive z≥x, and every eligible endpoint with its degree. A positive count at every critical start rules out all full-support F4 tops, not just those exhibiting the seed."
+  },
+  {
+    "idea": "Search bounded distances below deep translations at the nonspecial vertex of affine B3, where a short Bruhat path can cross two distinct finite Weyl chamber walls.",
+    "why": "An affine reflection can move the translation part to a different chamber while changing length by only one. Two such moves in different directions can reach a positive witness even if every single move preserving the three vertex descents lands at a flat point. Searching by distance below the top tests this regime without constructing enormous translation ideals.",
+    "compute": "Let s1,s2 swap consecutive coordinates, s3 negate the third, and s0 reflect in u1+u2=1. Take J={s0,s1,s3} and w=max(t_(Nν) W_J), with N=4,8 and ν ranging over (6,4,2),(4,-2,6),(-2,6,4) and their negatives. Generate the top eight Bruhat ranks below each w by covers, including rank difference eight. Within this set record reflection edges of every length jump. For each retained u, d_w(u)=ℓ(u)+the number of upward endpoints exactly: no upward endpoint was truncated.",
+    "progress_signal": "For each flat x in M_J, propagate a positive witness over covers and count actual positive eligible neighbors. Record whether reaching the witness requires changing chambers twice; that diagnoses the mechanism, while only a zero neighbor count and the complete endpoint-degree list certify failure."
+  },
+  {
+    "idea": "Use reflection conjugacy classes to hide an odd-length witness in the all-even Coxeter square: ab,bc,cd,da have braid order 4 and ac,bd commute. Take J={a,c}.",
+    "why": "Letter parity gives a homomorphism to (Z/2)^4, and every reflection has a unit-vector image. If x is maximal and xiac is length-additive for i=b or d, then xi is an actual neighbor whose coset maximum is z=xiac. The displacement zx⁻¹ has three nonzero parity coordinates. Thus z cannot be adjacent to x at any length jump, even though its length difference is odd.",
+    "compute": "Take w=max(pqp W_J), where p is any cyclic reading of abcd in either direction and q any permutation of the four letters: at most 192 tops of length at most 14. Build each ideal by subwords and obtain all downward reflection endpoints by single deletions from one reduced word per vertex, retaining nonreduced deletion products. Search for flat x in M_J with a positive z=xiac as above. For each hit, partition all positive maximal representatives above x by the parity vector of their displacement from x.",
+    "progress_signal": "If no positive representative has unit displacement, all eligible detectors are excluded at once. If some have unit displacement, test actual adjacency rather than discarding the pair: unit parity is necessary, not sufficient. In either case report the witness degree and the complete list of actual eligible endpoints and degrees."
+  }
+]
