@@ -2,7 +2,7 @@
 
 **Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance 5 > 4 = n − d in the dual graph.
 
-**In plain words:** Glue triangles together along their edges, and count how many edge-crossings it takes to walk from one triangle to another. An old guess, the Hirsch bound, says the longest such walk needs at most (number of corners) minus 3 crossings. It is false in general, but Karim Adiprasito and Bruno Benedetti proved it for well-connected shapes of a special kind called flag. A recent paper asks whether it still holds for well-connected shapes one step away from flag. We found a well-connected shape of ten triangles on seven corners, one step away from flag, where some walk needs five crossings, one more than the bound allows. So the answer to the question, as printed, is no.
+**In plain words:** Glue triangles together along their edges, and count how many edge-crossings it takes to walk from one triangle to another. The diameter is the largest, over all pairs of triangles, of the fewest crossings needed to walk from one to the other. An old guess, the Hirsch bound, says the diameter is at most (number of corners) minus 3. It is false in general, but Karim Adiprasito and Bruno Benedetti proved it for well-connected shapes of a special kind called flag. A recent paper asks whether it still holds for well-connected shapes one step away from flag. We found a well-connected shape of ten triangles on seven corners, one step away from flag, where two triangles are five crossings apart: every walk between them needs at least five crossings, one more than the bound allows. So the answer to the question, as printed, is no.
 
 ## The statement
 
@@ -12,7 +12,7 @@ Page 21: "**Question 9.3.** Do normal complexes with fd(∆) = 1 satisfy the Hir
 
 Definitions:
 
-- **Diameter and the Hirsch bound** (page 1): "Let ∆ be a pure simplicial complex of dimension d − 1. We write diam(∆) for the diameter of the dual graph G(∆) of ∆". "A possible linear bound n − d, proposed by Hirsch" is the Hirsch bound.
+- **Diameter and the Hirsch bound** (page 1): "Let ∆ be a pure simplicial complex of dimension d − 1. We write diam(∆) for the diameter of the dual graph G(∆) of ∆". "A possible linear bound n − d, proposed by Hirsch" is the Hirsch bound. The diameter of a graph is the maximum, over pairs of vertices (here facets), of the shortest-path distance between them.
 - **Dual graph** (page 7): its "edges join facets that are adjacent, i.e. that share exactly d − 1 vertices".
 - **Normal** (page 1): "complexes ∆ where for every face σ, including the empty one, the facets containing σ induce a connected subgraph of G(∆)".
 - **Flag** (page 2): "if every minimal nonface has two elements".
@@ -31,7 +31,7 @@ Definitions:
 
 This is consistent with the paper's Main Theorem B, which gives diam(∆) ≤ 2(n − d) = 8 for normal locally flag complexes.
 
-The witness is a triangulated surface with boundary. Every vertex link is a path, except that of vertex 6, which is a 4-cycle. Every edge lies in one or two triangles. There are 18 edges and the Euler characteristic is 7 − 18 + 10 = −1. The six boundary edges form the two triangles 014 and 235. An odd Euler characteristic with two boundary circles means the surface is non-orientable: a projective plane with two holes.
+The witness is a triangulated surface with boundary. Every vertex link is a path, except that of vertex 6, which is a 4-cycle. Every edge lies in one or two triangles. There are 18 edges and the Euler characteristic is 7 − 18 + 10 = −1. The six boundary edges form two boundary 3-cycles, 014 and 235; neither is a facet. An odd Euler characteristic with two boundary circles means the surface is non-orientable: a projective plane with two holes.
 
 ## How it was checked
 
@@ -60,7 +60,7 @@ NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
 
 ## What is not claimed
 
-This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example. The sentence after the question discusses 3-dimensional complexes, and the authors may have intended d ≥ 4. For normal 3-dimensional complexes with fd = 1 the question remains open: the paper's bounds there are n − 7 and 2(n − 4), and nothing here improves them.
+This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example. The sentence after the question discusses 3-dimensional complexes, and the authors may have intended d ≥ 4. For normal 3-dimensional complexes with fd = 1 the question remains open: the paper's bounds there are n − 7 (for n ≥ 14) and 2(n − 4), and nothing here improves them.
 
 The paper itself works with d = 3. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 their normal complexes M_{n,3} have diameter 3 or 4. We found no normal 2-dimensional complex beyond the Hirsch bound in the paper or in the sources below. Small triangulated surfaces with this property could still be on record somewhere we did not look.
 
