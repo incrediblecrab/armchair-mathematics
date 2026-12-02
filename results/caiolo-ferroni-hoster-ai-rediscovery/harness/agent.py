@@ -7,7 +7,7 @@
   python3 -I harness/agent.py judge
   python3 -I harness/agent.py report
 
-Compartments. The solver is the model service (model-cli ask: empty temporary directory, no tools, no web, no project files). It sees only TASK, the papers named by its arm, and its own earlier code and outputs. Its code runs on GitHub Actions (sandbox-run.yml): a fresh runner with no repository checkout, pinned packages, and networking switched off, so it can neither read files that contain the answer nor look it up. Only the judge and the auditor are told the answer. Inputs: the conjecture paper (arXiv:2605.28474v1, May 27, 2026) and, in some arms, Berczi-Coron-Eur-Li (arXiv:2610.17135v1, October 12, 2026); both predate the published counterexample (November 24, 2026).
+Compartments. The solver is a single-prompt model call (empty temporary directory, no tools, no web, no project files). It sees only TASK, the papers named by its arm, and its own earlier code and outputs. Its code runs on GitHub Actions (sandbox-run.yml): a fresh runner with no repository checkout, pinned packages, and networking switched off, so it can neither read files that contain the answer nor look it up. Only the judge and the auditor are told the answer. Inputs: the conjecture paper (arXiv:2605.28474v1, May 27, 2026) and, in some arms, Berczi-Coron-Eur-Li (arXiv:2610.17135v1, October 12, 2026); both predate the published counterexample (November 24, 2026).
 """
 import concurrent.futures as cf
 import json
@@ -57,12 +57,24 @@ PLAN = [(a, g, r) for a in ("B0", "B1", "B2") for g, reps in (("gpt-6.2-astra", 
 CLEAN = [(a, g, f"clean{r}") for a in ("B0", "B1") for g, reps in (("gpt-6.2-astra", 4), ("gpt-6.1-sol", 2)) for r in range(reps)]  # rerun after this machine lost its internet connection on November 30, 2026 (about 15:50-16:30 UTC; GitHub reported no incident), which cost B0 and B1 30 sandbox runs
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def ask(model, prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(6):
-        r = subprocess.run(["model-cli", "ask", "--model", model, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", model, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout

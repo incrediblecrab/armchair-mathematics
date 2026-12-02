@@ -4,7 +4,7 @@
   python3 -I harness/team.py [--teams N] [--start S] [--rounds R] run
   python3 -I harness/team.py judge report
 
-Every role is a separate GPT-6.2 Astra call (model-cli ask: no tools, no web, no files) that sees only what its role needs. No prompt anywhere contains the Bérczi–Coron–Eur–Li paper, the answer, or any hint at the construction. Each team, per round:
+Every role is a separate GPT-6.2 Astra call (single prompt: no tools, no web, no files) that sees only what its role needs. No prompt anywhere contains the Bérczi–Coron–Eur–Li paper, the answer, or any hint at the construction. Each team, per round:
 
   strategist   the conjecture paper + the team's research log -> three distinct, testable hypotheses
   scout        the conjecture statement + the hypotheses -> known constructions and tools from memory (no web)

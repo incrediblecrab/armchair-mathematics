@@ -32,6 +32,18 @@ PROMPT = """Below is the research log of an automated search for a counterexampl
 """
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def known():
     f = HERE / "known-before-run.md"
     return {l.split(":", 1)[0] for l in f.read_text().splitlines() if ":" in l} if f.exists() else set()
@@ -50,7 +62,7 @@ def judge(d):
         return d.name, "cached"
     prompt = PROMPT.format(statement=(d / "statement.md").read_text(), log=(d / "log.md").read_text()[-400000:], final=(d / "FINAL.md").read_text()[:50000])
     for _ in range(3):
-        r = subprocess.run(["model-cli", "ask", "--model", MODEL, "--effort", "xhigh", "--timeout", "1800", "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", MODEL, "--effort", "xhigh", "--timeout", "1800", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and "{" in r.stdout:
             out.write_text(r.stdout)
             return d.name, "ok"

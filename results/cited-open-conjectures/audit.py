@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import drive  # noqa: E402  (remote(): sandbox.yml dispatch with the shared slot limit; auto.ask(): Astra via model-cli, cached)
+import drive  # noqa: E402  (remote(): sandbox.yml dispatch with the shared slot limit; auto.ask(): Astra, cached)
 
 auto = drive.auto
 OUT = HERE / "audit"

@@ -3,7 +3,7 @@
 
   python3 -I rediscovery/run.py [--parallel N] [recall] [solve] [judge] [report]
 
-Arms (each a fresh a single-prompt model call, no tools): A0 the CAIOLO_FERRONI_HOSTER paper only; A1 plus spookylab's academia proof actions; A2 the CAIOLO_FERRONI_HOSTER paper plus the Berczi-Coron-Eur-Li paper (the related negative result, October 2026); A3 both papers plus a one-line hint naming the move. A recall probe first asks, with no papers, what is known about the conjecture, to detect training-data contamination. A judge (GPT-6.1 Sol), blind to the arm, scores each answer against the six decisive moves of the published disproof. Every call is cached under rediscovery/runs/.
+Arms (each a fresh single-prompt model call, no tools): A0 the CAIOLO_FERRONI_HOSTER paper only; A1 plus spookylab's academia proof actions; A2 the CAIOLO_FERRONI_HOSTER paper plus the Berczi-Coron-Eur-Li paper (the related negative result, October 2026); A3 both papers plus a one-line hint naming the move. A recall probe first asks, with no papers, what is known about the conjecture, to detect training-data contamination. A judge (GPT-6.1 Sol), blind to the arm, scores each answer against the six decisive moves of the published disproof. Every call is cached under rediscovery/runs/.
 """
 import concurrent.futures as cf
 import json
@@ -34,12 +34,24 @@ MOVES = [
 ]
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def ask(model, prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(3):
-        r = subprocess.run(["model-cli", "ask", "--model", model, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", model, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout

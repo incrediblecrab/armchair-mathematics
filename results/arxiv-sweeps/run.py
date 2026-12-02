@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""discovery/run.py, stages 2-6 of the conjecture search. Model calls run locally through a single-prompt model call (the model service); the generated search and checker scripts run only on the public repository incrediblecrab/armchair-mathematics (search.yml, through discovery/dispatch.py), never on this machine.
+"""discovery/run.py, stages 2-6 of the conjecture search. Model calls run locally through a model command-line tool in single-prompt mode; the generated search and checker scripts run only on the public repository incrediblecrab/armchair-mathematics (search.yml, through discovery/dispatch.py), never on this machine.
 
   python3 -I discovery/run.py [--parallel N] [--top K] [extract] [rank] [scripts] [collect] [verify] [report]
 
@@ -24,12 +24,24 @@ PY = str(Path.home() / ".venvs/main/bin/python")
 KILL_SECONDS = 900  # the scripts' own wall-time budget; the runner's search.yml gives each 25 minutes
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def ask(model, prompt, out, effort="high", timeout=3600):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(3):
-        r = subprocess.run(["model-cli", "ask", "--model", model, "--effort", effort, "--timeout", str(timeout), "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", model, "--effort", effort, "--timeout", str(timeout), "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout

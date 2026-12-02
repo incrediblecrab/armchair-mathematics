@@ -4,7 +4,7 @@
   python3 -I harness/auto.py TARGET_DIR run      (TARGET_DIR holds target.json: {"arxiv_id", "label"}; the paper text is fetched to paper.txt)
   python3 -I harness/auto.py TARGET_DIR probe    contamination probe only
 
-Human input per target is the paper and the label, nothing else (prereg.md). All model calls are GPT-6.2 Astra through model-cli; all code runs on incrediblecrab/armchair-mathematics sandbox.yml with networking off. Every role is a separate call that sees only what it needs:
+Human input per target is the paper and the label, nothing else (prereg.md). All model calls are GPT-6.2 Astra, single prompts; all code runs on incrediblecrab/armchair-mathematics sandbox.yml with networking off. Every role is a separate call that sees only what it needs:
 
   version 2 (December 1, 2026; auto_v1.py is version 1): adds the "extremes" action and verifies any refutation the orchestrator claims before it may stop
   reader        paper -> the exact statement and the definitions it uses (statement.md)
@@ -35,6 +35,18 @@ EPOCHS, SANDBOX_RUNS, OUT_CHARS = 14, 500, 20000
 SANDBOX = "Sandbox: Python 3.12 with numpy, sympy, networkx, scipy and python-sat; no network; each run is limited to 300 seconds and you see only what it prints."
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def ask(prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
@@ -43,7 +55,7 @@ def ask(prompt, out, effort="xhigh"):
     with open(out.parent / "prompt-hashes.jsonl", "a") as log:
         log.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "answer": out.name, "sha256": __import__("hashlib").sha256(prompt.encode()).hexdigest(), "chars": len(prompt)}) + "\n")
     for attempt in range(6):
-        r = subprocess.run(["model-cli", "ask", "--model", MODEL, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", MODEL, "--effort", effort, "--timeout", "3600", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout

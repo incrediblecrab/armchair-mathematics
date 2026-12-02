@@ -40,12 +40,24 @@ Statement (as the citing paper's extraction gives it):
 Evidence the citing paper reports: {evidence}"""
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def ask(prompt, out, effort="xhigh"):
     if out.exists() and out.stat().st_size > 0:
         return out.read_text()
     out.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(4):
-        r = subprocess.run(["model-cli", "ask", "--model", MODEL, "--effort", effort, "--timeout", "1800", "--text", "-"], input=prompt, capture_output=True, text=True)
+        r = subprocess.run([model_cli(), "ask", "--model", MODEL, "--effort", effort, "--timeout", "1800", "--text", "-"], input=prompt, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip():
             out.write_text(r.stdout)
             return r.stdout

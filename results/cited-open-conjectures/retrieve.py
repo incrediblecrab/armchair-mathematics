@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "can-ai-do-it-too" / "harness"))
-import auto  # noqa: E402  (its ask(): GPT-6.2 Astra through model-cli, answers cached beside their prompt hashes)
+import auto  # noqa: E402  (its ask(): GPT-6.2 Astra, answers cached beside their prompt hashes)
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 UA = "conjecture-research/0.1 (one request per 3 s)"
