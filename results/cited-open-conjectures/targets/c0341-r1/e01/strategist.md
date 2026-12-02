@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search for a uniform-weight obstruction at k=2 inside a triangulated bipyramid. Start with the m-gonal bipyramid for m=6 or 9, bisect every edge, and join the three midpoints of each original face. Keep all vertices but choose which edges survive.",
+    "why": "These planar hosts have 26 and 38 vertices. An independent-set bound of 10 or 15, respectively, would already give χ_f>5/2 without computing a fractional optimum. Edge deletion can destroy every triangle and pentagon while retaining dense regions of 4-cycles.",
+    "compute": "Use Boolean edge variables, initially one per orbit under the threefold rotation. Forbid retaining all edges of any 3- or 5-cycle. On each SAT model compute an exact maximum independent set. If it contains a set S of size ceil(2n/5), add the clause that at least one host edge inside S must survive. Run the two host sizes separately.",
+    "progress_signal": "A hit is a retained edge list with odd girth verified by parity-double-cover BFS and exact α≤10 or α≤15. The certificate is 2n>5α. An UNSAT result excludes every rotation-invariant spanning subgraph of that host as a uniform-weight witness."
+  },
+  {
+    "idea": "Look for two individually colorable disk patches whose fractional colorings impose incompatible distributions on a shared even rim. A concrete seed is C12 with one interior hub adjacent to rim vertices 0, 2, and 7.",
+    "why": "The seed has face lengths 4, 7, and 7 inside the rim. It already rules out the simplest boundary coloring at ratio 5/2: if even rim vertices all use one palette of mass 2 and odd vertices another, the hub has only mass 1 left. A second patch could rule out the remaining boundary distributions without creating a short odd cycle.",
+    "compute": "On C12 and C14 generate caps with one or two nonadjacent hubs, each joined to three or four rim vertices on a common face at insertion. Glue cap pairs under rotations and reflections; reject unions containing a 3- or 5-cycle. For each independent rim subset S use a probability variable p_S. Maximize the minimum vertex coverage: rim vertex v has coverage sum(p_S for S containing v), and hub h has coverage sum(p_S for S disjoint from N(h)). This LP is exact because all available hubs can be selected simultaneously; C14 has only 843 rim states.",
+    "progress_signal": "Seek two caps each attaining coverage at least 2/5 but whose union has exact optimum below 2/5. Export the gluing and integer dual weights w; certify 2w(V)>5α_w by scanning the same rim states with all available hubs included."
+  },
+  {
+    "idea": "At k=3 and 4, search nonuniform subdivisions of the octahedron and square antiprism. Keep one square unsubdivided and replace every other edge e by a private path of length d_e between 1 and 2k−1.",
+    "why": "The square keeps these graphs outside the proved girth case. Short even paths force endpoint palettes to overlap, while short odd paths limit overlap. Several such constraints can be individually feasible yet inconsistent on the same small set of branch vertices.",
+    "compute": "Use integer length search to take the first 32 inequivalent assignments per core and k in increasing total length, requiring at least four odd faces and checking every core cycle of odd total length has length at least 2k+3. Test each assignment by a rational LP on at most 256 branch-vertex subsets: give them nonnegative masses totaling 2k+1, with marginal k at each vertex. For a path of length 2s require endpoint intersection mass at least k−s; for length 2s+1 require it at most s. These conditions are sufficient as well as necessary: two steps can replace any one unit of palette mass, and path interiors are private.",
+    "progress_signal": "An infeasible terminal LP is a fractional obstruction, not merely failure of a (2k+1:k)-coloring. Export the length vector and recover integer dual weights on the expanded graph. Verify k·w(V)>(2k+1)·α_w exactly by enumerating branch-vertex masks and solving each remaining weighted path by dynamic programming."
+  }
+]

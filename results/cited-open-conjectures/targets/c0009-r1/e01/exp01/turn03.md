@@ -1,0 +1,6 @@
+REPORT:
+**The \((7,6,7)\) offset construction cannot give a counterexample at \((a,b)=(9,3)\).** I tested all \(2^{12}\cdot 2^{12}=16{,}777{,}216\) ordered pairs of offset sets, including disconnected sets. Every coloring was blue-triangle-free by construction, but every coloring contained a red reflective alternating path on at least **10 vertices**. A counterexample on \(K_{20}\) would require both orientations to have maximum order at most 8.
+
+The minimum longest red path order was 10 in all three searches: one interval per interface (6,241 pairs), at most two intervals (630,436 pairs), and unrestricted offsets. Exactly five unrestricted pairs attained 10. The span sweep tested both orientations by extending paths from strictly smaller spans.
+
+For one minimizer, \(S=\{-5,-3,-1\}\) and \(T=\{-4,-2,0\}\), I independently enumerated increasing vertex subsets using the paper’s path order and its reflection. The respective red embedding counts were **\((132,132)\)** at order 9, **\((17,17)\)** at order 10, and **\((0,0)\)** at order 11; there were **0 blue triangles**. This rules out the entire specified family, not other colorings of \(K_{20}\). The result is consistent with Conjecture 4.7 but does not prove it.

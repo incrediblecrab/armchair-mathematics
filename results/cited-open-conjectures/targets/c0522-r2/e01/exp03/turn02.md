@@ -1,0 +1,8 @@
+REPORT:
+**The entire family is ruled out: \(B=C=0\) for every integer \(t\ge1\).** Although \(\delta=12t>2k+1\), deleting any edge preserves \(5t\)-extendability. The graphs are therefore not minimally \(5t\)-extendable.
+
+At \(t=1\), exact matching recursion found a perfect matching on all \(\binom{20}{10}=184{,}756\) ten-vertex sets. Fix \(e=xy\) with \(x=(0,0)\), \(y=(1,1)\). On all \(\binom{18}{8}=43{,}758\) ten-sets \(S\) containing both endpoints, there was at least one neighbor \(q\ne y\) of \(x\) for which \(S\setminus\{x,q\}\) had a perfect matching. Thus every ten-set remains matchable after deleting \(e\). Row and column permutations give the same result for every edge.
+
+**The finite computation certifies all \(t\).** For any residual set \(S\) of \(10t\) vertices, list its vertices cell by cell and deal them cyclically into \(t\) groups. Each group receives exactly ten vertices, all from distinct cells: each cell contributes a consecutive run of length at most \(t\). Each group therefore induces a copy of a ten-set from the \(t=1\) computation. If the deleted edge has both endpoints in one group, that group still has a perfect matching by the deletion check; otherwise no group loses an edge. The union of the group matchings covers \(S\).
+
+Consequently, after any edge deletion, every \(5t\)-matching extends by matching its residual \(10t\) vertices. Such matchings exist because any \(10t\)-set is matchable, and the graph after deletion is connected since its minimum degree is at least \(12t-1\ge n/2\). This excludes the proposed family, not counterexamples to the conjecture elsewhere.

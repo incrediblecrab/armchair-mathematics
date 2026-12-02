@@ -1,0 +1,16 @@
+**I know of no pre-paper counterexample.** The classical formulas give one exact positive check: for the third family, the coefficient one degree below the upper edge is **\(20,26,32\)** for \(m=3,4,5\), respectively, for every \(k\ge2\). This excludes offset \(j=1\), not the other offsets or either of the first two families.
+
+1. **Crossing transfers: use Macdonald branching as the independent check.** Macdonald’s *Symmetric Functions and Hall Polynomials*, Chapters III and VI, gives both the one-variable skew branching rule and the Hall–Littlewood symmetrization formula. Branching computes a specified monomial coefficient by summing over interlacing chains whose successive size increments are its exponents; it uses no difference-operator eigenvalues. For the Hall–Littlewood extraction, expand \(\prod_{i<j}(1-x_j/x_i)/(1-tx_j/x_i)\) in nonnegative powers of \(x_j/x_i\). A monomial can then contribute to \(x^\mu\) only if its decreasing rearrangement dominates \(\mu\). Thus the same at-most-36 dominant weights suffice for an independent branching calculation. A normalization control is \(k=1\), where the exact answer is \(F_\lambda K_{\lambda\mu}(t)\) because monic Macdonald \(P\) becomes Schur.
+
+2. **Rectangles: use \(q\)-Whittaker branching and check the denominator separately.** Macdonald branching at parameters \((t,0)\) assigns an interlacing step \(\eta\succ\theta\) the weight \(\prod_i{\eta_i-\eta_{i+1}\brack\eta_i-\theta_i}_t\). This gives \(W_{\mu'}(t)\) directly, without inverting a primal transition matrix. For the four-variable kernel in the question, the Zeilberger–Bressoud \(q\)-Dyson theorem, **after symmetrization**, gives the exact check
+   \[
+   \operatorname{CT}D=4!\prod_{r=1}^{4}{rk-1\brack k-1}_t.
+   \]
+   The symmetrization matters: the usual \(q\)-Dyson product shifts one orientation of each pair by \(t\), whereas \(D\) does not. This denominator checks the constant-term calculation independently of both the branching numerator and \(F_\lambda\).
+
+3. **Upper edge: use the type-\(A\) Kostant partition formula for Kostka–Foulkes polynomials.** This is an alternative to Lascoux–Schützenberger charge that is especially short near the highest degree. For the third family the four prefix gaps are \((m+1,2m+1,2m,m)\), all positive. In the identity Weyl term, a root partition one degree below the maximum must replace two adjacent simple roots by their sum: there are exactly three choices. No nonidentity Weyl term reaches that degree, since \(\lambda=(3m+1,2m+1,m,1,0)\) is strictly decreasing. Thus the leading two coefficients of \(K_{\lambda\mu}(t)\) are \(1,3\). After simultaneous parameter inversion, lower Schur terms of monic \(P_\lambda\) cannot affect offset one: their Kostka degree drops by at least one and their Schur coefficient vanishes at \(t=0\). Finally, \(F_\lambda\) is palindromic with linear coefficient \(|\lambda|-4\), since exactly four cells have both arm and leg zero. Writing \(A\) for the conjectured transition coefficient gives
+   \[
+   E=k(7m^2+2m)+10m+6,\qquad
+   [t^{E-1}]A=(|\lambda|-4)+3=6m+2.
+   \]
+   For offsets \(2\) through \(16\), the same Kostant formula permits exact truncation: discard a Weyl term as soon as its maximum root-partition degree falls below the requested window.

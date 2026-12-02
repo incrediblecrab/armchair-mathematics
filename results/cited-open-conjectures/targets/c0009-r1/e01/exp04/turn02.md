@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample exists in the specified template.** All \(23{,}040\) normalized representative orders and all \(84\) positive weight assignments were tested. Every one of the \(1{,}935{,}360\) colorings of \(K_{20}\) had zero blue triangles but contained a direct red \(P_9^{\mathrm{alt}}\). This rules out the template, not other colorings at the conjectured threshold \(20\).
+
+The largest red clique had order \(8\) in every setting, so the clique filter rejected none. The span sweep found that the longest direct red alternating path ranged from \(9\) to \(18\) vertices. Exactly **45** settings attained the minimum of \(9\); the most frequent maximum was \(13\), in \(524{,}301\) settings. Host reversal preserves the coloring, so the reflected maxima agree.
+
+One minimizer has representatives \((0,2,1,3,4,13,12)\) and corresponding run weights \((1,1,1,1,1,2,3)\). Append the reversed runs with labels shifted by \(7\bmod 14\), and color an edge blue exactly when its labels have circular distance at least \(5\). Independent enumeration over increasing vertex subsets counted **43 direct and 43 reflected** red \(P_9^{\mathrm{alt}}\) embeddings, **zero** red \(P_{10}^{\mathrm{alt}}\) embeddings in either orientation, and **zero** blue triangles.

@@ -1,0 +1,7 @@
+REPORT:
+
+**The proposed host is ruled out.** Over all \(1{,}850{,}680{,}126{,}245{,}590{,}640{,}000\) type words, the minimum possible length of the longest forward blue alternating path is **exactly 13 vertices**. A counterexample at \((3,13)\) needs that length to be at most 12.
+
+Two exhaustive searches checked the lower bound without imposing packet, shuffle, or reversal restrictions. The outside-in path DP stores a row counter \(e\) for the longest even prefix of \(2e\) edges and a column counter \(o\) for the longest odd prefix of \(2o-1\) edges, with zero for an absent prefix. At each blue edge the counters update to \((\max(e,o),\max(o,e+1))\), so exactly one increases. Under \(\mathrm{AP}_{13}\)-avoidance, the total counter capacity is 264. The 261 blue edges therefore leave a budget of only 3 for increments beyond one and unused capacity combined. Undoing these updates by rows visited **9,972,821** search nodes; independently undoing them by columns visited **30,940,850**. Both exhausted all eight root types with zero avoiding words.
+
+The minimum is attained by `727272421242157110110360303063`. To rebuild it, use the digits as vertex types in the displayed order and colour a pair red exactly when its types differ by \(1,4,\) or \(7\bmod 8\). Direct outside-in enumeration counted **0 red triangles, 53 forward blue \(\mathrm{AP}_{13}\) copies, and 0 longer forward blue alternating paths**. This settles the host hypothesis, not Conjecture 4.13.

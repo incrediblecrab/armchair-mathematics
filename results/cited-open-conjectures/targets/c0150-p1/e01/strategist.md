@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "A first collision occurs on 18, 19, or 20 vertices.",
+    "why": "The reported exhaustive check for the stable specialization stops at 17. The larger checks for four colors do not rule out a stable collision. These three orders contain just 123867, 317955, and 823065 unlabeled trees, respectively.",
+    "compute": "Run one order per batch. For a rooted subtree at v, let F_v(z) count colorings conditional on root color c, with z=q^c. Then F_v(z)=z times the product over children w of (L(F_w)-F_w(z)), where L is linear and L(z^k)=1/(1-q^k) for k>=1. Thus L(F_root)=ps(X_T). Bucket trees by this value at q=2 modulo 2^61-1; 2 has order 61, so no denominator vanishes. For every tie, compute the integer polynomial N_T(q)=D_n(q)ps(X_T), where D_n is the product of (1-q^j) for j=1,...,n. Edge inclusion-exclusion gives denominators indexed by component sizes summing to n; each divides D_n and has degree n. Hence binom(n,2)+1 distinct exact evaluations in 0<q<1 suffice to recover N_T.",
+    "progress_signal": "All singleton buckets rigorously exclude that order. A positive certificate consists of two edge lists, distinct canonical unrooted tree codes, and identical full numerator vectors N_T; a modular tie alone is not a counterexample."
+  },
+  {
+    "idea": "Swapping two branches across a central edge produces a collision through an identity between products of smaller tree specializations.",
+    "why": "Write AB|CD for a central edge with rooted branches A,B attached at one end and C,D at the other. Let H(A,B) be the stable specialization of A and B attached to one new vertex. The difference between AB|CD and AC|BD is exactly H(A,B)H(C,D)-H(A,C)H(B,D): deleting the central edge gives the products, and the forbidden equal-color contribution is identical on both sides. No two individual factors need be equal.",
+    "compute": "Take distinct rooted unlabeled trees A,D of orders 4–6 and branches B,C of orders 7–9. Cache H(A,B) at q=1/2 using the rooted recurrence. For each fixed A,D, group branches B by the exact rational ratio H(A,B)/H(D,B); the denominator is positive. Only branches B,C in the same group need a symbolic determinant check. This tests trees of orders 24–32 without enumerating all branch quadruples.",
+    "progress_signal": "A repeated ratio identifies a specific switch to test. Record the four rooted branches, check that the resulting unrooted codes differ, and certify that the determinant numerator is the zero polynomial. If every nonisomorphic switch has unequal ratios at 1/2, the entire parameter box is excluded."
+  },
+  {
+    "idea": "Look for a collision among caterpillars whose weighted spines already agree after all leaf edges are contracted.",
+    "why": "Let U=(a,b), and let U^[r] concatenate r copies of U while merging each touching pair of endpoint parts by addition. Concatenate blocks U^[r_i] without merging between blocks to form a caterpillar composition. Its rival replaces U by (b,a) in every block. In the edge inclusion-exclusion terms selecting all leaf edges, these trees agree: fixing which interblock edges are selected merges consecutive blocks into runs, and each resulting weighted path is merely reversed. The question is whether the partial leaf selections cancel too.",
+    "compute": "Use 2<=a<b<=8 and 3–5 blocks with r_i in {1,2,3}; retain orders 33–60 and discard global reversals. An explicit seed is (3,4,3,7,4,3,7,4) versus (4,3,4,7,3,4,7,3), of order 35. Sum over spine segmentations by dynamic programming: a contiguous block of s spine vertices with h attached leaves contributes (-1)^(s-1) times the sum over j=0,...,h of (-1)^j binom(h,j) u_1^(h-j) u_(s+j), where u_k=1/(1-q^k). Multiply block contributions within each segmentation. Evaluate first at q=1/2, then compute the full N_T only for ties.",
+    "progress_signal": "Unequal rational values reject a parameter immediately. A surviving pair with identical numerator vectors is certified nonisomorphic by its compositions being neither equal nor reversals. Agreement of the contracted weighted spines alone does not count."
+  }
+]
