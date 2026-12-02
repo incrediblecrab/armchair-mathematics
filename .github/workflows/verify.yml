@@ -1,7 +1,7 @@
 name: Verify results
 on:
   push:
-    paths: [results/erdos-*/**, results/chen-infinite-q-log-convexity/**, results/gan-tan-huang-path-threshold/**, results/hlavinka-weak-boolean-patterns/**, results/latin-tableaux-monotonicity/**, results/q-binomial-double-quotient/**, results/normal-complexes-hirsch-fd1/**, results/ball-growth-concavity/**, results/*/problem.toml, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
+    paths: [results/erdos-*/**, results/chen-infinite-q-log-convexity/**, results/gan-tan-huang-path-threshold/**, results/hlavinka-weak-boolean-patterns/**, results/latin-tableaux-monotonicity/**, results/q-binomial-double-quotient/**, results/normal-complexes-hirsch-fd1/**, results/ball-growth-concavity/**, results/pattern-count-cutoff/**, results/monochromatic-sublattice-f11/**, results/learner-mistake-mean/**, results/garsia-haiman-distributive-lattice/**, results/*/problem.toml, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
   pull_request:
   workflow_dispatch:
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        problem: [results/erdos-40, results/erdos-200, results/erdos-1086, results/erdos-1162, results/erdos-1186, results/chen-infinite-q-log-convexity, results/gan-tan-huang-path-threshold, results/hlavinka-weak-boolean-patterns, results/latin-tableaux-monotonicity, results/q-binomial-double-quotient, results/normal-complexes-hirsch-fd1, results/ball-growth-concavity]
+        problem: [results/erdos-40, results/erdos-200, results/erdos-1086, results/erdos-1162, results/erdos-1186, results/chen-infinite-q-log-convexity, results/gan-tan-huang-path-threshold, results/hlavinka-weak-boolean-patterns, results/latin-tableaux-monotonicity, results/q-binomial-double-quotient, results/normal-complexes-hirsch-fd1, results/ball-growth-concavity, results/pattern-count-cutoff, results/monochromatic-sublattice-f11, results/learner-mistake-mean, results/garsia-haiman-distributive-lattice]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
