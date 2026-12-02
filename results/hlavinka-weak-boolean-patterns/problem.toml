@@ -1,0 +1,10 @@
+title = "Is weak k-booleanness a pattern avoidance condition?"
+source = "Josephine Hlavinka, arXiv:2611.12751v1, Conjecture 5.5 (https://arxiv.org/abs/2611.12751v1)"
+question = "Can the permutations with a shortest construction using each adjacent swap at most k times be described by forbidden patterns?"
+insight = "[Lean] Not for k = 3: the permutation 5 6 4 3 7 11 10 9 8 2 1 has such a construction, but its pattern 5 6 4 3 10 9 8 7 2 1 has too many inversions to have one."
+statement = "A permutation $w\\in S_n$ is weak $k$-boolean if there exists a reduced word for $w$ which only uses each elementary transposition $s_1,\\ldots,s_{n-1}$ at most $k$ times. Conjecture 5.5: weak $k$-booleanness is a pattern avoidance condition."
+status = "disproved"
+established = "[Lean] $w=5\\,6\\,4\\,3\\,7\\,11\\,10\\,9\\,8\\,2\\,1$ has a reduced word of length 30 using each of $s_1,\\ldots,s_{10}$ exactly three times; its pattern $5\\,6\\,4\\,3\\,10\\,9\\,8\\,7\\,2\\,1$ has 28 inversions $>27=3\\cdot 9$, so it is not weak 3-boolean, and weak 3-booleanness is not closed under patterns."
+lean = "full"
+topics = ["combinatorics", "permutation patterns", "Coxeter groups"]
+gate = "src/final_check.py"
