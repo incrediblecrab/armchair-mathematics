@@ -1,0 +1,6 @@
+REPORT:
+No counterexample exists among the 6,720 shortened \(E_8\) tops tested. Of 25,043,279 comparable pairs \(x\le w\) in \(M_J\), 2,057,072 had \(q_w(x)=0\). Exactly 1,432 of those had a positive witness in \([x,w]\), across 90 tops. **Every one had at least two positive upward \(J\)-maximal reflection neighbors, including a simple-left cover.** Degrees counted all 120 reflections; maximality was imposed only when testing detectors. Positive witnesses were propagated down quotient covers, which suffices by Lemma 6.1.
+
+At the proposed seed \(w=(s_7w_0)s_8\), shortening did erase the old sole detector at the longer lift: its left root was \((0,1,1,2,2,2,1,0)\), and its degree fell from 120 to 118, exactly \(\ell(w)\). But both starts, of lengths 82 and 83, retained degree 119, so **both acquired defect one** rather than remaining at zero.
+
+Across the 561 old single-detector pairs, the corresponding detector became zero on 550 of their 1,122 lifts and stayed positive on 572; none left the interval. Only 22 lifts still had a zero start with a positive witness, and **all 22 retained the old detector**. The exhaustive scan also found 714 eligible pairs over previously ineligible pairs; none failed detection. This rules out the proposed shortening mechanism for this family, not a counterexample elsewhere.
