@@ -1,0 +1,5 @@
+REPORT: No counterexample exists in the specified bridge family. I tested every edge of one representative of each of the 112 connected simple cubic graphs on at most 12 vertices. The 1,899 rooted lobes yielded 20 distinct feasibility tables from 91,152 SAT queries. All 210 unordered pairs of table types, including self-pairs, were compatible.
+
+**Every lobe admits both root-distance vectors** \((0,1,1,2)\) and \((1,0,1,2)\). These were the only coordinatewise maximal bounds feasible for every lobe, and each satisfying colouring was checked against graph distances. Choose the first vector on one side of the bridge and the second on the other. The four same-colour cross-bridge distances are then at least \((2,2,3,5)\), respectively, strictly exceeding \((1,1,2,3)\). Within-lobe distances are unchanged.
+
+Thus no tested lobe forces the 3-packing colour within distance one of its root, and no mixed pair gives an obstruction either. The Petersen controls returned uncolourable for the original graph and colourable for the joined subdivided copies. The bridge hypothesis is ruled out for bases through order 12; this does not settle the general question.

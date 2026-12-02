@@ -1,0 +1,6 @@
+REPORT:
+**All 352 complement step lists give connected 6-extendable graphs, and every graph remains 6-extendable after deleting any one edge.** Across all 2,776 pairs of a step list and a distance present in \(G\), zero had a deletion witness. This rules out the entire proposed family, not the possibility of a counterexample elsewhere.
+
+Multiplication by \(3\bmod 22\) reduced the scan to 72 step-list representatives. For each, I counted perfect matchings exactly: \(p(\varnothing)=1\), and for the least vertex \(x\in S\), \(p(S)=\sum_{y\in N_G(x)\cap S}p(S\setminus\{x,y\})\). All 29,414 translation orbits of 10-sets had \(p(S)>0\). For each present distance \(d\), I checked all \(\binom{20}{8}=125{,}970\) ten-sets containing \(0,d\). Whenever the outside 12 vertices supported a 6-matching, \(p(S)-p(S\setminus\{0,d\})>0\): an extension avoiding the deleted edge always existed.
+
+For example, complement distances \(\{1,2,3,11\}\) give \(\delta=14\). The minimum \(p(S)\) over 10-sets was 16. For deleted distances \(4,5,6,7,8,9,10\), the respective minimum numbers of surviving perfect matchings on a 10-set containing the edge were \(8,12,14,14,13,12,10\). Even at the lowest degree tested, no edge was essential.

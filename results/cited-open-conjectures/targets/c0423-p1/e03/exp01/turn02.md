@@ -1,0 +1,13 @@
+REPORT:
+**The hypothesis holds for every prime, not just those tested.** If \(20n+2\) is not squarefree, then \(n\) is represented by \(P\). This independently recovers Theorem 7.4 of the supplied paper. No counterexample was found; the squarefree case remains unresolved here.
+
+**Exact computation.** For all 44 primes \(p<200\), \(p\ne2,5\), I enumerated all \(24(p+1)\) Hurwitz quaternions of norm \(p\). For each prime, exactly **36 distinct projective quaternion residues** modulo 5 sent \(e=(1,1,1)\) to a vector with a zero coordinate. Counting quaternions with multiplicity, the successful fraction ranged from \(3/7\) at \(p=13\) to \(3/4\) at \(p=3,7,11,23,47\). An integral example is \(q=i+j+3k\), of norm 11: it sends \(b=(2,3,3)\) by \(qb\bar q\) to \((6,-5,51)\). Thus \(22\cdot11^2=51^2+6^2+25(-1)^2\), giving \(P(5,0,1)=133\).
+
+**Why one move suffices for every \(p\).** Modulo 5, write \(R_q(v)=qvq^{-1}\), identifying triples with pure quaternions. The norm-3 vectors without a zero coordinate are exactly \(B=\{\pm1\}^3\). Suppose every norm-\(p\) move took \(e\) into \(B\). Every element of \(B\) is \(\pm R_u(e)\) for \(u\in\{1,i,j,k\}\). Since \(qu\) still has norm \(p\), every norm-\(p\) move would preserve all of \(B\), and so would every product of such moves.
+
+Let \(\mathcal H\) be the Hurwitz order. Its rational norm-one group is simply connected and split at the odd prime \(p\). Strong approximation away from \(\{p,\infty\}\) therefore gives a surjection from \(\mathcal H[1/p]^1\) onto the norm-one group modulo 5: impose integrality away from \(p\) and the desired residue at 5, where the local reduction is \(\mathrm{SL}_2(\mathbb Z_5)\twoheadrightarrow\mathrm{SL}_2(\mathbb F_5)\). Clearing a denominator \(p^k\), \(k\ge1\), gives a Hurwitz quaternion of norm \(p^{2k}\). Hurwitz factorization expresses it as a product of norm-\(p\) factors, absorbing any unit into one factor. The scalar denominator does not affect conjugation. Thus the supposed preservation of \(B\) would extend to the entire norm-one action modulo 5. The explicit certificate contradicting it is
+\[
+q_0=1+i+2k,\qquad N(q_0)=6\equiv1\pmod5,\qquad R_{q_0}(e)=(3,3,0)\pmod5.
+\]
+
+Finally, if \(p^2\mid t=20n+2\), then \(p\ne2,5\) and \(t/p^2\equiv2\pmod4\). Legendre supplies an integral three-square vector \(b\) of norm \(t/p^2\). If a coordinate is zero modulo 5, use \(pb\). Otherwise its norm is 2 or 3 modulo 5, so \(b\bmod5\) lies in \(B\) or \(2B\). The one-move result applies to either by signs and scaling. The resulting \(qb\bar q\) is integral (it is a pure Hurwitz quaternion), has norm \(t\), and has a coordinate \(5w\). This gives \(t=u^2+v^2+25w^2\), hence a representation by \(P\) via Proposition 7.1.

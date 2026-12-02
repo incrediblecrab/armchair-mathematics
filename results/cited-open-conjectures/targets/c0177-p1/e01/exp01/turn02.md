@@ -1,0 +1,6 @@
+REPORT:
+Every nontrivial subdivision of the Petersen graph is \((1,1,2,3)\)-packing colourable. This family therefore provides no counterexample; the general question is not settled by this test.
+
+All **396 symmetry-reduced seeds** had verified colourings: 395 representatives covering all 32,767 labelled nonzero choices of edges to subdivide once, plus one seed with a single edge replaced by a path of length 3. I enumerated disjoint sets \(C,D\) at pairwise distances at least 3 and 4, respectively, and tested whether deleting \(C\cup D\) left a bipartite graph. The exact minimum \(|C|+|D|\) was **0 for 18 seeds, 1 for 94, 2 for 246, and 3 for 38**. Every returned colouring passed a pairwise distance check in the full seed graph.
+
+The seeds cover arbitrary path lengths. If any target length is even, start with length 2 on the even edges and 1 on the odd edges. If all lengths are odd, nontriviality gives an edge of length at least 3; by edge transitivity, use the single-length-3 seed there. Each remaining extension adds two vertices to an edge. Give them the two distinct 1-colours in an order compatible with the endpoints: such an order exists because adjacent endpoints had different colours. No old distance decreases, so the colouring remains valid.
