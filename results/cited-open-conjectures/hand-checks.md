@@ -20,7 +20,7 @@ Verdicts:
 
 | Run | Conjecture, where cited | Verdict |
 |---|---|---|
-| c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | HOLDS (survived an adversarial check; a smaller C₃ triple fails the same way) |
+| c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | KNOWN: github.com/Javiops/conjeturas-resultados, results/de-loera-mcallister-ehrhart-positivity/, first commit December 1, 2026, 08:16 UTC (439bc2ec). It has the same C₃ triple, with Lean and a B₄ example. Our C₄ witness and the check otherwise stand. |
 | c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | KNOWN (the same word and length were posted on November 19, 2026, in the public repository mxym/math, pull request #158; also refutes the citing paper's own Conjecture 6.2) |
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
@@ -29,7 +29,7 @@ Verdicts:
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
 
-Two items hold outright, with no prior record found: c0035 and c0413. Three are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), and c0105 from a public repository note. The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
+One item holds outright, with no prior record found so far: c0413. Four are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), c0105 from a public repository note (mxym/math), and c0035 from another (Javiops/conjeturas-resultados, December 1, 2026). The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
 ## Verified by hand
 
@@ -96,6 +96,7 @@ Two items hold outright, with no prior record found: c0035 and c0413. Three are 
       - So the most likely explanation is sampling. That is an inference: the paper does not describe its selection.
     - *Outcome.* The verdict stays HOLDS. The same failure also occurs in a smaller C₃ triple. A C₃ counterexample with entries at most 3 is very elementary, which makes it more likely that someone has met it unpublished; the web search found nothing. This should be checked with McAllister before any headline.
   - *Novelty re-checked December 2, 2026 (second pass, at the coordinator's request).* Nothing changes; the verdict stays HOLDS.
+  - *Novelty, third pass (December 2, 2026). The verdict changes to KNOWN.* The public repository github.com/Javiops/conjeturas-resultados ("Open conjectures settled with AI agents, verified in Lean", maintained by Javier Andrés García Martínez) has `results/de-loera-mcallister-ehrhart-positivity/`, first committed on December 1, 2026, at 08:16 UTC (commit 439bc2ec). It refutes Conjecture 4.7 with the same C₃ triple found above (Dynkin labels (0,1,2), (2,2,1) and (0,0,3); odd constituent (t² − 1)/8), using the same semigroup argument. It adds a B₄ triple and a Lean refutation (`lean/Conjeturas/Arxiv26104203801/`). I read only its README; I ran nothing. The C₄ witness of run c0035 is different but adds nothing essential.
     - Semantic Scholar lists no citations of 2610.42038. Of the citations of DM06 since June 2026, the only relevant one is Garber–Pak–Slonim, "On stretched Kostka polynomials" (arXiv:2611.18973, November 13, 2026). It is type A only: §8.1, rendered page 12, calls positivity of stretched Kostka and LR polynomials "the main open problem" and mentions no B/C/D failure.
     - An arXiv abstract search for stretched Clebsch–Gordan coefficients found nothing new.
     - A web search found no report of a negative coefficient in types B/C/D.
@@ -318,7 +319,7 @@ Two items hold outright, with no prior record found: c0035 and c0413. Three are 
 
 Nothing else in this folder was edited. If the run records are updated:
 
-- c0035 can be listed as verified by hand. c0105 and c0110 are verified by hand but already known (see their novelty lines).
+- c0035 is verified by hand but already known (Javiops/conjeturas-resultados, December 1, 2026). c0105 and c0110 are verified by hand but already known (see their novelty lines).
 - c0105 also refutes the citing paper's Conjecture 6.2.
 - c0110 should carry the caveat that Saegusa's original wording has not been read.
 - c0522 should not be listed as a counterexample: its witness is disconnected.

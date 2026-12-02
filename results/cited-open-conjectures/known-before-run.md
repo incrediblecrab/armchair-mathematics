@@ -1,0 +1,1 @@
+c0387: already disproved by L. Ferroni, Unimodality shenanigans in Ehrhart theory, arXiv:2609.10513 (September 9, 2026), as recorded in lefttosolve2/open-math-agents issue #110931; found by the pre-run novelty search on December 2, 2026, after its r1 had run. No phase-2 runs.
