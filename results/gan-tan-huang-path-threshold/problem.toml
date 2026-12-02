@@ -1,0 +1,10 @@
+title = "A path threshold for connected graphs with many high-degree vertices"
+source = "Zhiyong Gan, Zhiliang Tan and Yi Huang, arXiv:2611.22824v1, Conjecture 1.7 (https://arxiv.org/abs/2611.22824v1)"
+question = "Does a connected graph with enough vertices of degree at least d always contain a path on k+1 vertices, at the threshold the paper proposes?"
+insight = "Conjecture 1.7 was already refuted before we found a counterexample: the-omega-institute/trureturing pull request #32010 (merged November 20, 2026) gives a 24-vertex witness. What we found no record of is the complete answer: [Lean] false for every k ≥ 4 (machine-checked for each such k) and [written] true for k ≤ 3. For k ≥ 9 the complete bipartite graphs K_{⌊(k−1)/2⌋,d} already break it, e.g. K_{4,9} with n = 13, d = k = 9."
+statement = "Let $n,d,k$ be positive integers with $k\\le d<n$ and $G$ a connected $n$-vertex graph. If $\\theta_+^G\\ge\\lfloor\\frac{k-3}{4}\\rfloor\\cdot\\frac{n-1}{d}+\\left(1-\\frac1d\\lfloor\\frac{k-3}{4}\\rfloor\\right)\\frac{(n-1)\\lfloor(k-3)/4\\rfloor}{\\lfloor(k-3)/4\\rfloor+d(d-1)}+2$, then $G$ contains a path $P_{k+1}$."
+status = "disproved"
+established = "[Lean] For every $k\\ge 4$ there are $n,d$ and a connected graph above the threshold with no $P_{k+1}$; $K_{4,9}$ is one, and for $k=7,8$ it is $K_{2,d}$ with $d-2$ pendant leaves on each of its $d$ middle vertices. [written] The conjecture holds for $k\\le 3$."
+lean = "full"
+topics = ["graph theory", "extremal graph theory", "paths"]
+gate = "src/final_check.py"
