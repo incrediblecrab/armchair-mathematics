@@ -1,5 +1,7 @@
 # erdos-200
 
+**In plain words:** Pick a cutoff and look for lists of evenly spaced prime numbers, like 5, 11, 17, and 23. Erdős problem 200 asks whether the longest such list grows much more slowly than the number of digits in the cutoff. Computers found the exact longest length for every cutoff up to about 573 billion. A formula predicts yes and came within 1% of the actual counts of lists in 30 tests. A computer also checked a proof of a known, weaker limit on list length. The methods tried for ruling out numbers still fall short, so the question remains open.
+
 This repository studies Erdős problem 200, the longest arithmetic progression of primes in $\{1,\ldots,N\}$, through computation, heuristic comparison, sieve-limit analysis and Lean 4 formalisation. The problem is open and is not solved here.
 
 **Objective:** establish what is rigorously true, recompute $L(N)$ as far as compute allows, test the standard heuristic against measured counts, and quantify why sieve methods cannot close the gap.

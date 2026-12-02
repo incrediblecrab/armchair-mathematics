@@ -1,5 +1,7 @@
 # erdos-40
 
+**In plain words:** Pick a set of whole numbers and count how many pairs from it add up to each total. Erdős problem 40 asks how many numbers you must keep below each cutoff to force those counts past any fixed limit. A computer checked that whether any of the proposed size rules works comes down to one still-open case. It also checked a proof based on work by Erdős and Rényi: some sets meet weaker size rules yet keep every pair count below a fixed limit. One test set kept thinning out compared with the perfect squares as it grew to ten thousand numbers. That does not prove the trend continues or settle the problem.
+
 This repository studies Erdős problem 40, how dense a set must be to force unbounded representation counts, with Lean reductions, a Lean proof of a negative result and a checked greedy-set computation. The problem is open and is not solved here.
 
 **Objective:** pin down what the problem asks, in its formal-conjectures form; prove what can be proved about the answer set, with a machine check wherever the claim is formal; reconstruct the known negative result with explicit constants and machine-check it; and check the one computation posted on the closely related problem 158.

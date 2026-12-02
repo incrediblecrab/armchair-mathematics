@@ -1,5 +1,7 @@
 # Can AI do it too?
 
+**In plain words:** Can an AI rediscover a known math answer using only the paper that asked the question? The AI tried different ideas without human help, and its answers were checked separately. For each of six test problems, it reached the same answer people had found: an example where the claim does not hold. On a harder claim called the Caiolo–Ferroni–Hoster conjecture, every search for a small example failed. The first version failed in all 13 tries, and the second succeeded only once in 20. The tests could not tell for sure whether the AI had seen the answers during training.
+
 People keep publishing new results in mathematics. This folder asks, for results already found by people: given only the paper that posed the problem, can a frozen AI system reach the same answer with no human in the loop? It holds the system we use to test that, the strategies it can choose from, how we keep each test honest, what we learned, and the validation runs on six held-out problems.
 
 **So far: yes for six of six held-out problems, and once in twenty runs on the hardest one.** On six published counterexamples drawn by a preregistered rule, the system reached a verified answer for all six. On the Caiolo–Ferroni–Hoster conjecture, whose human answer depended on a construction from a later paper, it succeeded once in twenty runs of version 2 and never in thirteen runs of version 1. That experiment, with its runs, audit and Lean proof, lives in [caiolo-ferroni-hoster-ai-rediscovery](../caiolo-ferroni-hoster-ai-rediscovery/).

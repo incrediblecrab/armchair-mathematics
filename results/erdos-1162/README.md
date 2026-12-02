@@ -1,5 +1,7 @@
 # erdos-1162
 
+**In plain words:** A subgroup is a set of card shuffles you can combine or undo without leaving the set. Erdős and Turán asked how many such sets exist and how many shuffles a typical set contains. This project counted two families of sets exactly for decks of up to 512 cards. It proved that the first family’s share shrinks toward zero as decks grow. Along the way it proved a lower bound on how many sets there are. But for 6 to 18 cards, even including a related family left out about half the sets, so the prediction about typical size remains unproved.
+
 This repository studies Erdős problem 1162, the number of subgroups of $S_n$ and their order, with exact computations, subgroup-family counts and conjectural asymptotics. The problem is open and is not solved here.
 
 **Objective:** fix the ambiguity in the displayed statement, compute exactly to $n=512$ the rank-stratified family of subgroups that carries the whole first-order answer, identify limiting constants in closed form, and turn the vague second half of the question into a precise conjecture with the gap to the published theorem located exactly.

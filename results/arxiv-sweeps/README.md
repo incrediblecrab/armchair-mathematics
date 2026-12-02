@@ -1,5 +1,7 @@
 # arXiv conjecture sweeps
 
+**In plain words:** Do any rules proposed in recent math papers fail in even one case? An AI wrote search programs that flagged possible exceptions to 39 of the 300 claims on the list. For 43 other claims, the programs found no exception among the cases they tried. Two tests failed, and 216 claims had no recorded result. Checks supported some of the first 22 reports, but others repeated known examples or tested the wrong rule. Two examples were checked by hand, but neither has been formally reviewed by other experts.
+
 These sweeps search for counterexamples to conjectures in recent arXiv papers. `harvest.py` selects papers whose titles or abstracts mention a conjecture or open question. It fetches paper texts into `papers/`; the texts are never committed. GPT-6.2 Astra extracts statements and scores them for exact search. `run.py` ranks the candidates and asks Astra to write a kill-test script for each queued statement.
 
 ## Status on December 1, 2026

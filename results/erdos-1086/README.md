@@ -1,5 +1,7 @@
 # erdos-1086
 
+**In plain words:** For Erdős problem 1086, “many triangles of one area,” you get to place a fixed number of dots anywhere on a page. How many different triangles with those dots as corners can all have the same area? The project counted triangles on square grids and checked small sets of dots by hand and by computer. It found the exact maximum for 5 through 10 dots: for example, 10 dots can make 48 triangles of one area, but not 49. For 11 dots, the maximum is at least 60 and at most 66. The argument about how the count grows on square grids has not been reviewed, and the general question is still open.
+
 This repository studies Erdős problem 1086, "many triangles of one area," by reproducing and extending tractable computations around the open problem. It does not solve the problem; the status recorded here is open, with $n^2\log\log n\ll g(n)\ll n^{20/9}$.
 
 **Objective:** sharpen the estimate where it is tractable, reproducing the published grid count first and recording caveats against overclaiming.

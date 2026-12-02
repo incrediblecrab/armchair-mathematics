@@ -1,5 +1,7 @@
 # erdos-1186
 
+**In plain words:** Color each number from 1 to a very large number either red or blue. Erdős problem 1186 asks how few evenly spaced groups of a chosen size can be all one color. The project built repeating color patterns and checked the counts exactly. Its patterns gave fewer such groups than earlier examples for sizes 5, 6, and 8, but only matched earlier counts for 3, 4, and 7. In a version where the numbers wrap around, it also found better patterns for sizes 4 and 5. The project did not prove its patterns were the best possible, so the problem is still open.
+
 This repository studies Erdős problem 1186, monochromatic $k$-term arithmetic progressions in 2-colourings, by certifying explicit upper-bound constructions. The problem is open and cannot be resolved with a finite computation; no lower-bound work was attempted here.
 
 **Objective:** push the *upper* bounds down by explicit construction, certify every value in exact arithmetic, and reproduce the published numbers before claiming to beat them.
