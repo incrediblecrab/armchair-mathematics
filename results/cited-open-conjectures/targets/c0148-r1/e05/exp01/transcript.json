@@ -1,0 +1,8 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom pathlib import Path\nfrom math import factorial\n\ndef parts(n, cap=None):\n    if n == 0:\n        yield ()\n    else:\n        for a in range(min(n, cap if cap is not None else n), 0, -1):\n            for rest in parts(n-a, a):\n                yield (a,) + rest\n\nprior = {(3,3,2), (4,3,1), (4,3,2)}\ndef pending(mu):\n    return mu[0] >= 3 and len(mu) >= 2 and mu[1] >= 2 and mu not in prior\ndef bounds(mu):\n    return sum(a*(a-1)//2 for a in mu), sum(i*a for i,a in enumerate(mu, 1))\n\nprint(\"Local reconstruction/code artifacts:\", sorted(str(p) for p in Path.cwd().glob(\"*\")\n      if p.suffix in {\".npz\",\".npy\",\".pkl\",\".json\",\".gz\",\".py\",\".sage\"}))\nprint(\"n, uncertified shapes, intermediate (mu,m) pairs, maximum (D,B), signed CRT bits:\")\nfor n in range(1,13):\n    shapes = [mu for mu in parts(n) if pending(mu)]\n    if shapes:\n        db = list(map(bounds, shapes))\n        print(n, len(shapes), sum(max(0,d-3) for d,b in db),\n              (max(d for d,b in db),max(b for d,b in db)),\n              (2**(n+1)*factorial(n)**2).bit_length())\nprint(\"First tail shape:\", (3,3,2,1), bounds((3,3,2,1)))\n```\n",
+  "output": "[sandbox run did not finish in 30 minutes]",
+  "final": false
+ }
+]
