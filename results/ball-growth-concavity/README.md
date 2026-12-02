@@ -59,7 +59,7 @@ The theorem is `BallGrowth.not_question69 : ¬ Question69`, failing at n = 7, wh
 
 Not formalised: the paper's identification H_0(P^{2n}) = ln |B_{2n}| for a lazy P with support S ∪ {e} (page 18). The Lean statement is the question's own second sentence.
 
-`BallGrowth/Audit.lean` fails the build if the theorem depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Audit output from a single-file build of the same content on lean-sandbox.yml, December 2, 2026:
+`BallGrowth/Audit.lean` fails the build if the theorem depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 BallGrowth.not_question69 depends on: [propext, Classical.choice, Quot.sound]
@@ -74,7 +74,8 @@ This answers Question 6.9 as the author expected, with an explicit example. Noth
 - arXiv lists only v1 of 2610.16834 (October 12, 2026).
 - lefttosolve.com has no page for arxiv-2610.16834.
 - lefttosolve2/open-math-agents has no pull request, issue or file mentioning the id.
-- A web search for the question with "counterexample" found nothing on it.
+- the-omega-institute/trureturing [issue #28822](https://github.com/the-omega-institute/trureturing/issues/28822), opened November 10, 2026 and still open: a refutation on paper of Question 6.9, with a different group, not machine-checked there. Credited at the top.
+- An earlier web search for the question with "counterexample" found nothing on it; it missed the record above.
 - The paper's reference [31] is an unpublished 1986 manuscript of Antonio Machì, which we could not read. Our description of its example is from Andreas Thom's answer to [MathOverflow question 36126](https://mathoverflow.net/questions/36126), read through the Stack Exchange API. That answer is about the ratios |B_{n+1}|/|B_n|, not about even radii.
 
 ## Credit
