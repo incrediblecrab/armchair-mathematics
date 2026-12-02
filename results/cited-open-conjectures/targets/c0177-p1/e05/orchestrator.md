@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A four-edge cut can preserve short odd cycles on both sides without introducing a bridge or a three-edge cut. The earlier necklace tests used fixed four-port fragments; they did not test arbitrary pairs. Snark dot products give a targeted family because they preserve a different Petersen obstruction, non-3-edge-colourability. Whether they preserve the packing obstruction is the question to test.",
+  "hypothesis": {
+    "idea": "Delete two vertex-disjoint edges from one cubic graph and two adjacent vertices from another, then match the four exposed vertices on each side. Some pair of fragments may each be colourable but admit no compatible boundary colourings under one of the 24 matchings.",
+    "why": "A matching can fail even when each matched pair looks feasible in isolation: one colouring per fragment must satisfy all four joins simultaneously. In particular, two D-coloured ports on one side cannot have adjacent partners on the other, since that creates a path of length three.",
+    "compute": "Budget 40 runs. Start with all connected bridgeless simple cubic bases of girth at least five through order 16, then add snarks through order 26. Enumerate both deletion types up to automorphism. For each fragment record port colours, distances to C and D capped at 2 and 3, and port adjacency. Test all matchings between opposite deletion types using the one-join clearance and two-join D tests. Retain a graph representative for every signature type. If a matching has no compatible pair, reconstruct the graph, check connectivity and exclusion of Petersen, and output its graph6 string plus a checked UNSAT proof for the colouring CNF built independently from full-graph distances. If all pairs pass, report the exact finite exclusion, not a conclusion about arbitrary dot products."
+  }
+}

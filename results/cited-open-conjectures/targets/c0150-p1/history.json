@@ -19,5 +19,19 @@
   "reason": "Search every tree with an equal-halves edge at orders 22, 24 and 26. The unique balanced edge makes this class exhaustive without duplicate constructions, and the search can detect collisions between entirely different branch shapes, not just prescribed switches.",
   "confirmed": false,
   "sandbox_runs": 13
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The balanced-edge search already rules out more than reported. At order 2r, only a forest with component sizes (r,r) can contribute a double pole at a primitive rth root of unity. Such a forest exists exactly when the tree has a balanced edge, and that edge is unique, so its double pole cannot cancel. Thus no balanced-edge tree at orders 22, 24 or 26 can collide with an unbalanced tree. The next exhaustive search can skip those joins entirely.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search for a collision caused by redistributing branches across one edge. A single product table tests arbitrary redistributions, not just the four-branch switches tried earlier, and reaches order 30 without enumerating all trees of that order.",
+  "confirmed": false,
+  "sandbox_runs": 16
  }
 ]

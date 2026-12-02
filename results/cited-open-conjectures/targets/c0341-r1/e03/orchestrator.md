@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The cap searches showed that gluing can raise the fractional chromatic number. A subdivided triangle is a promising shared boundary: it is not necessarily a clique, yet compatibility can be tested exactly with just four free variables.",
+  "hypothesis": {
+    "idea": "Two asymmetrically subdivided octahedra glued along a common subdivided facial triangle may each meet the bound while forcing incompatible color distributions on the three corner vertices. Start at k=2, including all six identifications of the corners that preserve boundary lengths.",
+    "why": "Write q=2k+1. At ratio q/k, a uniformly sampled color occurs at each corner with probability k/q. The eight probabilities of its membership patterns on three corners therefore have only four free coordinates. Two caps glue at the target ratio exactly when their feasible pattern polytopes intersect: rational distributions can be scaled to a common palette and matched pattern by pattern. The shared boundary paths can then be colored once, since their interiors have degree two.",
+    "compute": "For each cap, use one probability variable per subset of its six core vertices, with total mass one and each vertex marginal k/q. For each core edge replaced by a path of length L, require the probability of unequal endpoint bits if L is even, or equal bits if L is odd, to be at most L/q. These are exact path-extension constraints after clearing denominators. Group caps by boundary lengths and test pairs for which both individual LPs are feasible but equality of their eight boundary masses makes the joint LP infeasible. For any hit, expand the glued graph and check its actual odd girth, including cycles crossing the seam. Report a counterexample only with integer vertex weights w and an exact maximum independent-set weight satisfying k·w(V) > q·α_w."
+  }
+}

@@ -27,6 +27,9 @@ Verdicts:
 | c0061-r2 | Stanley's conjecture in Makhlin's n-variable form (MathOverflow 190646), the corrected statement | HOLDS (λ = (10,8,6,4,2,0) in six variables: coefficient −t¹¹ on s_(6,6,6,4,4,4); nothing earlier found) |
 | c0061-p1 | Stanley's n-variable conjecture, second witness | HOLDS (n = 12, coefficient −2 at t⁵² recomputed) |
 | c0168-r1 | Cazenave Conjecture 2 (#20829), λ₂ ≤ µ₁ − 2, from arXiv:2611.03879v1 | KNOWN (Van Ness, November 28, 2026; Wang–Zhu, dated November 27, 2026; both with 11-vertex counterexamples, and Wang–Zhu with a family at every order ≥ 11) |
+| c0467-r1 | Stapledon, Equivariant Ehrhart theory (arXiv:1003.5875v3), Conjecture 12.2, cited in 2610.17988v1 Remark 8.9 | HOLDS (G = S₃ × C₅: φ[t] effective, φ[1] not a permutation character; no earlier refutation found) |
+| c0084-r2 | Boe–Graham strengthened parabolic Lookup Conjecture [BG03, Conj. 1.2], as paraphrased in 2611.33572v1 §1.2 | HOLDS-WEAK (true only if the upward neighbours must themselves lie in M_J; in the parabolic Bruhat graph the coset of z is a neighbour of x with defect 1; BG03 itself could not be read) |
+| c0202-p1 | Degni–Drisko, Gray-ordered binary necklaces (EJC 14 (2007) #R7), Conjecture 3.12 | FAILS (misreading: the predecessor x = (0¹⁸1)² is a power of an odd prime Gray necklace, the exception the conjecture makes) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
 | c0399-r2, c0399-p1 | Chin's conjecture, corrected statement (generic labelings) | HOLDS-WEAK (generic, but each witness is a disjoint union of two tensor products whose periods differ; every component satisfies the conjecture exactly) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
@@ -400,6 +403,66 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - Our gap of about 0.244 is consistent with Wang–Zhu's bound: µ₁ − λ₂ is always greater than 1, so λ₂ − (µ₁ − 2) < 1.
   - *Other records.* the-omega-institute/trureturing #26790 ("Preregister screen: Cazenave Conjecture 2 #20829", November 5, 2026) ended unresolved. Zenodo and DataCite searches for 2611.03879 returned nothing.
 
+- **c0467-r1, Stapledon, "Equivariant Ehrhart theory", arXiv:1003.5875v3, Conjecture 12.2 (cited in Clarke, arXiv:2610.17988v1, Remark 8.9; run on `targets/c0467/statement-corrected.md`). Added on December 2, 2026.**
+  - *Original.* Read from rendered page 37: "Conjecture 12.2. If φ[t] is effective, then φ[1] is a permutation representation."
+    - Page 36 adds: "When φ[t] is effective, the ungraded character φ[1] = Σ_i φ_i has non-negative integer values (Proposition 6.4), and if G is cyclic of prime order, then this guarantees that φ[1] is a permutation representation."
+    - The standing setting is any finite group acting linearly on M′ = M ⊕ ℤ, with equivariant height and a G-invariant lattice polytope. That is quoted in the corrected statement, which is faithful.
+    - Clarke (rendered page 39, Remark 8.9) treats the conjecture as open and notes it holds for cyclic groups of prime order.
+  - *Witness.* G = S₃ × C₅ and P = join(Q, R), 14-dimensional.
+    - Q is the pyramid over the hull of ±-shifted unit vectors, with S₃ permuting coordinates and C₅ trivial.
+    - R = conv(2f₁, …, 2f₁₀) in the lattice where both five-coordinate blocks have even sum. C₅ rotates the blocks, and odd elements of S₃ swap them.
+  - *Recomputation (sandbox, exact).*
+    - The cone over the join is the product of the two cones, with heights adding, so φ_P = φ_Q·φ_R. Each factor was recomputed from scratch.
+    - **φ_Q.** The facets of Q were found and checked exactly. Fixed lattice points in kQ were counted for k ≤ 12: identity 1, 9, 43, 139, 351, …; transposition 1, 5, 19, 47, 97, …; 3-cycle 1, 3, 7, 13, 21, …. Multiplying by det(I − tρ) gives 1 + 4t + 8t² + 4t³ + t⁴, 1 + 2t + 6t² + 2t³ + t⁴ and 1 + t + 2t² + t³ + t⁴, with every coefficient from t⁵ to t¹² zero.
+    - **φ_R.** Fixed points were counted by a dynamic program over the cycles of each group element, up to height 24. The results are 1 + 20t + 110t² + 100t³ + 25t⁴ at the identity and the 3-cycle, 1 + 10t² + 5t⁴ at a transposition, and 1 at every (g, z^j) with j ≠ 0. Coefficients 10 to 23 are zero.
+    - **Effective.** The multiplicities of all 15 irreducible characters of S₃ × C₅ are nonnegative in every degree from 0 to 8. They match the run's table, e.g. (16, 14, 4) in degree 2 for each nontrivial C₅ character.
+    - **Not a permutation character.** φ[1] takes the values 4608, 192 and 1536 at (g, 1), and 18, 12 and 6 at (g, z^j) for j ≠ 0.
+      - If φ[1] were the character of a G-set X, then, because ord(g) is prime to 5, ⟨(g, z)⟩ = ⟨g⟩ × ⟨z⟩.
+      - So g ↦ φ[1](g, z) = |(X^z)^g| would be a permutation character of S₃.
+      - But its sign multiplicity is (18 − 3·12 + 2·6)/6 = −1. Hence φ[1] is not a permutation representation.
+  - *Verdict: HOLDS.* The witness satisfies Stapledon's hypotheses, and the conclusion fails. As Stapledon's own remark predicts, a counterexample needs a group that is not cyclic of prime order.
+    - The automatic audit also rates it clean. It notes that P lacks the integer decomposition property, which the conjecture does not assume.
+  - *Novelty (December 2, 2026).* Nothing found that refutes Conjecture 12.2.
+    - Elia–Kim–Supina (arXiv:2205.05900), Santos–Stapledon (arXiv:2311.17273), Ardila–Schindler–Vindas-Meléndez (arXiv:1911.11159, which lists 12.2 as Conjecture 5.6), Clarke–Kölbl (arXiv:2412.06524, which lists it as open), and Clarke's Parts I and II (arXiv:2209.00755, 2610.17988) refute or discuss Conjectures 12.1, 12.3 and 12.4, but not 12.2.
+    - GitHub issue and code searches: trureturing #26306 and #26354 are Clarke's Conjectures 8.5 and 8.7; Linked-Liszt/formal-math-exploration `results/clarke-questions` covers Clarke's questions only.
+    - Nothing in the trees of mxym/math, Javiops, 1337isnot1337, s66lem, kolinhuang0427 or PrincipiaMathOrg. lefttosolve returns 404. Zenodo, DataCite and the web had nothing.
+
+- **c0084-r2, Boe–Graham strengthened parabolic Lookup Conjecture [BG03, Conj. 1.2], as paraphrased by Gaetz–Gao, arXiv:2611.33572v1, §1.2. Added on December 2, 2026.**
+  - *Statements.*
+    - BG03 (Amer. J. Math. 125 (2003), 317–356) could not be read: it is not on arXiv, and Project MUSE, Boe's home page and CiteSeerX gave no text.
+    - Gaetz–Gao, rendered page 2, after defining W^J as "minimal-length representatives of right W_J-cosets" and using edges "x → y if txW_J = yW_J": "When W_J is finite, write M_J for the set of maximal representatives of right W_J-cosets. For x ≤ w in M_J, their assertion asks whether positive defect somewhere in [x,w] forces positive defect at x or at an upward reflection neighbor that also belongs to M_J."
+    - Their Corollary 1.3 proves the full (non-parabolic) Lookup Conjecture in every finite Weyl group.
+    - Carrell–Kuttler (arXiv:math/0404393, rendered page 5) state Boe–Graham's parabolic form for Schubert varieties X ⊂ G/P as: rationally smooth at x "if and only if |E(X,y)| = dim X for all y on an edge of Γ(X) containing x", where Γ(X) is the T-curve graph in G/P.
+  - *Recomputation (sandbox, my own exact W(F₄)).*
+    - |W| = 1152, ℓ(w) = 22, |[e,w]| = 1064, ℓ(x) = 12, x and w in M_J (right descents contain J = {b,c}), |W_J| = 8 and q_w(x) = 0.
+    - [x,w] has 200 elements, 16 with positive defect, 8 of them in M_J.
+    - x has 10 upward neighbours tx ≤ w. The 4 that lie in M_J all have defect 0, so the run's claim is correct under the literal paraphrase.
+    - But the neighbour u = s_(e₂+e₄)x (length 13, q = 1) is not in M_J, and its coset uW_J has maximal representative z = ub (length 14, q = 1). The same holds for the reflection with normal (½, −½, ½, −½).
+    - In the G/P Bruhat graph the coset xW_J is joined to these cosets. The G/P defect of a coset equals q_w at its maximal representative: the degree drops by the 4 reflections of W_J, and so does the dimension.
+    - So under the coset (G/P) reading, x has an upward neighbour of positive defect, the hypothesis fails, and the example is not a counterexample. Under the full non-parabolic reading the hypothesis fails too, as Gaetz–Gao's theorem requires.
+  - *Verdict: HOLDS-WEAK.* The witness refutes only the reading in which the neighbour tx must itself lie in M_J. It does not refute the natural parabolic form, where neighbours are cosets txW_J (T-curves in G/P), represented by their maximal elements.
+    - Which reading BG03's Conjecture 1.2 uses cannot be settled without BG03.
+    - Boe and Graham report verifying their conjectures in finite Weyl groups of small rank (as cited by Gaetz–Gao). An F₄ counterexample to their actual Conjecture 1.2 would conflict with that, which favours the coset reading.
+    - Treat this as unconfirmed until BG03's wording is read.
+  - *Novelty.* GitHub issue and code searches for 2611.33572, "lookup conjecture" and Boe–Graham found only feed mirrors and kolinhuang0427's notes for a different Gaetz paper. lefttosolve returns 404, and Zenodo, DataCite and the web had nothing.
+
+- **c0202-p1, Degni–Drisko, "Gray-ordered binary necklaces", Electron. J. Combin. 14 (2007) #R7, Conjecture 3.12 (cited in arXiv:2610.24758v1). Added on December 2, 2026.**
+  - *Original.* Read from rendered pages 7 and 11. Page 7: "Note that the only places where more than one bit flip is required to get from α to the next necklace occur when α = β^k for some odd necklace β and some k > 1. We have verified that this observation holds for all n ≤ 37".
+    - Page 11: "Conjecture 3.12. Let α ∈ V^n be a Gray necklace which is not a power of an odd prime Gray necklace, and let β ∈ V^n be the least Gray necklace greater than α in the Gray order. Then ham(α, β) = 1."
+    - "Odd" is parity of weight (page 3: "We say that α is even (respectively, odd) if par(α) = 0 (respectively, par(α) = 1)"). A prime Gray necklace is one strictly less than all its conjugates (page 7).
+    - The conjecture is for every n.
+    - The citing paper (rendered page 2) paraphrases it as "except immediately after powers of odd primes (in their sense)".
+  - *The run's reading.* The run tested an "odd-prime-exponent" reading, exempting only predecessors whose repetition exponent is an odd prime. That is not what Degni and Drisko wrote. The exemption concerns powers of odd-weight prime necklaces.
+  - *Recomputation (sandbox).* In the citing paper's convention (BRGC rank, smallest-rank rotation as first occurrence), with n = 38:
+    - x = (0¹⁸1)² and y = (0¹⁷11)² have minimum rotation ranks 1048574 and 1048578.
+    - The three words of intervening rank all have earlier rotations, so x and y are consecutive.
+    - The minimum Hamming distance between their necklaces is 2. The run's arithmetic is correct.
+    - But x = w² with w = 0¹⁸1 of weight 1 (odd), primitive, and its own first occurrence: a prime necklace of odd weight. So x is a power of an odd prime Gray necklace, and the step after it is exactly the case Conjecture 3.12 exempts.
+    - The verifier and the automatic audit say the same: "degenerate: True … precisely the word-power exception".
+    - The length 38 is also composite, so the citing paper's Conjecture 1 (prime n) is not touched either.
+  - *Verdict: FAILS.* This is not a counterexample. The witness needs a reading Degni and Drisko did not intend.
+  - *Related record.* sparklesviii23/solved-conjectures issue #15 ("Degni–Drisko Conjecture 3.12", closed December 2, 2026) reports Conjecture 3.12 "Proved for all lengths (written)", with manuscript, Lean and audit links. It is unrefereed and was not checked here.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -411,6 +474,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0413 can be listed as verified by hand.
 - c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
 - c0399-r2 and c0399-p1 are generic but disconnected: at most a note that 2610.02548's Conjecture 1.2 should say "connected". c0061-p1 holds as a second witness. c0168-r1 is KNOWN (Van Ness; Wang–Zhu).
+- c0467-r1 holds (Stapledon 12.2 refuted, no prior record found). c0084-r2 is weak until BG03 is read. c0202-p1 is not a counterexample.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.

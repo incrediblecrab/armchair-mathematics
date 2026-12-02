@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Drop reflection symmetry. Four moments determine two missing support locations once the other locations are fixed. This gives exact searches for both five selected weights and five jumps. A third search should test unrestricted profiles, since neither sparse family covers them.",
+  "hypothesis": {
+    "idea": "Test three possibilities in parallel: an asymmetric profile supported on five weights; a dense asymmetric profile with five jumps; and an unrestricted profile at the smallest n not already excluded by an all-profile argument.",
+    "why": "For residual moments R_0,…,R_3 supplied by two distinct locations u,v with nonzero signed weights A,B, the determinant R_0 R_2−R_1² equals AB(u−v)² and cannot vanish. Thus three chosen locations determine the remaining two without guessing their spacing. The same calculation applies to jumps because taking a first difference preserves the deficit.",
+    "compute": "For the first two searches use ordinary k^j moments with signed binomial weights, on grid N=n for support and N=n−1 for jumps. Enumerate the first, third and fifth locations, subtract their contributions from zero, and solve R_{j+2}=S R_{j+1}−P R_j for j=0,1. Require X²−SX+P to have two integer roots in the intervening gaps; check their actual binomial weights, using alternating jump signs for the jump search. For unrestricted profiles, set n−3=p+r with odd prime p and 0≤r<p. Lucas's theorem gives four edge constraints Σ_i (−1)^i C(r,i)[F(s+i)−F(p+s+i)]≡0 mod p for s=0,…,3; when 2^r<p these are exact integer equalities. Use them to prune, not replace, the four full shifted-row equations. Report completed ranges separately for each search. For any hit, give n, the profile, and its highest nonzero forward difference to certify the exact deficit."
+  }
+}

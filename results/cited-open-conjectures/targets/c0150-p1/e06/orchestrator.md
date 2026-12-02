@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The evidence favors the conjecture through order 24. Run one exhaustive search at order 25 and two structured searches at larger orders. The latter compare full specialization values, so neither assumes that the two terms of the join formula match separately.",
+  "hypothesis": {
+    "idea": "Test three possible locations for a first collision: trees of order 25; trees formed by joining two differently rooted copies of one tree; and caterpillars with at most two leaves per spine vertex.",
+    "why": "Every order-25 tree has a unique centroid. For two copies of a tree A, the side product is always F(A)^2, so the search directly tests whether distinct root pairs give equal subtraction terms even when their branch multisets differ. The caterpillar search tests all spine words in its range, not just prescribed block reversals.",
+    "compute": "1. Enumerate centroid branch multisets of total size 24 with each branch of size at most 12. Compare all residues and check the count is 104636890. 2. For every unrooted A of orders 16–18, enumerate unordered pairs of vertex orbits with repetition. Compute F(A)^2−L(P_u P_v), precomputing L(z^j P_u) to make each pairing a dot product. Compare across all bases of the same order; the unique balanced edge recovers the unordered rooted halves. 3. Enumerate spine words of lengths 2–15 over {0,1,2} with positive endpoints, taking one orientation up to reversal. An entry a adds a spine vertex with a leaves via P_new=z((1−q)^−1−z)^a(F_old−P_old), starting from P_old=0, F_old=1. Compare by total tree order, including across spine lengths, through order 45. Use q=2 modulo 2^61−1 throughout. For every residue tie, compare canonical tree codes and compute both exact polynomials D_n F; only identical polynomials for distinct codes count."
+  }
+}
