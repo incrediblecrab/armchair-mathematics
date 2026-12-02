@@ -1,7 +1,7 @@
 name: Verify results
 on:
   push:
-    paths: [results/erdos-*/**, results/*/problem.toml, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
+    paths: [results/garsia-haiman-distributive-lattice/**, results/erdos-*/**, results/*/problem.toml, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
   pull_request:
   workflow_dispatch:
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        problem: [results/erdos-40, results/erdos-200, results/erdos-1086, results/erdos-1162, results/erdos-1186]
+        problem: [results/erdos-40, results/erdos-200, results/erdos-1086, results/erdos-1162, results/erdos-1186, results/garsia-haiman-distributive-lattice]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
