@@ -2,7 +2,7 @@
 
 **Witness:** n = 6, λ = (10, 8, 6, 4, 2, 0): the coefficient of s₍₆,₆,₆,₄,₄,₄₎ in P_λ(x₁, …, x₆; −t) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ [computation]; its t¹¹ coefficient is −1 [Lean].
 
-**Lean pending.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; the full polynomial is a computation. This folder stays marked "Lean pending" until its Lean build on this branch is confirmed.
+**Lean-validated.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; it builds on this branch with only the standard axioms (GitHub Actions run 46942061640). The full polynomial is a computation.
 
 **In plain words:** In 2014 Igor Makhlin asked about a polynomial P_λ(x₁, …, xₙ; t) in n variables, the Hall–Littlewood polynomial built from a sequence λ whose entries drop by at least 2 at each step. He asked whether, after replacing t by −t, every coefficient is a polynomial in t with nonnegative coefficients. Richard Stanley replied that something stronger seemed true: expanded in Schur polynomials, the coefficients should be polynomials in t with nonnegative coefficients. That stronger guess fails in six variables. For λ = (10, 8, 6, 4, 2, 0) the coefficient of the Schur polynomial s_(6,6,6,4,4,4) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. Makhlin's own, weaker question is not refuted.
 
