@@ -1,0 +1,10 @@
+title = "An integral quandle ring with a nonzero idempotent of augmentation 0"
+source = "Mohamed Elhamdadi, Brandon Nunez and Mahender Singh, arXiv:2207.09257v1, Conjecture 6.2, page 15 (https://arxiv.org/abs/2207.09257v1); cited by Lực Ta, arXiv:2610.20306v1, Conjecture 1.2 (https://arxiv.org/abs/2610.20306v1)"
+question = "In the integral quandle ring ℤ[Q] of a quandle, does every nonzero idempotent have augmentation (coefficient sum) 1?"
+insight = "[Lean] No. In ℤ[Conj(A₅)], where A₅ is the group of even permutations of five points and x ∗ y = yxy⁻¹, an element with 27 nonzero integer coefficients between −6 and 7 squares to itself and its coefficients sum to 0."
+statement = "For every quandle $Q$, every nonzero $u\\in\\mathbb Z[Q]$ with $u^2=u$ has $\\varepsilon(u)=1$, where $e_xe_y=e_{x*y}$ and $\\varepsilon(\\sum\\alpha_xe_x)=\\sum\\alpha_x$ (Conjecture 6.2 of arXiv:2207.09257v1)."
+status = "disproved"
+established = "[Lean] $u=\\sum c_ie_{g_i}\\in\\mathbb Z[\\mathrm{Conj}(A_5)]$ with the 27 coefficients in the README satisfies $u\\cdot u=u$, $u\\ne0$, $\\varepsilon(u)=0$; proved in Mathlib's `Quandle.Conj (alternatingGroup (Fin 5))` and against the paper's own quandle axioms, standard axioms only. [computation] Rechecked by an operation table and by sympy permutations; $\\mathrm{Conj}(A_5)$ is faithful and not medial, so outside Ta's Theorem 6.7."
+lean = "full"
+topics = ["quandles", "nonassociative algebra", "quandle rings"]
+gate = "src/final_check.py"
