@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "In rank 5, sorting edge labels gives an injection that handles pairs of flags with the same label basis. Test whether basis exchange extends it to pairs with different bases. This targets the discriminant threshold 4AC directly, without requiring the stronger observed bound 8AC.",
+  "hypothesis": {
+    "idea": "Fix an atom order and use the minimum-new-atom labeling of maximal chains. Let b_i count chains with their only ascent at i. Then B=b_1+b_2+b_3, A counts decreasing chains, and C counts chains with ascent set {1,3}. Test whether A C ≤ b_1 b_3 holds separately for each union of the two chains’ label bases. Summing would give B² ≥ 4AC.",
+    "why": "For a {1,3}-ascent chain, cut its label word at i=1 or 3 and sort each side decreasingly. Both outputs are valid chains: swapping adjacent increasing labels into decreasing order preserves admissibility, since the smaller atom remains the minimum new atom when it enters second. Each cut retains its ascent. The two outputs recover the original word from its length-1 and length-3 prefix sets, because the original blocks were decreasing. This proves the proposed injection when both input bases coincide; only mixed bases need work.",
+    "compute": "Bucket ordered chain pairs by the union U of their label bases; |U|≤9 because both contain the least atom. Keep the ambient lattice when determining valid labels. Compare (b_1 b_3)_U with (AC)_U on small rank-5 matroids and the families approaching R=2, varying the atom order. If a bucket fails, test the weaker (B²)_U ≥ 4(AC)_U before abandoning the decomposition. If the buckets pass, use the smallest mixed-support cases to construct an exchange rule. A negative bucket is not a counterexample: only report a matroid after full incidence inversion and an exact root count."
+  }
+}

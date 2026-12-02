@@ -1,6 +1,6 @@
 # Lean formalization of the Caiolo–Ferroni–Hoster counterexample
 
-A machine-checked disproof of Conjecture 7.3 of Caiolo, Ferroni and Hoster ([arXiv:2605.28474](https://arxiv.org/abs/2605.28474)): for every matroid, the dual Chow polynomial of its lattice of flats has only nonpositive real zeros. This is a human-guided track (track B), separate from the AI-alone experiment: its formalizers were given the human disproof's write-up and verifier from [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster), not that repository's Lean, so it is an independent check of the published counterexample family. The same family is the one the autonomous pipeline rebuilt in [v2-r13](../../autonomous-disproof/targets/caiolo-ferroni-hoster-v2-r13/).
+A machine-checked disproof of Conjecture 7.3 of Caiolo, Ferroni and Hoster ([arXiv:2605.28474](https://arxiv.org/abs/2605.28474)): for every matroid, the dual Chow polynomial of its lattice of flats has only nonpositive real zeros. This is a human-guided track (track B), separate from the AI-alone experiment: its formalizers were given the human disproof's write-up and verifier from [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster), not that repository's Lean, so it is an independent check of the published counterexample family. The same family is the one the autonomous pipeline rebuilt in [v2-r13](../autonomous-runs/caiolo-ferroni-hoster-v2-r13/).
 
 ## The theorem
 

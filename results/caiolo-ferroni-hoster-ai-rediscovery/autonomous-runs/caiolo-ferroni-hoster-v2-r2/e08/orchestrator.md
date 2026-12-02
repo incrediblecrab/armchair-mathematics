@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The binary rank-five samples passed, but they explored few line–plane–hyperplane incidence patterns. Contracting a line turns those patterns into a weighted rank-three line packing. This gives both an exact search over a broader class and a way to turn an extreme packing back into an explicit matroid.",
+  "hypothesis": {
+    "idea": "Target duals of simple rank-five matroids N where, above an a-point line A, several large planes lie in one hyperplane. Compare against arrangements with the same plane sizes but the large planes in different hyperplanes.",
+    "why": "The points i of the simplification of N/A correspond to planes P_i through A. Give i weight u_i=|P_i|−a. Each quotient line B corresponds to a hyperplane of size a+Σ_{i∈B}u_i. Thus each incidence i∈B contributes exactly a maximal flags with proper-flat sizes (1,a,a+u_i,a+Σ_{j∈B}u_j). Regrouping the same weights changes the joint flag statistic that determines the dual gamma polynomial.",
+    "compute": "Start with 10≤n≤20. Calibrate exact flag weights as in the rank-four search. For each a and partition of n−a into plane weights, start with all quotient lines of size two; replacing the pairs inside a larger line B by B gives an additive score change at each rational root separator. Optimize these changes subject to no pair being used twice and the quotient retaining rank three. Realize the tightest packings: let Q be the rank-three quotient with parallel multiplicities u_i and with A added as a loops. Its two-step elongation, r_N(S)=min(|S|,2+r_Q(S)), is an explicit simple rank-five matroid with the prescribed contraction. A missed separator is only a lead: compute the full G of N*, and report a failure only after direct labeled-flat incidence inversion and an exact Sturm count on the square-free part."
+  }
+}

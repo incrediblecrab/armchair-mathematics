@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test rank-5 matroids built from two rank-3 planes with independently chosen line sizes. Let P(a,b) be the rank-3 truncation of U(2,a) ⊕ U(2,b), and take the rank-5 truncation of P(a,b) ⊕ P(c,d), with a,b,c,d ≥ 3.",
+    "why": "Each plane has two long lines and ab or cd two-point lines. The rank-4 flats include both line × line and point × plane types. Varying the four sizes changes their contributions to the rank-2/rank-4 incidence count B, rather than merely scaling the whole lattice.",
+    "compute": "Keep the product flats of total rank below 5 and adjoin the top. Compute G(t)=m+At+Bt² by flag counting and Theorem 4.9. Each coefficient is affine in each size separately: a projected flag in P(a,b) selects at most one point from each original block to specify its point and line. Thus the 16 evaluations on {3,4}⁴ determine G exactly. Test the resulting integer formula on {3,4,8,32,256,65536}⁴.",
+    "progress_signal": "A tuple with 4mB>A² gives a certificate; recompute its H* by the interval recurrence. Conversely, if A²−4mB has nonnegative coefficients after substituting 3+u, 3+v, 3+w, 3+z for the sizes, that excludes the entire infinite family."
+  },
+  {
+    "idea": "Search the full range of transversal tightenings of a free spike. On r labeled pairs, start with rank(X)=min(r,|X|,1+number of pairs met by X). Lower the rank of exactly the first h even-parity transversals in lexicographic bit-string order from r to r−1.",
+    "why": "These transversals are free bases and differ in at least two positions, so they can be tightened simultaneously to circuit-hyperplanes. Unions of two pairs remain four-element circuits, putting ranks r≥5 outside the paving exclusion. The parameter h gives a line of gamma polynomials whose interior can be tested even if both endpoints are real-rooted.",
+    "compute": "For h=0 the proper flats are partial transversals of size below r and unions of at most r−2 full pairs. Count flags by these types and sizes. Each tightening replaces the r coatoms obtained by deleting one transversal element with one coatom containing the whole transversal. No old coatom is replaced twice, and a flag uses at most one coatom. Hence Theorem 4.9 gives G_h=G_0+h(G_1−G_0). Test every integer 0≤h≤2^(r−1) for 5≤r≤12 by exact Sturm counts on the square-free part.",
+    "progress_signal": "Record (r,h), G_h, and a Sturm count smaller than the square-free degree. If there is no hit, the same computation excludes every choice of pairwise nonadjacent tightened transversals at those ranks: the polynomial depends only on their number."
+  },
+  {
+    "idea": "Test partially framed Dowling matroids at ranks r=7,8, where G is cubic. Use the complex column vectors e_i for i≤s and e_i−ζ^a e_j for all i<j and 0≤a<g, with ζ a primitive g-th root of unity, 0≤s≤r, and integer g≥2.",
+    "why": "The coordinate columns permit a singleton zero block on marked coordinates but not on unmarked ones. Thus s changes which flags exist, while g changes the multiplicities of those flags. The cubic discriminant tests a failure mechanism that the rank-5 quadratic test cannot detect.",
+    "compute": "Count flags of intersections as coarsenings of phase-labeled partitions. A zero block may be empty, have size at least two, or be a marked singleton. Group states by the number of nonzero blocks, the number of unmarked singleton nonzero blocks, and whether a zero block exists. After choosing blocks to send to zero, each partition merging u retained blocks into v has g^(u−v) phase choices. Compute G by Theorem 4.9. The exponents along a flag sum to at most r−1 because at least one block must go to zero by the top. Thus g=2,…,r+1 suffices to interpolate every coefficient exactly for each (r,s).",
+    "progress_signal": "Isolate the real zeros of the discriminant polynomial in g and check whether any negative-sign interval contains an integer g≥2. Such an integer, its (r,s), and the specialized cubic with negative discriminant certify failure. If none exists, checking any degree drops separately excludes all group orders at those ranks."
+  }
+]

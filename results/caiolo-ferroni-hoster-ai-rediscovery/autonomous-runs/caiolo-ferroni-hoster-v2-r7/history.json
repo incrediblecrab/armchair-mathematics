@@ -1,0 +1,93 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Rank 5 offers a cheap exact test using only three integers per matroid. Run it across structurally different families while a separate search checks higher ranks, so a negative rank-5 result does not bottleneck the investigation.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "The previous searches found common root separators even with very unequal block sizes. A different stress test is to pack as many overlapping dependencies of *different ranks* as possible into one matroid. For elementary split matroids, the effect of those dependencies can be computed additively, making an extremal search practical.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The paving result rules out varying hyperplane sizes alone. Three untested families let us vary dependencies at several ranks while retaining exact flat counts. Start at rank 9, where the gamma polynomial is quartic.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "The rank-seven projective point gluing produced an actual limiting root collision, although it split along the real axis. Test whether that splitting persists when three attachments interact. Three collinear attachment points are the first case where the points are pairwise independent but jointly dependent; three independent points give a rank-matched control.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test a matroid free product rather than another truncated direct sum. In a free product, a dependent subset of one factor can still be independent in the full matroid. This changes several intermediate flat ranks at once, yet the rank-nine calculation needs subset counts only through size eight.",
+  "confirmed": false,
+  "sandbox_runs": 37
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test Higgs lifts between projective geometries over two different fields. The lift parameter moves the first affected flat through the intermediate ranks, and both kinds of flats can occur at the same rank. Unlike a hyperplane perturbation, this changes several levels of incidence at once while permitting exact counting.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search over whole families of sparse paving matroids after unequal series extensions and truncation. The paving proof no longer applies, but the effect of each circuit-hyperplane remains additive. This lets us optimize over many explicit matroids rather than sample a few named examples.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test overlapping cycles rather than another single-cycle gain bundle. Two 4-cycles in a theta graph can share an entire path: the sum of lifted edges around each cycle lies in the core, and the two sums can span either a line or a plane. A nested flag can therefore detect a second dependency after detecting the first, which the single-block additivity argument does not cover.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Search rank-nine erections of a nonpaving truncation. A flag can detect both a low-rank dependency and the hyperplane containing it. Once the lower flats are fixed, the gamma polynomial is affine in the hyperplane choices, so an integer program can target a necessary condition for real-rootedness rather than another guessed separator.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test whether the recurring root separators survive a decomposition over matroid bases. This gives a way to study several interacting flat ranks at once: the contribution of one basis depends only on which subsets of it span each ground element, and can be computed without enumerating the flats.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test the missing basis orbits on a rank-nine example with intersecting lines, then vary one line\u2019s multiplicity. The full gamma polynomial is at most quadratic in that multiplicity, so three exact computations can settle an infinite family rather than just sample it.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 12,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The one-line result leaves the mixed terms untested: a single flag can acquire labels from two intersecting lines at different ranks. Just 15 full-polynomial computations determine this two-parameter family for all positive integer multiplicities.",
+  "confirmed": false,
+  "sandbox_runs": 56
+ }
+]

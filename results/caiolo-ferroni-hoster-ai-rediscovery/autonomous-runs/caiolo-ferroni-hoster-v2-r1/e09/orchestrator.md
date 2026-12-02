@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search duals of simple rank-3 matroids with several long-line sizes. This reaches high rank and nonrepresentable examples, yet at each ground-set size the entire search reduces exactly to one polynomial per line size.",
+  "hypothesis": {
+    "idea": "Mixing long lines of different sizes in a rank-3 matroid N may destroy real-rootedness of G(N*) even when families with just one line size pass.",
+    "why": "Let G₀ be the gamma polynomial for U(3,n)*, and Gₖ the corresponding polynomial when N has just one k-point line and all other lines have size two. If N has cₖ lines of size k, then G(N*) = G₀ + Σₖ cₖ(Gₖ−G₀). Indeed, F is a dual flat iff S=E∖F has no coloop in N|S, and its dual rank is |F|−3+r_N(S). Compared with the uniform matroid, either test can change only when S contains at least three points of a line L and at most one point outside L. A nested chain cannot encounter this condition for two distinct lines: the larger set would contain at most two points of the smaller set's line. Thus every flag-count correction is additive over lines, and the flag-to-gamma transform is linear.",
+    "compute": "Start with 8≤n≤40. Compute G₀ and each Gₖ, 3≤k<n, by kernel inversion; the single-line case has flat types (|F∩L|,|F∖L|) with binomial incidence counts. Use Σₖ cₖ binom(k,2)≤binom(n,2) to seek common rational root separators for the entire profile region. Where separation fails, test realizable mixed profiles by exact squarefree Sturm counts. Construct explicit block lists with pairwise intersections of size at most one, treating uncovered pairs as two-point lines; this guarantees a matroid without assuming representability. Report a counterexample only with its blocks and a deficient negative-root count for the polynomial independently recovered from the defining kernel."
+  }
+}

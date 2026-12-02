@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "No counterexample is known from the search. Use the final round on rank-five restrictions with two field sizes: a spanning subgeometry stays fixed while one flat becomes arbitrarily dense. This tests the suggested large-field regime without relying on a relaxed plane profile.",
+  "hypothesis": {
+    "idea": "In PG(m−1,q), with q=p^e, retain all points of PG(m−1,p) and all q-points of one coordinate d-subspace W. Truncate to rank R. Test R=5 first, varying d and e independently: the dense flat and the sparse spanning subgeometry may contribute on different scales to the gamma discriminant B²−4AC.",
+    "why": "Every parameter tuple gives an explicit representable matroid. Its flat counts can be computed without enumerating ambient points, so even very large extension degrees are accessible. Unlike two geometries on separate pages, the sparse subgeometry here spans the entire matroid.",
+    "compute": "Classify each original flat X by (s,h,l): s=dim_q(X∩W), h=dim_p(X∩W∩F_p^m), and l=dim_q X−s. Inside X the number of flats of type (j,b,k) is N·[l:k]_p·p^((h−b)k), where [a:b]_v is Gaussian and N=[h:b]_p·Σ_i (−1)^i p^binom(i,2)[h−b:i]_p[s−b−i:j−b−i]_q, summing from 0 to min(h−b,j−b). This is Möbius inversion for j-subspaces of X∩W with rational intersection dimension exactly b. Start from top type (d,d,m−d); retain ranks below R and add the truncation top. Use these lower-flat counts to compute the bottom row of D⁻¹, then H*=D⁻¹U using the log's exact kernels. For fixed p,m,d at R=5, compute the discriminant as a polynomial in q: isolate its negative intervals and test whether any contains a power p^e, rather than sampling extension degrees. For a hit, report the tuple, the exact gamma polynomial, and its negative discriminant after substitution."
+  }
+}
