@@ -1,8 +1,8 @@
 # A worst-case-optimal interval learner that is also good on average
 
-**Witness:** m = 24: the natural learner averages 62525381384/20145286161 ≈ 3.10372 mistakes on a random stream, below 2506417370713/805811446440 ≈ 3.11043, the least average of any learner that never exceeds Ldim = 7 mistakes.
+**Witness:** m = 24: the natural learner averages 62525381384/20145286161 ≈ 3.10372 mistakes on a random stream, below 2506417370713/805811446440 ≈ 3.11043, the least average of any learner that never exceeds Ldim = 7 mistakes. Computation; Lean pending.
 
-**In plain words:** A learner sees the points 1, …, m one at a time and must guess, for each, whether it lies in a hidden interval; after each guess it is told the answer. The best possible guarantee against an adversary is a known number of mistakes, Ldim(Int_m). A simple "wait for a positive, then binary-search both ends" learner sometimes needs one more mistake than that in the worst case, but on random targets in random order it makes fewer mistakes on average. A recent paper asked for a learner that has both: the best worst-case guarantee and an average no worse than the simple learner's. For m = 24 (and 25 and 26) no such learner exists. Every learner that keeps the worst-case guarantee averages at least about 3.11043 mistakes, while the simple learner averages about 3.10372. Both numbers are exact fractions.
+**In plain words:** A learner sees the points 1, …, m one at a time and must guess, for each, whether it lies in a hidden interval; after each guess it is told the answer. The best possible guarantee against an adversary is a known number of mistakes, Ldim(Int_m). A simple "wait for a positive, then binary-search both ends" learner sometimes needs one more mistake than that in the worst case, but on random targets in random order it makes fewer mistakes on average. A recent paper asked for a learner that has both: the best worst-case guarantee and an average no worse than the simple learner's. For m = 24 (and 25 and 26) no such learner exists, by exact computation (Lean pending). At m = 24, every learner that keeps the worst-case guarantee averages at least about 3.11043 mistakes, while the simple learner averages about 3.10372. Both decimals are rounded; the exact values are the fractions in the witness line.
 
 ## The statement
 
@@ -26,7 +26,9 @@ At m = 24, Ldim(Int₂₄) = 7 and N(24) = 8.
 - Every deterministic learner that never makes more than 7 mistakes averages at least **2506417370713/805811446440 ≈ 3.110427**. This minimum is attained.
 - The difference is 5402115353/805811446440 ≈ 0.006704 > 0.
 
-So no learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer. The same holds at m = 25 and m = 26. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
+So no learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer (Lean pending). The same holds at m = 25 and m = 26. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
+
+The means in the table are rounded to six decimal places.
 
 | m | Ldim | N(m) | natural mean | least mean with ≤ Ldim mistakes | a learner qualifies? |
 |---|---|---|---|---|---|
@@ -58,7 +60,7 @@ So no learner meets both requirements at m = 24, and problem (4), which asks for
   - Ldim equals Theorem 1's formula max{d : P(d) ≤ m + 1} for every m ≤ 30.
   - The natural learner's worst case equals 1 + max_x λ(x) + λ(m − x + 1), the adversary described in Remark 25, for m ≤ 30.
   - N(m) = Ldim + 1 exactly at 3, 5, 7, 8, 11, 12, 15–18 and 23–26, consistent with Remark 25's list "3, 5, 7, 8, 11, 12, 15, 16, …".
-  - As a statistical anchor, Table 4 reports a natural-learner mean of 2.67 (standard deviation 1.04, 5000 trials) at m = 15. The exact value is 2.690751, within three standard errors.
+  - As a statistical anchor, Table 4 reports a natural-learner mean of 2.67 (standard deviation 1.04, 5000 trials) at m = 15. The exact value is about 2.690751, within three standard errors.
 - **Planted defects.**
   - Reversing the natural learner's majority rule changes its mean.
   - With a budget of 6 < Ldim at m = 24, no learner is feasible.
