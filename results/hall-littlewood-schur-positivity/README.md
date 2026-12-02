@@ -1,19 +1,21 @@
 # Schur positivity of Makhlin's Hall–Littlewood polynomials at −t
 
-**Witness:** n = 6, λ = (10, 8, 6, 4, 2, 0): the coefficient of s₍₆,₆,₆,₄,₄,₄₎ in P_λ(x₁, …, x₆; −t) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹.
+**Witness:** n = 6, λ = (10, 8, 6, 4, 2, 0): the coefficient of s₍₆,₆,₆,₄,₄,₄₎ in P_λ(x₁, …, x₆; −t) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ [computation]; its t¹¹ coefficient is −1 [Lean].
+
+**Lean pending.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; the full polynomial is a computation. This folder stays marked "Lean pending" until its Lean build on this branch is confirmed.
 
 **In plain words:** In 2014 Igor Makhlin asked about a polynomial P_λ(x₁, …, xₙ; t) in n variables, the Hall–Littlewood polynomial built from a sequence λ whose entries drop by at least 2 at each step. He asked whether, after replacing t by −t, every coefficient is a polynomial in t with nonnegative coefficients. Richard Stanley replied that something stronger seemed true: expanded in Schur polynomials, the coefficients should be polynomials in t with nonnegative coefficients. That stronger guess fails in six variables. For λ = (10, 8, 6, 4, 2, 0) the coefficient of the Schur polynomial s_(6,6,6,4,4,4) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. Makhlin's own, weaker question is not refuted.
 
 ## The statement
 
-**Igor Makhlin,** MathOverflow question [190646](https://mathoverflow.net/questions/190646), *On a positivity property of Hall–Littlewood polynomials* (December 2014), read through the Stack Exchange API. The revised question reads: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant, in terms of gl_n weights). Next, consider the polynomial P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} … x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j))." He adds: "all parts are distinct, so no normalization is needed. I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of Λ_{ℂ[t]}."
+**Igor Makhlin,** MathOverflow question [190646](https://mathoverflow.net/questions/190646), *On a positivity property of Hall–Littlewood polynomials* (posted December 13, 2014), read through the Stack Exchange API. The revised question reads: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant, in terms of gl_n weights). Next, consider the polynomial P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} … x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j))." He adds: "all parts are distinct, so no normalization is needed. I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of Λ_{ℂ[t]}."
 
 So the polynomial has exactly n variables, n being the length of the sequence, and a last entry 0 is allowed after an entry of at least 2.
 
 **Richard Stanley,** comment of December 21, 2014, on the same question: "Some random checking suggests that an even stronger statement is true: under your condition on λ, the expansion of P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative coefficients."
 
-- On December 23 Stanley proved the claim when every gap is at least n − 1.
-- On December 24 Makhlin added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". A character is Schur-positive, so this would imply Stanley's statement. For the λ below it cannot hold.
+- On December 23, 2014, Stanley proved the claim when every gap is at least n − 1.
+- On December 24, 2014, Makhlin added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". A character is Schur-positive, so this would imply Stanley's statement. For the λ below it cannot hold.
 
 **The citing paper.** Bhattacharya, Dai, Hou and Tong, [arXiv:2610.41155v1](https://arxiv.org/abs/2610.41155v1) (October 30, 2026), §1.3, rendered page 3, lists the conjecture as open: "R. Stanley conjectures in a response in that same post that in fact under those conditions P_λ(−t) is Schur positive." Its paraphrase treats P_λ as a symmetric function in infinitely many variables. That drops the fixed number of variables, and under that reading the statement fails already for λ = (3, 1). That failure is not a counterexample to Stanley, whose statement is in n variables (see Provenance).
 
@@ -33,7 +35,7 @@ For µ = (6, 6, 6, 4, 4, 4), µ + δ = (11, 10, 9, 6, 5, 4), and the coefficient
 - If every pair supplied t x_j, the exponent would be λ + (0, 1, 2, 3, 4, 5) = (10, 9, 8, 7, 6, 5). Each of the four pairs moves one unit from position j to position i.
 - Of the C(15, 4) = 1365 choices, 26 give an exponent that sorts to (11, 10, 9, 6, 5, 4) by an even permutation and 27 by an odd one. So the t¹¹ coefficient is 26 − 27 = −1.
 
-The coefficient is negative in t itself, so the expansion does not have coefficients in ℕ[t]. Even the weaker reading "nonnegative for every t ≥ 0" fails, since 1 + 2t + 3t² − t³ < 0 for t > 3.63.
+Its t¹¹ coefficient is negative, so the expansion does not have coefficients in ℕ[t]. Even the weaker reading "nonnegative for every t ≥ 0" fails, since 1 + 2t + 3t² − t³ < 0 for t > 3.63.
 
 ## How it was checked
 
@@ -44,7 +46,7 @@ The coefficient is negative in t itself, so the expansion does not have coeffici
 - **Route B (no antisymmetrisation).** It evaluates the defining sum over all 720 permutations of the rational function, P_λ(x; −t), at three random exact rational points (x, t). It compares that value with Σ c_µ(t) s_µ(x), where each s_µ is a ratio of two determinants. All three points agree exactly.
 - **Planted defects.** With +t¹¹ in place of −t¹¹ on s_(6,6,6,4,4,4), every point of route B disagrees. The admissibility check rejects (10, 8, 6, 4, 3, 0).
 
-Gate output on GitHub Actions (December 2, 2026): 12 of 12 checks passed. The sandbox receives the script alone, so its two extra checks against the Lean file (`lean/HallLittlewoodSchur/Coefficient.lean`) did not run there, and they have not been run anywhere else.
+Gate output on GitHub Actions (December 2, 2026): 12 passed, 2 skipped. The sandbox receives the script alone, so its two checks against the Lean file (`lean/HallLittlewoodSchur/Coefficient.lean`) were skipped there, and they have not been run anywhere else.
 
 ## Lean
 
@@ -94,7 +96,7 @@ Planted defects: the same file with the kernel sum claimed as +1 fails in the ke
 
 ## Provenance
 
-The counterexample was found by the frozen version-2 pipeline ([../cited-open-conjectures/](../cited-open-conjectures/), run [targets/c0061-r2/](../cited-open-conjectures/targets/c0061-r2/)), then checked by hand.
+The counterexample was found by the frozen version-2 pipeline ([cited-open-conjectures](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures), run [targets/c0061-r2](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures/targets/c0061-r2)), then checked by hand.
 
 The human input was a correction to the statement. Round 1 of the pipeline (run c0061) worked from the citing paper's paraphrase, which drops Makhlin's fixed number of variables. It returned λ = (3, 1), whose negative coefficient sits on s_(1,1,1,1). In Makhlin's setting that needs four variables, and (3, 1, 0, 0) breaks the gap condition, so it refutes only the paraphrase. A person then wrote `statement-corrected.md`, restoring Makhlin's n-variable polynomial and quoting his question and Stanley's comment. Run c0061-r2 used that corrected statement and found the six-variable counterexample above without further help.
 
