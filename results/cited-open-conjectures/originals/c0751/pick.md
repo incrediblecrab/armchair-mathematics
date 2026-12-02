@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"Question 1.1 credits Seoane-Sepúlveda, but no listed paper is identified as its source; arXiv:2511.08760 answers a related question about accumulation points of sequences."}

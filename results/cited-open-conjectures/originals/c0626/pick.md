@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"Gao, Han, Peng and Sun posed Conjecture 4.7 in their unlisted 2014 paper “On zero-sum subsequences of length k exp(G)”; arXiv:1503.06905 credits them and proves a special case."}

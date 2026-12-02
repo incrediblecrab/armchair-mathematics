@@ -1,0 +1,1882 @@
+                                                               EQUIVARIANT EHRHART THEORY
+
+                                                                                ALAN STAPLEDON
+
+
+
+
+arXiv:1003.5875v3 [math.CO] 19 Oct 2010
+                                                  Abstract. Motivated by representation theory and geometry, we introduce and
+                                                  develop an equivariant generalization of Ehrhart theory, the study of lattice points
+                                                  in dilations of lattice polytopes. We prove representation-theoretic analogues of
+                                                  numerous classical results, and give applications to the Ehrhart theory of rational
+                                                  polytopes and centrally symmetric polytopes. We also recover a character formula
+                                                  of Procesi, Dolgachev, Lunts and Stembridge for the action of a Weyl group on
+                                                  the cohomology of a toric variety associated to a root system.
+
+
+
+
+                                                                                     Contents
+
+                                            1. Introduction                                                                               1
+                                            2. Ehrhart theory                                                                             6
+                                            3. Representation theory of finite groups                                                     8
+                                            4. The setup                                                                                 10
+                                            5. Equivariant Ehrhart theory                                                                11
+                                            6.    An equivariant analogue of the h∗ -polynomial                                          15
+                                            7. Effectiveness of representations                                                          21
+                                            8. Group actions on cohomology                                                               25
+                                            9. Symmetries of the hypercube                                                               28
+                                            10.    Applications to rational polytopes                                                    32
+                                            11.    Centrally symmetric polytopes                                                         33
+                                            12.    Open questions and conjectures                                                        36
+                                            References                                                                                   38
+
+
+
+                                                                                1. Introduction
+
+                                            Let G be a finite group acting linearly on a lattice M ′ of rank n, and let P
+                                          be a d-dimensional G-invariant lattice polytope. Let M be a translation of the
+                                          intersection of the affine span of P and M ′ to the origin, and consider the induced
+                                          representation ρ : G → GL(M ) (see Section 4). If χmP denotes the permutation
+
+                                            Date: March 30, 2010.
+                                                                                           1
+2                                      ALAN STAPLEDON
+
+character associated to the action of G on the lattice points in the mth dilate of
+P , and R(G) denotes the ring of virtual characters of G, then we introduce virtual
+characters {ϕi }i∈N determined by the equation
+                    X                    ϕ[t]
+                        χmP tm =                     in R(G)[[t]],
+                                 (1 − t) det[I − ρt]
+                    m≥0
+                            P         i
+where ϕ[t] = ϕ[P, G; t] =       i ϕi t .   These virtual characters naturally appear when
+one studies the action of a finite group on the cohomology of an invariant hyper-
+surface in a toric variety [36]. If we restrict to the action of the trivial group, then
+L(m) = χmP restricts to the Ehrhart polynomial of P , and ϕ[t] restricts to the
+h∗ -polynomial of P . Our goal is to establish and exploit an equivariant general-
+ization of Ehrhart theory, the study of Ehrhart polynomials and h∗ -polynomials of
+lattice polytopes (see, for example, [1], [18], [25, Chapter 12]).
+    We first consider the permutation characters {χmP }m≥0 . For any positive integer
+m, let χ∗mP denote the permutation character corresponding to the action of G on
+the interior lattice points Int(mP )∩M ′ in mP . The theorem below is due to Ehrhart
+in the case when G = 1 [12].
+
+Theorem (Theorem 5.7). The function L(m) = χmP ∈ R(G) is a quasi-polynomial
+in m of degree d and period dividing the exponent of G. Moreover, L(0) is the trivial
+character, and (−1)d L(−m) = χ∗mP · det(ρ) for any positive integer m.
+
+                                                                               ◦ (m))
+    As an application, for any positive integer m, let fP/G (m) (respectively fP/G
+denote the number of G-orbits of mP ∩ M ′ (respectively Int(mP ) ∩ M ′ ). Similarly,
+let feP/G (m) (respectively fe◦ (m)) denote the number of G-orbits of mP ∩ M ′
+                           P/G
+                          ′
+(respectively Int(mP ) ∩ M ) whose isotropy subgroup is contained in {g           ∈ G |
+det(ρ(g)) = 1}. By computing multiplicities of the trivial character and det(ρ) in
+χmP , we deduce the following corollary.
+
+Corollary (Corollary 5.8). With the notation above, fP/G (m) and feP/G (m) are
+quasi-polynomials in m of degree d, with leading coefficient vol P
+                                                              |G| and period dividing
+the exponent of G. Moreover, fP/G (0) = feP/G (0) = 1, and (−1)d fP/G (−m) =
+feP/G
+  ◦   (m) and (−1)d feP/G (−m) = fP/G
+                                  ◦   (m) for any positive integer m.
+
+    For example, if G = Symn acts on Zn by permuting coordinates, and P is the
+standard simplex with vertices {e1 , . . . , en }, then fP/G (m) equals the number of
+partitions of m with at most n parts, and fe◦ (m) equals the number of partitions
+                                                   P/G
+of m with n distinct parts. In this case, the reciprocity result above is a classical
+result on partitions [35, Theorem 4.5.7].
+                            EQUIVARIANT EHRHART THEORY                                 3
+
+  With the notation of the above theorem, we may write
+
+                  L(m) = Ld (m)md + Ld−1 (m)md−1 + · · · + L0 (m),
+
+where Li (m) ∈ R(G) is a periodic function in m. We prove that the leading coef-
+ficient equals Ld = Ld (m) = vol P
+                              |G| χst , where χst is the character associated to the
+standard representation of G (Corollary 5.9). The latter fact may also be deduced
+from the work of Howe in [20] (Remark 5.10). We give a complete description of
+the second leading coefficient Ld−1 (m), and show that its period divides 2 (Corol-
+lary 5.11). Moreover, if ϕ[t] is a polynomial, then we prove that Ld−1 = Ld−1 (m) is
+independent of m (Remark 5.12).
+  We next consider the power series ϕ[t]. We show that ϕ[t](g) is a rational function
+in t that is regular at t = 1 (Lemma 6.3), and give a complete description of the
+corresponding rational class function ϕ[1] (Proposition 6.4). The degree s of P is
+the degree of h∗ (t), and the codegree of P equals l = d + 1 − s.
+
+Corollary (Corollary 6.6). With the notation above,
+                        X                 td+1 ϕ[t−1 ]
+                           χ∗mP tm =                     .
+                                     (1 − t) det[I − ρt]
+                           m≥1
+
+In particular, if ϕ[t] is a polynomial, then ϕ[t] has degree s and ϕs = χ∗lP .
+
+  We deduce that ϕ[t] = ts ϕ[t−1 ] if and only if lP is a translate of a reflexive
+polytope (Corollary 6.9), generalizing a result of Stanley in the case when G = 1
+[31, Theorem 4.4]. We also describe the behavior of {χmP }m≥0 and ϕ[t] under the
+operations of direct product and direct sum, and prove an equivariant generalization
+of a theorem of Braun [7, Theorem 1]. More specifically, we prove that if P is a
+G-invariant reflexive polytope and Q is an H-invariant lattice polytope containing
+the origin in its interior, then ϕP ⊕Q [t] = ϕP [t] · ϕQ [t] (Proposition 6.12).
+  We next consider the delicate question of when ϕ[t] is a polynomial. In Sec-
+tion 7, we provide distinct criterion that guarantee either that ϕ[t] is a polynomial
+(Lemma 7.1), or is not a polynomial (Lemma 7.3). We say that ϕ[t] is effective
+if each virtual character ϕi is a character. Clearly, if ϕ[t] is effective, then ϕ[t] is
+a polynomial. We prove that ϕ1 is a character (Corollary 6.7), and if P is a sim-
+plex (i.e. P has d + 1 vertices), then we show that the ϕi are explicit permutation
+representations (Proposition 6.1).
+  We offer the following conjecture. If Y denotes the toric variety corresponding
+to P with corresponding ample, torus-invariant line bundle L, then one may ask
+whether (Y, L) admits a G-invariant hypersurface that is non-degenerate in the
+sense of Khovanskiı̆ [19]. We refer the reader to Section 7 for details.
+4                                  ALAN STAPLEDON
+
+Conjecture (Conjecture 12.1). With the notation above, the following conditions
+are equivalent
+       • (Y, L) admits a G-invariant non-degenerate hypersurface,
+       • ϕ[t] is effective,
+       • ϕ[t] is a polynomial.
+
+    The fact that the first condition implies the second condition is Theorem 7.7,
+and is proved in [36] by realizing ϕi+1 · det(ρ) as the character associated to the
+action of G on the ith graded piece of the Hodge filtration on the primitive part
+of the middle cohomology (with compact support) of a G-invariant non-degenerate
+hypersurface. In fact, this result provided the initial motivation for this project.
+The following corollary can be deduced from this result using Bertini’s theorem [17,
+Corollary 10.9].
+
+Corollary. (Theorem 7.7) Let Γ(Y, L)G ⊆ Γ(Y, L) denote the sub-linear system of
+G-invariant global sections of L. If Γ(Y, L)G is base point free, then ϕ[t] is effective.
+
+    One easily deduces the following useful combinatorial criterion for effectiveness.
+
+Corollary (Corollary 7.10). If every face Q of P with dim Q > 1 contains a lattice
+point that is GQ -fixed, where GQ denotes the stabilizer of Q, then ϕ[t] is effective.
+
+    In particular, if dim P = 2 and P contains a G-fixed lattice point, then ϕ[t] is
+effective (Corollary 7.12), and if the order of G divides m, then ϕmP [t] is effective
+(Corollary 7.14).
+    Finally, we consider applications and examples of this theory. Firstly, we prove
+that if P contains the origin and the fan over its faces can be refined to a smooth, G-
+invariant fan △ such that the primitive integer vectors of the rays of △ coincide with
+the non-zero vertices of P , then ϕ[t] coincides with the character of the representa-
+tion of G on the cohomology H ∗ (X, C) of the associated toric variety X = X(△)
+(Proposition 8.1). If △ is the Coxeter fan associated to a root system, then we re-
+cover a formula of Procesi, Dolgachev and Lunts, and Stembridge [40, Theorem 1.4]
+for the character associated to the action of the Weyl group on H ∗ (X, C) (Corol-
+lary 8.4). These characters have been studied by Procesi [30], Stanley [34, p. 529],
+Dolgachev, Lunts [11], Stembridge [40, 39] and Lehrer [23]. In the type A case, we
+show that we may also realize ϕ[t] from the action of G = Symd on the hypercube
+P = [0, 1]d (Lemma 9.3). In this case, we use results of Stembridge in [39] to give
+an explicit description of ϕ[t] in terms of marked tableaux (Proposition 9.7).
+                          EQUIVARIANT EHRHART THEORY                                 5
+
+  Observe that whenever ϕ[t] is effective, we obtain a refinement of the h∗ -polynomial
+by considering dimensions of isotypic components of ϕ[t]. In the case of the hy-
+percube above, we recover Stembridge’s refinement of the Eulerian numbers (Re-
+mark 9.8).
+  Secondly, observe that the characters {χmP }m≥0 encode the Ehrhart theory of
+the rational polytopes Pg = {u ∈ P | g · u = u} for all g in G. More specifically,
+χmP (g) = fPg (m) := #(mPg ∩M ′ ) (Lemma 5.2), where fPg (m) is a quasi-polynomial
+called the Ehrhart quasi-polynomial of Pg . When P is a simplex, we deduce a
+formula for the generating series of fPg (m) (Proposition 6.1). A pseudo-integral
+polytope is a rational polytope whose Ehrhart quasi-polynomial is a polynomial
+(see the work of De Loera, McAllister and Woods [10, 24]), and we apply this formula
+to construct new pseudo-integral polytopes in all dimensions in Section 10.
+  Lastly, it follows from Corollary 7.10 that if G = Z/2Z and P is a centrally
+symmetric polytope, then ϕ[t] is effective. In Section 11, we show that this fact
+                                          
+is equivalent to the lower bounds h∗i ≥ di on the coefficients of the h∗ -polynomial
+of a centrally symmetric polytope, that were proved by Bey, Henk and Wills in [5,
+Remark 1.6]. We give an explicit description of ϕ[t] for all non-singular, centrally
+symmetric, reflexive polytopes (Proposition 11.4), using a classification result of
+Klyachko and Voskresenskiı̆ [22].
+  We end the introduction with a brief outline of the contents of the paper. In
+Section 2 and Section 3 we recall some basic facts about Ehrhart theory and repre-
+sentation theory respectively. In Section 4 we reduce to the case when dim P + 1 =
+dim MR′ , and provide the setup for the rest of the paper. In Section 5 and Section 6
+we prove our results on the representations {χmP | m ≥ 0} and ϕ[t] respectively.
+In Section 7 we give criterion to determine whether or not ϕ[t] is effective, and in
+Section 8 we give a geometric interpretation of ϕ[t] for a special class of polytopes.
+In Section 9 and Section 11 we present examples when P is a hypercube and a
+centrally symmetric polytope respectively. In Section 10 we demonstrate how our
+results can be applied to compute the Ehrhart quasi-polynomials of certain rational
+polytopes. Finally, in Section 12 we present some open questions and conjectures.
+
+Notation and conventions. All representations will be defined over C. We often
+identify a representation χ with its associated character and write χ(g) for the
+evaluation of the character of χ at g ∈ G. If V is a Z-module, then we write
+VR = V ⊗Z R and VC = V ⊗Z C.
+
+Acknowledgements. The author would like to thank Dave Anderson, Kalle Karu, Gus
+Lehrer, Mircea Mustaţǎ, Benjamin Nill, Roberto Paoletti, John Stembridge, Geordie
+6                                 ALAN STAPLEDON
+
+Williamson and Josephine Yu for helpful comments and enlightening discussions. In
+particular, Remark 8.5 is due to Dave Anderson, and Remark 9.4 is due to Kalle
+Karu.
+
+
+                               2. Ehrhart theory
+
+    In this section, we recall some basic facts about Ehrhart theory, and refer the
+reader to [1] and [18] for introductions to the subject.
+    Let M be a lattice and let Q ⊆ MR be a rational d-dimensional polytope. The
+denominator of Q is the smallest positive integer m such that mQ is a lattice
+polytope. If we let fQ (m) = #(mQ ∩ M ) for any positive integer m, then a classical
+result of Ehrhart [12] asserts that fQ (m) is a quasi-polynomial of degree d, called
+the Ehrhart quasi-polynomial of Q. That is, there exists a positive integer l
+and polynomials g0 (m), . . . , gl−1 (m) such that fQ (m) = gi (m) whenever m ≡ i
+mod l. The minimal choice of such l is called the period of the quasi-polynomial
+fQ (m). Ehrhart proved that fQ (0) = 1, and that the period of fQ (m) divides the
+                                       ◦ (m) = #(Int(mQ) ∩ M ) for any positive
+denominator of Q. Moreover, if we set fQ
+integer m, where Int(mQ) denotes the interior of mQ, then
+
+                              fQ (−m) = (−1)d fQ
+                                               ◦
+                                                 (m).
+
+The latter result is known as Ehrhart reciprocity. The index ind(Q) of Q is
+the smallest positive integer m such that the affine span of mQ contains a lattice
+point. With the notation above, the polynomial gi (m) is a polynomial of degree d
+with leading coefficient equal to the volume vol(Q) of Q if ind(Q) divides i, and is
+identically zero otherwise. Here vol(Q) equals the Euclidean volume of Q ⊆ aff(Q)
+with respect to the lattice aff(Q) ∩ M , where aff(Q) denotes the affine span of Q.
+Alternatively, if we write
+
+                  fQ (m) = cd (m)md + cd−1 (m)md−1 + · · · + c0 (m),
+
+where ci (m) is a periodic function in m, then c0 (0) = 1, and
+                                   (
+                                      vol(Q) if ind(Q)|m
+(1)                       cd (m) =
+                                         0    otherwise.
+
+If Q is a lattice polytope, then ci (m) = ci is constant, and cd−1 may be interpreted
+as half the (normalized) surface area of Q. Here the normalized surface area of a
+facet F of Q equals the Euclidean volume of F ⊆ aff(F ) with respect to the lattice
+aff(F ) ∩ M .
+                               EQUIVARIANT EHRHART THEORY                              7
+
+  Let P ⊆ MR be a d-dimensional lattice polytope. After possibly replacing MR
+with the affine span of P , we may and will assume that M has rank d. It follows
+from the above result that fP (m) is a polynomial of degree d, called the Ehrhart
+polynomial of P . By a routine argument, it follows that its generating series has
+the form
+                                   X                      h∗ (t)
+                                         fP (m)tm =               ,
+                                                       (1 − t)d+1
+                                   m≥0
+                            Pd
+where h∗ (t) = h∗P (t) =            ∗ i
+                               i=0 hi t is a polynomial of degree at most d with integer
+coefficients, called the h∗ -polynomial of P . Alternative names in the literature
+include δ-polynomial and Ehrhart h-polynomial. Ehrhart reciprocity translates into
+the following equality
+                                   X                   td+1 h∗ (t−1 )
+(2)                                      fP◦ (m)tm =                  .
+                                                        (1 − t)d+1
+                                   m≥1
+
+Observe that h∗0 = 1, h∗1 = #(P ∩ M ) − d − 1 and h∗d = #(Int(P ) ∩ M ). Since P has
+at least d + 1 vertices, we conclude that
+
+(3)                                         0 ≤ h∗d ≤ h∗1 .
+
+In fact, Stanley used the theory of Cohen Macauley rings to prove that the coeffi-
+cients h∗i are non-negative integers [32]. A combinatorial proof was later given by
+Betke and McMullen in [4]. The degree s of P is defined to be the degree of h∗ (t),
+and the codegree l of P is defined by l = d + 1 − s. Ehrhart reciprocity implies
+that the codegree can be interpreted as l = min{m | Int(mP ) ∩ M 6= ∅}, and the
+leading coefficient of h∗ (t) is given by h∗s = #(Int(lP ) ∩ M ).
+  The polytope P is reflexive if the origin is its unique interior lattice point, and
+every non-zero lattice point in M lies in the boundary of mP for some positive integer
+m. The following theorem of Stanley was proved using commutative algebra, while
+a combinatorial proof was recently given by the author in [38, Corollary 2.18].
+
+Theorem 2.1. [31, Theorem 4.4] If P is a lattice polytope of degree s and codegree
+l, then the following are equivalent
+      • fP◦ (m) = fP (m − l) for m ≥ l,
+      • h∗P (t) = ts h∗P (t−1 ),
+      • lP is a translate of a reflexive polytope.
+
+Remark 2.2. Let △ be a smooth, d-dimensional fan in MR , and let |△| denotes
+the support of △. Let ψ : |△| → R be the piecewise linear function with respect to
+△ that has value 1 at the primitive lattice points of the rays of △. If P = {v ∈ MR |
+8                                  ALAN STAPLEDON
+
+ψ(v) ≤ 1} is convex, then the h∗ -polynomial of P is equal to the h-polynomial of
+△. That is,
+                                               d
+                                               X
+                          h∗P (t) = h△ (t) =         fi ti (1 − t)d−i ,
+                                               i=0
+
+where fi equals the number of cones in △ of dimension i. Note that if |△| = MR ,
+then P is reflexive. Also, one can define the h∗ -polynomial of P even if P is not
+convex, and the above equality holds.
+
+
+                  3. Representation theory of finite groups
+
+    In this section, we recall some basic facts about the representation theory of
+finite groups over the complex numbers. We refer the reader to [15] and [21] for an
+introduction to the subject and proofs of the statements below.
+    If G is a finite group, then a (complex) representation of G is a finite-dimensional
+complex vector space V with a linear action ρ : G → GL(V ) of G. We say that
+V is irreducible if it contains no non-trivial G-invariant subspaces. Every repre-
+sentation is isomorphic to a direct sum of irreducible representations. If W is an
+irreducible representation and V ∼
+                                 = ⊕Vi , where each Vi is irreducible, then the mul-
+tiplicity of W in V is the number of irreducible representations Vi isomorphic to W .
+The representation ring R(G) is defined to be the quotient of the free abelian
+group generated by isomorphism classes of G-representations by the Z-submodule
+generated by relations of the form V ⊕ W − V − W . Addition (respectively multi-
+plication) of classes of representations is given by taking direct sums (respectively
+tensor products) of representations. Elements of R(G) are called virtual repre-
+sentations, and we let 1 ∈ R(G) denote the class of the trivial representation of
+G. An element of R(G) is an effective representation if is equal to the class of a
+representation V of G.
+    The character χ : G → C associated to a representation V is the function
+χ(g) = tr(ρ(g)), where tr denotes the trace function. A character of a represen-
+tation is a class function i.e. a function from G to C that is constant on conjugacy
+classes. Addition and multiplication in C gives the set of all class functions Cclass (G)
+the structure of a C-algebra. The C-algebra homomorphism from R(G) ⊗Z C to
+Cclass (G), taking a representation to its character, is an isomorphism. The vector
+space Cclass (G) admits a Hermitian inner product
+
+                                           1 X
+                               hα, βi =        α(g)β(g),
+                                          |G|
+                                               g∈G
+                           EQUIVARIANT EHRHART THEORY                                   9
+
+where |G| denotes the order of G, and a denotes the complex conjugate of a ∈ C.
+The characters of the irreducible representations of G form an orthonormal basis
+of Cclass (G). In the remainder of the paper, we will often identify a representation
+with its character.
+    V
+  If m V and Symm V denote the exterior and symmetric powers of V respectively,
+then we have the following (well-known) equality in R(G)[[t]].
+
+Lemma 3.1. Let G be a finite group and let V be an r-dimensional representation.
+Then
+              X                                       1
+                    Symm V tm =            V2                          Vr          .
+              m≥0
+                                  1−Vt+         V t2 − · · · + (−1)r        V tr
+
+Moreover, if an element g ∈ G acts on V via a matrix A, and if I denotes the
+                                                 1
+identity r × r matrix, then both sides equal det(I−tA) when the associated characters
+are evaluated at g.
+
+Proof. The following simple proof was related to me by John Stembridge. If an
+element g ∈ G acts of V , then, since g has finite order, we may assume, after a
+change of basis, that g acts via a diagonal matrix (λ1 , . . . , λr ). Then both sides of
+                            1
+the equation equal (1−λ1 t)···(1−λr t)
+                                       when evaluated at g.                            
+
+  If H is a subgroup of G, with group algebra C[H], and W is an H-representation,
+then the induced representation IndG
+                                   H W is the G-representation C[G] ⊗C[H] W . If
+W ′ is a representation of G, then we let ResG  ′                           ′
+                                             H W denote the restriction of W to
+an H-representation. Frobenius reciprocity states that for a G-character χ and an
+H-character ϕ,
+                              IndG              G
+                                 H χ, ϕ = χ, ResH ϕ .
+
+If G acts transitively on a set S, then the associated isotropy group H is the sub-
+group of G that fixes a given s in S, and is well-defined up to conjugation. The
+corresponding permutation representation is isomorphic to the induced representa-
+tion IndG
+        H 1 of the trivial representation of H. We immediately deduce the following
+lemma.
+
+Lemma 3.2. Suppose G acts on a set S, and let χ denote the corresponding per-
+mutation character. Then χ(g) equals the number of elements of S fixed by g in G,
+and if λ : G → C is a 1-dimensional representation, then the multiplicity of λ in χ
+is equal to the number of G-orbits of S whose isotropy subgroup is contained in the
+subgroup λ−1 (1) of G.
+10                                  ALAN STAPLEDON
+
+Example 3.3 (The symmetric group). If G = Symd denotes the symmetric group
+on d letters, then the irreducible representations χλ of G are indexed by partitions λ
+                                                          d
+of d. For example, χ(d) is the trivial representation, χ(1 ) is the sign representation,
+and χ(d−1,1) is the reflection representation corresponding to the standard action
+                                                                            V
+of G on Cd /C(1, . . . , 1). More generally, the hook partitions χ(d−r,1 ) = r χ(d−1,1)
+                                                                        r
+
+
+correspond to exterior powers of the reflection representation.
+
+
+                                     4. The setup
+
+     Recall from the introduction that G is a finite group acting linearly on a lattice
+M ′ ∼ Zn , and P is a d-dimensional G-invariant lattice polytope. In this section, we
+   =
+explain how one can always reduce to the case when M ′ = M ⊕ Z for some lattice
+M of rank d and P ⊆ M × 1. We also show that one may equivalently consider
+d-dimensional lattice polytopes in lattices of rank d, that are G-invariant ‘up to
+translation’. The setup deduced at the end of the section will be used throughout
+the paper.
+     Observe that the affine span W of P in MR′ is G-invariant. If we fix a lattice
+point u ∈ W ∩ M ′ , then M := W ∩ M ′ − u has the structure of a lattice of rank d
+and G acts linearly on M via
+
+                       g · (u − u) = gu − gu = (gu − gu + u) − u,
+
+for all g ∈ G and u ∈ W ∩ M ′ . Regarding P as a lattice polytope in M , we see that
+P is invariant under G ‘up to translation’. That is, if we set consider the function
+w : G → M defined by w(g) = gu − u, then w(1) = 0, w(gh) = w(g) + g · w(h), and
+if we identify P with the lattice polytope P − u in M , then g · P = P − w(g) in M
+for all g ∈ G.
+     Conversely, assume that G acts linearly on a d-dimensional lattice M , and P is
+a d-dimensional lattice polytope that is invariant under G ‘up to translation’. That
+is, assume there exists a function w : G → M satisfying w(1) = 0 and w(gh) =
+w(g) + g · w(h), and such that g · P = P − w(g) for all g ∈ G. Then G acts linearly
+on the lattice M ′ = M ⊕ Z as follows: g · (u, λ) = (g · u − λw(g), λ) for any g ∈ G
+and (u, λ) ∈ M ′ . If we identify P with the lattice polytope P × 1 in M ′ , then P
+is invariant under the action of G. Note that we recover the original linear action
+of G on M and the induced action on P ‘up to translation’ via the action of G on
+M × 0 ⊆ M ′ and P × 0 respectively. Moreover, the complex G-representation (M ′ )C
+is isomorphic to MC ⊕ C, where C denotes the trivial representation.
+     The preceding discussion motivates the following setup:
+                          EQUIVARIANT EHRHART THEORY                               11
+
+  Let G be a finite group acting linearly on a lattice M ′ = M ⊕ Z of rank d + 1 such
+that the projection M ′ → Z is equivariant with respect to the trivial action of G on
+Z. Let P ⊆ MR × 1 be a G-invariant, d-dimensional lattice polytope.
+   By identifying M with M × 0, we regard M as a lattice with a linear G-action
+ρ : G → GL(M ), and consider the corresponding complex G-representation MC .
+We often identify P with the lattice polytope {u ∈ MR | u × 1 ∈ P } in MR , that is
+G-invariant ‘up to translation’.
+
+                       5. Equivariant Ehrhart theory
+
+  The goal of this section is to study the permutation characters {χmP }m≥0 , and es-
+tablish equivariant analogues of Ehrhart’s original results (see Section 2). Through-
+out the paper, we often identify representations with their characters.
+  We will continue with the setup of Section 4 above. We often abuse notation,
+and consider P as a polytope in MR . Recall that for any positive integer m, χmP
+(respectively χ∗mP ) denotes the complex permutation representation induced by the
+action of G on the lattice points mP ∩ M (respectively Int(mP ) ∩ M ), and χmP
+denotes the trivial representation when m = 0.
+  Consider the following rational polytopes.
+
+Definition 5.1. For any g ∈ G, let Pg = {u ∈ P | g · u = u} ⊆ MR .
+
+  The following simple lemma provides the motivation to consider these polytopes.
+Recall from Section 2 that fPg (m) = #(mPg ∩ M ) is the Ehrhart quasi-polynomial
+of Pg , and fP◦g (m) = #(Int(mPg ) ∩ M ) for m ≥ 1.
+
+Lemma 5.2. For any positive integer m, χmP (g) = fPg (m) and χ∗mP (g) = fP◦g (m).
+Also, χmP (g) = fPg (m) = 1 when m = 0.
+
+Proof. Since χmP is a permutation representation, χmP (g) is equal to the number
+of lattice points in mP fixed by g (Lemma 3.2). The latter is equal to fPg (m). The
+rest of the lemma follows similarly.                                               
+
+ Let M g denote the subspace of MR fixed by g. Note that, if we fix an isomorphism
+M∼
+ = Zd , then g acts on M via an integer-valued matrix A, and dim M g equals the
+number of times 1 occurs (with multiplicity) as an eigenvalue of A.
+
+Lemma 5.3. With the notation above, dim Pg = dim M g .
+
+Proof. If (M ′ )g denotes the linear subspace of MR′ fixed by g, then, by definition,
+Pg is the rational polytope P ∩ (M ′ )g . Note that (M ′ )g intersects MR × 1 in an
+12                                     ALAN STAPLEDON
+
+affine subspace of dimension dim M g , and hence we only need to show that (M ′ )g ∩
+Int(P ) 6= ∅. On the other hand, if {vi | i ∈ I} denotes the vertices of P , then
+ 1 P
+|I|  i∈I vi is a G-invariant point in the interior of P .                      
+
+     If we fix an element g ∈ G, then g permutes the set of vertices {vi | i ∈ I} of
+P . Let I/g denote the set of orbits of I under the action of g, and, for each orbit
+                   1 P
+ι ∈ I/g, let vι = |ι|  i∈ι vi be the corresponding rational point in Pg . Recall that
+P is a simplex if it has precisely d + 1 vertices.
+
+Lemma 5.4. With the notation above, Pg is the convex hull of {vι | ι ∈ I/g}. In
+particular, if g r fixes the vertices of P , then rPg is a lattice polytope. Moreover, if
+P is a simplex, then Pg is a simplex with (distinct) vertices {vι | ι ∈ I/g}.
+                                                           P
+Proof. Any element w ∈ P can be written in the form w = i∈I λi vi for some λi ≥ 0
+          P
+satisfying i∈I λi = 1. If w ∈ Pg and gr fixes the vertices of P , then
+                          r−1 X 1 X X       X X
+                        1X i
+                  w=      gw=       λi vi =  (  λi )vι .
+                        r       |ι|
+                          i=0        ι∈I/g    i∈ι   i∈ι       ι∈I/g i∈ι
+        P          P
+Since       ι∈I/g ( i∈ι λi ) = 1, this proves the first statement. Observing that |ι| divides
+r, we obtain the second statement. Finally, if P is a simplex, then the vertices
+{vi | i ∈ I} of P form a basis of MC′ . Hence we may identify the representation MC′
+with the permutation representation induced by the action of G on {vi | i ∈ I}. In
+particular, the dimension of the subspace (M ′ )gC of MC′ fixed by g is precisely the
+number of orbits ι ∈ I/g. By Lemma 5.3, we conclude that dim Pg + 1 equals the
+number of g-orbits of vertices of P , and the result follows.                              
+
+     Recall that G acts on M via ρ : G → GL(M ).
+
+Lemma 5.5. With the notation above, the function g 7→ (−1)d−dim Pg equals the
+representation det(ρ).
+
+Proof. If g acts on M via an integer-valued matrix A, then the eigenvalues of A are
+roots of unity, and hence
+                                                        Y
+                      det(tI − A) = (t − 1)a (t + 1)b    (t − ζ)(t − ζ),
+                                                          ζ
+
+for some complex roots of unity ζ. Comparing constant terms on both sides yields
+(−1)d det(ρ(g)) = (−1)a . The result now follows from Lemma 5.3.
+                                                                                           
+
+Remark 5.6. In fact, the above proof holds provided that ρ : G → GL(MR ) is a
+real representation.
+                          EQUIVARIANT EHRHART THEORY                                  13
+
+  We are now ready to prove an equivariant analogue of Ehrhart’s results in [12].
+Recall that the exponent of G is the smallest positive integer N such that gN = 1
+for all g ∈ G, and that the denominator of a rational polytope Q is the smallest
+positive integer m such that mQ is a lattice polytope.
+
+Theorem 5.7. Consider the function L(m) = χmP ∈ R(G) for any non-negative
+integer m. Then L(m) is a quasi-polynomial in m of degree d and period dividing
+the exponent of G, and, for any positive integer m, (−1)d L(−m) = χ∗mP · det(ρ).
+
+Proof. By Lemma 5.2, χmP (g) = fPg (m) for any non-negative integer m, and, by
+Lemma 5.4 and Ehrhart’s results (Section 2), fPg (m) is a quasi-polynomial of degree
+dim Pg with period dividing the exponent of G. Hence, by Ehrhart reciprocity and
+Lemma 5.2, the character of (−1)d L(−m) evaluated at g equals
+
+  (−1)d−dim Pg (−1)dim Pg fPg (−m) = (−1)d−dim Pg fP◦g (m) = (−1)d−dim Pg χ∗mP (g).
+
+The result now follows from Lemma 5.5.                                                
+
+  For any positive integer m, Lemma 3.2 implies that fP/G (m) = hχmP , 1i (re-
+            ◦
+spectively fP/G (m) = hχ∗mP , 1i) equals the number of G-orbits of mP ∩ M (respec-
+tively Int(mP ) ∩ M ). Similarly, feP/G (m) = hχmP , det(ρ)i (respectively fe◦ (m) =
+                                                                           P/G
+hχ∗mP , det(ρ)i) equals the number of G-orbits of mP ∩M (respectively Int(mP )∩M )
+whose isotropy subgroup is contained in {g ∈ G | det(ρ(g)) = 1}.
+
+Corollary 5.8. With the notation above, fP/G (m) and feP/G (m) are quasi-polynomials
+in m of degree d, with leading coefficient vol P
+                                            |G| and period dividing the exponent
+of G. Moreover, fP/G (0) = feP/G (0) = 1, and (−1)d fP/G (−m) = fe◦ (m) and
+                                                                         P/G
+(−1)d feP/G (−m) = fP/G
+                    ◦   (m) for any positive integer m.
+
+Proof. We apply Theorem 5.7 to the inner products hχmP , 1i and hχmP , det(ρ)i,
+using the fact that χmP is the trivial representation when m = 0, and the fact that
+hχ∗mP · det(ρ), 1i = hχ∗mP , det(ρ)i. The statement about the leading coefficients of
+fP/G (m) and feP/G (m) follows from Corollary 5.9 below.                           
+
+  With the notation of Theorem 5.7, we may write
+
+                 L(m) = Ld (m)md + Ld−1 (m)md−1 + · · · + L0 (m),
+
+where Li (m) ∈ R(G) is a periodic function in m with period dividing the exponent
+of G. Observe that L0 (0) is the trivial representation. Below we give an explicit de-
+scription of the two leading terms of this quasi-polynomial. Recall that the standard
+representation χst of G is the permutation representation induced by the action of
+14                                   ALAN STAPLEDON
+
+G on itself by left multiplication. Since g 6= 1 has no fixed points with respect to
+this action, the character of χst is given by
+                                       (
+                                          |G| if g = 1
+(4)                         χst (g) =
+                                           0 otherwise.
+It is a standard fact that if {χ1 , . . . , χr } denote the irreducible representations of G,
+            P
+then χst = ri=1 χi (1)χi .
+
+Corollary 5.9. With the notation above, the leading coefficient Ld (m) = Ld is
+independent of m and given by Ld = vol P
+                                    |G| χst . In particular, the multiplicity of a
+fixed irreducible representation χ in χmP is a quasi-polynomial in m of degree d with
+leading coefficient χ(1)|G|
+                         vol P
+                               .
+
+Proof. By Lemma 5.2, χmP (g) = fPg (m) is a quasi-polynomial of degree strictly less
+than d unless g = 1, in which case, the leading term is vol(P )md (see Section 2).
+The first statement now follows from (4). The second statement is immediate from
+the fact that the multiplicity hχst , χi of an irreducible representation χ in χst is
+equal to its dimension χ(1).                                                               
+
+Remark 5.10. If C denotes the cone over P , then χmP may be viewed as the
+representation of G on the mth graded piece of the semi-group algebra R = C[C∩M ′ ].
+From this perspective, the above corollary may be viewed as a special case of the
+results of Howe in [20]. We refer the reader to the work of Paoletti [27, Theorem 1]
+for a similar result on equivariant volumes of big line bundles on smooth, projective
+complex varieties.
+
+     For any g ∈ G, recall that the index ind(Pg ) of Pg is the smallest positive integer
+m such that the affine span of mPg contains a lattice point. By Lemma 5.4, the
+index of Pg divides the order of g. If g acts on M via the integer-valued matrix
+A, then g is a reflection if all but one of the eigenvalues of A is equal to 1 (the
+other eigenvalue is necessarily −1). By Lemma 5.3, g is a reflection if and only if
+dim Pg = d − 1. Let s(P ) denote the (normalized) surface area of P (see Section 2).
+
+Corollary 5.11. With the notation above, the second leading coefficient Ld−1 (m)
+is periodic in m with period dividing 2, and is given by the (virtual) character
+                      s(P )
+                     
+                          2    if g = 1
+      Ld−1 (m)(g) =     vol Pg if g is a reflection and m ≡ 0 mod ind(Pg )
+                     
+                     
+                          0     otherwise.
+In particular, Ld−1 (m) is independent of m if and only if every reflection fixes a
+point in M × 1.
+                             EQUIVARIANT EHRHART THEORY                                    15
+
+Proof. By Lemma 5.2 and the previous discussion, χmP (g) = fPg (m) is a quasi-
+polynomial of degree strictly less than d − 1 unless g = 1 or g is a reflection. In the
+latter case, g2 = 1 and Lemma 5.4 implies that 2Pg is a lattice polytope. Hence,
+ind(Pg ) ∈ {1, 2}, and the first two statements now follow from basic properties
+of Ehrhart quasi-polynomials (see (1) in Section 2 and the surrounding discus-
+sion). The final statement follows from the observation that if g is a reflection,
+then ind(Pg ) = 1 if and only if g fixes a point in M × 1.                                 
+
+Remark 5.12. Recall from the introduction that the generating series of L(m) can
+be written in the form
+                            X                        ϕ[t]
+                                 L(m)tm =                        ,
+                                             (1 − t) det(I − ρt)
+                           m≥0
+
+for some power series ϕ[t] ∈ R(G)[[t]]. It follows from Corollary 5.11 and Lemma 7.3
+below that if ϕ[t] is a polynomial, then Ld−1 = Ld−1 (m) is independent of m.
+
+
+              6. An equivariant analogue of the h∗ -polynomial
+
+  The goal of this section is to study the power series ϕ[t] of virtual representations
+introduced in the introduction, that may be viewed as an equivariant analogue of
+the h∗ -polynomial of a lattice polytope.
+  We will continue with the notation of Section 4 and Section 5. That is, G acts
+linearly on the lattice M ′ = M ⊕ Z of rank d + 1, and P ⊆ MR × 1 is a G-invariant,
+d-dimensional lattice polytope. If R(G) denotes the representation ring of G and
+ρ : G → GL(M ), then we may write
+                            X                        ϕ[t]
+                                  χmP tm =                       ,
+                                             (1 − t) det(I − ρt)
+                            m≥0
+                                           P              i ∈ R(G)[[t]], where, by Lemma 3.1,
+for some power series ϕ[t] = ϕP,G [t] =        i≥0 ϕi t
+
+                                           2
+                                           ^                           d
+                                                                       ^
+              det(I − ρt) = 1 − MC t +         MC t2 − · · · + (−1)d       MC td .
+
+  We first give an explicit description of ϕ[t] when P is a simplex. Recall that P is
+a simplex if it has precisely d + 1 vertices {v0 , . . . , vd }. In this case, we define
+                                             d
+                                             X
+                Box(P ) = {v ∈ M ′ | v =           ai vi for some 0 ≤ ai < 1},
+                                             i=0
+
+and let Box(P )g denote the elements of Box(P ) fixed by g ∈ G. Let u : M ′ =
+M ⊕ Z → Z denote projection onto the second coordinate.
+16                                     ALAN STAPLEDON
+
+Proposition 6.1. With the notation above, if P is a simplex, then ϕi is the per-
+mutation representation induced by the action of G on {v ∈ Box(P ) | u(v) = i}. In
+particular,
+                                                   P                  u(v)
+                        X                              v∈Box(P )g t
+                                         m
+                              fPg (m)t       =                               ,
+                                                 (1 − t) det(I − ρ(g)t)
+                        m≥0
+
+and the multiplicity of the trivial representation (respectively det(ρ)) in ϕi equals
+the number of G-orbits of {v ∈ Box(P ) | u(v) = i} (respectively the number of G-
+orbits of {v ∈ Box(P ) | u(v) = i} whose isotropy subgroup is contained in {g ∈ G |
+det(ρ(g)) = 1}).
+
+Proof. Since the vertices {v0 , . . . , vd } of P form a basis of MC′ , we may identify the
+representation MC′ with the permutation representation induced by the action of
+G on {v0 , . . . , vd }. Hence we may identify Sym• MC′ with the graded permutation
+                              P
+representation of G on { di=0 bi vi | bi ∈ Z≥0 }, where the latter set is graded by
+projection M ′ = M ⊕ Z → Z onto the second coordinate. Similarly, let V denote
+the graded permutation representation induced by the action of G on Box(P ). If C
+denotes the cone over P , then every lattice point v in C can be uniquely written
+                  P
+as a sum v = w + di=0 bi vi , for some w ∈ Box(P ) and bi ∈ Z≥0 . It follows that
+the tensor product Sym• MC′ ⊗ V is the graded permutation representation induced
+by the action of G on C ∩ M ′ . The first statement now follows since Lemma 3.1
+             P         m   ′ m =           1
+implies that   m≥0 Sym MC t         (1−t) det(I−ρt) . The second statement follows
+immediately by evaluating characters at g ∈ G using Lemma 5.2, and the final
+statement follows from Lemma 3.2.
+                                                                                                  
+
+     The following remark can be useful for producing examples.
+
+Remark 6.2. The pyramid Pyr(P ) of P is the convex hull in MR′ of P and the
+origin. One may verify that Pyr(P ) is a (d + 1)-dimensional, G-invariant lattice
+polytope with ϕP [t] = ϕPyr(P ) [t].
+
+Lemma 6.3. For any g in G, ϕ[t](g) is a rational function in t that is regular at
+t = 1.
+                         P                   m =
+                                                    P                    m , and the latter generat-
+Proof. By Lemma 5.2,         m≥0 χmP (g)t               m≥0 fPg (m)t
+ing series is a rational function with a pole of order at most dim Pg + 1 at t = 1 [2,
+                                                                    P
+Theorem 4]. Hence Lemma 5.3 implies that (1 − t) det(I − ρ(g)t) m≥0 χmP (g)tm
+is regular at t = 1.                                                                              
+                                EQUIVARIANT EHRHART THEORY                                17
+
+  It follows from the lemma above that we may consider the rational class function
+ϕ[1]. Recall that M g denotes the subspace of MR fixed by g, and let (M g )⊥ denote
+the orthogonal subspace in MR . Recall that the index ind(Q) of a rational polytope
+Q is the smallest positive integer m such that the affine span of mQ contains a
+lattice point (see Section 2).
+
+Proposition 6.4. With the notation above,
+                                   dim(Pg )! vol(Pg ) det(I − ρ(g))(M g )⊥
+                      ϕ[1](g) =                                            .
+                                                  ind(Pg )
+
+In particular, ϕ[1] takes non-negative values.
+
+Proof. It follows from Lemma 5.2 and Section 2 that if N = dim Pg and r = ind(Pg ),
+then
+            χmP (g) = fPg (m) = cN (m)mN + cN −1 (m)mN −1 + · · · + c0 (m),
+
+where ci (m) is a periodic function in m, and
+                                    (
+                                       vol(Pg ) if r|m
+                          cN (m) =
+                                          0     otherwise.
+                                          P              i m
+It follows from [2, Theorem 4] that           m≥0 ci (m)m t is a rational function in t with
+a pole at t = 1 of order at most N for i < N . Also,
+          X                          X                        X
+              cN (m)mN tm = vol(Pg )     mN tm = r N vol(Pg )   mN (tr )m .
+           m≥0                              r|m                         m≥0
+
+       P           N tm =    tA(N ;t)
+Here       m≥0 m            (1−t)N+1
+                                      , where tA(N ; t) is the N th Eulerian polynomial, and
+A(N ; 1) = N ! (cf. Section 9). It follows from Lemma 5.3 that ϕ[1](g) equals
+                                                   X
+                [(1 − t)N +1 det(I − ρ(g)t)(M g )⊥   χmP (g)tm ]|t=1 =
+                                                       m≥0
+
+
+                                                                 tr A(N ; tr )
+              [(1 − t)N +1 det(I − ρ(g)t)(M g )⊥ r N vol(Pg )                  ]|t=1 ,
+                                                                (1 − tr )N +1
+and the first statement follows. The second statement follows since the complex
+eigenvalues of ρ(g) come in conjugate pairs {e±iα | α ∈ R}, and (1 − eiα )(1 − e−iα ) =
+2 − 2 cos α ≥ 0.                                                                          
+
+Remark 6.5. Observe that if ϕ[t] is a polynomial, then ϕ[1] is an integral-valued
+virtual character, and the right hand side of Proposition 6.4 is a (non-negative)
+integer. We conjecture that this holds in general (Conjecture 12.3).
+18                                      ALAN STAPLEDON
+
+     The result below is a consequence of the equivariant generalization of Ehrhart
+reciprocity in Theorem 5.7. Recall from Section 2 that the codegree of P is l =
+min{m ∈ Z>0 | Int(mP ) ∩ M 6= ∅} and the degree s = d + 1 − l of P is the degree
+of h∗ (t).
+
+Corollary 6.6. With the notation above,
+                                X                    td+1 ϕ[t−1 ]
+                                     χ∗mP tm =                       .
+                                                 (1 − t) det(I − ρt)
+                               m≥1
+
+In particular, if ϕ[t] is a polynomial then the degree of ϕ[t] is equal to the degree
+of P , and ϕs = χ∗lP . In this case, the multiplicity of the trivial representation
+(respectively det(ρ)) in ϕs equals the number of G-orbits of Int(lP )∩ M (respectively
+the number of G-orbits of Int(lP ) ∩ M whose isotropy subgroup is contained in
+{g ∈ G | det(ρ(g)) = 1}).
+
+Proof. By Lemma 5.2, χ∗mP (g) = fP◦g (m) for any positive integer m. By Ehrhart
+Reciprocity (see Section 2), fP◦g (m) = (−1)dim Pg fPg (−m) for any positive integer
+                                      P                           −1 ](g)
+m, and, by Proposition 4.2.3 in [35], m≥1 fPg (−m) = (1−t−1−ϕ[t
+                                                              ) det(I−ρ(g)t−1 )
+                                                                                . Hence
+     X                      (−1)dim Pg −1 ϕ[t−1 ](g)        (−1)d−dim Pg td+1 ϕ[t−1 ](g)
+           fP◦g (m)tm =                                =                                   .
+                          (1 − t−1 ) det(I − ρ(g)t−1 )   det ρ(g)(1 − t) det(I − ρ(g)−1 t)
+     m≥1
+
+Since the eigenvalues of ρ(g) are roots of unity and ρ(g) is integer-valued, det(I −
+tρ(g)−1 ) = det(I − t ρ(g)) = det(I − tρ(g)). Moreover, by Lemma 5.5, det ρ(g) =
+(−1)d−dim Pg . We conclude that
+                             X                       td+1 ϕ[t−1 ](g)
+                                  fP◦g (m)tm =                          ,
+                                                 (1 − t) det(I − ρ(g)t)
+                            m≥1
+
+as desired. The second statement is immediate, and the final statement follows from
+Lemma 3.2.                                                                                     
+
+     If V and W are virtual representations of G, then we write V ≥ W if V − W is
+an effective representation.
+
+Corollary 6.7. With the notation above, ϕ0 = 1 and ϕ1 is an effective representa-
+tion. Moreover, if ϕ[t] is a polynomial, then ϕ1 ≥ ϕd ≥ 0.
+
+Proof. Since χmP is the trivial representation when m = 0, it follows from the defini-
+tions that ϕ0 = 1 and ϕ1 = χP − MC′ . Let W denote the permutation representation
+of G acting on the vertices {vi | i ∈ I} of P , and let W ′ ⊆ W be the G-submodule
+consisting of all relations satisfied by the vectors {vi | i ∈ I} in MR′ . Since P is
+                               EQUIVARIANT EHRHART THEORY                              19
+
+d-dimensional, the vertices of P span MR′ as a vector space, and we have an iso-
+morphism of G-representations W/W ′ ∼ = M ′ . Since W ⊕ χ∗ is a subrepresentation
+                                                C            P
+                                                ′    ∗
+of χP by definition, we conclude that χP − MC − χP is an effective representation.
+Finally, Corollary 6.6 implies that if ϕ[t] is a polynomial, then ϕd = χ∗P , and the
+result follows.                                                                        
+
+  The example below demonstrates that we cannot hope that ϕi is effective for
+i ≥ 2, even if h∗i > 0.
+
+Example 6.8. Let G = Z/2Z with generator τ , and let χ : G → C be the linear
+character sending τ to −1, so that the irreducible representations of G are {1, χ}.
+Let P be the convex hull of (0, 0), (3, 0), (0, 3) and (3, 3), and consider the action of
+G on M = Z2 given by                                    !
+                                           −1 0
+                                    τ 7→                    .
+                                            0       1
+Then, with the notation of Section 4, P is G-invariant ‘up to translation’, and one
+computes that ϕ2 = 5 − χ. Observe that in this example ϕ[t] is not a polynomial
+by Lemma 7.3.
+
+  Recall that a d-dimensional lattice polytope P in M is reflexive if the origin is
+the unique interior lattice point of P and every non-zero lattice point in M lies in
+the boundary of mP for some positive integer m. We have the following equivariant
+version of Theorem 2.1. Recall that the degree s of P is the degree of h∗ (t) and the
+codegree of P is l = d + 1 − s.
+
+Corollary 6.9. With the notation above, if P is a G-invariant lattice polytope of
+degree s and codegree l, then the following are equivalent
+      • ϕ[t] = ts ϕ[t−1 ],
+      • χ∗mP = χ(m−l)P for m ≥ l,
+      • fP◦ (m) = fP (m − l) for m ≥ l,
+      • h∗P (t) = ts h∗P (t−1 ),
+      • lP is a translate of a reflexive polytope.
+
+Proof. The third, fourth and fifth conditions are equivalent by Theorem 2.1, and
+the second condition clearly implies the third. The fact that the first two conditions
+are equivalent is a formal consequence of Corollary 6.6. If lP is a translate of a
+reflexive polytope, then let v denote the unique (and hence G-invariant) interior
+lattice point in lP . For m ≥ l, the equality fP◦ (m) = fP (m − l) implies that
+Int(mP ) ∩ M ′ = (m − l)P ∩ M ′ + v, and hence χ∗mP = χ(m−l)P .
+                                                                                       
+20                                  ALAN STAPLEDON
+
+Remark 6.10. Example 7.6 demonstrates that ϕ[t] is not necessarily a polynomial
+when P is reflexive.
+
+     It is clear from the definitions that ϕi (g) ∈ Z for all g ∈ G. Moreover, if ϕ[t] is
+a polynomial, then Corollary 6.6 implies that the leading term ϕs is a permutation
+representation, and hence ϕs (g) is a non-negative integer for all g ∈ G. The example
+below demonstrates that one can not expect that ϕi (g) ∈ Z≥0 in general.
+
+Example 6.11. Let G = Z/6Z with generator σ, and let χ : G → C be the
+                                         2πi
+linear character sending σ to ζ6 = e 6 . Then the irreducible characters of G are
+{1, χ, . . . , χ5 }. Consider the representation of G on M = Z2 via
+                                                        !
+                                               0    1
+                                 σ 7→ A =                   ,
+                                               −1 1
+
+and let P be the (reflexive) lattice polytope with vertices {±(1, 0), ±(0, 1), ±(1, 1)}.
+One computes that ϕ[t] = 1 + (1 + χ2 + χ3 + χ4 )t + t2 , and ϕ[t](σ) = 1 − t + t2 .
+In fact, P is a non-singular reflexive polytope in the sense that the vertices of each
+facet of P form a basis of M , and the fact that ϕ[t] is a polynomial is guaranteed
+by Corollary 7.12 (and Proposition 8.1).
+     Observe that the character ϕ[1] = 3 + χ2 + χ3 + χ4 has non-negative values. In
+fact, ϕ[1] is isomorphic to a permutation representation with isotropy subgroups
+{1, Z/2Z, Z/3Z}.
+
+     If H is a finite group acting on a lattice N via ρ′ : H → GL(N ), and Q is
+an H-invariant lattice polytope, then the direct product P × Q = {(p, q) | m ∈
+P, n ∈ Q} and the direct sum P ⊕ Q = conv{P × 0, 0 × Q} are (G × H)-invariant
+lattice polytopes. We may and will regard a G-representation (respectively an H-
+representation) as a (G × H)-representation via the projection of G × H onto G
+(respectively H).
+
+Proposition 6.12. With the notation above, χm(P ×Q) = χmP · χmQ , and if P
+is a reflexive polytope and Q contains the origin in its interior, then ϕP ⊕Q [t] =
+ϕP [t] · ϕQ [t].
+
+Proof. The first statement is clear since the lattice points of m(P ×Q) are {(p, q) | p ∈
+mP ∩M, q ∈ mQ∩N }. For the second statement, it follows from Braun’s proof of [7,
+Theorem 1] that the lattice points of m(P ⊕ Q) are {(p, q) | p ∈ ∂(kP ) ∩ M, q ∈ (m −
+                                                    P
+k)Q ∩ N, 0 ≤ k ≤ m}, and hence χm(P ⊕Q) = χmQ + m     k=1 (χkP − χ(k−1)P ) · χ(m−k)Q .
+                                 EQUIVARIANT EHRHART THEORY                                            21
+
+We compute
+                                  ϕP ⊕Q [t]            X
+                                                     =   χm(P ×Q) tm =
+                         (1 − t) det(I − (ρ + ρ′ )t)
+                                                            m≥0
+  X              m
+                 X                                                  X              X
+      [χmQ +           (χkP − χ(k−1)P ) · χ(m−k)Q ]tm = (1 − t)           χmP tm         χmQ tm =
+  m≥0            k=1                                                m≥0            m≥0
+
+                       ϕP [t]              ϕQ [t]                 ϕP [t] · ϕQ [t]
+      (1 − t)                                        ′
+                                                         =                             .
+                (1 − t) det(I − ρt) (1 − t) det(I − ρ t)   (1 − t) det(I − (ρ + ρ′ )t)
+                                                                                                       
+
+                          7. Effectiveness of representations
+
+  The goal of this section is to provide criterion to determine whether the power
+series ϕ[t] is effective and whether it is a polynomial. We continue with the notation
+of Section 4, Section 5 and Section 6.
+  Recall that the generating series of {χmP }m≥0 can be written in the form
+                        X                       ϕ[t]
+                             χmP tm =                       ,
+                                        (1 − t) det(I − ρt)
+                                m≥0
+
+for some power series ϕ[t] ∈ R(G)[[t]]. We begin with a criterion that guarantees
+that ϕ[t] is a polynomial.
+
+Lemma 7.1. If Pg is a lattice polytope for all g in G, then ϕ[t] is a polynomial.
+
+Proof. By Lemma 5.2 and Lemma 5.3,
+  X                      X                       h∗Pg (t)         h∗Pg (t) det(I − ρ(g)t)(M g )⊥
+        χmP (g)tm =            fPg (m)tm =                    =                                    ,
+                                             (1 − t)dim Pg +1       (1 − t) det(I − ρ(g)t)
+  m≥0                    m≥0
+
+where det(I − ρ(g)t) = (1 − t)dim Pg det(I − ρ(g)t)(M g )⊥ (cf. Proposition 6.4), and
+hence ϕ[t](g) = h∗Pg (t) det(I − ρ(g)t)(M g )⊥ .                                                       
+
+Remark 7.2. It follows from Lemma 5.4 and the lemma above that ϕmP [t] is a
+polynomial if the exponent of G divides m.
+
+  We next provide a negative result. Recall that the index of a rational polytope Q
+is the smallest positive integer m such that the affine span of mQ contains a lattice
+point (see Section 2).
+
+Lemma 7.3. With the notation above, fix an element g in G, and let r denote
+the index of Pg . If rPg is a lattice polytope, and dim Pg > d−r+1
+                                                               r   , then ϕ[t] is not
+a polynomial. In particular, if there exists a reflection that doesn’t fix a point in
+M × 1, then ϕ[t] is not a polynomial.
+22                                            ALAN STAPLEDON
+
+Proof. Recall from Section 2 that fPg (m) = 0 unless r|m. Hence, by Lemma 5.3,
+X
+                 m
+                             h∗rPg (tr )                     h∗rPg (tr ) det(I − ρ(g)t)(M g )⊥
+      fPg (m)t       =                        =                                                            ,
+m≥0
+                         (1 − tr )dim Pg +1       (1 − t) det(I − ρ(g)t)(1 + t + · · · + tr−1 )dim Pg +1
+
+where det(I −ρ(g)t) = (1−t)dim Pg det(I −ρ(g)t)(M g )⊥ (cf. Proposition 6.4). If ζ is an
+r th root of unity, then ζ is not a root of h∗rPg (tr ) (in fact, h∗rPg (1) is equal to (dim Pg )!
+times the volume of rPg ). Hence if ϕ[t] is a polynomial, then (1+t+· · ·+tr−1 )dim Pg +1
+divides det(I − ρ(g)t)(M g )⊥ . However, det(I − ρ(g)t)(M g )⊥ has degree d − dim Pg <
+(r − 1)(dim Pg + 1), a contradiction.
+     If g2 = 1, then 2Pg is a lattice polytope by Remark 7.4 below. If g is a reflection
+that doesn’t fix a point in M × 1, then r = 2, dim Pg = d − 1, and the second
+statement follows.                                                                                   
+
+Remark 7.4. With the notation of the above lemma, if gr acts trivially on M , then
+rPg is a lattice polytope by Lemma 5.4.
+
+Example 7.5. Let G = Z/2Z with generator τ , and consider the representation of
+G on M = Z3 (cf. Example 9.1) via
+                                                                   
+                                                        −1 0 1
+                                                                
+                                       τ 7→ A =  0          1 0 .
+                                                         0   0 1
+If P is the square with vertices (0, 0, 1), (1, 0, 1), (0, 1, 1) and (1, 1, 1), then P is G-
+invariant. Since τ is a reflection with no fixed points in M × 1, Lemma 7.3 implies
+that ϕ[t] is not a polynomial. Similarly, one can show that ϕmP [t] is not a polynomial
+when m is odd. By taking the convex hull of P and the origin, Remark 6.2 implies
+that one obtains a lattice polytope with a G-fixed point such that ϕ[t] is not a
+polynomial.
+
+Example 7.6. We present an example to show that ϕ[t] need not be a polynomial
+when P contains a G-fixed interior lattice point. As in the previous example, let
+G = Z/2Z with generator τ , and consider the representation of G on M = Z3 via
+                                                 
+                                       −1 0 1
+                                                 
+                           τ 7→ A =  0 1 0  .
+                                                         0   0 1
+Let P be the G-invariant, 3-dimensional lattice polytope with vertices ±(0, 0, 1),
+±(1, 0, 1), ±(0, 1, 1) and ±(1, 1, 1), and observe that the origin is a G-fixed lattice
+point in the interior of P . In fact, P is reflexive and has h∗ -polynomial h∗ (t) =
+                                  EQUIVARIANT EHRHART THEORY                               23
+
+1+5t+5t2 +t3 (cf. Corollary 6.9). If M τ denotes the lattice fixed by τ , then we have
+an isomorphism M τ ∼
+                   = Z2 , (1, 0, 2) 7→ e1 , (0, 1, 0) 7→ e2 . Under this isomorphism,
+Pτ corresponds to the rational polytope with vertices ± e21 and ±( e21 + e2 ). One
+computes that 2Pτ is a 2-dimensional lattice polytope with h∗2Pτ (t) = 1 + 6t + t2 and
+fPτ (m) = f2Pτ (⌊ m
+                  2 ⌋), and hence
+
+                X                   (1 + t)h∗2Pτ (t2 )          1 + 6t2 + t4
+                      fPτ (m)tm =                      =                            .
+                                       (1 − t2 )3        (1 − t) det(I − tA)(1 + t)
+                m≥0
+
+We conclude that if χ : G → C denotes the linear character sending τ to −1, then
+
+                                1 + 3t + 8t2 + 3t3 + t4 t(3 + 2t + 3t2 )
+                       ϕ[t] =                          +                 χ.
+                                         1+t                 1+t
+  We say that ϕ[t] is effective if all the virtual representations ϕi are effective
+representations. Note that if ϕ[t] is effective, then ϕ[t] is a polynomial. For example,
+if G = 1, then ϕ[t] = h∗ (t) is a polynomial with non-negative coefficients, and if P
+is a simplex, then Proposition 6.1 implies that the representations ϕi are effective.
+For the remainder of the section we will provide criterion that guarantee that ϕ[t]
+is effective.
+  We briefly recall some basic facts about toric varieties, and refer the reader to
+[14] and [41] for details. The lattice polytope P determines a complex, projective
+d-dimensional toric variety Y = YP and an ample line bundle L on Y . The toric
+variety Y is a disjoint union of tori TQ of dimension dim Q, indexed by the faces Q
+of P . A section s ∈ Γ(Y, L) determines a hypersurface X = X(s) in Y , and we say
+that X is non-degenerate if X ∩ TQ is a smooth (possibly empty) hypersurface in
+TQ for all Q ⊆ P . Non-degenerate hypersurfaces were first studied by Khovanskiı̆
+[19], and, recently, have been extended to the notion of a Schön subvariety of a torus
+by Televev [41].
+                                                     P
+  Equivalently, a hypersurface X ◦ = {f =              u∈P ∩M   au χu = 0} ⊆ T = TP is non-
+                                                       P               u = 0} ⊆ T is a smooth
+degenerate with Newton polytope P if {fQ =                u∈Q∩M au χ
+(possibly empty) hypersurface in T for all Q ⊆ P . One can show that these two
+notions of non-degenerate coincide. That is, X = X ◦ is non-degenerate if and only
+if X ◦ = X ∩ T is non-degenerate. The key point in proving this equivalence is the
+fact that
+
+(5)                             {fQ = 0} ∼
+                                         = (X ∩ TQ ) × (C∗ )d−dim Q .
+
+  Recall that G acts on M and leaves P invariant ‘up to translation’. There is an
+induced action of G on Y via toric morphisms satisfying g ∗ L ∼
+                                                              = L for all g ∈ G. Let
+24                                   ALAN STAPLEDON
+
+Γ(Y, L)G ⊆ Γ(Y, L) denote the sub-linear system of G-invariant sections of L. The
+following result is proved in [36] using the theory of mixed Hodge structures.
+
+Theorem 7.7. [36] With the notation above, if there exists a G-invariant non-
+degenerate hypersurface with Newton polytope P , then ϕ[t] is effective. In particular,
+this assumption holds if the linear system Γ(Y, L)G on Y is base point free.
+
+Remark 7.8. The second statement of this theorem is an easy application of
+Bertini’s theorem (see Corollary 10.9 and Remark 10.9.2 in [17]). In order to com-
+pute examples, we give the following condition that, using (5), one can show is
+equivalent to the condition that Γ(Y, L)G is base point free: for each face Q ⊆ P ,
+the linear system
+                X
+(6)           {   au χu | au = au′ if u, u′ lie in the same GQ -orbit}
+                u∈Q∩M
+
+on T is base point free, where GQ denotes the stabilizer of Q.
+
+Remark 7.9. Continuing with the notation of Remark 7.8 above, observe that in
+order to guarantee the existence of a G-invariant non-degenerate hypersurface, it is
+enough to check condition (6) holds for faces Q ⊆ P with dim Q > 1. Indeed, if Q is
+a vertex, then the condition holds automatically since the non-zero elements of the
+linear system define the empty hypersurface in T . If dim Q = 1, then we claim that
+an element (and hence a non-empty open subset) of the linear system (6) defines
+a smooth hypersurface in T . This follows since TQ ∼
+                                                   = C∗ = Spec C[t±1 ], and there
+exists an isomorphism T ∼= C∗ × (C∗ )d−1 such that (6) is isomorphic to a sub-linear
+             Ps                                                       P
+system of { i=0 ai ti = 0}. The claim follows since the polynomial { si=0 ti = 0}
+has s distinct roots.
+
+     The following corollary is immediate from the above two remarks.
+
+Corollary 7.10. If every face Q of P with dim Q > 1 contains a lattice point that
+is GQ -fixed, where GQ denotes the stabilizer of Q, then ϕ[t] is effective.
+
+Remark 7.11. The existence of a G-fixed lattice point is not necessary for ϕ[t] to be
+effective. For example, if G = Symd+1 acts on Zd+1 via the standard representation
+and P is the convex hull of the basis vectors e0 , . . . , ed , then P has no G-fixed lattice
+points and ϕ[t] = 1 by Proposition 6.1.
+
+     We have the following two applications.
+
+Corollary 7.12. If dim P = 2 and P contains a G-fixed lattice point, then ϕ[t] is
+effective.
+                            EQUIVARIANT EHRHART THEORY                                  25
+
+Proof. This follows immediately from Corollary 7.10.                                    
+
+Remark 7.13. The above corollary is false if dim P > 2 by Example 7.5 (and
+Example 7.6).
+
+  The corollary below should be compared with Remark 7.2.
+
+Corollary 7.14. If the order of G divides m, then ϕmP [t] is effective.
+
+Proof. As in the proof of Lemma 5.4, fix a face Q of P and let {vi | i ∈ ι} denote
+                                                1 P
+a GQ -orbit of Q ∩ M . The rational point vι = |ι|  i∈ι vi is GQ -fixed and mvι is a
+lattice point if |ι| divides m. Finally note that |ι| divides |GQ | that divides |G|, and
+apply Corollary 7.10.                                                                   
+
+Example 7.15. In Example 7.5, G = Z/2Z, dim P = 2, and we see that ϕmP [t] is
+effective if and only if m is an even, positive integer.
+
+Example 7.16. We say that the action of G on P is proper if for any proper face
+Q of P and any element g in the stabilizer GQ of Q, g fixes Q pointwise (cf. [40,
+Section 1]). In this case, if P contains the origin then one verifies that Pg is a lattice
+polytope for all g in G, and ϕ[t] is effective by Corollary 7.10. For an example, we
+refer the reader to Corollary 8.4.
+
+                        8. Group actions on cohomology
+
+  In this section we consider a class of polytopes for which ϕ[t] is effective and has
+a natural geometric interpretation. We continue with the notation of Section 4,
+Section 5 and Section 6.
+  Let △ be a smooth, G-invariant, d-dimensional fan in MR , and let X = X(△)
+denote the associated toric variety. Note that X has no odd cohomology, and the
+action of G on X induces a representation of G on H ∗ (X; C). If |△| denotes the
+support of △, then let ψ : |△| → R be the piecewise linear function with respect to
+△ that has value 1 at the primitive lattice points of the rays of △. Recall that P is
+reflexive if the origin is its unique interior lattice point, and every non-zero lattice
+point in M lies in the boundary of mP for some positive integer m.
+
+Proposition 8.1. With the notation above, if P = {v ∈ MR | ψ(v) ≤ 1} is convex,
+then P is a G-invariant lattice polytope and ϕi is isomorphic to the G-representation
+H 2i (X; C). In particular, if |△| = MR , then P is reflexive, and the multiplicities
+of a fixed irreducible representation in the representations ϕi form a symmetric,
+unimodal sequence.
+26                                         ALAN STAPLEDON
+
+Proof. We refer the reader to [8, Section 1] and [28] for basic facts on the equivariant
+cohomology of toric varieties. Let C[M ]△ denote the deformed group ring of △. It
+has a C-vector space basis {xv | v ∈ |△| ∩ M } and multiplication
+                       (
+               v   w       xv+w if v, w lie in a common cone in △
+              x ·x =
+                             0     otherwise.
+
+The action of G on the T -fixed points of X induces (via GKM localization) an
+action of G on the T -equivariant cohomology ring HT∗ X. In particular, there is
+a natural G-equivariant, graded isomorphism C[M ]△ ∼ = H ∗ (X; C) (in fact, both   T
+sides are naturally isomorphic to the complex Stanley-Reisner ring of △). Here
+C[M ]△ inherits a natural grading from ψ : |△| → R (see the above discussion),
+and we consider HT2m X to have degree m. In particular, the representation of G on
+HT2m (X; C) is isomorphic to χmP − χ(m−1)P for all positive integers m.
+  There is a natural G-invariant graded isomorphism H ∗ X ∼= H ∗ X ⊗H ∗ (pt), where
+                                                                         T                  T
+if N = Hom(M, Z), then HT∗ (pt) is naturally isomorphic to Sym• N . In particular,
+we have an isomorphism of graded, G-representations H ∗ (X; C) ∼  = H ∗ (X; C) ⊗
+                                                                               T
+Sym• NC . Here, if we fix a basis for M and g ∈ G acts on M via an integer matrix
+A, then g acts on N via the inverse transpose of A. If {λi } denote the eigenvalues
+of A, then the eigenvalues of A−1 are the conjugates {λi }. Since A is integer valued,
+we conclude that A and the inverse transpose of A have the same eigenvalues and
+hence we have an isomorphism of G-representations MC ∼ = NC . We conclude that
+we have the following equality in R(G)[[t]]
+
+                         X                     d
+                                               X                       X
+               (1 − t)         χmP t   m
+                                           =         H 2i (X; C)ti ·         Symm MC tm ,
+                         m≥0                   i=0                     m≥0
+
+and the result follows by Lemma 3.1. The second statement is well-known and
+follows from the fact that the Hard Lefschetz theorem holds when X is projective,
+and the observation that taking the cap product with a hyperplane class commutes
+with the action of G on the cohomology of X (see, for example, [33, p. 64]). Finally,
+if |△| = MR and P is convex, then P is reflexive by definition.                                 
+
+Remark 8.2. In the above proposition, the assumption that P = {v ∈ MR | ψ(v) ≤
+1} is convex is not essential. That is, with the notation above, one can easily extend
+the definition of ϕ[t] to the ‘star-shaped complex’ P = {v ∈ MR | ψ(v) ≤ 1}, and
+then the proof of Proposition 8.1 holds verbatim.
+
+     If R is a reduced, crystallographic root system of rank d, then the hyperplanes
+orthogonal to the roots of R determine a smooth, projective, d-dimensional fan △R
+                            EQUIVARIANT EHRHART THEORY                                    27
+
+in the weight lattice M of R, called the Coxeter fan of R. The associated toric
+variety XR = XR (△R ) is the normalization of the closure of a generic torus orbit in
+the homogeneous space G/B associated to R, and the induced action of the Weyl
+group W on the cohomology H ∗ (XR ; C) has been studied by Procesi [30], Stanley
+[34, p. 529], Dolgachev, Lunts [11], Stembridge [40, 39] and Lehrer [23].
+
+Remark 8.3. Using an intricate case-by-case argument, Stembridge gave a de-
+                                     ∗ (X ; C) as an explicit (ungraded) permutation
+scription of the W -representation H D   R                     E
+                                       Pd      2i (X ; C)ti , 1 = (1+t)d (see the proof
+representation [40], and proved that     i=0 H      R
+of Lemma 3.2 in [40]). Lehrer proved that the sign representation of W does not
+appear in H ∗ (XR ; C) [23, Theorem 3.5 (iii)], and gave a formula for the multiplicity
+of the reflection representation MC in H 2i (XR ; C) [23, Corollary 4.6].
+
+  With the notation above, let G = W and consider the action ρ : W → GL(M ).
+Let ψ : MR → R be the piecewise linear function with respect to △R that has value
+1 at the primitive lattice points of the rays of △R , and let P = PR = {v ∈ MR |
+ψ(v) ≤ 1}. The action of W on P is proper in the sense of Example 7.16, and for
+every w in W , △R restricts to a non-singular fan △w
+                                                   R in the subspace M
+                                                                       w of M
+                                                                             R
+fixed by w (see Section 2 in [40]). Moreover, Pw = {v ∈ M w | ψ w (v) ≤ 1}, where
+ψ w = ψ|M w is the piecewise linear function that has value 1 at the primitive lattice
+points of the rays of △w
+                       R.
+  We recover the character formula for the graded W -representation H ∗ (XR ; C)
+due to Procesi, Dolgachev and Lunts, and Stembridge [40, Corollary 1.6].
+                                              P
+Corollary 8.4. With the notation above, ϕ[t] = di=0 H 2i (XR ; C)ti , and
+                                        h△wR (t) det(I − ρ(w)t)
+                            ϕ[t](w) =                     w     .
+                                             (1 − t)dim M
+                               Pd         2i (X ; C)ti follows immediately from Proposi-
+Proof. The fact that ϕ[t] =       i=0 H        R
+tion 8.1 (and Remark 8.2). By Remark 2.2 and Lemma 5.2,
+            ϕ[t](w)          X             X                   h△wR (t)
+                           =   χmP (w)tm =     fPw (m)tm =                  .
+    (1 − t) det(I − ρ(w)t)                                 (1 − t)dim Pw +1
+                               m≥0                  m≥0
+
+                                                                                          
+
+Remark 8.5. With the notation above, if R is irreducible, then P = {v ∈ MR |
+ψ(v) ≤ 1} is convex if R has type A, B, C or D. On the other hand, as explained
+to the author by Dave Anderson, P is not convex when R = G2 .
+
+Remark 8.6. If {s1 , . . . , sd } denotes a set of simple reflections in W , then the length
+l(w) of an element w in W is the minimum length of any factorization w = si1 · · · sir ,
+28                                  ALAN STAPLEDON
+
+and the descent set of w is D(w) = {i | l(wsi ) < l(w)}. It is a theorem of Björner
+[6, Theorem 2.1] that
+                                              X
+                                  h△R (t) =         t|D(w)| .
+                                              w∈W
+In particular, if R = Ad , then th△R (t) is the dth Eulerian polynomial (cf. Section 9).
+
+     We refer the reader to [40] for explicit computations of the characters ϕ[t].
+
+Example 8.7. If R = Ad , then W = Symd+1 acts on M = Zd+1 /Z(1, . . . , 1) by
+permuting coordinates, and P is the reflexive polytope with vertices given by the
+images of {ei1 + · · · + eil | i1 < · · · < il , 1 ≤ l ≤ d − 1} in Zd+1 . We consider this
+example in more detail in Section 9 (cf. Remark 9.4).
+
+Example 8.8. If R = Bd (or R = Cd ), then W is the group of signed permutations,
+and the image of W → GLd (Z) consists of all matrices with entries in {0, ±1}, and
+precisely one non-zero element in each row and column. In this case, W may be
+interpreted as the full symmetry group of the hypercube P = [−1, 1]d .
+
+                          9. Symmetries of the hypercube
+
+     The goal of this section is to explicitly describe the equivariant Ehrhart theory of
+the d-dimensional hypercube. We continue with the notation of Section 4, Section 5
+and Section 6.
+  Let M = Zd and let P = [0, 1]d . The Ehrhart polynomial and h∗ -polynomial of
+                                                                   P
+P are well-known. That is, fP (m) = (m + 1)d and h∗ (t) = A(d; t) = d−1          i
+                                                                     i=0 A(d, i)t ,
+where A(d, i) is the number of permutations of d elements with i descents (see, for
+example, [1, p. 28]). The polynomial tA(d, t) is the dth Eulerian polynomial and
+its coefficients are called Eulerian numbers.
+     The full symmetry group of P is the Coxeter group of type Bd consisting of
+all signed permutations of d elements (cf. Example 8.8). More precisely, Bd acts
+faithfully on Cd and its image in GL(d) consists of all matrices with entries in
+{0, ±1}, and precisely one non-zero element in each row and column. In particular,
+we may view Symd as a subgroup of Bd . With the notation of Section 4, observe that
+Bd preserves the lattice M and leaves P invariant ‘up to translation’. Note that the
+diagonal matrix (−1, 1, . . . , 1) does not fix any lattice points, and hence Lemma 7.3
+implies that ϕ[t] is not a polynomial. We demonstrate this failure explicitly below
+for the square.
+
+Example 9.1. Let M = Z2 and let P be the convex hull of (0, 0), (1, 0), (0, 1) and
+(1, 1). The group G = B2 = σ, τ | σ 4 = τ 2 = 1, στ = τ σ 3 may be viewed as the
+                             EQUIVARIANT EHRHART THEORY                                    29
+
+subgroup of Sym4 generated by σ = (1234) and τ = (12)(34). It has 5 conjugacy
+classes {1}, {σ, σ 3 }, {σ 2 }, {τ, τ σ 2 } and {τ σ, τ σ 3 }. The group G acts linearly on M
+via
+                                            !                        !
+                                  0 −1                     −1 0
+                         σ 7→                   , τ 7→                   ,
+                                  1    0                    0    1
+with corresponding 1-dimensional representation det(ρ). If ǫ denotes the restriction
+of the sign representation of Sym4 to G, then
+
+                                                                      t2
+                      ϕ[t] = 1 + ǫ · det(ρ)t + (1 − ǫ · det(ρ))          .
+                                                                     1+t
+The subgroup Sym2 ⊆ B2 consists of the identity element and τ σ = (13). Observe
+that if we restrict to Sym2 , then ϕ[t] = 1 + t.
+
+Remark 9.2. If one considers the corresponding action of Bd on 2P , then ϕ[t] is
+effective and has an explicit geometric interpretation (Example 8.8).
+
+  For the remainder of the section, we consider the action of the symmetric group
+G = Symd ⊆ Bd . In this case, P is invariant under the action of G, and ρ : G →
+GL(M ) is the standard representation of the symmetric group (4). If g ∈ G has
+cycle type (µ1 , . . . , µr ), then Pg is isomorphic to an r-dimensional cube, and hence
+            X                                          Q
+                              m      A(r; t)    A(r; t) i (1 + t + · · · + tµi −1 )
+                  fPg (m)t =                  =              Q                      .
+                                   (1 − t)r+1         (1 − t) i (1 − tµi )
+            m≥0
+
+We conclude that
+                                            Y
+(7)                     ϕ[t](g) = A(r; t)       (1 + t + · · · + tµi −1 ).
+                                            i
+
+Recall from Section 8 that the Coxeter fan △Ad−1 is the fan determined by the
+hyperplanes associated with the root system Ad−1 , and Symd acts on the coho-
+mology H ∗ (XAd−1 ; C) of the associated (d − 1)-dimensional toric variety XAd−1 =
+XAd−1 (△Ad−1 ).
+
+Lemma 9.3. With the notation above, the representation ϕi is isomorphic to the
+representation of Symd on H 2i (XAd−1 ; C). In particular, the multiplicities of a fixed
+irreducible representation in the representations ϕi form a symmetric, unimodal
+sequence.
+
+Proof. This follows by comparing (7) with Corollary 8.4, using the fact that if g ∈ G
+                                                                        Q
+has cycle type (µ1 , . . . , µr ), then dim M g = r and det(I − ρ(g)t) = i (1 − tµi ). 
+30                                     ALAN STAPLEDON
+
+Remark 9.4. As explained to the author by Kalle Karu, Lemma 9.3 has the fol-
+lowing geometric explanation. The d! smooth cones
+
+        { ew(1) , ew(1) + ew(2) , · · · , ew(1) + ew(2) + · · · + ew(d) | w ∈ Symd } in Rd
+
+form a smooth fan Σ supported on (R≥0 )d , and Proposition 8.1 implies that ϕi is
+isomorphic to the representation H 2i (X(Σ); C) on the cohomology of the associated
+toric variety X(Σ). Moreover, the projection Rd → Rd /R(1, . . . , 1) is a morphism
+of fans from Σ to △Ad−1 (see Example 8.7), and induces an Symd -equivariant iso-
+morphism H ∗ (X(Σ)) ∼
+                    = H ∗ (XA ).     d−1
+
+
+Remark 9.5. The fact that ϕ[t] = td−1 ϕ[t−1 ] also follows the observation that 2P
+is a reflexive polytope and Corollary 6.9.
+
+     In fact, Stembridge proves that the representation H ∗ (XAd−1 ; C) is an explicit
+graded permutation representation [39].            We briefly recall his decomposition of
+H ∗ (XAd−1 ; C) into isotypic components, and refer the reader to [39, Section 4]
+for more details. Recall from Example 3.3 that the irreducible representations
+χλ of Symd are indexed by partitions λ of d. If Dλ denotes the Young diagram
+of λ, then a tableau T with shape λ is a function T : Dλ → N such that T
+is weakly increasing along rows and strictly increasing down columns. If mj (T )
+equals the number of times j appears in T , then we say that T is admissible if
+S + (T ) := {j ∈ Z>0 | mj (T ) > 0} = {1, 2, . . . , k} for some k ∈ N. A marked
+tableau is a pair (T, f ), where T is an admissible tableau and f : S + (T ) → N satis-
+                                                                          P
+fies 1 ≤ f (k) < mj (T ). The index of a marked tableau is ind(T, f ) = j∈S + f (j),
+and if λ = (d), then the pair (T, ∅), where T : Dλ → N is the zero function, is a
+marked tableau of index zero. Observe that if mj (T ) = 1 for some j ∈ S + (T ), then
+there are no marked tableaux (T, f ). For example, the marked tableaux correspond-
+ing to partitions of 2, with indices 0 and 1 respectively, are
+                                                           
+                          0 0   , f = ∅  ,   1 1   , f (1) = 1  ,
+
+and the marked tableaux corresponding to partitions of 3, with indices 0, 1, 1, 2
+and 1 respectively, are
+                                                         
+         0 0 0 , f = ∅ , 0 1 1 , f (1) = 1 , 1 1 1 , f (1) = 1 ,
+                                                                        !
+                                                    0 1
+                          1 1 1 , f (1) = 2 ,                , f (1) = 1 .
+                                                      1
+               Pd−1         i                                          λ    2i
+Let Pλ (t) =      i=0 pi,λ t , where pi,λ denotes the multiplicity of χ in H (XAd−1 ; C).
+                            EQUIVARIANT EHRHART THEORY                                 31
+
+Theorem 9.6. [39, Theorem 4.2] With the notation above, for any partition λ of
+d,
+                                             X
+                                  Pλ (t) =            tind(T,f ) ,
+                                             (T,f )
+
+where (T, f ) is summed over all marked tableaux of shape λ.
+
+     Stembridge also used the above theorem to give a combinatorial proof that the
+coefficients of Pλ (t) are symmetric and unimodal. For d ≤ 2r, observe that there are
+no marked tableaux of shape λ = (d−r, 1r ), and hence the corresponding irreducible
+                           V
+representations χ(d−r,1 ) = r χ(d−1,1) do not appear in H ∗ (XAd−1 ; C). In particular,
+                       r
+
+                             d
+the sign representation χ(1 ) does not appear for d ≥ 2 (cf. Remark 8.3). It is a
+result of Stembridge that P(d) (t) = (1 + t)d [40, Lemma 3.2], and a result of Lehrer
+that P(d−1,1) (t) = (d − 2)t(1 + t)d−3 [23, Theorem 4.5].
+     We summarize the results of this discussion in the following proposition.
+
+Proposition 9.7. If G = Symd acts on the M = Zd via the standard represen-
+tation and P = [0, 1]d , then ϕi is isomorphic to the representation of Symd on
+H 2i (XAd−1 ; C), where XAd−1 is the (d − 1)-dimensional smooth, projective toric va-
+riety associated to the Coxeter complex of Ad−1 . Moreover, ϕi is a permutation
+representation, and if we write
+                                             X
+                                  ϕ[t] =           Pλ (t)χλ ,
+                                           |λ|=d
+
+where {χλ | |λ| = d} are the irreducible representations of Symd , then the coefficients
+of Pλ (t) = td−1 Pλ (t−1 ) are unimodal, and
+                                           X
+                                  Pλ (t) =   tind(T,f ) ,
+                                             (T,f )
+
+where (T, f ) is summed over all marked tableaux of shape λ. In particular, P(d) (t) =
+(1 + t)d and P(d−1,1) (t) = (d − 2)t(1 + t)d−3 .
+
+     For example, ϕ[t] = 1 + t when d = 2, ϕ[t] = 1 + (2 + χ(2,1) )t + t2 when d = 3,
+and ϕ[t] = 1 + (3 + 2χ(3,1) + χ(2,2) )t + (3 + 2χ(3,1) + χ(2,2) )t2 + t3 when d = 4.
+
+Remark 9.8. If λ is a partition of n, then an (admissible) tableau T of shape λ is
+semi-standard if S + (T ) = {1, . . . , n}, and it is well known that dim χλ equals the
+number of semi-standard tableaux of shape λ. In particular, by considering dimen-
+sions of representations in Proposition 9.7, one obtains Stembridge’s refinement of
+the Eulerian numbers [39].
+32                                       ALAN STAPLEDON
+
+                      10. Applications to rational polytopes
+
+     In this section, we present an example to demonstrate how one can use the theory
+developed in the previous sections to explicitly describe the Ehrhart theory of certain
+classes of rational polytopes. We continue with the notation of Section 4, Section 5
+and Section 6.
+     Recall that the characters {χmP }m≥0 encode the Ehrhart theory of the rational
+polytopes Pg = {u ∈ P | g · u = u} for all g in G. More specifically, by Lemma 5.2,
+χmP (g) = fPg (m), where fPg (m) is the Ehrhart quasi-polynomial of Pg . In the case
+when P is a simplex, we have deduced an explicit formula for the generating series
+of fPg (m) (Proposition 6.1).
+     A rational polytope is a pseudo-integral polytope or PIP if its Ehrhart quasi-
+polynomial is a polynomial. The first examples of rational PIP’s in arbitrary di-
+mension were found by De Loera and McAllister in [10]. This work was extended
+later by McAllister and Woods in [24], who found PIP’s with arbitrary denominator
+(see Section 2) in all dimensions. Below we use our techniques to construct a new
+family of PIP’s.
+     Let G = Sym2n and consider the natural action of G on M = Z2n /Z(1, . . . , 1).
+That is, MC = χ(2n−1,1) is the quotient of the standard representation (4) by a
+1-dimensional invariant subspace. Let P be the standard reflexive simplex with
+vertices given by the images of the standard basis vectors e1 , . . . , e2n in Z2n . It is
+well known that h∗ (t) = 1 + t + · · · + t2n−1 , and hence Proposition 6.1 implies that
+ϕ[t] = 1 + t + · · · + t2n−1 . By Proposition 6.1, if g ∈ G has cycle type (µ1 , . . . , µr ),
+then Pg is isomorphic to the (r − 1)-dimensional simplex with vertices given by the
+images of
+       e1 + . . . + eµ1 eµ1 +1 + . . . + eµ1 +µ2      eµ +···+µr−1 +1 + · · · + eµ1 +···+µr
+                       ,                         ,..., 1                                    ,
+             µ1                   µ2                                  µr
+and
+                            X                      1 + t + · · · + t2n−1
+                                  fPg (m)tm =         Q           µi
+                                                                         .
+                            m≥0                          i (1 − t )
+
+For example, g = (12 . . . n) has cycle type (n, 1n ), and hence Pg is the n-dimensional
+rational polytope with denominator n and vertices given by the images of
+                                  e1 + . . . + en
+                                                  , en+1 , . . . , e2n .
+                                        n
+Moreover,
+                    X                    1 + t + · · · + t2n−1     1 + tn
+                          fPg (m)tm =                          =            .
+                                          (1 − tn )(1 − t)n      (1 − t)n+1
+                    m≥0
+                             EQUIVARIANT EHRHART THEORY                                 33
+
+                                                                            m+n       m
+In particular, Pg is a PIP with Ehrhart quasi-polynomial fPg (m) =           n     +   n .
+For n ≥ 2, note that the coefficient of t in the numerator 1 + tn is strictly less than
+the coefficient of tn , and hence the inequality (3) implies that fPg (m) is not the
+Ehrhart polynomial of a n-dimensional lattice polytope.
+
+
+                         11. Centrally symmetric polytopes
+
+  The goal of this section is to explicitly describe the equivariant Ehrhart theory of
+centrally symmetric polytopes. We continue with the notation of Section 4, Section 5
+and Section 6.
+  Let P be a d-dimensional lattice polytope in a lattice M of rank d. Let G = Z/2Z
+with generator σ, and let χ : G → C be the linear character sending σ to −1, so
+that the irreducible representations of G are {1, χ}. The polytope P is centrally
+symmetric if it is G-invariant with respect to the action of G on M in which σ
+acts via the diagonal matrix A = (−1, . . . , −1).
+  First observe that the origin is an interior lattice point of P , and hence Corol-
+lary 7.10 implies that ϕ[t] is effective. On the other hand, we claim that the polyno-
+mial ϕ[t] is determined by the h∗ -polynomial of P . Indeed, observe that Pσ = {0},
+and hence, by Lemma 5.2,
+
+           X                   X                    1          (1 + t)d
+                 χmP (σ)tm =         fPg (m)tm =       =                     .
+                                                   1−t   (1 − t) det(I − tA)
+           m≥0                 m≥0
+
+
+It easily follows that
+                                                        
+                                    h∗i + di    h∗i − di
+(8)                            ϕi =           +            χ.
+                                        2           2
+
+In particular, observe that the effectiveness of the representations ϕi is equivalent
+                             
+to the lower bound h∗i ≥ di . The latter lower bound was proved by Bey, Henk
+and Wills in [5, Remark 1.6]. As they observe, the lower bound may be deduced
+from results of Betke and McMullen [4, Theorem 2] and Stanley [33] (cf. [5, Remark
+1.6]), and equality is achieved when P is the d-dimensional cross-polytope (see the
+discussion below). Hence we deduce an alternative proof of this lower bound. In
+conclusion, we have established the following result.
+
+Corollary 11.1. With the notation above, if G = Z/2Z and P is a centrally sym-
+metric polytope, then ϕ[t] is effective, and the multiplicity of the trivial representa-
+                         
+tion in ϕi is at least di .
+34                                      ALAN STAPLEDON
+
+     Similarly, the representations χmP are determined by the Ehrhart polynomial
+fP (m). Indeed, L(m) = χmP is the polynomial
+                                 fP (m) + 1 fP (m) − 1
+                             L(m) =        +             χ.
+                                      2            2
+     In order to compute some explicit examples, we recall the classification of non-
+singular, centrally symmetric, reflexive polytopes by Klyachko and Voskresenskiı̆ in
+[22]. We note that these results have been extended by Ewald [13], Casagrande [9]
+and Nill [26]. Recall that a d-dimensional lattice polytope P in MR is reflexive if
+the origin is the unique interior lattice point of P and every non-zero lattice point
+in M lies in the boundary of mP for some positive integer m. We say that P is
+non-singular if, furthermore, the vertices of each facet of P form a basis for M .
+     Let {e1 , . . . , ed } be a lattice basis for M , and let V (2k, d) be the lattice polytope
+with vertices {±ei , ±(e1 + · · · + e2k ) | 1 ≤ i ≤ d} for 0 ≤ 2k ≤ d. The polytope
+V (0, d) is called the d-dimensional cross-polytope and, if d is even, then V (d, d)
+is called the Klyachko-Voskresenskiı̆ polytope or KV-polytope.
+
+Theorem 11.2. [22] The d-dimensional, non-singular, reflexive, centrally symmet-
+ric lattice polytopes are (up to unimodular transformation) precisely the polytopes
+V (2k, d) for 0 ≤ 2k ≤ d.
+
+     By Proposition 8.1, if P is a non-singular, reflexive centrally symmetric polytope,
+then ϕ[t] is a polynomial describing the representations of Z/2Z on the graded
+pieces of the cohomology of the toric variety associated to the fan over the faces
+of P . In particular, the multiplicities of a fixed irreducible representation in the
+representations ϕi form a symmetric, unimodal sequence. By (8), the unimodality
+of these sequences is equivalent to the inequalities
+                                                    
+                             ∗     ∗       d         d
+                            hi − hi−1 ≥       −          ,
+                                           i       i−1
+for 0 ≤ i ≤ d2 , which may also be deduced from [33].
+     Our next goal is to compute the representations explicitly in this case. Since
+V (2k, d) may be regarded as the free sum of V (2k, 2k) and d − 2k copies of the
+interval [−1, 1], it follows from Proposition 6.12 that
+
+                             ϕV (2k,d) [t] = ϕV (2k,2k) [t](1 + t)d−2k .
+
+By the above discussion, it remains to compute the h∗ -polynomial of a KV-polytope.
+If △ denotes the fan over the faces of V (2k, 2k), then Remark 2.2 implies that
+                                                     2k
+                                                     X
+                        h∗V (2k,2k) (t) = h△ (t) =         fi−1 ti (1 − t)2k−i ,
+                                                     i=0
+                                 EQUIVARIANT EHRHART THEORY                                35
+
+where fi−1 equals the number of faces of V (2k, 2k) of dimension i − 1, and f−1 = 1.
+                                                      i                        P
+It follows from Section 3 in [9] that fi−1 = 2k+1  i  2 for 0 ≤ i ≤ k, and i h∗i =
+                   
+fd−1 = (2k + 1) 2k                  ∗             2              ∗              4    3
+                 k . For example, hV (2,2) (t) = t + 4t + 1 and hV (4,4) (t) = t + 6t +
+16t2 + 6t + 1.
+                                 Pd        i
+  For any d, let Td (t) =     i=0 T (d, i)t be the symmetric polynomial of degree d
+                                                P            j j
+with T (d, i) equal to the coefficent of ti in dj=0 d+1   j 2 t (1 − t)
+                                                                        d−j for 0 ≤ i ≤ d .
+                                                                                           2
+                                                                                 
+In particular, if d = 2k, then Td (t) = h∗V (2k,2k) (t) and Td (1) = (2k + 1) 2k
+                                                                              k    . Here we
+     2k
+        
+set k = 1 if k = 0. The following lemma shows that the coefficients T (d, i) may
+be interpreted as partial sums of rows of Pascal’s triangle.
+
+Lemma 11.3. With the notation above, if i < d2 , then
+
+                         T (d, i) = T (d − 1, i) + T (d − 1, i − 1),
+
+and if d = 2k, then
+                                                                           
+                                                                         2k
+                         T (2k, k) = 2T (2k − 1, k − 1) +                     .
+                                                                         k
+                             Pi        d+1
+In particular, T (d, i) =        j=0    j   for 0 ≤ i ≤ d2 .
+
+Proof. For 0 ≤ i < d2 , T (d, i) is equal to the coefficent of ti in
+                             d  
+                             X            
+                                 d      d
+                               (   +         )2j tj (1 − t)d−j
+                                 j     j−1
+                             j=0
+
+
+                       d−1  
+                       X                                       X
+                                                               d−1     
+                            d       j j         d−1−j                d j j
+           = (1 − t)               2 t (1 − t)          + 2t            2 t (1 − t)d−1−j
+                             j                                       j
+                       j=0                                     j=0
+
+                                          d−1  
+                                          X    d
+                             = (1 + t)               2j tj (1 − t)d−1−j .
+                                                 j
+                                          j=0
+
+Hence T (d, i) = T (d − 1, i) + T (d − 1, i − 1), as desired. It follows that if d is odd,
+then Td (1) = 2Td−1 (1), and if d = 2k is even, then T2k (1) = 2T2k−1 (1) − 2T (2k −
+1, k − 1) + T (2k, k). On the other hand, by the above discussion, if d = 2k, then
+                      
+T2k (1) = (2k + 1) 2kk , and we deduce the equality
+                                                                           
+                                                    2k                 2k − 2
+         T (2k, k) = 2T (2k − 1, k − 1) + (2k + 1)      − 4(2k − 1)            .
+                                                     k                  k−1
+                                                    
+One verifies that the latter two terms sum to 2k   k . The final statement now follows
+by a simple induction argument.                                                            
+36                                        ALAN STAPLEDON
+
+     Using the above lemma and induction, we deduce the following expressions for
+the h∗ -polynomials of the KV-polytopes
+                        k 
+                        X                                 k  
+                                                           X
+                            2k + 1 i                          2i i
+         ∗
+       hV (2k,2k) (t) =             (t + · · · + t 2k−i
+                                                        )=       t (1 + t)2(k−i) .
+                               i                              i
+                           i=0                                       i=0
+     We summarize the results of this discussion in the following proposition.
+
+Proposition 11.4. The d-dimensional, non-singular, reflexive, centrally symmet-
+ric lattice polytopes are (up to unimodular transformation) precisely the polytopes
+V (2k, d) for 0 ≤ 2k ≤ d, with h∗ -polynomials
+                                          X 2i
+                                          k
+                           ∗
+                          hV (2k,d) (t) =        (1 + t)d−2i ,
+                                              i
+                                               i=0
+and
+                           h∗V (2k,d) (t) + (1 + t)d       h∗V (2k,d) (t) − (1 + t)d
+                  ϕ[t] =                               +                               χ.
+                                      2                               2
+                         12. Open questions and conjectures
+
+     We end the paper by presenting some open problems and directions for future
+research. We continue with the notation of Section 4, Section 5 and Section 6.
+     Recall that the power series ϕ[t] is effective if all the virtual representations ϕi
+are effective representations. The main open problem is to characterize when ϕ[t] is
+effective. We have seen that if the toric variety Y and ample line bundle L associated
+to the G-invariant lattice polytope P admit a G-invariant non-degenerate hypersur-
+face, then ϕ[t] is effective, and, in particular, ϕ[t] is a polynomial (Theorem 7.7).
+We offer the following conjecture.
+
+Conjecture 12.1. With the notation above, the following conditions are equivalent
+        • (Y, L) admits a G-invariant non-degenerate hypersurface,
+        • ϕ[t] is effective,
+        • ϕ[t] is a polynomial.
+
+     Observe that the equivalence of the last two conditions in the above conjecture
+holds in dimension 2 by Corollary 6.7.
+     We have seen that if P is a simplex (Proposition 6.1), or if G = Symd and
+P = [0, 1]d (Proposition 9.7), then the representations ϕi are permutation repre-
+                                                                  P
+sentations. When ϕ[t] is effective, the ungraded character ϕ[1] = i ϕi has non-
+negative integer values (Proposition 6.4), and if G is cyclic of prime order, then
+this guarantees that ϕ[1] is a permutation representation. Moreover, Stembridge
+proved that the ϕ[1] is a permutation representation in the example of Corollary 8.4
+                             EQUIVARIANT EHRHART THEORY                               37
+
+(Remark 8.3). On the other hand, ϕ1 need not be a permutation representation,
+even when ϕ[t] is effective (Example 6.11).
+
+Conjecture 12.2. If ϕ[t] is effective, then ϕ[1] is a permutation representation.
+
+  If ϕ[t] is not a polynomial, then one can still define a rational character ϕ[1]
+(Lemma 6.3). We conjecture that ϕ[1] in fact takes (non-negative) integer values
+(cf. Proposition 6.4).
+
+Conjecture 12.3. For any g in G,
+                                 dim(Pg )! vol(Pg ) det(I − ρ(g))(M g )⊥
+                     ϕ[1](g) =
+                                                ind(Pg )
+is a non-negative integer.
+
+  We also offer the following conjecture on the appearance of the trivial represen-
+tation.
+
+Conjecture 12.4. If ϕ[t] is a polynomial and h∗i > 0, then the trivial representation
+occurs with non-zero multiplicity in ϕi .
+
+  It may also be interesting to consider the above conjecture in the special case when
+P contains a G-fixed lattice point in its interior (in this case, hi > 0 for 0 ≤ i ≤ d).
+The conjecture holds in all examples presented in this paper. In particular, it holds
+when P is a simplex by Proposition 6.1, and when dim P = 2 by Corollary 6.6 and
+Corollary 6.7.
+  Lastly, we list a number of possible directions for future research.
+     • Resolve the conjectures and questions above when G = Z/2Z.
+     • Consider the lower degree coefficients Li (m) in Section 5. Can one say
+          something about their minimal periods, even in the case when P is a simplex?
+     • What can one say about the asymptotic behavior of ϕmP [t] for m sufficiently
+          large and divisible (cf. Corollary 7.14, [3])?
+     • What can be deduced from the equivariant Riemann-Roch formula [16, Ap-
+          pendix I]? This was suggested to the author by Roberto Paoletti.
+     • Can one develop a natural equivariant version of weighted Ehrhart theory
+          [37]?
+     • Describe the equivariant Ehrhart theory of the permutahedron (cf. [29]).
+     • Compute the representations ϕ[t] when G is the full symmetry group of the
+          polytopes appearing in Proposition 11.4.
+38                                       ALAN STAPLEDON
+
+                                           References
+ 1. Matthias Beck and Sinai Robins, Computing the continuous discretely, Undergraduate Texts in
+     Mathematics, Springer, New York, 2007, Integer-point enumeration in polyhedra.
+ 2. Matthias Beck, Steven Sam, and Kevin Woods, Maximal periods of (Ehrhart) quasi-polynomials,
+     J. Combin. Theory Ser. A 115 (2008), no. 3, 517–525.
+ 3. Matthias Beck and Alan Stapledon, On the log-concavity of Hilbert series of Veronese subrings
+     and Ehrhart series, Math. Z. 264 (2010), no. 1, 195–207.
+ 4. Ulrich Betke and Peter McMullen, Lattice points in lattice polytopes, Monatsh. Math. 99 (1985),
+     no. 4, 253–265.
+ 5. Christian Bey, Martin Henk, and Jörg Wills, Notes on the roots of Ehrhart polynomials, Discrete
+     Comput. Geom. 38 (2007), no. 1, 81–98.
+ 6. Anders Björner, Some combinatorial and algebraic properties of Coxeter complexes and Tits
+     buildings, Adv. in Math. 52 (1984), no. 3, 173–212.
+ 7. Benjamin Braun, An Ehrhart series formula for reflexive polytopes, Electron. J. Combin. 13
+     (2006), no. 1, Note 15, 5 pp. (electronic).
+ 8. Michel Brion, Poincaré duality and equivariant (co)homology, Michigan Math. J. 48 (2000),
+     77–92, Dedicated to William Fulton on the occasion of his 60th birthday.
+ 9. Cinzia Casagrande, Centrally symmetric generators in toric Fano varieties, Manuscripta Math.
+     111 (2003), no. 4, 471–485.
+10. Jesús De Loera and Tyrrell McAllister, Vertices of Gelfand-Tsetlin polytopes, Discrete Comput.
+     Geom. 32 (2004), no. 4, 459–470.
+11. Igor Dolgachev and Valery Lunts, A character formula for the representation of a Weyl group
+     in the cohomology of the associated toric variety, J. Algebra 168 (1994), no. 3, 741–772.
+12. Eugène Ehrhart, Sur un problème de géométrie diophantienne linéaire. I. Polyèdres et réseaux,
+     J. Reine Angew. Math. 226 (1967), 1–29.
+13. Günter Ewald, On the classification of toric Fano varieties, Discrete Comput. Geom. 3 (1988),
+     no. 1, 49–54.
+14. William Fulton, Introduction to toric varieties, Annals of Mathematics Studies, vol. 131, Prince-
+     ton University Press, Princeton, NJ, 1993, , The William H. Roever Lectures in Geometry.
+15. William Fulton and Joe Harris, Representation theory, Graduate Texts in Mathematics, vol.
+     129, Springer-Verlag, New York, 1991, A first course, Readings in Mathematics.
+16. Victor Guillemin, Viktor Ginzburg, and Yael Karshon, Moment maps, cobordisms, and Hamil-
+     tonian group actions, Mathematical Surveys and Monographs, vol. 98, American Mathematical
+     Society, Providence, RI, 2002, Appendix J by Maxim Braverman.
+17. Robin Hartshorne, Algebraic geometry, Springer-Verlag, New York, 1977, Graduate Texts in
+     Mathematics, No. 52.
+18. Takayuki Hibi, Algebraic combinatorics of convex polytopes, Carslaw Publications, Australia,
+     1992.
+19. Askold Hovanskiı̆, Newton polyhedra, and toroidal varieties, Funkcional. Anal. i Priložen. 11
+     (1977), no. 4, 56–64, 96.
+20. Roger Howe, Asymptotics of dimensions of invariants for finite groups, J. Algebra 122 (1989),
+     no. 2, 374–379.
+                                  EQUIVARIANT EHRHART THEORY                                       39
+
+21. Irving Martin Isaacs, Character theory of finite groups, AMS Chelsea Publishing, Providence,
+      RI, 2006, Corrected reprint of the 1976 original [Academic Press, New York; MR0460423].
+22. Anton Klyachko and Valentin Voskresenskiı̆, Toroidal Fano varieties and root systems, Math.
+      USSR-Izv. 24 (1985), 221–244.
+23. Gustav Lehrer, Rational points and Coxeter group actions on the cohomology of toric varieties,
+      Ann. Inst. Fourier (Grenoble) 58 (2008), no. 2, 671–688.
+24. Tyrrell McAllister and Kevin Woods, The minimum period of the Ehrhart quasi-polynomial of
+      a rational polytope, J. Combin. Theory Ser. A 109 (2005), no. 2, 345–352.
+25. Ezra Miller and Bernd Sturmfels, Combinatorial commutative algebra, Graduate Texts in Math-
+      ematics, vol. 227, Springer-Verlag, New York, 2005.
+26. Benjamin Nill, Classification of pseudo-symmetric simplicial reflexive polytopes, Algebraic and
+      geometric combinatorics, Contemp. Math., vol. 423, Amer. Math. Soc., Providence, RI, 2006,
+      pp. 269–282.
+27. Roberto Paoletti, The asymptotic growth of equivariant sections of positive and big line bundles,
+      Rocky Mountain J. Math. 35 (2005), no. 6, 2089–2105.
+28. Sam Payne, Equivariant Chow cohomology of toric varieties, Math. Res. Lett. 13 (2006), no. 1,
+      29–41.
+29. Alexander Postnikov, Permutohedra, associahedra, and beyond, Int. Math. Res. Not. IMRN
+      (2009), no. 6, 1026–1106.
+30. Claudio Procesi, The toric variety associated to Weyl chambers, Mots, Lang. Raison. Calc.,
+      Hermès, Paris, 1990, pp. 153–161.
+31. Richard Stanley, Hilbert functions of graded algebras, Advances in Math. 28 (1978), no. 1,
+      57–83.
+32.            , Decompositions of rational convex polytopes, Ann. Discrete Math. 6 (1980), 333–342,
+      Combinatorial mathematics, optimal designs and their applications (Proc. Sympos. Combin.
+      Math. and Optimal Design, Colorado State Univ., Fort Collins, Colo., 1978).
+33.            , The number of faces of a simplicial convex polytope, Adv. in Math. 35 (1980), no. 3,
+      236–238.
+34.            , Log-concave and unimodal sequences in algebra, combinatorics, and geometry, Graph
+      theory and its applications: East and West (Jinan, 1986), Ann. New York Acad. Sci., vol. 576,
+      New York Acad. Sci., New York, 1989, pp. 500–535.
+35.            , Enumerative combinatorics. Vol. 1, Cambridge Studies in Advanced Mathematics,
+      vol. 49, Cambridge University Press, Cambridge, 1997, With a foreword by Gian-Carlo Rota,
+      Corrected reprint of the 1986 original.
+36. Alan Stapledon, Representations on the cohomology of hypersurfaces and mirror symmetry,
+      arXiv:1004.3446.
+37.            , Weighted Ehrhart theory and orbifold cohomology, Adv. Math. 219 (2008), no. 1,
+      63–88.
+38.            , Inequalities and Ehrhart δ-vectors, Trans. Amer. Math. Soc. 361 (2009), no. 10, 5615–
+      5626.
+39. John Stembridge, Eulerian numbers, tableaux, and the Betti numbers of a toric variety, Discrete
+      Math. 99 (1992), no. 1-3, 307–320.
+40                                       ALAN STAPLEDON
+
+40.          , Some permutation representations of Weyl groups associated with the cohomology of
+      toric varieties, Adv. Math. 106 (1994), no. 2, 244–301.
+41. Jenia Tevelev, Compactifications of subvarieties of tori, Amer. J. Math. 129 (2007), no. 4,
+      1087–1104.
+
+      Department of Mathematics, University of British Columbia, BC, Canada V6T 1Z2
+      E-mail address: astapldn@math.ubc.ca
+

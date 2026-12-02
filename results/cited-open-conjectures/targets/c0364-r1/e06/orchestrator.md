@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Turn the rank-eight displacement search into a finite decision procedure. Two reusable certificates suffice: one rules out a fourth-hive obstruction by dimension, and the other exhibits four hives. Neither requires guessing a displacement cutoff.",
+  "hypothesis": {
+    "idea": "Every integer hive in the remaining Horn-strict rank-eight region with at least three hives in its fiber either has three distinct feasible nonzero integer displacements, or has tangent span at most two and lineality at most one.",
+    "why": "Failure gives exactly three hives and either dimension at least three or a planar interior integer hive. Conversely, every counterexample has such a witness. The anchor must range over all integer hives, not just lexicographic extrema, so a planar interior witness cannot be missed.",
+    "compute": "Use an integer solver to select an anchor h and two distinct other hives at the same boundary. Write s for its nonnegative rhombus slacks and A for the slack map on boundary-fixed displacements. Compute the tangent cone from the zero slacks. If its span is at most two and its lineality at most one, block every anchor whose zero set contains this zero set: its tangent cone can only shrink. Otherwise enumerate LR hives exactly, stopping at four. If there are only three, return the triple, the three hives, and the exact dimension or interior certificate. If there are four, choose three distinct displacements u from h to other hives and block all anchors with slacks at least t coordinatewise, where t_r=max(0,max_u(−Au)_r). Start at wall cost 13 and reuse both kinds of clauses across lower costs. There are finitely many zero sets, and Dickson’s lemma precludes infinitely many four-hive rounds because each blocks every slack vector dominating its current one. Retain the clauses and final infeasibility certificate for audit."
+  }
+}

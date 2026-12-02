@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The unequal-degree sieve tested prescribed factors, so it could miss a split even in its smallest cases. Small totient gaps are a principled target for complete factorization; noncoprime equal-totient pairs provide a separate untested regime.",
+  "hypothesis": {
+    "idea": "Test three possibilities: an unexpected factor at a small nonzero totient gap, a small nonreciprocal unit factor outside the prime–semiprime family, or a trace factorization at equal totients with shared primes.",
+    "why": "If a candidate unit factor has a conjugate of modulus R>1, the cyclotomic product formula gives |φ(n)−φ(m)| log R ≤ 2 Σ_{j≥1} −log(1−R^(−j)). Thus a fixed factor can occur only within a bounded totient gap, even for arbitrarily large indices. At a nonzero gap Δ, stripping is exact and cheap: the full cyclotomic divisor of F=Φ_n+Φ_m is gcd(F,x^Δ−1), since F minus its reciprocal is (1−x^Δ) times the lower-degree summand, which is coprime to F.",
+    "compute": "1. For max(φ(n),φ(m))≤400, 0<Δ≤12 and squarefree gcd(n,m), strip by the gcd formula and factor the quotient over Q without restricting factor degree. 2. For nonreciprocal monic irreducible unit polynomials of degrees 4, 6 and 8, start with coefficient height ≤2 in degrees 4 and 6 and ≤1 in degree 8. At a modular root a of order >30000, hash Φ_j(a) against −Φ_i(a) for all indices 2 through 30000; test collisions by exact polynomial division. 3. For nonmirror equal-totient pairs with common totient ≤512 and nontrivial squarefree gcd, factor the trace sum with multiplicity; factor the reciprocal lift exactly whenever the interior-root test is inconclusive. For any hit, return the indices, the full cyclotomic divisor with multiplicities, and an exact splitting of the remainder into positive-degree factors."
+  }
+}

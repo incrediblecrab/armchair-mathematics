@@ -1,0 +1,1 @@
+{"id":"arXiv:1903.01338","confidence":"high","why":"In his 2019 paper An application of the Gyárfás path argument, Sivaraman proved the k−2 bound and conjectured the stronger k−3 bound for connected P_k-free graphs when k≥5."}
