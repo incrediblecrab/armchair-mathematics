@@ -12,7 +12,7 @@ then G contains a path P_{k+1}. θ₊(G) is the number of vertices of degree at 
 * k ≥ 9, every d ≥ k: K_{a,d} with a = ⌊(k-1)/2⌋, n = a + d.
 * k = 5, 6: K_{2,k} with d = k (θ₊ = 2 = bound).
 * k = 4: the double star with centres of degree 4 (n = 8, d = 4; θ₊ = 2 = bound).
-k = 7, 8 are refuted on paper (proof.md) but not here.
+k = 7, 8 are refuted in `K78.lean`, not here.
 -/
 
 open SimpleGraph Finset

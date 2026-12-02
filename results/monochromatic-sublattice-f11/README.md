@@ -2,7 +2,7 @@
 
 **Witness:** Every one of the 924 colourings of 2^[11] by size with six red sizes has a one-coloured sublattice with at least 7 members, so f(11) ≥ 7 > 6 = ⌈12/2⌉.
 
-**Already known.** f(11) ≥ 7, with the stronger bound f(n) ≥ (n+3)/2 for every odd n ≥ 11 and a refutation of Questions 9.2 and 9.3 of arXiv:2610.02833, was proved in Lean in the public repository the-omega-institute/trureturing: [issue #14535](https://github.com/the-omega-institute/trureturing/issues/14535) (October 8, 2026), settled by [pull request #14703](https://github.com/the-omega-institute/trureturing/pull/14703) (merged October 9, 2026). We found f(11) ≥ 7 independently on December 2, 2026; the Lean proof in `lean/` is our own independent check. This folder claims nothing new.
+**Already known.** f(11) ≥ 7, with the stronger bound f(n) ≥ (n+3)/2 for every odd n ≥ 11, refuting the second half of Question 9.3 of arXiv:2610.02833, was proved in Lean in the public repository the-omega-institute/trureturing: [issue #14535](https://github.com/the-omega-institute/trureturing/issues/14535) (October 8, 2026), settled by [pull request #14703](https://github.com/the-omega-institute/trureturing/pull/14703) (merged October 9, 2026). That pull request's title also claims Question 9.2, which concerns a different object, the number U(n, N) of union-closed families, and which it treats with a separate construction. Our result concerns only the second half of Question 9.3. We found f(11) ≥ 7 independently on December 2, 2026; the Lean proof in `lean/` is our own independent check. This folder claims nothing new.
 
 **In plain words:** Colour every subset of {1, …, n} red or blue. Erdős and Ulam asked how large a one-coloured family closed under union and intersection (a sublattice) must exist. A chain ∅ ⊂ {1} ⊂ {1, 2} ⊂ ⋯ has n + 1 members, so one colour always holds at least ⌈(n + 1)/2⌉ of them, and a recent paper asked whether that easy bound is always the exact answer. It is not: for n = 11 the easy bound is 6, but every colouring has a one-coloured sublattice with at least 7 members. A short written argument reduces the question to the 924 colourings that depend only on the size of a set, and a computer check finds such a sublattice in each of them. The same computation shows the easy bound is exact for every n up to 10, so 11 is the first n where it fails.
 
@@ -58,7 +58,7 @@ This part is needed only for f(n) = ⌈(n + 1)/2⌉ when n ≤ 10, not for f(11)
 
 The proof formalises the reduction above (steps 1 to 3). It then checks by `decide +kernel` that, for each colouring of the sizes 0, …, 11 with six sizes of each colour, one of the 158 explicit sublattices listed in the proof has all its sizes in one colour. The small values f(n) = ⌈(n + 1)/2⌉ for n ≤ 10 are not formalised.
 
-`MonochromaticSublattice/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build (`lean.yml`) on GitHub Actions, on this branch, December 2, 2026:
+`MonochromaticSublattice/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 ErdosUlam93.exists_big depends on: [propext, Classical.choice, Quot.sound]
@@ -111,8 +111,9 @@ Gate output on GitHub Actions (December 2, 2026): 20 of 20 checks passed.
   - Przemyslaw Chojecki's note ([ulam.ai/research/erdos1183.pdf](https://www.ulam.ai/research/erdos1183.pdf)), which treats ⌈(n + 1)/2⌉ as the trivial chain bound and asks for the order of growth;
   - an English translation of a chat transcript by Quanyu Tang and coauthors ([github.com/QuanyuTang/erdos-problem-1183](https://github.com/QuanyuTang/erdos-problem-1183)).
 
-  The transcript reports, from "small-scale brute force computation", f(1) = 1, f(2) = 2, f(3) = 2, f(4) = 3 and f(5) = 3. It says the authors were "testing whether they might in fact equal ⌈(n+1)/2⌉". Those values agree with ours. Nothing found goes beyond n = 5.
-- A web search for small values of f(n) and for Question 9.3 found nothing else.
+  The transcript reports, from "small-scale brute force computation", f(1) = 1, f(2) = 2, f(3) = 2, f(4) = 3 and f(5) = 3. It says the authors were "testing whether they might in fact equal ⌈(n+1)/2⌉". Those values agree with ours. The transcript goes no further than n = 5.
+- The answer was already in the-omega-institute/trureturing, [issue #14535](https://github.com/the-omega-institute/trureturing/issues/14535) (opened October 8, 2026) and [pull request #14703](https://github.com/the-omega-institute/trureturing/pull/14703) (merged October 9, 2026): f(11) ≥ 7 and f(n) ≥ (n + 3)/2 for every odd n ≥ 11, in Lean. Credited at the top.
+- An earlier web search for small values of f(n) and for Question 9.3 found nothing else; it missed the record above.
 
 ## Credit
 

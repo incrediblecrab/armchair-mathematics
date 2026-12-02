@@ -2,7 +2,7 @@
 
 **Witness:** LT(6, 6, 4, 3, 3, 1) = 64 < 88 = LT(6, 6, 4, 3, 2, 1), although (6,6,4,3,3,1) is (6,6,4,3,2,1) plus one box and both are wide.
 
-**Already known.** The same pair of shapes and the same counts, 64 against 88, were published as a counterexample to Conjecture 6.1 on November 27, 2026 in the public repository [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/main/targets/daugherty-2610.29291-conj6.1), verified there by exact computation. We found the pair independently on December 2, 2026. The Lean proof below, which builds on GitHub Actions with only the standard axioms, is our own independent machine check; this folder claims nothing new.
+**Already known.** Conjecture 6.1 was refuted on November 27, 2026 in the public repository [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/main/targets/daugherty-2610.29291-conj6.1), by exact computation. Its headline counterexample is the pair the paper itself names on page 12, (6, 5, 5, 3, 2, 1) to (6, 5, 5, 3, 3, 1), where the count drops from 56 to 32; our pair, 88 to 64, is listed there as an additional counterexample. We found the pair independently on December 2, 2026. The Lean proof below, which builds on GitHub Actions with only the standard axioms, is our own independent machine check; this folder claims nothing new.
 
 **In plain words:** A Latin tableau fills a staircase-like grid of boxes so that row i holds the numbers 1 to (its length), each exactly once, and no number repeats down a column. A recent paper guesses that lengthening one row other than the last by a single box never reduces the number of such fillings, as long as both shapes are of a balanced kind it calls "wide". A computer count finds two wide shapes of 22 and 23 boxes where adding one box takes the count from 88 down to 64. So the guess is false as stated.
 
@@ -47,7 +47,7 @@ The theorems:
 - `wide_lam` and `wide_mu`: both partitions are wide.
 - `not_conjecture61`: Conjecture 6.1 is false.
 
-`LatinTableaux/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit, compiled on GitHub Actions (December 2, 2026):
+`LatinTableaux/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 LatinTableaux61.LT_lam depends on: [propext, Classical.choice, Quot.sound]
@@ -77,7 +77,8 @@ This refutes Conjecture 6.1 only. Nothing is claimed about Conjecture 6.2, Conje
 - arXiv lists only v1 of 2610.29291 (October 21, 2026).
 - lefttosolve.com has no page for arxiv-2610.29291.
 - On lefttosolve2/open-math-agents the only mention of the id is pull request [#157778](https://github.com/lefttosolve2/open-math-agents/pull/157778). It concerns Latin fillings for the wide partition conjecture and the paper's Theorem 3.2 and Conjecture 6.3, not Conjecture 6.1.
-- A web search for the conjecture with "counterexample" found nothing on it.
+- kolinhuang0427/open-math-results, [targets/daugherty-2610.29291-conj6.1](https://github.com/kolinhuang0427/open-math-results/tree/main/targets/daugherty-2610.29291-conj6.1) (November 27, 2026): refutes Conjecture 6.1 by exact computation, with the paper's own pair (56 to 32) as its headline and our pair (88 to 64) among its additional counterexamples. Credited at the top.
+- An earlier web search for the conjecture with "counterexample" found nothing on it; it missed the record above.
 
 ## Credit
 

@@ -2,13 +2,13 @@
 
 **Witness:** n = 6, λ = (10, 8, 6, 4, 2, 0): the coefficient of s₍₆,₆,₆,₄,₄,₄₎ in P_λ(x₁, …, x₆; −t) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ [computation]; its t¹¹ coefficient is −1 [Lean].
 
-**Lean-validated.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; it builds on this branch with only the standard axioms (GitHub Actions run 46942061640). The full polynomial is a computation.
+**Lean-validated.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; it builds on GitHub Actions with only the standard axioms (`lean.yml` on main, run 46967257348). The full polynomial is a computation.
 
 **In plain words:** In 2014 Igor Makhlin asked about a polynomial P_λ(x₁, …, xₙ; t) in n variables, the Hall–Littlewood polynomial built from a sequence λ whose entries drop by at least 2 at each step. He asked whether, after replacing t by −t, every coefficient is a polynomial in t with nonnegative coefficients. Richard Stanley replied that something stronger seemed true: expanded in Schur polynomials, the coefficients should be polynomials in t with nonnegative coefficients. That stronger guess fails in six variables. For λ = (10, 8, 6, 4, 2, 0) the coefficient of the Schur polynomial s_(6,6,6,4,4,4) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. Makhlin's own, weaker question is not refuted.
 
 ## The statement
 
-**Igor Makhlin,** MathOverflow question [190646](https://mathoverflow.net/questions/190646), *On a positivity property of Hall–Littlewood polynomials* (posted December 13, 2014), read through the Stack Exchange API. The revised question reads: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant, in terms of gl_n weights). Next, consider the polynomial P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} … x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j))." He adds: "all parts are distinct, so no normalization is needed. I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of Λ_{ℂ[t]}."
+**Igor Makhlin,** MathOverflow question [190646](https://mathoverflow.net/questions/190646), *On a positivity property of Hall–Littlewood polynomials* (posted December 13, 2014), read through the Stack Exchange API. The revised question reads: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant, in terms of gl_n weights). Next, consider the polynomial P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} … x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j))." He adds that "This can, probably, be rightfully referred to as the Hall-Littlewood polynomial (all parts are distinct, so no normalization is needed)", and: "I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of Λ_{ℂ[t]}."
 
 So the polynomial has exactly n variables, n being the length of the sequence, and a last entry 0 is allowed after an entry of at least 2.
 
@@ -73,7 +73,7 @@ Gate output on GitHub Actions (December 2, 2026): 12 passed, 2 skipped. The sand
 
 The formal statement is Stanley's Schur-positivity claim only. Makhlin's monomial question is neither stated nor refuted.
 
-No `native_decide`, `sorry` or new axiom is used. `HallLittlewoodSchur/Audit.lean` fails the build otherwise. Its output on GitHub Actions (December 2, 2026), compiling the four modules as one file in the repository's Lean sandbox:
+No `native_decide`, `sorry` or new axiom is used. `HallLittlewoodSchur/Audit.lean` fails the build otherwise. Its output in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 HallLittlewoodSchur.vdm_mul_P depends on: [propext, Classical.choice, Quot.sound]

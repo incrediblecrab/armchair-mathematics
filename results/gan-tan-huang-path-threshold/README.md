@@ -1,8 +1,8 @@
-# A path threshold for connected graphs with many high-degree vertices
+# Partly known: a path threshold for connected graphs with many high-degree vertices fails for every k ≥ 4
 
 **Witness:** K₄,₉ with n = 13 and d = k = 9: θ₊ = 4 ≥ 254/73, the threshold, yet its longest path has 9 vertices, so there is no P₁₀.
 
-**The conjecture itself was already refuted.** [Pull request #32010 of the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/pull/32010), merged November 20, 2026, refutes Conjecture 1.7 with a 24-vertex witness, twelve days before our first counterexample. What we found no earlier record of, as of December 2, 2026, is the exact split below: false for every k ≥ 4, with a Lean proof for each such k, and true for k ≤ 3.
+**Partly known.** The conjecture was refuted before we found a counterexample. [Pull request #32010 of the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/pull/32010), merged November 20, 2026, twelve days before our first counterexample, refutes it with a 24-vertex witness at k = d = 8, proved in Lean, and gives a paper proof for the family k = d = 4t, n = 16t − 8 (t ≥ 2). The readout of [tangle-network/agent-eval](https://github.com/tangle-network/agent-eval/tree/main/benchmarks/claim-screen/2026-11-29/readout), recorded November 29, 2026, gives failures at k = d ∈ {4, 5, 6}, built from the extremal graphs of Li, Ma and Ning. What we found no earlier record of, as of December 2, 2026: failures for k = 7 and for every k ≥ 9 not divisible by 4, and a Lean proof for every k ≥ 4. The other half, that the conjecture holds for k ≤ 3, is easy.
 
 **In plain words:** A recent paper guesses a rule: if a connected network has enough well-connected hubs, it must contain a long chain of distinct nodes. A computer check finds a small network that has enough hubs but no long enough chain. It is four hubs, each linked to the same nine other nodes. So the rule is false as stated.
 
@@ -58,7 +58,7 @@ An exact SAT search (`src/sat_search.py` and `src/sat_search_long.py`, run on sa
 
 `GanTanHuang/K49.lean` checks K_{4,9} on its own. `GanTanHuang/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. All of them use exactly those three. The 14-vertex witness for k = 8 and the k ≤ 3 proof are not formalised.
 
-Audit output from a single-file build of the same content (`General.lean`, `K78.lean`, `K49.lean` and the audit) on lean-sandbox.yml, December 2, 2026:
+Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 GanTanHuang17.not_conjecture17At depends on: [propext, Classical.choice, Quot.sound]
@@ -96,6 +96,8 @@ K_{4,9} also meets the threshold of the earlier Question 1.6 of Paul Erdős, Ral
 - arXiv lists only v1 of 2611.22824 (November 17, 2026).
 - lefttosolve.com has no page for arxiv-2611.22824.
 - lefttosolve2/open-math-agents has no pull request, issue or file mentioning the id.
+- the-omega-institute/trureturing [pull request #32010](https://github.com/the-omega-institute/trureturing/pull/32010) (merged November 20, 2026; preregistered as issue #31996): a 24-vertex witness at k = d = 8, a clique on six vertices with three private leaves at each, with a Lean proof, and a paper proof for k = d = 4t, n = 16t − 8 for every t ≥ 2. Credited at the top.
+- The readout of [tangle-network/agent-eval](https://github.com/tangle-network/agent-eval/tree/main/benchmarks/claim-screen/2026-11-29/readout) (November 29, 2026) records the failure at k = d ∈ {4, 5, 6} as a correct counterexample that failed its novelty check, because the graphs are the published extremal graphs of Li, Ma and Ning. Credited at the top.
 - A web search for the conjecture with "counterexample" found nothing beyond the paper and the earlier paper of Li, Ma and Ning, [arXiv:2102.04367](https://arxiv.org/abs/2102.04367).
 
 ## Credit

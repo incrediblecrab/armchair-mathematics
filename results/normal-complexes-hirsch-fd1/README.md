@@ -52,7 +52,7 @@ The theorem is `NormalHirsch.not_question93 : ¬ Question93`. Purity, the vertex
 
 As checks of the definitions in the same file (not in the package), fd = 1 for the paper's own non-normal complex of Remark 4.3, which agrees with the paper, ∆ itself is not flag, a full triangle has fd = 0 and its boundary has fd = 1. Two planted false claims, fd(∆) = 0 and a level function that never increases along an edge, are rejected.
 
-`NormalHirsch/Audit.lean` fails the build if the theorem depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Audit output from a single-file build of the same content on lean-sandbox.yml, December 2, 2026:
+`NormalHirsch/Audit.lean` fails the build if the theorem depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
@@ -62,13 +62,13 @@ NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
 
 This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example. The sentence after the question discusses 3-dimensional complexes, and the authors may have intended d ≥ 4. For normal 3-dimensional complexes with fd = 1 the question remains open: the paper's bounds there are n − 7 (for n ≥ 14) and 2(n − 4), and nothing here improves them.
 
-The paper itself works with d = 3. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 their normal complexes M_{n,3} have diameter 3 or 4. We found no normal 2-dimensional complex beyond the Hirsch bound in the paper or in the sources below. Small triangulated surfaces with this property could still be on record somewhere we did not look.
+The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 the normal complexes M_{n,d} with fd = 1 are defined for every d ≥ 3, and for d = 3 their diameter is 3 (n = 8) or 4 (n ≥ 9), within the Hirsch bound. We found no normal 2-dimensional complex beyond the Hirsch bound in the paper or in the sources below. Small triangulated surfaces with this property could still be on record somewhere we did not look.
 
 ## Prior work checked (December 2, 2026)
 
 - arXiv lists only v1 of 2611.08071 (November 5, 2026).
 - lefttosolve.com's page arxiv-2611.08071 states the paper's Conjecture 7.1 on flag layered families, not Question 9.3.
-- The two pull requests for the id on lefttosolve2/open-math-agents, [#47925](https://github.com/lefttosolve2/open-math-agents/pull/47925) (merged) and [#112799](https://github.com/lefttosolve2/open-math-agents/pull/112799) (closed), concern Conjecture 7.1.
+- The three pull requests for the id on lefttosolve2/open-math-agents, [#47925](https://github.com/lefttosolve2/open-math-agents/pull/47925) (merged), [#112799](https://github.com/lefttosolve2/open-math-agents/pull/112799) (closed) and [#183648](https://github.com/lefttosolve2/open-math-agents/pull/183648) (opened December 2, 2026), concern Conjecture 7.1.
 - A web search for the question with "counterexample" found nothing on it. The survey by Francisco Santos ([arXiv:1307.5900](https://arxiv.org/abs/1307.5900)) does not treat this case.
 - A search for Hirsch-type diameter bounds on triangulated surfaces with boundary found the pseudomanifold constructions of Francisco Criado and Francisco Santos ([arXiv:1603.06238](https://arxiv.org/abs/1603.06238)). We did not check whether those are normal. It found no normal surface example.
 

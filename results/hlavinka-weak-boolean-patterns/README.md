@@ -47,7 +47,7 @@ The theorems:
 - `not_isPatternAvoidanceCondition_three`: weak 3-booleanness is not a pattern avoidance condition.
 - `not_conjecture55`: Conjecture 5.5 is false.
 
-`HlavinkaWeakBoolean/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit, compiled on GitHub Actions (December 2, 2026):
+`HlavinkaWeakBoolean/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 Hlavinka55.weakBoolean_w depends on: [propext, Classical.choice, Quot.sound]
