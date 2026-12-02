@@ -38,11 +38,11 @@ def search(q, n=40):
             break
         time.sleep(10 * (attempt + 1))
     else:
-        return []
+        return None  # the search itself failed (network or rate limit): not the same as no results
     try:
         works = json.loads(r.stdout)["results"]
     except (json.JSONDecodeError, KeyError):
-        return []
+        return None
     out = []
     for w in works:
         arx = ""
@@ -95,8 +95,11 @@ def make(cid):
     statement = (base / ("statement-corrected.md" if (base / "statement-corrected.md").exists() else "statement.md")).read_text()
     qs = first_json(auto.ask("Below is a mathematical statement that a research team will try to refute by finding an explicit counterexample. Write six plain keyword search queries (three to eight words each, no operators or quotes) for a scholarly search engine that would find papers whose constructions, families, computations or techniques could produce a counterexample, or papers that study this statement or close relatives. Output only a JSON list of six query strings.\n\n===== STATEMENT =====\n" + statement, rd / "queries.md", "high"), "[") or []
     seen, corpus = {"arXiv:" + strip_version(spec["arxiv_id"])}, []
-    for q in qs[:6]:
-        for e in search(q):
+    results = [search(q) for q in qs[:6]]
+    if not qs or any(r is None for r in results):
+        return None  # retried on the next phase-2 pass; nothing is recorded
+    for res in results:
+        for e in res:
             k = strip_version(e["id"]) if e["arxiv"] else e["id"]
             if k not in seen:
                 seen.add(k)
