@@ -2,7 +2,7 @@
 
 **Witness:** (N, k, a, b) = (30, 3, 7, 10): the double quotient has coefficient −1 at q¹¹.
 
-**Already known.** Mirzavaziri and Yaqubi's Problem 7.2 was answered negatively, with the same witness (N, k, a, b) = (30, 3, 7, 10) and the coefficient −1 at q^11, an infinite family N = 30 + 420m, and a Lean proof, in the public repository the-omega-institute/trureturing: [issue #21322](https://github.com/the-omega-institute/trureturing/issues/21322) (October 25, 2026), settled by [pull request #22568](https://github.com/the-omega-institute/trureturing/pull/22568) (merged October 27, 2026). We found the witness independently on December 2, 2026. The Lean proof below is our own independent check of that known answer; this folder claims nothing new.
+**Already known.** Mirzavaziri and Yaqubi's Problem 7.2 was answered negatively, with the same witness (N, k, a, b) = (30, 3, 7, 10) and the coefficient −1 at q^11, with a Lean proof for N = 30, in the public repository the-omega-institute/trureturing: [issue #21322](https://github.com/the-omega-institute/trureturing/issues/21322) (October 25, 2026), settled by [pull request #22568](https://github.com/the-omega-institute/trureturing/pull/22568) (merged October 27, 2026). The same record proposes the family N = 30 + 420m, checked by exact computation for m = 0, …, 20 and m = 100; its general form is left open there and is not in its Lean proof. We found the witness independently on December 2, 2026. The Lean proof below is our own independent check of that known answer; this folder claims nothing new.
 
 **In plain words:** Some polynomials built from q-binomial coefficients turn out to have almost all coefficients positive, with exactly two −1s near the ends. A recent paper asks whether a simple condition, that an intermediate polynomial's coefficients never decrease up to its middle, always guarantees this pattern. A computer check finds a case, N = 30, k = 3, a = 7, b = 10, where the condition holds but four −1s appear instead of two. So the answer to that question is no.
 
@@ -43,7 +43,7 @@ Each reading choice (the stronger hypothesis, the weaker conclusion, the restric
 - [30 3]_q = [7]_q · U, with U weakly increasing from u₁ to u₃₈ and deg U = 75;
 - U = [10]_q · P, with deg P = 66 and coefficient −1 at q¹¹.
 
-Because ℤ[X] is a domain, any P allowed by the question equals this one. `QBinomialDoubleQuotient/Audit.lean` fails the build if the theorem depends on `sorryAx` or on any axiom other than the three standard ones. Output of the audit, on GitHub Actions (lean-sandbox.yml, December 2, 2026):
+Because ℤ[X] is a domain, any P allowed by the question equals this one. `QBinomialDoubleQuotient/Audit.lean` fails the build if the theorem depends on `sorryAx` or on any axiom other than the three standard ones. Output of the audit in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 QBinomial72.not_question72 depends on: [propext, Classical.choice, Quot.sound]
@@ -70,7 +70,8 @@ The paper's Section 7 reports a computer search over all N ≤ 45 that found exc
 - arXiv lists only v1 of 2610.19249 (October 13, 2026).
 - lefttosolve.com has no page for arxiv-2610.19249.
 - lefttosolve2/open-math-agents has no pull request or file mentioning the id. Its only hit is issue [#160181](https://github.com/lefttosolve2/open-math-agents/issues/160181), which concerns a different conjecture of Mona Gatzweiler and Christian Krattenthaler.
-- A web search for the problem with "counterexample" found nothing on it.
+- The answer was already in the-omega-institute/trureturing, [issue #21322](https://github.com/the-omega-institute/trureturing/issues/21322) (opened October 25, 2026) and [pull request #22568](https://github.com/the-omega-institute/trureturing/pull/22568) (merged October 27, 2026): the same witness, with a Lean proof for N = 30. Credited at the top.
+- An earlier web search for the problem with "counterexample" found nothing on it; it missed the record above.
 
 ## Credit
 
