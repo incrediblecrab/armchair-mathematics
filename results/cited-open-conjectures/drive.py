@@ -5,7 +5,7 @@
   python3 -I drive.py prep SLUG...            reader and recall probe only: targets/SLUG/statement.md and probe.md, to be read by a person before any run
   python3 -I drive.py reps SLUG N             make replicate folders targets/SLUG-r1..rN that share the base folder's checked statement
   python3 -I drive.py one DIR                 run the pipeline on one replicate folder (resumable)
-  python3 -I drive.py schedule QUEUE K        keep K replicate processes running from QUEUE (one folder per line), resumable; stops when QUEUE is done
+  python3 -I drive.py schedule QUEUE K        keep K replicate processes running from QUEUE (one folder per line), resumable; stops when QUEUE is done. K is re-read from .state/k if present; replicates already run by another process are skipped and counted
   python3 -I drive.py sandbox|search|lean F   run one checking file on sandbox.yml (300 s), search.yml (25 min) or lean-sandbox.yml (30 min); print its output
 
 The prompts, roles, actions and budgets are auto.py's, unchanged. Three infrastructure changes only, all in this file:
@@ -191,11 +191,16 @@ def main(argv):
                 if pr.poll() is not None:
                     print(time.strftime("%H:%M"), "finished", name, pr.returncode, flush=True)
                     del running[name]
-            pending = [n for n in todo if n not in running and not (HERE / "targets" / n / "FINAL.md").exists()]
-            if not pending and not running:
+            # a replicate already being run by another process (an earlier scheduler that was restarted) is busy, and counts toward K
+            busy = [n for n in todo if n not in running and subprocess.run(["pgrep", "-f", "drive.py one " + str(HERE / "targets" / n) + "$"], capture_output=True).returncode == 0]
+            kf = HERE / ".state" / "k"
+            if kf.exists():
+                k = int(kf.read_text().strip())
+            pending = [n for n in todo if n not in running and n not in busy and not (HERE / "targets" / n / "FINAL.md").exists()]
+            if not pending and not running and not busy:
                 print("queue done", flush=True)
                 return
-            while pending and len(running) < k:
+            while pending and len(running) + len(busy) < k:
                 n = pending.pop(0)
                 log = open(HERE / "targets" / n / "run.log", "a")
                 running[n] = subprocess.Popen([sys.executable, "-I", str(HERE / "drive.py"), "one", str(HERE / "targets" / n)], stdout=log, stderr=subprocess.STDOUT)
