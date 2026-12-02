@@ -1,10 +1,10 @@
-# Already known: Latin tableaux counts are not monotone under removing a box
+# Already known: adding a box to a row other than the last can lower the Latin tableaux count
 
 **Witness:** LT(6, 6, 4, 3, 3, 1) = 64 < 88 = LT(6, 6, 4, 3, 2, 1), although (6,6,4,3,3,1) is (6,6,4,3,2,1) plus one box and both are wide.
 
 **Already known.** The same pair of shapes and the same counts, 64 against 88, were published as a counterexample to Conjecture 6.1 on November 27, 2026 in the public repository [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/tree/main/targets/daugherty-2610.29291-conj6.1), verified there by exact computation. We found the pair independently on December 2, 2026. The Lean proof below, which builds on GitHub Actions with only the standard axioms, is our own independent machine check; this folder claims nothing new.
 
-**In plain words:** A Latin tableau fills a staircase-like grid of boxes so that row i holds the numbers 1 to (its length), each exactly once, and no number repeats down a column. A recent paper guesses that lengthening one row by a single box never reduces the number of such fillings, as long as both shapes are of a balanced kind it calls "wide". A computer count finds two wide shapes of 22 and 23 boxes where adding one box takes the count from 88 down to 64. So the guess is false as stated.
+**In plain words:** A Latin tableau fills a staircase-like grid of boxes so that row i holds the numbers 1 to (its length), each exactly once, and no number repeats down a column. A recent paper guesses that lengthening one row other than the last by a single box never reduces the number of such fillings, as long as both shapes are of a balanced kind it calls "wide". A computer count finds two wide shapes of 22 and 23 boxes where adding one box takes the count from 88 down to 64. So the guess is false as stated.
 
 ## The statement
 
