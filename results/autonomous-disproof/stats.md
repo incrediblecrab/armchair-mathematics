@@ -2,6 +2,58 @@
 
 Counts for the autonomous-disproof work, as of December 1, 2026 (about 19:00 Eastern). Runs still in progress (ten version-2 replicates on the Caiolo–Ferroni–Hoster conjecture, and its think-only swarm) will change these numbers; [status.md](status.md) is regenerated from the runs' own files by `status.py`.
 
+## At a glance
+
+The human disproof this work rediscovers is [1337isnot1337/solved-conjectures, results/caiolo-ferroni-hoster](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster) (Cinna Davis, November 24, 2026); [comparison.md](../caiolo-ferroni-hoster-ai-rediscovery/comparison.md) sets the two side by side. The tables below give the same numbers as these charts.
+
+**Runs that found a verified counterexample, by group (percent).** Caiolo–Ferroni–Hoster conjecture: version 1, 0 of 13; version 2, 1 of 20 (ten still running). Six held-out conjectures: version 1, 15 of 18 valid replicates; version 2, 18 of 18.
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#257de0"}}}}%%
+xychart-beta horizontal
+    title "Runs with a verified counterexample (%)"
+    x-axis ["Caiolo–Ferroni–Hoster, v1 (0/13)", "Caiolo–Ferroni–Hoster, v2 (1/20)", "Held-out, v1 (15/18)", "Held-out, v2 (18/18)"]
+    y-axis "Percent of runs" 0 --> 100
+    bar [0, 5, 83.3, 100]
+```
+
+**GitHub Actions runs by workflow**, November 30 to December 1, 2026 (public repository, plus the private one's sandbox runs earlier that day).
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#257de0"}}}}%%
+xychart-beta horizontal
+    title "Workflow runs"
+    x-axis ["sandbox.yml", "sandbox-run.yml (private)", "search.yml", "lean-sandbox.yml", "verify.yml", "lean.yml", "external.yml"]
+    y-axis "Runs" 0 --> 3200
+    bar [3021, 452, 406, 216, 9, 7, 1]
+```
+
+**GPT-6.2 Astra calls per hour**, from midnight Eastern on November 30, 2026 (hour 0) to 7 PM on December 1 (hour 43). No calls ran from hour 4 to hour 9 (4 to 9 AM on November 30).
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#257de0"}}}}%%
+xychart-beta
+    title "Model calls per hour"
+    x-axis "Hours since midnight Eastern, November 30, 2026" 0 --> 43
+    y-axis "Calls" 0 --> 1500
+    line [273, 1463, 1291, 179, 0, 0, 0, 0, 0, 0, 15, 1456, 917, 57, 37, 0, 0, 67, 741, 209, 41, 431, 193, 79, 202, 295, 3, 173, 201, 275, 798, 355, 1159, 414, 279, 304, 1283, 593, 600, 469, 405, 356, 356, 65]
+```
+
+**Timeline**, from commit times in this repository and the earlier private one (Eastern time; each event happened at or before its commit).
+
+```mermaid
+timeline
+    title From conjecture paper to Lean proof
+    Nov 30, 1:34 PM : Blind test of the Caiolo–Ferroni–Hoster conjecture recorded (the construction paper withheld or given, by arm)
+    Nov 30, 9:22 PM : No-paper series starts (teams, method cards, recall); the idea appears, never combined
+    Dec 1, 8:21 AM : Benchmark preregistered and pipeline version 1 frozen
+    Dec 1, 8:35 AM : First held-out conjecture disproved autonomously
+    Dec 1, 11:21 AM : All six held-out conjectures disproved
+    Dec 1, 12:18 PM : Version 2 declared (extremes step), before it runs
+    Dec 1, 3:31 PM : Replicate v2-r13 rebuilds the Caiolo–Ferroni–Hoster counterexample
+    Dec 1, 6:13 PM : Lean disproof (q = 17) builds in public CI
+```
+
 ## Autonomous runs
 
 Counted from each run's folder in [targets/](targets/): a success is a run whose independent verifier confirmed a counterexample (`SUCCESS.md`); epochs are orchestrator decisions (`history.json`); sandbox runs are scripts the agents ran (`code/turn*.out.txt`).
