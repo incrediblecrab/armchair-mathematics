@@ -1,5 +1,7 @@
 # Is weak k-booleanness a pattern avoidance condition?
 
+**Witness:** w = 5 6 4 3 7 11 10 9 8 2 1 is weak 3-boolean; its pattern w′ = 5 6 4 3 10 9 8 7 2 1 (delete the entry 7) is not, since inv(w′) = 28 > 27 = 3 × 9.
+
 **In plain words:** A permutation can be built by repeatedly swapping neighbouring entries. A recent paper calls it "weak 3-boolean" if some shortest way of building it uses each kind of swap at most three times, and guesses that this property can be described by a list of forbidden patterns. Any property of that kind is inherited by every pattern inside a permutation. We found a permutation of 11 entries that has the property, but removing a single entry leaves one that does not. So the guess is false for k = 3.
 
 ## The statement

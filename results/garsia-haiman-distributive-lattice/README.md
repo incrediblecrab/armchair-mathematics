@@ -1,5 +1,7 @@
 # Already known: the Garsia–Haiman modules for N = 6 do not generate a distributive lattice
 
+**Witness:** N = 6, bidegree (2, 1), X = GH₍₅,₁₎, Y = GH₍₃,₃₎, Z = GH₍₂,₂,₂₎: dim X ∩ (Y + Z) = 40 but dim (X ∩ Y) + (X ∩ Z) = 31.
+
 **Already known.** Khoroshkin and Makedonskyi's Conjecture 1.2 was disproved for N = 6, with a Lean proof using only the standard axioms, on November 30, 2026 in the public repository [Javiops/conjeturas-resultados](https://github.com/Javiops/conjeturas-resultados/tree/main/results/khoroshkin-makedonskyi-common-basis). Our sweep found its failing triple independently; this folder is kept as an independent recomputation and claims nothing new.
 
 **In plain words:** For each way λ of stacking N boxes into a Young diagram there is a space of polynomials in 2N variables, the Garsia–Haiman module, spanned by all derivatives of one determinant. A recent paper conjectures that for each N these spaces fit together as simply as possible: they "generate a distributive lattice", as if they were all spanned by pieces of one common basis. The authors checked this by computer for N ≤ 5 and proved it for diagrams with at most two rows. At N = 6 it fails. Inside the polynomials of degree 2 in the x's and 1 in the y's, the module of (5,1) lies entirely within the sum of the modules of (3,3) and (2,2,2), a space of dimension 40. But the parts of it that lie in each of those two modules separately span only 31 dimensions. In a distributive lattice the two numbers would be equal.

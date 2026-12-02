@@ -1,5 +1,7 @@
 # The Hirsch bound for normal complexes with flag deficiency 1
 
+**Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance 5 > 4 = n − d in the dual graph.
+
 **In plain words:** Glue triangles together along their edges, and count how many edge-crossings it takes to walk from one triangle to another. An old guess, the Hirsch bound, says the longest such walk needs at most (number of corners) minus 3 crossings. It is false in general, but Karim Adiprasito and Bruno Benedetti proved it for well-connected shapes of a special kind called flag. A recent paper asks whether it still holds for well-connected shapes one step away from flag. We found a well-connected shape of ten triangles on seven corners, one step away from flag, where some walk needs five crossings, one more than the bound allows. So the answer to the question, as printed, is no.
 
 ## The statement

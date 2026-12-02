@@ -1,5 +1,7 @@
 # A path threshold for connected graphs with many high-degree vertices
 
+**Witness:** K₄,₉ with n = 13 and d = k = 9: θ₊ = 4 ≥ 254/73, the threshold, yet its longest path has 9 vertices, so there is no P₁₀.
+
 **The conjecture itself was already refuted.** [Pull request #32010 of the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing/pull/32010), merged November 20, 2026, refutes Conjecture 1.7 with a 24-vertex witness, twelve days before our first counterexample. What we found no earlier record of, as of December 2, 2026, is the exact split below: false for every k ≥ 4, with a Lean proof for each such k, and true for k ≤ 3.
 
 **In plain words:** A recent paper guesses a rule: if a connected network has enough well-connected hubs, it must contain a long chain of distinct nodes. A computer check finds a small network that has enough hubs but no long enough chain. It is four hubs, each linked to the same nine other nodes. So the rule is false as stated.

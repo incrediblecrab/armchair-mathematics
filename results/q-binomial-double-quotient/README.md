@@ -1,5 +1,7 @@
 # Already known: monotonicity does not force the sign pattern of double q-binomial quotients
 
+**Witness:** (N, k, a, b) = (30, 3, 7, 10): the double quotient has coefficient −1 at q¹¹.
+
 **Already known.** Mirzavaziri and Yaqubi's Problem 7.2 was answered negatively, with the same witness (N, k, a, b) = (30, 3, 7, 10) and the coefficient −1 at q^11, an infinite family N = 30 + 420m, and a Lean proof, in the public repository the-omega-institute/trureturing: [issue #21322](https://github.com/the-omega-institute/trureturing/issues/21322) (October 25, 2026), settled by [pull request #22568](https://github.com/the-omega-institute/trureturing/pull/22568) (merged October 27, 2026). We found the witness independently on December 2, 2026. The Lean proof below is our own independent check of that known answer; this folder claims nothing new.
 
 **In plain words:** Some polynomials built from q-binomial coefficients turn out to have almost all coefficients positive, with exactly two −1s near the ends. A recent paper asks whether a simple condition, that an intermediate polynomial's coefficients never decrease up to its middle, always guarantees this pattern. A computer check finds a case, N = 30, k = 3, a = 7, b = 10, where the condition holds but four −1s appear instead of two. So the answer to that question is no.

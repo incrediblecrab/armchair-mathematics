@@ -1,5 +1,7 @@
 # An integral quandle ring with an idempotent of augmentation 0
 
+**Witness:** In ℤ[Conj(A₅)], with x ∗ y = yxy⁻¹ and each even permutation of {0,1,2,3,4} written in one-line notation, u = 2·e[02143] + 6·e[02314] + 7·e[02431] − 5·e[03124] − 6·e[04132] − 2·e[04213] − 2·e[04321] + 3·e[12034] − 1·e[13204] − 2·e[14230] − 1·e[20134] − 5·e[21304] − 2·e[24031] + 1·e[24103] − 1·e[24310] + 3·e[30214] + 6·e[31024] + 7·e[31240] + 2·e[31402] + 4·e[32104] − 2·e[40231] − 2·e[41032] − 6·e[41203] − 2·e[41320] − 1·e[43021] + 1·e[43102] − 2·e[43210]. Then u·u = u, u ≠ 0 and ε(u) = 0.
+
 **In plain words:** A quandle is a set with one operation that behaves like conjugation in a group. Any group G gives one, Conj(G), with x ∗ y = y x y⁻¹. The quandle ring ℤ[Q] consists of finite integer combinations of the elements of Q, multiplied by the rule e_x · e_y = e_{x∗y}. This product is not associative. The augmentation of an element is the sum of its coefficients. It respects products, so an idempotent (u · u = u) has augmentation 0 or 1. In 2022 Elhamdadi, Nunez and Singh conjectured that over the integers it is always 1. They had checked every quandle with at most five elements. It fails for the 60-element quandle Conj(A₅), the even permutations of five points under conjugation. There, an element u with 27 nonzero integer coefficients between −6 and 7 satisfies u · u = u, and its coefficients sum to 0. Lean checks this in full.
 
 ## The statement
