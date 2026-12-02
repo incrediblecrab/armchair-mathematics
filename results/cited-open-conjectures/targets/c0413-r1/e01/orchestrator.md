@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target nonsolvable inner groups first. For a finite solvable group G, induction on |G| rules out augmentation-zero idempotents in its conjugation quandle: quotient by a nontrivial normal p-subgroup N. By induction the idempotent maps to zero, so its coefficient vector, viewed in F_p[G], lies in the nilpotent kernel of F_p[G] → F_p[G/N]. Its conjugation operator is therefore nilpotent modulo p, yet fixes the vector by idempotency. Thus the vector vanishes modulo p, and squaring repeatedly gives divisibility by every power of p. A5 is the first group beyond this obstruction.",
+  "hypothesis": {
+    "idea": "Search the conjugation quandle of A5, with x ◁ y = yxy⁻¹, by turning idempotency into an exact integer linear system. Take W to be the sum-zero rational permutation representation on the six Sylow-5 subgroups. Start with w taking values 1, 0, −1 on the three two-point orbits of a Klein four subgroup.",
+    "why": "For any G-equivariant linear map F from W to the conjugation module Q[G], put u = F(w). Its augmentation is zero because W has no trivial summand. Equivariance gives u ∗ u = F(Σ_g u_g g·w). Hence Σ_g u_g g·w = w suffices for idempotency. For fixed w this condition is linear in u, and w ≠ 0 excludes the zero solution.",
+    "compute": "Compute the evaluation space {F(w) : F is G-equivariant} over Q and intersect it with Z^G to obtain the full integral lattice. For a lattice basis b_i, use Smith normal form to test whether w is an integer combination of the columns Σ_g (b_i)_g g·w. If the first w fails, enumerate primitive sum-zero six-tuples with entries from −2 to 2 up to G and sign. For any hit, output the actual permutations and coefficients and independently verify all 60 coordinates of u ∗ u by the defining double sum."
+  }
+}

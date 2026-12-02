@@ -1,6 +1,6 @@
 # Hand checks of four claimed counterexamples
 
-State on December 2, 2026. Five runs in `targets/` reported a verified counterexample: c0035, c0105, c0110, c0061 and, added later, c0399. Each was checked again by hand, as follows:
+State on December 2, 2026. Seven runs in `targets/` reported a verified counterexample: c0035, c0105, c0110 and c0061, then, added later, c0399, c0413 and c0599. Each was checked again by hand, as follows:
 
 - The statement was read from the rendered page of the PDF, never from a text layer. This was done for the citing paper and, where it could be reached, for the original source. Page numbers are the printed page numbers.
 - The witness was recomputed by a new script written from the definitions. The run's own `e*/` code was not reused, and the check used a different method wherever one was available.
@@ -25,9 +25,11 @@ Verdicts:
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | HOLDS against the wording printed in 2610.36127v1; Saegusa's original paper could not be read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
+| c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
+| c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
 
-Three items hold outright. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
+Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already known. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
 ## Verified by hand
 
@@ -235,6 +237,62 @@ Three items hold outright. All checks were done by a non-specialist using exact 
   - *Why it fails.* In Plummer's definition, which Lou and Yu use, a k-extendable graph is connected. The citing paper's Section 2 states the definition without the word "connected", but its own introduction (page 1) uses Plummer's theorem that every k-extendable graph is (k + 1)-connected, so δ(G) ≥ k + 1. That theorem is false for the witness. The run exploited an omitted word, not the conjecture.
   - *Verdict.* FAILS: not a counterexample.
 
+- **c0413, arXiv:2610.20306v1 (L. Ta, posted October 14, 2026), Conjecture 1.2. Posed by Elhamdadi, Nunez and Singh, arXiv:2207.09257v1 (only version, July 19, 2022; J. Pure Appl. Algebra 227 (2023) 107400), Conjecture 6.2. Added on December 2, 2026.**
+  - *Statement in the original.* Read from rendered page 15 of 2207.09257: "Conjecture 6.2. Any non-zero idempotent of the integral quandle ring of a quandle has augmentation value 1."
+    - It comes right after: "The tables also show that all the idempotents of integral quandle rings have augmentation value 1. On the other hand, Proposition 3.1, preceding tables and Proposition 7.3 show that idempotents of a mod 2 and that of a complex quandle ring can have augmentation value 0 and 1 both."
+    - The restriction is to coefficients in ℤ, and nothing else: there is no finiteness, connectedness or latin condition.
+    - Page 2 defines the conjugation quandle Conj(G) by x ∗ y = yxy⁻¹. Page 3 notes that ε is a ring homomorphism, so every idempotent has augmentation 0 or 1.
+  - *Statement in the citing paper.* Rendered page 1 of 2610.20306v1 has the same wording ("Let Q be a quandle. Then every nonzero idempotent element u ∈ ℤ[Q] has augmentation ε(u) = 1"). The paper is about this conjecture but does not refute it:
+    - It proves the conjecture for medial quandles and a larger class (Theorems 6.3 and 6.7).
+    - Page 2 says that Conjectures 1.1 and 1.2 "remain open in general", and that ENS formulated 1.2 "after verifying it for quandles of order up to 5 via direct computation".
+    - Its Proposition 2.13 (page 5) builds augmentation-0 idempotents u = e − (1/n)Σ_x x for finite latin quandles of order n, but only over rings in which n is invertible. That is why the conjecture is stated over ℤ.
+  - *Why no trivial example exists.* e_x − e_y is never idempotent. Its square is e_x − e_{x◁y} − e_{y◁x} + e_y, so it would need x◁y = y, which forces x = y because R_y is a bijection fixing y.
+    - As a control, an exact solve over ℚ for Conj(S₃) on the sandbox finds only the three rational solutions of Proposition 2.13 type (coefficients −1/3, −1/3, 2/3 on the transpositions), and no integral one.
+  - *Witness.* Conj(A₅), the 60 even permutations of {0, …, 4} in lexicographic order. The coefficient vector u has 27 nonzero integer entries, from −6 to 7, and sum 0.
+  - *Recomputation.* A new script built Conj(A₅) under both conventions, x◁y = yxy⁻¹ and x◁y = y⁻¹xy, with permutations composed right to left. It checked the quandle axioms, including right distributivity on all 216000 triples, and computed u ∗ u − u over all 3600 pairs exactly.
+    - Under the original convention yxy⁻¹ (ENS page 2), u ∗ u = u exactly.
+    - Under y⁻¹xy, u itself is not idempotent, but the vector with each coefficient moved to the inverse permutation is. That is expected: inversion is an isomorphism between the two conjugation quandles. So the result does not depend on the convention.
+    - u has augmentation 0 on each conjugacy class (sizes 20, 15, 12, 12, 1; its support is on the 3-cycles, the double transpositions and one class of 5-cycles).
+  - *Verdict: HOLDS.* u is a nonzero integral idempotent of augmentation 0 in ℤ[Conj(A₅)], under the conjecture's own convention.
+    - Caveats: the example comes from an automated search and is not structurally explained. Conj(A₅) is not connected, but the conjecture excludes no class of quandles. I did not look for a smaller example beyond the S₃ control.
+  - *Novelty.* Searched December 2, 2026:
+    - Only version 1 of 2207.09257 and of 2610.20306 exists.
+    - lefttosolve.com/p/arxiv-2610.20306 and /p/arxiv-2207.09257 return 404, and no open-math-agents pull request mentions either id.
+    - The trureturing issue #16112 ("Resolve ENS Conjecture 6.2") is an open preregistration with no result.
+    - The related arXiv papers 2001.06843, 2204.11288, 2402.14661, 2601.07057, 2608.09149, 2609.03799 and 2609.09183 discuss trivial idempotents or the semi-latin idempotent conjecture. Jabłonowski's counterexamples to the latter have augmentation 1. No integral augmentation-0 idempotent was found in any of them.
+
+- **c0599, arXiv:2610.36127v1 (Romero and Petingi), Conjecture 10, from Petingi and Rodríguez, Discrete Math. 244 (2002) 351–373. Added on December 2, 2026.**
+  - *Statement as printed.* Read from rendered page 5: "Conjecture 10 (Petingi and Rodríguez [12]). Let G₀ be in R_d(n). If G₀ is ν-min in R_d(n) then, for each positive integer p, the graph G₀(p) is ν-min in R(G₀(p)). Conversely, if some graph G′ is ν-min in R(G₀(p)) then there exists G′₀ in R_d(n) such that G′ = G′₀(p)."
+    - The definitions are on pages 2 and 5. G₀(p) = G₀ ∪ pK_{d+1}. R(G) is the class of regular graphs with the same numbers of vertices and edges as G, here R_d(n + p(d + 1)). ν is the number of induced 3-paths.
+    - "ν-min" is defined on the almost-regular class A_{n,m}, which equals R_d(n) when m = nd/2.
+    - Remark 11: Σ C(d_i, 2) = 3τ + ν, so ν-min is the same as τ-max.
+    - The paper proves the conjecture for n ≥ d³ (Proposition 26, page 8), and its abstract cites Gong et al. for d ≤ 5. The witness, with d = 28 and n = 55, is outside both.
+  - *The original.* ScienceDirect refused the request (HTTP 403, also through Semantic Scholar's open-access link, PII S0012365X01000954), so the wording above was not checked against the 2002 paper.
+    - Chen, Gong, Lu, Tu and Yuan (below) state it independently: ν_k(n + m(k + 1)) = ν_k(n) and, "more strongly, … every extremal graph on n + m(k+1) vertices is the disjoint union of an extremal graph on n vertices and m copies of K_{k+1}". That is consistent with Conjecture 10.
+  - *Witness.* d = 28, n = 55, p = 1. H is three copies of K₂₈ joined by a perfect matching between halves, which is 28-regular on 84 vertices.
+  - *Recomputation.* An exact brute force over all C(84, 3) triples, on the sandbox, gives counts (20776, 62412, 2268, 9828) for 0, 1, 2 and 3 induced edges. So ν(H) = 2268 and τ(H) = 9828, which agrees with the trace formula.
+    - For F in R₂₈(55) with complement X, Goodman's identity gives τ(F) + τ(X) = C(55, 3) − 55·28·26/2 = 6215.
+    - Since K₂₉ has no induced 3-path, ν(F ∪ K₂₉) = ν(F) = 55·C(28, 2) − 3τ(F) = 2145 + 3τ(X). The identity was checked against a brute-force count on a circulant F.
+    - So every padding is beaten by H exactly when τ(X) ≥ 42 for every 26-regular X on 55 vertices.
+  - *The bound τ(X) ≥ 42, step by step.* I found no gap.
+    - (i) For a triangle T, the 52 outside vertices have 3·24 = 72 neighbours in T. Since C(k, 2) ≥ k − 1, at least 1 + 72 − 52 = 21 triangles meet T in at least two vertices.
+    - (ii) For two vertex-disjoint triangles those families are disjoint, giving τ ≥ 42. So if τ ≤ 41, any three vertices of a triangle meet every triangle, and deleting them (or any three vertices, if X has no triangle) leaves Y triangle-free on 52 vertices with minimum degree at least 23.
+    - (iii) 23 > 2·52/5, so Y is bipartite. Here 23·5 > 2·52 contradicts a shortest odd cycle of length at least 5.
+    - (iv) Each part of Y has between 23 and 29 vertices, so each vertex of Y misses at most 6 vertices of the other part.
+    - (v) A deleted vertex has at least 24 neighbours in Y. If its smaller side count s is at least 3, it lies in at least s·(max(s, 24 − s) − 6) ≥ 45 triangles (the minimum over s = 3, …, 13 is 45, at s = 3). So s ≤ 2.
+    - (vi) Putting each deleted vertex on its smaller side gives a cut with at most 3·2 + 3 = 9 internal edges.
+    - (vii) But in a 26-regular graph e(A) − e(B) = 13(|A| − |B|), and |A| ≠ |B| because 55 is odd. So some cut side has at least 13 internal edges, a contradiction.
+    - Hence ν(F ∪ K₂₉) ≥ 2271 > 2268 for every F. Both directions of Conjecture 10 then fail at (28, 55, 1): R₂₈(55) is nonempty (circulant), so a ν-min G₀ exists, but G₀(1) is not ν-min, and no ν-min graph of R₂₈(84) is a padding.
+    - An annealing search over X, run for context only, reached τ(X) = 164. It is not tight: 2610.39461's Theorem 1.2 construction reaches 143. It has no bearing on the proof.
+  - *Verdict: KNOWN.* Chen, Gong, Lu, Tu and Yuan, "The maximum number of triangles in regular graphs", arXiv:2610.39461v1 (October 29, 2026), rendered pages 1–3 and 7:
+    - Construction 5.1 is exactly this H: "three disjoint copies of K_k … add a perfect matching between V_ij and V_ji", with τ(G_k) = 3C(k, 3).
+    - Lemma 5.2 ("Let d ≥ 16 be even. Every d-regular graph G on 2d + 3 vertices satisfies τ(G) ≥ 3d/2 + 3"), applied with d = 26, is the bound τ(X) ≥ 42.
+    - Theorem 1.3 gives τ_k(3k) > τ_k(2k − 1) + C(k + 1, 3) for every even k ≥ 18.
+    - Corollary 1.6 says the Petingi–Rodríguez conjecture "fails in general" for every even k ≥ 18, holds when k or r is odd or 3r ≤ 2(k + 1), and holds for n ≥ Ck.
+    - The run's witness is their k = 28 instance.
+    - Their paper appeared three days after 2610.36127v1, which still lists the conjecture as open.
+  - *Novelty.* lefttosolve.com and open-math-agents have nothing on 2610.36127, Conjecture 10 or 2610.39461. The web search found 2610.39461.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -243,5 +301,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0105 also refutes the citing paper's Conjecture 6.2.
 - c0110 should carry the caveat that Saegusa's original wording has not been read.
 - c0522 should not be listed as a counterexample: its witness is disconnected.
+- c0413 can be listed as verified by hand.
+- c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.
