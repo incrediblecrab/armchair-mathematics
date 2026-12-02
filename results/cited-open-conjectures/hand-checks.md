@@ -25,6 +25,7 @@ Verdicts:
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | HOLDS against the wording printed in 2610.36127v1; Saegusa's original paper could not be read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
+| c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
 
 Three items hold outright. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
@@ -229,6 +230,11 @@ Three items hold outright. All checks were done by a non-specialist using exact 
     - No open-math-agents pull request mentions either id.
     - 2610.02548 has only version 1.
 
+- **c0522 (Lou and Yu, cited as Conjecture 1.1 of 2611.22690v1).** Checked by reading only; nothing needed recomputing.
+  - *Claim.* k = 2 and G = three disjoint edges on six vertices: every 2-matching extends to the unique perfect matching, deleting any edge destroys that, and δ(G) = 1 ∉ {3, 4, 5}. The verifier itself wrote that this "is not a counterexample to a version requiring connectedness".
+  - *Why it fails.* In Plummer's definition, which Lou and Yu use, a k-extendable graph is connected. The citing paper's Section 2 states the definition without the word "connected", but its own introduction (page 1) uses Plummer's theorem that every k-extendable graph is (k + 1)-connected, so δ(G) ≥ k + 1. That theorem is false for the witness. The run exploited an omitted word, not the conjecture.
+  - *Verdict.* FAILS: not a counterexample.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -236,5 +242,6 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0035, c0105 and c0110 can be listed as verified by hand.
 - c0105 also refutes the citing paper's Conjecture 6.2.
 - c0110 should carry the caveat that Saegusa's original wording has not been read.
+- c0522 should not be listed as a counterexample: its witness is disconnected.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.
