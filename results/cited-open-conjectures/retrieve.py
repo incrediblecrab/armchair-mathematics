@@ -28,36 +28,41 @@ def strip_version(a):
     return re.sub(r"v\d+$", "", a)
 
 
-def search(q, n=40):
-    """OpenAlex keyword search (the arXiv API answered this machine with HTTP 403 on December 2, 2026). Every work is kept for ranking and the novelty flag; its id is its arXiv id when OpenAlex lists an arXiv copy, else its OpenAlex id."""
-    url = "https://api.openalex.org/works?" + urllib.parse.urlencode({"search": q, "per-page": n, "select": "id,doi,title,publication_date,locations,abstract_inverted_index"})
-    for attempt in range(5):
+def _datacite(q, n, client):
+    params = {"query": " OR ".join(q.split()), "sort": "relevance", "page[size]": n}
+    if client:
+        params["client-id"] = client
+    url = "https://api.datacite.org/dois?" + urllib.parse.urlencode(params)
+    for attempt in range(3):
         r = subprocess.run(["curl", "-sSfL", "-A", UA, url], capture_output=True)
         time.sleep(1)
         if r.returncode == 0:
-            break
-        time.sleep(10 * (attempt + 1))
-    else:
-        return None  # the search itself failed (network or rate limit): not the same as no results
-    try:
-        works = json.loads(r.stdout)["results"]
-    except (json.JSONDecodeError, KeyError):
-        return None
-    out = []
-    for w in works:
-        arx = ""
-        for loc in w.get("locations") or []:
-            m = re.search(r"arxiv\.org/(?:abs|pdf)/([^\s?#]+?)(?:\.pdf)?$", str(loc.get("landing_page_url") or "") + " " + str(loc.get("pdf_url") or ""))
-            if m:
-                arx = m.group(1)
-                break
-        m = re.search(r"10\.48550/arxiv\.(.+)$", str(w.get("doi") or ""), re.I)
-        if not arx and m:
-            arx = m.group(1)
-        inv = w.get("abstract_inverted_index") or {}
-        words = sorted((i, t) for t, idx in inv.items() for i in idx)
-        out.append({"id": ("arXiv:" + arx) if arx else w["id"].rsplit("/", 1)[-1], "arxiv": arx, "doi": w.get("doi") or "", "title": " ".join(str(w.get("title") or "").split()),
-                    "published": w.get("publication_date") or "", "abstract": " ".join(t for _, t in words)[:2000]})
+            try:
+                return json.loads(r.stdout)["data"]
+            except (json.JSONDecodeError, KeyError):
+                return None
+        time.sleep(5 * (attempt + 1))
+    return None
+
+
+def search(q, n=40):
+    """DataCite search, sorted by relevance (from December 2, 2026, 11:40 AM; OpenAlex, used before, ran out of daily quota and the arXiv API refuses this machine). Up to n arXiv papers (DataCite client arxiv.content) plus up to 10 other records, such as Zenodo deposits, kept for the ranking and the novelty flag. An arXiv paper's id is arXiv:<id>; any other record's id is its DOI."""
+    arx, other = _datacite(q, n, "arxiv.content"), _datacite(q, 10, None)
+    if arx is None or other is None:
+        return None  # the search itself failed: retried on the next pass
+    out, seen = [], set()
+    for x in arx + other:
+        a = x.get("attributes", {})
+        doi = (a.get("doi") or "").lower()
+        if doi in seen:
+            continue
+        seen.add(doi)
+        m = re.match(r"10\.48550/arxiv\.(.+)$", doi)
+        arxid = m.group(1) if m else ""
+        desc = " ".join(str(d.get("description", "")) for d in (a.get("descriptions") or []) if d.get("descriptionType") in (None, "Abstract"))
+        title = " ".join(str((a.get("titles") or [{}])[0].get("title", "")).split())
+        out.append({"id": ("arXiv:" + arxid) if arxid else doi, "arxiv": arxid, "doi": doi, "title": title,
+                    "published": str(a.get("published") or a.get("publicationYear") or ""), "abstract": " ".join(desc.split())[:2000]})
     return out
 
 
@@ -132,9 +137,12 @@ def make(cid):
 def phase2():
     queue = HERE / "queue.txt"
     listed = set(queue.read_text().split())
-    add = []
+    add, pending = [], []
     for r1 in sorted((HERE / "targets").glob("c????-r1")):
         cid = r1.name[:-3]
+        known = HERE / "known-before-run.md"  # targets found already settled by others get no phase 2
+        if known.exists() and any(l.startswith(cid + ":") for l in known.read_text().splitlines()):
+            continue
         corrected = HERE / "targets" / cid / "statement-corrected.md"
         # a round-1 counterexample that the hand check showed exploits a hypothesis the extracted statement dropped does not end the target: phase 2 runs on the corrected statement (README, second amendment)
         if not (r1 / "FINAL.md").exists() or ((r1 / "SUCCESS.md").exists() and not corrected.exists()):
@@ -147,11 +155,16 @@ def phase2():
             subprocess.run([sys.executable, "-I", str(HERE / "drive.py"), "reps", cid, "2"], check=True, capture_output=True)
         if f"{cid}-r2" not in listed:
             add.append(f"{cid}-r2")
-        if f"{cid}-p1" not in listed and make(cid):
-            add.append(f"{cid}-p1")
-    if add:
+        pending.append(cid)
+    if add:  # plain replicates first, so a slow or failing search never holds them up
         with open(queue, "a") as f:
             f.write("\n".join(add) + "\n")
+        listed |= set(add)
+    add2 = [f"{cid}-p1" for cid in pending if f"{cid}-p1" not in listed and make(cid)]
+    if add2:
+        with open(queue, "a") as f:
+            f.write("\n".join(add2) + "\n")
+    add += add2
     print(time.strftime("%H:%M"), "phase2 queued", " ".join(add) or "nothing", flush=True)
 
 
