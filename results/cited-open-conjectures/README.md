@@ -39,6 +39,11 @@ By 8:45 AM three of the six verifier-confirmed counterexamples had failed the ha
 - This is human input beyond the paper and the label, and is reported as such: phase-2 runs on corrected statements are counted apart from the other phase-2 runs.
 - It is applied to c0061, c0399 and c0522 now, and to any later run whose hand check finds the same failure.
 
+## Third amendment, December 2, 2026, before the runs it adds
+
+- **Second tranche.** The 44 shortlisted candidates with promise 5 and a cheap exact check (`decidable_check` at least 2), with the same exclusions by hand as the first selection ([selection.md](selection.md)), are prepared the same way (reader, recall probe, a reading of both before any run) and listed in [selection-2.md](selection-2.md). Each gets one round-1 replicate, queued after the first tranche's, and then phase 2 under the same rules. Reported apart from the first tranche.
+- **Automatic audit of every verifier-confirmed counterexample** (`audit.py`), before the hand check and in addition to it. Two separate Astra calls, neither shown the run's transcripts: one, given the statement and the construction only, writes an independent check program that runs on `sandbox.yml`; the other, given the citing paper and the construction, lists every hypothesis or convention of the original conjecture that the witness might violate (connectedness, genericity, a fixed number of variables, normalizations). Output in `audit/<run>.md`. It is calibrated on the first eight claims, whose hand-check verdicts are known: it must flag c0061, c0399 and c0522. It decides nothing; the hand check does.
+
 ## Hand checks
 
 [hand-checks.md](hand-checks.md) records each verifier-confirmed counterexample checked by hand against the rendered source, recomputed with independent code on the sandbox, and searched for prior work. Three survived and have their own folder with an exact gate: [De Loera–McAllister, types C₃ and C₄](../de-loera-mcallister-lr-quasipolynomial/) (c0035), [alternating words and deletion-channel entropy](../alternating-word-entropy/) (c0105) and [Saegusa's Conjecture 23 as printed in arXiv:2610.36127v1](../saegusa-trace-minimal/) (c0110; the original paper was unreachable). c0061 refuted only the citing paper's paraphrase of Stanley's conjecture and counts as an invalid input.
