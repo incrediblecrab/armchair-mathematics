@@ -32,7 +32,7 @@ def rows():
         except subprocess.CalledProcessError:
             continue
         cell = lambda k: " ".join(str(d.get(k, "")).split()).replace("|", "\\|")
-        status = STATUS.get(d.get("status", ""), d.get("status", ""))
+        status = STATUS.get(d.get("status", ""), d.get("status", "")) or "experiment, running"
         lean = {"full": "full", "partial": "partial"}.get(d.get("lean", ""), "none")
         rank = {"disproved": 0, "answered": 0, "counterexample-lean-pending": 1, "open": 2, "known": 3}.get(d.get("status", ""), 2)
         out.append(((rank, b), f"| [{d.get('title', b)}]({REPO}/tree/{b}/results/{b}) | {status} | {lean} | {cell('insight')} |"))
