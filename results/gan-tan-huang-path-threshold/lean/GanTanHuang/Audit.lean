@@ -1,5 +1,6 @@
 import GanTanHuang.General
 import GanTanHuang.K49
+import GanTanHuang.K78
 
 /-!
 # Axiom audit
@@ -32,3 +33,6 @@ end AxiomAudit
 #assert_standard_axioms GanTanHuang17.not_conjecture17At_of
 #assert_standard_axioms GanTanHuang17.not_conjecture17
 #assert_standard_axioms K49Check.not_conjecture17
+#assert_standard_axioms GanTanHuang17.not_conjecture17At_7
+#assert_standard_axioms GanTanHuang17.not_conjecture17At_8
+#assert_standard_axioms GanTanHuang17.not_conjecture17At_ge4

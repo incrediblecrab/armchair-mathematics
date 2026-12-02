@@ -31,7 +31,7 @@ The statement as printed also fails in a degenerate way for k = 5 and 6. There �
 Write m = ⌊(k−3)/4⌋. For all admissible n, d, k the threshold equals 2 + m·d·(n−1)/(d² − d + m), so θ₊ meets it exactly when (θ₊ − 2)(d² − d + m) ≥ m·d·(n−1). Equality already refutes the conjecture, whose hypothesis is "≥".
 
 - **k ≥ 9, every d ≥ k** [written, Lean]: K_{a,d} with a = ⌊(k−1)/2⌋ and n = a + d. Here θ₊ = a, and every path has at most 2a + 1 ≤ k vertices because the sides alternate. The inequality reduces to Δ = (a−2−m)(d²−d) − m(a(d−1)+2) > 0, checked by residue of k mod 4. For k ≡ 1, 2 (mod 4), a = 2m+2 and Δ = m(d−2m−3)d + 2m². For k ≡ 3, 0 (mod 4), a = 2m+1 with m ≥ 2, and Δ = (m−1)(d−4m−3)d + (2m+1)(m−2)d + m(2m−1). Both are positive because d ≥ k.
-- **k = 7, 8** [written; computation]: K_{2,t} with d − 2 pendant leaves on each of the t vertices, t ≥ d. Then θ₊ = t + 2 and n = 2 + t(d−1). A leaf can only end a path and K_{2,t} has paths of at most 5 vertices, so every path has at most 7 vertices. With m = 1 the inequality is t ≥ d. The smallest instance is k = d = 7, t = 7, n = 44, with θ₊ = B = 9. For k = 8 there is a 14-vertex witness (d = 8): a triangle joined to 6 independent vertices, one of which carries 5 pendant leaves. It has θ₊ = 4 > 218/57 and paths of at most 8 vertices.
+- **k = 7, 8** [written; Lean for t = d]: K_{2,t} with d − 2 pendant leaves on each of the t vertices, t ≥ d. Then θ₊ = t + 2 and n = 2 + t(d−1). A leaf can only end a path and K_{2,t} has paths of at most 5 vertices, so every path has at most 7 vertices. With m = 1 the inequality is t ≥ d. The smallest instance is k = d = 7, t = 7, n = 44, with θ₊ = B = 9. Lean checks this instance for k = 7, and t = d = 8 (n = 58, θ₊ = B = 10) for k = 8. For k = 8 there is also a 14-vertex witness (d = 8) [written; computation, not in Lean]: a triangle joined to 6 independent vertices, one of which carries 5 pendant leaves. It has θ₊ = 4 > 218/57 and paths of at most 8 vertices.
 - **k = 4, 5, 6** [written, Lean]: the double star, two adjacent centres each with d − 1 leaves (n = 2d). It has θ₊ = 2 equal to the threshold 2 and paths of at most 4 vertices. Lean checks the double star for k = 4 (d = 4, n = 8) and K_{2,k} for k = 5, 6.
 - **k = 1, 2, 3: the conjecture holds** [written]. For k = 1 and 2, every connected graph on n > d ≥ k vertices contains P₂ and P₃. For k = 3 the threshold is 2. A connected graph on n ≥ 4 vertices without P₄ is a star: a triangle plus one more vertex gives P₄, and a tree without P₄ has diameter at most 2. A star has θ₊ ≤ 1 < 2.
 
@@ -46,7 +46,28 @@ An exact SAT search (`src/sat_search.py` and `src/sat_search_long.py`, run on sa
 - `not_conjecture17At_of`: the conjecture fails for every k ≥ 4 except 7 and 8.
 - `not_conjecture17`: the conjecture is false.
 
-`GanTanHuang/K49.lean` checks K_{4,9} on its own. `GanTanHuang/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. All of them use exactly those three. The k = 7, 8 witnesses and the k ≤ 3 proof are not formalised.
+`GanTanHuang/K78.lean` adds k = 7 and 8 with the same `Conjecture17At`. Its graph `KL t n` is K_{2,t} on `Fin n` with pendant leaves: hubs 0 and 1, middles 2 to t+1, and every later vertex a leaf on one middle. θ₊ is computed by `decide +kernel`. The path bound is proved for every t and n: a leaf has one neighbour, so it cannot sit inside a path, and inside a path the hubs and middles alternate, so a path on 8 vertices would need three distinct hubs. It proves:
+
+- `not_conjecture17At_7`: KL 7 44 (d = 7, θ₊ = 9 = threshold) has no path on 8 vertices.
+- `not_conjecture17At_8`: KL 8 58 (d = 8, θ₊ = 10 = threshold) has no path on 9 vertices.
+- `not_conjecture17At_ge4`: the conjecture fails for every k ≥ 4.
+
+`GanTanHuang/K49.lean` checks K_{4,9} on its own. `GanTanHuang/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. All of them use exactly those three. The 14-vertex witness for k = 8 and the k ≤ 3 proof are not formalised.
+
+Audit output from a single-file build of the same content (`General.lean`, `K78.lean`, `K49.lean` and the audit) on lean-sandbox.yml, December 2, 2026:
+
+```
+GanTanHuang17.not_conjecture17At depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.counterexample_all_d depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_4 depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_5_6 depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_of depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17 depends on: [propext, Classical.choice, Quot.sound]
+K49Check.not_conjecture17 depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_7 depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_8 depends on: [propext, Classical.choice, Quot.sound]
+GanTanHuang17.not_conjecture17At_ge4 depends on: [propext, Classical.choice, Quot.sound]
+```
 
 **How close this is to known work.** The threshold in Conjecture 1.7 is exactly the lower bound for connected graphs that Binlong Li, Jie Ma and Bo Ning prove in Proposition 5.2 of [arXiv:2102.04367](https://arxiv.org/abs/2102.04367). They built it for large n, and the conjecture proposes that it is tight for every n > d ≥ k. The witnesses here live in the small range d < n < 2d. There the graph K_{⌊(k−1)/2⌋} joined to an independent set, which is the extremal graph H_{d,k} of the same paper, and its bipartite relative K_{⌊(k−1)/2⌋, n−⌊(k−1)/2⌋} have ⌊(k−1)/2⌋ high-degree vertices and no P_{k+1}. That count is more than the conjecture allows. So the counterexample follows quickly from known constructions, and the conjecture was probably meant for large n. What is new here is only the observation that the statement as printed is false. The k = 7, 8 witnesses below are different: there n can be as large as we like (n = 2 + t(d−1) for every t ≥ d). So for those k the failure is not confined to small n.
 

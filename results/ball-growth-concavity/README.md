@@ -40,6 +40,27 @@ The first two agree up to radius 60, and the third agrees up to radius 12.
 
 Gate output on GitHub Actions (December 2, 2026): 11 of 11 checks passed.
 
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `BallGrowth/Question69.lean` states the question in its "in other words" form. `ball S n` is the set of products of at most n elements of S, and `ExpGrowth S` asks for some c > 1 with cⁿ ≤ |B_n| for every n. That is at least as strong as any usual definition of exponential growth, so the hypothesis is not weakened. `Question69` says that for every group G with a finite symmetric generating set S of exponential growth, ln |B_{2n}| + ln |B_{2n+4}| ≤ 2 ln |B_{2n+2}| for every n ≥ 0.
+
+The group is Mathlib's free product `Monoid.CoprodI` of `Multiplicative (ZMod 3)` and `Multiplicative (ZMod 5)`, so no model of the free product has to be trusted. S is {x, x⁻¹, y, y⁻¹}, where x⁻¹ = x² and y⁻¹ = y⁴. The proof goes through Mathlib's reduced words (`Word.equiv`):
+
+- An element lies in B_n exactly when its reduced word has weight at most n. The weight is the sum of the syllable lengths min(a, k − a) in Z/k.
+- The reduced words of each weight are counted by the recurrence of `src/final_check.py`, proved for every n.
+- The resulting function is evaluated by `decide +kernel`: |B_14| = 576071, |B_16| = 3271239, |B_18| = 18575943.
+- The same count gives |B_n| ≥ 2ⁿ, which is the exponential growth.
+
+The theorem is `BallGrowth.not_question69 : ¬ Question69`, failing at n = 7, which is the paper's n = 8 (radii 14, 16, 18). As checks in a separate file, `decide +kernel` confirms |B_2| = 15 and sphere sizes 4 and 10 at radii 1 and 2, as in the gate. It rejects the planted claims |B_14| |B_18| ≤ |B_16|² and |B_2| = 14.
+
+Not formalised: the paper's identification H_0(P^{2n}) = ln |B_{2n}| for a lazy P with support S ∪ {e} (page 18). The Lean statement is the question's own second sentence.
+
+`BallGrowth/Audit.lean` fails the build if the theorem depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Audit output from a single-file build of the same content on lean-sandbox.yml, December 2, 2026:
+
+```
+BallGrowth.not_question69 depends on: [propext, Classical.choice, Quot.sound]
+```
+
 ## What is not claimed
 
 This answers Question 6.9 as the author expected, with an explicit example. Nothing is claimed about eventual concavity, about other generating sets or measures, or about the other questions in the paper (6.8, 6.10).

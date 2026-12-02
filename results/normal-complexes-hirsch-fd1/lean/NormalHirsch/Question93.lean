@@ -1,0 +1,231 @@
+import Mathlib
+
+/-!
+# Question 9.3 of Benedetti and Menara (arXiv:2611.08071v1)
+
+Page 21: "Question 9.3. Do normal complexes with fd(∆) = 1 satisfy the Hirsch bound?"
+
+Definitions, quoted from the paper:
+* page 1: "Let ∆ be a pure simplicial complex of dimension d − 1. We write diam(∆) for the diameter
+  of the dual graph G(∆) of ∆"; the Hirsch bound is diam(∆) ≤ n − d, n the number of vertices.
+* page 7: "Δ is the (finite) pure simplicial complex of dimension d − 1 on a vertex set V with
+  |V| = n. The dual graph G(Δ) has the facets of Δ as nodes, and its edges join facets that are
+  adjacent, i.e. that share exactly d − 1 vertices; diam(Δ) is its diameter. The link of a face σ
+  is lk_Δ(σ) = {τ : τ ∩ σ = ∅, τ ∪ σ ∈ Δ}. [...] A minimal nonface is a set M ⊆ V with M ∉ Δ but
+  all proper subsets in Δ; V is always the vertex set of Δ, so minimal nonfaces have at least two
+  elements."
+* page 1: normal complexes are "complexes ∆ where for every face σ, including the empty one, the
+  facets containing σ induce a connected subgraph of G(∆)".
+* page 2: flag means "every minimal nonface has two elements".
+* page 3: "fd(∆) := 1 + max{|σ| : σ ∈ ∆, lk_∆(σ) is not flag}, where by convention max ∅ := −1."
+
+A complex is a finite family of finite subsets of `Fin N` closed under subsets; its vertex set
+is the union of its faces (so `n` counts only vertices that occur), and every complex below,
+including each link, is tested for flagness against its own vertex set.
+-/
+
+open Finset
+
+namespace NormalHirsch
+
+variable {N : ℕ}
+
+/-- A finite abstract simplicial complex on `Fin N`: nonempty and closed under subsets. -/
+def IsComplex (Δ : Finset (Finset (Fin N))) : Prop :=
+  Δ.Nonempty ∧ ∀ σ ∈ Δ, ∀ τ ∈ σ.powerset, τ ∈ Δ
+
+/-- The vertex set V of a complex: the union of its faces. -/
+def vertices (Δ : Finset (Finset (Fin N))) : Finset (Fin N) := Δ.biUnion id
+
+/-- The facets: faces contained in no other face. -/
+def facets (Δ : Finset (Finset (Fin N))) : Finset (Finset (Fin N)) :=
+  Δ.filter (fun σ => ∀ τ ∈ Δ, σ ⊆ τ → τ = σ)
+
+/-- Pure of dimension d − 1: every facet has d vertices. -/
+def IsPure (Δ : Finset (Finset (Fin N))) (d : ℕ) : Prop := ∀ F ∈ facets Δ, F.card = d
+
+/-- The dual graph G(Δ): the facets, two of them adjacent when they share exactly d − 1 vertices. -/
+def dualGraph (Δ : Finset (Finset (Fin N))) (d : ℕ) : SimpleGraph {F // F ∈ facets Δ} where
+  Adj F G := F ≠ G ∧ (F.1 ∩ G.1).card = d - 1
+  symm := ⟨fun _ _ h => ⟨h.1.symm, by rw [Finset.inter_comm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
+
+instance (Δ : Finset (Finset (Fin N))) (d : ℕ) : DecidableRel (dualGraph Δ d).Adj :=
+  fun F G => inferInstanceAs (Decidable (F ≠ G ∧ (F.1 ∩ G.1).card = d - 1))
+
+/-- diam(Δ): the diameter of the dual graph (Mathlib's `SimpleGraph.diam`). -/
+noncomputable def diam (Δ : Finset (Finset (Fin N))) (d : ℕ) : ℕ := (dualGraph Δ d).diam
+
+/-- Normal: for every face σ, including the empty one, the facets containing σ induce a connected
+subgraph of G(Δ). -/
+def IsNormal (Δ : Finset (Finset (Fin N))) (d : ℕ) : Prop :=
+  ∀ σ ∈ Δ, ((dualGraph Δ d).induce {F | σ ⊆ F.1}).Connected
+
+/-- The link lk_Δ(σ) = {τ : τ ∩ σ = ∅, τ ∪ σ ∈ Δ}. -/
+def link (Δ : Finset (Finset (Fin N))) (σ : Finset (Fin N)) : Finset (Finset (Fin N)) :=
+  Δ.filter (fun τ => Disjoint τ σ ∧ τ ∪ σ ∈ Δ)
+
+/-- A minimal nonface of K: a set M of vertices of K with M ∉ K and every proper subset in K. -/
+def IsMinNonface (K : Finset (Finset (Fin N))) (M : Finset (Fin N)) : Prop :=
+  M ⊆ vertices K ∧ M ∉ K ∧ ∀ τ ∈ M.powerset, τ ≠ M → τ ∈ K
+
+instance (K : Finset (Finset (Fin N))) (M : Finset (Fin N)) : Decidable (IsMinNonface K M) :=
+  inferInstanceAs (Decidable (M ⊆ vertices K ∧ M ∉ K ∧ ∀ τ ∈ M.powerset, τ ≠ M → τ ∈ K))
+
+/-- Flag: every minimal nonface (a subset of the vertex set) has two elements. -/
+def IsFlag (K : Finset (Finset (Fin N))) : Prop :=
+  ∀ M ∈ (vertices K).powerset, IsMinNonface K M → M.card = 2
+
+instance (K : Finset (Finset (Fin N))) : Decidable (IsFlag K) :=
+  inferInstanceAs (Decidable (∀ M ∈ (vertices K).powerset, IsMinNonface K M → M.card = 2))
+
+/-- The flag deficiency fd(Δ) = 1 + max{|σ| : σ ∈ Δ, lk_Δ(σ) is not flag}, with max ∅ = −1. -/
+def fd (Δ : Finset (Finset (Fin N))) : ℤ :=
+  1 + (Δ.filter (fun σ => ¬ IsFlag (link Δ σ))).fold max (-1) (fun σ => (σ.card : ℤ))
+
+/-- Question 9.3, read as a claim: every normal pure (d−1)-dimensional complex with fd(Δ) = 1
+satisfies the Hirsch bound diam(Δ) ≤ n − d. (The hypothesis 2 ≤ d, as in Main Theorem B,
+only weakens the claim.) -/
+def Question93 : Prop :=
+  ∀ (N d : ℕ) (Δ : Finset (Finset (Fin N))), IsComplex Δ → 2 ≤ d → IsPure Δ d →
+    IsNormal Δ d → fd Δ = 1 → diam Δ d ≤ (vertices Δ).card - d
+
+/-! ### The witness -/
+
+/-- The ten facets 012, 123, 034, 025, 145, 345, 036, 136, 056, 156. -/
+def witnessFacets : Finset (Finset (Fin 7)) :=
+  {{0, 1, 2}, {1, 2, 3}, {0, 3, 4}, {0, 2, 5}, {1, 4, 5}, {3, 4, 5}, {0, 3, 6}, {1, 3, 6},
+    {0, 5, 6}, {1, 5, 6}}
+
+/-- The complex generated by the ten facets. -/
+def Δ₀ : Finset (Finset (Fin 7)) := witnessFacets.biUnion Finset.powerset
+
+theorem Δ₀_complex : IsComplex Δ₀ := ⟨⟨∅, by decide +kernel⟩, by decide +kernel⟩
+
+theorem Δ₀_facets : facets Δ₀ = witnessFacets := by decide +kernel
+
+theorem Δ₀_pure : IsPure Δ₀ 3 := by
+  unfold IsPure
+  rw [Δ₀_facets]
+  decide +kernel
+
+theorem Δ₀_vertices : (vertices Δ₀).card = 7 := by decide +kernel
+
+theorem Δ₀_fd : fd Δ₀ = 1 := by decide +kernel
+
+/-- The facets containing σ. -/
+def facetsWith (σ : Finset (Fin 7)) : Finset (Finset (Fin 7)) := witnessFacets.filter (fun F => σ ⊆ F)
+
+/-- One breadth-first step inside `s`, along pairs of distinct facets sharing two vertices. -/
+def grow (s R : Finset (Finset (Fin 7))) : Finset (Finset (Fin 7)) :=
+  R ∪ s.filter (fun y => ∃ x ∈ R, x ≠ y ∧ (x ∩ y).card = 2)
+
+theorem mem_facets_iff (F : Finset (Fin 7)) : F ∈ facets Δ₀ ↔ F ∈ witnessFacets := by
+  rw [Δ₀_facets]
+
+/-- Everything breadth-first search reaches is reachable in the induced dual graph. -/
+theorem grow_reach (σ F₀ : Finset (Fin 7)) (h₀ : F₀ ∈ facets Δ₀) (hσ₀ : σ ⊆ F₀) :
+    ∀ k : ℕ, ∀ y ∈ (grow (facetsWith σ))^[k] {F₀}, ∃ (hy : y ∈ facets Δ₀) (hσ : σ ⊆ y),
+      ((dualGraph Δ₀ 3).induce {F : {F // F ∈ facets Δ₀} | σ ⊆ F.1}).Reachable
+        ⟨⟨F₀, h₀⟩, hσ₀⟩ ⟨⟨y, hy⟩, hσ⟩ := by
+  intro k
+  induction k with
+  | zero =>
+    intro y hy
+    simp only [Function.iterate_zero, id_eq, Finset.mem_singleton] at hy
+    subst hy
+    exact ⟨h₀, hσ₀, SimpleGraph.Reachable.refl _⟩
+  | succ k ih =>
+    intro y hy
+    rw [Function.iterate_succ_apply'] at hy
+    unfold grow at hy
+    rcases Finset.mem_union.mp hy with hy | hy
+    · exact ih y hy
+    · obtain ⟨hys, x, hx, hne, hxy⟩ := Finset.mem_filter.mp hy
+      obtain ⟨hxf, hxσ, hr⟩ := ih x hx
+      have hys' := Finset.mem_filter.mp hys
+      have hyf : y ∈ facets Δ₀ := (mem_facets_iff y).mpr hys'.1
+      refine ⟨hyf, hys'.2, hr.trans ?_⟩
+      apply SimpleGraph.Adj.reachable
+      show (dualGraph Δ₀ 3).Adj ⟨x, hxf⟩ ⟨y, hyf⟩
+      exact ⟨fun h => hne (congrArg Subtype.val h), hxy⟩
+
+/-- For every face σ, breadth-first search from a facet containing σ, inside the facets
+containing σ, reaches all of them within 10 steps. -/
+theorem Δ₀_bfs : ∀ σ ∈ Δ₀, ∃ F ∈ facetsWith σ, facetsWith σ ⊆ (grow (facetsWith σ))^[10] {F} := by
+  decide +kernel
+
+theorem Δ₀_normal : IsNormal Δ₀ 3 := by
+  intro σ hσ
+  obtain ⟨F, hF, hk⟩ := Δ₀_bfs σ hσ
+  have hF' := Finset.mem_filter.mp hF
+  have hFf : F ∈ facets Δ₀ := (mem_facets_iff F).mpr hF'.1
+  rw [SimpleGraph.connected_iff_exists_forall_reachable]
+  refine ⟨⟨⟨F, hFf⟩, hF'.2⟩, fun ⟨⟨y, hy⟩, hσy⟩ => ?_⟩
+  have hyw : y ∈ facetsWith σ := Finset.mem_filter.mpr ⟨(mem_facets_iff y).mp hy, hσy⟩
+  obtain ⟨_, _, hr⟩ := grow_reach σ F hFf hF'.2 10 y (hk hyw)
+  exact hr
+
+/-- Breadth-first levels from the facet 012: 012 ↦ 0, 123, 025 ↦ 1, 136, 056 ↦ 2,
+036, 156 ↦ 3, 034, 145 ↦ 4, 345 ↦ 5. -/
+def level (F : Finset (Fin 7)) : ℕ :=
+  if F = {1, 2, 3} ∨ F = {0, 2, 5} then 1
+  else if F = {1, 3, 6} ∨ F = {0, 5, 6} then 2
+  else if F = {0, 3, 6} ∨ F = {1, 5, 6} then 3
+  else if F = {0, 3, 4} ∨ F = {1, 4, 5} then 4
+  else if F = {3, 4, 5} then 5
+  else 0
+
+theorem level_adj_facets : ∀ F ∈ witnessFacets, ∀ G ∈ witnessFacets, F ≠ G →
+    (F ∩ G).card = 2 → level G ≤ level F + 1 := by
+  decide +kernel
+
+theorem level_adj : ∀ F G : {F // F ∈ facets Δ₀}, (dualGraph Δ₀ 3).Adj F G →
+    level G.1 ≤ level F.1 + 1 := by
+  intro F G h
+  exact level_adj_facets F.1 ((mem_facets_iff _).mp F.2) G.1 ((mem_facets_iff _).mp G.2)
+    (fun e => h.1 (Subtype.ext e)) h.2
+
+theorem level_walk {F G : {F // F ∈ facets Δ₀}} (p : (dualGraph Δ₀ 3).Walk F G) :
+    level G.1 ≤ level F.1 + p.length := by
+  induction p with
+  | nil => simp
+  | cons h p ih =>
+    rw [SimpleGraph.Walk.length_cons]
+    have := level_adj _ _ h
+    omega
+
+theorem Δ₀_connected : (dualGraph Δ₀ 3).Connected := by
+  have h := Δ₀_normal ∅ (by decide +kernel)
+  rw [SimpleGraph.connected_iff_exists_forall_reachable] at h ⊢
+  obtain ⟨v, hv⟩ := h
+  refine ⟨v.1, fun w => ?_⟩
+  have := hv ⟨w, by simp⟩
+  exact this.map (SimpleGraph.Embedding.induce _).toHom
+
+theorem Δ₀_diam : 5 ≤ diam Δ₀ 3 := by
+  have hF : ({0, 1, 2} : Finset (Fin 7)) ∈ facets Δ₀ := by rw [Δ₀_facets]; decide +kernel
+  have hG : ({3, 4, 5} : Finset (Fin 7)) ∈ facets Δ₀ := by rw [Δ₀_facets]; decide +kernel
+  have hc := Δ₀_connected
+  have : Nonempty {F // F ∈ facets Δ₀} := ⟨⟨_, hF⟩⟩
+  obtain ⟨p, hp⟩ := (hc.preconnected ⟨_, hF⟩ ⟨_, hG⟩).exists_walk_length_eq_dist
+  have hl := level_walk p
+  have h0 : level ({0, 1, 2} : Finset (Fin 7)) = 0 := by decide +kernel
+  have h5 : level ({3, 4, 5} : Finset (Fin 7)) = 5 := by decide +kernel
+  simp only [h0, h5] at hl
+  have hd : (dualGraph Δ₀ 3).dist ⟨_, hF⟩ ⟨_, hG⟩ ≤ (dualGraph Δ₀ 3).diam :=
+    SimpleGraph.dist_le_diam (SimpleGraph.connected_iff_ediam_ne_top.mp hc)
+  unfold diam
+  omega
+
+/-- Question 9.3 has a negative answer: Δ₀ is normal, pure 2-dimensional (d = 3) on n = 7
+vertices, has fd(Δ₀) = 1, and diam(Δ₀) ≥ 5 > 4 = n − d. -/
+theorem not_question93 : ¬ Question93 := by
+  intro h
+  have := h 7 3 Δ₀ Δ₀_complex (by norm_num) Δ₀_pure Δ₀_normal Δ₀_fd
+  rw [Δ₀_vertices] at this
+  have := Δ₀_diam
+  omega
+
+end NormalHirsch
+
