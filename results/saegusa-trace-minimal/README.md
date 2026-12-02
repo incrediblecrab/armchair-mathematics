@@ -1,6 +1,6 @@
 # Already known: Saegusa's trace-minimal join conjecture, as printed in arXiv:2610.36127v1, fails
 
-**Witness:** n = 72, k = 23: K₄₈,₄₈,₄₈ minus a perfect matching has 107136 triangles; every E₄₉ ∧ S has at least 107065 + 78.
+**Witness:** n = 72, k = 23: K₄₈,₄₈,₄₈ minus a perfect matching has 107136 triangles; every E₄₉ ∧ S with S ∈ R₄₆(95), that is S 46-regular on 95 vertices, has at least 107065 + 78 = 107143.
 
 **Already known.** Take complements: in a d-regular graph on N vertices, the triangles of the graph and of its complement add to a constant, so minimizing triangles in R₉₅(144) is maximizing them in R₄₈(144). The complement of K₄₈,₄₈,₄₈ minus a perfect matching is Construction 5.1 of Chen, Gong, Lu, Tu and Yuan, [arXiv:2610.39461](https://arxiv.org/abs/2610.39461) (October 29, 2026), and their Lemma 5.2 and Theorem 1.3 give exactly the bound needed, refuting the conjecture as printed for every n divisible by 3 with n ≥ 27. They do not mention Saegusa, so saying that their theorem refutes it is a remark, not new mathematics. Our pipeline found this independently on December 2, 2026; this folder is kept as an independent recomputation and claims nothing new.
 
@@ -104,4 +104,4 @@ Conjecture 23 as printed, and the surrounding definitions and lemmas, are from P
 
 The witness and the bound τ(S) ≥ 78 were found by an automated pipeline. They were then recomputed by independent code and checked by hand. Saegusa's given name does not appear in any source we could read.
 
-Found autonomously by the frozen version-2 pipeline ([../cited-open-conjectures/](../cited-open-conjectures/), run [targets/c0110-r1/](../cited-open-conjectures/targets/c0110-r1/)) given only the citing paper and the statement's label, then checked by hand; not refereed.
+Found autonomously by the frozen version-2 pipeline ([cited-open-conjectures](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures), run [targets/c0110-r1](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures/targets/c0110-r1)) given only the citing paper and the statement's label, then checked by hand; not refereed.
