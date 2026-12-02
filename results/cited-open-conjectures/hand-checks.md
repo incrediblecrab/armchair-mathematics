@@ -24,6 +24,7 @@ Verdicts:
 | c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | KNOWN (the same word and length were posted on November 19, 2026, in the public repository mxym/math, pull request #158; also refutes the citing paper's own Conjecture 6.2) |
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
+| c0061-r2 | Stanley's conjecture in Makhlin's n-variable form (MathOverflow 190646), the corrected statement | HOLDS (λ = (10,8,6,4,2,0) in six variables: coefficient −t¹¹ on s_(6,6,6,4,4,4); nothing earlier found) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
@@ -315,6 +316,34 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - Their paper appeared three days after 2610.36127v1, which still lists the conjecture as open.
   - *Novelty.* lefttosolve.com and open-math-agents have nothing on 2610.36127, Conjecture 10 or 2610.39461. The web search found 2610.39461.
 
+- **c0061-r2, Stanley's conjecture on MathOverflow 190646, corrected statement (`targets/c0061/statement-corrected.md`). Added on December 2, 2026.**
+  - *Statement, re-read through the Stack Exchange API on December 2, 2026.* The thread has 2 answers and 12 comments, last activity February 14, 2019, and the question was last edited December 17, 2014.
+    - Makhlin's question: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant …)". The polynomial is P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x^λ ∏_{i<j}(x_i − t x_j)/(x_i − x_j)), "all parts are distinct, so no normalization is needed".
+    - Stanley's comment (December 21, 2014): "under your condition on λ, the expansion of P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative coefficients."
+    - So the claim is coefficientwise in t, in exactly n variables. Entries are nonnegative integers, so λ_n = 0 is allowed as long as λ_{n−1} ≥ 2.
+    - Stanley's proof (December 23) covers gaps of at least n − 1. Makhlin (December 24) added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". Earlier (December 14) he had said his argument concerns only "large enough" weights.
+  - *Witness.* n = 6, λ = (10, 8, 6, 4, 2, 0). Every gap is 2 and λ₆ = 0 is a nonnegative entry, so it satisfies the condition. It is the smallest admissible λ with six entries.
+    - The claimed term is the coefficient of s_(6,6,6,4,4,4), a partition with six parts, so s_μ is nonzero in six variables. The claimed coefficient is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹.
+  - *Recomputation (search runner, exact arithmetic).*
+    - Route 1 is my own antisymmetrization code from the round-1 check (the Schur coefficient is read off at x^(μ+δ) in Alt(x^λ ∏_{i<j}(x_i + t x_j))). It gives 247 Schur terms. Exactly one has a negative t-coefficient: s_(6,6,6,4,4,4), with coefficient (0,0,0,0,0,0,0,0,1,2,3,−1), i.e. t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. The s_λ coefficient is 1.
+    - Route 2 does not use antisymmetrization. It evaluates the defining sum over all 720 permutations of the rational function directly, at three random exact rational points (x, t). It compares that with Σ c_μ(t) s_μ(x), where each s_μ is evaluated as a ratio of determinants.
+      - All three points agree exactly.
+      - As a planted-defect control, changing the −1 at t¹¹ to +1 breaks agreement at every point.
+  - *Readings.*
+    - The negative coefficient is in t itself, so the coefficientwise claim fails.
+    - Even the weaker reading "nonnegative for every t ≥ 0" fails, since 1 + 2t + 3t² − t³ < 0 for t > 3.63. It holds only for t in about [0, 3.6], which includes [0, 1].
+    - Makhlin's weaker monomial question is not refuted here. All 1206 monomial coefficients (partitions of 30 with at most six parts, via Kostka numbers) are polynomials in t with nonnegative coefficients.
+    - Makhlin's remark that each t-coefficient is a gl₆ character cannot hold for this λ, since a character is Schur-positive.
+    - The round-1 sweep (n ≤ 5, 458 sequences) had no failure, so six variables is the first place it can fail, and it does so at the smallest λ.
+  - *Verdict: HOLDS.* This is a genuine counterexample to Stanley's Schur-positivity conjecture in its intended n-variable form, on Makhlin's own gap condition. It is not a counterexample to Makhlin's monomial-positivity question.
+  - *Novelty (December 2, 2026).*
+    - The MathOverflow thread has no answer or comment after February 2019 reporting a failure. Its linked question 341492 (2019) asks about the transition matrix, not positivity.
+    - lefttosolve.com/p/mo-190646 lists the problem as open. Its statement `statements/mo-190646.lean` (open-math-agents pull request #122846, merged November 29, 2026) formalizes Makhlin's monomial version, which this λ does not refute, and no pull request closes it.
+    - No issue or pull request in trureturing, 1337isnot1337/solved-conjectures, mxym/math, Javiops/conjeturas-resultados, s66lem/conjectures or kolinhuang0427/open-math-results mentions Makhlin or 190646 in this sense.
+    - Feigin–Makhlin (arXiv:1505.04269) makes no positivity claim for P_λ(−t). 2610.41155 (§1.3) and the symmetric functions catalogue list the conjecture as open.
+    - A GitHub code search for "190646" found nothing relevant.
+    - Not searched: papers citing the MathOverflow post (no citation index covers it), and OpenAlex (daily budget exhausted).
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -326,4 +355,6 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0413 can be listed as verified by hand.
 - c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
+- c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
+- The round-1 line below on c0061 is superseded where it disagrees.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.

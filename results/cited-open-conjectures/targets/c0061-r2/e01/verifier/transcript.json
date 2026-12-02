@@ -1,0 +1,13 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom collections import Counter\nfrom itertools import combinations, permutations\n\nlam = (10, 8, 6, 4, 2, 0)\nmu = (6, 6, 6, 4, 4, 4)\nn = len(lam)\nassert len(mu) == n and sum(lam) == sum(mu)\nassert all(a - b >= 2 for a, b in zip(lam, lam[1:]))\npairs = list(combinations(range(n), 2))\n\n# Expand x^lambda * product_{i<j}(x_i + t*x_j) before antisymmetrizing.\nterms = Counter({(lam, 0): 1})\nfor i, j in pairs:\n    new = Counter()\n    for (b, k), count in terms.items():\n        for index, degree in ((i, k), (j, k + 1)):\n            c = list(b)\n            c[index] += 1\n            new[tuple(c), degree] += count\n    terms = new\nassert sum(terms.values()) == 2 ** len(pairs)\n\n# After multiplication by the Vandermonde, only s_mu contributes\n# to the monomial x^(mu+delta), and its contribution there is 1.\ndelta = tuple(reversed(range(n)))\ntarget = tuple(a + d for a, d in zip(mu, delta))\neven, odd = Counter(), Counter()\nfor p in permutations(range(n)):\n    b = tuple(target[h] for h in p)\n    tally = odd if sum(p[i] > p[j] for i, j in pairs) % 2 else even\n    for k in range(len(pairs) + 1):\n        tally[k] += terms[b, k]\n\nprint(\"mu+delta:\", target)\nprint(\"(degree, even, odd, difference):\",\n      [(k, even[k], odd[k], even[k] - odd[k])\n       for k in range(len(pairs) + 1) if even[k] or odd[k]])\n```\n",
+  "output": "mu+delta: (11, 10, 9, 6, 5, 4)\n(degree, even, odd, difference): [(8, 1, 0, 1), (9, 6, 4, 2), (10, 21, 18, 3), (11, 26, 27, -1), (12, 12, 12, 0)]\n[exit 0]\n",
+  "final": false
+ },
+ {
+  "turn": 2,
+  "reply": "VERDICT:\n{\n  \"refutes\": true,\n  \"reason\": \"In six variables, \u03bb=(10,8,6,4,2,0) has all five adjacent gaps equal to 2, and \u03bc=(6,6,6,4,4,4) has exactly six parts, so s_\u03bc is nonzero. Its coefficient in P_\u03bb(x;\u2212t) is t^8+2t^9+3t^10\u2212t^11, whose t^11 coefficient is negative.\",\n  \"certificate\": \"Let \u0394=\u220f_{i<j}(x_i\u2212x_j) and \u03b4=(5,4,3,2,1,0). The defining symmetrization gives \u0394P_\u03bb(x;\u2212t)=Alt(x^\u03bb\u220f_{i<j}(x_i+t x_j)). Since \u0394s_\u03bd=Alt(x^(\u03bd+\u03b4)), the monomial with exponent \u03bc+\u03b4=(11,10,9,6,5,4) isolates the s_\u03bc coefficient with sign +1. At degree 11, exactly four of the 15 factors supply x_i rather than t x_j. For those four pairs S, the exponent is (10,9,8,7,6,5)+\u03a3_{(i,j)\u2208S}(e_i\u2212e_j). Of the 1365 choices, 26 sort to \u03bc+\u03b4 by an even permutation and 27 by an odd permutation; the rest do not contribute. Thus [t^11 s_\u03bc]P_\u03bb(x;\u2212t)=26\u221227=\u22121.\"\n}\n",
+  "final": true
+ }
+]

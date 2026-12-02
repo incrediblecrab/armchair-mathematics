@@ -6,6 +6,7 @@ Made by `audit.py` (README, third amendment). The hand check decides; see [hand-
 |---|---|---|
 | c0035-r1 | REFUTES | clean |
 | c0061-r1 | REFUTES | suspect |
+| c0061-r2 | REFUTES | clean |
 | c0105-r1 | REFUTES | clean |
 | c0110-r1 | REFUTES | clean |
 | c0399-r1 | REFUTES | suspect |
