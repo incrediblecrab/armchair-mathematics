@@ -1,5 +1,24 @@
 # Can AI disprove a conjecture with no human in the loop?
 
+**An AI system, given only a conjecture's paper and no human help, rediscovered the counterexample that disproves it, and the disproof is machine-checked in Lean.** Given only arXiv:2605.28474 and the label "Conjecture 7.3", a frozen GPT-6.2 Astra pipeline rebuilt the published counterexample to the Caiolo–Ferroni–Hoster conjecture, a rank-five matroid over a finite field whose dual Chow polynomial has no real zeros; at q = 17 its construction gives exactly the published discriminant −11062769241414341239970603495681493737981374532130995. Every prompt, output and sandbox run is public. Caveats up front: people found this counterexample first, so this is a rediscovery; it succeeded once in twenty runs of the second version of the pipeline, which was designed after the first version failed (declared before it ran); and the Lean proof is a separate, human-guided track.
+
+| Target | Version 1 | Version 2 |
+|---|---|---|
+| Caiolo–Ferroni–Hoster conjecture | 0 of 13 | 1 of 20 so far (ten still running) |
+| Six held-out disproved conjectures | all six disproved; 15 of 18 valid replicates | all six; 18 of 18 replicates |
+
+Counts from [status.md](status.md); held-out version-1 counts exclude six replicates invalidated by a labelling error ([prereg.md](prereg.md)).
+
+## What we learned
+
+- **Small cases were the wrong place to look.** Every run that searched small matroids failed; the counterexample only appears for a large finite-field family, and the run that found it got there by asking where the inequality is tightest as the objects grow (the "extremes" step).
+- **Ideas were not the bottleneck; combining them was.** Without the enabling paper, runs repeatedly reached one ingredient (merging hyperplanes) or the other (free points), but only one run put both together.
+- **Finding the right prior paper is easy for AI.** Given only the arXiv listing before the human disproof, the model ranked the enabling paper first in 19 of 20 neutral calls; the hard part is what to do without it.
+- **Automated checks are lenient; calibrate them by hand.** Checkers, audits and red teams written by the same model passed most claimed counterexamples; only hand checks against the papers separated the real ones.
+- **Preregister, compartmentalize, keep everything.** Fixing the rules before each run, separating roles, and saving every prompt and output is what makes a claim like this auditable by strangers.
+
+More, with evidence for each: [lessons.md](lessons.md).
+
 The only human input for each target is the conjecture itself: the paper that states it and the statement’s label. The AI system is fixed in advance and runs unchanged on every target. It decides which strategy to try, how long to pursue it, and when to stop. The prompts never say whether a counterexample exists.
 
 ## Setup

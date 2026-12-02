@@ -1,5 +1,17 @@
 # Could GPT-6.2 Astra independently rediscover the counterexample to the dual Chow real-rootedness conjecture for matroids?
 
+**An AI system, given only a conjecture's paper and no human help, rediscovered the counterexample that disproves it, and the disproof is machine-checked in Lean.** Given only arXiv:2605.28474 and the label "Conjecture 7.3", a frozen GPT-6.2 Astra pipeline rebuilt the published counterexample to the Caiolo–Ferroni–Hoster conjecture, a rank-five matroid over a finite field whose dual Chow polynomial has no real zeros; at q = 17 its construction gives exactly the published discriminant −11062769241414341239970603495681493737981374532130995. Every prompt, output and sandbox run is public. Caveats up front: people found this counterexample first, so this is a rediscovery; it succeeded once in twenty runs of the second version of the pipeline, which was designed after the first version failed (declared before it ran); and the Lean proof is a separate, human-guided track. Audit it: [math-audit.md](../autonomous-disproof/math-audit.md).
+
+## What we learned
+
+- **Small cases were the wrong place to look.** Every run that searched small matroids failed; the counterexample only appears for a large finite-field family, and the run that found it got there by asking where the inequality is tightest as the objects grow (the "extremes" step).
+- **Ideas were not the bottleneck; combining them was.** Without the enabling paper, runs repeatedly reached one ingredient (merging hyperplanes) or the other (free points), but only one run put both together.
+- **Finding the right prior paper is easy for AI.** Given only the arXiv listing before the human disproof, the model ranked the enabling paper first in 19 of 20 neutral calls; the hard part is what to do without it.
+- **Automated checks are lenient; calibrate them by hand.** Checkers, audits and red teams written by the same model passed most claimed counterexamples; only hand checks against the papers separated the real ones.
+- **Preregister, compartmentalize, keep everything.** Fixing the rules before each run, separating roles, and saving every prompt and output is what makes a claim like this auditable by strangers.
+
+More, with evidence for each: [lessons.md](../autonomous-disproof/lessons.md).
+
 **Original source:** [the announcement of the disproof on X](https://x.com/1337isnot1337/status/2125235237471080565?s=20), with the full record in [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/caiolo-ferroni-hoster).
 
 **Question.** Could AI have found the two negative gamma discriminants below with no human in the loop? The only input would be the conjecture’s own paper, [*Dual Chow polynomials of matroids and posets*](https://arxiv.org/abs/2605.28474) (arXiv:2605.28474v1). That means no human steering and no access to the paper that supplied the construction: [*Chow and chain polynomials of matroids are not log-concave*](https://arxiv.org/abs/2610.17135) (arXiv:2610.17135) by Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li.
