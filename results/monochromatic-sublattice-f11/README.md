@@ -1,4 +1,6 @@
-# Is the chain bound exact for monochromatic sublattices?
+# Already known: f(11) ≥ 7 for one-coloured sublattices of the Boolean lattice
+
+**Already known.** f(11) ≥ 7, with the stronger bound f(n) ≥ (n+3)/2 for every odd n ≥ 11 and a refutation of Questions 9.2 and 9.3 of arXiv:2610.02833, was proved in Lean in the public repository the-omega-institute/trureturing: [issue #14535](https://github.com/the-omega-institute/trureturing/issues/14535) (October 8, 2026), settled by [pull request #14703](https://github.com/the-omega-institute/trureturing/pull/14703) (merged October 9, 2026). We found f(11) ≥ 7 independently on December 2, 2026; the Lean proof in `lean/` is our own independent check. This folder claims nothing new.
 
 **In plain words:** Colour every subset of {1, …, n} red or blue. Erdős and Ulam asked how large a one-coloured family closed under union and intersection (a sublattice) must exist. A chain ∅ ⊂ {1} ⊂ {1, 2} ⊂ ⋯ has n + 1 members, so one colour always holds at least ⌈(n + 1)/2⌉ of them, and a recent paper asked whether that easy bound is always the exact answer. It is not: for n = 11 the easy bound is 6, but every colouring has a one-coloured sublattice with at least 7 members. A short written argument reduces the question to the 924 colourings that depend only on the size of a set, and a computer check finds such a sublattice in each of them. The same computation shows the easy bound is exact for every n up to 10, so 11 is the first n where it fails.
 

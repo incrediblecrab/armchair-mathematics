@@ -26,6 +26,35 @@ Weak 3-booleanness is therefore not closed under taking patterns, and it is not 
 
 This is consistent with the paper's Lemma 5.4, which says w′ is weak (2k−2) = 4-boolean. It is also consistent with the refinement reported on page 49, which covers reduced words using one transposition only twice; ours uses every transposition three times.
 
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `HlavinkaWeakBoolean/Main.lean` states the conjecture from the paper's own definitions:
+
+- `sw n i` is the elementary transposition s_(i+1), which swaps i and i + 1 in `Equiv.Perm (Fin n)`. A word is a list of letters with i + 1 < n, and its product is s_(a₁) ⋯ s_(aₗ).
+- `IsReducedWord n w a`: the product of a is w, and no word with product w is shorter.
+- `WeakBoolean k n w` (Definition 5.2): some reduced word for w uses each letter at most k times.
+- `Contains σ p` is classical pattern containment: an order embedding f of positions with σ (f i) < σ (f j) ↔ p i < p j.
+- `IsPatternAvoidanceCondition P`: there is a set B of patterns such that P σ holds exactly when σ contains no pattern of B.
+- `Conjecture55` says that for every k, weak k-booleanness is a pattern avoidance condition.
+
+The theorems:
+
+- `weakBoolean_w`: w = 5 6 4 3 7 11 10 9 8 2 1 is weak 3-boolean. The word above multiplies out to w, checked by `decide +kernel`. It is reduced because no word is shorter than the inversion count, which is 30; the lemma `inv_wordProd_le` proves that bound for every n.
+- `not_weakBoolean_w'`: w′ = 5 6 4 3 10 9 8 7 2 1 has 28 inversions, while a word over s₁, …, s₉ using each letter at most three times has length at most 27.
+- `contains_w_w'`: w contains w′, by deleting position 5.
+- `not_isPatternAvoidanceCondition_three`: weak 3-booleanness is not a pattern avoidance condition.
+- `not_conjecture55`: Conjecture 5.5 is false.
+
+`HlavinkaWeakBoolean/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit, compiled on GitHub Actions (December 2, 2026):
+
+```
+Hlavinka55.weakBoolean_w depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_weakBoolean_w' depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.contains_w_w' depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_isPatternAvoidanceCondition_three depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_conjecture55 depends on: [propext, Classical.choice, Quot.sound]
+```
+
 ## How it was checked
 
 `src/final_check.py` uses only the Python standard library.

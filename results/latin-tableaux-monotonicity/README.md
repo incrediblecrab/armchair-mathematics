@@ -22,6 +22,37 @@ The counts are **LT(λ) = 64 and LT(µ) = 88**. Since 64 < 88, the conclusion LT
 
 |λ| = 23 lies just outside the paper's verified range of n ≤ 22.
 
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `LatinTableaux/Main.lean` states Conjecture 6.1 from the paper's definitions:
+
+- A partition is a `List ℕ`: weakly decreasing and positive.
+- `conj` is the conjugate, with λ′_i = |{j : λ_j ≥ i}|.
+- `Dominates` compares partial sums for every i ∈ [ℓ(λ)].
+- `Wide λ`: µ ⪰ µ′ for every `µ` obtained by deleting rows, that is every `List.Sublist`.
+- `IsLatinTableau λ T`: row i of T is a permutation of 1, …, λ_i, and two rows never share an entry in a common column.
+- `LT λ` is the `Set.ncard` of the set of such T.
+- `Conjecture61` quantifies over all partitions, with the paper's i ∈ [ℓ(λ) − 1] written as the 0-indexed row i with i + 1 < ℓ(λ).
+
+The counts come from a verified search. `gen` builds fillings from the last row up, and each new row is a permutation of 1, …, λ_i with no column clash against the rows below. `mem_gen` proves that every Latin tableau is generated. `LT_eq_card` therefore reduces LT to the number of distinct generated fillings that pass the definition, which `decide +kernel` evaluates.
+
+The theorems:
+
+- `LT_lam`: LT(6,6,4,3,3,1) = 64.
+- `LT_mu`: LT(6,6,4,3,2,1) = 88.
+- `wide_lam` and `wide_mu`: both partitions are wide.
+- `not_conjecture61`: Conjecture 6.1 is false.
+
+`LatinTableaux/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit, compiled on GitHub Actions (December 2, 2026):
+
+```
+LatinTableaux61.LT_lam depends on: [propext, Classical.choice, Quot.sound]
+LatinTableaux61.LT_mu depends on: [propext, Classical.choice, Quot.sound]
+LatinTableaux61.wide_lam depends on: [propext, Classical.choice, Quot.sound]
+LatinTableaux61.wide_mu depends on: [propext, Classical.choice, Quot.sound]
+LatinTableaux61.not_conjecture61 depends on: [propext, Classical.choice, Quot.sound]
+```
+
 ## How it was checked
 
 `src/final_check.py` uses only the Python standard library.
