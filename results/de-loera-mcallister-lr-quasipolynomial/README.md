@@ -148,7 +148,7 @@ The exhaustive small-rank search described above is the hand check's. Its script
 
 ## Prior work checked (December 2, 2026)
 
-No earlier example was found. That is weak evidence, for two reasons.
+Our search at the time (December 2, 2026) found no earlier example; that search was not deep enough, and the result had in fact been published the day before (see the note at the top).
 
 - **The journal version was unreadable.** Experimental Mathematics 15 (2006) was refused by Taylor & Francis, Project Euclid and eScholarship, so we do not know whether it adds conditions or remarks.
 - **The triple is very small.** It is small enough that a specialist may well have met it and never published it. Before anyone treats this as new, it should be checked with the authors.
