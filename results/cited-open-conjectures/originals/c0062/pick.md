@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"The statement credits [Bha24a, Conjecture 5], which is not listed. The related arXiv:2205.11802 treats Schur coefficients rather than Hall–Littlewood P coefficients."}

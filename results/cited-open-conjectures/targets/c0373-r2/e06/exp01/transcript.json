@@ -1,0 +1,8 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom fractions import Fraction\nfrom importlib.util import find_spec\nfrom ctypes.util import find_library\n\nn, M, J = 262400, 16384, 128\nh = M // 2\n\n# In every M-step block away from n, at least h factorial-weight\n# ratios are <= n/(n+h); all remaining ratios are <= 1.\nrho = Fraction(n, n+h)**h\nalias = 2*rho/(1-rho)\nb = alias.denominator.bit_length() - alias.numerator.bit_length()\nif alias >= Fraction(1, 2**b):\n    b -= 1\nassert alias < Fraction(1, 2**b)\nprint(\"total normalized alias error < 2^-%d\" % b)\n\n# The omitted angles start at t=J+1. Sine increases up to t=M/2.\n# Use 3.14 < pi < 4 and sin(x) >= x-x^3/6 at the first omitted angle.\nu = Fraction(J+1, M)\ns = Fraction(314,100)*u - (4*u)**3/6\nassert s > 0\n# Stirling: n! exp(n)/n^n < 3 sqrt(n) < 3*513.\n# The difference of two determinants costs a factor of two.\n# log(2)<7/10, so exp(-n*s^2) < 2^(-floor(10*n*s^2/7)).\nd = int(10*n*s*s/7) - (2*3*513).bit_length()\nprint(\"total normalized omitted-angle error < 2^-%d\" % d,\n      \"using angles t=0,...,%d and conjugates\" % J)\n\nprint(\"interval/arbitrary-precision backends:\",\n      {p: bool(find_spec(p)) for p in (\"flint\", \"gmpy2\", \"mpmath\")})\nprint(\"native arithmetic libraries:\",\n      {p: find_library(p) for p in (\"flint\", \"arb\", \"mpfr\", \"mpc\", \"gmp\")})\n```\n",
+  "output": "total normalized alias error < 2^-362\ntotal normalized omitted-angle error < 2^-217 using angles t=0,...,128 and conjugates\ninterval/arbitrary-precision backends: {'flint': False, 'gmpy2': False, 'mpmath': True}\nnative arithmetic libraries: {'flint': None, 'arb': None, 'mpfr': 'libmpfr.so.6', 'mpc': 'libmpc.so.3', 'gmp': 'libgmp.so.10'}\n[exit 0]\n",
+  "final": false
+ }
+]

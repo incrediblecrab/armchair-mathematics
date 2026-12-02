@@ -1,0 +1,1396 @@
+                                             A COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE
+                                                                         RINGS
+
+                                                                                     ASHLEIGH ADAMS AND VICTOR REINER
+
+
+                                                      ABSTRACT. This paper has two related parts. The first generalizes Hochster’s formula on resolutions of
+                                                   Stanley-Reisner rings to a colorful version, applicable to any proper vertex-coloring of a simplicial complex. The
+                                                   second part examines a universal system of parameters for Stanley-Reisner rings of simplicial complexes, and
+                                                   more generally, face rings of simplicial posets. These parameters have good properties, including being fixed
+                                                   under symmetries, and detecting depth of the face ring. Moreover, when resolving the face ring over these
+                                                   parameters, the shape is predicted, conjecturally, by the colorful Hochster formula.
+
+
+
+
+arXiv:2007.13021v4 [math.CO] 3 Feb 2021
+                                            1. Introduction. This paper has two closely related parts, concerned with resolutions of Stanley-Reisner rings
+                                          of simplicial complexes and face rings of simplicial posets as defined by Stanley in [20].
+
+                                          1.1. Part 1. Stanley-Reisner rings. The first part deals with the Stanley-Reisner ring k[∆] for an abstract
+                                          simplicial complex ∆ on vertex set V = [n] := {1, 2, . . . , n}. Recall that
+                                                                                             k[∆] := k[x1 , . . . , xn ]/I∆
+                                          where the ideal I∆ is the k-linear span of all monomials not supported on a face of ∆.
+                                             Assume that one is given a map κ : V → [d] which is a proper vertex d-coloring of ∆ in the sense that every edge
+                                          {i, i′ } of ∆ has κ(i) 6= κ(i′ ). Section 3 below discusses how this endows k[∆] with an Nd -multigrading, in which
+                                          deg(xi ) is the standard basis vector ǫκ(i) in Nd . It is also shown there that k[∆], is a finitely-generated Nd -graded
+                                          module over the polynomial ring A := k[z1 , . . . , zd ] via a ring map
+
+                                                                                A    −→     k[∆]
+                                                                                                   P
+                                                                                zj   7−→ γj :=         i∈κ−1 (j) xi for j = 1, 2, . . . , d.
+
+                                          The shape of the minimal free resolution of k[∆] as an A-module is described by our first main result, a colorful
+                                          Hochster formula (Theorem 3.3), generalizing a celebrated formula of Hochster [14, Thm. 5.1] for the case d = n with
+                                          trivial coloring κ assigning each vertex a different color. Our formulaPasserts that, for b in Nd , the b-multigraded
+                                          component of TorA  ∗ (k[∆], k) vanishes unless b lies in {0, 1} , so b =
+                                                                                                         d
+                                                                                                                   j∈S ǫj for a subset S ⊆ [d], in which case
+
+                                                                                        m (k[∆], k)b = H̃
+                                                                                     TorA            ∼ #S−m−1 (∆|S , k).
+
+                                          Here H̃ ∗ (−, k) denotes reduced simplicial cohomology with coefficients in k, and ∆|S is the S-color-selected
+                                          subcomplex of ∆, consisting of its simplices whose vertices all have κ-coloring lying in S.
+
+                                          1.2. Part 2. Face rings and universal parameters. The second part of this paper connects the colorful
+                                          Hochster formula with our original motivation: to better understand the face rings associated by Stanley to what
+                                          he called simplicial posets, along with their symmetries. These are posets having a unique bottom element in which
+                                          all lower intervals are isomorphic to Boolean algebras. Each simplicial poset P is the face poset of an associated
+                                          regular CW-complex ∆, generalizing an abstract simplicial complex. Stanley associated to each of them a face ring
+                                          k[∆] = S/J∆ generalizing the Stanley-Reisner ring; see Section 4 below. Here S is a polynomial ring having a
+                                          variable yF for each non-empty face F of ∆ (with convention that the empty face ∅ has y∅ := 1), while J∆ is the
+                                          ideal generated by two kinds of quadratic relations: one sets yF yF ′ = 0 in k[∆] for faces F, F ′ having no face G
+                                          containing both of them, and otherwise                             X
+                                                                                           yF yF ′ = yF ∩F ′   yG
+                                                                                                                    G
+
+                                          where the sum is over faces G in ∆ which are minimal among those containing both F, F ′ . When ∆ is actually a
+                                          simplicial
+                                                Q complex, the above face ring is isomorphic to the usual Stanley-Reisner ring for ∆, via the map sending
+                                          yF 7→ i∈F xi to the product of variables corresponding to vertices of F .
+
+                                            2020 Mathematics Subject Classification. 13F55,13F50,13D02.
+                                            Keywords and phrases. Hochster formula, Stanley-Reisner, simplicial poset, depth, balanced, symmetry.
+                                            Work of first, second authors supported by NSF Graduate Research Fellowship and NSF grant DMS-1601961, respectively.
+
+
+                                                                                                            1
+2                                      ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+   We were originally motivated to study the face ring k[∆] for any such complex ∆ as a graded representation
+of the group of (cellular) automorphisms of ∆. A helpful feature in this regard is a certain universal system of
+parameters, discussed in Section 5, that has appeared in work of De Concini, Eisenbud and Procesi on algebras with
+straightening laws [7], work of Garsia and Stanton on invariant theory of permutation groups [10], work of D.E.
+Smith on sheaves on posets [18], and most recently work of Herzog and Moradi [12]. The face ring k[∆] has Krull
+dimension d when ∆ has topological dimension d − 1, and the sequence of elements Θ = (θ1 , . . . , θd ) defined by
+                                                          X
+                                                θj :=            yF
+                                                          faces F ∈∆:
+                                                         dim(F )=j−1
+
+turn out to give a universal system of parameters, fixed pointwise by any cellular automorphism of ∆.
+    Generalizing work of D.E. Smith, Theorem 5.3 will show that these parameters Θ detect depth of k[∆]:
+                      depth k[∆] = max{δ : (θ1 , θ2 , . . . , θδ ) forms a regular sequence on k[∆]}.
+
+    We then go on to conjecture (Conjecture 6.1) the shape of the N-graded minimal resolution of the face ring
+k[∆] over the universal parameter ring k[Θ] = k[θ1 , . . . , θd ], and connect it to the colorful Hochster formula from
+Part 1. Because k[∆] is an algebra with straightening law [7] over the face poset of ∆, it may be regarded as a
+Gröbner deformation of the Stanley-Reisner ring k[Sd∆] for the barycentric subdivision Sd∆. This subdivision has
+a canonical proper vertex d-coloring κ which assigns color j to the barycenter vertex of each (j − 1)-dimensional
+face. Therefore, as in the first part of this paper, k[Sd∆] has a minimal free resolution over a “colorful” parameter
+ring A = k[Γ] = k[γ1 , . . . , γd ], and the Nd -graded resolution Betti numbers are predicted by the colorful Hochster
+formula Theorem 3.3. The universal parameter ring k[Θ] for k[∆] maps to this colorful parameter ring k[Γ] for
+k[Sd∆] under the Gröbner deformation. Conjecture 6.1 asserts that, after specializing the Nd -multigrading of
+k[Sd∆] via the map Nd → N sending ǫj 7→ j, the N-graded Betti numbers are equal:
+                                                                      M
+                     Torkm[Θ] (k[∆], k)j ∼ = Torkm[Γ] (k[Sd∆], k)j ∼
+                                                                   =        H̃ #S−m−1 ((Sd∆)|S , k).
+(1)                                                                  S⊆[d]:
+                                                                         P
+                                                                    j=       s∈S s
+
+
+In fact, it was the form of the right side of (1) in examples that led us to the formulation of Theorem 3.3.
+
+Remark 1.1. The authors thank Patricia Klein for pointing out that, since k[Sd∆] is a square-free Gröbner
+deformation of k[∆], Conjecture 6.1 is in the spirit of a conjecture of Herzog, proven by Conca and Varbaro [6],
+concerning preservation of extremal Betti numbers under square-free Gröbner deformations. It is unclear why all
+Betti numbers would be preserved in this case.
+
+    The rest of the paper is structured as follows.
+   Section 2 reviews material on Stanley-Reisner rings, introduces their proper vertex-colorings, and discusses the
+group of color-preserving symmetries, as well as Hilbert series, f -vectors and h-vectors that take this symmetry into
+account. It also discusses order complexes of posets, which naturally come with a proper vertex-coloring, including
+some of our motivating examples with large groups of symmetries.
+    Section 3 states and proves the colorful Hochster formula, Theorem 3.3.
+   Section 4 reviews simplicial posets and their face rings, including their relationship to algebras with straightening
+laws, and Gröbner deformations.
+   Section 5 explains why the universal parameters Θ really are a system of parameters for the face ring k[∆], and
+proves that they detect its depth in Theorem 5.3.
+    Section 6 states Conjecture 6.1 on the k[Θ]-resolution of k[∆], and indicates some evidence in its favor.
+
+    2. Stanley-Reisner review and set-up.
+
+2.1. Stanley-Reisner rings. Let ∆ be an abstract simplicial complex on a finite vertex set
+                                                V = [n] := {1, 2, . . . , n},
+meaning that ∆ is a collection of subsets F ⊂ [n] called faces, with the property that whenever F lies in ∆, then
+any subset F ′ ⊆ F also lies in ∆.
+                 COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                                    3
+
+
+   A face F in ∆ has dimension dim(F ) := #F − 1. Zero- and one-dimensional faces are called vertices and edges,
+respectively. The dimension dim(∆) := max{dim(F ) : F ∈ ∆}. Say that ∆ is pure if all of its maximal faces have
+the dimension, namely dim(∆).
+   Fix a field k, and let k[x] := k[x1 , . . . , xn ] be the polynomial ring in variables indexed by the vertices V = [n].
+For a vector a = (a1 , . . . , an ) in Nn , we use multi-index notation for monomials xa := xa1 1 · · · xann . Letting e1 , . . . , en
+be standard basis vectors in Zn , the square-free monomial indexed by S ⊆ [n] is
+                                                            Y        P
+                                                     xS :=     xi = x i∈S ei .
+                                                             i∈S
+
+
+Definition 2.1. For a simplicial complex ∆ on vertices V = [n], the Stanley-Reisner ring k[∆] is
+                                                          k[∆] := k[x]/I∆
+where the Stanley-Reisner ideal I∆ is generated by all square-free monomials xS with S not in ∆.
+
+It is easily seen that k[∆] has k-basis the monomials xa with support set supp(a) := {i : ai > 0} in ∆.
+
+2.2. Vertex-colorings.
+                                                                               κ
+Definition 2.2. A (proper, vertex-) d-coloring of ∆ is a map V → [d] such that the vertices in any face F in ∆
+have #F distinct colors, that is, #κ(F ) = #F . Equivalently, κ(i) 6= κ(j) for all edges {i, j} in ∆.
+
+   There are two extreme cases of such colorings:
+      • The trivial n-coloring κ is the identity map V = [n] → [n] assigning every vertex its own color.
+      • A balanced d-coloring is a proper coloring κ with d = dim(∆) + 1, which may or may not exist; when one
+        does exist then ∆ is called a balanced simplicial complex.
+   Given a d-coloring κ of ∆, one can endow k[x] with an Nd -multigrading in which deg(xi ) := ǫκ(i) , where ǫj is
+the j th standard basis vector in Zd . One can check that the Stanley-Reisner ideal I∆ is homogeneous with respect
+to this Nd -grading, and hence this induces an Nd -multigrading on k[∆] = k[x]/I∆ .
+
+2.3. Symmetries. Because our motivation was originally representation-theoretic1, we wish to incorporate the
+action on all of these objects of a subgroup of the simplicial automorphism group Aut(∆), namely the subgroup of
+color-preserving automorphisms
+                               Autκ (∆) := {g ∈ Aut(∆) : κ(g(i)) = κ(i) for all i in V = [n]}.
+This group acts on k[∆] preserving the Nd -multigrading. Thus, for each fixed multidegree b in Nd , the b-
+homogeneous component of k[∆], denoted k[∆]b , is not only a k-vector space, but also a representation of the
+group Autκ (∆), or a module over the group algebra k[Autκ (∆)]. To keep track of these representations with fields
+k of any characteristic, it is convenient to introduce a certain Grothendieck ring.
+Definition 2.3. For a finite group G (such as any subgroup G of Autκ (∆)), define the Grothendieck ring Rk (G)
+of virtual kG-modules first as an abelian group: Rk (G) is the quotient of the free Z-module having basis elements
+[U ] for each kG-module U , in which one mods out by the relations
+                           = U ′ as kG-modules, and
+      • [U ] = [U ′ ] if U ∼
+      • U2 = U1 + U3 when 0 → U1 → U2 → U3 → 0 is a short exact sequence of kG-modules.
+Then ring multiplication in Rk (G) is induced from [U ] · [U ′ ] := [U ⊗ U ′ ], which descends to the quotient.
+
+   The Jordan-Hölder theorem implies that Rk (G) is a free Z-module, with a Z-basis given by the classes
+{[U1 ], . . . , [Ut ]} of the inequivalent simple kG-modules Ui . Among these is the class of the trivial one-dimensional
+module k, on which every g acts as the identity; the class of this trivial module is the multiplicative identity in
+Rk (G), and will therefore be denoted by 1.
+   1We hope the representation-theoretic baggage does not greatly annoy readers interested solely in Stanley-Reisner rings. Such readers
+can safely ignore discussions involving the phrases symmetry, equivariant, and Grothendieck ring.
+4                                        ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+    Equivariant assertions that involve Rk (G) can always be specialized to non-equivariant ones that ignore the
+kG-module structure, by applying the dimension homomorphism, a ring map defined as follows:
+                                                                   dim
+                                                      Rk (G)   −→ Z
+(2)
+                                                          [U ] 7−→ dimk U.
+
+2.4. Hilbert series and equivariant Hilbert series. Let ∆ be a simplicial complex ∆ with a proper d-
+coloring κ, and G a subgroup of Autκ (∆)). One can then keep track of the Nd -graded Hilbert series lying in
+Z[[t]] := Z[[t1 , . . . , td ]], and more generally its equivariant Hilbert series lying in Rk (G)[[t]]:
+                                                                   X
+                                                Hilb(k[∆], t) :=       dimk k[∆]b · tb
+                                                                    b∈Nd
+                                                                    X
+                                         Hilbeq (k[∆], t) :=               [k[∆]b ] · tb
+                                                                    b∈Nd
+
+
+    To write down formulas for these Hilbert series, we introduce the following notions.
+
+Definition 2.4. For any proper d-coloring κ of ∆, define the κ-flag f -vector (fSκ )S⊆[d] with entries
+                                              fSκ (∆) = #{F ∈ ∆ : κ(F ) = S},
+and the κ-flag h-vector (hκS )S⊆[d] with entries
+                                                               X
+                                               hκS (∆) :=             (−1)S\T fTκ (∆)
+                                                            T :T ⊆S
+
+or equivalently, via inclusion-exclusion                            X
+                                                      fSκ (∆) :=             hκT (∆).
+                                                                   T :T ⊆S
+
+More generally, define [fSκ (∆)] in Rk (G) to be the class of the G-permutation representation on the set
+                                                       {F ∈ ∆ : κ(F ) = S},
+or the sum of the coset representations for the stabilizer subgroups of orbit representatives of this set. Then define
+the element [hκS (∆)] as follows (cf. Stanley [22, §1]):
+                                           X
+(3)                           [hκS (∆)] :=      (−1)#S−#T [fSκ (∆)] = (−1)#S−1 χ̃eq (∆|S )
+                                            T :T ⊆S
+
+where χ̃eq (∆|S ) is the (equivariant) reduced Euler characteristic
+                                            X                          X
+(4)                           χ̃eq (∆|S ) =   (−1)i [C̃ i (∆|S , k)] =   (−1)i [H̃ i (∆|S , k)].
+                                            i≥−1                               i≥−1
+
+for the color-selected subcomplex
+(5)                                             ∆|S := {F ∈ ∆ : κ(F ) ⊆ S}.
+Of course, applying the dimension homomorphism (2) to [fSκ (∆)], [hκS (∆)] recovers their non-equivariant versions,
+that is, fSκ (∆) = dim[fSκ (∆)] and hκS (∆) = dim[hκS (∆)].
+
+
+The next proposition generalizes formulas of Stanley [19, p. 54], and Garsia and Stanton [10, eqn. (0.8)].
+
+Proposition 2.5. Given any d-coloring κ of a simplicial complex ∆, one has the following expressions for the
+Nd -graded equivariant Hilbert series
+                                            X [f κ (∆)] · tS          1        X
+(6)                    Hilbeq (k[∆], t) =     QS              = Qd               [hκS (∆)] · tS
+                                                j∈S (1 − tj )
+                                            S⊆[d]                j=1 (1 − tj )             S⊆[d]
+                   COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                                            5
+
+
+and non-equivariant versions
+                                                X        f κ (∆) · tS             1        X
+                         Hilb(k[∆], t) =                QS                = Qd               hκS (∆) · tS
+                                                          j∈S (1 −  t j )    j=1 (1 − tj )
+                                               S⊆[d]                                                 S⊆[d]
+
+
+
+  Proof. It suffices to prove (6), and apply the dimension homomorphism (2) to deduce the non-equivariant versions.
+The first equality in (6) comes from observing that a face F ∈ ∆ with colors κ(F ) = S has
+                            X                            Y                               Y       tj         tS
+                                          tdegNd (m) =          (tj + t2j + · · · ) =                 = Q              .
+                        monomials m:                     j∈S                             j∈S
+                                                                                               1 − tj    j∈S (1 − tj )
+                         supp(m)=F
+
+                                                                                                    Qd
+The second equality in (6) puts the sum over the common denominator                                  j=1 (1 − tj ) with this numerator:
+           X                     Y                      X                      X                                 X
+               [fSκ (∆)] · tS             (1 − tj ) =        [fSκ (∆)]                   (−1)#S−#T tT =               [hκT (∆)] · tT . 
+           S⊆[d]                j∈[d]\S                 S⊆[d]              T :S⊆T ⊆[d]                           T ⊆[d]
+
+
+
+Example 2.6. Consider this two-dimensional simplicial complex ∆ on vertex set V = [8]:
+
+                                                                                 1
+
+
+                                                                           6              5
+                                                    ∆=
+                                                                                     8
+                                                                     2                          3
+                                                                                 4
+
+                                                                                 7
+
+
+Using the trivial 8-coloring κ, the group Autκ (∆) is trivial, and the N8 -multigraded Hilbert series is
+                                8
+                                X                        X                                               X
+                                       ti                                      ti tj                                        ti tj tk
+        Hilb(k[∆], t) = 1 +                  +                                              +
+                                     1 −  ti                             (1 − ti )(1 − tj )                       (1 − ti )(1 − tj )(1 − tk )
+                                 i=1                   ij in                                         ijk in
+                                                 {15,16,18,24,26,                                {158,168,248,
+                                                  27,28,34,35,37,                                 268,348,358}
+                                                   38,48,58,,68}
+
+
+which specializes via ti = t to an N-graded Hilbert series in Z[[t]] :
+
+                                                         8t     14t2       6t3      1 + 5t + t2 − t3
+(7)                        Hilb(k[∆], t) = 1 +               +       2
+                                                                       +        3
+                                                                                  =
+                                                        1 − t (1 − t)    (1 − t)        (1 − t)3
+
+  On the other hand, ∆ happens to have a proper 3-coloring κ : V → [3]:
+
+                                                                     1, 2, 3 7→ 1,
+                                                                  4, 5, 6, 7 7→ 2,
+                                                                           8 7→ 3.
+
+This κ has one nontrivial color-preserving symmetry, σ = (1)(4)(7)(8)(23)(56), generating the two-element group
+G = Autκ (∆) = {1, σ}. Assuming that k does not have characteristic 2, there are exacty two simple kG-modules,
+both one-dimensional: the trivial module 1 and the nontrivial module in which σ scales k by −1. Denoting the class
+of the nontrivial module by ǫ, one can identify the Grothendieck ring for G as Rk (G) ∼= Z[ǫ]/(ǫ2 − 1). One can then
+tabulate the κ-flag f −vector and h−vector entries, along with their equivariant generalizations, as follows, using
+the fact that G-orbits of faces in ∆ either have size one or two, and contribute either 1 or 1 + ǫ to the equivariant
+f −vector entries:
+6                                            ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+                                                S          fSκ      hκS       [fSκ ]      [hκS ]
+
+                                               ∅            1        1          1           1
+                                              {1}           3        2        2+ǫ         1+ǫ
+                                              {2}           4        3        3+ǫ         2+ǫ
+                                              {3}           1        0          1           0
+                                             {1, 2}         8        2       4 + 4ǫ         2ǫ
+                                             {1, 3}         3        0        2+ǫ           0
+                                             {2, 3}         3       −1        2+ǫ          −1
+                                            {1, 2, 3}       6       −1       3 + 3ǫ        −ǫ
+
+For example, [hκ{1,2} ] = 2ǫ agrees with the subcomplex ∆{1,2} being a graph with two independent 1-cycles (or
+1-cocycles), both reversing orientation under the action of σ. On the other hand, [hκ{2,3} ] = −1 because the
+subcomplex ∆{2,3} is a graph with H̃ 1 = 0 but H̃ 0 = k, where σ fixes the 0-cohomology class.
+    The hκS entries in the above table give, via Proposition 2.5, this N3 -graded Hilbert series in Z[[t1 , t2 , t3 ]]:
+                                                          1 + 2t1 + 3t2 + 2t1 t2 − t2 t3 − t1 t2 t3
+                                      Hilb(k[∆], t) =                                               .
+                                                                (1 − t1 )(1 − t2 )(1 − t3 )
+Specializing ti = t again gives (7) above. The [hκ (S)] entries give this refinement in Rk (G)[[t1 , t2 , t3 ]]:
+                                                    1 + (1 + ǫ)t1 + (2 + ǫ)t2 + 2ǫt1 t2 − t2 t3 − ǫt1 t2 t3
+(8)                          Hilbeq (k[∆], t) =                                                             .
+                                                                  (1 − t1 )(1 − t2 )(1 − t3 )
+
+2.5. Examples: Order complexes. An important example of a balanced simplicial complex is the order complex
+for a finite poset P , recalled here.
+
+Definition 2.7. Given a finite poset P , its order complex is the simplicial complex ∆P with vertex set V := P ,
+whose faces F are the totally ordered subsets (chains) of P .
+
+                                                                                                            κ
+   If the largest chain in P has d elements, then ∆P has a proper d-coloring V := P → [d] defined by κ(p) = ℓ
+where ℓ is the number of elements in the longest chain p1 < p2 < · · · < pℓ := p with top element p. In this case,
+poset automorphisms of P give rise to simplicial automorphisms of ∆P , and all such automorphisms respect this
+coloring κ, so they lie in Autκ (∆P ).
+   If the poset P has all of its maximal chains of length d, then ∆P is a pure (d − 1)-dimensional simplicial complex.
+The situation where ∆P is not only pure, but also Cohen-Macaulay over k has been explored extensively since the
+work of Stanley [22] on [fSκ ], [hκS ] in this setting2. In that situation, because H̃ i (∆|S , k) = 0 for i 6= #S − 1, the
+equivariant reduced Euler characteristic χ̃(∆|S ) has only one nonvanishing term when computed as in the right side
+of (4), simplifying the κ-flag h-vector:
+(9)                                                   [hκS (∆)] = [H̃ #S−1 (∆|S , k)].
+
+  In [22], Stanley gave explicit irreducible decompositions for [hκS (∆)] in several interesting families of Cohen-
+Macaulay order complexes ∆P , some of which we discuss briefly here; see [22] for more details.
+
+Example 2.8. The Boolean algebra P = 2[n] is the poset of all subsets of [n], ordered via inclusion. Its order
+complex ∆P is Cohen-Macaulay over any field k. The symmetric group Sn is the group of poset automorphisms of
+P , and hence a subgroup of Autκ (∆P ). When k has characteristic zero, the simple k[Sn ]-modules are indexed by
+(number) partitions λ of n. Denote by [λ] the class within Rk (Sn ) of the simple module indexed by λ. Recall that
+the dimension of this simple module is the number of standard Young tableau Q of shape λ, which are labelings of
+
+    2In [22], representations of Aut (∆) are over k = C, and [f κ ], [hκ ] are studied via their characters, called α , β there.
+                                    κ                          S       S                                             S   S
+                 COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                          7
+
+
+the cells of the boxes in the Ferrers diagram for λ by the numbers 1, 2, . . . , |λ| = n, increasing left-to-right in rows,
+and increasing top-to-bottom down columns. For example,
+                                                         Q= 1 2 4 7
+                                                                  3 6
+                                                                  5
+
+is a standard Young tableau of shape λ(Q) := (4, 2, 1). One has a notion of descent set for such a tableau:
+                        Des(Q) := {i ∈ [n − 1] : i + 1 appears in a lower row than i within Q}.
+For example, the tableau Q shown above has Des(Q) = {2, 4}.
+   Stanley then proves the following expression [22, Thm. 4.3] for the numerator on the far right side of (6),
+crediting it in different language to L. Solomon:
+                                         X                      X
+(10)                                         [hκS (∆P )] · tS =  [λ(Q)] · tDes(Q)
+                                            S⊂[n]                       Q
+
+where here Q runs over all standard Young tableaux of size n. This gives, via Proposition 2.5, a very explicit
+expression for the Sn -equivariant Hilbert series of k[∆P ]:
+                                                             P             Des(Q)
+                                                               Q [λ(Q)] · t
+(11)                                   Hilbeq (k[∆P ], t) =    Qn
+                                                                  i=1 (1 − ti )
+
+
+Example 2.9. Stanley [22, §6] also proves a type B analogue of the previous results. He replaces the Boolean
+algebra with the poset of boundary faces of the n-dimensional cross-polytope, that is, the convex hull of the vectors
+{±e1 , . . . , ±en } where e1 , . . . , en are standard basis vectors in Rn . This face poset P is isomorphic to a Cartesian
+product {0, +1, −1}n, with this componentwise order:
+
+                                                         +1             −1
+
+
+                                                                  0
+
+The isomorphism sends an element P = (ǫ1 , . . . , ǫn ) in {0, +1, −1}n to the boundary face of the cross-polytope
+which is the convex hull of the vectors {ǫi · ei : ǫi 6= 0}.
+  It is again true that ∆P is Cohen-Macaulay over any field k. The group of poset automorphisms of P is the
+hyperoctahedral group Bn of all n × n signed permutation matrices, that is, matrices in {0, ±1}n×n having one
+nonzero entry in each row and column. Hence Bn is a subgroup of the group Autκ (∆P ).
+   When k has characteristic zero, the simple k[Bn ]-modules are indexed by double partitions of n, which are
+ordered pairs (λ(1) , λ(2) ) of partitions whose sum of entries |λ(1) | + |λ(2) | = n. Denote by [(λ(1) , λ(2) )] the class of
+this simple module within Rk (Bn ). The dimension of this simple module is given by the number of double standard
+Young tableaux Q = (Q1 , Q2 ) of shape (λ(1) , λ(2) ), where each Qi is a labeling of the cells of λ(i) with values in [n]
+so that each i in [n] appears exactly once, either in Q1 or Q2 .
+   Stanley defines a notion of descent set for a double standard Young tableau Q = (Q1 , Q2 ):
+       Des(Q) :={i ∈ [n − 1] : i, i + 1 both appear in the same Qj , and i + 1 appears in a lower row than i}
+                   ∪ {i ∈ [n] : i appears in Q1 , and i + 1 in Q2 , or i = n and n appears in Q1 }.
+Repeating one of his examples, this double standard Young tableau
+                                                                                 
+
+                                                Q = (Q1 , Q2 ) =  1 4 5 , 2 7 
+                                                                        6 9   3
+                                                                              8
+
+has Des(Q) = {1, 2, 5, 6, 7, 9} and (λ(1) (Q), λ(2) (Q)) = ((3, 2), (2, 1, 1)).
+   He then states and proves the following result [22, Thm. 6.4] analogous to (10):
+                                X                       X
+(12)                                 [hκS (∆P )] · tS =   [λ(1) (Q), λ(2) (Q)] · tDes(Q)
+                                    S⊂[n]                     Q
+8                                         ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+where Q runs over all double standard Young tableaux with n cells. Then Proposition 2.5 again gives a very explicit
+expression for the Sn -equivariant Hilbert series of k[∆P ]:
+                                                      P      (1)
+                                                        Q [λ     (Q), λ(2) (Q)] · tDes(Q)
+(13)                             Hilbeq (k[∆P ], t) =            Qn                       .
+                                                                   i=1 (1 − ti )
+
+
+    Our last family of Cohen-Macaulay order complexes ∆P were studied by Athanasiadis [1], who decomposed
+[hκS (∆P )] into irreducibles. In fact, this family provided the original motivation for our study.
+
+Example 2.10. The poset P of injective words on n letters has as its underlying set all words in the alphabet [n]
+using each letter at most once. One has u ≤ v in P if u is a (not necessarily contiguous) subword of v = (v1 , . . . , vm ),
+meaning that u = (vi1 , . . . , viℓ ) for some indices 1 ≤ i1 < i2 < · · · < iℓ ≤ m. We depict P here for n = 2, 3,
+abbrevating a word v = (v1 , v2 , . . . , vm ) as v1 v2 · · · vm :
+
+                                                     123        132           213       231          312         321
+
+
+
+
+                       12          21                12          21           13        31           23           32
+
+
+
+                        1          2                             1                  2                 3
+
+
+                              ∅                                                     ∅
+
+  The symmetric group Sn permutes the letters [n], and thus permutes the injective words u = (u1 , . . . , uℓ ) via
+w(u) := (w(u1 ), . . . , w(uℓ )). Hence Sn is a subgroup of poset automorphisms of P , and of Autκ (∆P ).
+   It is known that ∆P is Cohen-Macaulay over any field k. We review here Athanasiadis’s description of [hκS (∆P )];
+see [1] for more details. When k has characteristic zero, we will use the same notation [λ] for the class of the
+irreducible kSn -module indexed by λ as in Example 2.8. For permutations w = (w1 , . . . , wn ) in Sn introduce their
+usual descent set
+                                      Des(w) := {i ∈ [n − 1] : wi > wi+1 }.
+For each pair (w, Q) of a permutation w in Sn and standard Young tableau Q of size n, introduce a certain statistic
+τ (w, Q) taking values in {0, 1, 2 . . . , n}, defined as follows. If Des(w) = S = {s1 < s2 < · · · < sk }, with convention
+s0 = 0, sk+1 = n, let wS be the unique longest permutation in Sn (the one with most inversions i < j with
+w(i) > w(j)) satisfying Des(wS ) = S = Des(w). Then define τ (w, Q) be the largest index i in {0, 1, . . . , k + 1} for
+which both w(x) = wS (x) for all x > sk−i+1 and min Des(Q) ≥ n − sk−i+1 .
+    Athanasiadis then proves this expression [1, Thm. 1.2] for the numerator on the far right of (6):
+                                                                                           
+                      X                          X                   X                           X                  
+(14)                        [hκS (∆P )] · tS =       [λ(Q)] 
+                                                                             tDes(w) + tn                   tDes(w) 
+                                                                                                                     .
+                     S⊂[n]                       Q                 w∈Sn :                        w∈Sn :
+                                                                τ (w,Q) odd                   τ (w,Q) even
+
+Here Q runs over all standard Young tableaux with n cells. Again Proposition Qn 2.5 gives an expression for the
+Sn -equivariant Hilbert series of k[∆P ], with numerator (14) and denominator i=1 (1 − ti )
+
+
+2.6. Equivariant resolutions and Tor. One way to compute the Hilbert series of a finitely generated graded
+module M over a graded ring A is by an A-free resolution of M . This still holds in an equivariant setting where
+one has a finite group G acting on M in a grade-preserving fashion, but one must be slightly more carefully about
+the statements. We collect here some of the facts that we will need in our setting.
+  We will work with A = k[z1 , . . . , zd ] a polynomial ring, possibly multigraded, and M a finitely generated
+multigraded A-module. Assume one is given a finite group G that acts trivially on A, that is, fixing it pointwise.
+                 COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                      9
+
+
+Also assume that G acts on M in a grade-preserving fashion that commutes with the A-module structure, that is,
+g(am) = ag(m) for all a in A and m in M .
+
+Proposition 2.11. In the above setting, there exists an equivariant finite free A-resolution F of M
+(15)                                      F : 0 → Fd → · · · → F0 → M → 0.
+Here each Fi is both a free A-module of finite rank and a kG-module, of the form A⊗k Ui for some finite-dimensional
+graded kG-module Ui , with all maps being A-module and kG-module morphisms.
+  This gives an expression for the equviariant Hilbert series of M as
+                                                            d
+                                                            X
+                               Hilbeq (M, t) = Hilb(A, t)         (−1)i Hilbeq (Ui , t)
+                                                            i=0
+(16)
+                                                            d
+                                                            X
+                                            = Hilb(A, t)                           i (M, k), t).
+                                                                  (−1)i Hilbeq (TorA
+                                                            i=0
+
+This resolution F is not necessarily minimal, but when kG is semisimple (so #G lies in k× ), then it may be chosen
+minimally. In this case, one has kG-module isomorphisms TorA   i (M, k) = Ui for i = 0, 1, 2, . . . , d.
+                                                                        ∼
+
+  Proof. This is [4, Prop. 2.1(i)-(iv)] for polynomial rings with trivial G-action, and modules over them.              
+
+                                                                                                Qd
+  3. A colorful Hochster formula. Having fixed a d-coloring κ of ∆, the denominator j=1 (1 − tj ) on the
+rightmost side of (6) suggests regarding k[∆] as a module over an auxiliary polynomial ring A := k[z1 , . . . , zd ], with
+an Nd -multigrading in which deg(zj ) = ǫj . One can naturally endow k[∆] with such an A-module structure if one
+lets zj act on k[∆] as multiplication by the following element γj in k[∆], the sum of all vertices of color j:
+                                                          X
+                                                   γj :=      xj .
+                                                             i∈[n]:
+                                                             κ(i)=j
+
+
+   The following proposition shows how zj acts on the monomial k-basis for k[∆]. We omit the proof, which is
+straightforward, using the properness of the d-coloring κ.
+
+Proposition 3.1. Given a ∈ Nn with supp(a) ∈ ∆, then zj acts on xa = xa1 1 · · · xann in k[∆] as follows:
+
+       (i) If j appears in κ(supp(a)), say ai > 0 and κ(i) = j, then
+                                               zj (xa ) := γj · xa = xa+ei .
+    (ii) If j does not appear in κ(supp(a)), then
+                                                                       X
+                                             zj (xa ) := γj · xa =           xa+ei
+                                                                         i
+
+          where the sum is over vertices i in V = [n] for which κ(i) = j and supp(a) ∪ {i} is a face in ∆.
+
+Corollary 3.2. In the above setting, k[∆] is finitely generated over A = k[z1 , . . . , zd ], by {xF : F ∈ ∆}.
+
+   Proof. Proposition 3.1 case (i) showsQthat if a face F = {i1 , . . . , ir } of ∆ has vertices colored κ(iℓ ) = jℓ for
+ℓ = 1, 2, . . . , r, then the k-basis element i∈F xai i with ai ≥ 1 can be re-written as zja11 −1 · · · zjarr −1 · xF . 
+
+   Note that when Autκ (∆) acts on k[∆], it fixes each of γ1 , . . . , γd . Therefore, regarding A as having trivial
+Autκ (∆)-action, Proposition 2.11 applies to the Nd -graded polynomial ring A and Nd -graded A-module k[∆]. One
+can therefore consider TorAm (k[∆], k) as an N -graded k-vector space, whose b-homogeneous component will be
+                                                d
+
+denoted Torm (k[∆], k)b . Our colorful version of Hochster’s Formula [14] expresses TorA
+            A
+                                                                                          m (k[∆], k)b in terms of the
+(reduced) cohomologies H̃ ∗ (∆|S , k), where for S ⊆ [d], the color-selected subcomplex ∆|S is defined in (5). Note
+that Autκ (∆) acts as automorphisms on each ∆|S , and on H̃ ∗ (∆|S ).
+10                                     ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+Theorem 3.3. (Colorful Hochster formula) Fix any proper d-coloring κ of a simplicial complex ∆.
+     Then in the above notations, for any b in Nd , one has
+                                           (
+                                              0                           if b 6∈ {0, 1}d,
+                         Torm (k[∆], k)b =
+                             A           ∼                                        P
+                                              H̃ #S−m−1 (∆|S , k)         if b = j∈S ǫj ∈ {0, 1}d.
+Furthermore, these k-vector space isomorphisms are equivariant with respect to the group Autκ (∆).
+
+Remark 3.4. If κ is the trivial n-coloring of V = [n], Theorem 3.3 is Hochster’s Formula [14, Thm. 5.1]. For an
+interesting generalization of Hochster’s formula in a different direction, see Bruns, Koch and Römer [5, §4]. If κ is
+a balanced d-coloring for ∆, Theorem 3.3 is closely related to Conjecture 6.1 below.
+
+Remark 3.5. We note that Theorem 3.3 gives a second proof of the rightmost expression in (6) for the equivariant
+Hilbert series of k[∆]: Applying Proposition 2.11, one has
+                                                       d
+                                                       X                                 
+                       Hilbeq (k[∆], t) = Hilb(A, t)                       m (k[∆], k), t
+                                                           (−1)m Hilbeq TorA
+                                                       m=0
+                                                             d
+                                                             X            X
+                                                1
+                                       = Qd                      (−1)m            [H̃ #S−m−1 (∆|S , k)] · tS
+                                            j=1 (1 − tj ) m=0            S⊆[d]
+                                                1         X
+                                       = Qd                      [hκS (∆)] · tS
+                                            j=1 (1 − tj ) S⊆[d]
+
+where the first equality used Proposition 2.11, the second used Theorem 3.3 and the third applied the definitions
+(3), (4) of [hκS (∆)].
+
+Example 3.6. Continuing with the simplicial complex ∆ from Example 2.6, using the trivial 8-coloring κ, one
+obtains the resolution whose shape is predicted by Hochster’s original formula. It has homological dimension
+6 = 8 − 2, as predicted by the Auslander-Buchsbaum Theorem [9, Thm. 19.9], since the depth of k[∆] is 2. Here
+is some (singly-graded) Macaulay2 output:
+i1 : S = QQ[x_1..x_8];
+
+i2 : IDelta = ideal(x_1*x_2, x_1*x_3, x_1*x_4, x_1*x_7, x_2*x_3, x_2*x_5, x_3*x_6,
+                    x_4*x_5, x_4*x_6, x_4*x_7, x_5*x_6, x_5*x_7, x_6*x_7, x_7*x_8);
+
+i3 : betti res IDelta;
+
+            0 1 2 3 4 5 6
+o3 = total: 1 14 36 39 22 7 1
+         0: 1 . . . . . .
+         1: . 14 34 32 11 1 .
+         2: . . 2 7 11 6 1
+For example, here the southeasternmost 1 entry in the Betti table comes from the fact that H̃ 1 (∆) = k1 , while the
+entry of 6 = 1 + 1 + 1 + 1 + 2 directly to its left comes from
+                                                                
+                                                                
+                                                                0   if i = 2, 3, 7,
+                                 H̃ (∆|{1,2,3,4,5,6,7,8}\{i} ) = k
+                                    1                              1
+                                                                     if i = 1, 4, 5, 6,
+                                                                
+                                                                 2
+                                                                  k if i = 8.
+On the other hand, using the proper 3-coloring κ of ∆ discussed in the same example, one obtains a much shorter
+resolution of k[∆] over A = k[z1 , z2 , z3 ], having homological dimension 1 = 3 − 2, as shown here:
+                COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                       11
+
+
+i4 : phi = map(S, QQ[z_1..z_3], matrix {{x_1+x_2+x_3, x_4+x_5+x_6+x_7, x_8}});
+
+i5 : betti res pushForward(phi, S^1/IDelta);
+
+            0 1
+o5 = total: 8 2
+         0: 1 .
+         1: 5 1
+         2: 2 1
+The equivariant and N3 -multigraded refinement of the above N-graded nonequvariant Betti table is this:
+
+                                            0 (k[∆], k), t)
+                                 Hilbeq (TorA                                     1 (k[∆], k), t)
+                                                                       Hilbeq (TorA
+
+                                              1
+(17)
+                                  +(1 + ǫ)t1 + (2 + ǫ)t2                          1 · t2 t3
+                                         +2ǫ · t1 t2                            +ǫ · t1 t2 t3
+
+which one can check is consistent with the equivariant N3 -graded Hilbert series shown in (8).
+
+  Our proof of Theorem 3.3 simply generalizes Hochster’s proof of his original formula [14, Thm. 5.1].
+
+  Proof of Theorem 3.3. We compute TorA (k[∆], k) via a Koszul resolution K of k. Here k is the trivial A-module
+k = A/(z1 , . . . , zm ), carrying trivial action of Autκ (∆). This Koszul resolution K has mth term
+                                                       Km = A ⊗k ∧m kd
+where kd has standard basis elements ǫ1 , . . . , ǫd . Applying k[∆] ⊗A (−) gives a complex k[∆] ⊗A K of A-modules,
+whose homology computes TorA (k[∆], k). The mth term of k[∆] ⊗A K is the A-module
+                                       k[∆] ⊗A A ⊗k ∧m kd             ∼
+                                                                      =     k[∆] ⊗k ∧m kd ,
+where A = k[z1 , . . . , zd ] acts with zj multiplying by γj in the left tensor factor of k[∆]⊗k ∧m kd . The group Autκ (∆)
+also acts trivially on the right tensor factor ∧m kd , but nontrivially on the left factor k[∆]. The differential ∂ acts
+on a k-basis element xa ⊗ ǫj1 ∧ · · · ∧ ǫjm with 1 ≤ j1 < · · · < jm ≤ d as follows:
+                                                       m
+                                                       X
+(18)                   ∂ (xa ⊗ ǫj1 ∧ · · · ∧ ǫjm ) =         (−1)ℓ−1 γjℓ · xa ⊗ ǫj1 ∧ · · · ∧ ǫc
+                                                                                               jℓ ∧ · · · ∧ ǫjm
+                                                       ℓ=1
+
+Given b in Nd , we consider the b-multigraded strand (k[∆] ⊗A K)b , whose k-basis are the elements
+(19)   {xa ⊗ ǫj1 ∧ · · · ∧ ǫjm : supp(a) ∈ ∆ and 1 ≤ j1 < · · · jm ≤ d and degNd (xa ) + ǫj1 + · · · + ǫjm = b}.
+                                                                                                      P
+We show (k[∆] ⊗A K)b is acyclic if b 6∈ {0, 1}d, and otherwise identify it with C̃(∆|S , k) if b = j∈S ǫj .
+
+Case 1. The multidegree b does not lie in {0, 1}d.
+   Here we wish to show (k[∆] ⊗A K)b is acyclic. Since b lies in Nd but not in {0, 1}d, we may assume without loss
+of generality, by reindexing the coordinates, that it has first coordinate b1 ≥ 2. We will use this to define a k-linear
+chain contraction
+                                       (k[∆] ⊗A Km )b −→ (k[∆] ⊗A Km+1 )b
+                                                          D
+
+
+satisfying ∂D + D∂ = 1, which then implies acyclicity.
+   To define D, note that the inequality b1 ≥ 2 together with the conditions in (19) imply that xa is divisible by
+at least one variable xi0 with color κ(i0 ) = 1. But then the fact that κ is a proper vertex-coloring, along with the
+condition in (19) that supp(a) lies in ∆, forces this variable xi0 to be unique. Thus we can define
+                                D (xa ⊗ ǫj1 ∧ · · · ∧ ǫjm ) := xa−ei0 ⊗ ǫ1 ∧ ǫj1 ∧ · · · ∧ ǫjm
+and extend this map k-linearly to all of (k[∆] ⊗A Km )b . It remains to check that ∂D + D∂ acts as the identity on
+each k-basis element from (19). There are two cases to consider, namely j1 ≥ 2 or j1 = 1.
+12                                            ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+     If j1 ≥ 2, then we calculate
+                                                                                                        
+                 ∂D (xa ⊗ ǫj1 ∧ · · · ∧ ǫjm ) = ∂ xa−ei0 ⊗ ǫ1 ∧ ǫj1 ∧ · · · ∧ ǫjm
+                                                      = γ1 xa−ei0 ⊗ ǫj1 ∧ · · · ∧ ǫjm
+                                                                m
+                                                                X
+                                                            −         (−1)ℓ−1 γjℓ xa−ei0 ⊗ ǫ1 ∧ ǫj1 ∧ · · · ∧ ǫc
+                                                                                                               jℓ ∧ · · · ∧ ǫjm
+                                                                ℓ=1
+
+and also calculate
+                                                            m
+                                                            X
+                   D∂ (xa ⊗ ǫj1 ∧ · · · ∧ ǫjm ) =                   (−1)ℓ−1 D (γjℓ xa ⊗ ǫj1 ∧ · · · ∧ ǫc
+                                                                                                       jℓ ∧ · · · ∧ ǫjm )
+                                                            ℓ=1
+                                                            m
+                                                            X
+                                                        =           (−1)ℓ−1 γjℓ xa−ǫi0 ⊗ ǫ1 ∧ ǫj1 ∧ · · · ∧ ǫc
+                                                                                                             jℓ ∧ · · · ∧ ǫjm .
+                                                            ℓ=1
+
+Adding the previous two calculations shows that
+
+                  (∂D + D∂) (xa ⊗ ǫj1 ∧ · · · ∧ ǫjm ) = γ1 xa−ei0 ⊗ ǫj1 ∧ · · · ∧ ǫjm = xa ⊗ ǫj1 ∧ · · · ∧ ǫjm
+
+where the last equality used the fact that i0 is the unique vertex with κ(i0 ) = 1 in supp(a), and a1 ≥ 2, allowing
+us to employ case (i) from Proposition 3.1.
+  If j1 = 1, then the fact that ǫ1 ∧ ǫ1 = 0 implies that D annihilates xa ⊗ ǫ1 ∧ ǫj2 ∧ · · · ∧ ǫjm , and hence so does
+∂D. On the other hand,
+
+                  D∂ (xa ⊗ ǫ1 ∧ ǫj2 ∧ · · · ∧ ǫjm )
+                                                                m
+                                                                X
+                  = D (γ1 xa ⊗ ǫj2 ∧ · · · ∧ ǫjm ) +                  (−1)ℓ−1 D (γjℓ xa ⊗ ǫ1 ∧ ǫj2 ∧ · · · ∧ ǫc
+                                                                                                              jℓ ∧ · · · ∧ ǫjm )
+                                                                ℓ=2
+                                                
+                  = D xa+ei0 ⊗ ǫj2 ∧ · · · ∧ ǫjm = xa ⊗ ǫ1 ∧ ǫj2 ∧ · · · ∧ ǫjm
+
+where in the first line, the terms in the summation on ℓ all vanish again because ǫ1 ∧ ǫ1 = 0.
+     Thus we have checked ∂D + D∂ fixes each basis element (k[∆] ⊗A K)b , showing acyclicity.
+                                                                     P
+Case 2. The multidegree b lies in {0, 1}d, so b =                        j∈S ǫj for some S ⊆ [d].
+
+     We wish to identify H̃ #S−1−m (∆|S , k           )∼
+                                                       = TorA
+                                                            m(        k[∆], k)b , by exhibiting a chain complex isomorphism
+                                                        C̃(∆|S , k) −→ (k[∆] ⊗A K)b
+                                                                            ϕ
+(20)
+
+where C̃(∆|S , k) is an augmented simplicial cochain complex computing (reduced) cohomology H̃(∆|S , k).
+   We recall one way to set up this complex, by first fixing a total order ≺ on the color set S. This allows one
+to define a sign sgn(s1 , . . . , sp ) ∈ {±1} for any ordered p-subset of S, as the sign of the permutation that sorts
+(s1 , . . . , sp ) into its ≺-order. Then since each (p − 1)-dimensional face F = {i1 , . . . , ip } in ∆ has at most one vertex
+of each color in S, one can reindex so that κ(i1 ) ≺ · · · ≺ κ(ip ), and choose a k-basis element [i1 , . . . , ip ]∗ within
+the oriented cochains C̃ p−1 (∆|S , k) corresponding to the face F ; these cochains {[i1 , . . . , ip ]∗ } are the dual basis
+elements to the oriented simplices {[i1 , . . . , ip ]} that form a basis for the simplicial chains C̃p−1 (∆|S , k). To express
+the simplicial coboundary map C̃ p−1 (∆|S , k) −→ C̃ p (∆|S , k), adopt the sign orientation convention that
+                                                                δ
+
+
+
+                                                  [iσ1 , . . . , iσp ]∗ = sgn(σ) · [i1 , . . . , ip ]∗
+
+for any permutation σ ∈ Sp , and then the coboundary map looks as follows:
+                                                        X
+                             δ[i1 , . . . , ip ]∗ =                 sgn(κ(i1 ), . . . , κ(ip ), κ(i)) · [i1 , . . . , ip , i]∗ .
+                                                        i∈[n]:
+                                                       κ(i)∈S,
+                                                      F ∪{i}∈∆
+                 COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                                              13
+
+
+If S \ F = {j1 , . . . , jm } with j1 ≺ · · · ≺ jm in the ordering on S, then this can be re-expressed as
+                                                       m
+                                                       X       X
+(21)                         δ[i1 , . . . , ip ]∗ :=                      sgn(κ(i1 ), . . . , κ(ip ), jℓ ) · [i1 , . . . , ip , i]∗ .
+                                                       ℓ=1     i∈[n]:
+                                                              κ(i)=jℓ ,
+                                                             F ∪{i}∈∆
+
+Having fixed these notations, one can define the isomorphism ϕ from (20) by mapping the basis as follows:
+                                           ϕ
+(22)                [i1 , . . . , ip ]∗   7−→      sgn(κ(i1 ), . . . , κ(ip ), j1 , . . . , jm ) · xi1 · · · xip ⊗ ǫj1 ∧ · · · ∧ ǫjm
+
+Note the correspondence in homological degrees here: the basis element on the left lies in C̃ p−1 (∆|S , k), and maps
+to an element of k[∆] ⊗A Km , where p = #S − m. It is not hard to check from the conditions in (19) on the typical
+basis element xa ⊗ ǫj1 ∧ · · · ∧ ǫjm that this map sends our chosen basis of C̃(∆|S , k) to the basis of (k[∆] ⊗A K)b ,
+so it is a k-vector space isomorphism. To check that it is an isomorphism of complexes, note the action of the
+differential (18) on xi1 · · · xip ⊗ ǫj1 ∧ · · · ∧ ǫjm is as follows:
+                                                  m
+                                                X
+            ∂ xi1 · · · xip ⊗ ǫj1 ∧ · · · ∧ ǫjm =   (−1)ℓ−1 γjℓ xi1 · · · xip ⊗ ǫj1 ∧ · · · ∧ ǫc
+                                                                                               jℓ ∧ · · · ∧ ǫjm
+                                                             ℓ=1
+                                                             m
+                                                             X                   X
+                                                         =         (−1)ℓ−1                 xi1 · · · xip xi ⊗ ǫj1 ∧ · · · ∧ ǫc
+                                                                                                                             jℓ ∧ · · · ∧ ǫjm
+                                                             ℓ=1                i∈[n]:
+                                                                               κ(i)=jℓ ,
+                                                                              F ∪{i}∈∆
+
+Comparing this last expression with the image of the right side of (21) under the isomorphism ϕ described in (22),
+we see that they are equal using the following equality for ℓ = 1, 2, . . . , m:
+
+              sgn(κ(i1 ), . . . , κ(ip ), j1 , . . . , jm ) = (−1)ℓ−1 · sgn(κ(i1 ), . . . , κ(ip ), jℓ , j1 , . . . , jbℓ , . . . , jm ).   
+
+Remark 3.7. When ∆ is Cohen-Macaulay over k and has a balanced d-coloring κ, then k[∆] will be a free A-
+   P and Torm (k[∆],  k) vanishes except for m = 0. As in (9), one then has this interpretation for each S and
+              A
+module,
+b = j∈S ǫj ∈ {0, 1}d:
+
+(23)                                           [hκS (∆)] = [H̃ #S−1 (∆|S , k)] = TorA
+                                                                                    0 (k[∆], k)b .
+
+This applies, for example, in each of Examples 2.8, 2.9, and 2.10.
+
+
+  4. Simplicial posets and their face rings. As mentioned in the Introduction, the second part of this paper
+deals not only with Stanley-Reisner rings of simplicial complexes, but more generally with Stanley’s face rings of
+simplicial posets, which we review here; see Stanley [20] or [19, §III.6] for more background.
+
+Definition 4.1. A simplicial poset P is a poset with (unique) bottom element ∅, in which every lower interval
+[∅, x] := {y ∈ P : ∅ ≤P y ≤P x} is isomorphic to a Boolean algebra.
+
+Remark 4.2. Björner [3, §2.3] called these posets of Boolean type, and Garsia and Stanton [10] called them
+Boolean complexes.
+
+
+   To each simplicial poset P there is an associated regular CW -complex ∆ that has P as its poset of faces, with
+bottom element ∅ corresponding to the empty face. For this reason, we will call a typical element of P by F .
+Stanley associated the following two rings to ∆ or P .
+
+Definition 4.3. Given a simplicial poset P or its corresponding cell complex ∆, let k[∆] be the quotient of the
+polynomial ring k[yF ] having a variable for each F in P , by the ideal with these generators:
+
+    (a) yF yF ′ if F, F ′ have
+                          P no upper bounds in P , and
+    (b) yF yF ′ − yF ∧F ′ G yG where the sum is over all the minimal upper bounds G for F, F ′ in P,
+    (c) y∅ − 1.
+14                                         ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+Let k̃[∆] be the quotient of k[yF ] by only (a),(b) above, but not (c), so that k[∆] = k̃[∆]/(y∅ − 1). In [20], these
+two rings k̃[∆] and k[∆] are denoted ÂP and AP .
+
+Remark 4.4. As pointed out by Stanley [20, p. 323], when ∆ happens toQbe an abstract simplicial complex
+(equivalently, its face poset P is a meet-semilattice), the map yF 7−→ xF := i∈F xi induces a ring isomorphism
+between the face ring k[∆] just defined and the Stanley-Reisner ring of ∆ defined earlier, also called k[∆]. Thus the
+two seemingly conflicting terminologies are actually compatible. Readers interested only in Stanley-Reisner rings
+can safely substitute yF = xF in all ensuing discussion.
+
+Remark 4.5. Brun and Römer [2, §4] define an interesting extension of face rings k[∆] beyond simplicial posets,
+to what they call locally distributive lattices.
+
+Example 4.6. One of our motivating examples of a simplicial poset is the poset P of injective words on [n] discussed
+in Example 2.10. Its associated regular CW-complex ∆ is called the complex of injective words on [n], shown here
+for n = 2, along with the face poset P .
+
+                                                                                           12          21
+                                                1
+                                                                 face
+                                                                poset
+                             ∆=           12         21                       P =          1           2
+
+
+                                                2
+                                                                                                   ∅
+
+     Here one has ring presentations
+
+                         k̃[∆] = k[y∅ , y1 , y2, y12 , y21 ]/(y12 y21 , y1 y2 − y∅ (y12 + y21 ))
+
+                         k[∆] = k̃[∆]/(y∅ − 1) ∼
+                                               = k[y1 , y2 , y12 , y21 ]/(y12 y21 , y1 y2 − (y12 + y21 ))
+
+
+4.1. Two gradings. There are two kinds of gradings of k[∆] that will play a key role. The first is an N-graded
+ring structure employed by Stanley.
+
+Definition 4.7. (N-grading as a ring) One can define [20, p. 325] an N-grading on the polynomial algebra k[yF ]
+by decreeing degN (yF ) to be the rank ρ(F ) of the Boolean interval [∅, F ] in P , that is,
+
+                                               degN (yF ) := ρ(F ) = 1 + dim(F ),
+
+when F is regarded as a face of the cell complex ∆. It is not hard to check from the relations (a),(b),(c) that this
+N-grading descends to one on the quotient ring k̃[∆], in which the degree 0 component consists of the subalgebra
+k[y∅ ] generated by y∅ . This then descends to an N-grading on the further quotient, the face ring k[∆], where one
+sets y∅ = 1, in which the degree 0 component is the field k.
+
+
+   The second grading on the face ring k[∆] is related to De Concini, Eisenbud and Procesi’s theory of Hodge
+algebras or algebra with straightening law (ASL) on the poset P , defined in [7]. Stanley observed that k̃[∆] is an
+ASL on the simplicial poset P which is the face poset of the cell complex ∆. He showed that this leads to standard
+monomial bases for the two rings:
+
+       • The ring k̃[∆] has as k-basis the monomials {yFa11 · · · yFaℓℓ : chains yF1 < · · · < yFℓ in P }.
+       • Its quotient the face ring k[∆] has as k-basis {yFa11 · · · yFaℓℓ : chains yF1 < · · · < yFℓ in P \ ∅}.
+
+     The standard monomial basis leads to the second kind of grading for k[∆].
+
+Definition 4.8. (Nd -grading as a k-vector space) Let d := dim(∆) + 1. Then decree in k[∆] that the Nd -degree
+                                                                       Pℓ
+of yFa11 · · · yFaℓℓ with yF1 < · · · < yFℓ in P \ ∅ is the vector b := i=1 ai ǫρ(Fi ) in Nd . This gives a k-vector space
+                  COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                                   15
+
+
+decomposition (but not an Nd -graded ring structure)
+                                                                   M
+                                                         k[∆] =           k[∆]b
+                                                                   b∈Nd
+
+where k[∆]b is the k-span of standard monomials of Nd -degree b. Note that the grading specialization
+
+                                                             Nd    −→ N
+(24)
+                                                              ǫj   7−→ j
+
+specializes this k-vector space Nd -multigrading to the earlier N-grading as a ring.
+
+
+Warning: Unlike the N-grading as a ring, small examples like the one below show that the vector space Nd -grading
+on k[∆] just defined does not respect its ring multiplication.
+
+Example 4.9. The complex ∆ of injective words on [2], considered in Example 4.6, had this face ring:
+                                     k[∆] = k[y1 , y2 , y12 , y21 ]/(y12 y21 , y1 y2 − (y12 + y21 )).
+Using its N2 -grading as a k-vector space, the element θ1 =: y1 + y2 is homogeneous with degN2 (θ1 ) = ǫ1 . However,
+its square
+                                   θ12 = y12 + 2y1 y2 + y22 = y12 + 2(y12 + y21 ) + y22
+is inhomogeneous for the N2 -grading, assuming k does not have characteristic 2, since
+                                                  degN2 (y12 ) = degN2 (y22 ) = 2ǫ1 ,
+                                                  degN2 (y12 ) = degN2 (y21 ) = 2ǫ2 .
+
+
+4.2. Comparison with the barycentric subdivision. For any simplicial poset P with cell complex ∆, there is
+a close relation between its face ring k[∆] and the Stanley-Reisner ring k[Sd∆] for the simplicial complex which is
+its barycentric subdivision Sd∆, that is, the order complex ∆(P \ ∅); see Björner [3] for more on the identification
+of ∆(P \ ∅) with Sd∆.
+                                                                                                                     κ
+  If ∆ has dimension d − 1, then Sd∆ is a balanced complex with vertex d-coloring V = P −→ [d] assigning
+κ(F ) := ρ(F ). One then has a k-vector space (but not ring) isomorphism sending
+
+                                                      k[∆]         −→       k[Sd∆]
+(25)                                                    k                      k
+                                                   k[yF ]/J∆              k[xF ]/ISd∆
+where xF is the variable in the Stanley-Reisner ring k[Sd∆] corresponding to the barycenter vertex of the face F
+in ∆, and yF is the variable of the face ring k[∆] associated to the face F as in Definition 4.3. The isomorphism
+sends the k-basis elements {yF1 yF2 · · · yFℓ } of k[∆] indexed by multichains of faces F1 ≤ F2 ≤ · · · ≤ Fℓ in P \ ∅ to
+the corresponding k-basis elements {xF1 xF2 · · · xFℓ } of k[Sd∆]. This map also respects the two Nd -multigradings,
+that is the one for k[Sd∆] that comes from its d-coloring as a balanced simplicial complex, and the one for k[∆]
+from Definition 4.8.
+
+Remark 4.10. In fact, this vector space isomorphism (25) is really a Gröbner deformation coming from an ASL
+structure, as we now explain. The face ring k[∆] does not satisfy the axioms given in [7, §1.1] to be an ASL on
+P \ ∅. However, if one considers the opposite or dual poset P opp having the same underlying set but F <P opp F ′ if
+and only if F ′ <P F , then k[∆] is an ASL on (P \ ∅)opp instead3. Since
+                                                Sd∆ ∼
+                                                    = ∆(P \ ∅) ∼
+                                                               = ∆(P \ ∅)opp ,
+
+   3The issue is as follows. When two incomparable faces F, F ′ of ∆ have F ∧ F ′ = ∅, Definition 4.3(b,c) leads to a rewriting rule that
+              P
+says yF yF ′ = G yG where G runs over all minimal upper bounds for F, F ′ in P . The ASL axioms would require each term in that
+summation to be divisible by at least one yG with G < F, F ′ , rather than G > F, F ′ .
+16                                           ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+this implies that there is a term ordering on the polynomial rings k[yF ] and k[xF ] for which ISd∆ is the initial
+ideal of J∆ ; see Conca and Varbaro [6, §3.1, Rem. 3.11]. In other words, the k-linear map (25) is a (square-free)
+Gröbner deformation.
+
+
+   Note that the group G = Aut(∆) of cellular automorphisms of the cell complex ∆ corresponds to the poset
+automorphisms of P , and color-preserving automorphisms for the balanced d-coloring κ of Sd∆. Consequently,
+k[Sd∆] and k[∆] have the same (equivariant) Nd -graded Hilbert series in Rk (G)[[t1 , . . . , td ]]
+                                                              X [f κ (Sd∆)] · tS           1         X
+(26)       Hilbeq (k[∆], t) = Hilbeq (k[Sd∆], t) =               QS                = Qd                [hκS (Sd∆)] · tS ,
+                                                                    j∈S (1 − t j )    j=1 (1 − t j )
+                                                              S⊆[d]                                       S⊆[d]
+
+
+where the last two expressions come from (6). Of course, the same holds if one specializes to N-gradings, for example
+via the map (24).
+
+
+Example 4.11. Each of Examples 2.8, 2.9, 2.10 was an order complex ∆P for a simplicial poset P with some
+associated cell complex ∆, with a large symmetry group G = Aut(∆):
+
+       • In Example 2.8, ∆ is an (n − 1)-dimensional simplex.
+       • In Example 2.9, ∆ is the boundary of an n-dimensional cross-polytope.
+       • In Example 2.10, ∆ is the complex of injective words on [n].
+
+Consequently in each case ∆P = Sd∆. Furthermore, in each case ∆P and ∆ were Cohen-Macaulay over any
+field k. Thus when k has characteristic
+                              P κ           zero, since those examples computed explicit expansions into the classes
+of simple kG-modules for        S [hS (Sd∆)]t , using (26) they also give us such expansions for Hilbeq (k[∆], t) =
+                                             S
+
+Hilbeq (k[Sd∆], t), or for the N-graded version Hilbeq (k[∆], t) after specializing via (24).
+   Let us say a bit more about each example. In Example 2.8, since ∆ is an (n−1)-dimensional simplex, its face ring
+is simply the polynomial ring k[∆] = k[y1 , . . . , yn ]. In this case, the resulting Nn -graded equivariant Hilbert series
+(11) for k[y1 , . . . , yn ] specializes to a formula in Rk (Sn )[[t]] equivalent to the well-known Lusztig-Stanley fake-degree
+formula in type A from [21, Prop. 4.11]:
+                                                                           1                 X
+                          Hilbeq (k[y1 , . . . , yn ], t) =                2              n
+                                                                                               [λ(Q)]tmaj(Q) .
+                                                              (1 − t)(1 − t ) · · · (1 − t )
+                                                                                              Q
+                                                                                                         P
+Here Q in the sum runs over standard Young tableaux with n cells, and maj(Q) :=                                i∈Des(Q) i.
+
+   In Example 2.9, where ∆ is the boundary complex of an n-dimensional cross-polytope, one can check that its
+face ring is this Stanley-Reisner ring:
+
+(27)                             k[∆] = k[x+1 , x−1 , x+2 , x−2 , . . . , x+n , x−n ]/( x+i x−i )i=1,2,...,n
+Here the variables{x+     −            +    −
+                     1 , x1 , . . . , xn , xn } correspond to the vertices {+e1 , −e1 , . . . , +en , −en } of the cross-polytope,
+and an element w in the hyperoctahedral group Bn of all signed permutation matrices permutes the variables just
+as it permutes the vertices. In this case, the resulting Nn -graded equivariant Hilbert series (13) specializes to a
+Bn -equivariant Hilbert series for the cross-polytope Stanley-Reisner ring in (27) that appears to be new.
+  Lastly, in Example 2.10, where ∆ is the complex of injective words, specializing Athanasiadis’s formula (14) gives
+an Sn -equivariant description for the face ring k[∆], which was our original goal.
+
+
+  5. Universal parameters and their depth-sensitivity. Recall that for a commutative k-algebra R of Krull
+dimension d, a system of parameters is a sequence of elements Θ = (θ1 , . . . , θd ) in R for which the ring extension
+k[Θ] := k[θ1 , . . . , θd ] ֒→ R is finite, meaning that R is finitely generated as a k[Θ]-module.
+    Stanley [20, Lemma 3.9] proves that k[∆] is finitely generated as a module over the k-subalgebra generated by
+its homogeneous component of degree one, and therefore will always contain linear systems of parameters. However,
+such linear systems of parameters are rarely stable under the symmetries Aut(∆). Instead we will work with the
+following universal parameters that are invariant under symmetries.
+                COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                           17
+
+
+Definition 5.1. Given a simplicial poset P and its associated cell complex ∆, say of dimension d − 1, call the
+universal parameters Θ := (θ1 , . . . , θd ) the elements defined for j = 1, 2, . . . , d as follows:
+                                                               X
+                                                       θj :=        yF .
+                                                              F ∈P :
+                                                             ρ(F )=j
+
+In particular, when ∆ is actually a simplicial complex, so that k[∆] is its Stanley-Reisner ring, then
+                                                         X
+                                                  θj =       xF .
+                                                             F ∈∆:
+                                                             #F =j
+
+
+Proposition 5.2. For any simplicial poset P , these Θ form a system of parameters in k[∆].
+
+  Proof. As k[∆] is an ASL on (P \ ∅)opp , this is De Concini, Eisenbud and Procesi’s [7, Thm. 6.3].                         
+
+   The universal parameters Θ = (θ1 , . . . , θd ) for Stanley-Reisner rings and face rings have already appeared
+repeatedly in the literature. We have followed Herzog and Moradi [12, §3] in calling them universal; they used this
+terminology in the case where ∆ is a simplicial complex. In this case, one may think of Θ as the (nonzero) images
+under k[x] ։ k[∆] of the elementary symmetric functions in the variables x1 , . . . , xn , which form a well-known
+system of parameters for k[x]. The parameters Θ were also considered by D.E. Smith, whose result [18, Cor. 6.5]
+is a special case of our next result, Theorem 5.3, removing two extra hypotheses that he assumed:
+
+       • ∆ is a simplicial complex, not allowing for simplicial posets, and
+       • ∆ is pure.
+
+Theorem 5.3. For any simplicial poset with cell complex ∆, not necessarily pure, the depth of the face ring k[∆]
+is detected by the universal parameters Θ as follows:
+
+                       depth k[∆] = max{δ : (θ1 , θ2 , . . . , θδ ) forms a regular sequence on k[∆]}.
+
+   Proof. Since depth k[∆] is the length of the longest regular sequence of elements in the irrelevant ideal k[∆]+ , it
+will always be bounded below by the right side in the theorem. On the other hand, Duval has shown [8, Cor. 6.5]
+that for a simplicial poset P with cell complex ∆, denoting its i-skeleton ∆(i) , one has
+
+                               depth k[∆] = max{δ : ∆(δ−1) is Cohen-Macaulay over k}.
+
+The theorem would therefore follow after proving the following assertion:
+
+         If ∆ has ∆(δ−1) Cohen-Macaulay over k, then (θ1 , θ2 , . . . , θδ ) is a k[∆]-regular sequence.
+
+We prove this assertion by induction on the cardinality #∆ \ ∆(δ−1) . In the base case, ∆ = ∆(δ−1) is a Cohen-
+Macaulay complex and k[∆] a Cohen-Macaulay ring, so the assertion follows from Proposition 5.2, since every
+system of parameters forms a regular sequence.
+                                                                             ˆ be the simplicial poset and cell complex
+   In the inductive step, pick a maximal face F in ∆ \ ∆(δ−1) , and let P̂ , ∆
+obtained by removing F from P, ∆. Maximality of F gives an exact sequence of k-vector spaces
+
+(28)                                         0 → (yF ) −→ k[∆] −→ k[ ˆ
+                                                                    ∆] → 0
+
+where (yF ) is the principal ideal of k[∆] generated by yF . Letting A := k[z1 , z2 , . . . , zδ ], one can check that (28) is
+also a short exact sequence of A-modules in which zi acts
+
+       • on k[∆] and on (yF ) as multiplication by θi , and
+              ˆ as multiplication by θ̂i := P yG , with the sum over elements G in P̂ having ρ(G) = i.
+       • on k[∆]                              G
+
+We wish to show that k[∆] is a free A-module, since in this graded setting, it is equivalent to (θ1 , θ2 , . . . , θδ ) forming
+a k[∆]-regular sequence. By induction, k[ ˆ
+                                         ∆] is free as an A-module. Since (28) is short exact, using a standard fact
+about regular sequences [18, Lem. 6.3], [15, p. 103, Exer. 14], it suffices to check that (yF ) is free as an A-module.
+18                                        ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+     Assume F has vertex variables y1 , . . . , ym , so m ≥ δ. Since F is a maximal face of ∆, in k[∆] one has
+                                              (
+                                                 0              if G is not a subface of F,
+                               yF · yG =              Q
+                                                 yF · i∈G yi if G is a subface of F.
+
+Consequently, the k-linear map defined by
+
+                                        k[x] := k[x1 , . . . , xm ]     −→ (yF )
+                                                     xa1 1 · · · xamm   7−→ yF · y1a1 · · · ym
+                                                                                             am
+
+
+is an isomorphism of k-vector spaces. It is also an isomorphism of A-modules if one lets zi act on k[x] via
+multiplication by the ith elementary symmetric function ei (x) := ei (x1 , . . . , xm ) for i = 1, 2, . . . , δ. Since these are
+a subset of the system of parameters e1 (x), . . . , em (x) on the Cohen-Macaulay ring k[x], then e1 (x), . . . , eδ (x) form
+a regular sequence, and k[x] is free as an A-module. Hence (yF ) is also free as an A-module.                                 
+
+Remark 5.4. Results like Theorem 5.3 are reminiscent of the role played by Θ in the combinatorial topological
+approach to invariant theory for subgroups G of the symmetric group Sn acting on Q[x1 , . . . , xn ] pioneered by
+Garsia and Stanton [10].
+   From this viewpoint, Theorem 5.3 also fits with the (q-analogous) invariant theory for subgroups G of the finite
+general linear groups GLn (Fq ) acting on Fq [x1 , . . . , xn ]. There, one has Landweber and Stong’s Depth Conjecture
+[16, p. 260] asserting that the depth of the invariant ring Fq [x1 , . . . , xn ]G is similarly detected by the sequence of
+Dickson polynomials, which are GLn (Fq )-invariant polynomials q-analogous to the elementary symmetric functions.
+It would be interesting to find a closer link between these results.
+
+Example 5.5. Theorem 5.3 is tight in a certain sense, witnessed by the following family of examples; cf. [18,
+Example 6.7]. For each δ, d with 1 ≤ δ ≤ d, define a simplicial complex ∆(d, δ) on d + 1 vertices {x0 , x1 , . . . , xd+1 }
+with two maximal faces,
+
+        • the larger maximal face F1 = {x1 , x2 , . . . , xd } of dimension d − 1,
+        • the smaller maximal face F2 = {x0 , x1 , x2 , . . . , xδ−1 } of dimension δ − 1,
+        • with intersection the (δ − 2)-face F1 ∩ F2 = {x1 , x2 , . . . , xδ−1 }.
+
+Then ∆ = ∆(d, δ) has k[∆] of Krull dimension d and depth δ. Theorem 5.3 shows that θ1 , . . . , θδ form a regular
+sequence. One can check that each θj for j = δ + 1, δ + 2, . . . , d is a nonzero element of k[∆], but a zero-divisor, since
+these θj are annihilated by multiplication with the (nonzero) element x0 . Thus the only subsets of {θ1 , θ2 , . . . , θd }
+which form k[∆]-regular sequences are exactly the subsets of {θ1 , θ2 , . . . , θδ }.
+
+
+  6. A conjecture on resolving over the universal parameters. Given a simplicial poset P with cell complex
+∆, Proposition 5.2 shows that the face ring k[∆] is a finitely-generated module over the universal parameter ring
+k[Θ] = k[θ1 , . . . , θd ]. It therefore makes sense to consider the minimal finite free k[Θ]-resolution of k[∆], and
+compute Tork[Θ] (k[∆], k).
+   We should be slightly careful about the structures carried by these objects. Because the k[Θ]-module structure
+on k[∆] comes from its ring structure, it preserves the N-grading on k[∆] as a ring described in Definition 4.7,
+assuming that deg(θj ) := j in k[Θ], as one would expect. However, the k[Θ]-module structure on k[∆] does not
+respect the Nd -grading as a k-vector space described in Definition 4.8. This has been illustrated already by small
+examples such as Example 4.9, in which θ1 is homogeneous for the N2 -grading, while θ12 is inhomogeneous.
+   Hence we will only consider N-graded free k[Θ]-resolutions of k[∆]. Also, note that each of the universal
+parameters θj is fixed by the group Aut(∆), and hence this group action commutes with the k[Θ]-module structure
+on k[∆], preserving the N-grading. Using Proposition 2.11, one can produce a group equivariant free k[Θ]-resolution,
+and Aut(∆) also acts on each k-vector space Torkm[Θ] (k[∆], k)j .
+   Conjecture 6.1 below describes Tork[Θ] (k[∆], k) by comparing k[∆] with the Stanley-Reisner ring k[Sd∆] for the
+barycentric subdivision, as discussed in Section 4.2. The k-vector space isomorphism k[∆] −→ k[Sd∆] and Gröbner
+deformation in (25) sends the universal parameter ring
+                                                  k[Θ] = k[θ1 , . . . , θd ] ⊂ k[∆]
+                COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                      19
+
+
+inside the face ring of ∆ to the colorful parameter ring
+                                              k[Γ] = k[γ1 , . . . , γd ] ⊂ k[Sd∆]
+inside the Stanley-Reisner ring of Sd∆, where the colorful parameters come from Sd∆ = ∆(P \ ∅) being a balanced
+(d − 1)-dimensional simplicial complex. The colorful Hochster formula Theorem 3.3 then describes the Nd -graded
+vector space Tork[Γ] (k[Sd∆], k) in an equivariant fashion, while Conjecture 6.1 specializes this to an N-grading via
+the map in (24) to describe Tork[Θ] (k[∆], k) equivariantly.
+
+Conjecture 6.1. For any simplicial poset with associated cell complex ∆ of dimension d − 1, and any subgroup G
+of Aut(∆), for each m = 0, 1, . . . , d one has these equalities in Rk (G):
+                h                      i h                      i      X h                          i
+                 Torkm[Θ] (k[∆], k)j = Torkm[Γ] (k[Sd∆], k)j =              H̃ #S−m−1 ((Sd∆) |S , k)
+                                                                            S⊆[d]:
+                                                                             P
+                                                                          j= s∈S s
+
+Equivalently, one has this equality in Rk (G)[[t]]:
+                                                 "                                            #
+(29)                            k                             k
+                     Hilbeq (Torm (k[∆], k), t) = Hilbeq ( Torm (k[Sd∆], k), t1 , . . . , td ) t1 =t .
+                                 [Θ]                            [Γ]
+                                                                                                       t2 =t2
+                                                                                                         ..
+                                                                                                          . d
+                                                                                                       td =t
+
+
+Remark 6.2. When kG is semisimple, the first line of equalities in the conjecture would be isomorphisms:
+                                                              M
+               Torkm[Θ] (k[∆], k)j ∼
+                                   = Torkm[Γ] (k[Sd∆], k)j =         H̃ #S−m−1 ((Sd∆) |S , k)
+                                                                           S⊆[d]:
+                                                                            P
+                                                                         j= s∈S s
+
+This happens, e.g., if one ignores the group action by taking G = {1}, or more generally, when #G ∈ k× .
+
+Remark 6.3. After posting a version of this paper to the arXiv, S. Murai suggested the following question about
+an even stronger assertion than Conjecture 6.1:
+
+Question 6.4. Regard the universal parameters Θ and the colorfulP          parameters Γ as generating the same subalgebra
+A = k[z1 , . . . , zd ] of the polynomial ring k[yF ]∅6=F ∈∆ , where zi :=   F ∈∆: yF . Does there exist an isomorphism of
+                                                                                ρ(F )=i
+(N-graded) A-modules k[∆] ∼
+                          = k[Sd∆]? Is there an equivariant isomorphism?
+
+  In all examples that we have checked so far, the answer is “yes.”
+
+Example 6.5. The balanced simplicial complex considered in Example 2.6 is actually the barycentric subdivision
+Sd∆ for this regular cell complex ∆ coming from a simplicial poset:
+                                                                    y1
+
+
+                                                               y6          y5
+                                                 ∆=                 y8
+                                                          y2                    y3
+                                                                    y4
+
+                                                                    y7
+
+We examine the free k[Θ]-resolution of k[∆], where the universal parameter ring k[Θ] = k[θ1 , θ2 , θ3 ], has
+                                θ1 = y 1 + y 2 + y 3 ,   θ2 = y 4 + y 5 + y 6 + y 7 ,     θ3 = y 8 .
+20                                        ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+     Here is the Macaulay2 output:
+i1 : S = QQ[y_1..y_8, Degrees=>{1,1,1,2,2,2,2,3}];
+
+i2 : IDelta = ideal(y_1*y_2-y_6, y_1*y_3-y_5, y_1*y_4-y_8, y_1*y_7,
+                    y_2*y_3-(y_4+y_7), y_2*y_5-y_8, y_3*y_6-y_8,
+                    y_4*y_5-y_3*y_8,y_4*y_6-y_2*y_8, y_4*y_7,
+                    y_5*y_6-y_1*y_8, y_5*y_7, y_6*y_7, y_7*y_8);
+
+i3 : phi = map(S, QQ[z_1..z_3,Degrees=>{1,2,3}], matrix{{y_1+y_2+y_3, y_4+y_5+y_6+y_7, y_8}});
+
+i4 : betti res pushForward(phi, S^1/IDelta);
+
+            0 1
+o4 = total: 8 2
+         0: 1 .
+         1: 2 .
+         2: 3 .
+         3: 2 .
+         4: . 1
+         5: . 1
+Conjecture 6.1 says this could have been obtained from the equivariant N3 -graded Betti table (17) for the k[Γ]-
+resolution of k[Sd∆] appearing in Example 3.6. One first applies the N3 → N grading specialization map ti 7→ ti
+                                                         k[Θ]
+from (24), giving these equivariant descriptions for [Tori (k[∆], k)j ] in Rk (G) = Z[ǫ]/(ǫ2 − 1):
+
+                                      j            0 (k[∆], k)j ]
+                                               [TorA                      1 (k[∆], k)j ]
+                                                                      [TorA
+
+                                      0                1
+                                      1              1+ǫ
+                                      2              2+ǫ
+                                      3                2ǫ
+                                      4
+                                      5                                       1
+                                      6                                        ǫ
+
+Then applying the dimension homomorphism ǫ 7→ 1 from (2) gives the above Betti table from Macaulay2.
+
+
+     We close with various bits of evidence for Conjecture 6.1.
+
+Proposition 6.6. Conjecture 6.1 predicts the correct N-graded equivariant Hilbert series for k[∆].
+
+     Proof. Applying the grading specialization Nd → N map (24) to the equality in (26) shows that
+(30)                                      Hilbeq (k[∆], t) = [Hilbeq (k[Sd∆], t)]tj =tj
+
+On the other hand, since both k[Θ] and k[Γ] have trivial G-action and the same N-graded Hilbert series
+1/(1 − t)(1 − t2 ) · · · (1 − td ), then by using Conjecture 6.1 in the form of (29), and taking an alternating sum
+on m as in (16), one deduces this same equality (30) .                                                            
+
+Corollary 6.7. Conjecture 6.1 is correct when k[∆] is Cohen-Macaulay.
+
+   Proof. When k[∆] is Cohen-Macaulay, it is a free k[Θ]-module, so only TorA 0 (k[∆], k) is non-vanishing, and the
+rephrased version (29) of the conjecture is equivalent to the known equation (30).                               
+                COLORFUL HOCHSTER FORMULA AND UNIVERSAL PARAMETERS FOR FACE RINGS                                        21
+
+
+Proposition 6.8. Conjecture 6.1 is correct when ∆ is a 1-dimensional complex, that is, a graph with multiple edges
+allowed, but no self-loops.
+
+  Proof sketch. We omit the full details, which are slightly tedious. Note that since ∆ is a graph, so that
+k[Θ] = k[θ1 , θ2 ], one knows that Torkm[Θ] (k[∆, k) vanishes for m ≥ 2. Hence (16) says here that
+                                                                                                      
+                                                           k[Θ]                         k[Θ]
+             Hilbeq (k[∆], t) = Hilb(k[Θ], t) · Hilbeq (Tor0 (k[∆], k), t) − Hilbeq (Tor1 (k[∆], k), t) .
+
+Since Proposition 6.6 says Conjecture 6.1 correctly describes Hilbeq (k[∆], t), it suffices to check that the conjecture
+correctly describes Tor0 (k[∆], k), and then it must also correctly describe Tor1 (k[∆], k).
+  Proceed by reformulating
+                                          k[Θ]
+                                       Tor0 (k[∆], k) ∼
+                                                      = k[∆]/(Θ) = k[∆]/(θ1 , θ2 ).
+One can then use a part of De Concini, Eisenbud and Procesi’s result [7, Thm 6.3]: not only is Θ a system of
+parameters for k[∆], but k[∆] is generated as a k[Θ]-module by the standard monomials {yF1 yF2 · · · yFℓ } in which
+F1  F2  · · ·  Fℓ , that is, where the chain of faces {Fi }ℓi=1 has no repeats. In particular, when ∆ = (V, E) is
+a graph with vertices V and edges E, the homogeneous components (k[∆]/(Θ))j for j = 0, 1, 2, 3 are k-spanned,
+respectively by the images of these sets of monomials
+                                       {1},    {yv }v∈V ,   {ye }e∈E ,   {yv ye }v∈V,e∈E ,
+                                                                                   v<e
+
+and (k[∆]/(Θ))j = 0 for j ≥ 4. This lets one write down four equivariant isomorphisms (details omitted):
+
+                                              H̃ −1 (Sd∆|∅ , k) ∼
+                                                                =k∼ = (k[∆]/(Θ))0
+                                              H̃ (Sd∆|{1} , k) ∼
+                                                 0
+                                                                = (k[∆]/(Θ))1
+                                              H̃ 0 (Sd∆|{2} , k) ∼
+                                                                 = (k[∆]/(Θ))2
+                                            H̃ (Sd∆|{1,2} , k) ∼
+                                               1
+                                                                 = (k[∆]/(Θ))3
+                                                              k[Θ]
+These isomorphisms show Conjecture 6.1 correctly describes Tor0 (k[∆], k), completing the proof.                         
+
+Proposition 6.9. Ignoring group actions, Conjecture 6.1 gives a correct dimension upper bound:
+                             dimk Torkm[Θ] (k[∆], k)j ≤ dimk Torkm[Γ] (k[Sd∆], k)j .
+
+   Proof sketch. This requires a variant on the proof of the standard fact (as in Herzog [11, Thm. 3.1]) that for
+a polynomial ring S, the graded Betti numbers in a minimal S-free resolution of a graded quotient S/I can only
+increase under Gröbner deformations S/J → S/I, like the map k[∆] → k[Sd∆] in (25). One needs a version that
+allows for resolutions of S/J, S/I over a smaller polynomial subalgebra k[Θ] = k[θ1 , . . . , θd ] ⊂ S. To alter the proof
+of [11, Thm. 3.1], consider k[Θ, t] ⊂ S̃ := S[t] and a minimal graded free k[Θ, t]-resolution of S̃/J,   ˜ rather than a
+free S̃-resolution. The rest proceeds as before.                                                                        
+
+Remark 6.10. Assuming that kG is semisimple, then Proposition 6.9 can be strengthened to say that
+   k[Θ] (k[∆], k) is a subquotient of Tork[Γ] (k[Sd∆], k) as a kG-module (and hence, by semisimplicity, also a
+Torm             j                       m               j
+kG-submodule). The proof requires further technicalities, so we omit it here. When kG is not semisimple, we do
+not know if it is always a subquotient.
+
+Remark 6.11. The Macaulay2 code used in the development of this paper is now available as the package
+ResolutionsOfStanleyReisnerRings, written by the first author.
+
+  Acknowledgements. The authors thank Nathan Nichols and Mahrud Sayrafi for help with computations in
+Macaulay2. They also thank Patricia Klein for helpful discussions regarding reference [6], and thank Satoshi Murai
+for suggesting Question 6.4. Lastly, they thank an anonymous referee for helpful suggestions.
+                                                        REFERENCES
+ 1. C. A. Athanasiadis, The symmetric group action on rank-selected posets of injective words, Order 35 (2018), 47–56.
+ 2. M. Brun and T. Römer, On algebras associated to partially ordered sets. Math. Scand. 103 (2008), 169–185.
+22                                         ASHLEIGH ADAMS AND VICTOR REINER
+
+
+
+ 3. A. Björner, Posets, regular CW complexes and Bruhat order Europ. J. Combin 5 (1984), 7–16.
+ 4. A. Broer, V. Reiner, L. Smith and P. Webb, Extending the coinvariant theorems of Chevalley, Shephard-Todd, Mitchell, and
+Springer. Proc. Lond. Math. Soc. 103 (2011), 747–785.
+ 5. W. Bruns, R. Koch and T. Römer, Gröbner bases and Betti numbers of monoidal complexes. Michigan Math. J. 57 (2008), 71–91.
+ 6. A. Conca and M. Varbaro, Square-free Groebner degenerations. Invent. Math. 221 (2020), 713–730.
+ 7. C. De Concini, D. Eisenbud and C. Procesi, Hodge algebras. Astérisque 91 (1982), Société Mathématique de France, Paris.
+ 8. A. M. Duval, Free resolutions of simplicial posets. J. Algebra 188 (1997), 363–399.
+ 9. D. Eisenbud, Commutative algebra. With a view toward algebraic geometry. Graduate Texts in Mathematics 150. Springer-Verlag,
+New York, 1995.
+  10. A.M. Garsia and D. Stanton, Group actions of Stanley-Reisner rings and invariants of permutation groups. Adv. in Math. 51
+(1984), 107–201.
+  11. J. Herzog, Generic initial ideals and graded Betti numbers. Computational commutative algebra and combinatorics (Osaka, 1999),
+75–120, Adv. Stud. Pure Math. 33, Math. Soc. Japan, Tokyo, 2002.
+  12. J. Herzog and S. Moradi Systems of parameters and the Cohen–Macaulay property. Preprint, 2020; arXiv:2006.16549.
+ 13. T. Hibi, Algebraic combinatorics on convex polytopes. Carslaw publications, 1992.
+ 14. M. Hochster, Cohen-Macaulay rings, combinatorics, and simplicial complexes. Ring theory, II (Proc. Second Conf., Univ.
+Oklahoma, Norman, Okla., 1975), pp. 171–223. Lecture Notes in Pure and Appl. Math. 26. Dekker, New York, 1977.
+ 15. I. Kaplansky, Commutative rings (revised edition). The University of Chicago Press, 1974.
+  16. P.S. Landweber, and R. E. Stong, The depth of rings of invariants over finite fields. Number theory Springer, Berlin, Heidelberg,
+(1987), 259–274.
+  17. E. Miller and B. Sturmfels, Combinatorial commutative algebra Graduate Texts in Mathematics 227, Springer 2004.
+ 18. D.E. Smith, On the Cohen-Macaulay property in commutative algebra and simplicial topology. Pac. J. Math. 141 (1990), 165–196
+ 19. R. P. Stanley, Combinatorics and commutative algebra, 2nd edition. Progress in Mathematics 41. Birkhäuser, Boston, MA, 1996.
+ 20. R. P. Stanley, f-vectors and h-vectors of simplicial posets, J. Pure and Appl. Algebra 71 (1991), 319–331.
+  21. R. P. Stanley, Invariants of finite groups and their applications to combinatorics, Bulletin of the American Mathematical Society
+1 (1979), 475–511.
+ 22. R. P. Stanley, Some aspects of groups acting on finite posets, J. Combin. Theory Ser. A 32 (1982), 132–161.
+Email address: adams869@umn.edu
+
+Email address: reiner@umn.edu
+
+School of Mathematics, University of Minnesota, Minneapolis, MN 55455
+

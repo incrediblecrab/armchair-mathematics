@@ -25,7 +25,10 @@ Verdicts:
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
 | c0061-r2 | Stanley's conjecture in Makhlin's n-variable form (MathOverflow 190646), the corrected statement | HOLDS (λ = (10,8,6,4,2,0) in six variables: coefficient −t¹¹ on s_(6,6,6,4,4,4); nothing earlier found) |
+| c0061-p1 | Stanley's n-variable conjecture, second witness | HOLDS (n = 12, coefficient −2 at t⁵² recomputed) |
+| c0168-r1 | Cazenave Conjecture 2 (#20829), λ₂ ≤ µ₁ − 2, from arXiv:2611.03879v1 | KNOWN (Van Ness, November 28, 2026; Wang–Zhu, dated November 27, 2026; both with 11-vertex counterexamples, and Wang–Zhu with a family at every order ≥ 11) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
+| c0399-r2, c0399-p1 | Chin's conjecture, corrected statement (generic labelings) | HOLDS-WEAK (generic, but each witness is a disjoint union of two tensor products whose periods differ; every component satisfies the conjecture exactly) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
@@ -344,6 +347,59 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - A GitHub code search for "190646" found nothing relevant.
     - Not searched: papers citing the MathOverflow post (no citation index covers it), and OpenAlex (daily budget exhausted).
 
+- **c0399-r2 and c0399-p1, Chin's conjecture on the corrected statement (`targets/c0399/statement-corrected.md`, generic labelings only). Added on December 2, 2026.**
+  - *Witnesses.*
+    - r2: six vertices (black b, p, q; white w, u, v). Γ edges w–b, u–p, v–q; Δ edges p–v, q–u. Start at (b, w; p, q, u, v) = (1, 3; 1, 2, 3, 5).
+      - This is the disjoint union of A₂ ⊗ A₁ (the edge b–w, with Δ two isolated vertices) and A₂ ⊗ A₂ (the square).
+      - Γ = 3A₂, so h_Γ = 3 and n = 6.
+    - p1: five vertices (black b, c; white w, u, v). Γ has no edges; Δ edges b–w, c–u, c–v. Start at (2, 1, 1, 1, 2).
+      - This is A₁ ⊗ A₂ ⊔ A₁ ⊗ A₃, so Γ = 5A₁, h_Γ = 2 and n = 5.
+  - *Recomputation (sandbox, exact integers).* τ is applied as "all black, then all white", using x_k ← max(Γ-sum, Δ-sum) − x_k. A mutation is red if the Γ-sum is larger, blue if the Δ-sum is larger, and a tie otherwise.
+    - r2: the least joint period is 30 sweeps, with 96 red, 84 blue and no ties. The edge component alone has least period 5 with 6 red and 4 blue. The square alone has least period 6 with 12 red and 12 blue.
+    - p1: the least joint period is 30 sweeps, with 54 red, 96 blue and no ties. A₁ ⊗ A₂ alone has period 5 with 4 red. A₁ ⊗ A₃ alone has period 6 with 6 red.
+    - Both labelings are generic, so neither depends on ties, and the run's counts are correct.
+  - *Each component satisfies the conjecture exactly.*
+    - r2: 6 = 3·2 on the edge and 12 = 3·4 on the square.
+    - p1: 4 = 2·2 and 6 = 2·3.
+    - The excess (96 against 18, and 54 against 10) arises only because the components have different periods: 5 = h(A₂) + h(A₁) and 6 = h(A₂) + h(A₂) in r2, and 5 = 2 + 3 and 6 = 2 + 4 in p1. "One period" of the union is then the least common multiple, 30, and the count over 30 sweeps is a sum of whole component periods.
+  - *The framework.*
+    - Chin's Theorem 1.1 (2510.18031, rendered page 2) bounds the period by "h_Γ + h_Δ, where h_Γ, h_Δ are the Coxeter numbers of Γ, Δ".
+    - Corollary 3.15 (page 17) proves the common Coxeter number only "in a connected admissible Dynkin biagram": "all irreducible components of Γ (resp. Δ) have the same Coxeter number h_Γ (resp. h_Δ)".
+    - Chin's Conjecture 6.1 (page 43) colours mutations "for one period h_Γ + h_Δ". The citing paper fixes "one period" the same way (2610.02548, page 11: "The Coxeter number for A₂ is h = 3, so the length of one period is 5").
+    - In both witnesses the Δ-components have different Coxeter numbers (A₁ and A₂ in r2; A₂ and A₃ in p1). So h_Δ, and with it "one period", is not defined for them.
+    - The citing paper also states Conjecture 1.2 as "equivalent to the statement that f is homomesic under τ" (page 3). Homomesy holds for both unions: the average number of red mutations per sweep is 6/5 + 12/6 = 3.2 = 96/30 for r2, and 4/5 + 6/6 = 1.8 = 54/30 for p1.
+  - *Verdict: HOLDS-WEAK (literal wording only).* The labelings are generic, so this is not the tie issue of round 1. But the witnesses refute only the reading "count over the least joint period" for a disconnected quiver whose components have incompatible periods.
+    - That reading lies outside Chin's framework, where h_Δ is defined for connected biagrams.
+    - It disagrees with the citing paper's own equivalent homomesy form.
+    - Every connected piece satisfies h_Γ·n exactly.
+    - This is not a counterexample to the conjecture as intended. At most, the statement in 2610.02548 should say "connected".
+  - *Novelty.* GitHub issue and code searches for 2610.02548, "Chin red mutations" and "homomesy tropical T-system" found only arXiv feed mirrors, and Zenodo has nothing. Nothing addresses disconnected unions.
+
+- **c0061-p1, Stanley's n-variable conjecture, a second witness. Added on December 2, 2026.**
+  - *Witness.* n = 12, λ = (22, 20, …, 2, 0), with all gaps 2 and last entry 0, and μ = (13, 11, …, 11, 9), which has 12 parts and |μ| = 132 = |λ|.
+  - *Recomputation (search runner).* A different route from the run's DFS: the Schur coefficient was written as a signed sum, over permutations σ with σ(μ + δ) − λ a possible score vector, of tournament polynomials Σ t^(number of pairs i < j won by j). Those were counted by a memoized recursion over vertices.
+    - The routine was first validated on n = 6, where it reproduces t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ from c0061-r2.
+    - For n = 12 the full coefficient of s_μ is 6t⁵⁰ + 12t⁵¹ − 2t⁵² + 6t⁵³ + 6t⁵⁴ + 5t⁵⁵ + 4t⁵⁶ + 4t⁵⁷ + 4t⁵⁸ + 3t⁵⁹ + 2t⁶⁰ + 2t⁶¹ + 2t⁶² + t⁶³. Its only negative coefficient is −2 at t⁵², as claimed.
+  - *Verdict: HOLDS.* It is a second, independent member of the family refuting Stanley's conjecture. Here the negative coefficient sits in the middle of the polynomial, not at its top. c0061-r2 remains the main result.
+
+- **c0168-r1, Cazenave, arXiv:2611.03879v1 (posted November 2, 2026), §7, Conjecture 2 (corpus entry #20829). Added on December 2, 2026.**
+  - *Statement as printed.* Read from rendered page 10: "Conjecture 2 (#20829). λ₂ ≤ µ₁ − 2. It is asymptotically tight on paths (λ₂ → 2, µ₁ → 4)."
+    - Setting (page 1): "All graphs are simple, undirected and connected, with n ≥ 2 vertices". λ₂ is the second adjacency eigenvalue and µ₁ the largest Laplacian eigenvalue.
+    - The section heading is "The most interesting unrefuted conjectures". Page 10 says they were tested "on all connected graphs with at most 9 vertices", on structured families up to n = 2000 (including "dumbbells"), and on closed-form families. Conjectures 1 and 7, not 2, were also run on all graphs with 10 vertices.
+    - The conjecture is machine-generated: one of 305,755 corpus entries of Duhamel and Cazenave. The statement in `targets/c0168/statement.md` is faithful.
+  - *Witness.* Two copies of K₁₆, each with edge {1, 2} deleted, plus a vertex z adjacent to vertex 1 of each copy (n = 33).
+  - *Recomputation (sandbox, exact rationals).*
+    - With U the two copy indicators, UᵀU = 16I and UᵀAU = 238I. By Courant–Fischer, λ₂ ≥ 119/8.
+    - An exact LDLᵀ factorization shows (67/4)I − L is positive definite, so µ₁ < 67/4. As a control, (66/4)I − L is not positive definite.
+    - Hence λ₂ − (µ₁ − 2) > 119/8 − 59/4 = 1/8. Floating point gives λ₂ ≈ 14.8815 and µ₁ ≈ 16.6373, a gap of about 0.244.
+    - The same hub-with-deleted-edges construction violates the conjecture for every clique size k = 6, 8, …, 20, already at n = 13. Two cliques joined by a single edge (the dumbbells the paper tested) do not.
+  - *Verdict: KNOWN.* The witness is correct and the statement is faithful, but the conjecture was refuted in public before our run, by three independent records:
+    - **Henry Van Ness**, "An eleven-vertex counterexample to Cazenave's adjacency–Laplacian conjecture", dated 28 November 2026, at github.com/henryvn27/cazenave-20829 (created November 29, 2026 UTC), with Lean. His graph is two copies of K₄ minus an edge (two "diamonds") joined by a four-edge path, with a certified violation greater than 13/888 (rendered page 1).
+    - **Jiayuan Wang and Qirui Zhu**, "A Minimal Counterexample to Cazenave's Spectral Graph Conjecture and the Sharp Universal Bound", hexagon:2611.01139v1 (hexagonmath.org), dated November 27, 2026 (rendered page 1). It gives an explicit 11-vertex counterexample, proves it is the unique smallest up to isomorphism, gives an infinite family with counterexamples of every order ≥ 11, and proves "the infimum of µ₁ − λ₂ over the stated class of graphs is exactly one, and it is not attained".
+    - **andyst-dev/conjecture-hunting**, `cases/cazenave-spectral` (December 1–2, 2026), reproduces Wang–Zhu and screens all connected graphs on 11 vertices.
+    - Our gap of about 0.244 is consistent with Wang–Zhu's bound: µ₁ − λ₂ is always greater than 1, so λ₂ − (µ₁ − 2) < 1.
+  - *Other records.* the-omega-institute/trureturing #26790 ("Preregister screen: Cazenave Conjecture 2 #20829", November 5, 2026) ended unresolved. Zenodo and DataCite searches for 2611.03879 returned nothing.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -354,6 +410,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0522 should not be listed as a counterexample: its witness is disconnected.
 - c0413 can be listed as verified by hand.
 - c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
+- c0399-r2 and c0399-p1 are generic but disconnected: at most a note that 2610.02548's Conjecture 1.2 should say "connected". c0061-p1 holds as a second witness. c0168-r1 is KNOWN (Van Ness; Wang–Zhu).
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.

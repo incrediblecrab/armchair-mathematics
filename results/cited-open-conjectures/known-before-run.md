@@ -3,3 +3,4 @@ c0254: claimed proof (Mamleev–Shapko, Zenodo 10.5281/zenodo.24517535, November
 c0256: claimed proof (Zenodo 10.5281/zenodo.24491327, November 24, 2026); see known-check-2.md. No further runs.
 c0397: claimed proofs (Tang–Ding, Zenodo 24627462, November 28, 2026; Xie, Zenodo 24703805, December 1, 2026); see known-check-2.md. No further runs.
 c0526: part (c) claimed proved (Shi–Wang, arXiv:2611.24720, November 18, 2026); see known-check-2.md. No further runs.
+c0168: already refuted (Wang–Zhu, hexagon:2611.01139v1, November 27, 2026; Henry Van Ness, github.com/henryvn27/cazenave-20829, November 28, 2026, with Lean); see hand-checks.md. No further runs.

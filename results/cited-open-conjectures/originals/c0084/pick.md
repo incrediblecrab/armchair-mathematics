@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"None of the listed papers is the original: Boe and Graham first posed Conjecture 1.2 in their 2003 paper “A lookup conjecture for rational smoothness”; arXiv:2407.02338 later proved the affine type A₂ case."}

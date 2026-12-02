@@ -1,0 +1,1 @@
+{"id":"arXiv:2604.16188","confidence":"high","why":"The authors pose the exact clique-versus-alternating-path formula as Conjecture 4.22 based on their computational results; the earlier alternating-path conjecture concerns which ordering minimizes the diagonal Ramsey number."}

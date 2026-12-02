@@ -1,0 +1,1 @@
+{"id":"arXiv:2301.12484","confidence":"high","why":"Conjecture 4.2 explicitly credits Primc [38, Conjecture 2.1], which poses the identity for arrays with an odd number of rows and even parts in the first and last rows."}

@@ -1,0 +1,1 @@
+{"id":"arXiv:2604.16188","confidence":"high","why":"Table 1 attributes the ceiling formula for a monotone cycle versus an alternating path to Conjecture 4.13 of Bašić, Damnjanović, Stevanović, and Stošić."}

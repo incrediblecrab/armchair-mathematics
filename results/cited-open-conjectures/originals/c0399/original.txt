@@ -1,0 +1,2250 @@
+                                               CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER
+                                                                   ALGEBRAS
+
+                                                                                       ARIANA CHIN
+
+                                                 Abstract. Zamolodchikov periodicity is a property of certain discrete dynamical systems
+                                                 and was one of the primary motivations for the creation of cluster algebras. It was first ob-
+                                                 served by Zamolodchikov in his study of thermodynamic Bethe ansatz, initially for simply-
+                                                 laced Dynkin diagrams. It was proved by Keller to hold for tensor products of two Dynkin
+                                                 diagrams, and further shown by Galashin and Pylyavskyy to hold for pairs of commuting
+                                                 simply-laced Cartan matrices of finite type, which Stembridge classified in his study of ad-
+                                                 missible W -cells. We prove that the Zamolodchikov periodic cluster algebras are in bijection
+                                                 with pairs of commuting (not necessarily reduced or simply-laced) Cartan matrices of finite
+
+
+
+
+arXiv:2510.18031v3 [math.CO] 2 Aug 2026
+                                                 type. We fully classify all such pairs into 29 infinite families and 14 exceptional types in
+                                                 addition to the 6 infinite families and 11 exceptional types in Stembridge’s classification,
+                                                 and show that all of these families can be derived from simply-laced types through two oper-
+                                                 ations preserving Zamolodchikov periodicity, folding and taking transpose. Our work holds
+                                                 connections to Kazhdan–Lusztig theory, and our main theorem helps classify all nonnegative
+                                                 W -cells for products of two dihedral groups, W = I2 (p) × I2 (q).
+
+
+
+
+                                                                                        Contents
+                                            1. Introduction                                                                                       1
+                                            2. Preliminaries                                                                                      3
+                                            3. Classification of commuting Cartan matrices as admissible Dynkin biagrams                          9
+                                            4. Classification of Zamolodchikov periodic cluster algebras                                         30
+                                            5. Connections to W -graphs                                                                          39
+                                            6. Conjectures                                                                                       42
+                                            References                                                                                           44
+
+
+                                                                                    1. Introduction
+                                          1.1. Zamolodchikov periodicity. For a generic cluster algebra, repeatedly applying the
+                                          same nontrivial mutation sequence µ1 µ2 · · · µk will yield infinitely many cluster variables.
+                                          However, if A is a cluster algebra of finite type, any mutation sequence will result in finitely
+                                          many cluster variables. In 2003, Fomin and Zelevinsky proved that the finite type cluster
+                                          algebras are in bijection with finite type Cartan matrices [FZ03a]. In particular, the finite
+                                          type quiver cluster algebras are in bijection with the simply-laced (type A, D, or E) Cartan
+                                             Date: October 20, 2025.
+                                             2020 Mathematics Subject Classification. Primary: 13F60, Secondary: 05E99, 22E46.
+                                             Key words and phrases. Cluster algebras, Zamolodchikov periodicity, commuting Cartan matrices, T -
+                                          systems, Coxeter groups, W -graphs.
+                                             This research did not receive any specific grant from funding agencies in the public, commercial, or
+                                          not-for-profit sectors.
+                                                                                              1
+2                                        ARIANA CHIN
+
+matrices, while the finite type cluster algebras with skew-symmetrizable exchange matrices
+correspond to the (not necessarily ADE) Cartan matrices.
+   In this paper, we focus on a specific bipartite mutation sequence and analyze which cluster
+algebras yield finitely many cluster variables under this sequence.
+   An n × n matrix B is bipartite if there exists a coloring ϵ : [n] → {◦, •} of [n] such that
+for all i, j of the same color, bij = bji = 0. It is well known that mutation is a local move, so
+mutations µi and µj commute if bij = bji = 0. Thus in a bipartite matrix, we may define the
+bipartite mutations µ◦ and µ• as the combined mutation at all white vertices and all black
+vertices, respectively. We say a bipartite matrix B is recurrent if µ◦ (B) = µ• (B) = −B. In
+particular, µ◦ µ• (B) = B. A bipartite recurrent matrix B is Zamolodchikov periodic if the
+sequence of mutations µ◦ µ• µ◦ µ• . . . acting on the seed is periodic.
+   Zamolodchikov periodicity was first observed by Zamolodchikov in his study [Zam91] of
+thermodynamic Bethe ansatz, initially focusing on the simply-laced Dynkin diagrams An , Dn ,
+and En . His conjecture was generalized by Ravanini–Valeriani–Tateo [RVT93], Kuniba–
+Nakanishi [KN92], Kuniba–Nakanishi–Suzuki [KNS94], and Fomin–Zelevinsky [FZ03b]. The
+conjecture was proved for all tensor products Γ ⊗ ∆ of Dynkin diagrams by Keller [Kel13]
+and later in a different way by Inoue–Iyama–Keller–Kuniba–Nakanishi [IIK+ 13a, IIK+ 13b].
+More recently, Zamolodchikov periodic quivers were fully classified by Galashin–Pylyavskyy
+in 2019 [GP19].
+1.2. The main theorem. The following theorem is the main result of this paper.
+Theorem 1.1. The Zamolodchikov periodic B-matrices are in natural bijection with pairs
+of commuting Cartan matrices (Γ, ∆). The period divides hΓ + h∆ , where hΓ , h∆ are the
+Coxeter numbers of Γ, ∆.
+Remark 1.2. It is worth noting that the different Zamolodchikov periodic B-matrices do not
+necessarily generate distinct cluster algebras. For example, there are two distinct Zamolod-
+chikov periodic quivers, E6 and A2 ⊗ A3 , that produce the same cluster algebra. E6 has a
+period of length 14, while A3 ⊗ A2 has a period of length 7. Similarly, D4 and A2 ⊗ A2 are
+distinct Zamolodchikov periodic quivers with respective periods 8 and 6 that produce the
+same cluster algebra.
+   Now, we formulate the plan of the paper. In Section 2, we introduce bipartite dynamics
+of cluster algebras and their connections to Dynkin diagrams through Stembridge’s classifi-
+cation. Then, the proof of Theorem 1.1 is broken up into two parts. In Section 3, we classify
+all pairs of commuting Cartan matrices as admissible Dynkin biagrams. We find that there
+are 29 infinite families and 14 exceptional types in addition to the 6 infinite families and 11
+exceptional types classified in [Ste10].
+   In Section 4, we prove that these admissible Dynkin biagrams are in bijection with
+Zamolodchikov periodic B-matrices through a 5-way equivalence whose outline was adapted
+from [GP19]. In particular, we show that the class of Zamolodchikov periodic B-matrices
+is preserved under two operations: folding and taking transpose (B 7→ B T ); see Figures 8
+and 9. It is a standard fact that folding the B-matrix commutes with cluster mutations
+and thus preserves Zamolodchikov periodicity. On the other hand, taking transpose does
+not commute with cluster mutations, and thus it is surprising that it preserves the class of
+Zamolodchikov periodic B-matrices.
+   In Section 5, we explore connections between admissible Dynkin biagrams and W -graphs
+from Kazhdan–Lusztig theory. In particular, we generalize a result in [Ste10] which connects
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                            3
+
+Zamolodchikov periodic quivers to admissible W -cells for W the product of two dihedral
+groups.
+  Finally in Section 6, we conjecture behavior of a variant of tropical mutation on Zamolod-
+chikov periodic B-matrices.
+
+                                       2. Preliminaries
+2.1. Cluster algebras. Cluster algebras were first introduced in [FZ02] by Fomin and
+Zelevinsky with applications to dual canonical bases, total positivity in semisimple Lie
+groups, and Zamolodchikov periodicity for Y -systems of finite root systems.
+    An n×n matrix B is skew-symmetrizable if there exists some c ∈ Rn>0 such that ∀i, j ∈ [n],
+ci bij = −cj bji . In other words, a matrix B is skew-symmetrizable if there exists some nonzero
+scaling of the rows c ∈ Rn>0 that makes the matrix skew-symmetric.
+Definition 2.1. A labeled seed in field F is a pair (x, B) where
+    • x = (x1 , . . . , xn ) is an n-tuple of elements in F forming a free generating set; that is,
+       x1 , . . . , xn are algebraically independent, and F = C(x1 , . . . , xn ),
+    • B = (bij ) is an n × n skew-symmetrizable integer matrix.
+  We use the following notation:
+     • x is the (labeled) cluster of this seed (x, B),
+     • the elements x1 , . . . , xn are its cluster variables,
+     • B is the exchange matrix, also known as the B-matrix.
+A quiver is a directed graph without loops and cycles of length 2. When an exchange matrix
+B is skew-symmetric, the seed can be represented as a quiver Q, where B is the adjacency
+matrix of Q.
+Definition 2.2. Let (x, B) be a labeled seed. Let k ∈ [n]. The seed mutation µk in direction
+k transforms (x, B) into the new labeled seed µk (x, B) = (x′ , B ′ ) defined as follows:
+      • The cluster x′ = (x′1 , . . . , x′n ) is given by x′j = xj for all j ̸= k, whereas x′k is
+        determined by the exchange relation
+                                              Y |b |      Y |b |
+(2.1)                           xk x′k =          xi ik +     xi ik .
+                                         bik >0       bik <0
+
+     • The exchange matrix B ′ = (b′ij ) is given by
+                                
+                                
+                                −bij            if i = k or j = k,
+                                
+                                b + b b
+                                  ij      ik kj  if bik , bkj > 0,
+                         b′ij =
+                                
+                                bij − bik bkj if bik , bkj < 0,
+                                
+                                 bij             otherwise.
+                                
+
+Definition 2.3. Let (x, B) be a seed, and let X be the set of all cluster variables obtained
+from any sequence of mutations of this seed. The cluster algebra A of geometric type over
+C generated by the seed (x, B) is the C-subalgebra of the ambient field C(x) generated by
+all cluster variables: A = C[X ].
+  In general, X is an infinite set. When X is finite, we say the cluster algebra A is of finite
+type.
+4                                           ARIANA CHIN
+
+2.2. T -systems and Zamolodchikov periodicity. Given a bipartite recurrent B-matrix,
+one can decompose it as a sum of two skew-symmetrizable matrices B = Γ̃ + ∆,           ˜ Γ̃ = (Γ̃ij )
+and ˜∆ = (˜  ∆ij ), as follows:
+                                                            
+                  b
+                ij
+                       if b ij > 0, ϵ i = ◦, ϵ j = •,       bij if bij > 0, ϵi = •, ϵj = ◦,
+                                                             
+       Γ̃ij := bij if bij < 0, ϵi = •, ϵj = ◦,         ˜
+                                                       ∆ij := bij if bij < 0, ϵi = ◦, ϵj = •,
+                                                            
+                                                             0
+               0       otherwise.                                otherwise.
+
+Throughout the paper, we often use these matrices as unsigned matrices, so we define the
+matrices Γ = (Γij ) and ∆ = (∆ij ) by
+
+                                    Γij := |Γ̃ij |,                ˜ ij |
+                                                           ∆ij := |∆
+
+for all i, j ∈ [n]. One can also associate to B = Γ̃ + ˜   ∆ a T -system, an infinite system of
+algebraic equations, defined as follows. Let x = (x1 , . . . , xn ), and let Q(x) be the field of
+rational functions in these variables. The T -system associated with B is a family Tk (t) of
+elements of Q(x) satisfying the following relations for all k ∈ [n] and all t ∈ Z:
+                                               Y             Y
+                        Tk (t + 1)Tk (t − 1) =   Ti (t)Γik +     Tj (t)∆jk .
+                                                      i                 j
+
+
+   At each time step, when ϵk = ◦, Tk (t + 1) is only dependent on black indices (ϵi = •).
+Similarly when ϵk = •, Tk (t + 1) is only dependent on white indices (ϵi = ◦). Because of this,
+the T -system associated with B splits into two independent components. For our purposes,
+we consider only one component. From now on, assume that the T -system is defined only
+for k ∈ [n] and t ∈ Z such that
+
+(2.2)       ϵk = ◦ and t ≡ 0 (mod 2)                  or       ϵk = • and t ≡ 1 (mod 2).
+
+The T -system is set to the following initial conditions:
+
+                  Tk (0) = xk    and Tk (1) = xk ,            for all k satisfying (2.2).
+
+Notice that the T -system relations are exactly the same as the exchange relations (2.1) for
+cluster mutation in a bipartite recurrent setting. In particular, this initialization will result
+in the same sequence of cluster variables as the mutation sequence µ◦ µ• µ◦ µ• . . . acting on
+the initial seed (x, B). We say the T -system is periodic if there exists some positive integer
+N such that Tk (t + 2N ) = Tk (t) for all k ∈ [n], t ∈ Z. The period is the smallest such N .
+
+Example 2.4. Consider the following bipartite recurrent 5 × 5 B-matrix B = Γ̃ + ∆˜ with
+bipartition ϵ1 = ϵ3 = ϵ4 = • and ϵ2 = ϵ5 = ◦.
+                                                                          
+              0 −1 0         0   1        0 −1 0 0 0          0 0 0      0 1
+           1
+                  0    1 −1 0      1 0 1 0 0   0 0 0 −1 0
+                                                                            
+      B=   0 −2 0          0   2  = 0 −2 0 0 0  +  0 0 0          0 2  .
+                                                       
+           0      3    0    0 −3       0 0 0 0 −3        0 3 0      0 0
+             −1 0 −1 1           0        0 0 0 1 0          −1 0 −1 0 0
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                  5
+
+Let us compute the first few elements of the T -system associated with B.
+            T2 (0) = x2 ,     T5 (0) = x5 ,     T1 (1) = x1 ,         T3 (1) = x3 ,     T4 (1) = x4 ,
+                       x1 x23 + x34               x1 x23 + x34
+            T2 (2) =             , T5 (2) =                       ,
+                          x2                           x5
+                     x1 x23 + x34 x1 x23 + x34                  x1 x23 + x34 x1 x23 + x34
+            T1 (3) =              +            ,       T3 (3) =             +             .
+                        x1 x2        x1 x5                         x3 x2        x 3 x5
+Definition 2.5. A bipartite recurrent B-matrix is Zamolodchikov periodic if its associated
+T -system is periodic.
+2.3. Tropical T -systems and Y -systems. Given a bipartite recurrent B-matrix, we define
+an analogous system of algebraic equations.
+   Let λ ∈ Rn be a labeling of the n indices. The tropical T -system tλ associated with B is
+a family tλk (t) ∈ R of real numbers satisfying the following relations for all k ∈ [n] and all
+t ∈ Z:
+                                                                               !
+                                                   X              X
+                   tλk (t + 1) + tλk (t − 1) = max   Γik tλi (t),   ∆jk tλj (t) .
+                                                            i                 j
+
+Again, we only consider the subsystem defined for k ∈ [n] and t ∈ Z satisfying (2.2). The
+tropical T -system is set to the following initial conditions:
+                  tλk (0) = λk        and tλk (1) = λk ,        for all k satisfying (2.2).
+In other words, this system is the tropicalization of the T -system associated with B (see
+Section 4.3).
+  We say the associated tropical T -system tλ is periodic if there exists a positive integer N
+such that tλk (t + 2N ) = tλk (t) for all k ∈ [n], t ∈ Z.
+Example 2.6. Let us continue working with the same 5 × 5 matrix B from our previous
+example with ϵ1 = ϵ3 = ϵ4 = • and ϵ2 = ϵ5 = ◦. Let λ = e5 = [0, 0, 0, 0, 1]⊤ . Then, the initial
+values of tλk (t) are
+               tλ2 (0) = 0,      tλ5 (0) = 1,    tλ1 (1) = 0,         tλ3 (1) = 0,    tλ4 (1) = 0.
+The values of the tropical T -system tλ are given in Table 1. Notice that tλk (t + 12) = tλk (t)
+for all k ∈ [6]. This is a special case of the tropical version of Zamolodchikov periodicity
+where the period is N = 6, the Coxeter number of B3 and G2 (see Table 2).
+
+2.4. ADE bigraphs. In [Ste10], Stembridge studies admissible W -cells in the case of W =
+I(p) × I(q), direct products of two dihedral groups. He classifies all such W -cells which are
+in 4-to-1 correspondence with admissible ADE bigraphs, defined as follows.
+   An ADE bigraph is an ordered pair of simple undirected graphs (G1 , G2 ) which do not
+share edges such that G1 ∪ G2 is bipartite and each connected component of G1 , G2 is an
+ADE Dynkin diagram. The dual of an ADE bigraph (G1 , G2 ), denoted (G1 , G2 )∗ , is defined
+to be (G2 , G1 ). An ADE bigraph (G1 , G2 ) is admissible if the adjacency matrices AG1 , AG2
+commute. We can depict an ADE bigraph as a single graph with red and blue edges, where
+the red components are associated to G1 and the blue components are associated to G2 .
+   Notice that the adjacency matrices here are closely related to the Cartan matrices for G1
+and G2 , CG1 and CG2 . In particular, AG1 = 2I − CG1 and AG2 = 2I − CG2 , where AG is the
+6                                               ARIANA CHIN
+
+                                                k
+                                                    1   2   3   4   5
+                                       t
+                                           0            0           1
+                                           1        0       0   0
+                                           2            0           -1
+                                           3        0       0   0
+                                           4            0           1
+                                           5        1       1   1
+                                           6            3           2
+                                           7        2       2   2
+                                           8            3           4
+                                           9        2       2   2
+                                           10           3           2
+                                           11       1       1   1
+                                           12           0           1
+                                           13       0       0   0
+
+
+       Table 1. The evolution of values of the tropical T -system tλk (t) for B3 ▷◁1 G2 .
+                                  v2
+
+              v1
+
+
+
+
+       Figure 1. A nonadmissible ADE bigraph (left) and an admissible ADE
+       bigraph (right). The vertices v1 and v2 form a nonadmissible pair.
+
+Coxeter adjacency matrix of G. If B is a skew-symmetric matrix such that the element-wise
+absolute value |B| is the associated Coxeter adjacency matrix AG , we call B a signed Coxeter
+adjacency matrix of G.
+Remark 2.7. One can also visualize admissibility of an ADE bigraph. An ADE bigraph is
+admissible if and only if the number of length two red-blue paths from i to j is the same
+as the number of length two blue-red paths from i to j for every pair of vertices i, j. An
+example of admissible and nonadmissible ADE bigraphs is shown in Figure 1.
+   Given an ADE bigraph (G1 , G2 ) with bipartition ϵ : [n] → {◦, •}, there is a unique
+associated bipartite quiver Q defined as follows:
+      • If (u, v) is an edge in G1 , direct it so that it points from ◦ to •.
+      • If (u, v) is an edge in G2 , direct it so that it points from • to ◦.
+Let Γ̃, ∆˜ be the resulting signed Coxeter adjacency matrices for G1 and G2 , respectively.
+Then, B = Γ̃ + ∆   ˜ is the adjacency matrix of the quiver Q.
+   Stembridge’s classification of admissible ADE bigraphs includes 6 infinite families and 11
+exceptional types. Below, we list a few of these types.
+   Tensor products. Let Λ and Λ′ be two Dynkin diagrams of rank n and m, respectively.
+The tensor product, or box product, of Λ and Λ′ is denoted Λ ⊗ Λ′ . It consists of m red copies
+of Λ connected to each other with blue edges. The red and blue Coxeter adjacency matrices
+Γ and ∆ are Kronecker products of the form AΛ ⊗ Im and In ⊗ AΛ′ , respectively. From this,
+it is straightforward to see that tensor products are admissible. An example of the tensor
+product D4 ⊗ A4 is given in Figure 2.
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                      7
+
+
+
+
+                        Figure 2. The tensor product D4 ⊗ A4 .
+
+
+
+
+                               Figure 3. The twist D4 × D4 .
+
+
+
+
+                               Figure 4. The binding E6 ∗ E6 .
+                                    v4                u4
+
+                                                                 u5
+                          v3
+                                                           u3
+                                         v5
+                          v2
+                                                           u2
+                                         v6
+                          v1
+                                                           u1
+                                         v7
+
+                               Figure 5. The binding A7 ∗ D5 .
+
+  Twists. Twists are denoted Λ × Λ, and consist of two red copies of Λ connected to each
+other with blue edges. The red and blue Coxeter adjacency matrices are of the form
+                                                        
+                                 AΛ 0                 0 AΛ
+                          Γ=             ,    ∆=             ,
+                                  0 AΛ               AΛ 0
+where AΛ is the Coxeter adjacency matrix of Λ, so it is clear that twists are admissible. An
+example of the twist D4 × D4 is given in Figure 3.
+  E6 ∗ E6 . This exceptional bigraph has two red copies of E6 , which are connected to each
+other with blue edges as shown in Figure 4.
+  D5 ⊠ A7 . This exceptional bigraph has one red copy of D5 and one red copy of A7 , which
+are connected to each other with blue edges as shown in Figure 7. This family is self-dual.
+8                                           ARIANA CHIN
+
+  A2n−1 ∗ Dn+1 . Each bigraph in this family has two red components, A2n−1 and Dn+1 ,
+which are connected with blue edges as depicted in Figure 5. In particular, let A2n−1 be
+labeled with vertices v1 , . . . , v2n−1 , and let Dn+1 be labeled with vertices u1 , . . . , un , un+1
+as shown in Figure 5. Then, ui is connected to vi and v2n−i with a blue edge for all i ∈
+{1, 2, . . . , n − 1}, while un and un+1 are connected to vn with blue edges. This is a specific
+instance of the infinite families listed below.
+  The (Am−1 D)n family. Each bigraph in this family is obtained by taking A2n−1 ⊗ Am
+and then attaching the final (red) copy of A2n−1 to an additional red component Dn+1
+with blue edges, A2n−1 ∗ Dn+1 . This family is self-dual; when one swaps the blue and red
+components, one obtains (An−1 D)m . In [Ste10], this is denoted as
+                     (Am−1 D)n := (A2n−1 ≡ A2n−1 ≡ · · · ≡ A2n−1 ∗ Dn+1 ).
+  The (AD m−1 )n family. Each bigraph in this family is obtained by taking Dn+1 ⊗ Am−1
+and then attaching the first (red) copy of Dn+1 to an additional red component A2n−1
+with blue edges, A2n−1 ∗ Dn+1 . This family is self-dual; when one swaps the blue and red
+components, one obtains (ADn−1 )m . In [Ste10], this is denoted as
+                      (ADm−1 )n := (A2n−1 ∗ Dn+1 ≡ Dn+1 ≡ · · · ≡ Dn+1 ).
+  In [GP19], Galashin–Pylyavskyy proved that the Zamolodchikov periodic quivers are in
+natural bijection with admissible ADE bigraphs. For the classification of Zamolodchikov
+periodic cluster algebras, we generalize the idea of an ADE bigraph to include all Dynkin
+diagrams.
+2.5. Dynkin biagrams. A Dynkin biagram is a tuple (Γ, ∆) of two (not necessarily irre-
+ducible) n × n Coxeter adjacency matrices such that their sum B = Γ + ∆ is bipartite and
+Γ, ∆ share no nonzero entries. The dual of a Dynkin biagram (Γ, ∆), denoted (Γ, ∆)∗ , is
+defined to be (∆, Γ). Finally, a Dynkin biagram (Γ, ∆) is admissible if the associated Cartan
+matrices CΓ = 2I − Γ and C∆ = 2I − ∆ commute, or equivalently if Γ and ∆ commute.
+   In this paper, we depict Dynkin biagrams as a union of red Dynkin diagram components
+associated to Γ connected by blue Dynkin diagram components associated to ∆. An example
+of admissible and nonadmissible Dynkin biagrams is shown in Figure 6.
+Remark 2.8. The definitions of tensor products and twists extend naturally to include all
+Dynkin diagrams Λ, not just ADE types. Because the definition is identical, it is still clear
+that both tensor products and twists are admissible Dynkin biagrams.
+Remark 2.9. We can also visualize a Dynkin biagram as a directed graph with red and
+blue edges, where Γ corresponds to red edges and ∆ corresponds to blue edges. We say
+an edge of a Dynkin diagram is simple if it is undirected, and nonsimple if it is a directed
+multi-edge. Every ADE Dynkin diagram is made up of simple edges, and every non-ADE
+Dynkin diagram has a nonsimple edge.
+  Each simple edge (u, v) can be replaced by two directed edges (u, v), (v, u). A nonsimple
+edge with corresponding matrix entries buv ̸= bvu can be replaced with buv directed edges
+(u, v) and bvu directed edges (v, u). Then, a Dynkin biagram is an arrangement of these
+edges on a shared bipartite vertex set [n] such that Γ and ∆ share no edges.
+  Under this characterization, (Γ∆)ij is the number of red-blue paths from i to j. Similarly,
+(∆Γ)ij is the number of blue-red paths from i to j. Thus a Dynkin biagram (Γ, ∆) is
+admissible if the number of red-blue paths from i to j is the same as the number of blue-red
+paths from i to j for every pair of vertices i, j ∈ [n].
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                         9
+
+                                    v2
+
+                v1
+
+
+
+
+       Figure 6. A nonadmissible Dynkin biagram (left) and an admissible Dynkin
+       biagram (right). The vertices v1 and v2 form a nonadmissible pair.
+
+  Given a Dynkin biagram (Γ, ∆) on n vertices with bipartition ϵ : [n] → {◦, •}, there is an
+associated bipartite B-matrix B = Γ̃ + ˜ ∆ defined as follows:
+                                                      
+                  Γij
+                         if ϵi = ◦, ϵj = •,           ∆ij
+                                                              if ϵi = •, ϵj = ◦,
+            Γ̃ij = −Γij if ϵi = •, ϵj = ◦,       ˜
+                                                 ∆ij = −∆ij if ϵi = ◦, ϵj = •,
+                  
+                  0                                   
+                          otherwise.                   0      otherwise.
+Notice this is consistent with directing red edges ◦ → •, and blue edges • → ◦.
+Example 2.10. Let us find the skew-symmetrizable matrices Γ̃, ∆       ˜ associated with the ad-
+missible Dynkin biagram B3 ▷◁1 G2 , defined in Section 3.1 and depicted in Figure 10. This
+Dynkin biagram has two red components, B3 and G2 , and two blue components, B3 and G2 .
+The set of vertices is {1, 2, 3, 4, 5}, where ϵ1 = ϵ3 = ϵ4 = • and ϵ2 = ϵ5 = ◦. The associated
+Coxeter adjacency matrices are
+                                                                     
+                              0 1 0 0 0                    0 0 0 0 1
+                           1 0 1 0 0                   0 0 0 1 0
+                                                                     
+                      Γ=     0   2   0  0 0  and ∆ = 0 0 0 0 2 .
+                                                                     
+                           0 0 0 0 3                   0 3 0 0 0
+                              0 0 0 1 0                    1 0 1 0 0
+From the bipartite coloring, we see the associated signed Coxeter adjacency matrices are
+                                                                     
+                      0 −1 0 0 0                       0 0 0       0 1
+                     1 0 1 0 0                      0 0 0 −1 0
+                                         and ˜
+                                                                     
+                Γ̃ = 
+                     0   −2  0   0   0       ∆  =  0 0 0
+                                                                  0   2.
+                                                                        
+                     0 0 0 0 −3                    0 3 0        0 0
+                      0 0 0 1 0                       −1 0 −1 0 0
+Notice that these are the same matrices as those from our running example.
+
+    3. Classification of commuting Cartan matrices as admissible Dynkin
+                                   biagrams
+3.1. Bindings and folding.
+Definition 3.1. Let (Γ, ∆) be a Dynkin biagram. If Γ = Γ1 ⊔ Γ2 and every edge of ∆
+connects Γ1 to Γ2 , then (Γ, ∆) is a binding of Γ1 and Γ2 .
+ For instance, the tensor product of Γ with A2 , B2 , or G2 is a binding of two copies of Γ.
+We use the notation
+              (Γ ≡ Γ) := Γ ⊗ A2 ,    (Γ ≡2 Γ) := Γ ⊗ B2 ,   (Γ ≡3 Γ) := Γ ⊗ G2 ,
+10                                         ARIANA CHIN
+
+and refer to these as parallel bindings.
+  In the special case that (Γ, ∆) and (∆, Γ) are both bindings, we refer to this as a double
+binding. For example, the twist Γ × Γ is a double binding of two copies of Γ.
+Definition 3.2. A bicolored automorphism f : [n] → [n] is an automorphism that satisfies
+the following.
+     (i) ϵf (i) = ϵi (preserves bipartite coloring of vertices).
+    (ii) For all i1 , i2 in the same f -orbit I, and for all j ∈ [n], bi1 j bi2 j ≥ 0 (preserves edge
+         colors).
+   (iii) For all i, j ∈ [n], bf (i)f (j) = bij .
+   (iv) For all i, j in the same f -orbit I, bij = bji = 0.
+Definition 3.3. Let B be a bipartite skew-symmetrizable matrix, and let f be a bicolored au-
+tomorphism on B. Then, one may fold B to get f (B), another bipartite skew-symmetrizable
+matrix with rows and columns indexed by f -orbits, defined as
+                                        X
+                             f (B)IJ :=     bij , for any j ∈ J.
+                                            i∈I
+
+Moreover, f (B) splits naturally into f (B) = f (Γ) + f (∆), where
+                         X                       X
+              f (Γ)IJ :=     Γij and f (∆)IJ :=      ∆ij , for some fixed j ∈ J.
+                           i∈I                          i∈I
+In particular, the result does not depend on j ∈ J.
+   With a bicolored automorphism, one can fold bindings to obtain other bindings. For
+instance, there exists a bicolored automorphism that folds the exceptional binding D5 ⊠ A7
+into an exceptional binding of B4 and C4 , denoted B4 ⊠ C4 (see Figure 7).
+
+                  v1                  v2                      v1′′
+                                                                                 v2′′
+                            v1′
+                                                  v2′
+                                      v3                                         v3′′
+                                                  v3′
+                                      v4                                         v4′′
+                                                  v4′
+
+
+       Figure 7. The folding of exceptional type D5 ⊠ A7 to B4 ⊠ C4 . The vertices
+       vi and vi′ form the f -orbit vi′′ for each i ∈ {1, 2, 3, 4}. This folds D5 to B4 and
+       A7 to C4 .
+
+  In addition, with a valid bicolored automorphism that folds Dynkin diagram Γ to Dynkin
+diagram Λ, one can fold the twist Γ × Γ into another binding. We use the notation Λ ⋉ Γ and
+Γ ⋊ Λ to denote a binding of Λ and Γ obtained by folding one side of a twist, and Λ1 ▷◁ Λ2
+to indicate a binding of Λ1 and Λ2 obtained by folding both sides of the twist Γ × Γ. An
+example of a sequence of folds that lead to a binding of the form Λ1 ▷◁ Λ2 is depicted in
+Figure 8. All bindings obtained by folding twists are depicted in Figures 9, 10, 11, and 12.
+Remark 3.4. In general, Cn is only defined for n ≥ 3. However in this paper, we sometimes
+use C2 to denote the opposite orientation of B2 . This notation is useful in distinguishing
+between the bindings Bn ⋉ Dn+1 and Cn ⋉ Dn+1 when n = 2 (see Figure 9).
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                        11
+
+v1          v2                                       u1           u2
+
+
+
+
+                                                             u3
+
+       Figure 8. A sequence of folds from D4 × D4 to B3 ⋉ D4 to B3 ▷◁1 G2 . The
+       vertices v1 , v2 and u1 , u2 , u3 indicate the nontrivial orbits in each bicolored
+       automorphism.
+
+
+
+
+                   Figure 9. The double bindings B3 ⋉ D4 and C3 ⋉ D4 .
+
+
+
+
+                           B3 ▷◁1 G2                         C3 ▷◁1 G2
+
+
+
+
+                           B3 ▷◁2 G2                         C3 ▷◁2 G2
+
+                 Figure 10. The double bindings B3 ▷◁1,2 G2 and C3 ▷◁1,2 G2 .
+
+
+
+
+                          Figure 11. The double binding B5 ▷◁ C5 .
+
+Proposition 3.5 ([Ste10]). A Dynkin biagram is admissible if and only if all of its bindings
+are admissible.
+   By definition, all parallel bindings are tensor products, which are admissible. We also know
+that twists are admissible. Using Proposition 3.5, we can string together various sequences
+of parallel bindings and twists to form admissible Dynkin biagrams. For example,
+                         Bn ∗ Cn := (B2 ≡ B2 ≡ · · · ≡ B2 × B2 )∗ and
+                          F4 ∗ F4 := (B2 ≡ B2 × B2 ≡ B2 )∗
+are both admissible bindings (see Figure 13).
+12                                     ARIANA CHIN
+
+
+
+
+               Figure 12. The double bindings G2 ⋉1 D4 and G2 ⋉2 D4 .
+
+
+
+
+                     Figure 13. The bindings B5 ∗ C5 and F4 ∗ F4 .
+
+  We can construct even more bindings by dualizing strings of parallel bindings and folded
+twists as follows:
+                       A2n−1 ∗ Bn := (D3 ≡ D3 ≡ · · · ≡ D3 ⋊ B2 )∗ ,
+                       A2n−1 ∗ Cn := (D3 ≡ D3 ≡ · · · ≡ D3 ⋊ C2 )∗ ,
+                        Bn ∗ Dn+1 := (C2 ≡ C2 ≡ · · · ≡ C2 ⋉ D3 )∗ ,
+                        Cn ∗ Dn+1 := (B2 ≡ B2 ≡ · · · ≡ B2 ⋉ D3 )∗ ,
+                          E6 ∗1 F4 := (B2 ≡ B2 ⋉ D3 ≡ D3 )∗ ,
+                          E6 ∗2 F4 := (C2 ≡ C2 ⋉ D3 ≡ D3 )∗ .
+Each of these bindings are depicted in Figures 14, 15, and 16.
+
+
+
+
+                     Figure 14. The bindings B3 ∗ D4 and C3 ∗ D4 .
+
+   Now, we are able to describe the classification of admissible non-ADE Dynkin biagrams
+in terms of the bindings defined above.
+
+
+
+
+                     Figure 15. The bindings A7 ∗ B4 and A7 ∗ C4 .
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                          13
+
+
+
+
+                     Figure 16. The bindings E6 ∗1 F4 and E6 ∗2 F4 .
+
+
+
+Theorem 3.6. The connected, admissible non-ADE Dynkin biagrams are:
+   (a) tensor products Γ ⊗ ∆ for Γ or ∆ non-ADE, twists Γ × Γ for Γ non-ADE, and the
+        double bindings Bn ⋉Dn+1 , Cn ⋉Dn+1 , Bn ▷◁ Cn , G2 ⋉1,2 D4 , B3 ▷◁1,2 G2 , C3 ▷◁1,2 G2 ,
+        and B4 ⊠ C4 ,
+   (b) bindings Bn ∗ A2n−1 , Cn ∗ A2n−1 , Bn ∗ Cn , Bn ∗ Dn+1 , Cn ∗ Dn+1 , F4 ∗1,2 E6 , F4 ∗ F4 ,
+   (c) B2 × B2 ≡ · · · ≡ B2 , B2 ≡ B2 × B2 ≡ B2 ,
+   (d) (BAm−1 )n := (Bn ∗ A2n−1 ≡ · · · ≡ A2n−1 ), (B m−1 A)n := (Bn ≡ · · · ≡ Bn ∗ A2n−1 ),
+   (e) Bn ≡ Bn ∗ A2n−1 ≡ A2n−1 ,
+   (f ) (CAm−1 )n := (Cn ∗ A2n−1 ≡ · · · ≡ A2n−1 ), (C m−1 A)n := (Cn ≡ · · · ≡ Cn ∗ A2n−1 ),
+   (g) Cn ≡ Cn ∗ A2n−1 ≡ A2n−1 ,
+   (h) (BC m−1 )n := (Bn ∗ Cn ≡ · · · ≡ Cn ), (B m−1 C)n := (Bn ≡ · · · ≡ Bn ∗ Cn ),
+    (i) Bn ≡ Bn ∗ Cn ≡ Cn ,
+    (j) (BDm−1 )n := (Bn ∗ Dn+1 ≡ · · · ≡ Dn+1 ), (B m−1 D)n := (Bn ≡ · · · ≡ Bn ∗ Dn+1 ),
+   (k) Bn ≡ Bn ∗ Dn+1 ≡ Dn+1 ,
+    (l) (CDm−1 )n := (Cn ∗ Dn+1 ≡ · · · ≡ Dn+1 ), (C m−1 D)n := (Cn ≡ · · · ≡ Cn ∗ Dn+1 ),
+  (m) Cn ≡ Cn ∗ Dn+1 ≡ Dn+1 ,
+   (n) (F4 E6m−1 )1,2 := (F4 ∗1,2 E6 ≡ · · · ≡ E6 ), (F4m−1 E6 )1,2 := (F4 ≡ · · · ≡ F4 ∗1,2 E6 ),
+   (o) F4 ≡ F4 ∗1 E6 ≡ E6 , F4 ≡ F4 ∗2 E6 ≡ E6 ,
+   (p) F4 ∗ F4 ≡ · · · ≡ F4 , F4 ≡ F4 ∗ F4 ≡ F4 .
+In each of the families of the form (Λ1 Λm−1
+                                         2   ) or (Λm−1
+                                                    1   Λ2 ), there are m factors.
+
+3.2. Operations preserving admissibility.
+
+Lemma 3.7 (Folding biagrams). Let (Γ, ∆) be an admissible Dynkin biagram and let f be a
+bicolored automorphism. Then folding along f produces another admissible Dynkin biagram
+(Γ′ , ∆′ ).
+
+Proof. For any two vertices i, j in (Γ, ∆), we know that
+                                    X               X
+                         (∆Γ)ij =       ∆ik Γkj =       Γik ∆kj = (Γ∆)ij .
+                                    k               k
+
+
+  Now, fold along f to produce (f (Γ), f (∆)). Let I, J be disjoint orbits of f . It suffices to
+show that the number of blue-red paths I → J is the same as the number of red-blue paths
+14                                                 ARIANA CHIN
+
+I → J.
+                                                         !                 !
+         X                        X X                          X
+              f (∆)IK f (Γ)KJ =                   ∆ik′               Γkj           for arbitrary k ′ ∈ K, j ∈ J
+          K                       K         i∈I                k∈K
+                                                                     !
+                                  XX                     X                   XX
+                             =                Γkj              ∆ik       =               ∆ik Γkj
+                                  K k∈K                  i∈I                 i∈I    k
+                                                                                                    !
+                                  XX                           XX                   X
+                             =               Γik ∆kj =                       ∆kj              Γik
+                                  i∈I   k                       K k∈K                   i∈I
+                                                         !                 !
+                                  X X                          X                   X
+                             =                    Γik′               ∆kj       =          f (Γ)IK f (∆)KJ .
+                                  K         i∈I                k∈K                  K
+
+                             
+So, f (∆)f (Γ) IJ = f (Γ)f (∆) IJ .                                                                               □
+
+  The following operation plays an important role in the proof of the bijection between
+admissible Dynkin biagrams and Zamolodchikov periodic cluster algebras in Section 4.
+
+Definition 3.8 (Global Flip). Given a Dynkin biagram (Γ, ∆), we can produce another
+Dynkin biagram by taking the transpose (Γ⊤ , ∆⊤ ). We call this operation a global flip of a
+Dynkin biagram.
+
+   Notice that if (Γ, ∆) is a pair of commuting Cartan matrices, (Γ⊤ , ∆⊤ ) is also a pair of
+commuting Cartan matrices. In other words, admissibility is preserved under global flips.
+This operation has no effect on ADE types, and changes the direction of any nonsimple edges
+in non-ADE types. Figures 9 and 12 are examples of global flips.
+
+Remark 3.9. This operation is equivalent to taking the Langlands dual of a group. In
+particular, if G is a reductive algebraic group with Dynkin diagram Λ, its Langlands dual
+L
+  G has Dynkin diagram Λ′ , where Λ′ is the global flip of Λ.
+
+3.3. Classification of admissible double bindings. Much of the work of classification
+was in classifying the non-ADE double bindings by analyzing potential pairings of Dynkin
+diagrams and dominant eigenvectors of their corresponding Cartan matrices.
+
+Theorem 3.10. The admissible non-ADE double bindings are
+     (a) parallel bindings Γ ≡ Γ, Γ ≡2 Γ, and Γ ≡3 Γ for Γ ∈ {A2 , B2 , G2 },
+     (b) twists Γ × Γ for non-ADE Γ,
+     (c) Bn ⋉ Dn+1 , Cn ⋉ Dn+1 , Bn ▷◁ Cn , G2 ⋉1,2 D4 , B3 ▷◁1,2 G2 , C3 ▷◁1,2 G2 , and
+     (d) the exceptional binding B4 ⊠ C4 .
+
+Lemma 3.11. All double bindings listed in Theorem 3.10 are admissible.
+
+Proof. We have already discussed how parallel bindings and twists are admissible.
+  All of the remaining double bindings listed in Theorem 3.10 can be obtained from an
+admissible ADE bigraph, classified in [Ste10], through a series of global flips and foldings
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                    15
+
+along bicolored automorphisms as follows:
+                                 Dn+1 × Dn+1 7→ Bn ⋉ Dn+1 ,
+                                (Bn ⋉ Dn+1 )⊤ = Cn ⋉ Dn+1 ,
+                                   Cn ⋉ Dn+1 7→ Cn ▷◁ Bn ,
+                                     D4 × D4 7→ G2 ⋉1 D4 ,
+                                  (G2 ⋉1 D4 )⊤ = G2 ⋉2 D4 ,
+                                     G2 ⋉1 D4 7→ G2 ▷◁1 B3 ,
+                                     G2 ⋉2 D4 7→ G2 ▷◁2 B3 ,
+                                      D4 ⋊ C3 7→ G2 ▷◁1 C3 ,
+                                  (G2 ▷◁1 B3 )⊤ = G2 ▷◁2 C3 ,
+                                      D5 ⊠ A7 7→ B4 ⊠ C4 .
+By Lemma 3.7 and Lemma 3.8, these are all admissible bindings.                           □
+Corollary 3.12. Each of the bindings A2n−1 ∗Bn , A2n−1 ∗Cn , Bn ∗Cn , Bn ∗Dn+1 , Cn ∗Dn+1 ,
+E6 ∗1,2 F4 , F4 ∗ F4 are admissible.
+  The following proposition lists the dominant eigenvectors for each Dynkin diagram’s Cox-
+eter adjacency matrix. A calculation for each ADE type is in [Ste10, Appendix A], and the
+non-ADE types can be obtained via a standard folding argument or a direct computation.
+Proposition 3.13. The following are the dominant eigenvectors for each Dynkin diagram’s
+Coxeter adjacency matrix:
+   (i) If the vertices of An are numbered 1 − 2 − · · · − n, then
+                                                                     
+                    #„            π             2π                      nπ
+                    v A = sin          , sin           , . . . , sin          .
+                                n+1            n+1                     n+1
+   (ii) If the vertices of Bn are numbered
+                                     1=⇐2 − 3 − · · · − n,
+       then the left and right dominant eigenvectors are
+                                                                     
+                 #„ L    1     π          2π                  (n − 1)π
+                 v B = , cos         , cos      , . . . , cos                and
+                         2       2n         2n                     2n
+                                                                    
+                 #„ R
+                               π          2π                 (n − 1)π
+                 v B = 1, cos       , cos      , . . . , cos               .
+                                2n          2n                     2n
+  (iii) If the vertices of Cn are numbered
+                                     1⇒=2 − 3 − · · · − n,
+       then the left and right dominant eigenvectors are
+                                                                    
+                 #„ L
+                               π          2π                 (n − 1)π
+                 v C = 1, cos       , cos      , . . . , cos                 and
+                                2n          2n                     2n
+                                                                     
+                 #„ R     1    π          2π                  (n − 1)π
+                 v C = , cos         , cos      , . . . , cos               .
+                          2      2n         2n                     2n
+16                                            ARIANA CHIN
+
+     (iv) If the vertices of Dn are numbered
+                                              2
+                                          1 − 3 − 4 − · · · − n,
+          then
+                                                                              
+                 #„     1 1        π                2π                     (n − 2)π
+                 v D = , , cos            , cos            , . . . , cos               .
+                        2 2      2n − 2           2n − 2                    2n − 2
+      (v) If the vertices of En (n = 6, 7, 8) are numbered
+                                                  2
+                                       1 − 3 − 4 − 5 − · · · − n,
+          and θ = πh , where h = 12, 18, 30 is the Coxeter number, then
+                                                                                    
+                 #„         sin θ sin θ sin 2θ       sin (n − 4)θ           sin θ
+                 vE =            ,      ,       , 1,              ,...,                .
+                           sin 3θ sin 2θ sin 3θ      sin (n − 3)θ       sin (n − 3)θ
+     (vi) If the vertices of F4 are numbered 1 − 2 ⇒= 3 − 4, then the left and right dominant
+          eigenvectors are
+                 "                      √ #
+                                                                                  √
+                                                                                    
+          #„ L           2         1     2          #„ R          2         2
+          v F = 1, √       √ ,√       ,        and v F = 1, √       √ ,√         , 2 .
+                       6− 2 3−1 2                               6− 2 3−1
+     (vii) If the vertices of G2 are numbered 1≡⇚2, then the left and right dominant eigenvectors
+           are                                              " √ #
+                                       h √ i                       3
+                                 #„
+                                 v LG = 1, 3    and #„vR              .
+                                                       G = 1,
+                                                                  3
+  We now present three lemmas that will be useful for identifying double bindings in the
+proof of Theorem 3.10.
+Lemma 3.14. In a connected admissible Dynkin biagram (Γ, ∆), the Coxeter adjacency
+matrices Γ = 2I − CΓ and ∆ = 2I − C∆ have a common dominant eigenvector #„
+                                                                        v ∈ Rn>0 .
+Proof. Recall that if B is the adjacency matrix of a strongly connected directed graph, then
+the Perron–Frobenius Theorem implies that B has a dominant eigenvalue with left and right
+eigenspaces of dimension 1, the corresponding eigenvectors have positive coordinates, and
+these are the only positive eigenvectors of B.
+   Notice that every connected Dynkin biagram corresponds to a pair of nonnegative ad-
+jacency matrices Γ, ∆ that together describe a strongly connected directed graph. Let
+B = Γ + ∆ be the resulting adjacency matrix. Then,
+                                  BΓ = Γ2 + ∆Γ = Γ2 + Γ∆ = ΓB.
+If #„
+   v is a dominant eigenvector of B, we have
+                                  BΓ #„
+                                     v = ΓB #„
+                                             v = λ Γ #„
+                                                     v.     B
+
+So, Γ #„
+      v is in the λB -eigenspace of B. By Perron–Frobenius, this eigenspace is of dimension
+1, hence Γ #„
+            v = c · #„
+                     v is some scalar multiple of #„
+                                                  v . Thus #„
+                                                           v is an eigenvector of Γ. By a
+                   #„
+similar argument, v is also an eigenvector of ∆.
+               CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                      17
+
+   Since #„  v is a dominant eigenvector of B, by the Perron–Frobenius Theorem, #„        v has all
+positive values. Let Γ have k components: Γ = Γ1 ⊕ · · · ⊕ Γk . #„  v can be decomposed into a
+sum of positive eigenvectors supported on each Γ-component: #„    v = #„
+                                                                       v 1 +· · ·+ #„
+                                                                                   v k . By Perron–
+                       #„                                    #„
+Frobenius, each v i is a dominant eigenvector for Γi . So, v is a sum of dominant eigenvectors
+for Γ1 , . . . , Γk , making it a dominant eigenvector for Γ. By an analogous argument, #„   v is a
+dominant eigenvector for ∆.                                                                      □
+Corollary 3.15. In a connected admissible Dynkin biagram (Γ, ∆), all irreducible compo-
+nents of Γ (resp., ∆) have the same Coxeter number hΓ (resp., h∆ ).
+Proof. Let Λ be a Dynkin diagram. From Lemma 2 of [Dam15],
+                                                              π 
+                                                  λ = 2 cos        ,
+                                                               h
+where λ is the dominant eigenvalue of the Coxeter adjacency matrix AD and h is the Coxeter
+number of Λ.
+   Given a connected admissible Dynkin biagram (Γ, ∆), let #„                    v be the common dominant
+eigenvector of Γ, ∆ made up of all positive coordinates. Recall from the proof of Lemma
+3.14 that #„    v = #„
+                    v 1 +· · ·+ #„
+                                 v k is a sum of dominant eigenvectors supported on each component
+Γ1 , . . . , Γk . Thus,
+                              Γ #„
+                                v = Γ1 #„ v 1 + · · · + Γk #„
+                                                           v k = λ #„
+                                                                    v 1 + · · · + λ #„
+                                                                                     v k,
+so each component Γi has the same dominant eigenvalue. From [Dam15], this means each
+Γ-component has the same Coxeter number hΓ . Similarly, each component of ∆ has the
+same Coxeter number h∆ .                                                                                       □
+Corollary 3.16. Let Λ1 , Λ2 be two Dynkin diagrams, and let #„                    v 1 , #„
+                                                                                        v 2 be the corresponding
+dominant eigenvectors of their Coxeter adjacency matrices. If v 1 = c · #„        #„          v 2 for some scalar
+c ∈ R>0 , then Λ1 = Λ2 .∼
+
+  Define the color type of a Dynkin diagram Λ to be the multiset {a, b}, where a and b
+denote the number of vertices of each color in the bipartite coloring of Λ. Table 2 lists the
+color types of each of the Dynkin diagrams.
+Lemma 3.17 ([Ste10]). If (Γ, ∆) is an admissible double binding and the two components
+of Γ have color types {a, b} and {c, d}, then the two components of ∆ have color types {a, d}
+and {c, b} or {a, c} and {b, d}.
+Proof. As (Γ, ∆) is bipartite, since every edge in Γ connects ∆1 to ∆2 and Γ1 is connected,
+(Γ1 ∩ ∆1 ) ⊔ (Γ1 ∩ ∆2 ) is the bipartite partition of the vertices of Γ1 . Similarly, (Γ2 ∩ ∆1 ) ⊔
+(Γ2 ∩ ∆2 ) is the bipartite partition of the vertices of Γ2 , and (Γ1 ∩ ∆i ) ⊔ (Γ2 ∩ ∆i ) is the
+bipartite partition of the vertices of ∆i , for i = 1, 2.
+  Thus, the bipartite partition of (Γ, ∆) is
+                                                                          
+                       (Γ1 ∩ ∆1 ) ∪ (Γ2 ∩ ∆2 ) ⊔ (Γ1 ∩ ∆2 ) ∪ (Γ2 ∩ ∆1 ) .
+The two components of ∆ have color types {a, d} and {c, b} or {a, c} and {b, d}.                              □
+Lemma 3.18. If (∆, Γ) is an admissible non-ADE double binding, then at least two compo-
+nents of {Γ1 , Γ2 , ∆1 , ∆2 } must be non-ADE.
+Proof. Suppose there is only one non-ADE component. Without loss of generality, let it be
+Γ1 . Let i, j be two vertices in Γ1 connected by a nonsimple Γ-edge, and let k be a vertex
+18                                            ARIANA CHIN
+
+                             Dynkin Diagram   Coxeter Number h    Color Type
+                                  A2n              2n + 1            {n, n}
+                                 A2n+1             2n + 2          {n + 1, n}
+                                  B2n                4n              {n, n}
+                                 B2n+1             4n + 2          {n + 1, n}
+                                  C2n                4n              {n, n}
+                                 C2n+1             4n + 2          {n + 1, n}
+                                  D2n              4n − 2        {n + 1, n − 1}
+                                 D2n+1               4n            {n + 1, n}
+                                   E6                 12             {3, 3}
+                                   E7                 18             {4, 3}
+                                   E8                 30             {4, 4}
+                                   F4                 12             {2, 2}
+                                   G2                 6              {1, 1}
+
+
+             Table 2. Coxeter numbers and color types of each Dynkin diagram.
+
+adjacent in ∆ to j. Then, Γij ̸= Γji . Notice that no Dynkin diagram has a vertex adjacent
+to two nonsimple edges, so (i, j) is the only nonsimple Γ-edge adjacent to i.
+   Now, we count (Γ∆)ik . All such paths will necessarily be made up of simple edges except
+for ones that trace (i, j), (j, k). Tracing these simple paths backwards to produce blue-red
+paths k → i will yield the same number of paths. However, the number of paths (i, j), (j, k)
+is
+                                         Γij ∆jk ̸= ∆kj Γji ,
+so the total number of red-blue paths (Γ∆)ik will not be the same as the total number of
+blue-red paths (∆Γ)ki .
+   On the other hand, the number of blue-red paths i → k will be the same as the number
+of red-blue paths k → i, as these paths are all made up of simple edges. Admissibility gives
+                               (Γ∆)ik = (∆Γ)ik = (Γ∆)ki = (∆Γ)ki ,
+which is a contradiction.                                                                          □
+  We are now ready to present the proof of Theorem 3.10. We break up the proof into two
+parts. This proof structure was adapted from [Ste10]. First, we examine admissible double
+bindings where Γ1 ≁= Γ2 . Then, we classify all admissible double bindings with isomorphic
+components.
+Lemma 3.19. If (Γ, ∆) is an admissible double binding such that the two components of
+Γ are not isomorphic, then (Γ, ∆) is either Bn ⋉ Dn+1 , Cn ⋉ Dn+1 , Bn ▷◁ Cn , G2 ⋉1,2 D4 ,
+B3 ▷◁1,2 G2 , C3 ▷◁1,2 G2 , or B4 ⊠ C4 .
+Proof. Using Corollary 3.15, we may examine all possible non-isomorphic pairings {Γ1 , Γ2 }
+with the same Coxeter number. As all admissible ADE double bindings were classified by
+Stembridge [Ste10], we assume Γ1 must be non-ADE. This gives us possibilities
+
+     {Bn (Cn ), A2n−1 }, {Bn (Cn ), Dn+1 }, {B6 (C6 ), E6 }, {B9 (C9 ), E7 }, {B15 (C15 ), E8 },
+     {B6 (C6 ), F4 },    {B3 (C3 ), G2 },   {Bn , Cn },      {F4 , A11 },     {F4 , D7 },
+     {F4 , E6 },         {G2 , A5 },        {G2 , D4 }.
+   Observe from Table 2 that {a, b} is a color type of a Dynkin diagram if and only if
+|a − b| ≤ 2. Using this and Lemma 3.17, valid color types for ∆ reduce the above list to
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                    19
+                                                                                  
+   {B2n , C2n }      {n, n}, {n, n} ,             {B2n+1 , C2n+1 }                {n + 1, n}, {n + 1, n} ,
+   {B2n , D2n+1 }    {n, n}, {n + 1, n} ,         {C2n , D2n+1 }                  {n, n}, {n + 1, n} ,
+   {B3 (C3 ), A5 }   {2, 1}, {3, 2} ,             {B2n+1 (C2n+1 ), D2n+2 }        {n + 1, n}, {n + 2, n} ,
+   {B4 (C4 ), A7 }   {2, 2}, {4, 3} ,             {B5 (C5 ), A9 }                 {3, 2}, {5, 4} ,
+   {B6 (C6 ), E6 }   {3, 3}, {3, 3} ,             {B9 (C9 ), E7 }                 {5, 4}, {4, 3} ,
+   {B6 (C6 ), F4 }   {3, 3}, {2, 2} ,             {B3 (C3 ), G2 }                 {2, 1}, {1, 1} ,
+   {F4 , D7 }        {2, 2}, {4, 3} ,             {F4 , E6 }                      {2, 2}, {3, 3} ,
+   {G2 , A5 }          {1, 1}, {3, 2} ,            {G2 , D4 }                        {1, 1}, {3, 1} .
+   Notice Lemma 3.17 asserts that if {a, b}, {c, d} is a listed color type, then either {a, c}, {b, d}
+or {a, d}, {b, c} must be a valid color type. This combined with Lemma 3.18 eliminates
+{B5 (C5 ), A9 } from the list.
+   We first check that the following color types not listed in Lemma 3.11 are incompatible
+double bindings.
+                                                              
+    {B3 (C3 ), A5 } {2, 1}, {3, 2} ,        {B4 (C4 ), A7 } {2, 2}, {4, 3} ,
+    {B6 (C6 ), E6 } {3, 3}, {3, 3} ,        {B9 (C9 ), E7 } {5, 4}, {4, 3} ,
+    {B6 (C6 ), F4 } {3, 3}, {2, 2} ,        {F4 , D7 }        {2, 2}, {4, 3} ,
+    {F4 , E6 }        {2, 2}, {3, 3} ,       {G  2 , A5 }        {1, 1}, {3, 2} .
+   Throughout this portion of the proof, we heavily use Lemma 3.14 to compare dominant
+eigenvectors of components in the double bindings. The color set projections of all dominant
+eigenvectors relevant to this proof are listed in Table 3. By Lemma 3.14, we know that Γ
+and ∆ share a common (left/right) eigenvector #„       v that is some linear combination of the
+dominant eigenvectors of Γ1 , Γ2 and that of ∆1 , ∆2 :
+                              #„
+                              v = c #„v ⊕ c #„
+                                             v = d #„     v ⊕ d #„ v .
+                                   1   Γ1      2    Γ2     1   ∆1      2   ∆2
+
+So if we write
+                                                       #„          #„       
+                            A = #„          #„         v Γ1 ∩∆1    v Γ2 ∩∆1
+                                v Γ1        v Γ2 =      #„
+                                                        v Γ1 ∩∆2    #„
+                                                                    v
+                                                                               ,
+                                                                      Γ2 ∩∆2
+
+there is some scaling of the columns of A which result in the rows being dominant eigenvectors
+for ∆1 , ∆2 . Moreover, note that non-ADE Dynkin diagrams have distinct left and right
+dominant eigenvectors, which we call chiral eigenvectors. Each chiral eigenvector has at
+least one chiral vertex, an index whose value changes between the left and right eigenvector.
+So, there must exist a valid scaling for the left common dominant eigenvectors and the right
+common dominant eigenvectors. Recall from the proof of Lemma 3.17 that this 2x2 partition
+gives the bipartite coloring of (Γ, ∆). In addition, as observed in Proposition 3.13, the right
+dominant eigenvector for Cn is the left dominant eigenvector of Bn and vice versa, so we
+may investigate them both in the same case.
+Case 1: {B3 (C3 ), A5 }
+      The following are the matrices of color sets for the left and right eigenvectors:
+                                                                    
+                            {1, 1} {1, 1, 2}          {1, 2} {1, 1, 2}
+                                               ,                         .
+                             {1}    {1, 1}             {1}    {1, 1}
+      By Lemma 3.18, ∆1 , ∆2 must contain a non-ADE component and therefore its color
+      type must be in our list above. The only possibility is for ∆1 , ∆2 to also be of type
+      {B3 (C3 ), A5 }.
+20                                            ARIANA CHIN
+
+                   Type   Color Set ◦                           Color Set •
+                    A3    {1.000, 1.000}                        {1.000}
+                    A4    {1.000, 1.618}                        {1.000, 1.618}
+                    A5    {1.000, 1.000, 2.000}                 {1.000, 1.000}
+                    A7    {1.000, 1.000, 2.414, 2.414}          {1.000, 1.000, 1.414}
+                    B2    {1.000}                               {1.000}
+                          {1.000}                               {1.000}
+                    B3    {1.000, 1.000}                        {1.000}
+                          {1.000, 2.000}                        {1.000}
+                    B4    {1.000, 2.414}                        {1.000, 1.414}
+                          {1.000, 2.414}                        {1.000, 1.414}
+                    B5    {1.000, 1.618, 2.618}                 {1.000, 1.618}
+                          {1.000, 2.618, 3.236}                 {1.000, 1.618}
+                    B6    {1.000, 2.732, 3.732}                 {1.000, 1.000, 1.732}
+                          {1.000, 2.732, 3.732}                 {1.000, 1.732, 2.000}
+                    B7    {1.000, 2.247, 2.802, 4.049}          {1.000, 1.802, 2.247}
+                          {1.000, 2.802, 4.049, 4.494}          {1.000, 1.802, 2.247}
+                    B8    {1.000, 2.848, 4.262, 5.027}          {1.000, 1.307, 1.848, 2.414}
+                          {1.000, 2.848, 4.262, 5.027}          {1.000, 1.848, 2.414, 2.613}
+                    B9    {1.000, 2.879, 2.879, 4.411, 5.411}   {1.000, 1.879, 2.532, 2.879}
+                          {1.000, 2.879, 4.411, 5.411, 5.759}   {1.000, 1.879, 2.532, 2.879}
+                    C3    {1.000, 2.000}                        {1.000}
+                          {1.000, 1.000}                        {1.000}
+                    C4    {1.000, 2.414}                        {1.000, 1.414}
+                          {1.000, 2.414}                        {1.000, 1.414}
+                    C5    {1.000, 2.618, 3.236}                 {1.000, 1.618}
+                          {1.000, 1.618, 2.618}                 {1.000, 1.618}
+                    C6    {1.000, 2.732, 3.732}                 {1.000, 1.732, 2.000}
+                          {1.000, 2.732, 3.732}                 {1.000, 1.000, 1.732}
+                    C7    {1.000, 2.802, 4.049, 4.494}          {1.000, 1.802, 2.247}
+                          {1.000, 2.247, 2.802, 4.049}          {1.000, 1.802, 2.247}
+                    C8    {1.000, 2.848, 4.262, 5.027}          {1.000, 1.848, 2.414, 2.613}
+                          {1.000, 2.848, 4.262, 5.027}          {1.000, 1.307, 1.848, 2.414}
+                    C9    {1.000, 2.879, 4.411, 5.411, 5.759}   {1.000, 1.879, 2.532, 2.879}
+                          {1.000, 2.879, 2.879, 4.411, 5.411}   {1.000, 1.879, 2.532, 2.879}
+                    D4    {1.000, 1.000, 1.000}                 {1.000}
+                    D5    {1.000, 1.000, 1.414}                 {1.000, 2.414}
+                    D6    {1.000, 1.618, 1.618, 2.618}          {1.000, 1.618}
+                    D7    {1.000, 1.000, 1.000, 1.732}          {1.000, 2.732, 3.732}
+                    E6    {1.000, 1.000, 2.732}                 {1.000, 1.366, 1.366}
+                    E7    {1.000, 1.879, 2.532, 2.879}          {1.000, 1.532, 2.879}
+                    E8    {1.000, 1.618, 2.956, 4.783}          {1.000, 1.209, 1.618, 1.956}
+                    F4    {1.000, 1.366}                        {1.000, 2.732}
+                          {1.000, 2.732}                        {1.000, 1.366}
+                    G2    {1.000}                               {1.000}
+                          {1.000}                               {1.000}
+
+
+      Table 3. Color set projections for dominant eigenvectors of Dynkin diagrams.
+      For non-ADE types, the first row is the left eigenvector and the second row is
+      the right eigenvector. In each non-ADE type, the boldface numbers are chiral
+      vertices.
+
+        In the right matrix, the cardinality of color sets forces the pairing {1, 2} and {1, 1, 2}
+     for A5 . However, {1, 2} is not a color set for A5 , so these types are incompatible.
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                         21
+
+
+
+                               v1
+
+
+
+
+                                                                v2
+
+       Figure 17. The only possible pairing of vertices for the case {B9 (C9 ), E7 }.
+       The vertices v1 , v2 form a nonadmissible pair.
+
+Case 2: {B4 (C4 ), A7 }
+    Below is the matrix of color sets for both the left and right eigenvectors:
+                                                           
+                             {1, 2.414} {1, 1, 2.414, 2.414}
+                                                              .
+                             {1, 1.414}     {1, 1, 1.414}
+    By Lemma 3.18, ∆1 , ∆2 must contain a non-ADE component and therefore its color
+    type must be in our list above. By color type, ∆1 , ∆2 must be of type {B5 (C5 ), D6 }.
+    However, in order to match the cardinality of the color type for D6 , the set {1, 1, 2.414, 2.414}
+    above must be a color set for D6 , which it is not.
+Case 3: {B6 (C6 ), E6 }
+    Below are the matrices of color sets for the left and right eigenvectors:
+                                                                                         
+     {1, 2.732, 3.732}       {1, 1, 2.732}             {1, 2.732, 3.732}    {1, 1, 2.732}
+                                               ,                                              .
+        {1, 1, 1.732}      {1, 1.366, 1.366}             {1, 1.732, 2}    {1, 1.366, 1.366}
+    By Lemma 3.18, ∆1 , ∆2 cannot both be ADE. By color type, if ∆1 ∼           ̸= ∆2 , then ∆1 , ∆2
+    must be of type {B6 (C6 ), E6 } or {B6 , C6 }. But neither {1, 1, 2.732} nor {1, 1.366, 1.366}
+    is a color set for B6 (C6 ), so both cases are incompatible.
+       If ∆1 ∼= ∆2 , then ∆1 ∼  = ∆2 ∈ {B6 , C6 }. By the same argument above, these are both
+    incompatible types.
+Case 4: {B9 (C9 ), E7 }
+    Consider the right eigenvector color sets below:
+                                                                             
+                     {1, 2.879, 4.411, 5.411, 5.759} {1, 1.879, 2.532, 2.879}
+                                                                                 .
+                        {1, 1.879, 2.532, 2.879}         {1, 1.532, 2.879}
+    One of ∆1 , ∆2 must be non-ADE, so by color type, ∆1 , ∆2 must be of type {B9 (C9 ), E7 }.
+    The color set cardinalities force an exact pairing, yielding the biagram depicted in
+    Figure 17. However, this is not admissible.
+Case 5: {B6 (C6 ), F4 }
+    The following are the matrices of color sets for the left and right eigenvectors:
+                                                                             
+           {1, 2.732, 3.732} {1, 1.366}           {1, 2.732, 3.732} {1, 1.366}
+                                          ,                                       .
+             {1, 1, 1.732}   {1, 2.732}             {1, 1.732, 2}    {1, 2.732}
+    First we consider when ∆1 ∼ ̸= ∆2 . There are no compatible color types if both ∆1 , ∆2
+    are ADE (proof of [Ste10, Lemma 4.7]). If ∆1 , ∆2 are not both ADE, then by color type
+22                                       ARIANA CHIN
+
+    they must be types {B5 , C5 }. However, B5 (C5 ) includes the color set {1, 2.618, 3.236},
+    which is not one of the color sets above.
+       Now suppose ∆1 ∼   = ∆2 . Then ∆1 ∼    = ∆2 ∈ {A5 , B5 , C5 , D5 }. By the argument
+    above, they cannot be B5 or C5 . The eigenvector for A5 includes {1, 1, 2} as one of
+    its color sets, which is not one of the sets above. Similarly, the eigenvector for D5
+    includes the color set {1, 1, 1.414}, which is not one of the sets above. Thus, this case
+    is incompatible.
+Case 6: {F4 , D7 }
+    The following is the matrix of color sets for both the left and right eigenvectors:
+                                                           
+                               {1, 1.366} {1, 1, 1, 1.732}
+                                                              .
+                               {1, 2.732} {1, 2.732, 3.732}
+    One of ∆1 , ∆2 must be non-ADE, so by color type, ∆1 , ∆2 must be of type {B5 (C5 ), D6 }.
+    However {1, 1, 1, 1.732} is not a color set for D6 , so this is incompatible.
+Case 7: {F4 , E6 }
+    The following is the matrix of color sets for both the left and right eigenvectors:
+                                                            
+                                {1, 1.366}    {1, 1, 2.732}
+                                                               .
+                                {1, 2.732} {1, 1.366, 1.366}
+    By Lemma 3.18, ∆1 , ∆2 cannot both be ADE. By color type, if ∆1 ∼      ̸= ∆2 , then ∆1 , ∆2
+    must be of type {B5 , C5 }. However, {1, 1.366, 1.366} is not a color set for B5 or C5 ,
+    so this is incompatible.
+       If ∆1 ∼= ∆2 , then ∆1 ∼= ∆2 ∈ {B5 , C5 }. By the same argument above, this is not
+    possible.
+Case 8: {G2 , A5 }
+    The following is the matrix of color sets for both the left and right eigenvectors:
+                                                     
+                                         {1} {1, 1, 2}
+                                                        .
+                                         {1} {1, 1}
+      One of ∆1 , ∆2 must be non-ADE, so by color type, ∆1 , ∆2 must be of type {B3 (C3 ), D4 }.
+      However, D4 has color set {1, 1, 1}, which is not one of the sets above.
+So, we have successfully eliminated all potential type pairings not listed in Theorem 3.10.
+We now show that the remaining type pairings {Bn , Cn }, {Bn (Cn ), Dn+1 }, {B3 (C3 ), G2 }, and
+{G2 , D4 } result in the Dynkin biagrams listed in Theorem 3.10.
+   Recall that every non-ADE Dynkin diagram has a chiral eigenvector. We say a color set
+is chiral if it changes values between the left and right eigenvectors. For this next section,
+we use a stronger assumption of the pairing of color sets that takes chiral eigenvectors into
+account. Because of this, we use the notation vℓ (vr ) to indicate the values for the left and
+right eigenvector, so that one can more easily identify the chiral color sets. We call a chiral
+color set distinguishable if its left and right counterparts are not scalar multiples of each
+other under any permutation of the entries.
+   Notice that a double binding is not just a pairing of color sets for Γ and ∆; it is a pairing
+that must be consistent with both the left and right eigenvectors. Because of this, if ∆ has
+a distinguishable chiral color set, it cannot be dealt a pairing of color sets that are both
+nondistinguishable chiral color sets.
+   For example, Bn and Cn have a distinguishable chiral color set for all n ̸= 2, 4, and as a
+result Bn and Cn are distinguishable from each other by their color sets in these cases. To
+               CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                    23
+
+                                                                               u2
+                       v1
+
+                                                               u1
+                                       v2
+
+        Figure 18. The potential vertex pairings when Γ1 ∼        = B4 , Γ2 ∼ = C4 , and
+                ∼                      ∼
+        ∆1 , ∆2 = B4 (left) or ∆1 , ∆2 = C4 (right). The vertices v1 , v2 and u1 , u2 form
+        nonadmissible pairs.
+
+see this is true, consider the color sets of Cn and Bn from Proposition 3.13,
+                                                                               
+                             {v1 , . . . , vk (vk /2)} {v1 , . . . , vk /2(vk )}
+                                                                                  ,
+                                 {r1 , . . . , rs }        {r1 , . . . , rs }
+where v1 < v2 < · · · < vk . The chiral color sets {v1 , . . . , vk (vk /2)} are distinguishable
+whenever v2k ≥ v1 , as changing
+                              sides preserves the minimum element of the set.
+   When n is odd, v1 = cos (n−1)π2n
+                                       and vk = 1 are the minimum and maximum elements
+of the chiral color set. Then,
+                                      
+                    1         (n − 1)π         (n − 1)π    π
+                      ≥ cos              ⇐⇒             ≥    ⇐⇒ n ≥ 3,
+                    2            2n               2n       3
+which is always true.                
+                               (n−2)π
+   When n is even, v1 = cos      2n
+                                        and vk = 1 are the minimum and maximum elements
+of the chiral color set. Then,
+                                       
+                    1         (n − 2)π          (n − 2)π   π
+                      ≥ cos               ⇐⇒             ≥    ⇐⇒ n ≥ 6,
+                    2            2n                2n       3
+which leaves only the case n = 2, 4.
+  Now we are ready to show the remaining type pairings are those listed in Theorem 3.10.
+Case 1: {Bn , Cn }, n ≥ 3
+     First consider when ∆1 ∼       = ∆2 , n ̸= 4. Then, ∆1 ∼    = ∆2 ∈ {An , Bn , Cn , D2k+1 , E6 , E7 , E8 }.
+     Since Bn and Cn have distinguishable chiral color sets, ∆ must also have distinguishable
+     chiral color sets, so ∆1 ∼     = ∆2 ∈ {Bn , Cn }. So we have the following pairing:
+        • ∆1 : {v1 , . . . , vk (vk /2)} ⊔ {r1 , . . . , rs },
+        • ∆2 : {v1 , . . . , vk /2(vk )} ⊔ {r1 , . . . , rs }.
+     However, Bn and Cn have distinct chiral color sets, so it is impossible for ∆1 ∼               = ∆2 .
+                                                               ∼
+        When n = 4, we have the possibilities ∆1 = ∆2 ∈ {A4 , B4 , C4 , F4 }. A4 has the color
+     set {1, 1.618} and F4 has the color set {1, 1.366}, neither of which is a color set of B4
+     or C4 . Assigning ∆1 ∼      = ∆2 ∼ = B4 or ∆1 ∼      = ∆2 ∼= C4 yields two Dynkin biagrams which
+     are not admissible (See Figure 18). So we must have ∆1 ∼              ̸= ∆2 .
+               ∼
+        If ∆1 ̸= ∆2 , we first note there are no potential non-isomorphic ADE color types
+     that match (proof of [Ste10, Lemma 4.7]), so ∆1 and ∆2 cannot both be ADE. Thus
+     they must be in the list above as {B6 (C6 ), E6 }, {F4 , E6 }, {B6 (C6 ), F4 } or {Bn , Cn },
+     of which only {F4 , E6 } and {Bn , Cn } have not yet been eliminated as incompatible
+     types. E6 has the color set {1, 1, 2.732}, which is not a color set of B6 (C6 ), and F4 has
+     the color set {1, 1.366}, which is not a color set of B5 (C5 ). Thus the only possibility
+     for ∆ is {Bn , Cn }. Since each eigenvector of Bn , Cn has a distinguished chiral color
+24                                        ARIANA CHIN
+
+
+
+
+                                   v1
+
+
+
+
+                                                          v2
+
+       Figure 19. The potential pairing of vertices for Γ1 ∼    = B4 , Γ2 ∼
+                                                                          = D5 , ∆1 ∼
+                                                                                    =
+               ∼
+       C4 , ∆2 = D5 . The vertices v1 , v2 form a nonadmissible pair.
+
+    set, this forces the same pairing above, resulting in the admissible Dynkin biagram
+    Bn ▷◁ Cn , depicted in Figure 11. When n = 4, there is an alternate pairing, yielding
+    the exceptional double binding B4 ⊠ C4 (see Figure 7).
+Case 2: {Bn (Cn ), Dn+1 }
+    By Proposition 3.13, the eigenvectors of Cn and Dn+1 have the following color sets:
+                                                                                  
+                       {v1 , . . . , vk (vk /2)} {v1 , . . . , vk−1 , vk /2, vk /2}
+                                                                                     ,
+                           {r1 , . . . , rs }               {r1 , . . . , rs }
+    where v1 < v2 < · · · < vk . By Lemma 3.18, ∆1 and ∆2 must be a listed non-ADE pair.
+    The only possibilities for compatible types are {Bn (Cn ), Dn+1 } and {B3 (C3 ), G2 }. If
+    ∆1 , ∆2 are {B3 (C3 ), G2 }, then Γ1 , Γ2 must be {B2 , A3 }. However, A3 has the color set
+    {1, 1}, which is not a left color set of C3 . So ∆1 , ∆2 must be {Bn (Cn ), Dn+1 }.
+       Consider first when n ̸= 4. Since Dn+1 does not have a distinguishable chiral color
+    set, we have the following pairing of color sets:
+       • Dn+1 : {v1 , . . . , vk−1 , vk /2, vk /2} ⊔ {r1 , . . . , rs },
+       • Bn (Cn ) : {v1 , . . . , vk /2(vk )} ⊔ {r1 , . . . , rs }.
+    As Bn and Cn have distinct chiral color sets for n ̸= 4, ∆1 , ∆2 must be {Cn , Dn+1 }.
+    This uniquely determines the biagram to be Cn ⋉ Dn+1 . Similarly, when we start with
+    {Bn , Dn+1 }, we get Bn ⋉ Dn+1 . Both of these biagrams are depicted in Figure 9.
+       When n = 4, the values of the color sets determine the same pairing as above.
+    However, there is an alternate assignment of vertices for Γ1 ∼       = Cn , ∆1 ∼
+                                                                                   = Bn , which
+                                                                                 ∼
+    results a nonadmissible Dynkin biagram. Similarly, when we have Γ1 = Bn , ∆1 ∼        = Cn ,
+    we get a nonadmissible Dynkin biagram depicted in Figure 19.
+Case 3: {B3 (C3 ), G2 }
+    The eigenvectors of C3 and G2 have the following color sets:
+                                                                   
+                                               {1, 2(1)} {1}
+                                                                      .
+                                                 {1}          {1}
+      We first note there are no potential non-isomorphic ADE color types that match (proof
+      of [Ste10, Lemma 4.7]), so ∆1 and ∆2 cannot both be ADE. Thus they must be in the
+      list above as either {B3 (C3 ), G2 } or {B2 , A3 }. Notice that A3 has the color set {1, 1},
+      which is not a left color set of C3 . So ∆1 , ∆2 must be of type {B3 (C3 ), G2 }. Since B3
+      and C3 have distinct chiral color sets, ∆1 , ∆2 must be of type {C3 , G2 }. There are two
+      choices for the pairings of sets, so with Lemma 3.8, this yields two different biagrams
+      for {C3 , G2 }, C3 ▷◁1,2 G2 . Similarly, when we start with {B3 , G2 }, we get B3 ▷◁1,2 G2
+      (see Figure 10).
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                             25
+
+
+
+
+                                                             v2
+
+
+
+
+                                      v1
+
+       Figure 20. A pairing of vertices for Γ1 ∼   = Γ2 ∼
+                                                        = B4 and ∆1 ∼
+                                                                    = ∆2 ∼
+                                                                         = C4 . The
+       vertices v1 , v2 form a nonadmissible pair.
+
+Case 4: {G2 , D4 }
+    The following are the color sets for both left and right eigenvectors:
+                                                   
+                                      {1} {1, 1, 1}
+                                                      .
+                                      {1}    {1}
+      This cardinality of color sets is unique to D4 , so ∆1 , ∆2 must also be {G2 , D4 }. There
+      are two different pairings, producing G2 ⋉1 D4 and G2 ⋉2 D4 (see Figure 12).
+                                                                                              □
+  The following lemma, combined with Lemma 3.19, completes the proof of Theorem 3.10.
+Lemma 3.20. If (Γ, ∆) is an admissible double binding such that the two components of Γ
+are isomorphic, then (Γ, ∆) is either a parallel binding or a twist.
+Proof. We are given Γ1 ∼ = Γ2 , and also only consider ∆1 ∼   = ∆2 , otherwise the biagram would
+be dual to one already classified in Lemma 3.19. Let the color type of Γ1 , Γ2 be {a, b}. Then
+the color type of ∆1 ∼ = ∆2 must also be {a, b} by Lemma 3.17.
+   First consider when Γ ̸∼
+                          = ∆. The following is a list of all possible distinct non-ADE pairings
+{Γ, ∆} with the same color type:
+    {Bn , An },               {Cn , An },               {Bn , Cn },                 {B2n+1 , D2n+1 },
+    {C2n+1 , D2n+1 },         {B6 (C6 ), E6 },          {B7 (C7 ), E7 },            {B8 (C8 ), E8 },
+    {F4 , A4 },               {F4 , B4 (C4 )},          {G2 , A2 },                 {G2 , B2 }.
+   We first consider the infinite cases. When Γ1 ∼ = Γ2 ∼ = Bn (Cn ), there is an eigenvector with
+strictly increasing values. Since Dn and A2k+1 each have a color set with repeated values,
+both {B2k+1 (C2k+1 ), A2k+1 } and {B2k+1 (C2k+1 ), D2k+1 } are incompatible types.
+   When n = 2k, from Proposition 3.13 the two color sets of An are identical and have all
+distinct values, so there exists an ordering of the vertices of each color set that is strictly
+increasing. However, even though Bn and Cn have increasing color sets, when n > 2, the
+relative ordering of vertices changes between sides, so there is no assignment of values to
+vertices that produces increasing sets in both the left and right dominant eigenvectors. So
+when n > 2, {Bn (Cn ), An } are incompatible types. When n = 2, {B2 , A2 } has two potential
+pairings, one of which is admissible, B2 ⊗ A2 .
+   For the case of {Bn , Cn }, n ≥ 3, we know the chiral color set for Bn is distinct from
+the chiral color set for Cn for all n ̸= 4, so this is an incompatible pairing. When n = 4,
+the assignment of color set values to vertices results in the nonadmissible Dynkin biagram
+depicted in Figure 20.
+   In each of the pairings {Bn (Cn ), En } for n ∈ {6, 7, 8}, there is a color set of En that is not
+a color set of Bn (Cn ).
+26                                        ARIANA CHIN
+
+  In the pairings {F4 , A4 } and {F4 , B4 (C4 )}, A4 has the color set {1, 1.618} and B4 (C4 ) have
+the color set {1, 2.414}, neither of which is a color set of F4 .
+  For each of {G2 , A2 } and {G2 , B2 }, there are two possible pairings to create a biagram,
+one of which is admissible: G2 ⊗ A2 and G2 ⊗ B2 .
+Now suppose Γ ∼   = ∆. We show that this produces only twists or tensor products. From
+Stembridge’s paper, we know this is true for ADE Γ and ∆.
+  When Γ, ∆ ∼  = B2 , both assignments are admissible: B2 × B2 and B2 ⊗ B2 .
+  When Γ, ∆ ∼   = Bn or Cn for n > 2, the color set pairings must give one distinguishable
+chiral set to each ∆-component, yielding Bn × Bn and Cn × Cn .
+  When Γ, ∆ ∼   = F4 , the color set values are distinct, so the color set pairings and vertex
+assignments are uniquely determined to produce F4 × F4 .
+  When Γ, ∆ ∼  = G2 , both assignments are admissible: G2 × G2 and G2 ⊗ G2 .                □
+Proposition 3.21. The only other unit bindings besides the double bindings are A2 ⊗ A1 ∼
+                                                                                       =
+A2 , B2 ⊗ A1 ∼ B
+             = 2 , and G2 ⊗ A   ∼
+                              1 = G2 .
+Proof. Any smaller unit binding can be written as (Γ, ∆), where Γ is connected and ∆ has at
+most two components. If ∆ = ∆1 ⊔ ∆2 , then every edge of Γ connects ∆1 and ∆2 . Moreover,
+every vertex of ∆1 is adjacent along a Γ-edge to a vertex in ∆2 ([Ste10, Lemma 2.5]), so
+∆1 ⊔ ∆2 is the bipartite coloring of the diagram. However, this means ∆1 , ∆2 are each all
+one color, so we have ∆1 , ∆2 ∼
+                              = A1 .
+   If ∆ has only one component, then by Lemma 3.14, Γ and ∆ share a common dominant
+eigenvector. By Corollary 3.16, Γ ∼
+                                  = ∆.
+   In each of the cases Γ ∈ {Bn , Cn , F4 , G2 , E7 , E8 }, Γ has an eigenvector with distinct
+values, which uniquely determines the assignment of vertices so that ∆ = Γ. However, this
+means that ∆ shares edges with Γ, a contradiction.
+   All of the ADE types An , Dn and E6 have nontrivial bigraph automorphisms that fix the
+dominant eigenvector, but each one results in a diagram that shares edges with the original.
+Thus there are no other unit self-bindings.                                                 □
+
+3.4. Proof of the classification. The idea of the proof of Theorem 3.6 uses Proposition
+3.5 and is based on a basic argument adapted from [Ste10]. Let Γ have k components,
+Γ1 , . . . , Γk . We define C to be the component graph on the vertex set [k] that has an edge
+{i, j} if there exists an edge of ∆ that connects vertices of Γi and Γj . Such an edge then
+denotes the binding of Γi and Γj .
+   Since every admissible Dynkin biagram can be formed through a series of taking duals and
+gluing together bindings, the class of connected admissible Dynkin biagrams is the smallest
+class G that contains
+      (i) A1 ⊗ A1 , A1 ⊗ A2 , A1 ⊗ B2 , A1 ⊗ G2 and all admissible Dynkin double bindings,
+     (ii) all admissible Dynkin biagrams obtained by gluing together bindings in G along some
+             connected component graph C, and
+    (iii) the dual of every biagram (Γ, ∆) in G such that ∆ has at most 2 components.
+The list in Theorem 3.6 clearly satisfies (i). It remains to prove (ii) and (iii).
+Proof of (ii). Let (Γ, ∆) be a connected admissible Dynkin biagram whose bindings are listed
+in Theorem 3.6 or Stembridge’s classification:
+   (1) the parallel and twisted bindings,
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                          27
+
+   (2) A2n−1 ∗ Bn , A2n−1 ∗ Cn , Bn ∗ Cn , Bn ∗ Dn+1 , Cn ∗ Dn+1 , E6 ∗1,2 F4 , F4 ∗ F4 ,
+   (3) A2n−1 ∗ Dn+1 , E6 ∗ E6 , D6 ∗ D6 , E8 ∗ E8 ,
+   (4) the double bindings Bn ⋉ Dn+1 , Cn ⋉ Dn+1 , Bn ▷◁ Cn , G2 ⋉1,2 D4 , B3 ▷◁1,2 G2 , and
+       C3 ▷◁1,2 G2 ,
+   (5) the exceptional bindings B4 ⊠ C4 , D5 ⊠ A7 , and E7 ⊠ D10 .
+
+Since Stembridge has already classified the connected admissible ADE bigraphs, we may
+assume there is at least one non-ADE binding in (Γ, ∆). We only need to show that (Γ, ∆)
+is listed in Theorem 3.6.
+   If all bindings in C are parallel, (Γ, ∆) is necessarily a tensor product. So, assume there is
+some nonparallel binding. We first note that C must be acyclic, as all Dynkin diagrams are
+acyclic ([Ste10, Lemma 2.5(b)]). So, C is a tree. We show C is necessarily a path.
+   Suppose C has a node of degree at least 3. Then, every vertex in the corresponding
+component Γ0 has deg∆ ≥ 3 ([Ste10, Lemma 2.5(a)]). If one of the nonparallel bindings is
+ADE, then each Γ-component has a vertex with deg∆ ≥ 2. So, the vertex in the nonparallel
+binding has two different paths to Γ0 , forming a ∆-component containing at least two points
+of Γ0 . However, there is no Dynkin diagram with more than one vertex of degree 3. If one of
+the nonparallel bindings is not ADE, then there exists a vertex adjacent to a nonsimple ∆-
+edge. Then, this yields a non-ADE ∆-component connected to Γ0 which therefore contains
+a degree 3 vertex. However, no non-ADE Dynkin diagrams have any degree ≥ 3 vertices. So
+there must be no nodes of degree 3, and C is just a path.
+   Now suppose there is more than one nonparallel binding in C. Since subdiagrams of
+Dynkin diagrams are Dynkin diagrams, we can prune our path to be a component graph C
+with exactly two nonparallel bindings at the ends. Since ∆ is acyclic, a maximal ∆-path
+through distinct vertices necessarily terminates at vertices v such that deg∆ (v) = 1. These
+end vertices must occur in the components of Γ at the ends of C, since the vertices in all other
+components necessarily have deg∆ (v) ≥ 2. In every nonparallel binding listed above, every
+∆-component either contains at least two edges or is a nonsimple edge. So, the vertices one
+step away from the endpoints of a maximal ∆-path either have deg∆ (v) ≥ 3 or are adjacent
+to nonsimple edges. Dynkin diagrams have at most one vertex of degree ≥ 3, and non-ADE
+Dynkin diagrams have at most one nonsimple edge and no vertices of degree ≥ 3. So if at
+least one nonparallel binding is non-ADE, there is at most one binding in C, contradicting
+our assumption of two nonparallel bindings. If both nonparallel bindings are ADE, then
+all maximal ∆-paths are of length ≤ 2 and hence all ∆-components must be isomorphic to
+either A3 , B3 , C3 , D4 , or G2 . This is a contradiction, since every ∆-component is a gluing of
+∆-components from the two nonparallel bindings, and therefore has at least four edges.
+   Thus, C is a path with exactly one nonparallel binding.
+   If our nonparallel binding is ADE, then every Γ-component contains a vertex with deg∆ ≥
+2. So, extending the path with bindings on either side will produce a vertex of degree 3.
+As no non-ADE Dynkin diagrams have vertices of degree 3, C cannot have any nonsimple
+parallel bindings. Therefore in this case, C is an ADE bigraph, which has been classified by
+Stembridge in [Ste10].
+   Now suppose our nonparallel binding is non-ADE. If in this nonparallel binding, Γ0 con-
+tains one of the following, then Γ0 must be an end node of C.
+
+     • a vertex v with deg∆ (v) = 3. Extending this path with a binding would create a
+       degree 4 vertex.
+28                                       ARIANA CHIN
+
+     • a vertex v such that deg∆ = 2 and v is adjacent to a nonsimple ∆-edge. Extending
+       this path with a binding would create a non-ADE Dynkin diagram with a degree 3
+       vertex.
+     • a vertex v adjacent to a G2 ∆-component. G2 is not a subdiagram of any other
+       Dynkin diagram.
+
+Each of the non-ADE double bindings and twists besides B2 ×B2 satisfy one of these criterion
+in both Γ components. So if the nonparallel binding is a double binding or twist, then C
+consists of only one binding.
+  We can explicitly give all component graphs of other non-ADE bindings by observing
+two things. First, no Dynkin diagrams have more than one nonsimple edge, so all parallel
+bindings in C must be simple parallel bindings. Second, in a Dynkin diagram, a nonsimple
+edge either occurs at the end of a path (Bn , Cn ) or in the middle of a length 3 path (F4 ).
+So, starting from a non-ADE nonparallel binding, we may either extend with simple parallel
+bindings arbitrarily in one direction or once in each direction.
+  Below are the potential component paths for each of the remaining nonparallel non-ADE
+bindings:
+
+
+              B2 × B2 =⇒ B2 × B2 ≡ · · · ≡ B2 , B2 ≡ B2 × B2 ≡ B2 ,
+           Bn ∗ A2n−1 =⇒ (BAm−1 )n , (B m−1 A)n , Bn ≡ Bn ∗ A2n−1 ≡ A2n−1 ,
+            Cn ∗ A2n−1 =⇒ (CAm−1 )n , (C m−1 A)n , Cn ≡ Cn ∗ A2n−1 ≡ A2n−1 ,
+               Bn ∗ Cn =⇒ (BC m−1 )n , (B m−1 C)n , Bn ≡ Bn ∗ Cn ≡ Cn ,
+            Bn ∗ Dn+1 =⇒ (BDm−1 )n , (B m−1 D)n , Bn ≡ Bn ∗ Dn+1 ≡ Dn+1 ,
+            Cn ∗ Dn+1 =⇒ (CDm−1 )n , (C m−1 D)n , Cn ≡ Cn ∗ Dn+1 ≡ Dn+1 ,
+              F4 ∗1 E6 =⇒ (F4 E6m−1 )1 , (F4m−1 E6 )1 , F4 ≡ F4 ∗1 E6 ≡ E6 ,
+              F4 ∗2 E6 =⇒ (F4 E6m−1 )2 , (F4m−1 E6 )2 , F4 ≡ F4 ∗2 E6 ≡ E6 ,
+               F4 ∗ F4 =⇒ F4 ∗ F4 ≡ · · · ≡ F4 , F4 ≡ F4 ∗ F4 ≡ F4 .
+
+
+These are all listed in Theorem 3.6.                                                       □
+
+
+Proof of (iii). Let (Γ, ∆) be a biagram listed in Theorem 3.6 such that ∆ has at most two
+components. Since tensor products are dual closed, and all non-ADE double bindings are
+self-dual, we can assume (Γ, ∆) is one of the following biagrams:
+
+
+                           B2 × B2 ≡ · · · ≡ B2 ←→ Bn ∗ Cn ,
+                           B2 ≡ B2 × B2 ≡ B2 ←→ F4 ∗ F4 ,
+                                       B2 ∗ A3 ←→ B2 ∗ A3 ,
+                                       (BAm−1 )2 ←→ Bm ∗ A2m−1 ,
+                                       (B m−1 A)2 ←→ Cm ∗ Dm+1 ,
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                       29
+
+                            B2 ≡ B2 ∗ A3 ≡ A3 ←→ F4 ∗1 E6 ,
+                                      B2 ∗ D3 ←→ B2 ∗ D3 ,
+                                     (BDm−1 )2 ←→ Cm ∗ A2m−1 ,
+                                   (B m−1 D)2 ←→ Bm ∗ Dm+1 ,
+                           B2 ≡ B2 ∗ D3 ≡ D3 ←→ F4 ∗2 E6 .
+The right hand side lists the dual for each Dynkin biagram. These are all listed in Theorem
+3.6.                                                                                      □
+  To finish the proof of the classification, it remains to check that all biagrams listed in
+Theorem 3.6 are admissible Dynkin biagrams.
+Proof. It is clear that all components are Dynkin diagrams. By Theorem 3.10 and Corollary
+3.12, all bindings are admissible. Every family listed in Theorem 3.6 is made up of these
+bindings, so by Proposition 3.5, all of the biagrams listed in Theorem 3.6 are admissible.
+This concludes the proof of Theorem 3.6.                                                □
+3.5. A key observation.
+Proposition 3.22. Any admissible Dynkin biagram can be obtained from an ADE bigraph
+through a sequence of global flips and folds along bicolored automorphisms.
+Proof. Notice that if Γ folds to Γ′ , the tensor product Γ ⊗ ∆ folds to Γ′ ⊗ ∆. Similarly, the
+twist Γ × Γ folds to Γ′ × Γ′ .
+   We have already shown in the proof of Lemma 3.11 that each of the double bindings can
+be obtained through a series of global flips and folds along bicolored automorphisms.
+   Each of the remaining bindings can also be obtained from ADE bindings through sequences
+of global flips and folds as follows:
+                                Dn+1 ∗ A2n−1 7→ Bn ∗ A2n−1 ,
+                                (Bn ∗ A2n−1 )⊤ = Cn ∗ A2n−1 ,
+                                 A2n−1 ∗ Dn+1 7→ Cn ∗ Dn+1 ,
+                                (Cn ∗ Dn+1 )⊤ = Bn ∗ Dn+1 ,
+                                   Cn ∗ Dn+1 7→ Bn ∗ Cn ,
+                                      E6 ∗ E6 7→ F4 ∗1 E6 ,
+                                  (F4 ∗1 E6 )⊤ = F4 ∗2 E6 ,
+                                     F4 ∗1 E6 7→ F4 ∗ F4 .
+  From part (ii) of the proof of Theorem 3.6, if the non-ADE Dynkin biagram is not a tensor
+product, twist, or double binding, then it can be written as a path of parallel bindings with
+one nonparallel binding:
+                         Γ1 ≡ Γ1 ≡ · · · ≡ Γ1 ∗ Γ2 ≡ Γ2 ≡ · · · ≡ Γ2 .
+For the rest of the proof, we notate the above Dynkin biagram as Γn1 ∗ Γm   2 . There is some
+ADE binding that yields Γ1 ∗ Γ2 through some sequence γ = γ1 γ2 . . . γℓ of global flips and
+folds. We can obtain an admissible ADE bigraph that will yield the Dynkin biagram Γn1 ∗ Γm   2
+through a sequence of global flips and folds by globally taking the inverse of this sequence γ
+as follows:
+30                                                  ARIANA CHIN
+
+                                    0.5                       0.5
+                                                        0.5                       0.5
+
+                                    0.8                                   0.8
+
+
+
+                                              0.5                   0.5
+
+                   Figure 21. A strictly subadditive labeling for D4 ⊗ A2 .
+                                               √                         √
+                                              2 2                       2 2
+
+
+
+                                               4                          4
+
+
+                                               √                         √
+                                              2 2                       2 2
+
+                       Figure 22. A fixed point labeling for A3 × A2 .
+
+     (1) Let Bℓ be the Dynkin biagram Γn1 ∗ Γm      2 . Set k = ℓ.
+     (2) Given Bk = Λn1 ∗ Λm   2 ,
+           (i) if γk is a global flip, let Bk−1 = (Bk )⊤ .
+          (ii) if γk is a folding from Λ′1 ∗ Λ′2 to Λ1 ∗ Λ2 , then let Bk−1 = (Λ′1 )n ∗ (Λ′2 )m .
+     (3) If k = 1, we are done, and B0 is the desired ADE Dynkin biagram. Otherwise, let
+         k = k − 1 and repeat step (2).                                                           □
+          4. Classification of Zamolodchikov periodic cluster algebras
+  In this section, we prove that Zamolodchikov periodic B-matrices are in bijection with
+admissible Dynkin biagrams. To do so, we introduce the following two notions:
+4.1. Strictly subadditive labeling. Let B = Γ̃ + ˜    ∆ be a bipartite recurrent B-matrix,
+                       ˜                          n
+and let Γ = |Γ̃|, ∆ = |∆|. We say a labeling ρ ∈ R>0 of the indices [n] is strictly subadditive
+if for all k ∈ [n],               X                   X
+                            2ρk >     Γik ρi ,  2ρk >     ∆jk ρj .
+                                          i                                   j
+If this inequality is not strict, this is called a subadditive labeling. An example of a strictly
+subadditive labeling of D4 ⊗ A2 is given in Figure 21.
+4.2. Fixed point labeling. Let B = Γ̃ + ˜    ∆ be a bipartite recurrent B-matrix, and let
+                 ˜                        n
+Γ = |Γ̃|, ∆ = |∆|. We say a labeling ρ ∈ R>1 of the indices [n] is a fixed point labeling of B
+if for all k ∈ [n],                     Y Γ       Y ∆
+                                  ρ2k =   ρi ik +   ρj jk .
+                                                    i               j
+An example of a fixed point labeling of A3 × A2 is given in Figure 22.
+            CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                        31
+
+                                        (5) T -system is periodic
+
+
+
+            (4) Tropical T -system is periodic              (3) Fixed point labeling
+
+
+
+           (1) Admissible Dynkin biagram                (2) Strictly subadditive labeling
+
+                    Figure 23. The plan for the proof of Theorem 4.1.
+
+Theorem 4.1. Let B = Γ̃ + ∆    ˜ be a bipartite recurrent B-matrix. The following are equiva-
+lent:
+    (1) (Γ, ∆) is an admissible Dynkin biagram.
+    (2) B has a strictly subadditive labeling.
+    (3) B has a fixed point labeling.
+    (4) The tropical T -system associated with B is periodic for any initial labeling λ ∈ Rn .
+    (5) The T -system associated with B is periodic.
+
+4.3. Connection between periodicity and tropical periodicity. This section covers
+(5) =⇒ (4) as well as (3) + (4) =⇒ (5). For a linear function λ : Rd → R and a polytope
+P ⊂ Rd , define
+                              sup(λ, P ) := sup{λ(z)|z ∈ P }.
+For any Laurent polynomial p ∈ Z[x±1 ], say,
+                                          X
+                                    p=       cα x α ,
+                                                 α∈Zd
+
+define its Newton polytope Newton(p) ⊂ Rd to be Newton(p) := Conv{α ∈ Zd | cα ̸= 0}.
+Moreover, a Laurent polynomial p is called Newton-positive if for every α ∈ Zd that is a
+vertex of Newton(p), we have cα > 0. Observe that mutation preserves Newton-positivity,
+so all Laurent polynomials in the birational T -system T (t) are Newton-positive.
+Lemma 4.2 ([GP19]). For a map λ : [n] → R, the tropical T -system tλ is obtained from the
+birational T -system via the following transformation:
+                                tλv (t) = sup(λ, Newton(Tv (t))).
+  Notice that if the T -system is periodic, it immediately follows that the tropical T -system
+ λ
+t (t) is also periodic.
+  For p ∈ Z[x±1 ] and i ∈ [n], define degmax (i, p) ∈ Z and degmin (i, p) ∈ Z to be the maximal
+and minimal degree of xi in p viewed as an element of Z[x±1  i ] with all other indeterminates
+{xj }j̸=i regarded as constants.
+  For i ∈ [n], define δi : [n] → R to be
+                                              (
+                                               1 if i = j,
+                                    δi (j) :=
+                                               0 otherwise.
+32                                           ARIANA CHIN
+
+     Throughout this section, we use the following notation for every j ∈ [n].
+                                            (
+                                              0 if ϵj = ◦,
+                                      ηj :=
+                                              1 if ϵj = •.
+Then, notice that the tropical and birational T -systems tλj and Tj are defined only for t ∈ Z
+such that t + ηj is even.
+   Observe that the tropical T -system with initial condition δi tracks the maximal degrees
+of xi in Laurent polynomials appearing as entries of the birational T -system. Precisely, we
+have tδji = degmax (i, Tj (t)) for all i, j ∈ [n] and all t ∈ Z with t + ηj even. The following
+lemma is an extension of Proposition 6.6 in [GP19], and shows that tδji tracks the minimal
+degrees of xi as well:
+Lemma 4.3. For all t ∈ Z and i, j ∈ [n],
+                    − degmin (i, Tj (t)) = degmax (i, Tj (t + 2))   for ϵi = ◦, and
+                    − degmin (i, Tj (t)) = degmax (i, Tj (t − 2))   for ϵi = •.
+Proof. The values − degmin (i, Tj (t)) clearly satisfy the same recurrence as the values degmax (i, Tj (t)).
+Therefore it suffices to check the initial case t = ηj . Initially, we have
+                  degmax (i, Tj (ηj )) = δi (j) and    − degmin (i, Tj (ηj )) = −δi (j).
+Assume for instance that ϵi = ◦ and ηi = 0. Let us look at t = 2, when Tj (t) is defined only
+for ϵj = ◦. Since ϵi = ◦, bij = 0 and
+                    degmax (i, Tj (2)) = max(0, 0) − degmax (i, Tj (0)) = −δi (j).
+For t = 3, we must have ϵj = •.
+                degmax (i, Tj (3)) = max(−|bij |, 0) − degmax (i, Tj (1)) = −δi (j) = 0.
+To summarize, for all j ∈ [n],
+                       degmax (i, Tj (2 + ηj )) = −δi (j) = − degmin (i, Tj (ηj )).
+The case of ϵi = • is treated similarly. When t = 2, we have ϵj = ◦, giving us
+                − degmin (i, Tj (2)) = max(−|bij |, 0) + degmin (i, Tj (0)) = δi (j) = 0.
+When t = 3, we have ϵj = •, so bij = 0 and
+                    − degmin (i, Tj (3)) = max(0, 0) + degmin (i, Tj (1)) = δi (j).
+So when ϵi = •,
+                           − degmin (i, Tj (2 + ηj )) = δi (j) = degmax (ηj ).
+                                                                                                   □
+Proposition 4.4. Given an integer N and a bipartite recurrent B-matrix, the following are
+equivalent:
+   (1) tδji (t + 2N ) = tδji (t) for all i, j ∈ [n], t ∈ Z.
+   (2) tλj (t + 2N ) = tλj (t) for all λ ∈ Rn and j ∈ [n], t ∈ Z.
+   (3) There exists a labeling c ∈ Rn>0 such that Tj (t + 2N ) = cj Tj (t) for all j ∈ [n], t ∈ Z.
+In any of these cases, if B has a fixed point labeling, then cj = 1 for all j ∈ [n].
+              CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                             33
+
+Proof. Notice that (2) =⇒ (1) is trivial. Also, (3) =⇒ (2) follows directly from Lemma 4.2,
+as Newton(cj Tj (t)) = Newton(Tj (t)).
+   To show (1) =⇒ (3), it is enough to consider t = ηj , because if Tj (ηj + 2N ) = cj Tj (ηj ) for
+all j ∈ [n], then we can get the case of arbitrary t via the substitution xj := Tj (t + ηj ) for
+all j ∈ [n]. By Lemma 4.3, (1) implies that for every i, j ∈ [n],
+                         degmax (i, Tj (ηj + 2N )) = degmax (i, Tj (ηj )) and
+                             degmin (i, Tj (ηj + 2N )) = degmin (i, Tj (ηj )).
+Since Tj (ηj ) = xj , degmax (i, Tj (ηj )) = degmin (i, Tj (ηj )) = δj (i) and therefore Tj (ηj + 2N ) dif-
+fers from Tj (ηj ) by a scalar multiple cj . Since they are both Newton-positive, cj is necessarily
+positive, so (3) follows.
+   Finally if ρ ∈ Rn>1 is a fixed point labeling, then substituting xj := ρj for all j ∈ [n] into
+Tj (t + 2N ) = cj Tj (t) yields ρj = cj ρj and thus cj = 1.                                             □
+Remark 4.5. This proof is identical to the proof of Proposition 6.8 in [GP19], but uses
+Lemma 4.3 instead of Proposition 6.6.
+4.4. Admissible Dynkin biagrams have periodic tropical T -systems.
+Galashin–Pylyavskyy proved in [GP19] that admissible ADE bigraphs have periodic tropical
+T -systems. Recall from Proposition 3.22 that every admissible Dynkin biagram can be
+obtained from an admissible ADE bigraph through a sequence of global flips and folds along
+bicolored automorphisms. In this section, we prove that both of these operations work well
+with tropical mutations in order to show that all admissible Dynkin biagrams inherit periodic
+tropical T -systems.
+Lemma 4.6. Let B = Γ̃ + ∆     ˜ be a bipartite recurrent B-matrix. Let C be a diagonal matrix
+with positive diagonal entries c ∈ Rn>0 such that CB is a skew-symmetric matrix. Let ρ ∈ Rn
+be a labeling of B. Define λ ∈ Rn as λi := c1i ρi , for all i ∈ [n]. Let
+                                           !                                                 !
+                     X            X                                      X          X
+     ′                                                 ′
+    ρk + ρk = max        Γik ρi ,   ∆jk ρj     and λk + λk = max           Γki λi ,   ∆kj λj
+                         i             j                                                     i                  j
+
+for k ∈ [n]. Then, λ′k = c1k ρ′k .
+Proof. Since c scales the rows of B to be skew-symmetric, ∀i, j ∈ [n] ci |bij | = cj |bji |. Then
+we see that
+                                          !                                  !
+                     X            X               X              X
+              max        Γik ρi ,   ∆jk ρj = max     ci Γik λi ,   cj ∆jk λj
+                             i          j                       i                 j
+                                                                                                        !
+                                                               X                  X
+                                                    = max           ck Γki λi ,             ck ∆kj λj
+                                                                i                   j
+                                                                                                      !
+                                                                    X                 X
+                                                    = ck · max           Γki λi ,            ∆kj λj         .
+                                                                     i                  j
+
+Since ρk = ck λk , we have ρ′k = ck λ′k too.                                                                        □
+                                                    λ
+Proposition 4.7. The tropical T -system t associated with (Γ, ∆) is periodic for all λ ∈ Rn
+with period N if and only if the tropical T -system t′λ associated with (Γ⊤ , ∆⊤ ) is periodic for
+all λ ∈ Rn with period N .
+34                                         ARIANA CHIN
+
+Proof. Let tρi (t) be the tropical T -system for B, and let t′λ
+                                                             i (t) be the tropical T -system for
+−B ⊤ . Suppose −B ⊤ is periodic with period N . Then for any labeling λ ∈ Rn ,
+                          t′λ             ′λ
+                           j (t + 2N ) = tj (t) for all j ∈ [n], t ∈ Z.
+
+Let ρ ∈ Rn be a labeling for B. Let λ ∈ Rn be defined as λi := c1i ρi , for all i ∈ [n]. Then by
+Lemma 4.6,
+                                                                         ρ
+                      tρk (t + 2N ) = ck · t′λ                  ′λ
+                                            k (t + 2N ) = ck · tk (t) = tk (t).
+
+Thus B is tropical periodic with period at most N . Since B = −(−B ⊤ )⊤ , the periods of B
+and −B ⊤ are the same.                                                                   □
+Definition 4.8. Let f : [n] → [n] be a bicolored automorphism of B. ρ ∈ Rn is an f -
+symmetric labeling of B if ∀i ∈ [n], ρf (i) = ρi .
+Definition 4.9. Let f be a bicolored automorphism of B, and let ρ be an f -symmetric
+labeling. Then, define f (ρ) ∈ R|f (B)| to be a labeling on the orbits of f such that
+                                           f (ρ)I := ρi ,
+for every f -orbit I, and any i ∈ I.
+Remark 4.10. In [FWZ17], Fomin–Williams–Zelevinsky define a quiver Q to be globally
+foldable under a group G if mutating at all vertices in a G-orbit results in a quiver that is
+still foldable under G. Due to our restriction to bipartite dynamics, in this paper all bipartite
+recurrent quivers are globally foldable, as the quiver (and B-matrix) is fixed up to sign by
+µ◦ and µ• .
+Lemma 4.11. Let (B, f, ρ) be a B-matrix, a bicolored automorphism, and an f -symmetric
+labeling. Let K Qbe an orbit of f , and let µk denote tropical mutation at index k. Then,
+µK ◦ f (ρ) = f ◦ k∈K µi (ρ).
+Proof. We can reformulate the statement as the following. Let λ ∈ Rn , λ∗ ∈ R|f (B)| such
+that
+     (i) λj = ρj ∀j ̸∈ K,
+    (ii) λ∗J = ρJ for all orbits J ̸= K of f , 
+                            P            P
+  (iii) λk + ρk = max         i Γik ρi ,   j ∆jk ρj   ∀k ∈ K, and
+                               P                                         
+           ∗
+                                                        P
+   (iv) λK + f (ρ)K = max            I f (Γ)IK f (ρ)I ,   J f (∆)JK f (ρ)J .
+
+Then we want to show λ∗K = λk for any k ∈ K, and thus (B, f, λ) folds to (f (B), λ∗ ).
+Notice that
+                                               !                                     !
+            X                  X                      X               X
+     max      f (Γ)IK f (ρ)I ,   f (∆)JK f (ρ)J = max    f (Γ)IK ρi ,    f (∆)JK ρj
+             I                  J                                I                      J
+                                                                                                       !
+                                                               XX                  XX
+                                                     = max                 Γik ,              ∆jk ρj
+                                                                 I   i∈I            J   j∈J
+                                                                                              !
+                                                               X                X
+                                                     = max           Γik ρi ,       ∆jk ρj        .
+                                                                 i              j
+
+Since we already know f (ρ)K = ρk for k ∈ K, we have λ∗K = λk for any k ∈ K.
+              CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                             35
+
+                                                                                                    □
+Proposition 4.12. If the tropical T -system tλ associated to (Γ, ∆) is periodic for all λ ∈ Rn
+with period N , and f is a bicolored automorphism, then the tropical T -system t′λ associated
+to (f (Γ), f (∆)) is also periodic for all λ ∈ Rn , with period dividing N .
+Proof. Let λ ∈ R|f (B)| be any labeling of (f (Γ), f (∆)). Define ρ ∈ Rn as follows:
+                               ρi := λI   ∀i ∈ I, for every f -orbit I.
+ρ is clearly an f -symmetric labeling, and for every f -orbit I, f (ρ)I = ρi = λI . So, f folds
+(B, ρ) into (f (B), λ). Let tρi (t) be the tropical T -system for (Γ, ∆), and let t′λ  I (t) be the
+tropical T -system for (f (Γ), f (∆)). Since tρi (t) is periodic, by Proposition 4.11,
+                                            ρ              ρ        ′λ
+                            t′λ
+                             I (t + 2N ) = ti (t + 2N ) = ti (t) = tI (t)
+
+for every f -orbit I, ∀t ∈ Z. Thus the tropical T -system for (f (Γ), f (∆)) is periodic with
+period dividing N .                                                                        □
+Corollary 4.13. The tropical T -system associated to an admissible Dynkin biagram (Γ, ∆)
+is periodic, with period dividing hΓ + h∆ .
+Proof. From Proposition 3.22, every admissible Dynkin biagram can be obtained from an
+admissible ADE bigraph through a series of folding and transpose operations. Admissible
+ADE bigraphs are shown in [GP19] to have periodic tropical T -systems tλ for all λ ∈ Rn ,
+with period dividing hΓ + h∆ . By Proposition 4.12 and Proposition 4.7, each application of
+these operations produces another B-matrix whose tropical T -system is periodic for every
+λ ∈ Rn .                                                                                 □
+Remark 4.14. It is worth considering the size of the period for each of the Zamolodchikov
+periodic families. In [Kel13], Keller proves the period for tensor products Γ ⊗ ∆ divides
+hΓ + h∆ . In [GP19], Galashin–Pylyavskyy show that the period for twists Γ × Γ is hΓ when
+hΓ is even. In the remaining ADE families, they derive periodicity from that of tensor
+products, preserving the period to be a divisor of hΓ + h∆ . In our construction, we derive all
+admissible Dynkin biagrams by folding ADE bigraphs and taking transposes in a way that
+preserves periodicity. As a result, all of the admissible Dynkin biagrams are Zamolodchikov
+periodic with period dividing hΓ + h∆ . However, the actual period of each family is still
+unknown.
+4.5. Strictly subadditive labeling ⇐⇒ admissible Dynkin biagram. The following
+characterization of finite type Cartan matrices is due to Vinberg:
+Theorem 4.15 ([Vin71]). Let A be an n × n Cartan matrix. Then A is of finite type if and
+only if there exists a vector α ∈ Rn>0 such that Aα ∈ Rn>0 .
+  The following proposition and its proof generalize Proposition 5.1 in [GP19].
+Proposition 4.16. Let B = Γ̃ + ˜      ∆ be a bipartite recurrent B-matrix. B has a strictly
+subadditive labeling if and only if (Γ, ∆) is an admissible Dynkin biagram.
+Proof. First, we claim that for a bipartite matrix B, B is recurrent if and only if Γ, ∆
+commute. We can see this is true by observing the action of µ◦ , µ• on a bipartite matrix B.
+If i, j are two indices of different color, then Bij = µ◦ (B)ji . If i, j are both black, then µ◦ (B)ij
+is the number of directed length 2 paths from i to j, which is (∆Γ)ij − (Γ∆)ij . Similarly if
+36                                               ARIANA CHIN
+
+i, j are both white, then µ• (B)ij is the number of directed length 2 paths from i to j. Then
+it is clear that B is recurrent if and only if µ◦ (B), µ• (B) remain bipartite, which is exactly
+when (∆Γ)ij = (Γ∆)ij .
+    It remains to show that B has a strictly subadditive labeling if and only if the connected
+components of Γ, ∆ are Dynkin diagrams.
+    One direction follows directly from Vinberg’s characterization. Recall that the Cartan
+matrices and Coxeter adjacency matrices are closely related:
+                                  CΓ = 2I − Γ,            C∆ = 2I − ∆.
+Given a strictly subadditive labeling of B, restricting to one irreducible component of Γ or
+∆ remains strictly subadditive.
+                                  X                     X
+                           2ρk >      Γik ρi ,   2ρk >      ∆jk ρj .
+                                         i                          j
+
+Rearranging, we get
+                                  X                                                 X
+               (CΓ⊤ ρ)k = 2ρk −        Γik ρi > 0,          ⊤
+                                                          (C∆ ρ)k = 2ρk −                ∆jk ρj > 0,
+                                   i                                                 j
+                                                                                          ⊤
+and it is clear that by Vinberg’s characterization, each of the components of CΓ⊤ and C∆    are
+of finite type. Therefore, each of the components of CΓ and C∆ are also of finite type and
+are Dynkin diagrams.
+   For the other direction, let (Γ, ∆) be an admissible Dynkin biagram. Recall from Lemma
+3.14 that Γ, ∆ have a common dominant eigenvector #„   v ∈ Rn>0 . Recall also that the dominant
+eigenvalues for Γ and ∆ are 2 cos(π/hΓ ) and 2 cos(π/h∆ ), respectively. So we have
+                        2v > 2 cos(π/h )v = ( #„
+                                                         X
+                            k                Γ   v Γ) =
+                                                  k         kΓ v and         ik i
+                                                                    i
+
+                         2vk > 2 cos(π/h∆ )vk = ( #„
+                                                                    X
+                                                  v ∆)k =                   ∆jk vj
+                                                                        j
+
+for all k ∈ [n]. This is a strictly subadditive labeling of B.                                         □
+4.6. Fixed point labeling ⇐⇒ strictly subadditive labeling.
+Proposition 4.17. Let B be a bipartite recurrent B-matrix. There exists a fixed point
+labeling for B if and only if there exists a strictly subadditive labeling for B.
+  The proof is identical to that of Proposition 4.1 in [GP19], but with matrix notation
+instead of graph notation to account for skew-symmetrizable matrices.
+Proof. For any labeling ρ ∈ Rn≥1 , define another labeling Zρ ∈ Rn≥1 by
+                                          sY            Y ∆
+                               (Zρ)k =         ρΓi ik +  ρj jk .
+                                                      i         j
+
+We may view Z as a map Z : Rn≥1 → Rn≥1 whose fixed points in Rn>1 are exactly the fixed
+point labelings for B.
+   For two labelings ρ′ , ρ′′ ∈ Rn≥1 , we write ρ′ > ρ′′ (resp., ρ′ ≥ ρ′′ ) if and only if ρ′ − ρ′′ ∈ Rn>0
+                                          #„ √  # „ #„
+(resp., ρ′ − ρ′′ ∈ Rn≥0 ). Notice that Z 1 ≥ 2 > 1 . We introduce an intermediate condition
+and show the following are equivalent:
+              CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                          37
+
+    (i) There exists a strictly subadditive labeling of B.
+                                                     #„
+   (ii) There exists a labeling ρ0 ∈ Rn>1 satisfying 1 < Zρ0 < ρ0 .
+  (iii) There exists a fixed point labeling for B.
+  We start with (ii) =⇒ (iii). It is easy to see that if ρ ≥ ρ′ then Zρ ≥ Zρ′ . Already, we
+       #„ #„
+have Z 1 > 1 and Zρ0 < ρ0 . Therefore the convex compact set
+                              #„                      #„
+                            [ 1 , ρ0 ] := {ρ ∈ Rn≥1 | 1 ≤ ρ ≤ ρ0 }
+is mapped by Z to itself, so (iii) follows immediately from the Brouwer fixed point theorem.
+        #„ #„
+Since Z 1 > 1 , none of the coordinates of this fixed point can be equal to 1 and so our fixed
+point is in Rn>1 .
+   Now we show (iii) =⇒ (i). Assume ρ ∈ Rn>1 is a fixed point of Z. Define ν ∈ Rn>0 by
+νk := log ρk for all k ∈ [n] and then we have
+                                                                                 
+                               sY                          sY          sY        
+                                               ∆jk                            ∆jk
+                                       Γik
+                                            Y                       Γik
+           νk
+          e = ρk = (Zρ)k =            ρi +    ρj > max            ρi ,       ρj     ,
+                                                                                 
+                                        i           j                     i   j
+
+so after taking the logarithm of both sides we see that ν is a strictly subadditive labeling of
+B.
+  It remains to show (i) =⇒ (ii). Assume ν ∈ Rn>0 is a strictly subadditive labeling of B.
+Since n is finite, there exists a number q > 0 such that
+                                     X                     X
+                           2νk − q >    Γik νi , 2νk − q >     ∆jk νj
+                                            i                         j
+
+for all k ∈ [n]. Let α > 1 be a large enough real number so that αq > 2. Define ρk := ανk for
+all k ∈ [n]. Then we have
+                             sY              Y ∆     p P            P
+                     (Zρ)k =        ρΓi ik +  ρj jk = α i Γik νi + α j ∆jk νj
+                                    i           j
+                              √
+                             < 2α2νk −q < ανk = ρk .
+                 #„          #„
+Clearly, we have 1 < ρ and Z 1 < Zρ, so
+                                  #„    #„
+                                  1 < Z 1 < Zρ < ρ,
+which concludes the proof.                                                                       □
+
+4.7. Tropical periodicity =⇒ strictly subadditive labeling.
+Proposition 4.18. Let B be a bipartite recurrent B-matrix and assume the tropical T -system
+tλ associated with B is periodic for all λ ∈ Rn . Then there exists a strictly subadditive labeling
+for B.
+  The proof is identical to that of Proposition 7.1 in [GP19], but with matrix notation
+instead of graph notation to account for skew-symmetrizable matrices1.
+
+  1Proposition 4.18 is also a special case of [Miz21, Theorem 5.5].
+38                                                       ARIANA CHIN
+
+Proof. Let N ∈ N be the period of the tropical T -system so that for all i, j ∈ [n], tδji (t+2N ) =
+tδji (t). We wish to find a strictly subadditive labeling ν ∈ Rn>0 . To do so, we construct
+intermediate labelings ai ∈ Rn for every i ∈ [n]. Define aij as the sum of degmax (i, Tj (t)) over
+one period:
+                             N −1
+                                                              (
+                             X                                 0 if ϵj = ◦,
+                      aij :=      tδji (2k + ηj ), where ηj =
+                             k=0
+                                                               1 if ϵj = •.
+
+   We first show that ai ≥ 0 for all i ∈ [n]. By Lemma 4.3, the average of degmax (i, Tj (t)) over
+one period equals the average of − degmin (i, Tj (t)). Since degmax (i, Tj (t)) ≥ degmin (i, Tj (t))
+for every t ∈ Z, we get aij ≥ −aij . This implies aij ≥ 0 for all i, j ∈ [n].
+   In addition, if bij ̸= 0 and ϵi = •, ϵj = ◦, then degmax (i, Tj (2)) = |bij | > 0 = degmin (i, Tj (2))
+and in this case, aij > −aij . Similarly if ϵi = ◦, ϵj = •, then degmax (i, Tj (−1)) = |bij | > 0 =
+degmin (i, Tj (−1)). Hence aij > 0 when bij ̸= 0.
+   Next, we claim the labeling ai is (not necessarily strictly) subadditive:
+                                                                      !
+                                               X             X
+(4.1)                            2aij ≥ max        Γℓj aiℓ ,   ∆ℓj aiℓ .
+                                                             ℓ                ℓ
+
+Indeed, using the periodicity of tδji , we can write
+                                          N
+                                          X −1                          N
+                                                                        X
+                                2aij =              tjδi (2k + ηj ) +         tδji (2k + ηj )
+                                           k=0                          k=1
+                                          N
+                                          X −1
+                                                     tδji (2k + ηj ) + tδji (2k + 2 + ηj ) .
+                                                                                          
+                                      =
+                                           k=0
+
+This is the form for tropical mutation, and is equal to
+                      −1
+                    N
+                                                                                                         !
+                    X               X                                   X
+                =          max            Γℓj tδℓi (2k + 1 + ηj ),                ∆ℓj tδℓi (2k + 1 + ηj )
+                    k=0               ℓ                                   ℓ
+                              −1 X                                        −1 X
+                            N                                           N
+                                                                                                             !
+                            X                                           X
+                ≥ max                     Γℓj tδℓi (2k + 1 + ηj ),                     ∆ℓj tδℓi (2k + 1 + ηj )
+                             k=0      ℓ                                  k=0       ℓ
+                                                            !
+                            X                   X
+                = max               Γℓj aiℓ ,        ∆ℓj aiℓ .
+                                ℓ               ℓ
+
+Thus ai is a subadditive labeling. The only way (4.1) can be an equality for j ∈ [n] is when
+one of the following holds:
+      • for all k ∈ {0, 1, . . . , N − 1},
+                        X                               X
+(4.2)                         Γℓj tδℓi (2k + 1 + ηj ) ≥   ∆ℓj tδℓi (2k + 1 + ηj ).
+                            ℓ                                       ℓ
+
+      • for all k ∈ {0, 1, . . . , N − 1},
+                        X                               X
+(4.3)                         Γℓj tδℓi (2k + 1 + ηj ) ≤   ∆ℓj tδℓi (2k + 1 + ηj ).
+                            ℓ                                       ℓ
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                        39
+
+As noted in the proof of Lemma 4.3, there are two integers k1 and k2 such that for all ℓ ∈ [n],
+                 tδℓi (2k1 + 1 + ηj ) = δi (ℓ) and tδℓi (2k2 + 1 + ηj ) = −δi (ℓ).
+  Thus if bij ̸= 0, then we get nonzero summations in (4.2) and (4.3) for k = k1 , k2 and
+neither of these inequalities hold for all values of k simultaneously. It follows that the
+inequality (4.1) is strict whenever bij ̸= 0. This allows us to define ν as a sum over all ai :
+                                                  n
+                                                  X
+                                          νj :=         aij .
+                                                  i=1
+
+Clearly, ν inherits subadditivity from ai , and since each vertex j is a neighbor of some vertex
+i, ν is strictly subadditive. By the same reasoning, νj > 0 for all j ∈ [n].                  □
+  This concludes the proof of Theorem 4.1 and Theorem 1.1.
+
+                              5. Connections to W -graphs
+   In 2010, Stembridge studied admissible ADE bigraphs, as they helped classify the admis-
+sible I2 (p) × I2 (q)-cells, which encode the action of the standard generators inherited from
+I2 (p) × I2 (q) on the Kazhdan–Lusztig basis of its associated Iwahori–Hecke algebra H(W ).
+In this section, we explore which W -graphs are associated with admissible Dynkin biagrams.
+We adopt most of our notation from [Ste08] and [Ste10].
+   Let I be a finite index set. An I-labeled graph is a triple Λ = (V, m, τ ) such that
+      (i) V is a vertex set of size n ∈ N,
+     (ii) m ∈ Matn×n (Z[q ±1/2 ]) is a weighted adjacency matrix, and
+    (iii) τ : V → {subsets of I} is a labeling of the vertices, called the τ -invariant.
+   Now, let W be a Coxeter group relative to a generating set S = {si | i ∈ I}. Let {Ti | i ∈ I}
+be the corresponding set of generators of the associated Iwahori–Hecke algebra H over the
+ground ring Z[q ±1/2 ]. Recall that the defining relations for H are the quadratic relations
+(Ti − q)(Ti + 1) = 0 for all i ∈ I, and the braid relations inherited from (W, S).
+Definition 5.1 (W -graph). An I-labeled graph Λ is a W -graph if the Z[q ±1/2 ]-module MΛ
+freely generated by vertex set V may be given the H-module structure such that for all
+u∈V,
+                              (
+                               qu                           if i ̸∈ τ (u),
+                     Ti (u) =         1/2
+                                          P
+                               −u + q      v:i̸∈τ (v) muv v if i ∈ τ (u).
+
+   In particular, these operators always satisfy the quadratic relations (Ti − q)(Ti + 1) = 0,
+so the only nontrivial condition to satisfy is maintaining the braid relations.
+   In addition, if muv = 0 whenever τ (u) ⊆ τ (v), then we say the I-labeled graph is reduced.
+Notice that when τ (u) ⊆ τ (v), the value of muv never plays a role in the operators defined
+above. So without loss of generality, we assume our W -graphs are always reduced. A W -
+graph is a W -cell if its matrix of edge weights m is strongly connected. Since the vertex
+set of any directed graph can be uniquely partitioned into strongly connected components,
+it can be shown that a W -graph Λ can be broken into W -cells. If Λ is a reduced W -graph,
+then a vertex v with τ (v) = ∅ or τ (v) = [n] necessarily has outdegree 0 or indegree 0. So in
+this case, {v} forms its own cell of Λ. Such cells are called trivial.
+40                                          ARIANA CHIN
+
+  Given a Coxeter group W , one can construct a W -graph (V, m, τ ) by taking the matrices
+representing the action of the standard generators Ti on the Kazhdan–Lusztig basis of H.
+In particular, the matrix m of edge weights is exactly a function of the coefficients in the
+Kazhdan–Lusztig polynomial Pu,v (q). For more details on the construction, we refer the
+reader to [KL79].
+Remark 5.2. In this section, we focus on classifying W -cells that are bipartite with non-
+negative edge weights. This is a generalization of admissible W -cells as defined in [Ste08],
+which captures several combinatorial features of Kazhdan–Lusztig W -graphs. Indeed, since
+Pu,v (q) only has integral powers of q, it follows that m is bipartite. Additionally, for a fi-
+nite Coxeter group W , its associated Kazhdan–Lusztig polynomial Pu,v (q) has nonnegative
+integer coefficients, so these W -graphs have nonnegative edge weights.
+   If Γ = (U, m, τ1 ) is a W1 -graph and ∆ = (V, m′ , τ2 ) is a W2 -graph, the outer product Γ ⊗ ∆
+is the W1 × W2 -graph with vertex set U × V and
+                                  τ (uv) := τ1 (u) ∪ τ2 (v),
+                                m′′uv,u′ v′ := mu,u′ δv,v′ + m′v,v′ δu,u′ ,
+for all u, u′ ∈ U and v, v ′ ∈ V . Notice that the outer product Γ ⊗ ∆ gives the same matrix
+as the tensor product Γ ⊗ ∆, so this notation is consistent.
+   The following two lemmas were proven in [Ste08].
+Lemma 5.3. Let Λ be a reduced {1, 2}-labeled graph such that every vertex has τ -invariant
+{1} or {2}. If m is the matrix of edge weights of Λ, then Λ is an I2 (p)-graph if and only if
+ϕp (m) = 0, where ϕp (t) is the degree p − 1 polynomial defined by the recurrence
+                                    ϕr+1 (t) = tϕr (t) − ϕr−1 (t)
+with initial conditions ϕ0 (t) = 0, ϕ1 (t) = 1.
+Lemma 5.4. Let (W, S) be a Coxeter group, and let Λ be a W -graph. If muv ̸= 0, then
+for every i ∈ τ (u) − τ (v) and j ∈ τ (v) − τ (u), si is bonded to sj in the Coxeter diagram of
+(W, S).
+   In [Ste08], the nontrivial admissible I2 (p)-cells are shown to be in correspondence with 2-
+colorings of ADE Dynkin diagrams with Coxeter number h dividing p. The following result
+is a generalization of this result to Dynkin diagrams.
+Theorem 5.5. A bipartite strongly connected multigraph with vertex color labels {1}, {2} is
+a nontrivial I2 (p)-cell with nonnegative edge weights m if and only if it is a Dynkin diagram
+of finite type whose Coxeter number divides p.
+     The proof of Theorem 5.5 is a modification of the proof in [Ste08].
+Proof. Let Λ be an appropriately labeled multigraph, viewed as an admissible {1, 2}-labeled
+graph with a symmetric edge-weight marix m. From Lemma 5.3, we know Λ is an I2 (p)-cell
+if it is strongly connected and satisfies ϕp (m) = 0. Notice that
+                            sin(r + 1)θ = 2 cos θ sin rθ − sin(r − 1)θ,
+which is the same recurrence as ϕr (t) if we let t = 2 cos θ. The only difference is in the initial
+conditions. Where ϕ0 (t) = 0 and ϕ1 (t) = 1, we now have sin(0 · θ) = 0 and sin(1 · θ) = sin(θ).
+It is straightforward to see that for all k ∈ N,
+                                    sin kθ = sin θ · ϕk (2 cos θ).
+             CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                             41
+
+It follows that ϕp (2 cos θ) = sin pθ
+                                sin θ
+                                      and therefore the roots of ϕp (t) are exactly
+                                        
+                                        kπ
+                                 2 cos       , ∀k ∈ {1, . . . , p − 1}.
+                                         p
+If ϕp (m) = 0, then all eigenvalues of m are roots of ϕp , which are strictly less than 2. In
+particular, 2 − m is a Cartan matrix whose eigenvalues are strictly positive.
+   Since m is strongly connected, it is irreducible. By the Perron–Frobenius Theorem for
+irreducible nonnegative matrices, there exists a positive eigenvalue λ with eigenvector #„    v ∈
+                                                                   #„
+R>0 . The matrices 2−m and m have the same eigenvectors, so v ∈ R>0 and (2−m) v ∈ Rn>0
+  n                                                                       n             #„
+too. By Vinberg’s characterization, 2−m is a Cartan matrix of finite type, so m is the Coxeter
+adjacency matrix of a Dynkin diagram.
+   Conversely, suppose we have a Dynkin diagram with Coxeter adjacency matrix A and
+bipartite labeling τ . We want to see for which Dynkin diagrams is Λ = (V, A, τ ) an I2 (p)-
+cell. We already know if ϕp (A) = 0, then all eigenvalues ofA are roots of ϕp . Recall from
+                                                             e π
+[Dam15] that the eigenvalues of A are of the form 2 cos jh , where the ej are exponents of
+A and h is the Coxeter number. In particular, A has n distinct eigenvalues λ1 , . . . , λn , so A
+is diagonalizable. If λi is a root of ϕp for every i, it follows that ϕp (A) = 0. This happens
+exactly when h divides p.                                                                       □
+  Given the form of the nonnegative I2 (p)-cells, the following theorem presents the con-
+nection between nonnegative I2 (p) × I2 (q)-cells and connected admissible Dynkin biagrams.
+This is a generalization of the result in [Ste10] classifying the admissible I2 (p) × I2 (q)-cells.
+Theorem 5.6. The I2 (p) × I2 (q)-cells with nonnegative edge weights are in correspondence
+with certain {1, 2, 3, 4}-labeled connected admissible Dynkin biagrams (Γ, ∆) such that hΓ
+divides p and h∆ divides q. In particular, each such Dynkin biagram has four distinct labelings
+that produce an I2 (p) × I2 (q)-cell.
+  The following proof is adapted from [Ste10].
+Proof. We will show that I2 (p) × I2 (q)-cells with nonnegative edge weights will be either
+    (1) outer products of nonnegative I2 (p)-cells with trivial I2 (q)-cells (or vice versa), or
+    (2) other connected admissible Dynkin biagrams with respective Coxeter numbers h∆ |p
+          and hΓ |q and vertex labels V (i, j) = {v|τ (v) = {i + 1, j + 3}} forming a 2x2 partition.
+   Let Λ = (V, m, τ ) be a nonnegative I2 (p)×I2 (q)-cell. Let T1 , T2 be the associated generators
+for I2 (p), and T3 , T4 the generators for I2 (q). By Lemma 5.4, if muv ̸= 0, then for every
+i ∈ τ (u) − τ (v) and j ∈ τ (v) − τ (u), si and sj do not commute. Since Λ is reduced,
+τ (u) ̸⊆ τ (v), so one of the following must hold:
+     (i) τ (v) is a proper subset of τ (u).
+    (ii) τ (u) − τ (v) = {1} and τ (v) − τ (u) = {2} (or vice versa).
+   (iii) τ (u) − τ (v) = {3} and τ (v) − τ (u) = {4} (or vice versa).
+If 3, 4 ̸∈ τ (u), then in each of the cases above the same must be true for τ (v) and therefore
+all vertices, since Λ is strongly connected. So, the restriction of Λ to I2 (q) results in a
+disjoint union of copies of a trivial I2 (q)-cell ∆, and the restriction to I2 (p) results in a single
+nonnegative I2 (p)-cell. This is the outer product of the nonnegative I2 (p)-cell and the trivial
+cell ∆. The same applies if 1, 2 ̸∈ τ (u), leaving the outer product of a nonnegative I2 (q)-cell
+and a trivial I2 (p)-cell.
+42                                          ARIANA CHIN
+
+   Similarly, if 3, 4 ∈ τ (v), then the same is true for τ (u) and all other vertices, as Λ is strongly
+connected. This leaves the outer product of a nonnegative I2 (p)-cell and a trivial I2 (q)-cell.
+The same is true if 1, 2 ∈ τ (v), leaving the outer product of a nonnegative I2 (q)-cell and a
+trivial I2 (p)-cell.
+   From Theorem 5.5, each of these trivial outer products are in correspondence with Dynkin
+diagrams with suitable Coxeter numbers and a bipartite labeling.
+   The remaining possibility is when for each vertex w of Λ, τ (w) contains one element of
+{1, 2} and one element of {3, 4}. Then there are no edges of type (i), so Λ has no one-
+directional edges (u, v such that muv = 0 and mvu ̸= 0). Λ has the structure of a Dynkin
+biagram (Γ, ∆) if we let Γ be edges of type (ii) and ∆ be edges of type (iii). Indeed, restriction
+of Λ to I2 (p) or I2 (q) yields a disjoint union of I2 (p)-cells or I2 (q)-cells, which by Theorem
+5.5 are Dynkin diagrams with Coxeter numbers hΓ dividing p and h∆ dividing q. Moreover,
+Γ and ∆ share no edges and Λ is bipartite (vertices with labeling {1, 3} or {2, 4} are one
+color, and vertices with labeling {1, 4} or {2, 3} are the other color).
+   To show that (Γ, ∆) is admissible, notice that Γ exactly represents the action of the element
+q −1/2 (T1 +T2 )−(q 1/2 −q −1/2 ) in the H-module MΛ on the elements v ∈ V corresponding to the
+vertices of Λ. Similarly, ∆ represents the action of the element q −1/2 (T3 + T4 ) − (q 1/2 − q −1/2 )
+in MΛ on the elements v ∈ V . Since T1 , T2 commute with T3 , T4 in MΛ , these two elements
+also commute, so Γ∆ = ∆Γ. Thus, (Γ, ∆) is an admissible Dynkin biagram.
+   Conversely, suppose that (Γ, ∆) is a connected admissible Dynkin biagram such that the
+Coxeter numbers hΓ , h∆ divide p and q respectively. There are four potential W -cell struc-
+tures (V, m, τ ). First, let V be the vertices in Γ, ∆ and let m = Γ + ∆. Choose a ver-
+tex v0 in (Γ, ∆). If both Γ and ∆ are nontrivial, then let v0 be assigned a τ -labeling of
+{1, 3}, {2, 3}, {1, 4} or {2, 4}. Then, τ is determined for all other vertices by letting Γ-edges
+be of type (ii) and ∆-edges be of type (iii).
+   If ∆ is trivial, then let v0 be assigned a τ -labeling of {1}, {2}, {1, 3, 4} or {2, 3, 4}. Then,
+τ is determined for all other vertices by letting all edges be of type (ii). Similarly if Γ is
+trivial, we let v0 be assigned {3}, {4}, {1, 2, 3} or {1, 2, 4} and let all edges be of type (iii).
+   By Theorem 5.5, restrictions of (Γ, ∆) to either Γ or ∆ yields admissible I2 (p)-graphs or
+I2 (q)-graphs. To show this is a nonnegative I2 (p) × I2 (q)-cell, the only remaining relation to
+check is that T1 , T2 commutes with T3 , T4 .
+   A straightforward calculation shows that when τ (u) = {1, 3} and τ (v) = {2, 4}, the
+coefficient of v in q −1 (T1 T3 − T3 T1 )(u) is the difference between the number of blue-red
+paths and red-blue paths from u to v. Otherwise, the coefficient vanishes. Since (Γ, ∆) is
+admissible, the coefficients always vanish, so T1 T3 − T3 T1 = 0. Similar arguments show that
+T1 commutes with T4 and T2 commutes with T3 , T4 .                                                   □
+
+Remark 5.7. The proof of Theorem 5.6 is identical to Stembridge’s proof (Theorem 6.5),
+with the exception of using Theorem 5.5 instead of the analogous statement for admissi-
+ble I2 (p)-cells. As a result, we are left with a Dynkin biagram structure, which can have
+nonsymmetric edge weights instead of a bigraph structure.
+
+
+                                         6. Conjectures
+  Theorem 1.1 has further implications that hint at a strong connection between root systems
+and bipartite cluster algebras. Let B be a Zamolodchikov periodic B-matrix, and let tλi be
+               CLASSIFICATION OF ZAMOLODCHIKOV PERIODIC CLUSTER ALGEBRAS                                                              43
+
+         t         0            1             2           3                   4                 5            6                7
+        λ       2 0 −0.9   -1       4.9       6       7       1.1           2.1          -4.9         1          -1       4       1
+       t (t)    1 −1 4          6         5       2       1             2         -0.9          1.1       -0.9        2       0
+
+       Table 4. The evolution of the tropical T -system of type A2 ⊗ A3 for one
+       half period. The red boldface numbers are the Γ-mutations, while the blue
+       boldface numbers are the ∆-mutations.
+
+its corresponding tropical T -system. Recall the form for tropical mutation at index k ∈ [n]:
+                                                                              !
+                                                 X               X
+                 tλk (t + 1) + tλk (t − 1) = max    Γik tλi (t),   ∆jk tλj (t) .
+                                                                    i                     j
+                                          n
+For a generic initial labeling λ ∈ R , we can color this mutation
+                                                               P either red or blue, depending
+                                                                      λ
+on the evaluation of the max function. If the maximum is P i Γik ti (t), then we call this a
+Γ-mutation, and color it red. Otherwise if the maximum is j ∆jk tλj (t), then we call this a
+∆-mutation, and color it blue.
+  Recall that the number of roots in a root system is h · r, where h is the Coxeter number
+and r is the rank. If we color mutations for one period hΓ + h∆ in the tropical T -system, we
+observe an interesting pattern:
+Conjecture 6.1. Let (Γ, ∆) be an admissible Dynkin biagram with r vertices. The number
+of Γ-mutations in one period is the number of roots in the root systems associated to each
+Γ-component, totaling to hΓ · r. Similarly, the number of ∆-mutations in one period is the
+total number of roots in the root systems associated to each ∆-component, h∆ · r.
+   This conjecture has been verified by SageMath on all non-ADE families in Theorem 3.6
+for small n, as well as all infinite ADE families for n ≤ 10.
+Example 6.2. Let us consider the Dynkin biagram given by A2 ⊗ A3 , with Γ consisting
+of two A3 components, and ∆ consisting of three A2 components. The Coxeter numbers of
+each are hΓ = 4 and h∆ = 3, respectively. So, the length of one period is hΓ + h∆ = 7. In the
+tropical T -system, this corresponds to iterating t by 14 time steps, as each time step only
+mutates half of the vertices.
+   Suppose our initial labeling is λ = [2, 0, −0.9, 1, −1, 4] ∈ R6 . In Table 4, we can see the
+evolution of the T -system tλ (t) over half a period of mutations. In this case, after half a
+period we reach the same state as t = 0, but with the rows flipped. The second half of
+the period behaves identically. The total number of Γ-mutations in one period is 6hΓ = 24,
+which is two times the number of roots in the A3 root system. Similarly, the total number
+of ∆-mutations in one period is 6h∆ = 18.
+  In fact, one can visualize the space of all initial labelings λ ∈ Rr as partitioned into
+chambers based on the sequence of colored mutations λ produces in one period. Going from
+one chamber to another involves crossing a linear wall which swaps some number of red and
+blue mutations in the period. Let Λ be a Dynkin diagram. For the small case of Λ ⊗ A1 , we
+observed the following, implying a potential bijection between chambers and clusters.
+Conjecture 6.3. Let n ≥ 2. Let Λ ∈ {A2n , B2n , C2n , En , F4 , G2 } be a Dynkin diagram of
+rank k. Consider the Dynkin biagram Λ ⊗ A1 . The space of initial labelings Rk is partitioned
+into cΛ distinct chambers, where cΛ is the number of seeds in the cluster algebra of type Λ.
+44                                            ARIANA CHIN
+
+  The following conjecture generalizes Conjecture 6.1, and applies to affine ⊠ finite ADE
+bigraphs as defined in [GP20].
+Conjecture 6.4. Let (Γ, ∆) be an admissible biagram with r vertices where the components
+of Γ are affine Dynkin diagrams and the components of ∆ are Dynkin diagrams. The number
+of ∆-mutations is bounded above by the total number of ∆-roots, h∆ · r.
+   This conjecture has also been verified by SageMath on all 19 families in the classification
+from [GP20] of affine ⊠ finite ADE bigraphs for n ≤ 5.
+                                             References
+[Dam15]    Pantelis A. Damianou. A beautiful sine formula. The American Mathematical Monthly, 121:120–
+           135, 2015.
+[FWZ17] Sergey Fomin, Lauren Williams, and Andrei Zelevinsky. Introduction to cluster algebras. Chapters
+           4-5. arXiv:1707.07190, 2017.
+[FZ02]     Sergey Fomin and Andrei Zelevinsky. Cluster algebras I: Foundations. J. Amer. Math. Soc.,
+           15(2):497–529, 2002.
+[FZ03a] Sergey Fomin and Andrei Zelevinsky. Cluster algebras II: Finite type classification. Invent. math.,
+           154:63–121, 2003.
+[FZ03b] Sergey Fomin and Andrei Zelevinsky. Y -systems and generalized associahedra. Ann. of Math.,
+           158(3):977–1018, 2003.
+[GP19]     Pavel Galashin and Pavlo Pylyavskyy. The classification of Zamolodchikov periodic quivers. Amer.
+           J. Math., 141(2):447–484, 2019.
+[GP20]     Pavel Galashin and Pavlo Pylyavskyy. Quivers with subadditive labelings: classification and
+           integrability. Math. Z., 295:945–992, 2020.
+[IIK+ 13a] Rei Inoue, Osamu Iyama, Bernhard Keller, Atsuo Kuniba, and Tomoki Nakanishi. Periodicities
+           of T-systems and Y-systems, dilogarithm identities, and cluster algebras I: Type Br. Publ. Res.
+           Inst. Math. Sci., 49(1):1–42, 2013.
+[IIK+ 13b] Rei Inoue, Osamu Iyama, Bernhard Keller, Atsuo Kuniba, and Tomoki Nakanishi. Periodicities
+           of T-systems and Y-systems, dilogarithm identities, and cluster algebras II: types Cr, F4, and
+           G2. Publ. Res. Inst. Math. Sci., 49(1):43–85, 2013.
+[Kel13]    Bernhard Keller. The periodicity conjecture for pairs of Dynkin diagrams. Ann. of Math. (2),
+           177(1):111–170, 2013.
+[KL79]     David Kazhdan and George Lusztig. Representations of Coxeter groups and Hecke algebras.
+           Invent. math., 53:165–184, 1979.
+[KN92]     Atsuo Kuniba and Tomoki Nakanishi. Spectra in conformal field theories from the Rogers dilog-
+           arithm. Modern Phys. Lett. A, 7(37):3487–3494, 1992.
+[KNS94] Atsuo Kuniba, Tomoki Nakanishi, and Junji Suzuki. Functional relations in solvable lattice mod-
+           els. I. Functional relations and representation theory. Internat. J. Modern Phys. A, 9(30):5215–
+           5266, 1994.
+[Miz21]    Yuma Mizuno. Difference equations arising from cluster algebras. J. Algebraic Combin., 54:295–
+           351, 2021.
+[RVT93] F. Ravanini, A. Valleriani, and R. Tateo. Dynkin TBAs. Internat. J. Modern Phys. A, 8(10):1707–
+           1727, 1993.
+[Ste08]    John R. Stembridge. Admissible W-graphs. Represent. Theory, 12:346–368, 2008.
+[Ste10]    John R. Stembridge. Admissible W -graphs and commuting Cartan matrices. Adv. in Appl. Math.,
+           44(3):203–224, 2010.
+[Vin71]    E. B. Vinberg. Discrete linear groups that are generated by reflections. Izv. Akad. Nauk SSSR
+           Ser. Mat., 35:1072–1112, 1971.
+[Zam91] Al.B̃. Zamolodchikov. On the thermodynamic Bethe ansatz equations for reflectionless ADE
+           scattering theories. Phys. Lett. B, 253(3-4):391–394, 1991.
+
+     Department of Mathematics, University of California, Los Angeles, CA 90095, USA
+     Email address: arianagchin@math.ucla.edu
+

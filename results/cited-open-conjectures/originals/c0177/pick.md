@@ -1,0 +1,1 @@
+{"id":"arXiv:1403.7495","confidence":"high","why":"This is Gastineau and Togni’s paper [4], which arXiv:2608.02566 credits with posing the (1,1,2,3) question with the Petersen graph as the sole exception."}

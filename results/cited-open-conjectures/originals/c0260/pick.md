@@ -1,0 +1,1 @@
+{"id":"arXiv:1711.10906","confidence":"high","why":"This is Gastineau and Togni’s paper cited as [7], the original source for the (1², 2⁴) packing edge-coloring conjecture and the separate (1, 2⁷) question."}

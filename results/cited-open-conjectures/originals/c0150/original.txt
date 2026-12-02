@@ -1,0 +1,1133 @@
+                                                                             q-CHROMATIC POLYNOMIALS
+
+                                                          ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+                                                   Abstract. We study a q-version of the chromatic polynomial of a given graph G = (V, E),
+
+
+
+
+arXiv:2403.19573v3 [math.CO] 26 Oct 2026
+                                                   namely,
+                                                                            χλ
+                                                                             G (q, n) :=     ∑      q ∑v ∈V λv c(v ) ,
+                                                                                                proper colorings
+                                                                                                   c : V →[n]
+
+                                                   where λ ∈ ZV>0 is a fixed linear form. Via work of Chapoton (2016) on q-Ehrhart polynomials,
+                                                   χλG (q, n) turns out to be a polynomial in the q-integer [n]q , with coefficients that are rational
+                                                   functions in q. Additionally, we prove structural results for χλ G (q, n) and exhibit connections
+                                                   to neighboring concepts, e.g., chromatic symmetric functions and the arithmetic of order
+                                                   polytopes. We offer a strengthened version of Stanley’s conjecture that the chromatic
+                                                   symmetric function distinguishes trees, which leads to an analogue of P -partitions for graphs.
+
+
+
+
+                                                                                          1. Introduction
+                                             The chromatic polynomial of a graph G = (V, E),
+
+                                                                  χG (n) := #{c : V → [n] : c(v ) ̸= c(w ) if v w ∈ E} ,
+
+                                           where [n] := {1, 2, . . . , n}, is a famous and much-studied enumerative invariant of G. We study
+                                           the following refinement: given λ ∈ ZV>0 , let
+
+                                                                            χλG (q, n) :=             ∑             q ∑v ∈V λv c(v ) .
+                                                                                               proper colorings
+                                                                                                  c : V →[n]
+
+                                           Naturally, χλG (1, n) = χG (n). The (crucial) special λ = 1 ∈ ZV , i.e., λ is a vector whose entries
+                                           are all 1, was previously studied by Loebl [18], using the color set {0, 1, . . . , n − 1}. If Mq (G, n)
+                                           denotes his enumeration function, then χ1G (q, n) = q |V | Mq (G, n). We present new alternative
+                                           formulations of this enumeration function with our color convention. Our slightly more general
+                                           definition mirrors Chapoton’s study of q-Ehrhart polynomials [7]; it turns out Chapoton’s
+                                           viewpoint gives a crucial polynomiality structure, which we employ below.
+                                              On the other hand, consider Stanley’s chromatic symmetric function [28]
+                                                                                                                    #c −1 (1) #c −1 (2)
+                                                                    XG (x1 , x2 , . . .) :=         ∑              x1        x2         ···
+                                                                                              proper colorings
+                                                                                                 c:V →Z>0
+
+
+                                             *Corresponding author.
+                                                                                                      1
+2                    ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+(so that XG (1, 1, . . . , 1, 0, 0, . . . ) = χG (n) ). Its principal evaluation (sometimes referred to as
+             | {z }
+                    n 1’s
+the principal specialization)
+(1)               XG (q, q 2 , . . . , q n , 0, 0, . . .) =         ∑            q ∑v ∈V c(v ) = χ1G (q, n) .
+                                                              proper colorings
+                                                                 c:V →[n]
+
+We think of XG (x1 , x2 , . . .) and χλG (q, n) as (quite) different generalizations of the chromatic
+polynomial, which meet in (1) and still generalize χG (n). We remark that χλG (q, n) depends on
+the indexing of the nodes of G, whereas χ1G (q, n) does not.
+   Our first result says that χλG (q, n) has a polynomial structure whose coefficients are rational
+functions in q, in the following sense:
+                                            eλG (q, x) ∈ Q(q)[x] such that
+Theorem 1. There exists a unique polynomial χ
+                                              eλG (q, [n]q ) = χλG (q, n),
+                                              χ
+                      n
+where [n]q := 1−q
+              1−q .
+
+  We thus call χeλG (q, x) (and sometimes, by a slight abuse of nomenclature, χλG (q, n)) the
+q-chromatic polynomial of G with respect to λ. Our main goal is to initiate the study of this
+polynomial. Again, the case λ = 1 goes back to Loebl [18], one of whose results is described in
+Remark 2 below, which shows the polynomiality predicted by Theorem 1 for this case; however,
+he did not study the polynomials χe1G (q, x).
+                                                                           eλG (q, x) and
+Example 1. Consider the path P2 with 2 vertices. The following table shows χ
+ λ
+χG (q, n) for λ = (1, 1) and (1, 2).
+
+      λ                                  eλP2 (q, x)
+                                         χ                                                            χλP2 (q, n)
+                                                                                                      n 2
+                                                                                                                           !
+                                     2q 2 2      2q 2                                                                   2n
+                                                                                                             
+                                                                                                1 − q             1 − q
+    (1,1)                                  x −        x                                   q2                −
+                                    q +1        q +1                                             1−q              1 − q2
+               q 5 + q 4 − 2q 3        −q 5 + 2q 4 + 5q 3 2       3q 3                              n        2n     1 − q 3n
+                                                                                                                            
+                                  3                                                         3 1−q 1−q
+    (1,2)                       x   +                      x −            x               q                     −
+            q 3 + 2q 2 + 2q + 1        q 3 + 2q 2 + 2q + 1     q2 + q + 1                      1 − q 1 − q2         1 − q3
+Note that the chromatic polynomial χP2 (n) = n2 − n appears for q = 1.
+   There are several motivations to study χλG (q, n) and χ    eλG (q, x). We already mentioned
+Chapoton’s work on q-Ehrhart polynomials [7] and, in fact, Theorem 1 follows from Chapoton’s
+work and the interplay of chromatic and order polynomials, as we will show in Section 2 below.
+On the graph-theoretic side, Stanley famously conjectured that XG (x1 , x2 , . . .) distinguishes
+trees; this conjecture has been checked for trees with ≤ 29 vertices [16], but remains open
+in general. For recent progress on this conjecture, see, e.g., [1–3] and the references therein.
+The literature contains several variations of Stanley’s chromatic symmetric function; some
+references on those different variations include [2, 3, 12, 15, 23, 24]. We particularly point out
+recent work of Crew and Spirkl [10] (a variant in terms of graph polynomials can already be
+found in [22], which in turn was motivated by [9]), who introduced a weighted form of the
+chromatic symmetric function (and so χλG (q, n) is a special evaluation, with the weights given
+                                             q-CHROMATIC POLYNOMIALS                                                          3
+
+
+by λ) and of Loehr and Warrington [19] who conjectured, more strongly, that the principal
+evaluation (1) distinguishes trees; they confirmed this conjecture for all trees with ≤ 17 vertices.
+We offer the following further strengthening, which we have checked for all trees with ≤ 17
+vertices.
+                                                                    e1G (q, x) distinguishes
+Conjecture 1. The leading coefficient of the q-chromatic polynomial χ
+trees.
+   From our construction of χ           eλG (q, x) for general λ, we offered (in a pre-version of this article)
+the natural weakening of Conjecture 1 suggesting that for any pair of non-isomorphic trees S
+and T on d vertices, there exists a vector λ = (λ1 , . . . , λd ) ∈ Zd>0 such that χλS (q, n) ̸= χλT (q, n).
+This weaker conjecture was recently proved [4]; it holds on the level of graphs (not just trees),
+and λ depends only on d.
+   It turns out (as we will see in Corollary 18) that knowing the leading coefficient of the
+q-chromatic polynomial χ           e1G (q, x) is equivalent to knowing the stable principal evaluation
+          2    3
+XG (q, q , q , . . .) of the chromatic symmetric function, and so in this sense Conjecture 1 is
+not new, but we hope it can provide a new avenue to attack various versions of Stanley’s
+tree conjecture. In fact, the stable principal evaluation of the chromatic symmetric function
+                                                                     1
+also appears as the special evaluation χ                 e1G (q, 1−q     ) of the q-chromatic polynomial (Theorem 6).
+In the language of chromatic symmetric functions, this exemplifies that the conjectures that
+XG (x1 , x2 , x3 , . . .), XG (q, q 2 , . . . , q n , 0, 0, . . .), and XG (q, q 2 , q 3 , . . .) can respectively distinguish
+trees are in strict order of strength.
+   Section 3 contains several further structural results for q-chromatic polynomials: deletion–
+contraction musings (Theorems 10 and 11), a combinatorial reciprocity theorem (Theorem
+12), and a formula for χ       eλG (q, x) in terms of the Möbius function of the flats of the given graph
+(Theorem 13). We mostly concentrate on results on the polynomial χ                                 eλG (q, x); there are further
+structural results on the enumeration function χλG (q, n) that are direct consequences of their
+counterparts on the (weighted) chromatic symmetric function side.
+   In Section 4 we give several formulas for χ                         e1G (q, x). One of them naturally suggests an
+analogue of Stanley’s P -partitions [25], moving from posets to graphs: we introduce and study
+G-partitions in Section 5 and show that Conjecture 1 is equivalent to saying that G-partitions
+distinguish trees. Furthermore, we exhibit a connection between G-partitions and the stable
+principal evaluation of the chromatic symmetric function.
+
+                                              2. q-Ehrhart Polynomials
+   Chapoton [7] introduced a weighted generalization of the Ehrhart polynomial of a lattice
+polytope P ⊆ Rd (i.e., P is the convex hull of finitely many integer lattice points in Zd ). We
+briefly sketch this theory and its application to order polytopes, which in turn allows us to
+exhibit a connection to q-chromatic polynomials.
+   Let λ : Zd → Z be a linear form that is nonnegative on the vertices of P and distinguishes
+the vertices of any edge of P , and define
+                                           ehrλP (q, n) :=         ∑       q λ(m) .
+                                                               m∈nP ∩Zd
+4                   ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+The classical Ehrhart polynomial [11] is the specialization ehrλP (1, n). Chapoton [7] proved that
+                       f λ (x) ∈ Q(q)[x], such that
+there is a polynomial ehr   P
+
+
+(2)                                   f λ ([n]q ) = ehrλ (q, n) .
+                                      ehr P            P
+
+                λ
+We refer to ehr
+             f (x) as the q-Ehrhart polynomial with respect to λ. We often denote the linear
+                P
+form λ as a vector (λ1 , . . . , λd ) ∈ Zd , where λj = λ(ej ).
+   Parallel to the classical case, structural results for ehrλP (q, n) follow from studying the
+q-Ehrhart series
+
+(3)                               EhrλP (q, z ) :=   ∑ ehrλP (q, n) z n .
+                                                     n≥0
+
+Chapoton showed that (3) can be written as a rational function whose denominator consists
+of factors 1 − q j z, where j = λ(v ) for a vertex v of P . Furthermore, Chapoton proved the
+reciprocity theorem
+
+                                     f λ (q, [−n]q ) = ehr
+                                                        f λ ◦ 1 , [n] 1 ,
+                                                                      
+(4)                      (−1)dim(P ) ehr P                  P   q           q
+
+
+where P ◦ denotes the (relative) interior of P . The case q = 1 in (4) recovers the classical
+Ehrhart–Macdonald reciprocity theorem [5, 20].
+  Given a poset Π = ([d], ⪯), the order polytope O(Π) is the lattice polytope
+
+                    O(Π) := (x1 , . . . , xd ) ∈ [0, 1]d : xi ≤ xj if i ⪯ j .
+                                
+
+
+Order polytopes were introduced by Stanley [27]; they contain much information about a given
+poset and have provided important examples in polyhedral geometry.
+   Since all vertices of O(Π) are 0/1-vectors, EhrλO(Π) (q, z) can be written as a rational function
+with factors 1 − q j z in the denominator where j is a sum of some of the entries of λ. Chapoton’s
+genericity condition means for order polytopes that the coordinates of λ are positive, which we
+assume from now on. We also note the following corollary, which we record for future purposes.
+
+                                                                    f λ (x) are polynomials
+Lemma 2. Let Λ := λ1 + λ2 + · · · + λd . The coefficients of [Λ]q ! ehr O(Π)
+in q.
+
+  Kim and Stanton [17, Corollary 9.7] gave the following (equivalent) formulas for the case
+when λ = 1:
+
+                                                ∑ q comaj(σ) z des(σ)
+                                              σ∈L(Π)
+                        Ehr1O(Π) (q, z ) =
+                                         (1 − z)(1 − qz ) · · · (1 − q d z )
+                                                                            
+                           1                    comaj(σ) n + d − des(σ)
+(5)                     ehrO(Π) (q, n) = ∑ q                                    ,
+                                        σ∈L(Π)
+                                                                    d         q
+                                           q-CHROMATIC POLYNOMIALS                                                 5
+
+
+where L(Π) is the set of linear extensions of Π and, writing a given linear extension σ as a
+permutation of [d], and 1
+                              Des(σ) := {j : σ(j + 1) < σ(j)},
+                                            des(σ) := | Des(σ)|, and
+                                          comaj(σ) :=       ∑       (d − j).
+                                                         j∈Des(σ)
+See [5, Chapter 6] for details on the interplay of linear extensions of a poset, their descent
+statistics, and the arithmetic of order polytopes.
+   Given a graph G, let A(G) denote the set of acyclic orientations of G; each acyclic orientation
+ρ naturally induces a poset, which we denote Πρ . There is a well-known connection (essentially
+going back to [26]) between the chromatic polynomial of a given graph G and the Ehrhart
+polynomials of the order polytopes of the acyclic orientations of G. In the language of
+q-chromatic polynomials and q-Ehrhart polynomials, it reads as follows.
+Lemma 3. The q-chromatic polynomial with respect to λ equals
+                                 χλG (q, n) =        ∑ ehrλO(Π ) (q, n + 1) .
+                                                                    ρ
+                                                                        ◦
+                                                  ρ∈A(G)
+
+Proof. We follow the philosophy of inside-out polytopes [6]. Let d = |V |. We may interpret
+each n-coloring of the vertices of G as a lattice point in the (n + 1)st dilate of the open unit
+cube (0, 1)d (where the jth coordinate is the color of vertex j). Furthermore, every proper
+n-coloring of [d] is a lattice point that is not contained in the graphical hyperplane arrangement
+                                               
+(6)                                  HG := xi = xj : i j ∈ E .
+The regions of (0, 1)d \ HG are precisely the open order polytopes O(Πρ )◦ for ρ an acyclic
+orientation of G. That is, each proper coloring c of G induces an acyclic orientation ρc of G,
+where the edge i j is oriented from i to j if c(i ) < c(j) and from j to i if c(j) < c(i ). Therefore,
+      χλG (q, n) =         ∑            q λ1 c(1)+···+λd c(d) =     ∑               ∑         q λ1 c1 +···+λd cd
+                     proper colorings                             ρ∈A(G) c∈(n+1)O(Πρ )◦ ∩Zd
+                        c:[d]→[n]
+
+                                                            =       ∑ ehrλO(Π ) (q, n + 1) .
+                                                                                ρ
+                                                                                    ◦                              □
+                                                                  ρ∈A(G)
+
+Lemma 4. Suppose f (x) and g(x) are polynomials with coefficients that are rational functions
+in q such that
+                        f ([n]q ) = g([n]q )    for all n ∈ Z>0 .
+Then f (x) = g(x).
+Proof. By our assumptions, the polynomial f (x) − g(x) ∈ Q(q)[x] has infinitely many zeros
+and so must be the zero polynomial.                                                     □
+   1Here we fix a natural labeling of Π, i.e., an order-preserving bijection Π → [d]. The permutation corresponding
+to a given linear extension σ can be read off from this labeling. Unfortunately, there are two different (and
+conflicting) definitions of the comajor index in the literature: the one we use here, and the sum of the ascent
+positions.
+6                ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+  Together with Chapoton’s result (2), Lemmas 3 and 4 prove Theorem 1. In fact, we can
+see more, namely, that the analogue of Lemma 2 holds also for q-chromatic polynomials.
+                                                                        eλG (q, x) are polynomials
+Corollary 5. Let Λ := λ1 + λ2 + · · · + λd . The coefficients of [Λ]q ! χ
+in q.
+                                                     f λ (q, 1 ) (and does so in the case
+  In [7, Section 4.1], Chapoton suggests to compute ehr P   1−q
+when P is an order polytope), as an analogue of computing ehrλP (q, t) in the limit as t → ∞.
+Theorem 6. For any graph G = (V, E),
+                                 
+                        λ      1
+                      χ
+                      eG q,          =       ∑          q ∑v ∈V λv c(v ) .
+                             1−q       proper colorings
+                                                       c : V →Z>0
+
+Consequently,                                 
+                                          1
+                                e1G q,               = XG q, q 2 , q 3 , . . . .
+                                                                              
+                                χ
+                                         1−q
+Example 2. Let G = P2 , the path with 2 vertices, v1 and v2 , and take λ = 1. By Example 1,
+we have
+                                             2q 2 2   2q 2
+                              e1P2 (q, x) =
+                              χ                  x −       x.
+                                            q +1     q +1
+                    1
+Evaluating at x = 1−q , we obtain
+                                  2q 2                          2q 3
+                                                   
+                 1       1                1       1
+               eP2 q,
+               χ              =                −        =                  ,
+                       1−q       q + 1 (1 − q)2 1 − q     (1 − q)2 (1 + q)
+and a quick calculation shows that this equals
+
+                                               ∑          q c(v1 )+c(v2 ) ,
+                                       proper colorings
+                                          c : V →Z>0
+
+confirming Theorem 6 in this case.
+Proof. By Lemma (3),
+                                                                                 
+                                      1                        λ               1
+                         e1G
+                         χ      q,             =    ∑       ehrO(Πρ )◦ q,
+                                                            f                           .
+                                     1−q           ρ∈A(G)
+                                                                              1−q
+
+Chapoton [7, Section 4.1] observed that ehrfλ               1
+                                              O(Πρ )◦ (q, 1−q ) is the generating function of all
+strictly order-preserving maps Πρ → Z>0 , weighted by λ. Thus
+                                    
+                                   1
+                           χ λ
+                           eG q,         =       ∑          q ∑v ∈V λv c(v ) .                □
+                                 1−q       proper colorings
+                                                       c : V →Z>0
+
+  Returning to the computation of χλG (q, n), the case λ = 1 is particularly nice because we
+can employ (5).
+                                           q-CHROMATIC POLYNOMIALS                                               7
+
+
+Corollary 7. For any graph G = (V, E),
+                                                                             
+                                                  ( d+1
+                                                        )−comaj(σ) n + des(σ)
+                    χ1G (q, n)   = ∑       ∑ q       2                           .
+                                  ρ∈A(G) σ∈L(Πρ )
+                                                                        d      q
+
+Proof. We apply (4) and (5):
+                                                                                                         
+                                                                       ( d+1
+                                                                             ) −comaj(σ)   n + des(σ) − 1
+   ehr1O(Πρ )◦ (q, n)   = (−1)   d
+                                     ehr1O(Πρ ) ( q1 , −n)   = ∑ q 2                                         ,
+                                                              σ∈L(Πρ )
+                                                                                                 d         q
+
+where d = |V | = dim(O(Πρ )) = d, and so Lemma 3 finishes the proof.                                             □
+
+  We record a few consequences of the last corollary.
+                                                                                e1G (q, x) equals
+Corollary 8. Given a graph G = (V, E) on d vertices, the leading coefficient of χ
+                                          1
+                                                 ∑
+                                        [d]q ! ρ∈A(G)   ∑ q d+maj(σ) .
+                                                      σ∈L(Πρ )
+
+Proof. The q-binomial coefficient in Corollary 7 can be expressed in terms of the q-integers via
+                   
+         n + des(σ)      [n + des(σ)]q · · · [n]q · · · [n + des(σ) − (d − 1)]q
+                       =
+              d      q                            [d]q !
+                                                                                              
+                            1   
+                                   des(σ)
+                                                                             [n]q − [asc(σ)]q
+                       =         q        [n]q + [des(σ)]q · · · [n]q · · ·
+                         [d]q !                                                    q asc(σ)
+(since (d −1)−des(σ) = asc(σ), the number of ascents of σ), which gives the leading coefficient
+of χe1G (q, x) as
+                     1                    d+1 des(σ)+1  asc(σ)+1
+                            ∑ ∑ q ( 2 )+( 2 )−( 2 )−comaj(σ) .
+                   [d]q ! ρ∈A(G) σ∈L(Πρ )
+
+Using the relation asc σ + des σ = d − 1 again, the exponent simplifies to
+                                                
+              d +1        des(σ) + 1      asc(σ) + 1
+                     +                −                − comaj(σ) = d + maj(σ) .                                 □
+                2             2                2
+Corollary 9. Let G = ([d], E) and express χ1G (q, n) in the form
+                                                            
+                                1                       n+j
+                              χG (q, n) = ∑ βj (q)             .
+                                           j≥0           d q
+
+   (1) Each βi (q) is a polynomial in q with nonnegative coefficients.
+                             d+1                                                                 d+1
+   (2) β0 (q) = |A(G)| q ( 2 ) ; in particular, if G is a tree then β0 (q) = 2d−1 q ( 2 ) .
+   (3) The largest value i for which βi (q) ̸= 0 is d − ξ where ξ is the chromatic number of G.
+       Moreover,
+                             βd−ξ (q) =         ∑       q ∑v ∈V c(v ) .
+                                                     proper colorings
+                                                        c:V →[ξ]
+8                 ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+Remark 1. Corollary 7 gives another way of realizing the largest value j for which βj (q) ̸= 0,
+namely, as the maximal number m of descents in a linear extension of a poset induced by an
+acyclic orientation of G. Therefore, the chromatic number of G is equal to d − m, which is
+one more than the minimal number of ascents in a linear extension of a poset induced by an
+acyclic orientation of G. This fact is known as the Gallai–Hasse–Roy–Vitaver Theorem (see,
+e.g., [8, Theorem 7.17]).
+
+    We also remark that βd−ξ (q) distinguishes between some trees as the next example illustrates.
+
+Example 3. Let T1 be the path of length 3 and let T2 be the star with degree sequence
+(3, 1, 1, 1). We compute
+                                                                      
+                           10 n                        n+1        6 n+2
+                              h i
+             1                          9    8    7
+           χT1 (q, n) = 8q         + (4q + 6q + 4q )         + 2q
+                               4 q                      4 q          4 q
+                                                                           
+             1             10
+                              hni
+                                        9    8    7    n+1       7   5    n+2
+           χT2 (q, n) = 8q         + (5q + 4q + 5q )         + (q + q )         .
+                               4 q                      4 q                4 q
+
+In particular, χ1T1 (q, 2) = 2q 6 while χ1T2 (q, 2) = q 7 + q 5 . However, the coefficient βd−2 (q) is
+not enough to distinguish all non-isomorphic trees on d vertices.
+
+Remark 2. Loebl [18] defines his q-chromatic function Mq (G, n) using the color set {0, 1, . . . , n −
+1}. The shift c(v ) = s(v ) + 1 from his color convention to ours gives
+                                     χ1G (q, n) = q |V | Mq (G, n).
+For a graph G = (V, E) and A ⊆ E, let C(A) denote the set of connected components of
+the spanning subgraph (V, A). For W ∈ C(A), write |W | for its number of vertices. Loebl’s
+inclusion–exclusion formula [18, Theorem 1] therefore takes the following form with our
+convention:
+                         χ1G (q, n) = q |V | ∑ (−1)|A| ∏ [n]q |W | .
+                                             A⊆E            W ∈C(A)
+
+Similarly, [18, Observation 1] gives, for the complete graph Km on m ≤ n vertices,
+                                                           hni
+                               χ1Km (q, n) = m! q m(m+1)/2      .
+                                                            m q
+For m > n, there are no proper n-colorings, and hence χ1Km (q, n) = 0.
+
+                          3. The structure of q-chromatic polynomials
+  As with the classic chromatic polynomial, the q-chromatic polynomial satisfies a deletion–
+contraction relation. Naturally, this is a special case of the deletion–contraction formula for
+Crew–Spirkl’s weighted version of the chromatic symmetric function [10, Lemma 2].
+
+Theorem 10. Suppose G = ([d], E) is a graph, λ = (λ1 , . . . , λd ) ∈ Zd>0 , and e = 12 ∈ E. Then
+                                                        (λ +λ2 ,λ3 ,...,λd )
+                        χλG (q, n) = χλG\e (q, n) − χG/e
+                                                       1
+                                                                               (q, n) .
+                                             q-CHROMATIC POLYNOMIALS                                                   9
+
+
+Proof. As usual, we observe that the proper n-colorings of G are precisely the proper n-colorings
+c of G \ e that satisfy the additional condition c(1) ̸= c(2). Therefore, we may count them
+by counting all proper n-colorings c of G \ e and then removing all such colorings c for which
+c(1) = c(2):
+          χλG (q, n) =          ∑            q λ1 c(1)+···+λd c(d)
+                          proper colorings
+                          c:[d]→[n] of G
+
+                      =          ∑            q λ1 c(1)+···+λd c(d) −             ∑            q λ1 c(1)+···+λd c(d)
+                           proper colorings                                 proper colorings
+                          c:[d]→[n] of G\e                                 c:[d]→[n] of G\e
+                                                                           where c(1)=c(2)
+                                                (λ +λ2 ,λ3 ,...,λd )
+                      = χλG\e (q, n) − χG/e
+                                          1
+                                                                       (q, n) .                                        □
+
+   We observe that a similar computation enables us to express any q-chromatic polynomial
+(for general λ with positive entries) as a linear combination of q-chromatic polynomials with
+λ = 1, via a repeated expansion–addition process as follows. If G = ([d], E) is a graph and
+λ = (λ1 , . . . , λd ) ∈ Zd>0 with λ1 ≥ 2, split the vertex 1 into two vertices 1′ and 1′′ with weights
+λ1 − 1 and 1, respectively. Create the expansion graph exp(G, e) of G at 1 with vertex set
+{1′ , 1′′ , 2, . . . , d} and edge set
+      {1′ i , 1′′ i : i ∈ {2, . . . , d} such that 1i ∈ E} ∪ {i j : i , j ∈ {2, . . . , d} such that i j ∈ E} ,
+and let the addition graph add(G, e) of G at 1 be exp(G, e) with an edge e added between the
+new vertices 1′ and 1′′ . Then
+                                       (λ −1,1,λ ,...,λd )                   (λ −1,1,λ ,...,λd )
+                    χλG (q, n) = χexp(G,e)
+                                    1      2                              1
+                                                              (q, n) − χadd(G,e) 2
+                                                                                                   (q, n) .
+By repeatedly applying this process, we obtain the following result:
+Theorem 11. If G = ([d], E) is a graph and λ = (λ1 , . . . , λd ) ∈ Zd>0 , then there exist graphs
+H1 , . . . , Hℓ on λ1 + · · · + λd vertices and integers k1 , . . . , kℓ such that
+                                                                 ℓ
+                                         χλG (q, n) = ∑ ki χ1Hi (q, n) .
+                                                             i=1
+
+   Our next result extends Stanley’s famous reciprocity theorem for the chromatic polynomial
+to the q-setting. A (not necessarily proper) coloring c of a graph G is compatible with an
+acyclic orientation ρ of G if c (weakly) increases along oriented edges. Stanley [26] proved
+that |χG (−n)| equals the number of pairs of an n-coloring and a compatible acyclic orientation
+of G. In particular, |χG (−1)| equals the number of acyclic orientations of G. This generalizes
+as follows.
+Theorem 12. Given a graph G = (V, E) and λ ∈ ZV>0 , let Λ := ∑v ∈V λv . Then
+                                               
+                    (−1)|V | q Λ χ
+                                 eλG q1 , [−n] 1 = ∑ q ∑v ∈V (G) λv c(v ) ,
+                                                             q
+                                                                         (c,ρ)
+
+where the sum is over all pairs of an n-coloring c and a compatible acyclic orientation ρ.
+10                    ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+Example 4. For λ = 1, the path on 2 vertices has q-chromatic polynomial
+                                                                    2q 2 x 2 − 2q 2 x
+                                             e1P2 (q, x) =
+                                             χ                                        .
+                                                                          1+q
+Therefore,
+                                                            2q −2 x 2 − 2q −2 x   2qx 2 − 2qx
+                        (−q)2 χ
+                              e1P2 ( q1 , x) = q 2                              =
+                                                                1 + q −1             1+q
+and so, e.g.,
+                                                 2q(−q − q 2 )2 − 2q(−q − q 2 )
+           (−q)2 χ
+                 e1P2 ( q1 , −q − q 2 ) =                                       = 2q 4 + 2q 3 + 2q 2 .
+                                                             1+q
+Indeed, this sums q ∑ c(v ) for the six pairs of 2-colorings and compatible acyclic orientations.
+
+
+Proof of Theorem 12. Let d := |V |. We apply Chapoton’s reciprocity result (4) to Lemma 3:
+                                                                                   λ
+                       (−1)d χ
+                             eλG (q, [−n]q ) =                 ∑ (−1)d ehr
+                                                                       f
+                                                                           O(Π ) (q, [−n + 1]q )
+                                                                                               ρ
+                                                                                                   ◦
+                                                           ρ∈A(G)
+                                                                                   λ
+                                                                                                                       
+                                                       =       ∑     (−1)d ehr
+                                                                           f
+                                                                               O(Πρ )
+                                                                                                       1
+                                                                                                       q , [n − 1] q1       .
+                                                           ρ∈A(G)
+
+Therefore,
+                                                                                           λ
+                                                      
+                             eλG
+                       (−1)d χ           1
+                                         q , [−n] q1       =      ∑ (−1)d ehr
+                                                                          f
+                                                                              O(Π ) (q, [n − 1]q ) ρ
+                                                               ρ∈A(G)
+
+(7)                                                        =      ∑ ehrλO(Π ) (q, n − 1) .
+                                                                                  ρ
+                                                               ρ∈A(G)
+
+The integer lattice points in (n − 1)O(Πρ ) can be interpreted as colorings of G using the color
+set {0, 1, . . . , n − 1} that are compatible with ρ, and so (7) equals
+                                                               v ∈V (G) λv (c(v )−1)
+                                                   ∑ q∑                                .                                                  □
+                                                  (c,ρ)
+
+   We conclude this section with one more way of computing q-chromatic polynomials. A flat
+of a given graph G = (V, E) is a subset S ⊆ E such that for any edge e ∈
+                                                                       / S, the subgraph (V, S)
+has strictly more connected components than (V, S ∪ {e}). Geometrically, the intersection HS
+of the hyperplanes of the graphical arrangement HG in (6) corresponding to S forms a flat of
+HG . Let P (S) be the collection of vertex sets of the connected components induced by S,
+and for W ⊆ V and λ ∈ ZV>0 , let
+                                         ΛW := ∑ λv .
+                                                                    v ∈W
+The flats of G form a poset (in fact, a lattice), whose Möbius function helps us compute, again
+via inside-out polytopes [6] (see also [5, Chapter 7]), that
+      χλG (q, n) =      ∑        µ(∅, S) ehrλ(0,1)V ∩HS (q, n + 1) =                       ∑            µ(∅, S)         ∏ q Λ [n]q
+                                                                                                                                C
+                                                                                                                                     ΛC
+                     flats S⊆E                                                     flats S⊆E                        C∈P (S)
+                                      q-CHROMATIC POLYNOMIALS                                                        11
+
+
+                                                                = q ΛV       ∑         µ(∅, S)     ∏ [n]q   ΛC   .
+                                                                          flats S⊆E              C∈P (S)
+
+In particular, for a tree T = (V, E),
+                           χλT (q, n) = q ΛV ∑ (−1)|S|            ∏ [n]q      ΛC   .
+                                                  S⊆E           C∈P (S)
+
+These formulas can be viewed as analogues of [28, Theorem 2.5], where Stanley proves an
+expression for the chromatic symmetric function in the power sum basis.
+  Next, we employ the following trick from [7]: for integers n ≥ 0 and k ≥ 1,
+                                 1 − (1 + qx − x)k
+                                                          = [n]q k .
+                                       1 − qk      x=[n]q
+
+This yields the following formulas for q-chromatic polynomials.
+
+Theorem 13. Given a graph G = (V, E) and λ ∈ ZV>0 ,
+                                                                    1 − (1 + qx − x)ΛC
+                  eλG (q, x) = q ΛV
+                  χ                      ∑        µ(∅, S)    ∏                         .
+                                      flats S⊆E             C∈P (S)
+                                                                          1 − q ΛC
+
+In particular, for a tree T = (V, E),
+                                                                1 − (1 + qx − x)ΛC
+                    eλT (q, x) = q ΛV ∑ (−1)|S|
+                    χ                                       ∏                      .
+                                        S⊆E             C∈P (S)
+                                                                      1 − q ΛC
+
+Remark 3. In the following section, we will study the leading coefficient of this polynomial
+and see that it appears to distinguish trees. This is certainly not true of all other coefficients.
+For example, we can see that any tree on d vertices with the same total vertex weight ΛV has
+the same linear coefficient (and the same constant 0, like the ordinary chromatic polynomial).
+Since
+                                          −ΛC (q − 1)x − Λ2C (q − 1)2 x 2 − · · ·
+                                                              
+                 1 − (1 + (q − 1)x)ΛC
+                                       =                                          ,
+                        1 − q ΛC                         1 − q ΛC
+the only linear terms of χe come from edge subsets S that result in 1 connected component;
+for trees T , the only such set is S = E. Thus, for a tree, the linear coefficient is determined
+only by d and ΛV .
+
+Example 5. Theorem 13 suggests highly structured formulas for certain families of graphs;
+we exercise this for the path Pk on k vertices when λ = 1, in analogy with the chromatic
+symmetric function [29, Exercise 7.47(k)].
+                                         1 − (1 + qx − x)|C|
+   e1Pk (q, x) = q k ∑ (−1)|S|
+   χ                               ∏                |C|
+                                                             = (−q)k ∑ ∏ Φ(q, x, |C|),
+                    S⊆E          C∈P (S)       1−q                  S⊆E C∈P (S)
+
+where
+                                                      1 − (1 + qx − x)j
+                               Φ(q, x, j) := −
+                                                            1 − qj
+12                    ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+and we used the fact that (for a tree) |S| + |P (S)| = |E| + 1. The subsets of E (for the path
+Pk ) are in one-to-one correspondence with the compositions (i.e., ordered partitions) of k, with
+parts given by the sizes of the sets in P (S). Thus
+      ∑ χe1P (q, x) t k = ∑ ∑ ∏ Φ(q, x, |C|) (−qt)k = ∑ ∏ Φ(q, x, m) (−qt)|µ| ,
+            k
+     k≥1                     k≥1 S⊆E C∈P (S)                          µ m∈P (µ)
+
+where the sum is over all nonempty compositions µ, we collect the parts of µ in the multiset
+P (µ), and |µ| is the sum of the parts of µ.
+Example 6. The analogous computation for the star Sk+1 on k + 1 vertices gives
+                                                          k  
+   1                 k+1                                      k
+ χeSk+1 (q, x) = (−q)     ∑ ∏ Φ(q, x, |C|) = (−q) ∑ j Φ(q, x, j + 1) (−x)k−j
+                                                     k+1
+                         S⊆E C∈P (S)                     j=0
+
+and so
+                                                   k  
+                                                       k
+                 ∑    e1Sk+1 (q, x) t k+1
+                      χ                     = ∑ ∑        Φ(q, x, j + 1) (−x)k−j (−qt)k+1
+                k≥0                           k≥0 j=0 j
+                                                                                 
+                                                                         −j      k
+                                            = −qt ∑ Φ(q, x, j + 1) (−x) ∑          (xqt)k
+                                                   j≥0                      k≥j  j
+                                                                            (xqt)j
+                                            = −qt ∑ Φ(q, x, j + 1) (−x)−j
+                                                  j≥0                   (1 − xqt)j+1
+                                                                             j+1
+                                                      j+1                qt
+                                            = ∑ (−1) Φ(q, x, j + 1)                .
+                                              j≥0                     1 − xqt
+
+                        4. The Leading Coefficient of a q-chromatic Polynomial
+  We now focus our attention on the leading coefficient cTλ (q) of χ
+                                                                   eλT (q, x) stemming from
+Theorem 13.
+Corollary 14. Given a tree T = (V, E) and λ ∈ ZV>0 , the leading coefficient of χ
+                                                                                eλT (q, x) equals
+                                                                    1
+                      cTλ (q) = (−1)|V | (q 2 − q)ΛV ∑ ∏               ΛC
+                                                                          .
+                                                     S⊆E C∈P (S) 1 − q
+
+     In particular,
+                                                                               [ΛV ]q !
+                 [ΛV ]q ! cTλ (q) = q ΛV (−1)|V |+ΛV ∑ (1 − q)ΛV −κ(S)
+                                                        S⊆E                 ∏C∈P (S) [ΛC ]q
+(where κ(S) denotes the number of components of the subgraph induced by S) is visibly a
+polynomial in q, as the fraction is a q-multinomial coefficient times a polynomial.
+Remark 4. Deletion–contraction extends to cTλ (q), and we provide a formula here which might
+be helpful for computations. Let l be a leaf of T and
+                                   A := {S ⊂ E : l ∈
+                                                   / e for all e ∈ S}
+                                  B := {S ⊂ E : l ∈ e for some e ∈ S} .
+                                             q-CHROMATIC POLYNOMIALS                                                               13
+
+
+Let T ′ = (V ′ , E ′ ) be the tree with l deleted; we will denote the number of connected components
+induced by S ⊆ E ′ by κ′ (S). We further define λ′ to be the vector λ with lth entry removed,
+and λ+ to stem from λ where we add λl to the entry corresponding to the neighbor of l, with
+corresponding notation Λ+                      ′
+                                W for W ⊆ E . Then
+                             [ΛV ]q !                                 [ΛV ]q !                           ′            [ΛV ′ ]q !
+∑ (1−q)Λ −κ(S) ∏C∈P (S) [ΛC ]q = (1−q)λ −1 [λl ]q [ΛV ]q ! ∑ (1−q)Λ −κ (S) ∏C∈P (S) [ΛC ]q
+             V                                             l
+                                                                                ′
+                                                                                                   V′
+
+S∈A                                                                                 S⊆E ′
+
+and
+                                           [ΛV ]q !                 +     ′      [Λ+V ′ ]q !
+            ∑ (1 − q)ΛV −κ(S)                           = ∑ (1 − q)ΛV ′ −κ (S)                    .
+            S∈B                         ∏C∈P (S) [ΛC ]q   S⊆E ′                ∏C∈P (S) [Λ+  C ]q
+Thus,
+                                                                    [ΛV ]q !                          ′      [ΛV ′ ]q !
+ [ΛV ]q ! cTλ (q) = q ΛV (−1)|V |+ΛV (1 − q)λl −1                                  ∑    (1 − q)ΛV ′ −κ (S)
+                                                                [λl ]q [ΛV ′ ]q ! S⊆E ′                    ∏C∈P (S) [ΛC ]q
+                                                                      +     ′        [Λ+
+                                                                                       V ′ ]q !
+                           + q ΛV (−1)|V |+ΛV      ∑ (1 − q)Λ −κ (S) ∏V′
+                                                                                                +
+                                                  S⊆E ′                            C∈P (S) [ΛC ]q
+                                                [ΛV ]q !                      ′
+                                                                                     
+                                                                                                        λ+
+                                                                                                                
+                      = q λl (q − 1)λl −1                        [ΛV ′ ]q ! cTλ′ (q) − [Λ+       ]
+                                                                                               V′ q ! c T ′ (q)   .
+                                            [λl ]q [ΛV ′ ]q !
+Again, the fraction is a polynomial (via a q-binomial coefficient).
+   We now further focus on the case λ = 1. Corollaries 8 and 14 give the following two (quite
+different) expressions for the leading coefficient.
+                                                                                e1T (q, x) equals
+Corollary 15. Given a tree T = (V, E) on d vertices, the leading coefficient of χ
+                                                                                 1
+                                   cT1 (q) = (q − q 2 )d ∑                 ∏        |C|
+                                                                  S⊆E C∈P (S) 1 − q
+                                                    1
+                                             =            ∑ q d+maj(σ) ,
+                                                  [d]q ! (ρ,σ)
+where the sum ranges over all pairs of (acyclic) orientations ρ of T and linear extensions σ of
+the poset induced by ρ.
+   In Corollary 15, the latter expression for cT1 (q) illustrates that q1d [d]q ! cT1 (q) is a polynomial
+in q with nonnegative coefficients. We provide this expression for all non-isomorphic trees on
+d = 6 vertices in Figure 1.
+Example 7. Continuing Example 5, we return to the path Pk on k vertices. Corollary 15 gives
+                                                           1          k            (1 − q)|C|
+                 cP1k (q) = (q − q 2 )k ∑           ∏         |C|
+                                                                  = q    ∑   ∏            |C|
+                                            S⊆E C∈P (S) 1 − q           S⊆E C∈P (S) 1 − q
+
+and thus
+                                                (1 − q)|C|     k             ((1 − q)qt)m
+           ∑ cP1 (q) t k = ∑ ∑ ∏                       |C|
+                                                           (qt)  = ∑  ∏         1 − qm
+                                                                                          ,
+                                 k≥1 S⊆E C∈P (S) 1 − q
+                  k
+           k≥1                                                     µ m∈P (µ)
+14              ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+                                                               [d]q ! 1
+                                                                     c (q)
+                T                                               qd T
+
+                                    2q 12 + 8q 11 + 18q 10 + 36q 9 + 62q 8 + 78q 7 + 102q 6 +
+                                    102q 5 + 106q 4 + 80q 3 + 62q 2 + 32q + 32
+
+
+
+                                    q 13 + q 12 + 10q 11 + 16q 10 + 41q 9 + 57q 8 + 81q 7 + 95q 6 +
+                                    108q 5 + 100q 4 + 83q 3 + 59q 2 + 36q + 32
+
+
+                                    4q 12 + 8q 11 + 18q 10 + 42q 9 + 58q 8 + 78q 7 + 92q 6 +
+                                    110q 5 + 98q 4 + 82q 3 + 58q 2 + 40q + 32
+
+
+
+                                    2q 12 + 9q 11 + 20q 10 + 34q 9 + 65q 8 + 77q 7 + 96q 6 +
+                                    104q 5 + 107q 4 + 76q 3 + 62q 2 + 36q + 32
+
+
+
+
+                                    q 13 + 3q 12 + 11q 11 + 18q 10 + 39q 9 + 60q 8 + 78q 7 +
+                                    87q 6 + 110q 5 + 101q 4 + 79q 3 + 59q 2 + 42q + 32
+
+
+
+
+                                    q 14 + 9q 12 + 9q 11 + 20q 10 + 39q 9 + 60q 8 + 72q 7 + 81q 6 +
+                                    112q 5 + 99q 4 + 79q 3 + 58q 2 + 49q + 32
+
+
+       Figure 1. A table of the leading coefficients of the q-chromatic polynomials of
+       the non-isomorphic trees on d = 6 vertices.
+
+
+
+
+where again the sum is over all nonempty compositions µ.
+  This can be rephrased in the language of the classical Lambert series
+
+                                                     xn
+                                  L(q, x) :=   ∑         n
+                                                           .
+                                               n≥1 1 − q
+                                          q-CHROMATIC POLYNOMIALS                              15
+
+
+Namely, summing over all nonempty compositions µ,
+                                           xm       1
+                                 ∑ ∏ 1 − q m = 1 − L(q, x) − 1
+                                 µ m∈P (µ)
+
+yields
+                                                              1
+(8)                             ∑ cP1 (q) t k = 1 − L(q, (1 − q)qt) − 1 .
+                                      k
+                            k≥1
+
+ This, in turn, gives a connection to a different kind of permutation statistics, via Shareshian–
+Wachs’ q-Eulerian polynomial [24]
+                                Ak (q, t) :=     ∑ q maj(σ)−exc(σ) t exc(σ) ,
+                                                σ∈Sk
+
+with the accompanying q-exponential generating function
+                                                xk         (1 − t) expq (x)
+                          1 + ∑ Ak (q, t)             =
+                                k≥1            [k]q !   expq (tx) − t expq (x)
+                           xk
+where expq (x) := ∑k≥0 [k]q ! . We will be interested in the case t = 1, that is, the generating
+polynomial of the statistic maj(σ) − exc(σ), with q-exponential generating function
+                                       xk           − expq (x)            1
+                 1 + ∑ Ak (q, 1)             =      ′
+                                                                     =    exp′ (x)
+                                                                                   .
+                    k≥1               [k]q !   x expq (x) − expq (x)   1−x q        expq (x)
+
+We claim that
+                                                              exp′q (x)
+(9)                                    L(q, (1 − q)x) = x
+                                                              expq (x)
+which proves, via Corollary 15 and (8), that
+
+                                    ∑ q maj(σ) = ∑ q maj(σ)−exc(σ)
+                                   (ρ,σ)               σ∈Sk
+
+where the first sum ranges over all pairs of (acyclic) orientations ρ of Pk and linear extensions
+σ of the poset induced by ρ. Via (8) and (9), we can thus also express
+                                      k
+                              1         t               expq (t)
+                          ∑ cPk (q) q = expq (t) − t exp′q (t) .
+                         k≥1
+
+  To show (9), we use the q-binomial theorem:
+                                             ((1 − q)x)n                        1
+                   expq (x) =      ∑ (1 − q) · · · (1 − q n ) = ∏ 1 − (1 − q)xq k
+                                   n≥0                            k≥0
+
+and so
+          exp′q (x)         (1 − q)xq k                    j
+      x             = ∑                 k
+                                          = ∑ ∑ (1 − q)xq k = ∑ ((1 − q)x)j ∑ q kj
+          expq (x)    k≥0 1 − (1 − q)xq     k≥0 j≥1           j≥1           k≥0
+16                    ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+                              ((1 − q)x)j
+                      = ∑                 = L(q, (1 − q)x) .
+                          j≥1    1 − qj
+
+Example 8. Continuing Example 6 along similar lines, we compute for the star
+                                k                                  k  
+                                   k            1                       k (1 − q)j+1
+    cS1k+1 (q) = (q − q 2 )k+1 ∑            j+1         k−j
+                                                            = q k+1
+                                                                    ∑
+                               j=0 j (1 − q     )(1 − q)            j=0 j  1 − q j+1
+and so
+                                       (1 − q)j+1                                qt(1 − q) j
+                                                                                       
+                                                      k                  1
+         ∑     cS1k+1 (q) t k+1   = ∑         j+1 ∑
+                                                        (qt) k+1
+                                                                 = ∑         j
+                                                                                             ,
+         k≥0                        j≥0 1 − q     k≥j j            j≥1 1 − q      1 − qt
+another Lambert series.
+Remark 5. Corollary 15 immediately distinguishes stars from all other trees: the largest possible
+major index one can obtain from a tree is from the linear extension [1, d, d − 1, . . . , 3, 2], and
+the only tree that realizes this is the star (with acyclic orientation where all edges point out
+from center). Consequently, the degree of [d]q ! cT1 (q) for a star is strictly larger than that of
+any other tree with the same number of vertices. This implies that the chromatic symmetric
+function also distinguishes stars, which is known (see, e.g., [13, 21]).
+
+                                                     5. G-partitions
+  The second formula in Corollary 15 is reminiscent of Stanley’s P -partitions [25] and organically
+suggests an extension of that concept to graphs. We first review the part of Stanley’s theory
+that we will need.
+  Given a poset Π = ([d], ⪯), a strict Π-partition of n ∈ Z>0 is a tuple m ∈ Zd>0 , such that2
+                             d
+                            ∑ mj = n             and         mj < mk whenever j ≺ k .
+                            j=1
+
+Let pΠ (n) denote the number of strict Π-partitions of n, with accompanying generating function
+                                                PΠ (q) := ∑ pΠ (n) q n .
+                                                            n>0
+
+Then by [5, Exercise 6.23],
+                                                                                                 op
+                                  q d ∑σ∈L(Π) ∏j∈Asc σ q d−j              q d ∑σ∈L(Π) q maj σ
+(10)             PΠ (q) =                                           =                                    ,
+                                 (1 − q)(1 − q 2 ) · · · (1 − q d )   (1 − q)(1 − q 2 ) · · · (1 − q d )
+where Asc σ denotes the ascent set of σ, and we define σ op (j) := σ(d + 1 − j). Note that we
+compute ascents and descents as in Section 2: we fix some natural labeling of Π, i.e., an
+order-preserving bijection Π → [d]. The permutation corresponding to a given linear extension σ
+can be read off from this labeling. Viewing a poset as an (acyclic) directed graph, the following
+definition gives the natural analogue for an undirected graph.
+     2Our definition differs from Stanley’s inequalities, but the methodology is the same.
+                                         q-CHROMATIC POLYNOMIALS                                         17
+
+
+   Let G = (V, E) be a graph. A G-partition3 of n ∈ Z>0 is a tuple m ∈ ZV>0 , such that
+                       ∑ mv = n              and         mv ̸= mw whenever v w ∈ E .
+                      v ∈V
+Let pG (n) denote the number of G-partitions of n, with accompanying generating function
+PG (q) := ∑n>0 pG (n) q n .
+Theorem 16. Let G be a graph on d vertices. Then
+                                                                          op
+                                                     q d ∑(ρ,σ) q maj(σ )
+                                  PG (q) =
+                                                 (1 − q)(1 − q 2 ) · · · (1 − q d )
+                                                      d+1
+                                                    q( 2 ) ∑      q − maj(σ)
+                                                              (ρ,σ)
+                                             =                           ,
+                                      (1 − q)(1 − q 2 ) · · · (1 − q d )
+where each sum ranges over all pairs of acyclic orientations ρ of G and linear extensions σ of
+the poset induced by ρ.
+Proof. Since every G-partition is a Πρ -partition for exactly one acyclic orientation ρ of G (and,
+conversely, every Πρ -partition is a G-partition),
+                                             pG (n) =      ∑ pΠ (n)   ρ
+                                                         ρ∈A(G)
+
+and so (10) gives the first formula:
+                                                                                 op
+                                         q d ∑ρ∈A(G) ∑σ∈L(Πρ ) q maj(σ )
+                                PG (q) =                                      .
+                                           (1 − q)(1 − q 2 ) · · · (1 − q d )
+   To see the second formula, we note that each ρ ∈ A(G) has a partner orientation ρ ∈ A(G) in
+which the direction of each edge is reversed. A linear extension σ ∈ L(Πρ ) has the corresponding
+linear extension σ ∈ L(Πρ ) defined via
+                             σ(j) := d + 1 − σ(d + 1 − j) = d + 1 − σ op (j) .
+In particular, j ∈ Des(σ op ) if and only if j ∈ Asc(σ), and so
+                                                   op                 d
+                                      ∑ q maj(σ ) = ∑ q ( )−maj(σ) .  2                                  □
+                                     (ρ,σ)                  (ρ,σ)
+
+   This yields a third equation that can be added to the ones in Corollary 15.
+                                                                                 e1G (q, x) equals
+Corollary 17. Given a graph G = (V, E) on d vertices, the leading coefficient of χ
+                                                  d       
+                               cG1 (q) = q 2 − q PG q1 .
+
+   We can now see Remark 5 through this new lens: e.g., the star graph on d vertices is unique
+with pG (d + 1) = 1. More generally, Corollary 17 implies that Conjecture 1 is equivalent to the
+following.
+Conjecture 2. The G-partition function pG (n) distinguishes trees.
+   3We follow the (somewhat misleading) nomenclature of Stanley—in general, neither P - nor G-partitions are
+partitions, rather they are compositions, i.e., ordered partitions of a given integer n.
+18                ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+  We conclude by making note of the connection between G-partitions and the stable principal
+evaluation XG (q, q 2 , q 3 , . . .) of the chromatic symmetric function. Namely, from first principles
+we can see that
+                                     PG (q) = XG (q, q 2 , q 3 , . . .) .
+We note that this rational generating function is implicit already in Stanley’s work; see,
+e.g., [26, end of Section 1]. This yields one final equation for the leading coefficient that can
+be added to the ones in Corollary 15.
+
+                                                                                 e1G (q, x) equals
+Corollary 18. Given a graph G = (V, E) on d vertices, the leading coefficient of χ
+                                            d                      
+                          cG1 (q) = q 2 − q XG q1 , q12 , q13 , . . . .
+
+
+                                          6. Open Questions
+  A line of open questions emerges concerning the coefficients of the q-chromatic polynomial.
+The classical chromatic polynomial χG (n) is very well studied, and many of its coefficients
+                                                                    e1G (q, x)? For example:
+have nice combinatorial interpretations. Can we generalize these to χ
+     (1) The second coefficient of χG (n) is (negative) the number of edges of G. Can we refine
+         this to a q version, i.e., does the second coefficient of χe1G (q, x) count the number of
+         edges of G, but graded by some property of the edges?
+     (2) Can the same be done for the linear coefficient which, in the classical case, counts the
+         number of acyclic orientations with a unique sink at one fixed vertex? (This is not
+         interesting for trees by Remark 3, but could be interesting for general graphs.)
+     (3) The coefficients of χG (n) are alternating. Can we show that the coefficients of χ    e1G (q, x)
+         are “strongly alternating,” in the sense that the coefficient of x j in [d]q ! · χ
+                                                                                          e1G (q, x) is a
+         polynomial in q with either all nonnegative or all nonpositive coefficients (depending on
+         the parity of d − j)?
+   Finally, as we mentioned in the introduction, there are further structural results and questions
+that stem from viewing χλG (q, n) as an evaluation of a (weighted) chromatic symmetric function.
+It is then natural to ask if there is anything to be gained by zeroing in on the polynomial
+eλG (q, x); for example:
+χ
+     (4) Is there some (interesting) variant of the (3 + 1)-free Conjecture of Stanley and
+                             eλG (q, x)?
+         Stembridge [30] for χ
+     (5) There exist variants of Whitney’s Broken-Circuit Theorem for weighted chromatic
+         symmetric functions; see [10, Lemma 3] and [14, Theorem 6.8]. Do they give rise to a
+                                                                  eλG (q, x)?
+         meaningful broken-circuit result for the coefficients of χ
+
+
+                                              AI disclosure
+   The authors did not use AI or LLM tools for any aspect of this research or the writing of
+this manuscript. SageMath was used for computations.
+                                        q-CHROMATIC POLYNOMIALS                                               19
+
+
+                                                Declarations
+Conflict of Interest. The authors have no relevant financial or non-financial interests to
+disclose
+
+Acknowledgements. We thank Farid Aliniaeifard, José Aliste-Prieto, Ben Braun, Frédéric
+Chapoton, Logan Crew, Serkan Hoşten, Brendan McKay, Alejandro Morales, Rosa Orellana,
+Jianping Pan, Bruce Sagan, John Shareshian, Richard Stanley, Steph van Willigenburg, Ole
+Warnaar, José Zamora, and Tom Zaslavsky for helpful discussions about this work and pointers
+to the literature.
+
+Funding. Andrés R. Vindas-Meléndez is partially supported by the NSF under Award DMS-
+2532321.
+
+Data Availability. Data sets generated for this project are available from the authors upon
+request.
+
+                                                 References
+ 1. Farid Aliniaeifard, Victor Wang, and Stephanie van Willigenburg, Deletion-contraction for a unified Laplacian
+    and applications, Linear Algebra Appl. 691 (2024), 50–95.
+ 2. José Aliste-Prieto, Anna de Mier, Rosa Orellana, and José Zamora, Marked graphs and the chromatic
+    symmetric function, SIAM J. Discrete Math. 37 (2023), no. 3, 1881–1919.
+ 3. José Aliste-Prieto, Anna de Mier, and José Zamora, On the smallest trees with the same restricted
+    U-polynomial and the rooted U-polynomial, Discrete Math. 344 (2021), no. 3, 9 pages, Id 112255.
+ 4. Matthias Beck, Benjamin Braun, and Alvaro Cornejo, Generating functions of q-chromatic polynomials,
+    2025, Preprint (arXiv:2509.22946), to appear in Int. Math. Res. Not.
+ 5. Matthias Beck and Raman Sanyal, Combinatorial reciprocity theorems: An invitation to enumerative
+    geometric combinatorics, Graduate Studies in Mathematics, vol. 195, American Mathematical Society,
+    Providence, RI, 2018.
+ 6. Matthias Beck and Thomas Zaslavsky, Inside-out polytopes, Adv. Math. 205 (2006), no. 1, 134–162.
+ 7. Frédéric Chapoton, q-analogues of Ehrhart polynomials, Proc. Edinb. Math. Soc. (2) 59 (2016), no. 2,
+    339–358.
+ 8. Gary Chartrand and Ping Zhang, Chromatic graph theory, Discrete Math. Appl. (Boca Raton), Boca Raton,
+    FL: Chapman & Hall/CRC, 2009.
+ 9. Sergei V. Chmutov, Sergei V. Duzhin, and Sergei K. Lando, Vassiliev knot invariants. III: Forest algebra and
+    weighted graphs, Singularities and bifurcations. Transl. ed. by A. B. Sossinsky, Providence, RI: American
+    Mathematical Society, 1994, pp. 135–145.
+10. Logan Crew and Sophie Spirkl, A deletion-contraction relation for the chromatic symmetric function,
+    European J. Combin. 89 (2020), 103143, 20.
+11. Eugène Ehrhart, Sur les polyèdres rationnels homothétiques à n dimensions, C. R. Acad. Sci. Paris 254
+    (1962), 616–618.
+12. David D. Gebhard and Bruce E. Sagan, A chromatic symmetric function in noncommuting variables, J.
+    Algebr. Comb. 13 (2001), no. 3, 227–255.
+13. Michael Gonzalez, Rosa Orellana, and Mario Tomba, The chromatic symmetric function in the star-basis,
+    Discrete Math. 349 (2026), no. 2, 28 pages, Id/No 114691.
+14. Darij Grinberg, Generalized Whitney formulas for broken circuits in ambigraphs and matroids, 2023, Preprint
+    (arXiv:1604.03063).
+15. Takahiro Hasebe and Shuhei Tsujie, Order quasisymmetric functions distinguish rooted trees, J. Algebr.
+    Comb. 46 (2017), no. 3-4, 499–515.
+20                  ESME BAJO, MATTHIAS BECK, AND ANDRÉS R. VINDAS-MELÉNDEZ*
+
+
+16. Simon Heil and Caleb Ji, On an algorithm for comparing the chromatic symmetric functions of trees,
+    Australas. J. Comb. 75 (2019), 210–222.
+17. Jang Soo Kim and Dennis Stanton, On q-integrals over order polytopes, Adv. Math. 308 (2017), 1269–1317.
+18. Martin Loebl, Chromatic polynomial, q-binomial counting and colored Jones function, Adv. Math. 211
+    (2007), no. 2, 546–565.
+19. Nicholas A. Loehr and Gregory S. Warrington, A rooted variant of Stanley’s chromatic symmetric function,
+    Discrete Math. 347 (2024), no. 3, Paper No. 113805, 18 pages.
+20. Ian G. Macdonald, Polynomials associated with finite cell-complexes, J. London Math. Soc. (2) 4 (1971),
+    181–192.
+21. Jeremy L. Martin, Matthew Morin, and Jennifer D. Wagner, On distinguishing trees by their chromatic
+    symmetric functions, J. Combin. Theory Ser. A 115 (2008), no. 2, 237–253.
+22. Steven D. Noble and Dominic J. A. Welsh, A weighted graph polynomial from chromatic invariants of knots,
+    Ann. Inst. Fourier (Grenoble) 49 (1999), no. 3, 1057–1087, Symposium à la Mémoire de François Jaeger
+    (Grenoble, 1998).
+23. Brendan Pawlowski, Chromatic symmetric functions via the group algebra of Sn , Algebr. Comb. 5 (2022),
+    no. 1, 1–20.
+24. John Shareshian and Michelle L. Wachs, Chromatic quasisymmetric functions, Adv. Math. 295 (2016),
+    497–551.
+25. Richard P. Stanley, Ordered structures and partitions, American Mathematical Society, Providence, R.I.,
+    1972, Memoirs of the American Mathematical Society, No. 119.
+26.         , Acyclic orientations of graphs, Discrete Math. 5 (1973), 171–178.
+27.         , Two poset polytopes, Discrete & Computational Geometry 1 (1986), no. 1, 9–23.
+28.         , A symmetric function generalization of the chromatic polynomial of a graph, Adv. Math. 111
+    (1995), no. 1, 166–194.
+29.         , Enumerative combinatorics. Vol. 2, second ed., Cambridge Studies in Advanced Mathematics, vol.
+    208, Cambridge University Press, Cambridge, 2024, With an appendix by Sergey Fomin.
+30. Richard P. Stanley and John R. Stembridge, On immanants of Jacobi–Trudi matrices and permutations
+    with restricted position, J. Combin. Theory Ser. A 62 (1993), no. 2, 261–279.
+
+     Department of Mathematics, San Diego Miramar College
+     Email address: ebajo@sdccd.edu
+
+     Department of Mathematics, San Francisco State University
+     Email address: mattbeck@sfsu.edu
+
+     Department of Mathematics, Harvey Mudd College
+     Email address: avindasmelendez@g.hmc.edu
+

@@ -1,0 +1,1 @@
+{"id":"","confidence":"medium","why":"No listed paper is identified as first posing #643. The closest match, arXiv:1601.03511, concerns the signless Laplacian ratio q/R, not the adjacency bound R ≥ λ₂ + 1."}

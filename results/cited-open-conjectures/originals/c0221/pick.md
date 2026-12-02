@@ -1,0 +1,1 @@
+{"id":"","confidence":"high","why":"Bergeron, Borie and Thiéry first posed the G(m,n) conjecture for arbitrary ℓ as Conjecture 1.1 in “Deformed Diagonal Harmonic Polynomials for Complex Reflection Groups,” which is not listed."}

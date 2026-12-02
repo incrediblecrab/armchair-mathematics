@@ -1,0 +1,1 @@
+{"id":"arXiv:2601.21496","confidence":"high","why":"The type A₃ paper poses the seed-independence question for both log-concavity and unimodality; Chen–Huang–Sun’s earlier conjecture concerns log-concavity alone."}

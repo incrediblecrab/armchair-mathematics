@@ -1,0 +1,1 @@
+{"id":"arXiv:2205.06464","confidence":"high","why":"Conjecture 1.4 cites Conjecture 1 of Francis, Illickan, Jose and Rajendraprasad’s Disjoint Total Dominating Sets in Near-Triangulations as its source."}
