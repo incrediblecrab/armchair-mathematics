@@ -87,3 +87,42 @@ Gate output on GitHub Actions (December 2, 2026): 16 of 16 checks passed.
 Problem (4), the natural learner, Ldim(Int_m) and N(m) are due to Miit Daga and Swarna Priya Ramu. The failure at m = 24 was found by an automated search and checked by hand.
 
 Found by the arXiv sweep (../arxiv-sweeps/) and checked by hand; not refereed.
+
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `LearnerMistakeMean/Main.lean` states problem (4) at one m as `LearnerMean.Problem4At m`, built from the paper's own definitions:
+
+- **The domain.** [m] is `Fin m`, relabelled by x ↦ x − 1. Int_m is the empty labelling together with every interval {a, …, b}.
+- **Ldim.** It is defined by the recursion of Fact 7 (`Shatters`, `ldim`).
+- **Learners.** A learner is any deterministic function from the history of labelled examples and the next point to a prediction.
+- **The worst-case bound.** "At most d mistakes against every adversary" (`MistakeBound`) means at most d mistakes for every target in Int_m and every duplicate-free sequence of points. For a deterministic learner, every play of an adaptive adversary is of this form.
+- **The mean.** `mean` averages the mistakes over all targets in Int_m and all permutations of the domain.
+- **The natural learner.** `natural` is written from the page-21 text, counting the remaining endpoint candidates. It agrees with the authors' code: their exact natural-learner mean for m ≤ 7 matches the gate, and the Lean totals evaluated by brute force at m = 4 and 5 match it too.
+
+It proves `LearnerMean.not_problem4At_24 : ¬ Problem4At 24` and `LearnerMean.not_problem4 : ¬ Problem4`, where `Problem4 : ∀ m, Problem4At m` is the "for every m" of the problem. The proof has six parts:
+
+- **Adversary forcing.** If the consistent targets shatter to depth r, every learner can be forced into r more mistakes.
+- **Orders.** A sum over permutations equals a sum built by choosing the first point and then ordering the rest.
+- **Backward induction.** Any potential on histories that satisfies the one-step inequality bounds the total mistakes, over targets and orders, of every learner that keeps the worst-case bound. The same induction gives an upper bound for a fixed learner.
+- **Version spaces of intervals.** After any history they are described exactly, and the uncertain points correspond one to one with the moves of the abstract dynamic programme on gap multisets and (kL, kR) states.
+- **The dynamic programme.** Its m = 24 tables are certified level by level by `decide +kernel`, and its recursion, budget monotonicity and root values are proved:
+  - natural total 579635631078424015011840000 = 62525381384/20145286161 · 301 · 24!;
+  - constrained minimum at budget 7 = 580887626057296656924672000 = 2506417370713/805811446440 · 301 · 24!.
+  The tables are produced as literal definitions while the file is elaborated, by a small command that evaluates the programme. No proof depends on that evaluation: each table is checked against the recursion by the kernel.
+- **Assembly.**
+  - ldim(Int₂₄) ≤ 7, because the budget-7 programme is feasible exactly when there is no shattering to depth 8.
+  - The natural learner's total is at most the first number.
+  - Every learner with at most 7 mistakes has a total of at least the second number.
+
+`LearnerMistakeMean/Audit.lean` fails the build if either theorem depends on `sorryAx` or on an axiom other than the three standard ones. The audit output on GitHub Actions (lean-sandbox.yml on main, December 2, 2026), for the single-file version with identical content:
+
+```
+LearnerMean.not_problem4At_24 depends on: [propext, Classical.choice, Quot.sound]
+LearnerMean.not_problem4 depends on: [propext, Classical.choice, Quot.sound]
+```
+
+What the Lean does not cover:
+
+- Randomising learners. The written argument that a randomising learner whose bound holds surely does no better is not formalised. The Lean statement quantifies over deterministic learners only.
+- The expected-loss reading of Section 9.
+- m = 25 and 26.
