@@ -46,7 +46,7 @@ By 8:45 AM three of the six verifier-confirmed counterexamples had failed the ha
 
 ## Hand checks
 
-[hand-checks.md](hand-checks.md) records each verifier-confirmed counterexample checked by hand against the rendered source, recomputed with independent code on the sandbox, and searched for prior work. Three survived and have their own folder with an exact gate: [De Loera–McAllister, types C₃ and C₄](../de-loera-mcallister-lr-quasipolynomial/) (c0035), [alternating words and deletion-channel entropy](../alternating-word-entropy/) (c0105) and [Saegusa's Conjecture 23 as printed in arXiv:2610.36127v1](../saegusa-trace-minimal/) (c0110; the original paper was unreachable). c0061 refuted only the citing paper's paraphrase of Stanley's conjecture and counts as an invalid input.
+[hand-checks.md](hand-checks.md) records each verifier-confirmed counterexample checked by hand against the rendered source, recomputed with independent code on the sandbox, and searched for prior work. Of the first eight claims, one is new and survives the hand check: [De Loera–McAllister, types C₃ and C₄](../de-loera-mcallister-lr-quasipolynomial/) (c0035), Lean pending; and one more, c0413 (integral quandle-ring idempotents), is being written up with a Lean proof. Three were already known: [alternating words and deletion-channel entropy](../alternating-word-entropy/) (c0105, posted November 19, 2026 in mxym/math), [Saegusa's Conjecture 23 as printed](../saegusa-trace-minimal/) (c0110, by complements from arXiv:2610.39461) and c0599 (Petingi–Rodríguez, refuted in arXiv:2610.39461). Three refuted only a citing paper's restatement that dropped a hypothesis (c0061, c0399, c0522).
 
 ## Files
 

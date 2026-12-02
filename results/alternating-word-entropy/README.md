@@ -1,4 +1,6 @@
-# Alternating received words do not maximize the posterior entropy for three deletions
+# Already known: alternating received words do not maximize the posterior entropy for three deletions
+
+**Already known.** The same counterexample (the same word at n = 64, k = 3, the same margin) was posted on November 19, 2026 by Yongxian Zhang in the public repository [mxym/math, pull request #158](https://github.com/mxym/math/pull/158), AI-assisted and unreviewed. Our pipeline found it independently on December 2, 2026, two weeks later. This folder is kept as an independent recomputation; it claims nothing new.
 
 **In plain words:** A uniformly random binary string loses exactly k of its symbols in transmission, and the receiver sees the remaining n symbols, y. How uncertain is the receiver about what was sent? The uncertainty is measured by the entropy of the posterior on the possible inputs. Each input x is weighted by the number of ways y sits inside it as a subsequence. Since 2015 it has been conjectured that the alternating strings 0101… and 1010… are the received words that leave the most uncertainty. This is proved for one and two deletions. For three deletions it fails at n = 64: the word (01)^16 (10)^16, which is alternating except for a doubled 1 in the middle, has posterior entropy 15.5311827 bits, against 15.5310641 bits for (01)^32. The margin is tiny, about 1.19 × 10⁻⁴ bits, but the comparison is exact.
 

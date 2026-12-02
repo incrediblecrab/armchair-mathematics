@@ -21,15 +21,15 @@ Verdicts:
 | Run | Conjecture, where cited | Verdict |
 |---|---|---|
 | c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | HOLDS (survived an adversarial check; a smaller C₃ triple fails the same way) |
-| c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | HOLDS (very small margin; also refutes that paper's own Conjecture 6.2) |
-| c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | HOLDS against the wording printed in 2610.36127v1; Saegusa's original paper could not be read |
+| c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | KNOWN (the same word and length were posted on November 19, 2026, in the public repository mxym/math, pull request #158; also refutes the citing paper's own Conjecture 6.2) |
+| c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
 
-Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already known. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
+Two items hold outright, with no prior record found: c0035 and c0413. Three are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), and c0105 from a public repository note. The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
 ## Verified by hand
 
@@ -95,6 +95,11 @@ Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already 
       - This triple lies inside DM06's own C₃ range (entries up to 50, 60, 80). Such triples are rare, though (9 in 59621 here), and DM06 does not say how its "many hundreds" of B/C/D examples were chosen.
       - So the most likely explanation is sampling. That is an inference: the paper does not describe its selection.
     - *Outcome.* The verdict stays HOLDS. The same failure also occurs in a smaller C₃ triple. A C₃ counterexample with entries at most 3 is very elementary, which makes it more likely that someone has met it unpublished; the web search found nothing. This should be checked with McAllister before any headline.
+  - *Novelty re-checked December 2, 2026 (second pass, at the coordinator's request).* Nothing changes; the verdict stays HOLDS.
+    - Semantic Scholar lists no citations of 2610.42038. Of the citations of DM06 since June 2026, the only relevant one is Garber–Pak–Slonim, "On stretched Kostka polynomials" (arXiv:2611.18973, November 13, 2026). It is type A only: §8.1, rendered page 12, calls positivity of stretched Kostka and LR polynomials "the main open problem" and mentions no B/C/D failure.
+    - An arXiv abstract search for stretched Clebsch–Gordan coefficients found nothing new.
+    - A web search found no report of a negative coefficient in types B/C/D.
+    - A GitHub issue and PR search for "De Loera McAllister stretching" and "stretched Clebsch-Gordan" found nothing relevant. It was rate-limited after those queries.
 
 - **c0105, arXiv:2611.01064v1 (Ma and Zhang, posted October 31, 2026), §1. The conjecture is due to Atashpendar, Roscoe and Ryan (2015), as restated in arXiv:1802.00703v2.**
   - *Statement in the original.* Read from rendered page 2 of 1802.00703v2: "in the same work it is conjectured that the constant subsequences consisting of all 1's or all 0's … and the alternating 1's and 0's (i.e., x = 1010… and x = 0101…), minimize and maximize the said entropy, respectively."
@@ -128,6 +133,13 @@ Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already 
     - The web search found only the k = 1 and k = 2 resolutions, and a preregistered k = 2 problem (the-omega-institute/trureturing issue #19173).
     - Atashpendar et al. (arXiv:1807.11609, page 10) still call the maximization open.
     - Nothing reports a failure of the alternating maximizer.
+  - *Novelty re-checked December 2, 2026 (second pass). The verdict changes to KNOWN (public repository note, not a paper).* The same counterexample was published on November 19, 2026, by Yongxian Zhang (GitHub `mxym`), in the public repository mxym/math (pull request #158, "Three deletions: a 64-bit counterexample to alternating Shannon maximality", merged the same day; folder `research/three-deletion-entropy-counterexample/`).
+    - It uses the same word (01)^16(10)^16 at received length 64 with three deletions, and gives the advantage as "strictly between 45/383240 and 46/383240 bits", consistent with the 1.19 × 10⁻⁴ bits found here.
+    - It is presented as disproving the deletion half of Ma–Zhang's Conjecture 6.2. It is AI-assisted and not peer-reviewed, and I read only its README, SOURCES and pull-request text. I ran none of its code.
+    - Separately:
+      - the-omega-institute/trureturing issue #26534 (November 4, 2026) preregisters Conjecture 6.2 without a result;
+      - Semantic Scholar lists no citations of 2611.01064;
+      - arXiv has nothing newer on three-deletion entropy.
 
 - **c0110, arXiv:2610.36127v1 (posted October 26, 2026), Conjecture 23, attributed to T. Saegusa, Discrete Math. 308 (2008) 4298–4303.**
   - *Statement as printed.* Read from rendered page 6: "Conjecture 23 (Saegusa [16]). In each nonempty set R_{n+k}(2n) where k ∈ {2, …, n − 1}, the graph E_{n−k} ∧ S(n + k, 2k) is trace-minimal." The definitions:
@@ -167,6 +179,15 @@ Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already 
     - Only version 1 of 2610.36127 exists.
     - lefttosolve.com/p/arxiv-2610.36127 returns 404. `statements/arxiv-2610.36127.lean` returns 404 in open-math-agents, and no pull request mentions the id. The check of `proofs/` was rate-limited.
     - A web search for Saegusa's conjecture and trace-minimal counterexamples found only 2610.36127 itself and the related arXiv:2510.02548, which does not mention the conjecture.
+  - *Novelty re-checked December 2, 2026 (second pass, at the coordinator's request). The verdict changes to KNOWN, by complementation.* Chen, Gong, Lu, Tu and Yuan, arXiv:2610.39461v1 (October 29, 2026; only version; read on rendered pages 1–3 and 7, with the rest of the text searched), is about maximizing triangles in k-regular graphs. It cites neither 2610.36127, Saegusa, Ábrego et al. nor trace-minimality. Its reference list has 25 entries and none of these. But by complementation it contains exactly this refutation:
+    - *The translation.* For graphs in R_d(N), τ(G) + τ(Ḡ) = C(N, 3) − Nd(N − 1 − d)/2 is constant (Goodman). Here C(144, 3) − 144·95·48/2 = 159024, and indeed 107136 + 51888 = 159024. So minimizing a₃ = 6τ in R₉₅(144) is the same as maximizing τ in R₄₈(144).
+    - The complement of H = K₄₈,₄₈,₄₈ minus a perfect matching is three K₄₈ joined by a perfect matching. That is the paper's Construction 5.1, G_k with k = 48 (page 7).
+    - The complement of E₄₉ ∧ S is K₄₉ ∪ S̄, with S̄ 48-regular on 95 = 2k − 1 vertices.
+    - So "H precedes every E₄₉ ∧ S at a₃" is the statement τ₄₈(144) > τ₄₈(95) + C(49, 3). That is Theorem 1.3 (page 2), which holds for every even k ≥ 18.
+    - Their Lemma 5.2 ("Let d ≥ 16 be even. Every d-regular graph G on 2d + 3 vertices satisfies τ(G) ≥ 3d/2 + 3"), at d = 46, gives τ(S) ≥ 72. That is exactly the threshold needed here (τ(S) > 71); the argument above gave 78.
+    - Consequently Saegusa's Conjecture 23, as printed, fails for every n divisible by 3 with n ≥ 27 (k = n/3 − 1, from even k_theirs = 2n/3 ≥ 18). That is a wider range than this file's own n ≥ 54.
+    - Caveat: the paper never mentions trace-minimal graphs, so the refutation of Conjecture 23 is implicit there. A note pointing this out would be new as a remark, not as mathematics.
+  - *Other citing work.* Semantic Scholar lists no citations of 2610.36127. An arXiv abstract search for "trace-minimal" finds nothing after 2610.36127. A web search and a GitHub issue search for Saegusa or trace-minimal counterexamples found nothing; the GitHub search was rate-limited after a few queries.
 
 - **c0061, arXiv:2610.41155v1 (Bhattacharya, Dai, Hou and Tong, posted October 30, 2026), §1.3. The conjecture is Stanley's, in a comment on MathOverflow question 190646 (Makhlin, December 2014).**
   - *Statement in the citing paper.* Read from rendered page 3: "In a MathOverflow post [Mak] I. Makhlin conjectured that P_λ(−t) is monomial positive when λ_i − λ_{i+1} ≥ 2 for all i < ℓ(λ). R. Stanley conjectures in a response in that same post that in fact under those conditions P_λ(−t) is Schur positive."
@@ -297,7 +318,7 @@ Four items hold outright: c0035, c0105, c0110 and c0413. One, c0599, is already 
 
 Nothing else in this folder was edited. If the run records are updated:
 
-- c0035, c0105 and c0110 can be listed as verified by hand.
+- c0035 can be listed as verified by hand. c0105 and c0110 are verified by hand but already known (see their novelty lines).
 - c0105 also refutes the citing paper's Conjecture 6.2.
 - c0110 should carry the caveat that Saegusa's original wording has not been read.
 - c0522 should not be listed as a counterexample: its witness is disconnected.
