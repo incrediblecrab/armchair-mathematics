@@ -1,4 +1,6 @@
-# Infinite q-log-convexity of Chen's longest-increasing-subsequence and crossing-number polynomials
+# Already known: Chen's infinite q-log-convexity conjectures fail at the third iterate
+
+**Already known.** Both conjectures were disproved by Dylan Z. Liu, *Two counterexamples to infinite q-log-convexity conjectures of Chen*, [Zenodo record 23448071](https://zenodo.org/records/23448071) (deposited October 18, 2026; the record's own date is October 11, 2025). Liu uses the same certificate: the third log-convexity transform at index 5 has degree 34 and a negative leading coefficient, −32 for permutations and −14224 for matchings, computed from the three highest coefficients of seven consecutive polynomials via the hook-length formula. We found the failure independently on December 2, 2026; this folder is kept as an independent recomputation and claims nothing new. The misprint noted below in Chen's printed table is our own observation.
 
 **In plain words:** In 2008 William Y. C. Chen guessed that two lists of polynomials, one counting shuffles of a deck by their longest rising run and one counting ways to pair up points by how tangled the pairs are, pass a test of "smooth growth" no matter how many times the test is repeated. A computer check finds that both lists fail the test the third time it is applied, already for small decks and few points. So both guesses are false as stated.
 
