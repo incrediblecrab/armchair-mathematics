@@ -11,6 +11,7 @@ the longest path is found by exhaustive search for K_{4,9} and K_{4,10} and boun
 alternation argument. Then planted defects. Exit 0 only if every check passes.
 """
 import sys
+from pathlib import Path
 from fractions import Fraction
 
 OK = []
@@ -160,6 +161,12 @@ def main():
     agree = all((t >= threshold_fraction(n, d, k)) == meets_threshold_integer(t, n, d, k)
                 for k in range(3, 40) for d in range(max(k, 2), 40) for n in range(d + 1, d + 30, 7) for t in range(0, 30))
     check("plant: the two threshold computations agree on a grid of (n, d, k, theta) values", agree)
+
+    # ---- the k = 4..8 witnesses and the k <= 3 double stars, by src/witnesses.py (exact fractions, exhaustive longest path)
+    import subprocess
+    w = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "witnesses.py")], capture_output=True, text=True)
+    check("src/witnesses.py exits 0 and confirms every K_{a,d} row with k >= 9 is a counterexample",
+          w.returncode == 0 and "all K_{a,d} rows with k>=9 are counterexamples: True" in w.stdout)
 
     print("%d of %d checks passed" % (sum(OK), len(OK)))
     print("ALL CHECKS PASSED" if all(OK) else "SOME CHECK FAILED")

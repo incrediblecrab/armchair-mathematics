@@ -24,9 +24,31 @@ Every path in a bipartite graph alternates sides, so a path in K_{4,9} has at mo
 
 The failure is not confined to k = d. For every k from 9 to 29, the graph K_{⌊(k−1)/2⌋, k+1} with d = k+1 meets the hypothesis and has no P_{k+1}, because its longest path has 2⌊(k−1)/2⌋ + 1 ≤ k vertices. The first of these is K_{4,10} at k = 9: θ₊ = 4 and the threshold is 24/7.
 
-The statement as printed also fails in a degenerate way for k = 5 and 6. There ⌊(k−3)/4⌋ = 0 and the threshold is just 2, so K_{2,5} (n = 7, d = k = 5) already fails: it has two vertices of degree 5, and its longest path has 5 vertices, not 6. The authors probably did not intend that range, since their motivation, Question 1.6, was disproved for k ≥ 7. The witnesses above are the first in this complete bipartite family with ⌊(k−3)/4⌋ ≥ 1. For k = 7 and 8, the members K_{⌊(k−1)/2⌋, k} and K_{⌊(k−1)/2⌋, k+1} stay below the threshold. We did not search k = 7 or 8 beyond that.
+The statement as printed also fails in a degenerate way for k = 5 and 6. There ⌊(k−3)/4⌋ = 0 and the threshold is just 2, so K_{2,5} (n = 7, d = k = 5) already fails: it has two vertices of degree 5, and its longest path has 5 vertices, not 6. The authors probably did not intend that range, since their motivation, Question 1.6, was disproved for k ≥ 7. No complete bipartite graph works for k = 7 or 8; other graphs do (next section).
 
-**How close this is to known work.** The threshold in Conjecture 1.7 is exactly the lower bound for connected graphs that Binlong Li, Jie Ma and Bo Ning prove in Proposition 5.2 of [arXiv:2102.04367](https://arxiv.org/abs/2102.04367). They built it for large n, and the conjecture proposes that it is tight for every n > d ≥ k. The witnesses here live in the small range d < n < 2d. There the graph K_{⌊(k−1)/2⌋} joined to an independent set, which is the extremal graph H_{d,k} of the same paper, and its bipartite relative K_{⌊(k−1)/2⌋, n−⌊(k−1)/2⌋} have ⌊(k−1)/2⌋ high-degree vertices and no P_{k+1}. That count is more than the conjecture allows. So the counterexample follows quickly from known constructions, and the conjecture was probably meant for large n. What is new here is only the observation that the statement as printed is false.
+## Exactly which k: false for every k ≥ 4, true for k ≤ 3
+
+Write m = ⌊(k−3)/4⌋. For all admissible n, d, k the threshold equals 2 + m·d·(n−1)/(d² − d + m), so θ₊ meets it exactly when (θ₊ − 2)(d² − d + m) ≥ m·d·(n−1). Equality already refutes the conjecture, whose hypothesis is "≥".
+
+- **k ≥ 9, every d ≥ k** [written, Lean]: K_{a,d} with a = ⌊(k−1)/2⌋ and n = a + d. Here θ₊ = a, and every path has at most 2a + 1 ≤ k vertices because the sides alternate. The inequality reduces to Δ = (a−2−m)(d²−d) − m(a(d−1)+2) > 0, checked by residue of k mod 4. For k ≡ 1, 2 (mod 4), a = 2m+2 and Δ = m(d−2m−3)d + 2m². For k ≡ 3, 0 (mod 4), a = 2m+1 with m ≥ 2, and Δ = (m−1)(d−4m−3)d + (2m+1)(m−2)d + m(2m−1). Both are positive because d ≥ k.
+- **k = 7, 8** [written; computation]: K_{2,t} with d − 2 pendant leaves on each of the t vertices, t ≥ d. Then θ₊ = t + 2 and n = 2 + t(d−1). A leaf can only end a path and K_{2,t} has paths of at most 5 vertices, so every path has at most 7 vertices. With m = 1 the inequality is t ≥ d. The smallest instance is k = d = 7, t = 7, n = 44, with θ₊ = B = 9. For k = 8 there is a 14-vertex witness (d = 8): a triangle joined to 6 independent vertices, one of which carries 5 pendant leaves. It has θ₊ = 4 > 218/57 and paths of at most 8 vertices.
+- **k = 4, 5, 6** [written, Lean]: the double star, two adjacent centres each with d − 1 leaves (n = 2d). It has θ₊ = 2 equal to the threshold 2 and paths of at most 4 vertices. Lean checks the double star for k = 4 (d = 4, n = 8) and K_{2,k} for k = 5, 6.
+- **k = 1, 2, 3: the conjecture holds** [written]. For k = 1 and 2, every connected graph on n > d ≥ k vertices contains P₂ and P₃. For k = 3 the threshold is 2. A connected graph on n ≥ 4 vertices without P₄ is a star: a triangle plus one more vertex gives P₄, and a tree without P₄ has diameter at most 2. A star has θ₊ ≤ 1 < 2.
+
+An exact SAT search (`src/sat_search.py` and `src/sat_search_long.py`, run on sandbox.yml with python-sat; outputs in `results/`) found the largest θ₊ over all connected P_{k+1}-free graphs for small cases [computation; not rerun by the gate, which takes too long for CI]. For k = d = 7 and every n ≤ 14, no counterexample exists. Whether one exists for 15 ≤ n ≤ 43 is open. For k = d = 8 the smallest counterexample has n = 14, and for k = d = 9 it has n = 10 (K₄ joined to 6 independent vertices).
+
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `GanTanHuang/General.lean` states Conjecture 1.7 as a `Prop`: a `SimpleGraph` on `Fin n`, `Connected`, θ₊ as the number of vertices with `degree ≥ d`, the threshold over ℚ with the floor as printed, and a path on k+1 vertices as a `Walk` with `IsPath` and `length = k`. It proves:
+
+- `not_conjecture17At`: the conjecture fails for every k ≥ 9.
+- `counterexample_all_d`: K_{⌊(k−1)/2⌋, d} works for every d ≥ k.
+- `not_conjecture17At_of`: the conjecture fails for every k ≥ 4 except 7 and 8.
+- `not_conjecture17`: the conjecture is false.
+
+`GanTanHuang/K49.lean` checks K_{4,9} on its own. `GanTanHuang/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. All of them use exactly those three. The k = 7, 8 witnesses and the k ≤ 3 proof are not formalised.
+
+**How close this is to known work.** The threshold in Conjecture 1.7 is exactly the lower bound for connected graphs that Binlong Li, Jie Ma and Bo Ning prove in Proposition 5.2 of [arXiv:2102.04367](https://arxiv.org/abs/2102.04367). They built it for large n, and the conjecture proposes that it is tight for every n > d ≥ k. The witnesses here live in the small range d < n < 2d. There the graph K_{⌊(k−1)/2⌋} joined to an independent set, which is the extremal graph H_{d,k} of the same paper, and its bipartite relative K_{⌊(k−1)/2⌋, n−⌊(k−1)/2⌋} have ⌊(k−1)/2⌋ high-degree vertices and no P_{k+1}. That count is more than the conjecture allows. So the counterexample follows quickly from known constructions, and the conjecture was probably meant for large n. What is new here is only the observation that the statement as printed is false. The k = 7, 8 witnesses below are different: there n can be as large as we like (n = 2 + t(d−1) for every t ≥ d). So for those k the failure is not confined to small n.
 
 ## How it was checked
 
@@ -40,7 +62,7 @@ Gate output on GitHub Actions (December 2, 2026): 15 of 15 checks passed.
 
 ## What is not claimed
 
-Nothing is claimed about the paper's main result, Theorem 1.8 on cycles, which this does not touch. We also make no claim about a corrected path threshold. The family was checked for k = 9 to 29 only, although the same counting plainly extends further. Every witness has n < 2d, and nothing is claimed for graphs with many more vertices than d.
+Nothing is claimed about the paper's main result, Theorem 1.8 on cycles, which this does not touch. We make no claim about a corrected path threshold. The constructions above do show two things any corrected threshold must satisfy. Its constant must exceed ⌊(k−1)/2⌋. Its growth in n must be at least 1/d for k = 5, 6 and at least 1/(d−1) for k = 7, 8, both faster than the paper's. So neither the constant nor the slope can be fixed alone. The Python gate checks k = 9 to 29; the written proof and the Lean proof cover every k ≥ 9.
 
 K_{4,9} also meets the threshold of the earlier Question 1.6 of Paul Erdős, Ralph Faudree, Richard Schelp and Miklós Simonovits. The paper reports that Binlong Li, Jie Ma and Bo Ning already disproved that question for all k ≥ 7, so that part is not new.
 
