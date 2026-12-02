@@ -1,8 +1,8 @@
-# An integral quandle ring with an idempotent of augmentation 0
+# An integral quandle ring with a nonzero idempotent of augmentation 0
 
 **Witness:** In ℤ[Conj(A₅)], with x ∗ y = yxy⁻¹ and each even permutation of {0,1,2,3,4} written in one-line notation, u = 2·e[02143] + 6·e[02314] + 7·e[02431] − 5·e[03124] − 6·e[04132] − 2·e[04213] − 2·e[04321] + 3·e[12034] − 1·e[13204] − 2·e[14230] − 1·e[20134] − 5·e[21304] − 2·e[24031] + 1·e[24103] − 1·e[24310] + 3·e[30214] + 6·e[31024] + 7·e[31240] + 2·e[31402] + 4·e[32104] − 2·e[40231] − 2·e[41032] − 6·e[41203] − 2·e[41320] − 1·e[43021] + 1·e[43102] − 2·e[43210]. Then u·u = u, u ≠ 0 and ε(u) = 0.
 
-**In plain words:** A quandle is a set with one operation that behaves like conjugation in a group. Any group G gives one, Conj(G), with x ∗ y = y x y⁻¹. The quandle ring ℤ[Q] consists of finite integer combinations of the elements of Q, multiplied by the rule e_x · e_y = e_{x∗y}. This product is not associative. The augmentation of an element is the sum of its coefficients. It respects products, so an idempotent (u · u = u) has augmentation 0 or 1. In 2022 Elhamdadi, Nunez and Singh conjectured that over the integers it is always 1. They had checked every quandle with at most five elements. It fails for the 60-element quandle Conj(A₅), the even permutations of five points under conjugation. There, an element u with 27 nonzero integer coefficients between −6 and 7 satisfies u · u = u, and its coefficients sum to 0. Lean checks this in full.
+**In plain words:** A quandle is a set with one operation that behaves like conjugation in a group. Any group G gives one, Conj(G), with x ∗ y = y x y⁻¹. The quandle ring ℤ[Q] consists of finite integer combinations of the elements of Q, multiplied by the rule e_x · e_y = e_{x∗y}. This product need not be associative. The augmentation of an element is the sum of its coefficients. It respects products, so an idempotent (u · u = u) has augmentation 0 or 1. In 2022 Elhamdadi, Nunez and Singh conjectured that over the integers a nonzero idempotent always has augmentation 1. They had checked every quandle with at most five elements. It fails for the 60-element quandle Conj(A₅), the even permutations of five points under conjugation. There, an element u with 27 nonzero integer coefficients between −6 and 7 satisfies u · u = u, and its coefficients sum to 0. Lean checks this in full.
 
 ## The statement
 
@@ -59,7 +59,7 @@ The coefficients sum to 0, and u · u = u exactly. The support lies on the 3-cyc
 
 **The convention matters, but not the result.** Under the opposite convention x ∗ y = y⁻¹ x y, u itself is not idempotent. The element with each coefficient moved to the inverse permutation is, because inversion is an isomorphism between the two conjugation quandles. So the conjecture fails under either convention.
 
-There is no trivial example of this kind. e_x − e_y is never idempotent: its square is e_x − e_{x∗y} − e_{y∗x} + e_y, which would need x ∗ y = y, and that forces x = y. The hand check also solved the idempotent equations for Conj(S₃) exactly over ℚ. It found only the three rational solutions of Proposition 2.13 type and no integral one.
+There is no trivial example of this kind. For distinct x and y, e_x − e_y is never idempotent: its square is e_x − e_{x∗y} − e_{y∗x} + e_y, which would need x ∗ y = y, and that forces x = y. The hand check also solved the equations u · u = u and ε(u) = 0 exactly over ℚ in ℚ[Conj(S₃)]. Apart from u = 0 it found only three solutions, of Proposition 2.13 type, with coefficients 2/3, −1/3 and −1/3 on the three transpositions; none is integral.
 
 ## How it was checked
 
@@ -113,7 +113,7 @@ ENS62.not_conjecture62_S5 depends on: [propext, Classical.choice, Quot.sound]
 
 ## What is not claimed
 
-- The example came from an automated search, and it is not explained structurally. We do not know why this u works, or whether a smaller quandle has an integral idempotent of augmentation 0. Below order 6 none does: ENS computed every quandle of order at most 5.
+- The example came from an automated search, and it is not explained structurally. We do not know why this u works, or whether a smaller quandle has a nonzero integral idempotent of augmentation 0. Below order 6 none does: ENS computed every quandle of order at most 5.
 - Conj(A₅) is not connected (it has five orbits). The conjecture excludes no class of quandles, but a version restricted to connected quandles is untouched.
 - The related conjectures are untouched: the idempotent conjecture for latin quandles (ENS's reference [8], Conjecture 3.10) and the zero-divisor conjecture (Ta's Conjecture 1.1).
 - This is unrefereed, and has not been seen by the authors or by a specialist.
@@ -125,7 +125,7 @@ ENS62.not_conjecture62_S5 depends on: [propext, Classical.choice, Quot.sound]
   - **Mohamed Elhamdadi, Lực Ta and Bryce Virgin,** [arXiv:2609.03799](https://arxiv.org/abs/2609.03799) (September 3, 2026). The paper is about the semi-latin idempotent conjecture. Ta notes (page 2) that its main theorems imply Conjecture 6.2 for semi-latin Takasaki quandles and for medial commutative quandles.
   - **Lực Ta,** [arXiv:2610.20306](https://arxiv.org/abs/2610.20306): medial quandles, and quandles with a medial retract.
   - **Zhi-Lin Zhang,** [arXiv:2610.08204](https://arxiv.org/abs/2610.08204) (October 6, 2026; also on Zenodo). It covers Alexander quandles Alex(G, φ) with (1 − φ)G a finite p-group, and finite quandles of cyclic type.
-- **Related papers.** These discuss trivial idempotents or the semi-latin idempotent conjecture: [2001.06843](https://arxiv.org/abs/2001.06843), [2204.11288](https://arxiv.org/abs/2204.11288), [2402.14661](https://arxiv.org/abs/2402.14661), [2601.07057](https://arxiv.org/abs/2601.07057), [2608.09149](https://arxiv.org/abs/2608.09149) and [2609.09183](https://arxiv.org/abs/2609.09183). Jabłonowski's counterexamples to the semi-latin conjecture have augmentation 1. None of these papers gives an integral idempotent of augmentation 0.
+- **Related papers.** These discuss trivial idempotents or the semi-latin idempotent conjecture: [2001.06843](https://arxiv.org/abs/2001.06843), [2204.11288](https://arxiv.org/abs/2204.11288), [2402.14661](https://arxiv.org/abs/2402.14661), [2601.07057](https://arxiv.org/abs/2601.07057), [2608.09149](https://arxiv.org/abs/2608.09149) and [2609.09183](https://arxiv.org/abs/2609.09183). Jabłonowski's counterexamples to the semi-latin conjecture have augmentation 1. None of these papers gives a nonzero integral idempotent of augmentation 0.
   - A web-search summary said that Proposition 3.1 of 2204.11288 proves augmentation 1. The rendered page 5 shows otherwise: it builds non-trivial idempotents (1/|Y|) Σ_{y∈Y} e_y when |Y| is invertible, and says nothing about augmentation.
 - **lefttosolve.** lefttosolve.com/p/arxiv-2610.20306 and /p/arxiv-2207.09257 return 404 (rechecked December 2, 2026). A pull-request search of lefttosolve2/open-math-agents for either id found none. The repository's statement and proof files were not checked: the GitHub API was rate-limited.
 - **MathOverflow.** A web search found no thread on idempotents of quandle rings.
@@ -137,4 +137,4 @@ ENS62.not_conjecture62_S5 depends on: [propext, Classical.choice, Quot.sound]
 
 Conjecture 6.2 and the definitions are due to Mohamed Elhamdadi, Brandon Nunez and Mahender Singh. The restatement and the medial-case theorem are due to Lực Ta.
 
-Found autonomously by the frozen version-2 pipeline ([../cited-open-conjectures/](../cited-open-conjectures/), run [targets/c0413-r1/](../cited-open-conjectures/targets/c0413-r1/)) given only the citing paper (Ta, arXiv:2610.20306v1, Conjecture 1.2) and the label, then checked by hand; not refereed.
+Found autonomously by the frozen version-2 pipeline ([cited-open-conjectures](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures), run [targets/c0413-r1](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures/targets/c0413-r1)) given only the citing paper (Ta, arXiv:2610.20306v1, Conjecture 1.2) and the label, then checked by hand; not refereed.
