@@ -1,0 +1,10 @@
+title = "Already known: alternating received words do not maximize the posterior entropy for three deletions"
+source = "Arash Atashpendar, Andrew William Roscoe and Peter Y. A. Ryan (2015), as restated by Arash Atashpendar et al., arXiv:1802.00703v2, page 2 (https://arxiv.org/abs/1802.00703v2); cited by Haobo Ma and Wenlin Zhang, arXiv:2611.01064v1, Section 1 and Conjecture 6.2 (https://arxiv.org/abs/2611.01064v1)"
+question = "When a uniform binary string loses k symbols to a deletion channel, do the alternating received words 0101… and 1010… maximize the entropy of the posterior on the transmitted string, for every received length n and every k?"
+insight = "Already known before we found it. The same counterexample, (01)^16(10)^16 at n = 64 with k = 3 and the same margin, was posted on November 19, 2026 by Yongxian Zhang in the public repository mxym/math (pull request #158), AI-assisted and unreviewed. Our pipeline found it independently on December 2, 2026; this folder is an independent recomputation, not a new result."
+statement = "For every received length $n$ and number of deletions $k$, the maximizers of $H_{D,k}(y)=\\log Z_{D,k}-\\Phi_{D,k}(y)/Z_{D,k}$ over $y\\in\\{0,1\\}^n$ are the alternating words $A_n$ and $\\overline{A_n}$ (for $k=3$ this is the first part of Conjecture 6.2 of arXiv:2611.01064v1)."
+status = "known"
+established = "[computation] For $n=64$, $k=3$, $y=(01)^{16}(10)^{16}$: $Q(y)/Q(A_{64}) = 3^{28089}5^{75}11^{4158}13^{65}17^{4352}67^{134}/(2^{76566}43^{258}) < 1$ with $Q=\\prod_x e(y,x)^{e(y,x)}$, so $H_{D,3}(y)=15.5311827>15.5310641=H_{D,3}(A_{64})$ (two enumeration methods, two exact comparisons, $A_{64}$ matched to Ma–Zhang Theorem 5.3). For $y_n=(01)^{n/4}(10)^{n/4}$ the sign changes between $n=60$ and $n=64$ and stays at $n=68,72$."
+lean = "none"
+topics = ["information theory", "deletion channel", "combinatorics on words"]
+gate = "src/final_check.py"
