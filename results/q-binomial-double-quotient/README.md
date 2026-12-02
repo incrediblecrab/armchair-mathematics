@@ -63,7 +63,7 @@ Gate output on GitHub Actions (December 2, 2026): 13 of 13 checks passed.
 
 This answers only the "in particular" question of Problem 7.2, negatively. It does not settle the characterization that Problem 7.2 asks for. It also says nothing about the paper's main results on the conjecture of Victor J. W. Guo and Christian Krattenthaler, whose parameters (30n, 5n, 10n−1, 15n−1) are a different family.
 
-The paper's Section 7 reports a computer search over all N ≤ 45 that found exceptions to the two −1 pattern. This quadruple (N = 30) lies in that range, so it was very likely among those exceptions. What is new here is only that it also satisfies the monotonicity hypothesis of the question.
+The paper's Section 7 reports a computer search over all N ≤ 45 that found exceptions to the two −1 pattern. This quadruple (N = 30) lies in that range, so it was very likely among those exceptions.
 
 ## Prior work checked (December 2, 2026)
 
