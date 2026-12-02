@@ -1,0 +1,10 @@
+title = "Already known: f(11) ≥ 7 for one-coloured sublattices of the Boolean lattice"
+source = "Deep Bhattacharjee, Priyabrata Mandal and Ushashi Bhattacharya, arXiv:2610.02833v1, Question 9.3, second question (https://arxiv.org/abs/2610.02833v1); the function f(n) is Erdős problem #1183 (https://www.erdosproblems.com/1183)"
+question = "If every subset of {1, ..., n} is coloured red or blue, is the largest one-coloured family closed under union and intersection that must exist always exactly the half of a chain, ceil((n+1)/2)?"
+insight = "Already known before we found it. f(11) ≥ 7, and the stronger f(n) ≥ (n+3)/2 for every odd n ≥ 11, refuting Questions 9.2 and 9.3 of arXiv:2610.02833, were proved in Lean in the public repository the-omega-institute/trureturing (issue #14535 of October 8, 2026, settled by pull request #14703, merged October 9, 2026). Our own Lean proof of f(11) ≥ 7 is an independent check, not a new result."
+statement = "Is $f(n)=\\lceil (n+1)/2\\rceil$ for every $n$, where $f(n)=\\min_\\chi \\max\\{|\\mathcal L| : \\mathcal L\\subseteq 2^{[n]}$ is a monochromatic sublattice$\\}$ over all 2-colourings $\\chi$ of $2^{[n]}$?"
+status = "known"
+established = "[written] For odd $n$, a 2-colouring of $2^{[n]}$ with no monochromatic sublattice above $(n+1)/2$ depends only on $|A|$, with exactly $(n+1)/2$ red sizes. [computation] All $\\binom{12}{6}=924$ such colourings of $2^{[11]}$ contain a monochromatic sublattice with at least 7 members (explicit certificates), so $f(11)\\ge 7>\\lceil 12/2\\rceil$; an exhaustive search with monotonicity gives $f(n)=\\lceil (n+1)/2\\rceil$ for $n\\le 10$."
+lean = "none"
+topics = ["combinatorics", "Ramsey theory", "lattices"]
+gate = "src/final_check.py"
