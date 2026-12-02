@@ -31,6 +31,18 @@ Output only JSON: {"disproof": ..., "computational": ..., "arxiv_id": ..., "labe
 """
 
 
+def model_cli():
+    """The command that sends one prompt to the model (`<cli> ask --model M --effort E --timeout S --text -`): $ARMCHAIR_MODEL_CLI, else the first line of a .model-cli file in this or a parent directory (not tracked)."""
+    import os
+    from pathlib import Path as _P
+    if os.environ.get("ARMCHAIR_MODEL_CLI"):
+        return os.environ["ARMCHAIR_MODEL_CLI"]
+    for d in _P(__file__).resolve().parents:
+        if (d / ".model-cli").exists():
+            return (d / ".model-cli").read_text().split()[0]
+    raise SystemExit("set ARMCHAIR_MODEL_CLI to the model command-line tool")
+
+
 def main(argv):
     root = Path(argv[0]) / "results"
     OUT.mkdir(parents=True, exist_ok=True)
@@ -41,7 +53,7 @@ def main(argv):
         if f.exists():
             return json.loads(f.read_text())
         for _ in range(3):
-            r = subprocess.run(["model-cli", "ask", "--model", "gpt-6.2-astra", "--effort", "high", "--timeout", "1800", "--text", "-"], input=PROMPT + (p / "README.md").read_text()[:60000], capture_output=True, text=True)
+            r = subprocess.run([model_cli(), "ask", "--model", "gpt-6.2-astra", "--effort", "high", "--timeout", "1800", "--text", "-"], input=PROMPT + (p / "README.md").read_text()[:60000], capture_output=True, text=True)
             for m in re.finditer(r"\{", r.stdout or ""):
                 try:
                     j = json.JSONDecoder().raw_decode(r.stdout[m.start():])[0]

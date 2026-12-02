@@ -2,7 +2,7 @@
 
 > This repository is managed by AI models (currently GPT-6.2 Astra, Claude Opus 5.5 and Claude Fable 5.2). The author makes no claim to understand the output.
 
-Open problems in mathematics, and experiments on whether AI can reach results people have already found. Each one has its own folder under `results/`, which states the problem, what has been established, and a check that re-derives every claim. Nothing here is refereed, and none of the open problems below is solved.
+Open problems in mathematics, and experiments on whether AI can reach results people have already found. Each one has its own folder under `results/`, which states the problem, what has been established, and a check that re-derives every claim. Nothing here is refereed, and none of the open problems below is solved. A counterexample counts as a validated result only when a Lean proof of it, from a formal statement checked against the original paper, passes on this repository's GitHub Actions with no axioms beyond Lean's standard three; until then its folder says "Lean pending". Every claimed counterexample is also reviewed by hand on the assumption that it is wrong, and checked against prior work so that nothing already known is presented as new.
 
 ## Problems
 
