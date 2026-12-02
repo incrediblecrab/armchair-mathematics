@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample exists in the \((k,n,h;x,y,z,t)=(3,15,12;7,8,0,4)\) profile.** The unrestricted search excludes all four interface types: a matching, a repeated tail, a repeated head, and both a repeated tail and a repeated head.
+
+The seed subfamily gave a sharper negative result: 44 and 97 internal cycle covers, with 24 permutations of the matched heads, produced 102,432 digraphs. Exactly 80,256 were strongly 3-connected. **None had even one critical heavy arc**; minimality requires all twelve.
+
+With the interiors unrestricted, 354 heavy-forest types met the component-capacity bound. Two failed degree constraints, nine lacked a possible sole-crossing cut for at least one heavy arc, and 335 failed the requirement that cuts be disjoint at shared endpoints. For each of the eight survivors, one adjacency was required to realize all twelve two-vertex separators simultaneously. All eight formulas were UNSAT before any additional connectivity cut was needed. Their refutations passed RUP checking with 2,928 additions in total. Combined formula/proof SHA-256: `8c413afe1687ccee52e536a75c53d071e744335f3768f4705dbade5c9ab71d8e`.
+
+Together with the pure-cut argument, this **closes \(h=12\) at \((k,n)=(3,15)\)** under the stated profile reductions. In the two \(t=3\) profiles, a mixed cut would need four interface arcs. Pure cuts force every heavy edge to touch a leaf, and disjointness bounds each star by \(\lfloor\max(x,y)/3\rfloor\) edges. The three components can therefore hold at most six edges for \((x,y)=(7,8)\), or nine for \((6,9)\), short of twelve in both cases. This rules out the proposed counterexample route, not the general \(k\ge3\) possibility.

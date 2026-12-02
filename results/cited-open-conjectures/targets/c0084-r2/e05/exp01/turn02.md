@@ -1,0 +1,8 @@
+REPORT:
+No counterexample was found. For the fixed start \(x=\texttt{abacb}\), the original top \(\texttt{babcbabcbab}\) was the **only** top through length 32 with zero defect at \(x\) and positive defect somewhere above it. Changing the top did not eliminate the detector while preserving those conditions.
+
+Of the 15 proper cuts \(\texttt{abacbab}\le w<\texttt{babcbabcbab}\), seven made \(x\) positive and eight had zero defect throughout \([x,w]\). Only \(w=\texttt{abcbabcbab}\) kept the witness \(z=\texttt{abacbab}\) positive: it neutralized the old detector \(r=\texttt{bacbabcb}\), but at \(L=10\) the degrees were \((d_w(x),d_w(z),d_w(r))=(11,11,10)\). The cut \(w=\texttt{bacbabcbab}\) instead gave \((10,10,10)\) and left no positive witness above \(x\).
+
+At the original top, \(L=d_w(x)=11\), \(d_w(z)=12\), and \(K=\{b\}\). The complete eligible upward endpoint list was `ababcb`, `abcbab`, `acbacb` (length 6, degree 11 each), and `bacbabcb` (length 8, degree 12). Thus the jump-three reflection detects what every eligible cover misses.
+
+The unrestricted search exhausted **1,409 tops and 719,611 comparable pairs**, including equality. Degrees were computed in each full ideal by single-letter deletion, retaining nonreduced products; adjacency was independently checked by testing whether \(yx^{-1}\) was an affine reflection. Of 151,847 zero-defect starts, 1,748 had a positive vertex above them. Testing \(K=D_R(x)\cap D_R(w)\), all 1,748 had an eligible positive neighbor: 1,652 had a detecting cover, and the other 96 required a jump of three. This rules out the proposed counterexample in this group through length 32, not in general.
