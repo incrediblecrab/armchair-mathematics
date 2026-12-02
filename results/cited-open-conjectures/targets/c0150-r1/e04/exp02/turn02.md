@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample.** Among all 13,093 nonisomorphic cores of orders \(m=10,11,12,13,14,15\), the exact subset tables gave respectively \(0,1,1,1,5,1\) equal-table pairs. Every nonsingleton bucket contained exactly two cores. Subdividing each of the nine pairs at \(L=2,3,4\) gave **27 comparisons; all 27 separated at both \(q=3\) and \(q=243\)** modulo \(998244353\).
+
+The smallest example has 11-vertex caterpillar cores. Start with a five-vertex path and attach respectively \((2,2,0,1,1)\) or \((2,0,1,2,1)\) leaves at its successive vertices. Replace each edge by a path of two edges. The resulting 21-vertex trees have stable residues \((189205871,80366622)\) and \((910293513,292236419)\), respectively, with coordinates ordered by \(q=(3,243)\). These are evaluations of the full stable rational functions: every denominator \(1-q^j\) for \(1\le j\le57\) was invertible at both points, so unequal residues certify inequality.
+
+The equal tables do match every contribution using at most two colors on the original core, since they fix the counts of all three endpoint types on the replacement paths. Thus the observed differences come from colorings using **at least three core colors**. The hypothesis is ruled out for the tested orders and lengths; Conjecture 2.11 remains open.

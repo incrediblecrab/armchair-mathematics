@@ -1,0 +1,8 @@
+REPORT:
+Every cover in the proposed family is \((1,1,2,3)\)-packing colourable for every odd \(k\ge7\). The unrestricted optimum is **\(q(G_k)=0\)**: the one-edge defect is forced only by the restricted templates. This family cannot yield a counterexample; the general question is not settled by this computation.
+
+**Explicit certificate.** Read each word in base-vertex order \(0,\ldots,9\), with \(A,B,C,D\) of radii \(1,1,2,3\). Assign sheets \(k-1,0,1,2\), respectively, the words `ABACBDABBA`, `CACBADBAAB`, `BABADACCBB`, `BADACACBBA`. On sheets \(3,\ldots,k-2\), use the sequence \(P(QP)^{(k-5)/2}\), where \(P=\)`BCBDACBAAB` and \(Q=\)`AABDBBCCAA`.
+
+**Why the certificate works for all \(k\).** With the four exceptional sheets grouped as \(U\), the internal distance checks passed, as did all four joins used by the word: \(U\to P,\ P\to Q,\ Q\to P,\ P\to U\). These checks suffice: a path of length at most three cannot cross two distinct interfaces, since the minimum internal left-to-right port distance is 3 in an ordinary sheet and 11 in \(U\). A three-edge path crossing the same interface twice can only threaten two \(D\) endpoints, but the two ports on either side are already at internal distance at most two. Direct full-graph checks at \(k=7,9,11\) gave minimum same-colour distances **\((2,2,3,4)\)** in each case.
+
+The exhaustive interface computation found 196 ordinary joint boundary types and 5,460 types for \(U\). The Boolean matrices \(M,J_{OU},J_{UO}\) had 6,036, 157,640 and 177,840 true entries, respectively. The product \(M^eJ_{OU}J_{UO}\) had **188 true diagonal entries** at both \(e=2\) and \(e=3\); since \(M^4=M^3\), that count persists for every \(e=k-5\ge2\).

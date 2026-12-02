@@ -1,0 +1,49 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Test three regimes in parallel: enumerate all nonisomorphic trees through n=18, grouped by (n, \u0394); for larger trees, relocate a pendant subtree of the complete tree to a different depth while preserving \u0394; and keep the level sizes fixed but redistribute the last-level leaves across root branches, especially one leaf before or after a branch fills. The latter two searches separate changes in depth from changes in branch balance.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The closest known competitor was tested only in breadth-first order. Check whether rearranging its branches reverses the gap, while two independent searches remove restrictions on degree sequence and level profile.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At (n, \u0394) = (60, 6), the evidence favors C, but only diameter-five rivals have been exhausted. An exact Wiener-index cutoff makes it possible to search every diameter at once and determine whether the closest known rival is the global runner-up.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The smallest gaps come from redistributing leaves on the last level. A single rearrangement argument could settle every such rival for all orders and degrees, leaving only trees with a different level profile to search.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The last-level proof suggests a stronger reduction: for any fixed sequence of level sizes, one explicit tree may minimize the distance spectral radius. This would let an exact search cover internal vacancies without enumerating every placement of those vacancies.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The fixed-profile theorem may settle the conjecture for all n and \u0394 after one extension: allow the root to be an edge midpoint. Comparing prefixes at two centers half an edge apart then forces every level before the last to be full.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 7,
+  "action": "stop",
+  "reason": "The statement is true. Choose a spectral minimizer with the smallest Wiener index. Compression at a vertex or edge midpoint preserves n and \u0394 and cannot increase either quantity, so equality in the Wiener comparison forces this minimizer to be a prefix at each rooting. Comparing the central vertex and adjacent midpoint then forces every level before the last to be full and the last to be a prefix. Thus the paper\u2019s complete tree attains the minimum; uniqueness is not needed."
+ }
+]

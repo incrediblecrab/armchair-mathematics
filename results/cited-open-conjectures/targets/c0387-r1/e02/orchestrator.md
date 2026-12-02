@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Search from both ends: start with negative γ in a catalog where h* is cheap to compute, and independently test two graph families where a quadratic triangulation is available. Compute γ directly; non-real-rootedness alone is not a hit.",
+  "hypothesis": {
+    "idea": "Test three classes outside the previous sweep: smooth Fano polytopes with non-star triangulations, stable-set polytopes of equal-size clique trees, and edge polytopes of chordal bipartite graphs.",
+    "why": "For smooth Fano polytopes, the unimodular star triangulation gives h* from the boundary face numbers, but a different triangulation could be flag. For clique trees, equal maximal clique size gives Gorensteinness, while gluing along clique separators permits quadratic triangulations via lifts and swaps. Chordal bipartite edge polytopes have squarefree quadratic initial ideals, so the remaining filters are palindromicity and a negative γ-entry.",
+    "compute": "1. Screen smooth Fano catalog entries by exact γ. For each negative, force every clique of boundary edges to be a simplex: those edges cannot be subdivided. Reject affinely dependent forced cliques or nonunit forced full simplices before searching for a regular flag lifting. 2. Start with a central q-clique and leaf q-cliques meeting it in overlapping subsets S_j, with disjoint private vertices. Compute L(k) by summing ∏_j binom(k−a(S_j)+q−|S_j|,q−|S_j|) over nonnegative central weights with sum ≤k. Prioritize crossing separators; the index is q+1, so counts through half the h*-degree suffice. 3. Enumerate connected chordal bipartite graphs, counting distinct feasible integral margin pairs of total k rather than flows. Recover h*, retain palindromic cases, and test every γ-entry. For any negative in any track, return the explicit lattice configuration, exact numerator and γ-vector, and a lifting with unit determinants and only pairwise minimal nonfaces."
+  }
+}

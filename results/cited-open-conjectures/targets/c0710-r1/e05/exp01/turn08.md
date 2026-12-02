@@ -1,0 +1,12 @@
+REPORT:
+
+**No counterexample at \(N=57\) has primitive step \(q\le 10^9\).** The exact maximum over that range is 12. At \((q,a)=(24,1)\), the square indices are \(0,1,2,5,7,12,15,22,26,35,40,51\); the thirteenth is index 57, just outside the progression. The pruning also excludes both proposed families at \(N=57\) **without a step cutoff**.
+
+- **\(q=77\ell p\), with \(\ell,p\) prime:** \(R(q)\le16\), whereas 13 roots require \(R(q)\ge32\) for \(q>640\). Indeed, if two roots sum to \(kq\), the 13 values \((2x-kq)^2\) include at least seven distinct integers congruent modulo \(4q\). Writing \(L\) for the root diameter, this gives \(6q\le L^2\). The square span also gives \(L\le112\) and \(q(L-56)\le L^2\). Maximizing over integer \(L\) gives \(q\le640\). Above 640 the roots are distinct modulo \(q\) and occupy 13 different antipodal pairs, so the power of two \(R(q)\) is at least 32. The only family members below the cutoff, 308 and 462, each have exact primitive maximum 4.
+- **\(q=840z,\ z=p^e,\ p>7\):** Seven of 13 roots must agree modulo \(z\). After dividing their gaps by \(z\), their diameter \(D\) satisfies \(zD^2<56\cdot840\). Up to translation they lie in one unit square-root class modulo 840. Exhausting all six classes gives minimum seven-root diameter **112**, attained by \(139,169,181,209,211,239,251\) in class 1. Thus \(z\le3\), contradicting \(p>7\).
+
+**Bounded search certificate.** For any odd prime power \(z\) exactly dividing \(q=Bz\), the same seven-root projection has Vandermonde product \(V\) divisible by \(B^9\): each odd prime power in \(B\) forces at least nine same-sign pairs; at the 2-part, all differences are even and at least nine agree modulo half the 2-part. The Chebyshev determinant bound \(V^2\le7^7D^{42}/2^{72}\), together with \(zD^2<56B\), gives \(512z^{24}<7^{28}q^3\). Hence \(z\le99\) for \(q\le10^9\).
+
+This left **1,187,091** steps above 640. For each, the scan chose a divisor \(d\mid q\) on which the roots occupy at most eight residues. Thirteen roots would force at least five same-residue pairs in one window. For **976,321** steps the diameter ruled out even one such pair. For the other **210,770**, exact pair enumeration found no window with five: endpoints \(x,x+dv\) at index gap \(1\le j\le56\) necessarily satisfy \(2vx=j(q/d)-dv^2\), so no root-height cutoff was needed. Direct enumeration through \(q=640\) gave maximum 12.
+
+The pruning hypothesis succeeds. The evidence favors equality, but it does not settle \(N=57\) for unrestricted steps or the conjecture for all \(N\ge6\).

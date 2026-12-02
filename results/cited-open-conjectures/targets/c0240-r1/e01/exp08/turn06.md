@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample was found.** For \(6\le n\le23\) and \(|B|\ge4\), the independent pair-witness search exhausted 44,629 affine classes not equivalent to an interval. It covered up to 13 generators when \(B\) was equivalent to a union of two cyclic intervals, and up to seven for three or four. No upward closure exceeded the star size \(2^{n-|B|}\).
+
+For \(6\le n\le15\), exactly 20 of 807 classes admitted a family with **no common translate** that tied the star. In the other 787, no such family reached even \(15/16\) of the star size under the same budgets. An exact tie beyond the Fano construction occurs in \(G=\mathbb Z/6\): take \(B=\{0,1,2,4\}\) and generators \(M_1=G\setminus\{0\}\), \(M_2=G\setminus\{4\}\), \(M_3=G\setminus\{2\}\). The witnessing shifts are \(t_{12}=1,\ t_{13}=3,\ t_{23}=5\). The upward closure consists of the three generators and \(G\), so \(N=4=2^{6-4}\). All three generators share only \(\{1,3,5\}\), too small to contain a translate of \(B\).
+
+For two-interval patterns, the unrestricted 13-generator search also finished at \(n=24,25\); coverage at \(n=26\)–\(29\) was partial. A separate exact search through \(n=100\) found no win when the union of the witnessing translates had size at most \(|B|+3\). **The hypothesis looks unpromising within these bounds:** independent witnesses produced non-star ties, but no strict excess. This supports the conjectured density without proving it in general.

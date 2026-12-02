@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search the entire high-rank tail at even lengths n = 48, 50, 52. This tail reduces exactly to a search at half the length, but in maximum-rotation-rank order.",
+    "why": "Let E = 01^(n−1). If a word has two successive cyclic zeros separated by an even number of ones, starting at the first zero gives rank below E. If every such gap is odd, every zero-starting rotation ranks above E at its second zero. Thus from E onward, the zeros are confined to one parity class of positions, and no other necklaces can interleave.",
+    "compute": "For n = 2m, enumerate all length-m necklaces and take the maximum-rank rotation b of each. Sort these maxima in decreasing rank and lift b to x = (1−b₁)1(1−b₂)1⋯(1−bₘ)1. This gives the exact displayed tail: if pᵢ is the ith prefix parity of b, the corresponding rank digits of x are (1−pᵢ,pᵢ), reversing the comparison. The all-zero b gives the final constant. Check every consecutive lift.",
+    "progress_signal": "A displayed distance above one counts only if the predecessor is primitive or its primitive root has even weight. For a hit, report both lifts, their rotation ranks, and the zero count of half-length maxima strictly between their two maxima. A clean run rules out these entire tails, not the rest of the composite lists."
+  },
+  {
+    "idea": "At prime n = 53, target rank-cylinder edges where two rotations tie the displayed prefix for different lengths and then compare the same free suffix in opposite directions.",
+    "why": "Use the 41-bit displayed prefix P = UVUWUVU, with U = 000011, |V| = 5, |W| = 7, and V of odd weight. P ends in both U and UVU. Rotations starting at those two suffixes therefore tie for at least 6 and 17 bits respectively. The tied prefixes have opposite weight parity, so the two rotation tests can trim opposite ends of the same 12-bit completion range. The gaps crossing those edges are the targets.",
+    "compute": "Enumerate V and W beginning and ending in 1 and containing no 0000, subject to the odd-weight condition on V. Put q = rk(P). Scan the 4,096 ranks with prefix q and four equally sized rank blocks on either side. Retain t exactly when no rotation of g(t) has smaller rank. Check consecutive retained ranks throughout each continuous scan, including pairs straddling a cylinder edge; do not join separate scans.",
+    "progress_signal": "Record how many cylinder edges have a retained rank on both sides. A pair a < b with a XOR b not of the form 2^k−1 is a displayed-word failure. Certify it with both rotation-rank lists and one strictly improving rotation for every skipped rank. Only a minimum rotational Hamming distance above one also refutes the graph conjecture."
+  },
+  {
+    "idea": "Look for a weight-parity imbalance below short rank cuts at primes n = 59, 73, 97. This can force a graph counterexample without guessing either endpoint.",
+    "why": "Include the constants and start at 0^n. Every graph edge changes weight parity. Hence in any initial segment of N necklaces, the signed count S = #even − #odd must equal N mod 2. One violating cut proves that some consecutive pair has the same parity under every rotation.",
+    "compute": "Test T = q·2^(n−10) for 1 ≤ q < 1024. A necklace minimum is at least T exactly when no cyclic 10-bit factor has inverse Gray rank below q. Build a prefix automaton forbidding the first-difference prefixes that fall below q. Count its length-n closed walks twice, using edge weight 1 or (−1)^bit. For each trace, add (n−1) times the corresponding contribution of the allowed constant words and divide by n (prime-length Burnside). Subtract these tail counts from the full totals to obtain N and S below T.",
+    "progress_signal": "If S differs from N mod 2, bisect the rank range using the same unsigned and signed counts to isolate an index whose parity is wrong for its position. Bisect between index zero and that index to find consecutive indices with equal weight parity. Output their minimum-rank words and the exact zero count in the open rank interval. Clean cuts rule out these imbalance witnesses only; they do not prove adjacency."
+  }
+]

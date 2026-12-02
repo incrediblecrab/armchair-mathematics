@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A prescribed terminal row that fails is not enough: a counterexample needs an exterior for which every realizable row fails. Planarity constrains whole sets of rows through Kempe swaps, giving a way to rule out all exteriors for a patch or narrow the search to ones that could work.",
+  "hypothesis": {
+    "idea": "Some rim-meeting realization of the 215 unresolved eight-vertex cores has a nonempty set of bad terminal rows closed under the swaps a planar exterior must permit. Search those survivors for a realizable obstruction.",
+    "why": "When U is exactly the untouched set, the exterior constraints are proper-color inequalities on centered-face edges. If the terminals lie in cyclic order on one disk interface, then for any split of the four colors into two pairs, the bichromatic components of both pairs together induce a noncrossing partition of the terminals. Swapping colors independently in any collection of these components preserves exterior feasibility. Using both pairs together matters: their components cannot cross each other.",
+    "compute": "Start with single-interface patches of smallest terminal count. Enumerate the bad rows exactly: those for which no coloring of U meets every demand on U at its actual degree. Repeatedly delete a row if, for some color-pair split, no noncrossing partition into blocks belonging to the respective pairs keeps every independent block swap in the current set. An empty fixed point rules out every such exterior. For survivors, generate triangulated exterior patches with marked faces, preserving the outer rim, and retain their exact terminal relations; seek a nonempty relation contained in the surviving bad rows. Verify any hit independently on the assembled graph by unrestricted four-color enumeration, reporting its face list and exact zero count."
+  }
+}

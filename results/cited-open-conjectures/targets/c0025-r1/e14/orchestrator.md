@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. For the Tits group acting on the 2925 octagon lines, the missed cyclic classes contribute exactly 4/200 + 4/40 + 12/78 = 89/325. This is equality, not a violation. The evidence favors a sharp universal bound, but the untested actions leave universality open.","hypothesis":null}

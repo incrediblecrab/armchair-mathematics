@@ -1,0 +1,27 @@
+checkpoint directory: /tmp/dvv24-g1w8tt6n
+free disk bytes: 96426680320
+scan.cpp: In function ‘void init()’:
+scan.cpp:101:30: error: reference to ‘ratio’ is ambiguous
+  101 |         for(int h=0;h<=g;++h)ratio[g][h]=T[g]/(T[h]*T[g-h]);
+      |                              ^~~~~
+In file included from /usr/include/c++/15/bits/chrono.h:39,
+                 from /usr/include/c++/15/chrono:45,
+                 from scan.cpp:5:
+/usr/include/c++/15/ratio:271:12: note: candidates are: ‘template<long int _Num, long int _Den> struct std::ratio’
+  271 |     struct ratio
+      |            ^~~~~
+scan.cpp:20:28: note:                 ‘Z ratio [25][25]’
+   20 | Z T[G+1],df[W+2],base[G+1],ratio[G+1][G+1];
+      |                            ^~~~~
+scan.cpp: In function ‘Z compute(const Part&)’:
+scan.cpp:206:32: error: reference to ‘ratio’ is ambiguous
+  206 |         ans+=2*df[r]*df[d-2-r]*ratio[g][h]*acc[r][h];
+      |                                ^~~~~
+/usr/include/c++/15/ratio:271:12: note: candidates are: ‘template<long int _Num, long int _Den> struct std::ratio’
+  271 |     struct ratio
+      |            ^~~~~
+scan.cpp:20:28: note:                 ‘Z ratio [25][25]’
+   20 | Z T[G+1],df[W+2],base[G+1],ratio[G+1][G+1];
+      |                            ^~~~~
+
+[exit 0]

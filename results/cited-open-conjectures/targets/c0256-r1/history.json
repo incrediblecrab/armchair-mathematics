@@ -1,0 +1,63 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary tests: look for the smallest violation, perturb a family attaining the bound, and search larger groups without assuming that family\u2019s structure.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Modulus 128 is the smallest unresolved case. The forced pair (x,2x) makes exhaustive enumeration of the odd part practical without assuming sign symmetry or antipodal coverage.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At modulus 256, a counterexample needs at least 8 or 9 distinct progression-free step sizes in its odd part simultaneously. Testing their compatibility is a stronger filter than enumerating omission gaps for one step.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "At modulus 512, every candidate needs at least 13 active unsigned steps, but at most 7 can be even: all even steps restrict to the denser parity class of J, which has at least 81 points in Z_128, so the previous clique bound applies. An odd active step can therefore be normalized to 1 by dilation. This gives a common starting point for three exact tests.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The repeated-generator constraint sharpens the active-step bound: it excludes o=164\u2013166 and forces at least 17 simultaneous odd unsigned steps at each remaining weight, o=161\u2013163. One compatibility graph at weight 161 can therefore test all three.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The even part is itself nearly extremal, a constraint not used in the proposed 22-step search. At o=321 alone, applying the previous modulus bounds to that part raises the requirement from 22 to 36 odd unsigned steps.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At every remaining split, two near-period shifts cost at most 122, but the double of an active step costs at least 130. This rules out whole families of step triples without a separate common-mask search for each triple. It also links the step search to the actual even part E.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 8,
+  "action": "stop-claim-verified",
+  "reason": "The bound is true. For N=2^n\u22658, a counterexample would yield a set S with |S|>3N/16 and S+S disjoint from A. Since |S+S|<3N/8, Kneser\u2019s theorem forces its stabilizer to have order greater than N/8. Thus S+S contains every multiple of 8, but the parity count forces A to contain one too. The smaller moduli satisfy the bound directly. For n\u22653 the bound is sharp: the residues 1,3,4,5,7 modulo 8 form a cube-free set of size 5N/8.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 9,
+  "action": "stop",
+  "reason": "The bound is true. For N=2^n\u22658, any violation forces A to contain a multiple of 8. Yet the overlap argument and Kneser\u2019s theorem force every multiple of 8 into S+S, which is disjoint from A. The smaller moduli satisfy the bound directly. For n\u22653, the cube-free residue classes {1,3,4,5,7} modulo 8 attain equality."
+ }
+]

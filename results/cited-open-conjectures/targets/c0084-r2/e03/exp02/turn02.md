@@ -1,0 +1,5 @@
+REPORT:
+
+**No counterexample: the common-prefix hypothesis is exhausted.** For \(p=2312634\), the old detector remains defective and becomes ineligible, but \(x\) itself has defect \(3\). Specifically, \(\ell(x)=18\), \(\ell(w)=27\), and \(d_w(x)=30\). At \(\Omega C\) the degree is \(28\), but \(D_R(\Omega C)=\{1,2,4,6\}\) misses node \(5\) of \(K=\{2,5,6\}\). The two eligible upward reflection neighbors of \(x\) also both detect positive defect: their degrees are \(28\) and \(32\).
+
+I tested all \(51{,}840\) prefixes \(p\in W(E_6)\) with the specified \(A=pv,B=pb,C=pc\). Exactly \(4{,}320\) had the node-5 sign split, and \(2{,}160\) also satisfied \(A\le C<B\). Of those, \(1{,}647\) had positive defect at \(x\). In **all 513** with zero defect at \(x\), every point of \([x,w]\) had zero defect, by subword interval enumeration and counts over all 36 reflections. Thus no prefix in this family produces even the required interior defect at a zero-defect start. The general assertion remains unresolved.

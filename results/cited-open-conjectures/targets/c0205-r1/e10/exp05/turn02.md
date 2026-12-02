@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample exists in the four-switch dihedral family at \((k,n)=(3,20)\).** The exact maximum on a single strongly 3-connected forest survivor was **1 of 14 critical heavy arcs**. Every such digraph has at least 13 removable arcs.
+
+Of 1,377,810 labelled prescriptions, 111,305 created duplicate arcs and 142,825 more failed the heavy-forest test. The remaining 1,123,680 prescriptions formed 112,654 orbits under left translation. Every representative passed all 211 vertex-deletion tests. Among the labelled survivors, 1,123,440 had no critical heavy arc and 240 had exactly one. That arc was always added by a switch; no original matching arc was ever critical.
+
+**Certificate attaining the maximum.** Encode \(r^i s^j\) by \(i+5j\), with \(0\le i<5\) and \(j\in\{0,1\}\). Apply the prescribed switches \((a,b,c)=(0,1,7),(1,3,7),(2,4,8),(7,2,7)\). The resulting digraph has \((d^+,d^-)=(3,4)\) on \(X\) and \((4,3)\) on \(Y\). Its sole critical heavy arc is \(y_7\to x_1\): with \(S=\{x_3,x_7\}\) and \(L=\{x_2,y_7\}\), it is the only arc from \(L\) to \(V\setminus(L\cup S)\). Deleting it therefore destroys strong connectivity after deleting \(S\). An independent reachability check confirmed that each of the other 13 heavy arcs could be removed while still passing all 211 tests. This excludes the tested family, not the general \(k\ge3\) analogue.

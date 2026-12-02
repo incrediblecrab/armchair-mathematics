@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The bound is true. For N=2^n≥8, any violation forces A to contain a multiple of 8. Yet the overlap argument and Kneser’s theorem force every multiple of 8 into S+S, which is disjoint from A. The smaller moduli satisfy the bound directly. For n≥3, the cube-free residue classes {1,3,4,5,7} modulo 8 attain equality.","hypothesis":null}

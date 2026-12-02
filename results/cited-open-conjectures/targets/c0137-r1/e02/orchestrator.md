@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The first round mostly ruled out particular index families. Search next for a factor that persists across a family, a small factor across unrelated pairs, and the one lift obstruction the earlier tests missed.",
+  "hypothesis": {
+    "idea": "Test three mechanisms independently: a shared new prime in both indices, a nonreciprocal monic unit factor in an unequal-degree sum, and a q-th-power obstruction at (15q²,30q²).",
+    "why": "For a prime p not dividing ab, the numerator of Φ_ap(x)+Φ_bp(x) over the denominator Φ_a(x)Φ_b(x) is the specialization at Y=x^p of Φ_a(Y)Φ_b(x)+Φ_b(Y)Φ_a(x). This lets one factorization test many p. Separately, an unequal-degree sum is monic with constant 2, so any noncyclotomic monic divisor with constant 1 already certifies a split: the monic quotient still has constant 2 and cannot be entirely cyclotomic. For n,m>2 the sum has no real roots, so quartics without real roots are the first possible nonreciprocal unit factors.",
+    "compute": "1. Factor the bivariate numerator over Q for small coprime-to-p base indices a≠b, including a=1. For reducible cases, specialize at several primes p, cancel the denominator exactly, and check which factors survive cyclotomic stripping. 2. Enumerate irreducible nonreciprocal monic quartics with constant 1, no real roots, and bounded coefficients. For each D, hash Φ_n mod D modulo a small prime to find opposite residues among unequal-degree pairs, then verify hits by exact division over Z. 3. For the certified irreducible E_q bases, test the previously omitted lift prime q: a simple root t modulo ℓ≡1 mod q with t^((ℓ−1)/q)≠1 rules out a q-th power. Prioritize unresolved small q for exact factorization of E_q(Y^q). In every branch, report a counterexample only with explicit indices and two positive-degree factors remaining after exact cyclotomic stripping."
+  }
+}

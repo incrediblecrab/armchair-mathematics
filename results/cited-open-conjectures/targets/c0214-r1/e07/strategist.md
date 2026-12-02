@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Search an unbounded first-row extension symbolically. Take λ=(9,8,6,5,3,2,1), μ=(u,v,w) with u∈{5,6,7}, v∈{3,4}, w∈{1,2}, and replace λ₁ by 9+n for every integer n≥2.",
+    "why": "The original last cell x=(1,9) also has a cell below it. Extending its row creates a new chain whose first entry is bounded below by the value at x, but not by the value below x. The effect of arbitrarily long chains can be tested without extrapolating from small positive coefficients.",
+    "compute": "For the m-cell core, count surjective weak fillings into [k] having value j at x; call the counts c(k,j). A strict-chain DP records j as the step when x enters. Choosing the k occupied values and then filling the new chain gives Ω_n(t)=Σ c(k,j) binom(n+k−j,k−j) binom(t+n,n+k). Thus L(n)=[t]Ω_n(t)=Σ c(k,j)(−1)^(k−1)(k−1)!(n+k−j)!/((k−j)!(n+k)!). Multiplication by D(n)=(n+1)⋯(n+m) clears every denominator and leaves a polynomial of degree at most m−1.",
+    "progress_signal": "Isolate the real roots of D(n)L(n) with Sturm's algorithm and check which negative intervals contain an integer n≥2. Such an integer, its partitions and the c(k,j) table certify a counterexample. If none exists, the computation excludes every tail length for all twelve cores."
+  },
+  {
+    "idea": "Test whether sparse boundaries of a pure shifted poset can make its odd descent contributions outweigh its even ones. In T={1≤i≤j≤16}, choose four cells A on rank i+j=16 and four cells B on rank i+j=b, for b=22 or 24. On each rank keep both extreme cells and choose two interior cells.",
+    "why": "P=↑A∩↓B has notches on both boundaries rather than containing an entire rank band. Every maximal chain has h=b−15 cells. Purity gives an exact way to separate contributions of opposite sign, so candidates can be compared by their cancellation rather than by a small raw linear coefficient.",
+    "compute": "Use coordinatewise order in T. Take SDλ=↓B and SDμ=(↓B)∖↑A; retain connected P with all eight chosen extrema. For m=|P| and s=m−h, compute the numerator H(z)=(1−z)^(m+1)Σ_{t≥1}Ω(t)z^(t−1) from the first s+1 exact Pfaffian evaluations. Expand the palindromic H as Σ γ_j z^j(1+z)^(s−2j). Then L=Σ(−1)^j γ_j K_j, where K_j=∫₀¹[x(1−x)]^j(1−x)^(h−1)(1−2x)^(s−2j)dx. Each K_j is positive by pairing x with 1−x, and is rational by polynomial integration.",
+    "progress_signal": "Compare the exact odd sum O=Σ_{j odd}γ_jK_j with the even sum E. O>E is the sign crossing; verify the resulting λ/μ by strict-chain counts. If all are positive, report the largest O/E alongside the full-band control at the same ranks."
+  },
+  {
+    "idea": "Test three interlacing chains whose direction changes periodically. For a balanced six-bit word w containing both 00 and 11, repeat it k=2 or 3 times. Put N=6k+3, let S be the one-positions in the repeated word (numbered from 1), and take μ=S, λ=S∪{N−2,N−1,N}, with parts written in decreasing order.",
+    "why": "Every content diagonal j−i=c for 0≤c≤N−3 contains exactly three cells. A zero in the word keeps their row indices fixed on the next diagonal; a one shifts all three up one row. The corresponding interlacing constraints have opposite orientations. Unlike a one-column join, every switch couples all three entries. At fixed k every word has the same width, diagonal multiplicities and cell count m=3N−3.",
+    "compute": "Compute L(w,k) by the exact Pfaffian interpolation from the log, including the alternating word 010101 as a control. Independently check any negative using a transfer DP on weak triples: for a zero the transition u→v requires u₁≤v₁≤u₂≤v₂≤u₃≤v₃; for a one interchange u and v. At the final diagonals shorten the tuples from three to two to one by interlacing. From the resulting Ω(0),…,Ω(m), recover c_r=Δ^rΩ(0).",
+    "progress_signal": "Compare L(w,k) to the alternating control at the same k to distinguish word-order effects from size decay. A falling ratio is only a lead; the certificate is a specific word and k with Σ_{r=1}^m(−1)^(r−1)c_r/r<0."
+  }
+]

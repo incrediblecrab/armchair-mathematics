@@ -1,0 +1,9 @@
+REPORT:
+
+**The hypothesis is false at \(n=12\).** All 31 regenerated interface shapes are excluded for \(k=3\), including the nine previously unresolved. There were no timeouts. This rules out a 12-vertex counterexample to the higher-\(k\) analogue; it does not settle larger orders or challenge the \(k=2\) theorem.
+
+The decisive restriction was on the heavy-arc forest. For each witness \(L,S,R\), charge \(|L|-1\) to the head copy and \(|R|-1\) to the tail copy, totaling 8. Fragment disjointness bounds the charge at each copy by 7. At a leaf the bound is 6: for example, if a leaf tail \(u\) had \(L=\{u,x\}\), then \(x\) would have outdegree 3 and hence indegree greater than 3. To attain outdegree at least 4, \(u\) would have to send an arc to \(x\), giving it a second heavy arc. Thus \(|L|\ge3\) and \(|R|-1\le6\); the head case is the reverse. A tree with \(m\) edges and \(f\) leaves therefore satisfies \(8m\le7(m+1)-f\), so it has at most five edges.
+
+Combined with the degree counts, this left only interface shapes **07–11** in Turn 1, all with six outdegree-3 vertices and six indegree-3 vertices. There were **21** possible heavy forests up to color-preserving isomorphism: 20 with nine edges and one with ten. In two forests, a heavy arc had no admissible witness partition. In 16, two arcs had no compatible pair of witnesses. In the remaining three, repeatedly removing partitions with no compatible partner exhausted an arc’s choices. No connectivity cuts or branching were needed.
+
+Turn 6 retains the deterministic CNF generator and independent proof checker. **All 21 UNSAT proofs checked**; each is the single empty-clause RUP step, exact bytes `b'0\n'`. The SHA-256 of the concatenated DIMACS encodings in printed order is `634ffc8a4eb0dec37ea899fd98d272aa66c44c87b868318bb4f926d25c08a014`.

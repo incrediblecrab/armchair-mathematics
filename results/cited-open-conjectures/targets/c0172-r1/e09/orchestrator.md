@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search by the vertices a mask leaves untouched, not by individual face choices. This gives an exact reduction and a Hall matching test that rules out whole classes before any coloring search, regardless of shelling width.",
+  "hypothesis": {
+    "idea": "Look for a small cluster of untouched vertices whose neighborhood demands compete for the same color variables, while the surrounding centered faces restrict the colors available at its boundary.",
+    "why": "Let U be the vertices incident to no marked face. Marking every bounded face disjoint from U preserves U and only strengthens the rainbow constraints, so a failing mask still fails after this enlargement. For each u in U, choose as many neighbors outside U as possible, up to its demand. Their colors can be made distinct simultaneously: replace each chosen star by an edge or triangle inside its spokes, retain all marked-face edges, and apply the Four Color Theorem. If the remaining demand slots can each be matched to a distinct neighbor in U, assign those matched vertices fresh colors within each requesting neighborhood. Thus failure requires a Hall deficit; a deficit alone is not a counterexample.",
+    "compute": "On disks beyond the earlier order bound, enumerate small connected U meeting the outer rim, retaining only sets that are exactly the untouched set of their enlarged mask. Prioritize Hall-deficient sets on disks with interacting interior cycles. For each survivor, impose rainbow corners on every marked face and the original open-neighborhood demands on U, with no properness requirement elsewhere. If this is UNSAT, emit the base embedding and marked faces, rebuild the centered graph, and verify UNSAT independently on its full neighborhood constraints with a checkable proof."
+  }
+}

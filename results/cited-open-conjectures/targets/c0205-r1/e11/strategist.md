@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (k,n)=(4,16), route four arcs of the logged order-15 successor-mask example through one new vertex w. Sharing w can turn previously disjoint bypasses into a single point of failure.",
+    "why": "Replace four arcs u_i→v_i with u_i→w→v_i, using distinct tails and distinct heads. Add a→w from an unused tail of outdegree greater than four. Then w has indegree five and outdegree four, and no old vertex becomes (4,4). The key test is exact: if an old removable arc e was not replaced, it can become critical only with w in its separator. When w survives, every old path avoiding e still gives a walk avoiding e.",
+    "compute": "Take two of the nine removable arcs and two of the 56 light arcs as the replacement set F: at most 55,440 choices before the endpoint filter. Put B=D−F. Before trying a, require B to be strongly 3-connected and each of the seven surviving old removable arcs to be 3-critical in B. Test all seven together by finding strong bridges of B−T for |T|≤2. Try every eligible a only on survivors.",
+    "progress_signal": "Report the maximum number of the seven arcs simultaneously 3-critical in a strongly 3-connected B, with an attaining F. Seven earns the order-16 test, not a counterexample: require all 697 vertex-deletion checks and a separator for every heavy arc of the expanded adjacency."
+  },
+  {
+    "idea": "Look for a nearly bidirected toroidal grid at k=3. Use the undirected Cartesian products C4×C4, C3×C6 and C4×C5 as hosts, without imposing any symmetry on the digraph.",
+    "why": "On a 4-regular host, a spanning digraph with minimum semidegree three and no (3,3) vertex can lose at most one incident arc per vertex. Thus the edges that lose a direction form a matching M. Every retained direction on M is heavy. Its criticality requires a two-vertex cut separating its endpoints in the bidirected backbone G−M, a condition testable before choosing any directions.",
+    "compute": "Enumerate matchings M leaving zero or two vertices uncovered. For every |S|≤2, label the components of (G−M)−S. Discard M unless every edge uv in M has some S avoiding u,v that puts them in different components. For each survivor, enumerate all 2^|M| choices of retained directions, at most 1,024; keep both directions off M. Test strong connectivity and arc criticality on the resulting adjacency, including heavy arcs outside M.",
+    "progress_signal": "Count matchings passing the unoriented cut test separately from strong orientations. Among strong orientations report the attained minimum number of removable heavy arcs. Zero requires successor masks and one verified separator per heavy arc; no surviving matching excludes the host slice without any orientation search."
+  },
+  {
+    "idea": "At (k,n)=(3,18), impose symmetry under arc reversal rather than a covering symmetry: exchanging X_i with Y_i reverses every arc. One interior then determines the other, while mixed cut witnesses remain possible.",
+    "why": "On indices 1 through 9 take the forest H with edges 12, 23, 24, 45, 67, 78, 89. For each ij in H insert Y_i→X_j and Y_j→X_i. These 14 heavy arcs form a bipartite forest. A witness for one arc gives a witness for its mate by exchanging X and Y and swapping the cut sides, so only seven witnesses need to be found in one adjacency.",
+    "compute": "For b in {6,7,8,9} and d outside {1,b,5}, use exactly five X→Y arcs: X_i→Y_j for (i,j)=(1,b),(b,1),(b,5),(5,b),(d,d). This gives 24 cases. Solve for a zero-diagonal Boolean matrix P, where P_ij inserts both X_i→X_j and Y_j→Y_i. Give row i sum 3 minus its interface outdegree and column i sum 4−deg_H(i); this forces degree pairs (3,4) and (4,3) in outdegree-first order. Encode the seven sole-crossing cuts jointly against P, rejecting disconnected models by vertex-deletion checks.",
+    "progress_signal": "Score witness pairs only on a single strongly 3-connected realization. A 7/7 result must supply P,b,d, pass all 172 deletion sets, and expand the seven separators to all 14 heavy arcs. For a negative result, distinguish refuted cases from timeouts."
+  }
+]

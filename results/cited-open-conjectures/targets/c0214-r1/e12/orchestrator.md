@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The eight-cell obstruction shows why charging each overlap to one corner fails: two corners can cover a deficit together that neither can cover alone. Test that explanation, use the size of the uncancelled deficit to guide a wider counterexample search, and extend the exhaustive control to width 13.",
+  "hypothesis": {
+    "idea": "In each complete boundary sum, the negative contributions from even deletion subsets can be split among neighboring odd subsets without exceeding their combined contributions.",
+    "why": "This permits the cancellation observed on (4,3,1) without imposing a corner order. With three or more eligible corners it makes a testable prediction stronger than positivity of the total sum. Failure of that prediction is not itself a counterexample.",
+    "compute": "Lane 1: Elevate all deletion kernels on a boundary to one common Bernstein degree. At each coefficient, give every nonempty even subset demand equal to its coefficient and every odd subset capacity equal to its coefficient; connect subsets differing by one corner. Test exact max-flow feasibility on boundaries with at least three corners and retain a smallest deficient cut. Lane 2: On wider cores at rational interior x, use K=xD_min+(1−x)D_max to score shapes by the ratio of total weighted even contributions to total weighted odd contributions, when the denominator is positive. Mutate both partitions to push this ratio above 1. If it does, find finite hook parameters with negative exact moment, record the resulting λ,μ, and independently certify the negative linear coefficient from strict-chain counts. Lane 3: Exhaust connected width-13 cores by the deletion recurrence. If a Bernstein coefficient turns negative, test the polynomial itself for interior negativity rather than treating the coefficient as a counterexample."
+  }
+}

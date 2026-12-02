@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. For every n from 9 through 14, the reported unrestricted maximum is exactly the fixed-ear size C_{n−3}. None of the larger-n constructions tested exceeds that size. The evidence favors the conjecture, but does not establish an upper bound for all n.","hypothesis":null}

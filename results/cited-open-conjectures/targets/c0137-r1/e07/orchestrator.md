@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The earlier quartic search used a complex root inside the unit disk. It misses the nonmonic quartic 2x⁴−3x²+2, whose roots all lie on the unit circle. This is the unique primitive nonmonic quadratic trace-factor candidate when the sum has equal degrees and S(1)=S(−1)=2. A root inside the 2-adic unit disk permits a finite test against all indices at once.",
+  "hypothesis": {
+    "idea": "Search for 2x⁴−3x²+2 as a divisor, then apply the same test to the finite list of nonmonic cubic trace candidates in the same endpoint regime.",
+    "why": "Put t=x+1/x. A primitive nonmonic trace factor U has leading coefficient 2. Since the original sum has no real roots in this regime, U(2) and (−1)^deg(U)U(−2) are positive divisors of 2. For a quadratic, the endpoint difference forces the linear coefficient to vanish; primitivity then leaves only U=2t²−7. For a cubic, the endpoint sum is divisible by 4, forcing both signed endpoint values to be 2. This gives U=(2t+a)(t²−4)+t, with |a|≤6 by testing at ±3.",
+    "compute": "Start with the quartic. For k=8,12,16,24, Hensel-lift the unique even root y of 2y²−3y+2 modulo 2^k. Work in (Z/2^k)[z]/(z²−y), where z^(2k)=0. For n=L rad(n), enumerate Φ_n(z) by its Möbius product: only exponents Ld<2k matter, so enumerate the possible prime divisors of rad(n) up to (2k−1)/L and both possible total Möbius signs. Hash residues against their negatives. An empty collision set excludes the quartic for every pair, without an index cutoff. For surviving masks, generate matching equal-totient pairs and test exact divisibility over Z[x]. Repeat for irreducible cubic templates using the positive-valuation 2-adic root of x³U(x+1/x). Count a hit only after stripping cyclotomics and exhibiting two positive-degree factors over Q."
+  }
+}

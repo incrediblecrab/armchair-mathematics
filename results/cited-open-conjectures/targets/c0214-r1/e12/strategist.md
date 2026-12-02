@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test whether the intermediate shapes with exactly one new diagonal cell already contribute more than the total allowed weight. Take N=16,18,20, μ=(N−5,N−8,6,3), and λ=(N,N−b,μ₁,μ₂,μ₃,μ₄) for b=1,2,3,4.",
+    "why": "Writing Ω for the paper’s counting polynomial, Z^q Z^(1−q)=Z gives Σν Ω_{ν/μ}(q)Ω_{λ/ν}(1−q)=1. For every five-part ν between these endpoints, both factors are ordinary skew counts: each difference has just one diagonal cell, so its row starts and ends are weakly decreasing. These summands are known to be nonnegative. Their sum exceeding 1 would force a negative factor elsewhere, without assuming anything about boundary kernels.",
+    "compute": "At q=1/4, 1/2, 3/4, sum just the five-part terms using exact ordinary skew determinants. There are at most binom(20,5) candidate ν per endpoint pair. Only if this subtotal exceeds 1, evaluate the remaining four- and six-part terms by the zeta sweep and isolate a negative factor.",
+    "progress_signal": "Record the largest exact subtotal and its parameters. A subtotal above 1 guarantees a counterexample among the remaining factors; for the negative factor, save its two partitions and strict-chain counts and expand Σk c_k binom(t,k) to exhibit a negative coefficient. A subtotal below 1 is not a certificate either way."
+  },
+  {
+    "idea": "Test graded shapes with two minima feeding four or five maxima. In the shifted triangular grid take u=10,12,14,16, v=u+8, and A={(1,u−1),(u/2,u/2)}. Choose B on i+j=v containing (1,v−1), (v/2,v/2), and two or three other cells, at least one above both minima in coordinatewise order. Set SDλ=↓B and SDμ=(↓B)∖(↑A).",
+    "why": "A common minimum below four incomparable leaves has Ω(t)=Σ_{k=1}^t k⁴ and linear coefficient −1/30. It is not a shifted shape. This family tests whether the sign can survive the extra cells the shifted grid forces between branching points. Unlike complementary cuts, the two antichains have deliberately different sizes.",
+    "compute": "Let m be the cell count and A_d the row-major linear-extension descent counts. Screen by A₁/(m−1), the magnitude of the first negative summand in m[t]Ω: A₁ equals the number of ideals minus m+1. For the eight highest-scoring shapes with at most 30000 ideals, recover A_d from exact zeta evaluations via Ω(t)=Σd A_d binom(t+m−1−d,m). All maximal chains have h=v−u+1 cells, so A_d=A_{m−h−d} halves the required evaluations.",
+    "progress_signal": "Compute E and O, the even- and odd-d sums of A_d/binom(m−1,d). Report the largest O/E, not just the largest A₁. Crossing 1 gives the exact certificate [t]Ω=(E−O)/m<0 on the specified shape."
+  },
+  {
+    "idea": "Test the thresholds where a pinned path loses an endpoint in the skew Pfaffian. Use λ=(N+7,N+6,N+3,N+1,N), μ=(N+r), with N=24,32,40 and r=−2,…,4. At r=1,2,4 the pinned source loses access to outer rows 5,4,3 respectively.",
+    "why": "With one pinned source and four free sources, the count is a signed sum of five terms, grouped by the endpoint matched to the pinned source. Crossing a threshold makes an entire term identically zero. This gives adjacent shapes on which to test loss of cancellation in the actual linear coefficient, rather than in a boundary increment.",
+    "compute": "For integer t, use endpoints E_i=(λ_i,t+i−1), pinned source (N+r,1), and free sources (0,u), 2≤u≤t+4. Count north/east paths by binomials, requiring the first free-source step to go east. If W_i(u) is that free path count, the endpoint-pair entry is Σ_{u<v}(W_i(u)W_j(v)−W_j(u)W_i(v)), computable by prefix sums. Border this skew matrix with the five pinned path counts and expand its 6-by-6 Pfaffian along the pinned row. For m=|λ|−|μ|, apply Σ_{k=1}^m (−1)^(k−1) binom(m,k)Ω(k)/k to obtain [t]Ω exactly, retaining the five signed contributions separately.",
+    "progress_signal": "Compare the full linear coefficient on each side of each threshold, normalized by the sum of absolute contributions. An individual negative term does not count. If the full sum is negative, recover c_k by forward differences of the filling counts and report them with N, r, and the exact coefficient."
+  }
+]

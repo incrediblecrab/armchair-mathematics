@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Close the width-10 gap, but replace finite arm-length sampling with an exact test of every arm length for each core. A third lane should test interacting seams that cannot be reduced to a free arm.",
+  "hypothesis": {
+    "idea": "Test three possible locations for a first negative linear coefficient: outer width 10, an arbitrarily long first row above a small core, and two successive joins sharing more than one column each.",
+    "why": "The unbounded-arm test covers more than the previously sampled families. In a connected shape with a nonempty first row and a surviving lower row, trimming the first row to column λ₂+1 leaves a core; every removed cell belongs to a single chain attached at its top-right cell. Thus exhausting cores for a fixed λ₂ tests all larger λ₁, without extrapolating a trend.",
+    "compute": "1. Exhaust λ₁=10 by the signed strict-chain sum, retaining disconnected intermediate intervals. 2. Enumerate connected cores P with λ₁=λ₂+1 in increasing λ₂. Let m=|P|, x be the top-right cell, and b_pq count surjective weak fillings by [p+q+1] with x labeled p+1. For an appended arm of length a, conditioning on the label of x and applying Vandermonde gives Ω_a(t)=Σ b_pq binom(a+q,q) binom(t+a,a+p+q+1). Hence H(a)=[t]Ω_a(t)·∏_{i=1}^m(a+i) is a polynomial of degree at most m−1 with the same sign as the target. Test every integer a≥0 exactly: use nonnegative polynomial coefficients when sufficient, otherwise isolate real roots and test the integer-containing sign intervals. Report the largest fully exhausted λ₂. 3. Above the shifted cap (7,5,3,1), prepend two rectangular row blocks, each of height 2–4 and width 4–6, with independently chosen overlaps of 2–4 columns at the two seams. Compute the linear coefficient for each. For any negative result, save λ, μ and the full strict-chain vector for independent verification."
+  }
+}

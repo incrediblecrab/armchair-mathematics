@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample. For every one of the 512 rotations of the four-slip odd layer, the exact maximum is 128 evens and 340 odds, totaling 468.** A counterexample at \(N=1024\) would require 301 evens with this odd layer.
+
+A short certificate already rules out 301. Write \(O=\{i:2i+1\in A\}\) and \(E=\{a:2a\in A\}\) modulo 512. Set \(S_a=O\cap(O-a)\) and \(D_a=S_a-S_a\). For any selected \(a\), the sets \(E\cap(E-a)\) and \(D_a\) must be disjoint: a common \(u\) gives \(i,i+a,i+u,i+a+u\in O\) for some \(i\), so \((2a,2u,2i+1)\) generates a cube. **Exactly 452 of the 511 nonzero \(a\) have \(D_a=\mathbb Z_{512}\)**, independent of rotation. If \(|E|>256\), then \(E\) contains such an \(a\) and \(E\cap(E-a)\ne\varnothing\), a contradiction.
+
+For the sharp bound, I tested whether 129 evens could coexist. Conditional on selecting an odd half-index \(a\), clique covers of witnessed cube conflicts bounded the remaining selections by 127. Iteratively applying this test eliminated every odd half-index in one pass for 248 rotation representatives and two passes for the other eight; multiplication by 513 pairs these with the other 256 rotations. Among even half-indices, selecting 129 would require every selected \(a\) to have an even residue outside \(D_a\), but only 25 nonzero even \(a\) do. The matching construction takes **all residues \(4\bmod 8\)** as its 128 evens. Even with *all* 512 odds present, its exact ordered cube count was **zero**, so it works for every rotation.
+
+For the 651 length-512 parameter words built from \((110)^p,(10)^q,0^r\) in both cyclic orders, with 321–341 occupied odds, the largest certified total upper bound over **all rotations** was **615**, below 641. At rotation zero, every word had exact even optimum 128. These results rule out the proposed families at \(N=1024\); they do not settle the general conjecture.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At d=6, a strict winner must contain a three-point omission. This gives a stronger anchor than a pair: the six-point host D must contain the sum of two triples.",
+  "hypothesis": {
+    "idea": "Test exhaustively whether any six-point D containing X+T, with |X|=|T|=3, supports 65 compatible omissions.",
+    "why": "Take downward closure. If all omissions have size at most two and some included pair lies in at most three hosts, every omission belongs to one of those hosts. Each host has 22 subsets of size at most two, and all share the four subsets of the pair, giving at most 4+3(22−4)=58. Otherwise let q count nonzero h with |D∩(D+h)|≥4. The graph of included pairs has maximum degree at most q. Its support, including isolated singletons, has size at most |D−D|≤31−3q: fixing one singleton embeds the support into D−D, and the 30 ordered nonzero differences spend at least four occurrences on each of the q directions. Thus the family has size at most 1+(31−3q)(1+q/2)≤58 for integers 0≤q≤7. A strict winner therefore contains a triple X. By the two-witness obstruction X lies in three distinct hosts, yielding three shifts T with X+T⊆D.",
+    "compute": "Normalize 0∈X,T. Enumerate equality partitions of the 3×3 sum table with k≤6 distinct entries, then adjoin 6−k distinct host points. Include torsion solutions, especially k=3 where X and T are cosets of the order-three subgroup. Refine by the triple-sum signatures needed for host tests rather than imposing a modulus cutoff. For each realizable signature, keep omissions compatible with X and lying in at least three distinct hosts; discard pools of size ≤64 and solve the remaining compatibility graphs exactly. For any clique of size 65, output n, D, the omissions, and a host shift for every pair."
+  }
+}

@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "deepen",
+  "reason": "There is an exact counterexample to the unqualified adjacency claim for D_n. The remaining question is whether the paper\u2019s exception covers it.",
+  "confirmed": false,
+  "sandbox_runs": 1
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At length 41 no nonconstant predecessor is a proper power. A symbolic search can target failures of necklace adjacency directly without listing all of D_41.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The reported n=41 graph result leaves one-bit adjacency of the displayed words untested: a rotation of a one-bit flip can be the successor even when the flip itself is not. At prime length 41, no nonconstant predecessor is a proper power.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The reported check at 41 leaves three distinct cases worth testing in parallel: 38 is the first unverified even composite, 39 the first unverified odd composite, and 43 the next prime. At 43, every nonconstant predecessor is primitive, so the power exception cannot mask a failure.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 5,
+  "action": "synth",
+  "reason": "The scans at n=53 ruled out ranks near 232 cuts but never identified the consecutive pair crossing any cut. An exact prefix-feasibility test can find those pairs without scanning the gaps.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The evidence favors the conjecture, but no reported check covers every consecutive pair at 39, 40, or 47. Complete checks at these lengths are more informative than another sample of cuts.",
+  "confirmed": false,
+  "sandbox_runs": 35
+ },
+ {
+  "epoch": 7,
+  "action": "extremes",
+  "reason": "Four is the smallest rank gap that can fail. Every nonconstant minimum-rank rotation ends in 1, since it starts at the beginning of a longest zero run. Its rank is therefore 1 or 2 modulo 4. Gaps below four are either 1 or a step from 4j+2 to 4j+5; in both cases the rank XOR is all ones below its highest bit, so the displayed words differ in one bit.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The periodic-gap argument gives exact cuts beyond the tested A/B family. At prime lengths, a failure across any such cut cannot be explained by the power exception.",
+  "confirmed": false,
+  "sandbox_runs": 42
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A nonexempt span-four pair would refute both conjectures: the low rank bit is the Gray word\u2019s weight parity, so ranks a and a+4 have equal weight parity and no relative rotation can have distance one. The existing span-four exclusion fixes the prefix weight at six.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At n=39, the first length still lacking a complete check, a failure of displayed adjacency has an exact SAT formulation that does not require guessing the successor or bounding the rank gap.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "A last-bit pairing could exclude every nonexempt span-four failure at every length, not just for six-one prefixes. It would leave only even-weight to odd-weight steps as possible counterexamples.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The remaining question is whether the closest accepted ranks on opposite sides of an occupied split always reflect. A tent-map formulation gives an exact way to skip rejected intervals without assuming a periodic root pattern or enumerating the ranks in a gap.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. One tractable remaining test is the step immediately **before** an odd-weight power. By the pairing result, such a successor cannot follow an exempt step, so a displayed-word failure here would count.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture. The reported complete scans at n=38, 39, 41, and 43 found no nonexempt pair whose first-occurrence words differ in more than one bit. Every certified graph nonedge followed an exempt power. The remaining case, a predecessor with an even-weight primitive root followed by a primitive odd-weight successor, is unresolved in general, so this is not a proof."
+ }
+]
