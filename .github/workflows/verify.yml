@@ -9,10 +9,10 @@ on:
         description: Run every folder's gate, not only the folders this branch changes
         type: boolean
         default: false
-# A newer push to the same branch cancels its older, still-running checks.
+# On a problem branch a newer push cancels its older, still-running checks; on main every run completes.
 concurrency:
   group: verify-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   select:
     name: Choose the gates to run

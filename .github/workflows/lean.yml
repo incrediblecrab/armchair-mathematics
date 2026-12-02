@@ -4,10 +4,10 @@ on:
     paths: [lean/**, results/*/lean/**, results/*/lean-pnt/**, .github/workflows/lean.yml]
   pull_request:
   workflow_dispatch:
-# A newer push to the same branch cancels its older, still-running build.
+# On a problem branch a newer push cancels its older, still-running build; on main every run completes.
 concurrency:
   group: lean-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   lean:
     name: Build every problem's Lean (Lean v4.33.1, shared Mathlib)
