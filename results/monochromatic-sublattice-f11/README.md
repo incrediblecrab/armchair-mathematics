@@ -18,7 +18,7 @@ This answers the second question of Question 9.3. The first, whether f(n) = O(n)
 
 ## The result
 
-**f(11) ≥ 7 > 6 = ⌈12/2⌉.** So the answer to "Is f(n) = ⌈(n + 1)/2⌉ for every n?" is no.
+**f(11) ≥ 7 > 6 = ⌈12/2⌉.** So the answer to "Is f(n) = ⌈(n + 1)/2⌉ for every n?" is no. This is proved in Lean (below).
 
 Also **f(n) = ⌈(n + 1)/2⌉ for 1 ≤ n ≤ 10**, so n = 11 is the least n at which the chain bound is not exact.
 
@@ -47,6 +47,24 @@ This part is needed only for f(n) = ⌈(n + 1)/2⌉ when n ≤ 10, not for f(11)
 - **The bound on blocks.** If ℒ is monochromatic in a colour that uses r sizes, then k + 1 ≤ r. A monochromatic sublattice with more than 6 members in a colouring by size with at most 6 sizes per colour therefore has at most 5 classes. All structures on at most 5 classes, with all class sizes and bases, are searched.
 - **The values.** For n = 3, 5, 7, 9 the search leaves colourings by size with exactly h red sizes and no monochromatic sublattice above h (6, 12, 18 and 12 of them), so f(n) ≤ h there. For n = 10 it leaves 24 colourings by size, with 5 or 6 sizes per colour, that have no monochromatic sublattice with 7 members, so f(10) ≤ 6.
 - **Monotonicity.** f(n) ≤ f(n + 1), because a colouring of 2^[n+1] restricts to a colouring of 2^[n], whose sublattices are sublattices of 2^[n+1]. With (1.1) this gives f(n) = ⌈(n + 1)/2⌉ for every n ≤ 10.
+
+## Lean
+
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `MonochromaticSublattice/Main.lean` states the paper's definitions: a family of subsets of `Fin n` is a sublattice if it is closed under union and intersection, and monochromatic if a 2-colouring `χ : Finset (Fin n) → Fin 2` is constant on it; f(n) is the least, over all 2-colourings, of the size of the largest monochromatic sublattice. `Question93` is the second question of Question 9.3: f(n) = ⌈(n + 1)/2⌉ for every n ≥ 1. It proves:
+
+- `exists_big`: every 2-colouring of 2^[11] has a monochromatic sublattice with at least 7 members.
+- `seven_le_f`: 7 ≤ f(11).
+- `not_question93`: ¬ Question93.
+
+The proof formalises the reduction above (steps 1 to 3). It then checks by `decide +kernel` that, for each colouring of the sizes 0, …, 11 with six sizes of each colour, one of the 158 explicit sublattices listed in the proof has all its sizes in one colour. The small values f(n) = ⌈(n + 1)/2⌉ for n ≤ 10 are not formalised.
+
+`MonochromaticSublattice/Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. Output of the audit in the repository's Lean build (`lean.yml`) on GitHub Actions, on this branch, December 2, 2026:
+
+```
+ErdosUlam93.exists_big depends on: [propext, Classical.choice, Quot.sound]
+ErdosUlam93.seven_le_f depends on: [propext, Classical.choice, Quot.sound]
+ErdosUlam93.not_question93 depends on: [propext, Classical.choice, Quot.sound]
+```
 
 ## How it was checked
 

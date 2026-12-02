@@ -4,7 +4,7 @@ question = "If every subset of {1, ..., n} is coloured red or blue, is the large
 insight = "Already known before we found it. f(11) ≥ 7, and the stronger f(n) ≥ (n+3)/2 for every odd n ≥ 11, refuting Questions 9.2 and 9.3 of arXiv:2610.02833, were proved in Lean in the public repository the-omega-institute/trureturing (issue #14535 of October 8, 2026, settled by pull request #14703, merged October 9, 2026). Our own Lean proof of f(11) ≥ 7 is an independent check, not a new result."
 statement = "Is $f(n)=\\lceil (n+1)/2\\rceil$ for every $n$, where $f(n)=\\min_\\chi \\max\\{|\\mathcal L| : \\mathcal L\\subseteq 2^{[n]}$ is a monochromatic sublattice$\\}$ over all 2-colourings $\\chi$ of $2^{[n]}$?"
 status = "known"
-established = "[written] For odd $n$, a 2-colouring of $2^{[n]}$ with no monochromatic sublattice above $(n+1)/2$ depends only on $|A|$, with exactly $(n+1)/2$ red sizes. [computation] All $\\binom{12}{6}=924$ such colourings of $2^{[11]}$ contain a monochromatic sublattice with at least 7 members (explicit certificates), so $f(11)\\ge 7>\\lceil 12/2\\rceil$; an exhaustive search with monotonicity gives $f(n)=\\lceil (n+1)/2\\rceil$ for $n\\le 10$."
-lean = "none"
+established = "[Lean] $f(11)\\ge 7$, so the answer to the second question of Question 9.3 is no (`ErdosUlam93.seven_le_f`, `not_question93`; standard axioms only). [written] For odd $n$, a 2-colouring of $2^{[n]}$ with no monochromatic sublattice above $(n+1)/2$ depends only on $|A|$, with exactly $(n+1)/2$ red sizes. [computation] All $\\binom{12}{6}=924$ such colourings of $2^{[11]}$ contain a monochromatic sublattice with at least 7 members (explicit certificates), so $f(11)\\ge 7>\\lceil 12/2\\rceil$; an exhaustive search with monotonicity gives $f(n)=\\lceil (n+1)/2\\rceil$ for $n\\le 10$."
+lean = "full"
 topics = ["combinatorics", "Ramsey theory", "lattices"]
 gate = "src/final_check.py"
