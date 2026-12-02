@@ -1,18 +1,51 @@
 name: Verify results
 on:
   push:
-    paths: [results/erdos-*/**, results/*/problem.toml, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
+    paths: [results/**, .github/workflows/verify.yml, .github/scripts/**, .github/requirements.txt, README.md]
   pull_request:
   workflow_dispatch:
+    inputs:
+      all:
+        description: Run every folder's gate, not only the folders this branch changes
+        type: boolean
+        default: false
+# On a problem branch a newer push cancels its older, still-running checks; on main every run completes.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
+  select:
+    name: Choose the gates to run
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.pick.outputs.problems }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        name: Every gate on main (or when asked); on a problem branch, only the folders it changes
+        run: |
+          all=$(ls -d results/*/src/final_check.py 2>/dev/null | xargs -n1 dirname | xargs -n1 dirname | sort)
+          if [ "${{ github.ref_name }}" = "main" ] || [ "${{ inputs.all }}" = "true" ]; then
+            pick="$all"
+          else
+            git fetch -q origin main
+            changed=$(git diff --name-only origin/main...HEAD | awk -F/ '$1=="results"{print $1"/"$2}' | sort -u)
+            pick=$(comm -12 <(echo "$all") <(echo "$changed"))
+          fi
+          echo "problems=$(echo "$pick" | python3 -c 'import json,sys; print(json.dumps([l for l in sys.stdin.read().split() if l]))')" >> "$GITHUB_OUTPUT"
+          echo "$pick"
   verify:
     name: ${{ matrix.problem }} final check
+    needs: select
+    if: needs.select.outputs.problems != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        problem: [results/erdos-40, results/erdos-200, results/erdos-1086, results/erdos-1162, results/erdos-1186]
+        problem: ${{ fromJSON(needs.select.outputs.problems) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
