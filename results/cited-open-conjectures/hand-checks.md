@@ -1,6 +1,6 @@
 # Hand checks of four claimed counterexamples
 
-State on December 2, 2026. Four runs in `targets/` reported a verified counterexample: c0035, c0105, c0110 and c0061. Each was checked again by hand, as follows:
+State on December 2, 2026. Five runs in `targets/` reported a verified counterexample: c0035, c0105, c0110, c0061 and, added later, c0399. Each was checked again by hand, as follows:
 
 - The statement was read from the rendered page of the PDF, never from a text layer. This was done for the citing paper and, where it could be reached, for the original source. Page numbers are the printed page numbers.
 - The witness was recomputed by a new script written from the definitions. The run's own `e*/` code was not reused, and the check used a different method wherever one was available.
@@ -24,6 +24,7 @@ Verdicts:
 | c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | HOLDS (very small margin; also refutes that paper's own Conjecture 6.2) |
 | c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | HOLDS against the wording printed in 2610.36127v1; Saegusa's original paper could not be read |
 | c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
+| c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
 
 Three items hold outright. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
@@ -195,6 +196,39 @@ Three items hold outright. All checks were done by a non-specialist using exact 
     - lefttosolve.com/p/arxiv-2610.41155 and the open-math-agents files `statements/arxiv-2610.41155.lean`, pull request #95648 and the open #149824 concern the paper's Conjecture 1.2, not Stanley's.
     - Only version 1 of 2610.41155 exists.
 
+- **c0399, arXiv:2610.02548v1 (Chin and Pylyavskyy, posted October 1, 2026), Conjecture 1.2. Posed by Chin in arXiv:2510.18031 (version 1 October 20, 2025; version 2 December 18, 2025) as Conjecture 6.1. Added on December 2, 2026.**
+  - *Statement in the original.* Read from rendered page 43 of 2510.18031v2. The colouring is introduced with a genericity qualifier: "For a generic initial labeling λ ∈ ℝⁿ, we can color this mutation either red or blue, depending on the evaluation of the max function. If the maximum is Σ_i Γ_ik t_i^λ(t), then we call this a Γ-mutation, and color it red. Otherwise if the maximum is Σ_j Δ_jk t_j^λ(t), then we call this a Δ-mutation, and color it blue."
+    - Conjecture 6.1 follows: "The number of Γ-mutations in one period is the number of roots in the root systems associated to each Γ-component, totaling to h_Γ · r."
+    - Version 1 has the same sentence on page 43.
+    - The page also describes the space of labelings as "partitioned into chambers based on the sequence of colored mutations λ produces in one period", with walls between them.
+    - So in the original, mutations are coloured only for generic λ, and the conjecture counts coloured mutations. A tie has no colour, and a labeling with a tie is outside the definition.
+  - *Statement in the citing paper.* Read from rendered pages 3, 6, 9 and 24 of 2610.02548v1.
+    - §1.3 (page 3) defines a mutation as red if the maximum "is attained by the term coming from the Γ-direction", and blue if attained by the Δ-direction. It lets f(s) be the number of red mutations in the next application of τ on S = ℝ^{|V(Q)|}. Conjecture 1.2 is stated without the word "generic" and is called equivalent to f being homomesic.
+    - §2.2 (page 6) repeats Chin's "If … Otherwise if" definition without the qualifier.
+    - §3 (page 9) supplies the convention: "Any point on a wall of 𝒵 represents a nongeneric initial tropical labeling (i.e. contains a mutation that is neither blue nor red), whereas a point inside a chamber of 𝒵 represents a generic tropical labeling."
+    - Every proof counts chambers. The type A proof (Proposition 4.4, page 16) counts colours per chamber of 𝒵₂,ₙ via maximal laminations.
+    - The computer verification of the exceptional types (§6, page 24) says explicitly: "(4) If the labeling is generic (every mutation is colored), verify the number of blue mutations".
+    - Figure 2 (page 10) shows the coefficient-free A₂ fan (Example 3.2, page 11) with five chambers: RRRBB, RRBBR, RBBRR, BRRRB and BBRRR. That is 3 red per half period, so 6 = h_Γ·n per period.
+  - *Ties.* Under the papers' own convention a tie is neither red nor blue (page 9), and the labeling is nongeneric. No definition in either paper counts a tie as red.
+    - The bare "If … Otherwise if" sentence on page 6 could be read as making a tie red, since the maximum is then attained by the Γ-term. Under that reading the witness has 8 red mutations, still not 6. So no colouring rule makes the nongeneric labeling fit; the statement simply does not cover it.
+  - *Witness.* Coefficient-free A₂ ⊗ A₁ with n = 2 and h_Γ = 3. The labeling is λ = (w, b) = (0, −1), which lies on a wall of the fan: the white initial value is 0, the Δ-sum is empty, and every Γ-sum is compared with 0.
+  - *Recomputation.* A new script written from (2.2) and (2.3) of 2610.02548v1, using exact rational arithmetic, ran on the sandbox.
+    - The witness gives the colour sequence B T R R T B T R R T over the 10 mutations of one period (2N = 10 time steps; the system returns to its start): 4 red, 2 blue and 4 ties. This matches the run's transcript.
+    - At generic labelings, 3000 random rational labelings each were tested for A₂⊗A₁, A₃⊗A₁, A₄⊗A₁, A₂⊗A₂, A₃⊗A₂, A₂⊗A₃, A₃⊗A₃ and A₄⊗A₂. None had a tie, and every one gave exactly h_Γ·n red and h_Δ·n blue: (6, 4), (12, 6), (20, 8), (12, 12), (24, 18), (18, 24), (36, 36) and (40, 24).
+    - Across the integer labelings in [−4, 4]², the 60 generic ones all give 6 red and 4 blue. The 20 on a coordinate wall give 4 ties, 4 red and 2 blue. λ = 0 gives 10 ties.
+  - *Degenerate λ in the papers.*
+    - The papers' proven cases deliberately avoid degenerate labelings. The proofs work chamber by chamber, and §6 discards any labeling that has an uncoloured mutation.
+    - Chin's own Example 6.2 (page 43, A₂ ⊗ A₃, λ = (2, 0, −0.9, 1, −1, 4)) is shown with every mutation in Table 4 printed red or blue. I did not recheck that labeling for ties.
+    - Above all, A₂ ⊗ A₁ is the A₂ case of Theorem 1.3 of 2610.02548v1, which is proved. Read over all labelings, that theorem would already be false at λ = (0, −1). The authors plainly mean generic labelings.
+  - *Verdict: FAILS. This is not a counterexample.*
+    - Chin's definition colours mutations only for generic labelings, and the witness is nongeneric: it sits on a wall of the Zamolodchikov fan.
+    - At generic labelings the A₂ ⊗ A₁ count is 6 = h_Γ·n, as the citing paper proves and as recomputed here.
+    - What the run found is that the citing paper's phrasing, which makes f a homomesy statistic on all of S = ℝ^{|V(Q)|}, leaves out the genericity qualifier. That observation is about wording. It also lies in a case the same paper proves, so it is not a result.
+  - *Novelty.* Not applicable to a non-counterexample. For the record (December 2, 2026):
+    - lefttosolve.com/p/arxiv-2610.02548 and /p/arxiv-2510.18031 return 404.
+    - No open-math-agents pull request mentions either id.
+    - 2610.02548 has only version 1.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -202,4 +236,5 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0035, c0105 and c0110 can be listed as verified by hand.
 - c0105 also refutes the citing paper's Conjecture 6.2.
 - c0110 should carry the caveat that Saegusa's original wording has not been read.
+- c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.
