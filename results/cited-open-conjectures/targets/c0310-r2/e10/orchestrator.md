@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. All 1,112,896 coefficients in the width-at-most-two scans at ranks 27 and 35 were strictly positive, and the irregular-gap searches found no negative coefficient. The apparent −1 is a summand; the full coefficient is 368. The evidence favors the statement but does not prove it for arbitrary minors.","hypothesis":null}

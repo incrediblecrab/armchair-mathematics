@@ -1,0 +1,6 @@
+REPORT:
+**The exact maximum is 0/7.** Across all 55,440 replacement sets \(F\), 24,251 had four distinct tails and four distinct heads. Of these, 388 failed strong 3-connectivity of \(B=D-F\). In each of the remaining 23,863, **none** of the seven surviving old removable arcs became 3-critical.
+
+An attaining set, using the logged seed’s zero-based labels, is \(F=\{7\to0,\,8\to2,\,0\to1,\,1\to5\}\). Direct reachability checks passed for all 121 sets \(|T|\le2\) in \(B-T\), and again after deleting each of the seven arcs separately. For the exhaustive count, it sufficed to enumerate directed cuts of \(D-T\) with at most five crossing arcs: deleting four arcs can empty a cut or leave a sole crossing only if it started with at most five.
+
+**The proposed expansion is ruled out.** If the new vertex \(w\) is deleted, \(B-e\) survives the other two vertex deletions for every one of the seven arcs \(e\). If \(w\) survives, paths in \(D-e\) lift through \(w\), and at least one of the four tails and one of the four heads survive to connect \(w\) in both directions. Thus all seven arcs remain removable in every strongly 4-connected expansion, even without the extra arc \(a\to w\). No choice of \(a\) reaches the order-16 minimality test. This excludes the specified family, not the general \(k\ge3\) analogue.

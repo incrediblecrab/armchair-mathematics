@@ -1,0 +1,84 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "An exact small-n search can detect an unexpected family without structural assumptions. Two complementary searches can reach larger n: improving an ear family by exchanges, and counting families defined by a few local chords.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The first round did not settle the unrestricted problem even at small n. Search the full chord-disjointness graph both for a counterexample and for an exact upper certificate.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The ear-mask certificates suggest an unrestricted upper bound: lift partitions of the ear tips to collections of triangulations that are disjoint on all chords. Dihedral symmetry makes this test small enough to start at n=9 without restricting the families being bounded.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The fan obstruction rules out a single fractional cover, but an actual intersecting family must make an integral choice about each fan. Conditioning on those choices gives an exhaustive search at n=9 without assuming that intersections occur on ears.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At n=10, split on whether the family contains a third fan. This replaces separate optimizations for every exact fan set with one reusable cover and a small matching problem for each triple type.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The zero-fan case at n=11 need not be covered all at once. If no family of size 1431 can contain a given triangulation, its entire dihedral orbit can be removed. Each removal makes the next certificate easier.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The only unresolved 11-gon families contain at least three fans. Five matching certificates would settle all of them, including families with four or five fans, without another orbit-peeling search.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "The 12-gon admits two independent upper-bound tests and a direct counterexample search. Run all three so that failure to find an upper certificate is not mistaken for evidence of a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The rotation-quota sieve settled the unrestricted 12-gon in four rounds. At n=13 every rotation orbit has size 13, and consecutive rotations are chord-disjoint: a triangulation cannot contain both a diagonal and its one-step rotation because they cross. This narrows the seed search without imposing symmetry on the family.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The exact maxima through n=13 favor the conjecture. Test n=14 next: the rotation sieve still applies without assuming the family is symmetric, but half-turn orbits need a different quota.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 11,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the conjecture. For every n from 9 through 14, the reported unrestricted maximum equals the fixed-ear family size. At n=14 that maximum is 58,786, one short of the 58,787 needed for a counterexample. No tested larger-n construction beats the ear family. This is finite evidence, not a general proof.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 12,
+  "action": "stop",
+  "reason": "No counterexample was found. For every n from 9 through 14, the reported unrestricted maximum is exactly the fixed-ear size C_{n\u22123}. None of the larger-n constructions tested exceeds that size. The evidence favors the conjecture, but does not establish an upper bound for all n."
+ }
+]

@@ -1,0 +1,91 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "A diagonal check tests only ordinary q-log-convexity. An exact search over all index gaps, paired with two cheaper searches at the degree extremes, covers more of the conjecture.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The strongest observed cancellation was near the previous degree cutoff. A full degree sweep at larger sizes can distinguish a sign reversal from cancellation among summands that still leave a positive coefficient.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The exact rows through 257 leave 32,131 pairs with gap at least two untested. A single sweep can check every degree for those pairs and test whether the near-diagonal comparisons are the hardest at each fixed total size and degree.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A recurrence in the deficit could settle an infinite region where the observed margins shrink, rather than extending the finite sweep. It also gives a specific coefficient inequality to test independently.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Deficit 128 is a natural cutoff: for every r\u2264128, the proved region covers m\u22652r, and every remaining ray has m\u2264255. The existing sweep covers n\u2264256, so one exact polynomial calculation per remaining ray can settle all n, not just extend the search window.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Inserting the new maximum splits the target difference into two terms with direct counting interpretations. This already proves the entire m=2 case: inserting at the beginning preserves LIS length, while inserting at the end increases it. The same split gives a testable sufficient condition for all m, without a deficit cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The insertion identity gives a finite cutoff in n for each fixed m, independent of degree or deficit. It already proves m=3 for every n\u22653 and can turn the existing sweep into all-n certificates for further small m.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Target fixed degree rather than fixed deficit or fixed m. An exact moment bound could settle degrees 4\u201310 for every m,n, including arbitrarily large near-diagonal pairs that the insertion cutoff does not reach.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The fixed-degree moment argument can potentially exclude an infinite region with unbounded degree, rather than settling only d=11. Its missing ingredient is a quantitative lower bound near the top of the Haar trace distribution.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The insertion and moment bounds apply on opposite sides of a degree split at d=2m\u22122. Combining them could exclude every degree for n\u2265C m\u00b3 log(2m), without computing another full permutation row.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A sharper insertion bound could exclude every degree d\u2265m+1 for n\u22652m\u22121. This would lower both the degree threshold and the cubic size cutoff without computing more permutation rows.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 13,
+  "action": "stop",
+  "reason": "The evidence favors Conjecture 1.3. All 8,323,200 interior coefficients checked through n=256 were positive, and exact certificates exclude every failure with m\u226419, degree d\u226411, or deficit m+n\u2212d\u2264128. The sharpness example has a negative insertion term but a positive full coefficient, so it is not a counterexample. No counterexample was found; the conjecture remains unproved."
+ }
+]

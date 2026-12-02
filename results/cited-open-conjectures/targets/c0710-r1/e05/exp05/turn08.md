@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample was found.** A 57-term progression needs 13 squares to beat \(Q(57;24,1)=12\). Every 13-root template harvested from the modulus searches failed the necessary determinant bound \(W(W+1)\le 56C\). Relaxing the span limit to 57 recovered exactly one affine image: \(1+24n\), with square indices \(0,1,2,5,7,12,15,22,26,35,40,51,57\). Its thirteenth square is one term too late.
+
+The five-root search covered every normalized template of width \(W\le27{,}160\), without a slope cutoff. It found 92 block/step pairs: 90 at the square-difference gcd \(G\) and two at \(G/2\). Across all 3,836 containing 57-term windows, counted with multiplicity, the maximum was **12** (139 windows); the finer steps reached only nine. For \(E=\{0,5,9,14,15\}\), the only image of span at most 18 had roots \(1,11,19,29,31\). Their squares occur in \(1+120n\) at indices \(0,1,3,7,8\): span **8**, not below 7 as a five-square win requires.
+
+The direct 13-root test also excluded every template containing a triple of reduced root-gap width at most 1,536. Using the two possible offset residues modulo each prime power dividing \(g=\gcd_{e>0}e(u+ve)\), the search through \(g\le10^{11}\) reduced to 484 additional triple shapes; none survived. Thus a 57-term counterexample would require **both \(W>60{,}640\) and \(g>10^{11}\)**. The bounded affine-template hypothesis is exhausted without a win; the evidence favors the conjecture but does not prove it.

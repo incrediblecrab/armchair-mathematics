@@ -1,0 +1,72 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with an exact scan of all index pairs, then extend it in two directions where individual coefficients can be computed without enumerating every partition.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The smallest observed product ratio occurs at the last tested degree, 54, for (m,n)=(144,145). Scan the entire gap through degree 272 rather than extrapolating the decline; degree 273 is where the certified tail begins.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The ratio at (144,145) approached a forced equality, not a sign change. Reuse the exact rows for a broad search while testing two ways to reduce the infinite gap range.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A mixed Newton certificate can settle every index pair at a fixed deficit r=m+n\u2212d, rather than just selected rays. The stable polynomial also has a gap factor that reduces the required grid.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The tail certificate leaves degree 4 open for unbounded lengths. A moment-ratio test could settle entire low-degree strips with finitely many exact checks, rather than sampling more index pairs.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The decreasing odd-degree ratios may approach 1 from above. Test both parities and every index gap in the same range rather than extrapolating from diagonal minima.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "A branching bound could settle every degree d\u22653m\u22124 for arbitrary n, not just fixed deficits. Combined with the existing low-degree method, it could also settle all degrees for the smallest short indices.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 8,
+  "action": "team",
+  "reason": "The branching identity suggests a test that could settle all degrees at once. After cancelling the x terms, pair the splits (i,j) and (j,i). Three local inequalities would make every paired contribution nonnegative, even when an original split is negative.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "synth",
+  "reason": "Combine the column log-convexity certificate with the insertion-rate pairing. Together they could settle degree 13 for every length pair, then settle one more degree per additional certified column.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "The smallest margins are near the diagonal, but no full coefficient has been negative. Prioritize a direct search there while independently extending the two all-length certificates.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ }
+]

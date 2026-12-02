@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample exists in the specified \(E_8\) quotient. Across all **6,720 tops** and **15,306,249 comparable maximal pairs**, there were 1,444,267 zero-defect starts. Of these, **1,301** had a positive witness above them, and **every one had a positive-defect Bruhat cover in \(M_J\)**. This includes 1,262 eligible pairs with top codimension greater than four.
+
+Degrees counted all 120 reflections, including the 37 fixing the coset weight. Witnesses in nonmaximal representatives are covered by this test: maximal coset projection preserves order and, by Lemma 6.1, preserves defect below a maximal top. Filtering for maximality reduced 16,428 positive upward moves to 2,041 detectors. Exactly 561 eligible starts had one detector and 740 had two. Testing only simple reflections would have missed 237 starts; testing all covers missed none.
+
+One near miss is reproducible in Bourbaki numbering: take \(w=s_7w_0\) and \(x\) the maximal representative with \(x\omega_7=2\omega_6-3\omega_7\). Here \(\ell(x)=83\) and \(d_w(x)=\ell(w)=119\). An independent full-group recount found 20 positive upward neighbors before filtering. The **entire** upward maximal neighbor list was \(s_6x\), of degree 119, and \(s_\alpha x\), of degree 120, where \(\alpha\) has simple-root coefficients \((0,1,1,2,2,2,1,0)\). Both have length 84. Thus the sole detector is a nonsimple cover. The exhaustive result supports the assertion for this \(J\), not a general proof.

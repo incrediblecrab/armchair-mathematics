@@ -1,0 +1,13 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom itertools import combinations\nimport networkx as nx\nimport sympy as s\n\nz = (0, 0)\nV = [z] + [(i, j) for i in (1, 2) for j in range(1, 17)]\nG = nx.Graph()\nG.add_nodes_from(V)\nfor i in (1, 2):\n    for j, k in combinations(range(1, 17), 2):\n        if (j, k) != (1, 2):\n            G.add_edge((i, j), (i, k))\n    G.add_edge(z, (i, 1))\n\nn = len(V)\nA = s.Matrix(n, n, lambda r, c: int(G.has_edge(V[r], V[c])))\nL = s.diag(*[sum(A.row(r)) for r in range(n)]) - A\nprint(\"n, m, connected:\", n, sum(A)//2, nx.is_connected(G))\n\nU = s.Matrix(n, 2, lambda r, c: int(V[r][0] == c + 1))\nprint(\"U^T U:\", U.T * U, \"U^T A U:\", U.T * A * U)\n\n# det(tI + 67I - 4L) has a nonnegative root iff some 4*mu >= 67.\nt = s.symbols(\"t\")\np = (4*L - 67*s.eye(n)).charpoly(t).as_poly()\nprint(\"det(tI + 67I - 4L):\", s.factor(p.as_expr()))\nprint(\"all coefficients strictly positive:\", all(c > 0 for c in p.all_coeffs()))\n```\n",
+  "output": "n, m, connected: 33 240 True\nU^T U: Matrix([[16, 0], [0, 16]]) U^T A U: Matrix([[238, 0], [0, 238]])\ndet(tI + 67I - 4L): (t + 3)**26*(t + 67)*(t**3 + 69*t**2 + 579*t + 247)*(t**3 + 77*t**2 + 691*t + 511)\nall coefficients strictly positive: True\n[exit 0]\n",
+  "final": false
+ },
+ {
+  "turn": 2,
+  "reply": "VERDICT:\n{\"refutes\":true,\"reason\":\"The connected 33-vertex graph has \u03bb\u2082 \u2265 119/8 and \u03bc\u2081 < 67/4. Hence \u03bb\u2082 \u2212 (\u03bc\u2081 \u2212 2) > 1/8, refuting Conjecture 2.\",\"certificate\":\"Take two disjoint copies of K\u2081\u2086, delete edge {1,2} in each, and add a vertex z adjacent only to vertex 1 of each copy. Let U have the two copy indicators as columns. From the adjacency matrix A, U\u1d40U = 16I\u2082 and U\u1d40AU = 238I\u2082, so every nonzero vector in their span has Rayleigh quotient 119/8. Courant\u2013Fischer gives \u03bb\u2082 \u2265 119/8. For L = diag(A\u00b71) \u2212 A, exact computation gives det(tI + 67I \u2212 4L) = (t+3)^26(t+67)(t^3+69t^2+579t+247)(t^3+77t^2+691t+511). Every factor is positive for t \u2265 0. Since 4\u03bc\u2081 \u2212 67 is a root, it is negative.\"}\n",
+  "final": true
+ }
+]

@@ -1,0 +1,7 @@
+{
+  "log": "The reported A₂ ⊗ A₁ example refutes Conjecture 1.2 on the full state space under the paper’s strict color rule: one period has 4 red mutations rather than 6. The orbit has least period 5 belt steps, equal to the theorem’s hΓ + hΔ = 3 + 2, so the discrepancy is not a period convention. There are no frozen vertices. The decisive feature is that four comparisons are ties, which count as neither color.\n\nThis is not a generic counterexample. Indeed, perturbing the initial labeling from (−1,0) to (−1,ε) for 0 < ε < 1 gives successive (black,white) comparison signs (+,−), (−,+), (+,+), (−,−), (+,+): all comparisons are strict and the count returns to 6. For a generic-only formulation, a search must require nonzero differences throughout the orbit, not merely nonzero initial labels.",
+  "candidate": {
+    "construction": "Use coefficient-free A₂ ⊗ A₁ with two mutable vertices, black b and white w. The single arrow w → b is in Γ; Δ has no edges. Set b(1) = −1 and w(0) = 0. Equation (2.2) gives b(−1) = max(w(0),0) − b(1) = 1, so the state before the black update is (b,w) = (1,0). Each belt step updates b′ = max(w,0) − b, then w′ = max(b′,0) − w. The Γ-minus-Δ differences are (w,b′); count each strictly positive entry as red.",
+    "claimed_certificate": "The state cycle is (1,0) → (−1,0) → (1,1) → (0,−1) → (0,1) → (1,0). The five pre-return states are distinct. Their successive difference pairs are (0,−1), (0,1), (1,0), (−1,0), (1,1), giving 4 red, 2 blue, and 4 ties in one least period. The conjectured count is hΓ·n = 3·2 = 6."
+  }
+}

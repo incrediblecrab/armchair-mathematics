@@ -1,0 +1,58 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary tests: an exact small-minor search, a search that reaches larger indices through boundary coefficients, and a structural test for positivity.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A Schur-function identity makes the search with consecutive rows exhaustive: if any minor has a negative coefficient, a minor with rows (0,\u2026,r\u22121) has a negative coefficient at the same monomial. Use this reduction to search full interior layers rather than sampling pairs of gap patterns.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "There is an exact cancellation worth targeting: with s=a+b and p=ab, the leading 3-by-3 Hankel minor has x\u00b2 coefficient 2s\u2074+4s\u00b2p\u2212p\u00b2. This is nonnegative in a,b, so it is not a counterexample, but it identifies a negative term whose effect can be measured at higher orders.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The Vandermonde quotient is symmetric in the column indices. Exploiting that symmetry reduces the first uncertified rank-7 layer from 6,435 gap-interpolation nodes to 66 partition nodes, making deeper layers accessible without restricting the column gaps.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The untested tail can be certified by univariate polynomials in the total column gap. This gives a computable cutoff without the crude absolute-coefficient bound and leaves only actual minors to check below it.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The rank-7 boundary layer is settled. The step-two column tests at ranks 8 and 10 checked only residue sums: a positive sum can hide a negative coefficient. These families also have many distinct gap-partition parts, so checking their full determinants addresses two gaps in the evidence.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors positivity. The next five unproved layers admit a terminating exact search over all column gaps, so they can be settled rather than sampled.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The first variation at b=0 has a positive formula for every rank and column set. Extend it to b\u00b2: this tests an unbounded range of ranks and degrees, and isolates the first case where two shifted columns can interact.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ }
+]

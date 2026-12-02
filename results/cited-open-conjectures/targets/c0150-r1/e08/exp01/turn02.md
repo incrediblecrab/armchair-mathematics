@@ -1,0 +1,6 @@
+REPORT:
+No counterexample and no four-vertex cancellation occurred in the specified family. The 75 eligible cores gave 55,515 feasible degree assignments and 32,279 nonisomorphic trees of orders 23–32. Among all 88,199,519 same-order pairs, **none tied at \(q=3\) modulo \(998244353\)** for either the specialized \(P_T\) or the full stable specialization.
+
+The exact check used edge inclusion–exclusion: in \((1-q)^n\operatorname{ps}(X_T)\), each forest component of size \(j\) contributes \((q-1)^j/(q^j-1)\). At \(q=3\), the first four weights are \(1,\tfrac12,\tfrac4{13},\tfrac15\). Setting larger weights to zero gives the proposed partial test; retaining them gives the full test. All denominators through \(j=32\) were invertible modulo the prime. Both tests produced 32,279 distinct `(order, residue)` keys, so there were no ties requiring a second point or symbolic comparison. Different orders cannot collide in the full specialization because the pole at \(q=1\) has order \(n\).
+
+Thus this four-vertex mechanism is **ruled out for the tested family**: no distinct same-order pair agrees even after both substitutions. The independent full check supports Conjecture 2.11 on this family, not on trees in general.

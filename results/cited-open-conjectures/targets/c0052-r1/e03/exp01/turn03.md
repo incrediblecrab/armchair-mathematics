@@ -1,0 +1,10 @@
+REPORT:
+
+**No counterexample was found.** All **202,032** tested Hankel principal minors were strictly positive. For the **48 rows** whose reduced polynomial \(Q\) could be reconstructed in full, exact Sturm counts certified that every zero of the original row was simple and negative. The Hankel-obstruction hypothesis fails throughout the tested range; this favors the conjecture but does not prove it.
+
+Writing \([r]^k\) for \(k\) consecutive labels of multiplicity \(r\), the search covered \([2]^L[5]^a[3]^b[5]^{L-a}\) for **every** \(0\le a\le L\), as well as the reversed abrupt order \([3]^b[5]^L[2]^L\), with \(L\in\{4,8,16,32\}\), \(1\le b\le L\), and \(i=0,1,2\). This gives **4,440 rows**, including the original 180. The first nine row coefficients came from maximal-label forest insertion; truncation at combined \(x,y\)-degree 21 was exact because insertion never decreases that degree.
+
+- **Full certificates (\(m\le8\)):** The 48 reduced polynomials had **354 distinct positive zeros** in total, equal to the sum of their degrees, and none at zero. Each positive \(s\) gives two distinct negative roots of \(t^2+(s+2)t+1\); odd-degree rows also have the simple root \(-1\). This accounts for all **738** original-row zeros. For example, the original order at \((L,b,i)=(4,1,2)\) gave \(m=6\) and Sturm variations \((6,6,0)\) at \((-\infty,0,+\infty)\), certifying all 13 original zeros.
+- **Partial certificates (\(m>8\)):** Each of the remaining **4,392 rows** passed all 31 ordinary and 15 shifted nonempty principal-minor tests. As an exact checkpoint, for the original order at \((L,b,i)=(4,4,0)\), \(m=10\) and \(p_0p_2-p_1^2=6268946936984610495395344\).
+
+The determinants became small **relative to the product of their diagonal entries**, not negative. For the ordinary \(5\times5\) matrix, the minimum floor of the base-two logarithm of that ratio was respectively \(-288,-555,-1090,-2160\) as \(L\) increased. Exact arithmetic resolves those signs, but eight moments do not certify full-row real-rootedness for the 4,392 larger rows.

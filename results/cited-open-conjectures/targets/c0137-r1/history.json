@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "Search equal- and unequal-degree pairs separately. For unequal degrees, if A and B are the higher- and lower-degree cyclotomics and d is their degree gap, then (A+B)\u2212(A+B)*=(1\u2212x^d)B, where * denotes reversal. Thus every reciprocal irreducible factor is cyclotomic. Equal-degree sums have no such restriction and can be searched efficiently in the trace variable.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The first round mostly ruled out particular index families. Search next for a factor that persists across a family, a small factor across unrelated pairs, and the one lift obstruction the earlier tests missed.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The untested q-lift in (15qL,30qL) admits a finite search: a Mahler-measure bound can exclude every prime q\u22653000 at once, conditional only on base irreducibility. A reducible base is already a counterexample because E_q has no cyclotomic factors.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The suggested gap-14 search can be ruled out for every q>15 without factoring. The same argument reduces the remaining (p,2q) search to an exact system of linear constraints on five exponents, so test the entire family rather than another finite prime range.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The \u00b11 filter leaves exactly six nonreciprocal monic quartic unit factors in the generic case, not just a list of plausible templates. A modular collision search can test all six against every pair of indices up to a million without factoring any sums.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The 13,002 prime\u2013semiprime pairs admit a shared exact search for distinct factors. After a sign change and multiplication by cyclotomics, the coefficient square-sum is only 22, independent of both indices. The first 250 reconstruction steps can be run once per semiprime rather than once per prime.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The earlier quartic search used a complex root inside the unit disk. It misses the nonmonic quartic 2x\u2074\u22123x\u00b2+2, whose roots all lie on the unit circle. This is the unique primitive nonmonic quadratic trace-factor candidate when the sum has equal degrees and S(1)=S(\u22121)=2. A root inside the 2-adic unit disk permits a finite test against all indices at once.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The (3p,5q) search tested individual equal-totient sums, but primality forces q\u22121 to be a multiple of 6 whenever q>3 and p=2q\u22121 is prime. A single bivariate factorization can test for a split caused by that exponent constraint across the whole family. The same test applies to other seed pairs.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The earlier quartic search tested unit factors. For unequal totients, the sum is monic with constant term 2, so a split also has a unique irreducible factor of constant term 2 when n,m>2. In the common case S(1)=S(-1)=2, its first possible degree is four, and only five quartic templates survive up to reflection.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 10,
+  "action": "synth",
+  "reason": "A common substitution can introduce a counterexample only in the odd-index family (u,2u). Indeed, if the stripped base H is primitive and irreducible, then H(0)=2. Its 2-adic Newton polygon drops from height 1 to 0 at the first odd coefficient, giving a root that is a uniformizer in its local field. Eisenstein there shows H(x^d) is irreducible for every d. The remaining case is content 2: for distinct indices, equality of the cyclotomics modulo 2 forces the indices to be u and 2u with u odd. Earlier rounds tested only selected subfamilies of this exception.",
+  "confirmed": false,
+  "sandbox_runs": 57
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The unequal-totient family (p^a,q^b) with distinct odd primes and a,b\u22652 admits a finite counterexample test. Autocorrelation forces any split, for 7\u2264p<q, onto just three lines: a=b=2 and q=p+2 or 2p\u00b11.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The content-2 family remains the only common-substitution route to a counterexample. Earlier searches concentrated on two or three prime divisors. Four-prime bases are a fresh target, and an exact congruence can screen every relevant lift without factoring large substitutions.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The squarefreeness checks at p=23 and 251 did not test for distinct factors. Both cases admit an exact resultant sieve with just two allowed values per test, so they are worth resolving before extending the search.",
+  "confirmed": false,
+  "sandbox_runs": 73
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but (3991,7982) and (3997,7994) are the only unresolved pairs in the 570-base pq search. Both admit an exact factor sieve that can detect distinct factors, not just repetition.",
+  "confirmed": false,
+  "sandbox_runs": 75
+ }
+]

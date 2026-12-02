@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample occurs in the requested affine \(\widetilde C_2\) search. The 180 distinct tops had lengths 2–29 and gave 13,318 comparable maximal pairs \((x,w)\). Of these, 3,505 had \(q_w(x)=0\). **None had positive defect anywhere in \([x,w]\)**, even though 3,488 had positive defect elsewhere in \(I_w\). Thus checking \(x\) alone sufficed in this box. This supports the assertion but does not settle it in general.
+
+The proposed mechanism does occur, but only from already-positive sources. There were 451 upward diagonal edges, counted across tops, on which the endpoint lost maximality and its defect increased. All increased by one; in 439 cases the count from the parallel wall family itself increased by one.
+
+For an explicit example, label the generators \(0,1,2\) by the walls \(u_1=1/2,\ u_1=u_2,\ u_2=0\), respectively. Take \(w=201201210\) and \(x=20\), both maximal for \(J=\{0,2\}\). Reflection across \(u_1+u_2=0\) gives \(z=210\), which loses descent \(2\). The displayed words are reduced: \(x\) occupies positions 1 and 3 of \(z\), and \(z\) is the final three letters of \(w\). In wall-family order \((2u_1,2u_2,u_1+u_2,u_1-u_2)\), the degree counts change from \((3,3,2,2)\) at \(x\) to \((2,4,3,2)\) at \(z\). Since \(\ell(w)=9\), this is a defect increase **from 1 to 2**, not from zero. The complete maximal upward neighbor list at \(x\) is \(21210,10120,120\), with full degrees \(10,10,11\), respectively.
+
+Degrees were counted on full subword ideals using all four wall families before filtering for right descents. Single-letter deletion from reduced words independently reproduced every downward reflection-neighbor set, including noncovers. Positivity above \(x\) was tested independently of adjacency by taking the union of the lower ideals of all positive vertices.

@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The missing ingredient for a counterexample is a necessary closure test: failure of a matching-profile search alone proves nothing. Test necessity separately at even and odd half-length, while a third branch tackles n=10 uniformly.",
+  "hypothesis": {
+    "idea": "Write k=2n−4. The first n increments may determine whether a 2n-circuit exists, without searching the second half. Independently, every odd-length matching profile may lift to one of twice its length.",
+    "why": "Encode increments by alternating upper and lower unit shears with off-diagonal entry h_i z, starting upper. Let A be the first-half product, B the inverse second-half product, and H=∏h_i over the first half. The two chain recurrences suggest closure is exactly A≡B mod z^n. For even n, the only degree-n entries are A11 and B22; det A=det B=1 then forces A11−A22=Hz^n. For odd n, the top entries are A12 and B21, giving A12−tA21=Hz^n for some nonzero t. These are candidate necessary tests for unrestricted circuits, not just for a construction.",
+    "compute": "1. Prove the chain congruence and even-n test in both directions, using B=[[A22,A12],[A21,A11]] for sufficiency. Exhaust first halves at (n,q)=(12,5). 2. Independently prove the odd-n test using B=[[A11,tA21],[A12/t,A22]]. Determine t from degree n−2, then exhaust (11,5). Replay witnesses with (1); for an empty result, retain reproducible exhaustive code and exact rejection counts. 3. Prove the decimation identity P_(a1,−a1,…,am,−am)(z)=P_f(z²), where f_i=−a_i a_(i+1) cyclically. For odd m a common rescaling of f permits cyclic reconstruction of the a_i. At m=5 use f=(1,−1,s,−s(2−s)/(1−s),s/(1−s)) with s outside {0,1,2}; check its two matching sums and replay the resulting 20-step word symbolically at k=16."
+  }
+}

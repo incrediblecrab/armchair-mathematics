@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample was found.** For \(y=7\), I tested every target in the proposed families with \(1{,}000{,}000<n\le25{,}000{,}000\): 67,577 for \(d=1\), 7,059 for \(d=11\), and 46,480 for \(d=21\). All **121,116 distinct targets** were represented. This also covers every higher-\(y\) subfamily in that interval.
+
+For each \(t=20n+2\), I counted ordered, signed two-square representations of \(t-25w^2\) for every \(0\le w\le\lfloor\sqrt t/5\rfloor\), including both signs of nonzero \(w\) in \(r_f(t)\). The smallest count was **\(r_f(29{,}137{,}942)=2{,}576\)**, at \(d=1,\ p=14{,}568{,}971\). Exactly 124 of the 1,080 nonnegative \(w\) worked; the first was \(w=2\), giving \(P(206,-498,-500)=1{,}456{,}897\). The longest blocked prefix was \(w=0,\ldots,56\), at \(n=15{,}167{,}041\). There \(w=57\) gave \(P(-1723,-225,-282)=15{,}167{,}041\), and 419 values of \(w\) worked in total.
+
+Stronger congruences thinned the sieve as predicted without producing a gap. For \(d=1,\ y=43\), the first three eligible primes above the prior search threshold left **34,245 of 148,440** nonnegative \(w\) after the prescribed-prime sieve, close to the predicted fraction \(945/4096\); **15,529** still gave representations after full factorization. Across all nine \(y=43\) targets (three per \(d\)), the minimum \(r_f(t)\) was 90,552. The strategy works as a sieve but looks unpromising as a route to a counterexample. These results favor Sun’s conjecture without proving it.

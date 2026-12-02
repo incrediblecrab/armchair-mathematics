@@ -1,0 +1,4 @@
+REPORT:
+**No counterexample: the even-plateau list is empty for each of the nine rectangles.** Across all 120 even ranks \(2\le k\le d=bc/2\), the minimum gain in \(G(b,c)\) was exactly \(1\) for each rectangle. Apart from \(k=1\), each rectangle had exactly one plateau through its midpoint: at \(k=d\) in the eight cases with odd \(d\), and at \(k=17\) for \((b,c)=(6,6)\), where \(d=18\).
+
+I computed both polynomials by the integer recurrence \(G(r,s)=G(r-1,s)+q^rG(r,s-1)\), with \(G(0,s)=G(r,0)=1\). Through rank \(d\), \(G(2,d)\) gained \(1\) at every even rank and \(0\) at every odd rank. Thus every first difference of \(G(b,c)-G(2,d)\) through the midpoint was nonnegative. Since the difference starts at zero and is symmetric, it is nonnegative and unimodal in all nine cases. This rules out the proposed counterexample mechanism for the entire exception list.

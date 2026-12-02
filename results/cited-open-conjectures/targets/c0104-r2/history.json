@@ -1,0 +1,37 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "It suffices to search minors with rows (0,...,r-1) and arbitrary columns. In the alternant formula for a general Hankel minor, the row and column index sets contribute two Schur polynomials. Their Littlewood\u2013Richardson expansion expresses the minor as a nonnegative integer sum of minors with initial consecutive rows. This reduction retains every possible failure without assuming the columns are consecutive.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "At the high-x edge, one finite computation can test an infinite family of nonprincipal minors. Start with order 4 and a\u2075b\u2075: this reaches the untested mixed region, and the normalized coefficient has degree at most eight in the column gaps.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At rank five, 462 exact determinant evaluations can test a positivity certificate for every column list at layers m=12 and 13, not just selected gaps. The initial-row reduction makes this more informative than sampling minors with gaps in both lists.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The rank-five result already covers arbitrary row and column lists at m=12,13 by the Littlewood\u2013Richardson reduction. A more informative target is growing rank: the shifted consecutive minor has a negative contribution at m=d+1, and its exact balance at the next layers is unknown.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test the second-lowest x-layer of minors containing P\u2080=1. Unlike the scanned layers m=binom(r,2)+2,\u2026,+6, this layer has an explicit subtraction and m grows quadratically with rank. At fixed total gap, many distinct minors can be tested using the same matrix.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ }
+]

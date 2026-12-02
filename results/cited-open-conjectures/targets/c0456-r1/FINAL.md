@@ -1,0 +1,12 @@
+NO COUNTEREXAMPLE CONFIRMED: 2 epochs, 1 sandbox runs.
+
+LOG:
+No counterexample. The Ramsey identities for all t ≥ 2 are equivalent to the bound 16α(G) ≥ 5|V(G)| for every C₄-free planar graph. The report identifies this bound as Conjecture 1.1. The conjecture is not quoted in the supplied excerpt, so confirming its wording and scope in the paper is the only remaining source check.
+
+Exact witness for the Ramsey lower bound: start with two 5-cycles (0,1,2,3,4) and (5,6,7,8,9), joined by edge (0,5). Add five vertices 10 through 14, adjacent respectively to both endpoints of (0,5), (1,2), (3,4), (6,7), (8,9). Join 15 to all five new vertices. There are no other edges.
+
+Certificate: draw the triangles on the selected pentagon edges externally. The two resulting pentagons with attached triangles meet triangle (0,5,10) only at 0 and 5, respectively, so all five tips 10–14 can lie on the outer face, where 15 can be added. The base has no 4-cycle. A 4-cycle through 15 would require two tips to share a base neighbor, but the selected edges form a matching. A 4-cycle avoiding 15 but using a tip would require its two base neighbors to have another common neighbor; the base is triangle-free and no other tip uses that edge. For independence, the five triangles partition all vertices except 15, so a set omitting 15 has size at most five. A set containing 15 cannot use any tip and takes at most two vertices from each pentagon. The five tips themselves are independent. Thus |V(H)| = 16 and α(H) = 5 exactly.
+
+Equivalence: write t−1 = 5q+r, 0 ≤ r < 5. The disjoint union of q copies of H and r triangles has independence number t−1 and order 16q+3r = ⌊16(t−1)/5⌋. This gives the Ramsey lower bound since deleting vertices preserves the class and cannot increase independence. At the next order, the conjectured inequality forces α > t−1. Conversely, assume all the Ramsey identities. If a nonempty graph with α(G) = a had more than ⌊16a/5⌋ vertices, an induced subgraph of order ⌊16a/5⌋+1 would have an independent (a+1)-set by the identity at t = a+1, a contradiction. The empty graph satisfies the bound trivially. The second displayed formula follows from 16(t−1)/5 = 3(t−1)+(t−1)/5.
+
+The reported graph attains equality; it is not a counterexample. Searching for a graph violating the independence bound would test the conjecture, not the equivalence: such a graph would falsify both sides.

@@ -1,0 +1,8 @@
+REPORT:
+**The pair \((2967,1187)\) is not a counterexample.** The degree-1848 polynomial \(S=\Phi_{2967}+\Phi_{1187}\) is irreducible over \(\mathbb Q\). This settles the proposed pair, not the general conjecture.
+
+There is nothing to strip. By Lemma 3.1, every reciprocal divisor of \(S\) divides \(x^{662}-1\). The values \(S(1)=1188\) and \(S(-1)=2\) exclude orders \(1,2\). They also exclude orders \(331,662\), since \(\Phi_{331}(1)=\Phi_{662}(-1)=331\) and neither value of \(S\) is divisible by \(331\).
+
+The exact autocorrelation enumeration found **one normalized mate, \(F\) itself**. For the stated sparse multiple \(F\), the doubled coefficients occur at \(0,69,1187\); its degree is \(3036\), coefficient sum \(32\), and squared norm \(38\). Thus any monic mate \(H=\sum h_i x^i\) with \(h_0=2\) and \(H(1)=32\) has \(\sum_{i>0}h_i(h_i-1)=4\): exactly two coefficients beyond the constant are \(-1\) or \(2\), and all others are binary. Matching \(HH^*=FF^*\) inward left respectively \(2,2,2,1\) prefixes at depths \(69,662,1187,1517\). After matching the midpoint and checking the full autocorrelation, only \(H=F\) remained.
+
+A proper split would force a second mate. Write \(F=V S(-x)\), where \(V=(1+x)(1+x^{69})(1+x^{129})(1+x^{989})\). If \(S(-x)=AB\) were a proper monic integer factorization, both factors would have positive constant terms because \(F\) has no positive real root. Choose \(B(0)=1\), since their product is \(2\). Then \(H=VAB^*\) is a normalized mate, but \(H\ne F\): otherwise cancellation gives \(B=B^*\), contradicting the absence of nonconstant reciprocal divisors. The exhaustive count therefore rules out a split.

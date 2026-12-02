@@ -1,0 +1,13 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom math import isqrt\n\nN = 1_000_000\nK = isqrt(N // 2)\nmask = (1 << (N + 1)) - 1\n\ndef A(k):\n    return k * (5*k + 1) // 2\n\n# A(k) - 2*k*k = k*(k+1)/2 >= 0 for every integer k.\nS = {A(k) for k in range(-K, K + 1) if A(k) <= N}\nvalues = sorted(S)\nB = sum(1 << a for a in values)\n\nC = 0\nfor a in values:\n    C |= (B << a) & mask\n\nD = 0\nfor a in values:\n    if 2*a > N:\n        break\n    D |= (C << (2*a)) & mask\n\nmissing = mask ^ D\nassert D & 1 and missing & 2\nprint(\"N, K, |S|, |(S+S) through N|:\", N, K, len(S), C.bit_count())\nprint(\"Represented in [2,N]:\", (D >> 2).bit_count(), \"out of\", N - 1)\nprint(\"Omissions in [0,N]:\", missing.bit_count())\nwhile missing:\n    bit = missing & -missing\n    n = bit.bit_length() - 1\n    missing ^= bit\n    certificate = []\n    for a in values:\n        if 2*a > n:\n            break\n        r = n - 2*a\n        intersection = sorted(b for b in values if b <= r and r-b in S)\n        assert not intersection\n        certificate.append((a, intersection))\n    print(\"Omitted n:\", n, \"certificate (a, S intersect (n-2a-S)):\", certificate)\n```\n",
+  "output": "N, K, |S|, |(S+S) through N|: 1000000 707 1265 373887\nRepresented in [2,N]: 999999 out of 999999\nOmissions in [0,N]: 1\nOmitted n: 1 certificate (a, S intersect (n-2a-S)): [(0, [])]\n[exit 0]\n",
+  "final": false
+ },
+ {
+  "turn": 2,
+  "reply": "REPORT:\nEvery integer \\(2\\le n\\le 1{,}000{,}000\\) is represented by \\(P\\): all 999,999 corresponding bits were set. The only clear bit in \\([0,1{,}000{,}000]\\) was bit 1. This rules out a second omission in the tested range and supports Sun\u2019s conjecture without proving it beyond that range.\n\nThe search was exhaustive because \\(A(k)-2k^2=k(k+1)/2\\ge0\\), so \\(A(k)\\le1{,}000{,}000\\) requires \\(|k|\\le707\\). This gave 1,265 distinct values in \\(S\\) and 373,887 distinct sums \\(A(y)+A(z)\\) at or below the cutoff. For the excluded value \\(n=1\\), only \\(A(x)=0\\) is eligible, and \\(S\\cap(1-S)=\\varnothing\\): the least positive value of \\(A\\) is \\(A(-1)=2\\).\n",
+  "final": true
+ }
+]

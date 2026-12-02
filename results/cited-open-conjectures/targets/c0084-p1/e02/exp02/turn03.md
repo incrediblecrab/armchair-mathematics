@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample in the specified affine \(G_2\) search.** Retaining every orientation gave 55 tops with \(|a|,|b|\le4\) and \(\ell(t_\lambda)\le32\), and 2,075 comparable maximal pairs \((x,w)\). Of these, 537 had \(q_w(x)=0\). **None of the 537 had positive defect anywhere in \([x,w]\), including at nonmaximal elements.** This was not because the tops were all regular: 503 of those zero-defect sources lay under tops having positive defect elsewhere.
+
+I computed full degrees from all six coroot strings, counting the three short-root and three long-root reflections fixing each lattice point. I tested maximal-neighbor eligibility separately by comparing the reflected alcove’s finite part \(s_\alpha g_\mu\) with \(g_\nu\). An independent full-group enumeration using reduced-word subwords and all one-letter deletions gave the same degrees and upward neighbors. From the 537 zero-defect sources, there were 916 eligible and 273 ineligible upward edges; every endpoint had defect zero.
+
+For a reproducible example, take \(\alpha_1\) short, \(J=\{1,2\}\), \(\lambda=(1,0)\), and \(\mu=(2,3)\) in simple coroot coordinates. Reduced words are \(w=2012012012121\) and \(x=02012012121\), with \(\ell(w)=13\). At \(x\), the (short, long) degree counts are \((6,7)\). Its **only eligible upward endpoint** is \(x_{(1,3)}\), of length 12 and counts \((5,8)\). Its only other upward endpoint also has length 12 and counts \((5,8)\); it projects to \(\lambda\) but is not \(w\). The same ideal has \(q_w(x_{(0,0)})=6+9-13=2\), but that point has length 6 and is not above \(x\).
+
+The counterexample strategy is exhausted in this box. The evidence supports the stronger implication that zero defect at \(x\) forces zero defect above \(x\), **not** full degree monotonicity: 272 eligible upward edges increased defect from an already positive value. The computation does not settle the unbounded family or the general assertion.

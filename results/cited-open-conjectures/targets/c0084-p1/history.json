@@ -1,0 +1,65 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "For fixed endpoints, only the largest admissible J needs testing. Take J = D_R(x) \u2229 D_R(w), where D_R denotes right descents. Enlarging J to this set keeps both endpoints maximal, leaves all defects unchanged, and can only remove eligible neighbors. This J is spherical since it lies in D_R(w).",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "It suffices to test K = D_R(w), even when x is not K-maximal. Write x = ah with a K-minimal and h in W_K. Projecting each coset to its maximum preserves order and defect, so a positive vertex above x gives one above a w_K. If t a w_K = b w_K is a positive eligible upward neighbor there, then ta = b is K-minimal and tx = bh > ah by length additivity. Moreover, bh has the same right descents in K as ah, so it is still J-maximal. Thus a counterexample survives replacing (J,x) by (K,a w_K).",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The rank-four example is one witness short of a counterexample: at x=bcacd every eligible upward endpoint has defect zero except y=cacbcacd, whose defect is exactly one. Moving the top by a single cover gives an exact test for when that last witness disappears.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "In 164 benchmark pairs, maximality discarded a positive neighbor, but no pair had both a c-only and a d-only positive neighbor. The diagram symmetry c\u2194d gives a direct way to test that missing configuration: if x and w are fixed, every c-only positive neighbor is paired with a distinct d-only one.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The B\u2087 search found 20 pairs with just one eligible positive neighbor, but tested only 47 of 840 maximal tops. Exhausting the remaining tops directly tests whether that last witness can disappear while positivity survives elsewhere above x.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The rank-four cover failure already occurs in affine A\u2082. Write w=ud and x=vd, with u=(abc)\u2074 and v=bcac. Since d is absent from u, the subword criterion gives I_w=I_u \u2294 I_u d. Strong exchange shows that the only reflection edges between layers are z\u2194zd: deleting any letter other than the final d stays in the upper layer. Thus q_w(zd)=q_u(z), and since c commutes with d, zd is {c,d}-maximal exactly when z is {c}-maximal. This separates three genuinely different tests.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The affine A\u2082 search found 1,804 zero-defect sources with an excluded positive neighbor. Inserting a second d into each spiral top tests whether an excluded witness can survive after every eligible witness disappears, rather than perturbing only the length-13 example.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The fixed-top rank-four search left out nonfixed sources. That distinction mattered in D\u2088: 30 additional pairs needing a witness had a fixed top and a nonfixed source. The 4,345 known fixed tops give a bounded test without choosing another family of perturbations.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The 216 nonfixed rank-four pairs where covers miss every eligible positive witness are the strongest leads. A two-rank extension can erase the old witness on one step and a replacement on the next, so a failed intermediate top is not grounds for pruning.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ }
+]

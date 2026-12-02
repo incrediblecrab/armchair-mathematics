@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (k,n)=(3,14), test a self-converse digraph in the surviving h=10 profile. Pair x_i with y_i for i=1,…,7 so that exchanging partners reverses arcs, rather than preserving them.",
+    "why": "This symmetry leaves D[X] free but makes a cut witnessing y_i→x_j also certify y_j→x_i after reversal. Ten heavy arcs therefore need only five independently chosen witnesses. This targets the first unexcluded order without imposing a lift or twin vertices.",
+    "compute": "Let P encode D[X], set D[Y]=Pᵀ, and let T encode X→Y. Enumerate symmetric three-entry matching matrices T: three diagonal entries, or one diagonal entry and one transposed pair. For each edge ij of a five-edge forest Q on seven indices, insert y_i→x_j and y_j→x_i as the only heavy arcs. Start with Q=P4∪P3 and Q=K1,3∪P3, reducing T modulo automorphisms of Q. Solve for loopless P with row sums 3−deg_T(i), column sums 4−deg_Q(i), and one unique-crossing cut with separator size two per edge of Q. Add connectivity cuts whenever a deletion test fails.",
+    "progress_signal": "A hit gives P,T,Q, the degree pairs (3,4) and (4,3), strong connectivity on all 106 deletion sets, and five cuts whose reversals certify the other five heavy arcs. A checked UNSAT result excludes only the specified Q,T orbit."
+  },
+  {
+    "idea": "At (4,15), look for a digraph of bandwidth five with two heavy arcs certified by gaps in the vertex ordering.",
+    "why": "Bandwidth four is impossible: an end vertex has at most four neighbors and would have degree pair (4,4). Bandwidth five is the first viable width. After deleting three consecutive vertices, at most three arcs in either direction can cross the gap, so one can force criticality without first guessing a heavy forest.",
+    "compute": "Allow exactly the host pairs 1≤|u−v|≤5, with each direction optional. For i=4 and 8 use L={1,…,i}, S={i+1,i+2,i+3}, R={i+4,…,15}. Require one heavy L→R crossing and no other L→R arc at the first gap; impose the reverse direction at the second. Split into three runs by the first crossing: 3→8, 4→8, or 4→9. Leave all degree classes free, requiring both degrees at least four and one at least five. In SAT, learn a required crossing from each failed connectivity test. For a removable arc e, find four internally vertex-disjoint bypasses in D−e and forbid retaining e together with every arc of those bypasses.",
+    "progress_signal": "For each connected completion, count heavy arcs with an actual three-vertex separator, beyond the two planted ones. A hit requires adjacency, all 576 deletion checks, and a separator with a unique crossing for every heavy arc. Three checked refutations would exclude this ordered two-gap family, not unrestricted order 15."
+  },
+  {
+    "idea": "At (3,21), replace the X→Y interface entirely by three vertices of Z. Test nine X vertices, nine Y vertices, and three gateways g_i, with no X→Y arcs.",
+    "why": "Deleting two gateways forces every surviving X→Y path through the third. This is a different source of bottlenecks from a matching directly between X and Y. The following placement also gives h=21 with a heavy forest of three eight-vertex trees, without forcing any symmetry on the internal X or Y digraphs.",
+    "compute": "Index x_ij,y_ij by i,j∈{0,1,2}, with i arithmetic modulo three. Plant the heavy arcs g_i→x_ij, y_ij→g_i, and y_i0→x_π(i),0. Plant the light arcs x_i1→g_(i+1) and g_i→y_(i+1),1. Allow no other arcs except within X or within Y. Run one SAT instance for each π=id, (01), (012), requiring (out,in)=(3,4) on X and (4,3) on Y. Give each of the 21 heavy arcs its own cut variables: two separator vertices and no other arc from the tail side to the head side. Test connectivity by forward and reverse reachability after deletions.",
+    "progress_signal": "Track simultaneous witnesses in a single connected completion, not witnesses obtained from different internal digraphs. A hit consists of π, the two internal adjacency matrices, all 232 deletion checks, and 21 cuts. Each gateway has degree pair (4,4); every arc outside the planted heavy forest is critical by degree."
+  }
+]

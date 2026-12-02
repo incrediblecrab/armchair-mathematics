@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The suggested gap-14 search can be ruled out for every q>15 without factoring. The same argument reduces the remaining (p,2q) search to an exact system of linear constraints on five exponents, so test the entire family rather than another finite prime range.",
+  "hypothesis": {
+    "idea": "Search for a nontrivial factor reversal of N=(x²−1)(Φ_p+Φ_{2q})=x^{p+1}+x^p+x^{q+1}−x^q−2, for distinct odd primes p,q. A counterexample in this family must produce a different monic integer polynomial H with constant −2 and the same autocorrelation as N.",
+    "why": "The sum is monic with constant 2, so a split of its noncyclotomic part supplies a monic unit factor. That factor is nonreciprocal by the unequal-degree reversal identity; reversing it and normalizing the sign gives H≠N. Autocorrelation preserves the coefficient square-sum 8, so besides −2, H has exactly four coefficients ±1. Put D=max(p,q)+1 and s=min(p,q). Modulo 2, the largest lag with odd autocorrelation is D−s: the two extreme odd coefficients give its unique pair. Thus H's four odd coefficients also span [s,D]. If s>D−s, every lag k≥s sees only the constant term paired with coefficient k, forcing H=N. For p=q+14 this excludes every q>15.",
+    "compute": "In the remaining region 2s≤D, write H=−2+a x^s+b x^u+c x^v+x^D with s<u<v<D. Since H(1)=0, exactly one of a,b,c is negative. For each sign choice and each ordering of p,q, impose H≠N and match the signed pair-weight sums at every positive lag occurring in either support. This is quantifier-free linear integer arithmetic: each lag is an exponent difference and each weight is constant, including when lags coincide. Use an exact SMT solver or enumerate consistent lag equalities. For surviving patterns, test distinct odd prime instances, factor the original sum over ℚ, strip every cyclotomic factor, and report only an exact split of the remainder as a counterexample."
+  }
+}

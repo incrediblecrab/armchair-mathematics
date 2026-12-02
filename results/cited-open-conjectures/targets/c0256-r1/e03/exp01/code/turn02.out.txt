@@ -1,0 +1,18 @@
+o 83 (cycle, window, required ones, distinct step patterns): [(32, 32, 21, 1), (64, 64, 42, 3), (128, 19, 13, 2), (128, 29, 19, 15), (128, 39, 26, 7), (128, 49, 32, 64), (128, 59, 39, 25), (128, 68, 45, 37), (128, 79, 52, 326), (128, 82, 54, 307)]
+UNSAT 83 normalized base 4 iterations 1 distinct forbidden step sets 28
+UNSAT 83 normalized base 2 iterations 2 distinct forbidden step sets 116
+UNSAT 83 normalized base 1 iterations 9 distinct forbidden step sets 2416
+o 82 (cycle, window, required ones, distinct step patterns): [(32, 32, 21, 1), (64, 64, 41, 5), (128, 19, 13, 2), (128, 29, 19, 15), (128, 39, 25, 89), (128, 49, 32, 64), (128, 58, 38, 70), (128, 61, 40, 86)]
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 165, in <module>
+    solve_case(o, minimum, base, tests)
+  File "/home/runner/work/_temp/w/script.py", line 118, in solve_case
+    clauses = CardEnc.equals(variables, bound=minimum, top_id=64,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pysat/card.py", line 406, in equals
+    res1 = cls.atleast(lits, bound=bound, top_id=top_id, encoding=encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pysat/card.py", line 349, in atleast
+    raise ValueError('Wrong bound: {0}'.format(bound))
+ValueError: Wrong bound: 9
+[exit 1]

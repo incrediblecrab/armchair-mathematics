@@ -1,0 +1,42 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Search first for a negative iterate, and distinguish rows that are provably safe from rows that merely survive a finite search.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "No row with n\u2264128 can fail at any order. For 129\u2264n\u2264400, the shoulder search left both the tails and orders above four open. Testing complete rows can close both gaps.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Every row through n=400 is certified at all orders. The shrinking shoulder margins suggest a more discriminating test than extending that cutoff: look for an iteration order at which the limiting LIS density loses log-concavity.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Every row through n=400 is certified at all orders. The near-doubling of the certification thresholds points to a specific untested regime: n near 680 and k near 0.586n, well to the right of the Tracy\u2013Widom shoulder.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 5,
+  "action": "stop-claim-verified",
+  "reason": "Exact certificates establish \u221e-log-concavity for every n\u2264700. At n=681, the minimum ratio after seven iterations falls below 3 but remains above the invariant threshold (3+\u221a5)/2. That transition delays certification by the factor-3 test; it does not signal a negative iterate. The evidence favors the conjecture, but no proof or counterexample is known from these results for n>700.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 6,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture: exact certificates establish \u221e-log-concavity for every n\u2264700. At n=681 the minimum ratio after seven iterations falls below 3 but remains above the invariant threshold (3+\u221a5)/2, so every later iterate is nonnegative. No counterexample was found; the conjecture remains unresolved for n>700."
+ }
+]

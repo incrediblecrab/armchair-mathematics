@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample.** None of the 353,129 same-order pairs had \(V_T-V_{T'}=cK\) for \(c\ne0\). Moreover, evaluating the full stable specialization as a rational function at \(q=3\) modulo \(998244353\) distinguished every one of those pairs; \(q=243\) was not needed.
+
+The search covered all 10,730 edge-length assignments of lengths \(1,2,3\) with order \(n\ge21\). After removing isomorphic duplicates, this gave 1,268 path-skeleton and 337 claw-skeleton trees of orders 21–28, compared across both skeletons. For each tree I summed the signed cut polynomial of the seven-vertex complement over every connected \((n-7)\)-vertex set, including the factor \((-1)^{n-8}\).
+
+There were **1,602 pairs with identical \(V_T\)**, but reducing modulo \(\mathbb ZK\) merged no additional classes: there were 849 order-and-vector classes both before and after reduction. In fact, agreement on the 12 partition coordinates outside the support of \(K\) already forced agreement at \((3,2,2)\), the coordinate that determines \(c\). Thus the identity specializes to zero exactly as proposed, but no pair in this family realizes a nonzero multiple of it. This rules out the proposed mechanism in the tested range, not a counterexample elsewhere.

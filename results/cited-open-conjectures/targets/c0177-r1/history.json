@@ -1,0 +1,100 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three distinct ways a colouring could fail: a local Petersen obstruction survives an edit, colourable pieces impose incompatible constraints at a bridge, or the two sparse classes cannot hit all odd cycles.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The single-root tests leave a different obstruction untested: each fragment may be colourable, yet its two ports may impose constraints that cannot close around a cycle. An exact finite-state search can test rings of arbitrary length without guessing a length bound.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The ring search exhausted a two-port construction. Test three mechanisms it does not cover: noncyclic covers, incompatible three-port colourings, and four-edge joins that retain much of two Petersen-like graphs.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The hub tests placed fragment roots at distance two. A bridge places them at distance one: if each side forces a D within distance one of its root, the two D vertices are at distance at most three. Joining two copies of even one such fragment would give a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The bridge census found forced colour choices but no incompatible pair. A three-edge cut couples three choices at once. Testing all pairs of small fragments targets that obstruction directly, rather than assuming that separately feasible port choices extend together.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The cyclic-cover tests leave exactly 7,623 noncyclic three-sheeted Petersen covers to check. This family is small enough to exhaust, so a negative result would eliminate a whole class rather than just a sample.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test six disjoint pentagons: every colouring must place C or D on each one, regardless of the wiring. Two explicit wirings let us compare a graph where every pentagon meets every other with one that retains three tightly coupled Petersen-like pairs.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The double- and triple-cover censuses were negative. Four-sheeted Petersen covers with monodromy A4 do not factor through a double cover, so those results give no colouring for them. This branch is small enough to exhaust rather than sample.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 9,
+  "action": "extremes",
+  "reason": "The cover and splice searches exclude large families but leave no general lower bound on the order of a counterexample. An exhaustive search through 20 vertices would either find a smallest obstruction or give such a bound for all connected subcubic graphs, not just cubic ones.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "S4 is the last untested monodromy group for connected four-sheeted Petersen covers. Its quotient by the Klein four group makes an exhaustive test practical; a negative result would settle the entire four-sheet family.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The cover census and ring tests leave a different obstruction untested: a Petersen fragment may admit several four-port colourings, yet none may satisfy four distinct neighbours simultaneously. A K5 quotient tests this without requiring the wiring to preserve a Petersen covering map.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The logged rooted fragment gives an exact constraint: attaching it at x forbids C and D from both appearing in the closed neighbourhood N[x]. This makes it practical to search many simultaneous attachments, starting with 14-vertex cubic kernels just beyond the bridge-closure census.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "The published 44-vertex census of cyclically 4-edge-connected snarks of oddness four gives a small, untested family. Every 2-factor contains at least four vertex-disjoint odd cycles. The same choice of C and D must hit every odd cycle across all those 2-factors; oddness alone does not prove that impossible.",
+  "confirmed": false,
+  "sandbox_runs": 72
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The evidence favours colourability, but the exhaustive cubic census stops at 16 vertices. One final search can give a stronger result than another family sample: either a smallest counterexample or a lower bound of 21 vertices for every non-Petersen counterexample, including noncubic ones.",
+  "confirmed": false,
+  "sandbox_runs": 77
+ }
+]

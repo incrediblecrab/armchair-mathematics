@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. For every n from 9 through 14, the reported unrestricted maximum equals the fixed-ear family size. At n=14 that maximum is 58,786, one short of the 58,787 needed for a counterexample. No tested larger-n construction beats the ear family. This is finite evidence, not a general proof.","hypothesis":null}

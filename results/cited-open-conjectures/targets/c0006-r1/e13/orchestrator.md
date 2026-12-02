@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (k,ℓ)=(3,14), every possible 33-vertex counterexample has a five-cycle structure with at most four exceptional vertices. This gives an exhaustive host search rather than another test of a particular blow-up.",
+  "hypothesis": {
+    "idea": "Search inclusion-maximal triangle-free red graphs on 33 vertices, then test their vertex orders for blue AP₁₄ avoidance. Adding red edges until maximal preserves avoidance.",
+    "why": "Write m for the red edge count. The blue rank bound gives m≥210, and α(R)≤13 gives Δ(R)≤13 because red neighbourhoods are independent. Thus the total degree deficit Σ(13−d(v))≤9. Delete the six vertices of largest deficit: the remaining 27 have total original deficit ≤3 and cannot be bipartite since 27>2·13. Take a shortest odd cycle of length g there. Each remaining vertex has at most two neighbours on it by shortestness; each deleted vertex has at most (g−1)/2 by triangle-freeness. Hence 13g−3≤54+3(g−1), forcing g=5. For this cycle Q, Σᵥ(2−|N(v)∩Q|)=1+Σᵤ∈Q(13−d(u))≤4. All but at most four vertices therefore have one of the five nonconsecutive neighbour pairs on Q. The same calculation gives at most two exceptions for m=211 and one for m=212.",
+    "compute": "Enumerate the exceptional graph and the multiplicities of ordinary vertices typed by their neighbour pair on Q and their exceptional-neighbour subset. Maximality determines every ordinary pair: it is red exactly when the two Q-pairs are disjoint and the exceptional-neighbour subsets are disjoint. Prune by α≤13 and the established edge range 210≤m≤212. For each surviving host, search orders as multiset words, rejecting prefixes as soon as a blue AP₁₄ appears. For a hit, output the ordered edge bits and independently count red triangles and blue AP₁₄ on increasing subsets. Claim exclusion only if both host enumeration and order search finish."
+  }
+}

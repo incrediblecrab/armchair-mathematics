@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture without proving it. The explicit four-pentagon example shows the bound is sharp: it has no valid coloring at D=0 but exactly 50 at each of D=−2 and D=2. Every three-arm hub with arms of order at most 23 also passes. No tested cubic graph excludes all three target imbalances.","hypothesis":null}

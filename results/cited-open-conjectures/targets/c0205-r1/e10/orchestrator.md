@@ -1,0 +1,9 @@
+{
+  "action": "synth",
+  "reason": "All remaining t=k profiles admit an exact two-sided search: the X and Y interiors can be tested independently, and the pairing of the interface matching does not affect feasibility. This covers the remaining (4,15) profile and all but the t=4 profile at (3,14).",
+  "hypothesis": {
+    "idea": "Fix the heavy forest H from Y to X. On each side independently, choose its k matching endpoints and its internal arcs. Enforce the degree profile and require both boundary sizes to be at least k for every nonempty subset of that side. These tests are necessary and sufficient for strong k-connectivity when z=0 and t=k.",
+    "why": "Necessity follows because the opposite side has at least k+1 vertices. For sufficiency, suppose deleting S, |S|<k, leaves a partition L,R with no L→R arc. The boundary tests rule out L⊆Y and R⊆X. Thus L∩X has at least k−|S∩X| matching arcs leaving it, and R∩Y has at least k−|S∩Y| matching arcs entering it. The two arc sets are disjoint, since an overlap crosses from L to R. This requires at least 2k−|S|>t arcs. Each boundary test is local: on the matching side of a boundary, only the number of marked endpoints in the subset matters, not their partners.",
+    "compute": "For each passing Y interior, record a mask of heavy arcs y→x for which some A⊆Y containing y has |N⁺(A)|=k and y→x is the unique arc from A to x. Record the reverse mask on X using in-boundaries. By the pure-side witness rule, a counterexample exists for H exactly when two masks cover H. Keep inclusion-maximal masks with representative interiors; join them before enumerating any matching bijections. On a hit, pair the marked endpoints arbitrarily, output the adjacency, check every deletion of fewer than k vertices, and give the witnessing boundary minus x (or minus y on the reverse side) for each heavy arc. On a miss, preserve the forest coverage and mask refutations; leave (3,14,t=4) open."
+  }
+}

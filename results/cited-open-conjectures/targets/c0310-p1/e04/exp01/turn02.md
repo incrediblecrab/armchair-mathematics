@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample occurs in the six proposed minors.** All 4,806 coefficients are strictly positive. In each minor, the coefficients increase strictly through \(a^{400}b^{400}\) and then decrease strictly by symmetry. This rules out the tested family as a source of counterexamples and favors, but does not prove, the conjecture.
+
+I tested \(I=(0,\ldots,12)\) and \(J_u=\{48+j:0\le j\le15,\ j\notin\{u,u+1,21-2u\}\}\) for \(u=4,5,6,8,9,10\). Using \(f_n(q)=\prod_{h=1}^n(n+1-h+hq)\), I reconstructed the coefficients of \(F_u(q)=\det[f_{i+j}(q)]_{i\in I,j\in J_u}\). By homogeneity, \([q^k]F_u\) is exactly the coefficient of \(a^k b^{800-k}\) in the original minor.
+
+The signs came from **signed integer reconstruction**, not modular sign tests: 163 primes on 1,024-point interpolation grids gave a 5,053-bit modulus exceeding \(2\cdot13!\cdot76^{800}\), twice the absolute coefficient bound. Each reconstruction matched the factorial–Vandermonde constant term and independent integer determinants at \(q=1,2\). For reproducibility, the six midpoint coefficients modulo \(1{,}000{,}000{,}007\), in the \(u\)-order above, were \(358878502,\ 513336725,\ 848927625,\ 509298654,\ 798187793,\ 657755475\).

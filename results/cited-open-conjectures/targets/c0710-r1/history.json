@@ -1,0 +1,44 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "It suffices to test the last N on each plateau of Q(N;24,1): the benchmark stays constant across the plateau, while every competitor's count is nondecreasing. These endpoints are therefore the sharpest tests.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A periodicity bound makes the search exhaustive for each modulus: it covers every progression length, not just a chosen range of N.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Target N=57, the first benchmark plateau endpoint beyond the published range N\u226452. A win needs 13 squares. Group their indices into three blocks of five, sharing endpoints at the 5th and 9th indices. The three spans sum to at most 56, so one block has span at most 18. This gives a short, necessary pattern to search without imposing a cutoff on q.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At N=57, every candidate set of 13 square indices contains a symmetric quadruple {u,u+h,u+k,u+h+k}. Without one, a repeated positive difference can occur only twice, in a three-term progression, and two such progressions cannot share a midpoint. That allows at most 56+13=69 differences counted with multiplicity, but 13 indices give 78.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "synth",
+  "reason": "The displayed mask survives the symmetric-quadruple test but already contradicts the published short-length result: its first 12 indices lie in [0,48], while Q(49)=11. Test the two obstructions together before attempting another rational-point search.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At N=57, splitting the indices into [0,28] and [29,56] forces seven of any thirteen hits into a span of at most 28. Each such cluster supplies seven six-index tests, none of which requires a symmetric pair pattern or a bound on q.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "reason": "A graph with no exact 2-bisection may still admit imbalance 2. Start with known bisection obstructions, but test which fragments can force imbalance at least 4 after every allowed color swap.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The 22-vertex hub is tight: each cap on a black hub forces a white port and contributes \u22121, giving D=\u22122. A cap that still forces a white port but contributes only +1 would give D=4 in three copies. Search for this reversal without requiring it: three different, less rigid arms could also exclude all targets.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Four 5-cycles are exhausted, but larger nonperiodic row matchings are not. One valid coloring can rule out many matchings at once, making an exact search more useful than random sampling.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search the order-17 rooted arms. All smaller arms contain L or R, which guarantees a quasi-bisection at a three-arm hub. A new arm profile could break that guarantee, and two exact feasibility tests suffice to find every such profile.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The order-17 search found no new arm profile. A different test is to keep the rigid L cap but vary where it attaches around a cubic core. This can create constraints around several cycles at once, while the imbalance remains exactly computable on the core.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A proper 3-edge-coloring rules out an entire class of rooted arms at every order. This narrows the order-19 search to kernels with a structural reason to behave differently, while retaining the triangle-port cases.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The L-only decoration search left the imbalance equal to the core imbalance. An R cap changes it by two with a sign tied to the endpoint that accepts the midpoint. This gives a new way to lose both target magnitudes, and it can be tested exactly without enumerating cap colorings.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A proper 3-edge-coloring rules out an entire class of deletion blocks at every order. This narrows the order-18 search and tests arms substantially larger than the order-19 census.",
+  "confirmed": false,
+  "sandbox_runs": 50
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test (5,5,5,9) next. Four odd cycles can each contribute \u00b11, so a coloring with one monochromatic edge per cycle misses the target only when all four signs agree. This gives a cheap exact filter before unrestricted verification.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Search order-21 arms. The order-19 census already settles the port-triangle case by lifting a coloring, so only edges of non-3-edge-colorable simple cubic kernels of order 20 need enumeration.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "All four new R-only edge orbits came from kernels with bridges. Cutting one bridge reduces the order-23 search to pieces of at most 17 vertices, and a passing test also covers arbitrarily long chains of those pieces.",
+  "confirmed": false,
+  "sandbox_runs": 62
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The remaining order-23 arm cases come from bridgeless, non-3-edge-colorable simple cubic kernels on 22 vertices. Testing them can finish the arm census; a missing L/R guarantee alone is not a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "For bridged order-24 kernels, the only split not covered by the earlier cap tests is 19+5 with the subdivision on the 19-vertex side. The five-vertex side is unique, so this case can be tested exactly without enumerating order-24 kernels.",
+  "confirmed": false,
+  "sandbox_runs": 70
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "The evidence favors the conjecture without proving it. The explicit four-pentagon example shows the bound is sharp: it has no valid coloring at D=0 but exactly 50 at each of D=\u22122 and D=2. Every three-arm hub with arms of order at most 23 also passes. No tested cubic graph excludes all three target imbalances."
+ }
+]

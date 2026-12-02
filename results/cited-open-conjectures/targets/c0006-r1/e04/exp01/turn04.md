@@ -1,0 +1,7 @@
+REPORT:
+
+**None of the 360 joins admits a counterexample at \((5,7)\).** I tested all 10 consecutive 13-vertex windows and all 9 consecutive 14-vertex windows of the logged witness, taking separate copies and trying both orientations independently. All 182 cross edges were free. This rules out the proposed construction, not an unrestricted counterexample on 27 vertices.
+
+The initial unflipped join has a certificate involving just **four cross edges**. Number the joined vertices \(1,\ldots,27\). If \(9\!-\!19\) is blue, then \(9,19,14,18,15,17,16\) is a blue low-first \(\mathrm{AP}_7\). If \(9\!-\!19\) is red, then \(1\!-\!26,\ 3\!-\!26,\ 3\!-\!25\) must all be blue: making any one red closes a red \(\mathrm{MC}_5\) on \((1,6,9,19,26)\), \((3,6,9,19,26)\), or \((3,6,9,19,25)\), respectively. But those three blue edges give the blue \(\mathrm{AP}_7\) traversed as \(1,26,3,25,21,23,22\). Every other edge used is fixed inside a window.
+
+For each join, I extracted a certificate of 3–18 concrete forbidden tuples and independently checked that it covers every assignment to its cross edges. The conflict-matching test alone rejected no joins: matching sizes were 35–43, below the required 63. What ruled them out was the interaction with blue paths: allowing \(\mathrm{AP}_7\) tuples with at most one cross edge sufficed for 96 joins, two were needed for 197, and three for the remaining 67.

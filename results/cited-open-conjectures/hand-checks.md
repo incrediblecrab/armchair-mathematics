@@ -1,0 +1,360 @@
+# Hand checks of four claimed counterexamples
+
+State on December 2, 2026. Seven runs in `targets/` reported a verified counterexample: c0035, c0105, c0110 and c0061, then, added later, c0399, c0413 and c0599. Each was checked again by hand, as follows:
+
+- The statement was read from the rendered page of the PDF, never from a text layer. This was done for the citing paper and, where it could be reached, for the original source. Page numbers are the printed page numbers.
+- The witness was recomputed by a new script written from the definitions. The run's own `e*/` code was not reused, and the check used a different method wherever one was available.
+- Every script ran on GitHub Actions, through `drive.py sandbox` (300 s) or `drive.py search` (25 min), with the network off. None ran on a local machine.
+- Novelty was checked in four places:
+  - the arXiv version history;
+  - lefttosolve.com/p/arxiv-<id>;
+  - the repository github.com/lefttosolve2/open-math-agents (files and pull requests);
+  - a web search for the conjecture together with "counterexample", including whether the original authors or later papers had already reported a failure.
+
+Verdicts:
+
+- **HOLDS:** a genuine, non-degenerate refutation of the statement as posed.
+- **HOLDS-WEAK:** true only for a literal or paraphrased wording, or degenerate.
+- **FAILS:** the witness is wrong, or the statement was misread.
+- **KNOWN:** the failure is already in the literature.
+
+| Run | Conjecture, where cited | Verdict |
+|---|---|---|
+| c0035 | De Loera–McAllister stretching conjecture (DM06 Conjecture 4.7), cited as Conjecture 1 of 2610.42038v2 | KNOWN: github.com/Javiops/conjeturas-resultados, results/de-loera-mcallister-ehrhart-positivity/, first commit December 1, 2026, 08:16 UTC (439bc2ec). It has the same C₃ triple, with Lean and a B₄ example. Our C₄ witness and the check otherwise stand. |
+| c0105 | Atashpendar et al.: alternating received words maximize the posterior entropy, cited in §1 of 2611.01064v1 | KNOWN (the same word and length were posted on November 19, 2026, in the public repository mxym/math, pull request #158; also refutes the citing paper's own Conjecture 6.2) |
+| c0110 | Saegusa's conjecture, as Conjecture 23 of 2610.36127v1 | KNOWN by complementation (arXiv:2610.39461v1, Theorem 1.3 with Construction 5.1 and Lemma 5.2, at k = 48; that paper does not mention Saegusa); Saegusa's original not read |
+| c0061 | Stanley's strengthening of Makhlin's MathOverflow question, cited in §1.3 of 2610.41155v1 | HOLDS-WEAK (refutes the citing paper's paraphrase only, not the conjecture Stanley made) |
+| c0061-r2 | Stanley's conjecture in Makhlin's n-variable form (MathOverflow 190646), the corrected statement | HOLDS (λ = (10,8,6,4,2,0) in six variables: coefficient −t¹¹ on s_(6,6,6,4,4,4); nothing earlier found) |
+| c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
+| c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
+| c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
+| c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
+
+One item holds outright, with no prior record found so far: c0413. Four are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), c0105 from a public repository note (mxym/math), and c0035 from another (Javiops/conjeturas-resultados, December 1, 2026). The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
+
+## Verified by hand
+
+- **c0035, arXiv:2610.42038v2 (Conjecture 1), originally De Loera and McAllister, arXiv:math/0501446v1, Conjecture 4.7.**
+  - *Statement in the original.* Read from rendered page 15 of math/0501446v1: "Conjecture 4.7. (Stretching Conjecture) Given highest weights λ, µ, ν of a Lie algebra of type A_r, B_r, C_r, or D_r, let C^{nν}_{nλ,nµ} = f_i(n) if n ≡ i mod N (i = 1, …, N) be the quasi-polynomial representation of the stretched Clebsch–Gordan coefficient C^{nν}_{nλ,nµ}. Then the coefficients of each polynomial f_i are all nonnegative."
+    - Page 14 defines e: ℤ_{>0} → ℤ_{≥0} by e(n) = C^{nν}_{nλ,nµ}, the multiplicity of V_{nν} in V_{nλ} ⊗ V_{nµ}.
+    - So the conjecture is universal over all types A–D and all dominant triples. It concerns every coefficient of every constituent f_i, with t (that is, n) running over the positive integers and no shift.
+  - *Statement in the citing paper.* Rendered page 4 of 2610.42038v2 says the same thing in the notation t ↦ c^{tµ}_{tλ,tν}, with Definition 1.4 on page 3.
+    - The paper is co-authored by McAllister. It states the conjecture as open in November 2026 and refutes only its extension to G₂ (Example 1.6).
+    - Version 1 (October 30, 2026, rendered page 4) and version 2 (November 4, 2026) both carry the conjecture with the same wording.
+  - *Witness.* Type C₄ in e-coordinates, with ρ = (4, 3, 2, 1). The three dominant weights are:
+    - the tensor factors λ = (5, 5, 5, 5) = 5ω₄ and ν = (11, 10, 8, 6);
+    - the target µ = (15, 10, 10, 10).
+  - *Recomputation.* Weight multiplicities of V_{tλ} came from Freudenthal's formula, and the tensor multiplicities from the Brauer–Klimyk sum over the 384 elements of W(C₄). This is a different method from the run's Steinberg/Kostant computation.
+    - Controls: the multiplicities of V_λ sum over Weyl orbits to Weyl's dimension. The full decompositions of three small products satisfy Σ c·dim = dim·dim: 6720, 2494800 and 3737448.
+    - Results for t = 1, …, 13 were 0, 4, 1, 10, 4, 20, 10, 35, 20, 56, 35, 84, 56 (the search runner, 881 s). Swapping the two factors gives the same values at t = 1 and 2.
+    - These match the run's closed form: C((t+3)/2, 3) for odd t, and C(t/2+3, 3) for even t.
+  - *A certificate that needs no closed form.* Three computed values, c(1) = 0, c(2) = 4 and c(3) = 1, already refute the conjecture.
+    - Nonzero tensor multiplicities form a semigroup. Since c(2) > 0 and c(3) > 0, c(t) > 0 for every t ≥ 2.
+    - For any quasi-period N, the constituent f₁ therefore satisfies f₁(1) = 0 and f₁(1 + N) > 0. So f₁ is not the zero polynomial.
+    - A nonzero polynomial with all coefficients nonnegative is positive at t = 1. Hence f₁ has a negative coefficient.
+    - This argument uses neither the quasi-period bound nor the degree of the constituent.
+    - 2610.42038v2 attributes to DM06 a proof that the minimum quasi-period is at most 2, citing "[DM06, Proposition 1.2]". The arXiv version I read (math/0501446v1) has no such proposition, so it must be in the journal version, which I did not read. The certificate does not need it.
+  - *The closed form.* I checked the run's derivation step by step and found it correct.
+    - In Steinberg's formula only permutations survive, because a sign flip lowers the coordinate sum by at least 2(5t + 1) > 10t.
+    - The S₄ sum on the λ side cancels the type-A part of the partition function.
+    - Littlewood's identity ∏_{i≤j}(1 − x_i x_j)^{-1} = Σ s_{even-row partitions} then gives c(t) = [s_γ](s_{(5t)} · Σ_b s_b), with γ = (6t, 5t, 3t, t).
+    - By Pieri's rule this counts even-part b with γ/b a horizontal strip, which is the stars-and-bars count above. The count was enumerated directly for t ≤ 25 and agrees with the binomials.
+    - The odd constituent is (t − 1)(t + 1)(t + 3)/48 = (t³ + 3t² − t − 3)/48, so both the linear and the constant coefficient are negative.
+  - *Verdict: HOLDS.* The witness is non-degenerate: all weights are dominant and the multiplicities are genuine. It refutes the conjecture as posed for type C.
+    - What it exploits is a saturation failure at odd t (c(1) = 0 but c(3) = 1). DM06, page 15, says the B₂ example of Kapovich–Leeb–Millson (zero at odd t, one at even t) does not contradict the conjecture.
+    - Their example is zero on a whole residue class. This one is zero at t = 1 and nonzero at t = 3, in the same class.
+  - *Novelty.* Searched December 2, 2026:
+    - Only version 1 of math/0501446 exists.
+    - lefttosolve.com/p/arxiv-2610.42038 returns 404, and no `statements/arxiv-2610.42038.lean` exists in open-math-agents (contents API: Not Found). No pull requests mention the id.
+    - A web search for the stretching conjecture with "counterexample" or "negative coefficient" in types B/C/D found nothing.
+    - King, "Stretched Newell–Littlewood coefficients" (arXiv:2101.00984), rendered page 10, says the positivity of the coefficients of P_e(t) and P_o(t), "first proposed by De Loera and McAllister in Conjecture 4.7", is supported by data but "far from being proved". He reports no failure.
+    - His coefficients equal type-C multiplicities only in high rank (page 26). This witness is in rank 4 with ℓ(λ) + ℓ(ν) = 8, outside that range.
+    - A search for a B/C/D triple with c(1) = 0 and c(odd) > 0 in the saturation literature found none. If one exists, the semigroup argument above would already have refuted the conjecture, and the verdict would become KNOWN.
+  - *Adversarial check (added on December 2, 2026, at the coordinator's request).* The refutation is elementary, so I asked why De Loera and McAllister would have missed it.
+    - *Versions read.* math/0501446 has only version 1, and the copy on De Loera's UC Davis page is the same 21-page January 2005 text. The journal version (Experimental Mathematics 15 (2006), 7–19, doi:10.1080/10586458.2006.10128948) could not be fetched: Taylor & Francis and Project Euclid serve a bot wall.
+    - *Nothing in the wording excludes the witness.*
+      - Conjecture 4.7 (page 15) covers any "highest weights λ, µ, ν" of type A_r–D_r.
+      - It claims nonnegativity of "the coefficients of each polynomial f_i" in the plain variable n. There is no genericity, saturation, polynomial-case or shifted-variable condition.
+      - Page 14 defines e(n) for every n ≥ 1 as the Ehrhart quasi-polynomial of the BZ polytope. That count is exact for all n ≥ 1, not only for large n.
+      - Figures 5–7 (pages 17–19) print the constituents in the monomial basis of n.
+      - Even under a "large n only" reading, the C₄ witness fails. Its odd constituent (t − 1)(t + 1)(t + 3)/48 is proved for every odd t by the Pieri count, not inferred from t = 1.
+    - *The authors considered saturation failures and kept them in scope.* Page 15 discusses the Kapovich–Leeb–Millson B₂ triple (0 for odd n, 1 for even n). It says the conjecture "is not contradicted by the failure of the saturation property … it is possible for them to evaluate to zero for some nonnegative integer while still having all nonnegative coefficients."
+      - That remark only allows a constituent that vanishes identically.
+      - The witness is a zero inside a nonvanishing constituent (c(1) = 0, c(3) = 1). The paper does not address this case.
+    - *How the authors read it today.* McAllister co-authored 2610.42038v2. Its Example 1.6 (page 4) declares the G₂ analogue false because the t ≡ 1 mod 6 constituent is t/6 − 1/6: zero at t = 1 and positive at t = 7.
+      - That is exactly the mechanism used here, so our reading is the authors' reading.
+      - The paper calls Conjecture 1 open for all classical types (page 4).
+    - *No earlier triple of this shape was found.*
+      - All 15 B₃, C₃ and D₄ triples in DM06's Figures 5–7 have c(1) > 0: the odd constituents have positive constant terms such as 75/128 and 3/4.
+      - King (arXiv:2101.00984) lists the type-A-like saturation statement E(i) as open (page 3) and says on page 26 that "there is still room for a counterexample". His only zero examples, (1.12) on page 3 and (6.11) on page 26, vanish on every odd t.
+      - So neither paper gives a B/C/D triple with c(1) = 0 < c(t) in a nonvanishing class.
+    - *Why they could have missed it.* I ran an exhaustive search on the search runner (Freudenthal and Brauer–Klimyk, as above). It covered all triples with fundamental-weight coordinates at most 6 in B₂ and C₂, at most 3 in B₃ and C₃, and at most 1 in C₄.
+      - Triples with c(1) = 0 < c(3): none in B₂, C₂, B₃ or C₄; 9 of 59621 triples in C₃.
+      - All nine have λ = 3ω₃.
+      - The smallest is λ = 3ω₃ = (3, 3, 3), ν = ω₂ + 2ω₃ = (3, 3, 2) and µ = 2ω₁ + 2ω₂ + ω₃ = (5, 3, 1) in e-coordinates. Here c(t) for t = 1, …, 21 is 0, 3, 1, 6, 3, 10, 6, 15, 10, 21, ….
+      - The odd values fit (t² − 1)/8 at all 11 odd points, and the even values fit (t + 2)(t + 4)/8. The semigroup certificate applies as before: c(1) = 0, c(2) = 3, c(3) = 1.
+      - This triple lies inside DM06's own C₃ range (entries up to 50, 60, 80). Such triples are rare, though (9 in 59621 here), and DM06 does not say how its "many hundreds" of B/C/D examples were chosen.
+      - So the most likely explanation is sampling. That is an inference: the paper does not describe its selection.
+    - *Outcome.* The verdict stays HOLDS. The same failure also occurs in a smaller C₃ triple. A C₃ counterexample with entries at most 3 is very elementary, which makes it more likely that someone has met it unpublished; the web search found nothing. This should be checked with McAllister before any headline.
+  - *Novelty re-checked December 2, 2026 (second pass, at the coordinator's request).* Nothing changes; the verdict stays HOLDS.
+  - *Novelty, third pass (December 2, 2026). The verdict changes to KNOWN.* The public repository github.com/Javiops/conjeturas-resultados ("Open conjectures settled with AI agents, verified in Lean", maintained by Javier Andrés García Martínez) has `results/de-loera-mcallister-ehrhart-positivity/`, first committed on December 1, 2026, at 08:16 UTC (commit 439bc2ec). It refutes Conjecture 4.7 with the same C₃ triple found above (Dynkin labels (0,1,2), (2,2,1) and (0,0,3); odd constituent (t² − 1)/8), using the same semigroup argument. It adds a B₄ triple and a Lean refutation (`lean/Conjeturas/Arxiv26104203801/`). I read only its README; I ran nothing. The C₄ witness of run c0035 is different but adds nothing essential.
+    - Semantic Scholar lists no citations of 2610.42038. Of the citations of DM06 since June 2026, the only relevant one is Garber–Pak–Slonim, "On stretched Kostka polynomials" (arXiv:2611.18973, November 13, 2026). It is type A only: §8.1, rendered page 12, calls positivity of stretched Kostka and LR polynomials "the main open problem" and mentions no B/C/D failure.
+    - An arXiv abstract search for stretched Clebsch–Gordan coefficients found nothing new.
+    - A web search found no report of a negative coefficient in types B/C/D.
+    - A GitHub issue and PR search for "De Loera McAllister stretching" and "stretched Clebsch-Gordan" found nothing relevant. It was rate-limited after those queries.
+
+- **c0105, arXiv:2611.01064v1 (Ma and Zhang, posted October 31, 2026), §1. The conjecture is due to Atashpendar, Roscoe and Ryan (2015), as restated in arXiv:1802.00703v2.**
+  - *Statement in the original.* Read from rendered page 2 of 1802.00703v2: "in the same work it is conjectured that the constant subsequences consisting of all 1's or all 0's … and the alternating 1's and 0's (i.e., x = 1010… and x = 0101…), minimize and maximize the said entropy, respectively."
+    - The setting is on pages 1–2. A string y of length n, uniform a priori, passes through a deletion channel, and x of length m is received.
+    - The posterior on the compatible y is proportional to the embedding count ω_x(y). The entropy is H_n(x) of that posterior, with no restriction on n or m.
+    - Page 17 says "the original entropy maximization conjecture remains an open problem."
+    - The conjecture is prose resting on experiments. Atashpendar's thesis (arXiv:2003.11663, printed page 44) shows the data behind it: n = 8 and m = 5 only.
+  - *Statement in the citing paper.* Rendered page 1 of 2611.01064v1 gives the conjecture. Pages 2–3 define e(u, v), Φ_{D,k}, Z_{D,k} = 2^k·C(n + k, k) and H_{D,k}(y) = log Z − Φ/Z. Here n is the received length.
+    - This is the same posterior as above, with m → n and n → n + k.
+    - The paper proves the k = 2 case. Its own Conjecture 6.2 (page 11) reads: "For every n ≥ 1, the only maximizers of H_{D,3} are A_n and Ā_n." It rests on exhaustive checks for n ≤ 12 (Proposition 6.1, page 10).
+  - *Witness.* n = 64, k = 3, with y = (01)^16 (10)^16. This is the alternating word with one doubled 1 in the middle. It is compared with A₆₄ = (01)^32.
+  - *Recomputation.* A different method from the run's:
+    - All distinct supersequences of length 67 were collected as a set: 50184 for each word.
+    - e(y, x) was then recounted for each x by a subsequence-counting dynamic program.
+    - Both totals equal 8·C(67, 3) = 383240.
+    - Q = ∏ e^e was compared exactly through prime exponents.
+  - *Results.* Q(y)/Q(A₆₄) = 3^28089 · 5^75 · 11^4158 · 13^65 · 17^4352 · 67^134 / (2^76566 · 43^258). The numerator has 77921 bits and the denominator 77966, so Q(y) < Q(A₆₄) and H_{D,3}(y) > H_{D,3}(A₆₄). This matches the run's certificate exactly.
+    - Numerically H(y) = 15.5311827 and H(A₆₄) = 15.5310641 bits, a difference of 1.19 × 10⁻⁴ bits.
+    - Control: an exhaustive search over all received words for n = 1, …, 9 returns exactly A_n and Ā_n as the maximizers. This agrees with Proposition 6.1(1).
+    - For the family y_n = (01)^{n/4}(10)^{n/4}, the comparison with A_n is negative for n = 12, 16, …, 60. It turns positive between 60 and 64, and stays positive at n = 64, 68 and 72 (differences 1.19, 3.23 and 4.88 × 10⁻⁴ bits).
+  - *Verdict: HOLDS.* The alternating word is not even a weak maximizer at n = 64, k = 3. This refutes the maximization half of the Atashpendar et al. conjecture, read as being for all lengths and all numbers of deletions.
+    - It also refutes the first half of Ma and Zhang's own Conjecture 6.2.
+    - Caveats:
+      - The original is a prose conjecture drawn from one small example, so "for all n and k" is a reading, although the natural one.
+      - The entropy gap is tiny.
+      - The smallest failing length is unknown: Ma and Zhang certify n ≤ 12, and I checked only the middle-doubled family.
+      - The k = 1 and k = 2 cases are theorems (Singhvi et al.; Ma and Zhang), so k = 3 is the first number of deletions at which it fails. Larger k was not tested.
+  - *Novelty.* Searched December 2, 2026:
+    - Only version 1 of 2611.01064 exists.
+    - lefttosolve.com/p/arxiv-2611.01064 returns 404. Both `statements/arxiv-2611.01064.lean` and `proofs/arxiv-2611.01064.lean` return 404 in open-math-agents, and no pull request mentions the id.
+    - The web search found only the k = 1 and k = 2 resolutions, and a preregistered k = 2 problem (the-omega-institute/trureturing issue #19173).
+    - Atashpendar et al. (arXiv:1807.11609, page 10) still call the maximization open.
+    - Nothing reports a failure of the alternating maximizer.
+  - *Novelty re-checked December 2, 2026 (second pass). The verdict changes to KNOWN (public repository note, not a paper).* The same counterexample was published on November 19, 2026, by Yongxian Zhang (GitHub `mxym`), in the public repository mxym/math (pull request #158, "Three deletions: a 64-bit counterexample to alternating Shannon maximality", merged the same day; folder `research/three-deletion-entropy-counterexample/`).
+    - It uses the same word (01)^16(10)^16 at received length 64 with three deletions, and gives the advantage as "strictly between 45/383240 and 46/383240 bits", consistent with the 1.19 × 10⁻⁴ bits found here.
+    - It is presented as disproving the deletion half of Ma–Zhang's Conjecture 6.2. It is AI-assisted and not peer-reviewed, and I read only its README, SOURCES and pull-request text. I ran none of its code.
+    - Separately:
+      - the-omega-institute/trureturing issue #26534 (November 4, 2026) preregisters Conjecture 6.2 without a result;
+      - Semantic Scholar lists no citations of 2611.01064;
+      - arXiv has nothing newer on three-deletion entropy.
+
+- **c0110, arXiv:2610.36127v1 (posted October 26, 2026), Conjecture 23, attributed to T. Saegusa, Discrete Math. 308 (2008) 4298–4303.**
+  - *Statement as printed.* Read from rendered page 6: "Conjecture 23 (Saegusa [16]). In each nonempty set R_{n+k}(2n) where k ∈ {2, …, n − 1}, the graph E_{n−k} ∧ S(n + k, 2k) is trace-minimal." The definitions:
+    - Page 6: "let S(n, d) be any trace-minimal graph in R_d(n)", where R_d(n) is the class of d-regular graphs on n vertices.
+    - ∧ is the join (page 2), and E_n is the edgeless graph.
+    - Page 5: G in R_d(n) is trace-minimal if (a_i(G)) ⪯ (a_i(H)) for every H in R_d(n). Here a_i = tr A^i and ⪯ is lexicographic order (Definition 13).
+    - Remark 15 prints a₁ = 0, a₂ = m and a₃ = 6τ, where τ is the number of triangles. In fact a₂ = tr A² = 2m. The slip is harmless, because a₂ is the same for every graph in the class.
+    - So a trace-minimal graph must minimize the number of triangles among graphs in its class.
+  - *Saegusa's original.* ScienceDirect refused the request (HTTP 403, PII S0012365X07006760, also through the open-access link that Semantic Scholar lists), so Saegusa's own wording and range could not be read. The verdict is therefore against Conjecture 23 as printed in 2610.36127v1.
+  - *Witness.* n = 72 and k = 23, so the class is R₉₅(144) and k is within {2, …, 71}.
+    - H = K₄₈,₄₈,₄₈ minus the run's 72-edge perfect matching.
+    - The conjectured graph is J = E₄₉ ∧ S, for any S in R₄₆(95). That class is nonempty, so S(95, 46) exists.
+  - *Recomputation.*
+    - H: the 72 omitted edges cover all 144 vertices once, every degree is 95, and the exact matrix traces are a₁, a₂, a₃ = 0, 13680, 642816. So τ(H) = 107136 = 48³ − 72·48.
+    - J: for every 46-regular S on 95 vertices, J is 95-regular with a₂ = 13680. It has τ(J) = τ(S) + 49·2185 = τ(S) + 107065, since each of the 2185 edges of S forms a triangle with each of the 49 independent vertices.
+    - So H precedes every J exactly when τ(S) > 71 for all such S.
+  - *The universal bound τ(S) ≥ 78.* This comes from the run's argument, which I checked step by step:
+    - Every cut of S leaves at least 2185 − 47·46 = 23 edges uncrossed. So S, and S with any three edges deleted, is not bipartite. Regularity is used here: K₄₇,₄₈ has minimum degree 47 and no triangle.
+    - Minimum degree after deleting a triangle's edges is at least 44, which exceeds 2·95/5 = 38. A shortest odd cycle of length L ≥ 5 would be chordless, and an outside vertex can have at most two neighbours on it. That gives 44L ≤ 2L + 2(95 − L), which is impossible. This is the Andrásfai–Erdős–Sós bound. So there are two edge-disjoint triangles X₁ and X₂.
+    - For each Xᵢ, the 92 outside vertices have 3·44 = 132 neighbours in Xᵢ in total. A vertex with r of them closes C(r, 2) ≥ r − 1 triangles on an edge of Xᵢ. With Xᵢ itself, that gives at least 1 + 132 − 92 = 41 triangles sharing an edge with Xᵢ.
+    - A triangle in both families contains one edge from each of X₁ and X₂. Those two edges must meet at the single vertex X₁ and X₂ can share, so there are at most 2·2 = 4 such triangles, and neither Xᵢ is among them.
+    - Hence τ(S) ≥ 82 − 4 = 78 and a₃(J) ≥ 6·(107065 + 78) = 642858 > 642816.
+    - A simulated-annealing search over 46-regular S, run for context only, reached τ(S) = 561. It has no bearing on the bound.
+  - *A family.* Take p even, H_p = K_{p,p,p} minus a perfect matching, n = 3p/2 and k = p/2 − 1.
+    - H_p beats every E_{n−k} ∧ S exactly when τ(S) > 3p/2 − 1. The same argument gives τ(S) ≥ 2p − 18.
+    - The argument's three conditions hold for every even p ≥ 36:
+      - 2p − 18 > 3p/2 − 1 exactly when p > 34;
+      - the Andrásfai condition 5(p − 4) > 2(2p − 1) exactly when p > 18;
+      - the cut slack is p/2 − 1 > 3.
+    - A recomputation of τ(H_p) = p³ − 3p²/2 and the three conditions for p = 30, …, 60 agrees: the bound wins exactly from p = 36.
+    - So the conjecture as printed fails for every n = 3p/2 ≥ 54 with p even, k = n/3 − 1.
+    - This is consistent with Lemma 17 of Ábrego et al. (page 6), because n = 144 ≤ µ(48, 46) ≈ 3277 + (3/2)τ₄₆(95). So no published lemma forces the join here.
+  - *Verdict: HOLDS* against the statement printed in 2610.36127v1. The witness is non-degenerate: same class, and it is strictly smaller at the first differing trace a₃.
+    - Caveat: Saegusa's paper could not be read. If the original restricts k, for instance to small k, the conjecture as Saegusa made it may be untouched.
+    - The citing paper uses Conjecture 23 only conditionally, for small n (page 14: S(26, 18), S(44, 36), S(38, 30)). None of those uses is affected by this witness.
+  - *Novelty.* Searched December 2, 2026:
+    - Only version 1 of 2610.36127 exists.
+    - lefttosolve.com/p/arxiv-2610.36127 returns 404. `statements/arxiv-2610.36127.lean` returns 404 in open-math-agents, and no pull request mentions the id. The check of `proofs/` was rate-limited.
+    - A web search for Saegusa's conjecture and trace-minimal counterexamples found only 2610.36127 itself and the related arXiv:2510.02548, which does not mention the conjecture.
+  - *Novelty re-checked December 2, 2026 (second pass, at the coordinator's request). The verdict changes to KNOWN, by complementation.* Chen, Gong, Lu, Tu and Yuan, arXiv:2610.39461v1 (October 29, 2026; only version; read on rendered pages 1–3 and 7, with the rest of the text searched), is about maximizing triangles in k-regular graphs. It cites neither 2610.36127, Saegusa, Ábrego et al. nor trace-minimality. Its reference list has 25 entries and none of these. But by complementation it contains exactly this refutation:
+    - *The translation.* For graphs in R_d(N), τ(G) + τ(Ḡ) = C(N, 3) − Nd(N − 1 − d)/2 is constant (Goodman). Here C(144, 3) − 144·95·48/2 = 159024, and indeed 107136 + 51888 = 159024. So minimizing a₃ = 6τ in R₉₅(144) is the same as maximizing τ in R₄₈(144).
+    - The complement of H = K₄₈,₄₈,₄₈ minus a perfect matching is three K₄₈ joined by a perfect matching. That is the paper's Construction 5.1, G_k with k = 48 (page 7).
+    - The complement of E₄₉ ∧ S is K₄₉ ∪ S̄, with S̄ 48-regular on 95 = 2k − 1 vertices.
+    - So "H precedes every E₄₉ ∧ S at a₃" is the statement τ₄₈(144) > τ₄₈(95) + C(49, 3). That is Theorem 1.3 (page 2), which holds for every even k ≥ 18.
+    - Their Lemma 5.2 ("Let d ≥ 16 be even. Every d-regular graph G on 2d + 3 vertices satisfies τ(G) ≥ 3d/2 + 3"), at d = 46, gives τ(S) ≥ 72. That is exactly the threshold needed here (τ(S) > 71); the argument above gave 78.
+    - Consequently Saegusa's Conjecture 23, as printed, fails for every n divisible by 3 with n ≥ 27 (k = n/3 − 1, from even k_theirs = 2n/3 ≥ 18). That is a wider range than this file's own n ≥ 54.
+    - Caveat: the paper never mentions trace-minimal graphs, so the refutation of Conjecture 23 is implicit there. A note pointing this out would be new as a remark, not as mathematics.
+  - *Other citing work.* Semantic Scholar lists no citations of 2610.36127. An arXiv abstract search for "trace-minimal" finds nothing after 2610.36127. A web search and a GitHub issue search for Saegusa or trace-minimal counterexamples found nothing; the GitHub search was rate-limited after a few queries.
+
+- **c0061, arXiv:2610.41155v1 (Bhattacharya, Dai, Hou and Tong, posted October 30, 2026), §1.3. The conjecture is Stanley's, in a comment on MathOverflow question 190646 (Makhlin, December 2014).**
+  - *Statement in the citing paper.* Read from rendered page 3: "In a MathOverflow post [Mak] I. Makhlin conjectured that P_λ(−t) is monomial positive when λ_i − λ_{i+1} ≥ 2 for all i < ℓ(λ). R. Stanley conjectures in a response in that same post that in fact under those conditions P_λ(−t) is Schur positive."
+    - P_λ(t) here is the Hall–Littlewood symmetric function of Theorem 2.1, in Λ[t] with infinitely many variables. Alexandersson's symmetric functions catalogue words it the same way.
+  - *The original.* The question body and all comments were read through the Stack Exchange API (question last edited December 17, 2014).
+    - Makhlin's revised question: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2", with P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x^λ ∏_{i<j} (x_i − t x_j)/(x_i − x_j)). He adds: "all parts are distinct, so no normalization is needed. I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of Λ_{ℂ[t]}."
+    - So the polynomial has exactly n variables, where n is the length of the sequence. A zero can appear only as the last entry, after a part of at least 2.
+    - Stanley's comment (December 21, 2014): "Some random checking suggests that an even stronger statement is true: under your condition on λ, the expansion of P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative coefficients."
+    - His later comment (December 23) again writes P_λ(x_1, …, x_n; t) with λ = (λ_1, …, λ_n).
+    - Earlier in the thread Stanley gave P_{2,2}(x; −t) = m_{2,2} + (t + 1)m_{2,1,1} + (−t³ + 3t + 2)m_{1,1,1,1} against Makhlin's first, unrestricted version.
+    - Makhlin replied (December 24): "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep". That again puts the statement in n variables.
+    - The open-math-agents statement `statements/mo-190646.lean` formalizes Makhlin's question in this n-variable form.
+  - *Witness.* λ = (3, 1) and the coefficient of s_{1111}.
+  - *Recomputation.* Makhlin's symmetrization formula was evaluated as an antisymmetrization, divided by v_λ(t) where parts repeat, and expanded in Schur polynomials. This is a different method from the run's triangularity-and-orthogonality solve.
+    - Control: it reproduces Stanley's P_{2,2}(x; −t) in four variables.
+    - In four variables P_{(3,1)}(t) = s₃₁ − t s₂₂ − t s₂₁₁ + (t² + t³) s₁₁₁₁. So P_{(3,1)}(−t) has coefficient t² − t³ on s₁₁₁₁, and its monomial expansion has −t³ + t² + 5t + 3 on m₁₁₁₁.
+    - This is the q = 0 case of the paper's own Example 6.3 (page 17).
+  - *Why it does not refute Stanley.* s₁₁₁₁ needs at least four variables. In four variables the sequence is (3, 1, 0, 0), which breaks the gap condition.
+    - In Makhlin's setting, n = 2, P_{(3,1)}(x_1, x_2; −t) = s₃₁ + t s₂₂, which is Schur positive.
+    - The same λ also breaks the paraphrase of Makhlin's monomial conjecture, so the paraphrase is not what either author meant.
+    - In Λ, Schur positivity fails even when λ_ℓ ≥ 2. Computed in |λ| variables:
+      - (4, 2) has −t⁵ + t⁶ on s₁₁₁₁₁₁, and t³ − t⁴ on s₂₁₁₁₁;
+      - (5, 2), (5, 3) and (6, 2) also have negative coefficients.
+      - Only the one-row cases (2), …, (8) are positive.
+    - Stanley's n-variable reading survived a small sweep: every sequence with gaps of at least 2 and λ_n ≥ 0, for n = 2, 3, 4, 5 with λ₁ ≤ 14, 13, 11, 10 (458 sequences), has a Schur-positive P_λ(x_1, …, x_n; −t). This is small-range evidence, not a verification.
+  - *Verdict: HOLDS-WEAK.* The witness refutes only the citing paper's paraphrase, which drops Makhlin's fixed number of variables. It is not a counterexample to Stanley's conjecture or to Makhlin's question. As with #148 in the arXiv sweeps, the literal wording is refuted but the intended statement is not.
+  - *Novelty.* Searched December 2, 2026:
+    - The MathOverflow thread has no report of a failure under the gap condition.
+    - lefttosolve.com/p/mo-190646 lists Makhlin's question as open, with nobody having solved it.
+    - lefttosolve.com/p/arxiv-2610.41155 and the open-math-agents files `statements/arxiv-2610.41155.lean`, pull request #95648 and the open #149824 concern the paper's Conjecture 1.2, not Stanley's.
+    - Only version 1 of 2610.41155 exists.
+
+- **c0399, arXiv:2610.02548v1 (Chin and Pylyavskyy, posted October 1, 2026), Conjecture 1.2. Posed by Chin in arXiv:2510.18031 (version 1 October 20, 2025; version 2 December 18, 2025) as Conjecture 6.1. Added on December 2, 2026.**
+  - *Statement in the original.* Read from rendered page 43 of 2510.18031v2. The colouring is introduced with a genericity qualifier: "For a generic initial labeling λ ∈ ℝⁿ, we can color this mutation either red or blue, depending on the evaluation of the max function. If the maximum is Σ_i Γ_ik t_i^λ(t), then we call this a Γ-mutation, and color it red. Otherwise if the maximum is Σ_j Δ_jk t_j^λ(t), then we call this a Δ-mutation, and color it blue."
+    - Conjecture 6.1 follows: "The number of Γ-mutations in one period is the number of roots in the root systems associated to each Γ-component, totaling to h_Γ · r."
+    - Version 1 has the same sentence on page 43.
+    - The page also describes the space of labelings as "partitioned into chambers based on the sequence of colored mutations λ produces in one period", with walls between them.
+    - So in the original, mutations are coloured only for generic λ, and the conjecture counts coloured mutations. A tie has no colour, and a labeling with a tie is outside the definition.
+  - *Statement in the citing paper.* Read from rendered pages 3, 6, 9 and 24 of 2610.02548v1.
+    - §1.3 (page 3) defines a mutation as red if the maximum "is attained by the term coming from the Γ-direction", and blue if attained by the Δ-direction. It lets f(s) be the number of red mutations in the next application of τ on S = ℝ^{|V(Q)|}. Conjecture 1.2 is stated without the word "generic" and is called equivalent to f being homomesic.
+    - §2.2 (page 6) repeats Chin's "If … Otherwise if" definition without the qualifier.
+    - §3 (page 9) supplies the convention: "Any point on a wall of 𝒵 represents a nongeneric initial tropical labeling (i.e. contains a mutation that is neither blue nor red), whereas a point inside a chamber of 𝒵 represents a generic tropical labeling."
+    - Every proof counts chambers. The type A proof (Proposition 4.4, page 16) counts colours per chamber of 𝒵₂,ₙ via maximal laminations.
+    - The computer verification of the exceptional types (§6, page 24) says explicitly: "(4) If the labeling is generic (every mutation is colored), verify the number of blue mutations".
+    - Figure 2 (page 10) shows the coefficient-free A₂ fan (Example 3.2, page 11) with five chambers: RRRBB, RRBBR, RBBRR, BRRRB and BBRRR. That is 3 red per half period, so 6 = h_Γ·n per period.
+  - *Ties.* Under the papers' own convention a tie is neither red nor blue (page 9), and the labeling is nongeneric. No definition in either paper counts a tie as red.
+    - The bare "If … Otherwise if" sentence on page 6 could be read as making a tie red, since the maximum is then attained by the Γ-term. Under that reading the witness has 8 red mutations, still not 6. So no colouring rule makes the nongeneric labeling fit; the statement simply does not cover it.
+  - *Witness.* Coefficient-free A₂ ⊗ A₁ with n = 2 and h_Γ = 3. The labeling is λ = (w, b) = (0, −1), which lies on a wall of the fan: the white initial value is 0, the Δ-sum is empty, and every Γ-sum is compared with 0.
+  - *Recomputation.* A new script written from (2.2) and (2.3) of 2610.02548v1, using exact rational arithmetic, ran on the sandbox.
+    - The witness gives the colour sequence B T R R T B T R R T over the 10 mutations of one period (2N = 10 time steps; the system returns to its start): 4 red, 2 blue and 4 ties. This matches the run's transcript.
+    - At generic labelings, 3000 random rational labelings each were tested for A₂⊗A₁, A₃⊗A₁, A₄⊗A₁, A₂⊗A₂, A₃⊗A₂, A₂⊗A₃, A₃⊗A₃ and A₄⊗A₂. None had a tie, and every one gave exactly h_Γ·n red and h_Δ·n blue: (6, 4), (12, 6), (20, 8), (12, 12), (24, 18), (18, 24), (36, 36) and (40, 24).
+    - Across the integer labelings in [−4, 4]², the 60 generic ones all give 6 red and 4 blue. The 20 on a coordinate wall give 4 ties, 4 red and 2 blue. λ = 0 gives 10 ties.
+  - *Degenerate λ in the papers.*
+    - The papers' proven cases deliberately avoid degenerate labelings. The proofs work chamber by chamber, and §6 discards any labeling that has an uncoloured mutation.
+    - Chin's own Example 6.2 (page 43, A₂ ⊗ A₃, λ = (2, 0, −0.9, 1, −1, 4)) is shown with every mutation in Table 4 printed red or blue. I did not recheck that labeling for ties.
+    - Above all, A₂ ⊗ A₁ is the A₂ case of Theorem 1.3 of 2610.02548v1, which is proved. Read over all labelings, that theorem would already be false at λ = (0, −1). The authors plainly mean generic labelings.
+  - *Verdict: FAILS. This is not a counterexample.*
+    - Chin's definition colours mutations only for generic labelings, and the witness is nongeneric: it sits on a wall of the Zamolodchikov fan.
+    - At generic labelings the A₂ ⊗ A₁ count is 6 = h_Γ·n, as the citing paper proves and as recomputed here.
+    - What the run found is that the citing paper's phrasing, which makes f a homomesy statistic on all of S = ℝ^{|V(Q)|}, leaves out the genericity qualifier. That observation is about wording. It also lies in a case the same paper proves, so it is not a result.
+  - *Novelty.* Not applicable to a non-counterexample. For the record (December 2, 2026):
+    - lefttosolve.com/p/arxiv-2610.02548 and /p/arxiv-2510.18031 return 404.
+    - No open-math-agents pull request mentions either id.
+    - 2610.02548 has only version 1.
+
+- **c0522 (Lou and Yu, cited as Conjecture 1.1 of 2611.22690v1).** Checked by reading only; nothing needed recomputing.
+  - *Claim.* k = 2 and G = three disjoint edges on six vertices: every 2-matching extends to the unique perfect matching, deleting any edge destroys that, and δ(G) = 1 ∉ {3, 4, 5}. The verifier itself wrote that this "is not a counterexample to a version requiring connectedness".
+  - *Why it fails.* In Plummer's definition, which Lou and Yu use, a k-extendable graph is connected. The citing paper's Section 2 states the definition without the word "connected", but its own introduction (page 1) uses Plummer's theorem that every k-extendable graph is (k + 1)-connected, so δ(G) ≥ k + 1. That theorem is false for the witness. The run exploited an omitted word, not the conjecture.
+  - *Verdict.* FAILS: not a counterexample.
+
+- **c0413, arXiv:2610.20306v1 (L. Ta, posted October 14, 2026), Conjecture 1.2. Posed by Elhamdadi, Nunez and Singh, arXiv:2207.09257v1 (only version, July 19, 2022; J. Pure Appl. Algebra 227 (2023) 107400), Conjecture 6.2. Added on December 2, 2026.**
+  - *Statement in the original.* Read from rendered page 15 of 2207.09257: "Conjecture 6.2. Any non-zero idempotent of the integral quandle ring of a quandle has augmentation value 1."
+    - It comes right after: "The tables also show that all the idempotents of integral quandle rings have augmentation value 1. On the other hand, Proposition 3.1, preceding tables and Proposition 7.3 show that idempotents of a mod 2 and that of a complex quandle ring can have augmentation value 0 and 1 both."
+    - The restriction is to coefficients in ℤ, and nothing else: there is no finiteness, connectedness or latin condition.
+    - Page 2 defines the conjugation quandle Conj(G) by x ∗ y = yxy⁻¹. Page 3 notes that ε is a ring homomorphism, so every idempotent has augmentation 0 or 1.
+  - *Statement in the citing paper.* Rendered page 1 of 2610.20306v1 has the same wording ("Let Q be a quandle. Then every nonzero idempotent element u ∈ ℤ[Q] has augmentation ε(u) = 1"). The paper is about this conjecture but does not refute it:
+    - It proves the conjecture for medial quandles and a larger class (Theorems 6.3 and 6.7).
+    - Page 2 says that Conjectures 1.1 and 1.2 "remain open in general", and that ENS formulated 1.2 "after verifying it for quandles of order up to 5 via direct computation".
+    - Its Proposition 2.13 (page 5) builds augmentation-0 idempotents u = e − (1/n)Σ_x x for finite latin quandles of order n, but only over rings in which n is invertible. That is why the conjecture is stated over ℤ.
+  - *Why no trivial example exists.* e_x − e_y is never idempotent. Its square is e_x − e_{x◁y} − e_{y◁x} + e_y, so it would need x◁y = y, which forces x = y because R_y is a bijection fixing y.
+    - As a control, an exact solve over ℚ for Conj(S₃) on the sandbox finds only the three rational solutions of Proposition 2.13 type (coefficients −1/3, −1/3, 2/3 on the transpositions), and no integral one.
+  - *Witness.* Conj(A₅), the 60 even permutations of {0, …, 4} in lexicographic order. The coefficient vector u has 27 nonzero integer entries, from −6 to 7, and sum 0.
+  - *Recomputation.* A new script built Conj(A₅) under both conventions, x◁y = yxy⁻¹ and x◁y = y⁻¹xy, with permutations composed right to left. It checked the quandle axioms, including right distributivity on all 216000 triples, and computed u ∗ u − u over all 3600 pairs exactly.
+    - Under the original convention yxy⁻¹ (ENS page 2), u ∗ u = u exactly.
+    - Under y⁻¹xy, u itself is not idempotent, but the vector with each coefficient moved to the inverse permutation is. That is expected: inversion is an isomorphism between the two conjugation quandles. So the result does not depend on the convention.
+    - u has augmentation 0 on each conjugacy class (sizes 20, 15, 12, 12, 1; its support is on the 3-cycles, the double transpositions and one class of 5-cycles).
+  - *Verdict: HOLDS.* u is a nonzero integral idempotent of augmentation 0 in ℤ[Conj(A₅)], under the conjecture's own convention.
+    - Caveats: the example comes from an automated search and is not structurally explained. Conj(A₅) is not connected, but the conjecture excludes no class of quandles. I did not look for a smaller example beyond the S₃ control.
+  - *Novelty.* Searched December 2, 2026:
+    - Only version 1 of 2207.09257 and of 2610.20306 exists.
+    - lefttosolve.com/p/arxiv-2610.20306 and /p/arxiv-2207.09257 return 404, and no open-math-agents pull request mentions either id.
+    - The trureturing issue #16112 ("Resolve ENS Conjecture 6.2") is an open preregistration with no result.
+    - The related arXiv papers 2001.06843, 2204.11288, 2402.14661, 2601.07057, 2608.09149, 2609.03799 and 2609.09183 discuss trivial idempotents or the semi-latin idempotent conjecture. Jabłonowski's counterexamples to the latter have augmentation 1. No integral augmentation-0 idempotent was found in any of them.
+
+- **c0599, arXiv:2610.36127v1 (Romero and Petingi), Conjecture 10, from Petingi and Rodríguez, Discrete Math. 244 (2002) 351–373. Added on December 2, 2026.**
+  - *Statement as printed.* Read from rendered page 5: "Conjecture 10 (Petingi and Rodríguez [12]). Let G₀ be in R_d(n). If G₀ is ν-min in R_d(n) then, for each positive integer p, the graph G₀(p) is ν-min in R(G₀(p)). Conversely, if some graph G′ is ν-min in R(G₀(p)) then there exists G′₀ in R_d(n) such that G′ = G′₀(p)."
+    - The definitions are on pages 2 and 5. G₀(p) = G₀ ∪ pK_{d+1}. R(G) is the class of regular graphs with the same numbers of vertices and edges as G, here R_d(n + p(d + 1)). ν is the number of induced 3-paths.
+    - "ν-min" is defined on the almost-regular class A_{n,m}, which equals R_d(n) when m = nd/2.
+    - Remark 11: Σ C(d_i, 2) = 3τ + ν, so ν-min is the same as τ-max.
+    - The paper proves the conjecture for n ≥ d³ (Proposition 26, page 8), and its abstract cites Gong et al. for d ≤ 5. The witness, with d = 28 and n = 55, is outside both.
+  - *The original.* ScienceDirect refused the request (HTTP 403, also through Semantic Scholar's open-access link, PII S0012365X01000954), so the wording above was not checked against the 2002 paper.
+    - Chen, Gong, Lu, Tu and Yuan (below) state it independently: ν_k(n + m(k + 1)) = ν_k(n) and, "more strongly, … every extremal graph on n + m(k+1) vertices is the disjoint union of an extremal graph on n vertices and m copies of K_{k+1}". That is consistent with Conjecture 10.
+  - *Witness.* d = 28, n = 55, p = 1. H is three copies of K₂₈ joined by a perfect matching between halves, which is 28-regular on 84 vertices.
+  - *Recomputation.* An exact brute force over all C(84, 3) triples, on the sandbox, gives counts (20776, 62412, 2268, 9828) for 0, 1, 2 and 3 induced edges. So ν(H) = 2268 and τ(H) = 9828, which agrees with the trace formula.
+    - For F in R₂₈(55) with complement X, Goodman's identity gives τ(F) + τ(X) = C(55, 3) − 55·28·26/2 = 6215.
+    - Since K₂₉ has no induced 3-path, ν(F ∪ K₂₉) = ν(F) = 55·C(28, 2) − 3τ(F) = 2145 + 3τ(X). The identity was checked against a brute-force count on a circulant F.
+    - So every padding is beaten by H exactly when τ(X) ≥ 42 for every 26-regular X on 55 vertices.
+  - *The bound τ(X) ≥ 42, step by step.* I found no gap.
+    - (i) For a triangle T, the 52 outside vertices have 3·24 = 72 neighbours in T. Since C(k, 2) ≥ k − 1, at least 1 + 72 − 52 = 21 triangles meet T in at least two vertices.
+    - (ii) For two vertex-disjoint triangles those families are disjoint, giving τ ≥ 42. So if τ ≤ 41, any three vertices of a triangle meet every triangle, and deleting them (or any three vertices, if X has no triangle) leaves Y triangle-free on 52 vertices with minimum degree at least 23.
+    - (iii) 23 > 2·52/5, so Y is bipartite. Here 23·5 > 2·52 contradicts a shortest odd cycle of length at least 5.
+    - (iv) Each part of Y has between 23 and 29 vertices, so each vertex of Y misses at most 6 vertices of the other part.
+    - (v) A deleted vertex has at least 24 neighbours in Y. If its smaller side count s is at least 3, it lies in at least s·(max(s, 24 − s) − 6) ≥ 45 triangles (the minimum over s = 3, …, 13 is 45, at s = 3). So s ≤ 2.
+    - (vi) Putting each deleted vertex on its smaller side gives a cut with at most 3·2 + 3 = 9 internal edges.
+    - (vii) But in a 26-regular graph e(A) − e(B) = 13(|A| − |B|), and |A| ≠ |B| because 55 is odd. So some cut side has at least 13 internal edges, a contradiction.
+    - Hence ν(F ∪ K₂₉) ≥ 2271 > 2268 for every F. Both directions of Conjecture 10 then fail at (28, 55, 1): R₂₈(55) is nonempty (circulant), so a ν-min G₀ exists, but G₀(1) is not ν-min, and no ν-min graph of R₂₈(84) is a padding.
+    - An annealing search over X, run for context only, reached τ(X) = 164. It is not tight: 2610.39461's Theorem 1.2 construction reaches 143. It has no bearing on the proof.
+  - *Verdict: KNOWN.* Chen, Gong, Lu, Tu and Yuan, "The maximum number of triangles in regular graphs", arXiv:2610.39461v1 (October 29, 2026), rendered pages 1–3 and 7:
+    - Construction 5.1 is exactly this H: "three disjoint copies of K_k … add a perfect matching between V_ij and V_ji", with τ(G_k) = 3C(k, 3).
+    - Lemma 5.2 ("Let d ≥ 16 be even. Every d-regular graph G on 2d + 3 vertices satisfies τ(G) ≥ 3d/2 + 3"), applied with d = 26, is the bound τ(X) ≥ 42.
+    - Theorem 1.3 gives τ_k(3k) > τ_k(2k − 1) + C(k + 1, 3) for every even k ≥ 18.
+    - Corollary 1.6 says the Petingi–Rodríguez conjecture "fails in general" for every even k ≥ 18, holds when k or r is odd or 3r ≤ 2(k + 1), and holds for n ≥ Ck.
+    - The run's witness is their k = 28 instance.
+    - Their paper appeared three days after 2610.36127v1, which still lists the conjecture as open.
+  - *Novelty.* lefttosolve.com and open-math-agents have nothing on 2610.36127, Conjecture 10 or 2610.39461. The web search found 2610.39461.
+
+- **c0061-r2, Stanley's conjecture on MathOverflow 190646, corrected statement (`targets/c0061/statement-corrected.md`). Added on December 2, 2026.**
+  - *Statement, re-read through the Stack Exchange API on December 2, 2026.* The thread has 2 answers and 12 comments, last activity February 14, 2019, and the question was last edited December 17, 2014.
+    - Makhlin's question: "Consider a sequence of nonnegative integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 (the weight λ − 2ρ is dominant …)". The polynomial is P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x^λ ∏_{i<j}(x_i − t x_j)/(x_i − x_j)), "all parts are distinct, so no normalization is needed".
+    - Stanley's comment (December 21, 2014): "under your condition on λ, the expansion of P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative coefficients."
+    - So the claim is coefficientwise in t, in exactly n variables. Entries are nonnegative integers, so λ_n = 0 is allowed as long as λ_{n−1} ≥ 2.
+    - Stanley's proof (December 23) covers gaps of at least n − 1. Makhlin (December 24) added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". Earlier (December 14) he had said his argument concerns only "large enough" weights.
+  - *Witness.* n = 6, λ = (10, 8, 6, 4, 2, 0). Every gap is 2 and λ₆ = 0 is a nonnegative entry, so it satisfies the condition. It is the smallest admissible λ with six entries.
+    - The claimed term is the coefficient of s_(6,6,6,4,4,4), a partition with six parts, so s_μ is nonzero in six variables. The claimed coefficient is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹.
+  - *Recomputation (search runner, exact arithmetic).*
+    - Route 1 is my own antisymmetrization code from the round-1 check (the Schur coefficient is read off at x^(μ+δ) in Alt(x^λ ∏_{i<j}(x_i + t x_j))). It gives 247 Schur terms. Exactly one has a negative t-coefficient: s_(6,6,6,4,4,4), with coefficient (0,0,0,0,0,0,0,0,1,2,3,−1), i.e. t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. The s_λ coefficient is 1.
+    - Route 2 does not use antisymmetrization. It evaluates the defining sum over all 720 permutations of the rational function directly, at three random exact rational points (x, t). It compares that with Σ c_μ(t) s_μ(x), where each s_μ is evaluated as a ratio of determinants.
+      - All three points agree exactly.
+      - As a planted-defect control, changing the −1 at t¹¹ to +1 breaks agreement at every point.
+  - *Readings.*
+    - The negative coefficient is in t itself, so the coefficientwise claim fails.
+    - Even the weaker reading "nonnegative for every t ≥ 0" fails, since 1 + 2t + 3t² − t³ < 0 for t > 3.63. It holds only for t in about [0, 3.6], which includes [0, 1].
+    - Makhlin's weaker monomial question is not refuted here. All 1206 monomial coefficients (partitions of 30 with at most six parts, via Kostka numbers) are polynomials in t with nonnegative coefficients.
+    - Makhlin's remark that each t-coefficient is a gl₆ character cannot hold for this λ, since a character is Schur-positive.
+    - The round-1 sweep (n ≤ 5, 458 sequences) had no failure, so six variables is the first place it can fail, and it does so at the smallest λ.
+  - *Verdict: HOLDS.* This is a genuine counterexample to Stanley's Schur-positivity conjecture in its intended n-variable form, on Makhlin's own gap condition. It is not a counterexample to Makhlin's monomial-positivity question.
+  - *Novelty (December 2, 2026).*
+    - The MathOverflow thread has no answer or comment after February 2019 reporting a failure. Its linked question 341492 (2019) asks about the transition matrix, not positivity.
+    - lefttosolve.com/p/mo-190646 lists the problem as open. Its statement `statements/mo-190646.lean` (open-math-agents pull request #122846, merged November 29, 2026) formalizes Makhlin's monomial version, which this λ does not refute, and no pull request closes it.
+    - No issue or pull request in trureturing, 1337isnot1337/solved-conjectures, mxym/math, Javiops/conjeturas-resultados, s66lem/conjectures or kolinhuang0427/open-math-results mentions Makhlin or 190646 in this sense.
+    - Feigin–Makhlin (arXiv:1505.04269) makes no positivity claim for P_λ(−t). 2610.41155 (§1.3) and the symmetric functions catalogue list the conjecture as open.
+    - A GitHub code search for "190646" found nothing relevant.
+    - Not searched: papers citing the MathOverflow post (no citation index covers it), and OpenAlex (daily budget exhausted).
+
+## What this changes
+
+Nothing else in this folder was edited. If the run records are updated:
+
+- c0035 is verified by hand but already known (Javiops/conjeturas-resultados, December 1, 2026). c0105 and c0110 are verified by hand but already known (see their novelty lines).
+- c0105 also refutes the citing paper's Conjecture 6.2.
+- c0110 should carry the caveat that Saegusa's original wording has not been read.
+- c0522 should not be listed as a counterexample: its witness is disconnected.
+- c0413 can be listed as verified by hand.
+- c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
+- c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
+- c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
+- The round-1 line below on c0061 is superseded where it disagrees.
+- c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.

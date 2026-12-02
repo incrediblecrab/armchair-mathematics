@@ -1,0 +1,13 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom itertools import combinations\n\nk = 2\nV = set(range(1, 7))\nE = ((1, 2), (3, 4), (5, 6))\n\ndef audit(edges):\n    matchings = []\n    perfect = []\n    for r in range(len(edges) + 1):\n        for m in combinations(edges, r):\n            covered = {v for e in m for v in e}\n            if len(covered) != 2 * r:\n                continue\n            if r == k:\n                matchings.append(m)\n            if covered == V:\n                perfect.append(m)\n    extensions = {m: [p for p in perfect if set(m).issubset(p)]\n                  for m in matchings}\n    extendable = len(V) >= 2*k + 2 and bool(matchings) and all(extensions.values())\n    print(\"perfect:\", perfect, \"extensions:\", extensions, \"extendable:\", extendable)\n    return extendable\n\nprint(\"G\")\noriginal = audit(E)\ndeletions = []\nfor e in E:\n    print(\"G minus\", e)\n    deletions.append(audit(tuple(f for f in E if f != e)))\n\ndegrees = [sum(v in e for e in E) for v in sorted(V)]\nallowed = {k + 1, 2*k, 2*k + 1}\nminimal = original and not any(deletions)\nprint(\"order:\", len(V), \"4k:\", 4*k, \"degrees:\", degrees, \"allowed:\", sorted(allowed))\nprint(\"refutes:\", minimal and len(V) <= 4*k and min(degrees) not in allowed)\n```\n",
+  "output": "G\nperfect: [((1, 2), (3, 4), (5, 6))] extensions: {((1, 2), (3, 4)): [((1, 2), (3, 4), (5, 6))], ((1, 2), (5, 6)): [((1, 2), (3, 4), (5, 6))], ((3, 4), (5, 6)): [((1, 2), (3, 4), (5, 6))]} extendable: True\nG minus (1, 2)\nperfect: [] extensions: {((3, 4), (5, 6)): []} extendable: False\nG minus (3, 4)\nperfect: [] extensions: {((1, 2), (5, 6)): []} extendable: False\nG minus (5, 6)\nperfect: [] extensions: {((1, 2), (3, 4)): []} extendable: False\norder: 6 4k: 8 degrees: [1, 1, 1, 1, 1, 1] allowed: [3, 4, 5]\nrefutes: True\n[exit 0]\n",
+  "final": false
+ },
+ {
+  "turn": 2,
+  "reply": "VERDICT:\n{\"refutes\":true,\"reason\":\"The quoted definition does not require connectedness. Under that definition, the graph is minimally 2-extendable but has minimum degree 1. It is not a counterexample to a version requiring connectedness.\",\"certificate\":\"Take k=2, V={1,2,3,4,5,6}, and E={a,b,c}, where a={1,2}, b={3,4}, c={5,6}. The order is 6=2k+2\u22644k=8. Exhaustive enumeration gives exactly three 2-matchings: {a,b}, {a,c}, and {b,c}. Each extends to the unique perfect matching {a,b,c}. After deleting any edge e, E minus {e} is still a 2-matching, but both endpoints of e are isolated, so it has no perfect extension. All six degrees are 1, so \u03b4(G)=1 is outside {3,4,5}.\"}\n",
+  "final": true
+ }
+]

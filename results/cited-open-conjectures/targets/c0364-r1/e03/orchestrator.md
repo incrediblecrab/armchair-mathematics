@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search whole faces of the LR boundary cone rather than individual fractional vertex bases. Hive dimension is constant on the relative interior of each face, and hive addition makes the coefficient monotone. Together these give a finite test per face without a cutoff on partition size.",
+  "hypothesis": {
+    "idea": "A counterexample of hive dimension at least 3 is already visible at a minimal integral boundary in the relative interior of its face. In dimension 2, the analogous minimal object is a relative-interior integral hive.",
+    "why": "Let G be a boundary face and K_G its preimage in the normalized hive cone. Every boundary in relint(G) has fiber dimension d=dim(K_G)−dim(G). For d≥3, subtract feasible integral boundary summands while staying in relint(G). Saturation and hive addition ensure the coefficient cannot increase; it cannot drop to 1 or 2 either, since the known stretching theorems for those coefficients force d≤1. For d=2, failure is equivalent to an interior integer hive by Ehrhart reciprocity. Starting from that hive, subtract integral hive summands while staying in relint(K_G); this preserves the interior witness and again cannot lower a base coefficient of 3.",
+    "compute": "Start in rank 6. Prioritize faces cut out only by equal adjacent partition parts: a minimal-rank counterexample cannot lie on a factorizing Horn facet, since its factors have base coefficients 1 and 3 and the first stays 1 under stretching. For d≥3 enumerate the minimal generators of relint(G)∩L under addition by G∩L, using the size-compatible boundary lattice L. For d=2 do the same for K_G in the hive lattice. Count the resulting fibers exactly by LR tableaux. For any hit, report the triple and either four affinely independent rational hives or an interior integer hive with F(2)=6+I>6. Record a face as excluded only if its generator enumeration finishes."
+  }
+}

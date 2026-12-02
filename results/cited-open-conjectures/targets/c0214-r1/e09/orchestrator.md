@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A corner kernel that is negative on any open subinterval yields a finite hook counterexample, even if all previously sampled arm lengths gave positive coefficients. The kernel can be tested exactly on wider cores using two vectors indexed by ideals, without constructing a matrix indexed by pairs of ideals.",
+  "hypothesis": {
+    "idea": "An asymmetric perturbation of a certified core has a corner kernel K that changes sign. Search widths 11–24, starting from (9,8,7,6,5,3,1)/(5,3,1) and (16,15,14,8,6,5,3,1)/(9,8,7). Vary both part sets independently, retaining connected cores for which the hook attachment is legal.",
+    "why": "The unweighted integral can conceal a narrow negative interval. If K(a/b)<0 for integers 0<a<b, the normalized hook moments with p=na and r=n(b−a) converge to K(a/b). Thus a negative kernel value gives a terminating search for explicit integer parameters; a negative Bernstein coefficient alone does not.",
+    "compute": "For a core of m cells marked at v, use the logged blocks A,B,X and put D=A⁻¹X. Each column J of D has a single 1 at J minus the upset of v: this is the largest ideal below J omitting v. Compute g_k=(A^(−k) D B^k)_{μ,λ} for 0≤k<m by advancing one endpoint vector on each side with inverse and forward zeta sweeps. With y=x/(1−x), the kernel equation gives K(y/(1+y))/(1+y)=Σ_{k≥0}g_k(−y)^k. Since deg K≤m−1, its degree-(m−1) Bernstein coefficients in the log's unnormalized convention are exactly the coefficients through degree m−1 of (1+y)^m Σ_{k<m}g_k(−y)^k. Check the two seed kernels first. Discard nonnegative coefficient vectors; for mixed signs use exact real-root isolation to test K on (0,1). At a rational negative witness, double n until the exact beta moment is negative, then record the attached λ,μ and independently verify the signed strict-chain sum."
+  }
+}

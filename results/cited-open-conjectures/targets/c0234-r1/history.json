@@ -1,0 +1,86 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "Start with the smallest field, q=4, and prioritize even k. The target lengths satisfy g_{2s-1}=g_{2s}, but dimension 2s imposes one more closure equation. It is also cheap to test: every backtrackless walk has only three choices per step after the first.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At (k,q)=(22,4), an unrestricted search costs only 3^12 + 3^13 paths per starting edge. Unlike matching-profile enumeration, it can certify absence as well as produce a witness.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At n=9 (k=13,14), a three-edge subdivision appears to reduce the matching equations to one triangle equation. It gives an explicit candidate for every allowed field except F_5, leaving just one small finite search.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The missing ingredient for a counterexample is a necessary closure test: failure of a matching-profile search alone proves nothing. Test necessity separately at even and odd half-length, while a third branch tackles n=10 uniformly.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The next uniform target, n=10, may follow from n=5 over every field without a search. The proposed identity would also eliminate every half-length n=2m with odd m for which a matching certificate is known.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Settle (k,q)=(18,5) exactly. Unlike a matching-profile search, this test can certify nonexistence, and the larger arm list has only 1,048,576 entries.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Target n=11 over the rationals rather than testing F\u2087 alone. One rational 22-circuit at k=18 would settle this half-length in every prime characteristic except those dividing an increment numerator or denominator.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "An exhaustive polynomial search can test all circuits, not just repeated-half words. At k=18 it needs only 86,436 polynomial factorizations over F\u2087 and 419,904 over F\u2089. A witness settles the field; a proved exhaustion with no witness gives a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "A single integer word could settle k=19,20 in every remaining characteristic except 7. Test it alongside two finite searches where exhaustion, unlike failure of a matching family, can certify a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "No counterexample is known. Prioritize (42,4), where a complete search can certify nonexistence, while testing a rational certificate for all remaining fields at n=12 and a uniform construction at n=13.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "No counterexample is known. At (22,5), just 62,500 polynomial cases can decide the first unresolved half-length exactly. In parallel, the rational construction could settle n=13 across many fields, and a five-edge substitution gives a concrete candidate for the next F\u2084 gap.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 12,
+  "action": "team",
+  "reason": "The evidence favors equality. Prioritize (30,5): its prime half-length 17 is not covered by doubling or characteristic-5 repetition, and a complete search needs only 1,562,500 polynomials. Two explicit constructions can test the first uniform gap and the next F\u2084 gap in parallel.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ }
+]

@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample was found. The Tracy–Widom sign factors were positive in all **14,352** tests: depths \(1\)–\(16\) at the 897 points \(s=-12+j/32\), \(0\le j\le896\). At every depth the smallest normalized factor \(H_t/(2^{t-1}H_{t-1}^2)\) occurred at \(s=16\). It decreased from \(0.246247178961864699\) at depth 1 to \(0.244528396725806919\) at depth 16. The 85- and 130-digit Taylor calculations agreed in sign at every shared site. This is grid evidence, not a proof of positivity between sites.
+
+Sampled Tracy–Widom masses gave no negative entry in **10,208** core tests across ten candidate rows. At every depth, the smallest normalized log-margin \(\log(B^2/AC)/(2^{t-1}n^{-1/3})\) selected the same site: **\(n=333,\ k=79\)**.
+
+The exact LIS counts confirmed positivity there. Using Bornemann’s recurrence (35), I formed \(P_{333,j}=u_j(333)-u_{j-1}(333)\) for \(63\le j\le95\), then applied \(L\) in exact integers, discarding one index at each end per step. **All 256 entries were strictly positive** through depth 16. For the preceding triple \(A,B,C\) centered at \(79\), the exact floor \(\lfloor10^9 AC/B^2\rfloor\) fell from \(968403885\) at depth 1 to \(361029430\) at depth 6, \(83\) at depth 10, and \(0\) at depths 11–16. Thus the exact site moved away from the failure threshold \(AC/B^2>1\). The proposed route looks unpromising in the tested range; it does not settle Conjecture 1.2.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A last-bit pairing could exclude every nonexempt span-four failure at every length, not just for six-one prefixes. It would leave only even-weight to odd-weight steps as possible counterexamples.",
+  "hypothesis": {
+    "idea": "Use decreasing maximum-rotation rank, which gives the same order as D_n on nonconstants. For an even-weight successor with maximum rotation E^k, take E to be its shortest even-weight repeating block. Its predecessor is O^k, where O is E with its last bit flipped. Conversely, every primitive odd-weight maximum O gives this pair for every k. Both displayed and minimum rotational distances are exactly k: the aligned words differ once per block, and their weights differ by k. Thus every failure in these pairs is exempt.",
+    "why": "The key lemma is that flipping the last bit of a maximum word with no even-weight proper border preserves maximality. An even-weight border of a maximum word forces rotation by the border length to fix the word, so neither the shortest even block E nor a primitive O has such a border. To prove the flip lemma, show that a strictly winning rotation after the flip must start with an odd-weight border. Prefix parity then forces the complementary rotation to win too, but the two complementary borders make the rotation equal to the original.",
+    "compute": "Certify consecutiveness directly. O and E have adjacent block ranks, O higher. An interior maximum starting with O would, after dropping that odd block, have a rotation above O^k. One starting with E must eventually have an aligned block above E to beat E^k, since E has even weight; that block starts a larger rotation. Check the pairing exhaustively through n=20 with constants handled separately, then test whether it reconstructs all 316 exceptions at n=39. If proved, restrict the remaining search to nonexempt even-to-odd rank gaps, necessarily 3 modulo 4."
+  }
+}

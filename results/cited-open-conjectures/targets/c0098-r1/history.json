@@ -1,0 +1,91 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "There is an explicit family only two directions above the counterexample threshold. For p \u2261 1 mod 3, take H \u2264 F_p^\u00d7 of order (p\u22121)/3 and S = {0} \u222a H e\u2081 \u222a H e\u2082 \u222a H e\u2083. It contains an affine frame. Its directions are exactly the three axes and the spans of e\u1d62\u2212t e\u2c7c for i<j and t\u2208H. These are distinct by coordinate support and ratio, so the count is p+2.",
+  "confirmed": false,
+  "sandbox_runs": 0
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "A repeated direction is unavoidable if a counterexample has at most p directions, since it has p(p\u22121)/2 pairs. This reduces the search to two explicit five-point seeds and rules out p=7: each seed has four coplanar points determining at least four planar directions, and the fifth point gives four distinct directions outside that plane.",
+  "confirmed": false,
+  "sandbox_runs": 1
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At the first unresolved prime, p=17, a counterexample must contain at least 6 coplanar points. Enumerating its full intersection with that plane before searching in three dimensions gives an exhaustive search with a stronger pruning rule.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The p+2 near miss belongs to a larger family that can be searched exactly across many primes. For p=3h+1, the graph (t,t^(1+h),t^(1+2h)) is linearly equivalent to the three-axis construction: its three nonzero cosets lie on independent rays (1,u,u\u00b2), where u=t^h. Varying the exponents retains the symmetry without requiring the points to lie on three lines.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At p=19 the three-axis construction has 21 directions; a counterexample needs at most 19. The structural reductions leave just three richest-line sizes. An unrestricted search here tests whether the two-direction gap survives outside the monomial family.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At p=23, prune by what all sections through the richest line can hold together, before enumerating the largest section. For each remaining axis size k=3,4,5, a section using exactly k nonaxial directions holds at most two off-axis points. This is especially restrictive when many sections share the 22-direction budget.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Test p=29, the smallest prime not excluded in the log. If planar capacities alone leave survivors, count the mixed directions forced by two sections sharing the same axis before attempting a spatial search.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A product-set bound would exclude the two-section case for every prime, not just at p=31. If r=2, it gives E\u2265n\u2081+n\u2082\u2212k=p\u22122k, while the two sections and the axis already contribute at least 2k+1 directions.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At p=37, test a constraint the section-capacity screen does not use: two parallel fibers of sizes s and t force at least s+t\u22121 directions, and different height ratios force those directions into disjoint classes. This can prune budgets before enumerating planar cores.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The 4,001 remaining budgets at p=37 passed separate height-threshold tests, but all thresholds and all section pairs must fit the same external-direction budget. Test that joint constraint before enumerating ray placements. The twelve k=6 budgets are the smallest batch.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Test p=41, the first unresolved prime. For two planar sections, the exact number of mixed directions at each height ratio can be computed before choosing their spatial placement. This can rule out cores that pass all fiber-size bounds.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 12,
+  "action": "stop-claim-verified",
+  "reason": "The general proof rules out a counterexample for every prime. If the direction count were at most p+1, the first nonzero projection moment would force the interpolant P to be linear. This gives U=qX, making the determinant zero even though it equals the nonzero polynomial M_rG. Thus at least p+2 directions are necessary, and the three-axis family attains that bound for p\u22611 mod 3.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 13,
+  "action": "stop",
+  "reason": "The conjecture is true: every nonplanar set of p points determines at least p+2 directions. If d\u2264p+1, the first nonzero moment forces the interpolant to be linear, giving U=qX. The determinant then vanishes identically, contradicting its equality to the nonzero polynomial M_rG. The three-axis family attains p+2 for every prime p\u22611 mod 3."
+ }
+]

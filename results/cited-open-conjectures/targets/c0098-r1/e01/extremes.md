@@ -1,0 +1,12 @@
+{
+  "reduction": "The conjecture is true, with the sharp universal bound d ≥ p+2, where d is the number of determined directions. Affine rank three requires four affinely independent points, so p=2,3 are vacuous. Translate A to contain 0. By Lemma 7.2, the first nonzero moment F=Σ_{a∈A}(a·X)^r has 1≤r≤p−2. Let G=∏_L(v_L·X), taking one representative of each determined direction. If G(u)≠0, the p values a·u are distinct and hence exhaust F_p, so F(u)=0. Thus FG vanishes on PG(2,p). By (7.17), the nonzero polynomial FG equals det(X^[p],X,U), where X^[p] is the coordinatewise pth power and U is homogeneous of degree e=r+d−p−1≥0. For each v_L, substitute X=su+tw using a basis u,w of v_L⊥. Since v_L·X divides G, this gives the polynomial identity (s^p t−s t^p)det(u,w,U(su+tw))=0. Hence v_L·X divides v_L·U. If e≤r, Lemma 7.3 now gives U=qX, contradicting FG≠0. Therefore e≥r+1, equivalently d≥p+2. No factorization hypothesis is needed.",
+  "extreme_profiles": "Take 0 and points on three independent coordinate axes, with nonzero coordinate sets A₁,A₂,A₃ of sizes a₁≥a₂≥a₃≥1 summing to p−1. Put qᵢⱼ=|Aⱼ/Aᵢ| and δᵢⱼ=qᵢⱼ−max(aᵢ,aⱼ)≥0 for i<j. Coordinate supports distinguish the three axes and the three lists of cross-axis directions, giving the exact gap d−(p+1)=1+(a₁−a₃)+Σδᵢⱼ. If aᵢ/p→αᵢ and qᵢⱼ/p→βᵢⱼ, the linear coefficient of the gap is Σβᵢⱼ−1≥α₁−α₃≥0. It vanishes exactly when all six statistics are asymptotic to p/3. At that leading-order tie, the exact minimum gap is +1, attained when the sizes are equal and no quotient set grows beyond that common size.",
+  "families": [
+    {
+      "idea": "For every prime p=3m+1, let H={h∈F_p× : h^m=1} and take A={0}∪{h eᵢ : h∈H, 1≤i≤3}, where eᵢ are the coordinate vectors.",
+      "why": "The subgroup H has size m and H/H=H, so it realizes all six extremal statistics exactly. The set has 1+3m=p points and contains the affine basis 0,e₁,e₂,e₃.",
+      "compute": "The axis directions are F_p eᵢ. For each i<j the cross-axis directions are exactly F_p(eᵢ−t eⱼ) for t∈H. These lists are disjoint, and the normalized representatives within each list are distinct. Thus d=3+3m=p+2. Also Σ_{h∈H}h^j vanishes for 1≤j<m and equals m for j=m, so r=m and e=m+1: the degree inequality is sharp too.",
+      "progress_signal": "Along the infinitely many primes p≡1 mod 3, the gap above the conjectured bound is exactly one direction, the closest any nonplanar example can come."
+    }
+  ]
+}

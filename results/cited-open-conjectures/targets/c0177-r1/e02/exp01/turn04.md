@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample. **Every ring of two or more fragments obtained by deleting a nonbridge edge from a connected simple cubic graph on at most 14 vertices is \((1,1,2,3)\)-packing colourable**, in any order and either orientation. This rules out the hypothesis for that library at every ring length, but does not settle the general question.
+
+The enumeration covered **621 cubic bases and 7,446 nonbridge edge-orbit representatives**. The 17 port profiles gave 4,318 distinct oriented transition matrices. Of these, 286 were inclusion-minimal: replacing each factor by a minimal matrix it contains can only remove diagonal entries from the Boolean product. Starting at length two, the reduced product closure saturated at **5,023 distinct products**, each with **at least two diagonal entries**. A diagonal entry certifies a colouring of the ring: the port profiles match at every join, and no path of length at most three can traverse two distinct joins.
+
+For the Petersen-only family there is also an explicit certificate. Label the outer cycle \(0,1,2,3,4\), the inner cycle \(5,7,9,6,8\), and the spokes \(i(i+5)\). Delete \(01\) in each copy and join vertex 1 to vertex 0 of the next. In vertex order \(0,\ldots,9\), let `X=A2BA23AABB`, `Y=BBABAAA23B`, and `Z=AABABBB23A`, with `A,B` the two independent-set colours. The blocks `XY` and `XZY` close at the same port profile \((0,1,1,1)\), so they concatenate in any order. Their lengths 2 and 3 cover every ring length \(k\ge2\).

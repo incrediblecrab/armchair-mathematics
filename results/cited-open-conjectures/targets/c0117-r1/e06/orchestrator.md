@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target degree 5, the first degree not settled for all sizes. A moment bound can turn a finite table of exact LIS counts into a certificate for every larger size, rather than extending the scan past 256.",
+  "hypothesis": {
+    "idea": "For each width k=2,3,4, certify that the column P_{s,k} is eventually log-convex in s. Once all four columns (including the constant width-1 column) are log-convex, pairing the degree-5 splits 1+4 and 4+1, then 2+3 and 3+2, proves the desired inequality: for fixed N=m+n, each paired product sum is symmetric and convex in its size index i, so its value at m−1 is at least its value at m.",
+    "why": "Write A_s=Σ_{j≤k}P_{s,j} and B_s=Σ_{j<k}P_{s,j}. By the unitary trace moment identity, these are moments of t=|tr U|² for Haar U(k) and U(k−1). Put H_s(A)=A_{s−1}A_{s+1}−A_s². Then H_s(A) is itself a moment sequence, with integrand (tu)^{s−1}(t−u)²/2 for two independent copies. The cross term C_s=A_{s−1}B_{s+1}+B_{s−1}A_{s+1}−2A_sB_s has the analogous mixed integral without the factor 1/2. Hence C_{s+1}≤L C_s for L=k²(k−1)², while successive ratios of H_s(A) are nondecreasing. Exact inequalities H_h(A)≥C_h and H_{h+1}(A)≥L H_h(A)>0 therefore certify H_s(P_{·,k})=H_s(A)+H_s(B)−C_s≥0 for every s≥h.",
+    "compute": "Find and record the integer witnesses h for k=2,3,4. For each m below their common threshold, expand D(m,n,5) in cumulative counts. Its width-4 term is A_{n+1,4}−A_{n,4}; every lower-width term together is bounded in absolute value by an explicit K_m·9^n. Find an exact index b with A_{b+1,4}≥9A_{b,4} and 8A_{b,4}≥K_m·9^b. Moment log-convexity propagates both bounds, leaving only m≤n<b for direct convolution. A failed auxiliary bound is not a counterexample; report one only if the full coefficient is negative."
+  }
+}

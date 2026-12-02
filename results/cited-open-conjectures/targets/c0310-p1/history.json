@@ -1,0 +1,42 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Start with three complementary exact tests: enumerate all minors of orders 2\u20135 with indices in 0\u20138, including nonprincipal ones; test larger contiguous and single-gap minors; and probe higher orders by computing just the first few coefficients in b. At a=1, b=0 the moments are n!, providing a check on the constant terms.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The higher-rank tests checked only tails or a few central coefficients, while the full-coefficient tests of gapped columns stopped at rank 5. One exact determinant per candidate can test every remaining coefficient position without assuming where a failure occurs.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The full-coefficient search above rank 5 used only even ranks, and the far-shift search checked only six coefficients at either end. Two targeted searches can close those gaps while a third tests a structural route to positivity.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The searches favor positivity. Test a factorization that could explain it at every rank, while one independent search combines the large shifts and unequal gaps so far tested separately.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "At rank 24, only near-edge coefficients were tested. Recovering two full minors will test the interior, first with consecutive columns and then with a large shift and unequal gaps.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 6,
+  "action": "stop",
+  "reason": "No counterexample was found; the exact evidence favors the statement. All 2,305 coefficients of the two rank-24 minors were strictly positive, including every coefficient of the minor with shifted, unequally spaced columns. The negative coefficients found in the alternative basis did not yield negative coefficients in a,b. These finite checks support positivity but do not prove it for all minors."
+ }
+]
