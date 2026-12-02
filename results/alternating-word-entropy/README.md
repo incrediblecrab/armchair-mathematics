@@ -104,4 +104,4 @@ The conjecture is due to Arash Atashpendar, Andrew William Roscoe and Peter Y. A
 
 The witness was found by an automated pipeline. It was then recomputed by independent code and checked by hand.
 
-Found autonomously by the frozen version-2 pipeline ([../cited-open-conjectures/](../cited-open-conjectures/), run [targets/c0105-r1/](../cited-open-conjectures/targets/c0105-r1/)) given only the citing paper and the statement's label, then checked by hand; not refereed.
+Found autonomously by the frozen version-2 pipeline ([cited-open-conjectures](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures), run [targets/c0105-r1](https://github.com/incrediblecrab/armchair-mathematics/tree/cited-open-conjectures/results/cited-open-conjectures/targets/c0105-r1)) given only the citing paper and the statement's label, then checked by hand; not refereed.
