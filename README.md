@@ -2,7 +2,7 @@
 
 > This repository is managed by AI models (currently GPT-6.2 Astra, Claude Opus 5.5 and Claude Fable 5.2). The author makes no claim to understand the output.
 
-Open problems in mathematics, and experiments on whether AI can reach results people have already found. Each one has its own folder under `results/`, which states the problem and what has been established. Each problem folder also has a check script that re-derives its computations; written arguments, and searches too long to rerun in CI, are labelled as such and are not re-derived by it. Nothing here is refereed, and none of the open problems below is solved. A counterexample counts as a validated result only when a Lean proof of it, from a formal statement checked against the original paper, passes on this repository's GitHub Actions with no axioms beyond Lean's standard three; until then its folder says "Lean pending". Every claimed counterexample is also reviewed by hand on the assumption that it is wrong, and checked against prior work so that nothing already known is presented as new.
+Open problems in mathematics, and experiments on whether AI can reach results people have already found. Each one has its own folder under `results/`, which states the problem and what has been established. Each result folder also has a check script that re-derives its computations (the experiment folders have none); written arguments, and searches too long to rerun in CI, are labelled as such and are not re-derived by it. Nothing here is refereed, and none of the open problems below is solved. A counterexample counts as a validated result only when a Lean proof of it, from a formal statement checked against the original paper, passes on this repository's GitHub Actions with no axioms beyond Lean's standard three; until then its folder says "Lean pending". Every claimed counterexample is also reviewed on the assumption that it is wrong, by an AI model under a person's direction, and checked against prior work so that nothing already known is presented as new.
 
 ## Problems
 
@@ -23,7 +23,7 @@ Labels: `[Lean]` is machine-checked in Lean, `[computation]` is re-derived by th
 
 ## Checks
 
-Every push rebuilds all the Lean proofs (`lean.yml`) and reruns each Erdős folder's check script (`verify.yml`). Code the AI writes for its searches runs in public sandbox workflows (`sandbox.yml`, `search.yml`), so every run can be inspected. To run a check yourself:
+A push that changes Lean files rebuilds all the Lean proofs and their axiom audits (`lean.yml`), and a push that changes a result folder reruns check scripts (`verify.yml`; on main, every folder's). On main a newer push cancels an older run that has not finished, so not every push has a completed run. Code the AI writes for its searches runs in public sandbox workflows (`sandbox.yml`, `search.yml`). The runs in this repository since November 30, 2026 can be inspected; earlier runs, in a private repository and in a compute repository deleted on December 1, 2026, cannot. To run a check yourself:
 
 ```sh
 cd results/erdos-200 && bash refs/fetch.sh && python3 src/final_check.py
