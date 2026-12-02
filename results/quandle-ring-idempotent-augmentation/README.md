@@ -101,7 +101,7 @@ Every fact about them is checked by `decide +kernel`: that each table entry is a
 - `not_conjecture62Paper`: `¬ Conjecture62Paper`.
 - `not_conjecture62_S5`: the same element in ℤ[Conj(S₅)], which does not need the sign computation.
 
-No `native_decide`, `sorry` or new axiom is used. `QuandleRingIdempotent/Audit.lean` fails the build otherwise. Its output on GitHub Actions (December 2, 2026), compiling the four modules as one file in the repository's Lean sandbox:
+No `native_decide`, `sorry` or new axiom is used. `QuandleRingIdempotent/Audit.lean` fails the build otherwise. Its output in the repository's Lean build on main (`lean.yml`, GitHub Actions run 46967257348, December 2, 2026):
 
 ```
 ENS62.not_conjecture62 depends on: [propext, Classical.choice, Quot.sound]
