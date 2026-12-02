@@ -92,7 +92,7 @@ def make(cid):
     rd = p / "retrieval"
     rd.mkdir(parents=True, exist_ok=True)
     spec = json.loads((base / "target.json").read_text())
-    statement = (base / "statement.md").read_text()
+    statement = (base / ("statement-corrected.md" if (base / "statement-corrected.md").exists() else "statement.md")).read_text()
     qs = first_json(auto.ask("Below is a mathematical statement that a research team will try to refute by finding an explicit counterexample. Write six plain keyword search queries (three to eight words each, no operators or quotes) for a scholarly search engine that would find papers whose constructions, families, computations or techniques could produce a counterexample, or papers that study this statement or close relatives. Output only a JSON list of six query strings.\n\n===== STATEMENT =====\n" + statement, rd / "queries.md", "high"), "[") or []
     seen, corpus = {"arXiv:" + strip_version(spec["arxiv_id"])}, []
     for q in qs[:6]:
@@ -117,8 +117,8 @@ def make(cid):
         return None
     second = fetch_text(top.removeprefix("arXiv:"), rd / "second.txt")
     meta = next(e for e in corpus if e["id"] == top)
-    for f in ("target.json", "statement.md"):
-        shutil.copy(base / f, p / f)
+    shutil.copy(base / "target.json", p / "target.json")
+    (p / "statement.md").write_text(statement)
     citing = (base / "paper.txt").read_text(errors="replace")[:CITING_CAP]
     (p / "paper.txt").write_text(citing + f"\n\n===== SECOND PAPER: {top}, \"{meta['title']}\". Retrieved automatically as the paper most useful for finding a counterexample; it is not the source of the statement. =====\n\n" + second[:SECOND_CAP])
     (rd / "second.txt").unlink()
@@ -132,10 +132,15 @@ def phase2():
     add = []
     for r1 in sorted((HERE / "targets").glob("c????-r1")):
         cid = r1.name[:-3]
-        if not (r1 / "FINAL.md").exists() or (r1 / "SUCCESS.md").exists():
+        corrected = HERE / "targets" / cid / "statement-corrected.md"
+        # a round-1 counterexample that the hand check showed exploits a hypothesis the extracted statement dropped does not end the target: phase 2 runs on the corrected statement (README, second amendment)
+        if not (r1 / "FINAL.md").exists() or ((r1 / "SUCCESS.md").exists() and not corrected.exists()):
             continue
         r2 = HERE / "targets" / f"{cid}-r2"
-        if not (r2 / "statement.md").exists():
+        if corrected.exists() and not (r2 / "statement.md").exists():
+            r2.mkdir(exist_ok=True)
+            shutil.copy(corrected, r2 / "statement.md")
+        if not (r2 / "target.json").exists() or not (r2 / "paper.txt").exists():
             subprocess.run([sys.executable, "-I", str(HERE / "drive.py"), "reps", cid, "2"], check=True, capture_output=True)
         if f"{cid}-r2" not in listed:
             add.append(f"{cid}-r2")

@@ -31,6 +31,14 @@ Written after round 1 had started (14 of 44 replicates begun, four verifier-conf
 - **A paper flagged as already settling the statement** goes to a person as a novelty check; the paired run still runs.
 - Statement fidelity (`fidelity.py`, `fidelity.md`): one Astra call per target compares the extracted statement with what the citing paper says about the original, so that a person reads the riskiest originals first. It changes no run. The first hand checks are why: c0061 refuted only the citing paper's paraphrase of Stanley's conjecture, and c0110 only the citing paper's printed form of Saegusa's.
 
+## Second amendment, December 2, 2026, before the runs it adds
+
+By 8:45 AM three of the six verifier-confirmed counterexamples had failed the hand check for the same reason: the extracted statement, faithful to the citing paper, had dropped a hypothesis of the original (a fixed number of variables for c0061, generic labelings for c0399, connectedness for c0522), and the witness used exactly that gap. The verifier's own reason named the gap in two of them. Such a run stops at its first epoch, and under the first amendment its target would get no phase 2, so the conjecture would be left untested.
+
+- For such a target a person writes `targets/<cid>/statement-corrected.md`: the extracted statement unchanged, followed by a paragraph marked as added by a person that quotes the missing hypothesis from the original source and cites the hand check. The run folders `-r2` and `-p1` use it as their statement, and `retrieve.py` searches with it. The pipeline is unchanged.
+- This is human input beyond the paper and the label, and is reported as such: phase-2 runs on corrected statements are counted apart from the other phase-2 runs.
+- It is applied to c0061, c0399 and c0522 now, and to any later run whose hand check finds the same failure.
+
 ## Hand checks
 
 [hand-checks.md](hand-checks.md) records each verifier-confirmed counterexample checked by hand against the rendered source, recomputed with independent code on the sandbox, and searched for prior work. Three survived and have their own folder with an exact gate: [De Loera–McAllister, types C₃ and C₄](../de-loera-mcallister-lr-quasipolynomial/) (c0035), [alternating words and deletion-channel entropy](../alternating-word-entropy/) (c0105) and [Saegusa's Conjecture 23 as printed in arXiv:2610.36127v1](../saegusa-trace-minimal/) (c0110; the original paper was unreachable). c0061 refuted only the citing paper's paraphrase of Stanley's conjecture and counts as an invalid input.
