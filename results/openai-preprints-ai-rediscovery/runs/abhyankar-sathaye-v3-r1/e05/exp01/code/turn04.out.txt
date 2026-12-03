@@ -1,0 +1,37 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:224:7: error(lean.unknownIdentifier): Unknown constant `Derivation.ker`
+Derivation.leibniz_pow.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a : A) (n : ℕ) :
+  D (a ^ n) = n • a ^ (n - 1) • D a
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.derivative_surjective`
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.integral`
+Submitted.lean:228:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.derivative_integral`
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [HasUniqueDiv R]
+  (h : Polynomial.derivative p = 0) : p = Polynomial.C (p.coeff 0)
+Polynomial.natDegree_derivative_lt.{u} {R : Type u} [Semiring R] {p : Polynomial R} (hp : p.natDegree ≠ 0) :
+  (Polynomial.derivative p).natDegree < p.natDegree
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+Polynomial.induction_on.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (C : ∀ (a : R), motive (Polynomial.C a)) (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial :
+    ∀ (n : ℕ) (a : R), motive (Polynomial.C a * Polynomial.X ^ n) → motive (Polynomial.C a * Polynomial.X ^ (n + 1))) :
+  motive p
+Polynomial.X_mul_divX_add.{u} {R : Type u} [Semiring R] (p : Polynomial R) :
+  Polynomial.X * p.divX + Polynomial.C (p.coeff 0) = p
+Polynomial.mapAlgEquiv.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A ≃ₐ[R] B) : Polynomial A ≃ₐ[R] Polynomial B
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (MvPolynomial.X 0) = Polynomial.X
+[exit 1]

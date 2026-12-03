@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean verified `block_weighted_square_replica_flux`: for \(L(x)=\sum_{i=1}^b a_i x_i\) with \(a_i\ge0\), \(\sum_i a_i^2=1\), and \(2\sum_i a_i^4\le1\), the sum of edge-crossing probabilities in one block of a threshold of \(m\ge1\) independent copies of \(L^2\) is at most \(15360\sqrt{b/m}\), uniformly in the threshold.
+
+The compiled theorem states this bound as a sum of absolute differences of tail probabilities. To obtain the full `averageSensitivity` statement in Lean, it remains to formalize the conditioning identity: for fixed endpoints of a block edge, the two threshold events on the other blocks are nested, so their disagreement probability is exactly the absolute difference of their probabilities, including ties. Summing over the \(m\) blocks then gives \(15360\sqrt{mb}\).
+
+Beyond that formal step, the next analytic target is to remove \(2\sum_i a_i^4\le1\) by separating the dominant coefficient and estimating tail increments at the standard deviation of \(L^2\), rather than at fixed width \(1/4\). Even that extension would not cover quadratic polynomials with overlapping blocks.

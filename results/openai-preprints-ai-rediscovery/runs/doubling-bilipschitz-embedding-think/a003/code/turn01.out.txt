@@ -1,0 +1,104 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:542:27: error: linarith failed to find a contradiction
+X : Type u_1
+I : Type u_2
+J : Type u_3
+k : ℕ
+p : I → X → ℝ
+axis : J → I
+L U : J → ℝ
+bands : Fin k → List J
+hpos : ∀ (j : J), 0 < L j
+hlen : ∀ (j : J), L j ≤ U j
+hlow : ∀ (j : J) (x y : X), |p (axis j) x - p (axis j) y| < L j → |p (axis j) x - p (axis j) y| ≤ L j / 8
+hhigh : ∀ (j : J) (x y : X), |p (axis j) x - p (axis j) y| ≤ 2 * U j → |p (axis j) x - p (axis j) y| ≤ U j
+hcolors : ∀ (c : Fin k), List.Pairwise (fun j t => 16 * U t ≤ L j) (bands c)
+hcover :
+  ∀ (i : I) (x y : X),
+    0 < |p i x - p i y| → ∃ c, ∃ j ∈ bands c, axis j = i ∧ L j ≤ |p i x - p i y| ∧ |p i x - p i y| ≤ U j
+snap :
+  ∀ (v : X → ℝ) (r : ℝ),
+    0 ≤ r →
+      (∀ (x y : X), |v x - v y| ≤ 2 * r → |v x - v y| ≤ r) →
+        ∃ w, (∀ (x : X), |v x - w x| ≤ r) ∧ ∀ (x y : X), |v x - v y| ≤ r → w x = w y
+j : J
+lo : X → ℝ
+elo : ∀ (x : X), |p (axis j) x - lo x| ≤ L j / 8
+clo : ∀ (x y : X), |p (axis j) x - p (axis j) y| ≤ L j / 8 → lo x = lo y
+hi : X → ℝ
+ehi : ∀ (x : X), |p (axis j) x - hi x| ≤ U j
+chi : ∀ (x y : X), |p (axis j) x - p (axis j) y| ≤ U j → hi x = hi y
+x y : X
+h : |p (axis j) x - p (axis j) y| ≤ U j
+a : -(L j / 8) ≤ p (axis j) x - lo x
+b : p (axis j) x - lo x ≤ L j / 8
+c : -(L j / 8) ≤ p (axis j) y - lo y
+d : p (axis j) y - lo y ≤ L j / 8
+a✝ : lo x - hi y - (lo y - hi y) - (p (axis j) x - p (axis j) y) < -(L j / 4)
+⊢ False
+failed
+Submitted.lean:542:52: error: linarith failed to find a contradiction
+X : Type u_1
+I : Type u_2
+J : Type u_3
+k : ℕ
+p : I → X → ℝ
+axis : J → I
+L U : J → ℝ
+bands : Fin k → List J
+hpos : ∀ (j : J), 0 < L j
+hlen : ∀ (j : J), L j ≤ U j
+hlow : ∀ (j : J) (x y : X), |p (axis j) x - p (axis j) y| < L j → |p (axis j) x - p (axis j) y| ≤ L j / 8
+hhigh : ∀ (j : J) (x y : X), |p (axis j) x - p (axis j) y| ≤ 2 * U j → |p (axis j) x - p (axis j) y| ≤ U j
+hcolors : ∀ (c : Fin k), List.Pairwise (fun j t => 16 * U t ≤ L j) (bands c)
+hcover :
+  ∀ (i : I) (x y : X),
+    0 < |p i x - p i y| → ∃ c, ∃ j ∈ bands c, axis j = i ∧ L j ≤ |p i x - p i y| ∧ |p i x - p i y| ≤ U j
+snap :
+  ∀ (v : X → ℝ) (r : ℝ),
+    0 ≤ r →
+      (∀ (x y : X), |v x - v y| ≤ 2 * r → |v x - v y| ≤ r) →
+        ∃ w, (∀ (x : X), |v x - w x| ≤ r) ∧ ∀ (x y : X), |v x - v y| ≤ r → w x = w y
+j : J
+lo : X → ℝ
+elo : ∀ (x : X), |p (axis j) x - lo x| ≤ L j / 8
+clo : ∀ (x y : X), |p (axis j) x - p (axis j) y| ≤ L j / 8 → lo x = lo y
+hi : X → ℝ
+ehi : ∀ (x : X), |p (axis j) x - hi x| ≤ U j
+chi : ∀ (x y : X), |p (axis j) x - p (axis j) y| ≤ U j → hi x = hi y
+x y : X
+h : |p (axis j) x - p (axis j) y| ≤ U j
+a : -(L j / 8) ≤ p (axis j) x - lo x
+b : p (axis j) x - lo x ≤ L j / 8
+c : -(L j / 8) ≤ p (axis j) y - lo y
+d : p (axis j) y - lo y ≤ L j / 8
+a✝ : L j / 4 < lo x - hi y - (lo y - hi y) - (p (axis j) x - p (axis j) y)
+⊢ False
+failed
+[exit 1]

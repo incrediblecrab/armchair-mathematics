@@ -1,0 +1,43 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:43: error: unsolved goals
+k : Type u_1
+inst✝² : Field k
+inst✝¹ : Fintype k
+p r : ℕ
+inst✝ : Fact (Nat.Prime p)
+u : Fin r → k
+hu : ∀ (i : Fin r), u i ^ p = 1
+hne : ∀ (i : Fin r), u i ≠ 1
+f : k → (Fin r → k) → k
+hinv : ∀ (x : k) (y : Fin r → k), (f x fun i => u i * y i) = f x y
+S : Type (max 0 u_1) := { z // f z.1 z.2 = 0 }
+T : S → S := fun z => ⟨((↑z).1, fun i => u i * (↑z).2 i), ⋯⟩
+iter : ∀ (m : ℕ) (z : S), ↑(T^[m] z) = ((↑z).1, fun i => u i ^ m * (↑z).2 i)
+hper : T^[p ^ 1] = id
+hzero : ∀ (z : ↑(Function.fixedPoints T)), (↑↑z).2 = 0
+x : { x // f x 0 = 0 }
+⊢ (fun i => 0) = 0
+ZMod.pow_card_sub_one_eq_one {p : ℕ} [Fact (Nat.Prime p)] {a : ZMod p} (ha : a ≠ 0) : a ^ (p - 1) = 1
+IsPrimitiveRoot.pow_eq_one_iff_dvd.{u_1} {M : Type u_1} [CommMonoid M] {k : ℕ} {ζ : M} (h : IsPrimitiveRoot ζ k)
+  (l : ℕ) : ζ ^ l = 1 ↔ k ∣ l
+IsPrimitiveRoot.pow_eq_one.{u_1} {M : Type u_1} [CommMonoid M] {ζ : M} {k : ℕ} (self : IsPrimitiveRoot ζ k) : ζ ^ k = 1
+Nat.ModEq.pow {n a b : ℕ} (m : ℕ) (h : a ≡ b [MOD n]) : a ^ m ≡ b ^ m [MOD n]
+Fin.prod_univ_castSucc.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) :
+  ∏ i, f i = (∏ i, f i.castSucc) * f (Fin.last n)
+Fin.sum_univ_castSucc.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) :
+  ∑ i, f i = ∑ i, f i.castSucc + f (Fin.last n)
+Fin.lastCases.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} (last : motive (Fin.last n))
+  (cast : (i : Fin n) → motive i.castSucc) (i : Fin (n + 1)) : motive i
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+Finset.prod_pow.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] (s : Finset ι) (n : ℕ) (f : ι → M) :
+  ∏ x ∈ s, f x ^ n = (∏ x ∈ s, f x) ^ n
+[exit 1]

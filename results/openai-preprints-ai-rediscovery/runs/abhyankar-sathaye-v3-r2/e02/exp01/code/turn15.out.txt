@@ -1,0 +1,46 @@
+Submitted.lean:40:45: error: Type mismatch
+  poly_hit ?m.104 ?m.115 ?m.117 ?m.118 p
+has type
+  ∃ q, ?m.104 q = ?m.115 p
+but is expected to have type
+  ∃ q, σ q = C (C p)
+Submitted.lean:84:4: error(lean.unknownIdentifier): Unknown identifier `mapAlgEquiv_apply`
+Submitted.lean:82:72: error: unsolved goals
+k : Type u_1
+inst✝ : Field k
+⊢ map
+      ((mapRingHom ((mapRingHom ↑(MvPolynomial.isEmptyAlgEquiv k (Fin 0))).comp ↑(MvPolynomial.finSuccEquiv k 0))).comp
+        ↑(MvPolynomial.finSuccEquiv k 1))
+      ((MvPolynomial.finSuccEquiv k 2) (MvPolynomial.X 2)) =
+    C (C X)
+Submitted.lean:83:20: warning: This simp argument is unused:
+  MvPolynomial.finSuccEquiv_X_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e3, e2, e1, MvPolynomial.finSuccEquiv_X_zero, mapAlgEquiv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:83:54: warning: This simp argument is unused:
+  MvPolynomial.finSuccEquiv_X_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e3, e2, e1, MvPolynomial.finSuccEquiv_X_succ, mapAlgEquiv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapAlgEquiv_apply`
+IsFractionRing.div_surjective.{u_4, u_5} (A : Type u_4) [CommRing A] {K : Type u_5} [Field K] [Algebra A K]
+  [IsFractionRing A K] (z : K) : ∃ x, ∃ y ∈ nonZeroDivisors A, (algebraMap A K) x / (algebraMap A K) y = z
+IsLocalization.surj.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2} [CommSemiring S]
+  [Algebra R S] [IsLocalization M S] (z : S) : ∃ x, z * (algebraMap R S) ↑x.2 = (algebraMap R S) x.1
+IsLocalization.exist_integer_multiples.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2}
+  [CommSemiring S] [Algebra R S] [IsLocalization M S] {ι : Type u_3} (s : Finset ι) (f : ι → S) :
+  ∃ b, ∀ i ∈ s, IsLocalization.IsInteger R (↑b • f i)
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_integer_normalization`
+IsLocalization.integerNormalization.{u_1, u_2} {R : Type u_1} [CommRing R] (M : Submonoid R) {S : Type u_2} [CommRing S]
+  [Algebra R S] [IsLocalization M S] (p : S[X]) : R[X]
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : R[X] → Prop} (p : R[X])
+  (add : ∀ (p q : R[X]), motive p → motive q → motive (p + q)) (monomial : ∀ (n : ℕ) (a : R), motive ((monomial n) a)) :
+  motive p
+Submonoid.LocalizationMap.{u_1, u_2} {M : Type u_1} [CommMonoid M] (S : Submonoid M) (N : Type u_2) [CommMonoid N] :
+  Type (max u_1 u_2)
+[exit 1]

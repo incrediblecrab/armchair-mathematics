@@ -1,0 +1,102 @@
+Submitted.lean:67:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:67:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:103:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:102:2: error: unsolved goals
+case pos.true
+ι : Type u_1
+inst✝ : DecidableEq ι
+i j : ι
+hij : i ≠ j
+S : Finset ι
+hj : j ∉ S
+x : Cube ι
+hi : i ∈ S
+hn : j ∉ S.erase i
+h : x i = true
+⊢ (-if x j = true then character (S.erase i) x else -character (S.erase i) x) =
+    if x j = true then -character (S.erase i) x else character (S.erase i) x
+Submitted.lean:106:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:104:33: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:118:86: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+i j : ι
+hij : i ≠ j
+b : Bool
+S : Finset ι
+hj : j ∉ S
+hp : ∀ (x : Cube ι), character S (foldPoint i j b x) = character S x
+⊢ (average fun x => f (foldPoint i j b x) * character S x) = average fun x => f (foldPoint i j b x) * character S x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:122:13: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+i j : ι
+hij : i ≠ j
+b : Bool
+S : Finset ι
+hj : j ∉ S
+hp : ∀ (x : Cube ι), character S (foldPoint i j b x) = character S x
+hx :
+  ∀ (x : Cube ι),
+    (1 + sign b * sign (x i) * sign (x j)) * (f x * character S x) =
+      f x * character S x + sign b * (f x * character (insert j (if i ∈ S then S.erase i else insert i S)) x)
+⊢ (↑(Fintype.card (Cube ι)))⁻¹ * ∑ x, f x * character S x +
+      (↑(Fintype.card (Cube ι)))⁻¹ * sign b *
+        ∑ x, f x * character (insert j (if i ∈ S then S.erase i else insert i S)) x =
+    sign b * (↑(Fintype.card (Cube ι)))⁻¹ *
+        ∑ x, f x * character (insert j (if i ∈ S then S.erase i else insert i S)) x +
+      (↑(Fintype.card (Cube ι)))⁻¹ * ∑ x, f x * character S x
+Submitted.lean:158:2: error: 'change' tactic failed, pattern
+  ?m.218 * ∑ x, G x = 0
+is not definitionally equal to target
+  fourierCoeff (fun x => f (foldPoint i j b x)) S = 0
+Submitted.lean:154:33: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:179:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:180:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

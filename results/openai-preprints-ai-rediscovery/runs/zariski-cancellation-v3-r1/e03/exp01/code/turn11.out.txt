@@ -1,0 +1,38 @@
+Submitted.lean:301:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.ring', which is 'noncomputable'
+Submitted.lean:304:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.semiring', which is 'noncomputable'
+Submitted.lean:327:26: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pv, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:329:26: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pv, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.natDegree_derivative_lt.{u} {R : Type u} [Semiring R] {p : Polynomial R} (hp : p.natDegree ≠ 0) :
+  (Polynomial.derivative p).natDegree < p.natDegree
+Polynomial.degree_derivative_lt.{u} {R : Type u} [Semiring R] {p : Polynomial R} (hp : p ≠ 0) :
+  (Polynomial.derivative p).degree < p.degree
+Polynomial.natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} :
+  p.natDegree = 0 ↔ ∃ x, Polynomial.C x = p
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+Polynomial.derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [HasUniqueDiv R] :
+  Polynomial.derivative p = 0 ↔ p.natDegree = 0
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [HasUniqueDiv R]
+  (h : Polynomial.derivative p = 0) : p = Polynomial.C (p.coeff 0)
+Polynomial.C_injective.{u} {R : Type u} [Semiring R] : Function.Injective ⇑Polynomial.C
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `IsDomain.of_injective`
+Polynomial.CAlgHom.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] Polynomial A
+AlgHom.rangeRestrict.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Algebra R A]
+  [Semiring B] [Algebra R B] (f : A →ₐ[R] B) : A →ₐ[R] ↥f.range
+Subalgebra.equivOfEq.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (S T : Subalgebra R A)
+  (h : S = T) : ↥S ≃ₐ[R] ↥T
+[exit 1]

@@ -1,0 +1,37 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: error: unsolved goals
+case hC
+k : Type u_1
+B : Type u_2
+R : Type u_3
+K : Type u_4
+inst✝⁶ : Field k
+inst✝⁵ : CommRing B
+inst✝⁴ : Algebra k B
+inst✝³ : CommRing R
+inst✝² : Algebra k R
+inst✝¹ : Field K
+inst✝ : Algebra k K
+b : B →ₐ[k] R
+F : R
+θ : R →ₐ[k] K[X]
+ι : B →ₐ[k] K
+hinj : Function.Injective ⇑θ
+hi : Function.Injective ⇑ι
+hX : θ F = Polynomial.X
+hb : ∀ (s : B), θ (b s) = Polynomial.C (ι s)
+hres : ∀ (r : R), ∃ s, r - b s ∈ Ideal.span {F}
+E : B[X] →ₐ[k] R := Polynomial.eval₂AlgHom b F ⋯
+hEC : ∀ (s : B), E (Polynomial.C s) = b s
+hEX : E Polynomial.X = F
+s : B
+⊢ Polynomial.C (ι s) = Polynomial.C (ι.toRingHom s)
+[exit 1]

@@ -1,0 +1,47 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:133:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:137:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:137:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:141:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:141:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → Polynomial R →+* R
+Polynomial.mapRingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial R →+* Polynomial S
+Polynomial.C_dvd_iff_dvd_coeff.{u} {R : Type u} [Semiring R] (r : R) (φ : Polynomial R) :
+  Polynomial.C r ∣ φ ↔ ∀ (i : ℕ), r ∣ φ.coeff i
+Polynomial.eval₂RingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [CommSemiring S] (f : R →+* S) (x : S) :
+  Polynomial R →+* S
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+Polynomial.C_injective.{u} {R : Type u} [Semiring R] : Function.Injective ⇑Polynomial.C
+Ideal.Quotient.liftₐ.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0) :
+  A ⧸ I →ₐ[R₁] B
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+Submitted.lean:197:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.hom_ext`
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+[exit 1]

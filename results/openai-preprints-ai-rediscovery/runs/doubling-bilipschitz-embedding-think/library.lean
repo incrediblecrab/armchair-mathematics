@@ -439,3 +439,36 @@ theorem gauss_fine_first_bound (r e : ℕ → ℝ) (m n : ℕ) (α ε δ : ℝ)
       linarith only [ih, pay (m+k)]
   have K := pow_le_pow_left₀ (hr m) (R m le_rfl) 2
   linarith only [T n, K, smallsum, sq_nonneg (r (m+n))]
+
+-- from e04/library/l00
+noncomputable def netGraphPoint {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (u v n : E) (t : ℝ) : E :=
+  u + t • (v - u) + (min t (1 - t) * dist v u / 2) • n
+
+theorem netGraph_private_height {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (u v n x : E) (hn : ‖n‖ = 1)
+    (hu : inner ℝ u n = 0) (hv : inner ℝ v n = 0) (hx : inner ℝ x n = 0)
+    (t : ℝ) : min t (1 - t) * dist v u / 2 ≤ dist (netGraphPoint u v n t) x := by
+  calc
+    min t (1 - t) * dist v u / 2 = inner ℝ (netGraphPoint u v n t - x) n := by
+      simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left,
+        hu, hv, hx, real_inner_self_eq_norm_sq, hn]
+    _ ≤ ‖netGraphPoint u v n t - x‖ * ‖n‖ := real_inner_le_norm _ _
+    _ = dist (netGraphPoint u v n t) x := by simp only [hn, mul_one, dist_eq_norm]
+
+theorem netGraph_escape {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (u v n x : E) (hn : ‖n‖ = 1)
+    (hu : inner ℝ u n = 0) (hv : inner ℝ v n = 0) (hx : inner ℝ x n = 0)
+    (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    ∃ e : ℝ, (e = 0 ∨ e = 1) ∧
+      (3/2 : ℝ) * |t-e| * dist v u ≤ 3 * dist (netGraphPoint u v n t) x := by
+  have H := netGraph_private_height u v n x hn hu hv hx t
+  by_cases h : t ≤ 1-t
+  · refine ⟨0, Or.inl rfl, ?_⟩
+    rw [min_eq_left h] at H
+    rw [sub_zero, abs_of_nonneg ht]
+    linarith
+  · refine ⟨1, Or.inr rfl, ?_⟩
+    rw [min_eq_right (le_of_not_ge h)] at H
+    rw [abs_of_nonpos (sub_nonpos.mpr ht')]
+    linarith

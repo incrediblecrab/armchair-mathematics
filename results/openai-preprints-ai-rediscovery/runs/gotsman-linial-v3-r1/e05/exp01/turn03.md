@@ -1,0 +1,53 @@
+```lean
+def scIter (B v j : ℝ) : ℕ → ℝ
+  | 0 => j
+  | k+1 => B + v * scIter B v j k
+
+theorem scIter_from_constant (B v : ℝ) (k : ℕ) :
+    scIter B v 0 k = B * ∑ t ∈ Finset.range k, v^t := by
+  induction k with
+  | zero => simp [scIter]
+  | succ k ih =>
+    rw [scIter, ih, Finset.sum_range_succ']
+    simp only [pow_zero, pow_succ', ← Finset.mul_sum]
+    ring
+
+theorem scExtractActual {A S ι : Type*} [Fintype A] [Nonempty A] [Fintype ι]
+    (join : A → S → S) (J : S → ι → ℝ) (B v : ι → ℝ)
+    (hv : ∀ i, 0 ≤ v i)
+    (hstep : ∀ f i, (∑ a, J (join a f) i) =
+      (Fintype.card A : ℝ) * (B i + v i * J f i))
+    (base : S) (k : ℕ) (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i) :
+    ∃ ℓ : List A, ℓ.length = k ∧
+      (∑ i, w i * scIter (B i) (v i) (J base i) k) ≤
+        ∑ i, w i * J (ℓ.foldr join base) i := by
+  classical
+  have one (f : S) (u : ι → ℝ) :
+      ∃ a : A, (∑ i, u i * (B i + v i * J f i)) ≤
+        ∑ i, u i * J (join a f) i := by
+    let V := fun a => ∑ i, u i * J (join a f) i
+    obtain ⟨a, _, ha⟩ := Finset.exists_max_image Finset.univ V Finset.univ_nonempty
+    refine ⟨a, ?_⟩
+    have hc : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
+    apply (mul_le_mul_iff_right₀ hc).mp
+    calc
+      (Fintype.card A : ℝ) * (∑ i, u i * (B i + v i * J f i)) =
+          ∑ i, u i * ∑ b, J (join b f) i := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i _
+            rw [hstep]
+            ring
+      _ = ∑ b, V b := by simp only [V, Finset.mul_sum]; rw [Finset.sum_comm]
+      _ ≤ ∑ _b : A, V a := Finset.sum_le_sum fun b hb => ha b hb
+      _ = _ := by simp [V]
+  induction k generalizing w with
+  | zero => exact ⟨[], rfl, le_rfl⟩
+  | succ k ih =>
+    obtain ⟨l, hl, hval⟩ := ih (fun i => w i * v i) (fun i => mul_nonneg (hw i) (hv i))
+    obtain ⟨a, ha⟩ := one (l.foldr join base) w
+    refine ⟨a :: l, by simp [hl], ?_⟩
+    apply le_trans ?_ ha
+    simpa only [scIter, mul_add, Finset.sum_add_distrib, ← mul_assoc] using
+      add_le_add_left hval (∑ i, w i * B i)
+```

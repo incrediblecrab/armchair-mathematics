@@ -1,0 +1,54 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:22: error: Function expected at
+  IsUnit.dvd hu
+but this term has type
+  ↑(n + 1) ∣ ?m.118
+
+Note: Expected a function because this term is being applied to the argument
+  a
+Submitted.lean:136:11: error: Tactic `rcases` failed: `x✝ : ?m.121` is not an inductive datatype
+Submitted.lean:159:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:156:36: warning: This simp argument is unused:
+  Polynomial.derivative_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_add, hp, hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:171:4: error: Alternative `ind` has not been provided
+Submitted.lean:198:6: error: Type mismatch
+  sub_add_cancel ?m.218 ?m.219
+has type
+  ?m.218 - ?m.219 + ?m.219 = ?m.218
+but is expected to have type
+  E (Polynomial.C ⟨a - E q, hker⟩) + E q = a
+Submitted.lean:209:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.quotientSpanXEquiv`
+Polynomial.quotientSpanXSubCAlgEquiv.{u_1} {R : Type u_1} [CommRing R] (x : R) :
+  (Polynomial R ⧸ Ideal.span {Polynomial.X - Polynomial.C x}) ≃ₐ[R] R
+Ideal.quotientEquivAlg.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Ring B] [Algebra R₁ B] (I : Ideal A) (J : Ideal B) [I.IsTwoSided] [J.IsTwoSided] (f : A ≃ₐ[R₁] B)
+  (hIJ : J = Ideal.map (↑f) I) : (A ⧸ I) ≃ₐ[R₁] B ⧸ J
+Ideal.quotientEquivAlgOfEq.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  {I J : Ideal A} [I.IsTwoSided] [J.IsTwoSided] (h : I = J) : (A ⧸ I) ≃ₐ[R₁] A ⧸ J
+Ideal.map_span.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S] (f : F)
+  [RingHomClass F R S] (s : Set R) : Ideal.map f (Ideal.span s) = Ideal.span (⇑f '' s)
+Polynomial.X_dvd_iff.{u} {R : Type u} [Semiring R] {f : Polynomial R} : Polynomial.X ∣ f ↔ f.coeff 0 = 0
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+Derivation.smul_apply.{u_1, u_2, u_4, u_5} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (a : A) {S : Type u_5} [Monoid S]
+  [DistribMulAction S M] [SMulCommClass R S M] [SMulCommClass S A M] (r : S) (D : Derivation R A M) :
+  (r • D) a = r • D a
+[exit 1]

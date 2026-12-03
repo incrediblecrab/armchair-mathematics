@@ -1,0 +1,59 @@
+Try this:
+  [apply] exact Measure.measurePreserving_sub_left volume s
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.prodMap`
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+MeasureTheory.Measure.prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν) (s ×ˢ t) = μ s * ν t
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.measure_iUnion_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3} [FunLike F (Set α) ℝ≥0∞]
+  [OuterMeasureClass F α] {μ : F} [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' (i : ι), μ (s i)
+MeasureTheory.measure_union_le.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ℝ≥0∞] [OuterMeasureClass F α]
+  {μ : F} (s t : Set α) : μ (s ∪ t) ≤ μ s + μ t
+ENNReal.ofReal_mul {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal (p * q) = ENNReal.ofReal p * ENNReal.ofReal q
+Submitted.lean:72:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:72:4: warning: Unused tactic linter: `exact (edgeFlip_preserving f s).prodMap (edgeFlip_preserving g (1 - s))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:78:86: error: unsolved goals
+s : ℝ
+⊢ (volume.prod volume) (Icc (0, 0) (s, 1 - s)) = ENNReal.ofReal s * ENNReal.ofReal (1 - s)
+Submitted.lean:79:19: warning: This simp argument is unused:
+  Measure.prod_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [edgeSlice, Real.volume_Icc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:79:38: warning: This simp argument is unused:
+  Real.volume_Icc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [edgeSlice, Measure.prod_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:110:13: error: Type mismatch
+  add_le_add_left hU ?m.218
+has type
+  μ U + ?m.218 ≤ ∑ i, μ (B i) + ?m.218
+but is expected to have type
+  μ (edgeSlice s \ U) + μ U ≤ μ (edgeSlice s \ U) + ∑ i, μ (B i)
+Submitted.lean:125:6: warning: `Set.diff_eq_empty` has been deprecated: Use `Set.sdiff_eq_empty` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_eq_empty
+Submitted.lean:126:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:126:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

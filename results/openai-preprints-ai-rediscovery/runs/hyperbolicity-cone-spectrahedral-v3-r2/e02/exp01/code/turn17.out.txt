@@ -1,0 +1,22 @@
+Submitted.lean:34:4: error: Type mismatch: After simplification, term
+  he
+ has type
+  ∑ x, eval 0 (p x) ^ 2 = s
+but is expected to have type
+  ∑ i, (p i).coeff 0 ^ 2 = s
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((MvPolynomial.monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+MvPolynomial.eval₂_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) (g : σ → S₁) :
+  MvPolynomial.eval₂ f g ((MvPolynomial.monomial s) a) = f a * s.prod fun n e => g n ^ e
+Finsupp.prod_fintype.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [CommMonoid N] [Fintype α]
+  (f : α →₀ M) (g : α → M → N) (h : ∀ (i : α), g i 0 = 1) : f.prod g = ∏ i, g i (f i)
+Polynomial.coeff_C_mul_X_pow.{u} {R : Type u} [Semiring R] (x : R) (k n : ℕ) :
+  (Polynomial.C x * Polynomial.X ^ k).coeff n = if n = k then x else 0
+Polynomial.coeff_X_mul.{u} {R : Type u} [Semiring R] (p : Polynomial R) (n : ℕ) :
+  (Polynomial.X * p).coeff (n + 1) = p.coeff n
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+Fin.prod_univ_three.{u_2} {M : Type u_2} [CommMonoid M] (f : Fin 3 → M) : ∏ i, f i = f 0 * f 1 * f 2
+[exit 1]

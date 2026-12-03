@@ -1,0 +1,49 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] (MvPolynomial (Fin n) R)[X]
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (X 0) = Polynomial.X
+MvPolynomial.finSuccEquiv_X_succ.{u} {R : Type u} [CommSemiring R] {n : ℕ} {j : Fin n} :
+  (MvPolynomial.finSuccEquiv R n) (X j.succ) = Polynomial.C (X j)
+Polynomial.mapAlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) : A[X] →ₐ[R] B[X]
+Polynomial.map_injective.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S)
+  (hf : Function.Injective ⇑f) : Function.Injective (Polynomial.map f)
+Polynomial.CAlgHom.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] A[X]
+Polynomial.eval₂RingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [CommSemiring S] (f : R →+* S) (x : S) :
+  R[X] →+* S
+Polynomial.eval₂AlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) : A[X] →ₐ[R] B
+Polynomial.algHom_ext.{u, u_2} {R : Type u} {B : Type u_2} [CommSemiring R] [Semiring B] [Algebra R B]
+  {f g : R[X] →ₐ[R] B} (hX : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.natDegree_mul_X.{u} {R : Type u} [Semiring R] [Nontrivial R] {p : R[X]} (hp : p ≠ 0) :
+  (p * Polynomial.X).natDegree = p.natDegree + 1
+Polynomial.natDegree_X_mul.{u} {R : Type u} [Semiring R] [Nontrivial R] {p : R[X]} (hp : p ≠ 0) :
+  (Polynomial.X * p).natDegree = p.natDegree + 1
+Polynomial.natDegree_sub_le.{u} {R : Type u} [Ring R] (p q : R[X]) : (p - q).natDegree ≤ max p.natDegree q.natDegree
+Polynomial.natDegree_C.{u} {R : Type u} [Semiring R] (a : R) : (Polynomial.C a).natDegree = 0
+Polynomial.eval_zero.{u} {R : Type u} [Semiring R] {x : R} : Polynomial.eval x 0 = 0
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : R[X] → Prop} (p : R[X])
+  (add : ∀ (p q : R[X]), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+AlgEquiv.ofInjective.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (hf : Function.Injective ⇑f) : A ≃ₐ[R] ↥f.range
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+AlgHom.range.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]
+  [Algebra R B] (φ : A →ₐ[R] B) : Subalgebra R B
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `AlgEquiv.ofSubalgebras`
+Subalgebra.equivOfEq.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (S T : Subalgebra R A)
+  (h : S = T) : ↥S ≃ₐ[R] ↥T
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Ideal.Quotient.eq.{u} {R : Type u} [Ring R] {I : Ideal R} {x y : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) x = (Ideal.Quotient.mk I) y ↔ x - y ∈ I
+[exit 1]

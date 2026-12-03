@@ -1,0 +1,35 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:130:4: error: Alternative `ind` has not been provided
+Polynomial.algHom_ext'.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] {f g : A[X] →ₐ[R] B} (hC : f.comp Polynomial.CAlgHom = g.comp Polynomial.CAlgHom)
+  (hX : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.ringHom_ext.{u, u_1} {R : Type u} [Semiring R] {S : Type u_1} [Semiring S] {f g : R[X] →+* S}
+  (h₁ : ∀ (a : R), f (Polynomial.C a) = g (Polynomial.C a)) (h₂ : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.eval₂AlgHom_apply.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) (p : A[X]) :
+  (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+Submitted.lean:154:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapAlgHom_apply`
+Polynomial.map_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f (Polynomial.C a) = Polynomial.C (f a)
+Polynomial.map_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f Polynomial.X = Polynomial.X
+AlgHom.comp_apply.{u, v, w, u₁} {R : Type u} {A : Type v} {B : Type w} {C : Type u₁} [CommSemiring R] [Semiring A]
+  [Semiring B] [Semiring C] [Algebra R A] [Algebra R B] [Algebra R C] (φ₁ : B →ₐ[R] C) (φ₂ : A →ₐ[R] B) (p : A) :
+  (φ₁.comp φ₂) p = φ₁ (φ₂ p)
+AlgEquiv.ofBijective_apply.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) (a : A₁) :
+  (AlgEquiv.ofBijective f hf) a = f a
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+[exit 1]

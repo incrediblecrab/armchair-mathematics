@@ -1,0 +1,48 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:125:4: warning: Unused tactic linter: `exact?` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Polynomial.ringHom_ext.{u, u_1} {R : Type u} [Semiring R] {S : Type u_1} [Semiring S] {f g : Polynomial R →+* S}
+  (h₁ : ∀ (a : R), f (Polynomial.C a) = g (Polynomial.C a)) (h₂ : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.ringHom_ext'.{u, u_1} {R : Type u} [Semiring R] {S : Type u_1} [Semiring S] {f g : Polynomial R →+* S}
+  (h₁ : f.comp Polynomial.C = g.comp Polynomial.C) (h₂ : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.algHom_ext.{u, u_2} {R : Type u} {B : Type u_2} [CommSemiring R] [Semiring B] [Algebra R B]
+  {f g : Polynomial R →ₐ[R] B} (hX : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.CAlgHom.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] Polynomial A
+Submitted.lean:167:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.evalAlgHom`
+Polynomial.mapAlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B
+Polynomial.map_surjective.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S)
+  (hf : Function.Surjective ⇑f) : Function.Surjective (Polynomial.map f)
+Polynomial.map_eq_zero_iff.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] {f : R →+* S}
+  (hf : Function.Injective ⇑f) : Polynomial.map f p = 0 ↔ p = 0
+Polynomial.coeff_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (f : R →+* S)
+  (n : ℕ) : (Polynomial.map f p).coeff n = f (p.coeff n)
+Polynomial.ext_iff.{u} {R : Type u} [Semiring R] {p q : Polynomial R} : p = q ↔ ∀ (n : ℕ), p.coeff n = q.coeff n
+Polynomial.eval₂_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x (Polynomial.C a) = f a
+Polynomial.eval₂_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x Polynomial.X = x
+Submitted.lean:175:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.algEquivOfAlgEquiv`
+Polynomial.mapEquiv.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (e : R ≃+* S) :
+  Polynomial R ≃+* Polynomial S
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (X 0) = Polynomial.X
+MvPolynomial.finSuccEquiv_X_succ.{u} {R : Type u} [CommSemiring R] {n : ℕ} {j : Fin n} :
+  (MvPolynomial.finSuccEquiv R n) (X j.succ) = Polynomial.C (X j)
+Submitted.lean:179:7: error(lean.unknownIdentifier): Unknown constant `RingEquiv.toAlgEquiv`
+AlgEquiv.ofRingEquiv.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ ≃+* A₂}
+  (hf : ∀ (x : R), f ((algebraMap R A₁) x) = (algebraMap R A₂) x) : A₁ ≃ₐ[R] A₂
+Ideal.Quotient.lift_mk.{u, v} {R : Type u} [Ring R] (I : Ideal R) {a : R} {S : Type v} [I.IsTwoSided] [Semiring S]
+  (f : R →+* S) (H : ∀ a ∈ I, f a = 0) : (Ideal.Quotient.lift I f H) ((Ideal.Quotient.mk I) a) = f a
+Submitted.lean:182:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.lift_mkₐ`
+[exit 1]

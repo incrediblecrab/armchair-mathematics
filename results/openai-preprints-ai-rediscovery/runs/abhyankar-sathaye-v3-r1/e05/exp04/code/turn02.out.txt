@@ -1,0 +1,43 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s (q (X ?i)) - q (X ?i)
+in the target expression
+  (fun i => s (q (X i)) - q (X i)) i ∈ ↑(Ideal.span ((fun i => q (X i)) '' {i | w i ≠ 1}))
+
+case a
+A : Type u_1
+ι : Type u_2
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+s : A →ₐ[ℂ] A
+q : MvPolynomial ι ℂ →ₐ[ℂ] A
+hq : Function.Surjective ⇑q
+w : ι → ℂ
+he : ∀ (i : ι), s (q (X i)) = (algebraMap ℂ A) (w i) * q (X i)
+hd : ∀ (i : ι), s (q (X i)) - q (X i) = (algebraMap ℂ A) (w i - 1) * q (X i)
+i : ι
+⊢ (fun i => s (q (X i)) - q (X i)) i ∈ ↑(Ideal.span ((fun i => q (X i)) '' {i | w i ≠ 1}))
+Ideal.Quotient.liftₐ.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0) :
+  A ⧸ I →ₐ[R₁] B
+Ideal.Quotient.mkₐ_surjective.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  (I : Ideal A) [I.IsTwoSided] : Function.Surjective ⇑(Ideal.Quotient.mkₐ R₁ I)
+RingHom.ker_isPrime.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [Nontrivial S]
+  [NoZeroDivisors S] [FunLike F R S] [RingHomClass F R S] (f : F) : (RingHom.ker f).IsPrime
+Ideal.comap_isPrime.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S]
+  (f : F) (K : Ideal S) [RingHomClass F R S] [H : K.IsPrime] : (Ideal.comap f K).IsPrime
+Ideal.span_singleton_prime.{u} {α : Type u} [CommSemiring α] {p : α} (hp : p ≠ 0) : (Ideal.span {p}).IsPrime ↔ Prime p
+Submitted.lean:186:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_one_of_irreducible`
+IsAlgClosed.degree_eq_one_of_irreducible.{u} (k : Type u) [Field k] [IsAlgClosed k] {p : Polynomial k}
+  (hp : Irreducible p) : p.degree = 1
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = aeval (⇑φ ∘ X)
+[exit 1]

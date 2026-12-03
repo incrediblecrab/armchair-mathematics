@@ -1,0 +1,66 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:139:16: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.PairBoundary.back`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:146:45: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+y : I → Bool
+i j l : I
+h : l = i
+g : l = j
+⊢ (if i = j then y i else !y i) = !if i = j then !y i else y i
+
+case neg
+I : Type
+inst✝ : Fintype I
+y : I → Bool
+i j l : I
+h : l = i
+g : ¬l = j
+⊢ (if i = j then y i else !y i) = !if i = j then !y i else y i
+
+case pos
+I : Type
+inst✝ : Fintype I
+y : I → Bool
+i j l : I
+h : ¬l = i
+g : l = j
+⊢ (if j = i then !y j else y j) = !if j = i then y j else !y j
+Submitted.lean:191:57: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  e
+of type `l = i → False`
+Submitted.lean:191:65: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  g
+of type `l = j → False`
+Submitted.lean:191:44: error: `simp` made no progress
+Submitted.lean:213:39: error: invalid `▸` notation, expected result type of cast is 
+  j ∈ S
+however, the equality 
+  e
+of type 
+  ?m.67 = ?m.68
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:283:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:315:25: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:477:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

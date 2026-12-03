@@ -1,0 +1,22 @@
+Submitted.lean:110:10: error(lean.unknownIdentifier): Unknown identifier `integrable_toReal`
+MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero.{u_1, u_3} {X : Type u_1} {E : Type u_3}
+  {mX : MeasurableSpace X} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X}
+  (h : ∀ x ∉ s, f x = 0) : ∫ (x : X) in s, f x ∂μ = ∫ (x : X), f x ∂μ
+MeasureTheory.integral_Icc_eq_integral_Ioc.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : Measure X} [PartialOrder X] {x y : X}
+  [NullSingletonClass μ] : ∫ (t : X) in Icc x y, f t ∂μ = ∫ (t : X) in Ioc x y, f t ∂μ
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+MeasureTheory.MeasurePreserving.integrable_comp_emb.{u_1, u_4, u_5} {α : Type u_1} {δ : Type u_4} {ε : Type u_5}
+  {m : MeasurableSpace α} {μ : Measure α} [MeasurableSpace δ] [TopologicalSpace ε] [ContinuousENorm ε] {f : α → δ}
+  {ν : Measure δ} (h₁ : MeasurePreserving f μ ν) (h₂ : MeasurableEmbedding f) {g : δ → ε} :
+  Integrable (g ∘ f) μ ↔ Integrable g ν
+MeasureTheory.Measure.measurePreserving_neg.{u_1} {G : Type u_1} [MeasurableSpace G] [Neg G] [MeasurableNeg G]
+  (μ : Measure G) [μ.IsNegInvariant] : MeasurePreserving Neg.neg μ μ
+intervalIntegral.integral_mono_ae {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : f ≤ᵐ[μ] g) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+MeasureTheory.Integrable.comp_neg.{u_2, u_4} {G : Type u_2} {F : Type u_4} [MeasurableSpace G] [NormedAddCommGroup F]
+  {μ : Measure G} [AddGroup G] [MeasurableNeg G] [μ.IsNegInvariant] {f : G → F} (hf : Integrable f μ) :
+  Integrable (fun t => f (-t)) μ
+[exit 1]

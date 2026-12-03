@@ -1,0 +1,76 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:176:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:177:67: error: Invalid `⟨...⟩` notation: The expected type `?m.157.1 ?m.158` is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+Submitted.lean:178:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:184:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:219:70: error: unsolved goals
+m : ℕ
+i : Fin m
+c : ℂ
+hc : c ≠ 0
+d : ℂ → MvPolynomial (Fin m) ℂ →ₐ[ℂ] MvPolynomial (Fin m) ℂ := fun a => aeval fun j => C a * X j
+a b : ℂ
+hab : b * a = 1
+j : Fin m
+⊢ (bind₁ fun j => C a * X j) (C b * X j) = X j
+Submitted.lean:222:13: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, ← map_mul, hab]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:222:26: warning: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, ← mul_assoc, hab]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:222:37: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, ← mul_assoc, ← map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Ideal.comap_map_of_surjective.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Ring R] [Ring S] [FunLike F R S]
+  [RingHomClass F R S] (f : F) (hf : Function.Surjective ⇑f) (I : Ideal R) :
+  Ideal.comap f (Ideal.map f I) = I ⊔ Ideal.comap f ⊥
+Ideal.map_span.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S] (f : F)
+  [RingHomClass F R S] (s : Set R) : Ideal.map f (Ideal.span s) = Ideal.span (⇑f '' s)
+Ideal.map_sup.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S] (f : F)
+  (I J : Ideal R) [RingHomClass F R S] : Ideal.map f (I ⊔ J) = Ideal.map f I ⊔ Ideal.map f J
+Ideal.map_le_iff_le_comap.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S]
+  {f : F} {I : Ideal R} {K : Ideal S} [RingHomClass F R S] : Ideal.map f I ≤ K ↔ I ≤ Ideal.comap f K
+Ideal.Quotient.liftₐ_comp.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0) :
+  (Ideal.Quotient.liftₐ I f hI).comp (Ideal.Quotient.mkₐ R₁ I) = f
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+Polynomial.algHom_ext.{u, u_2} {R : Type u} {B : Type u_2} [CommSemiring R] [Semiring B] [Algebra R B]
+  {f g : Polynomial R →ₐ[R] B} (hX : f Polynomial.X = g Polynomial.X) : f = g
+[exit 1]

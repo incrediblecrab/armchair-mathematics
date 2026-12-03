@@ -1,0 +1,42 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.algHom_ext.{u, u_2} {R : Type u} {B : Type u_2} [CommSemiring R] [Semiring B] [Algebra R B]
+  {f g : R[X] →ₐ[R] B} (hX : f Polynomial.X = g Polynomial.X) : f = g
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+Polynomial.eval₂_sub.{u, u_1} {R : Type u} [Ring R] {p q : R[X]} {S : Type u_1} [Ring S] (f : R →+* S) {x : S} :
+  Polynomial.eval₂ f x (p - q) = Polynomial.eval₂ f x p - Polynomial.eval₂ f x q
+Polynomial.eval₂_mul.{u, v} {R : Type u} {S : Type v} [Semiring R] {p q : R[X]} [CommSemiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x (p * q) = Polynomial.eval₂ f x p * Polynomial.eval₂ f x q
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (p : R[X]) :
+  (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.aeval_tower`
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Polynomial.X_sub_C_pow_dvd_iff.{u} {R : Type u} [CommRing R] {p : R[X]} {t : R} {n : ℕ} :
+  (Polynomial.X - Polynomial.C t) ^ n ∣ p ↔ Polynomial.X ^ n ∣ p.comp (Polynomial.X + Polynomial.C t)
+Polynomial.isCoprime_X_sub_C_of_isUnit_sub.{u_1} {R : Type u_1} [CommRing R] {a b : R} (h : IsUnit (a - b)) :
+  IsCoprime (Polynomial.X - Polynomial.C a) (Polynomial.X - Polynomial.C b)
+Ideal.quotientInfRingEquivPiQuotient.{u_2, u_3} {R : Type u_2} [CommRing R] {ι : Type u_3} [Finite ι] (f : ι → Ideal R)
+  (hf : Pairwise (Function.onFun IsCoprime f)) : R ⧸ ⨅ i, f i ≃+* ((i : ι) → R ⧸ f i)
+Ideal.Quotient.factor.{u} {R : Type u} [Ring R] {S T : Ideal R} [S.IsTwoSided] [T.IsTwoSided] (H : S ≤ T) :
+  R ⧸ S →+* R ⧸ T
+Polynomial.comp_assoc.{u_1} {R : Type u_1} [CommSemiring R] (φ ψ χ : R[X]) : (φ.comp ψ).comp χ = φ.comp (ψ.comp χ)
+Submitted.lean:150:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.sub_dvd_eval_sub_eval`
+Submitted.lean:151:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.sub_dvd_comp_sub_comp`
+Polynomial.eval₂RingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [CommSemiring S] (f : R →+* S) (x : S) :
+  R[X] →+* S
+Ideal.Quotient.mk_eq_mk_iff_sub_mem.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] (x y : R) :
+  (Ideal.Quotient.mk I) x = (Ideal.Quotient.mk I) y ↔ x - y ∈ I
+IsNilpotent.isUnit_one_sub.{u_1} {R : Type u_1} [Ring R] {r : R} (hnil : IsNilpotent r) : IsUnit (1 - r)
+IsNilpotent.isUnit_one_add.{u_1} {R : Type u_1} [Ring R] {r : R} (hnil : IsNilpotent r) : IsUnit (1 + r)
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+[exit 1]

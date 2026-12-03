@@ -1,0 +1,20 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:188:8: error: Tactic `apply` failed: failed to assign synthesized instance
+
+H : UnitSeedBound
+n : ℕ
+f : (Fin n → Bool) → Bool
+x : Fin n → Bool
+a✝¹ : x ∈ Finset.univ
+g : (Fin n → Bool) → Bool := ⋯
+base : (g fun x => false) = false
+tr : ∀ (z : Fin n → Bool) (D : Finset (Fin n)), g (flip z D) ≠ g z ↔ f (flip (moveBase x z) D) ≠ f (moveBase x z)
+z : Fin n → Bool
+a✝ : z ∈ Finset.univ
+⊢ moveBase x z ∈ Finset.univ
+[exit 1]

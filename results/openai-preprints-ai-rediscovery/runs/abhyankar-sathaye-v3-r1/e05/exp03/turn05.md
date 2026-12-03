@@ -1,0 +1,130 @@
+```lean
+open MvPolynomial in
+theorem pencil_hopfian {R : Type*} [CommRing R] [IsNoetherianRing R]
+    (f : R →+* R) (hf : Function.Surjective f) : Function.Injective f := by
+  classical
+  let j : ℕ → R →+* R := Nat.rec (RingHom.id R) (fun _ g => f.comp g)
+  let I (k : ℕ) := RingHom.ker (j k)
+  have hs (k : ℕ) : Function.Surjective (j k) := by
+    induction k with
+    | zero => exact Function.surjective_id
+    | succ k ih => exact hf.comp ih
+  obtain ⟨J, ⟨k, rfl⟩, hmax⟩ :=
+    (wellFounded_gt : WellFounded ((· > ·) : Ideal R → Ideal R → Prop)).has_min
+      (Set.range I) ⟨I 0, 0, rfl⟩
+  have hle : I k ≤ I (k + 1) := by
+    intro x hx
+    change f (j k x) = 0
+    change j k x = 0 at hx
+    rw [hx, map_zero]
+  have hback : I (k + 1) ≤ I k := by
+    by_contra hn
+    exact hmax (I (k + 1)) ⟨k + 1, rfl⟩ (lt_of_le_not_ge hle hn)
+  intro a b hab
+  obtain ⟨x, hx⟩ := hs k (a - b)
+  have hm : x ∈ I (k + 1) := by
+    change f (j k x) = 0
+    rw [hx, map_sub, hab, sub_self]
+  exact sub_eq_zero.mp (hx.symm.trans (show j k x = 0 from hback hm))
+
+theorem pencil_generic_aut {n k : ℕ}
+    (b : Fin k → MvPolynomial (Fin n) ℂ)
+    (hb : Algebra.adjoin ℂ (Set.range b) = ⊤)
+    (f : ℂ → MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin n) ℂ)
+    (M : Matrix (Fin k) (Fin k) (Polynomial ℂ))
+    (h0 : (Polynomial.evalRingHom (0 : ℂ)).mapMatrix M = 1)
+    (hM : ∀ c i, f c (b i) = ∑ j, ((M i j).eval c) • b j) :
+    M.det ≠ 0 ∧ ∀ c : ℂ, M.det.eval c ≠ 0 →
+      ∃ e : MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] MvPolynomial (Fin n) ℂ,
+        e.toAlgHom = f c := by
+  classical
+  constructor
+  · intro h
+    have hh := (Polynomial.evalRingHom (0 : ℂ)).map_det M
+    rw [h, map_zero, h0, Matrix.det_one] at hh
+    exact zero_ne_one hh
+  intro c hc
+  let A := (Polynomial.evalRingHom c).mapMatrix M
+  have ha : IsUnit A.det := by
+    apply isUnit_iff_ne_zero.mpr
+    change ((Polynomial.evalRingHom c).mapMatrix M).det ≠ 0
+    rwa [← RingHom.map_det]
+  have hinv := Matrix.nonsing_inv_mul A ha
+  have hlin (i : Fin k) : ∑ j, A⁻¹ i j • f c (b j) = b i := by
+    simp_rw [hM, Finset.smul_sum, smul_smul]
+    change (∑ j, ∑ l, (A⁻¹ i j * A j l) • b l) = b i
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_smul, ← Matrix.mul_apply, hinv]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro l _ hl
+      simp [Ne.symm hl]
+    · simp
+  have hs : Function.Surjective (f c) := by
+    apply (AlgHom.range_eq_top _).mp
+    apply top_unique
+    rw [← hb]
+    apply Algebra.adjoin_le
+    rintro _ ⟨i, rfl⟩
+    rw [← hlin i]
+    exact (f c).range.toSubmodule.sum_mem fun j _ =>
+      (f c).range.toSubmodule.smul_mem _ ⟨b j, rfl⟩
+  exact ⟨AlgEquiv.ofBijective (f c) ⟨pencil_hopfian (f c).toRingHom hs, hs⟩, rfl⟩
+
+open MvPolynomial in
+theorem pencil_scalar_cofactor {n : ℕ} (hn : 1 ≤ n)
+    {F : MvPolynomial (Fin n) ℂ} (hF : QuotientIsPolynomialRing n F)
+    (G : MvPolynomial (Fin n) (Polynomial ℂ)) (δ : Polynomial ℂ) (hδ : δ ≠ 0)
+    (hgen : ∀ c : ℂ, δ.eval c ≠ 0 →
+      ∃ e : MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] MvPolynomial (Fin n) ℂ,
+        e F = (F - C c) * MvPolynomial.map (Polynomial.evalRingHom c) G) :
+    ∃ g : Polynomial ℂ, G = C g := by
+  classical
+  have hI : Irreducible F := by
+    simpa using Problem.allFibers_irreducible hn hF 0
+  have hs (c : ℂ) (hc : δ.eval c ≠ 0) :
+      ∃ a : ℂ, MvPolynomial.map (Polynomial.evalRingHom c) G = C a := by
+    obtain ⟨e, he⟩ := hgen c hc
+    have hu := (((MulEquiv.irreducible_iff e).2 hI).isUnit_or_isUnit he).resolve_left
+      (Problem.allFibers_irreducible hn hF c).not_isUnit
+    exact ⟨_, totalDegree_eq_zero_iff_eq_C.mp (isUnit_iff_totalDegree_of_isReduced.mp hu).2⟩
+  refine ⟨G.coeff 0, ?_⟩
+  apply MvPolynomial.ext
+  intro m
+  by_cases hm : 0 = m
+  · subst m
+    simp
+  rw [MvPolynomial.coeff_C, if_neg hm]
+  have hz : G.coeff m * δ = 0 := by
+    apply Polynomial.funext
+    intro c
+    by_cases hc : δ.eval c = 0
+    · simp [hc]
+    obtain ⟨a, ha⟩ := hs c hc
+    have h := congrArg (fun p : MvPolynomial (Fin n) ℂ => p.coeff m) ha
+    change (MvPolynomial.map (Polynomial.evalRingHom c) G).coeff m = (C a).coeff m at h
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_C, if_neg hm] at h
+    have hc' : (G.coeff m).eval c = 0 := h
+    simp [hc']
+  exact (mul_eq_zero.mp hz).resolve_right hδ
+
+open Polynomial in
+theorem pencil_two_lines_obstruction (a b d e : ℂ) (g : Polynomial ℂ)
+    (hg : g.eval 0 = 1)
+    (hzero : -X * C a + (-X * C b + (-X * C a)^3)^2 = -X * g)
+    (hone : -X * C d + (1 - X * C e + (-X * C d)^3)^2 = (1 - X) * g) :
+    False := by
+  have he : g = C a - X * (C b + X^2 * C a ^ 3)^2 := by
+    apply mul_left_cancel₀ (neg_ne_zero.mpr (Polynomial.X_ne_zero (R := ℂ)))
+    rw [← hzero]
+    ring
+  have ha : a = 1 := by simpa [he] using hg
+  subst a
+  have ht (t : ℂ) : -t * d + (1 - t * e + (-t * d)^3)^2 =
+      (1 - t) * (1 - t * (b + t^2)^2) := by
+    have hh := congrArg (Polynomial.eval t) hone
+    simpa [he] using hh
+  apply (one_ne_zero : (1 : ℂ) ≠ 0)
+  linear_combination (1 / 240 : ℂ) *
+    (ht 3 - ht (-3) - 4 * (ht 2 - ht (-2)) + 5 * (ht 1 - ht (-1)))
+```

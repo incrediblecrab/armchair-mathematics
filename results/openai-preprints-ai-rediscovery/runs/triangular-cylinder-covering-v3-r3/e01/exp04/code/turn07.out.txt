@@ -1,0 +1,23 @@
+Submitted.lean:56:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:56:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:76:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s ^ 2 / (x * (x + y) * (x + y + z)) - (s - x) ^ 2 / (x * y * (y + z))
+in the target expression
+  (fun t => t ^ 2 / (x * (x + y) * (x + y + z)) - (t - x) ^ 2 / (x * y * (y + z))) s ≤ 1 / (x + 2 * y + z)
+
+case right
+x y z : ℝ
+hx : 0 < x
+hy : 0 < y
+hz : 0 < z
+hm : 0 < x + 2 * y + z
+t : ℝ := (x + y) * (x + y + z) / (x + 2 * y + z)
+s : ℝ
+left✝ : s ∈ Icc x (x + y)
+⊢ (fun t => t ^ 2 / (x * (x + y) * (x + y + z)) - (t - x) ^ 2 / (x * y * (y + z))) s ≤ 1 / (x + 2 * y + z)
+Submitted.lean:81:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+[exit 1]

@@ -1,0 +1,35 @@
+Submitted.lean:32:11: error: Application type mismatch: The argument
+  φ.range
+has type
+  @Subalgebra k k[X][X][X] Field.toSemifield.toCommSemiring AddMonoidAlgebra.semiring AddMonoidAlgebra.algebra
+but is expected to have type
+  @Subalgebra ?m.55 ?m.56 CommRing.toCommSemiring Ring.toSemiring ?m.59
+in the application
+  φ.range.toSubring
+Submitted.lean:44:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+monotone_stabilizes_iff_noetherian.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M]
+  [Module R M] : (∀ (f : ℕ →o Submodule R M), ∃ n, ∀ (m : ℕ), n ≤ m → f n = f m) ↔ IsNoetherian R M
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `IsNoetherian.monotone_stabilizes`
+IsNoetherianRing.{u_1} (R : Type u_1) [Semiring R] : Prop
+IsNoetherian.wellFoundedGT.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  [h : IsNoetherian R M] : WellFoundedGT (Submodule R M)
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `RingHom.ker_eq_bot_iff`
+RingHom.ker.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S]
+  [rcf : RingHomClass F R S] (f : F) : Ideal R
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] (MvPolynomial (Fin n) R)[X]
+MvPolynomial.finSuccEquiv_apply.{u} (R : Type u) [CommSemiring R] (n : ℕ) (p : MvPolynomial (Fin (n + 1)) R) :
+  (MvPolynomial.finSuccEquiv R n) p =
+    (MvPolynomial.eval₂Hom (C.comp MvPolynomial.C) fun i => Fin.cases X (fun k => C (MvPolynomial.X k)) i) p
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (MvPolynomial.X 0) = X
+Polynomial.mapAlgEquiv.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A ≃ₐ[R] B) : A[X] ≃ₐ[R] B[X]
+MvPolynomial.isEmptyAlgEquiv.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] [IsEmpty σ] :
+  MvPolynomial σ R ≃ₐ[R] R
+AlgEquiv.restrictScalars.{u, v, w, u₁} (R : Type u) {S : Type v} {A : Type w} {B : Type u₁} [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
+  [IsScalarTower R S A] [IsScalarTower R S B] (f : A ≃ₐ[S] B) : A ≃ₐ[R] B
+[exit 1]

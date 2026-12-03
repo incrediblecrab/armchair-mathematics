@@ -1,0 +1,150 @@
+Submitted.lean:44:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:73:6: error: Type mismatch: After simplification, term
+  hu i j h
+ has type
+  t i j ≤ 34 - 2 * 18
+but is expected to have type
+  t i j ≤ -2
+Submitted.lean:90:30: error: unsolved goals
+n : ℕ
+hn : 14 ≤ n
+w : Fin n → ℤ
+t : Fin n → Fin n → ℝ
+hd : ∀ (i : Fin n), t i i = 0
+sym : ∀ (i j : Fin n), t i j = t j i
+hr : ∀ (i : Fin n), ∃ z, 4 * ↑(w i) + ∑ j, t i j = 8 * ↑z
+this : Nontrivial (Fin n)
+hna : 14 ≤ ↑n
+hk : 17 < 18
+hs : ∑ i, w i = 2 * 18
+hu : ∀ (i j : Fin n), i ≠ j → t i j ≤ -(2 * ↑18 - 34)
+hl : ∀ (i j : Fin n), i ≠ j → 2 * ↑18 - 34 - 2 * ↑(w i) ≤ t i j
+hg : 18 = 18 → ∃ z, ∑ i, ∑ j, t i j = 48 * ↑z
+hw : ∀ (i : Fin n), 2 * 18 - 34 ≤ w i
+hnw : ↑n * (2 * 18 - 34) ≤ 2 * 18
+hwr : ∀ (i : Fin n), 2 ≤ w i
+hn18 : ↑n ≤ 18
+i : Fin n
+hi : w i = 2
+U : Fin n → Fin n → ℝ := fun i j => (if j = i then 2 else 0) - 2
+hU : ∀ (i : Fin n), ∑ j, U i j = 2 - 2 * ↑n
+htop : ∀ (i j : Fin n), t i j ≤ U i j
+htight : ∀ (a b : Fin n), w a = 2 → t a b = U a b
+v : ℤ
+hv : 4 * ↑2 + (2 - 2 * ↑n) = 8 * ↑v
+hv' : 4 * 2 + (2 - 2 * ↑n) = 8 * v
+hn17 : n = 17
+d : Fin n → ℝ := fun i => ↑(w i) - 2
+d0 : ∀ (i : Fin n), 0 ≤ d i
+hs' : ∑ i, ↑(w i) = 2 * 18
+⊢ 2 * 18 - 17 * 2 = 2
+Submitted.lean:96:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:97:6: error: linarith failed to find a contradiction
+case pos
+n : ℕ
+hn : 14 ≤ n
+w : Fin n → ℤ
+t : Fin n → Fin n → ℝ
+hd : ∀ (i : Fin n), t i i = 0
+sym : ∀ (i j : Fin n), t i j = t j i
+hr : ∀ (i : Fin n), ∃ z, 4 * ↑(w i) + ∑ j, t i j = 8 * ↑z
+this : Nontrivial (Fin n)
+hna : 14 ≤ ↑n
+hk : 17 < 18
+hs : ∑ i, w i = 2 * 18
+hu : ∀ (i j : Fin n), i ≠ j → t i j ≤ -(2 * ↑18 - 34)
+hl : ∀ (i j : Fin n), i ≠ j → 2 * ↑18 - 34 - 2 * ↑(w i) ≤ t i j
+hg : 18 = 18 → ∃ z, ∑ i, ∑ j, t i j = 48 * ↑z
+hw : ∀ (i : Fin n), 2 * 18 - 34 ≤ w i
+hnw : ↑n * (2 * 18 - 34) ≤ 2 * 18
+hwr : ∀ (i : Fin n), 2 ≤ w i
+hn18 : ↑n ≤ 18
+i : Fin n
+hi : w i = 2
+U : Fin n → Fin n → ℝ := fun i j => (if j = i then 2 else 0) - 2
+hU : ∀ (i : Fin n), ∑ j, U i j = 2 - 2 * ↑n
+htop : ∀ (i j : Fin n), t i j ≤ U i j
+htight : ∀ (a b : Fin n), w a = 2 → t a b = U a b
+v : ℤ
+hv : 4 * ↑2 + (2 - 2 * ↑n) = 8 * ↑v
+hv' : 4 * 2 + (2 - 2 * ↑n) = 8 * v
+hn17 : n = 17
+d : Fin n → ℝ := fun i => ↑(w i) - 2
+d0 : ∀ (i : Fin n), 0 ≤ d i
+hsum : ∑ i, d i = 2
+a : Fin n
+a✝ : 0 < (if True then 2 else 0) - 2 - 2 * d a * d a
+⊢ False
+failed
+Submitted.lean:107:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:109:4: error: linarith failed to find a contradiction
+case neg
+n : ℕ
+hn : 14 ≤ n
+w : Fin n → ℤ
+t : Fin n → Fin n → ℝ
+hd : ∀ (i : Fin n), t i i = 0
+sym : ∀ (i j : Fin n), t i j = t j i
+hr : ∀ (i : Fin n), ∃ z, 4 * ↑(w i) + ∑ j, t i j = 8 * ↑z
+this : Nontrivial (Fin n)
+hna : 14 ≤ ↑n
+hk : 17 < 18
+hs : ∑ i, w i = 2 * 18
+hu : ∀ (i j : Fin n), i ≠ j → t i j ≤ -(2 * ↑18 - 34)
+hl : ∀ (i j : Fin n), i ≠ j → 2 * ↑18 - 34 - 2 * ↑(w i) ≤ t i j
+hg : 18 = 18 → ∃ z, ∑ i, ∑ j, t i j = 48 * ↑z
+hw : ∀ (i : Fin n), 2 * 18 - 34 ≤ w i
+hnw : ↑n * (2 * 18 - 34) ≤ 2 * 18
+hwr : ∀ (i : Fin n), 2 ≤ w i
+hn18 : ↑n ≤ 18
+i : Fin n
+hi : w i = 2
+U : Fin n → Fin n → ℝ := fun i j => (if j = i then 2 else 0) - 2
+hU : ∀ (i : Fin n), ∑ j, U i j = 2 - 2 * ↑n
+htop : ∀ (i j : Fin n), t i j ≤ U i j
+htight : ∀ (a b : Fin n), w a = 2 → t a b = U a b
+v : ℤ
+hv : 4 * ↑2 + (2 - 2 * ↑n) = 8 * ↑v
+hv' : 4 * 2 + (2 - 2 * ↑n) = 8 * v
+hn17 : n = 17
+d : Fin n → ℝ := fun i => ↑(w i) - 2
+d0 : ∀ (i : Fin n), 0 ≤ d i
+hsum : ∑ i, d i = 2
+a b : Fin n
+he : ¬a = b
+hb : ¬w b = 2
+hb' : 3 ≤ w b
+hdb : 1 ≤ d b
+h' : 2 * ↑18 - 34 - 2 * ↑(w a) ≤ t a b
+hp : 0 ≤ (↑(w a) - 2) * (↑(w b) - 2 - 1)
+a✝ : t a b < 0 - 2 - 2 * (↑(w a) - 2) * (↑(w b) - 2)
+⊢ False
+failed
+Submitted.lean:96:19: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, sub_self, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:96:30: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, if_pos rfl, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

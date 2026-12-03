@@ -1,0 +1,35 @@
+Submitted.lean:296:8: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:903:81: error: unexpected identifier; expected '}'
+Std.Tactic.BVDecide.BVLogicalExpr.Unsat (x : BVLogicalExpr) : Prop
+Std.Tactic.BVDecide.BVLogicalExpr.eval (assign : BVExpr.Assignment) (expr : BVLogicalExpr) : Bool
+Std.Tactic.BVDecide.BVLogicalExpr.sat_and {x y : BVLogicalExpr} {assign : BVExpr.Assignment} (hx : x.Sat assign)
+  (hy : y.Sat assign) : BVLogicalExpr.Sat (BoolExpr.gate Gate.and x y) assign
+Std.Tactic.BVDecide.BVExpr.Assignment : Type
+Std.Tactic.BVDecide.BVExpr.eval {w : ℕ} (assign : BVExpr.Assignment) : BVExpr w → BitVec w
+Std.Tactic.BVDecide.Reflect.verifyBVExpr (bv : BVLogicalExpr) (cert : String) : Bool
+Submitted.lean:918:69: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:920:56: error: unsolved goals
+x : BitVec 81
+h✝¹ :
+  (have a := 0#1 ++ BitVec.extractLsb' 3 5 x;
+    have b := 0#1 ++ BitVec.extractLsb' 17 5 x;
+    BitVec.extractLsb' 5 1 (a - b) &&& BitVec.extractLsb' 5 1 (b - a)) =
+    1#1
+hh✝ : BVLogicalExpr.eval (Lean.RArray.leaf { w := 81, bv := x }) discover._expr_def_1_1 = false
+h✝ :
+  (BitVec.extractLsb' 5 1 (0#1 ++ BitVec.extractLsb' 3 5 x + (~~~(0#1 ++ BitVec.extractLsb' 17 5 x) + 1#6)) == 1#1) =
+    true
+h :
+  (BitVec.extractLsb' 5 1 (0#1 ++ BitVec.extractLsb' 17 5 x + (~~~(0#1 ++ BitVec.extractLsb' 3 5 x) + 1#6)) == 1#1) =
+    true
+hh : (!BVLogicalExpr.eval (Lean.RArray.leaf { w := 81, bv := x }) discover._expr_def_1_1) = true
+⊢ False
+Submitted.lean:929:17: error: unexpected token 'at'; expected command
+[exit 1]

@@ -1,0 +1,39 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Algebra.adjoin_induction.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A}
+  {p : (x : A) → x ∈ Algebra.adjoin R s → Prop} (mem : ∀ (x : A) (hx : x ∈ s), p x ⋯)
+  (algebraMap : ∀ (r : R), p ((algebraMap R A) r) ⋯)
+  (add : ∀ (x y : A) (hx : x ∈ Algebra.adjoin R s) (hy : y ∈ Algebra.adjoin R s), p x hx → p y hy → p (x + y) ⋯)
+  (mul : ∀ (x y : A) (hx : x ∈ Algebra.adjoin R s) (hy : y ∈ Algebra.adjoin R s), p x hx → p y hy → p (x * y) ⋯) {x : A}
+  (hx : x ∈ Algebra.adjoin R s) : p x hx
+Algebra.subset_adjoin.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A} :
+  s ⊆ ↑(Algebra.adjoin R s)
+Algebra.adjoin_singleton_eq_range_aeval.{u, z} (R : Type u) {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A]
+  (x : A) : R[x] = (Polynomial.aeval x).range
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+MvPolynomial.totalDegree_mul_of_isDomain.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [NoZeroDivisors R]
+  {f g : MvPolynomial σ R} (hf : f ≠ 0) (hg : g ≠ 0) : (f * g).totalDegree = f.totalDegree + g.totalDegree
+MvPolynomial.totalDegree_sub.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (a b : MvPolynomial σ R) :
+  (a - b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : (C a).totalDegree = 0
+MvPolynomial.algebraMap_eq.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] : algebraMap R (MvPolynomial σ R) = C
+Subalgebra.algebraMap_mem.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A]
+  (S : Subalgebra R A) (r : R) : (algebraMap R A) r ∈ S
+Ideal.Quotient.eq.{u} {R : Type u} [Ring R] {I : Ideal R} {x y : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) x = (Ideal.Quotient.mk I) y ↔ x - y ∈ I
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Submitted.lean:129:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.X_sub_C_dvd_iff`
+Finset.card_biUnion.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [DecidableEq M] {t : ι → Finset M}
+  (h : (↑s).PairwiseDisjoint t) : (s.biUnion t).card = ∑ u ∈ s, (t u).card
+Equiv.Perm.card_fixedPoints_modEq.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] {f : α → α} {p n : ℕ}
+  [hp : Fact (Nat.Prime p)] (hf : f^[p ^ n] = id) : Fintype.card α ≡ Fintype.card ↑(Function.fixedPoints f) [MOD p]
+Nat.ModEq.eq_of_lt_of_lt {m a b : ℕ} (h : a ≡ b [MOD m]) (ha : a < m) (hb : b < m) : a = b
+[exit 1]

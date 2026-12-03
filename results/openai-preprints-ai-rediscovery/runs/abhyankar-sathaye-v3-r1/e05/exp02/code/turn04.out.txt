@@ -1,0 +1,53 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.C_dvd_iff_dvd_coeff.{u} {R : Type u} [Semiring R] (r : R) (φ : R[X]) :
+  Polynomial.C r ∣ φ ↔ ∀ (i : ℕ), r ∣ φ.coeff i
+Submitted.lean:142:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.C_dvd_iff`
+Polynomial.dvd_iff_isRoot.{u} {R : Type u} {a : R} [CommRing R] {p : R[X]} :
+  Polynomial.X - Polynomial.C a ∣ p ↔ p.IsRoot a
+Submitted.lean:144:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.X_sub_C_dvd_iff`
+Polynomial.IsRoot.def.{u} {R : Type u} {a : R} [Semiring R] {p : R[X]} : p.IsRoot a ↔ Polynomial.eval a p = 0
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → R[X] →+* R
+Polynomial.coeff_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S) (n : ℕ) :
+  (Polynomial.map f p).coeff n = f (p.coeff n)
+Polynomial.map_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f (Polynomial.C a) = Polynomial.C (f a)
+Polynomial.map_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f Polynomial.X = Polynomial.X
+Polynomial.map_sub.{u, u_1} {R : Type u} [Ring R] {p q : R[X]} {S : Type u_1} [Ring S] (f : R →+* S) :
+  Polynomial.map f (p - q) = Polynomial.map f p - Polynomial.map f q
+Submitted.lean:151:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.comp_sub`
+Polynomial.sub_comp.{u} {R : Type u} [Ring R] {p q r : R[X]} : (p - q).comp r = p.comp r - q.comp r
+Polynomial.comp_assoc.{u_1} {R : Type u_1} [CommSemiring R] (φ ψ χ : R[X]) : (φ.comp ψ).comp χ = φ.comp (ψ.comp χ)
+Polynomial.roots_prod_X_sub_C.{u} {R : Type u} [CommRing R] [IsDomain R] (s : Finset R) :
+  (∏ a ∈ s, (Polynomial.X - Polynomial.C a)).roots = s.val
+Submitted.lean:155:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.prod_multiset_X_sub_C`
+Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C.{u} {R : Type u} [CommRing R] [IsDomain R] {p : R[X]}
+  (hroots : p.roots.card = p.natDegree) :
+  Polynomial.C p.leadingCoeff * (Multiset.map (fun a => Polynomial.X - Polynomial.C a) p.roots).prod = p
+IsAlgClosed.splits.{u} {k : Type u} {inst✝ : Field k} [self : IsAlgClosed k] (p : k[X]) : p.Splits
+Polynomial.Splits.eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} [IsDomain R] (hf : f.Splits) :
+  f = Polynomial.C f.leadingCoeff * (Multiset.map (fun x => Polynomial.X - Polynomial.C x) f.roots).prod
+Polynomial.Splits.exists_eval_eq_zero.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} (hf : f.Splits)
+  (hf0 : f.degree ≠ 0) : ∃ a, Polynomial.eval a f = 0
+Submitted.lean:160:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_root_of_natDegree_pos`
+IsAlgClosed.exists_root.{u} {k : Type u} [Field k] [IsAlgClosed k] (p : k[X]) (hp : p.degree ≠ 0) : ∃ x, p.IsRoot x
+Polynomial.natDegree_mul.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : R[X]} (hp : p ≠ 0) (hq : q ≠ 0) :
+  (p * q).natDegree = p.natDegree + q.natDegree
+Polynomial.natDegree_X_sub_C.{u} {R : Type u} [Ring R] [Nontrivial R] (x : R) :
+  (Polynomial.X - Polynomial.C x).natDegree = 1
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : R[X]} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+Polynomial.eval₂RingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [CommSemiring S] (f : R →+* S) (x : S) :
+  R[X] →+* S
+Polynomial.comp_X.{u} {R : Type u} [Semiring R] {p : R[X]} : p.comp Polynomial.X = p
+dvd_sub_comm.{u_1} {α : Type u_1} [NonUnitalRing α] {a b c : α} : a ∣ b - c ↔ a ∣ c - b
+Polynomial.X_sub_C_ne_zero.{u} {R : Type u} [Ring R] [Nontrivial R] (r : R) : Polynomial.X - Polynomial.C r ≠ 0
+[exit 1]

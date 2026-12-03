@@ -1,0 +1,231 @@
+Submitted.lean:296:8: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+found a proof, but the corresponding tactic failed:
+  (expose_names; exact Classical.byContradiction fun x_1 =>
+    Std.Tactic.BVDecide.Reflect.Bool.false_of_eq_true_of_eq_false
+      (Std.Tactic.BVDecide.BVLogicalExpr.sat_and
+        (Std.Tactic.BVDecide.BVLogicalExpr.sat_and
+          (Eq.trans
+            (Eq.refl
+              (Std.Tactic.BVDecide.BVLogicalExpr.eval (Lean.RArray.leaf { w := 81, bv := x })
+                (Std.Tactic.BVDecide.BoolExpr.literal
+                  (Std.Tactic.BVDecide.BVPred.bin
+                    (Std.Tactic.BVDecide.BVExpr.extract 1 1 (Std.Tactic.BVDecide.BVExpr.var 0))
+                    Std.Tactic.BVDecide.BVBinPred.eq (Std.Tactic.BVDecide.BVExpr.const 1#1)))))
+            (Std.Tactic.BVDecide.Normalize.Bool.and_left (BitVec.extractLsb' 1 1 x == 1#1)
+              (BitVec.extractLsb' 9 1 x == 1#1)
+              (Std.Tactic.BVDecide.Normalize.Bool.and_left
+                (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)
+                (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+                (Eq.mp
+                  (Eq.trans
+                    (Eq.trans
+                      (congrArg Not
+                        (Eq.trans
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg Eq
+                                (congr
+                                  (congrArg and
+                                    (congr (congrArg and (BitVec.getLsbD_eq_extractLsb' x 1))
+                                      (BitVec.getLsbD_eq_extractLsb' x 9)))
+                                  (Eq.trans
+                                    (Eq.trans
+                                      (congr
+                                        (congrArg or
+                                          (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 1))
+                                            (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one
+                                              (BitVec.extractLsb' 1 1 x))))
+                                        (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 9))
+                                          (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one (BitVec.extractLsb' 9 1 x))))
+                                      (Std.Tactic.BVDecide.Normalize.Bool.or_elim (BitVec.extractLsb' 1 1 x == 0#1)
+                                        (BitVec.extractLsb' 9 1 x == 0#1)))
+                                    (congrArg not
+                                      (congr
+                                        (congrArg and
+                                          (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero (BitVec.extractLsb' 1 1 x)))
+                                        (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero
+                                          (BitVec.extractLsb' 9 1 x)))))))
+                              false)
+                            (Std.Tactic.BVDecide.Normalize.Bool.eq_to_beq
+                              (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+                              false))
+                          (congrFun'
+                            (congrArg Eq
+                              (beq_false
+                                (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                  !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                            true)))
+                      (Std.Tactic.BVDecide.Normalize.Bool.ne_to_beq
+                        (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                            !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))
+                        true))
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (congrArg not
+                            (beq_true
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                  !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                          (Bool.not_not
+                            (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))))
+                      true))
+                  x_1))))
+          (Eq.trans
+            (Eq.refl
+              (Std.Tactic.BVDecide.BVLogicalExpr.eval (Lean.RArray.leaf { w := 81, bv := x })
+                (Std.Tactic.BVDecide.BoolExpr.literal
+                  (Std.Tactic.BVDecide.BVPred.bin
+                    (Std.Tactic.BVDecide.BVExpr.extract 9 1 (Std.Tactic.BVDecide.BVExpr.var 0))
+                    Std.Tactic.BVDecide.BVBinPred.eq (Std.Tactic.BVDecide.BVExpr.const 1#1)))))
+            (Std.Tactic.BVDecide.Normalize.Bool.and_right (BitVec.extractLsb' 1 1 x == 1#1)
+              (BitVec.extractLsb' 9 1 x == 1#1)
+              (Std.Tactic.BVDecide.Normalize.Bool.and_left
+                (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)
+                (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+                (Eq.mp
+                  (Eq.trans
+                    (Eq.trans
+                      (congrArg Not
+                        (Eq.trans
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg Eq
+                                (congr
+                                  (congrArg and
+                                    (congr (congrArg and (BitVec.getLsbD_eq_extractLsb' x 1))
+                                      (BitVec.getLsbD_eq_extractLsb' x 9)))
+                                  (Eq.trans
+                                    (Eq.trans
+                                      (congr
+                                        (congrArg or
+                                          (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 1))
+                                            (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one
+                                              (BitVec.extractLsb' 1 1 x))))
+                                        (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 9))
+                                          (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one (BitVec.extractLsb' 9 1 x))))
+                                      (Std.Tactic.BVDecide.Normalize.Bool.or_elim (BitVec.extractLsb' 1 1 x == 0#1)
+                                        (BitVec.extractLsb' 9 1 x == 0#1)))
+                                    (congrArg not
+                                      (congr
+                                        (congrArg and
+                                          (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero (BitVec.extractLsb' 1 1 x)))
+                                        (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero
+                                          (BitVec.extractLsb' 9 1 x)))))))
+                              false)
+                            (Std.Tactic.BVDecide.Normalize.Bool.eq_to_beq
+                              (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+                              false))
+                          (congrFun'
+                            (congrArg Eq
+                              (beq_false
+                                (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                  !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                            true)))
+                      (Std.Tactic.BVDecide.Normalize.Bool.ne_to_beq
+                        (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                            !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))
+                        true))
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (congrArg not
+                            (beq_true
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                                  !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                          (Bool.not_not
+                            (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))))
+                      true))
+                  x_1)))))
+        (Eq.trans
+          (Eq.refl
+            (Std.Tactic.BVDecide.BVLogicalExpr.eval (Lean.RArray.leaf { w := 81, bv := x })
+              (Std.Tactic.BVDecide.BoolExpr.gate Std.Tactic.BVDecide.Gate.and
+                  (Std.Tactic.BVDecide.BoolExpr.literal
+                    (Std.Tactic.BVDecide.BVPred.bin
+                      (Std.Tactic.BVDecide.BVExpr.extract 1 1 (Std.Tactic.BVDecide.BVExpr.var 0))
+                      Std.Tactic.BVDecide.BVBinPred.eq (Std.Tactic.BVDecide.BVExpr.const 1#1)))
+                  (Std.Tactic.BVDecide.BoolExpr.literal
+                    (Std.Tactic.BVDecide.BVPred.bin
+                      (Std.Tactic.BVDecide.BVExpr.extract 9 1 (Std.Tactic.BVDecide.BVExpr.var 0))
+                      Std.Tactic.BVDecide.BVBinPred.eq (Std.Tactic.BVDecide.BVExpr.const 1#1)))).not))
+          (Std.Tactic.BVDecide.Normalize.Bool.and_right
+            (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)
+            (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+            (Eq.mp
+              (Eq.trans
+                (Eq.trans
+                  (congrArg Not
+                    (Eq.trans
+                      (Eq.trans
+                        (congrFun'
+                          (congrArg Eq
+                            (congr
+                              (congrArg and
+                                (congr (congrArg and (BitVec.getLsbD_eq_extractLsb' x 1))
+                                  (BitVec.getLsbD_eq_extractLsb' x 9)))
+                              (Eq.trans
+                                (Eq.trans
+                                  (congr
+                                    (congrArg or
+                                      (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 1))
+                                        (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one (BitVec.extractLsb' 1 1 x))))
+                                    (Eq.trans (congrArg not (BitVec.getLsbD_eq_extractLsb' x 9))
+                                      (Std.Tactic.BVDecide.Normalize.Bool.not_beq_one (BitVec.extractLsb' 9 1 x))))
+                                  (Std.Tactic.BVDecide.Normalize.Bool.or_elim (BitVec.extractLsb' 1 1 x == 0#1)
+                                    (BitVec.extractLsb' 9 1 x == 0#1)))
+                                (congrArg not
+                                  (congr
+                                    (congrArg and
+                                      (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero (BitVec.extractLsb' 1 1 x)))
+                                    (Std.Tactic.BVDecide.Normalize.Bool.not_beq_zero (BitVec.extractLsb' 9 1 x)))))))
+                          false)
+                        (Std.Tactic.BVDecide.Normalize.Bool.eq_to_beq
+                          (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                            !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))
+                          false))
+                      (congrFun'
+                        (congrArg Eq
+                          (beq_false
+                            (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                        true)))
+                  (Std.Tactic.BVDecide.Normalize.Bool.ne_to_beq
+                    (!(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                        !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))
+                    true))
+                (congrFun'
+                  (congrArg Eq
+                    (Eq.trans
+                      (congrArg not
+                        (beq_true
+                          !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                              !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1))))
+                      (Bool.not_not
+                        (BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1 &&
+                          !(BitVec.extractLsb' 1 1 x == 1#1 && BitVec.extractLsb' 9 1 x == 1#1)))))
+                  true))
+              x_1))))
+      (Std.Tactic.BVDecide.Reflect.unsat_of_verifyBVExpr_eq_true toyTrace._expr_def_1_1 toyTrace._cert_def_1_1
+        toyTrace._native.bv_decide.ax_1_5 (Lean.RArray.leaf { w := 81, bv := x })))
+
+It may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.
+Problem.BallFiveReplay.toyTrace._expr_def_1_1 : Std.Tactic.BVDecide.BVLogicalExpr
+Problem.BallFiveReplay.toyTrace._cert_def_1_1 : String
+Std.Tactic.BVDecide.Reflect.unsat_of_verifyBVExpr_eq_true (bv : Std.Tactic.BVDecide.BVLogicalExpr) (c : String)
+  (h : Std.Tactic.BVDecide.Reflect.verifyBVExpr bv c = true) : bv.Unsat
+Std.Tactic.BVDecide.Reflect.verifyBVExpr (bv : Std.Tactic.BVDecide.BVLogicalExpr) (cert : String) : Bool
+Std.Tactic.BVDecide.BVLogicalExpr.eval (assign : Std.Tactic.BVDecide.BVExpr.Assignment)
+  (expr : Std.Tactic.BVDecide.BVLogicalExpr) : Bool
+Lean.RArray.leaf.{u} {α : Type u} : α → Lean.RArray α
+BitVec.getLsbD_eq_getElem {w : ℕ} {x : BitVec w} {i : ℕ} (h : i < w) : x.getLsbD i = x[i]
+BitVec.ofBoolListLE (bs : List Bool) : BitVec bs.length
+[exit 0]

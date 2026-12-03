@@ -1,0 +1,46 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:116:7: error(lean.unknownIdentifier): Unknown constant `Derivation.iterate_leibniz`
+Submitted.lean:117:7: error: Application type mismatch: The argument
+  Derivation
+has type
+  (R : Type ?u.3) →
+    (A : Type ?u.2) →
+      (M : Type ?u.1) →
+        [inst : CommSemiring R] →
+          [inst_1 : CommSemiring A] →
+            [inst_2 : AddCommMonoid M] → [Algebra R A] → [Module A M] → [Module R M] → Type (max ?u.2 ?u.1)
+but is expected to have type
+  ?m.1 → ?m.1
+in the application
+  Function.iterate_mul Derivation
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+Derivation.leibniz'.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {M : Type u_3} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (self : Derivation R A M) (a b : A) :
+  ↑self (a * b) = a • ↑self b + b • ↑self a
+Derivation.map_algebraMap.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (r : R) : D ((algebraMap R A) r) = 0
+Derivation.map_one_eq_zero.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) : D 1 = 0
+Function.iterate_succ_apply.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f^[n] (f x)
+Function.iterate_succ_apply'.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f (f^[n] x)
+Function.iterate_add_apply.{u} {α : Type u} (f : α → α) (m n : ℕ) (x : α) : f^[m + n] x = f^[m] (f^[n] x)
+Nat.find_min' {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} (h : p m) : Nat.find H ≤ m
+Nat.choose_succ_succ (n k : ℕ) : n.succ.choose k.succ = n.choose k + n.choose k.succ
+Nat.choose_pos {n k : ℕ} : k ≤ n → 0 < n.choose k
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Polynomial.natDegree_mul.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : Polynomial R} (hp : p ≠ 0)
+  (hq : q ≠ 0) : (p * q).natDegree = p.natDegree + q.natDegree
+Submitted.lean:130:7: error(lean.unknownIdentifier): Unknown constant `AddMonoidHom.iterate_map_add`
+Submitted.lean:131:7: error(lean.unknownIdentifier): Unknown identifier `IsLocallyNilpotent`
+[exit 1]

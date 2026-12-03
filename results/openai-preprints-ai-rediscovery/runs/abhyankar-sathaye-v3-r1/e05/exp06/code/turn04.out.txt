@@ -1,0 +1,45 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:6: warning: `Polynomial.ext_iff` has been deprecated: Use `AddMonoidAlgebra.ext_iff` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x = y ↔ x.coeff = y.coeff
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, p = q ↔ ∀ (n : ℕ), p.coeff n = q.coeff n
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext_iff` to `AddMonoidAlgebra.ext_iff x`).
+Submitted.lean:193:60: error: Function expected at
+  Polynomial.map_C ?m.72
+but this term has type
+  Polynomial.map ?m.72 (Polynomial.C ?m.69) = Polynomial.C (?m.72 ?m.69)
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Polynomial.mapAlgEquiv.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A ≃ₐ[R] B) : Polynomial A ≃ₐ[R] Polynomial B
+Polynomial.mapEquiv_apply.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (e : R ≃+* S) (a : Polynomial R) :
+  (Polynomial.mapEquiv e) a = Polynomial.map (↑e) a
+Submitted.lean:202:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapEquiv_X`
+Polynomial.map_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f Polynomial.X = Polynomial.X
+Polynomial.map_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f (Polynomial.C a) = Polynomial.C (f a)
+Submitted.lean:205:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapAlgHom_apply`
+AlgEquiv.ofBijective_apply.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) (a : A₁) :
+  (AlgEquiv.ofBijective f hf) a = f a
+AlgEquiv.symm_apply_eq.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂) {x : A₂} {y : A₁} : e.symm x = y ↔ x = e y
+AlgEquiv.trans_apply.{uR, uA₁, uA₂, uA₃} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} {A₃ : Type uA₃} [CommSemiring R]
+  [Semiring A₁] [Semiring A₂] [Semiring A₃] [Algebra R A₁] [Algebra R A₂] [Algebra R A₃] (e₁ : A₁ ≃ₐ[R] A₂)
+  (e₂ : A₂ ≃ₐ[R] A₃) (x : A₁) : (e₁.trans e₂) x = e₂ (e₁ x)
+Polynomial.algebraMap_apply.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) :
+  (algebraMap R (Polynomial A)) r = Polynomial.C ((algebraMap R A) r)
+[exit 1]

@@ -1,0 +1,26 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:44:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:73:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:144:17: error(lean.unknownIdentifier): Unknown identifier `quotientPolynomial_totalDegree_pos`
+Submitted.lean:152:8: error: Type mismatch: After simplification, term
+  AlgHom.commutes s c
+ has type
+  @Eq (MvPolynomial (Fin (n + 1)) ℂ) (s ((algebraMap ℂ (MvPolynomial (Fin n) ℂ)) c))
+    ((algebraMap ℂ (MvPolynomial (Fin (n + 1)) ℂ)) c)
+but is expected to have type
+  @Eq (MvPolynomial (Fin (n + 1)) ℂ) (s.toRingHom ((algebraMap ℂ B) c)) ((algebraMap ℂ A) c)
+Try this:
+  [apply] exact Polynomial.natDegree_divX_eq_natDegree_tsub_one
+Submitted.lean:234:2: error: Type mismatch: After simplification, term
+  EX
+ has type
+  E Polynomial.X = F
+but is expected to have type
+  E ((MvPolynomial.finSuccEquiv ℂ n) (MvPolynomial.X 0)) = F
+[exit 1]

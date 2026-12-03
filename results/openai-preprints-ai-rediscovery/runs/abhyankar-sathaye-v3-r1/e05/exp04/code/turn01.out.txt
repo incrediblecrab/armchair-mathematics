@@ -1,0 +1,29 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:139:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.X_ne_C`
+MvPolynomial.totalDegree_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] [Nontrivial R] (s : σ) :
+  (X s).totalDegree = 1
+Submitted.lean:141:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.irreducible_X`
+MvPolynomial.prime_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommRing R] {i : σ} [IsCancelMulZero R] [Nontrivial R] :
+  Prime (X i)
+Irreducible.associated_of_dvd.{u_1} {M : Type u_1} [Monoid M] {p q : M} (p_irr : Irreducible p) (q_irr : Irreducible q)
+  (dvd : p ∣ q) : Associated p q
+Irreducible.isUnit_or_isUnit.{u_1} {M : Type u_1} [Monoid M] {p : M} (self : Irreducible p) ⦃a b : M⦄ :
+  p = a * b → IsUnit a ∨ IsUnit b
+Submitted.lean:145:7: error(lean.unknownIdentifier): Unknown identifier `associated_iff_dvd_dvd`
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+MvPolynomial.isUnit_iff_totalDegree_of_isReduced.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R]
+  {P : MvPolynomial σ R} [IsReduced R] : IsUnit P ↔ IsUnit (P.coeff 0) ∧ P.totalDegree = 0
+[exit 1]

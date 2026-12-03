@@ -1,0 +1,42 @@
+Submitted.lean:107:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:108:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:127:14: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:129:8: error: unsolved goals
+case neg
+p : ℕ → ℝ
+hp : Monotone p
+n : ℕ
+used : Finset ℕ
+c : ℝ
+hc : 0 ≤ c
+hc1 : c ≤ 1
+q : ℕ → ℝ := fun j => ∑ i ∈ Finset.range j, if i ∈ used then p (i + 1) - p i else 0
+F : ℕ → ℝ := fun j => (1 + c) * q j - (p j - p 0)
+hzero : F 0 = 0
+slope : ∀ (i : ℕ), F (i + 1) - F i = if i ∈ used then c * (p (i + 1) - p i) else -(p (i + 1) - p i)
+hbudget : (1 + c) * q n ≤ (1 - c) * (p n - p 0)
+i : ℕ
+hd : 0 ≤ p (i + 1) - p i
+hi : i ∉ used
+⊢ |p i - p (i + 1)| ≤ p (i + 1) - p i
+Submitted.lean:145:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:129:20: warning: This simp argument is unused:
+  abs_of_nonneg hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

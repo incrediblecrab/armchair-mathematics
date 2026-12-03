@@ -1,0 +1,85 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:210:17: error: Type mismatch: After simplification, term
+  hb
+ has type
+  p (flip y ∅)
+but is expected to have type
+  p y
+Submitted.lean:266:25: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:308:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:357:8: error: Type mismatch
+  Eq.symm (cqPartition Q fun y => A y i)
+has type
+  Q.card = {y ∈ Q | A y i}.card + {a ∈ Q | ¬A a i}.card
+but is expected to have type
+  Q.card = {y ∈ Q | A y i}.card + {y ∈ Q | ¬A y i}.card
+Submitted.lean:358:15: error: Type mismatch
+  Nat.add_le_add_left (cqCharge (fun y => A y i) (uq i hi) (dom i hi)) ?m.657
+has type
+  ?m.657 + {y ∈ cqFace x T | ¬A y i}.card ≤ ?m.657 + {y ∈ cqFace x T | A y i ∧ ∃ j ∉ T, ¬A (flip y {j}) i}.card
+but is expected to have type
+  {y ∈ Q | A y i}.card + {y ∈ Q | ¬A y i}.card ≤ {y ∈ Q | A y i}.card + {y ∈ Q | R y i}.card
+Submitted.lean:396:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ T, {y ∈ Q | A y i}.card
+in the target expression
+  ∑ x_1 ∈ T, {y ∈ Q | A y x_1}.card + ∑ x_1 ∈ T, {y ∈ Q | R y x_1}.card =
+    ∑ y ∈ Q, ((Finset.filter (A y) T).card + (Finset.filter (R y) T).card)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+k : ℕ
+hk : 0 < k
+hbase : ∀ (y : I → Bool), f y = f x → sensitivityAt f y ≤ k
+hopp : ∀ (y : I → Bool), f y ≠ f x → sensitivityAt f y ≤ 2
+good : Finset I → Prop := fun T => ∀ y ∈ cqFace x T, f y = f x
+hall : good Finset.univ
+C : Finset (Finset I) := Finset.filter good Finset.univ
+hall' : Finset.univ ∈ C
+T : Finset I
+hT : T ∈ C
+hmin : ∀ x' ∈ C, T.card ≤ x'.card
+mono : good T
+hlarge : 2 * k ≤ T.card
+Q : Finset (I → Bool) := cqFace x T
+A : (I → Bool) → I → Prop := fun y i => f (flip y {i}) ≠ f x
+R : (I → Bool) → I → Prop := fun y i => A y i ∧ ∃ j ∉ T, ¬A (flip y {j}) i
+witness : ∀ i ∈ T, ∃ y ∈ Q, A y i
+uniqueExit : ∀ y ∈ Q, ∀ (i : I), A y i → ∀ (j l : I), i ≠ j → i ≠ l → ¬A (flip y {j}) i → ¬A (flip y {l}) i → j = l
+uq : ∀ i ∈ T, ∀ y ∈ Q, A y i → ∀ j ∉ T, ¬A (flip y {j}) i → ∀ l ∉ T, ¬A (flip y {l}) i → j = l
+dom : ∀ i ∈ T, ∀ y ∈ Q, ¬A y i → ∃ j ∉ T, A (flip y {j}) i
+col : ∀ i ∈ T, Q.card ≤ {y ∈ Q | A y i}.card + {y ∈ Q | R y i}.card
+active : ∀ y ∈ Q, (Finset.filter (A y) T).card ≤ k
+rich : ∀ y ∈ Q, (Finset.filter (R y) T).card ≤ k - 1
+⊢ ∑ x_1 ∈ T, {y ∈ Q | A y x_1}.card + ∑ x_1 ∈ T, {y ∈ Q | R y x_1}.card =
+    ∑ y ∈ Q, ((Finset.filter (A y) T).card + (Finset.filter (R y) T).card)
+Submitted.lean:392:51: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:400:22: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

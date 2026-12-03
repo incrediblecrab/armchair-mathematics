@@ -1,0 +1,62 @@
+Submitted.lean:327:77: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, smul_eq_mul, pderiv_X, Pi.single_apply, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:337:59: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Derivation.leibniz, smul_eq_mul, pderiv_X, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:385:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:385:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:385:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:384:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:384:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:385:36: warning: Unused tactic linter: `exact hd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:385:47: warning: Unused tactic linter: `exact hpos` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:385:60: warning: Unused tactic linter: `exact Nat.pos_of_ne_zero hd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:406:62: error: unsolved goals
+m : ℕ
+i : Fin m
+b : Fin m → ℂ
+M : (Fin m → ℂ) →ₗ[ℂ] Fin m → ℂ
+hM : ∀ (j k : Fin m), M (Pi.single j 1) k = M (Pi.single k 1) j
+h : Polynomial ℂ
+V : Type := Fin m → ℂ
+c : V := Pi.single i 1
+hn : ∀ (x : V), b + M x + Polynomial.eval (x i) h • c ≠ 0
+a d : ℂ
+had : ∀ (z : ℂ), Polynomial.eval z h = a + d * z
+B : Fin m → ℂ := b + a • c
+N : V →ₗ[ℂ] V := M + d • (LinearMap.proj i).smulRight c
+x : V
+⊢ d • x i • c = d • (LinearMap.proj i) x • c
+Submitted.lean:507:28: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b, c, pderiv_X, hj, Ne.symm hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

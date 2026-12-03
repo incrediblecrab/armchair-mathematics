@@ -1,0 +1,34 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:156:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f^[Nat.succ ?n] ?x
+in the target expression
+  (⇑D)^[i + 1 + (j + 1)] (a * b) = (⇑D)^[i.succ + j] (a * D b + D a * b)
+
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+D : Derivation ℂ A A
+i : ℕ
+hi :
+  ∀ (j : ℕ) (a b : A),
+    (⇑D)^[i + 1] a = 0 → (⇑D)^[j + 1] b = 0 → (⇑D)^[i + j] (a * b) = ↑((i + j).choose i) * (⇑D)^[i] a * (⇑D)^[j] b
+j : ℕ
+hj :
+  ∀ (a b : A),
+    (⇑D)^[i + 1 + 1] a = 0 →
+      (⇑D)^[j + 1] b = 0 → (⇑D)^[i + 1 + j] (a * b) = ↑((i + 1 + j).choose (i + 1)) * (⇑D)^[i + 1] a * (⇑D)^[j] b
+a b : A
+ha : (⇑D)^[i + 1 + 1] a = 0
+hb : (⇑D)^[j + 1 + 1] b = 0
+h₁ : (⇑D)^[i + (j + 1)] (D a * b) = ↑((i + (j + 1)).choose i) * (⇑D)^[i] (D a) * (⇑D)^[j + 1] b
+h₂ : (⇑D)^[i + 1 + j] (a * D b) = ↑((i + 1 + j).choose (i + 1)) * (⇑D)^[i + 1] a * (⇑D)^[j] (D b)
+⊢ (⇑D)^[i + 1 + (j + 1)] (a * b) = (⇑D)^[i.succ + j] (a * D b + D a * b)
+[exit 1]

@@ -1,0 +1,29 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.card_roots.{u} {R : Type u} [CommRing R] [IsDomain R] {p : Polynomial R} (hp0 : p ≠ 0) :
+  ↑p.roots.card ≤ p.degree
+Polynomial.card_le_degree_of_subset_roots.{u} {R : Type u} [CommRing R] [IsDomain R] {p : Polynomial R} {Z : Finset R}
+  (h : Z.val ⊆ p.roots) : Z.card ≤ p.natDegree
+Submitted.lean:178:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.card_rootSet_le`
+Polynomial.mem_roots.{u} {R : Type u} {a : R} [CommRing R] [IsDomain R] {p : Polynomial R} (hp : p ≠ 0) :
+  a ∈ p.roots ↔ p.IsRoot a
+Polynomial.natDegree_eq_one.{u} {R : Type u} [Semiring R] {p : Polynomial R} :
+  p.natDegree = 1 ↔ ∃ a, a ≠ 0 ∧ ∃ b, Polynomial.C a * Polynomial.X + Polynomial.C b = p
+Submitted.lean:181:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_one_iff`
+Submitted.lean:182:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_one_of_degree_eq_one`
+Submitted.lean:183:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.finrank_quotient_span_eq_natDegree`
+Polynomial.quotientSpanXSubCAlgEquiv.{u_1} {R : Type u_1} [CommRing R] (x : R) :
+  (Polynomial R ⧸ Ideal.span {Polynomial.X - Polynomial.C x}) ≃ₐ[R] R
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+Polynomial.algEquivAevalXAddC.{u_3} {R : Type u_3} [CommRing R] (t : R) : Polynomial R ≃ₐ[R] Polynomial R
+Submitted.lean:187:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.algEquivAevalXSubC`
+Submitted.lean:188:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.algEquivAevalXMulUnit`
+[exit 1]

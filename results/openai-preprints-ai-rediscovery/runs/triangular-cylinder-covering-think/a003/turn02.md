@@ -1,0 +1,391 @@
+```lean
+open scoped ENNReal
+
+private theorem plank_chord_of_width
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {Q : Set E} (hk : IsCompact Q) (hc : Convex ℝ Q) (hne : Q.Nonempty)
+    {w : ℝ} (hwidth : ∀ n : E, ‖n‖ = 1 →
+      ∃ a ∈ Q, ∃ b ∈ Q, w ≤ inner ℝ n (a - b))
+    {v : E} (hv : ‖v‖ ≤ w) :
+    ∃ a ∈ Q, ∃ b ∈ Q, a - b = v := by
+  classical
+  let D : Set E := (fun p : E × E => p.1 - p.2) '' (Q ×ˢ Q)
+  have hDk : IsCompact D := (hk.prod hk).image (continuous_fst.sub continuous_snd)
+  have hDn : D.Nonempty := by
+    obtain ⟨q, hq⟩ := hne
+    exact ⟨q - q, (q, q), ⟨hq, hq⟩, rfl⟩
+  have hDc : Convex ℝ D := by
+    intro x hx y hy a b ha hb hab
+    obtain ⟨⟨x₁, x₂⟩, ⟨hx₁, hx₂⟩, rfl⟩ := hx
+    obtain ⟨⟨y₁, y₂⟩, ⟨hy₁, hy₂⟩, rfl⟩ := hy
+    refine ⟨(a • x₁ + b • y₁, a • x₂ + b • y₂),
+      ⟨hc hx₁ hy₁ ha hb hab, hc hx₂ hy₂ ha hb hab⟩, ?_⟩
+    change (a • x₁ + b • y₁) - (a • x₂ + b • y₂) =
+      a • (x₁ - x₂) + b • (y₁ - y₂)
+    module
+  have hvD : v ∈ D := by
+    by_contra hout
+    obtain ⟨d, hd, hmin⟩ := hDk.exists_isMinOn hDn
+      (show ContinuousOn (fun x : E => ‖v - x‖) D from
+        (continuous_const.sub continuous_id).norm.continuousOn)
+    let n := v - d
+    have hn : 0 < ‖n‖ := norm_pos_iff.mpr (by
+      intro he
+      have hev : v = d := sub_eq_zero.mp he
+      exact hout (by simpa only [hev] using hd))
+    have hunit : ‖‖n‖⁻¹ • n‖ = 1 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn),
+        inv_mul_cancel₀ hn.ne']
+    obtain ⟨a, ha, b, hb, hs⟩ := hwidth _ hunit
+    let y := a - b
+    have hy : y ∈ D := ⟨(a, b), ⟨ha, hb⟩, rfl⟩
+    change w ≤ inner ℝ (‖n‖⁻¹ • n) y at hs
+    rw [real_inner_smul_left] at hs
+    have hs' : ‖n‖ * w ≤ inner ℝ n y := by
+      calc
+        _ ≤ ‖n‖ * (‖n‖⁻¹ * inner ℝ n y) := mul_le_mul_of_nonneg_left hs hn.le
+        _ = _ := by rw [← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul]
+    have hip : 0 < inner ℝ n (y - d) := by
+      have hv' : inner ℝ n v ≤ ‖n‖ * w :=
+        (real_inner_le_norm n v).trans (mul_le_mul_of_nonneg_left hv hn.le)
+      have he : inner ℝ n v - inner ℝ n d = ‖n‖ ^ 2 := by
+        rw [← inner_sub_right]
+        exact real_inner_self_eq_norm_sq n
+      rw [inner_sub_right]
+      linarith only [he, hs', hv', sq_pos_of_pos hn]
+    let t := min 1 (inner ℝ n (y - d) / (‖y - d‖ ^ 2 + 1))
+    have hk' : 0 < ‖y - d‖ ^ 2 + 1 := by positivity
+    have ht : 0 < t := lt_min (by norm_num) (div_pos hip hk')
+    have ht₁ : t ≤ 1 := min_le_left _ _
+    have ht₂ : t * (‖y - d‖ ^ 2 + 1) ≤ inner ℝ n (y - d) :=
+      (le_div_iff₀ hk').mp (min_le_right _ _)
+    have hgap : t * ‖y - d‖ ^ 2 < 2 * inner ℝ n (y - d) := by
+      linarith only [ht₂, ht, hip]
+    have hp : (1 - t) • d + t • y ∈ D :=
+      hDc hd hy (sub_nonneg.mpr ht₁) ht.le (by ring)
+    have H : ‖v - d‖ ≤ ‖v - ((1 - t) • d + t • y)‖ := hmin hp
+    have hid : v - ((1 - t) • d + t • y) = n - t • (y - d) := by
+      dsimp only [n]
+      module
+    rw [hid] at H
+    change ‖n‖ ≤ ‖n - t • (y - d)‖ at H
+    have HH := pow_le_pow_left₀ (norm_nonneg _) H 2
+    rw [norm_sub_sq_real n (t • (y - d)), norm_smul, Real.norm_eq_abs,
+      abs_of_pos ht, real_inner_smul_right] at HH
+    nlinarith only [HH, mul_lt_mul_of_pos_left hgap ht]
+  obtain ⟨⟨a, b⟩, ⟨ha, hb⟩, he⟩ := hvD
+  exact ⟨a, ha, b, hb, he⟩
+
+private theorem plank_finite_width
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {Q : Set E} (hk : IsCompact Q) (hc : Convex ℝ Q) (hne : Q.Nonempty)
+    {w : ℝ} (hwidth : ∀ n : E, ‖n‖ = 1 →
+      ∃ a ∈ Q, ∃ b ∈ Q, w ≤ inner ℝ n (a - b))
+    {ι : Type*} [Fintype ι] (u : ι → E) (c r : ι → ℝ)
+    (hu : ∀ i, ‖u i‖ = 1) (hr : ∀ i, 0 ≤ r i)
+    (hcover : ∀ z ∈ Q, ∃ i, |inner ℝ (u i) z - c i| < r i) :
+    w < ∑ i, 2 * r i := by
+  classical
+  let W := ∑ i, 2 * r i
+  have hW : 0 < W := by
+    obtain ⟨q, hq⟩ := hne
+    obtain ⟨i, hi⟩ := hcover q hq
+    have hi' : 0 < r i := (abs_nonneg _).trans_lt hi
+    exact (mul_pos (by norm_num : (0 : ℝ) < 2) hi').trans_le
+      (Finset.single_le_sum (f := fun j => 2 * r j)
+        (fun j _ => mul_nonneg (by norm_num) (hr j)) (Finset.mem_univ i))
+  by_contra! hbad
+  change W ≤ w at hbad
+  have hch (i : ι) : ∃ a ∈ Q, ∃ b ∈ Q, a - b = W • u i := by
+    apply plank_chord_of_width hk hc hne hwidth
+    simpa only [norm_smul, Real.norm_eq_abs, abs_of_pos hW, hu i, mul_one] using hbad
+  choose a ha b hb hab using hch
+  let α (i : ι) := (2 * r i) / W
+  have hα : ∑ i, α i = 1 := by
+    dsimp only [α]
+    rw [← Finset.sum_div]
+    exact div_self hW.ne'
+  let start := ∑ i, α i • b i
+  let z (s : Finset ι) := start + ∑ i ∈ s, (2 * r i) • u i
+  have hzQ (s : Finset ι) : z s ∈ Q := by
+    have hterm (i : ι) :
+        α i • (if i ∈ s then a i else b i) =
+          α i • b i + (if i ∈ s then (2 * r i) • u i else 0) := by
+      by_cases hi : i ∈ s
+      · simp only [hi, ite_true]
+        have hj : α i • (a i - b i) = (2 * r i) • u i := by
+          rw [hab i, smul_smul]
+          dsimp only [α]
+          rw [div_mul_cancel₀ _ hW.ne']
+        rw [← hj, smul_sub]
+        abel
+      · simp [hi]
+    have hf : Finset.univ.filter (fun i => i ∈ s) = s := by ext j; simp
+    have heq : (∑ i, α i • (if i ∈ s then a i else b i)) = z s := by
+      simp_rw [hterm]
+      simp only [Finset.sum_add_distrib, ← Finset.sum_filter, hf, z, start]
+    rw [← heq]
+    apply hc.sum_mem
+    · exact fun i _ => div_nonneg (mul_nonneg (by norm_num) (hr i)) hW.le
+    · exact hα
+    · intro i _
+      split <;> first | exact ha i | exact hb i
+  have hzstep (s : Finset ι) (i : ι) (hi : i ∉ s) :
+      z (insert i s) = z s + (2 * r i) • u i := by
+    simp [z, Finset.sum_insert hi, add_assoc, add_comm]
+  let V (s : Finset ι) := ‖z s‖ ^ 2 - ∑ i ∈ s, 4 * r i * c i
+  have hstep (s : Finset ι) (i : ι) (hi : i ∉ s) :
+      V (insert i s) = V s + 4 * r i * (inner ℝ (u i) (z s) - c i + r i) := by
+    have hcomm : inner ℝ (z s) (u i) = inner ℝ (u i) (z s) := real_inner_comm _ _
+    simp only [V, hzstep s i hi, Finset.sum_insert hi, norm_add_sq_real,
+      norm_smul, Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (hr i)),
+      hu i, real_inner_smul_right, hcomm]
+    ring
+  obtain ⟨s, _, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset (Finset ι)) V
+    Finset.univ_nonempty
+  obtain ⟨i, hh⟩ := hcover (z s) (hzQ s)
+  have hrp : 0 < 4 * r i := mul_pos (by norm_num) ((abs_nonneg _).trans_lt hh)
+  obtain ⟨hlo, hup⟩ := abs_lt.mp hh
+  by_cases hi : i ∈ s
+  · have hn : i ∉ s.erase i := by simp
+    have H := hstep (s.erase i) i hn
+    have Hz := hzstep (s.erase i) i hn
+    rw [Finset.insert_erase hi] at H Hz
+    have he : inner ℝ (u i) (z s) = inner ℝ (u i) (z (s.erase i)) + 2 * r i := by
+      rw [Hz, inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hu i]
+      ring
+    have hl : inner ℝ (u i) (z (s.erase i)) - c i + r i < 0 := by
+      linarith only [he, hup]
+    linarith only [H, hmax (s.erase i) (Finset.mem_univ _), mul_neg_of_pos_of_neg hrp hl]
+  · have hl : 0 < inner ℝ (u i) (z s) - c i + r i := by linarith only [hlo]
+    linarith only [hstep s i hi, hmax (insert i s) (Finset.mem_univ _), mul_pos hrp hl]
+
+theorem slice_open_interval_plank_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {Q : Set E} (hk : IsCompact Q) (hc : Convex ℝ Q) (hne : Q.Nonempty)
+    {w : ℝ} (hwidth : ∀ n : E, ‖n‖ = 1 →
+      ∃ a ∈ Q, ∃ b ∈ Q, w ≤ inner ℝ n (a - b))
+    {ι : Type*} (u : ι → E) (lo hi : ι → ℝ) (hu : ∀ i, ‖u i‖ = 1)
+    (hcover : ∀ z ∈ Q, ∃ i, inner ℝ (u i) z ∈ Ioo (lo i) (hi i)) :
+    ∃ F : Finset ι,
+      (∀ i ∈ F, lo i < hi i) ∧
+      (∀ z ∈ Q, ∃ i ∈ F, inner ℝ (u i) z ∈ Ioo (lo i) (hi i)) ∧
+      w < ∑ i ∈ F, (hi i - lo i) := by
+  classical
+  let U (i : ι) := (fun z : E => inner ℝ (u i) z) ⁻¹' Ioo (lo i) (hi i)
+  have hU (i : ι) : IsOpen (U i) := isOpen_Ioo.preimage (by fun_prop)
+  have hsub : Q ⊆ ⋃ i, U i := fun z hz => Set.mem_iUnion.mpr (hcover z hz)
+  obtain ⟨F, hF⟩ := hk.elim_finite_subcover U hU hsub
+  let S := F.filter fun i => lo i < hi i
+  have hlen (i : ι) (hiS : i ∈ S) : lo i < hi i := (Finset.mem_filter.mp hiS).2
+  have hS (z : E) (hz : z ∈ Q) :
+      ∃ i ∈ S, inner ℝ (u i) z ∈ Ioo (lo i) (hi i) := by
+    obtain ⟨i, hfi⟩ := Set.mem_iUnion.mp (hF hz)
+    obtain ⟨hiF, hx⟩ := Set.mem_iUnion.mp hfi
+    have hm : inner ℝ (u i) z ∈ Ioo (lo i) (hi i) := hx
+    exact ⟨i, Finset.mem_filter.mpr ⟨hiF, hm.1.trans hm.2⟩, hm⟩
+  have hrad (i : ↥S) : 0 ≤ (hi i - lo i) / 2 := by
+    linarith only [hlen i i.property]
+  have hcov' (z : E) (hz : z ∈ Q) :
+      ∃ i : ↥S, |inner ℝ (u i) z - (lo i + hi i) / 2| < (hi i - lo i) / 2 := by
+    obtain ⟨i, his, hx⟩ := hS z hz
+    refine ⟨⟨i, his⟩, ?_⟩
+    change |inner ℝ (u i) z - (lo i + hi i) / 2| < (hi i - lo i) / 2
+    exact abs_lt.mpr ⟨by linarith only [hx.1], by linarith only [hx.2]⟩
+  refine ⟨S, hlen, hS, ?_⟩
+  have H := plank_finite_width hk hc hne hwidth (fun i : ↥S => u i)
+    (fun i => (lo i + hi i) / 2) (fun i => (hi i - lo i) / 2)
+    (fun i => hu i) hrad hcov'
+  have hhalf (x : ℝ) : 2 * (x / 2) = x := by ring
+  rw [← Finset.sum_coe_sort]
+  simpa only [hhalf] using H
+
+private theorem plank_open_offset_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {Q : Set E} (hk : IsCompact Q) (hc : Convex ℝ Q) (hne : Q.Nonempty)
+    {w : ℝ} (hwidth : ∀ n : E, ‖n‖ = 1 →
+      ∃ a ∈ Q, ∃ b ∈ Q, w ≤ inner ℝ n (a - b))
+    {ι : Type*} [Fintype ι] (u : ι → E) (hu : ∀ i, ‖u i‖ = 1)
+    (B : ι → Set ℝ) (hB : ∀ i, IsOpen (B i))
+    (hcover : ∀ z ∈ Q, ∃ i, inner ℝ (u i) z ∈ B i) :
+    ENNReal.ofReal w ≤ ∑ i, volume (B i) := by
+  classical
+  let I (p : ι × ℝ × ℝ) := Ioo p.2.1 p.2.2
+  let ok (F : Finset (ι × ℝ × ℝ)) :=
+    (∀ p ∈ F, I p ⊆ B p.1) ∧
+    (∀ z ∈ Q, ∃ p ∈ F, inner ℝ (u p.1) z ∈ I p)
+  let N (n : ℕ) := ∃ F : Finset (ι × ℝ × ℝ), F.card = n ∧ ok F
+  have hN : ∃ n, N n := by
+    let T := {p : ι × ℝ × ℝ // I p ⊆ B p.1}
+    have hcov (z : E) (hz : z ∈ Q) :
+        ∃ p : T, inner ℝ (u p.val.1) z ∈ I p.val := by
+      obtain ⟨i, hi⟩ := hcover z hz
+      let t := inner ℝ (u i) z
+      obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp (hB i) t hi
+      refine ⟨⟨(i, t-δ, t+δ), ?_⟩, ?_⟩
+      · intro x hx
+        change t-δ < x ∧ x < t+δ at hx
+        apply hball
+        rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+        exact ⟨by linarith only [hx.1], by linarith only [hx.2]⟩
+      · change t-δ < t ∧ t < t+δ
+        constructor <;> linarith only [hδ]
+    obtain ⟨S, _, hS, _⟩ := slice_open_interval_plank_bound hk hc hne hwidth
+      (fun p : T => u p.val.1) (fun p => p.val.2.1) (fun p => p.val.2.2)
+      (fun p => hu p.val.1) hcov
+    refine ⟨_, S.image Subtype.val, rfl, ?_, ?_⟩
+    · intro p hp
+      obtain ⟨q, _, rfl⟩ := Finset.mem_image.mp hp
+      exact q.property
+    · intro z hz
+      obtain ⟨p, hp, hx⟩ := hS z hz
+      exact ⟨p.val, Finset.mem_image_of_mem _ hp, hx⟩
+  obtain ⟨F, hcard, hF⟩ := Nat.find_spec hN
+  have hsep (p : ι × ℝ × ℝ) (hp : p ∈ F) (q : ι × ℝ × ℝ) (hq : q ∈ F)
+      (he : p.1 = q.1) (hne' : p ≠ q) : Disjoint (I p) (I q) := by
+    rw [Set.disjoint_left]
+    intro y hyp hyq
+    let r : ι × ℝ × ℝ := (p.1, min p.2.1 q.2.1, max p.2.2 q.2.2)
+    have huv : I r ⊆ I p ∪ I q := by
+      intro x hx
+      change min p.2.1 q.2.1 < x ∧ x < max p.2.2 q.2.2 at hx
+      rcases le_total x y with h | h
+      · rcases min_lt_iff.mp hx.1 with hl | hl
+        · exact Or.inl ⟨hl, h.trans_lt hyp.2⟩
+        · exact Or.inr ⟨hl, h.trans_lt hyq.2⟩
+      · rcases lt_max_iff.mp hx.2 with hh | hh
+        · exact Or.inl ⟨hyp.1.trans_le h, hh⟩
+        · exact Or.inr ⟨hyq.1.trans_le h, hh⟩
+    have hrB : I r ⊆ B p.1 := by
+      intro x hx
+      rcases huv hx with h | h
+      · exact hF.1 p hp h
+      · rw [he]
+        exact hF.1 q hq h
+    have hpr : I p ⊆ I r := fun _ hx =>
+      ⟨(min_le_left _ _).trans_lt hx.1, hx.2.trans_le (le_max_left _ _)⟩
+    have hqr : I q ⊆ I r := fun _ hx =>
+      ⟨(min_le_right _ _).trans_lt hx.1, hx.2.trans_le (le_max_right _ _)⟩
+    let G := insert r ((F.erase p).erase q)
+    have hG : ok G := by
+      constructor
+      · intro s hs
+        rcases Finset.mem_insert.mp hs with h | h
+        · subst s
+          exact hrB
+        · exact hF.1 s (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h))
+      · intro z hz
+        obtain ⟨s, hs, hzs⟩ := hF.2 z hz
+        by_cases hp' : s = p
+        · subst s
+          exact ⟨r, by simp [G], hpr hzs⟩
+        by_cases hq' : s = q
+        · subst s
+          refine ⟨r, by simp [G], hqr ?_⟩
+          change inner ℝ (u p.1) z ∈ I q
+          rwa [he]
+        exact ⟨s, by simp [G, hp', hq', hs], hzs⟩
+    have hmin : Nat.find hN ≤ G.card :=
+      Nat.find_min' hN (show N G.card from ⟨G, rfl, hG⟩)
+    have hqp : q ∈ F.erase p := Finset.mem_erase.mpr ⟨Ne.symm hne', hq⟩
+    have hc₁ := Finset.card_erase_add_one hp
+    have hc₂ := Finset.card_erase_add_one hqp
+    have hc₃ : G.card ≤ ((F.erase p).erase q).card + 1 := Finset.card_insert_le _ _
+    omega
+  have hcovF (z : E) (hz : z ∈ Q) : ∃ p : ↥F, inner ℝ (u p.val.1) z ∈ I p.val := by
+    obtain ⟨p, hp, hx⟩ := hF.2 z hz
+    exact ⟨⟨p, hp⟩, hx⟩
+  obtain ⟨S, hlen, _, hsum⟩ := slice_open_interval_plank_bound hk hc hne hwidth
+    (fun p : ↥F => u p.val.1) (fun p => p.val.2.1) (fun p => p.val.2.2)
+    (fun p => hu p.val.1) hcovF
+  let C (i : ι) (p : ↥F) := if p.val.1 = i then I p.val else ∅
+  have hcost (i : ι) : ∑ p : ↥F, volume (C i p) ≤ volume (B i) := by
+    have hd : Pairwise (fun p q : ↥F => Disjoint (C i p) (C i q)) := by
+      intro p q hpq
+      by_cases hp : p.val.1 = i <;> by_cases hq : q.val.1 = i
+      · simpa only [C, if_pos hp, if_pos hq] using
+          hsep p.val p.property q.val q.property (hp.trans hq.symm)
+            (fun h => hpq (Subtype.ext h))
+      all_goals simp [C, hp, hq]
+    have hm (p : ↥F) : MeasurableSet (C i p) := by
+      by_cases h : p.val.1 = i <;> simp [C, h, I, measurableSet_Ioo]
+    calc
+      _ = volume (⋃ p : ↥F, C i p) := by rw [measure_iUnion hd hm, tsum_fintype]
+      _ ≤ _ := by
+        apply measure_mono
+        apply Set.iUnion_subset
+        intro p
+        by_cases h : p.val.1 = i
+        · simpa [C, h] using hF.1 p.val p.property
+        · simp [C, h]
+  calc
+    ENNReal.ofReal w ≤ ENNReal.ofReal (∑ p ∈ S, (p.val.2.2 - p.val.2.1)) :=
+      ENNReal.ofReal_le_ofReal hsum.le
+    _ = ∑ p ∈ S, volume (I p.val) := by
+      rw [ENNReal.ofReal_sum_of_nonneg fun p hp => sub_nonneg.mpr (hlen p hp).le]
+      simp only [I, Real.volume_Ioo]
+    _ ≤ ∑ p : ↥F, volume (I p.val) :=
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => zero_le _)
+    _ = ∑ p : ↥F, ∑ i : ι, volume (C i p) := by
+      apply Finset.sum_congr rfl
+      intro p _
+      simp [C, apply_ite]
+    _ = ∑ i : ι, ∑ p : ↥F, volume (C i p) := Finset.sum_comm
+    _ ≤ _ := Finset.sum_le_sum fun i _ => hcost i
+
+theorem slice_measurable_offset_plank_bound
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {Q : Set E} (hk : IsCompact Q) (hc : Convex ℝ Q) (hne : Q.Nonempty)
+    {w : ℝ} (hwidth : ∀ n : E, ‖n‖ = 1 →
+      ∃ a ∈ Q, ∃ b ∈ Q, w ≤ inner ℝ n (a - b))
+    {ι : Type*} [Fintype ι] (u : ι → E) (hu : ∀ i, ‖u i‖ = 1)
+    (B : ι → Set ℝ) (hB : ∀ i, MeasurableSet (B i)) (hf : ∀ i, volume (B i) ≠ ⊤)
+    (hcover : ∀ z ∈ Q, ∃ i, inner ℝ (u i) z ∈ B i) :
+    w ≤ ∑ i, (volume (B i)).toReal := by
+  classical
+  let b (i : ι) := (volume (B i)).toReal
+  let s := ∑ i, b i
+  let k : ℝ := Fintype.card ι
+  have hb (i : ι) : 0 ≤ b i := ENNReal.toReal_nonneg
+  have hs : 0 ≤ s := Finset.sum_nonneg fun i _ => hb i
+  change w ≤ s
+  by_contra! h
+  let ε := (w - s) / (k + 1)
+  have hk₀ : 0 ≤ k := by dsimp [k]; positivity
+  have hk₁ : 0 < k + 1 := by linarith only [hk₀]
+  have hε : 0 < ε := div_pos (sub_pos.mpr h) hk₁
+  have he : ε * (k + 1) = w - s := div_mul_cancel₀ _ hk₁.ne'
+  have hv (i : ι) : volume (B i) < ENNReal.ofReal (b i + ε) := by
+    apply lt_of_le_of_ne
+    · calc
+        volume (B i) = ENNReal.ofReal (b i) := (ENNReal.ofReal_toReal (hf i)).symm
+        _ ≤ _ := ENNReal.ofReal_le_ofReal (by linarith only [hε])
+    · intro hh
+      have ht := congrArg ENNReal.toReal hh
+      rw [ENNReal.toReal_ofReal (add_nonneg (hb i) hε.le)] at ht
+      change b i = b i + ε at ht
+      linarith only [ht, hε]
+  have hreg (i : ι) : ∃ O : Set ℝ, B i ⊆ O ∧ IsOpen O ∧
+      volume O < ENNReal.ofReal (b i + ε) := by
+    first
+    | exact (B i).exists_isOpen_lt_of_lt (μ := volume) (hv i)
+    | exact (B i).exists_isOpen_lt_of_lt volume (hv i)
+    | exact (hB i).exists_isOpen_lt_of_lt (μ := volume) (hv i)
+    | exact?
+  choose O hsub ho hlt using hreg
+  have hprice : ENNReal.ofReal w ≤ ENNReal.ofReal (∑ i, (b i + ε)) := by
+    calc
+      ENNReal.ofReal w ≤ ∑ i, volume (O i) := by
+        apply plank_open_offset_bound hk hc hne hwidth u hu O ho
+        intro z hz
+        obtain ⟨i, hi⟩ := hcover z hz
+        exact ⟨i, hsub i hi⟩
+      _ ≤ ∑ i, ENNReal.ofReal (b i + ε) := Finset.sum_le_sum fun i _ => (hlt i).le
+      _ = _ := by rw [ENNReal.ofReal_sum_of_nonneg fun i _ => add_nonneg (hb i) hε.le]
+  have ht := ENNReal.toReal_mono (by simp) hprice
+  rw [ENNReal.toReal_ofReal (hs.trans h.le), ENNReal.toReal_ofReal
+    (Finset.sum_nonneg fun i _ => add_nonneg (hb i) hε.le)] at ht
+  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at ht
+  change w ≤ s + k * ε at ht
+  nlinarith only [ht, he, hε]
+```

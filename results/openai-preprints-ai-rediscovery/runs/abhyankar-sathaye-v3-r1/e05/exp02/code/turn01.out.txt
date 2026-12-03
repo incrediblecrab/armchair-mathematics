@@ -1,0 +1,75 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+MvPolynomial.aeval.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) : MvPolynomial σ R →ₐ[R] S₁
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (X i) = g (X i)) : f = g
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = aeval (⇑φ ∘ X)
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : R[X]} {S : Type u_1} [Semiring S] (f : R →+* S)
+  (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Polynomial.eval₂_comp.{u, v} {R : Type u} {S : Type v} [Semiring R] {p q : R[X]} [CommSemiring S] (f : R →+* S)
+  {x : S} : Polynomial.eval₂ f x (p.comp q) = Polynomial.eval₂ f (Polynomial.eval₂ f x q) p
+Submitted.lean:127:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eval₂_at`
+Submitted.lean:128:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eval₂Hom`
+Polynomial.eval₂_map.{u, v, w} {R : Type u} {S : Type v} {T : Type w} [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S)
+  [Semiring T] (g : S →+* T) (x : T) : Polynomial.eval₂ g x (Polynomial.map f p) = Polynomial.eval₂ (g.comp f) x p
+Polynomial.hom_eval₂.{u, v, w} {R : Type u} {S : Type v} {T : Type w} [Semiring R] (p : R[X]) [Semiring S] [Semiring T]
+  (f : R →+* S) (g : S →+* T) (x : S) : g (Polynomial.eval₂ f x p) = Polynomial.eval₂ (g.comp f) (g x) p
+Polynomial.map_comp.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) (p q : R[X]) :
+  Polynomial.map f (p.comp q) = (Polynomial.map f p).comp (Polynomial.map f q)
+Polynomial.eval₂_eq_eval_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S)
+  {x : S} : Polynomial.eval₂ f x p = Polynomial.eval x (Polynomial.map f p)
+Polynomial.map_surjective.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S)
+  (hf : Function.Surjective ⇑f) : Function.Surjective (Polynomial.map f)
+Ideal.Quotient.eq_zero_iff_mem.{u} {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) a = 0 ↔ a ∈ I
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+Polynomial.isUnit_iff.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p : R[X]} :
+  IsUnit p ↔ ∃ r, IsUnit r ∧ Polynomial.C r = p
+Polynomial.isUnit_iff_coeff_isUnit_isNilpotent.{u_1} {R : Type u_1} [CommRing R] {P : R[X]} :
+  IsUnit P ↔ IsUnit (P.coeff 0) ∧ ∀ (i : ℕ), i ≠ 0 → IsNilpotent (P.coeff i)
+IsNilpotent.map.{u_1, u_2, u_3} {R : Type u_1} {S : Type u_2} [MonoidWithZero R] [MonoidWithZero S] {r : R}
+  {F : Type u_3} [FunLike F R S] [MonoidWithZeroHomClass F R S] (hr : IsNilpotent r) (f : F) : IsNilpotent (f r)
+Polynomial.comp_X.{u} {R : Type u} [Semiring R] {p : R[X]} : p.comp Polynomial.X = p
+Polynomial.X_comp.{u} {R : Type u} [Semiring R] {p : R[X]} : Polynomial.X.comp p = p
+Polynomial.map_id.{u} {R : Type u} [Semiring R] {p : R[X]} : Polynomial.map (RingHom.id R) p = p
+Polynomial.map_map.{u, v, w} {R : Type u} {S : Type v} {T : Type w} [Semiring R] [Semiring S] (f : R →+* S) [Semiring T]
+  (g : S →+* T) (p : R[X]) : Polynomial.map g (Polynomial.map f p) = Polynomial.map (g.comp f) p
+Polynomial.eval₂_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x Polynomial.X = x
+Polynomial.eval₂_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x (Polynomial.C a) = f a
+mul_left_cancel₀.{u_1} {M₀ : Type u_1} [Mul M₀] [Zero M₀] [IsLeftCancelMulZero M₀] {a b c : M₀} (ha : a ≠ 0)
+  (h : a * b = a * c) : b = c
+MvPolynomial.renameEquiv.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} (R : Type u_4) [CommSemiring R] (f : σ ≃ τ) :
+  MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] (MvPolynomial (Fin n) R)[X]
+MvPolynomial.optionEquivLeft.{u, v} (R : Type u) (S₁ : Type v) [CommSemiring R] :
+  MvPolynomial (Option S₁) R ≃ₐ[R] (MvPolynomial S₁ R)[X]
+AlgEquiv.restrictScalars.{u, v, w, u₁} (R : Type u) {S : Type v} {A : Type w} {B : Type u₁} [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
+  [IsScalarTower R S A] [IsScalarTower R S B] (f : A ≃ₐ[S] B) : A ≃ₐ[R] B
+Submitted.lean:151:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.dvd_sub_C_eval`
+Polynomial.X_sub_C_dvd_sub_C_eval.{u} {R : Type u} {a : R} [CommRing R] {p : R[X]} :
+  Polynomial.X - Polynomial.C a ∣ p - Polynomial.C (Polynomial.eval a p)
+geom_sum₂_mul.{u_1} {R : Type u_1} [CommRing R] (x y : R) (n : ℕ) :
+  (∑ i ∈ Finset.range n, x ^ i * y ^ (n - 1 - i)) * (x - y) = x ^ n - y ^ n
+[exit 1]

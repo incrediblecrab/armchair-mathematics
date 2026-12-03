@@ -1,0 +1,24 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.natDegree_comp.{u} {R : Type u} [Semiring R] {p q : R[X]} [NoZeroDivisors R] :
+  (p.comp q).natDegree = p.natDegree * q.natDegree
+Polynomial.natDegree_mul.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : R[X]} (hp : p ≠ 0) (hq : q ≠ 0) :
+  (p * q).natDegree = p.natDegree + q.natDegree
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : R[X]} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+Polynomial.comp_C.{u} {R : Type u} {a : R} [Semiring R] {p : R[X]} :
+  p.comp (Polynomial.C a) = Polynomial.C (Polynomial.eval a p)
+Polynomial.C_comp.{u} {R : Type u} {a : R} [Semiring R] {p : R[X]} : (Polynomial.C a).comp p = Polynomial.C a
+Polynomial.X_comp.{u} {R : Type u} [Semiring R] {p : R[X]} : Polynomial.X.comp p = p
+Polynomial.eval₂_eq_eval_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : R[X]} [Semiring S] (f : R →+* S)
+  {x : S} : Polynomial.eval₂ f x p = Polynomial.eval x (Polynomial.map f p)
+IsFractionRing.div_surjective.{u_4, u_5} (A : Type u_4) [CommRing A] {K : Type u_5} [Field K] [Algebra A K]
+  [IsFractionRing A K] (z : K) : ∃ x, ∃ y ∈ nonZeroDivisors A, (algebraMap A K) x / (algebraMap A K) y = z
+[exit 0]

@@ -109,3 +109,60 @@ theorem thinning_equalized_edge {L : Type*} [DecidableEq L]
   congr 1
   have := Finset.card_union_add_card_inter U V
   omega
+
+-- from e03/library/l00
+private theorem thinning_peel {V : Type*} [DecidableEq V]
+    (F : Finset (Finset V)) (L : ℕ) (W : Finset V) :
+    ∃ U ⊆ W, (∀ v ∈ U, L < (F.filter (fun C => C ⊆ U ∧ v ∈ C)).card) ∧
+      (F.filter (fun C => C ⊆ W ∧ ¬ C ⊆ U)).card ≤ L * (W.card - U.card) := by
+  classical
+  by_cases h : ∀ v ∈ W, L < (F.filter (fun C => C ⊆ W ∧ v ∈ C)).card
+  · exact ⟨W, fun _ hx => hx, h, by simp⟩
+  push_neg at h
+  obtain ⟨v, hv, hcost⟩ := h
+  obtain ⟨U, hUR, hgood, hpaid⟩ := thinning_peel F L (W.erase v)
+  refine ⟨U, fun _ hx => (Finset.mem_erase.mp (hUR hx)).2, hgood, ?_⟩
+  have hsub : (F.filter (fun C => C ⊆ W ∧ ¬ C ⊆ U)) ⊆
+      (F.filter (fun C => C ⊆ W.erase v ∧ ¬ C ⊆ U)) ∪
+      (F.filter (fun C => C ⊆ W ∧ v ∈ C)) := by
+    intro C hC
+    obtain ⟨hCF, hCW, hCU⟩ := Finset.mem_filter.mp hC
+    by_cases hvc : v ∈ C
+    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_filter.mpr ⟨hCF, hCW, hvc⟩))
+    · apply Finset.mem_union.mpr
+      refine Or.inl (Finset.mem_filter.mpr ⟨hCF, ?_, hCU⟩)
+      intro x hx
+      exact Finset.mem_erase.mpr ⟨fun e => hvc (e ▸ hx), hCW hx⟩
+  have hpos : 0 < W.card := Finset.card_pos.mpr ⟨v, hv⟩
+  have hu := Finset.card_le_card hUR
+  have he := Finset.card_erase_of_mem hv
+  have hd : W.card - U.card = ((W.erase v).card - U.card) + 1 := by omega
+  calc
+    _ ≤ _ := Finset.card_le_card hsub
+    _ ≤ _ := Finset.card_union_le _ _
+    _ ≤ _ := Nat.add_le_add hpaid hcost
+    _ = _ := by rw [hd, Nat.mul_succ]
+termination_by W.card
+decreasing_by
+  change (W.erase v).card < W.card
+  have hpos : 0 < W.card := Finset.card_pos.mpr ⟨v, hv⟩
+  have he := Finset.card_erase_of_mem hv
+  omega
+
+theorem thinning_large_core {V : Type*} [DecidableEq V]
+    (F : Finset (Finset V)) (W : Finset V) (L m : ℕ)
+    (hn : ∀ C ∈ F, C.Nonempty)
+    (hsmall : ∀ A ⊆ W, (F.filter (fun C => C ⊆ A)).card ≤ L * A.card →
+      A.card ≤ m) :
+    ∃ U ⊆ W, (W \ U).card ≤ m ∧
+      ∀ v ∈ U, L < (F.filter (fun C => C ⊆ U ∧ v ∈ C)).card := by
+  classical
+  obtain ⟨U, hUW, hrich, hlost⟩ := thinning_peel F L W
+  refine ⟨U, hUW, hsmall (W \ U) (fun _ hx => (Finset.mem_sdiff.mp hx).1) ?_, hrich⟩
+  rw [Finset.card_sdiff_of_subset hUW]
+  apply le_trans (Finset.card_le_card ?_) hlost
+  intro C hC
+  obtain ⟨hCF, hsub⟩ := Finset.mem_filter.mp hC
+  obtain ⟨v, hv⟩ := hn C hCF
+  exact Finset.mem_filter.mpr ⟨hCF, fun _ hx => (Finset.mem_sdiff.mp (hsub hx)).1,
+    fun h => (Finset.mem_sdiff.mp (hsub hv)).2 (h hv)⟩

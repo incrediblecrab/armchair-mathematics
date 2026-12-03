@@ -1,0 +1,18 @@
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+Submitted.lean:85:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurable_measure_prodMk_left`
+measurable_measure_prodMk_left.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) : Measurable fun x => ν (Prod.mk x ⁻¹' s)
+MeasureTheory.integral_toReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hfm : AEMeasurable f μ) (hf : ∀ᵐ (x : α) ∂μ, f x < ⊤) : ∫ (a : α), (f a).toReal ∂μ = (∫⁻ (a : α), f a ∂μ).toReal
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_prod`
+IsCompact.measure_lt_top.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} [TopologicalSpace α] {μ : Measure α}
+  [IsFiniteMeasureOnCompacts μ] ⦃K : Set α⦄ (hK : IsCompact K) : μ K < ⊤
+Submitted.lean:91:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+[exit 1]

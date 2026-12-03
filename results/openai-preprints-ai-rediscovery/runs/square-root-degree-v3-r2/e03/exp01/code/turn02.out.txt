@@ -1,0 +1,50 @@
+Submitted.lean:98:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:98:18: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:159:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:162:29: error: Invalid argument name `s` for function `Finset.sum_congr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `M`: s̵M̲
+  • `s₁`: s₁̲
+  • `s₂`: s₂̲
+  • `f`: s̵f̲
+  • `g`: s̵g̲
+  • `h`: s̵h̲
+Submitted.lean:134:73: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i j : ι
+hij : i ≠ j
+s : Bool
+f : Cube ι → ℝ
+flip : Cube ι → ι → Bool := fun x => Function.update x j !x j
+invol : ∀ (x : Cube ι), flip (flip x) = x
+e : Cube ι ≃ Cube ι := { toFun := flip, invFun := flip, left_inv := invol, right_inv := invol }
+hei : ∀ (x : Cube ι), e x i = x i
+hej : ∀ (x : Cube ι), e x j = !x j
+G : Cube ι → ℝ := fun x => (1 + sign s * sign (x i) * sign (x j)) * f x
+wt : ∀ (u v w : Bool), 1 + sign u * sign v * sign w = if (if u = true then !v else v) = w then 2 else 0
+hp : ∀ (x : Cube ι), G x + G (e x) = 2 * f (Function.update x j (if s = true then !x i else x i))
+⊢ (average fun x => f (Function.update x j (if s = true then !x i else x i))) =
+    average fun x => (1 + sign s * sign (x i) * sign (x j)) * f x
+Submitted.lean:155:14: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

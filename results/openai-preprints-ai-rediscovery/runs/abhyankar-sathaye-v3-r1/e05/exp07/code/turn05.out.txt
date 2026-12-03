@@ -1,0 +1,33 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.recOnHorner.{u, u_1} {R : Type u} [Semiring R] {M : R[X] → Sort u_1} (p : R[X]) (M0 : M 0)
+  (MC : (p : R[X]) → (a : R) → p.coeff 0 = 0 → a ≠ 0 → M p → M (p + Polynomial.C a))
+  (MX : (p : R[X]) → p ≠ 0 → M p → M (p * Polynomial.X)) : M p
+Polynomial.induction_on.{u} {R : Type u} [Semiring R] {motive : R[X] → Prop} (p : R[X])
+  (C : ∀ (a : R), motive (Polynomial.C a)) (add : ∀ (p q : R[X]), motive p → motive q → motive (p + q))
+  (monomial :
+    ∀ (n : ℕ) (a : R), motive (Polynomial.C a * Polynomial.X ^ n) → motive (Polynomial.C a * Polynomial.X ^ (n + 1))) :
+  motive p
+Polynomial.divX.{u} {R : Type u} [Semiring R] (p : R[X]) : R[X]
+Polynomial.X_mul_divX_add.{u} {R : Type u} [Semiring R] (p : R[X]) :
+  Polynomial.X * p.divX + Polynomial.C (p.coeff 0) = p
+Submitted.lean:153:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_divX_lt`
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : R[X]} {S : Type u_1} [Semiring S] (f : R →+* S)
+  (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+RingHom.injective_iff_ker_eq_bot.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Ring R] [Semiring S]
+  [FunLike F R S] [rc : RingHomClass F R S] (f : F) : Function.Injective ⇑f ↔ RingHom.ker f = ⊥
+injective_iff_map_eq_zero.{u_7, u_8, u_9} {F : Type u_7} {G : Type u_8} {H : Type u_9} [AddGroup G] [AddZeroClass H]
+  [FunLike F G H] [AddMonoidHomClass F G H] (f : F) : Function.Injective ⇑f ↔ ∀ (a : G), f a = 0 → a = 0
+Polynomial.eval₂AlgHom_apply.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) (p : A[X]) :
+  (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] (MvPolynomial (Fin n) R)[X]
+[exit 1]

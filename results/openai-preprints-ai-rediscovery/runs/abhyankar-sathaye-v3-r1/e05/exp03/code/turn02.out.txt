@@ -1,0 +1,42 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Matrix.det_map.{u_5, u_6, u_7, u_8} {K : Type u_5} {m : Type u_6} {n : Type u_7} [Field K] [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] {F : Type u_8} [EquivLike F (Matrix m m K) (Matrix n n K)]
+  [AlgEquivClass F K (Matrix m m K) (Matrix n n K)] (f : F) (x : Matrix m m K) : (f x).det = x.det
+RingHom.map_det.{v, w, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] {S : Type w}
+  [CommRing S] (f : R →+* S) (M : Matrix n n R) : f M.det = (f.mapMatrix M).det
+Matrix.map_mul.{v, w, u_2, u_3, u_4, u_7} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} {β : Type w}
+  [NonUnitalNonAssocSemiring α] [Fintype n] {L : Matrix m n α} {M : Matrix n o α} [NonUnitalNonAssocSemiring β]
+  {F : Type u_7} [FunLike F α β] [NonUnitalRingHomClass F α β] {f : F} : (L * M).map ⇑f = L.map ⇑f * M.map ⇑f
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+Matrix.isUnit_iff_isUnit_det.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  (A : Matrix n n α) : IsUnit A ↔ IsUnit A.det
+Matrix.map_apply.{v, w, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} {β : Type w} {M : Matrix m n α} {f : α → β}
+  {i : m} {j : n} : M.map f i j = f (M i j)
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → R[X] →+* R
+MvPolynomial.adjoin_range_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] :
+  Algebra.adjoin R (Set.range MvPolynomial.X) = ⊤
+AlgHom.range_eq_top.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Algebra R A]
+  [Semiring B] [Algebra R B] (f : A →ₐ[R] B) : f.range = ⊤ ↔ Function.Surjective ⇑f
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((MvPolynomial.map f) p).coeff m = f (p.coeff m)
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : R[X]}
+  (ext : ∀ (r : R), Polynomial.eval r p = Polynomial.eval r q) : p = q
+Irreducible.isUnit_or_isUnit.{u_1} {M : Type u_1} [Monoid M] {p : M} (self : Irreducible p) ⦃a b : M⦄ :
+  p = a * b → IsUnit a ∨ IsUnit b
+MulEquiv.irreducible_iff.{u_1, u_2, u_3} {F : Type u_1} {M : Type u_2} {N : Type u_3} [Monoid M] [Monoid N] {x : M}
+  [EquivLike F M N] [MulEquivClass F M N] (f : F) : Irreducible (f x) ↔ Irreducible x
+MvPolynomial.coeff_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
+  (MvPolynomial.C a).coeff m = if 0 = m then a else 0
+Submitted.lean:136:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

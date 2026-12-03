@@ -1,0 +1,71 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:317:22: error: unsolved goals
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : Nonempty ι
+e : ι → ℝ
+k : ι
+hk : e k ≠ 0
+ε : ℝ
+hε : ε ≠ 0
+y : ι → ℝ
+hy : (hpBasisMap e k ε) y = 0
+h : ∀ (i : ι), hpMean y * e i + ε * (y i - y k) = 0
+hm : hpMean y = 0
+hconst : y = fun x => y k
+hc : hpMean y = y k
+hk0 : y k = 0
+⊢ (fun x => 0) = 0
+Submitted.lean:327:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:329:24: error: mod_cast has type
+  (0 : ℕ) < Fintype.card ?m.98
+but is expected to have type
+  (0 : ℝ) < n
+Submitted.lean:334:12: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.injective_iff_surjective`
+Submitted.lean:365:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.injective_iff_map_eq_zero`
+LinearMap.ker_eq_bot.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Ring R]
+  [Ring R₂] [AddCommGroup M] [AddCommGroup M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ Function.Injective ⇑f
+LinearMap.ker_eq_bot'.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ ∀ (m : M), f m = 0 → m = 0
+LinearEquiv.ofBijective.{u_1, u_2, u_4, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_M₂ : Module R₂ M₂} {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} (f : M →ₛₗ[σ₁₂] M₂) [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (hf : Function.Bijective ⇑f) :
+  M ≃ₛₗ[σ₁₂] M₂
+pi_norm_lt_iff.{u_1, u_5} {ι : Type u_1} {G : ι → Type u_5} [Fintype ι] [(i : ι) → SeminormedAddGroup (G i)]
+  {x : (i : ι) → G i} {r : ℝ} (hr : 0 < r) : ‖x‖ < r ↔ ∀ (i : ι), ‖x i‖ < r
+Submitted.lean:370:7: error(lean.unknownIdentifier): Unknown identifier `pi_norm_lt_iff_of_nonempty`
+LinearMap.sum_single_apply.{x, i} {ι : Type x} (φ : ι → Type i) [(i : ι) → AddCommMonoid (φ i)] [Fintype ι]
+  [DecidableEq ι] (v : (i : ι) → φ i) : ∑ i, Pi.single i (v i) = v
+Pi.single_comm.{u_1, u_7} {ι : Type u_1} [DecidableEq ι] {M : Type u_7} [Zero M] (i : ι) (x : M) (j : ι) :
+  Pi.single i x j = Pi.single j x i
+MvPolynomial.eval₂Hom_comp_C.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] (f : R →+* S) (g : σ → S) : (MvPolynomial.eval₂Hom f g).comp MvPolynomial.C = f
+Submitted.lean:374:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval₂_eval₂`
+MvPolynomial.IsHomogeneous.sum.{u_1, u_3, u_5} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {ι : Type u_5}
+  (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : ℕ) (h : ∀ i ∈ s, (φ i).IsHomogeneous n) :
+  (∑ i ∈ s, φ i).IsHomogeneous n
+MvPolynomial.isHomogeneous_X.{u_1, u_3} {σ : Type u_1} (R : Type u_3) [CommSemiring R] (i : σ) :
+  (MvPolynomial.X i).IsHomogeneous 1
+[exit 1]

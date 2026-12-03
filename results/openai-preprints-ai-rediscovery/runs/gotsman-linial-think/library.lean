@@ -282,3 +282,15 @@ theorem block_energy_clusters {α : Type*} [Fintype α]
   constructor
   · linarith only [low, hp, h1]
   · linarith only [high, h1, h2, h3]
+
+-- from e04/library/l00
+theorem lxFiniteCascade (I : ℕ → ℝ) (B z : ℝ) (h0 : I 0 = 1)
+    (hs : ∀ k, I (k+1) = B + z * I k) (hz : z ≠ 1) (k : ℕ) :
+    I k = B * (1-z^k)/(1-z) + z^k := by
+  have hn : 1-z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz)
+  induction k with
+  | zero => simp [h0]
+  | succ k ih =>
+    rw [hs, ih, pow_succ]
+    field_simp
+    <;> ring
