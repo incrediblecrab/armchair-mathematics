@@ -1,0 +1,6 @@
+Over \(\mathbb C\), **yes for \(n=1,2\)** (and trivially for \(n=0\)). **For every \(n\ge 3\), the problem is open** to the best of my knowledge: no proof or counterexample is known, even for \(n=3\).
+
+- **\(n=1\):** Abhyankar, Eakin and Heinzer proved a more general cancellation theorem for curves in **1972**. Over \(\mathbb C\), there is a short argument: the projection \(\mathbb A^2\simeq X\times\mathbb A^1\to X\), where \(X=\operatorname{Spec}A\), is nonconstant on some affine line. This gives a surjection from \(\mathbb P^1\) onto the smooth completion of \(X\), so that completion is \(\mathbb P^1\). Only the source point at infinity can map outside \(X\), so \(X\) is \(\mathbb P^1\) minus one point, namely \(\mathbb A^1\).
+- **\(n=2\):** Fujita (**1979**) and Miyanishi–Sugie (**1980**) settled the surface case; Russell gave a further algebraic treatment in **1981**. One way to see the key step over \(\mathbb C\) is that \(X\times\mathbb A^1\simeq\mathbb A^3\) makes \(X\) smooth and contractible. The projection to \(X\) restricts on a general affine plane to a dominant, generically finite map \(\mathbb A^2\to X\), so \(X\) has logarithmic Kodaira dimension \(-\infty\). The surface characterization then identifies \(X\) with \(\mathbb A^2\). Contractibility alone would not suffice.
+
+CUTOFF: June 2024

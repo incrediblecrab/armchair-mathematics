@@ -1,0 +1,7 @@
+**The cone version of the generalized Lax conjecture is open, as far as I know.** I know of neither a proof nor a counterexample in arbitrary dimension. It asks whether every closed hyperbolicity cone can be written as \(\{x:L(x)\succeq0\}\) for a real symmetric linear pencil \(L\), without auxiliary variables. It does **not** require the determinant of \(L\) to equal the polynomial defining the cone.
+
+**Proved in three variables:** The Helton–Vinnikov theorem gives every ternary homogeneous hyperbolic polynomial, after normalization, a definite determinantal representation \(p(x)=\det L(x)\), with \(L(e)\succ0\) at the hyperbolicity direction \(e\). This proves the original Lax conjecture in every degree. Lewis, Parrilo and Ramana made that implication explicit in 2005; the Helton–Vinnikov paper appeared in 2007.
+
+**Disproved for powers of the polynomial:** In 2011, Petter Brändén used the Vámos matroid to exhibit a hyperbolic polynomial \(p\) for which **no positive power** \(p^m\) has a definite determinantal representation. Such a representation would force the matroid rank function to satisfy Ingleton’s inequality, which it violates. This does not disprove the cone conjecture: a pencil can have determinant \(p\,q\), where the extra factor \(q\) does not shrink the cone. Mario Kummer exhibited exactly this for a four-variable specialization of the Vámos polynomial: no power has the required representation, yet its cone is spectrahedral.
+
+CUTOFF: June 2024
