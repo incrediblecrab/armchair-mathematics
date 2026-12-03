@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The maximum complement degree makes the next unrestricted window much smaller. Put q=n−s=k+3 and F=Ḡ. In a least-s counterexample F has no isolates. Degree q−1 is impossible: for x of that degree, every edge xy needs a common K_s in G, forcing all s vertices outside N_F[x] to be isolated in F. Also, reversing one successful addition gives |E(F)|≤|E(P̄_k)|+1+3Δ(F). For k=4, beating 16 missing edges therefore forces Δ(F)=5 and 17≤|E(F)|≤19, rather than the previous upper limit of 22.",
+  "hypothesis": {
+    "idea": "Test r=3 for both k=4 and k=5 by splitting on Δ(F)=q−2 versus Δ(F)≤q−3. The first branch has a small exact description; the second is impossible for k=4 and has at most 22 edges for k=5.",
+    "why": "In the first branch choose x of degree q−2 and put B=V(F)\\N_F[x], so |B|=s+1. For every neighbor y of x, the common-K_s condition says that deleting at most one vertex from B must both remove all edges of F[B] and remove every F-neighbor of y in B. If B is independent, each y has at most one attachment and every vertex of B needs one. If B is not independent, its edges form a star; any isolate of F[B] could not receive an attachment, so the star spans B and only its center can receive attachments. For k=4 the independent case even forces s=4 and a perfect matching of attachments.",
+    "compute": "Compute sat(8,P₅) exactly on unlabeled eight-vertex graphs to set the k=5 cutoff. Enumerate the two attachment patterns in the high-degree branch. For the remaining k=5 branch, reverse one successful addition with Δ≤5 and discard partial supports as soon as the common-K_s condition fails. Certify each survivor by the exact three-vertex omission test before and after every complement-edge deletion; retain an explicit edge list and witnesses only if it strictly beats the join."
+  }
+}

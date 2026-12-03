@@ -1,0 +1,7 @@
+REPORT:
+
+**The four-exception petal family yields no counterexample.** The exact computation excludes every \(s\ge4\) and every nonempty multiset of petal orders from \(\{1,2,3,4\}\). This rules out the proposed construction, not the conjecture outside this family.
+
+The search reduced away universal core vertices: deleting one lowers \(s\) by one and lowers the conjectured edge count by exactly \(n-1\), preserving any strict counterexample until the proved \(s=3\) case. Of 6,051 profiles of the exceptional graph and its missing core degrees, 450 survived the necessary clique and edge-budget tests. They allowed reduced \(s\le28\) and just 13 petal layouts: the four single petals; \((1,1),(1,2),(1,3),(1,4),(2,2),(2,3)\); and \((1,1,1),(1,1,2),(1,1,3)\). No layout with four or more petals survived. The exact checks excluded all 13, including \((4)\) and \((1,4)\), the two initial timeouts.
+
+**A reproducible near miss shows why the path test matters.** Take \(s=4,n=9\). Make \(\{4,5,6,7,8\}\) a clique, make \(\{0,1,2,3\}\) a clique minus \(23\), and include every cross edge except \(05,06,27,28,37,38\). Use \(\{5,6,7,8\}\) as the core and \(\{4\}\) as the petal. The graph has **29 edges versus the conjectured 30**, and every missing pair has a common \(4\)-clique. But the maximum clique order in the common neighborhood of a five-vertex path is **2** before addition and **3 after each of the seven possible single-edge additions**. Thus none creates \(K_4\vee P_5\): the graph is free but not saturated.

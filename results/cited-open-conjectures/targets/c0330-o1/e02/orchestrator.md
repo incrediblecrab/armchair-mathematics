@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (k,m=n−s)=(6,10), pivoting on a maximum-degree vertex in the complement gives a proved incidence cap of one or two, replacing the unproved row-size caps in the earlier search. This makes an exhaustive test across all s possible.",
+  "hypothesis": {
+    "idea": "Test whether any reduced P₆-join counterexample exists at m=10 by enumerating complements around a maximum-degree vertex, rather than around a guessed center clique.",
+    "why": "Write F=Ḡ and D=|E(F)|. A deficit requires D≥37 since sat(10,P₆)=9. In any repair, four vertices lie outside the target copy. On the copy, F contains at most the ten nonconsecutive path pairs plus the repaired edge, so D≤4Δ(F)+11. Together with the reduced bound Δ(F)≤8, this forces d=Δ(F)∈{7,8}. Pick v of degree d, put A=N_F(v), W=V\\(A∪{v}), and t=9−d. For every a∈A, repairing va gives an (s+2)-clique containing v and a. Its other s vertices lie in W, so their complement in W is a t-vertex cover of F[W] containing every F-neighbor of a in W. Thus each A-to-W row has size at most t, with t=2 or 1 respectively. Moreover s≤2dt: outside any such cover, the s independent vertices must each touch A or the cover because F has no isolates; those two sets supply at most dt incidences each.",
+    "compute": "Enumerate d=8 first, then d=7. Generate F[A] up to isomorphism and F[W] from a cover of size t plus independent vertices grouped by their neighborhoods in that cover, for 4≤s≤2dt. For each a∈A allow exactly the row subsets extendible to some t-cover of F[W]; do not require all rows to use the same cover. Prune by degree and D≥37. For every survivor, test the full non-induced path/common-s-clique criterion in G and after each missing-edge addition. Return an explicit witness and repair certificates if one passes; otherwise report exhaustive counts for both degrees."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The unfinished two-skew-line slice can be tested across all heights, not just at a=12. Its excess budget of two bounds every residual height, and the signed Euler test then factors into a two-variable integer inequality.",
+  "hypothesis": {
+    "idea": "On Vámos fix A=P₁, B=P₃, b_A=u≥2, b_B=v≥2 and a=u+v+2. Test whether any nonadditive perturbation gives V>0 and P<0. Subtract uY_A+vY_B to obtain residual heights h₀; do not assume the residual divisor is nef.",
+    "why": "Every residual line and hyperplane height lies in {0,1,2}. For a plane containing A, comparison with B on their meet-to-join interval bounds its height by u+2; likewise for B. For a plane H containing neither, disjointness from both gives c_H≤2 directly. Otherwise take p∈H∩A, swapping A,B if needed, and T=p∨B. If H∩T={p}, the demands of A,T,H on [p,E] are disjoint. If H∩T is a line L, the three distinct planes H,T,A∨L on [L,E] give c_H+c_T+c_{A∨L}≤a+2b_L, while c_T≥v+b_L and c_{A∨L}≥u+b_L. Both cases give c_H≤2. An unmarked line meeting A is bounded by comparison with A inside their join; a line disjoint from both uses [∅,E].",
+    "compute": "Enumerate ternary residuals up to the stabilizer of {A,B}, pruning by interval feasibility. Expand the logged Euler formula as P=P₀+uv−m_Au−m_Bv, where P₀ is evaluated on h₀ and m_A counts residual-height-two planes through A plus residual-height-two lines whose join with A is E; define m_B symmetrically. Thus P<0 is exactly (u−m_B)(v−m_A)<m_A m_B−P₀. This leaves finitely many strips with one height fixed; on each, V, P and the interval constraints are linear in the other height and witness weights. Resolve those strips exactly, including unbounded tails. For any hit, retain rational flag witnesses and independently recompute the Chow degree and K-ring Euler characteristic."
+  }
+}

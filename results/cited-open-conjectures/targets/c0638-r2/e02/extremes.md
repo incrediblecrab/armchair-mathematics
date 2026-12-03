@@ -1,0 +1,30 @@
+{
+  "reduction": "No counterexample identified; the evidence favors Chen’s conjecture. The object that could fail is a pair (n,k), not an individual permutation or tableau. Failure needs three supported masses, so structurally n≥3. The cited results restrict any actual failure to 51≤n<10^(10^65), n<k^6, and either k≤64 or (k−1)²<15n. Even k=2 is excluded: (4/3)^n>2 binom(n+3,3) at n=51 and the left side grows faster thereafter, which suffices by the proof of Lemma 3.5. No smallest failing size is known. For an exact local test put u_j=U_{n−j}(n), q_j=(u_j−P_{n,j})/u_j, and C_U=log(u_k²/(u_{k−1}u_{k+1})). By (3.15), q_j counts the fraction of u_j contributed by rows i≥2 with λ_i=j+i−1. The first possible such row is i=2 at n=2j+2. Failure is equivalent to 1−q_k < exp(−C_U/2)√((1−q_{k−1})(1−q_{k+1})). Thus a large correction is not enough: it must depress the center relative to both neighbors.",
+  "extreme_profiles": "Write C_P=log(P_{n,k}²/(P_{n,k−1}P_{n,k+1})). If C_U∼a m^(−γ) with a>0 and q_{k+i}=b_i m^(−β)+o(m^(−β)) with β>0, the competing term in C_P is −(2b_0−b_{−1}−b_{+1})m^(−β). A positive central excess wins if β<γ, loses if β>γ, and must exceed a in coefficient if β=γ; a leading-order tie needs the exact test. With no information about the neighbors, the sharp necessary threshold is q_k>1−exp(−C_U/2), attained as a threshold when both neighbors have zero loss. A different extreme is genuinely near equality without a loss spike: on fixed rays k=⌊αn⌋, 0<α<1, the actual curvature is g(α)/n+O(n^(−2)), where g(α)=2/α+1/(1−α). Its unique minimum is 3+2√2 at α=2−√2. This minimizes the leading coefficient on proportional rays, not necessarily over every k at finite n.",
+  "families": [
+    {
+      "idea": "True near-equality control: n=m, k=⌊(2−√2)m⌋.",
+      "why": "The marked-subsequence heuristic gives the correct leading curvature here. To see why, put r=n−k and L_s=C_s(n)/C_{s−1}(n) for the Charlier polynomials. On a fixed proportional ray, (3.14) gives L_s=n−s+O(1) and L_s−L_{s+1}=1+O(1/n) near r. Since d_1=0, (3.16) gives U_s/(C_s(n)²/s!)=1+O(n^(−2)). The leading ratio therefore comes from (1+1/r)(L_r/L_{r+1})². The omitted-row fraction is exponentially small on any fixed ray by the bound in the proof of Lemma 3.8; on this particular ray it is exactly zero for all three masses once m is large.",
+      "compute": "For j=k−1,k,k+1 set B_j=(n!)²/((n−j)!(j!)²). The coefficient formula preceding Lemma 3.7 gives u_j/B_j=Σ_{i=0}^{n−j}(−1)^i (n−j)^{falling i}(j!/(j+i)!)² binom(2j+2i−1,i). This is one finite rational sum per mass. It also gives u_j/B_j→exp(−2(1−α)/α): on a fixed ray the absolute summands are bounded by a constant^i/i!.",
+      "progress_signal": "m(P_{n,k}²/(P_{n,k−1}P_{n,k+1})−1)→3+2√2. The ratio tends to one from above; its decrease is not evidence of a reversal."
+    },
+    {
+      "idea": "First possible central contamination: n=2m, k=m−1.",
+      "why": "The upper neighbor loses nothing and the center loses exactly Catalan(m)². This looks adverse until the lower neighbor is included. In fact q_k∼e²/(m²(m+1)!), whereas q_{k−1}∼e²/(2m!): the lower neighbor’s relative loss is larger by a factor asymptotic to m³/2.",
+      "compute": "Compute the three u_j by the finite sum above. For the lower neighbor subtract the squared hook dimensions of exactly four shapes: (m+1,m−1), (m,m−1,1), (m−1,m−1,2), (m−1,m−1,1,1), for m≥3. Their total divided by Catalan(m)² is asymptotic to m⁴/2, with the last two shapes each contributing m⁴/4 at leading order. For the center subtract Catalan(m)²; for the upper neighbor subtract zero.",
+      "progress_signal": "m!(C_P−C_U)→e²/2>0. The first extra row strengthens curvature asymptotically, explaining the sign in the reported onset grid."
+    },
+    {
+      "idea": "Finite-size right-tail target: n=m², k=⌈√15 m⌉, the last center before Lemma 3.8’s direct cutoff.",
+      "why": "On fixed rays k∼cm with 2<c<4, the Charlier curvature has leading term 2/(m√(c²−4)), decreasing with c. Indeed L_r/m→a=(c+√(c²−4))/2 by (3.20)–(3.21), and the contraction in (3.22) gives L_r−L_{r+1}→1/(1−a^(−2)). The geometrically weighted convolution in (3.24)–(3.27) changes log-curvature only by O(m^(−2)) for fixed c. Lemma 3.10 makes the omitted-row fraction negligible eventually, but its size conditions must not be assumed at a finite test parameter.",
+      "compute": "Compute u_{k−1},u_k,u_{k+1} exactly. Put d=n−2k−2. For d≥0 and d<(k+2)², the two-row hook sum in the proof of Lemma 3.8 bounds the center subtraction by T=(n!)²/((k+1)!⁴d!)·(1−d/(k+2)²)^(−2); take T=0 for d<0. If u_k>T and (u_k−T)²>u_{k−1}u_{k+1}, that parameter passes by exact rational arithmetic. If the bound is inconclusive, compute all three exact masses by (2.7); a failed bound is not a failed minor.",
+      "progress_signal": "The predicted and asymptotic scale is m C_P→2/√11. Prioritize a finite parameter where the rigorous lower bound runs out, not one where the unscaled ratio merely approaches one."
+    },
+    {
+      "idea": "Test where the one-particle model loses its curvature: n=m⁶, k=2m³+⌊a m⌋, with a the largest negative zero of Ai.",
+      "why": "The Airy one-point intensity K has K′=−Ai², so K′(a)=K″(a)=0 and its log-curvature vanishes there. The largest-particle density f has strictly positive log-curvature κ(a) by (2.19). This separates a genuine weakness of the one-particle surrogate from the conjecture about the exact masses.",
+      "compute": "Use F_0=1, F_1=Σ_h z^h/(h!)² and the radial Toda recurrence F_{j+1}=((F′_j+zF″_j)F_j−z(F′_j)²)/F_{j−1}. Starting through degree n+k leaves degree n through F_{k+1}. Recover each mass as (n!)²[z^n](F_j−F_{j−1}). For modular arithmetic use primes greater than n+k and product greater than n!; reconstruct the three masses before multiplying.",
+      "progress_signal": "The fixed-edge estimates (3.34)–(3.39) give m²C_P→κ(a)>0, not zero. Only a negative integer P_{n,k}²−P_{n,k−1}P_{n,k+1}, independently reproducible from the three hook-length sums, would certify a counterexample."
+    }
+  ]
+}

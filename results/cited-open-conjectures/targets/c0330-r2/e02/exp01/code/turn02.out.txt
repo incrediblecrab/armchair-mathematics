@@ -1,0 +1,28 @@
+/tmp/tmpqe3buh7v/search.cpp: In function ‘void prepare()’:
+/tmp/tmpqe3buh7v/search.cpp:40:9: error: reference to ‘ends’ is ambiguous
+   40 |         ends[t]=(1u<<i)|(1u<<j);
+      |         ^~~~
+In file included from /usr/include/c++/15/iostream:43,
+                 from /tmp/tmpqe3buh7v/search.cpp:6:
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+/tmp/tmpqe3buh7v/search.cpp:27:13: note:                 ‘U ends [21]’
+   27 | U eb[7][7], ends[21];
+      |             ^~~~
+/tmp/tmpqe3buh7v/search.cpp:63:32: error: reference to ‘ends’ is ambiguous
+   63 |         for(U a=h;a;a&=a-1) S|=ends[first(a)];
+      |                                ^~~~
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+/tmp/tmpqe3buh7v/search.cpp:27:13: note:                 ‘U ends [21]’
+   27 | U eb[7][7], ends[21];
+      |             ^~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 228, in <module>
+    subprocess.run(["c++","-std=c++17","-O3","-march=native",str(p/"search.cpp"),"-o",str(p/"search")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['c++', '-std=c++17', '-O3', '-march=native', '/tmp/tmpqe3buh7v/search.cpp', '-o', '/tmp/tmpqe3buh7v/search']' returned non-zero exit status 1.
+[exit 1]

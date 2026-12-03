@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The untested degree-16 matching lift has a smaller exact-cover test that assumes no symmetry of the active matchings. A necessary restriction to 12 vertices has only 10,395 candidate matchings; infeasibility there would rule out the entire lift, not just its AGL(4,2)-invariant case.",
+  "hypothesis": {
+    "idea": "The required active families are exactly the sets of perfect matchings of K16 in which every five disjoint edges extend to exactly one selected matching.",
+    "why": "Let A be flip adjacency. The equation (A+4I)x=4·1 gives density 1/15. The transposition sum acts as 8I+2A, and (4,4,4,4) is the only even-row partition of 16 with content sum zero. Thus x−1/15 lies in that constituent. It has no S6-fixed vector by branching, so its sum over the 15 completions of any five fixed edges is zero: exactly one completion is active. Conversely, unique extension gives density 1/15 and forbids two active matchings from sharing five edges. At an inactive matching, the pairs of edges switched by distinct active neighbors must therefore be disjoint. There are at most four such neighbors, and edge counting gives average 56/14=4, proving the flip equation.",
+    "compute": "Fix two disjoint edges. On the remaining K12, solve the exact cover with 13,860 rows indexed by triples of disjoint edges and 10,395 columns indexed by perfect matchings. For exhaustive symmetry breaking, fixing two further edges induces a 1-factorization of K8, so branch over its isomorphism types. If K12 is infeasible, retain exact unsatisfiability certificates. If feasible, test extension on K14 and K16 with four-edge and five-edge rows respectively, without assuming the first K12 solution is unique. A K16 solution certifies only the matching quotient; promote it only after lifting to an explicit E⊂A16 and verifying |E|=14! and minimum Hamming distance at least five."
+  }
+}
