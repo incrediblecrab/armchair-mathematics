@@ -1,0 +1,40 @@
+Submitted.lean:296:8: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:955:13: error: Application type mismatch: The argument
+  hu
+has type
+  f k ∈ (D (f i)).biUnion D
+but is expected to have type
+  u ∈ Finset.range n
+in the application
+  And.intro hu
+found a proof, but the corresponding tactic failed:
+  (expose_names; exact Classical.byContradiction fun x_1 =>
+    Std.Tactic.BVDecide.Reflect.Bool.false_of_eq_true_of_eq_false
+      (Eq.trans
+        (Eq.refl
+          (Std.Tactic.BVDecide.BVLogicalExpr.eval
+            (Lean.RArray.branch 1 (Lean.RArray.leaf { w := 2, bv := x }) (Lean.RArray.leaf { w := 2, bv := y }))
+            (Std.Tactic.BVDecide.BoolExpr.literal
+                (Std.Tactic.BVDecide.BVPred.bin
+                  ((Std.Tactic.BVDecide.BVExpr.var 0).bin Std.Tactic.BVDecide.BVBinOp.mul
+                    (Std.Tactic.BVDecide.BVExpr.var 1))
+                  Std.Tactic.BVDecide.BVBinPred.eq
+                  ((Std.Tactic.BVDecide.BVExpr.var 1).bin Std.Tactic.BVDecide.BVBinOp.mul
+                    (Std.Tactic.BVDecide.BVExpr.var 0)))).not))
+        (Eq.mp
+          (Eq.trans
+            (Eq.trans (congrArg Not (Std.Tactic.BVDecide.Normalize.BitVec.eq_to_beq (x * y) (y * x)))
+              (Std.Tactic.BVDecide.Normalize.Bool.ne_to_beq (x * y == y * x) true))
+            (congrFun' (congrArg Eq (congrArg not (beq_true (x * y == y * x)))) true))
+          x_1))
+      (Std.Tactic.BVDecide.Reflect.unsat_of_verifyBVExpr_eq_true checkMethod._expr_def_1_1 checkMethod._cert_def_1_1
+        checkMethod._native.bv_decide.ax_1_5
+        (Lean.RArray.branch 1 (Lean.RArray.leaf { w := 2, bv := x }) (Lean.RArray.leaf { w := 2, bv := y }))))
+
+It may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.
+[exit 1]

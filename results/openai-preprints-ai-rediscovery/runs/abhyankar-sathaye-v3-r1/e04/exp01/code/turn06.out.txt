@@ -1,0 +1,56 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:133:15: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [← map_bind₁, c.vanish, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:155:31: error: unsolved goals
+R : Type u_1
+σ : Type u_2
+τ : Type u_3
+inst✝² : CommRing R
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+F : MvPolynomial σ R
+c : FiberChart F
+A : Subalgebra ℤ R
+hA : ∀ x ∈ c.coeffSet, x ∈ A
+liftP : ∀ {ι : Type u_4} (P : MvPolynomial ι R), P.coeffs ⊆ c.coeffSet → ∃ P', (map ↑A.val) P' = P
+x : R
+hx : x ∈ coeffs ?m.96
+⊢ x ∈ F.coeffs ∨ (∃ a, x ∈ (c.a a).coeffs) ∨ (∃ a, x ∈ (c.b a).coeffs) ∨ ∃ a, x ∈ (c.H a).coeffs
+Submitted.lean:155:28: error: Application type mismatch: The argument
+  F
+has type
+  MvPolynomial.{u_2, u_1} σ R
+of sort `Type (max u_1 u_2)` but is expected to have type
+  MvPolynomial.{u_4, u_1} ?m.95 R
+of sort `Type (max u_1 u_4)` in the application
+  liftP F
+Submitted.lean:145:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2, u_3, u_4] but expected [u_1, u_2, u_3]
+Submitted.lean:155:62: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeffSet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.support_map_subset.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) : ((map f) p).support ⊆ p.support
+MvPolynomial.support_map_of_injective.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] (p : MvPolynomial σ R) {f : R →+* S₁} (hf : Function.Injective ⇑f) : ((map f) p).support = p.support
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ p.coeff m ≠ 0
+Equiv.subtypeEquivRight.{u_1} {α : Sort u_1} {p q : α → Prop} (e : ∀ (x : α), p x ↔ q x) : { x // p x } ≃ { x // q x }
+[exit 1]

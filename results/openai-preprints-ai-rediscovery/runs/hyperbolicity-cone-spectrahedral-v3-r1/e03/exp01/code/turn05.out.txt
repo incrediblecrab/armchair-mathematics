@@ -1,0 +1,61 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:293:32: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.110
+has type
+  ?m.107.1 ∈ ?m.102 ∧ ?m.107.2 ∈ ?m.103 ∧ ?m.107.1 + ?m.107.2 = ?m.106
+but is expected to have type
+  i + k = n + m
+Submitted.lean:293:59: error: Application type mismatch: The argument
+  hj
+has type
+  (i, k) ∈ Finset.HasAntidiagonal.antidiagonal (n + m)
+but is expected to have type
+  ?m.107 ∈ Finset.antidiagonal ?m.104 ?m.105 ?m.106
+in the application
+  Finset.mem_antidiagonal.mp hj
+Submitted.lean:324:10: warning: This simp argument is unused:
+  Polynomial.coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_C_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:324:32: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.IsWeightedHomogeneous.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] (w : σ → M) (φ : MvPolynomial σ R) (m : M) : Prop
+Submitted.lean:352:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff`
+Finsupp.degree_apply.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] (d : σ →₀ R) :
+  Finsupp.degree d = ∑ i ∈ d.support, d i
+Finsupp.weight_apply.{u_1, u_2, u_3} {σ : Type u_1} {M : Type u_2} {R : Type u_3} [Semiring R] (w : σ → M)
+  [AddCommMonoid M] [Module R M] (f : σ →₀ R) : (Finsupp.weight w) f = f.sum fun i c => c • w i
+Polynomial.natDegree_add_le.{u} {R : Type u} [Semiring R] (p q : R[X]) : (p + q).natDegree ≤ max p.natDegree q.natDegree
+Polynomial.natDegree_add_le_of_le.{u} {R : Type u} {n m : ℕ} [Semiring R] {p q : R[X]} (hp : p.natDegree ≤ m)
+  (hq : q.natDegree ≤ n) : (p + q).natDegree ≤ max m n
+Polynomial.finsetSum_coeff.{u, u_1} {R : Type u} [Semiring R] {ι : Type u_1} (s : Finset ι) (f : ι → R[X]) (n : ℕ) :
+  (∑ b ∈ s, f b).coeff n = ∑ b ∈ s, (f b).coeff n
+Polynomial.coeff_sum.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : R[X]} [Semiring S] (n : ℕ) (f : ℕ → R → S[X]) :
+  (p.sum f).coeff n = p.sum fun a b => (f a b).coeff n
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (MvPolynomial.eval₂Hom f g) (MvPolynomial.C r) = f r
+MvPolynomial.eval₂Hom_X.{u, v} {S : Type v} [CommRing S] {R : Type u} (c : ℤ →+* S) (f : MvPolynomial R ℤ →+* S)
+  (x : MvPolynomial R ℤ) : MvPolynomial.eval₂ c (⇑f ∘ MvPolynomial.X) x = f x
+[exit 1]

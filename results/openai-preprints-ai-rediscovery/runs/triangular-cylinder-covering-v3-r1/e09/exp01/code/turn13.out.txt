@@ -1,0 +1,96 @@
+Submitted.lean:90:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:402:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:717:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:717:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:760:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?b + ?c
+in the target expression
+  (E x y * (|a| + |b|) + E p q * (|d| + |v|)) / (|a| + |b| + (|d| + |v|)) ≤
+    x * y + p * q + H / (|a| + |b| + (|d| + |v|)) - 1 / 2
+
+x y p q f₁ f₂ f₃ f₄ c e a b d v : ℝ
+hx : 0 < x
+hy : 0 < y
+hp : 0 < p
+hq : 0 < q
+hc : 0 ≤ c
+he : 0 ≤ e
+h₁ : (1 - y) ^ 2 - p * q ≤ f₁
+h₂ : (1 - x) ^ 2 - p * q ≤ f₂
+h₃ : (1 - q) ^ 2 - x * y ≤ f₃
+h₄ : (1 - p) ^ 2 - x * y ≤ f₄
+h₁₂ : f₁ + c * y = f₂ + c * x
+h₃₄ : f₃ + e * q = f₄ + e * p
+hdir : 0 < |a| + |b| + (|d| + |v|)
+E : ℝ → ℝ → ℝ := fun i j => (1 - i - j) ^ 2 / 2 + (2 - i - j) * (i - j) ^ 2 / (2 * (i + j))
+H : ℝ := f₁ * |a| + f₂ * |b| + c * |y * a + x * b| + (f₃ * |d| + f₄ * |v| + e * |q * d + p * v|)
+hL : (1 / 2 - x * y - p * q + E x y) * (|a| + |b|) ≤ f₁ * |a| + f₂ * |b| + c * |y * a + x * b|
+hR : (1 / 2 - p * q - x * y + E p q) * (|d| + |v|) ≤ f₃ * |d| + f₄ * |v| + e * |q * d + p * v|
+⊢ (E x y * (|a| + |b|) + E p q * (|d| + |v|)) / (|a| + |b| + (|d| + |v|)) ≤
+    x * y + p * q + H / (|a| + |b| + (|d| + |v|)) - 1 / 2
+[exit 1]

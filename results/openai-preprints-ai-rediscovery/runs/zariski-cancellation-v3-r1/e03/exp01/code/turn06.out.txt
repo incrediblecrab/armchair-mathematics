@@ -1,0 +1,23 @@
+Submitted.lean:331:14: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc, Ne.symm hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] exact totalDegree_mul_of_isDomain hp hg
+MvPolynomial.totalDegree_finsetSum.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3}
+  (s : Finset ι) (f : ι → MvPolynomial σ R) : (s.sum f).totalDegree ≤ s.sup fun i => (f i).totalDegree
+MvPolynomial.totalDegree_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (s : σ →₀ ℕ) {c : R}
+  (hc : c ≠ 0) : ((monomial s) c).totalDegree = s.sum fun x e => e
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+Submitted.lean:340:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_pderiv_lt`
+Polynomial.derivative_monomial.{u} {R : Type u} [Semiring R] (a : R) (n : ℕ) :
+  Polynomial.derivative ((Polynomial.monomial n) a) = (Polynomial.monomial (n - 1)) (a * ↑n)
+Submitted.lean:342:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.derivative_surjective`
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+MvPolynomial.C_apply.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} [CommSemiring R] : C a = (monomial 0) a
+[exit 1]

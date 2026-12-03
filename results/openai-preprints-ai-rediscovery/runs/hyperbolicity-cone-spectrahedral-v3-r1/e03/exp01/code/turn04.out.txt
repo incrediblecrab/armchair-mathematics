@@ -1,0 +1,57 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:321:15: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵S̲e̲t̲.̲o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+Submitted.lean:325:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+MvPolynomial.IsHomogeneous.eval₂.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} {S : Type u_4}
+  [CommSemiring R] [CommSemiring S] {φ : MvPolynomial σ R} {m n : ℕ} (hφ : φ.IsHomogeneous m)
+  (f : R →+* MvPolynomial τ S) (g : σ → MvPolynomial τ S) (hf : ∀ (r : R), (f r).IsHomogeneous 0)
+  (hg : ∀ (i : σ), (g i).IsHomogeneous n) : (MvPolynomial.eval₂ f g φ).IsHomogeneous (n * m)
+MvPolynomial.IsHomogeneous.eval₂_smul.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : R) (p : σ → S) :
+  MvPolynomial.eval₂ f (f c • p) F = f (c ^ d) * MvPolynomial.eval₂ f p F
+Submitted.lean:385:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.induction_on`
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((MvPolynomial.monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) :
+  MvPolynomial.eval₂ g X f = ∑ d ∈ f.support, g (f.coeff d) * ∏ i ∈ d.support, X i ^ d i
+MvPolynomial.continuous_eval.{u_1, u_2} {X : Type u_1} {σ : Type u_2} [TopologicalSpace X] [CommSemiring X]
+  [IsTopologicalSemiring X] (p : MvPolynomial σ X) : Continuous fun x => (MvPolynomial.eval x) p
+Submitted.lean:389:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.continuous_eval₂`
+Submitted.lean:390:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_mul_of_natDegree_le`
+Polynomial.coeff_prod_of_natDegree_le.{u, w} {R : Type u} {ι : Type w} (s : Finset ι) [CommSemiring R] (f : ι → R[X])
+  (n : ℕ) (h : ∀ p ∈ s, (f p).natDegree ≤ n) : (∏ i ∈ s, f i).coeff (s.card * n) = ∏ i ∈ s, (f i).coeff n
+Polynomial.natDegree_le_iff_coeff_eq_zero.{u} {R : Type u} {n : ℕ} [Semiring R] {p : R[X]} :
+  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
+Polynomial.natDegree_eq_of_le_of_coeff_ne_zero.{u} {R : Type u} {n : ℕ} [Semiring R] {p : R[X]} (pn : p.natDegree ≤ n)
+  (p1 : p.coeff n ≠ 0) : p.natDegree = n
+Polynomial.coeff_C_mul.{u} {R : Type u} {a : R} {n : ℕ} [Semiring R] (p : R[X]) : (C a * p).coeff n = a * p.coeff n
+Polynomial.natDegree_C_mul.{u} {R : Type u} [Semiring R] {p : R[X]} {a : R} [NoZeroDivisors R] (a0 : a ≠ 0) :
+  (C a * p).natDegree = p.natDegree
+Polynomial.IsRoot.{u} {R : Type u} [Semiring R] (p : R[X]) (a : R) : Prop
+[exit 1]

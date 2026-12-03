@@ -1,0 +1,12 @@
+IsRelPrime.dvd_of_dvd_mul_left.{u_1} {α : Type u_1} [CommMonoid α] {x y z : α} [DecompositionMonoid α]
+  (H1 : IsRelPrime x y) (H2 : x ∣ y * z) : x ∣ z
+IsRelPrime.dvd_of_dvd_mul_right.{u_1} {α : Type u_1} [CommMonoid α] {x y z : α} [DecompositionMonoid α]
+  (H1 : IsRelPrime x z) (H2 : x ∣ y * z) : x ∣ y
+Submitted.lean:59:7: error(lean.unknownIdentifier): Unknown constant `IsRelPrime.dvd_of_dvd_mul_left_of_dvd`
+Matrix.dotProduct_mulVec.{u_2, u_3, u_5} {m : Type u_2} {n : Type u_3} {R : Type u_5} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A.mulVec w = Matrix.vecMul v A ⬝ᵥ w
+Matrix.vecMul_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype n]
+  (A : Matrix m n α) (x : n → α) : Matrix.vecMul x A.transpose = A.mulVec x
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+[exit 1]

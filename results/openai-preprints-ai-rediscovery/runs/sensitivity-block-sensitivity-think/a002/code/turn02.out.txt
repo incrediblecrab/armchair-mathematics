@@ -1,0 +1,50 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:280:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:318:80: error: Application type mismatch: The argument
+  hu
+has type
+  ¬A i (scStep y u)
+but is expected to have type
+  A i y
+in the application
+  side i y hu
+Submitted.lean:241:58: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+k : ℕ
+hsame : ∀ (y : I → Bool), f y = f x → sensitivityAt f y ≤ k
+hopp : ∀ (y : I → Bool), f y ≠ f x → sensitivityAt f y ≤ 2
+cert : Finset I → Prop := fun C => ∀ (y : I → Bool), (∀ i ∈ C, y i = x i) → f y = f x
+ex : ∃ n C, C.card = n ∧ cert C
+C : Finset I
+hmin : C.card = Nat.find ex
+hc : cert C
+bad : 2 * k - 1 < C.card
+J : Type := { i // i ∉ C }
+base : (J → Bool) → I → Bool := fun y i => if h : i ∈ C then x i else y ⟨i, h⟩
+row : I → (J → Bool) → I → Bool := fun i y => scStep (base y) i
+A : I → (J → Bool) → Prop := fun i y => f (row i y) ≠ f x
+S : I → (J → Bool) → Prop := fun i y => A i y ∧ ∃ t, ¬A i (scStep y t)
+hbase : ∀ (y : J → Bool), f (base y) = f x
+fixed_ne : ∀ {i : I}, i ∈ C → ∀ (t : J), i ≠ ↑t
+bflip : ∀ (y : J → Bool) (t : J), base (scStep y t) = scStep (base y) ↑t
+rflip : ∀ (i : I) (y : J → Bool) (t : J), row i (scStep y t) = scStep (row i y) ↑t
+existsA : ∀ i ∈ C, ∃ y, A i y
+back : ∀ (i : I) (y : J → Bool), A i y → f (scStep (row i y) i) ≠ f (row i y)
+side : ∀ (i : I) (y : J → Bool), A i y → ∀ (t : J), ¬A i (scStep y t) → f (scStep (row i y) ↑t) ≠ f (row i y)
+single : ∀ i ∈ C, ∀ (y : J → Bool), A i y → ∀ (t u : J), ¬A i (scStep y t) → ¬A i (scStep y u) → t = u
+⊢ False
+[exit 1]

@@ -1,0 +1,138 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:333:6: error: unsolved goals
+case pos
+ι : Type
+r k : ℕ
+a b : MvPolynomial ι ℝ
+hab : IsRelPrime a b
+ha : a ≠ 0
+hb : b ≠ 0
+U : Matrix (Fin r) (Fin r) (MvPolynomial ι ℝ)
+V : Matrix (Fin r) (Fin k) (MvPolynomial ι ℝ)
+T : Matrix (Fin k) (Fin r) (MvPolynomial ι ℝ)
+W : Matrix (Fin k) (Fin k) (MvPolynomial ι ℝ)
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {c : R}, c ≠ 0 → f c ≠ 0
+hfa : f a ≠ 0
+hfb : f b ≠ 0
+t : K := -f b / f a
+s : K := -f a / f b
+hst : s * t = 1
+E : K → R[X] →+* K := fun z => eval₂RingHom f z
+L : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] :=
+  fromBlocks ((diagonal fun x => X) + U.map ⇑C) (V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+hd : C a * X + C b ∣ L.det
+hroot : (E t) (C a * X + C b) = 0
+hsing : (L.map ⇑(E t)).det = 0
+J : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] := fromBlocks (1 + X • U.map ⇑C) (X • V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+d : Fin r ⊕ Fin k → K := (fun x => s) ⊕ᵥ fun x => 1
+i : Fin r
+⊢ f (U i i) * s = s * f (U i i)
+Submitted.lean:336:6: error: unsolved goals
+case neg
+ι : Type
+r k : ℕ
+a b : MvPolynomial ι ℝ
+hab : IsRelPrime a b
+ha : a ≠ 0
+hb : b ≠ 0
+U : Matrix (Fin r) (Fin r) (MvPolynomial ι ℝ)
+V : Matrix (Fin r) (Fin k) (MvPolynomial ι ℝ)
+T : Matrix (Fin k) (Fin r) (MvPolynomial ι ℝ)
+W : Matrix (Fin k) (Fin k) (MvPolynomial ι ℝ)
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {c : R}, c ≠ 0 → f c ≠ 0
+hfa : f a ≠ 0
+hfb : f b ≠ 0
+t : K := -f b / f a
+s : K := -f a / f b
+hst : s * t = 1
+E : K → R[X] →+* K := fun z => eval₂RingHom f z
+L : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] :=
+  fromBlocks ((diagonal fun x => X) + U.map ⇑C) (V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+hd : C a * X + C b ∣ L.det
+hroot : (E t) (C a * X + C b) = 0
+hsing : (L.map ⇑(E t)).det = 0
+J : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] := fromBlocks (1 + X • U.map ⇑C) (X • V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+d : Fin r ⊕ Fin k → K := (fun x => s) ⊕ᵥ fun x => 1
+i j : Fin r
+h : ¬i = j
+⊢ f (U i j) * s = s * f (U i j)
+Submitted.lean:338:4: error: unsolved goals
+case inl.inr
+ι : Type
+r k : ℕ
+a b : MvPolynomial ι ℝ
+hab : IsRelPrime a b
+ha : a ≠ 0
+hb : b ≠ 0
+U : Matrix (Fin r) (Fin r) (MvPolynomial ι ℝ)
+V : Matrix (Fin r) (Fin k) (MvPolynomial ι ℝ)
+T : Matrix (Fin k) (Fin r) (MvPolynomial ι ℝ)
+W : Matrix (Fin k) (Fin k) (MvPolynomial ι ℝ)
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {c : R}, c ≠ 0 → f c ≠ 0
+hfa : f a ≠ 0
+hfb : f b ≠ 0
+t : K := -f b / f a
+s : K := -f a / f b
+hst : s * t = 1
+E : K → R[X] →+* K := fun z => eval₂RingHom f z
+L : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] :=
+  fromBlocks ((diagonal fun x => X) + U.map ⇑C) (V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+hd : C a * X + C b ∣ L.det
+hroot : (E t) (C a * X + C b) = 0
+hsing : (L.map ⇑(E t)).det = 0
+J : Matrix (Fin r ⊕ Fin k) (Fin r ⊕ Fin k) R[X] := fromBlocks (1 + X • U.map ⇑C) (X • V.map ⇑C) (T.map ⇑C) (W.map ⇑C)
+d : Fin r ⊕ Fin k → K := (fun x => s) ⊕ᵥ fun x => 1
+i : Fin r
+j : Fin k
+⊢ f (V i j) * s = s * f (V i j)
+Submitted.lean:334:26: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, L, E, d, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply, mul_add, hst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:336:43: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, L, E, d, Matrix.diagonal, h, Ne.symm h, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:336:64: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, L, E, d, Matrix.diagonal, Matrix.one_apply, h, Matrix.smul_apply, smul_eq_mul, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:357:21: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, ev, h, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

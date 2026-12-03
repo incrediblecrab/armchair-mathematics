@@ -1,0 +1,107 @@
+Submitted.lean:489:8: error: unsolved goals
+case «0»
+B : Type u_1
+inst✝¹ : CommRing B
+inst✝ : IsDomain B
+u : ℕ → B
+hu : ∀ (k : ℕ), u k * (↑k + 1) = 1
+p q s : MvPolynomial (Fin 2) B
+hdiv : (pderiv 0) p + (pderiv 1) q = 0
+hs : p * (pderiv 0) s + q * (pderiv 1) s = 1
+h : MvPolynomial (Fin 2) B
+hx : (pderiv 0) h = -q
+hy : (pderiv 1) h = p
+f : MvPolynomial (Fin 2) B
+k : ℕ
+ih :
+  ∀ m < k,
+    ∀ (a : MvPolynomial (Fin 2) B),
+      a.totalDegree = m → p * (pderiv 0) a + q * (pderiv 1) a = 0 → ∃ F, a = (Polynomial.aeval h) F
+a : MvPolynomial (Fin 2) B
+ha : a.totalDegree = k
+hDa : p * (pderiv 0) a + q * (pderiv 1) a = 0
+g : MvPolynomial (Fin 2) B
+gx : (pderiv 0) a = -q * g
+gy : (pderiv 1) a = p * g
+hDg : p * (pderiv 0) g + q * (pderiv 1) g = 0
+F : Polynomial B
+hF : g = (Polynomial.aeval h) F
+G : Polynomial B
+hG : Polynomial.derivative G = F
+r : MvPolynomial (Fin 2) B := a - (Polynomial.aeval h) G
+⊢ (pderiv ⟨0, ⋯⟩) a - (pderiv ⟨0, ⋯⟩) h * g = 0
+Submitted.lean:490:8: error: unsolved goals
+case «1»
+B : Type u_1
+inst✝¹ : CommRing B
+inst✝ : IsDomain B
+u : ℕ → B
+hu : ∀ (k : ℕ), u k * (↑k + 1) = 1
+p q s : MvPolynomial (Fin 2) B
+hdiv : (pderiv 0) p + (pderiv 1) q = 0
+hs : p * (pderiv 0) s + q * (pderiv 1) s = 1
+h : MvPolynomial (Fin 2) B
+hx : (pderiv 0) h = -q
+hy : (pderiv 1) h = p
+f : MvPolynomial (Fin 2) B
+k : ℕ
+ih :
+  ∀ m < k,
+    ∀ (a : MvPolynomial (Fin 2) B),
+      a.totalDegree = m → p * (pderiv 0) a + q * (pderiv 1) a = 0 → ∃ F, a = (Polynomial.aeval h) F
+a : MvPolynomial (Fin 2) B
+ha : a.totalDegree = k
+hDa : p * (pderiv 0) a + q * (pderiv 1) a = 0
+g : MvPolynomial (Fin 2) B
+gx : (pderiv 0) a = -q * g
+gy : (pderiv 1) a = p * g
+hDg : p * (pderiv 0) g + q * (pderiv 1) g = 0
+F : Polynomial B
+hF : g = (Polynomial.aeval h) F
+G : Polynomial B
+hG : Polynomial.derivative G = F
+r : MvPolynomial (Fin 2) B := a - (Polynomial.aeval h) G
+⊢ (pderiv ⟨1, ⋯⟩) a - (pderiv ⟨1, ⋯⟩) h * g = 0
+Submitted.lean:489:43: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hG, ← hF, gx, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:489:57: warning: This simp argument is unused:
+  gx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hx, hG, ← hF, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:489:61: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hx, hG, ← hF, gx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:490:43: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hG, ← hF, gy, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:490:57: warning: This simp argument is unused:
+  gy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hy, hG, ← hF, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:490:61: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r, map_sub, pl_chain, hy, hG, ← hF, gy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

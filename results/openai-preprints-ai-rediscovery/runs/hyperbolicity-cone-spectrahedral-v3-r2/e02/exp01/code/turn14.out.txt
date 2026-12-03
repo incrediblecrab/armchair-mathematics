@@ -1,0 +1,25 @@
+Submitted.lean:32:2: error: Tactic `apply` failed: could not unify the conclusion of `@MvPolynomial.funext`
+  ?p = ?q
+with the goal
+  ((g %ₘ h).coeff n).coeff m✝ = ((AddMonoidAlgebra.coeff 0) n).coeff m✝
+
+Note: The full type of `@MvPolynomial.funext` is
+  ∀ {R : Type ?u.36} [inst : CommRing R] [IsDomain R] [Infinite R] {σ : Type ?u.35} {p q : MvPolynomial σ R},
+    (∀ (x : σ → R), (MvPolynomial.eval x) p = (MvPolynomial.eval x) q) → p = q
+
+σ : Type
+h g : (MvPolynomial σ ℝ)[X]
+hm : h.Monic
+hs : ∀ (y : σ → ℝ), Polynomial.map (MvPolynomial.eval y) h ∣ Polynomial.map (MvPolynomial.eval y) g
+n : ℕ
+m✝ : σ →₀ ℕ
+⊢ ((g %ₘ h).coeff n).coeff m✝ = ((AddMonoidAlgebra.coeff 0) n).coeff m✝
+MvPolynomial.optionEquivLeft.{u, v} (R : Type u) (S₁ : Type v) [CommSemiring R] :
+  MvPolynomial (Option S₁) R ≃ₐ[R] Polynomial (MvPolynomial S₁ R)
+Polynomial.natDegree_le_of_degree_le.{u} {R : Type u} [Semiring R] {p : Polynomial R} {n : ℕ} :
+  p.degree ≤ ↑n → p.natDegree ≤ n
+Polynomial.natDegree_mul.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : Polynomial R} (hp : p ≠ 0)
+  (hq : q ≠ 0) : (p * q).natDegree = p.natDegree + q.natDegree
+Polynomial.natDegree_sum_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] (f : ι → Polynomial S) :
+  (∑ i ∈ s, f i).natDegree ≤ Finset.fold max 0 (Polynomial.natDegree ∘ f) s
+[exit 1]

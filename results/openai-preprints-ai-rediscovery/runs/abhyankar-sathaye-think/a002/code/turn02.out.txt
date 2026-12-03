@@ -1,0 +1,81 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:44:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:73:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [h] at hp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:183:11: error: unsolved goals
+n : ℕ
+hn : 1 ≤ n
+F : MvPolynomial (Fin n) ℂ
+e : (MvPolynomial (Fin n) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ] MvPolynomial (Fin (n - 1)) ℂ
+Y : Fin (n - 1) → MvPolynomial (Fin n) ℂ
+hY : ∀ (i : Fin (n - 1)), e ((Ideal.Quotient.mk (Ideal.span {F})) (Y i)) = X i
+m : ℕ
+A : Type := MvPolynomial (Fin n) ℂ
+B : Type := MvPolynomial (Fin (n - 1)) ℂ
+q : A →ₐ[ℂ] A ⧸ Ideal.span {F} := Ideal.Quotient.mkₐ ℂ (Ideal.span {F})
+π : A →ₐ[ℂ] B := (↑e).comp q
+hπY : ∀ (i : Fin (n - 1)), π (Y i) = X i
+hker : ∀ (p : A), π p = 0 ↔ F ∣ p
+hπF : π F = 0
+hne : F ≠ 0
+s : B →ₐ[ℂ] A := aeval Y
+hs : π.comp s = AlgHom.id ℂ B
+hs' : ∀ (b : B), π (s b) = b
+r : A →ₐ[ℂ] A := s.comp π
+hrF : r F = 0
+hdiv : ∀ (p : A), F ∣ p - r p
+freeD : ∀ (k : ℕ) (v : Fin k → MvPolynomial (Fin k) ℂ), ∃ d, ∀ (i : Fin k), d (X i) = v i
+g : Fin n → MvPolynomial (Fin n) ℂ
+hg : ∀ (i : Fin n), X i - r (X i) = F * g i
+N : Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ)
+hN : ∀ (i : Fin n), N (X i) = g i
+c : ℂ
+⊢ F ^ 2 ∣ F * N ((algebraMap ℂ A) c)
+Submitted.lean:214:13: error: unsolved goals
+n : ℕ
+hn : 1 ≤ n
+F : MvPolynomial (Fin n) ℂ
+e : (MvPolynomial (Fin n) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ] MvPolynomial (Fin (n - 1)) ℂ
+Y : Fin (n - 1) → MvPolynomial (Fin n) ℂ
+hY : ∀ (i : Fin (n - 1)), e ((Ideal.Quotient.mk (Ideal.span {F})) (Y i)) = X i
+m : ℕ
+A : Type := MvPolynomial (Fin n) ℂ
+B : Type := MvPolynomial (Fin (n - 1)) ℂ
+q : A →ₐ[ℂ] A ⧸ Ideal.span {F} := Ideal.Quotient.mkₐ ℂ (Ideal.span {F})
+π : A →ₐ[ℂ] B := (↑e).comp q
+hπY : ∀ (i : Fin (n - 1)), π (Y i) = X i
+hker : ∀ (p : A), π p = 0 ↔ F ∣ p
+hπF : π F = 0
+hne : F ≠ 0
+s : B →ₐ[ℂ] A := aeval Y
+hs : π.comp s = AlgHom.id ℂ B
+hs' : ∀ (b : B), π (s b) = b
+r : A →ₐ[ℂ] A := s.comp π
+hrF : r F = 0
+hdiv : ∀ (p : A), F ∣ p - r p
+freeD : ∀ (k : ℕ) (v : Fin k → MvPolynomial (Fin k) ℂ), ∃ d, ∀ (i : Fin k), d (X i) = v i
+g : Fin n → MvPolynomial (Fin n) ℂ
+hg : ∀ (i : Fin n), X i - r (X i) = F * g i
+N : Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ)
+hN : ∀ (i : Fin n), N (X i) = g i
+taylor : ∀ (p : A), F ^ 2 ∣ p - r p - F * N p
+hNF : π (N F) = 1
+j : Fin (n - 1)
+b : Derivation ℂ (MvPolynomial (Fin (n - 1)) ℂ) (MvPolynomial (Fin (n - 1)) ℂ)
+hb : ∀ (i : Fin (n - 1)), b (X i) = if i = j then 1 else 0
+t : Derivation ℂ (MvPolynomial (Fin n) ℂ) (MvPolynomial (Fin n) ℂ)
+ht : ∀ (i : Fin n), t (X i) = s (b (π (X i)))
+c : ℂ
+⊢ π (t ((algebraMap ℂ A) c)) = b ((algebraMap ℂ B) c)
+[exit 1]

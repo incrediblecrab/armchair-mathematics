@@ -1,0 +1,34 @@
+Submitted.lean:181:51: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.563 ((aeval y) h)
+in the target expression
+  (T3 (ψ y) (ψ ((aeval y) h) + ψ l * ψ z) (ψ X)) p = (T3 f g X) p
+
+k : Type u_1
+inst✝ : Field k
+f g : k[X][X][X]
+a : k
+hf : ∀ (q : k[X]), (aeval ((spec a) f)) q = 0 → q = 0
+h : k[X]
+hg : (spec a) g = (aeval ((spec a) f)) h
+l : k[X][X][X] := X - C ((algebraMap k k[X][X]) a)
+y : k[X][X][X] := C (C X)
+z : k[X][X][X] := C X
+hr : (g - (aeval f) h).IsRoot ((algebraMap k k[X][X]) a)
+g' : k[X][X][X]
+hG : g - (aeval f) h = l * g'
+hg' : (aeval f) h + l * g' = g
+ψ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 f g' X
+hy : ψ y = f
+hz : ψ z = g'
+hu : ψ X = X
+hl : ψ l = l
+hla : (spec a) l = 0
+θ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 y ((aeval y) h + l * z) X
+p : k[X][X][X]
+⊢ (T3 (ψ y) (ψ ((aeval y) h) + ψ l * ψ z) (ψ X)) p = (T3 f g X) p
+Submitted.lean:180:10: error: Type mismatch
+  map3 ?m.499 y ((aeval y) h + l * z) X p
+[Error pretty printing: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+[exit 1]

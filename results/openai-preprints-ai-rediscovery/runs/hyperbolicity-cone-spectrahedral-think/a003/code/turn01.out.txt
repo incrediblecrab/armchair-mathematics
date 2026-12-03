@@ -1,0 +1,129 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:336:14: error: unsolved goals
+case pos
+ι : Type
+m n : ℕ
+a b : MvPolynomial ι ℝ
+ha : a ≠ 0
+hab : IsRelPrime a b
+U : Matrix (Fin m) (Fin m) (MvPolynomial ι ℝ)
+V : Matrix (Fin m) (Fin n) (MvPolynomial ι ℝ)
+T : Matrix (Fin n) (Fin m) (MvPolynomial ι ℝ)
+W : Matrix (Fin n) (Fin n) (MvPolynomial ι ℝ)
+hb : ¬b = 0
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {r : R}, r ≠ 0 → f r ≠ 0
+z : K := -f b / f a
+y : K := -f a / f b
+hyz : y * z = 1
+g : K → Polynomial R →+* K := fun t => Polynomial.eval₂RingHom f t
+gC : ∀ (t : K) (r : R), (g t) (Polynomial.C r) = f r
+gX : ∀ (t : K), (g t) Polynomial.X = t
+L : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (Polynomial.X • 1 + U.map ⇑Polynomial.C) (V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+hd : Polynomial.C a * Polynomial.X + Polynomial.C b ∣ L.det
+hroot : (g z) L.det = 0
+H : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (1 + Polynomial.X • U.map ⇑Polynomial.C) (Polynomial.X • V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+i j : Fin m
+hij : i = j
+⊢ f (U j j) * y = y * f (U j j)
+
+case neg
+ι : Type
+m n : ℕ
+a b : MvPolynomial ι ℝ
+ha : a ≠ 0
+hab : IsRelPrime a b
+U : Matrix (Fin m) (Fin m) (MvPolynomial ι ℝ)
+V : Matrix (Fin m) (Fin n) (MvPolynomial ι ℝ)
+T : Matrix (Fin n) (Fin m) (MvPolynomial ι ℝ)
+W : Matrix (Fin n) (Fin n) (MvPolynomial ι ℝ)
+hb : ¬b = 0
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {r : R}, r ≠ 0 → f r ≠ 0
+z : K := -f b / f a
+y : K := -f a / f b
+hyz : y * z = 1
+g : K → Polynomial R →+* K := fun t => Polynomial.eval₂RingHom f t
+gC : ∀ (t : K) (r : R), (g t) (Polynomial.C r) = f r
+gX : ∀ (t : K), (g t) Polynomial.X = t
+L : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (Polynomial.X • 1 + U.map ⇑Polynomial.C) (V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+hd : Polynomial.C a * Polynomial.X + Polynomial.C b ∣ L.det
+hroot : (g z) L.det = 0
+H : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (1 + Polynomial.X • U.map ⇑Polynomial.C) (Polynomial.X • V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+i j : Fin m
+hij : ¬i = j
+⊢ f (U i j) * y = y * f (U i j)
+Submitted.lean:341:14: error: unsolved goals
+case inl.inr
+ι : Type
+m n : ℕ
+a b : MvPolynomial ι ℝ
+ha : a ≠ 0
+hab : IsRelPrime a b
+U : Matrix (Fin m) (Fin m) (MvPolynomial ι ℝ)
+V : Matrix (Fin m) (Fin n) (MvPolynomial ι ℝ)
+T : Matrix (Fin n) (Fin m) (MvPolynomial ι ℝ)
+W : Matrix (Fin n) (Fin n) (MvPolynomial ι ℝ)
+hb : ¬b = 0
+R : Type := MvPolynomial ι ℝ
+K : Type := FractionRing R
+f : R →+* K := algebraMap R K
+hf : ∀ {r : R}, r ≠ 0 → f r ≠ 0
+z : K := -f b / f a
+y : K := -f a / f b
+hyz : y * z = 1
+g : K → Polynomial R →+* K := fun t => Polynomial.eval₂RingHom f t
+gC : ∀ (t : K) (r : R), (g t) (Polynomial.C r) = f r
+gX : ∀ (t : K), (g t) Polynomial.X = t
+L : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (Polynomial.X • 1 + U.map ⇑Polynomial.C) (V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+hd : Polynomial.C a * Polynomial.X + Polynomial.C b ∣ L.det
+hroot : (g z) L.det = 0
+H : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) (Polynomial R) :=
+  Matrix.fromBlocks (1 + Polynomial.X • U.map ⇑Polynomial.C) (Polynomial.X • V.map ⇑Polynomial.C) (T.map ⇑Polynomial.C)
+    (W.map ⇑Polynomial.C)
+i : Fin m
+j : Fin n
+⊢ f (V i j) * y = y * f (V i j)
+Submitted.lean:339:12: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, L, Matrix.diagonal_mul, Matrix.map_apply, Matrix.fromBlocks, Matrix.add_apply, Matrix.smul_apply,
+    smul_eq_mul, hij, gC, gX, mul_add, hyz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:368:56: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, Matrix.map_apply, Matrix.fromBlocks, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, hij, evC, evX]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

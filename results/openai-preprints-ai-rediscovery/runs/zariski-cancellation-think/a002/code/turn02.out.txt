@@ -1,0 +1,79 @@
+Submitted.lean:310:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:309:4: error: Alternative `ind` has not been provided
+Submitted.lean:355:45: error: Ambiguous term
+  aeval_X
+Possible interpretations:
+  Polynomial.aeval_X : ∀ (x : ?m.320), (Polynomial.aeval x) Polynomial.X = x
+  
+  MvPolynomial.aeval_X : ∀ (f : ?m.321 → ?m.320) (s : ?m.321), (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Submitted.lean:359:17: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.356[X]
+  
+  MvPolynomial.X : ?m.357 → MvPolynomial ?m.357 ?m.356
+Submitted.lean:360:32: error: unsolved goals
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : CharZero A
+inst✝² : Algebra ℂ A
+inst✝¹ : CommRing B
+inst✝ : Algebra ℂ B
+e : A[X] ≃ₐ[ℂ] B[X]
+hB : ∀ (b : B), ∃ d, derivative (e.symm (Polynomial.C b)) = e.symm (Polynomial.C d)
+F : B →ₐ[ℂ] A[X] := (↑e.symm).comp CAlgHom
+u : B
+hu : derivative (e.symm (Polynomial.C u)) = 1
+d : B
+hd : derivative (e.symm Polynomial.X) = e.symm (Polynomial.C d)
+p : B
+hp : derivative (e.symm (Polynomial.C p)) = e.symm (Polynomial.C d)
+H : B[X] ≃ₐ[ℂ] A[X] := (AlgEquiv.restrictScalars ℂ (algEquivAevalXAddC (u - p))).trans e.symm
+hx : H Polynomial.X = e.symm Polynomial.X + (e.symm (Polynomial.C u) - e.symm (Polynomial.C p))
+hder : derivative (H Polynomial.X) = 1
+r : A[X] := H Polynomial.X - sorry
+⊢ 1 - derivative (sorry ()) = 0
+Submitted.lean:362:18: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.388[X]
+  
+  MvPolynomial.X : ?m.389 → MvPolynomial ?m.389 ?m.388
+Submitted.lean:362:22: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.393 A
+Submitted.lean:363:18: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.411[X]
+  
+  MvPolynomial.X : ?m.412 → MvPolynomial ?m.412 ?m.411
+Submitted.lean:363:22: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.416 A
+Submitted.lean:365:28: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.477[X]
+  
+  MvPolynomial.X : ?m.478 → MvPolynomial ?m.478 ?m.477
+Submitted.lean:366:54: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.493[X]
+  
+  MvPolynomial.X : ?m.494 → MvPolynomial ?m.494 ?m.493
+Submitted.lean:367:58: error: Ambiguous term
+  aeval_X
+Possible interpretations:
+  Polynomial.aeval_X : ∀ (x : ?m.517), (Polynomial.aeval x) Polynomial.X = x
+  
+  MvPolynomial.aeval_X : ∀ (f : ?m.518 → ?m.517) (s : ?m.518), (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+[exit 1]

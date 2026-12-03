@@ -1,0 +1,56 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:216:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:303:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 - (Matrix.toLin' M) z 0 ^ 2 - (Matrix.toLin' M) z 1 ^ 2
+in the target expression
+  F (a * z 0 + b * z 1) * ENNReal.ofReal (1 / (Real.pi * √(1 - z 0 ^ 2 - z 1 ^ 2))) =
+    F (a * z 0 + b * z 1) * ENNReal.ofReal (1 / (Real.pi * √(1 - (a * z 0 + b * z 1) ^ 2 - (Matrix.toLin' M) z 1 ^ 2)))
+
+a b : ℝ
+hab : a ^ 2 + b ^ 2 = 1
+F : ℝ → ℝ≥0∞
+hF : Measurable F
+M : Matrix (Fin 2) (Fin 2) ℝ := !![a, b; -b, a]
+hdet : M.det = 1
+hmp : MeasurePreserving (⇑(Matrix.toLin' M)) volume volume
+G : VoxelPlane → ℝ≥0∞ := fun z => F (z 0) * capRadialWeight z
+hG : Measurable G
+z : VoxelPlane
+h0 : (Matrix.toLin' M) z 0 = a * z 0 + b * z 1
+h1 : (Matrix.toLin' M) z 1 = -b * z 0 + a * z 1
+hs : (Matrix.toLin' M) z 0 ^ 2 + (Matrix.toLin' M) z 1 ^ 2 = z 0 ^ 2 + z 1 ^ 2
+⊢ F (a * z 0 + b * z 1) * ENNReal.ofReal (1 / (Real.pi * √(1 - z 0 ^ 2 - z 1 ^ 2))) =
+    F (a * z 0 + b * z 1) * ENNReal.ofReal (1 / (Real.pi * √(1 - (a * z 0 + b * z 1) ^ 2 - (Matrix.toLin' M) z 1 ^ 2)))
+[exit 1]

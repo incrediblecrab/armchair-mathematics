@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` is proved. Lean verified `BlockAmplifier.notP_of_fixed_point`: for \(H_f(t)=\sum_S\widehat f(S)t^{|S|}\), a single Boolean \(f\) with an interior fixed point \(H_f(t)=t\) and \(|H_f'(t)|>\sqrt{\deg(f)}\) implies `¬ P`.
+
+The verified proof closes the biased-to-uniform gap. After \(k\) disjoint block iterations, the derivative at \(t\) is \(H_f'(t)^k\) and the degree is at most \(\deg(f)^k\). `BiasTransfer.uniform_witness` then gives a uniform Boolean restriction, up to output negation, whose singleton sum is at least \((1-|t|)|H_f'(t)|^k\) without increasing degree. The factor \(1-|t|\) is paid only once.
+
+What remains for this route is an actual Boolean gate satisfying the strict inequality. The next search target is degree five on 12 inputs: screen candidate diagonals for an interior fixed point with \(H_f'(t)^2>5\), then certify a realizing truth table whose Fourier coefficients vanish above level five. A diagonal alone is not a counterexample.

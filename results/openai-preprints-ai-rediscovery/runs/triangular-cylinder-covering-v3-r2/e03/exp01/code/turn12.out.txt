@@ -1,0 +1,74 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:7: error(lean.unknownIdentifier): Unknown constant `Real.arcsin_eq_integral`
+Submitted.lean:208:7: error(lean.unknownIdentifier): Unknown constant `Real.integral_inv_sqrt_one_sub_sq`
+Real.hasDerivAt_arcsin {x : ℝ} (h₁ : x ≠ -1) (h₂ : x ≠ 1) : HasDerivAt Real.arcsin (1 / √(1 - x ^ 2)) x
+intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E} (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))
+  (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hint : IntervalIntegrable f' volume a b) :
+  ∫ (y : ℝ) in a..b, f' y = f b - f a
+intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E} (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))
+  (hderiv : ∀ x ∈ Ioo a b, HasDerivWithinAt f (f' x) (Ioi x) x) (f'int : IntervalIntegrable f' volume a b) :
+  ∫ (y : ℝ) in a..b, f' y = f b - f a
+Submitted.lean:212:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_eq_sub_of_hasDerivAt_of_nonneg`
+intervalIntegral.integral_comp_div.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ} (f : ℝ → E)
+  (hc : c ≠ 0) : ∫ (x : ℝ) in a..b, f (x / c) = c • ∫ (x : ℝ) in a / c..b / c, f x
+intervalIntegral.integral_comp_mul_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ}
+  (f : ℝ → E) (hc : c ≠ 0) : ∫ (x : ℝ) in a..b, f (c * x) = c⁻¹ • ∫ (x : ℝ) in c * a..c * b, f x
+intervalIntegral.integral_comp_add_mul.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ}
+  (f : ℝ → E) (hc : c ≠ 0) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d + c * x) = c⁻¹ • ∫ (x : ℝ) in d + c * a..d + c * b, f x
+Submitted.lean:216:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_Ioo_eq_Icc`
+MeasureTheory.integral_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) (hf : Integrable f (μ.prod ν)) : ∫ (z : α × β), f z ∂μ.prod ν = ∫ (x : α), ∫ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+MeasureTheory.MeasurePreserving.integral_comp.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {β : Type u_6} {x✝ : MeasurableSpace β} {f : α → β}
+  {ν : Measure β} (h₁ : MeasurePreserving f μ ν) (h₂ : MeasurableEmbedding f) (g : β → G) :
+  ∫ (x : α), g (f x) ∂μ = ∫ (y : β), g y ∂ν
+Submitted.lean:220:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.prod_shear`
+MeasureTheory.measurePreserving_prod_add.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [ν.IsAddLeftInvariant] :
+  MeasurePreserving (fun z => (z.1, z.1 + z.2)) (μ.prod ν) (μ.prod ν)
+Real.map_matrix_volume_pi_eq_smul_volume_pi.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (hM : M.det ≠ 0) : Measure.map (⇑(Matrix.toLin' M)) volume = ENNReal.ofReal |M.det⁻¹| • volume
+MeasureTheory.volume_preserving_finTwoArrow.{u} (α : Type u) [MeasureSpace α] [SigmaFinite volume] :
+  MeasurePreserving (⇑MeasurableEquiv.finTwoArrow) volume volume
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown constant `ENNReal.ofReal_integral_eq_lintegral_ofReal`
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ℝ≥0∞) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.withDensity_apply`
+[exit 1]

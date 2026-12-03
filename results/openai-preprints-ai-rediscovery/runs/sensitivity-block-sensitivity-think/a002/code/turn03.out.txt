@@ -1,0 +1,46 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:256:37: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:268:22: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:319:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:405:4: error: Type mismatch
+  sc_charge (existsA i hi) (single i hi)
+has type
+  {y | ¬A i y}.card ≤ {y | A i y ∧ ∃ i_1, ¬A i (scStep y i_1)}.card
+but is expected to have type
+  {y ∈ U | ¬A i y}.card ≤ (Finset.filter (S i) U).card
+Submitted.lean:407:45: error: Application type mismatch: The argument
+  charge
+has type
+  ∀ i ∈ C, {y ∈ U | ¬A i y}.card ≤ (Finset.filter (S i) U).card
+but is expected to have type
+  ∀ i ∈ C, {y ∈ U | ¬A i y}.card ≤ (Finset.filter (S i) U).card
+in the application
+  sc_tally C U A S k hU charge
+Submitted.lean:427:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

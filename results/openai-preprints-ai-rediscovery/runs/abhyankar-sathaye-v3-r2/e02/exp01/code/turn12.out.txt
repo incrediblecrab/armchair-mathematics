@@ -1,0 +1,34 @@
+Submitted.lean:183:42: error: unexpected token ':='; expected ')', ',' or ':'
+Submitted.lean:183:40: error: Application type mismatch: The argument
+  k[X][X]
+has type
+  Type u_1
+but is expected to have type
+  k[X][X][X] →ₐ[k] ?m.478
+in the application
+  map_shear k[X][X]
+Submitted.lean:164:2: error: unsolved goals
+case inr.refine_2
+k : Type u_1
+inst✝ : Field k
+f g : k[X][X][X]
+a : k
+hf : ∀ (q : k[X]), (aeval ((spec a) f)) q = 0 → q = 0
+h : k[X]
+hg : (spec a) g = (aeval ((spec a) f)) h
+l : k[X][X][X] := X - C ((algebraMap k k[X][X]) a)
+y : k[X][X][X] := C (C X)
+z : k[X][X][X] := C X
+hr : (g - (aeval f) h).IsRoot ((algebraMap k k[X][X]) a)
+g' : k[X][X][X]
+hG : g - (aeval f) h = l * g'
+hg' : (aeval f) h + l * g' = g
+ψ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 f g' X
+hy : ψ y = f
+hz : ψ z = g'
+hu : ψ X = X
+hl : ψ l = l
+hla : (spec a) l = 0
+θ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 y ((aeval y) h + l * z) X
+⊢ ∀ (p : k[X][X][X]), (spec a) ((T3 f g X) p) = 0 → (spec a) (θ p) = 0
+[exit 1]

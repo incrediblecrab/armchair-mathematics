@@ -1,0 +1,34 @@
+Submitted.lean:136:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?φ ((T3 ?f ?g ?u) ?p)
+in the target expression
+  ψ ((T3 y ((aeval y) h + l * z) X) p) = (T3 f g X) p
+
+case inr.refine_1
+k : Type u_1
+inst✝ : Field k
+f g : k[X][X][X]
+a : k
+hf : ∀ (q : k[X]), (aeval ((spec a) f)) q = 0 → q = 0
+h : k[X]
+hg : (spec a) g = (aeval ((spec a) f)) h
+l : k[X][X][X] := X - C ((algebraMap k k[X][X]) a)
+y : k[X][X][X] := C (C X)
+z : k[X][X][X] := C X
+hr : (g - (aeval f) h).IsRoot ((algebraMap k k[X][X]) a)
+g' : k[X][X][X]
+hG : g - (aeval f) h = l * g'
+hg' : (aeval f) h + l * g' = g
+ψ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 f g' X
+hy : ψ y = f
+hz : ψ z = g'
+hu : ψ X = X
+hl : ψ l = l
+hla : (spec a) l = 0
+θ : k[X][X][X] →ₐ[k] k[X][X][X] := T3 y ((aeval y) h + l * z) X
+p : k[X][X][X]
+⊢ ψ ((T3 y ((aeval y) h + l * z) X) p) = (T3 f g X) p
+Submitted.lean:190:0: error: Unexpected name `Problem` after `end`: The current section is unnamed
+
+Hint: Delete the name `Problem` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵P̵r̵o̵b̵l̵e̵m̵
+[exit 1]

@@ -1,0 +1,59 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact Eq.symm (MvPolynomial.IsHomogeneous.degree_eq_sum_deg_support h hm)
+Submitted.lean:284:4: warning: Unused tactic linter: `simpa [Finsupp.weight_apply, Finsupp.sum] using h m hm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:285:4: warning: Unused tactic linter: `simpa [Finsupp.weight_apply, Finsupp.sum] using
+  h m (MvPolynomial.mem_support_iff.mp hm)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:286:4: warning: Unused tactic linter: `exact (Finsupp.degree_apply m).symm.trans (h m hm)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:73: error: unsolved goals
+ι : Type
+p : MvPolynomial ι ℝ
+a b : ι → ℂ
+z : ℂ
+⊢ ∑ x ∈ p.support, ↑(p.coeff x) * eval z (∏ i ∈ x.support, (C (a i) * X + C (b i)) ^ x i) =
+    ∑ x ∈ p.support, ↑(p.coeff x) * ∏ i ∈ x.support, (a i * z + b i) ^ x i
+Submitted.lean:333:4: error: Type mismatch: After simplification, term
+  Continuous.add (ih n) (jh n)
+ has type
+  @Continuous U ℂ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun u => (MvPolynomial.eval₂ (C.comp Complex.ofRealHom) (fun i => C (a u i) * X + C (b u i)) p).coeff n) +
+      fun u => (MvPolynomial.eval₂ (C.comp Complex.ofRealHom) (fun i => C (a u i) * X + C (b u i)) q).coeff n)
+but is expected to have type
+  @Continuous U ℂ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun u =>
+    (MvPolynomial.eval₂ (C.comp Complex.ofRealHom) (fun i => C (a u i) * X + C (b u i)) p).coeff n +
+      (MvPolynomial.eval₂ (C.comp Complex.ofRealHom) (fun i => C (a u i) * X + C (b u i)) q).coeff n
+MvPolynomial.eval₂_eq_eval_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (p : MvPolynomial σ R) :
+  MvPolynomial.eval₂ f g p = (MvPolynomial.eval g) ((MvPolynomial.map f) p)
+MvPolynomial.IsHomogeneous.eval_smul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {F : MvPolynomial σ R}
+  {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) : (MvPolynomial.eval (c • p)) F = c ^ d * (MvPolynomial.eval p) F
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → R[X] →+* R
+Metric.eventually_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {p : α → Prop} :
+  (∀ᶠ (y : α) in nhds x, p y) ↔ ∃ ε > 0, ∀ ⦃y : α⦄, dist y x < ε → p y
+isOpen_ne_fun.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+  {f g : Y → X} (hf : Continuous f) (hg : Continuous g) : IsOpen {y | f y ≠ g y}
+Continuous.exists_forall_ge.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] [Nonempty β] {f : β → α} (hf : Continuous f)
+  (hlim : Filter.Tendsto f (Filter.cocompact β) Filter.atBot) : ∃ x, ∀ (y : β), f y ≤ f x
+isCompact_univ.{u} {X : Type u} [TopologicalSpace X] [h : CompactSpace X] : IsCompact Set.univ
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.exists_isMaxOn`
+[exit 1]

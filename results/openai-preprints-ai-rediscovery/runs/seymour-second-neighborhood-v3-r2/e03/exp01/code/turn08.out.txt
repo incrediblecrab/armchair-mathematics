@@ -1,0 +1,26 @@
+Submitted.lean:296:8: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:1031:8: error: Type mismatch: After simplification, term
+  have this := hp i hi j hj hij;
+  this
+ has type
+  (targets s n i).card + 5 < (row s n i).card + (row s n (5 + j)).card
+but is expected to have type
+  ((countB (twoB e (5 + m) i) (5 + m)).toNat + 5) % 32 <
+    ((countB (e i) (5 + m)).toNat + (countB (e (5 + j)) (5 + m)).toNat) % 32
+Try this:
+  [apply] exact { timeout := 10, trimProofs := true, binaryProofs := true, acNf := false, andFlattening := true,
+    embeddedConstraintSubst := true, structures := true, fixedInt := true, enums := true, graphviz := false,
+    maxSteps := Lean.Meta.Simp.defaultMaxSteps, shortCircuit := false,
+    solverMode := Lean.Elab.Tactic.BVDecide.SolverMode.proof, uf := false, cegarRounds := 64 }
+⊢ Lean.Elab.Tactic.BVDecide.BVDecideConfig
+Submitted.lean:1048:43: error: `kernel` is not a field of structure `Lean.Elab.Tactic.BVDecide.BVDecideConfig`
+Submitted.lean:1048:43: error: `kernel` is not a field of structure `Lean.Elab.Tactic.BVDecide.BVDecideConfig`
+Submitted.lean:1048:43: error: `kernel` is not a field of structure `Lean.Elab.Tactic.BVDecide.BVDecideConfig`
+Submitted.lean:1048:43: error: `kernel` is not a field of structure `Lean.Elab.Tactic.BVDecide.BVDecideConfig`
+Submitted.lean:1048:43: error: `kernel` is not a field of structure `Lean.Elab.Tactic.BVDecide.BVDecideConfig`
+[exit 1]

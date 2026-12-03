@@ -1,0 +1,393 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:682:17: error: linarith failed to find a contradiction
+S : Set ↥RealL2
+b : ℕ
+hb : DoublingAtMost S b
+T : Finset ↑S
+h : ↑S → ℝ
+hh : ∀ (x y : ↑S), h x - h y ≤ dist x y
+m k : ℕ
+D : ℝ
+hD : 1 ≤ D
+g : ↑S → Fin k → ↑S → ℝ
+hg : ∀ a ∈ T, ∀ (c : Fin k) (x y : ↑S), g a c x - g a c y ≤ dist x y
+hloc :
+  ∀ a ∈ T, 0 < h a → ∀ x ∈ T, ∀ y ∈ T, dist x a ≤ h a / 8 → dist y a ≤ h a / 8 → ∃ c, dist x y ≤ D * |g a c x - g a c y|
+M : ℝ := 2 ^ m
+pow1 : ∀ (n : ℕ), 1 ≤ 2 ^ n
+hM : 1 ≤ M
+hM0 : 0 ≤ M
+I : Finset ↑S := {a ∈ T | 0 < h a}
+net :
+  ∀ B ⊆ I,
+    ∃ A ⊆ B,
+      (∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j) ∧ ∀ i ∈ B, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+A : Finset ↑S
+hAI : A ⊆ I
+sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j
+cov : ∀ i ∈ I, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+pos : ∀ a ∈ A, 0 < h a
+inT : ∀ a ∈ A, a ∈ T
+near : ↑S → ↑S → Prop := fun a j => h a ≤ 8 * h j ∧ h j ≤ 8 * h a ∧ dist a j ≤ 4 * M * (h a + h j)
+rev : ∀ (a j : ↑S), near a j → near j a
+count : ∀ a ∈ A, ∀ B ⊆ A, (Finset.filter (near a) B).card ≤ b ^ (m + 17)
+N : ℕ := b ^ (m + 17)
+color : ∀ B ⊆ A, ∃ col, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → near x y → col x ≠ col y
+col : ↑S → Fin (N + 1)
+good : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → near x y → col x ≠ col y
+w : ↑S → Option (Fin k) → ↑S → ℝ :=
+  fun a u z =>
+    match u with
+    | none => h a / 4 - dist z a
+    | some c => min (h a / 2 - dist z a) (h a / 4 + (g a c z - g a c a))
+wlip : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z v : ↑S), w a u z - w a u v ≤ dist z v
+supp : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z : ↑S), 0 < w a u z → dist z a < h a / 2
+V : Fin (N + 1) → Option (Fin k) → ↑S → Finset ℝ :=
+  fun t u z => insert 0 (Finset.image (fun j => w j u z) ({j ∈ A | col j = t}))
+memV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S) (v : ℝ), v ∈ V t u z ↔ v = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = v
+zeroV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), 0 ∈ V t u z
+G : Fin (N + 1) → Option (Fin k) → ↑S → ℝ := fun t u z => (V t u z).max' ⋯
+dom : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), ∀ v ∈ V t u z, v ≤ G t u z
+att : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), G t u z = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = G t u z
+glip : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (x y : ↑S), G t u x - G t u y ≤ dist x y
+single :
+  ∀ a ∈ A,
+    ∀ (z : ↑S),
+      (∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a) → ∀ (u : Option (Fin k)), G (col a) u z = max 0 (w a u z)
+F : Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ :=
+  fun c =>
+    match (motive := Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ) c with
+    | none => h
+    | some (t, u) => G t u
+x : ↑S
+hx : x ∈ T
+y : ↑S
+hy : y ∈ T
+hx0 : 0 < h x
+hxy : dist x y ≤ M * h x
+cheap : ∀ (v : ℝ), h x ≤ 32 * v → dist x y ≤ 32 * M * D * v
+large : ¬h x / 2 ≤ |h x - h y|
+bal : -(h x / 2) < h x - h y ∧ h x - h y < h x / 2
+a : ↑S
+ha : a ∈ A
+close : dist x a ≤ min (h x) (h a) / 64
+ha0 : 0 < h a
+tiny : dist x a ≤ h a / 64
+dx : dist x a ≤ h x / 64
+ax : h a - h x ≤ dist x a
+xa : h x ≤ 2 * h a
+ax' : h a ≤ 2 * h x
+z : ↑S
+zl : h x / 2 ≤ h z
+zu : h z ≤ 2 * h x
+zd : dist x z ≤ M * h x
+j : ↑S
+hj : j ∈ A
+hc : col j = col a
+hs : dist z j < h j / 2
+hne : ¬j = a
+jz : h j - h z ≤ dist z j
+a✝ : 8 * h j < h a
+⊢ False
+failed
+Submitted.lean:704:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G (col a) ?u x
+in the target expression
+  dist x y ≤ 32 * M * D * |G (col a) (some c) x - G (col a) (some c) y|
+
+case pos
+S : Set ↥RealL2
+b : ℕ
+hb : DoublingAtMost S b
+T : Finset ↑S
+h : ↑S → ℝ
+hh : ∀ (x y : ↑S), h x - h y ≤ dist x y
+m k : ℕ
+D : ℝ
+hD : 1 ≤ D
+g : ↑S → Fin k → ↑S → ℝ
+hg : ∀ a ∈ T, ∀ (c : Fin k) (x y : ↑S), g a c x - g a c y ≤ dist x y
+hloc :
+  ∀ a ∈ T, 0 < h a → ∀ x ∈ T, ∀ y ∈ T, dist x a ≤ h a / 8 → dist y a ≤ h a / 8 → ∃ c, dist x y ≤ D * |g a c x - g a c y|
+M : ℝ := 2 ^ m
+pow1 : ∀ (n : ℕ), 1 ≤ 2 ^ n
+hM : 1 ≤ M
+hM0 : 0 ≤ M
+I : Finset ↑S := {a ∈ T | 0 < h a}
+net :
+  ∀ B ⊆ I,
+    ∃ A ⊆ B,
+      (∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j) ∧ ∀ i ∈ B, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+A : Finset ↑S
+hAI : A ⊆ I
+sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j
+cov : ∀ i ∈ I, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+pos : ∀ a ∈ A, 0 < h a
+inT : ∀ a ∈ A, a ∈ T
+near : ↑S → ↑S → Prop := fun a j => h a ≤ 8 * h j ∧ h j ≤ 8 * h a ∧ dist a j ≤ 4 * M * (h a + h j)
+rev : ∀ (a j : ↑S), near a j → near j a
+count : ∀ a ∈ A, ∀ B ⊆ A, (Finset.filter (near a) B).card ≤ b ^ (m + 17)
+N : ℕ := b ^ (m + 17)
+color : ∀ B ⊆ A, ∃ col, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → near x y → col x ≠ col y
+col : ↑S → Fin (N + 1)
+good : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → near x y → col x ≠ col y
+w : ↑S → Option (Fin k) → ↑S → ℝ :=
+  fun a u z =>
+    match u with
+    | none => h a / 4 - dist z a
+    | some c => min (h a / 2 - dist z a) (h a / 4 + (g a c z - g a c a))
+wlip : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z v : ↑S), w a u z - w a u v ≤ dist z v
+supp : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z : ↑S), 0 < w a u z → dist z a < h a / 2
+V : Fin (N + 1) → Option (Fin k) → ↑S → Finset ℝ :=
+  fun t u z => insert 0 (Finset.image (fun j => w j u z) ({j ∈ A | col j = t}))
+memV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S) (v : ℝ), v ∈ V t u z ↔ v = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = v
+zeroV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), 0 ∈ V t u z
+G : Fin (N + 1) → Option (Fin k) → ↑S → ℝ := fun t u z => (V t u z).max' ⋯
+dom : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), ∀ v ∈ V t u z, v ≤ G t u z
+att : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), G t u z = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = G t u z
+glip : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (x y : ↑S), G t u x - G t u y ≤ dist x y
+single :
+  ∀ a ∈ A,
+    ∀ (z : ↑S),
+      (∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a) → ∀ (u : Option (Fin k)), G (col a) u z = max 0 (w a u z)
+F : Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ :=
+  fun c =>
+    match (motive := Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ) c with
+    | none => h
+    | some (t, u) => G t u
+x : ↑S
+hx : x ∈ T
+y : ↑S
+hy : y ∈ T
+hx0 : 0 < h x
+hxy : dist x y ≤ M * h x
+cheap : ∀ (v : ℝ), h x ≤ 32 * v → dist x y ≤ 32 * M * D * v
+large : ¬h x / 2 ≤ |h x - h y|
+bal : -(h x / 2) < h x - h y ∧ h x - h y < h x / 2
+a : ↑S
+ha : a ∈ A
+close : dist x a ≤ min (h x) (h a) / 64
+ha0 : 0 < h a
+tiny : dist x a ≤ h a / 64
+dx : dist x a ≤ h x / 64
+ax : h a - h x ≤ dist x a
+xa : h x ≤ 2 * h a
+ax' : h a ≤ 2 * h x
+uniq :
+  ∀ (z : ↑S), h x / 2 ≤ h z → h z ≤ 2 * h x → dist x z ≤ M * h x → ∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a
+ex : ∀ (u : Option (Fin k)), G (col a) u x = max 0 (w a u x)
+ey : ∀ (u : Option (Fin k)), G (col a) u y = max 0 (w a u y)
+core : ∀ (z : ↑S), dist z a ≤ h a / 8 → ∀ (c : Fin k), max 0 (w a (some c) z) = h a / 4 + (g a c z - g a c a)
+cx : dist x a ≤ h a / 8
+cy : dist y a ≤ h a / 8
+c : Fin k
+hc : dist x y ≤ D * |g a c x - g a c y|
+⊢ dist x y ≤ 32 * M * D * |G (col a) (some c) x - G (col a) (some c) y|
+Submitted.lean:714:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G (col a) ?u x
+in the target expression
+  h a / 4 - dist x a ≤ G (col a) none x
+
+S : Set ↥RealL2
+b : ℕ
+hb : DoublingAtMost S b
+T : Finset ↑S
+h : ↑S → ℝ
+hh : ∀ (x y : ↑S), h x - h y ≤ dist x y
+m k : ℕ
+D : ℝ
+hD : 1 ≤ D
+g : ↑S → Fin k → ↑S → ℝ
+hg : ∀ a ∈ T, ∀ (c : Fin k) (x y : ↑S), g a c x - g a c y ≤ dist x y
+hloc :
+  ∀ a ∈ T, 0 < h a → ∀ x ∈ T, ∀ y ∈ T, dist x a ≤ h a / 8 → dist y a ≤ h a / 8 → ∃ c, dist x y ≤ D * |g a c x - g a c y|
+M : ℝ := 2 ^ m
+pow1 : ∀ (n : ℕ), 1 ≤ 2 ^ n
+hM : 1 ≤ M
+hM0 : 0 ≤ M
+I : Finset ↑S := {a ∈ T | 0 < h a}
+net :
+  ∀ B ⊆ I,
+    ∃ A ⊆ B,
+      (∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j) ∧ ∀ i ∈ B, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+A : Finset ↑S
+hAI : A ⊆ I
+sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j
+cov : ∀ i ∈ I, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+pos : ∀ a ∈ A, 0 < h a
+inT : ∀ a ∈ A, a ∈ T
+near : ↑S → ↑S → Prop := fun a j => h a ≤ 8 * h j ∧ h j ≤ 8 * h a ∧ dist a j ≤ 4 * M * (h a + h j)
+rev : ∀ (a j : ↑S), near a j → near j a
+count : ∀ a ∈ A, ∀ B ⊆ A, (Finset.filter (near a) B).card ≤ b ^ (m + 17)
+N : ℕ := b ^ (m + 17)
+color : ∀ B ⊆ A, ∃ col, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → near x y → col x ≠ col y
+col : ↑S → Fin (N + 1)
+good : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → near x y → col x ≠ col y
+w : ↑S → Option (Fin k) → ↑S → ℝ :=
+  fun a u z =>
+    match u with
+    | none => h a / 4 - dist z a
+    | some c => min (h a / 2 - dist z a) (h a / 4 + (g a c z - g a c a))
+wlip : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z v : ↑S), w a u z - w a u v ≤ dist z v
+supp : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z : ↑S), 0 < w a u z → dist z a < h a / 2
+V : Fin (N + 1) → Option (Fin k) → ↑S → Finset ℝ :=
+  fun t u z => insert 0 (Finset.image (fun j => w j u z) ({j ∈ A | col j = t}))
+memV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S) (v : ℝ), v ∈ V t u z ↔ v = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = v
+zeroV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), 0 ∈ V t u z
+G : Fin (N + 1) → Option (Fin k) → ↑S → ℝ := fun t u z => (V t u z).max' ⋯
+dom : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), ∀ v ∈ V t u z, v ≤ G t u z
+att : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), G t u z = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = G t u z
+glip : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (x y : ↑S), G t u x - G t u y ≤ dist x y
+single :
+  ∀ a ∈ A,
+    ∀ (z : ↑S),
+      (∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a) → ∀ (u : Option (Fin k)), G (col a) u z = max 0 (w a u z)
+F : Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ :=
+  fun c =>
+    match (motive := Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ) c with
+    | none => h
+    | some (t, u) => G t u
+x : ↑S
+hx : x ∈ T
+y : ↑S
+hy : y ∈ T
+hx0 : 0 < h x
+hxy : dist x y ≤ M * h x
+cheap : ∀ (v : ℝ), h x ≤ 32 * v → dist x y ≤ 32 * M * D * v
+large : ¬h x / 2 ≤ |h x - h y|
+bal : -(h x / 2) < h x - h y ∧ h x - h y < h x / 2
+a : ↑S
+ha : a ∈ A
+close : dist x a ≤ min (h x) (h a) / 64
+ha0 : 0 < h a
+tiny : dist x a ≤ h a / 64
+dx : dist x a ≤ h x / 64
+ax : h a - h x ≤ dist x a
+xa : h x ≤ 2 * h a
+ax' : h a ≤ 2 * h x
+uniq :
+  ∀ (z : ↑S), h x / 2 ≤ h z → h z ≤ 2 * h x → dist x z ≤ M * h x → ∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a
+ex : ∀ (u : Option (Fin k)), G (col a) u x = max 0 (w a u x)
+ey : ∀ (u : Option (Fin k)), G (col a) u y = max 0 (w a u y)
+core : ∀ (z : ↑S), dist z a ≤ h a / 8 → ∀ (c : Fin k), max 0 (w a (some c) z) = h a / 4 + (g a c z - g a c a)
+cx : dist x a ≤ h a / 8
+cy : ¬dist y a ≤ h a / 8
+⊢ h a / 4 - dist x a ≤ G (col a) none x
+Submitted.lean:716:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G (col a) ?u y
+in the target expression
+  G (col a) none y ≤ h a / 8
+
+S : Set ↥RealL2
+b : ℕ
+hb : DoublingAtMost S b
+T : Finset ↑S
+h : ↑S → ℝ
+hh : ∀ (x y : ↑S), h x - h y ≤ dist x y
+m k : ℕ
+D : ℝ
+hD : 1 ≤ D
+g : ↑S → Fin k → ↑S → ℝ
+hg : ∀ a ∈ T, ∀ (c : Fin k) (x y : ↑S), g a c x - g a c y ≤ dist x y
+hloc :
+  ∀ a ∈ T, 0 < h a → ∀ x ∈ T, ∀ y ∈ T, dist x a ≤ h a / 8 → dist y a ≤ h a / 8 → ∃ c, dist x y ≤ D * |g a c x - g a c y|
+M : ℝ := 2 ^ m
+pow1 : ∀ (n : ℕ), 1 ≤ 2 ^ n
+hM : 1 ≤ M
+hM0 : 0 ≤ M
+I : Finset ↑S := {a ∈ T | 0 < h a}
+net :
+  ∀ B ⊆ I,
+    ∃ A ⊆ B,
+      (∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j) ∧ ∀ i ∈ B, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+A : Finset ↑S
+hAI : A ⊆ I
+sep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → min (h i) (h j) / 64 ≤ dist i j
+cov : ∀ i ∈ I, ∃ j ∈ A, dist i j ≤ min (h i) (h j) / 64
+pos : ∀ a ∈ A, 0 < h a
+inT : ∀ a ∈ A, a ∈ T
+near : ↑S → ↑S → Prop := fun a j => h a ≤ 8 * h j ∧ h j ≤ 8 * h a ∧ dist a j ≤ 4 * M * (h a + h j)
+rev : ∀ (a j : ↑S), near a j → near j a
+count : ∀ a ∈ A, ∀ B ⊆ A, (Finset.filter (near a) B).card ≤ b ^ (m + 17)
+N : ℕ := b ^ (m + 17)
+color : ∀ B ⊆ A, ∃ col, ∀ x ∈ B, ∀ y ∈ B, x ≠ y → near x y → col x ≠ col y
+col : ↑S → Fin (N + 1)
+good : ∀ x ∈ A, ∀ y ∈ A, x ≠ y → near x y → col x ≠ col y
+w : ↑S → Option (Fin k) → ↑S → ℝ :=
+  fun a u z =>
+    match u with
+    | none => h a / 4 - dist z a
+    | some c => min (h a / 2 - dist z a) (h a / 4 + (g a c z - g a c a))
+wlip : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z v : ↑S), w a u z - w a u v ≤ dist z v
+supp : ∀ a ∈ A, ∀ (u : Option (Fin k)) (z : ↑S), 0 < w a u z → dist z a < h a / 2
+V : Fin (N + 1) → Option (Fin k) → ↑S → Finset ℝ :=
+  fun t u z => insert 0 (Finset.image (fun j => w j u z) ({j ∈ A | col j = t}))
+memV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S) (v : ℝ), v ∈ V t u z ↔ v = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = v
+zeroV : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), 0 ∈ V t u z
+G : Fin (N + 1) → Option (Fin k) → ↑S → ℝ := fun t u z => (V t u z).max' ⋯
+dom : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), ∀ v ∈ V t u z, v ≤ G t u z
+att : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (z : ↑S), G t u z = 0 ∨ ∃ j ∈ A, col j = t ∧ w j u z = G t u z
+glip : ∀ (t : Fin (N + 1)) (u : Option (Fin k)) (x y : ↑S), G t u x - G t u y ≤ dist x y
+single :
+  ∀ a ∈ A,
+    ∀ (z : ↑S),
+      (∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a) → ∀ (u : Option (Fin k)), G (col a) u z = max 0 (w a u z)
+F : Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ :=
+  fun c =>
+    match (motive := Option (Fin (N + 1) × Option (Fin k)) → ↑S → ℝ) c with
+    | none => h
+    | some (t, u) => G t u
+x : ↑S
+hx : x ∈ T
+y : ↑S
+hy : y ∈ T
+hx0 : 0 < h x
+hxy : dist x y ≤ M * h x
+cheap : ∀ (v : ℝ), h x ≤ 32 * v → dist x y ≤ 32 * M * D * v
+large : ¬h x / 2 ≤ |h x - h y|
+bal : -(h x / 2) < h x - h y ∧ h x - h y < h x / 2
+a : ↑S
+ha : a ∈ A
+close : dist x a ≤ min (h x) (h a) / 64
+ha0 : 0 < h a
+tiny : dist x a ≤ h a / 64
+dx : dist x a ≤ h x / 64
+ax : h a - h x ≤ dist x a
+xa : h x ≤ 2 * h a
+ax' : h a ≤ 2 * h x
+uniq :
+  ∀ (z : ↑S), h x / 2 ≤ h z → h z ≤ 2 * h x → dist x z ≤ M * h x → ∀ j ∈ A, col j = col a → dist z j < h j / 2 → j = a
+ex : ∀ (u : Option (Fin k)), G (col a) u x = max 0 (w a u x)
+ey : ∀ (u : Option (Fin k)), G (col a) u y = max 0 (w a u y)
+core : ∀ (z : ↑S), dist z a ≤ h a / 8 → ∀ (c : Fin k), max 0 (w a (some c) z) = h a / 4 + (g a c z - g a c a)
+cx : dist x a ≤ h a / 8
+cy : ¬dist y a ≤ h a / 8
+left : h a / 4 - dist x a ≤ G (col a) none x
+⊢ G (col a) none y ≤ h a / 8
+[exit 1]

@@ -1,0 +1,59 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:325:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:397:14: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `Q ?u` is a value of type
+  ℂ[X]
+Submitted.lean:412:4: error: Tactic `apply` failed: could not unify the conclusion of `@continuous_finsetSum`
+  Continuous fun a => ∑ i ∈ ?s, ?f i a
+with the goal
+  Continuous fun u =>
+    Quot.lift (fun l => List.foldr (fun x1 x2 => x1 + x2) 0 l) ⋯
+      (Multiset.map (fun i => ‖(Q u).coeff i‖) (Finset.range d).val)
+
+Note: The full type of `@continuous_finsetSum` is
+  ∀ {ι : Type ?u.179} {M : Type ?u.178} {X : Type ?u.177} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace M]
+    [inst_2 : AddCommMonoid M] [ContinuousAdd M] {f : ι → X → M} (s : Finset ι),
+    (∀ i ∈ s, Continuous (f i)) → Continuous fun a => ∑ i ∈ s, f i a
+
+U : Type
+inst✝² : TopologicalSpace U
+inst✝¹ : CompactSpace U
+inst✝ : PreconnectedSpace U
+q : U → ℂ[X]
+d : ℕ
+hd : ∀ (u : U), (q u).natDegree ≤ d
+hne : ∀ (u : U), (q u).coeff d ≠ 0
+hc : ∀ (i : ℕ), Continuous fun u => (q u).coeff i
+hn : ∀ (u : U) (z : ℂ), eval z (q u) = 0 → z.im ≠ 0
+u₀ : U
+h₀ : ∀ (z : ℂ), eval z (q u₀) = 0 → z.im < 0
+Q : U → ℂ[X] := ⋯
+hdeg : ∀ (u : U), (Q u).natDegree = d
+hmon : ∀ (u : U), (Q u).Monic
+hzero : ∀ (u : U) (z : ℂ), eval z (Q u) = 0 ↔ eval z (q u) = 0
+hcoeff : ∀ (i : ℕ), Continuous fun u => (Q u).coeff i
+hev : Continuous fun t => eval t.2 (Q t.1)
+r : U → ℝ := ⋯
+⊢ Continuous fun u =>
+    Quot.lift (fun l => List.foldr (fun x1 x2 => x1 + x2) 0 l) ⋯
+      (Multiset.map (fun i => ‖(Q u).coeff i‖) (Finset.range d).val)
+[exit 1]

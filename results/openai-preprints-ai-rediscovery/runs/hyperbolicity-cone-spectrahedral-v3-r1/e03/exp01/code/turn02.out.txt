@@ -1,0 +1,46 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:294:58: error(lean.unknownIdentifier): Unknown constant `Polynomial.mem_roots.mp`
+Polynomial.Splits.natDegree_eq_card_roots.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} [IsDomain R] (hf : f.Splits) :
+  f.natDegree = f.roots.card
+Submitted.lean:299:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_card_roots`
+Submitted.lean:300:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.le_cauchyBound`
+Submitted.lean:301:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.norm_le_cauchyBound_of_isRoot`
+Polynomial.cauchyBound.{u_1} {K : Type u_1} [NormedDivisionRing K] (p : K[X]) : NNReal
+Submitted.lean:303:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosed_proj`
+IsClosedMap.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop
+isClosedMap_fst_of_compactSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace Y] : IsClosedMap Prod.fst
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedMap_fst`
+Submitted.lean:307:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isCompact_univ`
+ProperSpace.isCompact_closedBall.{u} {α : Type u} {inst✝ : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ) :
+  IsCompact (Metric.closedBall x r)
+IsClosed.preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) {t : Set Y} (h : IsClosed t) : IsClosed (f ⁻¹' t)
+isClosed_iInter.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] {f : ι → Set X} (h : ∀ (i : ι), IsClosed (f i)) :
+  IsClosed (⋂ i, f i)
+isClopen_iff.{u} {α : Type u} [TopologicalSpace α] [PreconnectedSpace α] {s : Set α} : IsClopen s ↔ s = ∅ ∨ s = Set.univ
+IsClopen.eq_univ.{u} {α : Type u} [TopologicalSpace α] [PreconnectedSpace α] {s : Set α} (h' : IsClopen s)
+  (h : s.Nonempty) : s = Set.univ
+isPreconnected_iff_preconnectedSpace.{u} {α : Type u} [TopologicalSpace α] {s : Set α} :
+  IsPreconnected s ↔ PreconnectedSpace ↑s
+Submitted.lean:314:7: error(lean.unknownIdentifier): Unknown constant `Set.Icc.instPreconnectedSpace`
+Continuous.exists_forall_le.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] [Nonempty β] {f : β → α} (hf : Continuous f)
+  (hlim : Filter.Tendsto f (Filter.cocompact β) Filter.atTop) : ∃ x, ∀ (y : β), f x ≤ f y
+IsCompact.exists_isMaxOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x
+[exit 1]

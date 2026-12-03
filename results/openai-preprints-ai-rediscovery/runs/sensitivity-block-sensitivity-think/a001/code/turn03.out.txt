@@ -1,0 +1,76 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:303:8: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Bool), (if decide (x ≠ y (p k)) = true then !x else x) = y (p k)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+hs : sensitivity f ≤ 2
+x : I → Bool
+p : Fin 4 ↪ I
+h1 : ∀ (k : Fin 4), f (flip x {p k}) = f x
+h01 : f (flip x {p 0, p 1}) ≠ f x
+h23 : f (flip x {p 2, p 3}) ≠ f x
+pair : ∀ (i j : I), i ≠ j → flip (flip x {i}) {j} = flip x {i, j}
+pins : fqPins (fqTable f p x)
+liftTail : ∀ (B : Finset I), (∀ (k : Fin 4), p k ∉ B) → fqTable f p (flip x B) = fqTable f p x
+tail : (I → Bool) → Finset I := fun y => {i | (∀ (k : Fin 4), p k ≠ i) ∧ x i ≠ y i}
+bit : (I → Bool) → Fin 4 → Bool := fun y k => decide (x (p k) ≠ y (p k))
+htail : ∀ (y : I → Bool) (k : Fin 4), p k ∉ tail y
+y : I → Bool
+k : Fin 4
+hg : ∀ (l : Fin 4), flip x (tail y) (p l) = x (p l)
+⊢ (if decide (x (p k) ≠ y (p k)) = true then !x (p k) else x (p k)) = y (p k)
+Submitted.lean:305:48: error: Tactic `decide` proved that the proposition
+  ⟨0, ⋯⟩ ≠ 0
+is false
+Submitted.lean:305:48: error: Tactic `decide` proved that the proposition
+  ⟨1, ⋯⟩ ≠ 1
+is false
+Submitted.lean:305:48: error: Tactic `decide` proved that the proposition
+  ⟨2, ⋯⟩ ≠ 2
+is false
+Submitted.lean:305:48: error: Tactic `decide` proved that the proposition
+  ⟨3, ⋯⟩ ≠ 3
+is false
+Submitted.lean:306:8: error: Type mismatch
+  hv
+has type
+  (if bit y ((fun i => i) ⟨0, ⋯⟩) = true then !x (p ((fun i => i) ⟨0, ⋯⟩)) else x (p ((fun i => i) ⟨0, ⋯⟩))) =
+    y (p ((fun i => i) ⟨0, ⋯⟩))
+but is expected to have type
+  x (p ⟨0, ⋯⟩) = y (p ⟨0, ⋯⟩)
+Submitted.lean:306:8: error: Type mismatch
+  hv
+has type
+  (if bit y ((fun i => i) ⟨1, ⋯⟩) = true then !x (p ((fun i => i) ⟨1, ⋯⟩)) else x (p ((fun i => i) ⟨1, ⋯⟩))) =
+    y (p ((fun i => i) ⟨1, ⋯⟩))
+but is expected to have type
+  x (p ⟨1, ⋯⟩) = y (p ⟨1, ⋯⟩)
+Submitted.lean:306:8: error: Type mismatch
+  hv
+has type
+  (if bit y ((fun i => i) ⟨2, ⋯⟩) = true then !x (p ((fun i => i) ⟨2, ⋯⟩)) else x (p ((fun i => i) ⟨2, ⋯⟩))) =
+    y (p ((fun i => i) ⟨2, ⋯⟩))
+but is expected to have type
+  x (p ⟨2, ⋯⟩) = y (p ⟨2, ⋯⟩)
+Submitted.lean:306:8: error: Type mismatch
+  hv
+has type
+  (if bit y ((fun i => i) ⟨3, ⋯⟩) = true then !x (p ((fun i => i) ⟨3, ⋯⟩)) else x (p ((fun i => i) ⟨3, ⋯⟩))) =
+    y (p ((fun i => i) ⟨3, ⋯⟩))
+but is expected to have type
+  x (p ⟨3, ⋯⟩) = y (p ⟨3, ⋯⟩)
+Submitted.lean:305:76: warning: This simp argument is unused:
+  fq_on
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := exact p.injective.ne (by decide)) only [fqV, fq_off, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
