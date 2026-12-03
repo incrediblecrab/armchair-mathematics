@@ -57,7 +57,7 @@ Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). It is a full disproof from the definition of a cluster algebra by seed mutation. Mathlib has no cluster algebras, so they are defined here. The polygon model is not used anywhere.
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). It is a full disproof from the definition of a cluster algebra by seed mutation. Mathlib has no cluster algebras, so they are defined here. The polygon model is not used anywhere.
 
 **The statement.** `ChenCluster/Statement.lean`:
 - `Fn n` is the rational function field ℚ(x₁, …, xₙ).

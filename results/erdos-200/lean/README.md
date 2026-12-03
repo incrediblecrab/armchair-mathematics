@@ -59,12 +59,12 @@ Check 3 exists because check 2 cannot see the interesting failure: a proof can b
 
 | | |
 |---|---|
-| toolchain | `leanprover/lean4:v4.33.1` |
-| formal-conjectures | `e5f428182a3ee32dde401eceb4a94ba0382e8434` |
-| Mathlib | `0df444a360ea` (branch `v4.33.1`), via formal-conjectures |
+| toolchain | `leanprover/lean4:v4.36.0` |
+| formal-conjectures | `e5f428182a3ee32dde401eceb4a94ba0382e8434`, the files the statement needs vendored in `lean/vendor/formal-conjectures` at the repository root (the root README lists the lines changed) |
+| Mathlib | `fc4f59e577fe` (tag `v4.36.0`), required directly |
 | source | 673 lines across 5 files |
-| clean rebuild of this library | 95.7 s wall / 24.6 s user (deps prebuilt) |
-| `.lake/packages` on disk | 7.7 GB — gitignored |
+| clean rebuild of this library | 95.7 s wall / 24.6 s user (deps prebuilt), measured on v4.33.1 |
+| `.lake/packages` on disk | 7.7 GB on v4.33.1, when formal-conjectures was fetched whole — gitignored |
 
 `lake-manifest.json` is committed so the revisions above are reproducible. First build downloads the Mathlib olean cache automatically (`lake update` runs `cache get`).
 

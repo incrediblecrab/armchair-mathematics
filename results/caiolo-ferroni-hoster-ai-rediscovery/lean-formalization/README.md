@@ -14,7 +14,7 @@ theorem caiolo_ferroni_hoster_7_3_false :
         (Incidence.paperDualChow (fun U : Flats M => matroidRank M U.val) (bottomFlat M) (topFlat M)).eval₂ (Int.castRingHom ℂ) z = 0
 ```
 
-that is: there is a rank-five matroid (Mathlib's `Matroid`, the q = 17 member of the published family) whose dual Chow polynomial, defined as in the paper from the incidence algebra of its lattice of flats (`Incidence.paperDualChow`), has a complex root that is not real. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. CI builds it on every push through [`lean/`](../../../lean/lakefile.toml) on Lean v4.33.1 and Mathlib 0df444a360ea, and [`lean.yml`](../../../.github/workflows/lean.yml) fails if its axioms change or any declaration uses `sorry`.
+that is: there is a rank-five matroid (Mathlib's `Matroid`, the q = 17 member of the published family) whose dual Chow polynomial, defined as in the paper from the incidence algebra of its lattice of flats (`Incidence.paperDualChow`), has a complex root that is not real. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` and no `native_decide`. CI builds it on every push through [`lean/`](../../../lean/lakefile.toml) on Lean v4.36.0 and Mathlib fc4f59e577fe, and [`lean.yml`](../../../.github/workflows/lean.yml) fails if its axioms change or any declaration uses `sorry`.
 
 ## How it was built
 

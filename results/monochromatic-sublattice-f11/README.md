@@ -50,7 +50,7 @@ This part is needed only for f(n) = ⌈(n + 1)/2⌉ when n ≤ 10, not for f(11)
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `MonochromaticSublattice/Main.lean` states the paper's definitions: a family of subsets of `Fin n` is a sublattice if it is closed under union and intersection, and monochromatic if a 2-colouring `χ : Finset (Fin n) → Fin 2` is constant on it; f(n) is the least, over all 2-colourings, of the size of the largest monochromatic sublattice. `Question93` is the second question of Question 9.3: f(n) = ⌈(n + 1)/2⌉ for every n ≥ 1. It proves:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `MonochromaticSublattice/Main.lean` states the paper's definitions: a family of subsets of `Fin n` is a sublattice if it is closed under union and intersection, and monochromatic if a 2-colouring `χ : Finset (Fin n) → Fin 2` is constant on it; f(n) is the least, over all 2-colourings, of the size of the largest monochromatic sublattice. `Question93` is the second question of Question 9.3: f(n) = ⌈(n + 1)/2⌉ for every n ≥ 1. It proves:
 
 - `exists_big`: every 2-colouring of 2^[11] has a monochromatic sublattice with at least 7 members.
 - `seven_le_f`: 7 ≤ f(11).

@@ -90,7 +90,7 @@ Found by the arXiv sweep (../arxiv-sweeps/) and checked by hand; not refereed.
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `LearnerMistakeMean/Main.lean` states problem (4) at one m as `LearnerMean.Problem4At m`, built from the paper's own definitions:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `LearnerMistakeMean/Main.lean` states problem (4) at one m as `LearnerMean.Problem4At m`, built from the paper's own definitions:
 
 - **The domain.** [m] is `Fin m`, relabelled by x ↦ x − 1. Int_m is the empty labelling together with every interval {a, …, b}.
 - **Ldim.** It is defined by the recursion of Fact 7 (`Shatters`, `ldim`).

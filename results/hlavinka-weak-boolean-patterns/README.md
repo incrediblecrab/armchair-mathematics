@@ -30,7 +30,7 @@ This is consistent with the paper's Lemma 5.4, which says w′ is weak (2k−2) 
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `HlavinkaWeakBoolean/Main.lean` states the conjecture from the paper's own definitions:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `HlavinkaWeakBoolean/Main.lean` states the conjecture from the paper's own definitions:
 
 - `sw n i` is the elementary transposition s_(i+1), which swaps i and i + 1 in `Equiv.Perm (Fin n)`. A word is a list of letters with i + 1 < n, and its product is s_(a₁) ⋯ s_(aₗ).
 - `IsReducedWord n w a`: the product of a is w, and no word with product w is shorter.

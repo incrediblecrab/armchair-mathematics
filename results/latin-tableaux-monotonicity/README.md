@@ -28,7 +28,7 @@ The counts are **LT(λ) = 64 and LT(µ) = 88**. Since 64 < 88, the conclusion LT
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `LatinTableaux/Main.lean` states Conjecture 6.1 from the paper's definitions:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `LatinTableaux/Main.lean` states Conjecture 6.1 from the paper's definitions:
 
 - A partition is a `List ℕ`: weakly decreasing and positive.
 - `conj` is the conjugate, with λ′_i = |{j : λ_j ≥ i}|.

@@ -50,7 +50,7 @@ Gate output on GitHub Actions (December 2, 2026): 12 passed, 2 skipped. The sand
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea).
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe).
 
 **The statement.** `HallLittlewoodSchur/Statement.lean` works over ℤ[t][x₁, …, xₙ] (`MvPolynomial (Fin n) (Polynomial ℤ)`) and its field of fractions, the rational functions in x and t.
 
