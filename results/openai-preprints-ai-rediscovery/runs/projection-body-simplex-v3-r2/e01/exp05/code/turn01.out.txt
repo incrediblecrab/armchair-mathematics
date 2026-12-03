@@ -1,0 +1,57 @@
+PiLp.continuousLinearEquiv.{u_1, u_2, u_4} (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} (β : ι → Type u_4) [Semiring 𝕜]
+  [(i : ι) → AddCommGroup (β i)] [(i : ι) → Module 𝕜 (β i)] [(i : ι) → TopologicalSpace (β i)] :
+  PiLp p β ≃L[𝕜] (i : ι) → β i
+PiLp.continuous_apply.{u_2, u_4} (p : ENNReal) {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → TopologicalSpace (β i)]
+  (i : ι) : Continuous fun f => f.ofLp i
+PiLp.volume_preserving_ofLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving WithLp.ofLp volume volume
+PiLp.volume_preserving_toLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:38:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquiv`
+MeasureTheory.measurePreserving_piCongrLeft.{u_1, u_2, u_3} {ι : Type u_1} {ι' : Type u_2} {α : ι → Type u_3}
+  [Fintype ι] {m : (i : ι) → MeasurableSpace (α i)} (μ : (i : ι) → Measure (α i)) [∀ (i : ι), SigmaFinite (μ i)]
+  [Fintype ι'] (f : ι' ≃ ι) :
+  MeasurePreserving (⇑(MeasurableEquiv.piCongrLeft α f)) (Measure.pi fun i' => μ (f i')) (Measure.pi μ)
+Submitted.lean:40:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurePreserving_piCongrLeft`
+MeasurableEquiv.piCongrLeft.{u_4, u_5, u_6} {δ : Type u_4} {δ' : Type u_5} (π : δ' → Type u_6)
+  [(x : δ') → MeasurableSpace (π x)] (f : δ ≃ δ') : ((b : δ) → π (f b)) ≃ᵐ ((a : δ') → π a)
+Submitted.lean:42:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.sort`
+Tuple.sort.{u_1} {n : ℕ} {α : Type u_1} [LinearOrder α] (f : Fin n → α) : Equiv.Perm (Fin n)
+Tuple.monotone_sort.{u_1} {n : ℕ} {α : Type u_1} [LinearOrder α] (f : Fin n → α) : Monotone (f ∘ ⇑(Tuple.sort f))
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_Icc_pi`
+Real.volume_Icc_pi.{u_1} {ι : Type u_1} [Fintype ι] {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i)
+MeasureTheory.measure_iUnion₀.{u_1, u_2} {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α}
+  [Countable ι] {f : ι → Set α} (hd : Pairwise (Function.onFun (AEDisjoint μ) f))
+  (h : ∀ (i : ι), NullMeasurableSet (f i) μ) : μ (⋃ i, f i) = ∑' (i : ι), μ (f i)
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+Homeomorph.isCompact_preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {s : Set Y} (h : X ≃ₜ Y) : IsCompact (⇑h ⁻¹' s) ↔ IsCompact s
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown identifier `isClosed_setOf_forall`
+Submitted.lean:52:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_setOf_forall`
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.subset_interior`
+isClosed_le.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [t : OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsClosed {b | f b ≤ g b}
+isOpen_lt.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  [TopologicalSpace β] {f g : β → α} (hf : Continuous f) (hg : Continuous g) : IsOpen {b | f b < g b}
+Filter.EventuallyEq.measure_eq.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} {s t : Set α} (H : s =ᵐ[μ] t) : μ s = μ t
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_zero_hyperplane`
+MeasureTheory.Measure.addHaar_affineSubspace.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
+  (s : AffineSubspace ℝ E) (hs : s ≠ ⊤) : μ ↑s = 0
+MeasureTheory.Measure.addHaar_submodule.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (s : Submodule ℝ E)
+  (hs : s ≠ ⊤) : μ ↑s = 0
+Submitted.lean:60:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_stdSimplex`
+Submitted.lean:61:7: error(lean.unknownIdentifier): Unknown constant `Real.volume_stdSimplex`
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.measurePreserving`
+LinearIsometryEquiv.measurePreserving.{u_2, u_3} {E : Type u_2} {F : Type u_3} [NormedAddCommGroup F]
+  [InnerProductSpace ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (f : E ≃ₗᵢ[ℝ] F) :
+  MeasurePreserving (⇑f) volume volume
+[exit 1]

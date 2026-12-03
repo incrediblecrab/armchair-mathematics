@@ -1,0 +1,39 @@
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:283:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:283:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:283:66: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:308:71: error: unsolved goals
+q : Polynomial ℂ
+hq : ∀ (u : ℂ), 0 < u.im → Polynomial.eval u q ≠ 0
+l : List ℂ := q.roots.toList
+hq0 : q ≠ 0
+him : ∀ b ∈ l, b.im ≤ 0
+z : ℂ
+hz : 0 < z.im
+r : Polynomial ℂ := (List.map (fun b => Polynomial.X - Polynomial.C b) l).prod
+hf : q = Polynomial.C q.leadingCoeff * r
+hr : Polynomial.eval z (Polynomial.derivative r) = Polynomial.eval z r * (List.map (fun b => (z - b)⁻¹) l).sum
+⊢ (List.map (fun b => (z - b)⁻¹) l).sum = ∑ x, (z - l[↑x])⁻¹
+Submitted.lean:310:10: warning: This simp argument is unused:
+  List.map_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:310:25: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.map_ofFn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

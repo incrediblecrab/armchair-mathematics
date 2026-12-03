@@ -1,0 +1,20 @@
+Set.injOn_insert.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {s : Set α} {a : α} (has : a ∉ s) :
+  Set.InjOn f (insert a s) ↔ Set.InjOn f s ∧ f a ∉ f '' s
+Submodule.span_mul_span.{u, v} (R : Type u) [CommSemiring R] {A : Type v} [Semiring A] [Algebra R A] (S T : Set A) :
+  Submodule.span R S * Submodule.span R T = Submodule.span R (S * T)
+Submodule.mul_le.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] [IsScalarTower R A A]
+  {M N P : Submodule R A} : M * N ≤ P ↔ ∀ m ∈ M, ∀ n ∈ N, m * n ∈ P
+Finset.prod_induction.{u_1, u_7} {ι : Type u_1} {s : Finset ι} {M : Type u_7} [CommMonoid M] (f : ι → M) (p : M → Prop)
+  (hom : ∀ (a b : M), p a → p b → p (a * b)) (unit : p 1) (base : ∀ x ∈ s, p (f x)) : p (∏ x ∈ s, f x)
+Fintype.card_le_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (hf : Function.Injective f) : Fintype.card α ≤ Fintype.card β
+Function.Embedding.nonempty_of_card_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α ≤ Fintype.card β) : Nonempty (α ↪ β)
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+Equiv.ofFiberEquiv.{u_13, u_14, u_15} {α : Type u_13} {β : Type u_14} {γ : Type u_15} {f : α → γ} {g : β → γ}
+  (e : (c : γ) → { a // f a = c } ≃ { b // g b = c }) : α ≃ β
+[exit 0]

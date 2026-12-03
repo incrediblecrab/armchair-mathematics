@@ -1,0 +1,43 @@
+Submitted.lean:98:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ e, F e * if ↑e = ↑j + 1 then 1 else 0
+in the target expression
+  ((∑ x, (cn_v (↑i + 1) ↑x - cn_v (↑i + 1) (↑x + 1)) * 5 * if ↑x = ↑j + 1 then 1 else 0) -
+      ∑ x, (cn_v (↑i + 1) ↑x - cn_v (↑i + 1) (↑x + 1)) * 5 * if ↑x = ↑j then 1 else 0) =
+    (if ↑j + 1 < 81 then (cn_v (↑i + 1) (↑j + 1) - cn_v (↑i + 1) (↑j + 2)) * 5 else 0) -
+      if ↑j < 81 then (cn_v (↑i + 1) ↑j - cn_v (↑i + 1) (↑j + 1)) * 5 else 0
+
+case e_a
+i j : Fin 85
+F : Fin 81 → ℤ := fun e => (cn_v (↑i + 1) ↑e - cn_v (↑i + 1) (↑e + 1)) * 5
+h : ∀ (e : Fin 81), ↑e + 1 = ↑j + 1 ↔ ↑e = ↑j
+⊢ ((∑ x, (cn_v (↑i + 1) ↑x - cn_v (↑i + 1) (↑x + 1)) * 5 * if ↑x = ↑j + 1 then 1 else 0) -
+      ∑ x, (cn_v (↑i + 1) ↑x - cn_v (↑i + 1) (↑x + 1)) * 5 * if ↑x = ↑j then 1 else 0) =
+    (if ↑j + 1 < 81 then (cn_v (↑i + 1) (↑j + 1) - cn_v (↑i + 1) (↑j + 2)) * 5 else 0) -
+      if ↑j < 81 then (cn_v (↑i + 1) ↑j - cn_v (↑i + 1) (↑j + 1)) * 5 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqNat (cn_S (Sum.inl x)) (↑j + 1)
+  has type
+    Decidable (cn_S (Sum.inl x) = ↑j + 1)
+  but is expected to have type
+    Decidable (↑x = ↑j + 1)
+  in the application
+    @ite ℤ (↑x = ↑j + 1) (instDecidableEqNat (cn_S (Sum.inl x)) (↑j + 1))
+Submitted.lean:113:8: warning: `Matrix.det_of_lowerTriangular` has been deprecated: Use `Matrix.det_of_isLowerTriangular` instead
+Submitted.lean:116:26: warning: `Matrix.det_of_upperTriangular` has been deprecated: Use `Matrix.det_of_isUpperTriangular` instead
+Submitted.lean:116:61: warning: `Matrix.det_of_lowerTriangular` has been deprecated: Use `Matrix.det_of_isLowerTriangular` instead
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:111:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact hLo' j i hij` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:111:56: warning: Unused tactic linter: `exact (cn_apply j i).trans (hUp' j i hij)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

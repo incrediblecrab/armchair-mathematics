@@ -1,0 +1,36 @@
+Submitted.lean:516:4: error: mod_cast has type
+  v i = v j
+but is expected to have type
+  ↑↑(e i) = ↑↑(e j)
+Submitted.lean:558:30: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.mem_biUnion, show ∃ i, t ∉ A i from ⟨i, hi⟩]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:618:24: error: Application type mismatch: The argument
+  fun j => (SymmetricAlgebra.ι ℂ V) (w i j)
+has type
+  Fin b → SymmetricAlgebra ℂ V
+of sort `Type u` but is expected to have type
+  Finset (Fin b)
+of sort `Type` in the application
+  Equiv.Perm.prod_comp (e i) fun j => (SymmetricAlgebra.ι ℂ V) (w i j)
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Finset.sum_lt_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M] [IsOrderedCancelAddMonoid M]
+  {f g : ι → M} {s : Finset ι} [AddLeftStrictMono M] (hle : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) :
+  ∑ i ∈ s, f i < ∑ i ∈ s, g i
+Nat.findGreatest_spec {m : ℕ} {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hmb : m ≤ n) (hm : P m) :
+  P (Nat.findGreatest P n)
+Nat.le_findGreatest {m : ℕ} {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hmb : m ≤ n) (hm : P m) : m ≤ Nat.findGreatest P n
+Nat.findGreatest_le {P : ℕ → Prop} [DecidablePred P] (n : ℕ) : Nat.findGreatest P n ≤ n
+Finset.ssubset_iff_subset_ne.{u_1} {α : Type u_1} {s t : Finset α} : s ⊂ t ↔ s ⊆ t ∧ s ≠ t
+Equiv.swap_apply_of_ne_of_ne.{u_1} {α : Sort u_1} [DecidableEq α] {a b x : α} : x ≠ a → x ≠ b → (Equiv.swap a b) x = x
+Finset.ssubset_of_subset_of_ssubset.{u_1} {α : Type u_1} {s₁ s₂ s₃ : Finset α} (hs₁s₂ : s₁ ⊆ s₂) (hs₂s₃ : s₂ ⊂ s₃) :
+  s₁ ⊂ s₃
+Finset.card_sdiff_of_subset.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] (h : s ⊆ t) :
+  (t \ s).card = t.card - s.card
+Finset.card_le_univ.{u_1} {α : Type u_1} [Fintype α] (s : Finset α) : s.card ≤ Fintype.card α
+Finset.ssubset_iff_of_subset.{u_1} {α : Type u_1} {s₁ s₂ : Finset α} (h : s₁ ⊆ s₂) : s₁ ⊂ s₂ ↔ ∃ x ∈ s₂, x ∉ s₁
+[exit 1]

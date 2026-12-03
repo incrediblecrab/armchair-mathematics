@@ -1,0 +1,64 @@
+Submitted.lean:178:8: warning: Unused tactic linter: `change h (fun b => flip z {(i, j)} (i, b)) = flip y { i } i` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:203:27: error: Application type mismatch: The argument
+  Equiv.injective (Fintype.equivFin L).symm he
+has type
+  ⟨↑((Fintype.equivFin K) k), ⋯⟩ = ⟨↑((Fintype.equivFin K) l), ⋯⟩
+but is expected to have type
+  (Fintype.equivFin K) k = (Fintype.equivFin K) l
+in the application
+  congrArg Fin.val (Equiv.injective (Fintype.equivFin L).symm he)
+Submitted.lean:209:11: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:209:13: warning: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:261:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:358:49: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype (Fin (Fintype.card I)) (fun x => Bool) (instDecidableEqFin (Fintype.card I))
+    (Fin.fintype (Fintype.card I)) fun a => Bool.fintype
+inferred
+  @Pi.instFintype (Fin (Fintype.card I)) (fun a => Bool) (fun a b => Classical.propDecidable (a = b))
+    (Fin.fintype (Fintype.card I)) fun a => Bool.fintype
+Submitted.lean:388:4: warning: Try `simp at hh` instead of `simpa using hh`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:391:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:444:4: error: Type mismatch: After simplification, term
+  cap i
+ has type
+  {k | i ∈ A k}.card ≤ d
+but is expected to have type
+  Fintype.card { x // i ∈ A x } ≤ d
+Submitted.lean:467:72: error: Application type mismatch: The argument
+  hc
+has type
+  ∀ (i : Fin n), {k | i ∈ A k}.card ≤ d
+but is expected to have type
+  ∀ (i : Fin n), {k | i ∈ A k}.card ≤ d
+in the application
+  fractional_witness_notP f x A hd hn hs hc
+Submitted.lean:477:6: error: `dsimp` made no progress
+[exit 1]

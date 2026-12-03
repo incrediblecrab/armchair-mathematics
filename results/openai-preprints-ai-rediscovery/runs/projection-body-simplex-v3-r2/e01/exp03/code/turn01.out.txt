@@ -1,0 +1,37 @@
+Matrix.IsTotallyUnimodular.{u_1, u_3, u_5} {m : Type u_1} {n : Type u_3} {R : Type u_5} [CommRing R]
+  (A : Matrix m n R) : Prop
+Matrix.det_succ_row.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) (i : Fin n.succ) :
+  A.det = ∑ j, (-1) ^ (↑i + ↑j) * A i j * (A.submatrix i.succAbove j.succAbove).det
+Matrix.det_succ_row_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ j, (-1) ^ ↑j * A 0 j * (A.submatrix Fin.succ j.succAbove).det
+Matrix.det_eq_zero_of_row_eq_zero.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  {A : Matrix n n R} (i : n) (h : ∀ (j : n), A i j = 0) : A.det = 0
+Submitted.lean:38:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_eq_zero_of_mulVec_eq_zero`
+Matrix.exists_mulVec_eq_zero_iff.{u_1, u_4} {n : Type u_1} [Fintype n] {A : Type u_4} [CommRing A] [IsDomain A]
+  {M : Matrix n n A} [DecidableEq n] : (∃ v, v ≠ 0 ∧ M.mulVec v = 0) ↔ M.det = 0
+Matrix.mulVec_injective_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : Function.Injective A.mulVec ↔ IsUnit A
+Matrix.isUnit_iff_isUnit_det.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  (A : Matrix n n α) : IsUnit A ↔ IsUnit A.det
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+Matrix.adjugate_mul.{v, w} {n : Type v} {α : Type w} [DecidableEq n] [Fintype n] [CommRing α] (A : Matrix n n α) :
+  A.adjugate * A = A.det • 1
+Submitted.lean:44:7: error(lean.unknownIdentifier): Unknown constant `Matrix.smul_mulVec_assoc`
+Matrix.one_mulVec.{v, u_2} {m : Type u_2} {α : Type v} [NonAssocSemiring α] [Fintype m] [DecidableEq m] (v : m → α) :
+  Matrix.mulVec 1 v = v
+Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (M : Matrix m n α) (v : n → α) : m → α
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `Matrix.dotProduct`
+dotProduct.{v, u_2} {m : Type u_2} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) : α
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Finset.sum_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+Fin.succAbove_right_injective {n : ℕ} {p : Fin (n + 1)} : Function.Injective p.succAbove
+Fin.succAbove_ne {n : ℕ} (p : Fin (n + 1)) (i : Fin n) : p.succAbove i ≠ p
+Matrix.det_isEmpty.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] [IsEmpty n]
+  {A : Matrix n n R} : A.det = 1
+Matrix.submatrix_apply.{v, u_1, u_2, u_3, u_4} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v}
+  (A : Matrix m n α) (r : l → m) (c : o → n) (i : l) (j : o) : A.submatrix r c i j = A (r i) (c j)
+[exit 1]

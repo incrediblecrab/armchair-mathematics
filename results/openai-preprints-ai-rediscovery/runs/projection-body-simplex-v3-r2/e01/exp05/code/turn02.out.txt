@@ -1,0 +1,36 @@
+Submitted.lean:42:13: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+Submitted.lean:42:40: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+Submitted.lean:51:35: error: typeclass instance problem is stuck, it is often due to metavariables
+  (i : Fin n) → Module ?m.33 (?m.36 i)
+Tuple.eq_sort_iff.{u_1} {n : ℕ} {α : Type u_1} [LinearOrder α] {f : Fin n → α} {σ : Equiv.Perm (Fin n)} :
+  σ = Tuple.sort f ↔ Monotone (f ∘ ⇑σ) ∧ ∀ (i j : Fin n), i < j → f (σ i) = f (σ j) → σ i < σ j
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown identifier `Tuple.eq_sort`
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown constant `Fin.strictMono_unique`
+Monotone.strictMono_of_injective.{u, v} {α : Type u} {β : Type v} [Preorder α] [PartialOrder β] {f : α → β}
+  (h₁ : Monotone f) (h₂ : Function.Injective f) : StrictMono f
+StrictMono.comp.{u, v, w} {α : Type u} {β : Type v} {γ : Type w} [Preorder α] [Preorder β] [Preorder γ] {g : β → γ}
+  {f : α → β} (hg : StrictMono g) (hf : StrictMono f) : StrictMono (g ∘ f)
+StrictMono.lt_iff_lt.{u, v} {α : Type u} {β : Type v} [LinearOrder α] [Preorder β] {f : α → β} (hf : StrictMono f)
+  {a b : α} : f a < f b ↔ a < b
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `MeasurableEquiv.piCongrLeft_apply`
+Equiv.piCongrLeft_apply.{w, u_1, u_4} {α : Sort u_1} {β : Sort u_4} (P : β → Sort w) (e : α ≃ β) (f : (a : α) → P (e a))
+  (b : β) : (Equiv.piCongrLeft P e) f b = ⋯ ▸ f (e.symm b)
+MeasureTheory.volume_pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasureSpace (α i)] :
+  volume = Measure.pi fun x => volume
+MeasureTheory.measure_iUnion.{u_1, u_2} {ι : Type u_1} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α}
+  [Countable ι] {f : ι → Set α} (hn : Pairwise (Function.onFun Disjoint f)) (h : ∀ (i : ι), MeasurableSet (f i)) :
+  μ (⋃ i, f i) = ∑' (i : ι), μ (f i)
+Submitted.lean:73:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_iUnion_fintype`
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} (hf : ∀ a ∈ s, f a ≠ ⊤) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+Submitted.lean:75:7: error(lean.unknownIdentifier): Unknown constant `Set.mem_interior_iff_mem_nhds`
+IsOpen.mem_nhds.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) : s ∈ nhds x
+isOpen_iInter_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsOpen (s i)) : IsOpen (⋂ i, s i)
+Submitted.lean:78:7: error(lean.unknownIdentifier): Unknown constant `Set.interior_maximal`
+LinearMap.proj.{u, x, i} {R : Type u} {ι : Type x} [Semiring R] {φ : ι → Type i} [(i : ι) → AddCommMonoid (φ i)]
+  [(i : ι) → Module R (φ i)] (i : ι) : ((i : ι) → φ i) →ₗ[R] φ i
+Pi.single_eq_of_ne.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → Zero (M i)] [DecidableEq ι] {i i' : ι}
+  (h : i' ≠ i) (x : M i) : Pi.single i x i' = 0
+Submitted.lean:81:7: error(lean.unknownIdentifier): Unknown constant `PiLp.isCompact_closedBall`
+[exit 1]

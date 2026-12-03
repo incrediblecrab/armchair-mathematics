@@ -1,0 +1,13 @@
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+Matrix.mulVecLin.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [Fintype n]
+  (M : Matrix m n R) : (n → R) →ₗ[R] m → R
+Matrix.mulVecLin_apply.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [Fintype n]
+  (M : Matrix m n R) (v : n → R) : M.mulVecLin v = M.mulVec v
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Fintype.equivFinOfCardEq.{u_1} {α : Type u_1} [Fintype α] {n : ℕ} (h : Fintype.card α = n) : α ≃ Fin n
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+[exit 0]

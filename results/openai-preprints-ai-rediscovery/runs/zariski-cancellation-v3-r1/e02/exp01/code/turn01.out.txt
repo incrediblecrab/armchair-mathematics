@@ -1,0 +1,56 @@
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+MvPolynomial.mkDerivation.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A) :
+  Derivation R (MvPolynomial σ R) A
+Submitted.lean:33:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.mkDerivation_apply`
+MvPolynomial.derivation_ext.{u_1, u_2, u_3} {σ : Type u_1} {R : Type u_2} {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] {D₁ D₂ : Derivation R (MvPolynomial σ R) A}
+  (h : ∀ (i : σ), D₁ (X i) = D₂ (X i)) : D₁ = D₂
+Submitted.lean:35:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_pderiv`
+MvPolynomial.pderiv_monomial.{u, v} {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {i : σ} :
+  (pderiv i) ((monomial s) a) = (monomial (s - fun₀ | i => 1)) (a * ↑(s i))
+MvPolynomial.induction_on_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R]
+  {motive : MvPolynomial σ R → Prop} (C : ∀ (a : R), motive (C a))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * X n)) (s : σ →₀ ℕ) (a : R) : motive ((monomial s) a)
+Submitted.lean:38:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_le_iff`
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (coeff v p)
+MvPolynomial.sum_monomial_eq.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [AddCommMonoid A]
+  {u : σ →₀ ℕ} {r : R} {b : (σ →₀ ℕ) → R → A} (w : b u 0 = 0) : ((monomial u) r).coeff.sum b = b u r
+Submitted.lean:41:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_aeval`
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+MvPolynomial.finSuccEquiv_apply.{u} (R : Type u) [CommSemiring R] (n : ℕ) (p : MvPolynomial (Fin (n + 1)) R) :
+  (MvPolynomial.finSuccEquiv R n) p =
+    (eval₂Hom (Polynomial.C.comp C) fun i => Fin.cases Polynomial.X (fun k => Polynomial.C (X k)) i) p
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_eq_bind₁.{u_1, u_2, u_3} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} [CommSemiring R]
+  (f : σ → MvPolynomial τ R) : aeval f = bind₁ f
+Polynomial.derivative.{u} {R : Type u} [Semiring R] : Polynomial R →ₗ[R] Polynomial R
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.derivativeAlg`
+Polynomial.derivative'.{u_1} {R : Type u_1} [CommSemiring R] : Derivation R (Polynomial R) (Polynomial R)
+Polynomial.eval₂AlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) : Polynomial A →ₐ[R] B
+Polynomial.aeval.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  Polynomial R →ₐ[R] A
+Polynomial.algHom_ext.{u, u_2} {R : Type u} {B : Type u_2} [CommSemiring R] [Semiring B] [Algebra R B]
+  {f g : Polynomial R →ₐ[R] B} (hX : f Polynomial.X = g Polynomial.X) : f = g
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (X i) = g (X i)) : f = g
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = aeval (⇑φ ∘ X)
+LinearMap.range_dualMap_eq_dualAnnihilator_ker.{u_3, u_4, u_5} {K : Type u_3} {V₁ : Type u_4} {V₂ : Type u_5} [Field K]
+  [AddCommGroup V₁] [Module K V₁] [AddCommGroup V₂] [Module K V₂] (f : V₁ →ₗ[K] V₂) :
+  f.dualMap.range = f.ker.dualAnnihilator
+Submodule.exists_le_ker_of_notMem.{u_3, u_4} {K : Type u_3} {V : Type u_4} [DivisionRing K] [AddCommGroup V]
+  [Module K V] {p : Submodule K V} {v : V} (hv : v ∉ p) : ∃ f, f v ≠ 0 ∧ p ≤ f.ker
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `Subspace.exists_le_ker_of_notMem`
+Fin.succAbove {n : ℕ} (p : Fin (n + 1)) (i : Fin n) : Fin (n + 1)
+Fin.succAboveCases.{u} {n : ℕ} {α : Fin (n + 1) → Sort u} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) (j : Fin (n + 1)) : α j
+Equiv.swap.{u_1} {α : Sort u_1} [DecidableEq α] (a b : α) : Equiv.Perm α
+MvPolynomial.renameEquiv.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} (R : Type u_4) [CommSemiring R] (f : σ ≃ τ) :
+  MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R
+[exit 1]

@@ -1,0 +1,41 @@
+Submitted.lean:69:10: error: Type mismatch
+  hr (Eq.trans hi (Eq.symm hj))
+has type
+  σ i = τ i
+but is expected to have type
+  ↑(σ i) = ↑(τ i)
+Submitted.lean:70:10: error: Type mismatch
+  pin hs hj
+has type
+  σ i = τ i
+but is expected to have type
+  ↑(σ i) = ↑(τ i)
+Submitted.lean:71:8: error: Type mismatch
+  Eq.symm (pin ht hi)
+has type
+  σ i = τ i
+but is expected to have type
+  ↑(σ i) = ↑(τ i)
+Submitted.lean:79:8: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:110:41: error: unsolved goals
+d : ℕ
+r : Fin d → Option (Fin d)
+hr : ¬Function.Injective r
+i j : Fin d
+hij : r i = r j
+hne : i ≠ j
+⊢ Matrix.of (fun i j => simplexRows d (r i) j) i = Matrix.of (fun i j => simplexRows d (r i) j) j
+Submitted.lean:110:68: warning: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.submatrix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

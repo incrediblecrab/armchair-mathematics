@@ -1,0 +1,173 @@
+Submitted.lean:157:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:157:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:181:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:182:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:157:43: warning: Unused tactic linter: `exact MeasurePreserving.id` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:72: warning: Unused tactic linter: `exact ⟨measurable_id, Measure.map_id⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:174:15: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:8: warning: Unused tactic linter: `simpa only [Submodule.orthogonal_orthogonal] using hh` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:8: warning: Unused tactic linter: `simpa using hh` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:182:8: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:219:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:221:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:219:71: warning: Unused tactic linter: `finiteness` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:41: warning: Unused tactic linter: `finiteness` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:248:14: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:290:12: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:290:12: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+Submitted.lean:424:54: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:469:6: error: `simp` made no progress
+Submitted.lean:469:6: error: `simp` made no progress
+Submitted.lean:477:37: error: Application type mismatch: The argument
+  Continuous.smul continuous_const continuous_id
+has type
+  Continuous[?m.547, ?m.547] ((fun x => ?m.535) • id)
+but is expected to have type
+  Continuous fun x => (1 + t * gamma u) • x
+in the application
+  IsCompact.image (simplex_compact' m) (Continuous.smul continuous_const continuous_id)
+Submitted.lean:481:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  bodyVolume ((fun y => ?a + y) '' ?s)
+in the target expression
+  bodyVolume (simplex m) + t * projectionVolume (simplex m) u ≤
+    bodyVolume (((fun x => -(t • posPart (-u))) + id) '' coordSimplex m (1 + t * gamma u))
+
+m : ℕ
+u : E m
+hu : ‖u‖ = 1
+V : ℝ := bodyVolume (simplex m)
+a : ℝ := gamma u
+hd : HasDerivAt (fun t => (1 + t * a) ^ m * V) (↑m * V * a) 0
+t : ℝ
+ht : 0 < t
+hr : 0 < 1 + t * gamma u
+hc : IsCompact (coordSimplex m (1 + t * gamma u))
+h :
+  bodyVolume (simplex m) + t * projectionVolume (simplex m) u ≤
+    bodyVolume (((fun x => -(t • posPart (-u))) + id) '' coordSimplex m (1 + t * gamma u))
+⊢ projectionVolume (simplex m) u ≤ t⁻¹ • ((1 + (0 + t) * a) ^ m * V - (1 + 0 * a) ^ m * V)
+Submitted.lean:504:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:505:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:504:12: warning: Unused tactic linter: `exact measure_union_add_inter hT.measurableSet K` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:505:12: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:528:6: error: `simp` made no progress
+Submitted.lean:528:6: error: `simp` made no progress
+Submitted.lean:539:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofFinrankEq`
+Submitted.lean:540:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofEqFinrank`
+WithLp.prod_inner_apply.{u_1, u_4, u_5} {𝕜 : Type u_1} {E : Type u_4} {F : Type u_5} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] (x y : WithLp 2 (E × F)) :
+  inner 𝕜 x y = inner 𝕜 x.ofLp.1 y.ofLp.1 + inner 𝕜 x.ofLp.2 y.ofLp.2
+Submitted.lean:542:7: error(lean.unknownIdentifier): Unknown constant `WithLp.inner_apply`
+WithLp.linearEquiv.{u_1, u_4} (p : ENNReal) (K : Type u_1) (V : Type u_4) [Semiring K] [AddCommGroup V] [Module K V] :
+  WithLp p V ≃ₗ[K] V
+WithLp.prodContinuousLinearEquiv.{u_1, u_2, u_3} (p : ENNReal) (𝕜 : Type u_1) (α : Type u_2) (β : Type u_3)
+  [TopologicalSpace α] [TopologicalSpace β] [Semiring 𝕜] [AddCommGroup α] [AddCommGroup β] [Module 𝕜 α] [Module 𝕜 β] :
+  WithLp p (α × β) ≃L[𝕜] α × β
+WithLp.volume_preserving_ofLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving WithLp.ofLp volume volume
+MeasureTheory.volume_preserving_piFinSuccAbove.{u} {n : ℕ} (α : Fin (n + 1) → Type u)
+  [(i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+MeasureTheory.measurePreserving_piFinSuccAbove.{u} {n : ℕ} {α : Fin (n + 1) → Type u}
+  {m : (i : Fin (n + 1)) → MeasurableSpace (α i)} (μ : (i : Fin (n + 1)) → Measure (α i))
+  [∀ (i : Fin (n + 1)), SigmaFinite (μ i)] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) (Measure.pi μ)
+    ((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))
+Submitted.lean:548:7: error(lean.unknownIdentifier): Unknown constant `MeasurableEquiv.measurePreserving_piFinSuccAbove`
+Submitted.lean:549:7: error(lean.unknownIdentifier): Unknown constant `MeasurableEquiv.volume_preserving_piFinSuccAbove`
+integral_pow {a b : ℝ} (n : ℕ) : ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)
+intervalIntegral.integral_comp_sub_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d - x) = ∫ (x : ℝ) in d - b..d - a, f x
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+MeasureTheory.integral_Icc_eq_integral_Ioc.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : Measure X} [PartialOrder X] {x y : X}
+  [NullSingletonClass μ] : ∫ (t : X) in Icc x y, f t ∂μ = ∫ (t : X) in Ioc x y, f t ∂μ
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+MeasureTheory.Measure.map_linearMap_addHaar_pi_eq_smul_addHaar.{u_1} {ι : Type u_1} [Finite ι] {f : (ι → ℝ) →ₗ[ℝ] ι → ℝ}
+  (hf : LinearMap.det f ≠ 0) (μ : Measure (ι → ℝ)) [μ.IsAddHaarMeasure] :
+  Measure.map (⇑f) μ = ENNReal.ofReal |(LinearMap.det f)⁻¹| • μ
+Submitted.lean:556:7: error(lean.unknownIdentifier): Unknown constant `LinearEquiv.volume_image`
+Submitted.lean:557:7: error(lean.unknownIdentifier): Unknown constant `LinearEquiv.addHaar_image`
+Convex.interior_nonempty_iff_affineSpan_eq_top.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {s : Set V} (hs : Convex ℝ s) : (interior s).Nonempty ↔ affineSpan ℝ s = ⊤
+Submitted.lean:559:7: error(lean.unknownIdentifier): Unknown constant `Convex.interior_nonempty_iff_measure_pos`
+[exit 1]

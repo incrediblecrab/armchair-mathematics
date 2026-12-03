@@ -1,0 +1,30 @@
+Submitted.lean:57:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Real.map_matrix_volume_pi_eq_smul_volume_pi.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+  (hM : M.det ≠ 0) : Measure.map (⇑(Matrix.toLin' M)) volume = ENNReal.ofReal |M.det⁻¹| • volume
+Real.map_linearMap_volume_pi_eq_smul_volume_pi.{u_1} {ι : Type u_1} [Fintype ι] {f : (ι → ℝ) →ₗ[ℝ] ι → ℝ}
+  (hf : LinearMap.det f ≠ 0) : Measure.map (⇑f) volume = ENNReal.ofReal |(LinearMap.det f)⁻¹| • volume
+Real.volume_Icc_pi.{u_1} {ι : Type u_1} [Fintype ι] {a b : ι → ℝ} : volume (Icc a b) = ∏ i, ENNReal.ofReal (b i - a i)
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `Real.volume_pi_Icc`
+MeasureTheory.volume_pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasureSpace (α i)] :
+  volume = Measure.pi fun x => volume
+MeasureTheory.Measure.pi_pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasurableSpace (α i)]
+  (μ : (i : ι) → Measure (α i)) [∀ (i : ι), SigmaFinite (μ i)] (s : (i : ι) → Set (α i)) :
+  (Measure.pi μ) (univ.pi s) = ∏ i, (μ i) (s i)
+Submitted.lean:98:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_toLin'`
+LinearMap.det_toLin'.{u_1, u_4} {R : Type u_1} [CommRing R] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  (f : Matrix ι ι R) : LinearMap.det (Matrix.toLin' f) = f.det
+Matrix.toLin'_apply.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [DecidableEq n]
+  [Fintype n] (M : Matrix m n R) (v : n → R) : (Matrix.toLin' M) v = M.mulVec v
+Submitted.lean:101:7: error(lean.unknownIdentifier): Unknown constant `Matrix.continuous_mulVec`
+Submitted.lean:102:7: error(lean.unknownIdentifier): Unknown constant `Matrix.measurable_mulVec`
+MeasureTheory.Measure.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : Measurable f) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+MeasureTheory.Measure.smul_apply.{u_1, u_6} {α : Type u_1} {R : Type u_6} [SMul R ENNReal]
+  [IsScalarTower R ENNReal ENNReal] {_m : MeasurableSpace α} (c : R) (μ : Measure α) (s : Set α) : (c • μ) s = c • μ s
+MeasureTheory.measure_iUnion_fintype_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] [Fintype ι] (μ : F) (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑ i, μ (s i)
+MeasureTheory.measure_union_le.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} (s t : Set α) : μ (s ∪ t) ≤ μ s + μ t
+ENNReal.toReal_le_toReal {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a.toReal ≤ b.toReal ↔ a ≤ b
+[exit 1]

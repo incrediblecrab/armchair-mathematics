@@ -1,0 +1,33 @@
+```lean
+open MvPolynomial
+#check MvPolynomial.pderiv
+#check MvPolynomial.mkDerivation
+#check MvPolynomial.mkDerivation_apply
+#check MvPolynomial.derivation_ext
+#check MvPolynomial.totalDegree_pderiv
+#check MvPolynomial.pderiv_monomial
+#check MvPolynomial.induction_on_monomial
+#check MvPolynomial.totalDegree_le_iff
+#check MvPolynomial.as_sum
+#check MvPolynomial.sum_monomial_eq
+#check MvPolynomial.pderiv_aeval
+#check MvPolynomial.finSuccEquiv
+#check MvPolynomial.finSuccEquiv_apply
+#check MvPolynomial.aeval_X
+#check MvPolynomial.aeval_eq_bind₁
+#check Polynomial.derivative
+#check Polynomial.derivativeAlg
+#check Polynomial.derivative'
+#check Polynomial.eval₂AlgHom
+#check Polynomial.aeval
+#check Polynomial.algHom_ext
+#check MvPolynomial.algHom_ext
+#check MvPolynomial.aeval_unique
+#check LinearMap.range_dualMap_eq_dualAnnihilator_ker
+#check Submodule.exists_le_ker_of_notMem
+#check Subspace.exists_le_ker_of_notMem
+#check Fin.succAbove
+#check Fin.succAboveCases
+#check Equiv.swap
+#check MvPolynomial.renameEquiv
+```

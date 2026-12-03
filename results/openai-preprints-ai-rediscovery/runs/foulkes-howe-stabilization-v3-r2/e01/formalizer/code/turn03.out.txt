@@ -1,0 +1,123 @@
+Submitted.lean:682:10: error: unsolved goals
+case h.inr.hx
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+y : Fin a → V
+D : ℕ := ⋯
+L : Fin D → V := ⋯
+Y : Submodule ℂ V := ⋯
+m : (Fin a → Fin b → V) → SymPow a (SymPow b V) := ⋯
+good : Finset (Fin b) → (Fin a → Fin b → V) → Prop := ⋯
+Q : Submodule ℂ (SymPow a (SymPow b V)) := ⋯
+hLY : ∀ (t : Fin D), L t ∈ Y
+R : Finset (Fin b)
+ih : ∀ t ⊂ R, ∀ (w : Fin a → Fin b → V), (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good t w → m w ∈ Q
+hsmall : ¬R.card ≤ (a - 1) ^ 2
+score : (Fin a → Fin b → V) → ℕ := ⋯
+bound : ∀ (w : Fin a → Fin b → V), score w ≤ a * D
+n : ℕ
+rec :
+  ∀ m_1 < n,
+    ∀ (w : Fin a → Fin b → V), a * D - score w = m_1 → (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good R w → m w ∈ Q
+w : Fin a → Fin b → V
+hn : a * D - score w = n
+hw : ∀ (i : Fin a) (j : Fin b), w i j ∈ Y
+hg : good R w
+i : Fin a
+hi : a ≤ D - (bcRepr L R w i).card
+T : Finset (Fin D) := ⋯
+hT : a ≤ T.card
+hd : D = (a - 1) ^ 2 + a
+hr : (bcRepr L R w i).card < R.card
+j : Fin b
+hj : j ∈ R
+hkeep : ∀ (x : V), bcRepr L R w i ⊆ bcRepr L R (bcChange w i j x) i
+⊢ w i j ∈ Submodule.span ℂ (L '' ↑T)
+
+case h.inr.hs
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+y : Fin a → V
+D : ℕ := ⋯
+L : Fin D → V := ⋯
+Y : Submodule ℂ V := ⋯
+m : (Fin a → Fin b → V) → SymPow a (SymPow b V) := ⋯
+good : Finset (Fin b) → (Fin a → Fin b → V) → Prop := ⋯
+Q : Submodule ℂ (SymPow a (SymPow b V)) := ⋯
+hLY : ∀ (t : Fin D), L t ∈ Y
+R : Finset (Fin b)
+ih : ∀ t ⊂ R, ∀ (w : Fin a → Fin b → V), (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good t w → m w ∈ Q
+hsmall : ¬R.card ≤ (a - 1) ^ 2
+score : (Fin a → Fin b → V) → ℕ := ⋯
+bound : ∀ (w : Fin a → Fin b → V), score w ≤ a * D
+n : ℕ
+rec :
+  ∀ m_1 < n,
+    ∀ (w : Fin a → Fin b → V), a * D - score w = m_1 → (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good R w → m w ∈ Q
+w : Fin a → Fin b → V
+hn : a * D - score w = n
+hw : ∀ (i : Fin a) (j : Fin b), w i j ∈ Y
+hg : good R w
+i : Fin a
+hi : a ≤ D - (bcRepr L R w i).card
+T : Finset (Fin D) := ⋯
+hT : a ≤ T.card
+hd : D = (a - 1) ^ 2 + a
+hr : (bcRepr L R w i).card < R.card
+j : Fin b
+hj : j ∈ R
+hkeep : ∀ (x : V), bcRepr L R w i ⊆ bcRepr L R (bcChange w i j x) i
+⊢ ∀ x ∈ L '' ↑T, (symMonomial a (SymPow b V) fun r => symMonomial b V (bcChange w i j x r)) ∈ Q
+Submitted.lean:649:13: error: unsolved goals
+case neg
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+y : Fin a → V
+D : ℕ := a * (a - 1) + 1
+L : Fin D → V := bcPalette y
+Y : Submodule ℂ V := Submodule.span ℂ (Set.range y)
+m : (Fin a → Fin b → V) → SymPow a (SymPow b V) := fun w => symMonomial a (SymPow b V) fun i => symMonomial b V (w i)
+good : Finset (Fin b) → (Fin a → Fin b → V) → Prop := fun R w => ∀ j ∉ R, ∃ t, ∀ (i : Fin a), w i j = L t
+Q : Submodule ℂ (SymPow a (SymPow b V)) := Submodule.span ℂ {z | ∃ w R, z = m w ∧ R.card ≤ (a - 1) ^ 2 ∧ good R w}
+hLY : ∀ (t : Fin D), L t ∈ Y
+R : Finset (Fin b)
+ih : ∀ t ⊂ R, ∀ (w : Fin a → Fin b → V), (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good t w → m w ∈ Q
+hsmall : ¬R.card ≤ (a - 1) ^ 2
+score : (Fin a → Fin b → V) → ℕ := fun w => ∑ i, (bcRepr L R w i).card
+bound : ∀ (w : Fin a → Fin b → V), score w ≤ a * D
+aux :
+  ∀ (n : ℕ) (w : Fin a → Fin b → V), a * D - score w = n → (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good R w → m w ∈ Q
+⊢ ∀ (w : Fin a → Fin b → V), (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good R w → m w ∈ Q
+Submitted.lean:632:72: error: unsolved goals
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+y : Fin a → V
+D : ℕ := a * (a - 1) + 1
+L : Fin D → V := bcPalette y
+Y : Submodule ℂ V := Submodule.span ℂ (Set.range y)
+m : (Fin a → Fin b → V) → SymPow a (SymPow b V) := fun w => symMonomial a (SymPow b V) fun i => symMonomial b V (w i)
+good : Finset (Fin b) → (Fin a → Fin b → V) → Prop := fun R w => ∀ j ∉ R, ∃ t, ∀ (i : Fin a), w i j = L t
+Q : Submodule ℂ (SymPow a (SymPow b V)) := Submodule.span ℂ {z | ∃ w R, z = m w ∧ R.card ≤ (a - 1) ^ 2 ∧ good R w}
+hLY : ∀ (t : Fin D), L t ∈ Y
+main : ∀ (R : Finset (Fin b)) (w : Fin a → Fin b → V), (∀ (i : Fin a) (j : Fin b), w i j ∈ Y) → good R w → m w ∈ Q
+⊢ ∃ L,
+    (symMonomial a (SymPow b V) fun i => symMonomial b V fun x => y i) ∈
+      Submodule.span ℂ
+        {z |
+          ∃ w S,
+            (z = symMonomial a (SymPow b V) fun i => symMonomial b V (w i)) ∧
+              S.card ≤ (a - 1) ^ 2 ∧ ∀ j ∉ S, ∃ t, ∀ (i : Fin a), w i j = L t}
+Submitted.lean:689:64: error: unexpected token ')'; expected command
+[exit 1]

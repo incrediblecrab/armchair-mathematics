@@ -1,0 +1,52 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:164:61: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+n : ℕ
+p u : List Bool → E
+a : List Bool → ℝ
+A : ℝ
+hA : 0 ≤ A
+hzero : p [] = 0
+hm : ∀ (t : List Bool), t.length < n → p (false :: t) = p t - a t • u t
+hp : ∀ (t : List Bool), t.length < n → p (true :: t) = p t + a t • u t
+hu : ∀ (t : List Bool), t.length < n → ‖u t‖ ^ 2 = 1
+ha : ∀ (t : List Bool), t.length < n → a t ^ 2 ≤ A
+hort : ∀ (t : List Bool), t.length < n → ∀ x ∈ transverseAxes u t, inner ℝ (u t) x = 0
+w : E
+preserve :
+  ∀ (t : List Bool) (v : E),
+    (∀ x ∈ transverseAxes u t, inner ℝ v x = 0) → inner ℝ v (transverseResidual u w t) = inner ℝ v w
+v e : E
+he : ‖e‖ ^ 2 = 1
+swap : inner ℝ v e = inner ℝ e v
+⊢ ‖v‖ ^ 2 - inner ℝ e v ^ 2 * 2 + ‖inner ℝ e v • e‖ ^ 2 = ‖v‖ ^ 2 - inner ℝ e v ^ 2
+Submitted.lean:168:63: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+    real_inner_self_eq_norm_sq, swap]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:248:25: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, abs_of_pos (inv_pos.mpr hpos), hpos.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:248:43: warning: This simp argument is unused:
+  abs_of_pos (inv_pos.mpr hpos)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, Real.norm_eq_abs, hpos.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

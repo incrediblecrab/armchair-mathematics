@@ -1,0 +1,22 @@
+Try this:
+  [apply] exact totalDegree_mul_of_isDomain hp hq
+Submitted.lean:23:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:25:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_C_of_totalDegree_zero`
+MvPolynomial.totalDegree_eq_zero_iff_eq_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} :
+  p.totalDegree = 0 ↔ p = C (coeff 0 p)
+MvPolynomial.totalDegree_mul_of_isDomain.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [NoZeroDivisors R]
+  {f g : MvPolynomial σ R} (hf : f ≠ 0) (hg : g ≠ 0) : (f * g).totalDegree = f.totalDegree + g.totalDegree
+Submitted.lean:28:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_mul_of_ne_zero`
+Submitted.lean:29:7: error(lean.unknownIdentifier): Unknown constant `RingEquiv.isDomain`
+Function.Injective.isDomain.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} [Semiring α] [IsDomain α] [Semiring β]
+  {F : Type u_3} [FunLike F β α] [MonoidWithZeroHomClass F β α] (f : F) (hf : Function.Injective ⇑f) : IsDomain β
+Submitted.lean:31:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.mkₐ_apply`
+Ideal.Quotient.algebraMap_eq.{u_5} {R : Type u_5} [CommRing R] (I : Ideal R) :
+  algebraMap R (R ⧸ I) = Ideal.Quotient.mk I
+MvPolynomial.C_injective.{u_2, u_3} (σ : Type u_2) (R : Type u_3) [CommSemiring R] : Function.Injective ⇑C
+MvPolynomial.C_eq_zero.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} [CommSemiring R] : C a = 0 ↔ a = 0
+IsUnit.map.{u_1, u_3, u_4} {F : Type u_1} {M : Type u_3} {N : Type u_4} [FunLike F M N] [Monoid M] [Monoid N]
+  [MonoidHomClass F M N] (f : F) {x : M} (h : IsUnit x) : IsUnit (f x)
+AlgHom.commutes.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B) (r : R) : φ ((algebraMap R A) r) = (algebraMap R B) r
+[exit 1]

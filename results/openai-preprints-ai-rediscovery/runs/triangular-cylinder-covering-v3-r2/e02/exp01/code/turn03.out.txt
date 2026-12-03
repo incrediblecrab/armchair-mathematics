@@ -1,0 +1,42 @@
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.integral_indicator_one.{u_1} {X : Type u_1} {mX : MeasurableSpace X} {μ : Measure X} ⦃s : Set X⦄
+  (hs : MeasurableSet s) : ∫ (x : X), s.indicator 1 x ∂μ = μ.real s
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.setIntegral_one`
+MeasureTheory.integral_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [NormedSpace ℝ E] [SFinite μ]
+  (f : α × β → E) (hf : Integrable f (μ.prod ν)) : ∫ (z : α × β), f z ∂μ.prod ν = ∫ (x : α), ∫ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.Integrable.integral_prod_left.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν]
+  [NormedSpace ℝ E] ⦃f : α × β → E⦄ (hf : Integrable f (μ.prod ν)) : Integrable (fun x => ∫ (y : β), f (x, y) ∂ν) μ
+MeasureTheory.Integrable.integral_prod_right.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν]
+  [NormedSpace ℝ E] [SFinite μ] ⦃f : α × β → E⦄ (hf : Integrable f (μ.prod ν)) :
+  Integrable (fun y => ∫ (x : α), f (x, y) ∂μ) ν
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+Submitted.lean:91:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_prod`
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.integrable_indicator_iff.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {f : α → ε'} (hs : MeasurableSet s) :
+  Integrable (s.indicator f) μ ↔ IntegrableOn f s μ
+MeasureTheory.integrableOn_const.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {C : ε'} (hs : μ s ≠ ⊤ := by finiteness)
+  (hC : ‖C‖ₑ ≠ ⊤ := by finiteness) : IntegrableOn (fun x => C) s μ
+IsCompact.measure_lt_top.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} [TopologicalSpace α] {μ : Measure α}
+  [IsFiniteMeasureOnCompacts μ] ⦃K : Set α⦄ (hK : IsCompact K) : μ K < ⊤
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero.{u_1, u_3} {X : Type u_1} {E : Type u_3}
+  {mX : MeasurableSpace X} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X}
+  (h : ∀ x ∉ s, f x = 0) : ∫ (x : X) in s, f x ∂μ = ∫ (x : X), f x ∂μ
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+MeasureTheory.Integrable.intervalIntegrable.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : ℝ → ε}
+  {a b : ℝ} {μ : Measure ℝ} (hf : Integrable f μ) : IntervalIntegrable f μ a b
+MeasureTheory.Measure.real.{u_6} {α : Type u_6} {m : MeasurableSpace α} (μ : Measure α) (s : Set α) : ℝ
+Set.OrdConnected.out.{u_1} {α : Type u_1} [Preorder α] {s : Set α} (h : s.OrdConnected) ⦃x : α⦄ :
+  x ∈ s → ∀ ⦃y : α⦄, y ∈ s → Icc x y ⊆ s
+[exit 1]

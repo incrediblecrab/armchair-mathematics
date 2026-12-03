@@ -1,0 +1,39 @@
+Submitted.lean:52:53: error: unsolved goals
+case this
+F : ℝ → ℝ
+p : ℕ → ℝ
+w Q : ℝ
+hw : 0 < w
+hQ : 0 ≤ Q
+hmono : Monotone F
+hwin : ∀ (s : ℝ), F (s + w) - F s ≤ Q
+hp : Antitone p
+hp0 : ∀ (i : ℕ), 0 ≤ p i
+m : ℕ
+iter : ∀ (j : ℕ), F (↑j * w) - F 0 ≤ ↑j * Q
+coarse : ∀ (x : ℝ), 0 ≤ x → F x - F 0 ≤ Q + Q / w * x
+s : ℕ → ℝ := fun i => F (4 * ↑i ^ 2)
+A : ℝ := 4 * (Q / w)
+⊢ ?m.410
+
+F : ℝ → ℝ
+p : ℕ → ℝ
+w Q : ℝ
+hw : 0 < w
+hQ : 0 ≤ Q
+hmono : Monotone F
+hwin : ∀ (s : ℝ), F (s + w) - F s ≤ Q
+hp : Antitone p
+hp0 : ∀ (i : ℕ), 0 ≤ p i
+m : ℕ
+iter : ∀ (j : ℕ), F (↑j * w) - F 0 ≤ ↑j * Q
+coarse : ∀ (x : ℝ), 0 ≤ x → F x - F 0 ≤ Q + Q / w * x
+s : ℕ → ℝ := fun i => F (4 * ↑i ^ 2)
+A : ℝ := 4 * (Q / w)
+this : ?m.410
+⊢ ∑ i ∈ Finset.range m, p i * (F (4 * ↑(i + 1) ^ 2) - F (4 * ↑i ^ 2)) ≤
+    p 0 * Q + 4 * (Q / w) * ∑ i ∈ Finset.range m, p i * (2 * ↑i + 1)
+Submitted.lean:72:13: error: unexpected token '('; expected ':'
+Submitted.lean:83:31: error: unexpected token '('; expected ':'
+Submitted.lean:86:56: error: unexpected identifier; expected ':'
+[exit 1]

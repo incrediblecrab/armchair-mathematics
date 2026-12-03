@@ -1,0 +1,44 @@
+MvPolynomial.isUnit_iff.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} :
+  IsUnit P ↔ IsUnit (MvPolynomial.coeff 0 P) ∧ ∀ (i : σ →₀ ℕ), i ≠ 0 → IsNilpotent (MvPolynomial.coeff i P)
+MvPolynomial.isUnit_iff_totalDegree_of_isReduced.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R]
+  {P : MvPolynomial σ R} [IsReduced R] : IsUnit P ↔ IsUnit (MvPolynomial.coeff 0 P) ∧ P.totalDegree = 0
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+Submitted.lean:18:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_mul_of_ne_zero`
+Submitted.lean:19:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_le_of_dvd`
+MvPolynomial.totalDegree_sub.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (a b : MvPolynomial σ R) :
+  (a - b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a + b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) :
+  (MvPolynomial.C a).totalDegree = 0
+MvPolynomial.totalDegree_eq_zero_iff.{u_1, u_3} (σ : Type u_1) {R : Type u_3} [CommSemiring R] (p : MvPolynomial σ R) :
+  p.totalDegree = 0 ↔ ∀ m ∈ p.support, ∀ (x : σ), m x = 0
+MvPolynomial.C_eq_coe_nat.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : ℕ) : MvPolynomial.C ↑n = ↑n
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+Ideal.Quotient.eq.{u} {R : Type u} [Ring R] {I : Ideal R} {x y : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) x = (Ideal.Quotient.mk I) y ↔ x - y ∈ I
+Ideal.Quotient.eq_zero_iff_mem.{u} {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) a = 0 ↔ a ∈ I
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Ideal.Quotient.isDomain_iff_prime.{u_3} {R : Type u_3} [Ring R] (I : Ideal R) [I.IsTwoSided] :
+  IsDomain (R ⧸ I) ↔ I.IsPrime
+Submitted.lean:30:7: error(lean.unknownIdentifier): Unknown constant `Ideal.isPrime_iff_prime`
+Ideal.span_singleton_prime.{u} {α : Type u} [CommSemiring α] {p : α} (hp : p ≠ 0) : (Ideal.span {p}).IsPrime ↔ Prime p
+Submitted.lean:32:7: error(lean.unknownIdentifier): Unknown identifier `prime_iff_isPrime_span`
+Prime.irreducible.{u_1} {M : Type u_1} [CommMonoidWithZero M] [IsCancelMulZero M] {p : M} (hp : Prime p) : Irreducible p
+Irreducible.{u_1} {M : Type u_1} [Monoid M] (p : M) : Prop
+irreducible_iff.{u_1} {M : Type u_1} [Monoid M] {p : M} :
+  Irreducible p ↔ ¬IsUnit p ∧ ∀ ⦃a b : M⦄, p = a * b → IsUnit a ∨ IsUnit b
+IsUnit.of_mul_eq_one.{u_1} {M : Type u_1} [Monoid M] [IsDedekindFiniteMonoid M] {a : M} (b : M) (h : a * b = 1) :
+  IsUnit a
+isUnit_of_mul_isUnit_left.{u_1} {M : Type u_1} [Monoid M] [IsDedekindFiniteMonoid M] {x y : M} (hu : IsUnit (x * y)) :
+  IsUnit x
+isUnit_of_mul_isUnit_right.{u_1} {M : Type u_1} [Monoid M] [IsDedekindFiniteMonoid M] {x y : M} (hu : IsUnit (x * y)) :
+  IsUnit y
+AlgEquiv.commutes.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂) (r : R) : e ((algebraMap R A₁) r) = (algebraMap R A₂) r
+MvPolynomial.algebraMap_eq.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] :
+  algebraMap R (MvPolynomial σ R) = MvPolynomial.C
+[exit 1]

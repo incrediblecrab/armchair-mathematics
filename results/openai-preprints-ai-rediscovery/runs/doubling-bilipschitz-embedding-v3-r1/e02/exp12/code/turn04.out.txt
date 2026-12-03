@@ -1,0 +1,42 @@
+Submitted.lean:286:8: error: failed to synthesize
+  SetLike ?S ?m.293
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:299:8: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case pos.refine_1
+ι : Type u_1
+lo hi : ι → ℝ
+k : ℕ
+I : Finset ι
+ih :
+  ∀ t ⊂ I,
+    (∀ i ∈ t, lo i ≤ hi i) →
+      (∀ (t_1 : ℝ), {i ∈ t | lo i ≤ t_1 ∧ t_1 ≤ hi i}.card ≤ k) →
+        ∃ c, (∀ i ∈ t, c i < k) ∧ ∀ i ∈ t, ∀ j ∈ t, i ≠ j → c i = c j → hi i < lo j ∨ hi j < lo i
+proper : ∀ i ∈ I, lo i ≤ hi i
+depth : ∀ (t : ℝ), {i ∈ I | lo i ≤ t ∧ t ≤ hi i}.card ≤ k
+hn : I.Nonempty
+i : ι
+hiI : i ∈ I
+hm : ∀ x' ∈ I, lo x' ≤ lo i
+J : Finset ι := I.erase i
+hsub : J ⊆ I
+hdep : ∀ (t : ℝ), {j ∈ J | lo j ≤ t ∧ t ≤ hi j}.card ≤ k
+c : ι → ℕ
+hc : ∀ i ∈ J, c i < k
+hcc : ∀ i ∈ J, ∀ j ∈ J, i ≠ j → c i = c j → hi i < lo j ∨ hi j < lo i
+A : Finset ι := {j ∈ J | lo j ≤ lo i ∧ lo i ≤ hi j}
+hiA : i ∉ A
+hAk : A.card < k
+v : ℕ
+hv : v ∈ Finset.range k
+hnot : v ∉ Finset.image c A
+away : ∀ j ∈ J, v = c j → hi j < lo i
+j : ι
+hj : j ∈ I
+⊢ (fun j => if j = i then v else c j) j < k
+[exit 1]

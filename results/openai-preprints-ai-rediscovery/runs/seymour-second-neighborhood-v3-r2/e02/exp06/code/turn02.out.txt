@@ -1,0 +1,38 @@
+Submitted.lean:386:4: error: unsolved goals
+case neg
+V Q : Type
+r : V → V → Prop
+s : Q → Q → Prop
+p : V → Q
+D : Projection r s p
+hs : IsOriented s
+i : Q
+x z : Fiber p i
+ha : ¬r ↑x ↑z
+hb : ¬fiberRel r p i x z
+ht : ¬Two r ↑x ↑z
+hu : Two (fiberRel r p i) x z → False
+⊢ ¬Two (fiberRel r p i) x z
+Submitted.lean:387:31: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, ha, hb, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:413:44: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_self hs i, zero_mul, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:465:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

@@ -1,0 +1,67 @@
+Matrix.det_mul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M N : Matrix n n R) :
+  (M * N).det = M.det * N.det
+Submitted.lean:35:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_mul_of_commute`
+Submitted.lean:36:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_mul_eq_sum`
+Submitted.lean:37:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_mul_eq_sum_det`
+Matrix.det_apply'.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, ↑↑(Equiv.Perm.sign σ) * ∏ i, M (σ i) i
+Matrix.det_submatrix_equiv_self.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (e : n ≃ m) (A : Matrix m m R) : (A.submatrix ⇑e ⇑e).det = A.det
+Matrix.det_transpose.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.transpose.det = M.det
+Matrix.diagonal_mul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  [DecidableEq m] (d : m → α) (M : Matrix m n α) (i : m) (j : n) : (Matrix.diagonal d * M) i j = d i * M i j
+Matrix.mul_diagonal.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  [DecidableEq n] (d : n → α) (M : Matrix m n α) (i : m) (j : n) : (M * Matrix.diagonal d) i j = M i j * d j
+Matrix.det_mul_column.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (v : n → R)
+  (A : Matrix n n R) : (Matrix.of fun i j => v i * A i j).det = (∏ i, v i) * A.det
+MeasureTheory.Measure.addHaar_parallelepiped.{u_2, u_3} {ι : Type u_2} {G : Type u_3} [Fintype ι] [DecidableEq ι]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [MeasurableSpace G] [BorelSpace G] (b : Module.Basis ι ℝ G) (v : ι → G) :
+  b.addHaar (parallelepiped v) = ENNReal.ofReal |b.det v|
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_parallelepiped`
+MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
+  {f : E →ₗ[ℝ] E} (hf : LinearMap.det f ≠ 0) : Measure.map (⇑f) μ = ENNReal.ofReal |(LinearMap.det f)⁻¹| • μ
+geometric_hahn_banach_point_closed.{u_2} {E : Type u_2} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E] {t : Set E}
+  {x : E} [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] (ht₁ : Convex ℝ t) (ht₂ : IsClosed t)
+  (disj : x ∉ t) : ∃ f u, f x < u ∧ ∀ b ∈ t, u < f b
+geometric_hahn_banach_closed_point.{u_2} {E : Type u_2} [TopologicalSpace E] [AddCommGroup E] [Module ℝ E] {s : Set E}
+  {x : E} [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] (hs₁ : Convex ℝ s) (hs₂ : IsClosed s)
+  (disj : x ∉ s) : ∃ f u, (∀ a ∈ s, f a < u) ∧ u < f x
+norm_eq_iInf_iff_real_inner_le_zero.{u_3} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {K : Set F}
+  (h : Convex ℝ K) {u v : F} (hv : v ∈ K) : ‖u - v‖ = ⨅ w, ‖u - ↑w‖ ↔ ∀ w ∈ K, ⟪u - v, w - v⟫ ≤ 0
+exists_norm_eq_iInf_of_complete_convex.{u_3} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {K : Set F}
+  (ne : K.Nonempty) (h₁ : IsComplete K) (h₂ : Convex ℝ K) (u : F) : ∃ v ∈ K, ‖u - v‖ = ⨅ w, ‖u - ↑w‖
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+InnerProductSpace.toDual.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+InnerProductSpace.toDual_symm_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] {x : E} {y : StrongDual 𝕜 E} :
+  inner 𝕜 ((InnerProductSpace.toDual 𝕜 E).symm y) x = y x
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown constant `PiLp.ofLp`
+WithLp.toLp.{u_1} (p : ENNReal) {V : Type u_1} (ofLp : V) : WithLp p V
+convex_Icc.{u_1, u_4} {𝕜 : Type u_1} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid β] [PartialOrder β]
+  [IsOrderedAddMonoid β] [Module 𝕜 β] [PosSMulMono 𝕜 β] (r s : β) : Convex 𝕜 (Icc r s)
+Convex.linear_image.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} (hs : Convex 𝕜 s) (f : E →ₗ[𝕜] F) :
+  Convex 𝕜 (⇑f '' s)
+CompactIccSpace.isCompact_Icc.{u_1} {α : Type u_1} {inst✝ : TopologicalSpace α} {inst✝¹ : Preorder α}
+  [self : CompactIccSpace α] {a b : α} : IsCompact (Icc a b)
+isCompact_pi_infinite.{u_1, u_2} {ι : Type u_1} {X : ι → Type u_2} [(i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)} : (∀ (i : ι), IsCompact (s i)) → IsCompact {x | ∀ (i : ι), x i ∈ s i}
+continuous_finset_sum.{u_1, u_3, u_5} {ι : Type u_1} {M : Type u_3} {X : Type u_5} [TopologicalSpace X]
+  [TopologicalSpace M] [AddCommMonoid M] [ContinuousAdd M] {f : ι → X → M} (s : Finset ι) :
+  (∀ i ∈ s, Continuous (f i)) → Continuous fun a => ∑ i ∈ s, f i a
+abs_real_inner_le_norm.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  |⟪x, y⟫| ≤ ‖x‖ * ‖y‖
+real_inner_smul_left.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) (r : ℝ) :
+  ⟪r • x, y⟫ = r * ⟪x, y⟫
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown identifier `real_inner_sum`
+[exit 1]

@@ -1,0 +1,38 @@
+Submitted.lean:311:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:354:34: error(lean.unknownIdentifier): Unknown identifier `x`
+Submitted.lean:354:50: error(lean.unknownIdentifier): Unknown identifier `x`
+Submitted.lean:368:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  a ≥ 0
+  a - c + 2*d ≤ 0
+  a + 2*d - e ≥ 1
+where
+ a := ↑I.card * ↑(I.card - 1)
+ c := ↑↑A.card * ↑(A.card - 1)
+ d := ↑(∑ x ∈ A, (sixRow r A x).card)
+ e := ↑A.card * ↑(A.card - 1)
+Submitted.lean:364:10: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:392:52: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_add_distrib, hA]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:471:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Union (Finset V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:512:35: error(lean.unknownIdentifier): Unknown identifier `x`
+[exit 1]

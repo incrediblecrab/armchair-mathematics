@@ -1,0 +1,233 @@
+import Mathlib
+
+namespace Problem
+
+abbrev Cube (n : ℕ) := Fin n → Bool
+
+def cubeCoord {n : ℕ} (x : Cube n) (i : Fin n) : ℝ :=
+  if x i then 1 else -1
+
+def flipAt {n : ℕ} (i : Fin n) (x : Cube n) : Cube n :=
+  Function.update x i (!(x i))
+
+noncomputable def thresholdSign (t : ℝ) : ℝ :=
+  if 0 ≤ t then 1 else -1
+
+noncomputable def sensitiveVertices {n : ℕ} (f : Cube n → ℝ) (i : Fin n) :
+    Finset (Cube n) := by
+  classical
+  exact Finset.univ.filter fun x => f x ≠ f (flipAt i x)
+
+noncomputable def averageSensitivity {n : ℕ} (f : Cube n → ℝ) : ℝ :=
+  ∑ i : Fin n, ((sensitiveVertices f i).card : ℝ) / (2 : ℝ) ^ n
+
+def IsMultilinear {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : Prop :=
+  ∀ m ∈ p.support, ∀ i : Fin n, m i ≤ 1
+
+noncomputable def polynomialValue {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
+    (x : Cube n) : ℝ :=
+  MvPolynomial.eval (cubeCoord x) p
+
+noncomputable def polynomialThreshold {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
+    Cube n → ℝ :=
+  fun x => thresholdSign (polynomialValue p x)
+
+def P : Prop :=
+  ∃ C : ℝ, ∀ (n d : ℕ), 1 ≤ n → 1 ≤ d → d ≤ n →
+    ∀ p : MvPolynomial (Fin n) ℝ,
+      IsMultilinear p → p.totalDegree ≤ d →
+        averageSensitivity (polynomialThreshold p) ≤ C * (d : ℝ) * Real.sqrt (n : ℝ)
+
+
+-- from e02/library/l00
+theorem block_flux_from_prefix_concentration
+    (p q : ℕ → ℝ) (Q A : ℝ) (hp : Antitone p) (hp0 : ∀ i, 0 ≤ p i)
+    (hq : ∀ r : ℕ, ∑ i ∈ Finset.range r, q i ≤ Q + A * (r : ℝ)^2)
+    (m : ℕ) :
+    ∑ i ∈ Finset.range m, p i * q i ≤
+      p 0 * Q + A * ∑ i ∈ Finset.range m, p i * (2 * (i : ℝ) + 1) := by
+  have aux (n : ℕ) :
+      (∑ i ∈ Finset.range n, p i * q i) +
+        p n * (Q + A * (n : ℝ)^2 - ∑ i ∈ Finset.range n, q i) ≤
+      p 0 * Q + A * ∑ i ∈ Finset.range n, p i * (2 * (i : ℝ) + 1) := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have step := mul_le_mul_of_nonneg_right (hp (Nat.le_succ n))
+        (sub_nonneg.mpr (hq (n+1)))
+      simp only [Finset.sum_range_succ, Nat.cast_succ] at step ⊢
+      linarith only [ih, step]
+  have rem := mul_nonneg (hp0 m) (sub_nonneg.mpr (hq m))
+  linarith only [aux m, rem]
+
+-- from e02/library/l01
+noncomputable def blockCentral (m : ℕ) : ℝ :=
+  ((2*m).factorial : ℝ) / ((m.factorial : ℝ)^2 * (4 : ℝ)^m)
+
+theorem blockCentral_eq_mass (m : ℕ) :
+    blockCentral m = ((2*m).choose m : ℝ) / (4 : ℝ)^m := by
+  have h : (2*m).choose m * m.factorial * (2*m-m).factorial = (2*m).factorial := by
+    apply Nat.choose_mul_factorial_mul_factorial
+    omega
+  rw [show 2*m-m = m by omega] at h
+  have hr : ((2*m).choose m : ℝ) * (m.factorial : ℝ) * (m.factorial : ℝ) =
+      ((2*m).factorial : ℝ) := by exact_mod_cast h
+  unfold blockCentral
+  rw [← hr]
+  have hf : (m.factorial : ℝ) ≠ 0 := by positivity
+  field_simp
+  <;> ring
+
+theorem blockCentral_step (m : ℕ) :
+    blockCentral (m+1) = blockCentral m * ((2*(m : ℝ)+1)/(2*(m : ℝ)+2)) := by
+  have hf : (m.factorial : ℝ) ≠ 0 := by positivity
+  have hm : (m : ℝ)+1 ≠ 0 := by positivity
+  have hd : 2*(m : ℝ)+2 ≠ 0 := by positivity
+  simp only [blockCentral, show 2*(m+1) = 2*m+1+1 by omega, Nat.factorial_succ,
+    Nat.cast_mul, Nat.cast_succ, Nat.cast_ofNat, pow_succ (4 : ℝ) m]
+  field_simp
+  <;> ring
+
+theorem blockCentral_bounds (m : ℕ) :
+    (2*(m : ℝ)+1) * (blockCentral m)^2 ≤ 1 ∧
+    (0 < m → 1 ≤ 4*(m : ℝ)*(blockCentral m)^2) := by
+  induction m with
+  | zero => norm_num [blockCentral]
+  | succ m ih =>
+    rw [blockCentral_step]
+    simp only [Nat.cast_succ]
+    have hd : 0 < (2*(m : ℝ)+2)^2 := by positivity
+    have hu := mul_le_mul_of_nonneg_left ih.1
+      (show 0 ≤ (2*(m : ℝ)+3)*(2*(m : ℝ)+1) by positivity)
+    constructor
+    · apply (mul_le_mul_iff_of_pos_right hd).mp
+      field_simp
+      <;> nlinarith only [hu]
+    · intro _
+      cases m with
+      | zero => norm_num [blockCentral]
+      | succ m =>
+        have hl := mul_le_mul_of_nonneg_left (ih.2 (Nat.succ_pos m))
+          (show 0 ≤ ((m+1 : ℕ) : ℝ)+1 by positivity)
+        apply (mul_le_mul_iff_of_pos_right hd).mp
+        field_simp
+        <;> nlinarith only [hl, sq_nonneg (blockCentral (m+1))]
+
+-- from e02/library/l02
+theorem block_weighted_variance {α : Type*} [Fintype α]
+    (p v : α → ℝ) (μ : ℝ) (hp : ∑ i, p i = 1) (hμ : ∑ i, p i * v i = μ) :
+    ∑ i, p i * (v i - μ)^2 = (∑ i, p i * (v i)^2) - μ^2 := by
+  calc
+    _ = ∑ i, (p i * (v i)^2 - (p i * v i) * (2*μ) + p i * μ^2) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      ring
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, hp, hμ]
+      ring
+
+theorem block_two_cluster_variance {α : Type*} [Fintype α]
+    (p v : α → ℝ) (L H : α → Prop) [DecidablePred L] [DecidablePred H]
+    (c lo hi : ℝ) (hp : ∑ i, p i = 1) (hp0 : ∀ i, 0 ≤ p i)
+    (hlohi : lo ≤ hi)
+    (hLmass : c ≤ ∑ i, if L i then p i else 0)
+    (hHmass : c ≤ ∑ i, if H i then p i else 0)
+    (hL : ∀ i, L i → v i ≤ lo) (hH : ∀ i, H i → hi ≤ v i) :
+    (∑ i, p i * v i)^2 + (c/4) * (hi-lo)^2 ≤ ∑ i, p i * (v i)^2 := by
+  let μ := ∑ i, p i * v i
+  have far (A : α → Prop) [DecidablePred A]
+      (hmass : c ≤ ∑ i, if A i then p i else 0)
+      (hdist : ∀ i, A i → ((hi-lo)/2)^2 ≤ (v i-μ)^2) :
+      c * ((hi-lo)/2)^2 ≤ ∑ i, p i * (v i-μ)^2 := by
+    calc
+      _ ≤ (∑ i, if A i then p i else 0) * ((hi-lo)/2)^2 :=
+        mul_le_mul_of_nonneg_right hmass (sq_nonneg _)
+      _ = ∑ i, (if A i then p i else 0) * ((hi-lo)/2)^2 := by rw [Finset.sum_mul]
+      _ ≤ _ := by
+        apply Finset.sum_le_sum
+        intro i _
+        by_cases h : A i
+        · simpa only [if_pos h] using mul_le_mul_of_nonneg_left (hdist i h) (hp0 i)
+        · simp only [if_neg h, zero_mul]
+          exact mul_nonneg (hp0 i) (sq_nonneg _)
+  have bound : c * ((hi-lo)/2)^2 ≤ ∑ i, p i * (v i-μ)^2 := by
+    by_cases hm : 2*μ ≤ lo+hi
+    · apply far H hHmass
+      intro i h
+      exact pow_le_pow_left₀ (by linarith) (by linarith [hH i h]) 2
+    · apply far L hLmass
+      intro i h
+      calc
+        ((hi-lo)/2)^2 ≤ (μ-v i)^2 :=
+          pow_le_pow_left₀ (by linarith) (by linarith [hL i h]) 2
+        _ = _ := by ring
+  rw [block_weighted_variance p v μ hp rfl] at bound
+  change μ^2 + (c/4) * (hi-lo)^2 ≤ _
+  linarith only [bound]
+
+theorem block_convolution_gain {α : Type*} [Fintype α]
+    (p e : α → ℝ) (hp : ∑ i, p i = 1) (hp0 : ∀ i, 0 ≤ p i)
+    (F : ℕ → ℝ → ℝ) (c l h : ℝ) (hc : 0 ≤ c)
+    (hbase : ∀ t, (F 0 t)^2 ≤ 1)
+    (hF : ∀ n t, F (n+1) t = ∑ i, p i * F n (t + e i))
+    (hstep : ∀ n t, (F (n+1) t)^2 + c * (F n (t+h) - F n (t+l))^2 ≤
+      ∑ i, p i * (F n (t + e i))^2) :
+    ∀ (n : ℕ) (t : ℝ), (F (n+1) t)^2 +
+      ((n : ℝ)+1)*c*(F n (t+h) - F n (t+l))^2 ≤ 1 := by
+  have jensen (v : α → ℝ) : (∑ i, p i * v i)^2 ≤ ∑ i, p i * (v i)^2 := by
+    let μ := ∑ i, p i * v i
+    have hz : 0 ≤ ∑ i, p i * (v i - μ)^2 :=
+      Finset.sum_nonneg fun i _ => mul_nonneg (hp0 i) (sq_nonneg _)
+    have he : (∑ i, p i * (v i - μ)^2) = (∑ i, p i * (v i)^2) - μ^2 := by
+      calc
+        _ = ∑ i, (p i * (v i)^2 - (p i * v i) * (2*μ) + p i * μ^2) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+        _ = _ := by
+          simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, hp]
+          change _ - μ * (2*μ) + 1 * μ^2 = _
+          ring
+    rw [he] at hz
+    exact sub_nonneg.mp hz
+  intro n
+  induction n with
+  | zero =>
+    intro t
+    simp only [Nat.cast_zero, zero_add, one_mul]
+    apply (hstep 0 t).trans
+    calc
+      _ ≤ ∑ i, p i * 1 := Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (hbase _) (hp0 i)
+      _ = 1 := by simpa using hp
+  | succ n ih =>
+    intro t
+    let K := ((n : ℝ)+1)*c
+    let v := fun i => F n ((t + e i)+h) - F n ((t + e i)+l)
+    have hgap : F (n+1) (t+h) - F (n+1) (t+l) = ∑ i, p i * v i := by
+      rw [hF n (t+h), hF n (t+l), ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      dsimp only [v]
+      rw [mul_sub, add_right_comm t h (e i), add_right_comm t l (e i)]
+    have hi : (∑ i, p i * (F (n+1) (t + e i))^2) +
+        K * (∑ i, p i * (v i)^2) ≤ 1 := by
+      calc
+        _ = ∑ i, p i * ((F (n+1) (t + e i))^2 + K * (v i)^2) := by
+          rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+        _ ≤ ∑ i, p i * 1 := Finset.sum_le_sum fun i _ =>
+          mul_le_mul_of_nonneg_left (ih (t + e i)) (hp0 i)
+        _ = 1 := by simpa using hp
+    have hcost := mul_le_mul_of_nonneg_left (jensen v) (show 0 ≤ K by
+      dsimp only [K]
+      positivity)
+    rw [← hgap] at hcost
+    dsimp only [K] at hcost hi
+    simp only [Nat.cast_succ]
+    linarith only [hstep (n+1) t, hcost, hi]
+
+
+end Problem

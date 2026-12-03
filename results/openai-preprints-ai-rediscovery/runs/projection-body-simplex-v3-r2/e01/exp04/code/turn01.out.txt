@@ -1,0 +1,40 @@
+Matrix.det_of_lowerTriangular.{v, u_3} {m : Type u_3} {R : Type v} [CommRing R] [DecidableEq m] [Fintype m]
+  [LinearOrder m] (M : Matrix m m R) (h : M.IsLowerTriangular) : M.det = ∏ i, M i i
+Matrix.det_of_upperTriangular.{v, u_3} {m : Type u_3} {R : Type v} {M : Matrix m m R} [CommRing R] [DecidableEq m]
+  [Fintype m] [LinearOrder m] (h : M.IsUpperTriangular) : M.det = ∏ i, M i i
+Matrix.BlockTriangular.{v, u_1, u_3} {α : Type u_1} {m : Type u_3} {R : Type v} [LT α] [Zero R] (M : Matrix m m R)
+  (b : m → α) : Prop
+Submitted.lean:37:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_of_diagonal`
+Matrix.det_mul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M N : Matrix n n R) :
+  (M * N).det = M.det * N.det
+RingHom.map_det.{v, w, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] {S : Type w}
+  [CommRing S] (f : R →+* S) (M : Matrix n n R) : f M.det = (f.mapMatrix M).det
+RingHom.mapMatrix_apply.{u_2, u_11, u_12} {m : Type u_2} {α : Type u_11} {β : Type u_12} [Fintype m] [DecidableEq m]
+  [NonAssocSemiring α] [NonAssocSemiring β] (f : α →+* β) (M : Matrix m m α) : f.mapMatrix M = M.map ⇑f
+Submitted.lean:41:7: error(lean.unknownIdentifier): Unknown constant `RingHom.mapMatrix_mul`
+Matrix.map_mul.{v, w, u_2, u_3, u_4, u_10} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} {β : Type w}
+  [NonUnitalNonAssocSemiring α] [Fintype n] {L : Matrix m n α} {M : Matrix n o α} [NonUnitalNonAssocSemiring β]
+  {F : Type u_10} [FunLike F α β] [NonUnitalRingHomClass F α β] {f : F} : (L * M).map ⇑f = L.map ⇑f * M.map ⇑f
+Matrix.mul_diagonal.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  [DecidableEq n] (d : n → α) (M : Matrix m n α) (i : m) (j : n) : (M * Matrix.diagonal d) i j = M i j * d j
+Submitted.lean:44:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_diagonal_apply`
+Matrix.diagonal_mul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  [DecidableEq m] (d : m → α) (M : Matrix m n α) (i : m) (j : n) : (Matrix.diagonal d * M) i j = d i * M i j
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Fin.sum_univ_succ.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∑ i, f i = f 0 + ∑ i, f i.succ
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Fin.prod_univ_succ.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∏ i, f i = f 0 * ∏ i, f i.succ
+Finset.prod_range_succ.{u_4} {M : Type u_4} [CommMonoid M] (f : ℕ → M) (n : ℕ) :
+  ∏ x ∈ Finset.range (n + 1), f x = (∏ x ∈ Finset.range n, f x) * f n
+Matrix.det_transpose.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.transpose.det = M.det
+Submitted.lean:52:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_eq_prod_diag_of_lowerTriangular`
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_eq_prod_diag_of_upperTriangular`
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `Finset.univ_fin`
+List.sum_toFinset.{u_1, u_5} {ι : Type u_1} {M : Type u_5} [DecidableEq ι] [AddCommMonoid M] (f : ι → M) {l : List ι}
+  (_hl : l.Nodup) : l.toFinset.sum f = (List.map f l).sum
+Matrix.of_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} (f : m → n → α) (i : m) (j : n) :
+  Matrix.of f i j = f i j
+[exit 1]

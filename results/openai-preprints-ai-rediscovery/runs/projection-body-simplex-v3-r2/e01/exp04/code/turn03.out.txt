@@ -1,0 +1,16 @@
+Submitted.lean:89:86: error: unsolved goals
+case e_a
+i j : Fin 85
+h : ∀ (e : Fin 81), ↑e + 1 = ↑j + 1 ↔ ↑e = ↑j
+⊢ ((∑ x, (cn_v (↑i + 1) ↑x - cn_v (↑i + 1) (↑x + 1)) * 5 * if ↑x = ↑j + 1 then 1 else 0) -
+      if h : ↑j < 81 then (cn_v (↑i + 1) ↑j - cn_v (↑i + 1) (↑j + 1)) * 5 else 0) =
+    (if ↑j + 1 < 81 then (cn_v (↑i + 1) (↑j + 1) - cn_v (↑i + 1) (↑j + 2)) * 5 else 0) -
+      if ↑j < 81 then (cn_v (↑i + 1) ↑j - cn_v (↑i + 1) (↑j + 1)) * 5 else 0
+Submitted.lean:102:57: error: failed to synthesize
+  Decidable (∀ (i j : Fin 85), i < j → cn_V i j = 0)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:111:8: warning: `Matrix.det_of_lowerTriangular` has been deprecated: Use `Matrix.det_of_isLowerTriangular` instead
+Submitted.lean:113:26: warning: `Matrix.det_of_upperTriangular` has been deprecated: Use `Matrix.det_of_isUpperTriangular` instead
+Submitted.lean:113:61: warning: `Matrix.det_of_lowerTriangular` has been deprecated: Use `Matrix.det_of_isLowerTriangular` instead
+[exit 1]

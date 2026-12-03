@@ -1,0 +1,38 @@
+Submitted.lean:61:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:64:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+intervalIntegral.integral_comp_sub_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d - x) = ∫ (x : ℝ) in d - b..d - a, f x
+IntervalIntegrable.comp_sub_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] {a b : ℝ} {f : ℝ → E}
+  (hf : IntervalIntegrable f volume a b) (c : ℝ) (h : ‖f (min a b)‖ₑ ≠ ⊤ := by finiteness) :
+  IntervalIntegrable (fun x => f (c - x)) volume (c - a) (c - b)
+intervalIntegral.integral_add.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f g : ℝ → E}
+  {μ : Measure ℝ} (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
+  ∫ (x : ℝ) in a..b, f x + g x ∂μ = ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] (c : E) : ∫ (x : ℝ) in a..b, c = (b - a) • c
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_add_adjacent_intervals.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b c : ℝ} {f : ℝ → E} {μ : Measure ℝ} (hab : IntervalIntegrable f μ a b) (hbc : IntervalIntegrable f μ b c) :
+  ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in b..c, f x ∂μ = ∫ (x : ℝ) in a..c, f x ∂μ
+IntervalIntegrable.mono_set.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : ℝ → ε} {a b c d : ℝ}
+  {μ : Measure ℝ} [TopologicalSpace.PseudoMetrizableSpace ε] (hf : IntervalIntegrable f μ a b)
+  (h : uIcc c d ⊆ uIcc a b) : IntervalIntegrable f μ c d
+Submitted.lean:87:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_id`
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+intervalIntegral.integral_comp_add_right.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (x + d) = ∫ (x : ℝ) in a + d..b + d, f x
+IntervalIntegrable.comp_add_right.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε] {f : ℝ → ε} {a b : ℝ}
+  [TopologicalSpace.PseudoMetrizableSpace ε] (hf : IntervalIntegrable f volume a b) (c : ℝ)
+  (h : ‖f (min a b)‖ₑ ≠ ⊤ := by finiteness) : IntervalIntegrable (fun x => f (x + c)) volume (a - c) (b - c)
+ConcaveOn.subset.{u_1, u_2, u_5} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_5} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [AddCommMonoid β] [PartialOrder β] [SMul 𝕜 E] [SMul 𝕜 β] {s : Set E} {f : E → β} {t : Set E}
+  (hf : ConcaveOn 𝕜 t f) (hst : s ⊆ t) (hs : Convex 𝕜 s) : ConcaveOn 𝕜 s f
+Submitted.lean:92:7: error(lean.unknownIdentifier): Unknown constant `ConcaveOn.intervalIntegrable`
+[exit 1]

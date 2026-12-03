@@ -1,0 +1,58 @@
+Submitted.lean:315:8: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case empty.refine_1
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+D : Matrix I I ℚ
+hoff : ∀ (i j : I), j ≠ i → D i j ≤ 0
+hn : ¬∃ x, (∀ (k : I), 0 ≤ x k) ∧ (∃ k, 0 < x k) ∧ ∀ (j : I), ∑ k, x k * D k j ≤ 0
+R : (I → ℚ) → I → ℚ := fun x j => ∑ k, x k * D k j
+pos : ∀ (i : I) (x : I → ℚ), (∀ (k : I), 0 ≤ x k) → 0 < x i → (∀ (j : I), j ≠ i → R x j ≤ 0) → 0 < R x i
+i k : I
+⊢ 0 ≤ (fun k => if k = i then 1 else 0) k
+Submitted.lean:360:47: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+D : Matrix I I ℚ
+hoff : ∀ (i j : I), j ≠ i → D i j ≤ 0
+hn : ¬∃ x, (∀ (k : I), 0 ≤ x k) ∧ (∃ k, 0 < x k) ∧ ∀ (j : I), ∑ k, x k * D k j ≤ 0
+R : (I → ℚ) → I → ℚ := fun x j => ∑ k, x k * D k j
+pos : ∀ (i : I) (x : I → ℚ), (∀ (k : I), 0 ≤ x k) → 0 < x i → (∀ (j : I), j ≠ i → R x j ≤ 0) → 0 < R x i
+elim :
+  ∀ (s : Finset I) (i : I),
+    ∃ x, (∀ (k : I), 0 ≤ x k) ∧ 0 < x i ∧ (∀ (j : I), j ≠ i → R x j ≤ 0) ∧ ∀ j ∈ s, j ≠ i → R x j = 0
+x : I → I → ℚ
+hx : ∀ (i k : I), 0 ≤ x i k
+hi : ∀ (i : I), 0 < x i i
+ho : ∀ (i j : I), j ≠ i → R (x i) j ≤ 0
+hz : ∀ (i j : I), j ∈ Finset.univ → j ≠ i → R (x i) j = 0
+hd : ∀ (i : I), 0 < R (x i) i
+C : Matrix I I ℚ := fun i k => (R (x i) i)⁻¹ * x i k
+i j : I
+⊢ ((fun i k => (∑ k, x i k * D k i)⁻¹ * x i k) * D) i j = ∑ i_1, (∑ k, x i k * D k i)⁻¹ * (x i i_1 * D i_1 j)
+Submitted.lean:361:17: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C, R, mul_assoc, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:361:41: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_apply, C, R, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:366:14: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, hz i j (Finset.mem_univ _) (Ne.symm h)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

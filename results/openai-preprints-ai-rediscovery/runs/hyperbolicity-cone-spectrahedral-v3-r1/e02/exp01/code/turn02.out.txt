@@ -1,0 +1,32 @@
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:323:4: warning: Try `simp at he` instead of `simpa using he`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:334:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eq_prod_roots_of_splits`
+Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C.{u} {R : Type u} [CommRing R] [IsDomain R] {p : Polynomial R}
+  (hroots : p.roots.card = p.natDegree) :
+  Polynomial.C p.leadingCoeff * (Multiset.map (fun a => Polynomial.X - Polynomial.C a) p.roots).prod = p
+Polynomial.Splits.eval_derivative.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R] [DecidableEq R]
+  (hf : f.Splits) (x : R) :
+  Polynomial.eval x (Polynomial.derivative f) =
+    f.leadingCoeff * (Multiset.map (fun a => (Multiset.map (fun x_1 => x - x_1) (f.roots.erase a)).prod) f.roots).sum
+IsAlgClosed.splits.{u} {k : Type u} {inst✝ : Field k} [self : IsAlgClosed k] (p : Polynomial k) : p.Splits
+Polynomial.Splits.eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R] (hf : f.Splits) :
+  f = Polynomial.C f.leadingCoeff * (Multiset.map (fun x => Polynomial.X - Polynomial.C x) f.roots).prod
+Polynomial.Splits.natDegree_eq_card_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R]
+  (hf : f.Splits) : f.natDegree = f.roots.card
+Submitted.lean:340:7: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_map_get`
+Fin.prod_ofFn.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin n → M) : (List.ofFn f).prod = ∏ i, f i
+List.prod_ofFn.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} {f : Fin n → M} : (List.ofFn f).prod = ∏ i, f i
+List.ofFn_get.{u} {α : Type u} (l : List α) : List.ofFn l.get = l
+Polynomial.derivative_prod.{u, y} {R : Type u} {ι : Type y} [CommSemiring R] [DecidableEq ι] {s : Multiset ι}
+  {f : ι → Polynomial R} :
+  Polynomial.derivative (Multiset.map f s).prod =
+    (Multiset.map (fun i => (Multiset.map f (s.erase i)).prod * Polynomial.derivative (f i)) s).sum
+Polynomial.eval_prod.{u, u_1} {R : Type u} [CommSemiring R] {ι : Type u_1} (s : Finset ι) (p : ι → Polynomial R)
+  (x : R) : Polynomial.eval x (∏ j ∈ s, p j) = ∏ j ∈ s, Polynomial.eval x (p j)
+Polynomial.mem_roots.{u} {R : Type u} {a : R} [CommRing R] [IsDomain R] {p : Polynomial R} (hp : p ≠ 0) :
+  a ∈ p.roots ↔ p.IsRoot a
+[exit 1]

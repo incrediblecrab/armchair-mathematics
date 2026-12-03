@@ -186,3 +186,64 @@ theorem graph_X_prime (i : Fin 3) : Prime (MvPolynomial.X i : MvPolynomial (Fin 
     rcases mul_eq_zero.mp hh with h | h
     · exact Or.inl (by simpa only [h, sub_zero] using hk p)
     · exact Or.inr (by simpa only [h, sub_zero] using hk q)
+
+-- from e01/library/l10
+theorem graphCubic_coprime : IsRelPrime graphCubicA graphCubicB := by
+  have hr (i : Fin 3) : IsRelPrime graphCubicA (MvPolynomial.X i) := by
+    apply IsRelPrime.symm
+    apply ((graph_X_prime i).irreducible.isRelPrime_iff_not_dvd).2
+    intro hd
+    let x := fun j : Fin 3 => if j = i then (0 : ℝ) else 1
+    have hz : MvPolynomial.eval x graphCubicA = 0 := by
+      simpa [x] using map_dvd (MvPolynomial.eval x) hd
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
+    have ho : MvPolynomial.eval x graphCubicA = 1 := by
+      rcases hi with h | h | h <;>
+        simp [graphCubicA, x, h, show (0 : Fin 3) ≠ 1 by decide,
+          show (0 : Fin 3) ≠ 2 by decide, show (1 : Fin 3) ≠ 0 by decide,
+          show (1 : Fin 3) ≠ 2 by decide, show (2 : Fin 3) ≠ 0 by decide,
+          show (2 : Fin 3) ≠ 1 by decide]
+    exact one_ne_zero (ho.symm.trans hz)
+  exact ((hr 0).mul_right (hr 1)).mul_right (hr 2)
+
+-- from e01/library/l11
+theorem graphCubicA_pos (x : Fin 3 → ℝ) (hx : ∀ i, 0 < x i) :
+    0 < MvPolynomial.eval x graphCubicA := by
+  simp only [graphCubicA, map_add, map_mul, MvPolynomial.eval_X]
+  exact add_pos (add_pos (mul_pos (hx 0) (hx 1)) (mul_pos (hx 0) (hx 2)))
+    (mul_pos (hx 1) (hx 2))
+
+-- from e01/library/l12
+theorem graphCubic_dvd (D : Polynomial (MvPolynomial (Fin 3) ℝ))
+    (hD : ∀ x : Fin 3 → ℝ, (∀ i, 0 < x i) →
+      D.eval₂ (MvPolynomial.eval x)
+        (-(MvPolynomial.eval x graphCubicB) / MvPolynomial.eval x graphCubicA) = 0) :
+    Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB ∣ D := by
+  apply rational_graph_dvd (fun _ => Set.Ioi (0 : ℝ)) (fun _ => Set.Ioi_infinite 0)
+    graphCubicA graphCubicB D graphCubic_coprime
+  · intro x hx
+    exact (graphCubicA_pos x (fun i => hx i (Set.mem_univ i))).ne'
+  · intro x hx
+    exact hD x (fun i => hx i (Set.mem_univ i))
+
+-- from e01/library/l13
+noncomputable def graphCubicRay :
+    Polynomial (MvPolynomial (Fin 3) ℝ) →+* Polynomial ℝ :=
+  Polynomial.eval₂RingHom
+    (MvPolynomial.eval₂Hom Polynomial.C (fun _ => (Polynomial.X : Polynomial ℝ))) 0
+
+theorem graphCubic_ray_bound (D : Polynomial (MvPolynomial (Fin 3) ℝ))
+    (hd : Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB ∣ D)
+    (hn : graphCubicRay D ≠ 0) : 3 ≤ (graphCubicRay D).natDegree := by
+  have hb : graphCubicRay (Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB) =
+      (Polynomial.X : Polynomial ℝ) ^ 3 := by
+    simp [graphCubicRay, graphCubicB, pow_succ]
+  have hr := map_dvd graphCubicRay hd
+  rw [hb] at hr
+  simpa using Polynomial.natDegree_le_of_dvd hr hn
+
+-- from e01/library/l14
+theorem graphCubic_det (u v w z : ℝ) :
+    (!![u + z, z, z; z, v + z, z; z, z, w + z] : Matrix (Fin 3) (Fin 3) ℝ).det =
+      u * v * w + z * (u * v + u * w + v * w) := by
+  simp [Matrix.det_fin_three] <;> ring

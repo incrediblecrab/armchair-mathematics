@@ -1,0 +1,60 @@
+Submitted.lean:134:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  a ≥ 1
+where
+ a := ↑m
+ b := ↑m * ↑k.succ
+Submitted.lean:195:55: error: unsolved goals
+case this
+E : Type u_1
+H : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedAddCommGroup H
+m n t : ℕ
+hm : 0 < m
+ht : t < n
+B : Blocks m E H
+D R : ℝ
+hD : 0 ≤ D
+hR : 0 ≤ R
+period : 4 * D ≤ 4 ^ m - 1
+g : ℕ → E
+pre : ∀ i < t, g i = 0
+lead₁ : R ≤ ‖g t‖
+lead₂ : ‖g t‖ ≤ D * R
+tail : ∀ (j : ℕ), ‖g (t + 1 + j)‖ ≤ 2 * D * R * (1 / 4) ^ (j + 1)
+v : ℕ → H := fun i => (B.tag i) (g i)
+N : ℕ := n - (t + 1)
+T : H := ∑ j ∈ Finset.range N, v (t + 1 + j)
+I : Finset ℕ := {j ∈ Finset.range N | m ∣ j + 1}
+he : t + 1 + N = n
+⊢ ?m.231
+
+E : Type u_1
+H : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedAddCommGroup H
+m n t : ℕ
+hm : 0 < m
+ht : t < n
+B : Blocks m E H
+D R : ℝ
+hD : 0 ≤ D
+hR : 0 ≤ R
+period : 4 * D ≤ 4 ^ m - 1
+g : ℕ → E
+pre : ∀ i < t, g i = 0
+lead₁ : R ≤ ‖g t‖
+lead₂ : ‖g t‖ ≤ D * R
+tail : ∀ (j : ℕ), ‖g (t + 1 + j)‖ ≤ 2 * D * R * (1 / 4) ^ (j + 1)
+v : ℕ → H := fun i => (B.tag i) (g i)
+N : ℕ := n - (t + 1)
+T : H := ∑ j ∈ Finset.range N, v (t + 1 + j)
+I : Finset ℕ := {j ∈ Finset.range N | m ∣ j + 1}
+he : t + 1 + N = n
+this : ?m.231
+⊢ R / 2 ≤ ‖∑ i ∈ Finset.range n, (B.tag i) (g i)‖ ∧ ‖∑ i ∈ Finset.range n, (B.tag i) (g i)‖ ≤ 5 * D * R / 3
+Submitted.lean:201:15: error: unexpected token '∑'; expected prec
+Submitted.lean:207:41: error: unexpected token ','; expected ':'
+[exit 1]

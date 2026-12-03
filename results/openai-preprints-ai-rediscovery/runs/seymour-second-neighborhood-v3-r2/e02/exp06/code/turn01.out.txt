@@ -1,0 +1,24 @@
+Submitted.lean:351:69: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hy
+of type `p y = i → False`
+Submitted.lean:381:76: error: unsolved goals
+V Q : Type
+r : V → V → Prop
+s : Q → Q → Prop
+p : V → Q
+D : Projection r s p
+hs : IsOriented s
+i : Q
+x z : Fiber p i
+⊢ (if r ↑x ↑z then 1 else if Two (fiberRel r p i) x z then -1 else 0) =
+    if r ↑x ↑z then 1 else if Two (fiberRel r p i) x z then -1 else 0
+Equiv.sigmaFiberEquiv.{u_9, u_10} {α : Type u_9} {β : Type u_10} (f : α → β) : (y : β) × { x // f x = y } ≃ α
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Fintype.sum_sigma.{u_7, u_8, u_9} {ι : Type u_9} {α : ι → Type u_7} {M : Type u_8} [Fintype ι] [(i : ι) → Fintype (α i)]
+  [AddCommMonoid M] (f : Sigma α → M) : ∑ x, f x = ∑ x, ∑ y, f ⟨x, y⟩
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Fintype.card_lt_of_injective_not_surjective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (h : Function.Injective f) (h' : ¬Function.Surjective f) : Fintype.card α < Fintype.card β
+[exit 1]

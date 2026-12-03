@@ -1,0 +1,24 @@
+Submitted.lean:334:4: error: Tactic `tauto` failed
+
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+z x : V
+hx : x ≠ z
+erase : ∀ (s : Finset V), s.card = (s.erase z).card + dxBit (z ∈ s)
+hf : (firstNeighbors r x).erase z = firstNeighbors (dxCut r z) x
+hz : (z ∈ firstNeighbors r x) = r x z
+w : V
+⊢ w ≠ z ∧ w ∈ secondNeighbors r x ↔
+    (w ≠ z ∧ w ∈ secondNeighbors r x ∧ ∃ t, t ≠ z ∧ r x t ∧ r t w) ∨
+      w ∈ secondNeighbors r x ∧ w ≠ z ∧ ¬∃ t, t ≠ z ∧ r x t ∧ r t w
+Submitted.lean:366:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:385:18: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  a ≥ 0
+where
+ a := ↑(secondNeighbors (dxCut r z) x).card
+[exit 1]

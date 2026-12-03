@@ -1,0 +1,113 @@
+Submitted.lean:157:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:157:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:181:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:182:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:157:43: warning: Unused tactic linter: `exact MeasurePreserving.id` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:72: warning: Unused tactic linter: `exact ⟨measurable_id, Measure.map_id⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:174:15: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:8: warning: Unused tactic linter: `simpa only [Submodule.orthogonal_orthogonal] using hh` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:8: warning: Unused tactic linter: `simpa using hh` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:182:8: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:219:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:221:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:219:71: warning: Unused tactic linter: `finiteness` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:41: warning: Unused tactic linter: `finiteness` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:248:14: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:290:12: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:290:12: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] abel_nf
+Submitted.lean:454:66: error: unsolved goals
+n : ℕ
+l h : ℝ
+hlh : l ≤ h
+B : Set (Fin n → ℝ) := univ.pi fun x => Icc l h
+hc : IsCompact B
+x : E n
+⊢ (∀ (i : Fin n), l ≤ x.ofLp i ∧ x.ofLp i ≤ h) ↔ (fun i => l) ≤ x.ofLp ∧ x.ofLp ≤ fun i => h
+Submitted.lean:497:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?x * ?y) • ?b
+in the target expression
+  (fun r => r • u) (s * ‖v‖) = (fun r => r • v) s
+
+d : ℕ
+K : Set (E d)
+hK : IsCompact K
+hc : Convex ℝ K
+v : E d
+hv : v ≠ 0
+hn : 0 < ‖v‖
+u : E d := ‖v‖⁻¹ • v
+hu : ‖u‖ = 1
+he : ‖v‖ • u = v
+t : ℝ
+ht : 0 ≤ t
+s : ℝ
+hs : s ∈ Icc 0 t
+⊢ (fun r => r • u) (s * ‖v‖) = (fun r => r • v) s
+Submitted.lean:488:46: warning: This simp argument is unused:
+  abs_of_pos hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, norm_smul, hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

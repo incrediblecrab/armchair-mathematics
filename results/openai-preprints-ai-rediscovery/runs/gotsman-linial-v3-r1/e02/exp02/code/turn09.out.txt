@@ -1,0 +1,17 @@
+Submitted.lean:70:4: error: Type mismatch: After simplification, term
+  coarse (4 * ↑i ^ 2)
+    (mul_nonneg
+      (le_of_lt
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl (Nat.ble 1 4))))
+      (Even.pow_nonneg (even_two_mul 1) ↑i))
+ has type
+  F (4 * ↑i ^ 2) ≤ Q + Q / w * (4 * ↑i ^ 2) + F 0
+but is expected to have type
+  F (↑i ^ 2 * 4) ≤ Q + Q / w * (↑i ^ 2 * 4) + F 0
+Submitted.lean:125:6: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_left hsum hQ) ?m.433
+has type
+  Q * ∑ i ∈ Finset.range m, p i * (2 * ↑i + 1) + ?m.433 ≤ Q * (↑m * p 0) + ?m.433
+but is expected to have type
+  p 0 * Q + 4 * (Q / (↑m / 2)) * ∑ i ∈ Finset.range m, p i * (2 * ↑i + 1) ≤ p 0 * Q + 4 * (Q / (↑m / 2)) * (↑m * p 0)
+[exit 1]

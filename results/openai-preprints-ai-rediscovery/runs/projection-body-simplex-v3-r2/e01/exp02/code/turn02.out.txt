@@ -1,0 +1,40 @@
+Submitted.lean:43:65: error: unsolved goals
+d : ℕ
+i j : Fin d
+⊢ (if j = i then 1 else 0) = if i = j then 1 else 0
+Submitted.lean:46:24: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_option, simplexRows, Matrix.one_apply,
+    Matrix.replicateCol, Matrix.replicateRow, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.det_apply.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, Equiv.Perm.sign σ • ∏ i, M (σ i) i
+Matrix.det_apply'.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, ↑↑(Equiv.Perm.sign σ) * ∏ i, M (σ i) i
+Matrix.det_zero_of_row_eq.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  {M : Matrix n n R} {i j : n} (i_ne_j : i ≠ j) (hij : M i = M j) : M.det = 0
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_zero_of_row_eq_zero`
+Finset.prod_ne_zero_iff.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  [Nontrivial M₀] [NoZeroDivisors M₀] : ∏ x ∈ s, f x ≠ 0 ↔ ∀ a ∈ s, f a ≠ 0
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Equiv.Perm.sign.{u} {α : Type u} [DecidableEq α] [Fintype α] : Equiv.Perm α →* ℤˣ
+Int.units_eq_one_or (u : ℤˣ) : u = 1 ∨ u = -1
+Matrix.det_submatrix_equiv_self.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (e : n ≃ m) (A : Matrix m m R) : (A.submatrix ⇑e ⇑e).det = A.det
+Submitted.lean:59:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_submatrix_equiv_self_trans`
+PiLp.volume_preserving_ofLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving WithLp.ofLp volume volume
+PiLp.volume_preserving_toLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.volume_convexHull`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_convexHull`
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.volume_sum_le`
+convexHull_eq.{u_1, u_3} {R : Type u_1} {E : Type u_3} [Field R] [AddCommGroup E] [Module R E] [LinearOrder R]
+  [IsStrictOrderedRing R] (s : Set E) :
+  (convexHull R) s = {x | ∃ ι t w z, (∀ i ∈ t, 0 ≤ w i) ∧ ∑ i ∈ t, w i = 1 ∧ (∀ i ∈ t, z i ∈ s) ∧ t.centerMass w z = x}
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown identifier `mem_convexHull_iff_exists_finsupp`
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown identifier `euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+[exit 1]
