@@ -1,0 +1,79 @@
+Submitted.lean:356:18: error: unsolved goals
+case add
+k K V : Type
+inst✝¹ : Field k
+inst✝ : Field K
+φ : k →+* K
+r : ℕ
+e : Fin r → Bool
+p q : MvPolynomial (V ⊕ Fin r) k
+hp :
+  (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p)
+hq :
+  (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) q)
+⊢ (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) +
+      (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) +
+      (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) q)
+Submitted.lean:359:12: error: unsolved goals
+case mul_X.inl
+k K V : Type
+inst✝¹ : Field k
+inst✝ : Field K
+φ : k →+* K
+r : ℕ
+e : Fin r → Bool
+p : MvPolynomial (V ⊕ Fin r) k
+hp :
+  (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p)
+v : V
+⊢ (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p)
+Submitted.lean:360:12: error: unsolved goals
+case mul_X.inr.true
+k K V : Type
+inst✝¹ : Field k
+inst✝ : Field K
+φ : k →+* K
+r : ℕ
+e : Fin r → Bool
+p : MvPolynomial (V ⊕ Fin r) k
+hp :
+  (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p)
+i : Fin r
+h : e i = true
+⊢ (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p)
+Submitted.lean:356:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:356:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:359:21: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:360:42: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
