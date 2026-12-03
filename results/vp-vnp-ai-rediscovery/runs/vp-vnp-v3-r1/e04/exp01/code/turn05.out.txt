@@ -1,0 +1,287 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:230:35: warning: This simp argument is unused:
+  Polynomial.coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:230:57: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, Polynomial.coeff_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:283:35: warning: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scaleInputs_monomial, Polynomial.C_mul_X_pow_eq_monomial, Polynomial.coeff_monomial, Ne.symm hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:10: warning: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+Submitted.lean:296:6: error: `simp` made no progress
+Submitted.lean:297:4: error: unsolved goals
+case neg
+I R : Type
+inst✝ : CommSemiring R
+p : MvPolynomial I R
+m : ℕ
+hd : p.totalDegree ≤ m
+k : ℕ
+hk : ¬k < m + 1
+hz : (scaleInputs p).coeff k = 0
+⊢ ∑ x ∈ Finset.range (m + 1), (fun₀ | x => (scaleInputs p).coeff x) k = 0
+Submitted.lean:298:12: warning: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_ite_eq', hk, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:298:31: warning: This simp argument is unused:
+  Finset.sum_ite_eq'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_ite_eq, hk, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:298:51: warning: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_ite_eq, Finset.sum_ite_eq', hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:355:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_input.scalar
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t : ℕ
+u : I
+⊢ φ
+      (match g t with
+      | Shape.var v => if u = v then 1 else 0
+      | x => 0) =
+    0
+Submitted.lean:355:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_input.plus
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t : ℕ
+u : I
+i✝ j✝ : Fin t
+⊢ φ
+      (match g t with
+      | Shape.var v => if u = v then 1 else 0
+      | x => 0) =
+    0
+Submitted.lean:355:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_input.times
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t : ℕ
+u : I
+i✝ j✝ : Fin t
+⊢ φ
+      (match g t with
+      | Shape.var v => if u = v then 1 else 0
+      | x => 0) =
+    0
+Submitted.lean:357:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_lin.var
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t h : ℕ
+v✝ : I
+⊢ φ
+      (match g t with
+      | Shape.plus i j => (if h = ↑i then 1 else 0) + if h = ↑j then 1 else 0
+      | Shape.times i j => (if h = ↑i then c ↑j else 0) + if h = ↑j then c ↑i else 0
+      | x => 0) =
+    0
+Submitted.lean:357:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_lin.scalar
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t h : ℕ
+⊢ φ
+      (match g t with
+      | Shape.plus i j => (if h = ↑i then 1 else 0) + if h = ↑j then 1 else 0
+      | Shape.times i j => (if h = ↑i then c ↑j else 0) + if h = ↑j then c ↑i else 0
+      | x => 0) =
+    0
+Submitted.lean:359:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_quad.var
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t h z : ℕ
+v✝ : I
+⊢ φ
+      (match g t with
+      | Shape.times i j => if h = ↑i then if z = ↑j then 1 else 0 else 0
+      | x => 0) =
+    0
+Submitted.lean:359:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_quad.scalar
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t h z : ℕ
+⊢ φ
+      (match g t with
+      | Shape.times i j => if h = ↑i then if z = ↑j then 1 else 0 else 0
+      | x => 0) =
+    0
+Submitted.lean:359:33: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case e_quad.plus
+I A B : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring B
+φ : A →+* B
+g : (t : ℕ) → Shape I t
+c : ℕ → A
+t h z : ℕ
+i✝ j✝ : Fin t
+⊢ φ
+      (match g t with
+      | Shape.times i j => if h = ↑i then if z = ↑j then 1 else 0 else 0
+      | x => 0) =
+    0
+Submitted.lean:369:25: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:378:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:384:31: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:384:30: error: Application type mismatch: The argument
+  Eq.symm (dif_neg hk)
+has type
+  ?m.105 hk = dite (k ∈ Set.range ⇑ι) ?m.104 ?m.105
+but is expected to have type
+  false = extendBits ι (fun j => e (ι j)) k
+in the application
+  Eq.trans (hpad k hk) (Eq.symm (dif_neg hk))
+Submitted.lean:388:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (K → Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:389:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership ?m.1 (Set K)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:390:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (J → Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:389:55: error: Application type mismatch: The argument
+  k
+has type
+  ?m.1
+but is expected to have type
+  K
+in the application
+  e k
+[exit 1]

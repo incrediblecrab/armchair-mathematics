@@ -1,0 +1,134 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:232:25: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:264:6: error: unsolved goals
+case pos
+J K A : Type
+inst✝⁴ : Fintype J
+inst✝³ : Fintype K
+inst✝² : DecidableEq J
+inst✝¹ : DecidableEq K
+inst✝ : CommRing A
+ι : J ↪ K
+f : (J → Bool) → A
+e : K → Bool
+a✝ : e ∈ Finset.univ
+good : ∀ k ∉ Set.range ⇑ι, e k = false
+hm : ∏ k, (1 - padCoeff A ι k * if e k = true then 1 else 0) = 1
+⊢ ((∏ x, (1 - if e x = true then padCoeff A ι x else 0)) * f fun j => e (ι j)) =
+    ∑ x, if (∀ (k : K), (∀ (x : J), ¬ι x = k) → e k = false) ∧ (fun j => e (ι j)) = x then f x else 0
+Submitted.lean:271:6: error: unsolved goals
+case neg
+J K A : Type
+inst✝⁴ : Fintype J
+inst✝³ : Fintype K
+inst✝² : DecidableEq J
+inst✝¹ : DecidableEq K
+inst✝ : CommRing A
+ι : J ↪ K
+f : (J → Bool) → A
+e : K → Bool
+a✝ : e ∈ Finset.univ
+good : ¬∀ k ∉ Set.range ⇑ι, e k = false
+k : K
+hk : k ∉ Set.range ⇑ι
+hke : e k ≠ false
+hkt : e k = true
+hm : ∏ j, (1 - padCoeff A ι j * if e j = true then 1 else 0) = 0
+⊢ ((∏ x, (1 - if e x = true then padCoeff A ι x else 0)) * f fun j => e (ι j)) =
+    ∑ x, if (∀ (k : K), (∀ (x : J), ¬ι x = k) → e k = false) ∧ (fun j => e (ι j)) = x then f x else 0
+Submitted.lean:270:14: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extendBits_characterization, good, Finset.sum_ite_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:270:47: warning: This simp argument is unused:
+  good
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hm, extendBits_characterization, Finset.sum_ite_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:270:53: warning: This simp argument is unused:
+  Finset.sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hm, extendBits_characterization, good]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:279:14: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [extendBits_characterization, good]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:279:47: warning: This simp argument is unused:
+  good
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hm, extendBits_characterization]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

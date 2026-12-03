@@ -1,0 +1,304 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:285:70: error: unsolved goals
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+u v : A
+n m : ℕ
+l : ℕ → MvPolynomial W F
+hl :
+  ∀ k < n, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+a : ℕ
+ha : a < n
+hout : l a = u
+g : ℕ → MvPolynomial W F
+hg :
+  ∀ k < m, (∃ v, g k = X v) ∨ (∃ a, g k = C a) ∨ (∃ i < k, ∃ j < k, g k = g i + g j) ∨ ∃ i < k, ∃ j < k, g k = g i * g j
+b : ℕ
+hb : b < m
+gout : g b = v
+ht : n + m < n + m + 1
+h₁ : ¬n + m < n
+h₂ : ¬n + m < n + m
+L : ℕ → A := fun t => if t < n then l t else if t < n + m then g (t - n) else if false = true then u * v else u + v
+left : ∀ i < n, L i = l i
+right : ∀ j < m, L (n + j) = g j
+last : L (n + m) = if false = true then u * v else u + v
+hu' : L a = u
+hv' : L (n + b) = v
+⊢ (if false = true then u * v else u + v) = u + v
+Submitted.lean:288:70: error: unsolved goals
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+u v : A
+n m : ℕ
+l : ℕ → MvPolynomial W F
+hl :
+  ∀ k < n, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+a : ℕ
+ha : a < n
+hout : l a = u
+g : ℕ → MvPolynomial W F
+hg :
+  ∀ k < m, (∃ v, g k = X v) ∨ (∃ a, g k = C a) ∨ (∃ i < k, ∃ j < k, g k = g i + g j) ∨ ∃ i < k, ∃ j < k, g k = g i * g j
+b : ℕ
+hb : b < m
+gout : g b = v
+ht : n + m < n + m + 1
+h₁ : ¬n + m < n
+h₂ : ¬n + m < n + m
+L : ℕ → A := fun t => if t < n then l t else if t < n + m then g (t - n) else if true = true then u * v else u + v
+left : ∀ i < n, L i = l i
+right : ∀ j < m, L (n + j) = g j
+last : L (n + m) = if true = true then u * v else u + v
+hu' : L a = u
+hv' : L (n + b) = v
+⊢ (if true = true then u * v else u + v) = u * v
+Submitted.lean:341:44: error: unsolved goals
+case inl
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+join :
+  ∀ {u v : A} {n m : ℕ},
+    Computes u n → Computes v m → ∀ (mult : Bool), Computes (if mult = true then u * v else u + v) (n + m + 1)
+ag : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u + v) (n + m + 1)
+mg : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u * v) (n + m + 1)
+y : Fin r → A := fun i => X (Sum.inl (Sum.inr i))
+b : Fin r → A := fun i => X (Sum.inr i)
+compl : A → A := fun z => C 1 + C (-1) * z
+factor : Fin r → A := fun i => y i * b i + compl (y i) * compl (b i)
+complG : ∀ {z : A}, Computes z 1 → Computes (compl z) 5
+factorG : ∀ (i : Fin r), Computes (factor i) 15
+md : ∀ (u v : A), totalDegree (u * v) ≤ totalDegree u + totalDegree v
+ad : ∀ (u v : A), totalDegree (u + v) ≤ max (totalDegree u) (totalDegree v)
+complD : ∀ {z : A}, totalDegree z ≤ 1 → totalDegree (compl z) ≤ 1
+factorD : ∀ (i : Fin r), totalDegree (factor i) ≤ 2
+prodBounds :
+  ∀ (t : Finset (Fin r)), Computes (∏ i ∈ t, factor i) (1 + 16 * t.card) ∧ totalDegree (∏ i ∈ t, factor i) ≤ 2 * t.card
+emb : V ⊕ Fin r → W := Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr
+hG : Computes (∏ i, factor i) (1 + 16 * r)
+hD : totalDegree (∏ i, factor i) ≤ 2 * r
+e : Fin r → Bool
+φ : A →ₐ[F] MvPolynomial (V ⊕ Fin r) F := aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+ψ : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (V ⊕ Fin r) F :=
+  aeval (Sum.elim (fun v => X (Sum.inl v)) fun i => if e i = true then 1 else 0)
+val✝ : V
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0))
+      ((rename (Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr)) (X (Sum.inl val✝))) =
+    X (Sum.inl val✝)
+
+case inr
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+join :
+  ∀ {u v : A} {n m : ℕ},
+    Computes u n → Computes v m → ∀ (mult : Bool), Computes (if mult = true then u * v else u + v) (n + m + 1)
+ag : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u + v) (n + m + 1)
+mg : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u * v) (n + m + 1)
+y : Fin r → A := fun i => X (Sum.inl (Sum.inr i))
+b : Fin r → A := fun i => X (Sum.inr i)
+compl : A → A := fun z => C 1 + C (-1) * z
+factor : Fin r → A := fun i => y i * b i + compl (y i) * compl (b i)
+complG : ∀ {z : A}, Computes z 1 → Computes (compl z) 5
+factorG : ∀ (i : Fin r), Computes (factor i) 15
+md : ∀ (u v : A), totalDegree (u * v) ≤ totalDegree u + totalDegree v
+ad : ∀ (u v : A), totalDegree (u + v) ≤ max (totalDegree u) (totalDegree v)
+complD : ∀ {z : A}, totalDegree z ≤ 1 → totalDegree (compl z) ≤ 1
+factorD : ∀ (i : Fin r), totalDegree (factor i) ≤ 2
+prodBounds :
+  ∀ (t : Finset (Fin r)), Computes (∏ i ∈ t, factor i) (1 + 16 * t.card) ∧ totalDegree (∏ i ∈ t, factor i) ≤ 2 * t.card
+emb : V ⊕ Fin r → W := Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr
+hG : Computes (∏ i, factor i) (1 + 16 * r)
+hD : totalDegree (∏ i, factor i) ≤ 2 * r
+e : Fin r → Bool
+φ : A →ₐ[F] MvPolynomial (V ⊕ Fin r) F := aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+ψ : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (V ⊕ Fin r) F :=
+  aeval (Sum.elim (fun v => X (Sum.inl v)) fun i => if e i = true then 1 else 0)
+val✝ : Fin r
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0))
+      ((rename (Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr)) (X (Sum.inr val✝))) =
+    if e val✝ = true then 1 else 0
+Submitted.lean:336:2: error: unsolved goals
+case refine_3.e_a.false
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+join :
+  ∀ {u v : A} {n m : ℕ},
+    Computes u n → Computes v m → ∀ (mult : Bool), Computes (if mult = true then u * v else u + v) (n + m + 1)
+ag : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u + v) (n + m + 1)
+mg : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u * v) (n + m + 1)
+y : Fin r → A := fun i => X (Sum.inl (Sum.inr i))
+b : Fin r → A := fun i => X (Sum.inr i)
+compl : A → A := fun z => C 1 + C (-1) * z
+factor : Fin r → A := fun i => y i * b i + compl (y i) * compl (b i)
+complG : ∀ {z : A}, Computes z 1 → Computes (compl z) 5
+factorG : ∀ (i : Fin r), Computes (factor i) 15
+md : ∀ (u v : A), totalDegree (u * v) ≤ totalDegree u + totalDegree v
+ad : ∀ (u v : A), totalDegree (u + v) ≤ max (totalDegree u) (totalDegree v)
+complD : ∀ {z : A}, totalDegree z ≤ 1 → totalDegree (compl z) ≤ 1
+factorD : ∀ (i : Fin r), totalDegree (factor i) ≤ 2
+prodBounds :
+  ∀ (t : Finset (Fin r)), Computes (∏ i ∈ t, factor i) (1 + 16 * t.card) ∧ totalDegree (∏ i ∈ t, factor i) ≤ 2 * t.card
+emb : V ⊕ Fin r → W := Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr
+hG : Computes (∏ i, factor i) (1 + 16 * r)
+hD : totalDegree (∏ i, factor i) ≤ 2 * r
+e : Fin r → Bool
+φ : A →ₐ[F] MvPolynomial (V ⊕ Fin r) F := aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+ψ : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (V ⊕ Fin r) F :=
+  aeval (Sum.elim (fun v => X (Sum.inl v)) fun i => if e i = true then 1 else 0)
+hcomp : φ.comp (rename emb) = ψ
+hp' : φ ((rename emb) p) = ψ p
+i : Fin r
+a✝ : i ∈ Finset.univ
+he : e i = false
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inl (Sum.inr i))) *
+        (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inr i)) +
+      (1 + -(bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inl (Sum.inr i)))) *
+        (1 + -(bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inr i))) =
+    1 + -X (Sum.inr i)
+
+case refine_3.e_a.true
+F V : Type
+inst✝ : Field F
+r s : ℕ
+p : MvPolynomial (V ⊕ Fin r) F
+hp : Computes p s
+W : Type := (V ⊕ Fin r) ⊕ Fin r
+A : Type := MvPolynomial W F
+leaf : ∀ {z : A}, ((∃ v, z = X v) ∨ ∃ a, z = C a) → Computes z 1
+cg : ∀ (a : F), Computes (C a) 1
+xg : ∀ (v : W), Computes (X v) 1
+join :
+  ∀ {u v : A} {n m : ℕ},
+    Computes u n → Computes v m → ∀ (mult : Bool), Computes (if mult = true then u * v else u + v) (n + m + 1)
+ag : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u + v) (n + m + 1)
+mg : ∀ {u v : A} {n m : ℕ}, Computes u n → Computes v m → Computes (u * v) (n + m + 1)
+y : Fin r → A := fun i => X (Sum.inl (Sum.inr i))
+b : Fin r → A := fun i => X (Sum.inr i)
+compl : A → A := fun z => C 1 + C (-1) * z
+factor : Fin r → A := fun i => y i * b i + compl (y i) * compl (b i)
+complG : ∀ {z : A}, Computes z 1 → Computes (compl z) 5
+factorG : ∀ (i : Fin r), Computes (factor i) 15
+md : ∀ (u v : A), totalDegree (u * v) ≤ totalDegree u + totalDegree v
+ad : ∀ (u v : A), totalDegree (u + v) ≤ max (totalDegree u) (totalDegree v)
+complD : ∀ {z : A}, totalDegree z ≤ 1 → totalDegree (compl z) ≤ 1
+factorD : ∀ (i : Fin r), totalDegree (factor i) ≤ 2
+prodBounds :
+  ∀ (t : Finset (Fin r)), Computes (∏ i ∈ t, factor i) (1 + 16 * t.card) ∧ totalDegree (∏ i ∈ t, factor i) ≤ 2 * t.card
+emb : V ⊕ Fin r → W := Sum.elim (fun v => Sum.inl (Sum.inl v)) Sum.inr
+hG : Computes (∏ i, factor i) (1 + 16 * r)
+hD : totalDegree (∏ i, factor i) ≤ 2 * r
+e : Fin r → Bool
+φ : A →ₐ[F] MvPolynomial (V ⊕ Fin r) F := aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+ψ : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (V ⊕ Fin r) F :=
+  aeval (Sum.elim (fun v => X (Sum.inl v)) fun i => if e i = true then 1 else 0)
+hcomp : φ.comp (rename emb) = ψ
+hp' : φ ((rename emb) p) = ψ p
+i : Fin r
+a✝ : i ∈ Finset.univ
+he : e i = true
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inl (Sum.inr i))) *
+        (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inr i)) +
+      (1 + -(bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inl (Sum.inr i)))) *
+        (1 + -(bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) (X (Sum.inr i))) =
+    X (Sum.inr i)
+Submitted.lean:351:53: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [φ, factor, y, b, compl, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
