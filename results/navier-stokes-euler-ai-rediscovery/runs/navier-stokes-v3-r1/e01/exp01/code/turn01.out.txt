@@ -1,0 +1,45 @@
+Submitted.lean:84:79: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:84:79: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ContinuousLinearEquiv.iteratedFDerivWithin_comp_right: ∀ {𝕜 : Type ?u.17863} {E : Type ?u.17862} {F : Type ?u.17861}
+  {G : Type ?u.17860} [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G]
+  {s : Set E} (g : G ≃L[𝕜] E) (f : E → F),
+  UniqueDiffOn 𝕜 s →
+    ∀ {x : G},
+      g x ∈ s →
+        ∀ (i : ℕ),
+          iteratedFDerivWithin 𝕜 i (f ∘ ⇑g) (⇑g ⁻¹' s) x =
+            (iteratedFDerivWithin 𝕜 i f s (g x)).compContinuousLinearMap fun x => ↑g
+Submitted.lean:99:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ContinuousMultilinearMap.norm_compContinuous_linearIsometry_le: ∀ {𝕜 : Type ?u.233589} {ι : Type ?u.233588}
+  {E : ι → Type ?u.233587} {E₁ : ι → Type ?u.233586} {G : Type ?u.233585} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : (i : ι) → SeminormedAddCommGroup (E i)] [inst_2 : (i : ι) → NormedSpace 𝕜 (E i)]
+  [inst_3 : (i : ι) → SeminormedAddCommGroup (E₁ i)] [inst_4 : (i : ι) → NormedSpace 𝕜 (E₁ i)]
+  [inst_5 : SeminormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] [inst_7 : Fintype ι]
+  (g : ContinuousMultilinearMap 𝕜 E₁ G) (f : (i : ι) → E i →ₗᵢ[𝕜] E₁ i),
+  ‖g.compContinuousLinearMap fun i => (f i).toContinuousLinearMap‖ ≤ ‖g‖
+ContinuousMultilinearMap.norm_compContinuousLinearMap_le: ∀ {𝕜 : Type ?u.267983} {ι : Type ?u.267982}
+  {E : ι → Type ?u.267981} {E₁ : ι → Type ?u.267980} {G : Type ?u.267979} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : (i : ι) → SeminormedAddCommGroup (E i)] [inst_2 : (i : ι) → NormedSpace 𝕜 (E i)]
+  [inst_3 : (i : ι) → SeminormedAddCommGroup (E₁ i)] [inst_4 : (i : ι) → NormedSpace 𝕜 (E₁ i)]
+  [inst_5 : SeminormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] [inst_7 : Fintype ι]
+  (g : ContinuousMultilinearMap 𝕜 E₁ G) (f : (i : ι) → E i →L[𝕜] E₁ i), ‖g.compContinuousLinearMap f‖ ≤ ‖g‖ * ∏ i, ‖f i‖
+Submitted.lean:101:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:102:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

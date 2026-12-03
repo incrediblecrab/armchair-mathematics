@@ -1,0 +1,37 @@
+Submitted.lean:55:4: error: Type mismatch: After simplification, term
+  hC x t ht
+ has type
+  @LE.le ℝ Real.instLE ‖↿f (x, t)‖ (C / (1 + ‖x‖ + t) ^ 6)
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖f x t‖ (C / (1 + ‖x‖ + t) ^ 6)
+Submitted.lean:58:17: error: linarith failed to find a contradiction
+case h₂
+f : Space3 → ℝ → Space3
+hf : AdmissibleForce f
+C : ℝ
+hC :
+  ∀ (x : EuclideanSpace ℝ (Fin 3)),
+    ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 6
+x : Space3
+t : ℝ
+ht : 0 ≤ t
+h : ‖f x t‖ ≤ C / (1 + ‖x‖ + t) ^ 6
+a✝ : t < ‖x‖
+⊢ False
+failed
+MeasureTheory.Measure.integrable_pow_neg_integrablePower: ∀ {E : Type ?u.530} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] (μ : Measure E) [h : μ.HasTemperateGrowth],
+  Integrable (fun x => (1 + ‖x‖) ^ (-↑μ.integrablePower)) μ
+integrable_one_add_norm: ∀ {E : Type ?u.2860} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {r : ℝ},
+  ↑(Module.finrank ℝ E) < r → Integrable (fun x => (1 + ‖x‖) ^ (-r)) μ
+MeasureTheory.memLp_two_iff_integrable_sq_norm.{u_1, u_2} {α : Type u_1} {F : Type u_2} {m : MeasurableSpace α}
+  {μ : Measure α} [NormedAddCommGroup F] {f : α → F} (hf : AEStronglyMeasurable f μ) :
+  MemLp f 2 μ ↔ Integrable (fun x => ‖f x‖ ^ 2) μ
+MeasureTheory.eLpNorm_mono_ae.{u_1, u_5, u_6} {α : Type u_1} {F : Type u_5} {G : Type u_6} {m0 : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup F] [NormedAddCommGroup G] {f : α → F} {g : α → G}
+  (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) : eLpNorm f p μ ≤ eLpNorm g p μ
+MeasureTheory.eLpNorm_const_smul.{u_1, u_2, u_3} {α : Type u_1} {F : Type u_2} {m : MeasurableSpace α}
+  [NormedAddCommGroup F] {𝕜 : Type u_3} [NormedDivisionRing 𝕜] [Module 𝕜 F] [NormSMulClass 𝕜 F] (c : 𝕜) (f : α → F)
+  (p : ENNReal) (μ : Measure α) : eLpNorm (c • f) p μ = ‖c‖ₑ * eLpNorm f p μ
+[exit 1]
