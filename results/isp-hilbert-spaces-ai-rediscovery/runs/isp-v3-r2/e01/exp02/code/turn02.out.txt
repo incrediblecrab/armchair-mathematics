@@ -1,0 +1,13 @@
+Metric.totallyBounded_iff.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} :
+  TotallyBounded s ↔ ∀ ε > 0, ∃ t, t.Finite ∧ s ⊆ ⋃ y ∈ t, Metric.ball y ε
+isCompact_iff_totallyBounded_isComplete.{u} {α : Type u} [uniformSpace : UniformSpace α] {s : Set α} :
+  IsCompact s ↔ TotallyBounded s ∧ IsComplete s
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown identifier `Metric.totallyBounded_iff_finite_isCover`
+HilbertBasis.hasSum_repr.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (b : HilbertBasis ι 𝕜 E) (x : E) : HasSum (fun i => ↑(b.repr x) i • b i) x
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `HilbertBasis.sum_repr`
+lp.hasSum_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : HasSum (fun i => ‖↑f i‖ ^ p.toReal) (‖f‖ ^ p.toReal)
+lp.norm_rpow_eq_tsum.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : ‖f‖ ^ p.toReal = ∑' (i : α), ‖↑f i‖ ^ p.toReal
+[exit 1]

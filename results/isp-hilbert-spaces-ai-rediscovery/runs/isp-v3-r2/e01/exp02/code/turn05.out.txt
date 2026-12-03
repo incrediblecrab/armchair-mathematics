@@ -1,0 +1,54 @@
+Submitted.lean:22:41: error: unsolved goals
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+b : HilbertBasis ℕ ℂ H
+a : ℕ → ℂ
+s : Finset ℕ
+i : ℕ
+hi : i ∈ s
+⊢ ∑ x ∈ s, a x * (inner ℂ (b i) (b x) * (starRingEnd ℂ) (a i)) = ↑‖a i • b i‖ ^ 2
+Submitted.lean:25:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RCLike.re (inner ℂ ?x ?x)
+in the target expression
+  (inner ℂ (a i • b i) (a i • b i)).re = ‖a i‖ ^ 2
+
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+b : HilbertBasis ℕ ℂ H
+a : ℕ → ℂ
+s : Finset ℕ
+i : ℕ
+hi : i ∈ s
+he : inner ℂ (a i • b i) (∑ j ∈ s, a j • b j) = inner ℂ (a i • b i) (a i • b i)
+⊢ (inner ℂ (a i • b i) (a i • b i)).re = ‖a i‖ ^ 2
+Submitted.lean:23:10: warning: This simp argument is unused:
+  inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b.orthonormal.inner_right_sum a hi, inner_smul_right, (orthonormal_iff_ite.mp b.orthonormal) i i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:23:27: warning: This simp argument is unused:
+  b.orthonormal.inner_right_sum a hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_smul_left, inner_smul_right, (orthonormal_iff_ite.mp b.orthonormal) i i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:23:63: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_smul_left, b.orthonormal.inner_right_sum a hi, (orthonormal_iff_ite.mp b.orthonormal) i i]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:24:6: warning: This simp argument is unused:
+  (orthonormal_iff_ite.mp b.orthonormal) i i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_smul_left, b.orthonormal.inner_right_sum a hi, inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
