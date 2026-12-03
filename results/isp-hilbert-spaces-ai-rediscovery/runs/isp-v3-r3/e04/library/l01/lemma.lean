@@ -465,6 +465,146 @@ theorem orbitClosure_le_ker_of_covering_resolvents
       exact ih (g.comp T) (fun z hz => (hstep g hg z hz).trans (anchor g hg))
   exact orbitClosure_le_of_iterates_mem T x _ f.isClosed_ker (fun n => moment n f hzero)
 
+-- from e04/library/l01
+theorem disk_preimages_coherent {E : Type} (A : E → E) (hA : Function.Injective A)
+    (x : E) (v : ℕ → E) (hv : ∀ n : ℕ, (A^[n]) (v n) = x) :
+    v 0 = x ∧ ∀ n : ℕ, A (v (n + 1)) = v n := by
+  refine ⟨hv 0, fun n => (hA.iterate n) ?_⟩
+  calc
+    (A^[n]) (A (v (n + 1))) = (A^[n + 1]) (v (n + 1)) := by
+      rw [Function.iterate_succ_apply]
+    _ = x := hv (n + 1)
+    _ = (A^[n]) (v n) := (hv n).symm
+
+theorem disk_series_summable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (d : ℂ) (u : ℕ → E) (C b : ℝ) (hb : 0 ≤ b)
+    (hd : ‖d‖ * b < 1) (hu : ∀ n, ‖u n‖ ≤ C * b ^ n) :
+    Summable (fun n : ℕ => d ^ n • u n) := by
+  apply Summable.of_norm_bounded
+    ((summable_geometric_of_lt_one (mul_nonneg (norm_nonneg d) hb) hd).mul_left C)
+  intro n
+  calc
+    ‖d ^ n • u n‖ = ‖d‖ ^ n * ‖u n‖ := by rw [norm_smul, norm_pow]
+    _ ≤ ‖d‖ ^ n * (C * b ^ n) :=
+      mul_le_mul_of_nonneg_left (hu n) (pow_nonneg (norm_nonneg d) n)
+    _ = C * (‖d‖ * b) ^ n := by rw [mul_pow]; ring
+
+theorem disk_preimages_resolve {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (A : E →L[ℂ] E) (hA : Function.Injective A)
+    (x : E) (v : ℕ → E) (hv : ∀ n : ℕ, ((A : E → E)^[n]) (v n) = x)
+    (C b : ℝ) (hb : 0 ≤ b) (hn : ∀ n, ‖v n‖ ≤ C * b ^ n)
+    (d : ℂ) (hd : ‖d‖ * b < 1) :
+    let w := ∑' n : ℕ, d ^ n • v (n + 1)
+    A w - d • w = x := by
+  obtain ⟨hzero, hstep⟩ := disk_preimages_coherent A hA x v hv
+  have hs := disk_series_summable d v C b hb hd hn
+  have ht := disk_series_summable d (fun n => v (n + 1)) (C * b) b hb hd (fun n => by
+    calc
+      ‖v (n + 1)‖ ≤ C * b ^ (n + 1) := hn (n + 1)
+      _ = C * b * b ^ n := by rw [pow_succ]; ring)
+  let w := ∑' n : ℕ, d ^ n • v (n + 1)
+  let B : E →L[ℂ] E := d • ContinuousLinearMap.id ℂ E
+  have hscale : d • w = ∑' n : ℕ, d ^ (n + 1) • v (n + 1) := by
+    calc
+      d • w = B w := rfl
+      _ = ∑' n : ℕ, B (d ^ n • v (n + 1)) := B.map_tsum ht
+      _ = _ := by
+        apply tsum_congr
+        intro n
+        change d • (d ^ n • v (n + 1)) = _
+        rw [smul_smul, pow_succ']
+  change A w - d • w = x
+  apply sub_eq_iff_eq_add.mpr
+  calc
+    A w = ∑' n : ℕ, A (d ^ n • v (n + 1)) := A.map_tsum ht
+    _ = ∑' n : ℕ, d ^ n • v n := by simp only [map_smul, hstep]
+    _ = d ^ 0 • v 0 + ∑' n : ℕ, d ^ (n + 1) • v (n + 1) := hs.tsum_eq_zero_add
+    _ = x + d • w := by rw [← hscale, hzero]; simp
+
+-- from e04/library/l02
+open Filter Topology
+
+theorem mixed_filter_limit_certificate
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T F : H →L[ℂ] H) (A : ℕ → H →L[ℂ] H)
+    (hcomm : ∀ i x, A i (T x) = T (A i x))
+    (hlim : ∀ (f : H →L[ℂ] ℂ) (x : H),
+      Tendsto (fun i => f (A i x)) atTop (𝓝 (f (F x))))
+    (hmix : ∀ (f : H →L[ℂ] ℂ) (x : H) (ε : ℝ), 0 < ε →
+      ∀ᶠ i in atTop, ∀ᶠ j in atTop, ‖f (A i (A j x))‖ ≤ ε)
+    (g : H →L[ℂ] ℂ) (u : H) (hanchor : g (F u) ≠ 0) :
+    ∃ M : Submodule ℂ H, IsClosed (M : Set H) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ x ∈ M, T x ∈ M := by
+  have sep {a b : H} (hab : ∀ f : H →L[ℂ] ℂ, f a = f b) : a = b := by
+    by_contra hn
+    have hp := norm_pos_iff.mpr (sub_ne_zero.mpr hn)
+    obtain ⟨f, _, hf⟩ := exists_dual_vector ℂ (a - b) hp.ne'
+    rw [map_sub, hab f, sub_self] at hf
+    exact hp.ne' (by simpa using (congrArg Complex.re hf).symm)
+  have hc (x : H) : F (T x) = T (F x) := by
+    apply sep
+    intro f
+    apply tendsto_nhds_unique (hlim f (T x))
+    simpa only [hcomm, ContinuousLinearMap.comp_apply] using hlim (f.comp T) x
+  have hs (x : H) : F (F x) = 0 := by
+    apply sep
+    intro f
+    rw [map_zero]
+    apply norm_eq_zero.mp
+    by_contra hn
+    have hp : 0 < ‖f (F (F x))‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hn)
+    let ε := ‖f (F (F x))‖ / 2
+    have hle : ‖f (F (F x))‖ ≤ ε := by
+      apply le_of_tendsto (hlim f (F x)).norm
+      filter_upwards [hmix f x ε (half_pos hp)] with i hi
+      exact le_of_tendsto (hlim (f.comp (A i)) x).norm hi
+    dsimp [ε] at hle
+    linarith
+  have hFu : F u ≠ 0 := fun h => hanchor (by rw [h, map_zero])
+  refine ⟨LinearMap.ker F.toLinearMap, F.isClosed_ker, ?_, ?_, ?_⟩
+  · intro he
+    have hm : F u ∈ LinearMap.ker F.toLinearMap := hs u
+    rw [he] at hm
+    exact hFu (by simpa using hm)
+  · intro he
+    apply hFu
+    have hm : u ∈ LinearMap.ker F.toLinearMap := by rw [he]; trivial
+    exact hm
+  · intro x hx
+    change F x = 0 at hx
+    change F (T x) = 0
+    rw [hc, hx, map_zero]
+
+-- from e04/library/l03
+theorem jordan_power_filter_estimate
+    {E : Type} [NormedRing E] [NormedAlgebra ℂ E] [NormOneClass E]
+    (U N : E) (hc : Commute U N) (hz : N * N = 0)
+    (hu : ∀ k : ℕ, ‖U ^ k‖ ≤ 1) :
+    (∀ k : ℕ, (U * (1 + N)) ^ k = U ^ k * (1 + (k : ℂ) • N)) ∧
+    ∀ m n : ℕ,
+      ‖((m : ℂ)⁻¹ • (U * (1 + N)) ^ m) * ((n : ℂ)⁻¹ • (U * (1 + N)) ^ n)‖ ≤
+        (m : ℝ)⁻¹ * ((n : ℝ)⁻¹ * (1 + ((m : ℝ) + n) * ‖N‖)) := by
+  have hbin (k : ℕ) : (1 + N) ^ k = 1 + (k : ℂ) • N := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ, ih]
+      simp only [add_mul, one_mul, mul_add, mul_one, smul_mul_assoc, hz,
+        smul_zero, add_zero, Nat.cast_succ, add_smul, one_smul] <;> abel
+  have hp (k : ℕ) : (U * (1 + N)) ^ k = U ^ k * (1 + (k : ℂ) • N) := by
+    rw [((Commute.one_right U).add_right hc).mul_pow, hbin]
+  have hb (k : ℕ) : ‖(U * (1 + N)) ^ k‖ ≤ 1 + (k : ℝ) * ‖N‖ := by
+    rw [hp]
+    calc
+      _ ≤ ‖U ^ k‖ * ‖1 + (k : ℂ) • N‖ := norm_mul_le _ _
+      _ ≤ 1 * ‖1 + (k : ℂ) • N‖ := mul_le_mul_of_nonneg_right (hu k) (norm_nonneg _)
+      _ ≤ _ := by simpa [norm_smul] using norm_add_le (1 : E) ((k : ℂ) • N)
+  refine ⟨hp, fun m n => ?_⟩
+  rw [smul_mul_assoc, mul_smul_comm, ← pow_add, norm_smul, norm_smul]
+  simp only [norm_inv, Complex.norm_natCast]
+  gcongr
+  simpa only [Nat.cast_add] using hb (m + n)
+
 theorem disk_preimages_coherent {E : Type} (A : E → E) (hA : Function.Injective A)
     (x : E) (v : ℕ → E) (hv : ∀ n : ℕ, (A^[n]) (v n) = x) :
     v 0 = x ∧ ∀ n : ℕ, A (v (n + 1)) = v n := by

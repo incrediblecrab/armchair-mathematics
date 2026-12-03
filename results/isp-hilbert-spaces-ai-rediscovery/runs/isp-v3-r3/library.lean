@@ -596,3 +596,248 @@ theorem jordan_power_filter_estimate
   simp only [norm_inv, Complex.norm_natCast]
   gcongr
   simpa only [Nat.cast_add] using hb (m + n)
+
+-- from e04/library/l04
+open Filter Topology
+
+theorem contracting_tail_annihilator
+    (b : ℕ → ℕ → ℂ) (z : ℕ → ℂ) (q : ℝ) (hq : q < 1)
+    (hb : BddAbove (Set.range fun j => ‖z j‖))
+    (hrow : ∀ j n, ∑ k ∈ Finset.range n, ‖b j k‖ ≤ q)
+    (horth : ∀ j, Tendsto
+      (fun n => ∑ k ∈ Finset.range n, b j k * z (j + k + 1))
+      atTop (𝓝 (-z j))) :
+    ∀ j, z j = 0 := by
+  let S := sSup (Set.range fun j => ‖z j‖)
+  have hz (j : ℕ) : ‖z j‖ ≤ S := le_csSup hb ⟨j, rfl⟩
+  have hS : 0 ≤ S := (norm_nonneg _).trans (hz 0)
+  have hstep (j : ℕ) : ‖z j‖ ≤ q * S := by
+    have hlim := (horth j).norm
+    rw [norm_neg] at hlim
+    apply le_of_tendsto hlim
+    apply Filter.Eventually.of_forall
+    intro n
+    calc
+      _ ≤ ∑ k ∈ Finset.range n, ‖b j k * z (j + k + 1)‖ :=
+        norm_sum_le _ _
+      _ ≤ ∑ k ∈ Finset.range n, ‖b j k‖ * S := by
+        apply Finset.sum_le_sum
+        intro k _
+        rw [norm_mul]
+        exact mul_le_mul_of_nonneg_left (hz _) (norm_nonneg _)
+      _ = (∑ k ∈ Finset.range n, ‖b j k‖) * S := (Finset.sum_mul ..).symm
+      _ ≤ q * S := mul_le_mul_of_nonneg_right (hrow j n) hS
+  have hcontract : S ≤ q * S := by
+    apply csSup_le (Set.range_nonempty _)
+    rintro _ ⟨j, rfl⟩
+    exact hstep j
+  have hzero : S ≤ 0 := by
+    by_contra! h
+    exact (not_lt_of_ge hcontract) (by simpa using mul_lt_mul_of_pos_right hq h)
+  exact fun j => norm_eq_zero.mp (le_antisymm ((hz j).trans hzero) (norm_nonneg _))
+
+-- from e04/library/l05
+theorem separator_of_nested_block_gap
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (F : ℕ → Submodule ℂ H) (hF : Monotone F) (u : H)
+    (δ : ℝ) (hδ : 0 < δ) (hgap : ∀ n, ∀ y ∈ F n, δ ≤ ‖u - y‖) :
+    ∃ f : H →L[ℂ] ℂ, f u = 1 ∧ ∀ n, ∀ y ∈ F n, f y = 0 := by
+  let U : Submodule ℂ H :=
+    { carrier := {y | ∃ n, y ∈ F n}
+      zero_mem' := ⟨0, (F 0).zero_mem⟩
+      add_mem' := by
+        rintro v w ⟨i, hi⟩ ⟨j, hj⟩
+        exact ⟨max i j, (F _).add_mem (hF (le_max_left i j) hi)
+          (hF (le_max_right i j) hj)⟩
+      smul_mem' := by
+        rintro a v ⟨i, hi⟩
+        exact ⟨i, (F i).smul_mem a hi⟩ }
+  have hs : (U : Set H) ⊆ {y : H | δ ≤ ‖u - y‖} := by
+    rintro y ⟨i, hi⟩
+    exact hgap i y hi
+  have hc : IsClosed {y : H | δ ≤ ‖u - y‖} :=
+    isClosed_le continuous_const (by fun_prop)
+  have hu : u ∉ U.topologicalClosure := by
+    intro hm
+    have hh : δ ≤ ‖u - u‖ := closure_minimal hs hc hm
+    exact hδ.not_ge (by simpa using hh)
+  obtain ⟨f, hfu, hf⟩ :=
+    normalized_annihilator_of_notMem U.topologicalClosure isClosed_closure u hu
+  refine ⟨f, hfu, fun n y hy => ?_⟩
+  apply hf
+  exact subset_closure (show y ∈ U from ⟨n, hy⟩)
+
+-- from e04/library/l06
+theorem invariant_of_common_block_separator
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : H →L[ℂ] H) (x : ℕ → H) (a v : H) (hv : v ≠ 0)
+    (δ C : ℝ) (hδ : 0 < δ) (hx : ∀ n, ‖x n‖ ≤ C)
+    (ha : ∀ n, δ ≤ ‖inner ℂ a (x n)‖)
+    (hblock : ∀ n k : ℕ, k ≤ n → inner ℂ v (((T : H → H)^[k]) (x n)) = 0) :
+    ∃ M : Submodule ℂ H, IsClosed (M : Set H) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ y ∈ M, T y ∈ M := by
+  let S : Submodule ℂ H :=
+    { carrier := {y | ∃ N : ℕ, ∀ n ≥ N, inner ℂ y (x n) = 0}
+      zero_mem' := ⟨0, by simp⟩
+      add_mem' := by
+        rintro y z ⟨i, hi⟩ ⟨j, hj⟩
+        refine ⟨max i j, fun n hn => ?_⟩
+        rw [inner_add_left, hi n ((le_max_left i j).trans hn),
+          hj n ((le_max_right i j).trans hn), add_zero]
+      smul_mem' := by
+        rintro c y ⟨i, hi⟩
+        exact ⟨i, fun n hn => by rw [inner_smul_left, hi n hn, mul_zero]⟩ }
+  have hpair (k : ℕ) (z : H) :
+      inner ℂ (((T.adjoint : H → H)^[k]) v) z =
+        inner ℂ v (((T : H → H)^[k]) z) := by
+    induction k generalizing z with
+    | zero => rfl
+    | succ k ih =>
+      rw [Function.iterate_succ_apply' (T.adjoint : H → H), T.adjoint_inner_left,
+        ih, Function.iterate_succ_apply]
+  have hs : orbitSpan T.adjoint v ≤ S := by
+    apply Submodule.span_le.mpr
+    rintro y ⟨k, rfl⟩
+    exact ⟨k, fun n hn => (hpair k (x n)).trans (hblock n k hn)⟩
+  let K := orbitClosure T.adjoint v
+  have hclosed : IsClosed (K : Set H) := orbitClosure_closed _ _
+  have hfar : (orbitSpan T.adjoint v : Set H) ⊆ {y : H | δ ≤ ‖a - y‖ * C} := by
+    intro y hy
+    obtain ⟨N, hN⟩ := hs hy
+    calc
+      δ ≤ ‖inner ℂ a (x N)‖ := ha N
+      _ = ‖inner ℂ (a - y) (x N)‖ := by rw [inner_sub_left, hN N le_rfl, sub_zero]
+      _ ≤ ‖a - y‖ * ‖x N‖ := norm_inner_le_norm _ _
+      _ ≤ ‖a - y‖ * C := mul_le_mul_of_nonneg_left (hx N) (norm_nonneg _)
+  have hc : IsClosed {y : H | δ ≤ ‖a - y‖ * C} :=
+    isClosed_le continuous_const (by fun_prop)
+  have hproper : K ≠ ⊤ := by
+    intro h
+    have hm : a ∈ K := by rw [h]; trivial
+    have hh : δ ≤ ‖a - a‖ * C := closure_minimal hfar hc hm
+    exact hδ.not_ge (by simpa using hh)
+  haveI : IsClosed (K : Set H) := hclosed
+  letI : CompleteSpace K := IsClosed.completeSpace_coe
+  refine ⟨Kᗮ, K.isClosed_orthogonal, fun h => hproper (Submodule.orthogonal_eq_bot_iff.mp h),
+    ?_, ?_⟩
+  · intro h
+    have hm : v ∈ K := iterate_mem_orbitClosure T.adjoint v 0
+    rw [(K.orthogonal_eq_top_iff).mp h] at hm
+    exact hv (by simpa using hm)
+  · intro y hy
+    apply (K.mem_orthogonal _).mpr
+    intro w hw
+    rw [← T.adjoint_inner_left]
+    exact (K.mem_orthogonal _).mp hy _ (orbitClosure_invariant T.adjoint v hw)
+
+-- from e04/library/l07
+theorem finite_constraints_preserve_dense_approximation
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    (D : Submodule ℂ E) (hd : ∀ z : E, z ∈ closure (D : Set E))
+    (L : List (E →L[ℂ] ℂ)) (x : E) (hx : ∀ f ∈ L, f x = 0) :
+    x ∈ closure {z : E | z ∈ D ∧ ∀ f ∈ L, f z = 0} := by
+  induction L generalizing x with
+  | nil => simpa using hd x
+  | cons f L ih =>
+    let S : Set E := {z | z ∈ D ∧ ∀ g ∈ L, g z = 0}
+    have hkeep : x ∈ closure S := ih x (fun g hg => hx g (by simp [hg]))
+    by_cases h : ∃ w ∈ S, f w ≠ 0
+    · obtain ⟨w, hw, hfw⟩ := h
+      obtain ⟨hwD, hwL⟩ := hw
+      let B : E → E := fun z => z - (f z / f w) • w
+      have hcont : Continuous B :=
+        continuous_id.sub ((f.continuous.div_const _).smul continuous_const)
+      have hBx : B x = x := by simp [B, hx f (by simp)]
+      let A : Set E := {z | z ∈ D ∧ ∀ g ∈ f :: L, g z = 0}
+      have hmaps : S ⊆ B ⁻¹' closure A := by
+        intro z hz
+        obtain ⟨hzD, hzL⟩ := hz
+        apply subset_closure
+        refine ⟨D.sub_mem hzD (D.smul_mem _ hwD), ?_⟩
+        intro g hg
+        rcases List.mem_cons.mp hg with hgf | hg
+        · subst g
+          simp only [B, map_sub, map_smul, smul_eq_mul, div_mul_cancel₀ _ hfw, sub_self]
+        · simp [B, hzL g hg, hwL g hg]
+      have hmem : B x ∈ closure A :=
+        closure_minimal hmaps (isClosed_closure.preimage hcont) hkeep
+      rwa [hBx] at hmem
+    · apply closure_mono ?_ hkeep
+      intro z hz
+      obtain ⟨hzD, hzL⟩ := hz
+      refine ⟨hzD, fun g hg => ?_⟩
+      rcases List.mem_cons.mp hg with hgf | hg
+      · subst g
+        by_contra hf
+        exact h ⟨z, ⟨hzD, hzL⟩, hf⟩
+      · exact hzL g hg
+
+-- from e04/library/l08
+theorem finite_block_forces_residual_movement
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : H →L[ℂ] H) (a r : H) (ha : a ∈ orbitClosure T.adjoint r)
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ N : ℕ, ∃ ε : ℝ, 0 < ε ∧ ∀ x s : H, ‖x‖ ≤ 1 → δ ≤ ‖inner ℂ a x‖ →
+      (∀ k : ℕ, k ≤ N → inner ℂ s (((T : H → H)^[k]) x) = 0) →
+      ε ≤ ‖r - s‖ := by
+  let good (A : H →L[ℂ] H) (N : ℕ) : Prop :=
+    ∀ x s : H, (∀ k : ℕ, k ≤ N → inner ℂ s (((T : H → H)^[k]) x) = 0) →
+      inner ℂ (A s) x = 0
+  let D : Submodule ℂ H :=
+    { carrier := {y | ∃ (N : ℕ) (A : H →L[ℂ] H), A r = y ∧ good A N}
+      zero_mem' := ⟨0, 0, rfl, fun x s _ => by simp⟩
+      add_mem' := by
+        rintro y z ⟨i, A, rfl, hA⟩ ⟨j, B, rfl, hB⟩
+        refine ⟨max i j, A + B, rfl, fun x s h => ?_⟩
+        change inner ℂ (A s + B s) x = 0
+        rw [inner_add_left, hA x s (fun k hk => h k (hk.trans (le_max_left i j))),
+          hB x s (fun k hk => h k (hk.trans (le_max_right i j))), add_zero]
+      smul_mem' := by
+        rintro c y ⟨i, A, rfl, hA⟩
+        refine ⟨i, c • A, rfl, fun x s h => ?_⟩
+        change inner ℂ (c • A s) x = 0
+        rw [inner_smul_left, hA x s h, mul_zero] }
+  have powers (k : ℕ) : ∃ A : H →L[ℂ] H,
+      (∀ z : H, A z = ((T.adjoint : H → H)^[k]) z) ∧
+      ∀ s x : H, inner ℂ (A s) x = inner ℂ s (((T : H → H)^[k]) x) := by
+    induction k with
+    | zero => exact ⟨ContinuousLinearMap.id ℂ H, fun _ => rfl, fun _ _ => rfl⟩
+    | succ k ih =>
+      obtain ⟨A, hA, hp⟩ := ih
+      refine ⟨T.adjoint.comp A, fun z => ?_, fun s x => ?_⟩
+      · change T.adjoint (A z) = _
+        rw [hA, Function.iterate_succ_apply']
+      · change inner ℂ (T.adjoint (A s)) x = _
+        rw [T.adjoint_inner_left, hp, Function.iterate_succ_apply]
+  have hD : orbitSpan T.adjoint r ≤ D := by
+    apply Submodule.span_le.mpr
+    rintro z ⟨k, rfl⟩
+    obtain ⟨A, hA, hp⟩ := powers k
+    exact ⟨k, A, hA r, fun x s h => (hp s x).trans (h k le_rfl)⟩
+  obtain ⟨y, hy, hdy⟩ := Metric.mem_closure_iff.mp
+    (show a ∈ closure (orbitSpan T.adjoint r : Set H) from ha) (δ / 2) (half_pos hδ)
+  obtain ⟨N, A, hAy, hA⟩ := hD hy
+  have herr : ‖a - A r‖ < δ / 2 := by
+    rw [hAy, ← dist_eq_norm]
+    simpa only [dist_comm] using hdy
+  refine ⟨N, (δ / 2) / (‖A‖ + 1), div_pos (half_pos hδ) (by positivity), ?_⟩
+  intro x s hx hanc hblock
+  have hs : inner ℂ (A s) x = 0 := hA x s hblock
+  have hid : inner ℂ a x =
+      inner ℂ (a - A r) x + inner ℂ (A (r - s)) x := by
+    rw [map_sub, inner_sub_left, inner_sub_left, hs]
+    ring
+  have hbound : δ ≤ ‖a - A r‖ + ‖A‖ * ‖r - s‖ := calc
+    δ ≤ ‖inner ℂ a x‖ := hanc
+    _ = ‖inner ℂ (a - A r) x + inner ℂ (A (r - s)) x‖ := congrArg norm hid
+    _ ≤ ‖inner ℂ (a - A r) x‖ + ‖inner ℂ (A (r - s)) x‖ := norm_add_le _ _
+    _ ≤ ‖a - A r‖ * ‖x‖ + ‖A (r - s)‖ * ‖x‖ :=
+      add_le_add (norm_inner_le_norm _ _) (norm_inner_le_norm _ _)
+    _ ≤ ‖a - A r‖ * 1 + ‖A (r - s)‖ * 1 :=
+      add_le_add (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
+        (mul_le_mul_of_nonneg_left hx (norm_nonneg _))
+    _ ≤ _ := by
+      simp only [mul_one]
+      exact add_le_add le_rfl (A.le_opNorm _)
+  apply (div_le_iff₀ (by positivity : 0 < ‖A‖ + 1)).mpr
+  nlinarith [norm_nonneg (r - s)]

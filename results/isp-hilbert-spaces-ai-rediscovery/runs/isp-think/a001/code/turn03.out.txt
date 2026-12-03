@@ -1,0 +1,60 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:636:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:647:60: warning: `Submodule.closed_of_finiteDimensional` has been deprecated: Use `Submodule.isClosed_of_finiteDimensional` instead
+Submitted.lean:684:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:689:21: error(lean.invalidField): Invalid field `basisSpan`: The environment does not contain `Function.basisSpan`, so it is not possible to project the field `basisSpan` from an expression
+  hli m
+of type
+  ∀ ⦃a₁ a₂ : Fin m →₀ ℂ⦄,
+    (Finsupp.linearCombination ℂ fun i => a ↑i) a₁ = (Finsupp.linearCombination ℂ fun i => a ↑i) a₂ → a₁ = a₂
+Submitted.lean:689:41: error: unsolved goals
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+T : H →L[ℂ] H
+u : H
+hu : orbitClosure T u = ⊤
+hd : ¬FiniteDimensional ℂ H
+m : ℕ
+a : ℕ → H := fun k => (⇑T)^[k] u
+V : ℕ → Submodule ℂ H := fun k => Submodule.span ℂ (Set.range fun i => a ↑i)
+hfd : ∀ (k : ℕ), FiniteDimensional ℂ ↥(V k)
+hnext : ∀ (k : ℕ), T (a k) = a (k + 1)
+hold : ∀ {k j : ℕ}, j < k → a j ∈ V k
+hfresh : ∀ (k : ℕ), a k ∉ V k
+hli : ∀ (k : ℕ), LinearIndependent ℂ fun i => a ↑i
+this : FiniteDimensional ℂ ↥(V m) := hfd m
+i : Fin m
+⊢ ↑((sorry ()) i) = a ↑i
+[exit 1]

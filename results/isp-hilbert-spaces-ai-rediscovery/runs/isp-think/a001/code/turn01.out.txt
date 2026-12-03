@@ -1,0 +1,50 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:635:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at hL0
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:645:51: error: unsolved goals
+H : Type
+inst✝³ : NormedAddCommGroup H
+inst✝² : InnerProductSpace ℂ H
+T : H →L[ℂ] H
+u : H
+c : ℂ
+n : ℕ
+V : Submodule ℂ H
+inst✝¹ : FiniteDimensional ℂ ↥V
+inst✝ : CompleteSpace ↥V
+b : Module.Basis (Fin (n + 2)) ℂ ↥V
+hb : ∀ (i : Fin (n + 2)), ↑(b i) = (⇑T)^[↑i] u
+e : OrthonormalBasis (Fin (n + 2)) ℂ ↥V
+L₀ : ↥V →ₗ[ℂ] ℂ := (b.constr ℂ) fun i => c ^ ↑i
+L : ↥V →L[ℂ] ℂ := { toLinearMap := L₀, cont := ⋯ }
+W : Submodule ℂ H := Submodule.span ℂ (Set.range fun i => (⇑T)^[↑i] (T u - c • u))
+S : ℝ := ∑ j, ‖L (e j)‖ ^ 2
+hL : ∀ (i : Fin (n + 2)), L (b i) = c ^ ↑i
+hu : ↑(b 0) = u
+hL0 : L (b 0) = 1
+hLne : L ≠ 0
+hpow : ∀ (k : ℕ), (⇑T)^[k] (T u - c • u) = (⇑T)^[k + 1] u - c • (⇑T)^[k] u
+i : Fin (n + 1)
+⊢ (⇑T)^[↑i + 1] u - c • (⇑T)^[↑i] u = (⇑T)^[↑i.succ] u - c • (⇑T)^[↑i.castSucc] u
+[exit 1]
