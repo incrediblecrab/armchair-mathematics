@@ -6,6 +6,8 @@
 
 Its equivariant h*-series φ[t] is effective, but φ[1] takes the values 18, 12 and 6 at (g, z) for g the identity, a transposition and a 3-cycle. That makes the S₃-sign multiplicity (18 − 3·12 + 2·6)/6 = −1, so φ[1] is not a permutation representation.
 
+**Second witness, for Conjecture 12.4 in its fixed-interior-point case:** G = C₂ = ⟨σ⟩ acting on the 17-dimensional free sum P = conv((E, 0) ∪ (0, Q)) ⊂ N ⊕ K, where E = [−1, 1]³ in N = {x ≡ y ≡ z mod 2} with σ negating x (Stapledon's Example 7.6), and Q is the simplex on the images of the basis vectors in K = ℤ¹⁵/ℤw, w = (6, 1¹⁴). The origin is a σ-fixed interior lattice point and φ[t] is a polynomial, but h*₁₀ = 14 while φ₁₀ = 14 · sign, so the trivial representation does not occur in φ₁₀. See [the section below](#conjecture-124-in-the-fixed-interior-point-case).
+
 **Prior work.** The Q block is Logan R. Chalmers's S₃ counterexample to Stapledon's Conjecture 12.1, printed with its full equivariant series by Oliver Clarke, [arXiv:2610.17988v1](https://arxiv.org/abs/2610.17988v1), §9, Example 9.1 (page 40). There φ_Q[t] is a polynomial that is not effective: its t² coefficient contains the sign representation with multiplicity −1. Conjecture 12.1 asserts, among other equivalences, that φ[t] is effective exactly when it is a polynomial, so this refutes it. Clarke's polytope is ours vertex for vertex, and his series gives our φ_Q row. What is new here is the join with the C₅-twisted simplex R, which makes φ[t] effective while φ[1](g, z) = φ_Q[1](g); that is the step from a counterexample to Conjecture 12.1 to one to Conjecture 12.2. **Caveat:** two Chalmers papers could not be read and might contain this step: Logan R. Chalmers, "Stapledon's effectiveness conjecture is false" (ResearchGate preprint, 2026, doi:10.13140/RG.2.2.10790.48962), and Aran S. Ziegler and Logan R. Chalmers, "Stapledon's Effectiveness Conjecture Holds in Dimension Three and Fails in Dimension Four" (preprints.org 202611.1588, November 16, 2026). Both returned HTTP 403; for the second only the abstract was read, through Crossref, and it does not mention Conjecture 12.2 or φ[1]. Whether the step is new is unconfirmed until they are read.
 
 **In plain words:** Let a finite group act on a lattice polytope. Counting the lattice points of each dilate, element by element, gives a sequence of characters of the group, and these are packaged into one series of characters, the equivariant h*-series φ[t]. In 2010 Alan Stapledon conjectured that if every coefficient of φ[t] is the character of an honest representation, then their sum φ[1] is the character of the group permuting some finite set. He noted that this holds automatically for cyclic groups of prime order. It fails for the group S₃ × C₅ acting on a 14-dimensional polytope built as the join of two simple ones. Every coefficient of φ[t] is an honest representation, but no finite set can have φ[1] as its count of fixed points. Lean checks the whole argument, from Stapledon's definitions to the failure of the conjecture.
@@ -127,9 +129,94 @@ Stapledon122.not_conjecture122 depends on: [propext, Classical.choice, Quot.soun
 
 Planted defects (December 3, 2026, same sandbox), each exit 1: with one coefficient of φ₃ at the identity changed from 704 to 705, the power-series identity, the decomposition into characters and the value of φ[1] all fail, and the audit reports `sorryAx` from the failed proof; a theorem proved by `sorry` fails the audit.
 
+## Conjecture 12.4 in the fixed-interior-point case
+
+**The statement.** Stapledon, [arXiv:1003.5875v3](https://arxiv.org/abs/1003.5875v3), page 37, read on the rendered page:
+
+> **Conjecture 12.4.** If φ[t] is a polynomial and h*_i > 0, then the trivial representation occurs with non-zero multiplicity in φ_i.
+>
+> It may also be interesting to consider the above conjecture in the special case when P contains a G-fixed lattice point in its interior (in this case, h_i > 0 for 0 ≤ i ≤ d).
+
+The setting is that of §4 (above). h*(t) is φ[t] restricted to the trivial group (page 2), so h*_i = φ_i(1), and the multiplicity of the trivial representation in φ_i is (1/|G|) Σ_g φ_i(g).
+
+Conjecture 12.4 itself was already false: Stapledon's later paper ([arXiv:2311.17273v3](https://arxiv.org/abs/2311.17273v3), Example 4.35) gives a 4-dimensional polytope with an involution and φ[t] = 1 + χt + t², and Clarke and Kölbl ([arXiv:2412.06524v2](https://arxiv.org/abs/2412.06524v2), Example 1.6) give the hypersimplices Δ_{2,n}. In both, the only lattice points are the vertices, so neither has an interior lattice point. The special case is the part addressed here; no prior treatment of it was found (see Prior work below, with its caveat).
+
+**The witness.** G = C₂ = ⟨σ⟩, and P = conv((E, 0) ∪ (0, Q)) ⊂ M = N ⊕ K, the free sum of two polytopes that both contain the origin in their interiors. P has dimension 3 + 14 = 17.
+- E = [−1, 1]³ in N = {(x, y, z) ∈ ℤ³ : x ≡ y ≡ z mod 2}, and σ negates x. This is Stapledon's own Example 7.6 (pages 22–23, a reflexive 3-polytope with a G-fixed interior lattice point): there φ_E[t] = (1 + 3t + 8t² + 3t³ + t⁴)/(1 + t) + t(3 + 2t + 3t²)/(1 + t) · χ, which is not a polynomial.
+- Q is the simplex on the images of the 15 basis vectors in K = ℤ¹⁵/ℤw, w = (6, 1¹⁴). σ acts trivially on K. Its h*-polynomial, from its 20 box points, is h*_Q = 1 + t + t² + 2t³ + t⁴ + 2t⁵ + t⁶ + 2t⁷ + t⁸ + t⁹ + 2t¹⁰ + t¹¹ + 2t¹² + t¹³ + t¹⁴, and h*_Q(−1) = 0.
+- The origin is a σ-fixed lattice point in the interior of P.
+
+By Stapledon's Proposition 6.12 (page 20: E is reflexive and Q contains the origin in its interior), φ_P = φ_E · φ_Q, and φ_Q = h*_Q because σ acts trivially on K. So φ[t](1) = (1 + 5t + 5t² + t³) · h*_Q and φ[t](σ) = (1 + 6t² + t⁴) · h*_Q/(1 + t). Both are polynomials of degree 17, because 1 + t divides h*_Q.
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| h*_i = φ_i(1) | 1 | 6 | 11 | 13 | 17 | 18 | 18 | 18 | 18 | 17 | 14 | 17 | 18 | 18 | 17 | 12 | 6 | 1 |
+| φ_i(σ) | 1 | 0 | 7 | 1 | 7 | 8 | 0 | 16 | −8 | 23 | −14 | 23 | −8 | 16 | −1 | 8 | 0 | 1 |
+| trivial multiplicity | 1 | 3 | 9 | 7 | 12 | 13 | 9 | 17 | 5 | 20 | **0** | 20 | 5 | 17 | 8 | 10 | 3 | 1 |
+
+In degree 10, h*₁₀ = 14 > 0 but φ₁₀(σ) = −14, so φ₁₀ is 14 copies of the sign character χ and the trivial representation occurs in it with multiplicity (14 − 14)/2 = 0. φ[t] is not effective (the sign multiplicity is −3 in degrees 9 and 11), which the conjecture allows: it assumes only that φ[t] is a polynomial.
+
+**The two later restatements.** Stapledon's 2023 version ([arXiv:2311.17273v3](https://arxiv.org/abs/2311.17273v3), Conjecture 1.3, page 3) asks for the trivial representation in every coefficient that is "nonzero and effective". φ₁₀ = 14χ is nonzero and effective, so the witness refutes that version in the fixed-interior-point case too; Lean proves that φ₁₀ is the character of a representation, but the 2023 version, whose setting allows affine actions, is not stated in Lean. Clarke and Kölbl's version ([arXiv:2412.06524v2](https://arxiv.org/abs/2412.06524v2), Conjecture 1.5, page 4) assumes that the whole of H*[t] is an effective polynomial. Our φ[t] is not effective, so this witness says nothing about that version.
+
+**Independent recomputation.** `src/recompute_124.py`, a standard-library script, run on the repository's search runner (December 3, 2026), recomputed both rows without the box formula. It counts the lattice points of kQ for k ≤ 60 by stars and bars over the facet description (agreeing with the box formula), checks the cube counts (m + 1)³ + m³ and (2⌊m/2⌋ + 1)² by brute force for m ≤ 12, and then counts the fixed lattice points of mP by convolving the cube's gauge shells with the counts of kQ, which is the free-sum formula, not an independent count in dimension 17. That formula was checked against brute-force enumeration, with facets found by exhaustive search over vertex subsets, only on the 5-dimensional analogue w = (2, 1, 1) for m ≤ 3. φ[t] computed this way as a power series to degree 60 matches the table, and its coefficients vanish from degree 18 on. The same script reproduces the run's original 34-dimensional witness (below), with φ₁₃ = 17χ. The Lean proof does not rely on any of this: it proves the free-sum count itself.
+
+**Lean.** Same package, same definitions as Conjecture 12.2 (`phi`, `IsSetup`, `polytope`).
+- *The statement* (`StapledonEhrhart/Statement124.lean`). `Conjecture124` is the conjecture as printed: for every setup with φ[t] a polynomial (`PhiIsPolynomial`: φ_i(g) = 0 for all g once i is large), every i with φ_i(1) > 0 has `trivialMult` = (Σ_g φ_i(g))/|G| ≠ 0. `Conjecture124Fixed` adds `HasFixedInteriorPoint`: a lattice point v₀ with ρ(g)v₀ = v₀ for all g that lies in Mathlib's `intrinsicInterior ℝ P`, the interior of P relative to its affine span, which is M_ℝ × 1. The hypothesis h*_i > 0 is kept as printed, which only weakens the formal conjecture.
+- *The proof* (`FreeSum.lean`, `FreeSumCount.lean`, `Main124.lean`), for Q = conv(e₁, …, eₙ, −w) ⊂ ℤⁿ with any positive weights w and n = 14, w = (6, 1¹³) at the end.
+  - `isSetup`: the hypotheses of §4; the vertices span ℝ¹⁸.
+  - `mem_iff`: a lattice point (u, v, h) lies in mP exactly when h = m and (v, m − ‖x(u)‖_∞) lies in the cone over Q. One direction is convexity of the 6 · 15 facet inequalities; the other writes the point with explicit nonnegative weights on the 23 vertices.
+  - `z0_interior`: the origin (0, 0, 1) is σ-fixed and lies in `intrinsicInterior ℝ P`, via an explicit ball inside P within its affine span.
+  - `ehrhart_one`, `ehrhart_σ`: for every m, the fixed lattice points of mP are parametrised by (fixed u) × (k, a, n) ∈ Fin W × ℕ × ℕⁿ, with v_j = n_j − w_j a − ⌊w_j k/W⌋ (`vOf`). The cube counts come from explicit bijections with boxes (`card_cube`, `card_sq`).
+  - `phi_one`, `phi_σ`: φ[t](1) = (1 + 5t + 5t² + t³) · h*_Q and (1 + t) · φ[t](σ) = (1 + 6t² + t⁴) · h*_Q, with det(I − tρ(g)) computed by blocks. `HQ_wW` evaluates h*_Q = (1 + t) · B(t) by `decide +kernel` on the 20 box heights, and `phi_eq` reads off the table above.
+  - `trivialMult_ten`, `phi_ten_isCharacter`: ⟨φ₁₀, 1⟩ = 0, and φ₁₀ is the character of 14 copies of the sign representation.
+  - `not_conjecture124Fixed : ¬ Conjecture124Fixed`, and `not_conjecture124 : ¬ Conjecture124` as a corollary (that part was already known).
+- Proposition 6.12 is not used: the factorisation is proved for this P directly. No proof uses `native_decide`.
+
+Audit output on GitHub Actions (December 3, 2026), compiling all modules of the package (old and new) concatenated as one file in the repository's Lean sandbox, with the module doc comments removed to fit the sandbox's size limit. The package's own `lake build` in `lean.yml` had not yet run when this was written:
+
+```
+Stapledon122.fixed_iff depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.stab_sign_sum_nonneg depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.sign_sum_nonneg depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.sign_sum_nonneg_of_isPermutationCharacter depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi1_sign_sum depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.not_isPermutationCharacter_phi1 depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.isSetup depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.mem_iff depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_conj depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.ehrhart_of_params depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phiSeries_rep depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_eq depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.effective depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_sum depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.not_conjecture122 depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.isSetup depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.mem_iff depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.z0_interior depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.ehrhart_one depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.ehrhart_σ depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.cube_series depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.sq_series depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.phi_one depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.phi_σ depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.HQ_wW depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.phi_eq depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.trivialMult_ten depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.phi_ten_isCharacter depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.not_conjecture124Fixed depends on: [propext, Classical.choice, Quot.sound]
+Stapledon124.not_conjecture124 depends on: [propext, Classical.choice, Quot.sound]
+```
+
+Planted defect (December 3, 2026, same sandbox): with φ₁₀(σ) changed from −14 to −13 in the table, `phiSeries_σ` and `phi_ten_σ` fail to compile, `not_conjecture124Fixed` depends on `sorryAx`, and the run exits 1.
+
+**Provenance.** The target is follow-up `f011` of the cited-open-conjectures experiment (`results/cited-open-conjectures/` on the `cited-open-conjectures` branch). It was chosen by a person from the open statements this folder's source leaves, and its statement (`targets/f011/statement-corrected.md`) was written by a person from the rendered page, pointing the run at the special case because Conjecture 12.4 itself was already refuted. Run `targets/f011-r1/` found the free sum of the parity cube with the simplex for w = (1³⁰, 2, 8), of dimension 34, where φ₁₃ = 17χ. The hand check (`hand-checks.md`, E8) confirmed it and, searching the same construction over all weight vectors with Σw ≤ 40, found the smallest dimension 17, with w = (6, 1¹⁴). That smaller instance is the one formalised here; it has the same shape as the run's. That E is Stapledon's Example 7.6, and that φ_P = φ_E · h*_Q is his Proposition 6.12, was noticed while formalising.
+
+**Prior work.** No paper we found addresses the fixed-interior-point special case. The known counterexamples to Conjecture 12.4 (above) have no interior lattice point. Elia, Kim and Supina ([arXiv:2205.05900](https://arxiv.org/abs/2205.05900)) note an example that supports it. Clarke, Higashitani and Kölbl ([arXiv:2209.00755](https://arxiv.org/abs/2209.00755)), Clarke ([arXiv:2610.17988v1](https://arxiv.org/abs/2610.17988v1)), [arXiv:2610.41529](https://arxiv.org/abs/2610.41529), [arXiv:2511.10373](https://arxiv.org/abs/2511.10373) and [arXiv:2312.14088](https://arxiv.org/abs/2312.14088) do not discuss the special case. Neither do the other papers citing arXiv:1003.5875 since 2024 (Semantic Scholar's citation list, checked December 3, 2026: arXiv:2606.11005, 2605.15061, 2605.05695, 2511.16612, 2508.10236, 2505.07623, 2504.19008 and 2501.00108, searched in full text). A web search on December 3, 2026 for the conjecture with "fixed interior lattice point" found only papers listed here. GitHub code searches for "Stapledon" and "1003.5875" in Javiops/conjeturas-resultados, mxym/math, 1337isnot1337/solved-conjectures, the-omega-institute/trureturing and lefttosolve2/open-math-agents found nothing, which only says nothing is indexed there. MathOverflow was not searched. **Caveat:** the two unread Chalmers papers (see the top) concern a reflexive 4-dimensional polytope with an S₃-action; a reflexive polytope has a G-fixed interior lattice point, so they are the closest possible prior work. If that polytope is Clarke's Example 9.1, which is our Q above, it does not settle the special case: from the φ_Q table its trivial multiplicities are 1, 2, 5, 2, 1, all nonzero. Whether the papers contain anything else is unknown until they are read.
+
 ## What is not claimed
 
-- Only Conjecture 12.2 is addressed. Conjecture 12.1 was already refuted by Chalmers's example, which is our Q (see the top); Conjectures 12.3 and 12.4 are not addressed here.
+- Conjectures 12.2 and 12.4 (in its fixed-interior-point case) are addressed. Conjecture 12.1 was already refuted by Chalmers's example, which is our Q (see the top); Conjecture 12.4 in general was already refuted (Stapledon's Example 4.35 and Clarke–Kölbl's hypersimplices); Conjecture 12.3 is not addressed here.
+- For Conjecture 12.4, only weight vectors with Σw ≤ 40 in the cube ⊕ simplex construction were searched (hand check E8); a smaller witness of another shape may exist. Clarke and Kölbl's restatement, which assumes φ[t] effective, is untouched.
 - No smaller group or polytope was searched for. For groups of order two, and for every cyclic group of prime order, the conjecture holds by Stapledon's remark.
 - This is unrefereed, and has not been seen by Stapledon, Clarke or a specialist.
 
@@ -142,7 +229,7 @@ The human input was a correction to the statement. The citing paper (Clarke, arX
 ## Prior work checked (December 2, 2026)
 
 - **arXiv.** arXiv:1003.5875 is at version 3. An abstract search for "equivariant Ehrhart", newest first, found 11 papers. The newer full texts read were [2610.41529](https://arxiv.org/abs/2610.41529) (rational simplices; it mentions counterexamples to Conjecture 12.1, not 12.2), [2511.10373](https://arxiv.org/abs/2511.10373), [2409.01084](https://arxiv.org/abs/2409.01084) and [2312.14088](https://arxiv.org/abs/2312.14088). None of them settles Conjecture 12.2.
-- **The papers that restate it.** All three (above) list Conjecture 12.2 as open. Other papers discuss Conjectures 12.1, 12.3 and 12.4 but not 12.2. These include Elia, Kim and Supina ([arXiv:2205.05900](https://arxiv.org/abs/2205.05900)), Santos and Stapledon ([arXiv:2311.17273](https://arxiv.org/abs/2311.17273)) and Clarke's Part I ([arXiv:2209.00755](https://arxiv.org/abs/2209.00755)).
+- **The papers that restate it.** All three (above) list Conjecture 12.2 as open. Other papers discuss Conjectures 12.1, 12.3 and 12.4 but not 12.2. These include Elia, Kim and Supina ([arXiv:2205.05900](https://arxiv.org/abs/2205.05900)), Stapledon ([arXiv:2311.17273](https://arxiv.org/abs/2311.17273)) and Clarke's Part I ([arXiv:2209.00755](https://arxiv.org/abs/2209.00755)).
 - **Clarke's §9 (found by a literature audit on December 3, 2026).** The citing paper's own §9, "Other counterexamples" (pages 40–41), prints Chalmers's S₃ example (Example 9.1) and Ziegler's examples (Example 9.2). Both refute the Effectiveness Conjecture, Clarke's Conjecture 2.1, and so Conjecture 12.1; neither is about φ[1] or Conjecture 12.2. Example 9.1 is our Q. Credited at the top.
 - **Chalmers's two papers.** Logan R. Chalmers, "Stapledon's effectiveness conjecture is false" (ResearchGate preprint, 2026, doi:10.13140/RG.2.2.10790.48962) and Aran S. Ziegler and Logan R. Chalmers, "Stapledon's Effectiveness Conjecture Holds in Dimension Three and Fails in Dimension Four" (preprints.org 202611.1588, November 16, 2026) could not be read (HTTP 403). The second one's abstract (Crossref) reports a four-dimensional reflexive counterexample with seven vertices and an S₃-action, formalised in Lean, and a proof that polynomiality implies effectiveness in dimension at most three. It does not mention Conjecture 12.2.
 - **lefttosolve.** lefttosolve.com/p/arxiv-1003.5875 and /p/arxiv-2610.17988 return 404.
@@ -151,4 +238,6 @@ The human input was a correction to the statement. The citing paper (Clarke, arX
 
 ## Credit
 
-Conjecture 12.2 and the setting are due to Alan Stapledon. The citation is due to Oliver Clarke. The Q block is Logan R. Chalmers's counterexample to Conjecture 12.1, as printed by Clarke in Example 9.1. The witness was found by an automated search, after a person corrected the statement, and checked by hand; not refereed. The Lean proof was drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic).
+Conjecture 12.2 and the setting are due to Alan Stapledon. The citation is due to Oliver Clarke. The Q block is Logan R. Chalmers's counterexample to Conjecture 12.1, as printed by Clarke in Example 9.1. The witness was found by an automated search, after a person corrected the statement, and checked by hand; not refereed. The Lean proof for Conjecture 12.2 was drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic).
+
+Conjecture 12.4 and its fixed-interior-point special case are due to Alan Stapledon, and so are the cube E (his Example 7.6) and the free-sum formula it fits (his Proposition 6.12). The 34-dimensional witness was found by the automated run f011-r1 on a statement a person wrote for the special case; the hand check (E8 in `results/cited-open-conjectures/hand-checks.md`) confirmed it and found the 17-dimensional instance formalised here. Not refereed. The Lean proof for Conjecture 12.4 was drafted with Claude Opus 5.5 (Anthropic).

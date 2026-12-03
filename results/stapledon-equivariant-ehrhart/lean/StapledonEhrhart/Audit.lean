@@ -1,4 +1,5 @@
 import StapledonEhrhart.Main
+import StapledonEhrhart.Main124
 
 /-!
 # Axiom audit
@@ -7,7 +8,9 @@ import StapledonEhrhart.Main
 `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice`
 and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the
 theorems below use only Lean's three standard axioms. The statement is in
-`StapledonEhrhart/Statement.lean`; the refutation is `Stapledon122.not_conjecture122`.
+`StapledonEhrhart/Statement.lean`; the refutation is `Stapledon122.not_conjecture122`. Conjecture 12.4 in
+the fixed-interior-point case is stated in `StapledonEhrhart/Statement124.lean`; its refutation is
+`Stapledon124.not_conjecture124Fixed`.
 -/
 
 section AxiomAudit
@@ -39,3 +42,20 @@ end AxiomAudit
 #assert_standard_axioms Stapledon122.effective
 #assert_standard_axioms Stapledon122.phi_sum
 #assert_standard_axioms Stapledon122.not_conjecture122
+
+-- Conjecture 12.4 in the fixed-interior-point case (`StapledonEhrhart/Statement124.lean`)
+#assert_standard_axioms Stapledon124.isSetup
+#assert_standard_axioms Stapledon124.mem_iff
+#assert_standard_axioms Stapledon124.z0_interior
+#assert_standard_axioms Stapledon124.ehrhart_one
+#assert_standard_axioms Stapledon124.ehrhart_σ
+#assert_standard_axioms Stapledon124.cube_series
+#assert_standard_axioms Stapledon124.sq_series
+#assert_standard_axioms Stapledon124.phi_one
+#assert_standard_axioms Stapledon124.phi_σ
+#assert_standard_axioms Stapledon124.HQ_wW
+#assert_standard_axioms Stapledon124.phi_eq
+#assert_standard_axioms Stapledon124.trivialMult_ten
+#assert_standard_axioms Stapledon124.phi_ten_isCharacter
+#assert_standard_axioms Stapledon124.not_conjecture124Fixed
+#assert_standard_axioms Stapledon124.not_conjecture124
