@@ -23,7 +23,11 @@ jobs:
           lint: false
       - name: Build and audit (each Audit module fails the build on sorryAx or a nonstandard axiom)
         working-directory: lean
-        run: lake build erdos40/Erdos40 erdos200/Erdos200 caiolo_ferroni_hoster/CaioloFerroniHoster quandle_ring_idempotent/QuandleRingIdempotent hall_littlewood_schur/HallLittlewoodSchur normal_hirsch/NormalHirsch gan_tan_huang/GanTanHuang q_binomial_double_quotient/QBinomialDoubleQuotient latin_tableaux/LatinTableaux monochromatic_sublattice/MonochromaticSublattice ball_growth/BallGrowth learner_mistake_mean/LearnerMistakeMean hlavinka_weak_boolean/HlavinkaWeakBoolean chen_cluster/ChenCluster
+        run: lake build erdos40/Erdos40 erdos200/Erdos200 caiolo_ferroni_hoster/CaioloFerroniHoster quandle_ring_idempotent/QuandleRingIdempotent hall_littlewood_schur/HallLittlewoodSchur normal_hirsch/NormalHirsch gan_tan_huang/GanTanHuang q_binomial_double_quotient/QBinomialDoubleQuotient latin_tableaux/LatinTableaux monochromatic_sublattice/MonochromaticSublattice ball_growth/BallGrowth learner_mistake_mean/LearnerMistakeMean hlavinka_weak_boolean/HlavinkaWeakBoolean
+      - name: Build and audit the memory-heavy kernel computations one package at a time, after the others
+        working-directory: lean
+        run: |
+          for t in chen_cluster/ChenCluster; do lake build "$t"; done
       - name: The Caiolo–Ferroni–Hoster disproof uses only the three standard axioms
         working-directory: lean
         run: |
