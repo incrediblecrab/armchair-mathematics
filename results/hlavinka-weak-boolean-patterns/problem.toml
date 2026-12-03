@@ -1,10 +1,10 @@
-title = "Is weak k-booleanness a pattern avoidance condition?"
+title = "Weak k-booleanness is not a pattern avoidance condition for any k ≥ 3"
 source = "Josephine Hlavinka, arXiv:2611.12751v1, Conjecture 5.5 (https://arxiv.org/abs/2611.12751v1)"
 question = "Can the permutations with a shortest construction using each adjacent swap at most k times be described by forbidden patterns?"
-insight = "[Lean] Not for k = 3: the permutation 5 6 4 3 7 11 10 9 8 2 1 has such a construction, but its pattern 5 6 4 3 10 9 8 7 2 1 has too many inversions to have one."
+insight = "[Lean] Not for any k ≥ 3: for each k a permutation of 4k − 1 entries has such a construction, but deleting one entry leaves a pattern with too many inversions to have one. For k = 3: 5 6 4 3 7 11 10 9 8 2 1 and its pattern 5 6 4 3 10 9 8 7 2 1."
 statement = "A permutation $w\\in S_n$ is weak $k$-boolean if there exists a reduced word for $w$ which only uses each elementary transposition $s_1,\\ldots,s_{n-1}$ at most $k$ times. Conjecture 5.5: weak $k$-booleanness is a pattern avoidance condition."
 status = "disproved"
-established = "[Lean] $w=5\\,6\\,4\\,3\\,7\\,11\\,10\\,9\\,8\\,2\\,1$ has a reduced word of length 30 using each of $s_1,\\ldots,s_{10}$ exactly three times; its pattern $5\\,6\\,4\\,3\\,10\\,9\\,8\\,7\\,2\\,1$ has 28 inversions $>27=3\\cdot 9$, so it is not weak 3-boolean, and weak 3-booleanness is not closed under patterns."
+established = "[Lean] $w=5\\,6\\,4\\,3\\,7\\,11\\,10\\,9\\,8\\,2\\,1$ has a reduced word of length 30 using each of $s_1,\\ldots,s_{10}$ exactly three times; its pattern $5\\,6\\,4\\,3\\,10\\,9\\,8\\,7\\,2\\,1$ has 28 inversions $>27=3\\cdot 9$, so it is not weak 3-boolean, and weak 3-booleanness is not closed under patterns. [Lean] For every $k\\ge 3$, $w_k=(4k{-}1,4k{-}2,2k{-}2,2k{-}3,\\ldots,3,1,2,2k{-}1,4k{-}3,4k{-}4,\\ldots,2k)\\in S_{4k-1}$ has the reduced word $R^{k-1}R^-s_{2k-1}s_{2k}L^{k-1}L^-$ ($L$, $R$ the bipartite Coxeter words on $s_1,\\ldots,s_{2k-1}$ and $s_{2k},\\ldots,s_{4k-2}$; $B^-$ is $B$ without its last letter), which uses every letter exactly $k$ times; deleting the entry $2k-1$ leaves a pattern with $4k^2-2k-2>k(4k-3)$ inversions, so weak $k$-booleanness is not a pattern avoidance condition."
 lean = "full"
 topics = ["combinatorics", "permutation patterns", "Coxeter groups"]
 gate = "src/final_check.py"
