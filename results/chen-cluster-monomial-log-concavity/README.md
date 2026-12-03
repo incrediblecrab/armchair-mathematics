@@ -10,7 +10,7 @@
 
 - Page 4, §2.1: a seed is (x, B), with x an n-tuple of algebraically independent generators of the rational function field ℱ in n variables over ℚ. Mutation μ_k is (2.1): x′_k = x_k⁻¹(∏_j x_j^{[b_jk]₊} + ∏_j x_j^{[−b_jk]₊}), x′_i = x_i (i ≠ k), together with (2.2) for B.
   - The printed (2.2) reads b′_ij = ½(b_ik|b_kj| + |b_ik|b_kj) for i, j ≠ k, without the term b_ij.
-  - That is a misprint: the same page states that μ_k is an involution, which fails without the term. The paper cites Fomin–Zelevinsky for it.
+  - That is a misprint in version 1 only: the same page states that μ_k is an involution, citing Nakanishi [Nak23], and that fails without the term. Versions 2 to 4 print the correct rule, with the term b_ij.
   - We use the Fomin–Zelevinsky rule b′_ij = b_ij + ½(|b_ik| b_kj + b_ik |b_kj|).
 - Page 5: "for an arbitrary fixed vertex t₀ ∈ 𝕋_n, we call the seed (x_{t₀}, B_{t₀}) initial seed". Definition 2.4: "A cluster monomial is a product of nonnegative powers of cluster variables which all belong to a same cluster."
 - Page 7, Definition 3.1: a nonzero Laurent polynomial with nonnegative coefficients a_{i₁…i_m} is log-concave if a²_{…,i_j,…} ⩾ a_{…,i_j−1,…} a_{…,i_j+1,…} for every j, with zeros outside the support.
@@ -23,6 +23,7 @@
 - Its Theorem 1.3 proves log-concavity in fan coordinates.
 - On rendered page 23 it says "A positive answer to Question 8.2, together with Theorem 1.3, would prove part (1) of Conjecture 1.1 for every initial seed". So the conjecture is meant for every initial seed.
 - Conjecture 3.10 of 2601.21496, credited to Chen, Huang and Sun ([CHS24], Conjecture 5.5), is the earlier log-concavity conjecture for n ≥ 3.
+- Version 1 of 2610.09312 (October 7, 2026, page 3) said "Thus, Theorem 1.3 proves the conjecture in [CHS26, Conjecture 5.5] and part (1) of Conjecture 1.1 for fan initial triangulations". Version 3 (November 11, 2026) drops the claim about [CHS26, Conjecture 5.5] and keeps only part (1) for fan initial triangulations.
 
 ## The counterexample
 
@@ -121,7 +122,7 @@ Found autonomously by the frozen version-2 pipeline (run `targets/c0120-r1/` in 
 - **lefttosolve.** lefttosolve.com returns 404 for both papers.
 - **Zenodo and DataCite** list only the two papers.
 - **A related but different notion.** Kang, Lee and Lim ([arXiv:2508.04396](https://arxiv.org/abs/2508.04396)) and Tilèpe ([arXiv:2611.14506](https://arxiv.org/abs/2611.14506)) study log-concavity and unimodality of one-variable specialisations of cluster expansions for surfaces. Tilèpe gives annular counterexamples. That is not Chen's coordinatewise multivariate log-concavity of type A cluster monomials. Neither paper's text contains the arXiv ids 2408.03792 or 2601.21496.
-- **The earlier conjecture.** Chen–Huang–Sun, [arXiv:2408.03792](https://arxiv.org/abs/2408.03792) (version 2), states the n ≥ 3 version (their Conjecture 5.5). An arXiv abstract search on log-concavity and cluster algebras found no refutation.
+- **The earlier conjecture.** Chen–Huang–Sun, [arXiv:2408.03792](https://arxiv.org/abs/2408.03792) (version 2), states the n ≥ 3 version (their Conjecture 5.5). It is published as Zhichao Chen, Guanhua Huang and Zhe Sun, *Log-concavity of cluster algebras of type A_n*, Nagoya Math. J. 261 (2026) e28 ([doi:10.1017/nmj.2026.10110](https://doi.org/10.1017/nmj.2026.10110)); the published text was not read. An arXiv abstract search on log-concavity and cluster algebras found no refutation.
 
 ## Credit
 

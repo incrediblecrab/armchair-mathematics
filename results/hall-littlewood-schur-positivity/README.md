@@ -1,10 +1,12 @@
-# Schur positivity of Makhlin's Hall–Littlewood polynomials at −t
+# Partly known: Schur positivity of Makhlin's Hall–Littlewood polynomials at −t fails in six variables
 
 **Witness:** n = 6, λ = (10, 8, 6, 4, 2, 0): the coefficient of s₍₆,₆,₆,₄,₄,₄₎ in P_λ(x₁, …, x₆; −t) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ [computation]; its t¹¹ coefficient is −1 [Lean].
 
+**Partly known.** The failure had already been computed in geometric language. Cris Negron and Travis Schedler ([arXiv:1809.08715v2](https://arxiv.org/abs/1809.08715v2), Remark 2.2, page 6; Adv. Math. 364 (2020) 106978) report that "A. Knutson provided Macaulay2 code which demonstrates that for n = 6, the Euler characteristic of an isotypic component of H*(∧⁴T_{G/B}) under the action of G is negative", for G = GL_n and B a Borel subgroup. Pieter Belmans and Maxim Smirnov ([arXiv:1911.09414](https://arxiv.org/abs/1911.09414), pages 5–6; Doc. Math. 28 (2023) 11–53) attribute these computations to Knutson and Schedler. Through the translation in "The geometric reading" below, that remark is a negative Schur coefficient in the t¹¹ term of P_λ(x; −t) for our λ. The translation is our argument; neither source states it for the finite flag variety. What is ours: the Hall–Littlewood phrasing, the named Schur term s_(6,6,6,4,4,4), the full polynomial t⁸ + 2t⁹ + 3t¹⁰ − t¹¹, and the Lean proof.
+
 **Lean-validated.** The Lean proof below proves that the t¹¹ coefficient is −1, which is enough to refute the conjecture; it builds on GitHub Actions with only the standard axioms (`lean.yml` on main, run 46967257348). The full polynomial is a computation.
 
-**In plain words:** In 2014 Igor Makhlin asked about a polynomial P_λ(x₁, …, xₙ; t) in n variables, the Hall–Littlewood polynomial built from a sequence λ whose entries drop by at least 2 at each step. He asked whether, after replacing t by −t, every coefficient is a polynomial in t with nonnegative coefficients. Richard Stanley replied that something stronger seemed true: expanded in Schur polynomials, the coefficients should be polynomials in t with nonnegative coefficients. That stronger guess fails in six variables. For λ = (10, 8, 6, 4, 2, 0) the coefficient of the Schur polynomial s_(6,6,6,4,4,4) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. Makhlin's own, weaker question is not refuted.
+**In plain words:** In 2014 Igor Makhlin asked about a polynomial P_λ(x₁, …, xₙ; t) in n variables, the Hall–Littlewood polynomial built from a sequence λ whose entries drop by at least 2 at each step. He asked whether, after replacing t by −t, every coefficient is a polynomial in t with nonnegative coefficients. Richard Stanley replied that something stronger seemed true: expanded in Schur polynomials, the coefficients should be polynomials in t with nonnegative coefficients. That stronger guess fails in six variables, as a computation by Allen Knutson in geometric language had already shown (below). For λ = (10, 8, 6, 4, 2, 0) the coefficient of the Schur polynomial s_(6,6,6,4,4,4) is t⁸ + 2t⁹ + 3t¹⁰ − t¹¹. Makhlin's own, weaker question is not refuted.
 
 ## The statement
 
@@ -14,8 +16,8 @@ So the polynomial has exactly n variables, n being the length of the sequence, a
 
 **Richard Stanley,** comment of December 21, 2014, on the same question: "Some random checking suggests that an even stronger statement is true: under your condition on λ, the expansion of P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative coefficients."
 
-- On December 23, 2014, Stanley proved the claim when every gap is at least n − 1.
-- On December 24, 2014, Makhlin added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". A character is Schur-positive, so this would imply Stanley's statement. For the λ below it cannot hold.
+- On December 23, 2014, Stanley proved the claim when every gap is at least n − 1. Through the geometric reading below, this case also follows from a vanishing theorem of Henning Haahr Andersen and Jens Carsten Jantzen (Math. Ann. 269 (1984) 487–525): K. Paramasamy ([arXiv:math/0406567](https://arxiv.org/abs/math/0406567), Corollary 6 and Remark 7; Proc. Indian Acad. Sci. Math. Sci. 114, 123–140) states that H^{p,q}(G/B, L(λ)) = 0 for all q ≥ 1 and p ≥ 0 when every fundamental-weight coordinate of λ is at least h − 1, and attributes the argument to Andersen and Jantzen. For GL_n the Coxeter number h is n, so the condition is that every gap is at least n − 1.
+- On December 24, 2014, Makhlin added that "the coefficient of each t^i in P_λ(x;−t) is the character of a certain finite-dimensional gl_n-rep (as the mentioned argument shows)". A character is Schur-positive, so this would imply Stanley's statement. It is exactly the geometric reading below, and the λ below breaks it: its t¹¹ coefficient is an Euler characteristic with a negative Schur coefficient, so it is not the character of a representation.
 
 **The citing paper.** Bhattacharya, Dai, Hou and Tong, [arXiv:2610.41155v1](https://arxiv.org/abs/2610.41155v1) (October 30, 2026), §1.3, rendered page 3, lists the conjecture as open: "R. Stanley conjectures in a response in that same post that in fact under those conditions P_λ(−t) is Schur positive." Its paraphrase treats P_λ as a symmetric function in infinitely many variables. That drops the fixed number of variables, and under that reading the statement fails already for λ = (3, 1). That failure is not a counterexample to Stanley, whose statement is in n variables (see Provenance).
 
@@ -36,6 +38,16 @@ For µ = (6, 6, 6, 4, 4, 4), µ + δ = (11, 10, 9, 6, 5, 4), and the coefficient
 - Of the C(15, 4) = 1365 choices, 26 give an exponent that sorts to (11, 10, 9, 6, 5, 4) by an even permutation and 27 by an odd one. So the t¹¹ coefficient is 26 − 27 = −1.
 
 Its t¹¹ coefficient is negative, so the expansion does not have coefficients in ℕ[t]. Even the weaker reading "nonnegative for every t ≥ 0" fails, since 1 + 2t + 3t² − t³ < 0 for t > 3.63.
+
+## The geometric reading
+
+**[written; our argument, not checked by a specialist]** Let G = GL₆, B a Borel subgroup and X = G/B, the flag variety, of dimension 15. Half the sum of the positive roots is ρ, with 2ρ = (5, 3, 1, −1, −3, −5), so λ = (10, 8, 6, 4, 2, 0) is 2ρ twisted by det⁵. Write L_λ for the line bundle of weight λ and Ω^j for the bundle of j-forms on X.
+
+- Expanding ∏_{i<j} (x_i + t x_j) over sets of positive roots and applying the Weyl character formula identifies the t^j coefficient of P_λ(x; −t) with the G-equivariant Euler characteristic Σ_q (−1)^q H^q(X, Ω^j ⊗ L_λ), up to the det⁵ twist.
+- Ω¹¹ ≅ ∧⁴T_X ⊗ K_X and K_X ≅ L_{−2ρ}, so Ω¹¹ ⊗ L_{2ρ} ≅ ∧⁴T_X.
+- So the Schur coefficients of the t¹¹ term are the Euler characteristics of the isotypic components of H*(X, ∧⁴T_X), the quantity in Knutson's remark. His computation found a negative one; ours names it, s_(6,6,6,4,4,4) with coefficient −1, and Lean proves that value.
+
+The sources state the remark for the flag variety and its tangent bundle, not for Hall–Littlewood polynomials; the dictionary between the two is ours. We did not check which of an isotypic component and its dual carries the sign under the conventions of each source.
 
 ## How it was checked
 
@@ -102,6 +114,7 @@ The human input was a correction to the statement. Round 1 of the pipeline (run 
 
 ## Prior work checked (December 2, 2026)
 
+- **Geometry (found by a literature audit on December 3, 2026; missed by the searches below).** Negron and Schedler, [arXiv:1809.08715v2](https://arxiv.org/abs/1809.08715v2), Remark 2.2, page 6, report Allen Knutson's Macaulay2 computation for n = 6; Belmans and Smirnov, [arXiv:1911.09414](https://arxiv.org/abs/1911.09414), pages 5–6, attribute the type A computations to Knutson and Schedler and say that in type A the non-vanishing starts in rank 5. Credited at the top.
 - **MathOverflow.** Question 190646 has 2 answers and 12 comments, with last activity on February 14, 2019. No answer or comment reports a failure under the gap condition. The linked question 341492 (2019) is about the transition matrix, not positivity.
 - **lefttosolve.** [lefttosolve.com/p/mo-190646](https://lefttosolve.com/p/mo-190646) lists the problem as open, with nobody having solved it (rechecked December 2, 2026). Its formal statement `statements/mo-190646.lean`, added by lefttosolve2/open-math-agents pull request [#122846](https://github.com/lefttosolve2/open-math-agents/pull/122846) (merged December 1, 2026), is Makhlin's monomial version: all coefficients of P with P · Δ = Alt(…) are nonnegative. This λ does not refute it.
 - **Papers.** Feigin and Makhlin ([arXiv:1505.04269](https://arxiv.org/abs/1505.04269)) make no positivity claim for P_λ(−t). arXiv:2610.41155v1 (only version 1) and the symmetric functions catalogue list Stanley's conjecture as open.
@@ -116,4 +129,4 @@ The human input was a correction to the statement. Round 1 of the pipeline (run 
 
 ## Credit
 
-The question is Igor Makhlin's and the conjecture is Richard Stanley's (MathOverflow 190646). The citation is due to Bhattacharya, Dai, Hou and Tong. The counterexample was found by an automated search, after a person corrected the statement, and checked by hand; not refereed.
+The question is Igor Makhlin's and the conjecture is Richard Stanley's (MathOverflow 190646). The computation for n = 6 in geometric language is Allen Knutson's, reported by Cris Negron and Travis Schedler and by Pieter Belmans and Maxim Smirnov. The citation is due to Bhattacharya, Dai, Hou and Tong. The counterexample was found by an automated search, after a person corrected the statement, and checked by hand; not refereed.
