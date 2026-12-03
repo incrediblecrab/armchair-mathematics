@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "For three exchangeable blocks at n=2d+3, a binomial expansion reduces the search to unweighted grid antichains within one member of maximum width. At (15,6), only the block sizes (3,6,6), (4,5,6), and (5,5,5) remain after the seven-interchangeable-coordinate exclusion.",
+  "hypothesis": {
+    "idea": "In a product of three chains with capacities a_i summing to 2D+3, every profile antichain larger than the rank-D level shatters a probe of size D+1 under the block trace rule.",
+    "why": "Expand each profile weight C(m_i,f_i) as the sum of C(m_i,s_i)−C(m_i,s_i−1) over 0≤s_i≤min(f_i,m_i−f_i). In each resulting box, subtract s_i from the profiles and set a_i=m_i−2s_i and D=d−Σs_i. A shattered residual probe lifts by adding s_i probe coordinates per block: the removed capacity supplies s_i selected and s_i unselected coordinates, enough for every added trace. The same expansion of C(n,d) uses the rank-D count in each box. Crucially, for D≥0 the grid width exceeds that count by exactly 2, 1, or 0 according as max(a_i)≤D+1, max(a_i)=D+2, or max(a_i)≥D+3, by differencing the three-chain rank polynomial.",
+    "compute": "Deduplicate the residual grids from the three (15,6) partitions. Skip zero-gap grids and boxes with D<0, which cannot contain a selected profile. In each remaining grid search only for antichains of size rank_D+1; taking a subfamily makes this exact. For each probe profile p of size D+1, branch on a missing trace t and forbid the entire box t_i≤f_i≤t_i+a_i−p_i. Prune when the remaining poset width, computed by matching, falls below the target. If all grids close, this excludes every three-block family at (15,6). If a grid survives, use it to seed the original binomial-weighted search: only an oversized original family with an explicit missing trace for every seven-probe profile is a counterexample."
+  }
+}

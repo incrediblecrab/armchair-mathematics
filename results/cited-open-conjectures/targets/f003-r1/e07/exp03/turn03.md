@@ -1,0 +1,11 @@
+REPORT:
+
+**Four support points do not suffice.** At every coefficient height, the only augmentation-zero integer weights on four points that satisfy the four supported coefficient equations are \((1,1,-1,-1)\), up to relabeling. Every partial table realizing those weights and canceling all outside coefficients violates right distributivity. Thus a nonzero augmentation-zero idempotent in a finite latin quandle ring would need **at least five support points**. This does not settle the conjecture for larger support.
+
+The sign split must be \(2+2\): at a lone negative point, the diagonal square is positive and no mixed product can return to that point. At a lone positive point of weight \(p\), the same reasoning gives \(p\ge p^2\), so \(p=1\) and there can only be one negative point.
+
+For the \(2+2\) split, the \(18^4\) matching tuples gave **35,219** tuples without reused cells and **8,610** distinct quadratic systems. Sieving modulo \(2,3,5,7,11\) left respectively **7,919, 1,663, 350, 274, 258** systems. Only the all-zero residue vector was excluded by primitivity. Requiring a mixed product at each negative output left 129 systems, or **38** up to sign-preserving relabeling.
+
+For each representative, I set \(v=(1,x,-y,y-1-x)\) and solved \(Q_i(v)=v_iQ_0(v)\) over \(\mathbb Q\). Every common curve factor lay in the forbidden locus \(v_1v_2v_3Q_0(v)=0\). Exact elimination on the remaining isolated solutions gave **15** system–vector pairs with the required signs and positive scale. All 15 recovered the same integer vector \(v/Q_0(v)=(1,1,-1,-1)\). No unequal-weight family remains unresolved.
+
+For those signed weights, 112 labeled supported matching tuples satisfied the four equations. Of these, 78 admitted a partition of the unused cells into zero-weight matchings, giving **146** partial tables up to naming outside outputs: 34 with two outside outputs, 80 with three, and 32 with four. They form **41** orbits under sign-preserving support relabeling. A single right-distributivity triple rejected every orbit: 20 equated distinct known outputs, and 21 forced a repeated output in a row or column. For example, one table has \(0*2=2*0=3\), \(3*0=1\), and \(0*3=2\); distributivity at \((0,2,0)\) would require \(1=(0*2)*0=(0*0)*(2*0)=2\). No partial table survives to a completion search.

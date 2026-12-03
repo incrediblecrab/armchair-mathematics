@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Grötzsch’s theorem settles k=1. For k≥2, the sharpest family tested has exact fractional chromatic number (2k+1)/k − 1/(kb), where b=ks+1, so it approaches the bound strictly from below. The evidence favors the conjecture but does not prove it.","hypothesis":null}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The cover sieve may exclude the entire t≥4 regime, not just the next order (6,12). It reduces the search to two eight-vertex residual graphs up to a one-edge deficit, where the mandatory common-clique test appears decisive.",
+  "hypothesis": {
+    "idea": "No least-s counterexample for k≥5 has t≥4. Write q=m−sat(m,P_k), so R=(t−1)d+binom(t,2)+q. For m>k, anchoring gives (d−k+1)(d−k+2)≥t(t−1)+2q−2. Hence d≥t+4: for k=5 use q≥2 when m≥8; the smaller orders cannot reach t=4.",
+    "why": "Combining P≤(t−L)d with its logged lower bound gives (L−2)d≤2L²−t(t−1)−2q. This fails for 2≤L≤t−1 by convexity, checking the two endpoints. For L≤1, some mandatory vertex has p+1−t≥(t−2)d/t≥d/2, while b≤d−binom(t,2)≤d−6. Its clique cost is at least d(d−2)/8>d−6. Thus L=t. Now Δ(F)≤t, and τ(F)<t would give f≤t(t−1), contradicting R≤f+td/2. Hence τ(F)=t and the empty-intersection lemma gives s≤t.",
+    "compute": "Audit the reduction, then check only the surviving masks. From f≤t² obtain (t−2)d≤t²+t−2q; together with d≥t+4 this leaves (t,d)=(4,8),(4,9),(5,9),(6,10). The degree sum on W gives 2R≤2f+h≤(s+t)d, eliminating t=5,6 and forcing s=4 otherwise. On the remaining eight W-vertices, f≥R−td/2 forces f=15 or 16. If f=16 then F=K4,4 and td−h≤2: all but at most two anchors carry a full cover, so a cross-edge repair has no common neighbor in W and at most two in A. If f=15 then h=td, so no F-edge has a common neighbor in A. Across a four-cover and its independent complement there are at least 14 of 16 cross edges (use Δ(F)≤4); a present cross edge therefore has at most two common G-neighbors in W. Even with v neither case supplies the required common 4-clique. Verify these exclusions against the exact repair definition; if one fails, isolate that residual profile for target enumeration."
+  }
+}

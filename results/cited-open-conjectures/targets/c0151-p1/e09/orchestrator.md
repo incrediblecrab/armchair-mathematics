@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search for a violating maximum rather than trying to certify every weight vector. On each unresolved ten-cell core, every boundary support has at most nine cells and is already reported covered. A violation must therefore attain an interior maximum, where the characteristic coefficients satisfy an exact rank condition that does not require computing eigenvectors.",
+  "hypothesis": {
+    "idea": "Test whether any of the 14 unresolved cores has a stationary value above 4/9. Normalize the weights to sum to one. Write det(tI−A diag(w)) after removing its forced zero roots, and let c(w) be its vector of nonconstant, non-identically-zero coefficients. At a violating maximum the Jacobian of c restricted to the weight simplex cannot have full row rank.",
+    "why": "The reduced polynomial factors uniquely as f₊f₋ by root sign. The factors are coprime, so their coefficients depend smoothly on c even at repeated roots of the same sign. Thus p=s⁺ is locally a smooth function of c. Its coefficient gradient is nonzero: scaling all weights by a scales p by a². Stationarity on the simplex therefore gives a nonzero left null vector of the restricted Jacobian.",
+    "compute": "Start with the core for which the rank test eliminates the most unresolved regions. Compute c exactly from principal minors and prune regions where a maximal Jacobian minor excludes zero. On survivors impose f₊f₋ equal to the reduced polynomial, with alternating coefficients for monic f₊ and positive coefficients for monic f₋; all roots are real. If f₊ starts with tᵏ+a₁tᵏ⁻¹+a₂tᵏ⁻², impose p=a₁²−2a₂>4/9 (a₂=0 for k=1) and the full stationarity equations by implicit differentiation of the factorization. Use these equations directly if the rank filter is vacuous. For any strict crossing, round to rational weights, clear denominators, and certify the resulting graph's clique number and positive square sum exactly."
+  }
+}

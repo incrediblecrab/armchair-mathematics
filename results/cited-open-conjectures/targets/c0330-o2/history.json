@@ -19,5 +19,19 @@
   "reason": "At k=6, m=n\u2212s=10, the remaining \u03b4=s+1 case also closes for s\u22655. By the logged reduction, D=N(v) must be a clique. Each of the eight vertices in X outside N[v] misses at most one vertex of D, and every vertex of D must be missed. If x misses c, then after adding vx, v cannot be a center. If x were also on the path, the centers would have to be D\u2212{c}. Their common neighborhood has size at most 10\u2212s<6: for each of the s other labels in D, a distinct vertex of X misses that label. Thus x must be a center and needs at least four neighbors in X. There are at least s+1 such vertices, but the strict edge cap leaves only seven edges in X. This leaves \u03b4=s+2.",
   "confirmed": false,
   "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The proposed k=5, m=8 search can be skipped. For m=8,9, take K\u2082 disjoint from a double star with 2 and m\u22126 leaves on its two sides. This is P\u2085-saturated: every internal missing edge in the double star creates a P\u2085, and a new edge from K\u2082 extends a three-vertex path starting at any double-star vertex. Thus p=m\u22122 exactly: fewer edges would force at least three tree components; at most one can have order \u22642, and every other tree component must have order \u22655. At m=8 a strict improvement therefore needs 23 complement edges, exceeding the witness maximum of 22 for \u03b4\u2265s+2.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The k=5, m=10 search reduces to s=4 through 10, rather than 24. A minimum-degree root forces a two-vertex cover in its neighborhood complement, and the edge budget rules out stars. This gives a small exhaustive search without relying on the earlier enumerations.",
+  "confirmed": false,
+  "sandbox_runs": 12
  }
 ]
