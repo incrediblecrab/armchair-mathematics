@@ -33,5 +33,31 @@
   "reason": "A minimal counterexample appears to have no degree-two vertex on any cycle. This would force h=c and eliminate all cyclic-chain parity choices at once, rather than extending the enumeration one kernel size at a time.",
   "confirmed": false,
   "sandbox_runs": 23
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A bridge replacement could rule out all chains of cyclic blocks at once. The key is to compare the cost of a rooted component with that of a path of the same depth, while accounting for the edge to the rest of the graph.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the statement. The proposed proof now turns on a specific use of Lemma 16 and a reproducible integer screen; auditing those is more decisive than searching larger graphs.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 8,
+  "action": "stop-claim-verified",
+  "reason": "The evidence supports the inequality. The deletion budget checks out: the direct-leaf contribution is 5A\u22123D\u2081+5D\u2082 \u2264 5A because D\u2082 \u2264 D\u2081/2. Without a length-two arm this gives M < 5. With one, its two edge deletions sum to at most (2\u2212\u221a2)(a+b); including the inner and tip vertex terms gives at most (9a+3b)/2 < 3. Since A < 1/2 in that case, M < 11/2. This validates the bound used by the exact screen, whose four surviving triples all force R > rad. No nonexceptional counterexample remains under the minimal-counterexample reduction.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 9,
+  "action": "stop",
+  "reason": "The evidence supports the inequality. The recorded reduction leaves four possible parameter triples; in each, the exact bound gives 98(R \u2212 rad) \u2265 4, excluding a violation. No counterexample outside the even paths remains."
  }
 ]

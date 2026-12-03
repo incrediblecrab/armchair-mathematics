@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence supports the inequality. The recorded reduction leaves four possible parameter triples; in each, the exact bound gives 98(R − rad) ≥ 4, excluding a violation. No counterexample outside the even paths remains.","hypothesis":null}
