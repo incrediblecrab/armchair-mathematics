@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A branched triangulation gives a concrete way for two endpoint terms to exist without a corresponding midpoint pair. Unlike the exposed-face lattice test, this mechanism concerns the actual coefficient counts.",
+  "hypothesis": {
+    "idea": "Look for a negative log-concavity determinant by grouping ordered pairs of expansion terms according to the bitwise sum of their two fence strings in each labeled factor copy. Target two adjacent branching triangles, where midpoint obstructions can occur together.",
+    "why": "Within each factor, every maximal run of disagreement has one string identically 1 and the other identically 0 on that run. The two assignments can be swapped independently. Thus, for fixed bitwise sums, the difference of the pair's Laurent exponents is B times a signed sum of run indicators. At a branching triangle the three possible two-arm runs have indicators (1,1,0), (0,1,1), (1,0,1). They can be signed to give (0,2,0), but not zero. This is a local obstruction, not a certificate: the Laurent difference must be 2e_j, and other pair classes at the same midpoint may compensate.",
+    "compute": "Use the 13-gon A10 seed T=(03,36,69,09,06,02,35,68,(9,11),(9,12)). Start with the four sides and either diagonal of the quadrilateral (1,4,7,10) as compatible factors; vary multiplicities and the four vertices within their respective outer sectors. Search for realizable run patterns admitting Laurent difference 2e_j but no zero signing. For each resulting midpoint alpha, compute the full three coefficients, not just the obstructed class: since B is unimodular, fixing alpha fixes the aggregate bit counts, so the fence-string count can be pruned to those exact counts. Verify any strict reversal independently by Ptolemy expansion and report T, M, alpha, j, and the coefficient triple."
+  }
+}

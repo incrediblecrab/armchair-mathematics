@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample exists in the specified family.** In the given decagon seed, every \(p_{27}^{D}Q\) tested is both log-concave and unimodal for **every integer \(D\ge0\)**. This covers all 856 compatible products \(Q\) of degree at most four with nonseed factors on both sides of \(p_{27}\): 36 of degree two, 192 of degree three, and 628 of degree four.
+
+The five rational weights produced no violation in 35,830 positive-flank triples. The stronger all-\(D\) conclusion comes from an exact check on all 53,445 nonempty classes in directions \(2,4,6\). For each three consecutive coefficient rows \(L_s,C_s,R_s\) and each fixed \(n=s+t\), the sum of \(C_sC_{n-s}-L_sR_{n-s}\) over every centered interval was nonnegative. For binomial weights \(w_s=\binom D{H+s}\), the product \(w_sw_{n-s}\) is symmetric and nondecreasing toward the center. Summation by parts therefore gives the required log-concavity inequality for every \(D,H\). Separately, every contiguous window of columns had interval support in \(q\), so the finite slices are also unimodal. The grading forces slices in the other four directions to have at most one term.
+
+At \(D=32\), the largest \(LR/C^2\) by degree was \(1/4,\ 1/3,\ 4/9\), respectively. The last value occurs for \(Q=p_{02}^2p_{07}p_{25}\): at exponent vector \((-3,q,-1,-33,-1,0,-1)\), the coefficients for \(q=0,1,2\) are \((4,6,4)\). Increasing \(D\) cannot turn this construction into a counterexample within the stated degree bound. Seed independence outside this family remains unresolved.

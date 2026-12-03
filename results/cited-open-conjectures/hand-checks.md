@@ -783,6 +783,40 @@ Three extensions of folders already merged in this repository, proposed by a fol
     - The arXiv search for "equivariant Ehrhart" found no paper by Chalmers or Ziegler–Chalmers.
     - No paper found addresses the fixed-interior-point special case.
   - *Verdict: HOLDS, for the conjecture as written.* It refutes Conjecture 12.4 in Stapledon's fixed-interior-point special case, in the original 2011 wording (φ[t] polynomial, h*₁₃ > 0). It also refutes the special case of his 2023 restatement, since φ₁₃ is nonzero and effective. It does not refute Clarke–Kölbl's version, which assumes the whole φ[t] is effective.
+- **E9. f001-r1: Makhlin's monomial positivity of P_λ(x₁,…,xₙ; −t), MathOverflow 190646 revision 4 (target f001; relation to `results/hall-littlewood-schur-positivity`). Added on December 3, 2026.**
+  - *The claim.* Take n = 12, λ = 2ρ₁₂ = (22, 20, …, 2, 0), and the coefficient of (x₁⋯x₁₂)¹¹t³⁰ in P_λ(x₁, …, x₁₂; −t). Every gap is 2, as revision 4 requires, and there are exactly 12 variables. The claimed value is −18,757,452,859,977,172,637,621,779.
+  - *Recomputation.* All computation ran on the runner (`drive.py`). I used two different branching formulas from Macdonald III (5.11′), each implemented in Python with exact integers and again in C (compiled on the runner with gcc).
+    - The ψ-form expands P directly: factors (1 − t^{m_j(ν)}) where m_j(ν) = m_j(μ) + 1.
+    - The φ-form expands Q: factors (1 − t^{m_i(μ)}) where m_i(μ) = m_i(ν) + 1, with Q_(a)(x₁) = (1 − t)x₁ᵃ. It is then divided by b_λ = (1 − t)ⁿ⁻¹.
+  - *Validation chain.*
+    1. Against the defining sum. Brute-force symmetrisation with sympy, Σ_σ σ(x^λ Π(x_i − t x_j)/(x_i − x_j)), was compared with both branchings at every partition weight for λ = (4,2,0), (6,4,2,0), (5,2,0), (6,3,1,0), (5,3,1,0); all agree. For λ = (2,2,0,0) they differ exactly by Macdonald's normalisation v_λ = (1 + t)².
+    2. Stanley's P_(2,2) from the thread: 1 + t on m_(2,1,1) and 2 + 3t − t³ on m_(1,1,1,1).
+    3. A Schur route at n = 6. The tournament antisymmetrisation of the merged check (which reproduces t⁸ + 2t⁹ + 3t¹⁰ − t¹¹ on s_(6,6,6,4,4,4)), times Kostka numbers, equals the branching at all 338 partition weights.
+    4. The ψ- and φ-forms agree for every n ≤ 11 at the weight ((n−1)ⁿ). The fast versions (numpy and C, modulo six primes with CRT, plus one prime as a check) reproduce the exact n = 9 and n = 11 polynomials.
+  - *Result at n = 12, from the C code, ψ-form and φ-form agreeing.* Coefficients t⁰ to t³⁰ were computed; degrees 31 to 66 were not.
+    - t⁰ = K_{2ρ,(11¹²)} = 32,834,193,098,697,741,359,313.
+    - t²⁹ = 374,788,676,306,364,574,513,742,376.
+    - t³⁰ = −18,757,452,859,977,172,637,621,779.
+    - This is the only negative coefficient among t⁰ to t³⁰, and it matches the claim digit for digit, together with the claimed t²⁹.
+    - The run's DP visited 25,653, 198,391, 176,185, … states at levels 11, 10, 9, …, with 4.0 × 10⁸ transitions in all.
+  - *Smallest case in this family.*
+    - For λ = 2ρₙ at the weight ((n−1)ⁿ), the whole polynomial in t has no negative coefficient for n ≤ 11 (all degrees, both forms).
+    - For λ = 2ρₙ at every partition weight, n ≤ 7, no negative coefficient was found.
+    - So n = 12 is the first n in this family at this weight, and t³⁰ is its first negative t-power below 31.
+    - Other λ satisfying the gap condition, and other weights for 8 ≤ n ≤ 11, were not searched.
+  - *Geometric reading.* By the Weyl character formula, P_{2ρ}(x; −t) = Σ_w w(e^{2ρ} Π_{α>0}(1 + t e^{−α})/(1 − e^{−α})), and its t^k coefficient is the G-equivariant Euler characteristic of a homogeneous bundle on SL₁₂/B. The endpoints match t⁰ ↔ L_{2ρ} = Λ^{66}T and t^{66} ↔ O = Λ⁰T, so t^k ↔ χ(SL₁₂/B, Λ^{66−k}T_{G/B}). I checked only these endpoints of the identification.
+    - On that reading, the zero-weight multiplicity of χ(Λ³⁶T) is negative, so some odd cohomology H^{odd}(SL₁₂/B, Λ³⁶T) is nonzero.
+    - Higher cohomology of polyvector fields on G/B is known to occur: Jeralds (PAMS 153 (2025), arXiv:2404.10266) gives type D₄, H¹(G/B, Λ³T) = V(ϖ₂), in Example 4.9(b) on the rendered page 10. His Proposition 4.6 shows the total Σ_i(−1)ⁱH^i(Λ^•T) = V(ρ) ⊗ V(ρ) is an honest module (the t = 1 specialisation, P_λ(x; −1)).
+    - Belmans (arXiv:2506.09811, §1) points to [Negron–Schedler, Remark 2.2] and [Jeralds, Example 4.9(b)] for full flag varieties. I did not read Negron–Schedler's remark. No source found reports a negative weight multiplicity of a graded piece in type A.
+  - *Prior work on the conjecture.*
+    - The MathOverflow thread (all 12 comments and both answers) contains no refutation of revision 4.
+    - lefttosolve lists `mo-190646` as open. Its agent brief of December 3, 2026 shows only the formalisation, open-math-agents pull request #122846 (merged December 1, 2026). The Lean target there is that every coefficient of P with P · vandermonde = antisym is nonnegative, which this witness would refute. I could not fetch the Lean file itself: GitHub rate limit.
+    - Alexandersson's symmetric functions catalogue lists the "MathOverflow conjecture" with no resolution.
+    - Bhattacharya–Dai–Hou–Tong (arXiv:2610.41155, §1.3, rendered pages 3–4) only cite it. Their results (Theorems 1.3 and 1.4) concern their own Conjecture 1.2 on b_{λ,µ}(t + 1, t), not Makhlin's.
+    - Four further arXiv papers from a web search for the post (2407.14652, 2610.35708, 2605.20954, 2610.16756) do not mention it, and GitHub searches for "mo-190646" and "Makhlin Hall-Littlewood" found only the formalisation pull request.
+  - *Verdict: HOLDS.* The witness refutes Makhlin's own monomial statement in exactly n = 12 variables. It is stronger news than the merged result: `results/hall-littlewood-schur-positivity` refutes only Stanley's Schur-positivity strengthening (n = 6), and its README states that Makhlin's question is not refuted. This witness would let that folder, or a new one, settle `mo-190646`.
+  - *Caveats.*
+    - All recomputations use Macdonald's branching rules: two different forms, several implementations. Agreement with the defining sum was checked directly only up to n = 4, and through the Schur route at n = 6. A third method at n = 12 itself (Schur–Kostka over all µ, or the Euler characteristic) was not run, and the claimed coefficient has not been checked in Lean.
 
 - **c0330-r1 (Zhang–You–Zhao conjecture on sat(n, K_s ∨ P_k), cited as Conjecture 1.1 of arXiv:2610.34990v1). Checked by hand on December 3, 2026.** The audit's diagnosis is confirmed on the rendered pages. The citing paper (page 1) and the original preprint (arXiv:2511.20213v1, abstract, page 1) both define H-saturated with "for any edge e ∈ E(Ḡ)", the missing edges. The bar was lost in the text layer, so our extracted statement printed E(G). The run's witnesses, the edgeless graphs on 6 and 3 vertices for K₃ ∨ P₃ and P₃, are saturated only under that misprint. Adding any missing edge gives a graph with one edge, which contains neither target, so neither host is saturated. By hand at k = s = 3 and n = 6: K₃ ∨ P₃ is K₆ minus an edge, so a 6-vertex graph is K₃ ∨ P₃-saturated exactly when it has 13 edges, and sat(3, P₃) = 1 (one edge plus an isolated vertex). Both sides equal 13 = 3 + 9 + 1, as the citing paper's Theorem 1.2 (s = 3, proved) also gives. The run also targeted s = 3, which that theorem settles. Verdict: FAILS (statement misprint from the text layer; not a counterexample). `targets/c0330/statement-corrected.md` now restores E(Ḡ), quotes Conjecture 5.2 of the preprint (page 25), and restricts the open target to s ≥ 4.
 

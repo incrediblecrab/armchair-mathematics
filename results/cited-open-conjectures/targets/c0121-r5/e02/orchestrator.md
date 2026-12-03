@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Close the A4 coverage gap, test A5 where distinct terms can collapse onto the same exponent, and probe high powers without expanding them. A binomial power alone is log-concave; the sharper test is whether it amplifies a valley in a compatible mixed product.",
+  "hypothesis": {
+    "idea": "A failure may occur in a low-degree slice missed by seed selection, or in a family M=N A^m where a binomial cluster variable A weights the terms of N unevenly.",
+    "why": "Write A=x^v(1+x^d). After removing x^(mv), the coefficient at alpha+i e_j+k d is exactly sum_s c_(alpha+i e_j+s d)(N) binom(m,k-s). Dividing by binom(m,k) and taking k/(m-k) toward r>0 gives the Laurent polynomial H_i(r)=sum_s c_(alpha+i e_j+s d)(N) r^s. Thus H_0(r)^2 < H_-1(r)H_1(r) predicts a finite counterexample, not merely a ratio approaching equality.",
+    "compute": "1. Exhaust heptagon seeds up to dihedral symmetry and all compatible products through total degree 8, omitting seed factors because they only translate slices. 2. Independently exhaust octagon seed representatives through degree 5, checking every direction not forced to have singleton slices by the alternating vertex grading. In both searches test internal support gaps separately from local log-concavity. 3. In A4–A6 take A to be a one-flip variable and N a compatible product through degree 3. For d not parallel to e_j, enumerate triples of parallel d-lines with both flank lines occupied, and test the sign of H_0^2-H_-1 H_1 on r>0 by exact polynomial arithmetic. For any negative interval choose rational r inside it and increase m at that fixed ratio until the exact binomial sums fail. Reconstruct any hit independently by Ptolemy; report the diagonals, powers, seed, fixed exponents, and exact failing coefficients."
+  }
+}

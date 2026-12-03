@@ -19,5 +19,19 @@
   "reason": "Rank 52 is only where a leaf-count bound becomes inconclusive. Graphs with leaves remain open even at low rank, and pruning to one short tail per attachment vertex could make that search finite.",
   "confirmed": false,
   "sandbox_runs": 26
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Rank 52 is the first gap in the certificate, not evidence of failure. The direct edges that weaken the protected-leaf bound also constrain how many vertices a diameter path can visit. Test both effects in the same spanning tree.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The rank-54 budget first loses slack at direct degree 11. The current bound counts one star per direct component; a breadth-first tree can retain that star and also count the effect of many high-degree vertices in the same component.",
+  "confirmed": false,
+  "sandbox_runs": 33
  }
 ]
