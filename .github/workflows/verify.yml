@@ -75,3 +75,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 .github/scripts/index.py --check
+      - name: No model-router, wrapper or pricing mentions (the repository credits only the models)
+        run: "! git grep -n -i -E 'copilot|ghcp' -- . ':!.github/workflows/verify.yml'"
