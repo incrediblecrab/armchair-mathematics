@@ -1,0 +1,30 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "There are no prior computations. Test three possible failure regimes: a small row, the widening peak at larger n, and a tail entry whose neighbors grow at different rates under L.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The smallest unresolved row is n=61, and the weakest tested margin at n=144 was at the right edge of the peak window. A whole-row search tests the missing shoulder without guessing where a failure occurs.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Every row through n=144 is settled at all depths. The right shoulder delayed certification, but its minimum ratio increased from 1.919 to 3.682 in one step. That supports the conjecture there without justifying a shoulder-only search.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The exact certificates favor the conjecture. A different test from extending the row cutoff is to examine the LIS fluctuation window: even at n=256, adjacent coefficients are about 0.40 apart on its limiting scale, so a narrow sign change in a higher iterate could remain unresolved.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ }
+]

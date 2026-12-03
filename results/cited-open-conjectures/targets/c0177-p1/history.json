@@ -47,5 +47,26 @@
   "reason": "The three-edge join census tested two fragments at a time. It did not test whether one fragment can satisfy three different neighbours simultaneously. A Petersen quotient tests that distinction on ten vertices using the existing fragment signatures.",
   "confirmed": false,
   "sandbox_runs": 60
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The three-edge census tested pairs of small fragments, and the Petersen substitution test required nonadjacent ports. Recursively joining three fragments around a triangle tests both gaps: short paths can cross two joins, and the resulting port constraints can propagate through arbitrarily many levels.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "A bridge endpoint on a triangle cannot have the flexible Petersen-lobe profile A23: the triangle needs C or D within distance one of the endpoint. Several such branches attached to one block could force incompatible choices. A single bridge has a small exact signature, so this hypothesis can be tested at arbitrary depth.",
+  "confirmed": false,
+  "sandbox_runs": 84
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The Petersen obstruction already occurs across a five-edge cut: two pentagons joined by the matching i \u21a6 2i mod 5. This gives a failing control that the three- and four-edge join searches lacked. Replacing either side by a more general piece also goes beyond graphs built entirely from matched pentagons.",
+  "confirmed": false,
+  "sandbox_runs": 90
  }
 ]

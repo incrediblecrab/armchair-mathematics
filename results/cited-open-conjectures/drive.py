@@ -196,7 +196,10 @@ def main(argv):
             kf = HERE / ".state" / "k"
             if kf.exists():
                 k = int(kf.read_text().strip())
-            pending = [n for n in todo if n not in running and n not in busy and not (HERE / "targets" / n / "FINAL.md").exists()]
+            missing = [n for n in todo if not (HERE / "targets" / n).is_dir()]
+            if missing:
+                print(time.strftime("%H:%M"), "skipping queue entries with no folder:", " ".join(missing), flush=True)
+            pending = [n for n in todo if n not in running and n not in busy and n not in missing and not (HERE / "targets" / n / "FINAL.md").exists()]
             if not pending and not running and not busy:
                 print("queue done", flush=True)
                 return

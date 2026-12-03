@@ -19,5 +19,26 @@
   "reason": "Split the first unresolved order, k=3 and n=10, into three exhaustive searches. Fixing the forward arcs up to relabeling preserves completeness; encoding a private cut for each heavy arc targets the obstruction that defeated earlier searches.",
   "confirmed": false,
   "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "At k=3, exactly three degree profiles remain at order 11 up to reversal. All require a heavy tree, but their private-cut restrictions differ. Assign one profile to each search.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "Two counting arguments leave only (x,y,p;q,h)=(5,6,0;4,10) at k=3,n=11. For (4,7), saturation forces every heavy witness to have P\u2286Y: a pure Q\u2286X needs at least three vertices, which leaves no room for the two internal successors of any X vertex in P. Fix a 3-fan from each y to distinct vertices of X, truncating at first entry into X. If y\u2208P, one fan path avoids S and must end with the private arc. Thus each y can belong to witnesses for at most three heavy arcs. Each witness needs at least three Y vertices, so 10 heavy arcs would require 30 incidences but only 21 are available. For the gateway profile, a witness with P\u2286Y\u222a{z} and b\u2208Q\u2229Y pins P to the three missing predecessors of matched head b in (Y\u222a{z})\u2212{b}. This fixed triple sends at least six arcs to at most three outside heads, so at most one head receives a unique arc. The two matched heads therefore certify at most two heavy arcs this way; dually the matched tails certify at most two. All remaining witnesses have P\u2229X=Q\u2229Y=\u2205. Fix three vertex-disjoint Y-to-X paths, shortened so only z can be internal. One avoids each witness separator, so its private arc belongs to this fixed packing of at most four arcs. That accounts for at most eight of the required eleven.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "A linkage count excludes the last k=3, n=11 profile: at most nine of its ten heavy arcs can be critical. This advances the small-order bound, not a counterexample to the higher-k analogue. At n=12 the surviving profiles split naturally into three parallel searches.",
+  "confirmed": false,
+  "sandbox_runs": 31
  }
 ]
