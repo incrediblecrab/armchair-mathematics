@@ -15,6 +15,7 @@ Version 3 differs from version 2 (auto.py) in what counts and what the agents ma
 All model calls are GPT-6.2 Astra through auto.py's ask (one prompt, no tools, no web, no files); all code runs on this repository's sandbox.yml (Python) or lean-sandbox.yml (Lean) with networking off. Prompts never say whether the question has been settled or in which direction. Outputs in RUN_DIR.
 """
 import base64
+import fcntl
 import concurrent.futures as cf
 import gzip
 import hashlib
@@ -38,10 +39,32 @@ ask, first_json, model_cli = auto.ask, auto.first_json, auto.model_cli
 REPO = auto.REPO
 EPOCHS, SANDBOX_RUNS, OUT_CHARS = 14, 500, 20000
 PARALLEL = threading.BoundedSemaphore(int(os.environ.get("ARMCHAIR_PAR", "4")))
+SLOTS = Path(os.environ.get("ARMCHAIR_SLOT_DIR", Path.home() / ".cache" / "armchair-prove-slots"))
+NSLOTS = int(os.environ.get("ARMCHAIR_SLOTS", "8"))  # Actions jobs in flight across every prove.py process on this machine; the GitHub API quota is shared with other work
+
+
+class Slot:
+    """Hold one of NSLOTS machine-wide slots (flock on a slot file) for the life of one sandbox run."""
+    def __enter__(self):
+        SLOTS.mkdir(parents=True, exist_ok=True)
+        while True:
+            for i in range(NSLOTS):
+                f = open(SLOTS / f"slot{i}", "w")
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self.f = f
+                    return self
+                except OSError:
+                    f.close()
+            time.sleep(15)
+
+    def __exit__(self, *a):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(r"\b(sorry|admit|axiom|native_decide|implemented_by|extern|unsafe|macro|macro_rules|syntax|elab|elab_rules|notation|infix|infixl|infixr|prefix|postfix|run_cmd|run_tac|run_elab|import)\b|set_option\s+debug|csimp|ofReduceBool|Lean\.Elab|Lean\.Meta\.")
 # The Lean runner holds this repository's Lean tree and its packages (among them google-deepmind/formal-conjectures, whose files record which problems are solved), so no Lean block that can read files, start processes or run metaprograms is compiled at all.
-LEAKY = re.compile(r"#eval|#print|#exit|include_str|include_bytes|\b(IO|System|initialize|builtin_initialize|run_cmd|run_meta|run_elab|run_tac|elab|elab_rules|macro|macro_rules|syntax|unsafe|native_decide|implemented_by|extern)\b|\bLean\.(Elab|Meta|Environment|Compiler|IR)")
+LEAKY = re.compile(r"#eval|#print|#exit|include_str|include_bytes|by_elab|term_elab|\b(IO|System|initialize|builtin_initialize|run_cmd|run_meta|run_elab|run_tac|elab|elab_rules|macro|macro_rules|syntax|unsafe|native_decide|implemented_by|extern)\b|\bLean\.(Elab|Meta|Environment|Compiler|IR)")
 SANDBOX = ("Sandbox: you may run code. A ```python block runs as Python 3.12 with numpy, sympy, networkx, scipy and python-sat, networking off, 300 seconds. "
            "A ```lean block is compiled by Lean 4 v4.33.1 with Mathlib v4.33.1, networking off, 30 minutes, without #eval, #print, IO or metaprogramming: it is placed after the FORMAL STATEMENT's definitions and the VERIFIED LIBRARY, inside `namespace Problem`, so do not repeat `import` lines, the definitions or the library; `sorry` is allowed while exploring. You see only what the run prints or the compiler reports.")
 
@@ -76,6 +99,7 @@ class Target:
             f.write_text(json.dumps(inputs, indent=1))
         self.runs = len(list(self.d.glob("**/code/turn*.out.txt")))
         self.lock = threading.Lock()
+        self.success_name = "SUCCESS.md"
 
     # ---------- code execution ----------
     def library(self):
@@ -112,13 +136,13 @@ class Target:
         with self.lock:
             self.runs += 1
         tag = f"prove-{self.d.name}-{uuid.uuid4().hex[:10]}"
-        with PARALLEL:
+        with PARALLEL, Slot():
             rid = self.dispatch(workflow, payload, tag)
             if rid is None:
                 return "[sandbox dispatch failed]"
             deadline = time.time() + limit
             while time.time() < deadline:
-                time.sleep(20)
+                time.sleep(60 if workflow == "lean-sandbox.yml" else 30)
                 q = subprocess.run(["gh", "run", "view", str(rid), "-R", REPO, "--json", "status"], capture_output=True, text=True)
                 try:
                     if json.loads(q.stdout)["status"] != "completed":
@@ -160,10 +184,15 @@ class Target:
             (work / f"turn{k:02d}.lean").write_text(src)
             out = self.execute("lean-sandbox.yml", src, 7200)
             (work / f"turn{k:02d}.out.txt").write_text(out)
-            bad = FORBIDDEN.findall(re.sub(r"--[^\n]*|/-.*?-/", "", code, flags=re.S))
+            stripped = re.sub(r"--[^\n]*|/-.*?-/", "", code, flags=re.S)
+            bad = [m.group(0) for m in FORBIDDEN.finditer(stripped)] + [m.group(0) for m in LEAKY.finditer(stripped)]
             for name, _ in checks:
-                if self.clean(out, name) and not [b for b in bad if b and b != "sorry"] and "sorry" not in re.sub(r"--[^\n]*|/-.*?-/", "", code, flags=re.S):
-                    (self.d / "SUCCESS.md").write_text(f"Lean accepted `{name}` with no sorry and only standard axioms.\n\nFILE: {work / f'turn{k:02d}.lean'}\n\nCOMPILER OUTPUT (tail):\n{out[-3000:]}\n")
+                if self.clean(out, name) and not bad:
+                    if self.kind == "bound":  # record every clean bound and keep going; the judge reads the best κ after the run
+                        with open(self.d / "bounds.jsonl", "a") as f:
+                            f.write(json.dumps({"file": str((work / f"turn{k:02d}.lean").relative_to(self.d)), "compiler_tail": out[-2000:]}) + "\n")
+                    else:
+                        (self.d / self.success_name).write_text(f"Lean accepted `{name}` with no sorry and only standard axioms.\n\nFILE: {work / f'turn{k:02d}.lean'}\n\nCOMPILER OUTPUT (tail):\n{out[-3000:]}\n")
             return out[-OUT_CHARS:] if len(out) > OUT_CHARS else out
         if py:
             (work / f"turn{k:02d}.py").write_text(py.group(1))
@@ -212,7 +241,7 @@ class Target:
         if tr and tr[-1].get("final"):
             return tr[-1]["reply"]
         for k in range(len(tr), turns):
-            if self.runs >= SANDBOX_RUNS or (self.d / "SUCCESS.md").exists():
+            if self.runs >= SANDBOX_RUNS or (self.d / self.success_name).exists():
                 turns = k + 1
             hist = "".join(f"\n\n===== YOUR TURN {t['turn']} =====\n{t['reply']}\n\n===== OUTPUT {t['turn']} =====\n{t.get('output', '')}" for t in tr)
             left = turns - k
@@ -229,7 +258,7 @@ class Target:
         return (tr[-1]["reply"] if tr else "") or "[no report]"
 
     def experimenter(self, hyp, d, turns=6, notes="(none)"):
-        base = (self.goal() + "\n\n" + SANDBOX + f"\n\nYou are an experimenter. Pursue exactly one line of attack, below, by exact computation, Lean, or careful argument. Each turn, reply with EITHER exactly one ```python or ```lean fenced block to run OR a reply whose first line is REPORT: followed by what you established (exact results, proved lemmas with their Lean text if they compiled cleanly, arguments with every step), what failed and why, whether the line looks promising or dead, and, if you believe you have a complete argument for one direction, the argument in full so someone else can check it. A ```lean block that proves `answer_P`, `answer_notP` or `answer` with no sorry settles the question. At most {turns} turns; the last must be REPORT.\n\n===== LINE OF ATTACK =====\n{json.dumps(hyp, indent=1)}\n\n===== NOTES =====\n{notes}\n\n===== RESEARCH LOG =====\n{self.log()}")
+        base = (self.goal() + "\n\n" + SANDBOX + f"\n\nYou are an experimenter. Pursue exactly one line of attack, below, by exact computation, Lean, or careful argument. Each turn, reply with EITHER exactly one ```python or ```lean fenced block to run OR a reply whose first line is REPORT: followed by what you established (exact results, proved lemmas with their Lean text if they compiled cleanly, arguments with every step), what failed and why, whether the line looks promising or dead, and, if you believe you have a complete argument for one direction, the argument in full so someone else can check it. {'A ```lean block that proves `answer_P` or `answer_notP` with no sorry settles the question.' if self.kind == 'decide' else 'A ```lean block that proves `answer` with no sorry, for your explicit κ, is recorded; a larger κ is better.'} At most {turns} turns; the last must be REPORT.\n\n===== LINE OF ATTACK =====\n{json.dumps(hyp, indent=1)}\n\n===== NOTES =====\n{notes}\n\n===== RESEARCH LOG =====\n{self.log()}")
         return self.loop(base, d, turns, "REPORT")
 
     def analyse(self, reports, d):
@@ -367,6 +396,7 @@ Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"extremes"|"bluepr
             raise SystemExit("no informal candidate in this run")
         cand = json.loads(cands[-1].read_text())
         cmd = [claude_cli(), "ask", "--text", "-"] + (["--model", "fable"] if model == "fable" else [])
+        self.success_name = f"FORMALIZED-{model}.md"  # never SUCCESS.md: a formalizer proof is reported separately
 
         def claude(prompt, out):
             if out.exists() and out.stat().st_size:
