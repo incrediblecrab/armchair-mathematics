@@ -1,0 +1,23 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:98:76: error: unsolved goals
+case e'_9
+r u F : ℝ → ℝ
+a b G : ℝ
+hab : a ≤ b
+hG : G ≠ 0
+hr : ∀ t ∈ uIcc a b, 0 < r t
+hu : ∀ t ∈ uIcc a b, HasDerivAt r (u t) t
+ha : ∀ t ∈ uIcc a b, HasDerivAt u (G ^ 2 / r t ^ 3 - F t) t
+hF : ContinuousOn F (uIcc a b)
+W : ℝ → ℝ := fun t => √(u t ^ 2 + (G / r t) ^ 2)
+hpos : ∀ t ∈ uIcc a b, 0 < u t ^ 2 + (G / r t) ^ 2
+hWpos : ∀ t ∈ uIcc a b, 0 < W t
+t : ℝ
+ht : t ∈ uIcc a b
+⊢ -(u t * F t * r t ^ 3 * 2) = -(u t * F t * r t ^ 3 * 2) - u t * r t * G * ((fun x => G) / r) t * 2 + u t * G ^ 2 * 2
+[exit 1]

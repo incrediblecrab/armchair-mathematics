@@ -1,0 +1,31 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:127:51: error: unsolved goals
+case e'_8
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+x : ℝ → X
+t : ℝ
+ht : 0 < t
+hx : HasDerivAt x (v (x t) t) t
+coord : ∀ {q : ℝ → X} {d : X}, HasDerivAt q d t → ∀ (i : Fin 3), HasDerivAt (fun s => (q s).ofLp i) (d.ofLp i) t
+hw : HasDerivAt (fun s => v (x s) s) (-gradient (fun x => p x t) (x t)) t
+⊢ (fun s => (x s).ofLp 0 * (v (x s) s).ofLp 1 - (x s).ofLp 1 * (v (x s) s).ofLp 0) =
+    ((fun s => (x s).ofLp 0) * fun s => (v (x s) s).ofLp 1) - (fun s => (x s).ofLp 1) * fun s => (v (x s) s).ofLp 0
+exists_deriv_eq_slope (f : ℝ → ℝ) {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Icc a b))
+  (hfd : DifferentiableOn ℝ f (Ioo a b)) : ∃ c ∈ Ioo a b, deriv f c = (f b - f a) / (b - a)
+Submitted.lean:136:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_derivWithin_eq_zero`
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `ContinuousWithinAt.tendsto_comp`
+Submitted.lean:138:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.nhdsWithin`
+tendsto_nhds_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [T2Space X] {f : Y → X} {l : Filter Y}
+  {a b : X} [l.NeBot] (ha : Filter.Tendsto f l (nhds a)) (hb : Filter.Tendsto f l (nhds b)) : a = b
+ContinuousLinearMap.continuous.{u_1, u_2, u_4, u_6} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂]
+  [AddCommMonoid M₂] [Module R₁ M₁] [Module R₂ M₂] (f : M₁ →SL[σ₁₂] M₂) : Continuous ⇑f
+[exit 1]

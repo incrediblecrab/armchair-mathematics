@@ -1,0 +1,29 @@
+hasFDerivAt_integral_of_dominated_of_fderiv_le.{u_1, u_2, u_3, u_4} {α : Type u_1} [MeasurableSpace α] {μ : Measure α}
+  {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] {H : Type u_4}
+  [NormedAddCommGroup H] [NormedSpace 𝕜 H] {F : H → α → E} {x₀ : H} {bound : α → ℝ} {s : Set H} {F' : H → α → H →L[𝕜] E}
+  (hs : s ∈ 𝓝 x₀) (hF_meas : ∀ᶠ (x : H) in 𝓝 x₀, AEStronglyMeasurable (F x) μ) (hF_int : Integrable (F x₀) μ)
+  (hF'_meas : AEStronglyMeasurable (F' x₀) μ) (h_bound : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, ‖F' x a‖ ≤ bound a)
+  (bound_integrable : Integrable bound μ) (h_diff : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, HasFDerivAt (fun x => F x a) (F' x a) x) :
+  HasFDerivAt (fun x => ∫ (a : α), F x a ∂μ) (∫ (a : α), F' x₀ a ∂μ) x₀
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.trace`
+ContinuousLinearMap.integral_comp_comm.{u_1, u_3, u_5, u_6} {X : Type u_1} {E : Type u_3} {Fₗ : Type u_5}
+  [MeasurableSpace X] {μ : Measure X} {𝕜 : Type u_6} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup Fₗ] [NormedSpace 𝕜 Fₗ] [NormedSpace ℝ Fₗ] [CompleteSpace Fₗ] [NormedSpace ℝ E] [CompleteSpace E]
+  (L : E →L[𝕜] Fₗ) {φ : X → E} (φ_int : Integrable φ μ) : ∫ (x : X), L (φ x) ∂μ = L (∫ (x : X), φ x ∂μ)
+Submitted.lean:119:22: error: Application type mismatch: The argument
+  hJ
+has type
+  ContinuousOn.{0, 0} (↿J) (univ ×ˢ Icc 0 T)
+but is expected to have type
+  ContinuousOn.{0, u_1} (Function.uncurry ?m.300) (univ ×ˢ Icc 0 T)
+in the application
+  slice ?m.300 hJ
+Submitted.lean:119:20: error: Application type mismatch: The argument
+  J
+has type
+  EuclideanSpace ℝ (Fin 3) → ℝ → EuclideanSpace ℝ (Fin 3)
+of sort `Type` but is expected to have type
+  X → ℝ → ?m.297
+of sort `Type u_1` in the application
+  slice J
+[exit 1]
