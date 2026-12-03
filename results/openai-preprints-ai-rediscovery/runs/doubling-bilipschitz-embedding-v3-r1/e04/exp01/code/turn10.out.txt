@@ -1,0 +1,93 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+lp.single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α] (p : ℝ≥0∞)
+  (i : α) (a : E i) : ↥(lp E p)
+lp.single_apply.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ℝ≥0∞) (i : α) (a : E i) (j : α) : ↑(lp.single p i a) j = Pi.single i a j
+lp.single_apply_self.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ℝ≥0∞) (i : α) (a : E i) : ↑(lp.single p i a) i = a
+lp.single_apply_ne.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ℝ≥0∞) (i : α) (a : E i) {j : α} (hij : j ≠ i) : ↑(lp.single p i a) j = 0
+Module.Finite.of_basis.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {ι : Type u_3} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Finite ι] (b : Module.Basis ι R M) : Module.Finite R M
+LinearIndependent.finite.{u, v, u_1} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
+  [StrongRankCondition R] [Module.Finite R M] {ι : Type u_1} {f : ι → M} (h : LinearIndependent R f) : Finite ι
+Submitted.lean:471:7: error(lean.unknownIdentifier): Unknown constant `LinearIndependent.fintype`
+linearIndependent_iff.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M] [Module R M]
+  {v : ι → M} : LinearIndependent R v ↔ ∀ (l : ι →₀ R), (Finsupp.linearCombination R v) l = 0 → l = 0
+Fintype.linearIndependent_iff.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M]
+  [Module R M] {v : ι → M} [Fintype ι] : LinearIndependent R v ↔ ∀ (g : ι → R), ∑ i, g i • v i = 0 → ∀ (i : ι), g i = 0
+Finsupp.linearCombination_apply.{u_1, u_2, u_3} {α : Type u_1} {M : Type u_2} (R : Type u_3) [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} (l : α →₀ R) : (Finsupp.linearCombination R v) l = l.sum fun i a => a • v i
+Submodule.orthogonal_eq_bot_iff.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] : Kᗮ = ⊥ ↔ K = ⊤
+Submodule.orthogonal_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : Kᗮᗮ = K
+Submodule.orthogonal_orthogonal_eq_closure.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [CompleteSpace E] : Kᗮᗮ = K.topologicalClosure
+Submodule.mem_orthogonal'.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) (v : E) : v ∈ Kᗮ ↔ ∀ u ∈ K, inner 𝕜 v u = 0
+Submodule.mem_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) (v : E) : v ∈ Kᗮ ↔ ∀ u ∈ K, inner 𝕜 u v = 0
+FiniteDimensional.of_finite_basis.{u, v, w} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {ι : Type w} {s : Set ι} (h : Module.Basis (↑s) K V) (hs : s.Finite) : FiniteDimensional K V
+FiniteDimensional.of_injective.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] (f : V →ₗ[K] V₂) (w : Function.Injective ⇑f) [FiniteDimensional K V₂] :
+  FiniteDimensional K V
+FiniteDimensional.of_surjective.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] (f : V →ₗ[K] V₂) (w : Function.Surjective ⇑f) [FiniteDimensional K V] :
+  FiniteDimensional K V₂
+FiniteDimensional.of_finrank_pos.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (h : 0 < Module.finrank K V) : FiniteDimensional K V
+FiniteDimensional.span_of_finite.{u, v} (K : Type u) {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {A : Set V} (hA : A.Finite) : FiniteDimensional K ↥(Submodule.span K A)
+Submodule.fg_span.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M}
+  (hs : s.Finite) : (Submodule.span R s).FG
+Module.Finite.span_of_finite.{u_1, u_3} (R : Type u_1) {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M]
+  {A : Set M} (hA : A.Finite) : Module.Finite R ↥(Submodule.span R A)
+Submitted.lean:487:7: error(lean.unknownIdentifier): Unknown constant `Submodule.finite_top`
+Submitted.lean:488:7: error(lean.unknownIdentifier): Unknown constant `Submodule.FG.finite`
+Submodule.exists_mem_ne_zero_of_ne_bot.{u_1, u_3} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M]
+  [Module R M] {p : Submodule R M} (h : p ≠ ⊥) : ∃ b ∈ p, b ≠ 0
+Submitted.lean:490:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_top`
+NormedSpace.exists_lt_norm.{u_1, u_3} (𝕜 : Type u_1) (E : Type u_3) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] [Nontrivial E] (c : ℝ) : ∃ x, c < ‖x‖
+Orthonormal.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {ι : Type u_4} (v : ι → E) : Prop
+orthonormal_iff_ite.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} [DecidableEq ι] {v : ι → E} :
+  Orthonormal 𝕜 v ↔ ∀ (i j : ι), inner 𝕜 (v i) (v j) = if i = j then 1 else 0
+Orthonormal.ne_zero.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} {v : ι → E} (hv : Orthonormal 𝕜 v) (i : ι) : v i ≠ 0
+exists_orthonormalBasis.{u_3, u_4} (𝕜 : Type u_3) [RCLike 𝕜] (E : Type u_4) [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] : ∃ w b, ⇑b = Subtype.val
+InnerProductSpace.toDual.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+lp.instInnerProductSpace
+Submitted.lean:498:41: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

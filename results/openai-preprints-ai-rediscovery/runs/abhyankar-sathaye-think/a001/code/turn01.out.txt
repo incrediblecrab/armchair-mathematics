@@ -1,0 +1,52 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:44:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:73:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Try this:
+  [apply] exact Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup hfg (fun ⦃x⦄ a => a) hcov'
+Submitted.lean:190:35: error: Type mismatch: After simplification, term
+  hd
+ has type
+  u ∣ -1
+but is expected to have type
+  u ∣ 1
+Submitted.lean:196:27: error(lean.unknownIdentifier): Unknown identifier `quotientPolynomial_totalDegree_pos`
+Submitted.lean:207:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  φ.toRingHom c
+in the target expression
+  ∃ b, φ b = φ c * a
+
+n : ℕ
+hn : 1 ≤ n
+F : MvPolynomial (Fin n) ℂ
+hF : QuotientIsPolynomialRing n F
+A : Type := MvPolynomial (Fin n) ℂ
+φ : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin n) ℂ
+i : Fin n
+hi : φ (X i) = F
+hinj : Function.Injective ⇑φ
+hres : ∀ (a : MvPolynomial (Fin n) ℂ), ∃ b, F ∣ a - φ b
+hfin : Module.Finite (↥φ.range) (MvPolynomial (Fin n) ℂ)
+S : Subalgebra ℂ A := φ.range
+u : ↥S := ⟨F, ⋯⟩
+I : Ideal ↥S := Ideal.span {u}
+N : Submodule (↥S) A := { carrier := ↑S, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+hcov : ⊤ ≤ I • ⊤ ⊔ N
+hcov' : ⊤ ≤ N ⊔ I • ⊤
+hfg : ⊤.FG
+r : ↥S
+hr : r - 1 ∈ I
+hra : ∀ (a : A), r • a ∈ N
+hr0 : r ≠ 0
+good : A → Prop := fun c => ∀ (a : A), ∃ b, φ b = φ c * a
+c : MvPolynomial (Fin n) ℂ
+hc : φ.toRingHom c = ↑r
+hc0 : c ≠ 0
+a : A
+⊢ ∃ b, φ b = φ c * a
+[exit 1]

@@ -1,0 +1,120 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Polynomial.instIsJacobsonRing: ∀ {R : Type ?u.4} [inst : CommRing R] [IsJacobsonRing R], IsJacobsonRing (Polynomial R)
+Polynomial.isJacobsonRing_polynomial_of_isJacobsonRing: ∀ {R : Type ?u.8} [inst : CommRing R],
+  IsJacobsonRing R → IsJacobsonRing (Polynomial R)
+IsJacobsonRing.mk: ∀ {R : Type ?u.12} [inst : CommRing R],
+  (∀ (I : Ideal R), I.IsRadical → I.jacobson = I) → IsJacobsonRing R
+instIsJacobsonRingOfKrullDimLEOfNatNat: ∀ {R : Type ?u.16} [inst : CommRing R] [Ring.KrullDimLE 0 R], IsJacobsonRing R
+MvPolynomial.isJacobsonRing: ∀ {R : Type ?u.21} [inst : CommRing R] {ι : Type ?u.20} [Finite ι] [IsJacobsonRing R],
+  IsJacobsonRing (MvPolynomial ι R)
+isJacobsonRing_of_isIntegral: ∀ {R : Type ?u.26} {S : Type ?u.25} [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S] [Algebra.IsIntegral R S] [IsJacobsonRing R], IsJacobsonRing S
+MvPolynomial.isJacobsonRing_MvPolynomial_fin: ∀ {R : Type ?u.30} [inst : CommRing R] [H : IsJacobsonRing R] (n : ℕ),
+  IsJacobsonRing (MvPolynomial (Fin n) R)
+instIsJacobsonRingOfIsArtinianRing: ∀ {R : Type ?u.34} [inst : CommRing R] [IsArtinianRing R], IsJacobsonRing R
+isJacobsonRing_quotient: ∀ {R : Type ?u.38} [inst : CommRing R] {I : Ideal R} [IsJacobsonRing R], IsJacobsonRing (R ⧸ I)
+isJacobsonRing_of_surjective: ∀ {R : Type ?u.43} {S : Type ?u.42} [inst : CommRing R] [inst_1 : CommRing S]
+  [H : IsJacobsonRing R], (∃ f, Function.Surjective ⇑f) → IsJacobsonRing S
+isJacobsonRing_localization: ∀ {R : Type ?u.48} {S : Type ?u.47} [inst : CommRing R] [inst_1 : CommRing S] (y : R)
+  [inst_2 : Algebra R S] [IsLocalization.Away y S] [H : IsJacobsonRing R], IsJacobsonRing S
+isJacobsonRing_of_finiteType: ∀ {A : Type ?u.53} {B : Type ?u.52} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [IsJacobsonRing A] [Algebra.FiniteType A B], IsJacobsonRing B
+isJacobsonRing_of_isIntegral': ∀ {R : Type ?u.58} {S : Type ?u.57} [inst : CommRing R] [inst_1 : CommRing S]
+  (f : R →+* S), f.IsIntegral → ∀ [IsJacobsonRing R], IsJacobsonRing S
+RingHom.FiniteType.isJacobsonRing: ∀ {A : Type ?u.63} {B : Type ?u.62} [inst : CommRing A] [inst_1 : CommRing B]
+  {f : A →+* B} [IsJacobsonRing A], f.FiniteType → IsJacobsonRing B
+Polynomial.isJacobsonRing_polynomial_iff_isJacobsonRing: ∀ {R : Type ?u.19160} [inst : CommRing R],
+  IsJacobsonRing (Polynomial R) ↔ IsJacobsonRing R
+isJacobsonRing_iff_sInf_maximal: ∀ {R : Type ?u.47544} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ {I : Ideal R}, I.IsPrime → ∃ M, (∀ J ∈ M, J.IsMaximal ∨ J = ⊤) ∧ I = sInf M
+isJacobsonRing_iff_prime_eq: ∀ {R : Type ?u.70839} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ (P : Ideal R), P.IsPrime → P.jacobson = P
+PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace: ∀ {R : Type ?u.73075} [inst : CommRing R],
+  IsJacobsonRing R ↔ JacobsonSpace (PrimeSpectrum R)
+isJacobsonRing_iff: ∀ {R : Type ?u.76014} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ (I : Ideal R), I.IsRadical → I.jacobson = I
+isJacobsonRing_iso: ∀ {R : Type ?u.109118} {S : Type ?u.109117} [inst : CommRing R] [inst_1 : CommRing S] (e : R ≃+* S),
+  IsJacobsonRing R ↔ IsJacobsonRing S
+isJacobsonRing_iff_sInf_maximal': ∀ {R : Type ?u.155128} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ {I : Ideal R}, I.IsPrime → ∃ M, (∀ J ∈ M, ∀ (K : Ideal R), J < K → K = ⊤) ∧ I = sInf M
+Submitted.lean:119:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:120:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+IsJacobsonRing.mk.{u_3} {R : Type u_3} [CommRing R] (out' : ∀ (I : Ideal R), I.IsRadical → I.jacobson = I) :
+  IsJacobsonRing R
+Ideal.IsPrime.isMaximal.{u_4} {R : Type u_4} [CommRing R] [Ring.DimensionLEOne R] {p : Ideal R} (h : p.IsPrime)
+  (hp : p ≠ ⊥) : p.IsMaximal
+Submitted.lean:123:7: error(lean.unknownIdentifier): Unknown constant `IsPrincipalIdealRing.isMaximal_of_irreducible`
+Submitted.lean:124:7: error(lean.unknownIdentifier): Unknown constant `Int.instIsPrincipalIdealRing`
+Field.toIsField.{u} (R : Type u) [Field R] : IsField R
+CharP.charP_to_charZero.{u_1} (R : Type u_1) [AddGroupWithOne R] [CharP R 0] : CharZero R
+Submitted.lean:127:7: error(lean.unknownIdentifier): Unknown constant `CharP.charP_zero_iff`
+Algebra.IsIntegral.of_finite.{u_1, u_3} (R : Type u_1) (B : Type u_3) [CommRing R] [Ring B] [Algebra R B]
+  [Module.Finite R B] : Algebra.IsIntegral R B
+IsScalarTower.of_algebraMap_eq.{u, v, w} {R : Type u} {S : Type v} {A : Type w} [CommSemiring R] [CommSemiring S]
+  [Semiring A] [Algebra R S] [Algebra S A] [Algebra R A]
+  (h : ∀ (x : R), (algebraMap R A) x = (algebraMap S A) ((algebraMap R S) x)) : IsScalarTower R S A
+MvPolynomial.bind₁_X_right.{u_1, u_2, u_3} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} [CommSemiring R]
+  (f : σ → MvPolynomial τ R) (i : σ) : (MvPolynomial.bind₁ f) (MvPolynomial.X i) = f i
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (MvPolynomial.X i) = g (MvPolynomial.X i)) : f = g
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Ideal.Quotient.mkₐ_surjective.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  (I : Ideal A) [I.IsTwoSided] : Function.Surjective ⇑(Ideal.Quotient.mkₐ R₁ I)
+Ideal.Quotient.eq.{u} {R : Type u} [Ring R] {I : Ideal R} {x y : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) x = (Ideal.Quotient.mk I) y ↔ x - y ∈ I
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+MvPolynomial.eval_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] :
+  MvPolynomial.eval 0 = MvPolynomial.constantCoeff
+MvPolynomial.eval_eq'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [Fintype σ] (X : σ → R)
+  (f : MvPolynomial σ R) : (MvPolynomial.eval X) f = ∑ d ∈ f.support, f.coeff d * ∏ i, X i ^ d i
+Submitted.lean:138:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval_bind₁`
+MvPolynomial.eval_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (p : MvPolynomial σ R) :
+  (MvPolynomial.eval g) ((MvPolynomial.map f) p) = MvPolynomial.eval₂ f g p
+MvPolynomial.map_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (n : σ) : (MvPolynomial.map f) (MvPolynomial.X n) = MvPolynomial.X n
+MvPolynomial.eval₂Hom_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (MvPolynomial.eval₂Hom f g) ((MvPolynomial.monomial d) r) = f r * d.prod fun i k => g i ^ k
+Submitted.lean:145:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:151:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:152:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

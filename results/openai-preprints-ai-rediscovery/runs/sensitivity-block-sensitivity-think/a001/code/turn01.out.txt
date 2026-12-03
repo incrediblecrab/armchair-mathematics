@@ -1,0 +1,156 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:46: error: Application type mismatch: The argument
+  he
+has type
+  (fun i => ⟨↑i, ⋯⟩) x✝¹ = (fun i => ⟨↑i, ⋯⟩) x✝
+but is expected to have type
+  x✝¹ = x✝
+in the application
+  congrArg Fin.val he
+Submitted.lean:185:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:199:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:207:6: error: Type mismatch: After simplification, term
+  p.changed a
+ has type
+  Not (g (flip x (p.A a)) = g x)
+but is expected to have type
+  Not ((g fun i => if i ∈ p.A a then !x i else x i) = g fun i => x i)
+Submitted.lean:212:4: error: 'change' tactic failed, pattern
+  Finset.univ.sup (sensitivityAt G) ≤ sensitivity g
+is not definitionally equal to target
+  sensitivity G ≤ sensitivity g
+Submitted.lean:252:2: error: unsolved goals
+case pos
+I J : Type
+u : I × J → Bool
+i : I
+j : J
+⊢ (fun k => if k = j then !u (i, k) else u (i, k)) = flip (fun k => u (i, k)) {j}
+Submitted.lean:270:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:277:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:277:8: error: Type mismatch: After simplification, term
+  congrArg (fun b => cpEnc (x i) b (g y)) he
+ has type
+  @Eq Bool (cpEnc (x i) (g (flip (r i) {j})) (g y)) (cpEnc (x i) (g (r i)) (g y))
+but is expected to have type
+  @Eq Bool (cpEnc (x i) (g (if True then flip (fun k => u (i, k)) {j} else fun k => u (i, k))) (g y))
+    (cpEnc (x i) (g fun k => u (i, k)) (g y))
+Submitted.lean:278:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:279:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:285:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:297:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:321:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:337:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:338:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:340:4: error: unsolved goals
+case neg
+I L : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype L
+f : (I → Bool) → Bool
+x : I → Bool
+A : L → Finset I
+hA : ∀ (a : L), f (flip x (A a)) ≠ f x
+d : ℕ
+slot : (i : I) → { a // i ∈ A a } ↪ Fin d
+t b v : ℕ
+hb : b ≤ t * Fintype.card L
+J : Type
+inst : Fintype J
+g : (J → Bool) → Bool
+y : J → Bool
+hg : sensitivity g ≤ v
+p : CpPack g y (Fin (d * t))
+this : Fintype J := inst
+p' : CpPack g y (Fin t × Fin d) := cpRelabel p (cpEmb ⋯)
+sel : Fin t × L → I → Finset J := fun w i => if hi : i ∈ A w.2 then p'.A (w.1, (slot i) ⟨w.2, hi⟩) else ∅
+U : Fin t × L → Finset (I × J) := fun w => {q | q.2 ∈ sel w q.1}
+z : I × J → Bool := fun q => y q.2
+h0 : cpRows x g y z = x
+hslice : ∀ (w : Fin t × L) (i : I), (fun j => flip z (U w) (i, j)) = flip y (sel w i)
+w : Fin t × L
+i : I
+hi : i ∉ A w.2
+⊢ g (flip y ∅) = g y
+Submitted.lean:354:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [sel, hno] at ha'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:357:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [sel, hno] at hb''
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:358:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:359:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:362:40: error: Application type mismatch: The argument
+  he
+has type
+  (a.1, (slot j.1) ⟨a.2, ha0⟩) = (b.1, (slot j.1) ⟨b.2, hb0⟩)
+but is expected to have type
+  a = b
+in the application
+  congrArg Prod.fst he
+Submitted.lean:379:19: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,105 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+finite_of_finite_type_of_isJacobsonRing.{u_1, u_2} (R : Type u_1) (S : Type u_2) [CommRing R] [Field S] [Algebra R S]
+  [IsJacobsonRing R] [Algebra.FiniteType R S] : Module.Finite R S
+Submitted.lean:117:7: error(lean.unknownIdentifier): Unknown constant `Algebra.IsIntegral.isField`
+isField_of_isIntegral_of_isField.{u_1, u_4} {R : Type u_1} {S : Type u_4} [CommRing R] [CommRing S] [Algebra R S]
+  [Algebra.IsIntegral R S] (hRS : Function.Injective ⇑(algebraMap R S)) (hS : IsField S) : IsField R
+Submitted.lean:119:7: error(lean.unknownIdentifier): Unknown constant `RingHom.injective_int_iff_charZero`
+Submitted.lean:120:7: error(lean.unknownIdentifier): Unknown constant `RingHom.ker_eq_bot`
+Submitted.lean:121:7: error(lean.unknownIdentifier): Unknown constant `Algebra.isIntegral_of_finite`
+Submitted.lean:122:7: error(lean.unknownIdentifier): Unknown constant `Algebra.IsIntegral.isUnit_iff`
+Int.not_isField : ¬IsField ℤ
+Module.Finite.of_restrictScalars_finite.{u_5, u_6, u_7} (R : Type u_5) (A : Type u_6) (M : Type u_7) [Semiring R]
+  [Semiring A] [AddCommMonoid M] [Module R M] [Module A M] [SMul R A] [IsScalarTower R A M] [hM : Module.Finite R M] :
+  Module.Finite A M
+Module.Finite.of_surjective.{u_1, u_3, u_5, u_6} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M]
+  [Module R M] {S : Type u_6} {P : Type u_5} [Semiring S] [AddCommMonoid P] [Module S P] {σ : R →+* S}
+  [hM : Module.Finite R M] (f : M →ₛₗ[σ] P) (hf : Function.Surjective ⇑f) : Module.Finite S P
+Submitted.lean:126:7: error(lean.unknownIdentifier): Unknown constant `Module.Finite.of_equiv`
+ZMod.intCast_surjective {n : ℕ} : Function.Surjective Int.cast
+ZMod.ringHom_surjective.{u_1} {n : ℕ} {R : Type u_1} [NonAssocRing R] (f : R →+* ZMod n) : Function.Surjective ⇑f
+isField_of_isIntegral_of_isField: ∀ {R S : Type} [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : Algebra R S]
+  [Algebra.IsIntegral R S], Function.Injective ⇑(algebraMap R S) → IsField S → IsField R
+Int.not_isField: ¬IsField ℤ
+Algebra.FiniteType.adjoin_of_finite.{uR, u_1} {R : Type uR} [CommSemiring R] {A : Type u_1} [CommSemiring A]
+  [Algebra R A] {t : Set A} (h : t.Finite) : Algebra.FiniteType R ↥(Algebra.adjoin R t)
+Subalgebra.fg_adjoin_finset.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A]
+  (s : Finset A) : (Algebra.adjoin R ↑s).FG
+Subalgebra.fg_iff_finiteType.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A]
+  (S : Subalgebra R A) : S.FG ↔ Algebra.FiniteType R ↥S
+MvPolynomial.map_injective.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (hf : Function.Injective ⇑f) : Function.Injective ⇑(MvPolynomial.map f)
+MvPolynomial.mem_range_map_iff_coeffs_subset.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] {f : R →+* S₁} {x : MvPolynomial σ S₁} :
+  x ∈ Set.range ⇑(MvPolynomial.map f) ↔ ↑x.coeffs ⊆ Set.range ⇑f
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.mem_range_map_iff_coeff`
+MvPolynomial.coeffs.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : Finset R
+MvPolynomial.map_aeval.{u, v, u_1, u_2} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] {B : Type u_2} [CommSemiring B] (g : σ → S₁) (φ : S₁ →+* B) (p : MvPolynomial σ R) :
+  φ ((MvPolynomial.aeval g) p) = (MvPolynomial.eval₂Hom (φ.comp (algebraMap R S₁)) fun i => φ (g i)) p
+Submitted.lean:146:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.aeval_map`
+MvPolynomial.aeval_bind₁.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} {S : Type u_4}
+  [CommSemiring R] [CommSemiring S] [Algebra R S] (f : τ → S) (g : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) :
+  (MvPolynomial.aeval f) ((MvPolynomial.bind₁ g) φ) = (MvPolynomial.aeval fun i => (MvPolynomial.aeval f) (g i)) φ
+MvPolynomial.map_bind₁.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] (f : R →+* S) (g : σ → MvPolynomial τ R) (φ : MvPolynomial σ R) :
+  (MvPolynomial.map f) ((MvPolynomial.bind₁ g) φ) =
+    (MvPolynomial.bind₁ fun i => (MvPolynomial.map f) (g i)) ((MvPolynomial.map f) φ)
+MvPolynomial.eval₂Hom_congr.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  {f₁ f₂ : R →+* S₁} {g₁ g₂ : σ → S₁} {p₁ p₂ : MvPolynomial σ R} :
+  f₁ = f₂ → g₁ = g₂ → p₁ = p₂ → (MvPolynomial.eval₂Hom f₁ g₁) p₁ = (MvPolynomial.eval₂Hom f₂ g₂) p₂
+Submitted.lean:150:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval₂Hom_map`
+MvPolynomial.map_eval₂Hom.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] [CommSemiring S₂] (f : R →+* S₁) (g : σ → S₁) (φ : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  φ ((MvPolynomial.eval₂Hom f g) p) = (MvPolynomial.eval₂Hom (φ.comp f) fun i => φ (g i)) p
+MvPolynomial.bind₁.{u_1, u_2, u_3} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} [CommSemiring R]
+  (f : σ → MvPolynomial τ R) : MvPolynomial σ R →ₐ[R] MvPolynomial τ R
+MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) :
+  MvPolynomial.eval₂ g X f = ∑ d ∈ f.support, g (f.coeff d) * ∏ i ∈ d.support, X i ^ d i
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (p.coeff v)
+IsPrimitiveRoot.ne_one.{u_1} {M : Type u_1} [CommMonoid M] {k : ℕ} {ζ : M} (h : IsPrimitiveRoot ζ k) (hk : 1 < k) :
+  ζ ≠ 1
+Complex.isPrimitiveRoot_exp (n : ℕ) (h0 : n ≠ 0) : IsPrimitiveRoot (Complex.exp (2 * ↑Real.pi * Complex.I / ↑n)) n
+Submitted.lean:157:7: error(lean.unknownIdentifier): Unknown constant `Complex.exists_primitiveRoot`
+Submitted.lean:160:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsJacobsonRing ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:160:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:162:27: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:163:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:167:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:168:41: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:168:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

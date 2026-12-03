@@ -1,0 +1,50 @@
+Submitted.lean:296:8: warning: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+BitVec.getLsbD {w : ℕ} (x : BitVec w) (i : ℕ) : Bool
+BitVec.getLsbD_ofFin {n : ℕ} (x : Fin (2 ^ n)) (i : ℕ) : { toFin := x }.getLsbD i = (↑x).testBit i
+BitVec.getLsbD_or {v i : ℕ} {x y : BitVec v} : (x ||| y).getLsbD i = (x.getLsbD i || y.getLsbD i)
+BitVec.getLsbD_and {v i : ℕ} {x y : BitVec v} : (x &&& y).getLsbD i = (x.getLsbD i && y.getLsbD i)
+BitVec.getLsbD_not {v i : ℕ} {x : BitVec v} : (~~~x).getLsbD i = (decide (i < v) && !x.getLsbD i)
+BitVec.ofBool (b : Bool) : BitVec 1
+BitVec.ofNat (n i : ℕ) : BitVec n
+BitVec.toNat_ofNat (x w : ℕ) : (BitVec.ofNat w x).toNat = x % 2 ^ w
+BitVec.toNat_add {w : ℕ} (x y : BitVec w) : (x + y).toNat = (x.toNat + y.toNat) % 2 ^ w
+BitVec.setWidth {w : ℕ} (v : ℕ) (x : BitVec w) : BitVec v
+Submitted.lean:904:7: error(lean.unknownIdentifier): Unknown constant `BitVec.ofFn`
+Submitted.lean:905:7: error(lean.unknownIdentifier): Unknown constant `BitVec.ofFn_getLsbD`
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+Finset.sum_fin_eq_sum_range.{u_2} {β : Type u_2} [AddCommMonoid β] {n : ℕ} (c : Fin n → β) :
+  ∑ i, c i = ∑ i ∈ Finset.range n, if h : i < n then c ⟨i, h⟩ else 0
+Fin.sum_univ_succ.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∑ i, f i = f 0 + ∑ i, f i.succ
+Fintype.equivFinOfCardEq.{u_1} {α : Type u_1} [Fintype α] {n : ℕ} (h : Fintype.card α = n) : α ≃ Fin n
+Finset.equivFinOfCardEq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (h : s.card = n) : ↥s ≃ Fin n
+Fintype.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α = Fintype.card β) : α ≃ β
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+Finset.univ_filter_exists.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] (f : α → β) [Fintype β]
+  [DecidablePred fun y => ∃ x, f x = y] [DecidableEq β] : {y | ∃ x, f x = y} = Finset.image f Finset.univ
+Finset.sup_le.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {a : α} : (∀ b ∈ s, f b ≤ a) → s.sup f ≤ a
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+List.finRange (n : ℕ) : List (Fin n)
+List.ofFn_succ.{u_1} {α : Type u_1} {n : ℕ} {f : Fin (n + 1) → α} : List.ofFn f = f 0 :: List.ofFn fun i => f i.succ
+BitVec.ult {n : ℕ} (x y : BitVec n) : Bool
+BitVec.ule {n : ℕ} (x y : BitVec n) : Bool
+BitVec.ofNatLT {w : ℕ} (i : ℕ) (p : i < 2 ^ w) : BitVec w
+BitVec.toNat_lt_twoPow_of_le {m n : ℕ} (h : m ≤ n) {x : BitVec m} : x.toNat < 2 ^ n
+Submitted.lean:923:7: error(lean.unknownIdentifier): Unknown constant `BitVec.popcount`
+
+Hint: Perhaps you meant `BitVec.cpop` in place of `BitVec.popcount`:
+  [apply] `BitVec.cpop`
+BitVec.cpop {w : ℕ} (x : BitVec w) : BitVec w
+Nat.testBit_two_pow {n m : ℕ} : (2 ^ n).testBit m = decide (n = m)
+[exit 1]

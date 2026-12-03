@@ -1,0 +1,70 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:176:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.576, if ?m.577 x then 1 else 0
+in the target expression
+  ∑ v ∈ W, 1 * p ^ {v}.card + (↑E.card * (-b * p ^ 2) + ↑F.card * (-1 * p ^ t)) ≤
+    (∑ v ∈ W, if {v} ⊆ S then 1 else 0) + ((∑ X ∈ E, if X ⊆ S then -b else 0) + ∑ X ∈ F, if X ⊆ S then -1 else 0)
+
+V : Type u_1
+inst✝ : DecidableEq V
+W : Finset V
+E F : Finset (Finset V)
+t : ℕ
+p b : ℝ
+hp0 : 0 ≤ p
+hp1 : p ≤ 1
+hE : ∀ X ∈ E, X ⊆ W ∧ X.card = 2
+hF : ∀ X ∈ F, X ⊆ W ∧ X.card = t
+select :
+  ∀ (I : Finset (V ⊕ Finset V ⊕ Finset V)) (T : V ⊕ Finset V ⊕ Finset V → Finset V) (a : V ⊕ Finset V ⊕ Finset V → ℝ),
+    (∀ i ∈ I, T i ⊆ W) → ∃ S ⊆ W, ∑ i ∈ I, a i * p ^ (T i).card ≤ ∑ i ∈ I, if T i ⊆ S then a i else 0
+T : V ⊕ Finset V ⊕ Finset V → Finset V := Sum.elim (fun v => {v}) (Sum.elim id id)
+a : V ⊕ Finset V ⊕ Finset V → ℝ := Sum.elim (fun x => 1) (Sum.elim (fun x => -b) fun x => -1)
+S : Finset V
+hSW : S ⊆ W
+hom : ∀ (B : Finset (Finset V)) (k : ℕ) (w : ℝ), (∀ X ∈ B, X.card = k) → ∑ X ∈ B, w * p ^ X.card = ↑B.card * (w * p ^ k)
+cnt :
+  ∀ {ι : Type u_2} (B : Finset ι) (q : ι → Prop) [inst : DecidablePred q] (w : ℝ),
+    (∑ x ∈ B, if q x then w else 0) = ↑(Finset.filter q B).card * w
+hv : {v ∈ W | {v} ⊆ S} = S
+h :
+  ∑ v ∈ W, 1 * p ^ {v}.card + (↑E.card * (-b * p ^ 2) + ↑F.card * (-1 * p ^ t)) ≤
+    (∑ v ∈ W, if {v} ⊆ S then 1 else 0) + ((∑ X ∈ E, if X ⊆ S then -b else 0) + ∑ X ∈ F, if X ⊆ S then -1 else 0)
+⊢ ∃ S ⊆ W,
+    p * ↑W.card - b * p ^ 2 * ↑E.card - p ^ t * ↑F.card ≤ ↑S.card - b * ↑{x ∈ E | x ⊆ S}.card - ↑{x ∈ F | x ⊆ S}.card
+Submitted.lean:181:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.cliqueFinset_two`
+Submitted.lean:182:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.card_cliqueFinset_two`
+Submitted.lean:183:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.card_edgeFinset`
+SimpleGraph.CliqueFree.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) : Prop
+SimpleGraph.IsNClique.map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {G : SimpleGraph α} {n : ℕ} {s : Finset α}
+  (h : G.IsNClique n s) {f : α ↪ β} : (SimpleGraph.map (⇑f) G).IsNClique n (Finset.map f s)
+SimpleGraph.Embedding.induce.{u_1} {V : Type u_1} {G : SimpleGraph V} (s : Set V) : SimpleGraph.induce s G ↪g G
+Submitted.lean:187:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.Embedding.map_isNClique`
+SimpleGraph.sum_degrees_eq_twice_card_edges.{u} {V : Type u} (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj] :
+  ∑ v, G.degree v = 2 * G.edgeFinset.card
+SimpleGraph.induceHom.{u_1, u_2} {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {G' : SimpleGraph W} {s : Set V}
+  {t : Set W} (φ : G →g G') (φst : Set.MapsTo (⇑φ) s t) : SimpleGraph.induce s G →g SimpleGraph.induce t G'
+Submitted.lean:190:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.induceSym2`
+SimpleGraph.edgeFinset_mono.{u_1} {V : Type u_1} {G₁ G₂ : SimpleGraph V} [Fintype ↑G₁.edgeSet] [Fintype ↑G₂.edgeSet] :
+  G₁ ≤ G₂ → G₁.edgeFinset ⊆ G₂.edgeFinset
+[exit 1]

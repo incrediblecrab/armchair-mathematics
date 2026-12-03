@@ -1,0 +1,53 @@
+Submitted.lean:299:7: error(lean.unknownIdentifier): Unknown identifier `descent_clear`
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+MvPolynomial.pderiv_monomial.{u, v} {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {i : σ} :
+  (pderiv i) ((monomial s) a) = (monomial (s - fun₀ | i => 1)) (a * ↑(s i))
+MvPolynomial.pderiv_comm.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i j : σ) (p : MvPolynomial σ R) :
+  (pderiv i) ((pderiv j) p) = (pderiv j) ((pderiv i) p)
+Submitted.lean:303:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_pderiv`
+MvPolynomial.coeff_pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ} (p : MvPolynomial σ R)
+  (m : σ →₀ ℕ) : ((pderiv i) p).coeff m = p.coeff (m + fun₀ | i => 1) * (↑(m i) + 1)
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((monomial n) a).coeff m = if n = m then a else 0
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.constantCoeff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : MvPolynomial σ R →+* R
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (eval₂Hom f g) (C r) = f r
+Submitted.lean:312:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_eq_zero`
+Submitted.lean:313:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.integral`
+Submitted.lean:314:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.antiderivative`
+MvPolynomial.mkDerivation.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A) :
+  Derivation R (MvPolynomial σ R) A
+MvPolynomial.mkDerivation_X.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A)
+  (i : σ) : (mkDerivation R f) (X i) = f i
+Derivation.sub_apply.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {A : Type u_2} [CommRing A] [Algebra R A]
+  {M : Type u_3} [AddCommGroup M] [Module A M] [Module R M] {D1 D2 : Derivation R A M} (a : A) :
+  (D1 - D2) a = D1 a - D2 a
+Derivation.smul_apply.{u_1, u_2, u_4, u_5} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (a : A) {S : Type u_5} [Monoid S]
+  [DistribMulAction S M] [SMulCommClass R S M] [SMulCommClass S A M] (r : S) (D : Derivation R A M) :
+  (r • D) a = r • D a
+IsUnit.map.{u_1, u_3, u_4} {F : Type u_1} {M : Type u_3} {N : Type u_4} [FunLike F M N] [Monoid M] [Monoid N]
+  [MonoidHomClass F M N] (f : F) {x : M} (h : IsUnit x) : IsUnit (f x)
+Units.mul_inv.{u} {α : Type u} [Monoid α] (a : αˣ) : ↑a * ↑a⁻¹ = 1
+Submitted.lean:321:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.add_single_one`
+MvPolynomial.aeval.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) : MvPolynomial σ R →ₐ[R] S₁
+MvPolynomial.eval_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : eval 0 = constantCoeff
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [HasUniqueDiv R]
+  (h : Polynomial.derivative p = 0) : p = Polynomial.C (p.coeff 0)
+MvPolynomial.derivation_ext.{u_1, u_2, u_3} {σ : Type u_1} {R : Type u_2} {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] {D₁ D₂ : Derivation R (MvPolynomial σ R) A}
+  (h : ∀ (i : σ), D₁ (X i) = D₂ (X i)) : D₁ = D₂
+[exit 1]

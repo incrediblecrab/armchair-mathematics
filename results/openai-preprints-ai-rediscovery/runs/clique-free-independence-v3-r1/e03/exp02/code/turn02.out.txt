@@ -1,0 +1,83 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:139:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SDiff (Finset V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:144:48: error: Application type mismatch: The argument
+  I
+has type
+  Set V
+but is expected to have type
+  Finset V
+in the application
+  coreClosed G A I
+Submitted.lean:144:69: error(lean.invalidField): Invalid field `card`: The environment does not contain `Set.card`, so it is not possible to project the field `card` from an expression
+  I
+of type `Set V`
+Submitted.lean:145:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (Finset V) (Finset (Set V))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:145:34: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+A : Finset V
+L : ℝ
+hL : 0 ≤ L
+F : Finset (Set V) :=
+  {I ∈ do
+      let a ← A.powerset
+      pure ↑a |
+    G.IsIndepSet I ∧ ↑(coreClosed G A sorry).card ≤ L * sorry}
+⊢ sorry ()
+Submitted.lean:147:45: error: Application type mismatch: The argument
+  Finset.card
+has type
+  Finset ?m.66 → ℕ
+but is expected to have type
+  Set V → ?m.63
+in the application
+  Finset.exists_max_image F Finset.card
+Submitted.lean:146:10: warning: This simp argument is unused:
+  F
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coreClosed, SimpleGraph.isIndepSet_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:146:13: warning: This simp argument is unused:
+  coreClosed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, SimpleGraph.isIndepSet_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:146:25: warning: This simp argument is unused:
+  SimpleGraph.isIndepSet_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, coreClosed]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

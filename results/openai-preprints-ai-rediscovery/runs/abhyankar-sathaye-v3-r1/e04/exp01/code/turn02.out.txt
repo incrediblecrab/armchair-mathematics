@@ -1,0 +1,43 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+IsJacobsonRing.{u_3} (R : Type u_3) [CommRing R] : Prop
+Ideal.exists_maximal.{u} (α : Type u) [Semiring α] [Nontrivial α] : ∃ M, M.IsMaximal
+Ideal.exists_le_maximal.{u} {α : Type u} [Semiring α] (I : Ideal α) (hI : I ≠ ⊤) : ∃ M, M.IsMaximal ∧ I ≤ M
+Ideal.Quotient.field.{u_4} {R : Type u_4} [CommRing R] (I : Ideal R) [I.IsMaximal] : Field (R ⧸ I)
+Submitted.lean:120:7: error(lean.unknownIdentifier): Unknown constant `Ideal.comap_isMaximal_of_isIntegral_of_isMaximal`
+Algebra.FiniteType.{uR, uA} (R : Type uR) (A : Type uA) [CommSemiring R] [Semiring A] [Algebra R A] : Prop
+Algebra.FiniteType.trans.{uR, uS, uA} {R : Type uR} {S : Type uS} {A : Type uA} [CommSemiring R] [CommSemiring S]
+  [Semiring A] [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] (hRS : Algebra.FiniteType R S)
+  (hSA : Algebra.FiniteType S A) : Algebra.FiniteType R A
+Algebra.FiniteType.of_surjective.{uR, uA, uB} {R : Type uR} {A : Type uA} {B : Type uB} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] [Algebra.FiniteType R A] (f : A →ₐ[R] B) (hf : Function.Surjective ⇑f) :
+  Algebra.FiniteType R B
+Submitted.lean:124:7: error(lean.unknownIdentifier): Unknown constant `Algebra.FiniteType.of_finite`
+Algebra.FiniteType.out.{uR, uA} {R : Type uR} {A : Type uA} {inst✝ : CommSemiring R} {inst✝¹ : Semiring A}
+  {inst✝² : Algebra R A} [self : Algebra.FiniteType R A] : ⊤.FG
+Algebra.IsIntegral.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommRing R] [Ring A] [Algebra R A] : Prop
+Algebra.IsIntegral.finite.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommRing R] [CommRing A] [Algebra R A]
+  [Algebra.IsIntegral R A] [h' : Algebra.FiniteType R A] : Module.Finite R A
+Submitted.lean:128:7: error(lean.unknownIdentifier): Unknown constant `Module.Finite.of_finite_type`
+Module.finite_of_finite.{u_1, u_2} (R : Type u_1) {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] [Finite R]
+  [Module.Finite R M] : Finite M
+Submitted.lean:130:7: error(lean.unknownIdentifier): Unknown constant `Module.Finite.finite`
+Int.ideal_span_isMaximal_of_prime (p : ℕ) [Fact (Nat.Prime p)] : (Ideal.span {↑p}).IsMaximal
+Ideal.quotientEquivAlgOfEq.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  {I J : Ideal A} [I.IsTwoSided] [J.IsTwoSided] (h : I = J) : (A ⧸ I) ≃ₐ[R₁] A ⧸ J
+CharP.exists.{u_1} (R : Type u_1) [NonAssocSemiring R] : ∃ p, CharP R p
+CharP.char_is_prime_or_zero.{u_1} (R : Type u_1) [NonAssocSemiring R] [NoZeroDivisors R] [Nontrivial R] (p : ℕ)
+  [hc : CharP R p] : Nat.Prime p ∨ p = 0
+ZMod.algebra.{u_1} (R : Type u_1) [Ring R] (p : ℕ) [CharP R p] : Algebra (ZMod p) R
+ZMod.fintype (n : ℕ) [NeZero n] : Fintype (ZMod n)
+finite_of_finite_type_of_isJacobsonRing: ∀ (R S : Type) [inst : CommRing R] [inst_1 : Field S] [inst_2 : Algebra R S]
+  [IsJacobsonRing R] [Algebra.FiniteType R S], Module.Finite R S
+Submitted.lean:147:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

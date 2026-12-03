@@ -1,0 +1,93 @@
+Submitted.lean:328:49: error: unsolved goals
+σ : Type
+k : σ
+v : MvPolynomial σ ℂ
+hv : ∀ (H : MvPolynomial σ ℂ →ₐ[ℂ] MvPolynomial σ ℂ), (∀ (j : σ), j ≠ k → H (X j) = X j) → H v = v
+S : Type := MvPolynomial σ ℂ
+F : S →ₐ[ℂ] S := aeval fun j => if j = k then X k - v else X j
+G : S →ₐ[ℂ] S := aeval fun j => if j = k then X k + v else X j
+j : σ
+h : j ≠ k
+⊢ (aeval fun j => if j = k then X k - v else X j) (X j) = X j
+Submitted.lean:329:49: error: unsolved goals
+σ : Type
+k : σ
+v : MvPolynomial σ ℂ
+hv : ∀ (H : MvPolynomial σ ℂ →ₐ[ℂ] MvPolynomial σ ℂ), (∀ (j : σ), j ≠ k → H (X j) = X j) → H v = v
+S : Type := MvPolynomial σ ℂ
+F : S →ₐ[ℂ] S := aeval fun j => if j = k then X k - v else X j
+G : S →ₐ[ℂ] S := aeval fun j => if j = k then X k + v else X j
+hF : ∀ (j : σ), j ≠ k → F (X j) = X j
+j : σ
+h : j ≠ k
+⊢ (aeval fun j => if j = k then X k + v else X j) (X j) = X j
+Submitted.lean:330:34: error: unsolved goals
+σ : Type
+k : σ
+v : MvPolynomial σ ℂ
+hv : ∀ (H : MvPolynomial σ ℂ →ₐ[ℂ] MvPolynomial σ ℂ), (∀ (j : σ), j ≠ k → H (X j) = X j) → H v = v
+S : Type := MvPolynomial σ ℂ
+F : S →ₐ[ℂ] S := aeval fun j => if j = k then X k - v else X j
+G : S →ₐ[ℂ] S := aeval fun j => if j = k then X k + v else X j
+hF : ∀ (j : σ), j ≠ k → F (X j) = X j
+hG : ∀ (j : σ), j ≠ k → G (X j) = X j
+⊢ (aeval fun j => if j = k then X k - v else X j) (X k) = X k - v
+Submitted.lean:331:34: error: unsolved goals
+σ : Type
+k : σ
+v : MvPolynomial σ ℂ
+hv : ∀ (H : MvPolynomial σ ℂ →ₐ[ℂ] MvPolynomial σ ℂ), (∀ (j : σ), j ≠ k → H (X j) = X j) → H v = v
+S : Type := MvPolynomial σ ℂ
+F : S →ₐ[ℂ] S := aeval fun j => if j = k then X k - v else X j
+G : S →ₐ[ℂ] S := aeval fun j => if j = k then X k + v else X j
+hF : ∀ (j : σ), j ≠ k → F (X j) = X j
+hG : ∀ (j : σ), j ≠ k → G (X j) = X j
+hFk : F (X k) = X k - v
+⊢ (aeval fun j => if j = k then X k + v else X j) (X k) = X k + v
+Submitted.lean:328:61: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:329:61: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [G]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:391:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:388:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:388:8: warning: Unused tactic linter: `simpa [Q, add_comm, mul_comm] using EuclideanDomain.div_add_mod (a j) (a k)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:415:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:477:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:478:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:477:8: warning: Unused tactic linter: `exact IsAlgClosed.exists_root d h0` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:8: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:501:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:500:4: error: Alternative `ind` has not been provided
+[exit 1]

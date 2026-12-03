@@ -1,0 +1,93 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:20: error: unsolved goals
+V : Type
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+W : Finset V
+F : Finset (Finset V)
+t : ℕ
+p b : ℝ
+hF : ∀ X ∈ F, X ⊆ W ∧ X.card = t
+select :
+  ∀ (I : Finset (V ⊕ V × V ⊕ Finset V)) (T : V ⊕ V × V ⊕ Finset V → Finset V) (a : V ⊕ V × V ⊕ Finset V → ℝ),
+    (∀ i ∈ I, T i ⊆ W) → ∃ S ⊆ W, ∑ i ∈ I, a i * p ^ (T i).card ≤ ∑ i ∈ I, if T i ⊆ S then a i else 0
+edges : Finset V → Finset (V × V) := fun R => {e ∈ R.product R | G.Adj e.1 e.2}
+R : Finset V
+⊢ (∑ i ∈ R.product R, if G.Adj i.1 i.2 then 1 else 0) = ∑ x ∈ R, ∑ i ∈ R, if G.Adj x i then 1 else 0
+Submitted.lean:192:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ F, -1 * p ^ (id x).card
+in the target expression
+  ∑ v ∈ W, 1 * p ^ {v}.card + (↑(edges W).card * (-b * p ^ 2) + ∑ X ∈ F, -1 * p ^ X.card) ≤
+    (∑ v ∈ W, if {v} ⊆ S then 1 else 0) +
+      ((∑ e ∈ edges W, if {e.1, e.2} ⊆ S then -b else 0) + ∑ X ∈ F, if X ⊆ S then -1 else 0)
+
+V : Type
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+W : Finset V
+F : Finset (Finset V)
+t : ℕ
+p b : ℝ
+hF : ∀ X ∈ F, X ⊆ W ∧ X.card = t
+select :
+  ∀ (I : Finset (V ⊕ V × V ⊕ Finset V)) (T : V ⊕ V × V ⊕ Finset V → Finset V) (a : V ⊕ V × V ⊕ Finset V → ℝ),
+    (∀ i ∈ I, T i ⊆ W) → ∃ S ⊆ W, ∑ i ∈ I, a i * p ^ (T i).card ≤ ∑ i ∈ I, if T i ⊆ S then a i else 0
+edges : Finset V → Finset (V × V) := fun R => {e ∈ R.product R | G.Adj e.1 e.2}
+hedge : ∀ (R : Finset V), ↑(edges R).card = ∑ v ∈ R, ↑(Finset.filter (G.Adj v) R).card
+T : V ⊕ V × V ⊕ Finset V → Finset V := Sum.elim (fun v => {v}) (Sum.elim (fun e => {e.1, e.2}) id)
+a : V ⊕ V × V ⊕ Finset V → ℝ := Sum.elim (fun x => 1) (Sum.elim (fun x => -b) fun x => -1)
+emem : ∀ {e : V × V}, e ∈ edges W → (e.1 ∈ W ∧ e.2 ∈ W) ∧ G.Adj e.1 e.2
+S : Finset V
+hSW : S ⊆ W
+hom :
+  ∀ {ι : Type} (B : Finset ι) (f : ι → Finset V) (k : ℕ) (w : ℝ),
+    (∀ x ∈ B, (f x).card = k) → ∑ x ∈ B, w * p ^ (f x).card = ↑B.card * (w * p ^ k)
+cnt :
+  ∀ {ι : Type} (B : Finset ι) (q : ι → Prop) [inst : DecidablePred q] (w : ℝ),
+    (∑ x ∈ B, if q x then w else 0) = ↑(Finset.filter q B).card * w
+hv : {v ∈ W | {v} ⊆ S} = S
+he : {e ∈ edges W | {e.1, e.2} ⊆ S} = edges S
+h :
+  ∑ v ∈ W, 1 * p ^ {v}.card + (↑(edges W).card * (-b * p ^ 2) + ∑ X ∈ F, -1 * p ^ X.card) ≤
+    (∑ v ∈ W, if {v} ⊆ S then 1 else 0) +
+      ((∑ e ∈ edges W, if {e.1, e.2} ⊆ S then -b else 0) + ∑ X ∈ F, if X ⊆ S then -1 else 0)
+⊢ ∃ S ⊆ W,
+    p * ↑W.card - b * p ^ 2 * ∑ v ∈ W, ↑(Finset.filter (G.Adj v) W).card - p ^ t * ↑F.card ≤
+      ↑S.card - b * ∑ v ∈ S, ↑(Finset.filter (G.Adj v) S).card - ↑{x ∈ F | x ⊆ S}.card
+Submitted.lean:147:44: warning: This simp argument is unused:
+  Finset.sum_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edges, Finset.card_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:179:41: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edges, Finset.mem_filter, Finset.insert_subset_iff, Finset.singleton_subset_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

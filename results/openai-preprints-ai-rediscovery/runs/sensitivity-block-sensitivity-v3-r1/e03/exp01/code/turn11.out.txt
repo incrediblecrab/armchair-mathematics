@@ -1,0 +1,24 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:163:27: error(lean.unknownIdentifier): Unknown identifier `i`
+Submitted.lean:166:27: error(lean.unknownIdentifier): Unknown identifier `j`
+Submitted.lean:241:52: error: Application type mismatch: The argument
+  he
+has type
+  y i = true
+but is expected to have type
+  ?m.85 i
+in the application
+  ⟨hi, he⟩
+Submitted.lean:260:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+[exit 1]

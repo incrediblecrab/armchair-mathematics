@@ -1,0 +1,100 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:43: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  left p
+Submitted.lean:478:75: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  layer p
+Submitted.lean:479:45: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  right p
+Submitted.lean:479:77: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  layer p
+Submitted.lean:636:6: error: linarith failed to find a contradiction
+S G : Set ↥RealL2
+b : ℕ
+d : Certificate S G
+hb : DoublingAtMost S b
+x : ↑G
+r : ℝ
+hr : 0 < r
+A : Finset ↑G
+hball : ∀ y ∈ A, dist y x < r
+hsep : ∀ y ∈ A, ∀ z ∈ A, y ≠ z → r / 2 ≤ dist y z
+F : Finset ↑G := {p ∈ A | 128 * d.scale (d.layer p) ≤ r}
+C : Finset ↑G := {p ∈ A | r < 128 * d.scale (d.layer p)}
+hFA : F ⊆ A
+hCA : C ⊆ A
+hem : ¬F = ∅
+o : ↑G
+ho : o ∈ F
+p : ↑G
+hp : p ∈ F
+H : 128 * d.scale (d.layer p) ≤ r
+a✝ : r / 8 < dist ↑p ↑(d.left p)
+⊢ False
+failed
+Submitted.lean:682:43: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  w p
+Submitted.lean:682:77: error: Application type mismatch: The argument
+  p
+has type
+  ↥RealL2
+but is expected to have type
+  ↑G
+in the application
+  d.layer p
+[exit 1]

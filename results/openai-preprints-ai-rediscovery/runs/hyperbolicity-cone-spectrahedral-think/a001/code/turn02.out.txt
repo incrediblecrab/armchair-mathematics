@@ -1,0 +1,93 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:286:2: error: unsolved goals
+case mul_X
+ι : Type
+e x : ι → ℝ
+c : ℝ
+t : ℂ
+p : MvPolynomial ι ℝ
+i : ι
+hp :
+  (Polynomial.aeval t)
+      (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i + c * e i)) p) =
+    (Polynomial.aeval (t - ↑c))
+      (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) p)
+⊢ t *
+            (Polynomial.aeval (t - ↑c))
+              (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) p) *
+          (algebraMap ℝ ℂ) (e i) -
+        (Polynomial.aeval (t - ↑c))
+              (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) p) *
+            (algebraMap ℝ ℂ) (e i) *
+          (algebraMap ℝ ℂ) c -
+      (Polynomial.aeval (t - ↑c))
+          (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) p) *
+        (algebraMap ℝ ℂ) (x i) =
+    t * (algebraMap ℝ ℂ) (e i) *
+          (Polynomial.aeval (t - ↑c))
+            (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) p) -
+        ↑c * (algebraMap ℝ ℂ) (e i) *
+          (Polynomial.aeval (t - ↑c))
+            (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) p) -
+      (algebraMap ℝ ℂ) (x i) *
+        (Polynomial.aeval (t - ↑c))
+          (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) p)
+Submitted.lean:306:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:349:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:350:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:351:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:364:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:349:6: warning: Unused tactic linter: `exact hm.re_dotProduct_nonneg v` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:350:6: warning: Unused tactic linter: `exact hm.2 v` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:351:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:362:4: warning: Unused tactic linter: `exact (hP.dotProduct_mulVec_zero_iff v).mp hz` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:364:4: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:53: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:374:53: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

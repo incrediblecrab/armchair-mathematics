@@ -1,0 +1,97 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:487:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(lp.single 2 j ?m.208) i
+in the target expression
+  l j * ↑(lp.single 2 j 1) i = 0
+
+e : ℕ → ↥RealL2 := fun i => lp.single 2 i 1
+coord : ℕ → ↥RealL2 →+ ℝ := fun i => { toFun := fun x => ↑x i, map_zero' := ⋯, map_add' := ⋯ }
+l : ℕ →₀ ℝ
+hl : (Finsupp.linearCombination ℝ e) l = 0
+i : ℕ
+hi : i ∈ l.support
+j : ℕ
+a✝ : j ∈ l.support
+hji : j ≠ i
+⊢ l j * ↑(lp.single 2 j 1) i = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x => x ∈ lp (fun x => ℝ) 2
+  has type
+    (PreLp fun x => ℝ) → Prop
+  but is expected to have type
+    ((i : ℕ) → (fun x => ℝ) i) → Prop
+  in the application
+    @Subtype.val ((i : ℕ) → (fun x => ℝ) i) fun x => x ∈ lp (fun x => ℝ) 2
+Submitted.lean:487:39: error: Application type mismatch: The argument
+  1
+has type
+  ℝ
+but is expected to have type
+  ?m.201 j
+in the application
+  @lp.single_apply_ne ℕ ?m.201 ?m.202 instDecidableEqNat 2 j 1
+Submitted.lean:491:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:493:8: error: Function expected at
+  not_finite ℕ
+but this term has type
+  False
+
+Note: Expected a function because this term is being applied to the argument
+  hf
+Submitted.lean:499:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:507:28: warning: `FiniteDimensional.complete` has been deprecated: Use `FiniteDimensional.completeSpace` instead
+
+Hint: Replace the deprecated name:
+  FiniteDimensional.completeS̲p̲a̲c̲e̲
+Submitted.lean:507:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

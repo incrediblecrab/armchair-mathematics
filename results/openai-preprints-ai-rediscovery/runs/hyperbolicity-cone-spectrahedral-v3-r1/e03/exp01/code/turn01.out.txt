@@ -1,0 +1,47 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Polynomial.Splits.eval_eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} [IsDomain R] (hf : f.Splits) (x : R) :
+  eval x f = f.leadingCoeff * (Multiset.map (fun x_1 => x - x_1) f.roots).prod
+Polynomial.Splits.eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} [IsDomain R] (hf : f.Splits) :
+  f = C f.leadingCoeff * (Multiset.map (fun x => X - C x) f.roots).prod
+Polynomial.eval_multiset_prod.{u} {R : Type u} [CommSemiring R] (s : Multiset R[X]) (x : R) :
+  eval x s.prod = (Multiset.map (eval x) s).prod
+IsAlgClosed.splits.{u} {k : Type u} {inst✝ : Field k} [self : IsAlgClosed k] (p : k[X]) : p.Splits
+Submitted.lean:281:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.roots_card`
+Polynomial.card_roots'.{u} {R : Type u} [CommRing R] [IsDomain R] (p : R[X]) : p.roots.card ≤ p.natDegree
+Submitted.lean:283:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.IsRoot.norm_le`
+Polynomial.cauchyBound.{u_1} {K : Type u_1} [NormedDivisionRing K] (p : K[X]) : NNReal
+Submitted.lean:285:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.continuous_roots`
+Submitted.lean:286:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_roots_norm_sub_lt`
+Polynomial.eval_eq_sum_range.{u} {R : Type u} [Semiring R] {p : R[X]} (x : R) :
+  eval x p = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : R[X]} {S : Type u_1} [Semiring S] (f : R →+* S)
+  (r : R) : eval₂ f (f r) p = f (eval r p)
+IsPreconnected.subset_left_of_subset_union.{u} {α : Type u} [TopologicalSpace α] {s u v : Set α} (hu : IsOpen u)
+  (hv : IsOpen v) (huv : Disjoint u v) (hsuv : s ⊆ u ∪ v) (hsu : (s ∩ u).Nonempty) (hs : IsPreconnected s) : s ⊆ u
+Submitted.lean:290:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.subset_left_of_disjoint`
+isPreconnected_Icc.{u} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {a b : α} : IsPreconnected (Set.Icc a b)
+Metric.isOpen_iff.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} : IsOpen s ↔ ∀ x ∈ s, ∃ ε > 0, Metric.ball x ε ⊆ s
+Complex.continuous_im : Continuous Complex.im
+Submitted.lean:294:7: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_le_prod`
+Multiset.prod_map_le_prod_map.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [CommMonoid α] [Preorder α] [MulLeftMono α]
+  {s : Multiset ι} (f g : ι → α) (h : ∀ i ∈ s, f i ≤ g i) : (Multiset.map f s).prod ≤ (Multiset.map g s).prod
+Submitted.lean:297:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]
