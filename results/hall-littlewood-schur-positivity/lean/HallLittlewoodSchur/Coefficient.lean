@@ -352,15 +352,54 @@ theorem coeff_target_step2 :
     (∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
         (Finsupp.equivFunOnFinite.symm m0) =
       ∑ S ∈ pairs.powerset,
-        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) :=
-  coeff_sum_poly _ _ _
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) := by
+  generalize pairs.powerset = T
+  exact coeff_sum_poly _ _ _
 
 theorem coeff_target_step3 :
     (∑ S ∈ pairs.powerset,
         (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
       ∑ S ∈ pairs.powerset,
-        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 :=
-  finsetSum_coeff_int _ _ _
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 := by
+  generalize pairs.powerset = T
+  exact finsetSum_coeff_int _ _ _
+
+-- Diagnostic (temporary): where does the type of the proof of step 2 differ from its statement?
+open Lean Meta Elab Term in
+partial def diagFirstDiff (a b : Expr) : MetaM (Option (Expr × Expr)) := do
+  if a == b then return none
+  match a, b with
+  | .app f1 x1, .app f2 x2 =>
+    if let some d ← diagFirstDiff f1 f2 then return some d
+    diagFirstDiff x1 x2
+  | .lam _ t1 b1 _, .lam _ t2 b2 _ =>
+    if let some d ← diagFirstDiff t1 t2 then return some d
+    diagFirstDiff b1 b2
+  | .forallE _ t1 b1 _, .forallE _ t2 b2 _ =>
+    if let some d ← diagFirstDiff t1 t2 then return some d
+    diagFirstDiff b1 b2
+  | .mdata _ e1, _ => diagFirstDiff e1 b
+  | _, .mdata _ e2 => diagFirstDiff a e2
+  | _, _ => return some (a, b)
+
+open Lean Meta Elab Term in
+run_elab do
+  let ty ← elabType (← `((∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+        (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)))
+  let pf ← elabTermEnsuringType (← `(coeff_sum_poly _ _ _)) (some ty)
+  synthesizeSyntheticMVarsNoPostponing
+  let ty ← instantiateMVars ty
+  let pty ← instantiateMVars (← inferType (← instantiateMVars pf))
+  let ty' ← Core.betaReduce ty
+  let pty' ← Core.betaReduce pty
+  match ← diagFirstDiff ty' pty' with
+  | none => logInfo "DIAG step2: statement and proof type are syntactically equal after beta"
+  | some (a, b) =>
+    let r1 ← withTransparency .instances <| isDefEq a b
+    withOptions (fun o => (o.setBool `pp.explicit true).setNat `pp.deepTerms.threshold 1000) do
+      logInfo m!"DIAG step2 differ (defeq at instances: {r1}):\nSTATEMENT: {a}\nPROOF: {b}"
 
 theorem coeff_target_step4 :
     ∑ S ∈ pairs.powerset,
