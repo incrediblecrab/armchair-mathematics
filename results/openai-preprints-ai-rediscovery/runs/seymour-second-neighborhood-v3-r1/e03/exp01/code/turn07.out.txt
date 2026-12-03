@@ -1,0 +1,81 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:300:27: error: Type mismatch: After simplification, term
+  hzbase u
+ has type
+  @LE.le ℚ Rat.instLE (if True then 1 else 0) (z u)
+but is expected to have type
+  @LE.le ℚ Rat.instLE 1 (z u)
+Submitted.lean:348:4: error: Tactic `apply` failed: could not unify the conclusion of `@sub_le_sub_left`
+  ?c - ?b ≤ ?c - ?a
+with the goal
+  ((if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors r i then 1 else 0) ≤
+    (if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors (del r v u) i then 1 else 0
+
+Note: The full type of `@sub_le_sub_left` is
+  ∀ {α : Type ?u.55} [inst : AddGroup α] [inst_1 : LE α] [AddLeftMono α] [AddRightMono α] {a b : α},
+    a ≤ b → ∀ (c : α), c - b ≤ c - a
+
+case hmono
+V : Type
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+r : V → V → Prop
+v u : V
+B : Matrix V V ℚ
+hB : ∀ (i j : V), 0 ≤ B i j
+hMB : smat r * B = 1
+hBM : B * smat r = 1
+hn : ¬Pos (smat (del r v u))
+hn' : ¬Pos (smat (del r v u)).transpose
+i j : V
+h : i ≠ v ∨ j ≠ u
+⊢ ((if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors r i then 1 else 0) ≤
+    (if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors (del r v u) i then 1 else 0
+Submitted.lean:353:2: error: unsolved goals
+case hfixed
+V : Type
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+r : V → V → Prop
+v u : V
+B : Matrix V V ℚ
+hB : ∀ (i j : V), 0 ≤ B i j
+hMB : smat r * B = 1
+hBM : B * smat r = 1
+hn : ¬Pos (smat (del r v u))
+hn' : ¬Pos (smat (del r v u)).transpose
+i j : V
+hi : i ≠ v
+hj : j ≠ u
+hs : j ∈ secondNeighbors (del r v u) i ↔ j ∈ secondNeighbors r i
+⊢ ((if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors r i then 1 else 0) =
+    (if j ∈ firstNeighbors r i then 1 else 0) - if j ∈ secondNeighbors r i then 1 else 0
+[exit 1]

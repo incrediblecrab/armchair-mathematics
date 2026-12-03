@@ -1,0 +1,68 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:305:0: warning: automatically included section variable(s) unused in theorem `Problem.CutTree.ag_mono`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:308:0: warning: automatically included section variable(s) unused in theorem `Problem.CutTree.ag_char`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:314:0: warning: automatically included section variable(s) unused in theorem `Problem.CutTree.loc_congr`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:324:0: warning: automatically included section variable(s) unused in theorem `Problem.CutTree.mix_left`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:328:0: warning: automatically included section variable(s) unused in theorem `Problem.CutTree.mix_right`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:372:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:445:12: error: unsolved goals
+case empty
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+b : Finset ι
+x y : Cube ι
+ha : Ag b x y
+step : ∀ i ∉ b, ∀ (u v : Cube ι), Ag b x u → Ag b x v → (∀ (j : ι), j ≠ i → u j = v j) → f u = f v
+z : Finset ι → Cube ι := fun t => mix t y x
+onB : ∀ (t : Finset ι), Ag b x (z t)
+⊢ f x = f (mix ∅ y x)
+Submitted.lean:457:2: error: Type mismatch: After simplification, term
+  h Finset.univ
+ has type
+  f x = f (mix Finset.univ y x)
+but is expected to have type
+  f x = f y
+Submitted.lean:445:24: warning: This simp argument is unused:
+  mix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:538:29: error: Type mismatch: After simplification, term
+  Eq.symm hv
+ has type
+  dn e = sink x
+but is expected to have type
+  (if A x e then up e else dn e) = sink x
+[exit 1]

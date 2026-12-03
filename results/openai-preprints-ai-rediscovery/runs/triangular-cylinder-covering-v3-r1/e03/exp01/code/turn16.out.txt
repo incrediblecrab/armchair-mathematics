@@ -1,0 +1,26 @@
+Submitted.lean:260:45: error: unsolved goals
+z x : Space
+r D : ℝ
+hr : |r| ≤ 1
+hp : ‖z + x‖ ≤ D
+hm : ‖z - x‖ ≤ D
+hl : -1 ≤ r
+hh : r ≤ 1
+ha : 0 ≤ (1 + r) / 2
+hb : 0 ≤ (1 - r) / 2
+⊢ ‖((1 + r) / 2) • z + ((1 + r) / 2) • x‖ + |1 - r| / 2 * ‖z - x‖ = (1 + r) / 2 * ‖z + x‖ + (1 - r) / 2 * ‖z - x‖
+Submitted.lean:261:45: warning: This simp argument is unused:
+  abs_of_nonneg ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:261:63: warning: This simp argument is unused:
+  abs_of_nonneg hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

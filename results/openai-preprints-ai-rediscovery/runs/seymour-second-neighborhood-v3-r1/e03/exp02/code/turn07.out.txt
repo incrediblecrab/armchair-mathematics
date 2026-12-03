@@ -1,0 +1,82 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:258:17: error: unsolved goals
+V : Type
+inst✝¹ : Fintype V
+inst✝ : Nonempty V
+R : V → V → ℚ
+off : ∀ (i j : V), i ≠ j → R i j ≤ 0
+w : V → ℚ
+hw : ∀ (i : V), 0 < w i
+hs : ∀ (i : V), 0 < act R w i
+x : V → ℚ
+hx : ∀ (i : V), 0 ≤ act R x i
+k : V
+left✝ : k ∈ Finset.univ
+hk : ∀ x' ∈ Finset.univ, x k / w k ≤ x x' / w x'
+c : ℚ := x k / w k
+hle : ∀ (j : V), c * w j ≤ x j
+he : c * w k = x k
+a✝ : k ∈ Finset.univ
+⊢ R k k * c * w k = ?m.187
+Try this:
+  [apply] exact LinearMap.surjective_of_injective inj
+Submitted.lean:314:0: warning: automatically included section variable(s) unused in theorem `Problem.DeletionAlternative.clear_positive`:
+  [Nonempty V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:327:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:329:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:327:8: warning: Unused tactic linter: `exact
+  (eq_div_iff (by exact_mod_cast (x i).den_pos.ne')).mp (Rat.num_div_den _).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:329:8: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:346:0: warning: automatically included section variable(s) unused in theorem `Problem.DeletionAlternative.graph_action`:
+  [Nonempty V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+[exit 1]

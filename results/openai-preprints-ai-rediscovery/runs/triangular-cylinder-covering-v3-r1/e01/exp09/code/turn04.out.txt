@@ -1,0 +1,56 @@
+Submitted.lean:69:36: error: Application type mismatch: The argument
+  Continuous.intervalIntegrable continuous_const
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (fun x => ?m.552) ?m.555 a b
+but is expected to have type
+  IntervalIntegrable ?m.545 ?m.547 ?m.543 ?m.544
+in the application
+  intervalIntegral.integral_sub (Continuous.intervalIntegrable continuous_const)
+Submitted.lean:106:4: error: unsolved goals
+case right.h_univ
+μ : Measure ℝ
+inst✝ : IsProbabilityMeasure μ
+hle : μ ≤ volume
+hi : Integrable (fun x => x ^ 2) μ
+s : Set ℝ := Icc (-(1 / 2)) (1 / 2)
+G : ℝ → ℝ := s.indicator fun x => 1 / 4 - x ^ 2
+hs : MeasurableSet s
+hc : Continuous fun x => 1 / 4 - x ^ 2
+hGi : Integrable G volume
+hGμ : Integrable G μ
+hGp : ∀ (x : ℝ), 0 ≤ G x
+hGv : ∫ (x : ℝ), G x = 1 / 6
+hGb : ∫ (x : ℝ), G x ∂μ ≤ 1 / 6
+D : ℝ → ℝ := fun x => x ^ 2 - 1 / 4 + G x
+hDi : Integrable D μ
+hout : ∀ x ∉ s, 0 < D x
+hDp : ∀ᵐ (x : ℝ) ∂μ, 0 ≤ D x
+hDid : ∫ (x : ℝ), D x ∂μ = ∫ (x : ℝ), x ^ 2 ∂μ - 1 / 4 + ∫ (x : ℝ), G x ∂μ
+hDn : 0 ≤ ∫ (x : ℝ), D x ∂μ
+hm : ∫ (x : ℝ), x ^ 2 ∂μ ≤ 1 / 12
+hz : ∫ (x : ℝ), D x ∂μ = 0
+hae : D =ᵐ[μ] 0
+hmem : ∀ᵐ (x : ℝ) ∂μ, x ∈ s
+⊢ 1 = ENNReal.ofReal (2⁻¹ + 2⁻¹)
+Submitted.lean:106:12: warning: This simp argument is unused:
+  s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Icc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:24: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, norm_smul, abs_of_nonneg (norm_nonneg t), ht0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:42: warning: This simp argument is unused:
+  abs_of_nonneg (norm_nonneg t)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, norm_smul, Real.norm_eq_abs, ht0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,17 @@
+Submitted.lean:113:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - s) / 2 * (d - r) + (1 + s) / 2 * (d + r)
+in the target expression
+  (sectionAt K n (d + s * r)).Nonempty
+
+K : Set Space
+hc : Convex ℝ K
+n : Space
+d r s : ℝ
+hs : s ∈ Icc (-1) 1
+x : Space
+hx : x ∈ sectionAt K n (d - r)
+y : Space
+hy : y ∈ sectionAt K n (d + r)
+H : ((1 - s) / 2) • x + ((1 + s) / 2) • y ∈ sectionAt K n (d + s * r)
+⊢ (sectionAt K n (d + s * r)).Nonempty
+[exit 1]

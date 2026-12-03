@@ -1,0 +1,90 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:230:4: error: linarith failed to find a contradiction
+case mp
+V : Type u_1
+inst✝ : DecidableEq V
+v w : V
+hvw : v ≠ w
+d : ℚ
+hd : 0 < d
+a T : V → ℚ
+ha : ∀ (j : V), 0 ≤ a j
+hv : a v < 1
+hs : ∀ (j : V), (T j + if j = w then 1 else 0) ≤ d * a j
+q : ℚ
+ht : T v ≤ d * a v
+hden : 0 < d - T v
+hpos : 0 < leastShare v d a T
+left✝ : 0 ≤ q
+hq : d * q ≤ 1
+hcol : ∀ (j : V), (if j = v then 1 - d * q else 0) + q * (T j + if j = w then 1 else 0) ≤ a j
+hj : (if True then 1 - d * q else 0) + q * T v ≤ a v
+a✝ : q * (d - T v) < 1 - a v
+⊢ False
+failed
+Submitted.lean:238:6: error: linarith failed to find a contradiction
+case pos
+V : Type u_1
+inst✝ : DecidableEq V
+v w : V
+hvw : v ≠ w
+d : ℚ
+hd : 0 < d
+a T : V → ℚ
+ha : ∀ (j : V), 0 ≤ a j
+hv : a v < 1
+hs : ∀ (j : V), (T j + if j = w then 1 else 0) ≤ d * a j
+q : ℚ
+ht : T v ≤ d * a v
+hden : 0 < d - T v
+hpos : 0 < leastShare v d a T
+hlo : leastShare v d a T ≤ q
+hq : d * q ≤ 1
+hq0 : 0 ≤ q
+h : 1 - a v ≤ q * (d - T v)
+a✝ : a v < (if True then 1 - d * q else 0) + q * T v
+⊢ False
+failed
+Submitted.lean:229:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg hvw, add_zero] at hj
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:237:17: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg hvw, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

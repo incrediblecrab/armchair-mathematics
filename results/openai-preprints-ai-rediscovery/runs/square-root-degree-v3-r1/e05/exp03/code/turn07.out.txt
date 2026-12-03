@@ -1,0 +1,26 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:582:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Submitted.lean:622:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:643:2: error: unsolved goals
+case h₁
+ι : Type u_1
+inst✝ : Fintype ι
+h : Cube ι → ZMod 3
+y : Cube ι := fun x => true
+⊢ y ∉ sorry () → (∏ i, if y i = true then 1 else 3) = 0 ∨ h y = 0
+[exit 1]

@@ -1,0 +1,171 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:202:3: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:207:15: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:213:15: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:211:37: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+a b : V
+h : r a b
+⊢ sorry () = 1
+Submitted.lean:213:31: warning: This simp argument is unused:
+  firstNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, secondNeighbors, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:47: warning: This simp argument is unused:
+  secondNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:64: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, secondNeighbors]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:219:20: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:220:2: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+a b : V
+h : ¬r a b
+hn : b ∉ firstNeighbors r a
+⊢ sorry ≤ 0
+Submitted.lean:219:36: warning: This simp argument is unused:
+  if_neg hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff, signedNeighbor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:260:23: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:259:31: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+j : V
+w : V → ℚ
+hw : ∀ (t : V), 0 ≤ w t
+diag : ∑ t, w t * coeff r t j = 1
+off : ∀ (k : V), j ≠ k → ∑ t, w t * coeff r t k = 0
+half : ∀ (i : V), r i j → 1 ≤ 2 * w i
+whole : ∀ (i : V), r i j → (¬∃ k, r i k ∧ r k j) → 1 ≤ w i
+total : ∀ (k : V) (s : ℚ), ∑ t, w t * (1 + s * coeff r t k) = ∑ t, w t + s * ∑ t, w t * coeff r t k
+i : V
+hi : r i j
+k : V
+hk : r j k
+hjk : j ≠ k
+hki : k ≠ i
+h : ¬r i k
+path : ∃ u, r i u ∧ r u k
+⊢ -sorry () = 1
+Submitted.lean:295:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff r b j
+in the target expression
+  w a * (1 + 1 * 1) + w b * (1 + 1 * 1) + w c * (1 + 1 * 1) ≤ ∑ t, w t + 1 * 1
+
+case neg
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+j : V
+w : V → ℚ
+hw : ∀ (t : V), 0 ≤ w t
+diag : ∑ t, w t * coeff r t j = 1
+off : ∀ (k : V), j ≠ k → ∑ t, w t * coeff r t k = 0
+succ : ∃ k, r j k
+half : ∀ (i : V), r i j → 1 ≤ 2 * w i
+whole : ∀ (i : V), r i j → (¬∃ k, r i k ∧ r k j) → 1 ≤ w i
+total : ∀ (k : V) (s : ℚ), ∑ t, w t * (1 + s * coeff r t k) = ∑ t, w t + s * ∑ t, w t * coeff r t k
+single : ∀ (i : V), r i j → 2 * w i ≤ ∑ t, w t
+clean : ¬∃ i, r i j ∧ ¬∃ k, r i k ∧ r k j
+alt : ∀ (i : V), r i j → ∃ k, r i k ∧ r k j
+a : V
+ha : r a j
+b : V
+ab : r a b
+hb : r b j
+c : V
+bc : r b c
+hc : r c j
+hab : a ≠ b
+hbc : b ≠ c
+hac : a ≠ c
+le : w a * (1 + 1 * 1) + w b * (1 + 1 * 1) + w c * (1 + 1 * 1) ≤ ∑ t, w t + 1 * 1
+⊢ 2 ≤ ∑ t, w t
+Submitted.lean:260:39: warning: This simp argument is unused:
+  firstNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, secondNeighbors, hki, h, path]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:260:55: warning: This simp argument is unused:
+  secondNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, hki, h, path]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:260:72: warning: This simp argument is unused:
+  hki
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, secondNeighbors, h, path]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:260:77: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, secondNeighbors, hki, path]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:260:80: warning: This simp argument is unused:
+  path
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coeff, signedNeighbor, firstNeighbors, secondNeighbors, hki, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

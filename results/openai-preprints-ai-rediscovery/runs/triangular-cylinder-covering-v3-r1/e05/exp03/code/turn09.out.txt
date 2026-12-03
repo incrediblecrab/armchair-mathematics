@@ -1,0 +1,63 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:618:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:642:6: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_left`
+  ?b + ?a ≤ ?c + ?a
+with the goal
+  A + ∑ i, (a * f i + a * g i) * v i ≤ A + ∑ i, c i * v i
+
+Note: The full type of `@add_le_add_left` is
+  ∀ {α : Type ?u.198} [inst : Add α] [inst_1 : LE α] [i : AddRightMono α] {b c : α}, b ≤ c → ∀ (a : α), b + a ≤ c + a
+
+m : ℕ
+S A : ENNReal
+v f g c : Fin m → ENNReal
+hf : S ≤ A + ∑ i, f i * v i
+hg : S ≤ A + ∑ i, g i * v i
+hc : ∀ (i : Fin m), ENNReal.ofReal (1 / 2) * f i + ENNReal.ofReal (1 / 2) * g i ≤ c i
+a : ENNReal := ENNReal.ofReal (1 / 2)
+ha : a + a = 1
+halve : ∀ (x : ENNReal), a * x + a * x = x
+⊢ A + ∑ i, (a * f i + a * g i) * v i ≤ A + ∑ i, c i * v i
+Submitted.lean:670:33: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:696:65: error: failed to prove positivity/nonnegativity/nonzeroness
+Submitted.lean:697:8: error: No goals to be solved
+Submitted.lean:705:10: error: No goals to be solved
+Submitted.lean:711:10: error: No goals to be solved
+[exit 1]

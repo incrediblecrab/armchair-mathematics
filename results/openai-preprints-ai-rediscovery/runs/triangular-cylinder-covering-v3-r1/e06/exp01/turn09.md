@@ -1,0 +1,24 @@
+```lean
+#check Real.hasDerivAt_arcsin
+#check Real.deriv_arcsin
+#check Real.arcsin_one
+#check Real.arcsin_neg_one
+#check intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le
+#check intervalIntegral.integral_eq_sub_of_hasDerivAt
+#check intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+#check intervalIntegral.integral_comp_mul_deriv
+#check intervalIntegral.integral_comp_mul_left
+#check intervalIntegral.integral_comp_add_left
+#check intervalIntegral.integral_comp_sub_left
+#check intervalIntegral.integral_congr_ae
+#check intervalIntegral.intervalIntegrable_deriv_of_nonneg
+#check intervalIntegral.intervalIntegrable_deriv_of_nonneg_of_le
+#check Real.integrableOn_Ioo_rpow_sub_mul_rpow_sub
+#check MeasureTheory.integral_comp_mul_left
+#check MeasureTheory.integral_comp_sub_left
+#check intervalIntegral.integral_eq_integral_uIoc
+#check MeasureTheory.integral_Ioc_eq_integral_Ioo
+#check Real.continuous_arcsin
+#check ContinuousOn.intervalIntegrable_deriv
+#check Real.integral_inv_sqrt_one_sub_sq
+```

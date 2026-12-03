@@ -1,0 +1,319 @@
+import Mathlib
+
+namespace Problem
+
+structure IsOriented {V : Type} (r : V → V → Prop) : Prop where
+  loopless : ∀ v, ¬ r v v
+  asymmetric : ∀ {u v}, r u v → ¬ r v u
+
+noncomputable def firstNeighbors {V : Type} [Fintype V] (r : V → V → Prop) (v : V) :
+    Finset V := by
+  classical
+  exact Finset.univ.filter (r v)
+
+noncomputable def secondNeighbors {V : Type} [Fintype V] (r : V → V → Prop) (v : V) :
+    Finset V := by
+  classical
+  exact Finset.univ.filter (fun w =>
+    w ≠ v ∧ ¬ r v w ∧ ∃ u, r v u ∧ r u w)
+
+def P : Prop :=
+  ∀ (V : Type) [Fintype V] [Nonempty V] (r : V → V → Prop), IsOriented r →
+    ∃ v, (firstNeighbors r v).card ≤ (secondNeighbors r v).card
+
+
+-- from e01/library/l00
+namespace Problem
+
+noncomputable def signedNeighbor {V : Type} [Fintype V]
+    (r : V → V → Prop) (i j : V) : ℤ := by
+  classical
+  exact (if j ∈ firstNeighbors r i then 1 else 0) -
+    (if j ∈ secondNeighbors r i then 1 else 0)
+
+theorem signedNeighbor_row {V : Type} [Fintype V]
+    (r : V → V → Prop) (i : V) :
+    (∑ j, signedNeighbor r i j) =
+      ((firstNeighbors r i).card : ℤ) - (secondNeighbors r i).card := by
+  classical
+  have hf (s : Finset V) : Finset.univ.filter (fun j => j ∈ s) = s := by
+    ext j
+    simp
+  simp only [signedNeighbor, Finset.sum_sub_distrib, ← Finset.sum_filter,
+    hf, Finset.sum_const, nsmul_eq_mul, mul_one]
+
+theorem secondNeighbors_pullback {V W : Type} [Fintype V] [Fintype W]
+    {r : V → V → Prop} (h : IsOriented r) {p : W → V}
+    (hp : Function.Surjective p) (a b : W) :
+    b ∈ secondNeighbors (fun u v => r (p u) (p v)) a ↔
+      p b ∈ secondNeighbors r (p a) := by
+  classical
+  simp only [secondNeighbors, Finset.mem_filter, Finset.mem_univ, true_and]
+  constructor
+  · rintro ⟨_, hab, c, hac, hcb⟩
+    refine ⟨?_, hab, p c, hac, hcb⟩
+    intro he
+    exact h.asymmetric hac (by simpa only [he] using hcb)
+  · rintro ⟨hne, hab, k, hak, hkb⟩
+    obtain ⟨c, rfl⟩ := hp k
+    exact ⟨fun he => hne (congrArg p he), hab, c, hak, hkb⟩
+
+theorem good_of_blowup_dual {V W : Type} [Fintype V] [Fintype W]
+    {r : V → V → Prop} (h : IsOriented r) {p : W → V}
+    (hp : Function.Surjective p) (y : V → ℤ)
+    (hy : ∀ i, 0 ≤ y i) (hpos : ∃ i, 0 < y i)
+    (hd : ∀ j, (∑ i, y i * signedNeighbor r i j) ≤ 0) :
+    ∃ a : W,
+      (firstNeighbors (fun u v => r (p u) (p v)) a).card ≤
+      (secondNeighbors (fun u v => r (p u) (p v)) a).card := by
+  classical
+  let R : W → W → Prop := fun u v => r (p u) (p v)
+  change ∃ a, (firstNeighbors R a).card ≤ (secondNeighbors R a).card
+  by_contra! hbad
+  have gaps (i : V) : 0 < ∑ b : W, signedNeighbor r i (p b) := by
+    obtain ⟨a, rfl⟩ := hp i
+    have e (b : W) : signedNeighbor R a b = signedNeighbor r (p a) (p b) := by
+      simp only [R, signedNeighbor, secondNeighbors_pullback h hp a b,
+        firstNeighbors, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp_rw [← e]
+    rw [signedNeighbor_row]
+    exact sub_pos.mpr (by exact_mod_cast hbad a)
+  obtain ⟨i, hi⟩ := hpos
+  have hsum : 0 < ∑ j : V, y j * (∑ b : W, signedNeighbor r j (p b)) :=
+    Finset.sum_pos' (fun j _ => mul_nonneg (hy j) (gaps j).le)
+      ⟨i, Finset.mem_univ _, mul_pos hi (gaps i)⟩
+  simp_rw [Finset.mul_sum] at hsum
+  rw [Finset.sum_comm] at hsum
+  exact (not_lt_of_ge (Finset.sum_nonpos (fun b _ => hd (p b)))) hsum
+
+end Problem
+
+-- from e01/library/l01
+namespace Problem
+
+theorem clone_cardinalities {V : Type} [Fintype V] {r : V → V → Prop}
+    (hr : IsOriented r) (x : V → ℕ) (hx : ∀ i, 0 < x i)
+    (a : Σ i : V, Fin (x i)) :
+    let R := fun b c : (Σ i : V, Fin (x i)) => r b.1 c.1
+    (firstNeighbors R a).card = (firstNeighbors r a.1).sum x ∧
+    (secondNeighbors R a).card = (secondNeighbors r a.1).sum x := by
+  classical
+  let R := fun b c : (Σ i : V, Fin (x i)) => r b.1 c.1
+  let blocks (s : Finset V) := s.sigma fun i => (Finset.univ : Finset (Fin (x i)))
+  change (firstNeighbors R a).card = _ ∧ (secondNeighbors R a).card = _
+  have count (s : Finset V) : (blocks s).card = s.sum x := by
+    simp [blocks, Finset.card_sigma]
+  have ef : firstNeighbors R a = blocks (firstNeighbors r a.1) := by
+    apply Finset.ext
+    rintro ⟨j, k⟩
+    simp [firstNeighbors, blocks, R]
+  have es : secondNeighbors R a = blocks (secondNeighbors r a.1) := by
+    apply Finset.ext
+    rintro ⟨j, k⟩
+    simp only [blocks, Finset.mem_sigma, secondNeighbors, Finset.mem_filter,
+      Finset.mem_univ, true_and, and_true, R]
+    constructor
+    · rintro ⟨_, hn, b, hab, hbj⟩
+      refine ⟨?_, hn, b.1, hab, hbj⟩
+      intro he
+      exact hr.asymmetric hab (by simpa only [he] using hbj)
+    · rintro ⟨hne, hn, i, hai, hij⟩
+      exact ⟨fun he => hne (congrArg (fun b : (Σ j : V, Fin (x j)) => b.1) he),
+        hn, ⟨i, ⟨0, hx i⟩⟩, hai, hij⟩
+  rw [ef, es]
+  exact ⟨count _, count _⟩
+
+theorem P_iff_positive_weights :
+    P ↔ ∀ (V : Type) [Fintype V] [Nonempty V] (r : V → V → Prop),
+      IsOriented r → ∀ x : V → ℕ, (∀ i, 0 < x i) →
+      ∃ i, (firstNeighbors r i).sum x ≤ (secondNeighbors r i).sum x := by
+  classical
+  constructor
+  · intro hp V _ _ r hr x hx
+    let W := Σ i : V, Fin (x i)
+    let p : W → V := fun b => b.1
+    let R : W → W → Prop := fun b c => r (p b) (p c)
+    letI : Nonempty W := ⟨⟨Classical.choice ‹Nonempty V›, ⟨0, hx _⟩⟩⟩
+    have hR : IsOriented R :=
+      ⟨fun b => hr.loopless (p b), fun {_ _} hbc => hr.asymmetric hbc⟩
+    obtain ⟨a, ha⟩ := hp W R hR
+    obtain ⟨ef, es⟩ := clone_cardinalities hr x hx a
+    refine ⟨p a, ?_⟩
+    calc
+      _ = (firstNeighbors R a).card := ef.symm
+      _ ≤ (secondNeighbors R a).card := ha
+      _ = _ := es
+  · intro hw V _ _ r hr
+    obtain ⟨i, hi⟩ := hw V r hr (fun _ => 1) (fun _ => by decide)
+    exact ⟨i, by simpa [Finset.sum_const] using hi⟩
+
+theorem notP_of_weighted_gap {V : Type} [Fintype V] [Nonempty V]
+    {r : V → V → Prop} (hr : IsOriented r) (x : V → ℕ)
+    (hx : ∀ i, 0 < x i)
+    (hgap : ∀ i, (secondNeighbors r i).sum x < (firstNeighbors r i).sum x) :
+    ¬ P := by
+  intro hp
+  obtain ⟨i, hi⟩ := P_iff_positive_weights.mp hp V r hr x hx
+  exact (not_lt_of_ge hi) (hgap i)
+
+end Problem
+
+-- from e02/library/l00
+namespace HallPaley
+
+abbrev X := Fin 10
+
+def r (a b : X) : Prop :=
+  (b.val + 11 - a.val) % 11 ∈ ({1, 3, 4, 5, 9} : Finset ℕ)
+
+instance (a b : X) : Decidable (r a b) := by
+  unfold r
+  infer_instance
+
+def F (v : X) : Finset X := Finset.univ.filter (r v)
+
+def ball (U : Finset X) : Finset X := U ∪ U.biUnion F
+
+def H : Finset X := {0, 2, 3, 4, 8}
+
+def tri : Finset X := {0, 3, 8}
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem strict_hall :
+    ∀ v ∈ H, ∀ U ∈ (F v).powerset, U.Nonempty → U ≠ F v →
+      2 * U.card < (ball U).card := by
+  decide
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem cycle_data :
+    r 0 3 ∧ r 3 8 ∧ r 8 0 ∧ tri ⊆ H ∧
+    (∀ v ∈ H, ∀ x ∈ F v, ball ((F v).erase x) = ball (F v)) ∧
+    (∀ w : X, ∃ v ∈ H, w ∈ F v) ∧
+    (2 ∈ H \ tri ∧ 2 * ((F 2) \ tri).card ≤ ((ball ((F 2) \ tri)) \ tri).card) := by
+  decide
+
+end HallPaley
+
+namespace MatchedInterface
+
+open _root_.Problem.Problem
+
+abbrev W (A B : Type) := A ⊕ (B ⊕ B)
+
+def R {A B : Type} (E : A → B → Prop) : W A B → W A B → Prop
+  | .inl a, .inr (.inl b) => E a b
+  | .inr (.inl b), .inr (.inr c) => b = c
+  | .inr (.inr _), .inl _ => True
+  | _, _ => False
+
+def budget {A B : Type} : W A B → ℚ
+  | .inl _ => 0
+  | .inr (.inl _) => 1
+  | .inr (.inr _) => -1
+
+open scoped Classical in
+noncomputable def load {A B : Type} [Fintype A] (E : A → B → Prop)
+    (u : A → ℚ) (b : B) : ℚ :=
+  ∑ a, u a * ((if E a b then (1 : ℤ) else 0) : ℚ)
+
+open scoped Classical in
+theorem source_entry {A B : Type} [Fintype A] [Fintype B] (E : A → B → Prop)
+    (a : A) (t : W A B) :
+    signedNeighbor (R E) (.inl a) t =
+      match t with
+      | .inl _ => 0
+      | .inr (.inl b) => if E a b then 1 else 0
+      | .inr (.inr b) => -(if E a b then 1 else 0) := by
+  classical
+  rcases t with x | (b | b)
+  · simp [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists]
+  · simp [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists]
+  · by_cases h : E a b <;>
+      simp [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists, h]
+
+theorem row_iff_exact_cover {A B : Type} [Fintype A] [Fintype B]
+    (E : A → B → Prop) (u : A → ℚ) :
+    (∀ t : W A B, (∑ a, u a * (signedNeighbor (R E) (.inl a) t : ℚ)) ≤ budget t) ↔
+      ∀ b, load E u b = 1 := by
+  classical
+  have h₁ (b : B) : (∑ a, u a * (signedNeighbor (R E) (.inl a) (.inr (.inl b)) : ℚ))
+      = load E u b := by
+    unfold load
+    apply Finset.sum_congr rfl
+    intro a _
+    by_cases hab : E a b <;> simp [source_entry, hab]
+  have h₂ (b : B) : (∑ a, u a * (signedNeighbor (R E) (.inl a) (.inr (.inr b)) : ℚ))
+      = -load E u b := by
+    unfold load
+    rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro a _
+    by_cases hab : E a b <;> simp [source_entry, hab]
+  constructor
+  · intro h b
+    have hupper := h (.inr (.inl b))
+    have hlower := h (.inr (.inr b))
+    rw [h₁] at hupper
+    rw [h₂] at hlower
+    change load E u b ≤ 1 at hupper
+    change -load E u b ≤ -1 at hlower
+    linarith
+  · intro h t
+    rcases t with a | (b | b)
+    · simp [source_entry, budget]
+    · rw [h₁, h]; exact le_rfl
+    · rw [h₂, h]; exact le_rfl
+
+def splitInc (a : Fin 2) (b : Fin 3) : Prop := a.val = b.val ∨ b = 2
+
+theorem split_infeasible :
+    ¬ ∃ u : Fin 2 → ℚ, ∀ t : W (Fin 2) (Fin 3),
+      (∑ a, u a * (signedNeighbor (R splitInc) (.inl a) t : ℚ)) ≤ budget t := by
+  rintro ⟨u, hu⟩
+  have h := (row_iff_exact_cover splitInc u).mp hu
+  have h₀ := h 0
+  have h₁ := h 1
+  have h₂ := h 2
+  have e00 : splitInc 0 0 := Or.inl rfl
+  have e11 : splitInc 1 1 := Or.inl rfl
+  have e02 : splitInc 0 2 := Or.inr rfl
+  have e12 : splitInc 1 2 := Or.inr rfl
+  have e01 : ¬ splitInc 0 1 := by unfold splitInc; decide
+  have e10 : ¬ splitInc 1 0 := by unfold splitInc; decide
+  simp [load, Fin.sum_univ_two, e00, e11, e02, e12, e01, e10] at h₀ h₁ h₂
+  linarith
+
+theorem triangle_columns {A B : Type} [Fintype A] [Fintype B] (E : A → B → Prop)
+    {a : A} {b : B} (hab : E a b) (t : W A B) :
+    signedNeighbor (R E) (.inl a) t +
+      signedNeighbor (R E) (.inr (.inl b)) t +
+      signedNeighbor (R E) (.inr (.inr b)) t ≤ 0 := by
+  classical
+  rcases t with x | (x | x)
+  · norm_num [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists]
+  · by_cases hax : E a x
+    · have hex : ∃ k, E k x := ⟨a, hax⟩
+      norm_num [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists, hax, hex]
+    · by_cases hex : ∃ k, E k x <;>
+        norm_num [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists, hax, hex]
+  · by_cases hbx : b = x
+    · subst x
+      norm_num [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists, hab]
+    · by_cases hax : E a x <;>
+        norm_num [signedNeighbor, firstNeighbors, secondNeighbors, R, Sum.exists,
+          hbx, Ne.symm hbx, hax]
+
+theorem missing_bound_sharp :
+    let H : Finset (Fin 4) := {1, 2}
+    let S (a b : Fin 4) := (a = 0 ∧ b = 1) ∨ (a = 2 ∧ b = 3)
+    (H.filter (fun c => ¬ S 0 c)).card + (H.filter (fun c => ¬ S c 3)).card = H.card ∧
+      ¬ ∃ c ∈ H, S 0 c ∧ S c 3 := by
+  decide
+
+end MatchedInterface
+
+
+
+end Problem

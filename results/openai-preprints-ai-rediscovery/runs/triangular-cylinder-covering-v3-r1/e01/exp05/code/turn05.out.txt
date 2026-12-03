@@ -1,0 +1,218 @@
+Submitted.lean:132:39: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.153
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:172:15: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:172:15: warning: Unused tactic linter: `abel` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:209:4: error: linarith failed to find a contradiction
+case false
+ι : Type
+inst✝ : Fintype ι
+p : Space
+v : ι → Space
+hv : ∀ (i : ι), inner ℝ (v i) (v i) = 1
+a d : ι → ℝ
+hd : ∀ (i : ι), 0 < d i
+step : ι → Bool → Space := fun j k => if k = true then d j • v j else 0
+cost : ι → Bool → ℝ := fun j k => if k = true then (2 * a j + d j) * d j else 0
+X : (ι → Bool) → Space := fun e => p + ∑ j, step j (e j)
+Y : (ι → Bool) → ℝ := fun e => ∑ j, cost j (e j)
+E : (ι → Bool) → ℝ := fun e => inner ℝ (X e) (X e) - Y e
+e : ι → Bool
+left✝ : e ∈ Finset.univ
+hmax : ∀ x' ∈ Finset.univ, E x' ≤ E e
+i : ι
+hlo : a i < inner ℝ (v i) (X e)
+hhi : inner ℝ (v i) (X e) < a i + d i
+hX : ∀ (k : Bool), X (Function.update e i k) = X e + (step i k - step i (e i))
+hY : ∀ (k : Bool), Y (Function.update e i k) = Y e + (cost i k - cost i (e i))
+cmp :
+  ∀ (k : Bool),
+    inner ℝ (X e + (step i k - step i (e i))) (X e + (step i k - step i (e i))) - (Y e + (cost i k - cost i (e i))) ≤
+      inner ℝ (X e) (X e) - Y e
+he : e i = false
+H : ‖X e + d i • v i‖ ^ 2 ≤ ‖X e‖ ^ 2 - Y e + (Y e + (2 * a i + d i) * d i)
+⊢ False
+failed
+Submitted.lean:215:4: error: linarith failed to find a contradiction
+case true
+ι : Type
+inst✝ : Fintype ι
+p : Space
+v : ι → Space
+hv : ∀ (i : ι), inner ℝ (v i) (v i) = 1
+a d : ι → ℝ
+hd : ∀ (i : ι), 0 < d i
+step : ι → Bool → Space := fun j k => if k = true then d j • v j else 0
+cost : ι → Bool → ℝ := fun j k => if k = true then (2 * a j + d j) * d j else 0
+X : (ι → Bool) → Space := fun e => p + ∑ j, step j (e j)
+Y : (ι → Bool) → ℝ := fun e => ∑ j, cost j (e j)
+E : (ι → Bool) → ℝ := fun e => inner ℝ (X e) (X e) - Y e
+e : ι → Bool
+left✝ : e ∈ Finset.univ
+hmax : ∀ x' ∈ Finset.univ, E x' ≤ E e
+i : ι
+hlo : a i < inner ℝ (v i) (X e)
+hhi : inner ℝ (v i) (X e) < a i + d i
+hX : ∀ (k : Bool), X (Function.update e i k) = X e + (step i k - step i (e i))
+hY : ∀ (k : Bool), Y (Function.update e i k) = Y e + (cost i k - cost i (e i))
+cmp :
+  ∀ (k : Bool),
+    inner ℝ (X e + (step i k - step i (e i))) (X e + (step i k - step i (e i))) - (Y e + (cost i k - cost i (e i))) ≤
+      inner ℝ (X e) (X e) - Y e
+he : e i = true
+H : ‖X e + -(d i • v i)‖ ^ 2 ≤ ‖X e‖ ^ 2 - Y e + (Y e + -((2 * a i + d i) * d i))
+⊢ False
+failed
+Submitted.lean:207:26: warning: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:207:42: warning: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:207:59: warning: This simp argument is unused:
+  inner_sub_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:207:75: warning: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, real_inner_smul_left,
+    real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:208:6: warning: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_right,
+    real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:208:28: warning: This simp argument is unused:
+  real_inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:208:51: warning: This simp argument is unused:
+  real_inner_comm (X e) (v i)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:208:80: warning: This simp argument is unused:
+  hv i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left,
+    real_inner_smul_right, real_inner_comm (X e) (v i)] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:212:26: warning: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:212:42: warning: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_sub_left, inner_sub_right, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:212:59: warning: This simp argument is unused:
+  inner_sub_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_right, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:212:75: warning: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_neg_left, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:6: warning: This simp argument is unused:
+  inner_neg_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_right,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:22: warning: This simp argument is unused:
+  inner_neg_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
+    real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:39: warning: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
+    inner_neg_right, real_inner_smul_right, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:213:61: warning: This simp argument is unused:
+  real_inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
+    inner_neg_right, real_inner_smul_left, real_inner_comm (X e) (v i), hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:214:6: warning: This simp argument is unused:
+  real_inner_comm (X e) (v i)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
+    inner_neg_right, real_inner_smul_left, real_inner_smul_right, hv i] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:214:35: warning: This simp argument is unused:
+  hv i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [step, cost, he, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, inner_neg_left,
+    inner_neg_right, real_inner_smul_left, real_inner_smul_right, real_inner_comm (X e) (v i)] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

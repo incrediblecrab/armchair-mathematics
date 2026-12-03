@@ -1,0 +1,51 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:513:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.546 (((fun x => ?m.552) * id) ⁻¹' W)
+in the target expression
+  volume ((fun t => (a - b) * t) ⁻¹' W) = ENNReal.ofReal |(a - b)⁻¹| * volume V
+
+case pos
+a b : ℝ
+hab : a - b ≠ 0
+U V : Set ℝ
+hU : MeasurableSet U
+hV : MeasurableSet V
+S : Set (ℝ × ℝ) := {w | w.2 ∈ U ∧ w.2 + (a - b) * w.1 ∈ V}
+hS : MeasurableSet S
+ht : ∀ (t : ℝ), {z | z - a * t ∈ U ∧ z - b * t ∈ V} = (fun z => z + -(a * t)) ⁻¹' Prod.mk t ⁻¹' S
+x : ℝ
+hx : x ∈ U
+W : Set ℝ := (fun z => z + x) ⁻¹' V
+hW : MeasurableSet W
+he : (fun t => (t, x)) ⁻¹' S = (fun t => (a - b) * t) ⁻¹' W
+⊢ volume ((fun t => (a - b) * t) ⁻¹' W) = ENNReal.ofReal |(a - b)⁻¹| * volume V
+[exit 1]

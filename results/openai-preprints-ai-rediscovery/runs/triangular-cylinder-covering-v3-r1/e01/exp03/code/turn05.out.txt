@@ -1,0 +1,28 @@
+Submitted.lean:71:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:71:58: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:4: error: linarith failed to find a contradiction
+w v : ℝ → ℝ
+cw : Continuous w
+cv : Continuous v
+hw : ConcaveOn ℝ (Icc 0 1) w
+hv : ConcaveOn ℝ (Icc 0 1) v
+h0 : 0 ≤ w 0
+h1 : 0 ≤ w 1
+hm : v (1 / 2) = w (1 / 2)
+A : ℝ → ℝ := fun t => w t + w (1 - t)
+cA : Continuous A
+cr : Continuous fun t => A (1 / 2 - t)
+cV : Continuous fun t => v t + v (1 - t)
+t : ℝ
+ht : t ∈ Icc 0 (1 / 2)
+h : 4 * t * w (1 / 2) ≤ w t + w (1 - t) ∧ v t + v (1 - t) ≤ 2 * w (1 / 2)
+ht' : 1 / 2 - t ∈ Icc 0 (1 / 2)
+h' : 4 * (1 / 2 - t) * w (1 / 2) ≤ w (1 / 2 - t) + w (1 - (1 / 2 - t))
+a✝ : ((fun t => w t + w (1 - t)) + fun t => w (1 / 2 - t) + w (1 - (1 / 2 - t))) t < v t + v (1 - t)
+⊢ False
+failed
+[exit 1]

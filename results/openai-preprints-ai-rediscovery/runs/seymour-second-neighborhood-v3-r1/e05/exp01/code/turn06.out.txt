@@ -1,0 +1,65 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:272:4: error: unsolved goals
+n : ℕ
+M B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ
+hMB : M * B = 1
+hadj : M.adjugate = M.det • B
+T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ := M.updateRow 0 (Pi.single 0 1)
+hs : T.submatrix Fin.succ (Fin.succAbove 0) = M.submatrix Fin.succ Fin.succ
+⊢ Function.update M 0 (Pi.single 0 1) 0 0 * (M.submatrix Fin.succ Fin.succ).det = (M.submatrix Fin.succ Fin.succ).det
+Submitted.lean:274:4: error: unsolved goals
+case h₀
+n : ℕ
+M B : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ
+hMB : M * B = 1
+hadj : M.adjugate = M.det • B
+T : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ := M.updateRow 0 (Pi.single 0 1)
+hs : T.submatrix Fin.succ (Fin.succAbove 0) = M.submatrix Fin.succ Fin.succ
+j : Fin (n + 1)
+a✝ : j ∈ Finset.univ
+hj : j ≠ 0
+⊢ Function.update M 0 (Pi.single 0 1) 0 j = 0 ∨
+    ((of (Function.update M 0 (Pi.single 0 1))).submatrix Fin.succ j.succAbove).det = 0
+Submitted.lean:275:33: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, Matrix.updateRow, hj, Ne.symm hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:275:54: warning: This simp argument is unused:
+  Ne.symm hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, Matrix.updateRow, Pi.single_apply, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,57 @@
+Submitted.lean:43:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.exists_measurable_le_rnDeriv`
+Submitted.lean:44:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.rnDeriv_le_one`
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.rnDeriv_le_rnDeriv`
+MeasureTheory.Measure.rnDeriv_self.{u_1} {α : Type u_1} {m : MeasurableSpace α} (μ : Measure α) [SigmaFinite μ] :
+  μ.rnDeriv μ =ᵐ[μ] fun x => 1
+MeasureTheory.Measure.withDensity_rnDeriv_eq.{u_1} {α : Type u_1} {m : MeasurableSpace α} (μ ν : Measure α)
+  [μ.HaveLebesgueDecomposition ν] (h : μ ≪ ν) : ν.withDensity (μ.rnDeriv ν) = μ
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_withDensity_eq_integral_toReal_smul₀`
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_withDensity_eq_integral_toReal_smul`
+MeasureTheory.integrable_withDensity_iff_integrable_smul.{u_1, u_8} {α : Type u_1} {m : MeasurableSpace α}
+  {μ : Measure α} {E : Type u_8} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : α → NNReal} (hf : Measurable f)
+  {g : α → E} : Integrable g (μ.withDensity fun x => ↑(f x)) ↔ Integrable (fun x => f x • g x) μ
+MeasureTheory.integrable_withDensity_iff_integrable_smul₀.{u_1, u_8} {α : Type u_1} {m : MeasurableSpace α}
+  {μ : Measure α} {E : Type u_8} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : α → NNReal} (hf : AEMeasurable f μ)
+  {g : α → E} : Integrable g (μ.withDensity fun x => ↑(f x)) ↔ Integrable (fun x => f x • g x) μ
+MeasureTheory.Measure.eq_of_le_of_measure_univ_eq.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ ν : Measure α}
+  [IsFiniteMeasure μ] (hμν : μ ≤ ν) (h_univ : μ univ = ν univ) : μ = ν
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.le_restrict`
+MeasureTheory.Measure.restrict_eq_self_of_ae_mem.{u_2} {α : Type u_2} {_m0 : MeasurableSpace α} ⦃s : Set α⦄
+  ⦃μ : Measure α⦄ (hs : ∀ᵐ (x : α) ∂μ, x ∈ s) : μ.restrict s = μ
+MeasureTheory.integral_mono_measure.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [OrderClosedTopology E] {f : α → E} {ν : Measure α} (hle : μ ≤ ν) (hf : 0 ≤ᵐ[ν] f) (hfi : Integrable f ν) :
+  ∫ (a : α), f a ∂μ ≤ ∫ (a : α), f a ∂ν
+MeasureTheory.integral_map.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {β : Type u_6} [MeasurableSpace β] {φ : α → β} (hφ : AEMeasurable φ μ)
+  {f : β → G} (hfm : AEStronglyMeasurable f (Measure.map φ μ)) : ∫ (y : β), f y ∂Measure.map φ μ = ∫ (x : α), f (φ x) ∂μ
+MeasureTheory.Integrable.of_bound.{u_1, u_5} {α : Type u_1} {E : Type u_5} {mα : MeasurableSpace α}
+  [NormedAddCommGroup E] {μ : Measure α} [IsFiniteMeasure μ] {f : α → E} (hf : AEStronglyMeasurable f μ) (C : ℝ)
+  (hfC : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ C) : Integrable f μ
+MeasureTheory.Measure.ext_of_charFun.{u_3} {E : Type u_3} [MeasurableSpace E] {μ ν : Measure E} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E] [IsFiniteMeasure μ]
+  [IsFiniteMeasure ν] (h : charFun μ = charFun ν) : μ = ν
+MeasureTheory.Measure.ext_of_charFunDual.{u_2} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {mE : MeasurableSpace E} [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E] {μ ν : Measure E}
+  [IsFiniteMeasure μ] [IsFiniteMeasure ν] (h : charFunDual μ = charFunDual ν) : μ = ν
+MeasureTheory.charFun_apply.{u_2} {E : Type u_2} {mE : MeasurableSpace E} {μ : Measure E} [Inner ℝ E] (t : E) :
+  charFun μ t = ∫ (x : E), Complex.exp (↑(inner ℝ x t) * Complex.I) ∂μ
+MeasureTheory.charFunDual_apply.{u_2} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] {mE : MeasurableSpace E}
+  {μ : Measure E} (L : StrongDual ℝ E) : charFunDual μ L = ∫ (v : E), Complex.exp (↑(L v) * Complex.I) ∂μ
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.charFun_map`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.charFun_map_eq`
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_map_eq`
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown identifier `ProbabilityTheory.cramerWold`
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown identifier `ProbabilityTheory.cramer_wold`
+MeasureTheory.integral_eq_zero_iff_of_nonneg_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.ae_restrict_mem.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) : ∀ᵐ (x : α) ∂μ.restrict s, x ∈ s
+MeasureTheory.Measure.restrict_mono.{u_2} {α : Type u_2} {_m0 : MeasurableSpace α} ⦃s s' : Set α⦄ (hs : s ⊆ s')
+  ⦃μ ν : Measure α⦄ (hμν : μ ≤ ν) : μ.restrict s ≤ ν.restrict s'
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.setIntegral_const.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {s : Set X} {μ : Measure X} [CompleteSpace E] (c : E) : ∫ (x : X) in s, c ∂μ = μ.real s • c
+MeasureTheory.integral_congr_ae.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G} (h : f =ᵐ[μ] g) : ∫ (a : α), f a ∂μ = ∫ (a : α), g a ∂μ
+[exit 1]

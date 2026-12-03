@@ -1,0 +1,37 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MeasureTheory.Measure.map_prod_map.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {f : α → β} {g : γ → δ} (μa : Measure α)
+  (μc : Measure γ) [SFinite μa] [SFinite μc] (hf : Measurable f) (hg : Measurable g) :
+  (Measure.map f μa).prod (Measure.map g μc) = Measure.map (Prod.map f g) (μa.prod μc)
+Submitted.lean:440:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.prod_map_map`
+MeasureTheory.Measure.prod_smul_left.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {ν : Measure β} [SFinite ν] {μ : Measure α} {R : Type u_4} [SMul R ENNReal]
+  [IsScalarTower R ENNReal ENNReal] (c : R) : (c • μ).prod ν = c • μ.prod ν
+Submitted.lean:442:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.smul_prod`
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+MeasureTheory.Measure.map_mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ ν : Measure α} {f : α → β} (h : μ ≤ ν) (hf : Measurable f) :
+  Measure.map f μ ≤ Measure.map f ν
+MeasureTheory.Measure.map_map.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {mγ : MeasurableSpace γ} {μ : Measure α} {g : β → γ} {f : α → β} (hg : Measurable g)
+  (hf : Measurable f) : Measure.map g (Measure.map f μ) = Measure.map (g ∘ f) μ
+Submitted.lean:446:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.map_prod_mk_left`
+MeasureTheory.tendsto_integral_of_dominated_convergence.{u_1, u_3} {α : Type u_1} {G : Type u_3} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {F : ℕ → α → G} {f : α → G} (bound : α → ℝ)
+  (F_measurable : ∀ (n : ℕ), AEStronglyMeasurable (F n) μ) (bound_integrable : Integrable bound μ)
+  (h_bound : ∀ (n : ℕ), ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a)
+  (h_lim : ∀ᵐ (a : α) ∂μ, Filter.Tendsto (fun n => F n a) Filter.atTop (nhds (f a))) :
+  Filter.Tendsto (fun n => ∫ (a : α), F n a ∂μ) Filter.atTop (nhds (∫ (a : α), f a ∂μ))
+[exit 1]

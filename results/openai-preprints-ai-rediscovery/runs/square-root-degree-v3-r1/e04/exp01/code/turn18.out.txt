@@ -1,0 +1,39 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:583:34: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+s : Finset ι
+i : ι
+c : ℝ := if i ∈ s then 1 - m ^ 2 else 0
+h : ∀ (j : ι), ∑ b, law m b * (factor s j b * mark m i j b) = (if j ∈ s.erase i then m else 1) * if j = i then c else 1
+⊢ m ^ {x | ¬x = i ∧ x ∈ s}.card = m ^ (s.erase i).card ∨ c = 0
+Submitted.lean:588:0: warning: automatically included section variable(s) unused in theorem `Problem.FixedResponse.fourier_kernel`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:616:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:642:4: error: Type mismatch: After simplification, term
+  char_mean m ∅
+ has type
+  @Eq ℝ (expect m (character ∅)) 1
+but is expected to have type
+  @Eq ℝ (expect m fun x => 1) 1
+[exit 1]

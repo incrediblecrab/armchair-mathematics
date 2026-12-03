@@ -1,0 +1,39 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:431:38: error: Application type mismatch: The argument
+  hpos
+has type
+  0 ≤ᵐ[ν] fun x => M - f x
+but is expected to have type
+  0 ≤ᵐ[τ] ?m.105
+in the application
+  integral_mono_measure hle hpos
+Submitted.lean:432:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : α), ?m.136 - f a ∂ν
+in the target expression
+  ∫ (a : α), ((fun x => M) - f) a ∂ν ≤ ∫ (a : α), ((fun x => M) - f) a ∂τ
+
+α : Type u_1
+inst✝² : MeasurableSpace α
+ν τ : Measure α
+inst✝¹ : IsFiniteMeasure ν
+inst✝ : IsFiniteMeasure τ
+hle : ν ≤ τ
+f : α → ℝ
+M : ℝ
+hi : Integrable f τ
+hb : ∀ᵐ (x : α) ∂ν, f x ≤ M
+hpos : 0 ≤ᵐ[ν] fun x => M - f x
+h : ∫ (a : α), ((fun x => M) - f) a ∂ν ≤ ∫ (a : α), ((fun x => M) - f) a ∂τ
+⊢ ∫ (x : α), f x ∂τ - ∫ (x : α), f x ∂ν ≤ M * ((τ univ).toReal - (ν univ).toReal)
+[exit 1]

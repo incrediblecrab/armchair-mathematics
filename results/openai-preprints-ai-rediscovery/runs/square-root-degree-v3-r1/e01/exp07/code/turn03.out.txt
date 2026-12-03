@@ -1,0 +1,31 @@
+Submitted.lean:76:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:76:64: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+i : ι
+⊢ (average fun x => f x * sign (x i)) = sorry ()
+Submitted.lean:94:2: error: linarith failed to find a contradiction
+case h1
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i : ι
+f : Cube ι → ℝ
+h :
+  average (cqPin i false f) + -average (cqPin i true f) =
+    (average fun x => f x * sign (x i)) + average fun x => f x * sign (x i)
+h0 : (cqPin i false fun x => f x * sign (x i)) = cqPin i false f
+h1 : (cqPin i true fun x => f x * sign (x i)) = fun x => -cqPin i true f x
+hn : ∀ (u : Cube ι → ℝ), (average fun x => -u x) = -average u
+a✝ : 2 * sorry < average (cqPin i false f) - average (cqPin i true f)
+⊢ False
+failed
+Submitted.lean:104:2: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:96:8: warning: declaration uses `sorry`
+[exit 1]

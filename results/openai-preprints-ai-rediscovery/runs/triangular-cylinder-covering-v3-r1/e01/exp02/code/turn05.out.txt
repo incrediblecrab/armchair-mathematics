@@ -1,0 +1,17 @@
+Submitted.lean:84:16: error: unexpected token 'then'; expected term
+Submitted.lean:103:62: error: Tactic `decide` failed for proposition
+  ∀ (t : Tile), ∑ j, (datum j).1 * hits j t ≤ capacity t
+because its `Decidable` instance
+  Fintype.decidableForallFintype
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    (∑ j, (datum j).1 * hits j ↑⟨((fun i => i) ⟨0, ⋯⟩, (fun i => i) ⟨0, ⋯⟩, (fun i => i) ⟨0, ⋯⟩, false), ⋯⟩).ble
+      (capacity ↑⟨((fun i => i) ⟨0, ⋯⟩, (fun i => i) ⟨0, ⋯⟩, (fun i => i) ⟨0, ⋯⟩, false), ⋯⟩),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+[exit 1]

@@ -1,0 +1,71 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:175:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:181:4: error: Tactic `assumption` failed
+
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+v x : V
+hx : x ∈ firstNeighbors r v
+hn : x ∉ redundant r v
+b : V
+hb : b ∈ secondNeighbors r v
+huniq : ∀ (a : V), a ≠ x → r v a → ¬r a b
+hu : ∀ (a : V), r v a → r a b → a = x
+⊢ ∃ a, r v a ∧ r a b
+Submitted.lean:171:69: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+v x : V
+hx : x ∈ firstNeighbors r v
+hn : x ∉ redundant r v
+b : V
+hb : b ∈ secondNeighbors r v
+huniq : ∀ (a : V), a ≠ x → r v a → ¬r a b
+hu : ∀ (a : V), r v a → r a b → a = x
+hp : ∃ a, r v a ∧ r a b
+⊢ ∃ b ∈ secondNeighbors r v, r x b ∧ ∀ (a : V), r v a → r a b → a = x
+Submitted.lean:181:79: error: unexpected token 'at'; expected command
+Submitted.lean:217:6: error: Type mismatch: After simplification, term
+  have this := ⟨hne, ⟨hn, Exists.intro u ⟨hvu, hux⟩⟩⟩;
+  this
+ has type
+  x ≠ v ∧ ¬r v x ∧ ∃ a, r v a ∧ r a x
+but is expected to have type
+  x ∈ ↑{w | w ≠ v ∧ ¬r v w ∧ ∃ u, r v u ∧ r u w}
+[exit 1]

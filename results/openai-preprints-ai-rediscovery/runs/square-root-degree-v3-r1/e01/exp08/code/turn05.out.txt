@@ -1,0 +1,72 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:63:2: error: unsolved goals
+case pos.false
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+i : ι
+s t : Finset ι
+hi : i ∉ t
+hs : i ∉ s
+x : Cube ι
+a✝ : x ∈ Finset.univ
+hx : ∀ k ∈ t, x k = false
+h : x i = false
+⊢ (if ∀ a ∈ t, x a = false then (f x * ∏ x_1 ∈ s, if x x_1 = true then -1 else 1) * 2 else 0) =
+    (if ∀ a ∈ t, x a = false then f x * ∏ x_1 ∈ s, if x x_1 = true then -1 else 1 else 0) * 2
+
+case pos.true
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+i : ι
+s t : Finset ι
+hi : i ∉ t
+hs : i ∉ s
+x : Cube ι
+a✝ : x ∈ Finset.univ
+hx : ∀ k ∈ t, x k = false
+h : x i = true
+⊢ 0 =
+    (if ∀ a ∈ t, x a = false then f x * ∏ x_1 ∈ s, if x x_1 = true then -1 else 1 else 0) +
+      if ∀ a ∈ t, x a = false then -(f x * ∏ x_1 ∈ s, if x x_1 = true then -1 else 1) else 0
+Submitted.lean:64:12: warning: This simp argument is unused:
+  Finset.forall_mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx, h, character, hs, sign, two_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:64:38: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.forall_mem_insert, h, character, hs, sign, two_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:65:10: warning: This simp argument is unused:
+  Finset.forall_mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:97:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

@@ -1,0 +1,108 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:547:27: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [factor, character]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:559:2: error: Type mismatch: After simplification, term
+  tensor m (factor s)
+ has type
+  (expect m fun x => character s x) = ∏ i, (law m true * factor s i true + law m false * factor s i false)
+but is expected to have type
+  expect m (character s) = m ^ s.card
+Submitted.lean:558:34: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [law, sign, factor, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:34: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+s : Finset ι
+i : ι
+c : ℝ := if i ∈ s then 1 - m ^ 2 else 0
+h : ∀ (j : ι), ∑ b, law m b * (factor s j b * mark m i j b) = (if j ∈ s.erase i then m else 1) * if j = i then c else 1
+⊢ ∏ j, (law m true * (factor s j true * mark m i j true) + law m false * (factor s j false * mark m i j false)) =
+    m ^ (s.erase i).card * c
+Submitted.lean:570:36: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [law, factor, mark, sign, c, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:571:36: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [law, factor, mark, sign, e, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:43: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.prod_mul_distrib, Finset.prod_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:46: warning: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Finset.prod_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:576:71: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Finset.prod_mul_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:579:0: warning: automatically included section variable(s) unused in theorem `Problem.FixedResponse.fourier_kernel`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:601:51: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+x : Cube ι
+hc : ↑(Fintype.card (Cube ι)) = 2 ^ Fintype.card ι
+⊢ (2 ^ Fintype.card ι)⁻¹ * (f x * 2 ^ Fintype.card ι) = f x
+Submitted.lean:608:13: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.mul_sum, fourier_kernel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:609:8: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

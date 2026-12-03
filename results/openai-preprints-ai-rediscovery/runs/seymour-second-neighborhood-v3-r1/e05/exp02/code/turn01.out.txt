@@ -1,0 +1,96 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Matrix.vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : n → α
+Matrix.vecMul_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v}
+  [NonUnitalCommSemiring α] [Fintype m] [Fintype n] (A : Matrix m n α) (B : Matrix m o α) (x : n → α) :
+  Matrix.vecMul (A.mulVec x) B = Matrix.vecMul x (A.transpose * B)
+Matrix.vecMul_vecMul.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype m] (v : m → α) (M : Matrix m n α) (N : Matrix n o α) :
+  Matrix.vecMul (Matrix.vecMul v M) N = Matrix.vecMul v (M * N)
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M.mulVec (N.mulVec v) = (M * N).mulVec v
+Matrix.vecMulLinear.{u_1, u_3, u_4} {R : Type u_1} [Semiring R] {m : Type u_3} {n : Type u_4} [Fintype m]
+  (M : Matrix m n R) : (m → R) →ₗ[R] n → R
+Matrix.toLin'.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [DecidableEq n]
+  [Fintype n] : Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R
+Matrix.vecMul_injective_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : (Function.Injective fun v => Matrix.vecMul v A) ↔ IsUnit A
+Matrix.mulVec_injective_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : Function.Injective A.mulVec ↔ IsUnit A
+Matrix.vecMul_injective_iff.{u_1, u_3, u_4} {R : Type u_1} [Semiring R] {m : Type u_3} {n : Type u_4} [Fintype m]
+  {M : Matrix m n R} : (Function.Injective fun v => Matrix.vecMul v M) ↔ LinearIndependent R M.row
+Matrix.mulVec_injective_iff.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [Fintype n]
+  {M : Matrix m n R} : Function.Injective M.mulVec ↔ LinearIndependent R M.col
+Matrix.det_ne_zero_of_left_inverse.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  {A B : Matrix n n α} [Nontrivial α] (h : B * A = 1) : A.det ≠ 0
+Matrix.isUnit_iff_isUnit_det.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  (A : Matrix n n α) : IsUnit A ↔ IsUnit A.det
+Matrix.isUnit_transpose.{u_2, u_3} {n : Type u_2} {α : Type u_3} [Fintype n] [DecidableEq n] [CommSemiring α]
+  (A : Matrix n n α) : IsUnit A.transpose ↔ IsUnit A
+Matrix.vecMul_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype n]
+  (A : Matrix m n α) (x : n → α) : Matrix.vecMul x A.transpose = A.mulVec x
+Matrix.mulVec_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype m]
+  (A : Matrix m n α) (x : m → α) : A.transpose.mulVec x = Matrix.vecMul x A
+Matrix.mul_nonsing_inv.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A * A⁻¹ = 1
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+Matrix.vecMul_sub.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocRing α] [Fintype m]
+  (A B : Matrix m n α) (x : m → α) : Matrix.vecMul x (A - B) = Matrix.vecMul x A - Matrix.vecMul x B
+Matrix.sub_vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocRing α] [Fintype m]
+  (A : Matrix m n α) (x y : m → α) : Matrix.vecMul (x - y) A = Matrix.vecMul x A - Matrix.vecMul y A
+Matrix.neg_vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocRing α] [Fintype m]
+  (v : m → α) (A : Matrix m n α) : Matrix.vecMul (-v) A = -Matrix.vecMul v A
+Matrix.one_vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonAssocSemiring α] [Fintype m]
+  (A : Matrix m n α) : Matrix.vecMul 1 A = ∑ i, A i
+Matrix.one_mulVec.{v, u_2} {m : Type u_2} {α : Type v} [NonAssocSemiring α] [Fintype m] [DecidableEq m] (v : m → α) :
+  Matrix.mulVec 1 v = v
+Matrix.single_vecMul.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} [Fintype m] [DecidableEq m]
+  [NonUnitalNonAssocSemiring R] (M : Matrix m n R) (i : m) (x : R) : Matrix.vecMul (Pi.single i x) M = x • M.row i
+Submitted.lean:222:7: error(lean.unknownIdentifier): Unknown constant `Matrix.vecMul_single`
+Matrix.vecMul_eq_sum.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : Matrix.vecMul v M = ∑ i, v i • M i
+Matrix.vecMul_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) (i : n) : Matrix.vecMul v M i = v ⬝ᵥ M.col i
+Matrix.mulVec_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (M : Matrix m n α) (v : n → α) (i : m) : M.mulVec v i = M.row i ⬝ᵥ v
+LinearMap.injective_iff_surjective_of_finrank_eq_finrank.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K]
+  [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V]
+  [FiniteDimensional K V₂] (H : Module.finrank K V = Module.finrank K V₂) {f : V →ₗ[K] V₂} :
+  Function.Injective ⇑f ↔ Function.Surjective ⇑f
+LinearMap.injective_iff_surjective.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {f : V →ₗ[K] V} : Function.Injective ⇑f ↔ Function.Surjective ⇑f
+LinearMap.ker_eq_bot.{u_1, u_2, u_5, u_7} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_7} [Ring R]
+  [Ring R₂] [AddCommGroup M] [AddCommGroup M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ Function.Injective ⇑f
+Pi.single_apply.{u_1, u_9} {ι : Type u_1} [DecidableEq ι] {M : Type u_9} [Zero M] (i : ι) (x : M) (i' : ι) :
+  Pi.single i x i' = if i' = i then x else 0
+[exit 1]

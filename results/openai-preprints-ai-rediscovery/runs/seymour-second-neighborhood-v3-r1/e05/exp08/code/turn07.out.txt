@@ -1,0 +1,90 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:295:2: error: unsolved goals
+case inl
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+a : A
+b : B
+hab : E a b
+x : A
+⊢ 0 < if Sum.inl x = Sum.inr (Sum.inl b) then 0 else 1
+Submitted.lean:297:4: error: unsolved goals
+case pos
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+a : A
+b : B
+hab : E a b
+x : B
+hax : E a x
+hex : ∃ k, E k x
+⊢ 1 ≤ if Sum.inl x = Sum.inr b then 0 else 1
+Submitted.lean:299:4: error: unsolved goals
+case pos
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+a : A
+b : B
+hab : E a b
+x : B
+hax : ¬E a x
+hex : ∃ k, E k x
+⊢ 0 ≤ if Sum.inl x = Sum.inr b then 0 else 1
+Submitted.lean:302:4: error: unsolved goals
+case pos
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+a : A
+b : B
+hab : E a b
+⊢ 0 < if Sum.inr (Sum.inr b) = Sum.inl a then 0 else 1
+Submitted.lean:304:4: error: unsolved goals
+case pos
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+a : A
+b : B
+hab : E a b
+x : B
+hbx : ¬b = x
+hax : E a x
+⊢ 0 ≤ if Sum.inr (Sum.inr x) = Sum.inl a then 0 else 1
+[exit 1]

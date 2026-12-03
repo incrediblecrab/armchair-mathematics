@@ -1,0 +1,50 @@
+Submitted.lean:51:6: error: `simp` made no progress
+Submitted.lean:51:6: error: `simp` made no progress
+Submitted.lean:51:6: error: `simp` made no progress
+Submitted.lean:63:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv f y
+in the target expression
+  DifferentiableWithinAt ℝ f (interior (Icc 0 (Real.pi / 4))) y
+
+case hf'
+x : ℝ
+hx0 : 0 ≤ x
+hxp : x ≤ Real.pi
+f : ℝ → ℝ := fun y => Real.pi / 4 - y + Real.sin y * Real.cos y - Real.cos y ^ 2
+df : ∀ (y : ℝ), HasDerivAt f (2 * Real.sin y * (Real.cos y - Real.sin y)) y
+cont : Continuous f
+hfac : ∀ (y : ℝ), Real.sin (Real.pi / 4 - y) = √2 / 2 * (Real.cos y - Real.sin y)
+hp : 0 < √2 / 2
+p : 0 < Real.pi
+y : ℝ
+hy : y ∈ interior (Icc 0 (Real.pi / 4))
+h : y ∈ Icc 0 (Real.pi / 4)
+⊢ DifferentiableWithinAt ℝ f (interior (Icc 0 (Real.pi / 4))) y
+Submitted.lean:76:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv f y
+in the target expression
+  DifferentiableWithinAt ℝ f (interior (Icc (Real.pi / 4) Real.pi)) y
+
+case hf'
+x : ℝ
+hx0 : 0 ≤ x
+hxp : x ≤ Real.pi
+f : ℝ → ℝ := fun y => Real.pi / 4 - y + Real.sin y * Real.cos y - Real.cos y ^ 2
+df : ∀ (y : ℝ), HasDerivAt f (2 * Real.sin y * (Real.cos y - Real.sin y)) y
+cont : Continuous f
+hfac : ∀ (y : ℝ), Real.sin (Real.pi / 4 - y) = √2 / 2 * (Real.cos y - Real.sin y)
+hp : 0 < √2 / 2
+p : 0 < Real.pi
+left : MonotoneOn f (Icc 0 (Real.pi / 4))
+y : ℝ
+hy : y ∈ interior (Icc (Real.pi / 4) Real.pi)
+h : y ∈ Icc (Real.pi / 4) Real.pi
+⊢ DifferentiableWithinAt ℝ f (interior (Icc (Real.pi / 4) Real.pi)) y
+Submitted.lean:51:12: warning: This simp argument is unused:
+  id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

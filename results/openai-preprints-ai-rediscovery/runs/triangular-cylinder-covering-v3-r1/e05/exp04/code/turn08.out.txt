@@ -1,0 +1,80 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:515:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:534:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:534:17: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:554:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : Ω), ((fun x => ?m.178) + B y) a + ?g a ∂?m.172
+in the target expression
+  ∫⁻ (z : Ω), A x y + B y z + C x z ∂μ = A x y + ∫⁻ (z : Ω), B y z ∂μ + ∫⁻ (z : Ω), C x z ∂μ
+
+Ω : Type u_1
+inst✝¹ : MeasurableSpace Ω
+μ : Measure Ω
+inst✝ : IsProbabilityMeasure μ
+A B C : Ω → Ω → ℝ≥0∞
+L : ℝ≥0∞
+hA : Measurable (Function.uncurry A)
+hB : Measurable (Function.uncurry B)
+h : ∀ (x y z : Ω), L ≤ A x y + B y z + C x z
+hAx : ∀ (x : Ω), Measurable (A x)
+hBy : ∀ (y : Ω), Measurable (B y)
+x y : Ω
+⊢ ∫⁻ (z : Ω), A x y + B y z + C x z ∂μ = A x y + ∫⁻ (z : Ω), B y z ∂μ + ∫⁻ (z : Ω), C x z ∂μ
+Submitted.lean:572:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : Ω), ((fun x => ∫⁻ (y : Ω), A x y ∂μ) + fun x => ?m.346) a + ?g a ∂?m.332
+in the target expression
+  ∫⁻ (x : Ω), ∫⁻ (y : Ω), A x y ∂μ + ∫⁻ (y : Ω), ∫⁻ (z : Ω), B y z ∂μ ∂μ + ∫⁻ (z : Ω), C x z ∂μ ∂μ =
+    ∫⁻ (x : Ω), ∫⁻ (y : Ω), A x y ∂μ ∂μ + ∫⁻ (y : Ω), ∫⁻ (z : Ω), B y z ∂μ ∂μ + ∫⁻ (x : Ω), ∫⁻ (z : Ω), C x z ∂μ ∂μ
+
+Ω : Type u_1
+inst✝¹ : MeasurableSpace Ω
+μ : Measure Ω
+inst✝ : IsProbabilityMeasure μ
+A B C : Ω → Ω → ℝ≥0∞
+L : ℝ≥0∞
+hA : Measurable (Function.uncurry A)
+hB : Measurable (Function.uncurry B)
+h : ∀ (x y z : Ω), L ≤ A x y + B y z + C x z
+hAx : ∀ (x : Ω), Measurable (A x)
+hBy : ∀ (y : Ω), Measurable (B y)
+h₁ : ∀ (x y : Ω), L ≤ A x y + ∫⁻ (z : Ω), B y z ∂μ + ∫⁻ (z : Ω), C x z ∂μ
+h₂ : ∀ (x : Ω), L ≤ ∫⁻ (y : Ω), A x y ∂μ + ∫⁻ (y : Ω), ∫⁻ (z : Ω), B y z ∂μ ∂μ + ∫⁻ (z : Ω), C x z ∂μ
+hm : Measurable fun x => ∫⁻ (y : Ω), A x y ∂μ
+⊢ ∫⁻ (x : Ω), ∫⁻ (y : Ω), A x y ∂μ + ∫⁻ (y : Ω), ∫⁻ (z : Ω), B y z ∂μ ∂μ + ∫⁻ (z : Ω), C x z ∂μ ∂μ =
+    ∫⁻ (x : Ω), ∫⁻ (y : Ω), A x y ∂μ ∂μ + ∫⁻ (y : Ω), ∫⁻ (z : Ω), B y z ∂μ ∂μ + ∫⁻ (x : Ω), ∫⁻ (z : Ω), C x z ∂μ ∂μ
+[exit 1]

@@ -1,0 +1,72 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:218:0: warning: automatically included section variable(s) unused in theorem `Problem.OrbitGap.direct`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:242:0: warning: automatically included section variable(s) unused in theorem `Problem.OrbitGap.zero_absent`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:245:0: warning: automatically included section variable(s) unused in theorem `Problem.OrbitGap.opposite`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:336:19: error: Invalid `⟨...⟩` notation: The expected type
+  Quot.lift (fun l => b.2 - a.2 ∈ l) ⋯ (A a.1 c.1 + A c.1 b.1).val
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+Submitted.lean:337:4: error: No goals to be solved
+Submitted.lean:393:6: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case refine_1
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+A : Off Bool p
+h : IsOriented (rel A)
+i j : Bool
+cover : ∀ (k : Bool), k = i ∨ k = j
+hij : q A i j ≤ 0
+l : Bool
+⊢ 0 ≤ (fun l => if i = l then 1 else 0) l
+Submitted.lean:412:38: error: Expected type must not contain free variables
+  0 ≤ (fun x => 1) x✝
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+[exit 1]

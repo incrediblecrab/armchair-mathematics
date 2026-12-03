@@ -1,0 +1,23 @@
+Real.hasDerivAt_arcsin {x : ℝ} (h₁ : x ≠ -1) (h₂ : x ≠ 1) : HasDerivAt Real.arcsin (1 / √(1 - x ^ 2)) x
+Real.arcsin_neg_one : Real.arcsin (-1) = -(Real.pi / 2)
+Real.arcsin_one : Real.arcsin 1 = Real.pi / 2
+intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E} (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))
+  (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hint : IntervalIntegrable f' volume a b) :
+  ∫ (y : ℝ) in a..b, f' y = f b - f a
+intervalIntegral.intervalIntegrable_deriv_of_nonneg {g' g : ℝ → ℝ} {a b : ℝ} (hcont : ContinuousOn g (uIcc a b))
+  (hderiv : ∀ x ∈ Ioo (min a b) (max a b), HasDerivAt g (g' x) x) (hpos : ∀ x ∈ Ioo (min a b) (max a b), 0 ≤ g' x) :
+  IntervalIntegrable g' volume a b
+Submitted.lean:266:7: error(lean.unknownIdentifier): Unknown identifier `intervalIntegrable_deriv_of_nonneg`
+MonotoneOn.intervalIntegrable_deriv {f : ℝ → ℝ} {a b : ℝ} (hf : MonotoneOn f (uIcc a b)) :
+  IntervalIntegrable (deriv f) volume a b
+intervalIntegral.integral_deriv_eq_sub'.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] {f' : ℝ → E} (f : ℝ → E) (hderiv : deriv f = f') (hdiff : ∀ x ∈ uIcc a b, DifferentiableAt ℝ f x)
+  (hcont : ContinuousOn f' (uIcc a b)) : ∫ (y : ℝ) in a..b, f' y = f b - f a
+intervalIntegral.integral_comp_mul_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ}
+  (f : ℝ → E) (hc : c ≠ 0) : ∫ (x : ℝ) in a..b, f (c * x) = c⁻¹ • ∫ (x : ℝ) in c * a..c * b, f x
+intervalIntegral.integral_comp_sub_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d - x) = ∫ (x : ℝ) in d - b..d - a, f x
+Real.sqrt_mul {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x * y) = √x * √y
+Real.continuous_arcsin : Continuous Real.arcsin
+[exit 1]

@@ -1,0 +1,59 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MeasureTheory.Measure.prod_apply_symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (y : β), μ ((fun x => (x, y)) ⁻¹' s) ∂ν
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.measure_preimage_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G) (A : Set G) : μ ((fun h => h + g) ⁻¹' A) = μ A
+Submitted.lean:513:7: error(lean.unknownIdentifier): Unknown identifier `measure_preimage_add_left`
+MeasureTheory.measurePreserving_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G) : MeasurePreserving (fun x => x + g) μ μ
+MeasureTheory.measurePreserving_add_left.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) : MeasurePreserving (fun x => g + x) μ μ
+MeasureTheory.lintegral_add_right_eq_self.{u_1} {G : Type u_1} [MeasurableSpace G] {μ : Measure G} [AddGroup G]
+  [MeasurableAdd G] [μ.IsAddRightInvariant] (f : G → ENNReal) (g : G) : ∫⁻ (x : G), f (x + g) ∂μ = ∫⁻ (x : G), f x ∂μ
+MeasureTheory.lintegral_const_mul.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ENNReal)
+  {f : α → ENNReal} (hf : Measurable f) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ENNReal) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.setLIntegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (s : Set α)
+  (c : ENNReal) : ∫⁻ (x : α) in s, c ∂μ = c * μ s
+MeasureTheory.Measure.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : Measurable f) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+Real.map_volume_mul_left {a : ℝ} (h : a ≠ 0) : Measure.map (fun x => a * x) volume = ENNReal.ofReal |a⁻¹| • volume
+ENNReal.ofReal_inv_of_pos {x : ℝ} (hx : 0 < x) : ENNReal.ofReal x⁻¹ = (ENNReal.ofReal x)⁻¹
+ENNReal.ofReal_mul {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal (p * q) = ENNReal.ofReal p * ENNReal.ofReal q
+Submitted.lean:524:7: error(lean.unknownIdentifier): Unknown constant `ENNReal.sub_le_iff_le_add`
+[exit 1]

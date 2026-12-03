@@ -1,0 +1,56 @@
+Submitted.lean:51:20: warning: This simp argument is unused:
+  Matrix.adjugate_fin_succ_eq_det_submatrix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [paraCorr, Matrix.det_fin_two, Matrix.submatrix, Fin.succAbove, Matrix.smul_apply, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:51:63: warning: This simp argument is unused:
+  Matrix.det_fin_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [paraCorr, Matrix.adjugate_fin_succ_eq_det_submatrix, Matrix.submatrix, Fin.succAbove, Matrix.smul_apply,
+    Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:52:6: warning: This simp argument is unused:
+  Matrix.submatrix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [paraCorr, Matrix.adjugate_fin_succ_eq_det_submatrix, Matrix.det_fin_two, Fin.succAbove,
+    Matrix.smul_apply, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:52:24: warning: This simp argument is unused:
+  Fin.succAbove
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [paraCorr, Matrix.adjugate_fin_succ_eq_det_submatrix, Matrix.det_fin_two, Matrix.submatrix,
+    Matrix.smul_apply, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.adjugate_fin_three.{w} {α : Type w} [CommRing α] (A : Matrix (Fin 3) (Fin 3) α) :
+  A.adjugate =
+    !![A 1 1 * A 2 2 - A 1 2 * A 2 1, -(A 0 1 * A 2 2) + A 0 2 * A 2 1, A 0 1 * A 1 2 - A 0 2 * A 1 1;
+      -(A 1 0 * A 2 2) + A 1 2 * A 2 0, A 0 0 * A 2 2 - A 0 2 * A 2 0, -(A 0 0 * A 1 2) + A 0 2 * A 1 0;
+      A 1 0 * A 2 1 - A 1 1 * A 2 0, -(A 0 0 * A 2 1) + A 0 1 * A 2 0, A 0 0 * A 1 1 - A 0 1 * A 1 0]
+Matrix.PosDef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) : Prop
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosDef.adjugate`
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.adjugate`
+Matrix.PosDef.add_posSemidef.{u_1, u_3} {m : Type u_1} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [AddLeftMono R] {A B : Matrix m m R} (hA : A.PosDef) (hB : B.PosSemidef) : (A + B).PosDef
+Matrix.PosSemidef.diagonal.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [StarOrderedRing R] [DecidableEq n] {d : n → R} (h : 0 ≤ d) : (Matrix.diagonal d).PosSemidef
+Matrix.posDef_iff_dotProduct_mulVec.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [Fintype n] {M : Matrix n n R} : M.PosDef ↔ M.IsHermitian ∧ ∀ ⦃x : n → R⦄, x ≠ 0 → 0 < star x ⬝ᵥ M.mulVec x
+Matrix.posSemidef_iff_dotProduct_mulVec.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [Fintype n] {M : Matrix n n R} : M.PosSemidef ↔ M.IsHermitian ∧ ∀ (x : n → R), 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosDef.det_pos.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜} [DecidableEq n]
+  (hA : A.PosDef) : 0 < A.det
+Matrix.PosDef.submatrix.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] {M : Matrix n n R} (hM : M.PosDef) {e : m → n} (he : Function.Injective e) : (M.submatrix e e).PosDef
+Matrix.mul_adjugate.{v, w} {n : Type v} {α : Type w} [DecidableEq n] [Fintype n] [CommRing α] (A : Matrix n n α) :
+  A * A.adjugate = A.det • 1
+Matrix.dotProduct_mulVec.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A.mulVec w = Matrix.vecMul v A ⬝ᵥ w
+[exit 1]

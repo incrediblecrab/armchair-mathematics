@@ -1,0 +1,88 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:222:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (j, z) ≠ (i, x)
+in the target expression
+  (j, z) ∈ {w | w ≠ (i, x) ∧ w.2 - x ∉ F i w.1 ∧ ∃ u, u.2 - x ∈ F i u.1 ∧ w.2 - u.2 ∈ F u.1 w.1} ↔
+    (j, z - x) ≠ (i, 0) ∧ z - x ∉ F i j ∧ ∃ k, ∃ d ∈ F i k, z - x - d ∈ F k j
+
+I G : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+F : I → I → Finset G
+i j : I
+x z : G
+ed : (j, z) ≠ (i, x) ↔ (j, z - x) ≠ (i, 0)
+⊢ (j, z) ∈ {w | w ≠ (i, x) ∧ w.2 - x ∉ F i w.1 ∧ ∃ u, u.2 - x ∈ F i u.1 ∧ w.2 - u.2 ∈ F u.1 w.1} ↔
+    (j, z - x) ≠ (i, 0) ∧ z - x ∉ F i j ∧ ∃ k, ∃ d ∈ F i k, z - x - d ∈ F k j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : I × G) → Decidable (a ≠ (i, x) ∧ ¬rel F (i, x) a ∧ ∃ u, rel F (i, x) u ∧ rel F u a)
+  but is expected to have type
+    DecidablePred fun w => w ≠ (i, x) ∧ w.2 - x ∉ F i w.1 ∧ ∃ u, u.2 - x ∈ F i u.1 ∧ w.2 - u.2 ∈ F u.1 w.1
+  in the application
+    @Finset.filter (I × G) (fun w => w ≠ (i, x) ∧ w.2 - x ∉ F i w.1 ∧ ∃ u, u.2 - x ∈ F i u.1 ∧ w.2 - u.2 ∈ F u.1 w.1)
+      fun a => instDecidableAnd
+Try this:
+  [apply] abel_nf
+Submitted.lean:244:44: error: unsolved goals
+I G : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+N : G → Finset (I × G)
+U : I → Finset G
+h : ∀ (x : G) (j : I) (z : G), (j, z) ∈ N x ↔ z - x ∈ U j
+w : I × G → ℕ
+expand : ∀ (x : G), (N x).sum w = ∑ p, if p.2 - x ∈ U p.1 then w p else 0
+j : I
+z x : G
+⊢ z + -1 • (z + -1 • x) = x
+Try this:
+  [apply] abel_nf
+Submitted.lean:244:62: error: unsolved goals
+I G : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+N : G → Finset (I × G)
+U : I → Finset G
+h : ∀ (x : G) (j : I) (z : G), (j, z) ∈ N x ↔ z - x ∈ U j
+w : I × G → ℕ
+expand : ∀ (x : G), (N x).sum w = ∑ p, if p.2 - x ∈ U p.1 then w p else 0
+j : I
+z x : G
+⊢ z + -1 • (z + -1 • x) = x
+[exit 1]

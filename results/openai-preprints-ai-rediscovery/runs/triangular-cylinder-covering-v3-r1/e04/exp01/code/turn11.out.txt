@@ -1,0 +1,20 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:401:2: error: Type mismatch: After simplification, term
+  Eq.symm (Measure.map_prod_map volume volume (Measurable.mul measurable_const measurable_id) measurable_id)
+ has type
+  Measure.map (Prod.map ((fun x => q) * fun x => x) id) volume =
+    (Measure.map ((fun x => q) * fun x => x) volume).prod volume
+but is expected to have type
+  Measure.map (Prod.map (fun x => q * x) id) volume = ENNReal.ofReal q⁻¹ • volume
+[exit 1]

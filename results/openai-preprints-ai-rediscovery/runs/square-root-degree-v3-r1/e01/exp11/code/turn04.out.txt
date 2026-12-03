@@ -1,0 +1,22 @@
+Submitted.lean:143:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:4: error: Type mismatch: After simplification, term
+  HasDerivAt.mul h ih
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun u => 1 + u * sign (x i)) * fun u => ∏ i ∈ s, (1 + u * sign (x i))) (sign (x i) + ∑ i ∈ s, sign (x i)) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun u => (1 + u * sign (x i)) * ∏ i ∈ s, (1 + u * sign (x i))) (sign (x i) + ∑ i ∈ s, sign (x i)) 0
+Submitted.lean:222:2: error: Type mismatch: After simplification, term
+  selMeanRelabel e fun x => f x * character (Finset.map e.symm.toEmbedding s) x
+ has type
+  average (selRelabel e fun x => f x * ∏ x_1 ∈ s, sign (x (e.symm x_1))) =
+    average fun x => f x * ∏ x_1 ∈ s, sign (x (e.symm x_1))
+but is expected to have type
+  (average fun x => (f fun a => x (e a)) * ∏ i ∈ s, sign (x i)) =
+    average fun x => f x * ∏ x_1 ∈ s, sign (x (e.symm x_1))
+[exit 1]

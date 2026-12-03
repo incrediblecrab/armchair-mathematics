@@ -1,0 +1,23 @@
+Submitted.lean:78:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.605..?m.606, ?m.577 - ((fun x => ?m.589) * id) x ∂?m.602
+in the target expression
+  ∫ (x : ℝ) in A..B, c - d * x = (B - A) * c - d * ((B ^ 2 - A ^ 2) / 2)
+
+m c d L : ℝ
+hm : 0 ≤ m
+hmc : m ≤ c
+hd : 0 < d
+hL : 0 ≤ L
+f : ℝ → ℝ := fun x => max 0 (min m (c - d * x))
+A : ℝ := (c - m) / d
+B : ℝ := c / d
+T : ℝ := max L B
+ha : 0 ≤ A
+hab : A ≤ B
+hbt : B ≤ T
+hda : d * A = c - m
+hdb : d * B = c
+hf : Continuous f
+i₀ : ∫ (x : ℝ) in 0..A, f x = A * m
+⊢ ∫ (x : ℝ) in A..B, c - d * x = (B - A) * c - d * ((B ^ 2 - A ^ 2) / 2)
+[exit 1]

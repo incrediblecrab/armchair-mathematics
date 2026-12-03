@@ -1,0 +1,59 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:294:77: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  k ≥ 0
+  j ≥ 0
+  j - k ≥ 1
+  i ≥ 0
+  h ≥ 0
+  h - i ≤ 0
+  h + i ≥ -1
+  g ≥ 0
+  g - h - i ≤ 1
+  f ≥ 1
+  e ≥ 0
+  e - f ≥ 0
+  e - g ≤ 0
+  e - g + 2*i ≤ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+where
+ b := ↑(secondNeighbors q v).card
+ c := ↑(firstNeighbors q v).card
+ e := ↑(cover r T \ cover q T).card
+ f := ↑B.card
+ g := ↑(cover r T).card
+ h := ↑(secondNeighbors r v).card
+ i := ↑(F.card - 1)
+ j := ↑(cover r (firstNeighbors r v)).card
+ k := ↑(cover r (retained r d v)).card
+[exit 1]

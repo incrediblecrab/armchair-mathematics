@@ -1,0 +1,153 @@
+```lean
+namespace VertexDeletion
+
+attribute [local instance] Classical.propDecidable
+
+abbrev Rest {V : Type} (x : V) := {u : V // u ≠ x}
+
+abbrev restrict {V : Type} (r : V → V → Prop) (x : V)
+    (u w : Rest x) : Prop := r u.val w.val
+
+def incl {V : Type} (x : V) : Rest x ↪ V :=
+  ⟨Subtype.val, Subtype.val_injective⟩
+
+theorem mem_first {V : Type} [Fintype V] {r : V → V → Prop} {v w : V} :
+    w ∈ firstNeighbors r v ↔ r v w := by
+  simp [firstNeighbors]
+
+theorem mem_second {V : Type} [Fintype V] {r : V → V → Prop} {v w : V} :
+    w ∈ secondNeighbors r v ↔ w ≠ v ∧ ¬ r v w ∧ ∃ u, r v u ∧ r u w := by
+  simp [secondNeighbors]
+
+theorem map_first {V : Type} [Fintype V] (r : V → V → Prop) (x : V) (v : Rest x) :
+    (firstNeighbors (restrict r x) v).map (incl x) = (firstNeighbors r v.val).erase x := by
+  ext w
+  constructor
+  · intro hw
+    obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hw
+    have he := (mem_first (r := restrict r x) (v := v) (w := u)).mp hu
+    exact Finset.mem_erase.mpr ⟨u.property, mem_first.mpr he⟩
+  · intro hw
+    obtain ⟨hne, hu⟩ := Finset.mem_erase.mp hw
+    have he := (mem_first (r := r) (v := v.val) (w := w)).mp hu
+    exact Finset.mem_map.mpr ⟨⟨w, hne⟩, mem_first.mpr he, rfl⟩
+
+theorem map_second_subset {V : Type} [Fintype V] (r : V → V → Prop) (x : V)
+    (v : Rest x) :
+    (secondNeighbors (restrict r x) v).map (incl x) ⊆ secondNeighbors r v.val := by
+  intro w hw
+  obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hw
+  obtain ⟨hne, hn, z, hvz, hzu⟩ := mem_second.mp hu
+  exact mem_second.mpr ⟨fun e => hne (Subtype.ext e), hn, z.val, hvz, hzu⟩
+
+structure Marked {V : Type} [Fintype V] (r : V → V → Prop) (v x : V) : Prop where
+  edge : r v x
+  tight : (firstNeighbors r v).card = (secondNeighbors r v).card + 1
+  keeps : ∀ w ∈ secondNeighbors r v, ∃ u, u ≠ x ∧ r v u ∧ r u w
+
+theorem deletion_rigidity {V : Type} [Fintype V] (r : V → V → Prop) (x : V)
+    (v : Rest x) (hb : (secondNeighbors r v.val).card < (firstNeighbors r v.val).card)
+    (hg : (firstNeighbors (restrict r x) v).card ≤ (secondNeighbors (restrict r x) v).card) :
+    Marked r v.val x ∧
+      (secondNeighbors (restrict r x) v).map (incl x) = secondNeighbors r v.val := by
+  have hf := congrArg Finset.card (map_first r x v)
+  rw [Finset.card_map] at hf
+  have hsub := map_second_subset r x v
+  have hs := Finset.card_le_card hsub
+  rw [Finset.card_map] at hs
+  have hx : x ∈ firstNeighbors r v.val := by
+    by_contra hn
+    have he : (firstNeighbors (restrict r x) v).card = (firstNeighbors r v.val).card := by
+      simpa [hn] using hf
+    omega
+  have hsucc := Finset.card_erase_add_one hx
+  have heq := Finset.eq_of_subset_of_card_le hsub (by rw [Finset.card_map]; omega)
+  refine ⟨⟨mem_first.mp hx, by omega, ?_⟩, heq⟩
+  intro w hw
+  rw [← heq] at hw
+  obtain ⟨u, hu, rfl⟩ := Finset.mem_map.mp hw
+  obtain ⟨_, _, z, hvz, hzu⟩ := mem_second.mp hu
+  exact ⟨z.val, z.property, hvz, hzu⟩
+
+theorem marked_incoming {V : Type} [Fintype V] (r : V → V → Prop) (hr : IsOriented r)
+    (hbad : ∀ v, (secondNeighbors r v).card < (firstNeighbors r v).card)
+    (hmin : ∀ (W : Type) [Fintype W] [Nonempty W], Fintype.card W < Fintype.card V →
+      ∀ s : W → W → Prop, IsOriented s →
+        ∃ w, (firstNeighbors s w).card ≤ (secondNeighbors s w).card)
+    (x : V) : ∃ v, Marked r v x := by
+  obtain ⟨y, hy⟩ := Finset.card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) (hbad x))
+  have hne : y ≠ x := by
+    intro e
+    have he : r x y := mem_first.mp hy
+    rw [e] at he
+    exact hr.loopless x he
+  let _ : Nonempty (Rest x) := ⟨⟨y, hne⟩⟩
+  have hlt : Fintype.card (Rest x) < Fintype.card V := by
+    calc
+      Fintype.card (Rest x) = ((Finset.univ : Finset (Rest x)).map (incl x)).card := by simp
+      _ < (Finset.univ : Finset V).card := by
+        apply Finset.card_lt_card
+        apply lt_of_le_of_ne (Finset.subset_univ _)
+        intro e
+        have hx : x ∈ (Finset.univ : Finset (Rest x)).map (incl x) := e.symm ▸ Finset.mem_univ x
+        obtain ⟨u, _, hu⟩ := Finset.mem_map.mp hx
+        exact u.property hu
+      _ = Fintype.card V := rfl
+  have ho : IsOriented (restrict r x) :=
+    ⟨fun u => hr.loopless u.val, fun {_ _} h => hr.asymmetric h⟩
+  obtain ⟨v, hg⟩ := hmin (Rest x) hlt (restrict r x) ho
+  exact ⟨v.val, (deletion_rigidity r x v (hbad v.val) hg).1⟩
+
+theorem marked_cycle {V : Type} [Fintype V] [Nonempty V]
+    (r : V → V → Prop) (hr : IsOriented r) (incoming : ∀ x, ∃ v, Marked r v x) :
+    ∃ (k : ℕ) (c : ℕ → V), 3 ≤ k ∧ c k = c 0 ∧
+      (∀ a b, a < b → b < k → c a ≠ c b) ∧
+      ∀ t, t < k → Marked r (c (t + 1)) (c t) := by
+  classical
+  choose p hp using incoming
+  let o : ℕ → V := Nat.rec (motive := fun _ => V) (Classical.choice ‹Nonempty V›)
+    (fun _ v => p v)
+  have ho (n : ℕ) : Marked r (o (n + 1)) (o n) := hp (o n)
+  have hd : ∃ j : ℕ, ∃ i, i < j ∧ o j = o i := by
+    by_contra hn
+    have hinj : Function.Injective (fun a : Fin (Fintype.card V + 1) => o a.val) := by
+      intro a b hab
+      apply Fin.ext
+      rcases lt_trichotomy a.val b.val with h | h | h
+      · exact False.elim (hn ⟨_, _, h, hab.symm⟩)
+      · exact h
+      · exact False.elim (hn ⟨_, _, h, hab⟩)
+    have hcard := Fintype.card_le_of_injective _ hinj
+    rw [Fintype.card_fin] at hcard
+    omega
+  let j := Nat.find hd
+  obtain ⟨i, hij, heq⟩ := Nat.find_spec hd
+  change i < j at hij
+  change o j = o i at heq
+  let k := j - i
+  have hpos : 0 < k := by dsimp [k]; omega
+  have hj : i + k = j := by dsimp [k]; omega
+  let c : ℕ → V := fun t => o (i + t)
+  have hc (t : ℕ) : Marked r (c (t + 1)) (c t) := ho (i + t)
+  have hclose : c k = c 0 := by
+    change o (i + k) = o i
+    rw [hj]
+    exact heq
+  have hlen : 3 ≤ k := by
+    by_contra h
+    have he0 : r (c 1) (c 0) := (hc 0).edge
+    rcases (show k = 1 ∨ k = 2 by omega) with hk | hk
+    · rw [hk] at hclose
+      rw [hclose] at he0
+      exact hr.loopless (c 0) he0
+    · rw [hk] at hclose
+      have he1 : r (c 2) (c 1) := (hc 1).edge
+      rw [hclose] at he1
+      exact hr.asymmetric he0 he1
+  refine ⟨k, c, hlen, hclose, ?_, fun t _ => hc t⟩
+  intro a b hab hbk he
+  have hlt : i + b < Nat.find hd := by change i + b < j; omega
+  exact (Nat.find_min hd hlt) ⟨i + a, by omega, he.symm⟩
+
+end VertexDeletion
+```

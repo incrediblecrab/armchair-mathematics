@@ -1,0 +1,49 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:572:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (↑n + 1) * ((m ^ n * v) ^ 2 / 2 ^ 2) ≤ v ^ 2 / 2 ^ 2
+but is expected to have type
+  (↑n + 1) * ((m ^ n * v) ^ 2 / 2 ^ 2) ≤ v ^ 2 / 4
+Submitted.lean:653:4: error: linarith failed to find a contradiction
+a b : ℕ
+m x y : ℝ
+ha : 1 ≤ a
+hb : 1 ≤ b
+hm : 0 ≤ m
+hm1 : m < 1
+x0 : 0 ≤ x
+xm : x ≤ m ^ 2
+y0 : 0 ≤ y
+ym : y ≤ m ^ 3
+hfix : 2 * m = 1 - x * y + y * m + m * x
+mh : m ≤ 25 / 33
+m2 : m ^ 2 ≤ 3 / 5
+m2m : m ^ 2 ≤ m
+ym' : y ≤ m ^ 2
+n : ℕ
+hn : 1 ≤ n
+w : ℝ
+w0 : 0 ≤ w
+wm : w ≤ m ^ 2
+step : (↑1 + 2) * m ^ 2 ≤ ↑1 + 1
+hw : w ≤ 3 / 5
+hmw : 0 ≤ m - w
+h2 : (m - w) ^ 2 ≤ (4 / 5 - w) ^ 2
+h1 : (↑n + 1) * (m ^ n * (m - w) / 2) ^ 2 ≤ (1 + 1) * (m * (m - w) / 2) ^ 2
+a✝ : 6 / 5 * (16 / 25 - w) / 4 < blockEnergy n m (m - w)
+⊢ False
+failed
+[exit 1]

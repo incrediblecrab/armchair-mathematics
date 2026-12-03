@@ -1,0 +1,303 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:216:11: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => j ∈ l) ⋯
+  {j ∈ {w | w ≠ i ∧ ¬r i w ∧ ∃ u, r i u ∧ r u w} |
+      j ≠ d ∧
+        j ∉
+          {w |
+            w ≠ i ∧
+              ¬(i ≠ d ∧ w ≠ d ∧ r i w) ∧
+                ∃ u, (i ≠ d ∧ u ≠ d ∧ r i u) ∧ u ≠ d ∧ w ≠ d ∧ r u w}}.val` is not an inductive datatype
+Submitted.lean:221:11: error: Invalid `⟨...⟩` notation: The expected type
+  Quot.lift (fun l => j ∈ l) ⋯
+    {j ∈ {w | w ≠ i ∧ ¬r i w ∧ ∃ u, r i u ∧ r u w} |
+        j ≠ d ∧ j ∉ {w | w ≠ i ∧ ¬(i ≠ d ∧ w ≠ d ∧ r i w) ∧ ∃ u, (i ≠ d ∧ u ≠ d ∧ r i u) ∧ u ≠ d ∧ w ≠ d ∧ r u w}}.val
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+Submitted.lean:222:4: error: No goals to be solved
+Submitted.lean:229:9: error: Tactic `rcases` failed: `h : Quot.lift (fun l => j ∈ l) ⋯
+  {w |
+      w ≠ i ∧
+        ¬(i ≠ d ∧ w ≠ d ∧ r i w) ∧
+          ∃ u, (i ≠ d ∧ u ≠ d ∧ r i u) ∧ u ≠ d ∧ w ≠ d ∧ r u w}.val` is not an inductive datatype
+Submitted.lean:235:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (j = d)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:236:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (j ∈ privateSet r d i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:234:4: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:234:27: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (cut r d)
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:235:21: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:240:14: error: Function expected at
+  signedNeighbor
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  (cut r d)
+Submitted.lean:241:12: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:240:50: error: unsolved goals
+x✝ : Sort u_1
+signedNeighbor : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d i : V
+hi : i ≠ d
+⊢ sorry () = 0
+Submitted.lean:239:2: error: unsolved goals
+case pos
+x✝ : Sort u_1
+signedNeighbor : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d i : V
+hi : i ≠ d
+hc : sorry = 0
+⊢ sorry () = sorry () + sorry () - sorry ()
+Submitted.lean:247:12: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:246:4: error: unsolved goals
+case pos
+x✝ : Sort u_1
+signedNeighbor : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d i : V
+hi : i ≠ d
+j : V
+hj : ¬j = d
+hf : j ∈ firstNeighbors (cut r d) i ↔ j ∈ firstNeighbors r i
+ht : j ∈ secondNeighbors (cut r d) i
+hs : j ∈ secondNeighbors r i
+⊢ sorry () = sorry () + sorry () - sorry ()
+Submitted.lean:249:14: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:249:14: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:248:4: error: unsolved goals
+case pos
+x✝ : Sort u_1
+signedNeighbor : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d i : V
+hi : i ≠ d
+j : V
+hj : ¬j = d
+hf : j ∈ firstNeighbors (cut r d) i ↔ j ∈ firstNeighbors r i
+ht : j ∉ secondNeighbors (cut r d) i
+hs : j ∈ secondNeighbors r i
+⊢ sorry () = sorry () + sorry () - sorry ()
+
+case neg
+x✝ : Sort u_1
+signedNeighbor : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d i : V
+hi : i ≠ d
+j : V
+hj : ¬j = d
+hf : j ∈ firstNeighbors (cut r d) i ↔ j ∈ firstNeighbors r i
+ht : j ∉ secondNeighbors (cut r d) i
+hs : j ∉ secondNeighbors r i
+⊢ sorry () = sorry () + sorry () - sorry ()
+Submitted.lean:241:28: warning: This simp argument is unused:
+  firstNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, secondNeighbors, cut]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:241:44: warning: This simp argument is unused:
+  secondNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, firstNeighbors, cut]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:241:61: warning: This simp argument is unused:
+  cut
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, firstNeighbors, secondNeighbors]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:242:10: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [privateSet]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:242:14: warning: This simp argument is unused:
+  privateSet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:247:28: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hj, privateSet, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:247:32: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, privateSet, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:247:36: warning: This simp argument is unused:
+  privateSet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:247:48: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, privateSet, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:247:52: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, privateSet, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:30: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hj, privateSet, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:34: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, privateSet, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:38: warning: This simp argument is unused:
+  privateSet
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, hs, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:50: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, privateSet, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:54: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [signedNeighbor, hf, hj, privateSet, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:253:8: error(lean.unknownIdentifier): Unknown identifier `signedNeighbor`
+Submitted.lean:257:36: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:260:21: error: Function expected at
+  signedNeighbor
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  r
+Submitted.lean:261:7: error: Function expected at
+  signedNeighbor
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  (cut r d)
+Submitted.lean:262:22: error: Function expected at
+  signedNeighbor
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  r
+Submitted.lean:264:20: error(lean.unknownIdentifier): Unknown identifier `entry`
+Submitted.lean:268:11: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+[exit 1]

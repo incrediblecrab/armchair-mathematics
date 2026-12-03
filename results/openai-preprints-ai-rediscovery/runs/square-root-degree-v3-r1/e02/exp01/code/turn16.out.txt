@@ -1,0 +1,50 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:321:19: warning: This simp argument is unused:
+  ← Finset.prod_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [character]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:335:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommMonoidWithZero ι
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:358:72: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+κ : ι → Type u_2
+inst✝ : (i : ι) → Fintype (κ i)
+s : Finset (Sigma κ)
+x : (i : ι) → Cube (κ i)
+⊢ ∏ x_1 ∈ s, sign (x x_1.fst x_1.snd) = ∏ i, ∏ x_1, if ⟨i, x_1⟩ ∈ s then sign (x i x_1) else 1
+Submitted.lean:359:16: warning: This simp argument is unused:
+  Fintype.prod_sigma
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [charPi, slice, uncurryCube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:372:10: warning: This simp argument is unused:
+  fourierCoeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [character, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:413:4: error: invalid 'calc' step, left-hand side is
+  average fun x => compose f h x * character s x : ℝ
+but is expected to be
+  fourierCoeff (compose f h) s : ℝ
+Submitted.lean:411:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube, one_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

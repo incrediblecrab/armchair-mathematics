@@ -1,0 +1,159 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:227:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:228:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:235:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:240:16: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (E p)
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:248:30: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:248:30: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:248:30: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:245:61: error: unsolved goals
+case none
+x✝ : Sort u_1
+signedNeighbor : x✝
+I : Type
+inst✝¹ : Fintype I
+inst✝ : Nonempty I
+p : I → I
+h₁ : ∀ (i : I), p i ≠ i
+h₂ : ∀ (i : I), p (p i) ≠ i
+y : Vtx I → ℤ
+⊢ y none * sorry () + sorry () * y (some none) + ∑ x, sorry () * y (some (some x)) =
+    y (some none) - ∑ i, y (some (some i))
+
+case some.none
+x✝ : Sort u_1
+signedNeighbor : x✝
+I : Type
+inst✝¹ : Fintype I
+inst✝ : Nonempty I
+p : I → I
+h₁ : ∀ (i : I), p i ≠ i
+h₂ : ∀ (i : I), p (p i) ≠ i
+y : Vtx I → ℤ
+⊢ y none * sorry () + sorry () * y (some none) + ∑ x, sorry () * y (some (some x)) = -y none + ∑ i, y (some (some i))
+
+case some.some
+x✝ : Sort u_1
+signedNeighbor : x✝
+I : Type
+inst✝¹ : Fintype I
+inst✝ : Nonempty I
+p : I → I
+h₁ : ∀ (i : I), p i ≠ i
+h₂ : ∀ (i : I), p (p i) ≠ i
+y : Vtx I → ℤ
+j : I
+⊢ y none * sorry () + sorry () * y (some none) + ∑ x, sorry () * y (some (some x)) =
+    y none - y (some none) + y (some (some (p j))) - y (some (some (p (p j))))
+Submitted.lean:248:46: warning: This simp argument is unused:
+  firstNeighbors
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, memS p h₁ h₂, E, S, mul_sub, Finset.sum_sub_distrib, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:248:62: warning: This simp argument is unused:
+  memS p h₁ h₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, E, S, mul_sub, Finset.sum_sub_distrib, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:6: warning: This simp argument is unused:
+  E
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, memS p h₁ h₂, S, mul_sub, Finset.sum_sub_distrib,
+    mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:9: warning: This simp argument is unused:
+  S
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, memS p h₁ h₂, E, mul_sub, Finset.sum_sub_distrib,
+    mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:12: warning: This simp argument is unused:
+  mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, memS p h₁ h₂, E, S, Finset.sum_sub_distrib, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:21: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, memS p h₁ h₂, E, S, mul_sub, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:249:45: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, signedNeighbor, firstNeighbors, memS p h₁ h₂, E, S, mul_sub, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

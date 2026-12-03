@@ -1,0 +1,50 @@
+[
+ {
+  "epoch": 1,
+  "action": "swarm",
+  "direction": null,
+  "reason": "A single balanced Boolean gadget can refute P, while a positive proof must use Booleanity rather than just boundedness. Pursue both routes in parallel.",
+  "settled": false,
+  "runs": 58
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "direction": "notP",
+  "reason": "A weighted support-mix failure can refute P even when the gate itself has singleton sum below \u221ad. Unequal recursion depths turn the weighted gain into an ordinary singleton-sum gain. This makes the positive certificate a counterexample search criterion, not just a sufficient condition.",
+  "settled": false,
+  "runs": 77
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "direction": "notP",
+  "reason": "Search for a realizable weighted witness on three fronts. Seven inputs is the first unresolved arity; quartics have a small integer Fourier budget; and a constructive search can preserve Booleanity rather than repeatedly testing infeasible spectra.",
+  "settled": false,
+  "runs": 93
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "direction": "notP",
+  "reason": "Search biased fixed points using the sum of absolute coordinate derivatives. The scalar derivative tests can miss a gate whose coordinate derivatives cancel. Negating every underlying input of one child reverses its singleton sum without changing its output bias, so those derivatives can be aligned independently at every composition.",
+  "settled": false,
+  "runs": 112
+ },
+ {
+  "epoch": 5,
+  "action": "synth",
+  "direction": "notP",
+  "reason": "The fixed-point searches required one gate to reproduce its own bias. That restriction is unnecessary: fresh selector bits can mix gates with different output biases while adding only a constant to the degree recurrence. This lets the existing derivative tables test a larger class of amplifiers.",
+  "settled": false,
+  "runs": 158
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "direction": "notP",
+  "reason": "Search for a counterexample among Boolean gates symmetric within two input blocks. Earlier two-weight searches covered thresholds or fixed low degrees. Here the gate can be nonmonotone and its degree need not be guessed. The symmetry also makes the weight search exact: averaging weights within each block preserves the aligned singleton gain and cannot increase the maximum supported cost, by convexity.",
+  "settled": false,
+  "runs": 179
+ }
+]

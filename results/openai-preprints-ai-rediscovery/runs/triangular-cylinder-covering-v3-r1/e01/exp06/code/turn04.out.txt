@@ -1,0 +1,45 @@
+Submitted.lean:98:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+Submitted.lean:147:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact Submodule.mem_orthogonal_singleton_iff_inner_right.mpr h
+Submitted.lean:161:4: error: No goals to be solved
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+EuclideanSpace.euclideanHausdorffMeasure_eq_volume: ∀ (d : ℕ), μHE[d] = volume
+MeasureTheory.Measure.euclideanHausdorffMeasure_zero: ∀ {X : Type ?u.91398} [inst : EMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X], μHE[0] = μH[0]
+MeasureTheory.Measure.euclideanHausdorffMeasure.congr_simp: ∀ {X : Type ?u.841584} [inst : EMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] (d d_1 : ℕ), d = d_1 → μHE[d] = μHE[d_1]
+Submitted.lean:168:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MeasureTheory.Measure.euclideanHausdorffMeasure.congr_simp: ∀ {X : Type ?u.841584} [inst : EMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] (d d_1 : ℕ), d = d_1 → μHE[d] = μHE[d_1]
+Submitted.lean:169:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submodule.mem_orthogonal_singleton_iff_inner_right.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 u v = 0
+Submodule.mem_orthogonal_singleton_iff_inner_left.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 v u = 0
+[exit 1]

@@ -1,0 +1,95 @@
+Submitted.lean:133:37: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_coe_sort`
+  ∑ i, ?f ↑i = ∑ i ∈ ?s, ?f i
+with the goal
+  ∑ a, area (↑a).base = ∑ a ∈ t, area a.base
+
+Note: The full type of `@Finset.sum_coe_sort` is
+  ∀ {ι : Type ?u.269} {M : Type ?u.268} (s : Finset ι) [inst : AddCommMonoid M] (f : ι → M), ∑ i, f ↑i = ∑ i ∈ s, f i
+
+K : Set Space
+hK : IsCompact K
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+hD : ∀ (i : Fin m), DiskRefinable (c i)
+ε : ℝ
+hε : 0 < ε
+δ : ℝ := ε / (↑m + 1)
+hδ : 0 < δ
+D : Fin m → Set Cylinder
+hround : ∀ (i : Fin m), ∀ d ∈ D i, RoundBase d
+hcov : ∀ (i : Fin m), ∀ z ∈ (c i).carrier, ∃ d ∈ D i, z ∈ d.carrier
+hcost : ∀ (i : Fin m) (t : Finset Cylinder), (∀ d ∈ t, d ∈ D i) → ∑ d ∈ t, area d.base ≤ area (c i).base + δ
+I : Type := { d // ∃ i, d ∈ D i }
+U : I → Set Space := fun d => (↑d).carrier
+hopen : ∀ (d : I), IsOpen (U d)
+hcover : K ⊆ ⋃ d, U d
+s : Finset I
+hs : K ⊆ ⋃ i ∈ s, U i
+emb : I ↪ Cylinder := { toFun := Subtype.val, inj' := ⋯ }
+t : Finset Cylinder := Finset.map emb s
+ht : ∀ d ∈ t, ∃ i, d ∈ D i
+hsum : ∑ d ∈ t, area d.base ≤ ∑ i, (area (c i).base + δ)
+e : Fin t.card ≃ ↥t := t.equivFin.symm
+⊢ ∑ a, area (↑a).base = ∑ a ∈ t, area a.base
+Submitted.lean:137:8: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_left`
+  ?b + ?a ≤ ?c + ?a
+with the goal
+  ∑ x, area (c x).base + ∑ x, δ ≤ totalArea c + ε
+
+Note: The full type of `@add_le_add_left` is
+  ∀ {α : Type ?u.272} [inst : Add α] [inst_1 : LE α] [i : AddRightMono α] {b c : α}, b ≤ c → ∀ (a : α), b + a ≤ c + a
+
+K : Set Space
+hK : IsCompact K
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+hD : ∀ (i : Fin m), DiskRefinable (c i)
+ε : ℝ
+hε : 0 < ε
+δ : ℝ := ε / (↑m + 1)
+hδ : 0 < δ
+D : Fin m → Set Cylinder
+hround : ∀ (i : Fin m), ∀ d ∈ D i, RoundBase d
+hcov : ∀ (i : Fin m), ∀ z ∈ (c i).carrier, ∃ d ∈ D i, z ∈ d.carrier
+hcost : ∀ (i : Fin m) (t : Finset Cylinder), (∀ d ∈ t, d ∈ D i) → ∑ d ∈ t, area d.base ≤ area (c i).base + δ
+I : Type := { d // ∃ i, d ∈ D i }
+U : I → Set Space := fun d => (↑d).carrier
+hopen : ∀ (d : I), IsOpen (U d)
+hcover : K ⊆ ⋃ d, U d
+s : Finset I
+hs : K ⊆ ⋃ i ∈ s, U i
+emb : I ↪ Cylinder := { toFun := Subtype.val, inj' := ⋯ }
+t : Finset Cylinder := Finset.map emb s
+ht : ∀ d ∈ t, ∃ i, d ∈ D i
+hsum : ∑ d ∈ t, area d.base ≤ ∑ i, (area (c i).base + δ)
+e : Fin t.card ≃ ↥t := t.equivFin.symm
+⊢ ∑ x, area (c x).base + ∑ x, δ ≤ totalArea c + ε
+Submitted.lean:147:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Besicovitch.exists_closedBall_covering_tsum_measure_le.{u_1} {α : Type u_1} [MetricSpace α] [SecondCountableTopology α]
+  [MeasurableSpace α] [OpensMeasurableSpace α] [HasBesicovitchCovering α] (μ : Measure α) [SFinite μ] [μ.OuterRegular]
+  {ε : ENNReal} (hε : ε ≠ 0) (f : α → Set ℝ) (s : Set α) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) :
+  ∃ t r,
+    t.Countable ∧
+      t ⊆ s ∧
+        (∀ x ∈ t, r x ∈ f x) ∧
+          s ⊆ ⋃ x ∈ t, Metric.closedBall x (r x) ∧ ∑' (x : ↑t), μ (Metric.closedBall (↑x) (r ↑x)) ≤ μ s + ε
+Submitted.lean:155:7: error(lean.unknownIdentifier): Unknown identifier `Besicovitch.exists_ball_covering_tsum_measure_le`
+Submitted.lean:156:7: error(lean.unknownIdentifier): Unknown identifier `Besicovitch.exists_closedBall_covering_tsum_measure_lt`
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Submitted.lean:159:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Finset.sum_coe_sort.{u_1, u_4} {ι : Type u_1} {M : Type u_4} (s : Finset ι) [AddCommMonoid M] (f : ι → M) :
+  ∑ i, f ↑i = ∑ i ∈ s, f i
+[exit 1]

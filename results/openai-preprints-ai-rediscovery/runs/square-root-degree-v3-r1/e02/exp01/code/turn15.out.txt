@@ -1,0 +1,99 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:314:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype ((i : ι) → α i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:314:73: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+α : ι → Type u_2
+inst✝ : (i : ι) → Fintype (α i)
+g : (i : ι) → α i → ℝ
+⊢ sorry = (∏ x, ↑(Fintype.card (α x)))⁻¹ * ∑ x, ∏ i, g i (x i)
+Submitted.lean:316:22: warning: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [average, Nat.cast_prod, Finset.prod_mul_distrib, Finset.prod_inv_distrib, Fintype.prod_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:316:39: warning: This simp argument is unused:
+  Nat.cast_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [average, Fintype.card_pi, Finset.prod_mul_distrib, Finset.prod_inv_distrib, Fintype.prod_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:320:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (i ∈ s)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:320:62: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+s : Finset ι
+x : Cube ι
+⊢ ∏ i ∈ s, sign (x i) = sorry () ^ Fintype.card ι
+Submitted.lean:322:19: warning: This simp argument is unused:
+  ← Finset.prod_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [character]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:325:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:325:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (s = ∅)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:355:2: error: No goals to be solved
+Submitted.lean:358:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:359:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:360:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (s = ∅)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:366:42: error(lean.unknownIdentifier): Unknown identifier `wg_char_avg`
+Submitted.lean:366:55: error: Invalid `←` modifier: `fourierCoeff` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `fourierCoeff`.
+Submitted.lean:365:41: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finset.prod_inv_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [DivisionCommMonoid G] (f : ι → G) :
+  ∏ x ∈ s, (f x)⁻¹ = (∏ x ∈ s, f x)⁻¹
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Fintype.prod_sigma.{u_7, u_8, u_9} {ι : Type u_9} {α : ι → Type u_7} {M : Type u_8} [Fintype ι]
+  [(i : ι) → Fintype (α i)] [CommMonoid M] (f : Sigma α → M) : ∏ x, f x = ∏ x, ∏ y, f ⟨x, y⟩
+Finset.prod_ite.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] {s : Finset ι} {p : ι → Prop} [DecidablePred p]
+  (f g : ι → M) : (∏ x ∈ s, if p x then f x else g x) = (∏ x ∈ s with p x, f x) * ∏ x ∈ s with ¬p x, g x
+Fintype.prod_ite_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [Fintype ι] [CommMonoidWithZero M₀] {p : ι → Prop}
+  [DecidablePred p] {f : ι → M₀} : (∏ i, if p i then f i else 0) = if ∀ (i : ι), p i then ∏ i, f i else 0
+Finset.prod_eq_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  {i : ι} (hi : i ∈ s) (h : f i = 0) : ∏ j ∈ s, f j = 0
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Finset.card_sigma.{u_3, u_6} {α : Type u_3} {σ : α → Type u_6} (s : Finset α) (t : (a : α) → Finset (σ a)) :
+  (s.sigma t).card = ∑ a ∈ s, (t a).card
+Fintype.card_congr.{u_4, u_5} {α : Type u_4} {β : Type u_5} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+[exit 1]

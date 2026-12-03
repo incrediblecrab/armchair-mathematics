@@ -1,0 +1,135 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:203:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Membership.mem ?m.6 (Finset ?m.6) SetLike.instMembership { val := ?m.8, nodup := ?m.9 } ?m.7
+in the target expression
+  @Membership.mem Layer (Finset Layer) SetLike.instMembership { val := ↑Layer.enumList, nodup := Layer.enumList_nodup }
+    x✝
+
+x✝ : Layer
+⊢ x✝ ∈ { val := ↑Layer.enumList, nodup := Layer.enumList_nodup }
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Layer.enumList_nodup
+  has type
+    Layer.enumList.Nodup
+  but is expected to have type
+    (↑Layer.enumList).Nodup
+  in the application
+    { val := ↑Layer.enumList, nodup := Layer.enumList_nodup }
+Submitted.lean:285:10: error: Function expected at
+  signedNeighbor
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  D.edge
+
+Hint: The identifier `signedNeighbor` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:295:13: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => u ∈ l) ⋯
+  {u | z ∈ {w | w ≠ u ∧ u ∉ D.pred w ∧ ∃ u_1, u ∈ D.pred u_1 ∧ u_1 ∈ D.pred w}}.val` is not an inductive datatype
+Submitted.lean:298:13: error: Invalid `⟨...⟩` notation: The expected type
+  Quot.lift (fun l => u ∈ l) ⋯ {u | z ∈ {w | w ≠ u ∧ u ∉ D.pred w ∧ ∃ u_1, u ∈ D.pred u_1 ∧ u_1 ∈ D.pred w}}.val
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+Submitted.lean:299:12: error: No goals to be solved
+Submitted.lean:302:13: error: Invalid argument: Variable `signedNeighbor` is not a proposition or let-declaration
+Submitted.lean:304:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:292:32: warning: This simp argument is unused:
+  Finset.mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondNeighbors, Finset.mem_univ, true_and, Diagram.remote, Finset.mem_sdiff, Finset.mem_biUnion,
+    Diagram.edge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:292:51: warning: This simp argument is unused:
+  Finset.mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondNeighbors, Finset.mem_filter, true_and, Diagram.remote, Finset.mem_sdiff, Finset.mem_biUnion,
+    Diagram.edge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:292:68: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [secondNeighbors, Finset.mem_filter, Finset.mem_univ, Diagram.remote, Finset.mem_sdiff,
+    Finset.mem_biUnion, Diagram.edge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:29: warning: This simp argument is unused:
+  Finset.sum_sub_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedNeighbor, ← Finset.sum_filter, firstcol, seccol, Finset.sum_const, nsmul_eq_mul, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:53: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedNeighbor, Finset.sum_sub_distrib, firstcol, seccol, Finset.sum_const, nsmul_eq_mul, mul_one]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:74: warning: This simp argument is unused:
+  firstcol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedNeighbor, Finset.sum_sub_distrib, ← Finset.sum_filter, seccol, Finset.sum_const,
+    nsmul_eq_mul, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:303:4: warning: This simp argument is unused:
+  seccol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedNeighbor, Finset.sum_sub_distrib, ← Finset.sum_filter, firstcol, Finset.sum_const,
+    nsmul_eq_mul, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:303:44: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [signedNeighbor, Finset.sum_sub_distrib, ← Finset.sum_filter, firstcol, seccol, Finset.sum_const,
+    nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

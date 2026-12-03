@@ -1,0 +1,54 @@
+Submitted.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average fun x => ?f (?e x)
+in the target expression
+  (average fun x => (fun z => h z.1 z.2) ((selSplit A B) x)) = average fun a => average (h a)
+
+A : Type u_1
+B : Type u_2
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+h : Cube A → Cube B → ℝ
+⊢ (average fun x => (fun z => h z.1 z.2) ((selSplit A B) x)) = average fun a => average (h a)
+Submitted.lean:82:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:88:2: error: Type mismatch: After simplification, term
+  selWeightedSplit (fun a => F (σ a)) (character s) (character t)
+ has type
+  (@average (Cube (A ⊕ B))
+      (@Pi.instFintype (A ⊕ B) (fun a => Bool) (fun a b => instDecidableEqSum a b) (instFintypeSum A B) fun a =>
+        Bool.fintype)
+      fun x =>
+      (F (σ fun a => x (Sum.inl a)) fun b => x (Sum.inr b)) *
+        ((∏ x_1 ∈ s, sign (x (Sum.inl x_1))) * ∏ x_1 ∈ t, sign (x (Sum.inr x_1)))) =
+    average fun a => (average fun b => F (σ a) b * ∏ i ∈ t, sign (b i)) * ∏ i ∈ s, sign (a i)
+but is expected to have type
+  (@average (Cube (A ⊕ B))
+      (@Pi.instFintype (A ⊕ B) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeSum A B)
+        fun a => Bool.fintype)
+      fun x =>
+      (F (σ fun a => x (Sum.inl a)) fun b => x (Sum.inr b)) *
+        ((∏ x_1 ∈ s, sign (x (Sum.inl x_1))) * ∏ x_1 ∈ t, sign (x (Sum.inr x_1)))) =
+    average fun x => (average fun x_1 => F (σ x) x_1 * ∏ i ∈ t, sign (x_1 i)) * ∏ i ∈ s, sign (x i)
+Submitted.lean:129:2: error: Type mismatch: After simplification, term
+  selWeightedSplit (fun a => F (σ a)) (selWeight u) (selWeight u)
+ has type
+  (@average (Cube (A ⊕ B))
+      (@Pi.instFintype (A ⊕ B) (fun a => Bool) (fun a b => instDecidableEqSum a b) (instFintypeSum A B) fun a =>
+        Bool.fintype)
+      fun x =>
+      (F (σ fun a => x (Sum.inl a)) fun b => x (Sum.inr b)) *
+        ((∏ x_1, (1 + u * sign (x (Sum.inl x_1)))) * ∏ x_1, (1 + u * sign (x (Sum.inr x_1))))) =
+    average fun a => (average fun b => F (σ a) b * ∏ i, (1 + u * sign (b i))) * ∏ i, (1 + u * sign (a i))
+but is expected to have type
+  (@average (Cube (A ⊕ B))
+      (@Pi.instFintype (A ⊕ B) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeSum A B)
+        fun a => Bool.fintype)
+      fun x =>
+      (F (σ fun a => x (Sum.inl a)) fun b => x (Sum.inr b)) *
+        ((∏ a₁, (1 + u * sign (x (Sum.inl a₁)))) * ∏ a₂, (1 + u * sign (x (Sum.inr a₂))))) =
+    average fun x => (average fun x_1 => F (σ x) x_1 * ∏ i, (1 + u * sign (x_1 i))) * ∏ i, (1 + u * sign (x i))
+[exit 1]

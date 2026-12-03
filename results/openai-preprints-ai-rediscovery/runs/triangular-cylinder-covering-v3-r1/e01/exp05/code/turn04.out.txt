@@ -1,0 +1,57 @@
+Submitted.lean:67:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:67:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:87:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:87:89: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:101:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:101:90: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:67:49: warning: Unused tactic linter: `exact hopen.connectedComponentIn y` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:67:86: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:87:47: warning: Unused tactic linter: `exact (connectedComponentIn_eq hx).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:87:89: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:101:51: warning: Unused tactic linter: `exact measure_biUnion_finset F hd hm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:101:90: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.measure_biUnion_finset.{u_1, u_5} {α : Type u_1} {ι : Type u_5} {m : MeasurableSpace α} {μ : Measure α}
+  {s : Finset ι} {f : ι → Set α} (hd : (↑s).PairwiseDisjoint f) (hm : ∀ b ∈ s, MeasurableSet (f b)) :
+  μ (⋃ b ∈ s, f b) = ∑ p ∈ s, μ (f p)
+IsOpen.connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {F : Set α} {x : α}
+  (hF : IsOpen F) : IsOpen (connectedComponentIn F x)
+isPreconnected_connectedComponentIn.{u} {α : Type u} [TopologicalSpace α] {x : α} {F : Set α} :
+  IsPreconnected (connectedComponentIn F x)
+connectedComponentIn_eq.{u} {α : Type u} [TopologicalSpace α] {x y : α} {F : Set α} (h : y ∈ connectedComponentIn F x) :
+  connectedComponentIn F x = connectedComponentIn F y
+Set.exists_isOpen_lt_of_lt.{u_1} {α : Type u_1} [MeasurableSpace α] {μ : Measure α} [TopologicalSpace α]
+  [μ.OuterRegular] (A : Set α) (r : ℝ≥0∞) (hr : μ A < r) : ∃ U ⊇ A, IsOpen U ∧ μ U < r
+Submitted.lean:122:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.exists_isOpen_lt_of_lt`
+ENNReal.le_of_forall_pos_le_add {a b : ℝ≥0∞} (h : ∀ (ε : NNReal), 0 < ε → b < ∞ → a ≤ b + ↑ε) : a ≤ b
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ℝ≥0∞} (hf : ∀ a ∈ s, f a ≠ ∞) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+ENNReal.ofReal_lt_ofReal_iff_of_nonneg {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal p < ENNReal.ofReal q ↔ p < q
+ENNReal.lt_ofReal_iff_toReal_lt {a : ℝ≥0∞} {b : ℝ} (ha : a ≠ ∞) : a < ENNReal.ofReal b ↔ a.toReal < b
+Submitted.lean:127:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.exists_isOpen_lt_of_lt`
+Try this:
+  [apply] exact exists_isOpen_lt_of_lt B q h
+[exit 1]

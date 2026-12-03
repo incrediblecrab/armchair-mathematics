@@ -1,0 +1,65 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+ZMod.cauchy_davenport {p : ℕ} (hp : Nat.Prime p) {s t : Finset (ZMod p)} (hs : s.Nonempty) (ht : t.Nonempty) :
+  min p (s.card + t.card - 1) ≤ (s + t).card
+Submitted.lean:202:7: error(lean.unknownIdentifier): Unknown constant `ZMod.min_le_card_add`
+Submitted.lean:203:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_add_card_le_card_univ`
+Finset.card_union_of_disjoint.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] :
+  Disjoint s t → (s ∪ t).card = s.card + t.card
+Finset.card_sdiff_of_subset.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] (h : s ⊆ t) :
+  (t \ s).card = t.card - s.card
+Finset.card_neg.{u_2} {α : Type u_2} [DecidableEq α] [InvolutiveNeg α] (s : Finset α) : (-s).card = s.card
+Finset.mem_neg.{u_2} {α : Type u_2} [DecidableEq α] [Neg α] {s : Finset α} {x : α} : x ∈ -s ↔ ∃ y ∈ s, -y = x
+Finset.mem_add.{u_2} {α : Type u_2} [DecidableEq α] [Add α] {s t : Finset α} {x : α} :
+  x ∈ s + t ↔ ∃ y ∈ s, ∃ z ∈ t, y + z = x
+Finset.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (e : ι ≃ κ) (hst : ∀ (i : ι), i ∈ s ↔ e i ∈ t) (hfg : ∀ i ∈ s, f i = g (e i)) :
+  ∑ i ∈ s, f i = ∑ i ∈ t, g i
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Equiv.subLeft.{u_5} {G : Type u_5} [AddGroup G] (a : G) : G ≃ G
+Equiv.subRight.{u_5} {G : Type u_5} [AddGroup G] (a : G) : G ≃ G
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Fintype.sum_bool.{u_1} {α : Type u_1} [AddCommMonoid α] (f : Bool → α) : ∑ b, f b = f true + f false
+Finset.sum_ite_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] [DecidableEq ι] (s t : Finset ι)
+  (f : ι → M) : (∑ i ∈ s, if i ∈ t then f i else 0) = ∑ i ∈ s ∩ t, f i
+Finset.card_insert_le.{u_1} {α : Type u_1} [DecidableEq α] (a : α) (s : Finset α) : (insert a s).card ≤ s.card + 1
+Finset.card_le_univ.{u_1} {α : Type u_1} [Fintype α] (s : Finset α) : s.card ≤ Fintype.card α
+ZMod.card (n : ℕ) [Fintype (ZMod n)] : Fintype.card (ZMod n) = n
+Submitted.lean:234:0: warning: automatically included section variable(s) unused in theorem `Problem.OrbitGap.mem_ball`:
+  [DecidableEq I]
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:261:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

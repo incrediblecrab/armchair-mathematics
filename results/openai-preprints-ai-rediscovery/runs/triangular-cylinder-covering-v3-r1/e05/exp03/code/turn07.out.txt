@@ -1,0 +1,87 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:542:10: warning: `MeasureTheory.measure_inter_add_diff` has been deprecated: Use `MeasureTheory.measure_inter_add_sdiff` instead
+Submitted.lean:545:17: warning: `MeasureTheory.measure_inter_add_diff` has been deprecated: Use `MeasureTheory.measure_inter_add_sdiff` instead
+Submitted.lean:564:70: error: unsolved goals
+k h : ℝ
+hk : 0 ≤ k
+hh : |h| ≤ 2
+D : Set CutPlane := {w | |w 1| ≤ k + w 0 ∧ |w 1| ≤ k - w 0}
+H : Set CutPlane := {w | 0 ≤ w 0}
+G : CutPlane →ₗ[ℝ] CutPlane := cutMatrix 1 0 (-h) 1
+G₀ : ∀ (w : CutPlane), G w 0 = w 0
+G₁ : ∀ (w : CutPlane), G w 1 = w 1 - h * w 0
+hdet : LinearMap.det G = 1
+hpos : ∀ (x z : ℝ), 0 ≤ z → |h * z - x| ≤ k - z → |x| ≤ k + z
+hneg : ∀ (x z : ℝ), z ≤ 0 → |x| ≤ k + z → |h * z - x| ≤ k - z
+he₁ : cutSheet k h ∩ H = ⇑G ⁻¹' (D ∩ H)
+he₂ : cutSheet k h \ H = D \ H
+hmH : MeasurableSet H
+he : volume (cutSheet k h) = volume D
+M : CutPlane →ₗ[ℝ] CutPlane := cutMatrix 1 1 1 (-1)
+Q : Set CutPlane := univ.pi fun x => Icc (-k) k
+heD : D = ⇑M ⁻¹' Q
+hM : LinearMap.det M = -2
+⊢ ENNReal.ofReal (k + k) ^ 2 = ENNReal.ofReal (k + k) * ENNReal.ofReal (k + k)
+Submitted.lean:569:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ENNReal.ofReal |?m.1318| * ENNReal.ofReal ?m.1312
+in the target expression
+  ENNReal.ofReal |(-2)⁻¹| * (ENNReal.ofReal (2 * k) * ENNReal.ofReal (2 * k)) = ENNReal.ofReal (2 * k ^ 2)
+
+k h : ℝ
+hk : 0 ≤ k
+hh : |h| ≤ 2
+D : Set CutPlane := {w | |w 1| ≤ k + w 0 ∧ |w 1| ≤ k - w 0}
+H : Set CutPlane := {w | 0 ≤ w 0}
+G : CutPlane →ₗ[ℝ] CutPlane := cutMatrix 1 0 (-h) 1
+G₀ : ∀ (w : CutPlane), G w 0 = w 0
+G₁ : ∀ (w : CutPlane), G w 1 = w 1 - h * w 0
+hdet : LinearMap.det G = 1
+hpos : ∀ (x z : ℝ), 0 ≤ z → |h * z - x| ≤ k - z → |x| ≤ k + z
+hneg : ∀ (x z : ℝ), z ≤ 0 → |x| ≤ k + z → |h * z - x| ≤ k - z
+he₁ : cutSheet k h ∩ H = ⇑G ⁻¹' (D ∩ H)
+he₂ : cutSheet k h \ H = D \ H
+hmH : MeasurableSet H
+he : volume (cutSheet k h) = volume D
+M : CutPlane →ₗ[ℝ] CutPlane := cutMatrix 1 1 1 (-1)
+Q : Set CutPlane := univ.pi fun x => Icc (-k) k
+heD : D = ⇑M ⁻¹' Q
+hM : LinearMap.det M = -2
+hQ : volume Q = ENNReal.ofReal (2 * k) * ENNReal.ofReal (2 * k)
+⊢ ENNReal.ofReal |(-2)⁻¹| * (ENNReal.ofReal (2 * k) * ENNReal.ofReal (2 * k)) = ENNReal.ofReal (2 * k ^ 2)
+Submitted.lean:566:10: warning: This simp argument is unused:
+  Fin.prod_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Icc, two_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,33 @@
+```lean
+#check Matrix.vecMul
+#check Matrix.vecMul_mulVec
+#check Matrix.vecMul_vecMul
+#check Matrix.mulVec_mulVec
+#check Matrix.vecMulLinear
+#check Matrix.toLin'
+#check Matrix.vecMul_injective_iff_isUnit
+#check Matrix.mulVec_injective_iff_isUnit
+#check Matrix.vecMul_injective_iff
+#check Matrix.mulVec_injective_iff
+#check Matrix.det_ne_zero_of_left_inverse
+#check Matrix.isUnit_iff_isUnit_det
+#check Matrix.isUnit_transpose
+#check Matrix.vecMul_transpose
+#check Matrix.mulVec_transpose
+#check Matrix.mul_nonsing_inv
+#check Matrix.nonsing_inv_mul
+#check Matrix.vecMul_sub
+#check Matrix.sub_vecMul
+#check Matrix.neg_vecMul
+#check Matrix.one_vecMul
+#check Matrix.one_mulVec
+#check Matrix.single_vecMul
+#check Matrix.vecMul_single
+#check Matrix.vecMul_eq_sum
+#check Matrix.vecMul_apply
+#check Matrix.mulVec_apply
+#check LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+#check LinearMap.injective_iff_surjective
+#check LinearMap.ker_eq_bot
+#check Pi.single_apply
+```

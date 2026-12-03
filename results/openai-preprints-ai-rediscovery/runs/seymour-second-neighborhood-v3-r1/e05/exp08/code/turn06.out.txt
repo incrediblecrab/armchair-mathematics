@@ -1,0 +1,56 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:242:22: error: unsolved goals
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+u : A → ℚ
+b : B
+⊢ ∑ x, u x * ↑(if E x b then 1 else 0) = ∑ a, u a * if E a b then ↑1 else 0
+Submitted.lean:244:23: error: unsolved goals
+A B : Type
+inst✝¹ : Fintype A
+inst✝ : Fintype B
+E : A → B → Prop
+u : A → ℚ
+h₁ : ∀ (b : B), ∑ a, u a * ↑(signedNeighbor (R E) (Sum.inl a) (Sum.inr (Sum.inl b))) = load E u b
+b : B
+⊢ -∑ x, u x * ↑(if E x b then 1 else 0) = -∑ a, u a * if E a b then ↑1 else 0
+Submitted.lean:272:2: error: linarith failed to find a contradiction
+u : Fin 2 → ℚ
+hu : ∀ (t : W (Fin 2) (Fin 3)), ∑ a, u a * ↑(signedNeighbor (R splitInc) (Sum.inl a) t) ≤ budget t
+h : ∀ (b : Fin 3), load splitInc u b = 1
+h₀ : (u 0 + if 0 = 2 then u 1 else 0) = 1
+h₁ : (if 1 = 2 then u 0 else 0) + u 1 = 1
+h₂ : u 0 + u 1 = 1
+⊢ False
+failed
+[exit 1]

@@ -1,0 +1,69 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:229:84: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hne
+of type `j = k → False`
+Submitted.lean:239:29: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hne
+of type `j = k → False`
+Submitted.lean:362:48: error: unsolved goals
+I G : Type
+inst✝⁴ : AddCommGroup G
+inst✝³ : Fintype I
+inst✝² : Nonempty I
+inst✝¹ : Fintype G
+A : I → I → Finset G
+diag : ∀ (i : I), A i i = ∅
+full : ∀ {i j : I}, i ≠ j → (A i j).Nonempty
+ori : ∀ {i j : I} {a b : G}, a ∈ A i j → b ∈ A j i → a + b ≠ 0
+wide : ∀ (i : I) {s t : I}, 1 < (A i s).card → 1 < (A i t).card → s = t
+W : Type
+inst✝ : Fintype W
+p : W → I × G
+hp : Function.Surjective p
+R : I × G → I × G → Prop := fun u v => v.2 - u.2 ∈ A u.1 v.1
+T : I → I → Finset G := fun i j => {z | z ∈ A i j ∨ ∃ k a b, a ∈ A i k ∧ b ∈ A k j ∧ a + b = z}
+memT : ∀ {i j : I} {z : G}, z ∈ T i j ↔ z ∈ A i j ∨ ∃ k a b, a ∈ A i k ∧ b ∈ A k j ∧ a + b = z
+direct : ∀ {i j : I}, A i j ⊆ T i j
+step : ∀ {i k j : I} {a b : G}, a ∈ A i k → b ∈ A k j → a + b ∈ T i j
+hR : IsOriented R
+both : ∀ (i : I) (g : G) (v : I × G), v.2 - g ∈ T i v.1 ↔ v ∈ firstNeighbors R (i, g) ∨ v ∈ secondNeighbors R (i, g)
+cnt : ∀ (s : Finset G) (z : G), (∑ g, if z - g ∈ s then 1 else 0) = ↑s.card
+total : ∀ (i : I) (v : I × G), ∑ g, Problem.signedNeighbor R (i, g) v = gap A T i v.1
+hbad :
+  ∀ (v : W), (secondNeighbors (fun u z => R (p u) (p z)) v).card < (firstNeighbors (fun u z => R (p u) (p z)) v).card
+i : I
+g : G
+u : W
+hu : p u = (i, g)
+b : W
+⊢ ((if R (i, g) (p b) then 1 else 0) - if p b ∈ secondNeighbors R (i, g) then 1 else 0) =
+    (if R (i, g) (p b) then 1 else 0) - if p b ∈ secondNeighbors R (i, g) then 1 else 0
+[exit 1]

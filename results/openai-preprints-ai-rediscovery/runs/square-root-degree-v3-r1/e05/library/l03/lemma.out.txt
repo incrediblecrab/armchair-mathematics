@@ -1,0 +1,32 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:883:26: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:883:26: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:957:2: error: Tactic `decide` proved that the proposition
+  (sum64 vCut = -102 ∧ sum64 dCut = 0) ∧
+    ∀ (m v : Fin 64),
+      ↑v &&& ↑m = ↑v →
+        let n := size ↑m;
+        let u := mean4 ↑m ↑v;
+        let s := spins ↑m ↑v;
+        faceSum (fun x => 1) ↑m ↑v = n ∧
+          n * u = 4 * faceSum gate ↑m ↑v ∧
+            8 * faceSum vCut ↑m ↑v + 4 * n * u * s ≤ n * u ^ 2 ∧
+              4 * faceSum dCut ↑m ↑v + 22 * n * u * s ≤ 36 * ↑(pc ↑m) * n
+is false
+[exit 1]

@@ -1,0 +1,65 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:219:4: error: Type mismatch: After simplification, term
+  LE.le.trans (Finset.card_le_card incl) (Finset.card_union_le ({y ∈ T | y ∈ N x}) (S.biUnion N \ T))
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (N x).card ({y ∈ T | y ∈ N x}.card + (S.biUnion N \ T).card)
+but is expected to have type
+  @LE.le ℕ instLENat (N x).card ((T ∩ N x).card + (S.biUnion N \ T).card)
+Submitted.lean:243:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  m ≥ 0
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i - j - k + l + m ≤ -1
+  h ≥ 0
+  g ≥ 0
+  e ≥ 0
+  e - g + h ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + h - i ≤ 0
+  a + b - c ≥ 0
+where
+ a := ↑(∑ x ∈ A, ∑ y ∈ B, if y ∈ D x then 1 else 0)
+ b := ↑↑A.card * ↑(A.biUnion D \ B).card
+ c := ↑↑A.card * ↑d
+ e := ↑↑B.card * ↑(B.biUnion E \ A).card
+ g := ↑↑B.card * ↑f
+ h := ↑(∑ b ∈ B, ∑ a ∈ A, if a ∈ E b then 1 else 0)
+ i := ↑A.card * ↑B.card
+ j := ↑A.card * ↑d
+ k := ↑B.card * ↑f
+ l := ↑A.card * ↑(A.biUnion D \ B).card
+ m := ↑B.card * ↑(B.biUnion E \ A).card
+[exit 1]

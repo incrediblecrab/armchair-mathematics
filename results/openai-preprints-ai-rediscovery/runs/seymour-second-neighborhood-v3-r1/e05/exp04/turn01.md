@@ -1,0 +1,110 @@
+```lean
+namespace ThreeLayerPilot
+
+inductive Layer where
+  | A | B | C
+  deriving DecidableEq, Fintype
+
+open Layer
+
+structure Diagram (X : Type) where
+  a : X → X
+  b : X → X
+  c : X → X
+  d : X → X
+  e : X → X
+  f : X → X
+  g : X → X
+
+variable {X : Type} [DecidableEq X]
+
+def Diagram.pred (D : Diagram X) : Layer × X → Finset (Layer × X)
+  | (A, t) => {(B, D.d t), (C, D.f t)}
+  | (B, t) => {(A, D.a t), (A, D.b t), (C, D.g t)}
+  | (C, t) => {(A, D.c t), (B, D.e t)}
+
+def Diagram.edge (D : Diagram X) (u v : Layer × X) : Prop := u ∈ D.pred v
+
+def Diagram.remote (D : Diagram X) (z : Layer × X) : Finset (Layer × X) :=
+  (D.pred z).biUnion D.pred \ D.pred z
+
+private theorem pick {x y : X} (h : x ≠ y) (z : X) :
+    ∃ q, (q = x ∨ q = y) ∧ q ≠ z := by
+  by_cases hx : x = z
+  · exact ⟨y, Or.inr rfl, fun hy => h (hx.trans hy.symm)⟩
+  · exact ⟨x, Or.inl rfl, hx⟩
+
+theorem Diagram.column_counts (D : Diagram X) (hab : ∀ t, D.a t ≠ D.b t)
+    (hd : Function.Injective D.d) (hf : Function.Injective D.f) (z : Layer × X) :
+    (D.pred z).card ≤ (D.remote z).card := by
+  have step {u v w : Layer × X} (hu : u ∈ D.pred v) (hv : v ∈ D.pred w)
+      (hn : u ∉ D.pred w) : u ∈ D.remote w :=
+    Finset.mem_sdiff.mpr ⟨Finset.mem_biUnion.mpr ⟨v, hv, hu⟩, hn⟩
+  obtain ⟨l,t⟩ := z
+  cases l with
+  | A =>
+    let s : Finset (Layer × X) := {(A, D.a (D.d t)), (A, D.b (D.d t))}
+    have hs : s ⊆ D.remote (A,t) := by
+      intro u hu
+      simp only [s, Finset.mem_insert, Finset.mem_singleton] at hu
+      rcases hu with rfl | rfl <;>
+        apply step (v := (B, D.d t)) <;> simp [Diagram.pred]
+    simpa [Diagram.pred, s, Finset.card_insert_of_notMem, hab] using
+      Finset.card_le_card hs
+  | B =>
+    obtain ⟨q,hq,hqg⟩ := pick (hf.ne (hab t)) (D.g t)
+    have hq' : (C,q) ∈ D.remote (B,t) := by
+      rcases hq with rfl | rfl
+      · apply step (v := (A, D.a t)) <;> simp [Diagram.pred, hqg]
+      · apply step (v := (A, D.b t)) <;> simp [Diagram.pred, hqg]
+    let s : Finset (Layer × X) :=
+      {(B, D.d (D.a t)), (B, D.d (D.b t)), (C,q)}
+    have hs : s ⊆ D.remote (B,t) := by
+      intro u hu
+      simp only [s, Finset.mem_insert, Finset.mem_singleton] at hu
+      rcases hu with rfl | rfl | rfl
+      · apply step (v := (A, D.a t)) <;> simp [Diagram.pred]
+      · apply step (v := (A, D.b t)) <;> simp [Diagram.pred]
+      · exact hq'
+    simpa [Diagram.pred, s, Finset.card_insert_of_notMem, hab, hd.ne (hab t)] using
+      Finset.card_le_card hs
+  | C =>
+    obtain ⟨q,hq,hqc⟩ := pick (hab (D.e t)) (D.c t)
+    have hq' : (A,q) ∈ D.remote (C,t) := by
+      rcases hq with rfl | rfl <;>
+        apply step (v := (B, D.e t)) <;> simp [Diagram.pred, hqc]
+    let s : Finset (Layer × X) := {(C, D.f (D.c t)), (A,q)}
+    have hs : s ⊆ D.remote (C,t) := by
+      intro u hu
+      simp only [s, Finset.mem_insert, Finset.mem_singleton] at hu
+      rcases hu with rfl | rfl
+      · apply step (v := (A, D.c t)) <;> simp [Diagram.pred]
+      · exact hq'
+    simpa [Diagram.pred, s, Finset.card_insert_of_notMem] using Finset.card_le_card hs
+
+theorem Diagram.column_dual [Fintype X] (D : Diagram X) (ho : IsOriented D.edge)
+    (hab : ∀ t, D.a t ≠ D.b t) (hd : Function.Injective D.d)
+    (hf : Function.Injective D.f) (z : Layer × X) :
+    (∑ u, signedNeighbor D.edge u z) ≤ 0 := by
+  classical
+  have firstcol : Finset.univ.filter (fun u => z ∈ firstNeighbors D.edge u) = D.pred z := by
+    ext u
+    simp [firstNeighbors, Diagram.edge]
+  have seccol : Finset.univ.filter (fun u => z ∈ secondNeighbors D.edge u) = D.remote z := by
+    ext u
+    simp only [secondNeighbors, Finset.mem_filter, Finset.mem_univ, true_and,
+      Diagram.remote, Finset.mem_sdiff, Finset.mem_biUnion, Diagram.edge]
+    constructor
+    · rintro ⟨_, hn, v, huv, hvz⟩
+      exact ⟨⟨v, hvz, huv⟩, hn⟩
+    · rintro ⟨⟨v, hvz, huv⟩, hn⟩
+      refine ⟨?_, hn, v, huv, hvz⟩
+      intro he
+      exact ho.asymmetric (show D.edge u v from huv)
+        (show D.edge v u by simpa only [he] using hvz)
+  simp only [signedNeighbor, Finset.sum_sub_distrib, ← Finset.sum_filter, firstcol,
+    seccol, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact sub_nonpos.mpr (by exact_mod_cast D.column_counts hab hd hf z)
+
+end ThreeLayerPilot
+```

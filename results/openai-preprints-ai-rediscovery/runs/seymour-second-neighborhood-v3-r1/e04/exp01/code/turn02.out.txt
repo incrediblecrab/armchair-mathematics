@@ -1,0 +1,276 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:225:56: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+i j : V
+⊢ (if ¬j = i ∧ ¬r i j ∧ ∃ k, r i k ∧ r k j then 1 else 0) = if ¬j = i ∧ ¬r i j ∧ ∃ k, r i k ∧ r k j then 1 else 0
+Submitted.lean:229:0: warning: automatically included section variable(s) unused in theorem `Problem.IncomingPrune.cut_oriented`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:233:0: warning: automatically included section variable(s) unused in theorem `Problem.IncomingPrune.sec_head`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:243:37: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:267:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (j = u)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:268:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (i ∈ H ∧ privateAt r i u j)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:275:4: error: unsolved goals
+case pos.isTrue
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∈ H
+he : r i u
+hs : ¬sec r i u
+h✝ : live r H i u
+⊢ False
+
+case pos.isFalse
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∈ H
+he : r i u
+hs : ¬sec r i u
+h✝ : ¬live r H i u
+⊢ False
+Submitted.lean:279:4: error: unsolved goals
+case neg
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∉ H
+he : cut r H u i u ↔ r i u
+hls : live r H i u → ¬r i u → sec r i u
+h✝² : r i u
+h✝¹ : sec r i u
+h✝ : ¬(¬r i u ∧ live r H i u)
+⊢ False
+
+case pos
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∉ H
+he : cut r H u i u ↔ r i u
+hls : live r H i u → ¬r i u → sec r i u
+h✝² : r i u
+h✝¹ : ¬sec r i u
+h✝ : ¬r i u ∧ live r H i u
+⊢ False
+
+case neg
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∉ H
+he : cut r H u i u ↔ r i u
+hls : live r H i u → ¬r i u → sec r i u
+h✝² : ¬r i u
+h✝¹ : sec r i u
+h✝ : ¬(¬r i u ∧ live r H i u)
+⊢ False
+
+case pos
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i : V
+hp : ¬(i ∈ H ∧ privateAt r i u u)
+hi : i ∉ H
+he : cut r H u i u ↔ r i u
+hls : live r H i u → ¬r i u → sec r i u
+h✝² : ¬r i u
+h✝¹ : ¬sec r i u
+h✝ : ¬r i u ∧ live r H i u
+⊢ False
+Submitted.lean:285:2: error: unsolved goals
+case neg
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i j : V
+hj : ¬j = u
+he : cut r H u i j ↔ r i j
+hs : i ∈ H ∧ privateAt r i u j → sec r i j
+h✝² : r i j
+h✝¹ : sec r i j
+h✝ : ¬(sec r i j ∧ ¬(i ∈ H ∧ privateAt r i u j))
+⊢ False
+
+case pos
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i j : V
+hj : ¬j = u
+he : cut r H u i j ↔ r i j
+hs : i ∈ H ∧ privateAt r i u j → sec r i j
+h✝² : r i j
+h✝¹ : ¬sec r i j
+h✝ : sec r i j ∧ ¬(i ∈ H ∧ privateAt r i u j)
+⊢ False
+
+case neg
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i j : V
+hj : ¬j = u
+he : cut r H u i j ↔ r i j
+hs : i ∈ H ∧ privateAt r i u j → sec r i j
+h✝² : ¬r i j
+h✝¹ : sec r i j
+h✝ : ¬(sec r i j ∧ ¬(i ∈ H ∧ privateAt r i u j))
+⊢ False
+
+case pos
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+hr : IsOriented r
+H : Finset V
+u : V
+hH : ∀ a ∈ H, r a u
+i j : V
+hj : ¬j = u
+he : cut r H u i j ↔ r i j
+hs : i ∈ H ∧ privateAt r i u j → sec r i j
+h✝² : ¬r i j
+h✝¹ : ¬sec r i j
+h✝ : sec r i j ∧ ¬(i ∈ H ∧ privateAt r i u j)
+⊢ False
+Submitted.lean:273:35: warning: This simp argument is unused:
+  if_neg hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [entry, sec_head hr, sub_zero, if_true, headCoeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:273:46: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [entry, sec_head hr, if_neg hp, if_true, headCoeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:273:56: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [entry, sec_head hr, if_neg hp, sub_zero, headCoeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:273:65: warning: This simp argument is unused:
+  headCoeff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [entry, sec_head hr, if_neg hp, sub_zero, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:283:17: warning: This simp argument is unused:
+  if_neg hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:45: warning: This simp argument is unused:
+  if_neg hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [entry, he, sec_away hr hH hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

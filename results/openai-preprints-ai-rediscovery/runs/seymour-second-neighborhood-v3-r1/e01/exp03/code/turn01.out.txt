@@ -1,0 +1,54 @@
+Submitted.lean:51:75: error: unsolved goals
+case false.false
+G : Type
+inst✝ : Fintype G
+T : Finset (Bool × G)
+e : Bool → G ↪ Bool × G := fun j => { toFun := Prod.mk j, inj' := ⋯ }
+a : G
+hd : Disjoint (Finset.map (e false) (fiber T false)) (Finset.map (e !false) (fiber T !false))
+⊢ (false, a) ∈ T ↔
+    (∃ a_1, (false, a_1) ∈ T ∧ { toFun := Prod.mk false, inj' := ⋯ } a_1 = (false, a)) ∨
+      ∃ a_1, (true, a_1) ∈ T ∧ { toFun := Prod.mk true, inj' := ⋯ } a_1 = (false, a)
+
+case false.true
+G : Type
+inst✝ : Fintype G
+T : Finset (Bool × G)
+e : Bool → G ↪ Bool × G := fun j => { toFun := Prod.mk j, inj' := ⋯ }
+a : G
+hd : Disjoint (Finset.map (e false) (fiber T false)) (Finset.map (e !false) (fiber T !false))
+⊢ (true, a) ∈ T ↔
+    (∃ a_1, (false, a_1) ∈ T ∧ { toFun := Prod.mk false, inj' := ⋯ } a_1 = (true, a)) ∨
+      ∃ a_1, (true, a_1) ∈ T ∧ { toFun := Prod.mk true, inj' := ⋯ } a_1 = (true, a)
+
+case true.false
+G : Type
+inst✝ : Fintype G
+T : Finset (Bool × G)
+e : Bool → G ↪ Bool × G := fun j => { toFun := Prod.mk j, inj' := ⋯ }
+a : G
+hd : Disjoint (Finset.map (e true) (fiber T true)) (Finset.map (e !true) (fiber T !true))
+⊢ (false, a) ∈ T ↔
+    (∃ a_1, (true, a_1) ∈ T ∧ { toFun := Prod.mk true, inj' := ⋯ } a_1 = (false, a)) ∨
+      ∃ a_1, (false, a_1) ∈ T ∧ { toFun := Prod.mk false, inj' := ⋯ } a_1 = (false, a)
+
+case true.true
+G : Type
+inst✝ : Fintype G
+T : Finset (Bool × G)
+e : Bool → G ↪ Bool × G := fun j => { toFun := Prod.mk j, inj' := ⋯ }
+a : G
+hd : Disjoint (Finset.map (e true) (fiber T true)) (Finset.map (e !true) (fiber T !true))
+⊢ (true, a) ∈ T ↔
+    (∃ a_1, (true, a_1) ∈ T ∧ { toFun := Prod.mk true, inj' := ⋯ } a_1 = (true, a)) ∨
+      ∃ a_1, (false, a_1) ∈ T ∧ { toFun := Prod.mk false, inj' := ⋯ } a_1 = (true, a)
+ZMod.cauchy_davenport {p : ℕ} (hp : Nat.Prime p) {s t : Finset (ZMod p)} (hs : s.Nonempty) (ht : t.Nonempty) :
+  min p (s.card + t.card - 1) ≤ (s + t).card
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown constant `Finset.cauchy_davenport`
+Finset.mem_add.{u_2} {α : Type u_2} [DecidableEq α] [Add α] {s t : Finset α} {x : α} :
+  x ∈ s + t ↔ ∃ y ∈ s, ∃ z ∈ t, y + z = x
+Finset.card_insert_of_notMem.{u_1} {α : Type u_1} {s : Finset α} {a : α} [DecidableEq α] (h : a ∉ s) :
+  (insert a s).card = s.card + 1
+Finset.card_union_le.{u_1} {α : Type u_1} [DecidableEq α] (s t : Finset α) : (s ∪ t).card ≤ s.card + t.card
+Submitted.lean:74:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

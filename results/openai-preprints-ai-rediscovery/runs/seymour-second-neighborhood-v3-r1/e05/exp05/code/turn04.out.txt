@@ -1,0 +1,53 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:236:26: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+a : V → V → ℚ
+x : V → ℚ
+hx : ∀ (i : V), 0 < x i
+hg : ∀ (i : V), 0 < ∑ j, a i j * x j
+hsupport : ∀ (u : V → ℚ), (∀ (j : V), 0 ≤ u j) → (∀ (i : V), 0 < ∑ j, a i j * u j) → ∀ (j : V), 0 < u j
+L : (V → ℚ) →ₗ[ℚ] V → ℚ := { toFun := fun u i => ∑ j, a i j * u j, map_add' := ⋯, map_smul' := ⋯ }
+z : V → ℚ
+hz : ∀ (i : V), 0 ≤ L z i
+k : V
+hk : z k < 0
+i : V
+left✝ : i ∈ Finset.univ
+hi : ∀ x' ∈ Finset.univ, z i / x i ≤ z x' / x x'
+c : ℚ := z i / x i
+hcj : ∀ (j : V), c ≤ z j / x j
+hc : c < 0
+u : V → ℚ := z - c • x
+hu : ∀ (j : V), 0 ≤ u j
+hgu : ∀ (j : V), 0 < L u j
+⊢ z i * (1 - 1) = 0
+[exit 1]

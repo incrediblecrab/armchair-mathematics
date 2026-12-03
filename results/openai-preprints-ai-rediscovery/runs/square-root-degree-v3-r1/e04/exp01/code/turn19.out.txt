@@ -1,0 +1,70 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:562:8: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:591:0: warning: automatically included section variable(s) unused in theorem `Problem.FixedResponse.fourier_kernel`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:619:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:756:27: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:739:55: error: unsolved goals
+case point
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+hm : |m| < 1
+f : Cube ι → ℝ
+hf : IsBoolean f
+hfix : expect m f = m
+s : Finset ι
+hs : ∀ i ∉ s, slope m f i = 0
+r : ι → ℝ
+g : ι → ℝ := slope m f
+vanish : ∀ i ∉ s, g i = 0
+he : ∑ i ∈ s, g i ^ 2 ≤ 1
+z : ℝ := ∑ i ∈ s, |g i| * r i
+hz : ∑ i, |g i| * r i = z
+i : ι
+⊢ (r i - z * |g i|) ^ 2 = r i ^ 2 - 2 * z * |g i|
+
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+hm : |m| < 1
+f : Cube ι → ℝ
+hf : IsBoolean f
+hfix : expect m f = m
+s : Finset ι
+hs : ∀ i ∉ s, slope m f i = 0
+r : ι → ℝ
+g : ι → ℝ := slope m f
+vanish : ∀ i ∉ s, g i = 0
+he : ∑ i ∈ s, g i ^ 2 ≤ 1
+z : ℝ := ∑ i ∈ s, |g i| * r i
+hz : ∑ i, |g i| * r i = z
+point : ∀ (i : ι), (r i - z * |g i|) ^ 2 = r i ^ 2 - 2 * z * |g i|
+⊢ (∑ i, |slope m f i| * r i) ^ 2 ≤ ∑ i ∈ s, r i ^ 2
+[exit 1]

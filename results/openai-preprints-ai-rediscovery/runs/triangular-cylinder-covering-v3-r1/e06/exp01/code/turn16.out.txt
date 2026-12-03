@@ -1,0 +1,92 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:685:10: error: Application type mismatch: The argument
+  hρ
+has type
+  Measurable (Function.uncurry ρ)
+but is expected to have type
+  Measurable fun z => (z.1, z.2 + z.1 • v)
+in the application
+  Measurable.comp hρ
+Submitted.lean:685:4: error: Tactic `apply` failed: could not unify the conclusion of `Measurable.comp sorry`
+  Measurable ((fun z => (z.1, z.2 + z.1 • v)) ∘ ?m.197)
+with the goal
+  Measurable fun z => ρ z.1 (z.2 + z.1 • v)
+
+Note: The full type of `Measurable.comp sorry` is
+  Measurable ?m.197 → Measurable ((fun z => (z.1, z.2 + z.1 • v)) ∘ ?m.197)
+
+ρ : ℝ → ℝ × ℝ → ℝ≥0∞
+hρ : Measurable (Function.uncurry ρ)
+v : ℝ × ℝ
+B : Set (ℝ × ℝ)
+hB : MeasurableSet B
+c : ℝ≥0∞
+hcap : ∀ a ∈ B, ∫⁻ (t : ℝ), ρ t (a + t • v) ≤ c
+χ : ℝ × ℝ → ℝ≥0∞ := B.indicator fun x => 1
+hχ : Measurable χ
+ht : ∀ (t : ℝ), ∫⁻ (z : ℝ × ℝ), χ (z - t • v) * ρ t z = ∫⁻ (a : ℝ × ℝ), χ a * ρ t (a + t • v)
+⊢ Measurable fun z => ρ z.1 (z.2 + z.1 • v)
+Submitted.lean:715:4: error: Tactic `apply` failed: could not unify the conclusion of `@Measurable.lintegral_prod_right'`
+  Measurable fun x => ∫⁻ (y : ?β), ?f (x, y) ∂?ν
+with the goal
+  Measurable (load i)
+
+Note: The full type of `@Measurable.lintegral_prod_right'` is
+  ∀ {α : Type ?u.127} {β : Type ?u.126} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] {ν : Measure β}
+    [SFinite ν] {f : α × β → ℝ≥0∞}, Measurable f → Measurable fun x => ∫⁻ (y : β), f (x, y) ∂ν
+
+n : ℕ
+ρ : ℝ → ℝ × ℝ → ℝ≥0∞
+hρ : Measurable (Function.uncurry ρ)
+v : Fin n → ℝ × ℝ
+B : Fin n → Set (ℝ × ℝ)
+hB : ∀ (i : Fin n), MeasurableSet (B i)
+c : Fin n → ℝ≥0∞
+hcap : ∀ (i : Fin n), ∀ a ∈ B i, ∫⁻ (t : ℝ), ρ t (a + t • v i) ≤ c i
+saving : ℝ → ℝ≥0∞
+hcharge : ∀ (t : ℝ), saving t ≤ ∑ i, ∫⁻ (z : ℝ × ℝ), (B i).indicator (fun x => 1) (z - t • v i) * ρ t z
+load : Fin n → ℝ → ℝ≥0∞ := fun i t => ∫⁻ (z : ℝ × ℝ), (B i).indicator (fun x => 1) (z - t • v i) * ρ t z
+i : Fin n
+⊢ Measurable (load i)
+Submitted.lean:724:23: error: Type mismatch
+  Measurable.aemeasurable (hm i)
+has type
+  AEMeasurable (load i) ?m.189
+but is expected to have type
+  Measurable (load i)
+[exit 1]

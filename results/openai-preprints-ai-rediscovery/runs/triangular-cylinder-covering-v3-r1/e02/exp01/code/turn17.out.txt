@@ -1,0 +1,21 @@
+Submitted.lean:293:26: error: `dsimp` made no progress
+Submitted.lean:299:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.636..?m.637, ?m.615 + ((fun x => ?m.620) * id) x ∂?m.633
+in the target expression
+  ∫ (u : ℝ) in a..b, (fun t => (b * f a - a * f b) / (b - a) + (f b - f a) / (b - a) * t) u ≤ ∫ (u : ℝ) in a..b, f u
+
+case inr
+f : ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+hf : ConcaveOn ℝ (Icc a b) f
+hc : ContinuousOn f (Icc a b)
+hab' : a < b
+L : ℝ → ℝ := fun t => ((b - t) * f a + (t - a) * f b) / (b - a)
+hcont : Continuous L
+hle : ∀ t ∈ Icc a b, L t ≤ f t
+hmono :
+  ∫ (u : ℝ) in a..b, (fun t => (b * f a - a * f b) / (b - a) + (f b - f a) / (b - a) * t) u ≤ ∫ (u : ℝ) in a..b, f u
+hg : L = fun t => (b * f a - a * f b) / (b - a) + (f b - f a) / (b - a) * t
+⊢ (b - a) * (f a + f b) / 2 ≤ ∫ (t : ℝ) in a..b, f t
+[exit 1]

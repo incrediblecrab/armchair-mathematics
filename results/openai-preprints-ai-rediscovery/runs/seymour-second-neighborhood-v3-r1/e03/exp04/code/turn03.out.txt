@@ -1,0 +1,102 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:217:0: warning: automatically included section variable(s) unused in theorem `Problem.OrbitGap.direct`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:224:20: error(lean.unknownIdentifier): Unknown identifier `h.loopless`
+Submitted.lean:228:20: error(lean.unknownIdentifier): Unknown identifier `h.asymmetric`
+Submitted.lean:234:19: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:238:63: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:238:2: error: Type mismatch: After simplification, term
+  hu
+ has type
+  (A i j ∪ -A j i).card ≤ p
+but is expected to have type
+  (A i j).card + (A j i).card ≤ p
+Submitted.lean:244:26: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:247:26: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:249:61: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:250:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+  a - 2*c ≤ 0
+where
+ a := ↑p
+ b := ↑(A i i ∪ -A i i).card
+ c := ↑(A i i).card
+Submitted.lean:255:67: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:255:41: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+A : Off I p
+i : I
+T : Finset (ZMod p) := insert 0 (A i i)
+hT : T.Nonempty
+⊢ (insert 0 (A i i)).card = (A i i).card + 1
+Submitted.lean:269:24: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:252:69: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+A : Off I p
+i : I
+T : Finset (ZMod p) := insert 0 (A i i)
+hT : T.Nonempty
+ct : T.card = (A i i).card + 1
+sub : T + T ⊆ insert 0 (ball A i i)
+hd : min p ((A i i).card + 1 + ((A i i).card + 1) - 1) ≤ (T + T).card
+hl : (T + T).card ≤ (insert 0 (ball A i i)).card
+hh : (insert 0 (ball A i i)).card ≤ (ball A i i).card + 1
+⊢ 2 * (A i i).card ≤ (ball A i i).card
+Submitted.lean:291:33: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:295:33: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:303:24: error(lean.unknownIdentifier): Unknown identifier `h`
+Submitted.lean:299:59: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+A : Off I p
+i j : I
+hx : 0 < (A i j).card
+hy : 0 < (A j i).card
+hd : min p ((A i j).card + (A j i).card - 1) ≤ (A i j + A j i).card
+hh : (A i j + A j i).card ≤ (ball A i i).card
+⊢ (A i j).card + (A j i).card - 1 ≤ (ball A i i).card
+[exit 1]

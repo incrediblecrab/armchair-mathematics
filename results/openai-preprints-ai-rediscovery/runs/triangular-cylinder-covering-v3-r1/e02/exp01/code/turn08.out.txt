@@ -1,0 +1,13 @@
+Real.deriv_arcsin : deriv Real.arcsin = fun x => 1 / √(1 - x ^ 2)
+Submitted.lean:264:7: error(lean.unknownIdentifier): Unknown constant `Real.integral_inv_sqrt_one_sub_sq`
+Submitted.lean:265:7: error(lean.unknownIdentifier): Unknown identifier `integral_inv_sqrt_one_sub_sq`
+intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b : ℝ} [CompleteSpace E] {f f' : ℝ → E} (hab : a ≤ b) (hcont : ContinuousOn f (Icc a b))
+  (hderiv : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) (hint : IntervalIntegrable f' volume a b) :
+  ∫ (y : ℝ) in a..b, f' y = f b - f a
+MeasureTheory.Measure.restrict_le_self.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α} :
+  μ.restrict s ≤ μ
+MeasureTheory.Measure.map_mono.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ ν : Measure α} {f : α → β} (h : μ ≤ ν) (hf : Measurable f) :
+  Measure.map f μ ≤ Measure.map f ν
+[exit 1]

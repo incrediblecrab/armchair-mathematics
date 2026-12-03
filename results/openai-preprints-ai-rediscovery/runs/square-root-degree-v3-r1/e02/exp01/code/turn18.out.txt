@@ -1,0 +1,123 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:420:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:575:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:587:48: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:595:4: error: Type mismatch: After simplification, term
+  charAvg {0}
+ has type
+  average (character {0}) = 0
+but is expected to have type
+  (average fun x => sign (x 0)) = 0
+Submitted.lean:600:24: warning: This simp argument is unused:
+  Fin.sum_univ_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [singletonSum, fourierCoeff, average, character, g, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:660:27: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+g : Cube ι → Bool
+hb : (average fun x => sign (g x)) = 0
+k : ι → ℕ
+H : ℕ
+hk : ∀ (i : ι), 0 < k i ∧ k i ≤ H
+a b : ℝ
+ha : 1 < a
+hb' : a < b
+pos : ∀ (i : ι), 0 ≤ fourierCoeff (fun x => sign (g x)) {i}
+gain : 1 ≤ ∑ i, fourierCoeff (fun x => sign (g x)) {i} / b ^ k i
+cost : ∀ (s : Finset ι), fourierCoeff (fun x => sign (g x)) s ≠ 0 → ∑ i ∈ s, 1 / (a ^ k i) ^ 2 ≤ 1
+ap : 0 < a
+bp : 0 < b
+b1 : 1 ≤ b
+A : ι → ℝ := fun i => fourierCoeff (fun x => sign (g x)) {i}
+t : ℕ
+ih : ∀ m < t, ∃ F, b ^ m ≤ b ^ H * F.L ∧ ↑F.d ≤ (a ^ m) ^ 2
+small : ¬t < H
+kt : ∀ (i : ι), k i ≤ t
+v : ι → Gate
+lv : ∀ (i : ι), b ^ (t - k i) ≤ b ^ H * (v i).L
+dv : ∀ (i : ι), ↑(v i).d ≤ (a ^ (t - k i)) ^ 2
+split : ∀ (z : ℝ), 0 < z → ∀ (i : ι), z ^ (t - k i) = z ^ t / z ^ k i
+D : ℕ := ⌊(a ^ t) ^ 2⌋₊
+dc : ∀ (s : Finset ι), fourierCoeff (fun x => sign (g x)) s ≠ 0 → ∑ i ∈ s, (v i).d ≤ D
+F : Gate
+hL : F.L = ∑ i, fourierCoeff (fun x => sign (g x)) {i} * (v i).L
+hd : F.d ≤ D
+⊢ ∑ x, fourierCoeff (fun x => sign (g x)) {x} * b ^ H * (v x).L =
+    ∑ x, b ^ H * fourierCoeff (fun x => sign (g x)) {x} * (v x).L
+Submitted.lean:664:53: error: unsolved goals
+case false
+ι : Type u_1
+inst✝ : Fintype ι
+g : Cube ι → Bool
+hb : (average fun x => sign (g x)) = 0
+k : ι → ℕ
+H : ℕ
+hk : ∀ (i : ι), 0 < k i ∧ k i ≤ H
+a b : ℝ
+ha : 1 < a
+hb' : a < b
+pos : ∀ (i : ι), 0 ≤ fourierCoeff (fun x => sign (g x)) {i}
+gain : 1 ≤ ∑ i, fourierCoeff (fun x => sign (g x)) {i} / b ^ k i
+cost : ∀ (s : Finset ι), fourierCoeff (fun x => sign (g x)) s ≠ 0 → ∑ i ∈ s, 1 / (a ^ k i) ^ 2 ≤ 1
+ap : 0 < a
+bp : 0 < b
+b1 : 1 ≤ b
+A : ι → ℝ := fun i => fourierCoeff (fun x => sign (g x)) {i}
+gen : ∀ (t : ℕ), ∃ F, b ^ t ≤ b ^ H * F.L ∧ ↑F.d ≤ (a ^ t) ^ 2
+C : ℝ
+hC : ∀ (n : ℕ) (f : Cube (Fin n) → ℝ), IsBoolean f → singletonSum f ≤ C * √↑(fourierDegree f)
+t : ℕ
+ht : b ^ H * |C| < (b / a) ^ t
+F : Gate
+hL : b ^ t ≤ b ^ H * F.L
+hd : ↑F.d ≤ (a ^ t) ^ 2
+x : Cube (Fin F.n)
+e : F.eval x = false
+⊢ (F.eval x = false → 1 = -1) ∨ (F.eval x = true → -1 = 1)
+
+case true
+ι : Type u_1
+inst✝ : Fintype ι
+g : Cube ι → Bool
+hb : (average fun x => sign (g x)) = 0
+k : ι → ℕ
+H : ℕ
+hk : ∀ (i : ι), 0 < k i ∧ k i ≤ H
+a b : ℝ
+ha : 1 < a
+hb' : a < b
+pos : ∀ (i : ι), 0 ≤ fourierCoeff (fun x => sign (g x)) {i}
+gain : 1 ≤ ∑ i, fourierCoeff (fun x => sign (g x)) {i} / b ^ k i
+cost : ∀ (s : Finset ι), fourierCoeff (fun x => sign (g x)) s ≠ 0 → ∑ i ∈ s, 1 / (a ^ k i) ^ 2 ≤ 1
+ap : 0 < a
+bp : 0 < b
+b1 : 1 ≤ b
+A : ι → ℝ := fun i => fourierCoeff (fun x => sign (g x)) {i}
+gen : ∀ (t : ℕ), ∃ F, b ^ t ≤ b ^ H * F.L ∧ ↑F.d ≤ (a ^ t) ^ 2
+C : ℝ
+hC : ∀ (n : ℕ) (f : Cube (Fin n) → ℝ), IsBoolean f → singletonSum f ≤ C * √↑(fourierDegree f)
+t : ℕ
+ht : b ^ H * |C| < (b / a) ^ t
+F : Gate
+hL : b ^ t ≤ b ^ H * F.L
+hd : ↑F.d ≤ (a ^ t) ^ 2
+x : Cube (Fin F.n)
+e : F.eval x = true
+⊢ (F.eval x = false → 1 = -1) ∨ (F.eval x = true → -1 = 1)
+[exit 1]

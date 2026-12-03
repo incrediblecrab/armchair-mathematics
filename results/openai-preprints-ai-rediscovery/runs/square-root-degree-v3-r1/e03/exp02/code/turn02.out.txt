@@ -1,0 +1,113 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:302:0: warning: automatically included section variable(s) unused in theorem `Problem.JoinPath.ag_mono`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:305:0: warning: automatically included section variable(s) unused in theorem `Problem.JoinPath.ag_char`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:311:0: warning: automatically included section variable(s) unused in theorem `Problem.JoinPath.loc_congr`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:321:0: warning: automatically included section variable(s) unused in theorem `Problem.JoinPath.mix_left`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:325:0: warning: automatically included section variable(s) unused in theorem `Problem.JoinPath.mix_right`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:360:24: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype ι (fun a => Bool) inst✝ inst✝¹ fun a => Bool.fintype
+inferred
+  @Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) inst✝¹ fun a => Bool.fintype
+Submitted.lean:361:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.405 ?m.402 = Finset.sum ?m.405 ?m.403
+with the goal
+  ∑ i, (↑(Fintype.card (Cube ι)))⁻¹ * (f i * character s i * character s x) =
+    ∑ y, (↑(Fintype.card (Cube ι)))⁻¹ * f y * (character s y * character s x)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.405, ?m.402 x = ?m.403 x) → Finset.sum ?m.405 ?m.402 = Finset.sum ?m.405 ?m.403
+
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+x : Cube ι
+ker : ∀ (u v : Cube ι), ∑ s, character s u * character s v = if u = v then ↑(Fintype.card (Cube ι)) else 0
+hc : ↑(Fintype.card (Cube ι)) ≠ 0
+s : Finset ι
+a✝ : s ∈ Finset.univ
+⊢ ∑ i, (↑(Fintype.card (Cube ι)))⁻¹ * (f i * character s i * character s x) =
+    ∑ y, (↑(Fintype.card (Cube ι)))⁻¹ * f y * (character s y * character s x)
+Submitted.lean:370:13: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+x : Cube ι
+ker : ∀ (u v : Cube ι), ∑ s, character s u * character s v = if u = v then ↑(Fintype.card (Cube ι)) else 0
+hc : ↑(Fintype.card (Cube ι)) ≠ 0
+⊢ (2 ^ Fintype.card ι)⁻¹ * f x * 2 ^ Fintype.card ι = f x
+Submitted.lean:370:31: warning: This simp argument is unused:
+  mul_right_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:370:47: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite, mul_right_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:404:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:408:19: error: Application type mismatch: The argument
+  mix_left ?m.316 ?m.317 ?m.318 ?m.319 ?m.320
+has type
+  mix ?m.316 ?m.317 ?m.318 ?m.319 = ?m.317 ?m.319
+but is expected to have type
+  Ag a ?m.311 ?m.312
+in the application
+  hg ?m.311 ?m.312 (mix_left ?m.316 ?m.317 ?m.318 ?m.319 ?m.320)
+Submitted.lean:429:21: error: Application type mismatch: The argument
+  mix_left ?m.85 ?m.86 ?m.87 ?m.88 ?m.89
+has type
+  mix ?m.85 ?m.86 ?m.87 ?m.88 = ?m.86 ?m.88
+but is expected to have type
+  Ag a w u
+in the application
+  ha w u hsw hu (mix_left ?m.85 ?m.86 ?m.87 ?m.88 ?m.89)
+Submitted.lean:498:30: error: Type mismatch
+  mix_left ?m.623 ?m.624 ?m.625 ?m.626 ?m.627
+has type
+  mix ?m.623 ?m.624 ?m.625 ?m.626 = ?m.624 ?m.626
+but is expected to have type
+  Ag (m ∪ c) w x
+[exit 1]

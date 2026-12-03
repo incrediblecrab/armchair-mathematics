@@ -1,0 +1,16 @@
+Submitted.lean:255:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Submitted.lean:310:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∑ i ∈ ?s, ?f i) / ?a
+in the target expression
+  ∑ i, (3 * w i - w i * l i ^ 2) / 2 ≤ ∑ i, w i / l i
+
+m : ℕ
+w l : Fin m → ℝ
+hw : ∀ (i : Fin m), 0 ≤ w i
+hl : ∀ (i : Fin m), 0 < l i
+hs : ∑ i, w i = 1
+hm : ∑ i, w i * l i ^ 2 ≤ 1
+hi : ∀ (i : Fin m), (3 * w i - w i * l i ^ 2) / 2 ≤ w i / l i
+H : ∑ i, (3 * w i - w i * l i ^ 2) / 2 ≤ ∑ i, w i / l i
+⊢ 1 ≤ ∑ i, w i / l i
+[exit 1]

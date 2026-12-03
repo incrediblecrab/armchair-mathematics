@@ -1,0 +1,23 @@
+Submitted.lean:81:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), ((fun x => x ^ 2 * f x) - fun x => x ^ 2 * g x) a - ?m.857 * (f - g) a
+in the target expression
+  ∫ (x : ℝ), (fun x => x ^ 2 * f x - x ^ 2 * g x - 1 / 4 * (f x - g x)) x = (∫ (x : ℝ), x ^ 2 * f x) - 1 / 12
+
+f : ℝ → ℝ
+hf : Integrable f volume
+hf₂ : Integrable (fun x => x ^ 2 * f x) volume
+hb : ∀ᵐ (x : ℝ), f x ∈ Icc 0 1
+hm : ∫ (x : ℝ), f x = 1
+s : Set ℝ := Icc (-(1 / 2)) (1 / 2)
+g : ℝ → ℝ := s.indicator fun x => 1
+hs : MeasurableSet s
+hg : Integrable g volume
+hg_id : (fun x => x ^ 2 * g x) = s.indicator fun x => x ^ 2
+hg₂ : Integrable (fun x => x ^ 2 * g x) volume
+hgm : ∫ (x : ℝ), g x = 1
+hgm₂ : ∫ (x : ℝ), x ^ 2 * g x = 1 / 12
+d : ℝ → ℝ := fun x => (x ^ 2 - 1 / 4) * (f x - g x)
+hd : d = fun x => x ^ 2 * f x - x ^ 2 * g x - 1 / 4 * (f x - g x)
+hdi : Integrable d volume
+⊢ ∫ (x : ℝ), (fun x => x ^ 2 * f x - x ^ 2 * g x - 1 / 4 * (f x - g x)) x = (∫ (x : ℝ), x ^ 2 * f x) - 1 / 12
+[exit 1]

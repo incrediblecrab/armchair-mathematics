@@ -1,0 +1,55 @@
+Submitted.lean:48:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:48:4: warning: Unused tactic linter: `rw [hU]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact isSigmaCompact_univ
+Submitted.lean:53:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:53:43: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:63:40: warning: `Set.diff_eq` has been deprecated: Use `Set.sdiff_eq` instead
+Submitted.lean:63:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:64:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:64:4: warning: Unused tactic linter: `simp only [← Set.inter_iUnion, ← hU, Set.diff_eq]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+IsOpen.isOpenEmbedding_subtypeVal.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsOpen s) :
+  Topology.IsOpenEmbedding Subtype.val
+Submitted.lean:73:7: error(lean.unknownIdentifier): Unknown identifier `IsOpenEmbedding.locallyCompactSpace`
+isSigmaCompact_univ.{u_1} {X : Type u_1} [TopologicalSpace X] [h : SigmaCompactSpace X] : IsSigmaCompact univ
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+isSigmaCompact_iff_sigmaCompactSpace.{u_1} {X : Type u_1} [TopologicalSpace X] {s : Set X} :
+  IsSigmaCompact s ↔ SigmaCompactSpace ↑s
+Submitted.lean:77:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measureHausdorffMeasure_image`
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Submitted.lean:79:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+IsCompact.measure_lt_top.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} [TopologicalSpace α] {μ : Measure α}
+  [IsFiniteMeasureOnCompacts μ] ⦃K : Set α⦄ (hK : IsCompact K) : μ K < ⊤
+Submitted.lean:81:7: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_orthogonal_add_finrank`
+Submodule.finrank_orthogonal_span_singleton.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {n : ℕ} [_i : Fact (Module.finrank 𝕜 E = n + 1)] {v : E} (hv : v ≠ 0) :
+  Module.finrank 𝕜 ↥(𝕜 ∙ v)ᗮ = n
+Set.Finite.isClosed_biUnion.{u, u_1} {X : Type u} {α : Type u_1} [TopologicalSpace X] {s : Set α} {f : α → Set X}
+  (hs : s.Finite) (h : ∀ i ∈ s, IsClosed (f i)) : IsClosed (⋃ i ∈ s, f i)
+isClosed_iUnion_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsClosed (s i)) : IsClosed (⋃ i, s i)
+[exit 1]

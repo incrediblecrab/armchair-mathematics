@@ -1,0 +1,37 @@
+Submitted.lean:76:64: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+i : ι
+⊢ (average fun x => f x * sign (x i)) = average fun x => f x * sign (x i)
+Submitted.lean:128:30: error: Invalid argument name `s` for function `Finset.sum_congr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `M`: s̵M̲
+  • `s₁`: s₁̲
+  • `s₂`: s₂̲
+  • `f`: s̵f̲
+  • `g`: s̵g̲
+  • `h`: s̵h̲
+Submitted.lean:121:53: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+i : ι
+f : Cube ι → ℝ
+hp :
+  ∀ (j : ι),
+    (fourierCoeff (cqPin i false f) {j} + fourierCoeff (cqPin i true f) {j} +
+        if i = j then 2 * fourierCoeff f {i} else 0) =
+      2 * fourierCoeff f {j}
+⊢ singletonSum (cqPin i false f) + singletonSum (cqPin i true f) + 2 * fourierCoeff f {i} = 2 * singletonSum f
+Submitted.lean:182:4: error: `dsimp` made no progress
+Submitted.lean:202:72: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:202:72: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

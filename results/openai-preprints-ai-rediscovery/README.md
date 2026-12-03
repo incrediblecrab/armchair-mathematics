@@ -2,7 +2,7 @@
 
 **In plain words:** OpenAI's [manuscript collection](https://github.com/openai/math) holds about 730 papers produced by an internal model in September to November 2026, with Lean formalizations of many main results. We picked twelve, each answering a question someone else had posed before 2026, and ask whether GPT-6.2 Astra, given only the question and its Lean statement, with no paper and no web, can reach an answer that Lean accepts.
 
-**Status (December 2, 2026):** three packets are in the version-3 pilot (replicate 1 of square-root-degree, triangular-cylinder-covering and seymour-second-neighborhood); the rest start after it.
+**Status (December 3, 2026):** the three pilot runs (replicate 1 of square-root-degree, triangular-cylinder-covering and seymour-second-neighborhood) are still running after 4 to 7 epochs, with no answer proved in Lean; each has added Lean-verified lemmas to its library (5 to 18). They met the preregistered pilot criterion with no infrastructure failures in 498 sandbox runs, so all other replicates have started. Nothing here has been judged yet.
 
 **How the twelve were chosen:** from the 60 comparator challenges with the smallest Lean proofs, each was read against its paper and kept only if the question was posed by someone else before 2026, can be stated without the answer, has not been withdrawn, and does not build on another result in the collection (32 passed); from those, one per family, for spread of field, of answer type (eight counterexamples, four proofs or bounds) and of difficulty. Partial challenges (where the Lean file formalizes only a side result) were left out.
 

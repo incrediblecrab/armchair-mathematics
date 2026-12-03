@@ -1,0 +1,37 @@
+Submitted.lean:52:48: error: unsolved goals
+c : Cylinder
+z : Space
+⊢ inner ℝ c.axis z - inner ℝ c.axis z * ‖c.axis‖ ^ 2 = 0
+Submitted.lean:53:60: warning: This simp argument is unused:
+  tube_axis_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_sub_right, real_inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:59:4: error: Type mismatch: After simplification, term
+  hb
+ has type
+  b ∈ c.base
+but is expected to have type
+  b + r • c.axis - (r * ‖c.axis‖ ^ 2) • c.axis ∈ c.base
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+Finset.equivFin.{u_1} {α : Type u_1} (s : Finset α) : ↥s ≃ Fin s.card
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Submitted.lean:80:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_le_tsum`
+Submitted.lean:81:7: error(lean.unknownIdentifier): Unknown constant `VitaliFamily.exists_disjoint_covering_ae`
+Besicovitch.exists_disjoint_closedBall_covering_ae.{u_1} {α : Type u_1} [MetricSpace α] [SecondCountableTopology α]
+  [MeasurableSpace α] [OpensMeasurableSpace α] [HasBesicovitchCovering α] (μ : Measure α) [SFinite μ] (f : α → Set ℝ)
+  (s : Set α) (hf : ∀ x ∈ s, ∀ δ > 0, (f x ∩ Ioo 0 δ).Nonempty) (R : α → ℝ) (hR : ∀ x ∈ s, 0 < R x) :
+  ∃ t r,
+    t.Countable ∧
+      t ⊆ s ∧
+        (∀ x ∈ t, r x ∈ f x ∩ Ioo 0 (R x)) ∧
+          μ (s \ ⋃ x ∈ t, Metric.closedBall x (r x)) = 0 ∧ t.PairwiseDisjoint fun x => Metric.closedBall x (r x)
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+[exit 1]

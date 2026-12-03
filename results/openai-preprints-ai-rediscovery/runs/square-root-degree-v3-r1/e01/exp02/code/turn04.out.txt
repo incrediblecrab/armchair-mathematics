@@ -1,0 +1,72 @@
+Submitted.lean:121:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:229:12: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S, negCount, layer_card]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:273:4: error: linarith failed to find a contradiction
+case h2
+f : Cube (Fin 7) → ℝ
+hf : IsBoolean f
+hd : fourierDegree f ≤ 3
+h :
+  48 * singletonSum f =
+    3 * (2 * ↑(negCount f 6) - 2 * ↑(negCount f 1)) + (21 - 2 * ↑(negCount f 2)) - (21 - 2 * ↑(negCount f 5))
+hp :
+  21 - 2 * ↑(negCount f 5) =
+    -(84 * (1 - 2 * ↑(negCount f 0))) + 45 * (7 - 2 * ↑(negCount f 1)) - 20 * (21 - 2 * ↑(negCount f 2)) +
+      6 * (35 - 2 * ↑(negCount f 3))
+hg :
+  8 * singletonSum f =
+    49 * (1 - 2 * ↑(negCount f 0)) - 25 * (7 - 2 * ↑(negCount f 1)) + 11 * (21 - 2 * ↑(negCount f 2)) -
+      3 * (35 - 2 * ↑(negCount f 3))
+m : ℤ := 25 * ↑(negCount f 1) - 11 * ↑(negCount f 2) + 3 * ↑(negCount f 3) - 49 * ↑(negCount f 0)
+hm : ↑m = 4 * singletonSum f
+hbad : 3 / 2 < singletonSum f
+h6m : 6 < m
+h7m : 7 ≤ m
+h7 : 7 ≤ 4 * singletonSum f
+hlo : ∀ (j : ℕ), 0 ≤ ↑(negCount f j)
+hhi : ∀ (j : ℕ), ↑(negCount f j) ≤ ↑(Nat.choose 7 j)
+hu5 : negCount f 5 ≤ 21
+hu6 : negCount f 6 ≤ 7
+a✝ : 0 < ↑(negCount f 1)
+⊢ False
+failed
+Submitted.lean:275:4: error: linarith failed to find a contradiction
+case h1
+f : Cube (Fin 7) → ℝ
+hf : IsBoolean f
+hd : fourierDegree f ≤ 3
+h :
+  48 * singletonSum f =
+    3 * (2 * ↑(negCount f 6) - 2 * ↑(negCount f 1)) + (21 - 2 * ↑(negCount f 2)) - (21 - 2 * ↑(negCount f 5))
+hp :
+  21 - 2 * ↑(negCount f 5) =
+    -(84 * (1 - 2 * ↑(negCount f 0))) + 45 * (7 - 2 * ↑(negCount f 1)) - 20 * (21 - 2 * ↑(negCount f 2)) +
+      6 * (35 - 2 * ↑(negCount f 3))
+hg :
+  8 * singletonSum f =
+    49 * (1 - 2 * ↑(negCount f 0)) - 25 * (7 - 2 * ↑(negCount f 1)) + 11 * (21 - 2 * ↑(negCount f 2)) -
+      3 * (35 - 2 * ↑(negCount f 3))
+m : ℤ := 25 * ↑(negCount f 1) - 11 * ↑(negCount f 2) + 3 * ↑(negCount f 3) - 49 * ↑(negCount f 0)
+hm : ↑m = 4 * singletonSum f
+hbad : 3 / 2 < singletonSum f
+h6m : 6 < m
+h7m : 7 ≤ m
+h7 : 7 ≤ 4 * singletonSum f
+hlo : ∀ (j : ℕ), 0 ≤ ↑(negCount f j)
+hhi : ∀ (j : ℕ), ↑(negCount f j) ≤ ↑(Nat.choose 7 j)
+hu5 : negCount f 5 ≤ 21
+hu6 : negCount f 6 ≤ 7
+h1 : ↑(negCount f 1) = 0
+a✝ : ↑(negCount f 5) < 21
+⊢ False
+failed
+[exit 1]

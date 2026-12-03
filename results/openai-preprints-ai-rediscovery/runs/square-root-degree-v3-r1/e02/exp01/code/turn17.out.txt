@@ -1,0 +1,47 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:363:2: error: Tactic `rfl` failed: The left-hand side
+  ∏ x_1,
+    ∏ y,
+      @ite ℝ (⟨x_1, y⟩ ∈ s) (@Finset.decidableMem (Sigma κ) (fun a b => propDecidable (a = b)) ⟨x_1, y⟩ s)
+        (sign ((uncurryCube κ) x ⟨x_1, y⟩)) 1
+is not definitionally equal to the right-hand side
+  ∏ x_1,
+    ∏ x_2,
+      @ite ℝ (⟨x_1, x_2⟩ ∈ s) (@Finset.decidableMem (Sigma κ) (fun a b => a.instDecidableEqSigma b) ⟨x_1, x_2⟩ s)
+        (sign (x x_1 x_2)) 1
+
+ι : Type u_1
+inst✝¹ : Fintype ι
+κ : ι → Type u_2
+inst✝ : (i : ι) → Fintype (κ i)
+s : Finset (Sigma κ)
+x : (i : ι) → Cube (κ i)
+⊢ (∏ x_1, ∏ y, if ⟨x_1, y⟩ ∈ s then sign ((uncurryCube κ) x ⟨x_1, y⟩) else 1) =
+    ∏ x_1, ∏ x_2, if ⟨x_1, x_2⟩ ∈ s then sign (x x_1 x_2) else 1
+Submitted.lean:418:4: error: invalid 'calc' step, left-hand side is
+  @average (Cube (Sigma κ))
+    (@Pi.instFintype (Sigma κ) (fun a => Bool) (fun a b => a.instDecidableEqSigma b) Sigma.instFintype fun a =>
+      Bool.fintype)
+    fun x => compose f h x * character s x : ℝ
+but is expected to be
+  @average (Cube (Sigma κ))
+    (@Pi.instFintype (Sigma κ) (fun a => Bool) (fun a b => propDecidable (a = b)) Sigma.instFintype fun a =>
+      Bool.fintype)
+    fun x => compose f h x * character s x : ℝ
+Submitted.lean:505:2: error: Type mismatch: After simplification, term
+  coeff_compose f h hb ∅
+ has type
+  (@average (Cube (Sigma κ))
+      (@Pi.instFintype (Sigma κ) (fun a => Bool) (fun a b => propDecidable (a = b)) Sigma.instFintype fun a =>
+        Bool.fintype)
+      fun x => compose f h x) =
+    average fun x => f x
+but is expected to have type
+  @average (Cube (Sigma κ))
+      (@Pi.instFintype (Sigma κ) (fun a => Bool) (fun a b => a.instDecidableEqSigma b) Sigma.instFintype fun a =>
+        Bool.fintype)
+      (compose f h) =
+    average f
+[exit 1]

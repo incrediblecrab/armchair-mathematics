@@ -1,0 +1,65 @@
+Submitted.lean:58:6: error: Type mismatch
+  selAvgEquiv (selSplit A B) fun z => h z.1 z.2
+has type
+  (average fun x => h ((selSplit A B) x).1 ((selSplit A B) x).2) = average fun z => h z.1 z.2
+but is expected to have type
+  (selMean fun x => h (fun a => x (Sum.inl a)) fun b => x (Sum.inr b)) = average fun z => h z.1 z.2
+Submitted.lean:138:38: error(lean.unknownIdentifier): Unknown identifier `b`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:138:48: error: unsolved goals
+A : Type u_1
+inst✝ : Fintype A
+u : ℝ
+⊢ (2 + if sorry () = true then -u else u) = 2
+Submitted.lean:145:15: error: unsolved goals
+A : Type u_1
+inst✝ : Fintype A
+u : ℝ
+hb : ∑ b, 1 + u * sign sorry = 2
+⊢ (1 + u * sign true + (1 + u * sign false)) ^ Fintype.card A = 2 ^ Fintype.card A
+Submitted.lean:145:24: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:148:14: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HasDerivAt.fun_sum.{u, v, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {ι : Type u_1} {u : Finset ι} {A : ι → 𝕜 → F} {A' : ι → F}
+  (h : ∀ i ∈ u, HasDerivAt (A i) (A' i) x) : HasDerivAt (fun y => ∑ i ∈ u, A i y) (∑ i ∈ u, A' i) x
+HasDerivAt.sum.{u, v, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {ι : Type u_1} {u : Finset ι} {A : ι → 𝕜 → F} {A' : ι → F}
+  (h : ∀ i ∈ u, HasDerivAt (A i) (A' i) x) : HasDerivAt (∑ i ∈ u, A i) (∑ i ∈ u, A' i) x
+Submitted.lean:166:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.fun_prod`
+Submitted.lean:167:7: error: Application type mismatch: The argument
+  HasDerivAt
+has type
+  (?m.1 → ?m.3) → ?m.3 → ?m.1 → Prop
+but is expected to have type
+  ?m.8 → Type ?u.5
+in the application
+  @Function.prod ?m.8 HasDerivAt
+HasDerivAt.const_mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸) (hd : HasDerivAt d d' x) : HasDerivAt (fun y => c * d y) (c * d') x
+HasDerivAt.mul_const.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {c : 𝕜 → 𝔸} {c' : 𝔸} (hc : HasDerivAt c c' x) (d : 𝔸) : HasDerivAt (fun y => c y * d) (c' * d) x
+HasDerivAt.deriv.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) : deriv f x = f'
+Equiv.arrowCongr.{u_1, u_2, u_3, u_4} {α₁ : Sort u_1} {β₁ : Sort u_2} {α₂ : Sort u_3} {β₂ : Sort u_4} (e₁ : α₁ ≃ α₂)
+  (e₂ : β₁ ≃ β₂) : (α₁ → β₁) ≃ (α₂ → β₂)
+Equiv.sumCompl.{u_9} {α : Type u_9} (p : α → Prop) [DecidablePred p] : { a // p a } ⊕ { a // ¬p a } ≃ α
+Equiv.sumCompl_apply_inl.{u_9} {α : Type u_9} {p : α → Prop} [DecidablePred p] (x : { a // p a }) :
+  (Equiv.sumCompl p) (Sum.inl x) = ↑x
+[exit 1]

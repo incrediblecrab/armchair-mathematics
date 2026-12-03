@@ -1,0 +1,42 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:226:2: warning: Try `simp at hp` instead of `simpa using hp`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:351:2: error: 'change' tactic failed, pattern
+  (if r ↑i ↑j then 1 else 0) -
+      @ite ℤ (↑j ∈ secondNeighbors r ↑i) (@Finset.decidableMem V inst✝ (↑j) (secondNeighbors r ↑i)) 1 0 ≤
+    (if r ↑i ↑j then 1 else 0) - if j ∈ secondNeighbors (away r s) i then 1 else 0
+is not definitionally equal to target
+  (if r ↑i ↑j then 1 else 0) -
+      @ite ℤ (↑j ∈ secondNeighbors r ↑i)
+        (@Finset.decidableMem V (fun a b => Classical.propDecidable (a = b)) (↑j) (secondNeighbors r ↑i)) 1 0 ≤
+    (if away r s i j then 1 else 0) - if j ∈ secondNeighbors (away r s) i then 1 else 0
+[exit 1]

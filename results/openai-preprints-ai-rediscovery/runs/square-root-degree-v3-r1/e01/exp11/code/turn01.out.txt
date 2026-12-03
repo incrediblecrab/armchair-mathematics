@@ -1,0 +1,42 @@
+Submitted.lean:53:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube (A ⊕ B))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:53:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube A)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:53:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube B)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Finset.toLeft.{u_1, u_2} {α : Type u_1} {β : Type u_2} (u : Finset (α ⊕ β)) : Finset α
+Finset.toRight.{u_1, u_2} {α : Type u_1} {β : Type u_2} (u : Finset (α ⊕ β)) : Finset β
+Finset.toLeft_disjSum_toRight.{u_1, u_2} {α : Type u_1} {β : Type u_2} {u : Finset (α ⊕ β)} :
+  u.toLeft.disjSum u.toRight = u
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `Finset.disjSum_toLeft_toRight`
+Finset.prod_disjSum.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] (s : Finset ι)
+  (t : Finset κ) (f : ι ⊕ κ → M) : ∏ x ∈ s.disjSum t, f x = (∏ x ∈ s, f (Sum.inl x)) * ∏ x ∈ t, f (Sum.inr x)
+Finset.card_disjSum.{u_1, u_2} {α : Type u_1} {β : Type u_2} (s : Finset α) (t : Finset β) :
+  (s.disjSum t).card = s.card + t.card
+Fintype.prod_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [CommMonoid M] (f : α₁ ⊕ α₂ → M) : ∏ x, f x = (∏ a₁, f (Sum.inl a₁)) * ∏ a₂, f (Sum.inr a₂)
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Finset.prod_univ_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  [Fintype ι] (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ i, ∑ j ∈ t i, f i j = ∑ x ∈ Fintype.piFinset t, ∏ i, f i (x i)
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Submitted.lean:76:7: error(lean.unknownIdentifier): Unknown constant `Fintype.prod_eq_prod_fiberwise`
+Fintype.prod_bool.{u_1} {α : Type u_1} [CommMonoid α] (f : Bool → α) : ∏ b, f b = f true * f false
+Fintype.sum_bool.{u_1} {α : Type u_1} [AddCommMonoid α] (f : Bool → α) : ∑ b, f b = f true + f false
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+Finset.sup_le.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {a : α} : (∀ b ∈ s, f b ≤ a) → s.sup f ≤ a
+Finset.sum_neg_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [SubtractionCommMonoid G] (f : ι → G) :
+  ∑ x ∈ s, -f x = -∑ x ∈ s, f x
+one_add_mul_le_pow.{u_1} {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} (H : -2 ≤ a) (n : ℕ) :
+  1 + ↑n * a ≤ (1 + a) ^ n
+[exit 1]

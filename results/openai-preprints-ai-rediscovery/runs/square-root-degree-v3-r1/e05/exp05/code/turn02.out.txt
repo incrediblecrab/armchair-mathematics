@@ -1,0 +1,53 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:547:2: error: unsolved goals
+case pos
+ι : Type u_1
+Ω : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : DecidableEq ι
+inst✝ : Fintype Ω
+f : Cube ι → ℝ
+L : Law Ω f
+i : ι
+⊢ (∑ x, if i ∈ L.mask x then L.wt x else 0) = if True then ∑ a, if i ∈ L.mask a then L.wt a else 0 else 0
+Submitted.lean:548:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← pow_two, L.square, mul_ite, mul_one, mul_zero, Law.incl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:589:15: error: unsolved goals
+ι : Type u_1
+Ω : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : DecidableEq ι
+inst✝ : Fintype Ω
+f : Cube ι → ℝ
+L : Law Ω f
+r : ι → ℝ
+Y : Ω → ℝ := fun a => ∑ i, L.spin a i * r i
+m : ℝ := ∑ i, fourierCoeff f {i} * r i
+first : ∑ a, L.wt a * Y a = m
+corr : ∀ (j : ι), ∑ a, L.wt a * Y a * L.spin a j = L.incl j * r j
+⊢ ∑ x, (∑ x_1, L.wt x_1 * (Y x_1 * L.spin x_1 x)) * r x = ∑ x, L.incl x * (r x * r x)
+Submitted.lean:589:29: warning: This simp argument is unused:
+  corr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_two, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

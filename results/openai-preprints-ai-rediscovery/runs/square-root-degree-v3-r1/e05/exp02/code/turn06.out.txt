@@ -1,0 +1,89 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:534:68: warning: This simp argument is unused:
+  e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, sign, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:535:29: warning: This simp argument is unused:
+  Finset.prod_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wal, character, one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:565:70: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+x : Cube ι
+hc : ↑(Fintype.card (Cube ι)) ≠ 0
+⊢ ∑ x_1, ∑ x_2, (↑(Fintype.card (Cube ι)))⁻¹ * (f x_2 * (character x_1 x_2 * character x_1 x)) =
+    ∑ x_1, ∑ i, (↑(Fintype.card (Cube ι)))⁻¹ * (f i * (character x_1 i * character x_1 x))
+Submitted.lean:570:21: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:598:0: warning: automatically included section variable(s) unused in theorem `Problem.QuarticBridge.of_powerset`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:635:8: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:658:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:668:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:722:67: error: Tactic `tauto` failed
+
+case refine_2.inl
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+hb : IsBoolean f
+hd : fourierDegree f ≤ 4
+a : Finset ι → ℤ
+ha : ∀ (s : Finset ι), ↑(a s) = 8 * fourierCoeff f s
+x : Cube ι
+h : f x = -1
+he : ↑(synth a x) = -8
+⊢ synth a x = -8 ∨ synth a x = 8
+Submitted.lean:722:67: error: Tactic `tauto` failed
+
+case refine_2.inr
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+hb : IsBoolean f
+hd : fourierDegree f ≤ 4
+a : Finset ι → ℤ
+ha : ∀ (s : Finset ι), ↑(a s) = 8 * fourierCoeff f s
+x : Cube ι
+h : f x = 1
+he : ↑(synth a x) = 8
+⊢ synth a x = -8 ∨ synth a x = 8
+[exit 1]

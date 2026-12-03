@@ -1,0 +1,56 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:305:55: error: Application type mismatch: The argument
+  fun d => q d j
+has type
+  D → ℤ
+but is expected to have type
+  Finset D
+in the application
+  Equiv.Perm.sum_comp σ fun d => q d j
+Submitted.lean:305:13: error: unsolved goals
+V : Type
+inst✝² : Fintype V
+r : V → V → Prop
+D W : Type
+inst✝¹ : Fintype D
+inst✝ : Fintype W
+hr : IsOriented r
+p : W → V
+hp : Function.Surjective p
+y : D → V → ℤ
+hy : ∀ (d : D) (i : V), 0 ≤ y d i
+hpos : ∃ d i, 0 < y d i
+σ : Equiv.Perm D
+q : D → V → ℤ
+hc : ∀ (d : D) (j : V), ∑ i, y d i * signedNeighbor r i j ≤ q d j - q (σ d) j
+j : V
+⊢ ∑ x, q x j - ∑ x, q (σ x) j = 0
+[exit 1]

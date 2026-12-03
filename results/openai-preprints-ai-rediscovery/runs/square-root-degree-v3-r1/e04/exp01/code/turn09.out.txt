@@ -1,0 +1,39 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:526:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Submitted.lean:543:4: error: linarith failed to find a contradiction
+m v r : ℝ
+k n : ℕ
+hkn : k ≤ n
+hm : 0 ≤ m
+hm1 : m ≤ 1
+hstep : (↑k + 2) * m ^ 2 ≤ ↑k + 1
+hv : |v| ≤ r
+hm2 : m ^ 2 ≤ 1
+j : ℕ
+hj : k ≤ j
+hj' : ↑k ≤ ↑j
+hh : (↑j + 2) * m ^ 2 ≤ ↑j + 1
+a✝ : (↑j + 1) * (m ^ j * r / 2) ^ 2 < (↑j + 1 + 1) * ((m ^ (j + 1) * r / 2) ^ 1 * (m ^ (j + 1) * r / 2))
+⊢ False
+failed
+Submitted.lean:624:29: error: Application type mismatch: The argument
+  ?m.353
+has type
+  0 ≤ 1 + 25 / 33
+but is expected to have type
+  0 ≤ 25 / 33 + 1
+in the application
+  mul_le_mul (mul_self_le_mul_self ?m.318 (LT.lt.le h)) (add_le_add_left (LT.lt.le h) 1) ?m.353
+[exit 1]

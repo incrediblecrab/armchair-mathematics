@@ -1,0 +1,49 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:328:57: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+I T : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype T
+A : T → I → ℚ
+h : ¬∃ x, ∀ (t : T), 0 < ∑ j, A t j * x j
+C : Set (I → ℚ) := {a | ∃ y, (∀ (t : T), 0 ≤ y t) ∧ (∃ t, 0 < y t) ∧ ∀ (j : I), a j = ∑ t, y t * A t j}
+hc : ∀ a ∈ C, ∀ b ∈ C, ∀ (p q : ℚ), 0 < p → 0 < q → (fun j => p * a j + q * b j) ∈ C
+hn : ¬∃ y, (∀ (t : T), 0 ≤ y t) ∧ (∃ t, 0 < y t) ∧ ∀ (j : I), ∑ t, y t * A t j = 0
+hnz : ∀ a ∈ C, ∃ j ∈ Finset.univ, a j ≠ 0
+S : Finset (I → ℚ) := Finset.image A Finset.univ
+t : T
+left✝ : t ∈ Finset.univ
+ha : A t ∈ S
+k : T
+⊢ 0 ≤ (fun k => if k = t then 1 else 0) k
+[exit 1]

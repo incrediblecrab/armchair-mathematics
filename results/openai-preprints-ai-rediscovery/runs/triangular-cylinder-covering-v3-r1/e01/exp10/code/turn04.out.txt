@@ -1,0 +1,28 @@
+Try this:
+  [apply] exact Submodule.mem_orthogonal_singleton_iff_inner_right
+Try this:
+  [apply] exact finrank_span_singleton hn
+Try this:
+  [apply] exact Submodule.finrank_add_finrank_orthogonal (ℝ ∙ c.axis)
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+MeasureTheory.Measure.addHaar_ball.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] [Nontrivial E] (x : E) {r : ℝ}
+  (hr : 0 ≤ r) : μ (Metric.ball x r) = ENNReal.ofReal (r ^ Module.finrank ℝ E) * μ (Metric.ball 0 1)
+MeasureTheory.Measure.addHaar_closedBall.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (x : E) {r : ℝ}
+  (hr : 0 ≤ r) : μ (Metric.closedBall x r) = ENNReal.ofReal (r ^ Module.finrank ℝ E) * μ (Metric.ball 0 1)
+Submitted.lean:218:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.addHaar_real_ball`
+Submitted.lean:219:7: error(lean.unknownIdentifier): Unknown identifier `measure_ball_pos`
+ENNReal.tsum_mul_left.{u_1} {α : Type u_1} {a : ENNReal} {f : α → ENNReal} : ∑' (i : α), a * f i = a * ∑' (i : α), f i
+ENNReal.sum_le_tsum.{u_1} {α : Type u_1} {f : α → ENNReal} (s : Finset α) : ∑ x ∈ s, f x ≤ ∑' (x : α), f x
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} (hf : ∀ a ∈ s, f a ≠ ⊤) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+ENNReal.toReal_le_toReal {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a.toReal ≤ b.toReal ↔ a ≤ b
+ENNReal.ofReal_mul {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal (p * q) = ENNReal.ofReal p * ENNReal.ofReal q
+ENNReal.ofReal_add {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) : ENNReal.ofReal (p + q) = ENNReal.ofReal p + ENNReal.ofReal q
+Finset.sum_image.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {g : κ → ι} : InjOn g ↑s → ∑ x ∈ Finset.image g s, f x = ∑ x ∈ s, f (g x)
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+[exit 1]

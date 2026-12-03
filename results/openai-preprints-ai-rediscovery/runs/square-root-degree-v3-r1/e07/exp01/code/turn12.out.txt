@@ -1,0 +1,54 @@
+Submitted.lean:206:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:313:12: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitWeight, h, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:516:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:883:26: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:883:26: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1010:24: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1198:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq (Finset ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:1199:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq (Finset ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:1228:13: error: unsolved goals
+ι : Type u_1
+Ω : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype Ω
+w slack : Ω → ℝ
+hw : ∀ (o : Ω), 0 ≤ w o
+hs : ∀ (o : Ω), 0 ≤ slack o
+hit : Finset ι → Ω → Bool
+mu delta : Finset ι → ℝ
+K : ℝ
+coef : ∀ (s : Finset ι), s.Nonempty → |delta s| ≤ K * ∑ o, w o * if hit s o = true then 1 else 0
+charge : ∀ (s : Finset ι), s.Nonempty → ∀ (o : Ω), hit s o = true → |mu s| ≤ 2 * slack o
+hK : 0 ≤ K
+F : Finset (Finset ι) := Finset.univ.erase ∅
+one : ∀ s ∈ F, |mu s * delta s| ≤ 2 * K * ∑ o, w o * slack o
+⊢ ↑F.card * (2 * K * ∑ o, w o * slack o) = ?m.469
+[exit 1]

@@ -1,0 +1,54 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:413:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∑ i ∈ ?s, ?f i) * ?a
+in the target expression
+  ∑ i_1, w d * (f i i_1 * ind (r i d ∧ r i_1 d)) ≤ ∑ i_1 ∈ privateSet r d i, (∑ j, f i j) * w i_1
+
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+d : V
+f : V → V → ℚ
+y w : V → ℚ
+c : Data r d f y
+hw : ∀ (j : V), 0 ≤ w j
+hmin : ∀ (j : V), w d ≤ w j
+hg : ∀ (i : V), 0 < gap r w i
+hnny : ∀ (i : V), 0 ≤ y i
+v : V
+hv : 0 < y v
+hpos : 0 < ∑ i, y i * gap r w i
+hn : ¬∃ i k, 0 < f i k ∧ cut r d i k ∧ r i d ∧ r k d ∧ privateSet r d i = ∅
+cost : ∀ (i j : V), w d * (f i j * ind (r i d ∧ r j d)) ≤ f i j * (privateSet r d i).sum w
+i : V
+x✝ : i ∈ Finset.univ
+⊢ ∑ i_1, w d * (f i i_1 * ind (r i d ∧ r i_1 d)) ≤ ∑ i_1 ∈ privateSet r d i, (∑ j, f i j) * w i_1
+[exit 1]

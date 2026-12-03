@@ -1,0 +1,181 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:676:8: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:676:7: error: Application type mismatch: The argument
+  v
+has type
+  ℝ
+but is expected to have type
+  Prop
+in the application
+  |v|
+Submitted.lean:676:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:673:57: error: unsolved goals
+case axis
+s t a b p q : ℝ
+hst : s ≤ t
+hs : -1 ≤ s
+ht : t ≤ 1
+hxs : |a + p * s| ≤ (1 + s) / 2
+hxt : |a + p * t| ≤ (1 + t) / 2
+hys : |b + q * s| ≤ (1 - s) / 2
+hyt : |b + q * t| ≤ (1 - t) / 2
+hd : 0 ≤ t - s
+c v : ℝ
+⊢ sorry
+
+s t a b p q : ℝ
+hst : s ≤ t
+hs : -1 ≤ s
+ht : t ≤ 1
+hxs : |a + p * s| ≤ (1 + s) / 2
+hxt : |a + p * t| ≤ (1 + t) / 2
+hys : |b + q * s| ≤ (1 - s) / 2
+hyt : |b + q * t| ≤ (1 - t) / 2
+hd : 0 ≤ t - s
+axis : ∀ (c v : ℝ), sorry
+⊢ (max (1 / 2) |p| + max (1 / 2) |q|) * (t - s) ≤ 2
+Submitted.lean:723:6: error: linarith failed to find a contradiction
+case left.h₂
+β t : ℝ
+hb : 0 ≤ β
+hb' : β ≤ 1
+ht : |t| ≤ 1
+W : ℝ := √(1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2)
+hl : -1 ≤ t
+hr : t ≤ 1
+hx : 0 ≤ 1 + t
+hy : 0 ≤ 1 + (2 * β - 1) * t
+Q : ℝ := 1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2
+e₁ : Q - (1 + t) ^ 2 = -2 * (1 - β) * (1 + β) * t * (1 + t)
+e₂ : Q - (1 + (2 * β - 1) * t) ^ 2 = 2 * (1 - β) ^ 2 * t * (1 - t)
+bounds : ∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ^ 2 ≤ Q → Q ≤ y ^ 2 → x ≤ W ∧ W ≤ y
+H : 0 ≤ 2 * (1 - β) * (1 + β)
+J : 0 ≤ 2 * (1 - β) ^ 2
+hminus : 0 ≤ 1 - t
+hn : t ≤ 0
+a✝ : (1 + (2 * β - 1) * t) ^ 2 < Q
+⊢ False
+failed
+Submitted.lean:724:6: error: linarith failed to find a contradiction
+case left.h₁
+β t : ℝ
+hb : 0 ≤ β
+hb' : β ≤ 1
+ht : |t| ≤ 1
+W : ℝ := √(1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2)
+hl : -1 ≤ t
+hr : t ≤ 1
+hx : 0 ≤ 1 + t
+hy : 0 ≤ 1 + (2 * β - 1) * t
+Q : ℝ := 1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2
+e₁ : Q - (1 + t) ^ 2 = -2 * (1 - β) * (1 + β) * t * (1 + t)
+e₂ : Q - (1 + (2 * β - 1) * t) ^ 2 = 2 * (1 - β) ^ 2 * t * (1 - t)
+bounds : ∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ^ 2 ≤ Q → Q ≤ y ^ 2 → x ≤ W ∧ W ≤ y
+H : 0 ≤ 2 * (1 - β) * (1 + β)
+J : 0 ≤ 2 * (1 - β) ^ 2
+hminus : 0 ≤ 1 - t
+hn : t ≤ 0
+a✝ : Q < (1 + t) ^ 2
+⊢ False
+failed
+Submitted.lean:728:6: error: linarith failed to find a contradiction
+case right.h₂
+β t : ℝ
+hb : 0 ≤ β
+hb' : β ≤ 1
+ht : |t| ≤ 1
+W : ℝ := √(1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2)
+hl : -1 ≤ t
+hr : t ≤ 1
+hx : 0 ≤ 1 + t
+hy : 0 ≤ 1 + (2 * β - 1) * t
+Q : ℝ := 1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2
+e₁ : Q - (1 + t) ^ 2 = -2 * (1 - β) * (1 + β) * t * (1 + t)
+e₂ : Q - (1 + (2 * β - 1) * t) ^ 2 = 2 * (1 - β) ^ 2 * t * (1 - t)
+bounds : ∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ^ 2 ≤ Q → Q ≤ y ^ 2 → x ≤ W ∧ W ≤ y
+H : 0 ≤ 2 * (1 - β) * (1 + β)
+J : 0 ≤ 2 * (1 - β) ^ 2
+hminus : 0 ≤ 1 - t
+hp : 0 ≤ t
+a✝ : (1 + t) ^ 2 < Q
+⊢ False
+failed
+Submitted.lean:729:6: error: linarith failed to find a contradiction
+case right.h₁
+β t : ℝ
+hb : 0 ≤ β
+hb' : β ≤ 1
+ht : |t| ≤ 1
+W : ℝ := √(1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2)
+hl : -1 ≤ t
+hr : t ≤ 1
+hx : 0 ≤ 1 + t
+hy : 0 ≤ 1 + (2 * β - 1) * t
+Q : ℝ := 1 + 2 * β ^ 2 * t + (2 * β ^ 2 - 1) * t ^ 2
+e₁ : Q - (1 + t) ^ 2 = -2 * (1 - β) * (1 + β) * t * (1 + t)
+e₂ : Q - (1 + (2 * β - 1) * t) ^ 2 = 2 * (1 - β) ^ 2 * t * (1 - t)
+bounds : ∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → x ^ 2 ≤ Q → Q ≤ y ^ 2 → x ≤ W ∧ W ≤ y
+H : 0 ≤ 2 * (1 - β) * (1 + β)
+J : 0 ≤ 2 * (1 - β) ^ 2
+hminus : 0 ≤ 1 - t
+hp : 0 ≤ t
+a✝ : Q < (1 + (2 * β - 1) * t) ^ 2
+⊢ False
+failed
+MeasureTheory.lintegral_add_right_eq_self.{u_1} {G : Type u_1} [MeasurableSpace G] {μ : Measure G} [AddGroup G]
+  [MeasurableAdd G] [μ.IsAddRightInvariant] (f : G → ℝ≥0∞) (g : G) : ∫⁻ (x : G), f (x + g) ∂μ = ∫⁻ (x : G), f x ∂μ
+MeasureTheory.lintegral_lintegral_swap.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] ⦃f : α → β → ℝ≥0∞⦄
+  (hf : AEMeasurable (Function.uncurry f) (μ.prod ν)) :
+  ∫⁻ (x : α), ∫⁻ (y : β), f x y ∂ν ∂μ = ∫⁻ (y : β), ∫⁻ (x : α), f x y ∂μ ∂ν
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ℝ≥0∞) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ℝ≥0∞) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+MeasureTheory.lintegral_const_mul.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ℝ≥0∞) {f : α → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_mul_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ℝ≥0∞) {f : α → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), f a * r ∂μ = (∫⁻ (a : α), f a ∂μ) * r
+[exit 1]

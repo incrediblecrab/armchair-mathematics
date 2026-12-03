@@ -1,0 +1,33 @@
+Submitted.lean:131:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ i, area (↑i).base ≤ totalArea c + ε
+
+case refine_3
+K : Set Space
+hK : IsCompact K
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+hD : ∀ (i : Fin m), DiskRefinable (c i)
+ε : ℝ
+hε : 0 < ε
+δ : ℝ := ε / (↑m + 1)
+hδ : 0 < δ
+D : Fin m → Set Cylinder
+hround : ∀ (i : Fin m), ∀ d ∈ D i, RoundBase d
+hcov : ∀ (i : Fin m), ∀ z ∈ (c i).carrier, ∃ d ∈ D i, z ∈ d.carrier
+hcost : ∀ (i : Fin m) (t : Finset Cylinder), (∀ d ∈ t, d ∈ D i) → ∑ d ∈ t, area d.base ≤ area (c i).base + δ
+I : Type := { d // ∃ i, d ∈ D i }
+U : I → Set Space := fun d => (↑d).carrier
+hopen : ∀ (d : I), IsOpen (U d)
+hcover : K ⊆ ⋃ d, U d
+s : Finset I
+hs : K ⊆ ⋃ i ∈ s, U i
+emb : I ↪ Cylinder := { toFun := Subtype.val, inj' := ⋯ }
+t : Finset Cylinder := Finset.map emb s
+ht : ∀ d ∈ t, ∃ i, d ∈ D i
+hsum : ∑ d ∈ t, area d.base ≤ ∑ i, (area (c i).base + δ)
+e : Fin t.card ≃ ↥t := t.equivFin.symm
+⊢ ∑ i, area (↑i).base ≤ totalArea c + ε
+[exit 1]

@@ -1,0 +1,61 @@
+Submitted.lean:28:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.signedNeighbor_row`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:45:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.secondNeighbors_pullback`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:61:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.good_of_blowup_dual`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.clone_cardinalities`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:126:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.P_iff_positive_weights`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:150:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.notP_of_weighted_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:226:57: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+V : Type
+inst✝ : Fintype V
+R : Matrix V V ℤ
+hoff : ∀ (i j : V), j ≠ i → R i j ≤ 0
+hng : ¬Glues R
+i k : V
+⊢ 0 ≤ (fun k => if k = i then 1 else 0) k
+Submitted.lean:271:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_eq_one_comm`
+mul_eq_one_comm.{u_2} {M : Type u_2} [MulOne M] [IsDedekindFiniteMonoid M] {a b : M} : a * b = 1 ↔ b * a = 1
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.prod_erase_mul ?m.5 ?m.6 ?m.8 : (∏ x ∈ Finset.erase ?m.5 ?m.7, ?m.6 x) * ?m.6 ?m.7 = ∏ x ∈ ?m.5, ?m.6 x
+Matrix.map_mul.{v, w, u_2, u_3, u_4, u_10} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} {β : Type w}
+  [NonUnitalNonAssocSemiring α] [Fintype n] {L : Matrix m n α} {M : Matrix n o α} [NonUnitalNonAssocSemiring β]
+  {F : Type u_10} [FunLike F α β] [NonUnitalRingHomClass F α β] {f : F} : (L * M).map ⇑f = L.map ⇑f * M.map ⇑f
+Matrix.mul_smul.{v, u_1, u_2, u_3, u_7} {l : Type u_1} {m : Type u_2} {n : Type u_3} {R : Type u_7} {α : Type v}
+  [AddCommMonoid α] [Mul α] [Fintype n] [Monoid R] [DistribMulAction R α] [SMulCommClass R α α] (M : Matrix m n α)
+  (a : R) (N : Matrix n l α) : M * a • N = a • (M * N)
+Matrix.smul_mul.{v, u_1, u_2, u_3, u_7} {l : Type u_1} {m : Type u_2} {n : Type u_3} {R : Type u_7} {α : Type v}
+  [AddCommMonoid α] [Mul α] [Fintype n] [Monoid R] [DistribMulAction R α] [IsScalarTower R α α] (a : R)
+  (M : Matrix m n α) (N : Matrix n l α) : a • M * N = a • (M * N)
+Submitted.lean:279:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_left_cancel_of_det_ne_zero`
+Matrix.vecMul_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v}
+  [NonUnitalCommSemiring α] [Fintype m] [Fintype n] (A : Matrix m n α) (B : Matrix m o α) (x : n → α) :
+  Matrix.vecMul (A.mulVec x) B = Matrix.vecMul x (A.transpose * B)
+[exit 1]

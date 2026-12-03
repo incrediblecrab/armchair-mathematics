@@ -1,0 +1,18 @@
+IsCompact.isGreatest_sSup.{u_2} {α : Type u_2} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α]
+  [ClosedIciTopology α] {s : Set α} (hs : IsCompact s) (ne_s : s.Nonempty) : IsGreatest s (sSup s)
+IsCompact.sSup_mem.{u_2} {α : Type u_2} [ConditionallyCompleteLinearOrder α] [TopologicalSpace α] [ClosedIciTopology α]
+  {s : Set α} (hs : IsCompact s) (ne_s : s.Nonempty) : sSup s ∈ s
+IsCompact.exists_isMaxOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x
+inner_add_right.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y z : E) : inner 𝕜 x (y + z) = inner 𝕜 x y + inner 𝕜 x z
+real_inner_smul_right.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) (r : ℝ) :
+  inner ℝ x (r • y) = r * inner ℝ x y
+Convex.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E] (s : Set E) :
+  Prop
+MeasureTheory.integral_Icc_eq_integral_Ioc.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : Measure X} [PartialOrder X] {x y : X}
+  [NullSingletonClass μ] : ∫ (t : X) in Icc x y, f t ∂μ = ∫ (t : X) in Ioc x y, f t ∂μ
+Submitted.lean:82:7: error(lean.unknownIdentifier): Unknown constant `ConcaveOn.le_map_midpoint`
+[exit 1]

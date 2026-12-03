@@ -1,0 +1,62 @@
+Submitted.lean:115:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:230:12: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S, negCount, layer_card]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:294:13: error: unsolved goals
+n : ℕ
+x : Cube (Fin n)
+t : ℝ
+hp : ∀ (i : Fin n), sign (x i) * (1 - 2 * t) + 1 = 2 * if x i = true then t else 1 - t
+⊢ (∏ x_1, if x x_1 = true then 2 * t else 2 * (1 - t)) = 2 ^ n * ∏ i, if x i = true then t else 1 - t
+Submitted.lean:299:12: warning: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [biasWeight]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:328:22: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:389:2: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+hn : 3 ≤ n
+f : Cube (Fin n) → ℝ
+hf : IsBoolean f
+hd : fourierDegree f ≤ 3
+S : Finset (Cube (Fin n)) := {x | f x = -1}
+G : ℤ[X] := ∑ x ∈ S, ∏ i, if x i = true then X else 1 - X
+φ : ℤ[X] →+* ℝ[X] := mapRingHom (Int.castRingHom ℝ)
+hv : ∀ (t : ℝ), eval t (φ G) = ∑ x ∈ S, biasWeight t x
+a : ℝ := levelTotal f 0
+b : ℝ := singletonSum f
+c : ℝ := levelTotal f 2
+d : ℝ := levelTotal f 3
+H : ∀ (t : ℝ), a + b * (1 - 2 * t) + c * (1 - 2 * t) ^ 2 + d * (1 - 2 * t) ^ 3 = 1 - 2 * eval t (φ G)
+HP : φ G = C ((1 - a - b - c - d) / 2) + C (b + 2 * c + 3 * d) * X ^ 1 + C (-2 * c - 6 * d) * X ^ 2 + C (4 * d) * X ^ 3
+hc :
+  ∀ (k : ℕ),
+    (φ G).coeff k =
+      (C ((1 - a - b - c - d) / 2) + C (b + 2 * c + 3 * d) * X ^ 1 + C (-2 * c - 6 * d) * X ^ 2 +
+            C (4 * d) * X ^ 3).coeff
+        k
+h1 : ↑(G.coeff 1) = b + 2 * c + 3 * d + ((-(C 2 * C c) - C 6 * C d) * X ^ 2).coeff 1 + (C 4 * C d * X ^ 3).coeff 1
+h2 : ↑(G.coeff 2) = ((-(C 2 * C c) - C 6 * C d) * X ^ 2).coeff 2 + (C 4 * C d * X ^ 3).coeff 2
+h3 : ↑(G.coeff 3) = ((-(C 2 * C c) - C 6 * C d) * X ^ 2).coeff 3 + (C 4 * C d * X ^ 3).coeff 3
+a✝ : 4 * ↑(G.coeff 1) + 4 * ↑(G.coeff 2) + 3 * ↑(G.coeff 3) < 4 * b
+⊢ False
+failed
+[exit 1]

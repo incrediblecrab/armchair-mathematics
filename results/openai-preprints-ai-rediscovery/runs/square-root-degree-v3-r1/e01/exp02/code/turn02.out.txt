@@ -1,0 +1,36 @@
+Submitted.lean:78:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:125:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Fintype.card (Cube (Fin n)))
+in the target expression
+  ((↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * character s x) x) *
+      ((1 - t) ^ s.card * (1 + t) ^ (n - s.card)) =
+    ∑ x, (2 ^ n)⁻¹ * f x * (character s x * ((1 - t) ^ s.card * (1 + t) ^ (n - s.card)))
+
+n : ℕ
+f : Cube (Fin n) → ℝ
+t : ℝ
+hc : ↑(Fintype.card (Cube (Fin n))) = 2 ^ n
+s : Finset (Fin n)
+hs : s ∈ Finset.univ
+⊢ ((↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * character s x) x) *
+      ((1 - t) ^ s.card * (1 + t) ^ (n - s.card)) =
+    ∑ x, (2 ^ n)⁻¹ * f x * (character s x * ((1 - t) ^ s.card * (1 + t) ^ (n - s.card)))
+Finset.coe_sort_coe.{u_1} {α : Type u_1} (s : Finset α) : ↑↑s = ↥s
+Finset.card_powersetCard.{u_1} {α : Type u_1} (n : ℕ) (s : Finset α) : (Finset.powersetCard n s).card = s.card.choose n
+Finset.card_bij.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : (a : α) → a ∈ s → β)
+  (hi : ∀ (a : α) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : α) (ha₁ : a₁ ∈ s) (a₂ : α) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) : s.card = t.card
+Finset.sum_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f g : ι → N} {s : Finset ι}
+  [AddLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Finset.sum_range_succ.{u_4} {M : Type u_4} [AddCommMonoid M] (f : ℕ → M) (n : ℕ) :
+  ∑ x ∈ Finset.range (n + 1), f x = ∑ x ∈ Finset.range n, f x + f n
+[exit 1]

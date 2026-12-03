@@ -1,0 +1,36 @@
+Submitted.lean:251:57: error: unsolved goals
+a : ℝ
+ha : 0 < a
+he : ∀ (y : ℝ), a ^ 2 - y ^ 2 = a ^ 2 * (1 - (a⁻¹ * y) ^ 2)
+hfun : (fun y => 1 / √(a ^ 2 - y ^ 2)) = fun y => a⁻¹ * (1 / √(1 - (a⁻¹ * y) ^ 2))
+⊢ ∫ (x : ℝ) in -1..1, (√(1 - x ^ 2))⁻¹ = Real.pi
+Submitted.lean:262:16: warning: This simp argument is unused:
+  cut_ball_unit_chord_load
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha.ne', smul_eq_mul, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:262:55: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha.ne', cut_ball_unit_chord_load, smul_eq_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:2: error: unsolved goals
+case neg
+r : ℝ
+hr : ¬0 < r
+hfun : (fun y => 1 / √(r - y ^ 2)) = fun x => 0
+⊢ ∫ (y : ℝ), (√(r - y ^ 2))⁻¹ = 0
+Submitted.lean:291:10: warning: This simp argument is unused:
+  hfun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
