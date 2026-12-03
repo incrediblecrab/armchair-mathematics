@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. All 77,542,376 proper intervals with λ₁ ≤ 14 have nonnegative coefficients. The apparent counterexample beyond that range had a positive linear coefficient once all 302 chain terms were included. No exact counterexample was found, and positivity at arbitrary width remains unproved.","hypothesis":null}

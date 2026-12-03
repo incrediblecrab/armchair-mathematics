@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test the nonspecial vertex quotient of affine C2 for a positive-defect coset two diagonal lattice steps from a regular coset.",
+    "why": "Lemma 6.1 makes defect constant on each right coset below a maximal top. Thus an ordinary positive upward neighbor stays positive at its coset maximum: Corollaries 1.3–1.4 rule out every finite Weyl group and every affine A type. Affine C2 offers a genuine missing edge instead. In its nonspecial vertex orbit, points displaced by (2h, ±2h), h ≠ 0, lie on a diagonal but their perpendicular bisector is not a reflection wall.",
+    "compute": "Use a(u,v)=(2−u,v), b(u,v)=(v,u), c(u,v)=(u,−v), J={a,c}, and base vertex (1,0). BFS quotient vertices through minimal length 24. Join distinct vertices exactly when their bisector is u=k, v=k, or u±v=2k for integral k; orient by increasing minimal length. For each top p, restrict to its ancestors and compute q=degree−ℓ(p), with ℓ(p) the minimal representative length. Test comparable diagonal pairs x,z of the specified displacement.",
+    "progress_signal": "Keep a pair only if q(z)>0 and q vanishes at x and every upward neighbor of x below p, including all nondiagonal neighbors. Appending ac to the minimal words gives the maximal representatives for the certificate; report their degrees and the complete first-neighbor degree list."
+  },
+  {
+    "idea": "Test spherical tops in affine G2 for a regular coweight whose positive-defect successor lies off all six coroot lines through it.",
+    "why": "Unlike the C2 parity test, there are no skipped integral steps along a coroot here: an affine reflection sends η to η+kα∨ for every integer k. A counterexample therefore needs all six lines to miss every positive successor of η while a directed path still reaches one. The long and short coroot lines can be counted separately and exactly.",
+    "compute": "Take J finite of type G2 and w=max(W_J t_λ W_J), with λ=aω₁∨+bω₂∨, a,b≥0 and 1≤a+b≤6. Apply subwords of a reduced word for w to the origin, deduplicating coweights and retaining the fewest letters used for each. This gives the quotient interval and its minimal lengths. At each η count all other interval points η+kα∨ over the six positive coroots, then subtract ℓ(w)−6. Orient these edges by minimal length and use reachability, not dominance of arbitrary coweights, to test comparability.",
+    "progress_signal": "Among zero-defect η reaching positive defect, minimize the number of positive upward neighbors. Zero is a hit. Record λ, η, a reachable positive ζ, and the six directional counts at η, ζ, and every upward neighbor; verify the resulting maximal words by full-interval reflection counts."
+  },
+  {
+    "idea": "Search for a two-edge delay caused by word cancellation in the universal rank-three Weyl group, with J={c}.",
+    "why": "The Cartan matrix with diagonal 2 and off-diagonal −2 is crystallographic and has no finite braid relations. Deleting one letter can cancel a long palindrome, so reflection edges can jump many ranks. A two-edge search loses nothing when x may vary: on a shortest upward path from a qualifying x to any positive coset, the vertex two steps before the end cannot itself have a positive upward neighbor.",
+    "compute": "Enumerate all reduced tops ending in c through length 12, modulo swapping a and b. Build each full lower interval by subwords. For every interval word v, delete each letter in turn and cancel adjacent equal letters; strong exchange gives exactly its downward reflection neighbors. Accumulate full degrees from these edges. For each maximal x, normalize every upward endpoint by appending c unless it already ends in c, then test the resulting cosets using q=degree−ℓ(w).",
+    "progress_signal": "Seek quotient edges x→y→z with q(z)>0 but q(x)=0 and zero defect on the entire normalized upward neighborhood of x. Output the words and exact degree table on a hit. A null result excludes all tops in this quotient through the completed length, not just selected palindrome patterns."
+  }
+]

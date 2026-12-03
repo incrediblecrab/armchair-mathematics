@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (7,5), search the 26-vertex case around a red triangle whose three vertices all have blue degree 5. The first case to test is one where their common red neighbours occupy all three gaps between the anchors in cyclic order.",
+    "why": "Such a triangle is forced: at least 12 vertices have blue degree 5, and R_ord(MC₃,AP₅)=10. Its common red neighbourhood has at least 23−3·5=8 vertices. If pᵢ is the longest increasing red path length, counted in vertices, among common neighbours in gap i scanned clockwise, then p₁+p₂+p₃≤3: otherwise four path vertices can be joined through the anchors to form a red MC₇. In particular, if all three gaps are occupied, each gap's common neighbours form a blue clique of size at most four.",
+    "compute": "Use SAT with three selectable anchor ranks, leaving all other edges unfixed. Split into three 300-second runs by the number of occupied gaps. Encode the path-length bound in each gap and retain the exact MC₇ and AP₅ avoidance clauses. Do not rotate the linear order when testing AP₅.",
+    "progress_signal": "A model with independently recounted copy counts (0,0) gives R≥27. Checked UNSAT proofs for all three occupancy cases would instead give R=26; a timeout leaves that case open."
+  },
+  {
+    "idea": "At (3,9), look for a 20-vertex witness obtained from a red pentagon with at most two vertices that do not have the neighbourhood of a pentagon vertex on the cycle.",
+    "why": "An AP₉-free blue graph has at most 19+18+⋯+13=112 edges: delete each vertex's first blue predecessor edge, discard the isolated first vertex, and reverse the order. A surviving reverse AP₈ would extend to an AP₉, so the step iterates. Thus red has at least 78 edges, maximum degree 8 by triangle-freeness and blue clique avoidance, and total degree deficit from 8 at most four. Red is not bipartite. A shortest odd cycle of length g has degree sum at most 40, since each outside vertex has at most two neighbours on it, but also at least 8g−4. Hence g=5, and at most four outside vertices miss the usual two neighbours on that pentagon.",
+    "compute": "Test zero, one and two exceptional vertices first. Group the others by their two pentagon neighbours and their adjacencies to the exceptions. Take red maximal triangle-free completions: between ordinary pentagon types, add every edge allowed by the types whose endpoints share no exceptional red neighbour. Adding such edges cannot create a blue path. Discard graphs with fewer than 78 red edges or a blue 9-clique; solve for an arbitrary linear order on each survivor, not just an interval swap.",
+    "progress_signal": "Save the red graph and vertex permutation, then check all triples and all 167,960 increasing nine-tuples. Counts (0,0) give R≥21. Exhausting these families without a witness narrows the search to three or four exceptions."
+  },
+  {
+    "idea": "At (4,7), try doubling eight selected ranks of a 13-vertex (MC₄,AP₅)-avoider to reach the prediction of 21 vertices.",
+    "why": "Replace each selected rank by two consecutive vertices joined in blue, inheriting all edges between blocks. A red monotone cycle cannot use two vertices of one block, so red MC₄ avoidance is automatic. The only question is which eight ranks can be doubled without supporting a blue AP₇.",
+    "compute": "Start with the explicit k=4, ℓ=5 colouring in the log, then generate additional 13-vertex quotients with the small exact SAT instance. For each quotient enumerate weakly increasing placements of seven labels into its 13 ranks, using each rank at most twice. If all required cross-block AP₇ edges are blue, forbid doubling all ranks repeated in that placement. Test the resulting constraints against all 1,287 eight-rank masks.",
+    "progress_signal": "A surviving mask and its quotient specify the whole colouring. Expand it and independently check all 5,985 increasing four-tuples and 116,280 increasing seven-tuples; counts (0,0) give R≥22. No surviving mask excludes that quotient, not the parameter pair."
+  }
+]

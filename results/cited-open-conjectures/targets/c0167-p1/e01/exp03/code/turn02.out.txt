@@ -1,0 +1,22 @@
+t is the second quotient root : 2m-L^2-(t+1)^2 = B + L - t + z*(z + 3) + (q3 + 1/2)**2 + 3/4
+t is a nonconstant port root, leaving its partner -t : 2m-L^2-(t+1)^2 = B + L - t + z*(z + 3) + (q2 + 1/2)**2 + (q3 + 1/2)**2 + (t - 1/2)**2 + 1/4
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 57, in <module>
+    check_graph(*pars)
+  File "/home/runner/work/_temp/w/script.py", line 31, in check_graph
+    M = s.Matrix(v, v, incident)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 567, in __new__
+    return cls._new(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 578, in _new
+    rows, cols, flat_list = cls._handle_creation_inputs(*args, **kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 3999, in _handle_creation_inputs
+    [cls._sympify(op(cls._sympify(i), cls._sympify(j)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 29, in incident
+    return ((i+1) & (j+1)).bit_count() % 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'One' object has no attribute 'bit_count'
+[exit 1]

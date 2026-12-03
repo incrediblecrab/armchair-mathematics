@@ -1,0 +1,4 @@
+REPORT:
+**No counterexample among all 64 distinct length-additive tops** \(w=p\,\texttt{ababcbcbc}\,r\) with \(\ell(p)+\ell(r)\le 6\). Across 103 pairs \((w,j)\) and 11,685 triples \((w,j,x)\) with \(x\le w\) and \(x,w\in M_{\{j\}}\), **no zero-defect \(x\) lay below a positive-defect vertex**. Thus \(x\) itself detected every instance of positive defect above it; the projected-neighbor test was never needed.
+
+The numbers of tops at lengths \(9\) through \(15\) were \(1,2,3,6,10,16,26\). All 63 tops of length greater than 9 had positive defect somewhere. The computation deduplicated tops by their integral Cartan matrices, built each interval by subwords, and counted reflection edges by single-letter deletion from reduced words, including non-cover edges. Propagating the positive-defect set downward gave the zero candidate count. This rules out the proposed bounded braid family, not the general conjecture.

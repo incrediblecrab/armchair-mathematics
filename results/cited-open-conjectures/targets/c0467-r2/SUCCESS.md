@@ -1,0 +1,13 @@
+Verifier confirmed a counterexample.
+
+CONSTRUCTION:
+Let G=S₃×⟨z⟩ with |z|=5. In Z⁵ with coordinates (x,w,h), x∈Z³, put u=(1,1,1) and Q=conv({(0,1,1)}∪{(−e_i,−1,1),(u−e_i,−1,1):1≤i≤3}). Let L=Z¹⁰+{(a,−a)/3:a∈Z⁵, Σa_i≡0 mod 3}. In M′=Z⁵⊕L take P=conv((Q,0)∪{(0,e_j):1≤j≤10}), with height h+Σy_j on (x,w,h;y). S₃ permutes the x_i; odd permutations also swap the two five-coordinate blocks of y. The generator z rotates both blocks by one position and fixes Q. This preserves the lattice and the primitive integral height. P is the free join of a four-polytope and a nine-simplex, hence has dimension 14 in the height-one hyperplane.
+
+VERIFIER:
+VERDICT:
+{
+  "refutes": true,
+  "reason": "The specified 14-dimensional polytope for G = S3 × C5 has an effective equivariant H*-polynomial. Its volume has values (18,12,6) at (s,z), for s the identity, a transposition, and a three-cycle. If the volume were the permutation character of a G-set X, these would be the character values of the S3-set X^z: since the order of s is coprime to 5, a point is fixed by (s,z) exactly when it is fixed by both s and z. The sign multiplicity on X^z would then be (18 − 3·12 + 2·6)/6 = −1, which is impossible.",
+  "certificate": "Rebuilding the join from its vertices gives homogeneous rank 15 and primitive invariant height h+Σy_j. In the three S3 classes above, enumeration against the facets of the cone over Q gives fixed-point counts [1,9,43,139,351], [1,5,19,47,97,173,283,431], and [1,3,7,13,21,31,43,57,73]. These determine the full series, not just truncations: for m=ord(s) and p=2+#cycles(s), orbit averaging makes mQ^s a lattice polytope, so (1−t^m)^p times its Ehrhart series has degree <mp. Multiplication by the homogeneous determinant gives Q-numerator coefficient lists [1,4,8,4,1], [1,2,6,2,1], [1,1,2,1,1]. For the simplex factor, integer coordinate parts cancel its determinant. Enumerating L in the half-open unit box gives height counts [1,0,20,20,30,10]; only the origin is fixed by any nonidentity rotation or block swap or combination thereof. Multiplying the two numerators and taking character inner products gives the following exact effectiveness certificate. In degrees 0 through 9, set B=[0,0,2,6,15,19,20,12,5,1] and D=[0,0,0,4,12,18,18,10,2,0]. For each nontrivial C5 character, the multiplicity vectors paired with the trivial, sign, and standard S3 characters are respectively B, B, D. For the trivial C5 character, add respectively the coefficient vectors of 1+2t+5t²+2t³+t⁴, −t², and t+2t²+t³. All multiplicities are nonnegative, including B[2]−1=1; all higher degrees vanish. At (s,z) the box contributes only its origin, so summing the three Q-numerator lists gives the obstructing values (18,12,6)."
+}
+

@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists in the tested slit-cycle family.** For every slit length \(|P_0|\ge 2\), all positive edge lengths of \(P_1,\ldots,P_5\), and every choice of marked edges on those five paths, the fixed palette \(U=V=(1,2,3)\) works. Of the 24 ordered rainbow \(V\)-palettes, exactly three worked universally: \((1,2,3)\), \((2,3,1)\), and \((2,3,4)\).
+
+**Exact certificate.** With \(U=V=(1,2,3)\), start the cyclic transfer at the ordered pair \((1,2)\): the colors immediately before and at the start of \(P_0\). A transition \((a,b)\to(b,c)\) checks both face triangles for three distinct corner colors if the outgoing rim edge is marked. If neither incident rim edge is marked, it instead checks that \(\{a,c\}\) together with the actual incident hub colors has size at least three. In particular, an internal slit vertex has only \(U_0\) as a hub neighbor. These tests suffice: coloring each guard with its triangle’s missing color satisfies the guard and all three corners, including the hubs of each guarded cap.
+
+For each possible last mark bit, I tested each path junction separately, then closed the reachable sets of rim pairs under every allowed interior continuation until no new set appeared, without pruning. For either initial wrap bit, the numbers of distinct reachable sets after \(P_0,\ldots,P_5\), grouped by last bit \(0/1\), were respectively **3/0, 4/2, 3/1, 5/2, 3/1, 5/2**. With the final bit matched to the initial one, **all 5 of 5** terminal sets for wrap 0 and **both 2 of 2** for wrap 1 contained the starting pair \((1,2)\). Thus every mark pattern admits a closed coloring.
+
+The apparent obstruction at lengths \((2,6,6,6,6,6)\) arose only when marked vertices were also required to succeed *without* their guards. It disappears under the paper’s actual open-neighborhood condition. This rules out the proposed counterexample mechanism, not counterexamples among other near-triangulations.

@@ -1,0 +1,17 @@
+/tmp/p8-all-ties-c6edtpby/t.cpp: In function ‘Result game(const Layout&, const G&, int, std::ostream*)’:
+/tmp/p8-all-ties-c6edtpby/t.cpp:134:19: error: template argument 1 is invalid
+  134 |   set<pair<int,int>> seen;function<void(int,int)> prove=[&](int row,int r){if(!seen.emplace(row,r).second)return;
+      |                   ^~
+/tmp/p8-all-ties-c6edtpby/t.cpp:134:19: error: template argument 2 is invalid
+/tmp/p8-all-ties-c6edtpby/t.cpp:134:19: error: template argument 3 is invalid
+/tmp/p8-all-ties-c6edtpby/t.cpp: In lambda function:
+/tmp/p8-all-ties-c6edtpby/t.cpp:134:85: error: request for member ‘emplace’ in ‘seen’, which is of non-class type ‘int’
+  134 |   set<pair<int,int>> seen;function<void(int,int)> prove=[&](int row,int r){if(!seen.emplace(row,r).second)return;
+      |                                                                                     ^~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 180, in <module>
+    subprocess.run([shutil.which("g++") or "clang++","-O3","-std=c++20",str(wd/"t.cpp"),"-o",str(wd/"t")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++20', '/tmp/p8-all-ties-c6edtpby/t.cpp', '-o', '/tmp/p8-all-ties-c6edtpby/t']' returned non-zero exit status 1.
+[exit 1]

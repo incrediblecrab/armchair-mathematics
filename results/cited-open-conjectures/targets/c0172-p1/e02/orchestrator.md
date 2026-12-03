@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The single-hole census found no obstruction, but it tested only one interface at a time. Two holes can each admit both path parities in projection while their joint support misses a parity pair. Paths of lengths 2 and 3 already realize the two distinct parity tests.",
+  "hypothesis": {
+    "idea": "An asymmetric disk with two quadrilateral holes and a small set U of unguarded vertices has a joint boundary relation that excludes one pair of guarded-path fillings.",
+    "why": "For a fixed U of vertices incident to no guard, it suffices to guard every remaining triangular face disjoint from U when searching for a counterexample. Adding such a guard forces its corners rainbow but does not change any neighborhood in U. Its corners were already covered by guards, and assigning each guard the missing fourth color satisfies every covered corner. Thus saturation cannot turn an obstruction into a solution.",
+    "compute": "Generate two-hole frames by deleting two interior edges with disjoint incident face pairs from simple triangulated disks; include holes sharing a corner. Try both pole orientations per hole. Enumerate small U off the rims, saturate the guards, and retain cases where precisely U remains uncovered after filling. Compute the joint rim-word support by enforcing rainbow guarded faces and the exact open-neighborhood thresholds on U, without imposing properness. Each joint word contributes a rectangle of parity pairs: A or B allows either parity, C only even, D only odd. Test whether the union misses a pair even though both projections allow both parities. For a miss, insert paths of length 2 or 3 accordingly, output the graph and its facial walks, and independently certify that the unrestricted four-color instance is UNSAT."
+  }
+}

@@ -1,0 +1,6 @@
+REPORT:
+**No two-sheet lift of the specified template is minimally strongly 3-connected.** Fixing the nine heavy-arc signs to zero loses no lifts up to sheet relabeling, because those arcs form a spanning tree. Of the \(2^{26}=67{,}108{,}864\) remaining signings, **zero** admit simultaneous private cuts for the sheet-0 copies of \(A=5\to1\), \(B=7\to3\), \(C=8\to3\), and \(D=9\to4\).
+
+SAT returned UNSAT before any strong-connectivity constraints were added. An independent enumeration checked every partition \(P,S,Q\) with the designated tail in \(P\), head in \(Q\), and \(|S|\le2\). For each partition it retained exactly the signings for which the designated copy was the sole arc from \(P\) to \(Q\). The individual signing counts for \(A,B,C,D\) were \(9104,9106,9105,9041\); the triple counts for \(ABC,ABD,ACD,BCD\) were \(9,1,2,9\). The four-way intersection was empty. Thus every proper subset of these four cut requirements is feasible, but all four together are not.
+
+In a strongly 3-connected lift, every critical arc needs such a cut: after deleting the arc and a witnessing separator, take \(P\) to be the vertices reachable from its tail. Hence every strongly 3-connected lift in this family has a dispensable heavy arc. This excludes the lift hypothesis, not a counterexample elsewhere or the general \(k\ge3\) possibility.
