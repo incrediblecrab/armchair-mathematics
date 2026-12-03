@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (15,6), a 256-variable extremal problem could exclude every counterexample invariant under permutations of seven coordinates, with the other eight labeled and no rank restrictions. The local bound to test is sharp: all two- and three-subsets of [8] attain 84.",
+  "hypothesis": {
+    "idea": "Every family on [8] with VC-dimension at most 3 and no strict three-member inclusion chain has size at most 84.",
+    "why": "For a seven-coordinate symmetric bulk, each selected tag pattern I has exactly one bulk rank f(I), and f strictly decreases along chains of selected patterns. Put A_j={I : j≤f(I)≤7−j}. Then VCdim(A_j)≤6−j: any shattered tag probe extends by any j bulk coordinates, since every eligible rank realizes every trace on those coordinates. Telescoping the bulk binomial coefficients gives |F|=|A_0|+6|A_1|+14|A_2|+14|A_3|. Sauer bounds the first two counts by 247 and 219. It bounds |A_2| by 163, but equality forces a full four-dimensional subcube (by induction using the intersection of coordinate slices). Its five-member chain is impossible with only bulk ranks 2 through 5, so |A_2|≤162. Finally A_3 uses only ranks 3 and 4 and has no three-member chain. The proposed bound gives 247+6·219+14·162+14·84=5005 exactly.",
+    "compute": "Test feasibility at exactly 85 members; deletion preserves both constraints. Forbid each strict inclusion triple and require an explicitly absent trace on each of the 70 four-sets. On the fixed probe [4], permutation and complementation reduce its missing trace to three roots of sizes 0, 1, 2. Retain checkable UNSAT certificates if all three close. If feasible, use the local witness to seed an all-rank tag search, not as a counterexample itself: require at least 5006 expanded members, verify incomparability, and exhibit a missing trace on each of the 6435 seven-sets."
+  }
+}
