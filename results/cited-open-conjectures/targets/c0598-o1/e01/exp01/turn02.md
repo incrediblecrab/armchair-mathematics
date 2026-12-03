@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample.** For every \(q\ge7\), the graph on the two-element subsets of \([q]\), adjacent exactly when disjoint, has longest induced path order \(p=5\) and cop number \(c=3\). Thus at the first applicable value, \(k=6\), it attains \(c=k-3\) exactly.
+
+**Path certificate.** Exhaustive extension from the ordered edge \(12,34\) (all ordered edges are equivalent by relabeling) found \(q(q-1)(q-2)(q-3)(q-4)\) oriented induced \(P_5\)s and zero induced \(P_6\)s for each \(7\le q\le12\). One witness is \(12,34,15,23,14\). The zero count at \(q=12\) rules out an induced \(P_6\) for *every* \(q\): six pairs use at most twelve labels.
+
+**Cop certificate.** Call a robber pair safe if it meets both cop pairs and equals neither. At \(q=7\), all 231 unordered two-cop placements, including repetitions, had at least four safe robber starts. From a safe pair \(R\), neither cop can move onto \(R\). Fixing \(R=12\) by symmetry, all 210 resulting cop placements avoiding \(R\) had at least one safe reply disjoint from \(R\), hence reachable in one robber move. This certifies indefinite evasion for every \(q\ge7\): the two cop pairs and \(R\) use at most six labels, so the seven-label reply certificate always applies. Conversely, cops at \(12,34,56\) dominate the graph because no pair meets all three.
+
+**Deleting pairs cannot produce a four-cop example either.** Three surviving disjoint pairs dominate, as do the three pairs of a triangle. Otherwise, place cops on two surviving disjoint pairs \(ab,cd\), if any exist. Every undominated pair crosses from \(\{a,b\}\) to \(\{c,d\}\). Triangle-freeness makes these crossing pairs a matching, so a third cop on any one dominates the rest. If no disjoint pairs survive, a nonempty connected instance is a single vertex. This exhausts the proposed construction, not the general conjecture.

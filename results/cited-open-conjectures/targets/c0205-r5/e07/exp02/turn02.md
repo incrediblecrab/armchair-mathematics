@@ -1,0 +1,11 @@
+REPORT:
+
+The two-cap chain is minimally strongly \(k\)-connected and has **exactly two** vertices of indegree and outdegree \(k\), for every \(k,m\ge2\). Thus \(b=2\) and \(d=0\). This family rules out a positive lower bound on the **proportion** of \((k,k)\) vertices, but it does not refute the existence of one.
+
+**Construction.** For \(1\le i\le m\), take two disjoint bidirected \(k\)-cliques \(X_i=\{x_{i,a}\}\) and \(Y_i=\{y_{i,a}\}\), with \(1\le a\le k\). Add \(x_{i,a}\to y_{i,a}\) and \(y_{i,a}\to x_{j,a}\) whenever \(|i-j|=1\). At each end \(i\in\{1,m\}\), add a distinct cap \(z_i\) and all arcs \(y_{i,a}\to z_i\to x_{i,a}\). Add no other arcs. The degree pairs \((d^+,d^-)\) are \((k,k+1)\) on \(X_i\), \((k+1,k)\) on \(Y_i\), and \((k,k)\) on the caps.
+
+**Exact computation.** At \(k=3\), the tested lengths \(m=2,3,4,8,16\) had respectively \(48,69,90,174,342\) arcs, all critical. Every vertex-deletion set of size at most two preserved strong connectivity: \(106,211,352,1276,4852\) sets checked, respectively. In the 14-vertex case \(m=2\), each of the six heavy arcs had exactly four two-vertex separators blocking its tail from its head after arc deletion. The other tested cases \((k,m)=(2,2),(4,3),(5,2)\) also gave \(b=2,d=0\).
+
+**Certificate for every length.** Deleting at most \(k-1\) vertices leaves each clique nonempty and leaves an arc of every matching, since its \(k\) arcs have disjoint endpoints. At the bag level, the surviving directed cycles \(X_i\to Y_i\to X_{i+1}\to Y_{i+1}\to X_i\) overlap along the chain, so all surviving bag vertices are mutually reachable. Each surviving cap retains an entrance and an exit.
+
+For a neighbor arc \(e=y_{i,a}\to x_{j,a}\), delete \(X_j\setminus\{x_{j,a}\}\). Now \(e\) is the only arc from the \(i\)-side of the boundary between \(i\) and \(j\) to the \(j\)-side, with each cap on its own end’s side. Deleting \(e\) therefore destroys strong connectivity after exactly \(k-1\) vertex deletions. Every other arc has a tail of outdegree \(k\) or a head of indegree \(k\), so deleting it lowers that degree below \(k\). Hence all arcs are critical, while the two caps persist at every order \(n=2km+2\): \(b/n=1/(km+1)\to0\), but \(b\) never reaches zero.

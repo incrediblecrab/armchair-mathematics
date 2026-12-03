@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The evidence favors the statement; there is no certified counterexample. Two proof gaps now have short candidate repairs that can be checked independently of the disputed level-charging bound.",
+  "hypothesis": {
+    "idea": "Test three claims in parallel: shortening the retained path rules out exceptional cut compressions; averaging incident-edge deletions proves the unarmed degree floor; and summing actual weights across whole levels suffices for the one-block bound.",
+    "why": "The first two claims use the original graph and do not depend on level charging. The third needs a separate check: the known width-two example invalidates an individual edge charge, but not necessarily the total bound.",
+    "compute": "1. If cut compression produces an even path, the retained side was a pendant path of length t at least the discarded height h. Verify r=ceil((t+h)/2) by centering on that path. For t>=3, shortening it by two retains the cycle, saves at least 1 in R, and leaves two vertices at distance t+h-2, so radius falls by at most 1. For t<=2 use r<=2, R>=sqrt(n-1), and check n<=4 directly. 2. Let v have minimum unarmed degree d<=3. The boundary lemma makes every neighbor x unarmed, so every neighbor of x has degree at least d. Sum over deletions of vx: recovery at v is H(d) times the total deleted weight, where H(d)=(d-1)(sqrt(d/(d-1))-1)<1/2. Recovery at x is at most H(d_x)/sqrt(d*d_x), less than half the deleted weight. Verify connectivity and the even-path exception; some deletion must lower R without lowering radius. 3. Re-derive the final bound by summing exact weights of edges within and between levels, starting with the width-two complete interfaces and including the possible length-two arm. If the bound fails, compute R and radius on the realizing graph before calling it a counterexample."
+  }
+}

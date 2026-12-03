@@ -12,5 +12,31 @@
   "reason": "Only five whole rows are certified. Scanning consecutive sizes can catch an isolated failure, while larger rows test whether the flattening right band becomes unstable after order six.",
   "confirmed": false,
   "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The 514 certified rows favor the conjecture, but even at n=1024 the LIS fluctuation scale is only n^(1/6) \u2248 3.17 lattice sites. A limiting-profile test can probe late iterates in this regime more effectively than scanning the next few rows.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The flattest part of the row is still worth testing at much larger sizes: its observed location lies above n/2, where an exact formula avoids computing the whole row.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The untested rows between n=512 and n=768 contain a stopping-order transition. Checking every site there can detect a failure away from the predicted peak and test a bound that does not assume the maximizer stays put.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 6,
+  "action": "stop",
+  "reason": "The evidence favors Conjecture 1.2. Every iterate is certified nonnegative for all n \u2264 768 and for n = 1024. Targeted searches near the flattest part of much larger rows also found no negative entry. There is no counterexample, and the finite certificates do not prove the conjecture for arbitrary n."
  }
 ]

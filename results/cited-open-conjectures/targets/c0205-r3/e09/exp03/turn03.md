@@ -1,0 +1,8 @@
+REPORT:
+**The order-19 cube hypothesis is excluded.** Across all 64 ordered pattern pairs, the exact maximum number of simultaneously critical heavy arcs in a strongly 3-connected completion is **0 out of 20**. Every pair admits a strong completion, but every such completion has exactly 48 critical arcs: the fixed arcs with an outdegree-3 tail or an indegree-3 head.
+
+The obstruction is a cut count. A critical heavy arc would have to be the sole arc from \(U\) to \(W\) after deleting two vertices. Both shores must have at least two vertices: a singleton tail shore has four outgoing neighbors and only two can be deleted; the head-shore argument is dual. No fixed arc may cross. Enumerating unions of strongly connected components of the fixed digraph after each deletion found **85,680** such ordered cuts across the 64 pairs, without assuming the proposed shore restriction.
+
+For each cut, put \(I=U\cap(B\cup T)\) and \(J=W\cap(A\cup T)\). If \(r(I)\) and \(c(J)\) are the required heavy row and column totals, at least \(r(I)+c(J)-20\) heavy arcs must cross. I also counted, row by row, how many arcs cannot fit in distinct nonloop cells outside \(J\), and dually for columns outside \(I\). The maximum of these three lower bounds was **at least 3 on every cut**. Its per-pattern minimum was 3 for 15 pairs and 4 for the other 49. Thus no cut can witness even one critical heavy arc.
+
+As a direct check, one completion passed all 191 vertex-deletion tests. Repeating all 191 tests after each single-arc deletion preserved strong 3-connectivity for **each of the 20 heavy arcs** and destroyed it for **each of the 48 fixed arcs**. There is no counterexample in this family; the unrestricted \(k\ge3\) question is not decided.

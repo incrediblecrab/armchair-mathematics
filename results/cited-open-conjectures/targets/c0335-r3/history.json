@@ -26,5 +26,38 @@
   "reason": "A single-edge subdivision search covers every proposed odd-order mask and also tests placements that push an entire nonleaf subtree one level deeper. It needs only 122,199 edge choices before symmetry reduction.",
   "confirmed": false,
   "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A swap across branches can move a nonleaf subtree without changing either attachment degree. The sibling-transfer proof does not cover this case, and one rational vector per complete tree can screen every swap.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture, but the mask and exchange searches leave open cubic rivals requiring several coordinated edits. A global test by subtree size can cover those rivals without assuming any move toward the complete tree decreases the radius.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The centroid search can test all trees at an untested higher degree without separating the complete tree from its rivals. At the complete tree\u2019s exact spectral radius, a tie is harmless and a strict improvement yields a witness.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The inverse-distance variational formula suggests a general proof: reoptimize a moved subtree instead of keeping its Perron coordinates fixed. This may force consecutive filling at a global minimizer, not just local optimality at the complete tree.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 9,
+  "action": "stop",
+  "reason": "The conjecture is true. At an arbitrary minimizer under the degree cap, the grafting argument rules out a vacant child slot before a later parent, even when their Perron coordinates tie. Sorting the occupied slots then produces the complete \u0394-ary tree C without decreasing the variational objective, which gives \u03c1(C) \u2264 \u03c1(T). Since C has maximum degree exactly \u0394 whenever that degree is feasible, no counterexample exists."
  }
 ]

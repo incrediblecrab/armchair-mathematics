@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The A11 connector grid has been tested extensively. Three different tests have more leverage now: check the smallest unexcluded branching targets, separate the two copies of the doubled A11 crossing, and test the A9 interior beyond the proved projection bounds.",
+  "hypothesis": {
+    "idea": "A midpoint deficit may appear when three turns are active at unequal powers, when two previously identical factors have different endpoints, or when both A9 wing projection counts exceed two.",
+    "why": "The directed-path proof does not cover the first case. For the second, the discriminant of 52+12z+z² is not a failure, but it gives a concrete row for which to test the effect of separating the copies of (5,9). Splitting just one endpoint gives even rank A12 without forcing singleton z-rows by alternating grading. The third test probes interior coefficients rather than exposed translates.",
+    "compute": "1. In the 101 remaining branched A6 targets, retain supports using all three turns. For each long factor X, test X^m N with the other active powers initially 1 or 2. Evaluate full neighboring coefficients without expanding X^m: along its snake, choose the first tile's subset of labeled copies, then count each nested subset or superset by a binomial coefficient. Sum over every term of N. 2. In the recorded A11 seed insert 9' between 8 and 9, add seed diagonal (8,9), and test the noncrossing product (1,13)(3,11)(5,9)(5,9')(9,11)(7,9'). Compute full z-rows with the new seed exponent fixed; vary the two separated crossing powers independently. Do not assume the split halves the old midpoint. 3. In the A9 four-wing family with center (4,10), target K₁,K₃≥3 simultaneously, varying route powers independently and excluding already certified translates. For any failure, independently recompute the full slice by Ptolemy and report the seed, monomial, fixed exponents, and exact failing coefficients."
+  }
+}
