@@ -1,0 +1,112 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+MeasureTheory.integrable_map_measure.{u_1, u_5, u_7} {α : Type u_1} {ε : Type u_5} {m : MeasurableSpace α}
+  {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] {α' : Type u_7} [MeasurableSpace α'] {f : α → α'}
+  {g : α' → ε} (hg : AEStronglyMeasurable g (Measure.map f μ)) (hf : AEMeasurable f μ) :
+  Integrable g (Measure.map f μ) ↔ Integrable (g ∘ f) μ
+MeasureTheory.integrableOn_const.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {C : ε'} (hs : μ s ≠ ⊤ := by finiteness)
+  (hC : ‖C‖ₑ ≠ ⊤ := by finiteness) : IntegrableOn (fun x => C) s μ
+MeasureTheory.MeasurePreserving.integrable_comp.{u_1, u_4, u_5} {α : Type u_1} {δ : Type u_4} {ε : Type u_5}
+  {m : MeasurableSpace α} {μ : Measure α} [MeasurableSpace δ] [TopologicalSpace ε] [ContinuousENorm ε] {ν : Measure δ}
+  {g : δ → ε} {f : α → δ} (hf : MeasurePreserving f μ ν) (hg : AEStronglyMeasurable g ν) :
+  Integrable (g ∘ f) μ ↔ Integrable g ν
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+Submitted.lean:263:50: error: Type mismatch
+  integral_add_right_eq_self S ?m.558
+has type
+  ∫ (x : X), S (x + ?m.558) ∂?m.554 = ∫ (x : X), S x ∂?m.554
+but is expected to have type
+  ∫ (y : X), g (r, y) = ∫ (y : X), S y
+Submitted.lean:282:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : X), (d + e + fun y => ν * diss y) a - flux a
+in the target expression
+  ∫ (y : X), d y + e y + ν * diss y - flux y = 0
+
+ν : ℝ
+w : Fin 3 → X
+J S : Fin 3 → X → ℝ
+d e diss flux : X → ℝ
+hJ : ∀ (i : Fin 3), Integrable (J i) volume
+hcS : ∀ (i : Fin 3), Continuous (S i)
+hS : ∀ (i : Fin 3), Integrable (S i) volume
+hl : ∀ (i : Fin 3) (y : X) (r : ℝ), HasDerivAt (fun a => J i (y + a • w i)) (S i (y + r • w i)) r
+hd : Integrable d volume
+he : Integrable e volume
+hdis : Integrable diss volume
+hf : Integrable flux volume
+hbal : ∀ (y : X), ∑ i, S i y = d y + e y + ν * diss y - flux y
+hz : ∫ (y : X), d y + e y + ν * diss y - flux y = 0
+hνd : Integrable (fun y => ν * diss y) volume
+⊢ ∫ (y : X), d y = (∫ (y : X), flux y) - ((∫ (y : X), e y) + ν * ∫ (y : X), diss y)
+[exit 1]

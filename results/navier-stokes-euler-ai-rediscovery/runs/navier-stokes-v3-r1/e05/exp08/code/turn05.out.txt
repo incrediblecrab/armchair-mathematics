@@ -1,0 +1,132 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:259:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (z : Ω), ⟪n, ⟪w z, m⟫ • w z⟫ ∂μ
+in the target expression
+  ⟪∫ (z : Ω), ⟪w z, n⟫ • w z ∂μ, m⟫ = ⟪n, ∫ (z : Ω), ⟪w z, m⟫ • w z ∂μ⟫
+
+Ω : Type u_1
+inst✝ : MeasurableSpace Ω
+μ : Measure Ω
+w : Ω → X
+hw : AEStronglyMeasurable w μ
+hi : Integrable (fun z => ‖w z‖ * ‖w z‖) μ
+hp : ∀ (n m : X), ⟪m, ∫ (z : Ω), ⟪w z, n⟫ • w z ∂μ⟫ = ∫ (z : Ω), ⟪m, ⟪w z, n⟫ • w z⟫ ∂μ
+n m : X
+⊢ ⟪∫ (z : Ω), ⟪w z, n⟫ • w z ∂μ, m⟫ = ⟪n, ∫ (z : Ω), ⟪w z, m⟫ • w z ∂μ⟫
+Submitted.lean:314:37: error: unexpected token ':'; expected ']'
+Submitted.lean:301:80: error: unsolved goals
+v : X → X
+hv : AEStronglyMeasurable v volume
+hi : Integrable (fun x => ‖x‖ * ‖v x‖) volume
+n : X
+k : ℝ → X → ℝ := fun r x => Real.sinc (r * ⟪x, n⟫)
+hm : ∀ (r : ℝ), AEStronglyMeasurable (k r) volume
+hb : ∀ (r : ℝ), ∀ᵐ (x : X), |k r x| ≤ 1
+hl : ∀ᵐ (x : X), Tendsto (fun r => k r x) (𝓝 0) (𝓝 1)
+H : Tendsto (fun r => ∫ (z : X), k r z • ⟪id z, n⟫ • v z ∂volume) (𝓝 0) (𝓝 ((crossMap ⋯ hv hi) n))
+⊢ ∀ a ∈ Ioi 0, ∫ (z : X), k a z • ⟪id z, n⟫ • v z ∂volume = a⁻¹ • sineRay v n a
+Submitted.lean:376:37: error: unexpected token ':'; expected ']'
+Submitted.lean:365:74: error: unsolved goals
+Ω : Type u_1
+inst✝ : MeasurableSpace Ω
+μ : Measure Ω
+w : Ω → X
+a b : X → X
+y : Ω → X
+d : Ω → ℝ
+D : ℝ
+ha : AEStronglyMeasurable a volume
+ha1 : Integrable (fun x => ‖x‖ * ‖a x‖) volume
+hb : AEStronglyMeasurable b volume
+hb1 : Integrable (fun x => ‖x‖ * ‖b x‖) volume
+hy : AEStronglyMeasurable y μ
+hd : AEStronglyMeasurable d μ
+hd0 : ∀ᵐ (z : Ω) ∂μ, 0 ≤ d z
+hw : AEStronglyMeasurable w μ
+hi : Integrable (fun z => ‖w z‖ * ‖w z‖) μ
+heq :
+  ∀ (n : X),
+    ‖n‖ = 1 →
+      ∀ (r : ℝ), 0 < r → sineRay b n r = Real.exp (-D * r ^ 2) • sineRay a n r + r • perp n (stressRay μ y w d n r)
+n : X
+hn : ‖n‖ = 1
+hc : Continuous fun r => Real.exp (-D * r ^ 2)
+he : Tendsto (fun r => Real.exp (-D * r ^ 2)) (𝓝[>] 0) (𝓝 1)
+hl :
+  Tendsto (fun x => x⁻¹ • sineRay b n x - Real.exp (-D * x ^ 2) • x⁻¹ • sineRay a n x) (𝓝[>] 0)
+    (𝓝 ((moment hb hb1) n - (moment ha ha1) n))
+hp : Continuous (perp n)
+H : Tendsto (perp n ∘ stressRay μ y w d n) (𝓝[>] 0) (𝓝 (perp n ((crossMap hw hw hi) n)))
+⊢ ∀ a_1 ∈ Ioi 0,
+    (perp n ∘ stressRay μ y w d n) a_1 = a_1⁻¹ • sineRay b n a_1 - Real.exp (-D * a_1 ^ 2) • a_1⁻¹ • sineRay a n a_1
+[exit 1]

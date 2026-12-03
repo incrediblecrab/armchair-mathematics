@@ -1,0 +1,105 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:288:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a_1 : X), ((fun x => ‖a x‖) * fun x => ‖z x‖) a_1 + ((fun x => ‖b x‖) * fun x => ‖z x‖) a_1
+in the target expression
+  L * ∫ (a_1 : X), ‖a a_1‖ * ‖z a_1‖ + ‖b a_1‖ * ‖z a_1‖ = L * ((∫ (x : X), ‖a x‖ * ‖z x‖) + ∫ (x : X), ‖b x‖ * ‖z x‖)
+
+a b : X → X
+ha : MemLp a 2 volume
+hb : MemLp b 2 volume
+A : X → X →L[ℝ] X
+L : ℝ
+hL : 0 ≤ L
+hA : ∀ (x : X), ‖A x‖ ≤ L
+z : X → X := a - b
+hz : MemLp z 2 volume
+hi : Integrable (fun x => (‖a x‖ + ‖b x‖) * ‖z x‖) volume
+hmaj : ∀ (x : X), |⟪a x, (A x) (a x)⟫ - ⟪b x, (A x) (b x)⟫| ≤ L * ((‖a x‖ + ‖b x‖) * ‖z x‖)
+⊢ L * ∫ (a_1 : X), ‖a a_1‖ * ‖z a_1‖ + ‖b a_1‖ * ‖z a_1‖ = L * ((∫ (x : X), ‖a x‖ * ‖z x‖) + ∫ (x : X), ‖b x‖ * ‖z x‖)
+MeasureTheory.eLpNorm_mono_ae.{u_1, u_6, u_7} {α : Type u_1} {F : Type u_6} {G : Type u_7} {m0 : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup F] [NormedAddCommGroup G] {f : α → F} {g : α → G}
+  (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) : eLpNorm f p μ ≤ eLpNorm g p μ
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+Submitted.lean:295:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_pos_of_pos_on`
+intervalIntegral.integral_eq_sub_of_hasDerivAt.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] {f f' : ℝ → E} (hderiv : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
+  (hint : IntervalIntegrable f' volume a b) : ∫ (y : ℝ) in a..b, f' y = f b - f a
+intervalIntegral.integral_congr.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
+  {μ : Measure ℝ} {a b : ℝ} (h : EqOn f g (uIcc a b)) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+Submitted.lean:299:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Integrable.inner`
+[exit 1]

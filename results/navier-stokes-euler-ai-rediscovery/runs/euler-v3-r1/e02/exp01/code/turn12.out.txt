@@ -1,0 +1,78 @@
+Submitted.lean:102:8: warning: declaration uses `sorry`
+Submitted.lean:106:8: warning: declaration uses `sorry`
+Submitted.lean:112:8: warning: declaration uses `sorry`
+Submitted.lean:119:8: warning: declaration uses `sorry`
+Submitted.lean:124:8: warning: declaration uses `sorry`
+Submitted.lean:131:8: warning: declaration uses `sorry`
+Submitted.lean:167:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |(‖W x‖ ^ 2) ^ r|
+in the target expression
+  |((fun x => x ^ r) ∘ ((fun x => ‖W x‖) ^ 2)) x| ≤ (1 + ‖x‖) * (‖W x‖ ^ 2) ^ r
+
+M J K L c : ℝ
+B W : X → X
+A : X → X →L[ℝ] X
+hc : 0 < c
+hW : ContDiff ℝ 1 W
+hB : ContDiff ℝ 1 B
+hrapid : Rapid W
+hJ : ∀ (x : X), ‖fderiv ℝ W x‖ ≤ J
+hK : ∀ (x : X), ‖B x‖ ≤ K * (1 + ‖x‖)
+hL : ∀ (x : X), ‖fderiv ℝ B x‖ ≤ L
+hdiv : ∀ (x : EuclideanSpace ℝ (Fin 3)), divR B x = c
+hA : ∀ (x : X), ‖A x‖ ≤ M
+htr : ∀ (x : X), (fderiv ℝ W x) (B x) = (A x) (W x) - W x
+hm : 0 ≤ M
+hp : 0 < 1 + M
+r : ℝ := min 1 (c / (4 * (1 + M)))
+hr : 0 < r
+hr₁ : r ≤ 1
+hr₂ : r * (4 * (1 + M)) ≤ c
+hw : ∀ (x : X), (‖W x‖ ^ 2) ^ r = ‖W x‖ ^ (2 * r)
+hi : Integrable (fun x => (1 + ‖x‖) * (‖W x‖ ^ 2) ^ r) volume
+hi' : Integrable (fun x => (1 + ‖x‖) * ‖W x‖) volume
+x : X
+H : 0 ≤ (‖W x‖ ^ 2) ^ r
+⊢ |((fun x => x ^ r) ∘ ((fun x => ‖W x‖) ^ 2)) x| ≤ (1 + ‖x‖) * (‖W x‖ ^ 2) ^ r
+Submitted.lean:178:8: warning: declaration uses `sorry`
+Submitted.lean:207:46: error: Type mismatch
+  add_le_add_left (hC x) ?m.375
+has type
+  ‖U x‖ + ?m.375 ≤ C + ?m.375
+but is expected to have type
+  ‖b‖ * ‖x‖ + ‖U x‖ ≤ ‖b‖ * ‖x‖ + C
+Submitted.lean:210:34: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:191:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MeasureTheory.MemLp.integrable_mul.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {p q : ENNReal} {f g : α → 𝕜} (hf : MemLp f p μ) (hg : MemLp g q μ) [p.HolderTriple q 1] :
+  Integrable (f * g) μ
+MeasureTheory.MemLp.of_le.{u_1, u_5, u_6} {α : Type u_1} {E : Type u_5} {F : Type u_6} {m0 : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : α → F} (hg : MemLp g p μ)
+  (hf : AEStronglyMeasurable f μ) (hfg : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) : MemLp f p μ
+MeasureTheory.MemLp.of_le_mul.{u_1, u_2, u_3} {α : Type u_1} {E : Type u_2} {F : Type u_3} {m : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : α → F} {c : ℝ}
+  (hg : MemLp g p μ) (hf : AEStronglyMeasurable f μ) (hfg : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ c * ‖g x‖) : MemLp f p μ
+is_const_of_fderiv_eq_zero.{u_3, u_4, u_5} {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜]
+  [IsRCLikeNormedField 𝕜] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {E : Type u_5} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {f : E → G} (hf : Differentiable 𝕜 f) (hf' : ∀ (x : E), fderiv 𝕜 f x = 0) (x y : E) : f x = f y
+Convex.is_const_of_fderivWithin_eq_zero.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {s : Set E} {x y : E} (hs : Convex ℝ s)
+  (hf : DifferentiableOn 𝕜 f s) (hf' : ∀ x ∈ s, fderivWithin 𝕜 f s x = 0) (hx : x ∈ s) (hy : y ∈ s) : f x = f y
+Submitted.lean:222:7: error(lean.unknownIdentifier): Unknown constant `Differentiable.apply_eq_of_fderiv_eq_zero`
+Submitted.lean:223:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.fun_inner`
+HasFDerivAt.inner.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [NormedSpace ℝ E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace ℝ G] {f g : G → E}
+  {f' g' : G →L[ℝ] E} {x : G} (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x) :
+  HasFDerivAt (fun t => Inner.inner 𝕜 (f t) (g t)) (fderivInnerCLM 𝕜 (f x, g x) ∘SL f'.prod g') x
+HasDerivAt.congr_of_eventuallyEq.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) (h₁ : f₁ =ᶠ[𝓝 x] f) : HasDerivAt f₁ f' x
+[exit 1]

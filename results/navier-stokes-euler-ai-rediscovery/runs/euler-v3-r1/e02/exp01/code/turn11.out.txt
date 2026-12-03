@@ -1,0 +1,11 @@
+Submitted.lean:211:2: error: Type mismatch: After simplification, term
+  HasDerivAt.smul (hpow a) Hux
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup
+    (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => (1 - t) ^ (-a)) • fun t => U ((1 - t) ^ (-b) • x)) (a • U x + b • (fderiv ℝ U x) x) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X (WithLp.instAddCommGroup 2 (Fin 3 → ℝ))
+    (WithLp.instModule 2 ℝ (Fin 3 → ℝ)) (PiLp.topologicalSpace 2 fun x => ℝ) ⋯ (ansatz a b U x)
+    (a • U x + b • (fderiv ℝ U x) x) 0
+[exit 1]

@@ -1,0 +1,124 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+MeasureTheory.tendsto_integral_filter_of_dominated_convergence.{u_1, u_3, u_4} {α : Type u_1} {G : Type u_3}
+  [NormedAddCommGroup G] [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_4} {l : Filter ι}
+  [l.IsCountablyGenerated] {F : ι → α → G} {f : α → G} (bound : α → ℝ)
+  (hF_meas : ∀ᶠ (n : ι) in l, AEStronglyMeasurable (F n) μ)
+  (h_bound : ∀ᶠ (n : ι) in l, ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a) (bound_integrable : Integrable bound μ)
+  (h_lim : ∀ᵐ (a : α) ∂μ, Tendsto (fun n => F n a) l (nhds (f a))) :
+  Tendsto (fun n => ∫ (a : α), F n a ∂μ) l (nhds (∫ (a : α), f a ∂μ))
+MeasureTheory.tendsto_integral_of_dominated_convergence.{u_1, u_3} {α : Type u_1} {G : Type u_3} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {F : ℕ → α → G} {f : α → G} (bound : α → ℝ)
+  (F_measurable : ∀ (n : ℕ), AEStronglyMeasurable (F n) μ) (bound_integrable : Integrable bound μ)
+  (h_bound : ∀ (n : ℕ), ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a)
+  (h_lim : ∀ᵐ (a : α) ∂μ, Tendsto (fun n => F n a) atTop (nhds (f a))) :
+  Tendsto (fun n => ∫ (a : α), F n a ∂μ) atTop (nhds (∫ (a : α), f a ∂μ))
+Real.continuous_sinc : Continuous Real.sinc
+Real.sinc_zero : Real.sinc 0 = 1
+Real.sinc_of_ne_zero {x : ℝ} (hx : x ≠ 0) : Real.sinc x = Real.sin x / x
+Real.abs_sinc_le_one (x : ℝ) : |Real.sinc x| ≤ 1
+Submitted.lean:290:7: error(lean.unknownIdentifier): Unknown constant `Real.norm_sin_le`
+Real.abs_sin_le_abs {x : ℝ} : |Real.sin x| ≤ |x|
+MeasureTheory.Integrable.bdd_mul.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {f g : α → 𝕜} {c : ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (hf_bound : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ c) : Integrable (fun x => f x * g x) μ
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+MeasureTheory.AEStronglyMeasurable.smul.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} [TopologicalSpace β]
+  {m m₀ : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_5} [TopologicalSpace 𝕜] [SMul 𝕜 β] [ContinuousSMul 𝕜 β]
+  {f : α → 𝕜} {g : α → β} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
+  AEStronglyMeasurable (f • g) μ
+MeasureTheory.integral_smul.{u_1, u_4, u_5} {α : Type u_1} {𝕜 : Type u_4} [NormedDivisionRing 𝕜] {G : Type u_5}
+  [NormedAddCommGroup G] [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} [Module 𝕜 G] [NormSMulClass 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G] (c : 𝕜) (f : α → G) : ∫ (a : α), c • f a ∂μ = c • ∫ (a : α), f a ∂μ
+MeasureTheory.integral_add.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {f g : α → G} (hf : Integrable f μ) (hg : Integrable g μ) :
+  ∫ (a : α), f a + g a ∂μ = ∫ (a : α), f a ∂μ + ∫ (a : α), g a ∂μ
+Submitted.lean:297:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_inner`
+ContinuousLinearMap.integral_comp_comm.{u_1, u_3, u_5, u_6} {X : Type u_1} {E : Type u_3} {Fₗ : Type u_5}
+  [MeasurableSpace X] {μ : Measure X} {𝕜 : Type u_6} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup Fₗ] [NormedSpace 𝕜 Fₗ] [NormedSpace ℝ Fₗ] [CompleteSpace Fₗ] [NormedSpace ℝ E] [CompleteSpace E]
+  (L : E →L[𝕜] Fₗ) {φ : X → E} (φ_int : Integrable φ μ) : ∫ (x : X), L (φ x) ∂μ = L (∫ (x : X), φ x ∂μ)
+tendsto_nhds_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [T2Space X] {f : Y → X} {l : Filter Y}
+  {a b : X} [l.NeBot] (ha : Tendsto f l (nhds a)) (hb : Tendsto f l (nhds b)) : a = b
+Filter.Tendsto.congr'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f₁ f₂ : α → β} {l₁ : Filter α} {l₂ : Filter β}
+  (hl : f₁ =ᶠ[l₁] f₂) (h : Tendsto f₁ l₁ l₂) : Tendsto f₂ l₁ l₂
+Filter.Tendsto.smul.{u_1, u_2, u_4} {M : Type u_1} {X : Type u_2} {α : Type u_4} [TopologicalSpace M]
+  [TopologicalSpace X] [SMul M X] [ContinuousSMul M X] {f : α → M} {g : α → X} {l : Filter α} {c : M} {a : X}
+  (hf : Tendsto f l (nhds c)) (hg : Tendsto g l (nhds a)) : Tendsto (fun x => f x • g x) l (nhds (c • a))
+Filter.tendsto_id.{u_1} {α : Type u_1} {x : Filter α} : Tendsto id x x
+continuousAt_id.{u_1} {X : Type u_1} [TopologicalSpace X] {x : X} : ContinuousAt id x
+MeasureTheory.eLpNorm_mono_ae.{u_1, u_6, u_7} {α : Type u_1} {F : Type u_6} {G : Type u_7} {m0 : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup F] [NormedAddCommGroup G] {f : α → F} {g : α → G}
+  (hf : AEStronglyMeasurable f μ) (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) : eLpNorm f p μ ≤ eLpNorm g p μ
+[exit 1]

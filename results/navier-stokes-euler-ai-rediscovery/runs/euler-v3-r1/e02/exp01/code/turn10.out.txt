@@ -1,0 +1,99 @@
+Submitted.lean:125:4: error: ring failed, ring expressions not equal
+A : X →L[ℝ] X
+ht : (A (e 0)).ofLp 0 + (A (e 1)).ofLp 1 + (A (e 2)).ofLp 2 = 0
+⊢ (A (EuclideanSpace.single 1 1)).ofLp 1 * (A (EuclideanSpace.single 1 1)).ofLp 2 -
+                          (A (EuclideanSpace.single 1 1)).ofLp 1 * (A (EuclideanSpace.single 2 1)).ofLp 1 +
+                        (A (EuclideanSpace.single 1 1)).ofLp 2 * (A (EuclideanSpace.single 2 1)).ofLp 2 +
+                      (A (EuclideanSpace.single 1 1)).ofLp 2 * (A (EuclideanSpace.single 0 1)).ofLp 0 -
+                    (A (EuclideanSpace.single 2 1)).ofLp 2 * (A (EuclideanSpace.single 2 1)).ofLp 1 -
+                  (A (EuclideanSpace.single 2 1)).ofLp 1 * (A (EuclideanSpace.single 0 1)).ofLp 0 -
+                (A (e 1)).ofLp 2 * (A (e 0)).ofLp 0 -
+              (A (e 1)).ofLp 2 * (A (e 1)).ofLp 1 -
+            (A (e 1)).ofLp 2 * (A (e 2)).ofLp 2 +
+          (A (e 2)).ofLp 1 * (A (e 0)).ofLp 0 +
+        (A (e 2)).ofLp 1 * (A (e 1)).ofLp 1 +
+      (A (e 2)).ofLp 1 * (A (e 2)).ofLp 2 =
+    0
+Submitted.lean:126:4: error: ring failed, ring expressions not equal
+A : X →L[ℝ] X
+ht : (A (e 0)).ofLp 0 + (A (e 1)).ofLp 1 + (A (e 2)).ofLp 2 = 0
+⊢ (A (EuclideanSpace.single 2 1)).ofLp 0 * (A (EuclideanSpace.single 0 1)).ofLp 0 +
+                          (A (EuclideanSpace.single 2 1)).ofLp 0 * (A (EuclideanSpace.single 2 1)).ofLp 2 +
+                        (A (EuclideanSpace.single 2 1)).ofLp 0 * (A (EuclideanSpace.single 1 1)).ofLp 1 -
+                      (A (EuclideanSpace.single 0 1)).ofLp 0 * (A (EuclideanSpace.single 0 1)).ofLp 2 -
+                    (A (EuclideanSpace.single 2 1)).ofLp 2 * (A (EuclideanSpace.single 0 1)).ofLp 2 -
+                  (A (EuclideanSpace.single 0 1)).ofLp 2 * (A (EuclideanSpace.single 1 1)).ofLp 1 -
+                (A (e 2)).ofLp 0 * (A (e 0)).ofLp 0 -
+              (A (e 2)).ofLp 0 * (A (e 1)).ofLp 1 -
+            (A (e 2)).ofLp 0 * (A (e 2)).ofLp 2 +
+          (A (e 0)).ofLp 2 * (A (e 0)).ofLp 0 +
+        (A (e 0)).ofLp 2 * (A (e 1)).ofLp 1 +
+      (A (e 0)).ofLp 2 * (A (e 2)).ofLp 2 =
+    0
+Submitted.lean:127:4: error: ring failed, ring expressions not equal
+A : X →L[ℝ] X
+ht : (A (e 0)).ofLp 0 + (A (e 1)).ofLp 1 + (A (e 2)).ofLp 2 = 0
+⊢ (A (EuclideanSpace.single 0 1)).ofLp 0 * (A (EuclideanSpace.single 0 1)).ofLp 1 -
+                          (A (EuclideanSpace.single 0 1)).ofLp 0 * (A (EuclideanSpace.single 1 1)).ofLp 0 +
+                        (A (EuclideanSpace.single 0 1)).ofLp 1 * (A (EuclideanSpace.single 1 1)).ofLp 1 +
+                      (A (EuclideanSpace.single 0 1)).ofLp 1 * (A (EuclideanSpace.single 2 1)).ofLp 2 -
+                    (A (EuclideanSpace.single 1 1)).ofLp 1 * (A (EuclideanSpace.single 1 1)).ofLp 0 -
+                  (A (EuclideanSpace.single 1 1)).ofLp 0 * (A (EuclideanSpace.single 2 1)).ofLp 2 -
+                (A (e 0)).ofLp 1 * (A (e 0)).ofLp 0 -
+              (A (e 0)).ofLp 1 * (A (e 1)).ofLp 1 -
+            (A (e 0)).ofLp 1 * (A (e 2)).ofLp 2 +
+          (A (e 1)).ofLp 0 * (A (e 0)).ofLp 0 +
+        (A (e 1)).ofLp 0 * (A (e 1)).ofLp 1 +
+      (A (e 1)).ofLp 0 * (A (e 2)).ofLp 2 =
+    0
+Submitted.lean:136:57: warning: This simp argument is unused:
+  e_coord
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [PiLp.add_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:175:78: error: unsolved goals
+case e'_12
+U : X → X
+p : X → ℝ
+a b : ℝ
+hab : a + b = 1
+hu : ContDiff ℝ ∞ U
+hp : ContDiff ℝ ∞ p
+ht : ∀ (x : X), ((fderiv ℝ U x) (e 0)).ofLp 0 + ((fderiv ℝ U x) (e 1)).ofLp 1 + ((fderiv ℝ U x) (e 2)).ofLp 2 = 0
+heq : ∀ (x : X), a • U x + (fderiv ℝ U x) (b • x + U x) = -gradient p x
+x : X
+A : X →L[ℝ] X := ⋯
+T : X →L[ℝ] X →L[ℝ] X := ⋯
+B : X := ⋯
+hU : HasFDerivAt U (fderiv ℝ U x) x
+hD : ContDiff ℝ ∞ (fderiv ℝ U)
+hB : HasFDerivAt (b • id + U) (b • ContinuousLinearMap.id ℝ X + fderiv ℝ U x) x
+hL :
+  HasFDerivAt (a • U + fun y => (fderiv ℝ U y) ((b • id + U) y))
+    (a • fderiv ℝ U x +
+      (fderiv ℝ U x ∘SL (b • ContinuousLinearMap.id ℝ X + fderiv ℝ U x) +
+        (fderiv ℝ (fderiv ℝ U) x).flip ((b • id + U) x)))
+    x
+e_4✝ : WithLp.instAddCommGroup 2 ((i : Fin 3) → (fun x => ℝ) i) = (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup
+he✝ : WithLp.instModule 2 ℝ ((i : Fin 3) → (fun x => ℝ) i) = (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+e_6✝ : (PiLp.topologicalSpace 2 fun x => ℝ) = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+⊢ a • A + (A ∘SL (b • ContinuousLinearMap.id ℝ X + A) + T.flip B) =
+    a • fderiv ℝ U x +
+      (fderiv ℝ U x ∘SL (b • ContinuousLinearMap.id ℝ X + fderiv ℝ U x) +
+        (fderiv ℝ (fderiv ℝ U) x).flip ((b • id + U) x))
+Submitted.lean:182:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv hn
+ has type
+  fderiv ℝ (-fun y => -gradient p y) x = -(a • A + (A ∘SL (b • ContinuousLinearMap.id ℝ X + A) + T.flip B))
+but is expected to have type
+  fderiv ℝ (gradient p) x = -(a • A + (A ∘SL (b • ContinuousLinearMap.id ℝ X + A) + T.flip B))
+Submitted.lean:194:2: error: `abel_nf` made no progress at `hsum`
+Submitted.lean:197:7: error(lean.unknownIdentifier): Unknown identifier `HarmonicOnNhd`
+Submitted.lean:198:7: error(lean.unknownIdentifier): Unknown identifier `HarmonicOnNhd.eq_const_of_bounded`
+Submitted.lean:199:7: error(lean.unknownIdentifier): Unknown identifier `HarmonicContOnCl`
+Submitted.lean:200:7: error(lean.unknownIdentifier): Unknown identifier `laplacian_eq_iteratedFDeriv`
+Submitted.lean:201:7: error(lean.unknownIdentifier): Unknown constant `Differentiable.eq_of_fderiv_eq`
+ContDiffBump.{u_1} {E : Type u_1} (c : E) : Type
+[exit 1]

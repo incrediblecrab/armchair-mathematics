@@ -1,0 +1,56 @@
+Submitted.lean:133:4: error: Type mismatch: After simplification, term
+  h.solenoidal y
+ has type
+  @Eq ℝ (((fderiv ℝ U y) (e 0)).ofLp 0 + (((fderiv ℝ U y) (e 1)).ofLp 1 + ((fderiv ℝ U y) (e 2)).ofLp 2)) 0
+but is expected to have type
+  @Eq ℝ ((⇑(entry 0 0 + (entry 1 1 + entry 2 2)) ∘ fderiv ℝ U) y) 0
+Submitted.lean:143:2: error: 'change' tactic failed, pattern
+  (((fderiv ℝ (fderiv ℝ U) x) (e 0)) (e i)).ofLp 0 +
+      ((((fderiv ℝ (fderiv ℝ U) x) (e 1)) (e i)).ofLp 1 + (((fderiv ℝ (fderiv ℝ U) x) (e 2)) (e i)).ofLp 2) =
+    0
+is not definitionally equal to target
+  ((col i ∘SL fderiv ℝ (fderiv ℝ U) x) (e 0)).ofLp 0 + ((col i ∘SL fderiv ℝ (fderiv ℝ U) x) (e 1)).ofLp 1 +
+      ((col i ∘SL fderiv ℝ (fderiv ℝ U) x) (e 2)).ofLp 2 =
+    0
+Submitted.lean:153:35: error(lean.unknownIdentifier): Unknown constant `PiLp.sum_apply`
+Submitted.lean:153:4: error: Type mismatch: After simplification, term
+  Eq.symm H
+ has type
+  @Eq ℝ ((A v).ofLp i) ((∑ x, v.ofLp x • A ((EuclideanSpace.basisFun (Fin 3) ℝ) x)).ofLp i)
+but is expected to have type
+  @Eq ℝ ((A v).ofLp i) (∑ x, v.ofLp x * (A ((EuclideanSpace.basisFun (Fin 3) ℝ) x)).ofLp i)
+Submitted.lean:159:4: error: Type mismatch: After simplification, term
+  real_inner_self_eq_norm_sq v
+ has type
+  True
+but is expected to have type
+  ∑ x, v.ofLp x * v.ofLp x = ‖v‖ ^ 2
+Submitted.lean:162:8: warning: declaration uses `sorry`
+Submitted.lean:189:4: error: failed to synthesize
+  TopologicalSpace.PseudoMetrizableSpace (X →L[ℝ] X →L[ℝ] X)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:175:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+hasFDerivAt_const.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] (c : F) (x : E) :
+  HasFDerivAt (fun x => c) 0 x
+Submitted.lean:222:7: error(lean.unknownIdentifier): Unknown constant `PiLp.sum_apply`
+EuclideanSpace.norm_sq_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ ^ 2 = ∑ i, ‖x.ofLp i‖ ^ 2
+EuclideanSpace.real_norm_sq_eq.{u_7} {n : Type u_7} [Fintype n] (x : EuclideanSpace ℝ n) : ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : Inner.inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+MeasureTheory.memLp_const_iff.{u_1, u_5} {α : Type u_1} {E : Type u_5} {m0 : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup E] {p : ENNReal} {c : E} (hp_ne_zero : p ≠ 0) (hp_ne_top : p ≠ ⊤) :
+  MemLp (fun x => c) p μ ↔ c = 0 ∨ μ univ < ⊤
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.memLp_const_iff_of_ne_zero`
+[exit 1]

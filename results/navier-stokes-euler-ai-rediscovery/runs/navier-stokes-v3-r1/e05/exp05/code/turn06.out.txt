@@ -1,0 +1,136 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:238:20: error: linarith failed to find a contradiction
+a b : X → X
+E F : ℝ
+ha : Integrable (fun x => ‖a x‖ ^ 2) volume
+hb : Integrable (fun x => ‖b x‖ ^ 2) volume
+hE : ∫ (x : X), ‖a x‖ ^ 2 ≤ E
+hF : ∫ (x : X), ‖b x‖ ^ 2 ≤ F
+x : X
+a✝ : (fun x => 2 * ((fun x => ‖a x‖ ^ 2) + fun x => ‖b x‖ ^ 2) x) x < (‖a x‖ + ‖b x‖) ^ 2
+⊢ False
+failed
+Submitted.lean:265:40: error: Application type mismatch: The argument
+  c
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ
+in the application
+  z x✝ c
+Submitted.lean:268:42: error: Application type mismatch: The argument
+  c
+has type
+  ℝ → ℝ
+but is expected to have type
+  ℝ
+in the application
+  z x✝ c
+Submitted.lean:268:55: error: Application type mismatch: The argument
+  T
+has type
+  ℝ
+but is expected to have type
+  Fin 3
+in the application
+  Ioc 0 T
+Submitted.lean:268:12: error: could not synthesize default value for parameter 'μ' using tactics
+Submitted.lean:268:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasureSpace (Fin 3)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:274:2: error: Tactic `apply` failed: could not unify the conclusion of `(intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mpr`
+  IntervalIntegrable ?m.426 ?m.429 0 T
+with the goal
+  MeasureSpace (Fin 3)
+
+Note: The full type of `(intervalIntegrable_iff_integrableOn_Ioc_of_le hT).mpr` is
+  IntegrableOn ?m.426 (Ioc 0 T) ?m.429 → IntervalIntegrable ?m.426 ?m.429 0 T
+
+case refine_1
+z : X → ℝ → X
+T M : ℝ
+hT : 0 ≤ T
+hc : ContinuousOn (↿z) (univ ×ˢ Icc 0 T)
+hM : ∀ s ∈ Icc 0 T, (N fun x => z x s) ≤ M
+c : ℝ → ℝ := ⋯
+hc_range : ∀ (s : ℝ), c s ∈ Icc 0 T
+hc_fix : ∀ s ∈ Icc 0 T, c s = s
+hclip : Continuous fun q => (q.2, c q.1)
+hz : Continuous fun q => z q.2 (c q.1)
+hsquare : Continuous ((fun x => ‖z x.2 (c x.1)‖) ^ 2)
+he : StronglyMeasurable fun s => ∫ (x : X), ‖z x (c s)‖ ^ 2
+hn : Measurable fun s => N fun x => sorry
+hconst : IntegrableOn (fun x => M) (Ioc 0 T) volume
+⊢ MeasureSpace (Fin 3)
+[exit 1]
