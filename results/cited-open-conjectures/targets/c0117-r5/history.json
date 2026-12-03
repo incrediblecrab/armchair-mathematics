@@ -12,5 +12,47 @@
   "reason": "The diagonal checks leave two distinct gaps: unequal indices at small sizes, and degrees near the typical sum of LIS lengths at larger sizes. A third test can decide an infinite upper-edge region by interpolation rather than sampling.",
   "confirmed": false,
   "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "The complete rows through 129 can settle every degree for 8,128 pairs, a stronger test than another modal window. Two independent extensions target odd degrees and the stable upper tail.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The reported checks leave most off-diagonal coefficients unexamined even though the exact rows through 129 are available. An exhaustive scan can close that gap without assuming the worst degree is near a mode or an edge.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The exact rows already computed through 193 can test an infinite region: every pair of indices in the top 49 degrees. This targets the upper edge, where the observed positive margins are smallest, without repeating the finite scan.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The smallest observed relative margins occur near the diagonal with growing deficit. The infinite certificate stops at h = 48, and the earlier scaling test stopped at h = 32. An exact first-row formula can test this regime at indices in the thousands without computing entire permutation rows.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The shrinking stable-tail margin has an asymptotic explanation. The better counterexample target is just beyond the exhaustive cutoff: near-diagonal pairs with m \u2264 2h, where neither the stable-tail certificate nor the earlier mode-window tests cover every degree.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Degree 5 is the first open degree. A bounded-support moment argument can test it for every pair of indices, including arbitrarily large gaps, rather than extending another finite scan.",
+  "confirmed": false,
+  "sandbox_runs": 18
  }
 ]

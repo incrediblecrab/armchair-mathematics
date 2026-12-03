@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Search the balanced order-12 case without fixing the vertex pairing in advance. In a bipartite matrix model, the heavy tree and the five forward arcs occupy disjoint row and column sets, so they can be enumerated independently up to isomorphism. The three branches are the possible matching numbers 3, 4, and 5 of the forward block.",
+  "hypothesis": {
+    "idea": "Test k=3 with six outdegree-three vertices, six indegree-three vertices, and five forward arcs. The forest bound forces eleven heavy arcs forming a tree and every high degree to equal four. Add a perfect matching M representing the diagonal. The resulting 12-by-12 matrix has six low and six high rows and columns, of sums four and five respectively. Its high–high block is the tree; its low–low block is the five-edge forward graph.",
+    "why": "Strong 3-connectivity is equivalent to every nonempty row–column rectangle with |P|+|Q|=10 containing a 1. An empty rectangle gives disjoint vertex sets after identifying M, with exactly two vertices left to delete. Thus the forward block must have matching number at least three: a cover of size at most two would leave an empty rectangle of total size at least ten. A heavy arc is critical exactly when it is the sole 1 in such a rectangle.",
+    "compute": "In each matching-number branch, enumerate the two block shapes independently. Solve both off-diagonal blocks jointly for the margins, a perfect matching in each off-diagonal block, no empty rectangle of total size ten, and a private rectangle for every tree edge. Use the union of the two matchings as M. For any solution, output the digraph obtained by identifying matched endpoints and removing M; independently check all vertex deletions of size at most two and give a sole-crossing cut for every arc. A negative result excludes only this profile."
+  }
+}

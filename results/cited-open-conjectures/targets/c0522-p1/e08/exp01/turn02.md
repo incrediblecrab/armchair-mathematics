@@ -1,0 +1,7 @@
+REPORT:
+
+No single switch of the logged \(S_4\) seed gives a counterexample. Of **5,400** legal labeled switches, **4,428** failed complementary-half closure and **972** passed. Every passing graph had exactly **150 dispensable edges** and **18 forced edges** out of 168. Thus none is minimally 6-extendable, despite retaining minimum degree 14. The single-switch hypothesis is ruled out; the conjecture itself is not settled.
+
+The computation reduced the switches to seven orbits under verified seed automorphisms, then counted individual edges without assuming the switched graph retained those symmetries. For one switch attaining the minimum of 150, an independent matching-count recurrence checked all \(\binom{24}{12}=2,704,156\) halves and all 168 edges. Exactly four halves were unmatchable, in two complementary pairs.
+
+To rebuild that graph, index \(S_4\) in zero-based lexicographic order and form the complement \(H\) with edges \(x\sim xd\) for the logged \(D\). In \(H\), remove \((0,2),(1,3)\) and add \((0,1),(2,3)\). In the resulting \(G'=\overline{H'}\), the edge \((0,2)\) is forced: for \(S=\mathtt{0x56a665}\), the counts \(p(S),p(S\setminus\{0,2\}),p(V\setminus S)\) are all **105**. By contrast, deleting \((1,2)\) leaves **at least 72** perfect matchings on every half containing both endpoints whose complement is matchable. This minimum is attained at \(\mathtt{0x615ad6}\), certifying that the deletion preserves 6-extendability.

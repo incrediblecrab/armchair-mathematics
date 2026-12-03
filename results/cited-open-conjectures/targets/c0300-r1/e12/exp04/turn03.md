@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample occurs in the five-layer family. All 625 rotation strings produced triangle-free cubic planar graphs on 40 vertices, and **every one has \(\chi_f(G)=5/2<8/3\)**. The five-port transfer gave \(\alpha=16\) for 5 strings, \(17\) for 504, and \(18\) for 116. None reached the independence bound \(3n/8=15\).
+
+The fractional result has an exact certificate in both directions. For every string, a boundary computation assigned each vertex two of five labels, with adjacent vertices receiving disjoint pairs. It enumerated legal assignments to each ear’s six new vertices, retaining the ordered pairs on the five ports up to simultaneous label permutation, then checked compatibility with the final pentagon. Choosing one label uniformly gives an independent set containing each vertex with probability exactly \(2/5\). Conversely, every independent set contains at most two vertices of the initial pentagon, so \(5/q\le 2\) for any feasible \(q\).
+
+For the proposed seed \((0,1,3,0,2)\), \(\alpha=17\). Its five equiprobable independent sets have hexadecimal masks `a135252529`, `4caa544a52`, `5544a8aaa5`, `929292948a`, `2a494b5154`. Bit \(i\) denotes vertex \(i\): number the initial pentagon \(0\)–\(4\), each ear’s \(a,b,c,d,e,f\) consecutively in construction order, and the cap \(35\)–\(39\) in port order. Each mask is independent and each bit appears exactly twice. This rules out the entire tested family, not a counterexample elsewhere.

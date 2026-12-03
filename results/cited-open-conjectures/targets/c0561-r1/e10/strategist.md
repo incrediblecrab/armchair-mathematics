@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At (n,d)=(17,7), search for a complement-closed family F consisting of an intersecting family H of 8-sets and the complements of its members. Use the 15 edges of K6 and two distinguished points as coordinates; require invariance only under relabeling the six vertices.",
+    "why": "Intersecting H makes F Sperner, and 9,725 members of H suffice. The distinguished points matter: an intersecting H with equal point degrees has size at most 24,310·6/15=9,724 by the Kneser graph eigenvalue bound (degree 9, least eigenvalue −6 after excluding the point-degree eigenspace). Graph relabeling permits unequal degrees while keeping the search small.",
+    "compute": "Use one Boolean variable per 8-set orbit: there are 93. Forbid pairs of selected orbits admitting disjoint representatives, including self-conflicts. For each 8-set representative S and T⊆S, tabulate the orbits containing an A with A∩S equal to T or S\\T. Require at least one such table entry per S to have every listed orbit unselected. Solve with selected orbit weights summing to at least 9,725.",
+    "progress_signal": "A solution gives H by orbit representatives and a missing trace for each of the 93 test orbits; relabeling certifies every 8-set. Infeasibility excludes this complement-closed graph model, not arbitrary families."
+  },
+  {
+    "idea": "At (17,7), look for excessive width inside a class whose VC bound is guaranteed before searching. Use two disjoint ordered triples and 11 ordinary coordinates. On each triple let P={000,100,110,111}; give one word of P cost 0, the other three cost 1, one word outside P cost 3, and the rest cost 2. Admit sets of total cost at most 7, counting ordinary ones at unit cost.",
+    "why": "On any b tested coordinates of a triple, some trace costs at least b in every extension: oppose the cost-0 word for b=1, use the pair pattern missing from P for b=2, and use the cost-3 word for b=3. Combining these traces with ordinary ones forbids a trace on every 8-set. Choosing the two exceptional words independently lets cardinality vary at fixed cost.",
+    "compute": "Test all 136 unordered pairs of the 16 triple cost assignments. For each, compute a maximum-weight antichain by integral flow on at most 64·12 profiles (six-bit word, ordinary rank k), ordered by inclusion and increasing k, with weight C(11,k). This gives the exact width: entire incomparable profiles lift, and restricting any antichain to a random maximal chain of ordinary subsets gives expected profile weight equal to its size.",
+    "progress_signal": "Width at least 19,449 gives the explicit family by its selected profiles, with the cost rule certifying VC dimension at most 7. Otherwise the largest of the 136 widths is an exact negative result for these deformations."
+  },
+  {
+    "idea": "At (19,8), test inclusion-minimal sets meeting two distinct weighted quotas. Index coordinates by i=0,…,18. Give i weights w_i=L+i−9 and v_i=L+(ai mod 19)−9, using L∈{32,48,64}, a∈{7,18}. Require w(A)≥q and v(A)≥q+Δ for Δ∈{−8,0,8}.",
+    "why": "Minimality enforces Sperner without imposing a common rank or a common weighted sum. Deleting one coordinate can fail the first quota while deleting another fails the second. This gives a concrete mechanism for mixing ranks 9 and 10; the computation tests whether it also eliminates a trace on every 9-set.",
+    "compute": "Sweep all positive integer quotas at once. With g(A)=min(w(A),v(A)−Δ), each nonempty A belongs exactly for max_{i∈A} g(A\\{i}) < q ≤ g(A). Range-add these intervals over 2^19 masks to count every frontier. Keep only counts above 75,582. For a test 9-set S, range-add the same intervals by trace A∩S: discard every quota with all 512 traces present, then test further S only for surviving quotas.",
+    "progress_signal": "A surviving (L,a,Δ,q), its exact interval count, and one absent mask per 9-set certify a counterexample. If none survives, one shattered 9-set per over-bound quota certifies why every numerically promising frontier failed."
+  }
+]

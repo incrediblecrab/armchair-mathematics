@@ -54,5 +54,33 @@
   "reason": "Two spanning-tree cases remain at (x,y)=(5,7). They can be tested independently of the tightest balanced case, (6,6,\u2113,h)=(6,6,3,9), where every high degree is exactly four.",
   "confirmed": false,
   "sandbox_runs": 31
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The earlier pruning trials tested one pairing of tail and head copies per digraph. A different pairing can eliminate every (k,k) vertex while preserving minimality. One perfect-matching test checks all pairings at once.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The two remaining (x,y)=(5,7) cases can be tested together without enumerating heavy trees. They both have h=11, and there are only five light-block shapes up to relabeling.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "Split the last open case at (k,n)=(3,12) by the heavy-edge count h. Each worker can reuse its forest classes across all relevant light blocks. An exact cut test on six-element subsets checks whether one completion realizes every heavy-arc witness.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Settle the unrestricted (k,n,\u2113,h)=(3,12,3,9) case. The tournament search found no critical heavy arc, but it did not test arbitrary internal blocks. A joint cut encoding can test all nine witnesses against the same completion without enumerating pairs of blocks.",
+  "confirmed": false,
+  "sandbox_runs": 48
  }
 ]

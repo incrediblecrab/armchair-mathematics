@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The A6 subtotal failed because omitted terms repaired its midpoint. Gluing two independently chosen polygon halves gives an exact way to test whether that repair persists: Ptolemy couples the two halves through the same choices, and each half-table can be reused across many seed pairs.",
+  "hypothesis": {
+    "idea": "In type A11, test the 14-gon with seed diagonal z=p(0,7) and independently triangulated octagons on either side. Use the nested target arcs (1,13), (3,11), (5,9) with powers m_i, together with compatible target factors confined to either half. Different Ptolemy choices may contribute at separated z-exponents without contributing enough at the midpoint.",
+    "why": "For a crossing arc (i,j), the two terms of z p(i,j) are p(0,i)p(7,j) and p(i,7)p(0,j). If k_i counts first-term choices, alternating vertex degree on the left octagon fixes the sum of the k_i once the off-z exponents are fixed: boundary edges and z have degree zero, while switching one choice changes the degree by two. Thus distinct allocations with the same total, not arbitrary subtotals, are the precise source of mixing to test.",
+    "compute": "For each half triangulation, extract the off-z coefficients as polynomials L_{alpha,k}(z) and R_{beta,k}(z), including the local target factors. Join matching allocations to form the full row z^(-sum m_i) sum_k [(product_i binom(m_i,k_i)) L_{alpha,k}(z) R_{beta,k}(z)]. Start with squarefree crossing arcs and asymmetric half triangulations; prioritize rows where distinct allocations peak at different exponents, then vary powers unequally. Test the complete joined row for a strict midpoint deficit or a drop followed by a rise. Recompute any witness directly by Ptolemy and compare with its singleton slices in a containing cluster."
+  }
+}

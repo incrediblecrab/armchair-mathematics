@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Prioritize order 11. There is a general reason to skip the proposed (4,10) search: at n=2k+2 the heavy tree has a leaf arc that cannot be critical. Order 11 tests three distinct ways around that obstruction.",
+  "hypothesis": {
+    "idea": "Split the search into (3,11) with r=0, (3,11) with r=1, and (4,11). The last case has just one profile up to reversal: (p,q,l,h)=(5,6,4,10).",
+    "why": "At n=2k+2, the heavy tree H has matching number at least k: deleting a smaller vertex cover would block Q→P. Some leaf edge e satisfies ν(H−e)≥k. If H has a perfect matching, deleting any edge loses at most one match. Otherwise, start at an exposed vertex of a maximum matching and extend an alternating path in the tree until it reaches a leaf: an odd step cannot end exposed, and an even endpoint that is not a leaf can extend. Flipping the path exposes the leaf without reducing the matching size. Now suppose e has leaf tail x∈Q; the leaf-head case follows by reversal. Since x has just one heavy arc and outdegree greater than k, it sends to every other vertex of Q. In any criticality witness (U,S,W) with e the sole U→W arc, this forces W⊆P. The head of e has indegree greater than k, so |W|≥2. Every vertex of P misses at most one internal out-neighbor because the light arcs form a matching and |P|=k+1. Thus U⊆Q. But then S covers H−e, contradicting ν(H−e)≥k and |S|≤k−1.",
+    "compute": "Run the exact cut search on the four logged r=0 profiles, the single r=1 profile with distinguished nonadjacent split copies of R, and the (4,11) profile. Do not impose the leaf obstruction at order 11 without rederiving its degree premises. For any survivor, output labeled adjacency, all degree pairs, an independent connectivity check for every allowed deletion set, and a deletion set plus sole-crossing cut for every arc not certified by degree."
+  }
+}

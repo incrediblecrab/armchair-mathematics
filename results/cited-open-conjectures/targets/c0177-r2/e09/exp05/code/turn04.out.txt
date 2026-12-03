@@ -1,0 +1,41 @@
+/tmp/tmpq8z31buf/prism.cpp: In function ‘void build(std::string)’:
+/tmp/tmpq8z31buf/prism.cpp:49:26: error: reference to ‘ends’ is ambiguous
+   49 |             if(groups[s][ends[e][0]]==i && groups[s][ends[e][1]]==j)ss=s,ee=e;
+      |                          ^~~~
+In file included from /usr/include/c++/15/iostream:43,
+                 from /tmp/tmpq8z31buf/prism.cpp:6:
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+/tmp/tmpq8z31buf/prism.cpp:17:37: note:                 ‘int ends [3][2]’
+   17 | int groups[2][3]={{0,3,4},{1,2,5}}, ends[3][2]={{0,1},{0,2},{1,2}}, h[2][3];
+      |                                     ^~~~
+/tmp/tmpq8z31buf/prism.cpp:49:54: error: reference to ‘ends’ is ambiguous
+   49 |             if(groups[s][ends[e][0]]==i && groups[s][ends[e][1]]==j)ss=s,ee=e;
+      |                                                      ^~~~
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+/tmp/tmpq8z31buf/prism.cpp:17:37: note:                 ‘int ends [3][2]’
+   17 | int groups[2][3]={{0,3,4},{1,2,5}}, ends[3][2]={{0,1},{0,2},{1,2}}, h[2][3];
+      |                                     ^~~~
+/tmp/tmpq8z31buf/prism.cpp: In function ‘Side project(int)’:
+/tmp/tmpq8z31buf/prism.cpp:93:32: error: reference to ‘ends’ is ambiguous
+   93 |         auto &p=pr[s][e];int a=ends[e][0],b=ends[e][1];
+      |                                ^~~~
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+/tmp/tmpq8z31buf/prism.cpp:17:37: note:                 ‘int ends [3][2]’
+   17 | int groups[2][3]={{0,3,4},{1,2,5}}, ends[3][2]={{0,1},{0,2},{1,2}}, h[2][3];
+      |                                     ^~~~
+/tmp/tmpq8z31buf/prism.cpp:94:60: error: ‘b’ was not declared in this scope
+   94 |         const Part &l=pent[groups[s][a]],&r=pent[groups[s][b]];
+      |                                                            ^
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 208, in <module>
+    subprocess.run(['g++','-O3','-march=native','-std=c++17',str(p/'prism.cpp'),'-o',str(p/'prism')],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-march=native', '-std=c++17', '/tmp/tmpq8z31buf/prism.cpp', '-o', '/tmp/tmpq8z31buf/prism']' returned non-zero exit status 1.
+[exit 1]

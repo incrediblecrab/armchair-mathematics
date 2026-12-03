@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test conjugation on the projective involution represented by J with J² = −I in PSp₆(3) and PSp₄(7). The point stabilizer is the full projective centralizer of J, not just its unitary subgroup.",
+    "why": "A lift can fix the projective involution by sending J to either J or −J. Ignoring the second possibility overcounts derangements. The field of three elements is particularly interesting: its only nonzero scalars are ±1, so a scalar eigenspace can admit many choices of J.",
+    "compute": "For (m,q) = (3,3) and (2,7), use F_(q²)^m with Hermitian form h and symplectic form Tr(βh), where β^q = −β. Take J to be multiplication by a square root of −1. Its projective centralizer lifts to U_m(q) together with the coset represented by v ↦ a v^q, where a^(q+1) = −1. These lifted stabilizers have just 48,384 and 5,376 elements. Map their class representatives to actual Sp_(2m)(q) classes and sum reciprocal ambient centralizer orders over the missing classes. The center lies in the stabilizer, so this is exactly the projective proportion.",
+    "progress_signal": "Record which classes are added by the second coset. For Sp₄(7), the irreducible quartic classes give a checksum: their torus has order 50, lacks an element of order four, and no such element is conjugate to its negative. They contribute exactly 48/(4·50) = 6/25, leaving a gap of 11/325 to test with the remaining classes."
+  },
+  {
+    "idea": "Test Ω₁₀⁻(2)/A₁₂ and Ω₁₄⁺(2)/A₁₆, with the alternating group embedded via its fully deleted binary permutation module.",
+    "why": "Here the alternating group is the stabilizer, not the ambient group. The degree-12 embedding is especially worth testing: an 11-cycle acts irreducibly in dimension ten because 2 has order ten modulo 11. Thus the stabilizer meets an irreducible orthogonal class that a subspace stabilizer would miss.",
+    "compute": "For n = 12,16 take the even-weight vectors in F₂ⁿ modulo the all-ones vector, with Q(v) = wt(v)/2 mod 2. Construct one matrix per even cycle type of S_n, then deduplicate by conjugacy in the full orthogonal group O, not by Jordan form. A transposition induces rank one for g−I, so it lies outside Ω and normalizes A_n. Consequently every covered O-class is covered in its entirety by Ω-conjugates of A_n, even if it splits in Ω. The exact covered mass is therefore the sum of 2/|C_O(g)| over the distinct represented O-classes.",
+    "progress_signal": "The certificate needs only a cycle partition, an O-class identifier and a centralizer order for each distinct covered class; no ambient class enumeration is needed. A covered sum strictly above 236/325 gives a counterexample, with δ equal to one minus that sum."
+  },
+  {
+    "idea": "Test the node-2 parabolic of ²E₆(q) at q = 2 and 3, whose Levi has derived type ²A₅, by counting whole semisimple parts rather than just regular torus elements.",
+    "why": "This is not the split E₆ point action. At these small fields, nonregular semisimple parts can account for substantial mass. For a parabolic their contribution can be decided exactly: if a semisimple element s lies in the Levi, the parabolic intersects its connected centralizer in a rational parabolic containing a Sylow p-subgroup. Hence every element with semisimple part s fixes some coset.",
+    "compute": "Work in the simply connected cover, whose center fixes every coset. Enumerate semisimple representatives in the ambient group and the specified Levi from their rational maximal tori, identifying duplicates by ambient geometric Weyl orbits. Connectedness of ambient semisimple centralizers makes this a rational conjugacy test. Mark the ambient classes represented in the Levi. For each unmarked s add |C|_p²/|C|, where C is its finite centralizer: the numerator counts all unipotent elements of C. This gives the full δ without a coset character table.",
+    "progress_signal": "Require exactly 64 and 729 ambient semisimple classes respectively, and require their weights to sum to one before filtering. The unmarked class identifiers and centralizer orders then certify either a strict violation or an exact exclusion for each parameter."
+  }
+]

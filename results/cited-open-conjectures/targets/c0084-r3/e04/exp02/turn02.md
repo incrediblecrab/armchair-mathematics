@@ -1,0 +1,6 @@
+REPORT:
+No counterexample among the **44 spherical tops** in the specified affine \(B_3\) range. Of 20,284 pairs \((x,w)\) with \(x\in M_J\), **4,465 had \(q_w(x)=0\), and none had positive defect anywhere in \([x,w]\)**. This included 3,366 zero bottoms whose weight was not in the finite Weyl orbit of \(\lambda\).
+
+For each weight \(p\), I computed the full degree as nine stabilizing reflections plus the number of other interval weights on its nine coroot strings. I found \(m(p)=t_pv_p\) by maximizing length over all 48 signed permutations. For each string move to \(p'\), I tested the actual length of the reflected element \(t_{p'}s_\alpha v_p\) separately from the equality \(s_\alpha v_p=v_{p'}\) that makes it a literal maximal neighbor. As a control, \(\lambda=(1,1,0)\) gave degree 21 at the origin and 17 at all twelve other weights, against \(\ell(w)=17\).
+
+Propagating positivity downward through covers of maximal representatives gave the same witness test as checking dominance against all positive-defect weight orbits. Thus the proposed mechanism is **ruled out in this range**: no positive upward image from a zero bottom existed for the literal-lift test to discard. This supports §1.2 for these tops, not in general.
