@@ -1,0 +1,55 @@
+Submitted.lean:55:18: error: `simp` made no progress
+Submitted.lean:247:16: error: unsolved goals
+k m : ℕ
+g : (Fin m × Fin k → Bool) → Bool
+hg : sensitivity g ≤ k
+hz : (g fun x => false) = false
+hr : ∀ (r : Fin m), g (flip (fun x => false) (cutRow m k r)) = true
+N : ℕ := Fintype.card (Fin m × Fin k)
+e : Fin m × Fin k ≃ Fin N := Fintype.equivFin (Fin m × Fin k)
+p : Fin m × Fin k → Option (Fin N) := fun j => some (e j)
+zero : Fin m × Fin k → Bool := fun x => false
+base : Fin N → Bool := fun x => false
+f : (Fin N → Bool) → Bool := fun z => g (wireInput p zero z)
+hw : ∀ (z : Fin N → Bool), wireInput p zero z = z ∘ ⇑e
+R : Fin m → Finset (Fin N) := fun r => Finset.map e.toEmbedding (cutRow m k r)
+memR : ∀ (j : Fin m × Fin k) (r : Fin m), e j ∈ R r ↔ j.1 = r
+hs : ∀ (r : Fin m), f (flip base (R r)) ≠ f base
+r : Fin m
+he : R r = ∅
+⊢ f (flip base ∅) = f base
+Submitted.lean:269:2: error: Tactic `apply` failed: could not unify the type of `le_trans ?m.505 (Finset.le_sup (Finset.mem_univ base))`
+  ?m.502 ≤ Finset.univ.sup (blockSensitivityAt f)
+with the goal
+  m ≤ blockSensitivity f
+
+case mpr
+k m : ℕ
+g : (Fin m × Fin k → Bool) → Bool
+hg : sensitivity g ≤ k
+hz : (g fun x => false) = false
+hr : ∀ (r : Fin m), g (flip (fun x => false) (cutRow m k r)) = true
+N : ℕ := Fintype.card (Fin m × Fin k)
+e : Fin m × Fin k ≃ Fin N := Fintype.equivFin (Fin m × Fin k)
+p : Fin m × Fin k → Option (Fin N) := fun j => some (e j)
+zero : Fin m × Fin k → Bool := fun x => false
+base : Fin N → Bool := fun x => false
+f : (Fin N → Bool) → Bool := fun z => g (wireInput p zero z)
+hw : ∀ (z : Fin N → Bool), wireInput p zero z = z ∘ ⇑e
+R : Fin m → Finset (Fin N) := fun r => Finset.map e.toEmbedding (cutRow m k r)
+memR : ∀ (j : Fin m × Fin k) (r : Fin m), e j ∈ R r ↔ j.1 = r
+hs : ∀ (r : Fin m), f (flip base (R r)) ≠ f base
+hn : ∀ (r : Fin m), (R r).Nonempty
+hd : ∀ (r t : Fin m), r ≠ t → Disjoint (R r) (R t)
+inj : Function.Injective R
+bs : Finset (Finset (Fin N)) := Finset.image R Finset.univ
+hv : (∀ A ∈ bs, ∀ B ∈ bs, A ≠ B → Disjoint A B) ∧ ∀ B ∈ bs, B.Nonempty ∧ f (flip base B) ≠ f base
+⊢ m ≤ blockSensitivity f
+Submitted.lean:247:29: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

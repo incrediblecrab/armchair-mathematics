@@ -1,0 +1,89 @@
+Submitted.lean:85:55: error: unsolved goals
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+g : (I → Bool) → Bool
+x : K × I → Bool
+⊢ (∃ a, (g fun i => x (a, i)) = true) ↔ ∃ a, g (row x a) = true
+Submitted.lean:87:16: warning: This simp argument is unused:
+  row
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [anyRow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:114:2: error: unsolved goals
+case pos
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+g : (I → Bool) → Bool
+x : K × I → Bool
+a : K
+i : I
+self : row (flip x {(a, i)}) a = flip (row x a) {i}
+other : ∀ (b : K), b ≠ a → row (flip x {(a, i)}) b = row x b
+h : ∀ (b : K), b ≠ a → g (row x b) = false
+h' : ∀ (b : K), b ≠ a → g (row (flip x {(a, i)}) b) = false
+⊢ ¬g (flip (row x a) {i}) = g (row x a) → ∀ (b : K), ¬b = a → g (row x b) = false
+Submitted.lean:118:10: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:135:49: error: unsolved goals
+case pos
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+g : (I → Bool) → Bool
+x : K × I → Bool
+a : K
+a✝ : a ∈ Finset.univ
+h : ∀ (b : K), b ≠ a → g (row x b) = false
+⊢ {x_1 | (∀ (b : K), ¬b = a → g (row x b) = false) ∧ ¬g (flip (row x a) {x_1}) = g (row x a)}.card =
+    if ∀ (b : K), ¬b = a → g (row x b) = false then ∑ x_1, if g (flip (row x a) {x_1}) = g (row x a) then 0 else 1
+    else 0
+Submitted.lean:191:20: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:195:66: error: unsolved goals
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+a : K
+g : (I → Bool) → Bool
+p q : ℕ
+h₀ : ∀ (v : I → Bool), g v = false → sensitivityAt g v ≤ p
+h₁ : ∀ (v : I → Bool), g v = true → sensitivityAt g v ≤ q
+z v : I → Bool
+hz : g z = false
+hv : g v = true
+hzp : sensitivityAt g z = p
+hvq : sensitivityAt g v = q
+x : K × I → Bool := fun t => z t.2
+off : ∀ (b : K), g (row x b) = false
+⊢ ∑ x, sensitivityAt g (row (fun t => z t.2) x) = Fintype.card K * p
+Submitted.lean:203:8: error: Type mismatch: After simplification, term
+  hz
+ has type
+  g z = false
+but is expected to have type
+  g (row (fun t => if t.1 = a then v t.2 else z t.2) b) = false
+Submitted.lean:197:14: warning: This simp argument is unused:
+  row
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [x, hzp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:197:22: warning: This simp argument is unused:
+  hzp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [row, x]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,65 @@
+Submitted.lean:170:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:173:66: warning: This simp argument is unused:
+  Pi.mulSingle_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rowFun, Finset.prod_apply, MonoidHom.mulSingle_apply, fun j => Ne.symm (hi j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:997:10: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:1077:34: warning: This simp argument is unused:
+  Module.Basis.constr_basis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Transfer.monoML_apply, f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1203:2: error: Tactic `rfl` failed: The left-hand side
+  if h : symMonomialRaw b V y ∈ symPowSubmodule b V then ⟨symMonomialRaw b V y, h⟩ else 0
+is not definitionally equal to the right-hand side
+  symMonomial b V y
+
+b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+y : Fin b → V
+⊢ (if h : symMonomialRaw b V y ∈ symPowSubmodule b V then ⟨symMonomialRaw b V y, h⟩ else 0) = symMonomial b V y
+Submitted.lean:1202:19: warning: This simp argument is unused:
+  dif_pos (symMonomial b V y).property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pack]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1207:2: error: Type mismatch
+  (Finsupp.lsum ℂ) fun n => LinearMap.id.smulRight (f n)
+has type
+  (Ex a d →₀ ℂ) →ₗ[ℂ] Z
+but is expected to have type
+  R a d →ₗ[ℂ] Z
+Submitted.lean:1212:9: error: typeclass instance problem is stuck
+  SMulCommClass ?m.23 ℂ ?m.44
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, third, fourth, and fifth type arguments to `SMulCommClass` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:1241:26: error: Application type mismatch: The argument
+  fun i => atom i (g ((Equiv.symm σ) i))
+has type
+  Fin a → R a d
+but is expected to have type
+  Finset (Fin a)
+in the application
+  Equiv.Perm.prod_comp σ fun i => atom i (g ((Equiv.symm σ) i))
+Submitted.lean:1266:46: error: failed to prove nonzeroness
+Submitted.lean:1287:35: error: failed to prove nonzeroness
+[exit 1]

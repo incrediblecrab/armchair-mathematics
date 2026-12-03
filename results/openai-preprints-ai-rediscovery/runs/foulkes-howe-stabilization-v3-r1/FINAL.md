@@ -1,0 +1,12 @@
+SETTLED IN LEAN: 1 epochs, 41 runs.
+
+LOG:
+The reports together give a complete informal argument for P with k = 6. There is not yet a qualifying Lean `answer_P`: the ingredients were checked in separate runs, the padding bridge's source is missing from the reports, and no assembled theorem or final axiom audit was reported.
+
+Four complete source blocks are available below, in order: (1) `canonical_existsUnique` (turn 4, exit 0), including `canonical_unique`; (2) `orbit_sum_mem_column_span` (turn 6, exit 0); (3) `padded_monomials_span` (turn 5, exit 0); (4) `surjective_of_surjective_on_fin` (turn 4, exit 0, two linter warnings). All four were reported compiled without `sorry`. They are intended inside `namespace Problem` after the problem definitions.
+
+The critical cross-report match is that the padding worker proved `padded_mem_range_of_orbit_span` conditionally in turn 6, and the orbit worker independently proved its missing hypothesis. The padding worker gives the exact intended application: `padded_mem_range_of_orbit_span orbit_sum_mem_column_span a b V ha μ hμ x J S w hJS hcard hc hw`. Its private helpers and proof were referenced as “the turn 6 block” but not reproduced, so this application alone is not a library entry. The separate turn 7 result for `J.card ≤ 1` is unnecessary and also lacks source here.
+
+Key mechanisms: the orbit proof uses a derivation raising the column-span power by one, then an induction merging row blocks. The padding bridge decodes polynomial monomials row by row, using copies of w for unused slots. The span proof extracts common moment-curve columns in dimension a until at most a² columns remain. The transfer proof uses polarization and naturality, not a dimension bound on V. In fact only the coordinate target ∏ᵢ eᵢᵇ needs a preimage.
+
+Next: recover the padding worker's turn 6 Lean block or reconstruct its monomial decoder. Apply its bridge to the supplied orbit theorem. For E = Fin a → ℂ, unpack each padded generator's witnesses to put it in `LinearMap.range μ₀`; `Submodule.span_le.mpr` and `padded_monomials_span` then give range = ⊤. Choose both canonical maps by `canonical_existsUnique`, transfer surjectivity by `surjective_of_surjective_on_fin`, and use the uniqueness field for the last conjunct of P. Compile the assembled `answer_P` and check `#print axioms Problem.answer_P`. The final worker's alternative `answer_P_of_padding` has unquoted dependencies and is not needed. Its subsequent failure simplifying `down (up ...)` was in an unnecessary converse, not in this forward argument.

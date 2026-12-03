@@ -1,0 +1,63 @@
+Submitted.lean:58:48: error: Function expected at
+  aaOpp
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  k
+
+Hint: The identifier `aaOpp` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:59:34: error: Function expected at
+  aaOpp
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  k
+Submitted.lean:58:73: error: unsolved goals
+x✝ : Sort u_1
+aaOpp : x✝
+k : ℕ
+x : Cube k
+h : ∀ (i : Fin k), cubeCoord sorry i = -cubeCoord x i
+⊢ ∑ x_1, cubeCoord (sorry ()) x_1 = -∑ i, cubeCoord x i
+Submitted.lean:62:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [aaSum, Finset.sum_neg_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:62:18: warning: This simp argument is unused:
+  Finset.sum_neg_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [aaSum, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:89:10: error: Function expected at
+  aaErrors
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (aaBand u r)
+
+Hint: The identifier `aaErrors` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:91:20: error(lean.unknownIdentifier): Unknown identifier `aa_affine_obstruction`
+Submitted.lean:92:2: error: Tactic `apply` failed: could not unify the conclusion of `@min_le_min`
+  min ?c ?d ≤ min ?a ?b
+with the goal
+  ℕ
+
+Note: The full type of `@min_le_min` is
+  ∀ {α : Type ?u.40} [inst : LinearOrder α] {a b c d : α}, c ≤ a → d ≤ b → min c d ≤ min a b
+
+x✝ : Sort u_1
+aaErrors : x✝
+k : ℕ
+u r b : ℝ
+hr : 0 ≤ r
+a : Fin k → ℝ
+⊢ ℕ
+[exit 1]

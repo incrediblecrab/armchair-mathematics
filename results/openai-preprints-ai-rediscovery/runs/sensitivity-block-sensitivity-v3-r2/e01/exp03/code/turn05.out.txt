@@ -1,0 +1,27 @@
+Submitted.lean:105:4: error: Application type mismatch: The argument
+  Eq.trans hr (Eq.symm hz)
+has type
+  conflictTable
+      (flip (fun x => false)
+        (@Union.union (Finset ((R × K) × Bool)) (@Finset.instUnion ((R × K) × Bool) fun a b => instDecidableEqProd a b)
+          (conflictPair r k) (conflictPair q l))) =
+    conflictTable fun x => false
+but is expected to have type
+  conflictTable
+      (flip (fun x => false)
+        (@Union.union (Finset ((R × K) × Bool))
+          (@Finset.instUnion ((R × K) × Bool) fun a b => Classical.propDecidable (a = b)) (conflictPair r k)
+          (conflictPair q l))) =
+    conflictTable fun x => false
+in the application
+  certificate_hits_returning_union conflictTable (fun x => false) (conflictPair r k) (conflictPair q l) C
+    (fun y hy he => Bool.noConfusion (Eq.trans (Eq.symm (hc y hy)) (Eq.trans he hz))) (Eq.trans hr (Eq.symm hz))
+Submitted.lean:106:23: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a b => instDecidableEqProd a b
+inferred
+  fun a b => Classical.propDecidable (a = b)
+Submitted.lean:107:40: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a b => instDecidableEqProd a b
+inferred
+  fun a b => Classical.propDecidable (a = b)
+[exit 1]

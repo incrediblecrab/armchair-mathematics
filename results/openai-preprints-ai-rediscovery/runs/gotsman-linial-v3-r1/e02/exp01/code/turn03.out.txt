@@ -1,0 +1,17 @@
+Submitted.lean:74:6: error: Tactic `rfl` failed: The left-hand side
+  ∑ x, D x + ∑ x, D x
+is not definitionally equal to the right-hand side
+  aaErrors f g + aaErrors f g
+
+A : Type u_1
+inst✝ : Fintype A
+e : A ≃ A
+f g : A → ℝ
+q : A → Prop
+v : ℝ
+hf : ∀ (x : A), q x → f x = v ∧ f (e x) = v
+hg : ∀ (x : A), ¬(g x = v ∧ g (e x) = v)
+D : A → ℕ := fun x => if f x ≠ g x then 1 else 0
+he : ∑ x, D (e x) = ∑ x, D x
+⊢ ∑ x, D x + ∑ x, D x = aaErrors f g + aaErrors f g
+[exit 1]

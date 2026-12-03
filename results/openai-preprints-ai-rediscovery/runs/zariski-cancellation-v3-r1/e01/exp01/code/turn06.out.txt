@@ -1,0 +1,24 @@
+Submitted.lean:53:4: error: ring failed, ring expressions not equal
+a b u v : ℂ[X]
+α β γ δ c : ℂ
+hδ : δ ≠ 0
+h : a * (a + C α * a ^ 2 + C β * (a * b) + C γ * b ^ 2) + C δ * b ^ 3 = C c
+F : ℂ[X] := ⋯
+G : ℂ[X] := ⋯
+hbez : u * F + v * G = 1
+hba : b.natDegree ≤ a.natDegree
+ha₀ : ¬a.natDegree = 0
+ha : 0 < a.natDegree
+hd :
+  derivative a * (a + C α * a ^ 2 + C β * (a * b) + C γ * b ^ 2) +
+        a *
+          (derivative a + C α * (C 2 * a * derivative a) + C β * (derivative a * b + a * derivative b) +
+            C γ * (C 2 * b * derivative b)) +
+      C δ * (C 3 * b ^ 2 * derivative b) =
+    0
+⊢ a * b * C γ * derivative b * 2 - a * b * C γ * derivative b * C 2 + a ^ 2 * C α * derivative a * 2 -
+          a ^ 2 * C α * derivative a * C 2 +
+        b ^ 2 * C δ * derivative b * 3 -
+      b ^ 2 * C δ * derivative b * C 3 =
+    0
+[exit 1]

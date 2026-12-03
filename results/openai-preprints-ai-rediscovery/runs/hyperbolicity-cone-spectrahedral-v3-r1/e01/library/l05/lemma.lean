@@ -1,0 +1,134 @@
+import Mathlib
+
+namespace Problem
+
+noncomputable def linePolynomial {ι : Type} (p : MvPolynomial ι ℝ) (e x : ι → ℝ) : Polynomial ℝ :=
+  MvPolynomial.eval₂ Polynomial.C
+    (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) p
+
+def IsHyperbolic {ι : Type} (p : MvPolynomial ι ℝ) (e : ι → ℝ) : Prop :=
+  (∃ d : ℕ, p.IsHomogeneous d) ∧ MvPolynomial.eval e p ≠ 0 ∧
+    ∀ (x : ι → ℝ) (t : ℂ), Polynomial.aeval t (linePolynomial p e x) = 0 → t.im = 0
+
+def hyperbolicityCone {ι : Type} (p : MvPolynomial ι ℝ) (e : ι → ℝ) : Set (ι → ℝ) :=
+  {x : ι → ℝ | ∀ t : ℂ, Polynomial.aeval t (linePolynomial p e x) = 0 → t.im = 0 ∧ 0 ≤ t.re}
+
+def IsSpectrahedral {ι : Type} [Fintype ι] (K : Set (ι → ℝ)) : Prop :=
+  ∃ N : ℕ, 0 < N ∧ ∃ A : ι → Matrix (Fin N) (Fin N) ℝ, (∀ i, (A i).IsSymm) ∧
+    K = {x : ι → ℝ | (∑ i, x i • A i).PosSemidef}
+
+def P : Prop :=
+  ∀ (ι : Type) [Fintype ι] (p : MvPolynomial ι ℝ) (e : ι → ℝ),
+    IsHyperbolic p e → IsSpectrahedral (hyperbolicityCone p e)
+
+
+-- from e01/library/l00
+open Problem
+
+theorem linePolynomial_rename {ι J : Type} (f : J → ι)
+    (Q : MvPolynomial J ℝ) (e x : ι → ℝ) :
+    linePolynomial (MvPolynomial.rename f Q) e x =
+      linePolynomial Q (e ∘ f) (x ∘ f) := by
+  unfold linePolynomial
+  simp only [MvPolynomial.eval₂_rename, Function.comp_def]
+
+-- from e01/library/l01
+open Problem
+
+theorem hyperbolicityCone_rename {ι J : Type} (f : J → ι)
+    (Q : MvPolynomial J ℝ) (e : ι → ℝ) :
+    hyperbolicityCone (MvPolynomial.rename f Q) e =
+      (fun x : ι → ℝ => x ∘ f) ⁻¹' hyperbolicityCone Q (e ∘ f) := by
+  apply Set.ext
+  intro x
+  simp only [Set.mem_preimage, hyperbolicityCone, Set.mem_ofPred_eq, linePolynomial_rename]
+
+-- from e01/library/l02
+open Problem
+
+theorem isSpectrahedral_rename {ι J : Type} [Fintype ι] [Fintype J]
+    (f : J → ι) (Q : MvPolynomial J ℝ) (e : ι → ℝ)
+    (h : IsSpectrahedral (hyperbolicityCone Q (e ∘ f))) :
+    IsSpectrahedral (hyperbolicityCone (MvPolynomial.rename f Q) e) := by
+  classical
+  obtain ⟨N, hN, A, hA, hK⟩ := h
+  let B (i : ι) : Matrix (Fin N) (Fin N) ℝ :=
+    ∑ j : J, if f j = i then A j else 0
+  have hsym (i : ι) : (B i).IsSymm := by
+    change (B i).transpose = B i
+    apply Matrix.ext
+    intro a b
+    change (B i) b a = (B i) a b
+    simp only [B, Matrix.sum_apply]
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases hj : f j = i
+    · simp only [if_pos hj]
+      exact congrFun (congrFun (hA j) a) b
+    · simp [hj]
+  have hsum (x : ι → ℝ) :
+      (∑ i, x i • B i) = ∑ j, x (f j) • A j := by
+    simp only [B, Finset.smul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [Finset.sum_eq_single (f j)]
+    · simp
+    · intro i _ hi
+      simp [Ne.symm hi]
+    · simp
+  refine ⟨N, hN, B, hsym, ?_⟩
+  rw [hyperbolicityCone_rename, hK]
+  apply Set.ext
+  intro x
+  change (∑ j, (x ∘ f) j • A j).PosSemidef ↔ (∑ i, x i • B i).PosSemidef
+  simp only [hsum, Function.comp_apply]
+
+-- from e01/library/l03
+theorem graph_clear_denominators {R : Type} [CommRing R] (a b : R) (D : Polynomial R) :
+    ∃ (n : ℕ) (c : R), ∀ (K : Type) [Field K] (f : R →+* K), f a ≠ 0 →
+      D.eval₂ f (-(f b) / f a) * (f a) ^ n = f c := by
+  induction D using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨n, c, hc⟩ := hp
+    obtain ⟨m, d, hd⟩ := hq
+    refine ⟨n + m, c * a ^ m + d * a ^ n, ?_⟩
+    intro K _ f ha
+    simp only [Polynomial.eval₂_add, map_add, map_mul, map_pow, pow_add]
+    rw [← hc K f ha, ← hd K f ha]
+    ring
+  | monomial n r =>
+    refine ⟨n, r * (-b) ^ n, ?_⟩
+    intro K _ f ha
+    simp only [Polynomial.eval₂_monomial, map_mul, map_pow, map_neg, div_pow]
+    field_simp [ha]
+
+-- from e01/library/l04
+theorem graph_root_transfer {ι : Type} (s : ι → Set ℝ) (hs : ∀ i, (s i).Infinite)
+    (a b : MvPolynomial ι ℝ) (D : Polynomial (MvPolynomial ι ℝ))
+    (ha : ∀ x ∈ Set.univ.pi s, MvPolynomial.eval x a ≠ 0)
+    (hD : ∀ x ∈ Set.univ.pi s,
+      D.eval₂ (MvPolynomial.eval x) (-(MvPolynomial.eval x b) / MvPolynomial.eval x a) = 0)
+    {K : Type} [Field K] (f : MvPolynomial ι ℝ →+* K) (hf : f a ≠ 0) :
+    D.eval₂ f (-(f b) / f a) = 0 := by
+  obtain ⟨n, c, h⟩ := graph_clear_denominators a b D
+  have hc : c = 0 := by
+    apply MvPolynomial.funext_set s hs
+    intro x hx
+    simpa only [hD x hx, zero_mul, map_zero] using (h ℝ (MvPolynomial.eval x) (ha x hx)).symm
+  have he := h K f hf
+  rw [hc, map_zero, mul_eq_zero] at he
+  exact he.resolve_right (pow_ne_zero _ hf)
+
+theorem graph_linear_primitive {R : Type} [CommRing R] [IsDomain R]
+    {a b : R} (hab : IsRelPrime a b) :
+    (Polynomial.C a * Polynomial.X + Polynomial.C b).IsPrimitive := by
+  intro r hr
+  apply hab
+  · simpa [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+      using ((Polynomial.C_dvd_iff_dvd_coeff r _).mp hr 1)
+  · simpa [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+      using ((Polynomial.C_dvd_iff_dvd_coeff r _).mp hr 0)
+
+
+end Problem

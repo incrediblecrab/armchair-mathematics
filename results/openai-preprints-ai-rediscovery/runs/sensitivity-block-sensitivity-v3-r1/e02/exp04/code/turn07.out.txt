@@ -1,0 +1,54 @@
+Submitted.lean:84:0: warning: automatically included section variable(s) unused in theorem `Problem.OrExact.any_true`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:142:2: error: unsolved goals
+case pos
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+g : (I → Bool) → Bool
+x : K × I → Bool
+a : K
+a✝ : a ∈ Finset.univ
+h : ∀ (b : K), b ≠ a → g (row x b) = false
+⊢ (∑ x_1, if (∀ (b : K), b ≠ a → g (row x b) = false) ∧ g (flip (row x a) {x_1}) ≠ g (row x a) then 1 else 0) =
+    if ∀ (b : K), b ≠ a → g (row x b) = false then ∑ a_1, if g (flip (row x a) {a_1}) ≠ g (row x a) then 1 else 0 else 0
+Submitted.lean:142:25: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edge_iff, true_and, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:28: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edge_iff, h, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:38: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edge_iff, h, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:198:20: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:309:20: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:355:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑G.card
+ b := ↑(blockSensitivityAt g z)
+[exit 1]

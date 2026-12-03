@@ -1,0 +1,21 @@
+Submitted.lean:210:36: error: Application type mismatch: The argument
+  Fin.ext
+has type
+  ↑?m.132 = ↑?m.133 → ?m.132 = ?m.133
+but is expected to have type
+  ↑k = a → k = i
+in the application
+  Iff.intro Fin.ext
+Submitted.lean:199:60: error: unsolved goals
+B a b : ℕ
+ha : a < B
+hb : b < B
+hne : a ≠ b
+i : Fin B := ⟨a, ha⟩
+j : Fin B := ⟨b, hb⟩
+ij : i ≠ j
+term :
+  ∀ (k : Fin B),
+    dist ((reuseBasis a).ofLp k) ((reuseBasis b).ofLp k) ^ 2 = (if k = i then 1 else 0) + if k = j then 1 else 0
+⊢ 1 + 1 = 2
+[exit 1]

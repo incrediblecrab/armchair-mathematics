@@ -1,0 +1,35 @@
+Submitted.lean:160:4: error: unsolved goals
+case inl
+E : Type u_1
+inst✝ : NormedAddCommGroup E
+v : ℕ → E
+c : ℕ → ℝ
+hc : StrictMono c
+n : ℕ
+hn : 0 < n
+p K : ℝ
+hp : 0 < p
+hK : 0 < K
+hstep : ∀ i < n, ‖v (i + 1) - v i‖ ^ p = c (i + 1) - c i
+hratio : K ≤ ‖v n - v 0‖ / (c n - c 0) ^ (1 / p)
+R : ℕ → ℕ → ℝ := fun u j => ‖v j - v u‖ / (c j - c u) ^ (1 / p)
+a b : ℕ
+hab : a < b
+hbn : b ≤ n
+hgain : K ≤ R a b
+hmax : ∀ (u v : ℕ), u < v → v ≤ n → R u v ≤ R a b
+hd : 0 < c b - c a
+he : 0 < 1 / p
+gain : K * (c b - c a) ^ (1 / p) ≤ ‖v b - v a‖
+u : ℕ
+huj : u ≤ u
+hj : u ≤ n
+⊢ 0 ≤ ‖v b - v a‖ * 0 ^ p⁻¹
+Submitted.lean:160:12: warning: This simp argument is unused:
+  Real.zero_rpow he.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

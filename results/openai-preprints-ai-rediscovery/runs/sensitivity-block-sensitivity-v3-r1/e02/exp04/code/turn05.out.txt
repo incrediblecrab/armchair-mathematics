@@ -1,0 +1,41 @@
+Submitted.lean:82:0: warning: automatically included section variable(s) unused in theorem `Problem.OrBound.any_true`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:179:20: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:236:55: error: Application type mismatch: The argument
+  Finset.mem_univ x
+has type
+  x ∈
+    @Finset.univ (K × I → Bool)
+      (@Pi.instFintype (K × I) (fun a => Bool) (fun a b => instDecidableEqProd a b) (instFintypeProd K I) fun a =>
+        Bool.fintype)
+but is expected to have type
+  x ∈
+    @Finset.univ (K × I → Bool)
+      (@Pi.instFintype (K × I) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeProd K I)
+        fun a => Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ x)
+Submitted.lean:255:8: warning: Try `simp at hb` instead of `simpa using hb`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:261:69: error: Application type mismatch: The argument
+  Finset.mem_univ x
+has type
+  x ∈
+    @Finset.univ (K × I → Bool)
+      (@Pi.instFintype (K × I) (fun a => Bool) (fun a b => instDecidableEqProd a b) (instFintypeProd K I) fun a =>
+        Bool.fintype)
+but is expected to have type
+  x ∈
+    @Finset.univ (K × I → Bool)
+      (@Pi.instFintype (K × I) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeProd K I)
+        fun a => Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ x)
+[exit 1]

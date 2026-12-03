@@ -1,0 +1,110 @@
+Submitted.lean:102:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.flip_comm_one`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:110:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.flip_erase_one`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:118:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.flip_add_back`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:153:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.other_coord`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:171:6: error: Type mismatch
+  Eq.symm (count_indicator H ?m.104)
+has type
+  (@Finset.filter J ?m.104 (fun a => Classical.propDecidable (?m.104 a)) H).card = ∑ A ∈ H, if ?m.104 A then 1 else 0
+but is expected to have type
+  {A ∈ H | i ∈ E A}.card = ∑ A ∈ H, if i ∈ E A then 1 else 0
+Submitted.lean:176:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ A ∈ ?H, if ?p A then 1 else 0
+in the target expression
+  (∑ i ∈ T, if i ∈ E A then 1 else 0) ≤ (E A).card
+
+I : Type
+inst✝ : Fintype I
+J : Type
+T : Finset I
+H : Finset J
+E : J → Finset I
+A : J
+a✝ : A ∈ H
+⊢ (∑ i ∈ T, if i ∈ E A then 1 else 0) ≤ (E A).card
+Submitted.lean:207:48: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S : Finset I
+D : Finset (Finset I)
+H : Profile f x S D
+T : Finset I := D.biUnion id
+V : Finset I := S.biUnion fun j => outside f x {j}
+ht : T.card = D.card * 2
+j : I
+hj : j ∈ S
+hi : j ∈ {j}
+⊢ f (flip x ∅) = f x
+Submitted.lean:211:16: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:240:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.build_profile`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:261:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:288:46: error: Application type mismatch: The argument
+  heq
+has type
+  i ∈ outside f x {k}
+but is expected to have type
+  i ∈ {k}
+in the application
+  Finset.mem_singleton.mp heq
+Submitted.lean:291:47: error: Application type mismatch: The argument
+  hext
+has type
+  i ∈ {k}
+but is expected to have type
+  i ∈ outside f x {k}
+in the application
+  ⟨hk, hext⟩
+Submitted.lean:297:6: error: Type mismatch
+  Finset.disjoint_left.mp (H.apart B hB A hd (Ne.symm hne)) hi
+has type
+  i ∉ A
+but is expected to have type
+  i ∉ outside f x A
+Submitted.lean:299:44: error: Application type mismatch: The argument
+  hext
+has type
+  i ∈ A
+but is expected to have type
+  i ∈ outside f x A
+in the application
+  ⟨hd, hext⟩
+[exit 1]
