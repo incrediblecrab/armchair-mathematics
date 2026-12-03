@@ -69,6 +69,25 @@ theorem uniform_le (n : ℕ) [NeZero n] (t : Set (Fin n)) (ht : t.Subsingleton) 
   · simp
   · rw [ProbabilityTheory.uniformOn_univ, Measure.count_singleton, Fintype.card_fin, one_div]
 
+/-- The measure of each block's offset is the uniform probability measure: a set `s` of offsets has probability `|s| / |Fin n|`. Until Lean v4.36.0 `P` was built from `PMF.uniformOfFintype`, which Mathlib then removed; this is the same measure. -/
+theorem uniform_apply (n : ℕ) [NeZero n] (s : Set (Fin n)) [DecidablePred (· ∈ s)] :
+    ProbabilityTheory.uniformOn (Set.univ : Set (Fin n)) s =
+      (Fintype.card s : ℝ≥0∞) / (Fintype.card (Fin n) : ℝ≥0∞) := by
+  rw [ProbabilityTheory.uniformOn_univ, ← Set.toFinset_card s, ← Measure.count_apply_finset,
+    Set.coe_toFinset]
+
+/-- Under `P` the offset chosen in block `i` lies in a set `s` of offsets with probability `|s| / |Fin (len i.1)|`. -/
+theorem P_offset_apply (i : ℕ × ℕ) (s : Set (Fin (len d i.1))) [DecidablePred (· ∈ s)] :
+    P d {ω | ω i ∈ s} =
+      (Fintype.card s : ℝ≥0∞) / (Fintype.card (Fin (len d i.1)) : ℝ≥0∞) := by
+  have key : (P d).map (fun ω ↦ ω i) =
+      ProbabilityTheory.uniformOn (Set.univ : Set (Fin (len d i.1))) := by
+    unfold P
+    exact Measure.infinitePi_map_eval _ i
+  calc P d {ω | ω i ∈ s} = (P d).map (fun ω ↦ ω i) s :=
+        (Measure.map_apply (measurable_pi_apply i) MeasurableSet.of_discrete).symm
+    _ = _ := by rw [key, uniform_apply]
+
 theorem eq_of_key {x y : ℕ} (h : key d x = key d y)
     (hr : x % len d (level d x) = y % len d (level d y)) : x = y := by
   simp only [key, Prod.mk.injEq] at h

@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 command -v lake >/dev/null || { echo "FAIL: lake not on PATH (install elan)"; exit 1; }
 
-EXPECTED_AXIOM_LINES=36
+EXPECTED_AXIOM_LINES=38
 MODULES="Erdos40.Basic Erdos40.Equivalence Erdos40.Problem158 Erdos40.TheoremB"
 fail() { echo "FAIL: $*"; exit 1; }
 

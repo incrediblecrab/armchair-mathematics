@@ -55,6 +55,8 @@ namespace ErdosProblem40
 #assert_axioms strong_iff_forall_B2
 #assert_axioms weaker_iff_forall_B2
 #assert_axioms strong_implies_erdos_158
+#assert_axioms TheoremB.uniform_apply
+#assert_axioms TheoremB.P_offset_apply
 #assert_axioms TheoremB.measure_subset_le
 #assert_axioms TheoremB.sum_powersetCard_prod_le
 #assert_axioms TheoremB.measure_E_le
