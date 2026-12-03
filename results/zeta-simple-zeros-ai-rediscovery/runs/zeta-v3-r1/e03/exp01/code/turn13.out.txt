@@ -1,0 +1,68 @@
+Submitted.lean:104:10: error: Application type mismatch: The argument
+  DifferentiableOn.continuousOn hF
+has type
+  ContinuousOn F (uIcc l r ×ℂ uIcc b t)
+but is expected to have type
+  ContinuousOn (fun x => xy x y) ?m.86
+in the application
+  ContinuousOn.comp (DifferentiableOn.continuousOn hF)
+Submitted.lean:104:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousOn.comp sorry ?m.87`
+  ContinuousOn ((fun x => xy x y) ∘ ?m.83) ?m.84
+with the goal
+  ContinuousOn (fun x => F (xy x y)) (uIcc l r)
+
+Note: The full type of `ContinuousOn.comp sorry ?m.87` is
+  MapsTo ?m.83 ?m.84 ?m.86 → ContinuousOn ((fun x => xy x y) ∘ ?m.83) ?m.84
+
+F : ℂ → ℂ
+l r b t : ℝ
+hF : DifferentiableOn ℂ F (uIcc l r ×ℂ uIcc b t)
+xy : ℝ → ℝ → ℂ := ⋯
+hre : ∀ (x y : ℝ), (xy x y).re = x
+him : ∀ (x y : ℝ), (xy x y).im = y
+y : ℝ
+hy : y ∈ uIcc b t
+⊢ ContinuousOn (fun x => F (xy x y)) (uIcc l r)
+Submitted.lean:104:58: error: `dsimp` made no progress
+Submitted.lean:110:10: error: Application type mismatch: The argument
+  DifferentiableOn.continuousOn hF
+has type
+  ContinuousOn F (uIcc l r ×ℂ uIcc b t)
+but is expected to have type
+  ContinuousOn (fun y => xy x y) ?m.137
+in the application
+  ContinuousOn.comp (DifferentiableOn.continuousOn hF)
+Submitted.lean:110:4: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousOn.comp sorry ?m.138`
+  ContinuousOn ((fun y => xy x y) ∘ ?m.134) ?m.135
+with the goal
+  ContinuousOn (fun y => F (xy x y)) (uIcc b t)
+
+Note: The full type of `ContinuousOn.comp sorry ?m.138` is
+  MapsTo ?m.134 ?m.135 ?m.137 → ContinuousOn ((fun y => xy x y) ∘ ?m.134) ?m.135
+
+F : ℂ → ℂ
+l r b t : ℝ
+hF : DifferentiableOn ℂ F (uIcc l r ×ℂ uIcc b t)
+xy : ℝ → ℝ → ℂ := ⋯
+hre : ∀ (x y : ℝ), (xy x y).re = x
+him : ∀ (x y : ℝ), (xy x y).im = y
+hor : ∀ y ∈ uIcc b t, IntervalIntegrable (fun x => F (xy x y)) MeasureTheory.volume l r
+x : ℝ
+hx : x ∈ uIcc l r
+⊢ ContinuousOn (fun y => F (xy x y)) (uIcc b t)
+Submitted.lean:110:58: error: `dsimp` made no progress
+Submitted.lean:115:23: warning: This simp argument is unused:
+  Complex.real_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hre, him, Complex.I_mul_im] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:115:42: warning: This simp argument is unused:
+  Complex.I_mul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hre, him, Complex.real_smul] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

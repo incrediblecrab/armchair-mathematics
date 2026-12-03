@@ -1,0 +1,44 @@
+Submitted.lean:108:16: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ uIcc l r
+but is expected to have type
+  xy x y ∈ re ⁻¹' uIcc l r
+Submitted.lean:108:46: error: Type mismatch: After simplification, term
+  hy
+ has type
+  y ∈ uIcc b t
+but is expected to have type
+  xy x y ∈ im ⁻¹' uIcc b t
+Submitted.lean:116:16: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ uIcc l r
+but is expected to have type
+  xy x y ∈ re ⁻¹' uIcc l r
+Submitted.lean:116:46: error: Type mismatch: After simplification, term
+  hy
+ has type
+  y ∈ uIcc b t
+but is expected to have type
+  xy x y ∈ im ⁻¹' uIcc b t
+Complex.hasDerivAt_log {z : ℂ} (hz : z ∈ slitPlane) : HasDerivAt log z⁻¹ z
+Complex.slitPlane : Set ℂ
+Complex.mem_slitPlane_iff {z : ℂ} : z ∈ slitPlane ↔ 0 < z.re ∨ z.im ≠ 0
+deriv_div.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c d : 𝕜 → 𝕜'} (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) (hx : d x ≠ 0) :
+  deriv (c / d) x = (deriv c x * d x - c x * deriv d x) / d x ^ 2
+Filter.EventuallyEq.deriv.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f f₁ : 𝕜 → F} {x : 𝕜} (h : f₁ =ᶠ[nhds x] f) : deriv f₁ =ᶠ[nhds x] deriv f
+Submitted.lean:139:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiableAt_const_cpow`
+Submitted.lean:140:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiable_const_cpow_of_neZero`
+Submitted.lean:141:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiableAt_Gammaℝ_of_ne`
+Complex.Gammaℝ (s : ℂ) : ℂ
+AnalyticAt.eventually_analyticAt.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [CompleteSpace F] {f : E → F} {x : E} (h : AnalyticAt 𝕜 f x) : ∀ᶠ (y : E) in nhds x, AnalyticAt 𝕜 f y
+analyticOrderAt_eq_top.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {f : 𝕜 → E} {z₀ : 𝕜} : analyticOrderAt f z₀ = ⊤ ↔ ∀ᶠ (z : 𝕜) in nhds z₀, f z = 0
+Differentiable.analyticAt.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E}
+  (hf : Differentiable ℂ f) (z : ℂ) : AnalyticAt ℂ f z
+[exit 1]

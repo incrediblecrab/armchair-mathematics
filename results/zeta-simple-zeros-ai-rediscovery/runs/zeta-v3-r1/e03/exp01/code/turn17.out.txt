@@ -1,0 +1,16 @@
+Submitted.lean:106:4: error: Type mismatch: After simplification, term
+  hfg
+ has type
+  ∀ᶠ (z : ℂ) in nhds p, f z = (z - p) ^ (m + 1) * g z
+but is expected to have type
+  f =ᶠ[nhds p] fun w => (w - p) ^ (m + 1) * g w
+Submitted.lean:124:4: error: Type mismatch: After simplification, term
+  HasDerivAt.pow (HasDerivAt.sub_const p (hasDerivAt_id w)) (m + 1)
+ has type
+  @HasDerivAt ℂ DenselyNormedField.toNontriviallyNormedField ℂ instCommCStarAlgebraComplex.toCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℂ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x => x - p) ^ (m + 1)) ((↑m + 1) * (w - p) ^ m) w
+but is expected to have type
+  @HasDerivAt ℂ DenselyNormedField.toNontriviallyNormedField ℂ addCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun z => (z - p) ^ (m + 1)) ((↑m + 1) * (w - p) ^ m) w
+[exit 1]

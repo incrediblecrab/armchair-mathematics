@@ -1,0 +1,140 @@
+import Mathlib
+
+namespace Problem
+
+open Complex Set
+
+noncomputable section
+
+def IsNontrivialZero (ρ : ℂ) : Prop := riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1
+
+def zetaZeroOrder (ρ : ℂ) : ℕ := (analyticOrderAt riemannZeta ρ).toNat
+
+def nontrivialZerosUpTo (T : ℝ) : Set ℂ := {ρ | IsNontrivialZero ρ ∧ 0 < ρ.im ∧ ρ.im ≤ T}
+
+def zeroCount (T : ℝ) : ℕ := ∑ᶠ ρ ∈ nontrivialZerosUpTo T, zetaZeroOrder ρ
+
+def simpleCriticalZeroCount (T : ℝ) : ℕ :=
+  {ρ : ℂ | IsNontrivialZero ρ ∧ ρ.re = 1 / 2 ∧ 0 < ρ.im ∧ ρ.im ≤ T ∧ analyticOrderAt riemannZeta ρ = 1}.ncard
+
+def SimpleCriticalLowerDensityAtLeast (κ : ℝ) : Prop :=
+  ∀ ε > 0, ∀ᶠ T in Filter.atTop, (κ - ε) * (zeroCount T : ℝ) ≤ simpleCriticalZeroCount T
+
+end
+
+
+-- from e01/library/l00
+theorem density_of_nonpos {κ : ℝ} (hκ : κ ≤ 0) : SimpleCriticalLowerDensityAtLeast κ := by
+  intro ε hε
+  apply Filter.Eventually.of_forall
+  intro T
+  have hmul : (κ - ε) * (zeroCount T : ℝ) ≤ 0 :=
+    mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hκ.trans hε.le)) (Nat.cast_nonneg _)
+  exact hmul.trans (Nat.cast_nonneg _)
+
+-- from e02/library/l00
+theorem singleton_zero_of_reflection (Z : Multiset ℂ) (hone : Z.card = 1)
+    (hreflect : ∀ ρ ∈ Z, 1 - (starRingEnd ℂ) ρ ∈ Z) :
+    ∃ ρ : ℂ, Z = {ρ} ∧ ρ.re = 1 / 2 ∧ Z.count ρ = 1 := by
+  classical
+  obtain ⟨ρ, rfl⟩ : ∃ ρ : ℂ, Z = {ρ} := Multiset.card_eq_one.mp hone
+  have hfix : 1 - (starRingEnd ℂ) ρ = ρ := by
+    simpa using hreflect ρ (by simp)
+  have hre := congrArg Complex.re hfix
+  simp at hre
+  exact ⟨ρ, rfl, by linarith, by simp⟩
+
+-- from e02/library/l01
+theorem certified_family_le_simpleCriticalZeroCount {T : ℝ} {k : ℕ}
+    (hN : 0 < zeroCount T) (D : Fin k → Set ℂ) (Z : Fin k → Multiset ℂ)
+    (hdisj : Pairwise fun i j => Disjoint (D i) (D j))
+    (hone : ∀ i, (Z i).card = 1)
+    (hreflect : ∀ i, ∀ ρ ∈ Z i, 1 - (starRingEnd ℂ) ρ ∈ Z i)
+    (hlisted : ∀ i, ∀ ρ ∈ Z i, ρ ∈ D i ∧ ρ ∈ nontrivialZerosUpTo T ∧
+      analyticOrderAt riemannZeta ρ = (Z i).count ρ) :
+    k ≤ simpleCriticalZeroCount T := by
+  classical
+  let S : Set ℂ := {ρ : ℂ | IsNontrivialZero ρ ∧ ρ.re = 1 / 2 ∧
+    0 < ρ.im ∧ ρ.im ≤ T ∧ analyticOrderAt riemannZeta ρ = 1}
+  change k ≤ S.ncard
+  rw [zeroCount, finsum_mem_def] at hN
+  have hfin : (Function.support ((nontrivialZerosUpTo T).indicator zetaZeroOrder)).Finite := by
+    by_contra hinf
+    exact (ne_of_gt hN) (finsum_of_not_hasFiniteSupport hinf)
+  have hS : S.Finite := hfin.subset (by
+    rintro ρ ⟨hz, _, hpos, hle, hord⟩
+    have hm : ρ ∈ nontrivialZerosUpTo T := ⟨hz, hpos, hle⟩
+    change (nontrivialZerosUpTo T).indicator zetaZeroOrder ρ ≠ 0
+    rw [Set.indicator_of_mem hm]
+    simp [zetaZeroOrder, hord])
+  have hw (i : Fin k) : ∃ ρ ∈ D i, ρ ∈ S := by
+    obtain ⟨ρ, heq⟩ := Multiset.card_eq_one.mp (hone i)
+    have hm : ρ ∈ Z i := by simp [heq]
+    have hfix : 1 - (starRingEnd ℂ) ρ = ρ := by
+      simpa [heq] using hreflect i ρ hm
+    have hre := congrArg Complex.re hfix
+    simp at hre
+    obtain ⟨hd, hz, hord⟩ := hlisted i ρ hm
+    exact ⟨ρ, hd, hz.1, by linarith, hz.2.1, hz.2.2, by simpa [heq] using hord⟩
+  choose x hxD hxS using hw
+  have hinj : Function.Injective x := by
+    intro i j heq
+    by_contra hne
+    exact Set.disjoint_left.mp (hdisj hne) (hxD i) (heq.symm ▸ hxD j)
+  calc
+    k = (Set.range x).ncard := by
+      simpa using (Set.ncard_range_of_injective hinj).symm
+    _ ≤ S.ncard := Set.ncard_le_ncard (by rintro _ ⟨i, rfl⟩; exact hxS i) hS
+
+theorem slitPlane_of_pos_mul_re {v q : ℂ} (hv : 0 ≤ v.re) (h : 0 < (v * q).re) :
+    q ∈ slitPlane := by
+  rw [Complex.mem_slitPlane_iff]
+  by_cases hi : q.im = 0
+  · left
+    rw [Complex.mul_re, hi, mul_zero, sub_zero] at h
+    exact pos_of_mul_pos_right h hv
+  · exact Or.inr hi
+
+-- Even at a multiple zero, a small rightward shift of the line avoids the
+-- branch cut of the quotient. Its regularized residue is the positive u(m+1).
+theorem homotopy_ratio_slit_near_zero {f : ℂ → ℂ} {p : ℂ} {m : ℕ} {u : ℝ}
+    (hf : AnalyticAt ℂ f p) (hu : 0 < u) (hm : analyticOrderAt f p = ↑(m + 1)) :
+    ∀ᶠ w in nhds p, p.re ≤ w.re → w ≠ p →
+      1 + (u : ℂ) * (deriv f w / f w) ∈ slitPlane := by
+  obtain ⟨g, hg, hgp, hfg⟩ := hf.analyticOrderAt_eq_natCast.mp hm
+  have he : f =ᶠ[nhds p] (fun w => (w - p) ^ (m + 1) * g w) := by
+    simpa only [smul_eq_mul] using hfg
+  let K (w : ℂ) := (w - p) * (1 + (u : ℂ) * (deriv g w / g w)) + (u : ℂ) * (m + 1)
+  have hc : ContinuousAt K p := by
+    dsimp [K]
+    exact ((continuousAt_id.sub continuousAt_const).mul
+      (continuousAt_const.add (continuousAt_const.mul
+        (hg.deriv.continuousAt.div hg.continuousAt hgp)))).add continuousAt_const
+  have hk : 0 < (K p).re := by
+    simp [K, Complex.mul_re]
+    positivity
+  have hpos : ∀ᶠ w in nhds p, 0 < (K w).re :=
+    (Complex.continuous_re.continuousAt.comp hc).eventually (lt_mem_nhds hk)
+  filter_upwards [he, he.deriv, hg.eventually_analyticAt, hg.continuousAt.eventually_ne hgp,
+    hpos] with w hw hd hg' hgw hp
+  intro hre hne
+  have hv : w - p ≠ 0 := sub_ne_zero.mpr hne
+  have hpow : HasDerivAt (fun z : ℂ => (z - p) ^ (m + 1))
+      (((m + 1 : ℕ) : ℂ) * (w - p)^m) w := by
+    simpa using (((hasDerivAt_id w).sub_const p).pow (m + 1))
+  have hdw := (hpow.mul hg'.differentiableAt.hasDerivAt).deriv
+  apply slitPlane_of_pos_mul_re (v := w - p) (by simpa using sub_nonneg.mpr hre)
+  have hreg : (w - p) * (1 + (u : ℂ) * (deriv f w / f w)) = K w := by
+    rw [hw, hd]
+    change (w - p) * (1 + (u : ℂ) *
+      (deriv ((fun z : ℂ => (z - p)^(m + 1)) * g) w / _)) = _
+    rw [hdw]
+    dsimp [K]
+    push_cast
+    rw [pow_succ]
+    field_simp [hv, hgw] <;> ring
+  rwa [hreg]
+
+
+
+end Problem

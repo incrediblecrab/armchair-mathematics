@@ -1,0 +1,66 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:126:63: error: unsolved goals
+case e'_8
+inner :
+  ∀ (q d : ℝ),
+    ∫ (u : ℝ) in 0..1, ((5 + 3 * u ^ 2) / 6 * q + (5 * u + u ^ 3) / 6 * d) ^ 2 =
+      46 / 45 * q ^ 2 + q * d + 55 / 189 * d ^ 2
+A B C : ℝ
+F : ℝ → ℝ := fun v => Real.exp (12 / 5 * v) * ((A * v + B) * v + C)
+v : ℝ
+h₁ : HasDerivAt (fun x => Real.exp (12 / 5 * id x)) (Real.exp (12 / 5 * id v) * (12 / 5 * 1)) v
+h₂ : HasDerivAt (fun x => ((fun x => A * id x + B) * id) x + C) (A * 1 * id v + (A * id v + B) * 1) v
+⊢ (fun v => v * Real.exp (v * (12 / 5)) * B + v ^ 2 * Real.exp (v * (12 / 5)) * A + Real.exp (v * (12 / 5)) * C) =
+    (fun x => Real.exp (x * (12 / 5))) * fun x => A * x ^ 2 + B * x + C
+Submitted.lean:169:6: error: linarith failed to find a contradiction
+inner :
+  ∀ (q d : ℝ),
+    ∫ (u : ℝ) in 0..1, ((5 + 3 * u ^ 2) / 6 * q + (5 * u + u ^ 3) / 6 * d) ^ 2 =
+      46 / 45 * q ^ 2 + q * d + 55 / 189 * d ^ 2
+outer :
+  ∀ (A B C : ℝ),
+    ∫ (v : ℝ) in 0..1, Real.exp (12 / 5 * v) * (12 / 5 * A * v ^ 2 + (12 / 5 * B + 2 * A) * v + (12 / 5 * C + B)) =
+      Real.exp (12 / 5) * (A + B + C) - C
+q : ℝ → ℝ := fun v => 1 - 41 / 40 * v
+d : ℝ → ℝ := fun v => 571 / 1000 * (6 / 5 * q v - 41 / 40)
+f : ℝ → ℝ := fun v => 46 / 45 * q v ^ 2 + q v * d v + 55 / 189 * d v ^ 2
+a : ℝ := (f 1 + f (-1)) / 2 - f 0
+b : ℝ := (f 1 - f (-1)) / 2
+A : ℝ := a / (12 / 5)
+B : ℝ := (b - 2 * A) / (12 / 5)
+C : ℝ := (f 0 - B) / (12 / 5)
+hval : ∫ (v : ℝ) in 0..1, Real.exp (2 * (6 / 5) * v) * f v = Real.exp (12 / 5) * (A + B + C) - C
+hupper : Real.exp (12 / 5) < 110232 / 10000
+a✝ : 2 ≤ ?m.2575
+⊢ False
+failed
+Submitted.lean:171:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  6 / 5 * (1 - 77 / 192)
+in the target expression
+  20517 / 10000 < ?m.2590
+
+inner :
+  ∀ (q d : ℝ),
+    ∫ (u : ℝ) in 0..1, ((5 + 3 * u ^ 2) / 6 * q + (5 * u + u ^ 3) / 6 * d) ^ 2 =
+      46 / 45 * q ^ 2 + q * d + 55 / 189 * d ^ 2
+outer :
+  ∀ (A B C : ℝ),
+    ∫ (v : ℝ) in 0..1, Real.exp (12 / 5 * v) * (12 / 5 * A * v ^ 2 + (12 / 5 * B + 2 * A) * v + (12 / 5 * C + B)) =
+      Real.exp (12 / 5) * (A + B + C) - C
+q : ℝ → ℝ := fun v => 1 - 41 / 40 * v
+d : ℝ → ℝ := fun v => 571 / 1000 * (6 / 5 * q v - 41 / 40)
+f : ℝ → ℝ := fun v => 46 / 45 * q v ^ 2 + q v * d v + 55 / 189 * d v ^ 2
+a : ℝ := (f 1 + f (-1)) / 2 - f 0
+b : ℝ := (f 1 - f (-1)) / 2
+A : ℝ := a / (12 / 5)
+B : ℝ := (b - 2 * A) / (12 / 5)
+C : ℝ := (f 0 - B) / (12 / 5)
+hval : ∫ (v : ℝ) in 0..1, Real.exp (2 * (6 / 5) * v) * f v = Real.exp (12 / 5) * (A + B + C) - C
+hupper : Real.exp (12 / 5) < 110232 / 10000
+⊢ 20517 / 10000 < ?m.2590
+[exit 1]
