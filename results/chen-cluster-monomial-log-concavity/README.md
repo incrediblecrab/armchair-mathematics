@@ -2,7 +2,7 @@
 
 **Witness:** Type A₇: a decagon, boundary edges 1, coefficient-free.
 - **Not log-concave.** In the initial triangulation (a, b, c, d, e, f, z) = (p₀₄, p₁₃, p₁₄, p₆₈, p₀₆, p₀₈, p₀₅), the cluster monomial M = p₂₉ · p₃₇¹⁴ has the coordinate slice [a⁻⁶ b⁷ c⁻⁸ d⁻¹⁴ e¹³ f⁰] M = 189189 z⁻⁹ + 93522 z⁻⁸ + 48048 z⁻⁷. Since 93522² − 189189 · 48048 = −343,788,588 < 0, M is not log-concave in this initial seed.
-- **Not unimodal, and seed-dependent.** In the initial triangulation (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉), the cluster monomial M₂ = p₃₆ · p₁₈¹⁹ has the slice [a⁻¹¹ b⁸ c⁻⁹ d⁴ e⁻¹⁹ f³] M₂ = C(27 z⁻⁹ + 26 z⁻⁸ + 27 z⁻⁷), with C = 5,370,856,920 and zeros on both sides. It falls and then rises, so it is neither unimodal nor log-concave.
+- **Not unimodal, and seed-dependent.** In the initial triangulation (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉), the cluster monomial M₂ = p₃₆ · p₁₈¹⁹ has the slice [a⁻¹¹ b⁸ c⁻⁹ d⁴ e⁻¹⁹ f³] M₂ = C(27 z⁻⁹ + 26 z⁻⁸ + 27 z⁻⁷), with C = 5,370,856,920 and zeros on both sides (Lean proves the three coefficients; the zeros at z⁻¹⁰ and z⁻⁶ are from the gate and an independent hand derivation). It falls and then rises, so it is neither unimodal nor log-concave.
   - The seed {13, 36, 68, 18, 16, 35, 08} belongs to the same cluster algebra.
   - In it, M₂ is the single monomial x₃₆ x₁₈¹⁹, which is log-concave and unimodal.
 

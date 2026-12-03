@@ -40,7 +40,7 @@ has length 4k² − 2k = k(n − 1) and uses each of s_1, …, s_{4k−2} exactl
 
 - **The product.** L permutes positions 1, …, 2k as a single 2k-cycle (odd positions step one way, even positions the other), so L^k reverses those positions. Likewise R^k reverses positions 2k, …, 4k − 1. Since R = R⁻ s_{2k} and L = L⁻ s_{2k−1}, the word has the same product as R^k s_{2k} s_{2k−1} s_{2k} L^k s_{2k−1}, and following each position through gives w_k.
 - **The pattern.** The entry 2k − 1 (at position 2k + 1) is inverted only with 4k − 1 and 4k − 2. Deleting it gives w′_k = (4k−2, 4k−3, 2k−2, …, 3, 1, 2, 4k−4, …, 2k−1) ∈ S_{4k−2}. The non-inverted pairs of positions i < j of w′_k are the (2k − 2)² pairs with 3 ≤ i ≤ 2k < j and the pair (2k − 1, 2k), so inv(w′_k) = C(4k−2, 2) − (2k − 2)² − 1 = 4k² − 2k − 2.
-- **w_k is weak k-boolean.** inv(w_k) = inv(w′_k) + 2 = 4k² − 2k, the length of the word, so the word is reduced.
+- **w_k is weak k-boolean.** inv(w_k) = inv(w′_k) + 2 = 4k² − 2k, the length of the word, so the word is reduced. (Lean proves the two inversion counts as lower bounds, which is all either step needs; the equalities are the count above.)
 - **w′_k is not.** A word over s_1, …, s_{4k−3} that uses each letter at most k times has at most k(4k − 3) = 4k² − 3k letters, fewer than 4k² − 2k − 2 exactly when k ≥ 3.
 
 So for every k ≥ 3, weak k-booleanness is not closed under taking patterns and is not a pattern avoidance condition. For k = 2 the deletion has 2(n − 2) inversions, which is consistent with Lemma 5.4. The paper also reports computational evidence, communicated by Yibo Gao, that weak 3-booleanness is likely a pattern avoidance condition (page 49); the k = 3 witness shows that it is not.
