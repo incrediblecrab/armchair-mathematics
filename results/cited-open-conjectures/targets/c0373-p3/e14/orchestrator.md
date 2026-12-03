@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. For every n from 1 through 800, the exact whole-row certificates establish nonnegativity at every iteration depth. For larger n, some tested ratios grew by less than a factor of two in their gap above 1, but none fell below 1. The evidence favors Conjecture 1.2 without proving it for all n.","hypothesis":null}

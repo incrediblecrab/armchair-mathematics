@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample.** The strongest result was that, in all 858,176 reflected-profile splits tested with \(n\le48\), \(a\ge p\ge2\), \(b\ge q\ge2\), and \(c\ge1\), the exact DP optimum equaled the better of assigning **all** shared coordinates to \(X\) or **all** to \(Y\). It tied the globally best product in 132,715 splits and fell below it in the rest. Sharing ranks looks unpromising; this supports the conjecture without proving it.
+
+**Starting split.** For \((p,q,a,c,b)=(4,4,30,9,30)\), an optimal profile was \(D_i=26,\ E_i=17+2i\) for \(0\le i\le9\). Its minimum pairwise intersection and minimum common omissions were both exactly 4. Its cardinality was \(54{,}107{,}213{,}980{,}540{,}633{,}748\). The exact product benchmark, computed as \(\max_m H(m,m-p)H(n-m,n-m-q)\), was \(54{,}479{,}472{,}063{,}387{,}365{,}408\), attained at \(m=34,35\). The deficit was \(372{,}258{,}082{,}846{,}731{,}660\).
+
+**Apparent wins did not survive the DP.** In the targeted grid of 103,488 splits, independently optimizing each reflected rank pair gave an upper bound above the product benchmark 1,154 times. Enforcing a single consistent pair of profiles reduced **all 1,154** to the one-sided optimum; 876 tied the global benchmark. For example, at \((2,9,2,5,29)\) the independent bound was \(1{,}617{,}583{,}212\), but the attainable optimum and product benchmark were both \(1{,}606{,}860{,}464\).
+
+**Three-bit majority variant.** This branch is ruled out for **every** \(t\ge64\), not just the sampled values. Checking all ten unordered rank pairs without imposing reflection left two undominated profiles per side for even \(t\) and four for odd \(t\). Exact polynomial coefficient checks on the resulting binomial sums certified that the best variant has **less than \(1/2\)** the best product cardinality for even \(t\), and **less than \(9/10\)** for odd \(t\).

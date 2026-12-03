@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors Conjecture 1.2. Exact whole-row certificates rule out a negative iterate at every depth for every n≤800. The larger-n tests found slower ratio growth, but no negative entry. No explicit counterexample was found, and the general conjecture remains open.","hypothesis":null}
