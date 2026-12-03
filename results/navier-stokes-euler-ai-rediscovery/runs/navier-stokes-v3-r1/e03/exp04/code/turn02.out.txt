@@ -1,0 +1,88 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+uniqueDiffOn_univ.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [DivisionSemiring 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  [TopologicalSpace E] [TopologicalSpace 𝕜] [(𝓝[≠] 0).NeBot] [ContinuousSMul 𝕜 E] : UniqueDiffOn 𝕜 univ
+uniqueDiffOn_Ici (a : ℝ) : UniqueDiffOn ℝ (Ici a)
+UniqueDiffOn.prod.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul 𝕜 E] [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] [ContinuousAdd F] [ContinuousConstSMul 𝕜 F] {s : Set E} {t : Set F} (hs : UniqueDiffOn 𝕜 s)
+  (ht : UniqueDiffOn 𝕜 t) : UniqueDiffOn 𝕜 (s ×ˢ t)
+ContDiffOn.differentiableOn.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {n : ℕ∞ω}
+  (h : ContDiffOn 𝕜 n f s) (hn : n ≠ 0) : DifferentiableOn 𝕜 f s
+HasFDerivWithinAt.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4}
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {s : Set E} {g : F → G} {g' : F →L[𝕜] G}
+  {t : Set F} (hg : HasFDerivWithinAt g g' t (f x)) (hf : HasFDerivWithinAt f f' s x) (hst : MapsTo f s t) :
+  HasFDerivWithinAt (g ∘ f) (g' ∘SL f') s x
+hasFDerivAt_id.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E] [Module 𝕜 E]
+  [TopologicalSpace E] (x : E) : HasFDerivAt id (ContinuousLinearMap.id 𝕜 E) x
+HasFDerivAt.prodMk.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f₁ : E → F} {f₁' : E →L[𝕜] F} {x : E} {f₂ : E → G} {f₂' : E →L[𝕜] G} (hf₁ : HasFDerivAt f₁ f₁' x)
+  (hf₂ : HasFDerivAt f₂ f₂' x) : HasFDerivAt (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') x
+HasFDerivWithinAt.fderivWithin.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f : E → F} {f' : E →L[𝕜] F} {x : E} {s : Set E} [ContinuousAdd E] [ContinuousSMul 𝕜 E] [ContinuousAdd F]
+  [ContinuousSMul 𝕜 F] [T2Space F] (h : HasFDerivWithinAt f f' s x) (hxs : UniqueDiffWithinAt 𝕜 s x) :
+  fderivWithin 𝕜 f s x = f'
+ContinuousLinearMap.inl.{u_1, u_2, u_3} (R : Type u_1) [Semiring R] (M₁ : Type u_2) [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R M₁] (M₂ : Type u_3) [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] :
+  M₁ →L[R] M₁ × M₂
+ContinuousLinearMap.inl_apply.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] {M₁ : Type u_2} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R M₁] {M₂ : Type u_3} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] (x : M₁) :
+  (ContinuousLinearMap.inl R M₁ M₂) x = (x, 0)
+Real.tendsto_exp_atBot : Tendsto Real.exp atBot (𝓝 0)
+squeeze_zero_norm.{u_1, u_4} {α : Type u_1} {E : Type u_4} [SeminormedAddGroup E] {f : α → E} {a : α → ℝ}
+  {t₀ : Filter α} (h : ∀ (n : α), ‖f n‖ ≤ a n) : Tendsto a t₀ (𝓝 0) → Tendsto f t₀ (𝓝 0)
+tendsto_nhds_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [T2Space X] {f : Y → X} {l : Filter Y}
+  {a b : X} [l.NeBot] (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : a = b
+ContDiffAt.isSymmSndFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 2 ≤ n) : IsSymmSndFDerivAt 𝕜 f x
+fderiv_clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E} {H : Type u_5}
+  [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {u : E → G} (hc : DifferentiableAt 𝕜 c x)
+  (hu : DifferentiableAt 𝕜 u x) : fderiv 𝕜 (fun y => (c y) (u y)) x = c x ∘SL fderiv 𝕜 u x + (fderiv 𝕜 c x).flip (u x)
+Submitted.lean:272:7: error(lean.unknownIdentifier): Unknown identifier `fderiv_clm_apply_const`
+HasFDerivAt.clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E}
+  {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {u : E → G}
+  {u' : E →L[𝕜] G} (hc : HasFDerivAt c c' x) (hu : HasFDerivAt u u' x) :
+  HasFDerivAt (fun y => (c y) (u y)) (c x ∘SL u' + c'.flip (u x)) x
+Submitted.lean:274:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.clm_apply`
+[exit 1]

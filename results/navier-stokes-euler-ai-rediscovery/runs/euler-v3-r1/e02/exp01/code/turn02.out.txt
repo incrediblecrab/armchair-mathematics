@@ -1,0 +1,61 @@
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+Submitted.lean:88:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.proj_apply`
+EuclideanSpace.basisFun_repr.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] (x : EuclideanSpace 𝕜 ι)
+  (i : ι) : ((EuclideanSpace.basisFun ι 𝕜).repr x).ofLp i = x.ofLp i
+EuclideanSpace.basisFun_apply.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] [DecidableEq ι] (i : ι) :
+  (EuclideanSpace.basisFun ι 𝕜) i = EuclideanSpace.single i 1
+OrthonormalBasis.coe_toBasis.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) : ⇑b.toBasis = ⇑b
+OrthonormalBasis.coe_toBasis_repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) :
+  b.toBasis.equivFun = b.repr.toLinearEquiv ≪≫ₗ WithLp.linearEquiv 2 𝕜 (ι → 𝕜)
+OrthonormalBasis.repr_apply_apply.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (v : E) (i : ι) :
+  (b.repr v).ofLp i = Inner.inner 𝕜 (b i) v
+LinearMap.toMatrix_apply.{u_1, u_3, u_4, u_5, u_6} {R : Type u_1} [CommSemiring R] {m : Type u_3} {n : Type u_4}
+  [Fintype n] [Finite m] [DecidableEq n] {M₁ : Type u_5} {M₂ : Type u_6} [AddCommMonoid M₁] [AddCommMonoid M₂]
+  [Module R M₁] [Module R M₂] (v₁ : Module.Basis n R M₁) (v₂ : Module.Basis m R M₂) (f : M₁ →ₗ[R] M₂) (i : m) (j : n) :
+  (LinearMap.toMatrix v₁ v₂) f i j = (v₂.repr (f (v₁ j))) i
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.trace`
+Submitted.lean:96:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.fderiv_comp`
+ContinuousLinearMap.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) {x : E} : HasFDerivAt (⇑f) f x
+ContinuousLinearMap.comp_apply.{u_1, u_2, u_3, u_4, u_6, u_7} {R₁ : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3}
+  [Semiring R₁] [Semiring R₂] [Semiring R₃] {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R₁ →+* R₃} {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂] [AddCommMonoid M₂] {M₃ : Type u_7}
+  [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R₁ M₁] [Module R₂ M₂] [Module R₃ M₃] [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
+  (g : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁₂] M₂) (x : M₁) : (g ∘SL f) x = g (f x)
+MeasureTheory.integral_finsetSum.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_6} (s : Finset ι) {f : ι → α → G}
+  (hf : ∀ i ∈ s, Integrable (f i) μ) : ∫ (a : α), ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ (a : α), f i a ∂μ
+MeasureTheory.integral_finset_sum.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {ι : Type u_6} (s : Finset ι) {f : ι → α → G}
+  (hf : ∀ i ∈ s, Integrable (f i) μ) : ∫ (a : α), ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ (a : α), f i a ∂μ
+Submitted.lean:101:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.map_sum`
+innerSL_apply_apply.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (v w : E) : ((innerSL 𝕜) v) w = Inner.inner 𝕜 v w
+abs_real_inner_le_norm.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  |⟪x, y⟫| ≤ ‖x‖ * ‖y‖
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+Real.mul_rpow {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : (x * y) ^ z = x ^ z * y ^ z
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+Submitted.lean:107:7: error(lean.unknownIdentifier): Unknown constant `Continuous.integral_pos_of_integrable_nonneg_nonzero`
+Submitted.lean:108:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Integrable.integral_eq_zero_iff_of_nonneg`
+Continuous.ae_eq_iff_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] {m : MeasurableSpace X}
+  [TopologicalSpace Y] [T2Space Y] (μ : Measure X) [μ.IsOpenPosMeasure] {f g : X → Y} (hf : Continuous f)
+  (hg : Continuous g) : f =ᵐ[μ] g ↔ f = g
+HasDerivAt.comp_hasFDerivAt.{u, w, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type w} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {h₂ : 𝕜' → 𝕜'} {h₂' : 𝕜'}
+  {f : E → 𝕜'} {f' : E →L[𝕜] 𝕜'} (x : E) (hh : HasDerivAt h₂ h₂' (f x)) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (h₂ ∘ f) (h₂' • f') x
+HasFDerivAt.fun_sub.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f g : E → F} {f' g' : E →L[𝕜] F} {x : E}
+  (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x) : HasFDerivAt (fun i => f i - g i) (f' - g') x
+tendsto_one_div_add_atTop_nhds_zero_nat.{u_4} {𝕜 : Type u_4} [DivisionSemiring 𝕜] [CharZero 𝕜] [TopologicalSpace 𝕜]
+  [ContinuousSMul ℚ≥0 𝕜] : Tendsto (fun n => 1 / (↑n + 1)) atTop (𝓝 0)
+Tendsto.div_atTop tendsto_const_nhds : Tendsto ?m.15 ?m.13 atTop → Tendsto (fun x => ?m.16 / ?m.15 x) ?m.13 (𝓝 0)
+[exit 1]

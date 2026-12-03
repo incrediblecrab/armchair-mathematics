@@ -33,3 +33,16 @@ theorem AdmissibleInit.deriv_norm_memLp_two
     (h : AdmissibleInit u₀) (m : ℕ) :
     MemLp (fun x => ‖iteratedFDeriv ℝ m u₀ x‖) 2 :=
   (h.deriv_memLp_two m).norm
+
+-- from e01/library/l02
+theorem AdmissibleInit.velocity_norm_memLp_two
+    {u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
+    (h : AdmissibleInit u₀) : MemLp (fun x => ‖u₀ x‖) 2 := by
+  simpa only [norm_iteratedFDeriv_zero] using h.deriv_norm_memLp_two 0
+
+-- from e01/library/l03
+theorem AdmissibleInit.energy_integrable
+    {u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
+    (h : AdmissibleInit u₀) : Integrable (fun x => ‖u₀ x‖ ^ 2) :=
+  (memLp_two_iff_integrable_sq h.cinf.continuous.norm.aestronglyMeasurable).1
+    h.velocity_norm_memLp_two

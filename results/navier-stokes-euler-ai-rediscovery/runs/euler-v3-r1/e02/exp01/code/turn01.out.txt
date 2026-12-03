@@ -1,0 +1,56 @@
+Submitted.lean:87:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_fderiv_eq_zero_of_integrable`
+Submitted.lean:88:7: error(lean.unknownIdentifier): Unknown identifier `integral_fderiv_eq_zero_of_integrable`
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown identifier `integral_fderiv_apply_eq_zero_of_integrable`
+MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {n : ℕ} (a b : Fin (n + 1) → ℝ) (hle : a ≤ b) (f : (Fin (n + 1) → ℝ) → Fin (n + 1) → E)
+  (f' : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] Fin (n + 1) → E) (s : Set (Fin (n + 1) → ℝ)) (hs : s.Countable)
+  (Hc : ContinuousOn f (Icc a b)) (Hd : ∀ x ∈ (univ.pi fun i => Ioo (a i) (b i)) \ s, HasFDerivAt f (f' x) x)
+  (Hi : IntegrableOn (fun x => ∑ i, (f' x) (Pi.single i 1) i) (Icc a b) volume) :
+  ∫ (x : Fin (n + 1) → ℝ) in Icc a b, ∑ i, (f' x) (Pi.single i 1) i =
+    ∑ i,
+      ((∫ (x : Fin n → ℝ) in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f (i.insertNth (b i) x) i) -
+        ∫ (x : Fin n → ℝ) in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f (i.insertNth (a i) x) i)
+integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable.{u_1, u_5} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] {μ : Measure E} [BorelSpace E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {𝕜 : Type u_5}
+  [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] {f g : E → 𝕜} {v : E} (hf'g : Integrable (fun x => (fderiv ℝ f x) v * g x) μ)
+  (hfg' : Integrable (fun x => f x * (fderiv ℝ g x) v) μ) (hfg : Integrable (fun x => f x * g x) μ)
+  (hf : ∀ x ∈ tsupport g, DifferentiableAt ℝ f x) (hg : ∀ x ∈ tsupport f, DifferentiableAt ℝ g x) :
+  ∫ (x : E), f x * (fderiv ℝ g x) v ∂μ = -∫ (x : E), (fderiv ℝ f x) v * g x ∂μ
+Submitted.lean:92:7: error(lean.unknownIdentifier): Unknown identifier `integral_deriv_eq_zero_of_integrable`
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+LinearMap.trace_eq_matrix_trace.{u, v, w} (R : Type u) [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R M]
+  {ι : Type w} [DecidableEq ι] [Fintype ι] (b : Module.Basis ι R M) (f : M →ₗ[R] M) :
+  (LinearMap.trace R M) f = ((LinearMap.toMatrix b b) f).trace
+OrthonormalBasis.sum_repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (x : E) : ∑ i, (b.repr x).ofLp i • b i = x
+Real.rpow_add_le_add_rpow {p a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hp : 0 ≤ p) (hp1 : p ≤ 1) : (a + b) ^ p ≤ a ^ p + b ^ p
+Real.add_rpow_le_rpow_add {p a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hp1 : 1 ≤ p) : a ^ p + b ^ p ≤ (a + b) ^ p
+Real.rpow_le_rpow_of_nonpos {x y z : ℝ} (hx : 0 < x) (hxy : x ≤ y) (hz : z ≤ 0) : y ^ z ≤ x ^ z
+Real.hasDerivAt_rpow_const {x p : ℝ} (h : x ≠ 0 ∨ 1 ≤ p) : HasDerivAt (fun x => x ^ p) (p * x ^ (p - 1)) x
+hasStrictFDerivAt_norm_sq.{u_3} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (x : F) :
+  HasStrictFDerivAt (fun x => ‖x‖ ^ 2) (2 • (innerSL ℝ) x) x
+HasFDerivAt.norm_sq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {G : Type u_4}
+  [NormedAddCommGroup G] [NormedSpace ℝ G] {x : G} {f : G → F} {f' : G →L[ℝ] F} (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (fun x => ‖f x‖ ^ 2) (2 • (innerSL ℝ) (f x) ∘SL f') x
+MeasureTheory.tendsto_integral_of_dominated_convergence.{u_1, u_3} {α : Type u_1} {G : Type u_3} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {F : ℕ → α → G} {f : α → G} (bound : α → ℝ)
+  (F_measurable : ∀ (n : ℕ), AEStronglyMeasurable (F n) μ) (bound_integrable : Integrable bound μ)
+  (h_bound : ∀ (n : ℕ), ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a)
+  (h_lim : ∀ᵐ (a : α) ∂μ, Tendsto (fun n => F n a) atTop (𝓝 (f a))) :
+  Tendsto (fun n => ∫ (a : α), F n a ∂μ) atTop (𝓝 (∫ (a : α), f a ∂μ))
+integrable_one_add_norm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {r : ℝ} (hnr : ↑(Module.finrank ℝ E) < r) :
+  Integrable (fun x => (1 + ‖x‖) ^ (-r)) μ
+Submitted.lean:107:20: error: invalid binder annotation, type is not a class instance
+  ?m.9
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+Submitted.lean:109:13: error(lean.unknownIdentifier): Unknown identifier `E`
+Submitted.lean:109:25: error(lean.unknownIdentifier): Unknown identifier `E`
+Submitted.lean:109:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

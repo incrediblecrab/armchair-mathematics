@@ -1,0 +1,45 @@
+Submitted.lean:124:72: warning: This simp argument is unused:
+  reg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:124:77: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:124:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:143:13: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Submitted.lean:144:80: error(lean.unknownIdentifier): Unknown identifier `abs_ofNat`
+Submitted.lean:146:4: error: invalid 'calc' step, left-hand side is
+  r * (‖W x‖ ^ 2 + δ) ^ (r - 1) * (2 * |⟪W x, A (W x) - W x⟫|) : ℝ
+but is expected to be
+  r * (‖W x‖ ^ 2 + δ) ^ (r - 1) * (|2| * |⟪W x, A (W x) - W x⟫|) : ℝ
+Module.Basis.equivFun_apply.{u_1, u_3, u_6} {ι : Type u_1} {R : Type u_3} {M : Type u_6} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Finite ι] (b : Module.Basis ι R M) (u : M) : b.equivFun u = ⇑(b.repr u)
+Real.continuous_rpow_const {q : ℝ} (h : 0 ≤ q) : Continuous fun x => x ^ q
+MeasureTheory.integral_eq_zero_iff_of_nonneg.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.integral_eq_zero_iff_of_nonneg_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.integral_neg.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} (f : α → G) : ∫ (a : α), -f a ∂μ = -∫ (a : α), f a ∂μ
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+ge_of_tendsto.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [ClosedIciTopology α] {f : β → α}
+  {a b : α} {x : Filter β} [hx : x.NeBot] (colim : Tendsto f x (𝓝 a)) (h : ∀ᶠ (c : β) in x, b ≤ f c) : b ≤ a
+le_of_tendsto.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder α] [ClosedIicTopology α] {f : β → α}
+  {a b : α} {x : Filter β} [hx : x.NeBot] (lim : Tendsto f x (𝓝 a)) (h : ∀ᶠ (c : β) in x, f c ≤ b) : a ≤ b
+Real.rpow_eq_zero_iff_of_nonneg {x y : ℝ} (hx : 0 ≤ x) : x ^ y = 0 ↔ x = 0 ∧ y ≠ 0
+norm_iteratedFDeriv_one.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : E} (f : E → F) :
+  ‖iteratedFDeriv 𝕜 1 f x‖ = ‖fderiv 𝕜 f x‖
+[exit 1]
