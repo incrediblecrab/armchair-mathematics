@@ -1,0 +1,39 @@
+Submitted.lean:306:4: error: Type mismatch: After simplification, term
+  shiftGate 0
+    (have this := hl k hk;
+    this)
+    he
+ has type
+  Gate L k
+but is expected to have type
+  (∃ v, L k = X v) ∨ (∃ a, L k = C a) ∨ (∃ i < k, ∃ j < k, L k = L i + L j) ∨ ∃ i < k, ∃ j < k, L k = L i * L j
+Submitted.lean:395:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:450:12: warning: exponent 1024 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+Submitted.lean:450:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:451:12: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:456:6: error: `simp` made no progress
+Submitted.lean:452:11: error: unsolved goals
+case right
+k : ℕ
+hpow : (k + 2) ^ 10 ≤ (k + 2) ^ 1024
+hb : (k + 2) ^ 10 ≤ (k + 2) ^ 1024 + 1024
+⊢ 1 + (k + 2 + 1) * (1 + (k + 2 + 1) * (1 + (1 + (k + 2 + 1) * (5 + 1)) + 1 + 1) + 1) +
+            (1 + (k + 2 + 1) * (1 + (k + 2 + 1) * (1 + (1 + (k + 2 + 1) * (5 + 1)) + 1 + 1) + 1)) +
+          1 +
+        (1 + (k + 2) * (1 + (k + 2 + 1) * (1 + (k + 2 + 1) * (5 + 1) + 1) + 1)) +
+      1 ≤
+    (k + 2) ^ 10
+Submitted.lean:456:52: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [verifyCost, hotCost, edgeCost, fc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
