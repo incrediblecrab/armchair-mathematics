@@ -1,0 +1,142 @@
+Submitted.lean:39:44: error: Application type mismatch: The argument
+  hu
+has type
+  ‖u‖ = 1
+of sort `Prop` but is expected to have type
+  Type ?u.25
+of sort `Type (?u.25 + 1)` in the application
+  @Submodule.starProjection_unit_singleton hu
+Submitted.lean:37:36: error: unsolved goals
+d : ℕ
+u : E d
+hu : ‖u‖ = 1
+x : E d
+⊢ (ℝ ∙ u).starProjection x = ⟪u, x⟫ • u
+Submitted.lean:46:4: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:46:4: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:46:4: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ax, EuclideanSpace.inner_single_left, h, Ne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:46:36: warning: This simp argument is unused:
+  Ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ax, EuclideanSpace.inner_single_left, EuclideanSpace.single_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:79:4: error: ring failed, ring expressions not equal
+d : ℕ
+i j : Fin d
+h : i ≠ j
+hs : (√2)⁻¹ * (√2)⁻¹ = 1 / 2
+⊢ 1 - (√2)⁻¹ ^ 2 * ‖ax i‖ ^ 2 = 1 / 2
+Submitted.lean:84:6: error: ring failed, ring expressions not equal
+d : ℕ
+i j : Fin d
+h : i ≠ j
+hs : (√2)⁻¹ * (√2)⁻¹ = 1 / 2
+hi : ¬j = i
+⊢ 1 - (√2)⁻¹ ^ 2 * ‖ax j‖ ^ 2 = 1 / 2
+Submitted.lean:85:80: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hi
+of type `k = i → False`
+Submitted.lean:85:89: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hj
+of type `k = j → False`
+Submitted.lean:85:4: error: unsolved goals
+case neg
+d : ℕ
+i j : Fin d
+h : i ≠ j
+k : Fin d
+hs : (√2)⁻¹ * (√2)⁻¹ = 1 / 2
+hi : ¬k = i
+hj : ¬k = j
+⊢ ((if i = k then 1 else 0) - if j = k then 1 else 0) = 0 ∨ ax i - ax j = 0
+Submitted.lean:78:17: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [diffDir, real_inner_smul_left, inner_sub_left, ax_inner, h.symm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:83:19: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [diffDir, real_inner_smul_left, inner_sub_left, ax_inner, h, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:108:19: error: unsolved goals
+d : ℕ
+i : Option (Fin d)
+c : ℝ
+x : Fin d → ℝ
+j : Fin d
+⊢ c * qval x ((Equiv.swap none i) (some j)) - c * qval x i = c * (qval x ((Equiv.swap none i) (some j)) - qval x i)
+Submitted.lean:108:46: warning: This simp argument is unused:
+  smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qval_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:117:33: error: unsolved goals
+d : ℕ
+i : Option (Fin d)
+x : Fin d → ℝ
+j : Fin d
+⊢ ((match (Equiv.swap none i) (some j) with
+      | none => 0
+      | some i_1 => (rebase i) x i_1) -
+      match i with
+      | none => 0
+      | some i_1 => (rebase i) x i_1) =
+    x j
+Submitted.lean:120:8: warning: This simp argument is unused:
+  rebase_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [qval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:126:4: error: Type mismatch
+  rebase_twice i ↑↑x
+has type
+  (rebase i) ((rebase i) ↑↑x) = ↑↑x
+but is expected to have type
+  (rebase i ∘ₗ rebase i) ∘ₗ LinearMap.single ℝ (fun i => ℝ) x = LinearMap.id ∘ₗ LinearMap.single ℝ (fun i => ℝ) x
+Finset.exists_min_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x ≤ f x'
+Real.volume_pi_Ioo.{u_1} {ι : Type u_1} [Fintype ι] {a b : ι → ℝ} :
+  volume (univ.pi fun i => Ioo (a i) (b i)) = ∏ i, ENNReal.ofReal (b i - a i)
+MeasureTheory.Measure.pi_pi.{u_1, u_3} {ι : Type u_1} {α : ι → Type u_3} [Fintype ι] [(i : ι) → MeasurableSpace (α i)]
+  (μ : (i : ι) → Measure (α i)) [∀ (i : ι), SigmaFinite (μ i)] (s : (i : ι) → Set (α i)) :
+  (Measure.pi μ) (univ.pi s) = ∏ i, (μ i) (s i)
+Equiv.swap_apply_of_ne_of_ne.{u_1} {α : Sort u_1} [DecidableEq α] {a b x : α} : x ≠ a → x ≠ b → (Equiv.swap a b) x = x
+Submitted.lean:135:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_stdSimplex`
+Submitted.lean:136:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_convexHull_basis`
+[exit 1]

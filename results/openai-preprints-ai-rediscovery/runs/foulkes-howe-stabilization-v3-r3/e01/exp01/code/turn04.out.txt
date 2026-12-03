@@ -1,0 +1,23 @@
+Submitted.lean:109:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Equiv.Perm I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:117:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:119:10: error(lean.unknownIdentifier): Unknown constant `Equiv.symm_injective`
+Submitted.lean:124:29: error: Application type mismatch: The argument
+  fun k => x k ((Equiv.symm e) k)
+has type
+  I → A
+of sort `Type (max u_1 u_2)` but is expected to have type
+  Finset I
+of sort `Type u_1` in the application
+  Equiv.Perm.prod_comp e fun k => x k ((Equiv.symm e) k)
+Submitted.lean:133:16: warning: declaration uses `sorry`
+Submitted.lean:186:4: error: 'change' tactic failed, pattern
+  ((monomialML a (SymPow b V)) fun i => proj ((∏ j, fun k => (SymmetricAlgebra.ι ℂ V) (v j ((σ j) k))) i)) = ?m.404
+is not definitionally equal to target
+  extract ((PiTensorProduct.tprod ℂ) (∏ k, fun i => (SymmetricAlgebra.ι ℂ V) (v k ((σ k) i)))) =
+    symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)
+[exit 1]

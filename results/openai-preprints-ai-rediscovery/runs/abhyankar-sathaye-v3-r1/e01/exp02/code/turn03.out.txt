@@ -1,0 +1,40 @@
+Submitted.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `calSectionDegrees`
+Submitted.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `calEquiv`
+MvPolynomial.degreeOf.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (p : MvPolynomial σ R) : ℕ
+MvPolynomial.degreeOf_eq_sup.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (f : MvPolynomial σ R) :
+  MvPolynomial.degreeOf n f = f.support.sup fun m => m n
+Submitted.lean:19:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degreeOf_monomial_le`
+MvPolynomial.le_degreeOf_of_mem_support.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R}
+  (i : σ) {s : σ →₀ ℕ} : s ∈ p.support → s i ≤ MvPolynomial.degreeOf i p
+MvPolynomial.degreeOf_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i j : σ) [Nontrivial R] :
+  MvPolynomial.degreeOf i (MvPolynomial.X j) = if i = j then 1 else 0
+Submitted.lean:22:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degreeOf_pow`
+MvPolynomial.degreeOf_sub_le.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (i : σ) (p q : MvPolynomial σ R) :
+  MvPolynomial.degreeOf i (p - q) ≤ max (MvPolynomial.degreeOf i p) (MvPolynomial.degreeOf i q)
+MvPolynomial.degreeOf_add_le.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (f g : MvPolynomial σ R) :
+  MvPolynomial.degreeOf n (f + g) ≤ max (MvPolynomial.degreeOf n f) (MvPolynomial.degreeOf n g)
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (MvPolynomial.coeff v p)
+MvPolynomial.aeval_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (MvPolynomial.aeval g) ((MvPolynomial.monomial d) r) = (algebraMap R S₁) r * d.prod fun i k => g i ^ k
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Finsupp.prod.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [CommMonoid N] (f : α →₀ M)
+  (g : α → M → N) : N
+Finset.prod_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 1) (h₁ : a ∉ s → f a = 1) : ∏ x ∈ s, f x = f a
+Polynomial.natDegree_C_mul_le.{u} {R : Type u} [Semiring R] (a : R) (f : Polynomial R) :
+  (Polynomial.C a * f).natDegree ≤ f.natDegree
+Polynomial.natDegree_mul_le.{u} {R : Type u} [Semiring R] {p q : Polynomial R} :
+  (p * q).natDegree ≤ p.natDegree + q.natDegree
+Polynomial.natDegree_prod_le.{u, w} {R : Type u} {ι : Type w} (s : Finset ι) [CommSemiring R] (f : ι → Polynomial R) :
+  (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, (f i).natDegree
+Polynomial.natDegree_sum_le_of_forall_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] {n : ℕ}
+  (f : ι → Polynomial S) (h : ∀ i ∈ s, (f i).natDegree ≤ n) : (∑ i ∈ s, f i).natDegree ≤ n
+Polynomial.natDegree_X_pow.{u} {R : Type u} [Semiring R] [Nontrivial R] (n : ℕ) : (Polynomial.X ^ n).natDegree = n
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+AlgEquiv.symm_apply_apply.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂) (x : A₁) : e.symm (e x) = x
+[exit 1]

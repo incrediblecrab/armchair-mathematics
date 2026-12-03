@@ -1,0 +1,83 @@
+Submitted.lean:266:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:285:9: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_right₀`
+Submitted.lean:286:2: error: No goals to be solved
+Submitted.lean:305:6: error: Tactic `apply` failed: could not unify the conclusion of `Finset.prod_congr rfl`
+  Finset.prod ?m.79 ?m.76 = Finset.prod ?m.79 ?m.77
+with the goal
+  (∏ x ∈ Finset.univ.erase i, (if x = i then {j} else Finset.univ.erase j).card) *
+      (if True then {j} else Finset.univ.erase j).card =
+    ∏ _k ∈ Finset.univ.erase i, (m - 1)
+
+Note: The full type of `Finset.prod_congr rfl` is
+  (∀ x ∈ ?m.79, ?m.76 x = ?m.77 x) → Finset.prod ?m.79 ?m.76 = Finset.prod ?m.79 ?m.77
+
+n m : ℕ
+i : Fin n
+j : Fin m
+⊢ (∏ x ∈ Finset.univ.erase i, (if x = i then {j} else Finset.univ.erase j).card) *
+      (if True then {j} else Finset.univ.erase j).card =
+    ∏ _k ∈ Finset.univ.erase i, (m - 1)
+Submitted.lean:302:13: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.card_singleton, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:25: warning: This simp argument is unused:
+  Finset.card_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_pos rfl, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:48: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_pos rfl, Finset.card_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:339:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:348:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:372:43: error: linarith failed to find a contradiction
+s : ℕ
+M : ℝ := ↑(2 * (s + 1))
+hM : 0 < M
+hM2 : M = 2 * (↑s + 1)
+hBase : -2 ≤ -(1 / M)
+hs : ↑s / M ≤ 1 / 2
+a✝ : 1 + ↑s * -(1 / M) < 1 / 2
+⊢ False
+failed
+Submitted.lean:380:40: error: unsolved goals
+s : ℕ
+M : ℝ := ↑(2 * (s + 1))
+hM : 0 < M
+hM2 : M = 2 * (↑s + 1)
+hBase : -2 ≤ -(1 / M)
+hs : ↑s / M ≤ 1 / 2
+hc : ↑(2 * (s + 1) - 1) = M - 1
+⊢ M + -1 = M - 1
+Submitted.lean:411:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MvPolynomial.support_monomial_subset.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  ((MvPolynomial.monomial s) a).support ⊆ {s}
+[exit 1]

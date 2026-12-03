@@ -1,0 +1,45 @@
+Submitted.lean:161:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:161:4: warning: Unused tactic linter: `exact (fourTreeMajor s B).summable.of_norm_bounded (fourTreeDom hd s)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:163:0: warning: automatically included section variable(s) unused in theorem `Problem.fourTreeBound`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:193:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:197:8: warning: `Int.le_induction` has been deprecated: Use `Int.leInduction` instead
+Submitted.lean:240:4: error: Type mismatch: After simplification, term
+  fourTree_labels h
+    (zpow_pos
+      (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl (Nat.ble 1 4))) j)
+    hm
+    (hdiam (4 * 4 ^ j)
+      (mul_pos
+        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4)) (Eq.refl (Nat.ble 1 4)))
+        (zpow_pos
+          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))
+            (Eq.refl (Nat.ble 1 4)))
+          j)))
+ has type
+  ∃ L,
+    (∀ (x y : ↑S), (fourTreeChain (4 ^ j)) x y → L x = L y) ∧
+      ∀ (x y : ↑S), @Setoid.r (↑S) (fourTreeChain (4 * 4 ^ j)) x y → L x = L y → (fourTreeChain (4 ^ j)) x y
+but is expected to have type
+  ∃ L, (∀ (x y : ↑S), (R j) x y → L x = L y) ∧ ∀ (x y : ↑S), @Setoid.r (↑S) (R (j + 1)) x y → L x = L y → (R j) x y
+Submitted.lean:245:42: error: Function expected at
+  dist_nonneg
+but this term has type
+  0 ≤ dist ?m.301 ?m.302
+
+Note: Expected a function because this term is being applied to the argument
+  x
+Submitted.lean:259:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]

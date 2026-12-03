@@ -1,0 +1,94 @@
+Submitted.lean:96:4: error: unsolved goals
+case pos.false
+I : Type
+q : ℕ
+hq : q ≤ 6
+e : Fin q ↪ I
+x : I → Bool
+v : ℕ
+hv : v < 64
+k : Fin q
+hm : ∀ (w : ℕ), e k ∈ Finset.map e (s2MaskBits q w) ↔ w.testBit ↑k = true
+hb : (v ^^^ 2 ^ ↑k).testBit ↑k = if ↑k = ↑k then !v.testBit ↑k else v.testBit ↑k
+h : v.testBit ↑k = false
+⊢ (if k ∈ s2MaskBits q (v ^^^ 2 ^ ↑k) then !x (e k) else x (e k)) = !if k ∈ s2MaskBits q v then !x (e k) else x (e k)
+
+case pos.true
+I : Type
+q : ℕ
+hq : q ≤ 6
+e : Fin q ↪ I
+x : I → Bool
+v : ℕ
+hv : v < 64
+k : Fin q
+hm : ∀ (w : ℕ), e k ∈ Finset.map e (s2MaskBits q w) ↔ w.testBit ↑k = true
+hb : (v ^^^ 2 ^ ↑k).testBit ↑k = if ↑k = ↑k then !v.testBit ↑k else v.testBit ↑k
+h : v.testBit ↑k = true
+⊢ (if k ∈ s2MaskBits q (v ^^^ 2 ^ ↑k) then !x (e k) else x (e k)) = !if k ∈ s2MaskBits q v then !x (e k) else x (e k)
+Submitted.lean:98:4: error: unsolved goals
+case neg
+I : Type
+q : ℕ
+hq : q ≤ 6
+e : Fin q ↪ I
+x : I → Bool
+v : ℕ
+hv : v < 64
+k t : Fin q
+hm : ∀ (w : ℕ), e t ∈ Finset.map e (s2MaskBits q w) ↔ w.testBit ↑t = true
+hb : (v ^^^ 2 ^ ↑k).testBit ↑t = if ↑t = ↑k then !v.testBit ↑t else v.testBit ↑t
+ht : ¬t = k
+hval : ↑t ≠ ↑k
+he : e t ≠ e k
+⊢ (if t ∈ s2MaskBits q (v ^^^ 2 ^ ↑k) then !x (e t) else x (e t)) = if t ∈ s2MaskBits q v then !x (e t) else x (e t)
+Submitted.lean:97:61: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hb, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:97:65: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hm, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:97:69: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hm, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:100:31: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hb, hval, he, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:100:35: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hm, hval, he, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:100:39: warning: This simp argument is unused:
+  hval
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hm, hb, he, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:100:49: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, hm, hb, hval, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

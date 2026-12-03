@@ -1,0 +1,33 @@
+Submitted.lean:36:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.212 / Z * Z
+in the target expression
+  Real.log D * Z - Real.log Z * Z ≤ (D / Z - 1) * Z
+
+D Z K : ℝ
+m : ℕ
+hD : 1 ≤ D
+hZ : 1 ≤ Z
+hsize : Z ≤ 2 ^ m
+hmean : ↑m * Z ≤ 12 * K
+hpD : 0 < D
+hpZ : 0 < Z
+hlZ : Real.log Z ≤ ↑m
+ht : Real.log D - Real.log Z ≤ D / Z - 1
+ha : Real.log D * Z - Real.log Z * Z ≤ (D / Z - 1) * Z
+⊢ (1 + Z) * Real.log D ≤ 24 * (D + K)
+Submitted.lean:71:64: error: unsolved goals
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+G : SimpleGraph V
+v : V
+N o t : Finset V
+⊢ Independent G t → (t \ insert v N = o ↔ t \ insert v N = o)
+Submitted.lean:84:18: warning: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

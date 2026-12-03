@@ -1,0 +1,23 @@
+Submitted.lean:86:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Real.sin (Real.arcsin (x / r))
+in the target expression
+  (fun s => r * Real.sin s) (Real.arcsin (x / r)) = x
+
+case mpr.refine_3
+r : ℝ
+hr : 0 < r
+x : ℝ
+hx : x ∈ Ioo (-r) r
+hl : -1 < x / r
+hu : x / r < 1
+hsin : Real.sin (Real.arcsin (x / r)) = x / r
+⊢ (fun s => r * Real.sin s) (Real.arcsin (x / r)) = x
+MeasureTheory.integral_image_eq_integral_abs_deriv_smul.{u_1} {F : Type u_1} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {s : Set ℝ} {f f' : ℝ → ℝ} (hs : MeasurableSet s) (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (hf : InjOn f s)
+  (g : ℝ → F) : ∫ (x : ℝ) in f '' s, g x = ∫ (x : ℝ) in s, |f' x| • g (f x)
+MeasureTheory.lintegral_image_eq_lintegral_abs_deriv_mul {s : Set ℝ} {f f' : ℝ → ℝ} (hs : MeasurableSet s)
+  (hf' : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (hf : InjOn f s) (g : ℝ → ENNReal) :
+  ∫⁻ (x : ℝ) in f '' s, g x = ∫⁻ (x : ℝ) in s, ENNReal.ofReal |f' x| * g (f x)
+Real.strictMonoOn_sin : StrictMonoOn Real.sin (Icc (-(Real.pi / 2)) (Real.pi / 2))
+Real.volume_Ioo {a b : ℝ} : volume (Ioo a b) = ENNReal.ofReal (b - a)
+[exit 1]

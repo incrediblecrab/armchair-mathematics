@@ -1,0 +1,9 @@
+Polynomial.natDegree_le_of_dvd.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : Polynomial R} (h1 : p ∣ q)
+  (h2 : q ≠ 0) : p.natDegree ≤ q.natDegree
+Polynomial.natDegree_derivative_lt.{u} {R : Type u} [Semiring R] {p : Polynomial R} (hp : p.natDegree ≠ 0) :
+  (Polynomial.derivative p).natDegree < p.natDegree
+Polynomial.derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [IsAddTorsionFree R] :
+  Polynomial.derivative p = 0 ↔ p.natDegree = 0
+Polynomial.derivative_pow.{u} {R : Type u} [CommSemiring R] (p : Polynomial R) (n : ℕ) :
+  Polynomial.derivative (p ^ n) = Polynomial.C ↑n * p ^ (n - 1) * Polynomial.derivative p
+[exit 0]

@@ -1,0 +1,51 @@
+Submitted.lean:35:39: error: unsolved goals
+case e'_3
+s : ℤ
+B : ℝ
+hg : HasSum (fun n => (1 / 4) ^ n) (1 - 1 / 4)⁻¹
+⊢ Real.instAddCommMonoid =
+    CommRing.toNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+Submitted.lean:44:0: warning: automatically included section variable(s) unused in theorem `Problem.fourTreeDom`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:54:29: error: Application type mismatch: The argument
+  HasSum.summable (fourTreeMajor s B)
+has type
+  Summable fun n => 4 ^ s * B * (1 / 4) ^ n
+but is expected to have type
+  ∀ (i : ?m.16), ‖?m.20 i‖ ≤ ?m.21 i
+in the application
+  Summable.of_norm_bounded ?m.22 (HasSum.summable (fourTreeMajor s B))
+Submitted.lean:86:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Int.exists_greatest_of_bdd {P : ℤ → Prop} (Hbdd : ∃ b, ∀ (z : ℤ), P z → z ≤ b) (Hinh : ∃ z, P z) :
+  ∃ ub, P ub ∧ ∀ (z : ℤ), P z → z ≤ ub
+Int.le_induction.{u_1} {m : ℤ} {motive : (n : ℤ) → m ≤ n → Sort u_1} (base : motive m ⋯)
+  (succ : (n : ℤ) → (hmn : m ≤ n) → motive n hmn → motive (n + 1) ⋯) (n : ℤ) (hmn : m ≤ n) : motive n hmn
+Submitted.lean:92:7: error(lean.unknownIdentifier): Unknown identifier `exists_int_pow_near`
+exists_mem_Ico_zpow.{u_4} {K : Type u_4} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {x y : K}
+  [ExistsAddOfLE K] (hx : 0 < x) (hy : 1 < y) : ∃ n, x ∈ Set.Ico (y ^ n) (y ^ (n + 1))
+zpow_le_zpow_right₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [PosMulReflectLT G₀] {a : G₀}
+  [ZeroLEOneClass G₀] {m n : ℤ} (ha : 1 ≤ a) (hmn : m ≤ n) : a ^ m ≤ a ^ n
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown identifier `exists_lt_zpow`
+Submitted.lean:96:7: error(lean.unknownIdentifier): Unknown identifier `exists_zpow_lt`
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+Orthonormal.inner_eq_zero.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} {v : ι → E} {i j : ι} (h : Orthonormal 𝕜 v) (hij : i ≠ j) :
+  inner 𝕜 (v i) (v j) = 0
+norm_sub_sq_real.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * inner ℝ x y + ‖y‖ ^ 2
+real_inner_self_eq_norm_sq.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x : F) :
+  inner ℝ x x = ‖x‖ ^ 2
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+EuclideanSpace.dist_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x y : EuclideanSpace 𝕜 n) :
+  dist x y = √(∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2)
+Submitted.lean:103:7: error(lean.unknownIdentifier): Unknown identifier `dist_triangle_sub_left`
+norm_sub_norm_le.{u_5} {E : Type u_5} [SeminormedAddCommGroup E] (a b : E) : ‖a‖ - ‖b‖ ≤ ‖a - b‖
+[exit 1]

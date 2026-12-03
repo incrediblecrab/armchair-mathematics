@@ -1,0 +1,18 @@
+Submitted.lean:170:11: warning: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+Submitted.lean:170:49: error: `simp` made no progress
+LinearMap.exists_leftInverse_of_injective.{u_3, u_4, u_5} {K : Type u_3} {V : Type u_4} {V' : Type u_5} [DivisionRing K]
+  [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V'] (f : V →ₗ[K] V') (hf_inj : f.ker = ⊥) :
+  ∃ g, g ∘ₗ f = LinearMap.id
+Submodule.linearProjOfIsCompl_apply_left.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (h : IsCompl p q) (x : ↥p) : (p.projectionOnto q h) ↑x = x
+TensorProduct.map_tmul.{u_1, u_2, u_7, u_8, u_12, u_14} {R : Type u_1} {R₂ : Type u_2} [CommSemiring R]
+  [CommSemiring R₂] {σ₁₂ : R →+* R₂} {M : Type u_7} {N : Type u_8} {M₂ : Type u_12} {N₂ : Type u_14} [AddCommMonoid M]
+  [AddCommMonoid N] [AddCommMonoid M₂] [AddCommMonoid N₂] [Module R M] [Module R N] [Module R₂ M₂] [Module R₂ N₂]
+  (f : M →ₛₗ[σ₁₂] M₂) (g : N →ₛₗ[σ₁₂] N₂) (m : M) (n : N) : (TensorProduct.map f g) (m ⊗ₜ[R] n) = f m ⊗ₜ[R₂] g n
+LinearMap.mul'_apply.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommSemiring R] [NonUnitalNonAssocSemiring A]
+  [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] {a b : A} : (LinearMap.mul' R A) (a ⊗ₜ[R] b) = a * b
+Algebra.TensorProduct.tmul_mul_tmul.{uR, uA, uB} {R : Type uR} {A : Type uA} {B : Type uB} [CommSemiring R]
+  [NonUnitalNonAssocSemiring A] [Module R A] [SMulCommClass R A A] [IsScalarTower R A A] [NonUnitalNonAssocSemiring B]
+  [Module R B] [SMulCommClass R B B] [IsScalarTower R B B] (a₁ a₂ : A) (b₁ b₂ : B) :
+  a₁ ⊗ₜ[R] b₁ * a₂ ⊗ₜ[R] b₂ = (a₁ * a₂) ⊗ₜ[R] (b₁ * b₂)
+[exit 1]

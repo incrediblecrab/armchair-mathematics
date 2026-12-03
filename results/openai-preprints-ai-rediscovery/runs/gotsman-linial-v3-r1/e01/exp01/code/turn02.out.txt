@@ -1,0 +1,50 @@
+Submitted.lean:80:88: error: unsolved goals
+n m : ℕ
+h : Fin n → Fin m
+a : Cube n
+s : Fin n →₀ ℕ
+c : ℝ
+y : Cube m
+he : ((Finsupp.mapDomain h s).prod fun j e => cubeCoord y j ^ e) = s.prod fun i e => cubeCoord y (h i) ^ e
+⊢ c *
+      ((∏ x ∈ s.support, (-cubeCoord a x) ^ s x) *
+        ∏ x ∈ (bucketRed (Finsupp.mapDomain h s)).support, cubeCoord y x ^ (bucketRed (Finsupp.mapDomain h s)) x) =
+    c * ((∏ x ∈ s.support, (-cubeCoord a x) ^ s x) * ∏ x ∈ s.support, cubeCoord y (h x) ^ s x)
+Submitted.lean:84:53: warning: This simp argument is unused:
+  bucketRed_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bucketTerm, MvPolynomial.eval_monomial, he, bucket_coord, mul_pow, Finsupp.prod,
+    Finset.prod_mul_distrib, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:84:69: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bucketTerm, MvPolynomial.eval_monomial, bucketRed_prod, bucket_coord, mul_pow, Finsupp.prod,
+    Finset.prod_mul_distrib, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:108:2: error: failed to synthesize
+  CommSemiring ?R
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:131:4: error: `simp` made no progress
+Fintype.mem_piFinset.{u_1, u_4} {α : Type u_1} [DecidableEq α] [Fintype α] {δ : α → Type u_4}
+  {t : (a : α) → Finset (δ a)} {f : (a : α) → δ a} : f ∈ Fintype.piFinset t ↔ ∀ (a : α), f a ∈ t a
+Finset.prod_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+Finset.prod_ite_eq.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if a = x then b x else 1) = if a ∈ s then b a else 1
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.card_erase_of_mem.{u_1} {α : Type u_1} {s : Finset α} {a : α} [DecidableEq α] :
+  a ∈ s → (s.erase a).card = s.card - 1
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+[exit 1]

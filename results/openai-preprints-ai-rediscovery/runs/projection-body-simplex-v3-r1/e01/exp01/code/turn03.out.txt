@@ -1,0 +1,41 @@
+Submitted.lean:43:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Measure.map ⇑e.toHomeomorph.toMeasurableEquiv ?μ) ?s
+in the target expression
+  (Measure.map (⇑e) volume) (⇑e '' s) = volume s
+
+V : Type u_1
+inst✝⁴ : NormedAddCommGroup V
+inst✝³ : InnerProductSpace ℝ V
+inst✝² : MeasurableSpace V
+inst✝¹ : BorelSpace V
+inst✝ : FiniteDimensional ℝ V
+s : Set V
+e : V ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V)) := (stdOrthonormalBasis ℝ V).repr
+⊢ (Measure.map (⇑e) volume) (⇑e '' s) = volume s
+IsCompact.exists_isLeast.{u_2} {α : Type u_2} [LinearOrder α] [TopologicalSpace α] [ClosedIicTopology α] {s : Set α}
+  (hs : IsCompact s) (ne_s : s.Nonempty) : ∃ x, IsLeast s x
+IsCompact.exists_isGreatest.{u_2} {α : Type u_2} [LinearOrder α] [TopologicalSpace α] [ClosedIciTopology α] {s : Set α}
+  (hs : IsCompact s) (ne_s : s.Nonempty) : ∃ x, IsGreatest s x
+Convex.ordConnected.{u_1} {𝕜 : Type u_1} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {s : Set 𝕜} :
+  Convex 𝕜 s → s.OrdConnected
+Set.OrdConnected.out.{u_1} {α : Type u_1} [Preorder α] {s : Set α} (h : s.OrdConnected) ⦃x : α⦄ :
+  x ∈ s → ∀ ⦃y : α⦄, y ∈ s → Icc x y ⊆ s
+Set.Icc_add_Icc.{u_1} {α : Type u_1} [AddCommMonoid α] [LinearOrder α] [IsOrderedAddMonoid α] [AddLeftReflectLE α]
+  [ExistsAddOfLE α] {a b c d : α} (hab : a ≤ b) (hcd : c ≤ d) : Icc a b + Icc c d = Icc (a + c) (b + d)
+Submitted.lean:72:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.preimage`
+Topology.IsClosedEmbedding.isCompact_preimage.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (hf : Topology.IsClosedEmbedding f) {K : Set Y} (hK : IsCompact K) : IsCompact (f ⁻¹' K)
+Set.image_prod.{u_1, u_3, u_5} {α : Type u_1} {β : Type u_3} {γ : Type u_5} (f : α → β → γ) {s : Set α} {t : Set β} :
+  (fun x => f x.1 x.2) '' s ×ˢ t = image2 f s t
+IsCompact.add.{u_4} {N : Type u_4} [TopologicalSpace N] [Add N] [ContinuousAdd N] {s t : Set N} (hs : IsCompact s)
+  (ht : IsCompact t) : IsCompact (s + t)
+Submitted.lean:76:7: error(lean.unknownIdentifier): Unknown constant `Convex.preimage`
+MeasureTheory.lintegral_add_left.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hf : Measurable f) (g : α → ENNReal) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ENNReal) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+Submitted.lean:79:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurable_measure_prodMk_left`
+Submitted.lean:80:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.toSpanSingleton`
+LinearIsometry.toSpanSingleton.{u_1, u_4} (𝕜 : Type u_1) (E : Type u_4) [SeminormedAddCommGroup E]
+  [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] {v : E} (hv : ‖v‖ = 1) : 𝕜 →ₗᵢ[𝕜] E
+[exit 1]

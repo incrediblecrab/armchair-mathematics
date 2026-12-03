@@ -1,0 +1,25 @@
+Submitted.lean:104:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ e ∈ quint12Pairs, ∑ a ∈ qs, if e ∈ Finset.powersetCard 2 (id a) then 1 else 0
+in the target expression
+  Nat.choose 9 2 * 5 ≤
+    (∑ x ∈ quint12Pairs, ∑ q ∈ qs, if x ∈ Finset.powersetCard 2 q then 1 else 0) +
+      ∑ x ∈ quint12Pairs, ∑ t ∈ ts, if x ∈ Finset.powersetCard 2 tᶜ then 1 else 0
+
+ts qs : Finset (Finset (Fin 12))
+ht : ∀ t ∈ ts, t.card = 3
+hq : ∀ q ∈ qs, q.card = 4
+hm : ∀ e ∈ quint12Pairs, 5 ∣ quint12Load ts qs e
+t : Finset (Fin 12)
+htm : t ∈ ts
+hc : ∀ a ∈ ts, aᶜ.card = 9
+lower : ∀ e ∈ quint12Pairs, (if e ∈ Finset.powersetCard 2 tᶜ then 5 else 0) ≤ quint12Load ts qs e
+count :
+  ∀ (A : Finset (Finset (Fin 12))) (g : Finset (Fin 12) → Finset (Fin 12)) (k : ℕ),
+    (∀ a ∈ A, (g a).card = k) →
+      (∑ e ∈ quint12Pairs, ∑ a ∈ A, if e ∈ Finset.powersetCard 2 (g a) then 1 else 0) = A.card * k.choose 2
+hl :
+  Nat.choose 9 2 * 5 ≤
+    (∑ x ∈ quint12Pairs, ∑ q ∈ qs, if x ∈ Finset.powersetCard 2 q then 1 else 0) +
+      ∑ x ∈ quint12Pairs, ∑ t ∈ ts, if x ∈ Finset.powersetCard 2 tᶜ then 1 else 0
+⊢ 180 ≤ qs.card * 6 + ts.card * 36
+[exit 1]

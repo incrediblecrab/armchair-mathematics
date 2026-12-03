@@ -1,0 +1,49 @@
+Submitted.lean:145:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SDiff (Finset I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:206:15: error: unsolved goals
+I : Type u_1
+W : Type u_2
+R : Type u_3
+inst✝³ : Fintype I
+inst✝² : CommRing R
+inst✝¹ : IsDomain R
+inst✝ : Algebra ℂ R
+N : W → R
+z : W
+Y Z A : I → R
+hnz : N z ≠ 0
+hz : ∏ i, Z i = N z
+hA : ∀ (i : I), A i * Z i = Y i * N z
+h : ∀ (t : ℂ), ∏ i, (t • Y i + Z i) ∈ normSpan N 1
+k : ℕ
+hh : N z ^ k * ∑ s ∈ Finset.powersetCard (k + 1) Finset.univ, (∏ i ∈ s, Y i) * ∏ i ∈ sorry, Z i ∈ normSpan N (k + 1)
+s : Finset I
+hs : s ∈ Finset.powersetCard (k + 1) Finset.univ
+hc : s.card = k + 1
+hd : (∏ x ∈ Finset.univ \ s, Z x) * ∏ x ∈ s, Z x = N z
+⊢ (∏ i ∈ s, Y i) * N z * N z ^ k * ∏ i ∈ Finset.univ \ s, Z i = (∏ i ∈ s, Y i) * N z * N z ^ k * ∏ i ∈ sorry, Z i
+Finset.HasAntidiagonal.mem_antidiagonal.{u_1} {A : Type u_1} {inst✝ : AddMonoid A} [self : Finset.HasAntidiagonal A]
+  {n : A} {a : A × A} : a ∈ Finset.HasAntidiagonal.antidiagonal n ↔ a.1 + a.2 = n
+add_pow.{u_1} {R : Type u_1} [CommSemiring R] (x y : R) (n : ℕ) :
+  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Submitted.lean:212:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.esymm_card`
+Submitted.lean:213:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.esymm_eq_prod`
+Submitted.lean:214:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.esymm_eq_mul_psum`
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+[exit 1]

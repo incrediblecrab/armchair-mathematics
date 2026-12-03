@@ -1,0 +1,20 @@
+Submitted.lean:53:2: error: found a proof, but the corresponding tactic failed:
+  (expose_names; exact Finset.prod_pow_eq_pow_sum Finset.univ (fun i => N ^ ↑i * v i) Polynomial.X)
+
+It may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.
+MvPolynomial.le_degreeOf_of_mem_support.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R}
+  (i : σ) {s : σ →₀ ℕ} : s ∈ p.support → s i ≤ MvPolynomial.degreeOf i p
+Polynomial.finset_sum_coeff.{u, u_1} {R : Type u} [Semiring R] {ι : Type u_1} (s : Finset ι) (f : ι → Polynomial R)
+  (n : ℕ) : (∑ b ∈ s, f b).coeff n = ∑ b ∈ s, (f b).coeff n
+MvPolynomial.coeff_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
+  MvPolynomial.coeff m (MvPolynomial.C a) = if 0 = m then a else 0
+Polynomial.derivative_X_pow.{u} {R : Type u} [Semiring R] (n : ℕ) :
+  Polynomial.derivative (Polynomial.X ^ n) = Polynomial.C ↑n * Polynomial.X ^ (n - 1)
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (MvPolynomial.pderiv i) (MvPolynomial.X j) = Pi.single i 1 j
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (MvPolynomial.X i) = g (MvPolynomial.X i)) : f = g
+[exit 1]

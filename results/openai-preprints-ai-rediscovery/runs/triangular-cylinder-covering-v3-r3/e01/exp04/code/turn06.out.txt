@@ -1,0 +1,112 @@
+convexHull_insert.{u_2, u_3} {𝕜 : Type u_2} {E : Type u_3} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] {s : Set E} {x : E} (hs : s.Nonempty) :
+  (convexHull 𝕜) (insert x s) = convexJoin 𝕜 {x} ((convexHull 𝕜) s)
+convexHull_pair.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+  [IsOrderedRing 𝕜] (x y : E) : (convexHull 𝕜) {x, y} = segment 𝕜 x y
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown identifier `convexHull_triple`
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `Convex.convexHull_subset`
+convexHull_min.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+  {s t : Set E} : s ⊆ t → Convex 𝕜 t → (convexHull 𝕜) s ⊆ t
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `Convex.union`
+convexHull_union.{u_2, u_3} {𝕜 : Type u_2} {E : Type u_3} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] {s t : Set E} (hs : s.Nonempty) (ht : t.Nonempty) :
+  (convexHull 𝕜) (s ∪ t) = convexJoin 𝕜 ((convexHull 𝕜) s) ((convexHull 𝕜) t)
+convexHull_eq.{u_1, u_3} {R : Type u_1} {E : Type u_3} [Field R] [AddCommGroup E] [Module R E] [LinearOrder R]
+  [IsStrictOrderedRing R] (s : Set E) :
+  (convexHull R) s = {x | ∃ ι t w z, (∀ i ∈ t, 0 ≤ w i) ∧ ∑ i ∈ t, w i = 1 ∧ (∀ i ∈ t, z i ∈ s) ∧ t.centerMass w z = x}
+Convex.affine_image.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Ring 𝕜] [PartialOrder 𝕜]
+  [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} (f : E →ᵃ[𝕜] F) (hs : Convex 𝕜 s) :
+  Convex 𝕜 (⇑f '' s)
+Submitted.lean:52:7: error(lean.unknownIdentifier): Unknown identifier `convexHull_subset_iff`
+AffineMap.image_convexHull.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Ring 𝕜] [PartialOrder 𝕜]
+  [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] (f : E →ᵃ[𝕜] F) (s : Set E) :
+  ⇑f '' (convexHull 𝕜) s = (convexHull 𝕜) (⇑f '' s)
+AffineMap.lineMap_apply.{u_1, u_2, u_3} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} [Ring k] [AddCommGroup V1]
+  [Module k V1] [AddTorsor V1 P1] (p₀ p₁ : P1) (c : k) : (AffineMap.lineMap p₀ p₁) c = c • (p₁ -ᵥ p₀) +ᵥ p₀
+MeasureTheory.measure_union_le.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} (s t : Set α) : μ (s ∪ t) ≤ μ s + μ t
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.convexHull`
+Set.Finite.isCompact_convexHull.{u_3, u_4} {E : Type u_3} (𝕜 : Type u_4) [Field 𝕜] [LinearOrder 𝕜]
+  [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderClosedTopology 𝕜] [CompactIccSpace 𝕜] [ContinuousAdd 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {s : Set E}
+  (hs : s.Finite) : IsCompact ((convexHull 𝕜) s)
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `Convex.combo_mem`
+Convex.add_smul_mem.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Ring 𝕜] [PartialOrder 𝕜] [AddCommGroup E] [Module 𝕜 E]
+  {s : Set E} [AddRightMono 𝕜] (hs : Convex 𝕜 s) {x y : E} (hx : x ∈ s) (hy : x + y ∈ s) {t : 𝕜} (ht : t ∈ Icc 0 1) :
+  x + t • y ∈ s
+Convex.openSegment_subset.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E]
+  [SMul 𝕜 E] {s : Set E} (h : Convex 𝕜 s) {x y : E} (hx : x ∈ s) (hy : y ∈ s) : openSegment 𝕜 x y ⊆ s
+EuclideanSpace.single_apply.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜)
+  (j : ι) : (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.ext`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown constant `WithLp.ext`
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.equiv_apply`
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.orthonormalBasis`
+EuclideanSpace.inner_single_left.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] [Fintype ι] (i : ι)
+  (a : 𝕜) (v : EuclideanSpace 𝕜 ι) : inner 𝕜 (EuclideanSpace.single i a) v = (starRingEnd 𝕜) a * v.ofLp i
+PiLp.norm_eq_of_L2.{u_2, u_4} {ι : Type u_2} {β : ι → Type u_4} [Fintype ι] [(i : ι) → SeminormedAddCommGroup (β i)]
+  (x : PiLp 2 β) : ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+EuclideanSpace.dist_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x y : EuclideanSpace 𝕜 n) :
+  dist x y = √(∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2)
+WithLp.toLp.{u_1} (p : ENNReal) {V : Type u_1} (ofLp : V) : WithLp p V
+WithLp.ofLp_toLp.{u_4} (p : ENNReal) {V : Type u_4} (x : V) : (WithLp.toLp p x).ofLp = x
+EuclideanSpace.volume_ball.{u_1} (ι : Type u_1) [Nonempty ι] [Fintype ι] (x : EuclideanSpace ℝ ι) (r : ℝ) :
+  volume (Metric.ball x r) =
+    ENNReal.ofReal r ^ Fintype.card ι *
+      ENNReal.ofReal (√Real.pi ^ Fintype.card ι / Real.Gamma (↑(Fintype.card ι) / 2 + 1))
+Metric.measure_ball_pos.{u_1} {X : Type u_1} [PseudoMetricSpace X] {m : MeasurableSpace X} (μ : Measure X)
+  [μ.IsOpenPosMeasure] (x : X) {r : ℝ} (hr : 0 < r) : 0 < μ (Metric.ball x r)
+Metric.isOpen_ball.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {ε : ℝ} : IsOpen (Metric.ball x ε)
+IsOpen.measure_pos.{u_1} {X : Type u_1} [TopologicalSpace X] {m : MeasurableSpace X} (μ : Measure X)
+  [μ.IsOpenPosMeasure] {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U
+interior_convexHull_nonempty_iff_affineSpan_eq_top.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {s : Set V} : (interior ((convexHull ℝ) s)).Nonempty ↔ affineSpan ℝ s = ⊤
+Submitted.lean:79:7: error(lean.unknownIdentifier): Unknown constant `AffineIndependent.interior_convexHull_nonempty`
+Submitted.lean:80:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_pos_of_nonempty_interior`
+LinearMap.ker_eq_bot.{u_1, u_2, u_5, u_7} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_7} [Ring R]
+  [Ring R₂] [AddCommGroup M] [AddCommGroup M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ Function.Injective ⇑f
+AffineMap.comp_linear.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} {V2 : Type u_4}
+  {P2 : Type u_5} {V3 : Type u_6} {P3 : Type u_7} [Ring k] [AddCommGroup V1] [Module k V1] [AddTorsor V1 P1]
+  [AddCommGroup V2] [Module k V2] [AddTorsor V2 P2] [AddCommGroup V3] [Module k V3] [AddTorsor V3 P3] (f : P2 →ᵃ[k] P3)
+  (g : P1 →ᵃ[k] P2) : (f.comp g).linear = f.linear ∘ₗ g.linear
+AffineMap.map_midpoint.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {V : Type u_2} {V' : Type u_3} {P : Type u_4}
+  {P' : Type u_5} [Ring R] [Invertible 2] [AddCommGroup V] [Module R V] [AddTorsor V P] [AddCommGroup V'] [Module R V']
+  [AddTorsor V' P'] (f : P →ᵃ[R] P') (a b : P) : f (midpoint R a b) = midpoint R (f a) (f b)
+Submitted.lean:84:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.map_midpoint`
+LinearMap.sub_apply.{u_2, u_3, u_8, u_12} {R₁ : Type u_2} {R₂ : Type u_3} {M : Type u_8} {N₂ : Type u_12} [Semiring R₁]
+  [Semiring R₂] [AddCommMonoid M] [AddCommGroup N₂] [Module R₁ M] [Module R₂ N₂] {σ₁₂ : R₁ →+* R₂} (f g : M →ₛₗ[σ₁₂] N₂)
+  (x : M) : (f - g) x = f x - g x
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Convex.isCompact_closedBall`
+convex_convexHull.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+  (s : Set E) : Convex 𝕜 ((convexHull 𝕜) s)
+LinearIsometryEquiv.ofBounds.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {E : Type u_5} {E₂ : Type u_6}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗ[σ₁₂] E₂)
+  (h₁ : ∀ (x : E), ‖e x‖ ≤ ‖x‖) (h₂ : ∀ (y : E₂), ‖e.symm y‖ ≤ ‖y‖) : E ≃ₛₗᵢ[σ₁₂] E₂
+LinearIsometryEquiv.piLpCongrRight.{u_1, u_2, u_3, u_4} (p : ENNReal) {𝕜 : Type u_1} {ι : Type u_2} {α : ι → Type u_3}
+  {β : ι → Type u_4} [hp : Fact (1 ≤ p)] [Fintype ι] [Semiring 𝕜] [(i : ι) → SeminormedAddCommGroup (α i)]
+  [(i : ι) → SeminormedAddCommGroup (β i)] [(i : ι) → Module 𝕜 (α i)] [(i : ι) → Module 𝕜 (β i)]
+  (e : (i : ι) → α i ≃ₗᵢ[𝕜] β i) : PiLp p α ≃ₗᵢ[𝕜] PiLp p β
+LinearIsometryEquiv.neg.{u_1, u_5} (R : Type u_1) {E : Type u_5} [Semiring R] [SeminormedAddCommGroup E] [Module R E] :
+  E ≃ₗᵢ[R] E
+isometry_neg.{v} {G : Type v} [AddGroup G] [PseudoEMetricSpace G] [IsIsometricVAdd G G] [IsIsometricVAdd Gᵃᵒᵖ G] :
+  Isometry Neg.neg
+convex_halfSpace_le.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
+  [PosSMulMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | f w ≤ r}
+convex_halfSpace_ge.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [Module 𝕜 β]
+  [PosSMulMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | r ≤ f w}
+Convex.inter.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [SMul 𝕜 E]
+  {s t : Set E} (hs : Convex 𝕜 s) (ht : Convex 𝕜 t) : Convex 𝕜 (s ∩ t)
+Set.image_insert_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {a : α} {s : Set α} :
+  f '' insert a s = insert (f a) (f '' s)
+Set.image_singleton.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} {a : α} : f '' {a} = {f a}
+ENNReal.toReal_le_of_le_ofReal {a : ENNReal} {b : ℝ} (hb : 0 ≤ b) (h : a ≤ ENNReal.ofReal b) : a.toReal ≤ b
+[exit 1]

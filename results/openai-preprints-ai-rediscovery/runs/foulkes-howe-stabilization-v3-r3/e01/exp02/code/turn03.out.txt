@@ -1,0 +1,22 @@
+Submitted.lean:90:33: error: unexpected token ')'; expected ':'
+MultilinearMap.ext_of_span_eq_top.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {ι : Type u_2} [Finite ι] {M : ι → Type u_3}
+  {N : Type u_4} {γ : ι → Type u_5} [CommSemiring R] [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)]
+  [AddCommMonoid N] [Module R N] {g : ⦃i : ι⦄ → γ i → M i} (hg : ∀ (i : ι), Submodule.span R (Set.range g) = ⊤)
+  {φ φ' : MultilinearMap R M N} (h : ∀ (j : (i : ι) → γ i), (φ fun i => g (j i)) = φ' fun i => g (j i)) : φ = φ'
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.ext_of_span_eq_top'`
+Submitted.lean:144:7: error(lean.unknownIdentifier): Unknown constant `Submodule.span_range_eq_top_iff`
+Finsupp.mem_span_range_iff_exists_finsupp.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} {R : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} {x : M} :
+  x ∈ Submodule.span R (Set.range v) ↔ ∃ c, (c.sum fun i a => a • v i) = x
+Submitted.lean:146:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.total_apply`
+Submitted.lean:147:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.sum_C_mul_X_eq`
+Submitted.lean:148:7: error(lean.unknownIdentifier): Unknown constant `Submodule.dualAnnihilator_dualCoannihilator`
+Submitted.lean:149:7: error(lean.unknownIdentifier): Unknown constant `Module.Dual.eq_zero_of_forall_dual_apply_eq_zero`
+Submodule.mkQ.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] (p : Submodule R M) :
+  M →ₗ[R] M ⧸ p
+Polynomial.coeff_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (f : R →+* S)
+  (n : ℕ) : (Polynomial.map f p).coeff n = f (p.coeff n)
+Submitted.lean:152:7: error(lean.unknownIdentifier): Unknown constant `Function.Bijective.of_finite`
+Equiv.Perm.sum_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∑ x ∈ s, f (σ x) = ∑ x ∈ s, f x
+[exit 1]

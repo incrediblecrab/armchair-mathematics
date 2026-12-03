@@ -1,0 +1,60 @@
+Submitted.lean:112:10: warning: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+Submitted.lean:119:65: error: unsolved goals
+a b : ℕ
+h :
+  let L := fun i w => ∑ t, MvPolynomial.C (w t) * MvPolynomial.X (i, t);
+  let N := fun w => ∏ i, L i w;
+  ∑ σ, ∏ i, MvPolynomial.X (i, σ i) ^ b ∈ Submodule.span ℂ (Set.range fun w => ∏ j, N (w j))
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V)
+hμ : IsCanonicalMap a b V μ
+v : Fin a → V
+A : Type u := SymmetricAlgebra ℂ V
+inc : Fin a → A →ₐ[ℂ] PiTensorProduct ℂ fun i => A := fun i => PiTensorProduct.singleAlgHom i
+ev : MvPolynomial (Fin a × Fin a) ℂ →ₐ[ℂ] PiTensorProduct ℂ fun i => A :=
+  MvPolynomial.aeval fun p => (inc p.1) ((SymmetricAlgebra.ι ℂ V) (v p.2))
+q : Submodule ℂ (SymmetricAlgebra ℂ V)
+hq : IsCompl (symPowSubmodule b V) q
+pr : SymmetricAlgebra ℂ V →ₗ[ℂ] ↥(symPowSubmodule b V) := (symPowSubmodule b V).projectionOnto q hq
+fold : (PiTensorProduct ℂ fun i => SymmetricAlgebra ℂ V) →ₗ[ℂ] SymPow a (SymPow b V) :=
+  PiTensorProduct.lift ((smMulti a (SymPow b V)).compLinearMap fun x => pr)
+F : MvPolynomial (Fin a × Fin a) ℂ →ₗ[ℂ] SymPow a (SymPow b V) := fold ∘ₗ ev.toLinearMap
+hp :
+  ∀ (z : Fin a → Fin b → V),
+    fold (∏ i, (inc i) (symMonomialRaw b V (z i))) = symMonomial a (SymPow b V) fun i => symMonomial b V (z i)
+L : Fin a → (Fin a → ℂ) → MvPolynomial (Fin a × Fin a) ℂ := fun i w => ∑ t, MvPolynomial.C (w t) * MvPolynomial.X (i, t)
+w : Fin b → Fin a → ℂ
+y : Fin b → V := fun j => ∑ t, w j t • v t
+j : Fin b
+i : Fin a
+⊢ ∑ x, (algebraMap ℂ (PiTensorProduct ℂ fun i => A)) (w j x) * (inc i) ((SymmetricAlgebra.ι ℂ V) (v x)) =
+    ∑ x, (inc i) ((algebraMap ℂ (SymmetricAlgebra ℂ V)) (w j x)) * (inc i) ((SymmetricAlgebra.ι ℂ V) (v x))
+Submitted.lean:146:22: error: Application type mismatch: The argument
+  fun i => (SymmetricAlgebra.ι ℂ (SymPow b V)) (symMonomial b V fun x => v i)
+has type
+  Fin a → SymmetricAlgebra ℂ (SymPow b V)
+of sort `Type u` but is expected to have type
+  Finset (Fin a)
+of sort `Type` in the application
+  Equiv.Perm.prod_comp σ fun i => (SymmetricAlgebra.ι ℂ (SymPow b V)) (symMonomial b V fun x => v i)
+Submitted.lean:174:4: error: Invalid alternative name `H`: Expected `a._@._internal._hyg.0`
+Submitted.lean:173:4: error: Alternative `a._@._internal._hyg.0` has not been provided
+Submodule.map_injective_of_injective.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  [RingHomSurjective σ₁₂] {f : M →ₛₗ[σ₁₂] M₂} (hf : Function.Injective ⇑f) : Function.Injective (Submodule.map f)
+Submodule.Quotient.mk_eq_zero.{u_1, u_2} {R : Type u_1} {M : Type u_2} {x : M} [Ring R] [AddCommGroup M] [Module R M]
+  (p : Submodule R M) : Submodule.Quotient.mk x = 0 ↔ x ∈ p
+LinearMap.compMultilinearMap_apply.{uR, uι, v₁, v₂, v₃} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  {M₃ : Type v₃} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [(i : ι) → Module R (M₁ i)] [Module R M₂] [Module R M₃] (g : M₂ →ₗ[R] M₃) (f : MultilinearMap R M₁ M₂)
+  (m : (i : ι) → M₁ i) : (g.compMultilinearMap f) m = g (f m)
+Submodule.subtype_injective.{u, v} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] {module_M : Module R M}
+  (p : Submodule R M) : Function.Injective ⇑p.subtype
+Submitted.lean:207:7: error(lean.unknownIdentifier): Unknown constant `Submodule.span_eq_top`
+Set.range_comp.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {ι : Sort u_4} (g : α → β) (f : ι → α) :
+  Set.range (g ∘ f) = g '' Set.range f
+Finite.injective_iff_surjective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Injective f ↔ Function.Surjective f
+[exit 1]

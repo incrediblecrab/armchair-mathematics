@@ -1,0 +1,56 @@
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+LinearMap.hausdorffMeasure_image.{u_5, u_6} {U : Type u_5} {V : Type u_6} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [MeasurableSpace U] [BorelSpace U]
+  [MeasurableSpace V] [BorelSpace V] (f : U →ₗ[ℝ] V) (s : Set U) :
+  μH[↑(Module.finrank ℝ U)] (⇑f '' s) = ENNReal.ofReal f.normDet * μH[↑(Module.finrank ℝ U)] s
+Submodule.finrank_add_finrank_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] (K : Submodule 𝕜 E) :
+  Module.finrank 𝕜 ↥K + Module.finrank 𝕜 ↥Kᗮ = Module.finrank 𝕜 E
+EuclideanSpace.euclideanHausdorffMeasure_eq_volume (d : ℕ) : μHE[d] = volume
+Submitted.lean:39:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofFinrankEq`
+stdOrthonormalBasis.{u_7, u_8} (𝕜 : Type u_7) [RCLike 𝕜] (E : Type u_8) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [FiniteDimensional 𝕜 E] : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E
+Submitted.lean:41:7: error(lean.unknownIdentifier): Unknown constant `OrthonormalBasis.equivFun`
+Submitted.lean:42:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.measure_image_equiv`
+WithLp.volume_preserving_ofLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving WithLp.ofLp volume volume
+WithLp.volume_preserving_toLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `WithLp.measurePreserving_ofLp`
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `WithLp.measurableEquiv`
+Submodule.orthogonalDecomposition_apply.{u_1, u_4} {𝕜 : Type u_1} {E : Type u_4} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (x : E) :
+  K.orthogonalDecomposition x = WithLp.toLp 2 (K.orthogonalProjectionOnto x, Kᗮ.orthogonalProjectionOnto x)
+Submodule.starProjection_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (v : E) :
+  U.starProjection v = ↑(U.orthogonalProjectionOnto v)
+Submodule.coe_orthogonalProjectionOnto_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (v : E) :
+  ↑(U.orthogonalProjectionOnto v) = U.starProjection v
+Submitted.lean:63:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+V : Type u_1
+W : Type u_2
+inst✝⁹ : NormedAddCommGroup V
+inst✝⁸ : InnerProductSpace ℝ V
+inst✝⁷ : MeasurableSpace V
+inst✝⁶ : BorelSpace V
+inst✝⁵ : FiniteDimensional ℝ V
+inst✝⁴ : NormedAddCommGroup W
+inst✝³ : InnerProductSpace ℝ W
+inst✝² : MeasurableSpace W
+inst✝¹ : BorelSpace W
+inst✝ : FiniteDimensional ℝ W
+f : V →ₗᵢ[ℝ] W
+n : ℕ
+s : Set V
+⊢ (volume.addHaarScalarFactor μH[↑n] • μH[↑n]) (⇑f '' s) = (volume.addHaarScalarFactor μH[↑n] • μH[↑n]) s
+Submitted.lean:69:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:73:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

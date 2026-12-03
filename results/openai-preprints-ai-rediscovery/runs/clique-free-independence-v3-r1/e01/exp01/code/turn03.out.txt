@@ -1,0 +1,59 @@
+Submitted.lean:188:54: error: unsolved goals
+case neg
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+r : ℕ
+hg : G.CliqueFree r
+hd : 2 ≤ averageDegree G
+d : ℝ := averageDegree G
+D : ℕ := ⌊2 * d⌋₊
+s : Finset V := {v | G.degree v ≤ D}
+bad : Finset V := {v | ¬G.degree v ≤ D}
+hn : ↑(Fintype.card V) ≠ 0
+v : V
+h : ¬G.degree v ≤ D
+⊢ D < G.degree v
+Submitted.lean:195:17: error: Type mismatch
+  Finset.card_union_le
+has type
+  ∀ (s t : Finset ?m.170), (s ∪ t).card ≤ s.card + t.card
+but is expected to have type
+  (s ∪ bad).card ≤ ?m.167
+Submitted.lean:251:38: error: unsolved goals
+n m d D c : ℝ
+hc : 0 < c
+hm : 0 ≤ m
+hn : n ≤ 2 * m
+hd : 2 ≤ d
+hl : d ≤ D
+hu : D ≤ 2 * d
+hd' : 0 < d
+hD' : 0 < D
+hlog : 0 ≤ Real.log d
+hlogD : 0 ≤ Real.log D
+hmono : Real.log d ≤ Real.log D
+⊢ 2 ^ 2 * m * Real.log D = 4 * m * Real.log D
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:243:59: error: unsolved goals
+case calc.step
+n m d D c : ℝ
+hc : 0 < c
+hm : 0 ≤ m
+hn : n ≤ 2 * m
+hd : 2 ≤ d
+hl : d ≤ D
+hu : D ≤ 2 * d
+hd' : 0 < d
+hD' : 0 < D
+hlog : 0 ≤ Real.log d
+hlogD : 0 ≤ Real.log D
+hmono : Real.log d ≤ Real.log D
+⊢ c * m * Real.log D * d⁻¹ * (1 / 2) ≤ c * m * Real.log D * D⁻¹
+Submitted.lean:252:4: error: unexpected token '_'; expected command
+[exit 1]

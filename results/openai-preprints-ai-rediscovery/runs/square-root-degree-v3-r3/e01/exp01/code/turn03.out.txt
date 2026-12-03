@@ -1,0 +1,99 @@
+Submitted.lean:105:38: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:151:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:151:37: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:235:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:255:31: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:263:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Fintype.card (Cube (ι × κ))
+in the target expression
+  (↑(Fintype.card (Cube (ι × κ))))⁻¹ * ∑ x, (fun z => ∏ i, h i fun j => z (i, j)) x =
+    ∏ i, (↑(Fintype.card (Cube κ)))⁻¹ * ∑ x, h i x
+
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+h : ι → Cube κ → ℝ
+e : (ι → Cube κ) ≃ Cube (ι × κ) := (Equiv.curry ι κ Bool).symm
+⊢ (↑(Fintype.card (Cube (ι × κ))))⁻¹ * ∑ x, (fun z => ∏ i, h i fun j => z (i, j)) x =
+    ∏ i, (↑(Fintype.card (Cube κ)))⁻¹ * ∑ x, h i x
+Submitted.lean:281:2: error: unsolved goals
+case pos
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq ι
+s : Finset (ι × κ)
+i : ι
+b : κ
+⊢ (∃ a, (i, a) ∈ s ∧ { toFun := fun j => (i, j), inj' := ⋯ } a = (i, b)) ↔ (i, b) ∈ s
+Submitted.lean:283:2: error: unsolved goals
+case neg
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq ι
+s : Finset (ι × κ)
+i a : ι
+b : κ
+h : ¬a = i
+⊢ ∀ (x : κ), (i, x) ∈ s → ¬{ toFun := fun j => (i, j), inj' := ⋯ } x = (a, b)
+Submitted.lean:283:53: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gateFiber, gatePairEmb, Finset.mem_map, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ i ∈ s, sign (z i)
+in the target expression
+  character s z = ∏ i, character (gateFiber s i) fun j => z (i, j)
+
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+s : Finset (ι × κ)
+z : Cube (ι × κ)
+h : ∏ j, ∏ i ∈ s with i.1 = j, sign (z i) = ∏ i ∈ s, sign (z i)
+⊢ character s z = ∏ i, character (gateFiber s i) fun j => z (i, j)
+Submitted.lean:300:2: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  ↑s.card = ∑ x, ↑{i ∈ s | i.1 = x}.card
+but is expected to have type
+  s.card = ∑ i, (gateFiber s i).card
+Equiv.curry_symm_apply.{u_10, u_11, u_9} (α : Type u_9) (β : Type u_10) (γ : Sort u_11) :
+  ⇑(Equiv.curry α β γ).symm = Function.uncurry
+Finset.prod_ite_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s t : Finset ι)
+  (f : ι → M) : (∏ i ∈ s, if i ∈ t then f i else 1) = ∏ i ∈ s ∩ t, f i
+Finset.prod_ite_mem_eq.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [Fintype ι] (s : Finset ι) (f : ι → M)
+  [DecidablePred fun x => x ∈ s] : (∏ i, if i ∈ s then f i else 1) = ∏ i ∈ s, f i
+Finset.prod_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∏ a ∈ s with p a, f a = ∏ a ∈ s, if p a then f a else 1
+Finset.prod_eq_zero_iff.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  [Nontrivial M₀] [NoZeroDivisors M₀] : ∏ x ∈ s, f x = 0 ↔ ∃ a ∈ s, f a = 0
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Equiv.finsetCongr.{u_1, u_2} {α : Type u_1} {β : Type u_2} (e : α ≃ β) : Finset α ≃ Finset β
+Submitted.lean:309:7: error(lean.unknownIdentifier): Unknown identifier `exists_pow_gt_of_one_lt`
+[exit 1]

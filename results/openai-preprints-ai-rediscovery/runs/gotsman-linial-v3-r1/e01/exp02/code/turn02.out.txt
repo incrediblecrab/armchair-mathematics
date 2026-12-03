@@ -1,0 +1,43 @@
+Submitted.lean:79:44: error: unsolved goals
+n : ℕ
+g : Fin n → Cube n → ℝ
+hinv : ∀ (i : Fin n) (x : Cube n), g i (flipAt i x) = g i x
+hsgn : ∀ (i : Fin n) (x : Cube n), g i x = 1 ∨ g i x = -1
+perm : ∀ (j : Fin n) (k : Cube n → ℝ), ∑ x, k (flipAt j x) = ∑ x, k x
+pm : ∀ (x : Cube n) (i : Fin n), cubeCoord x i = 1 ∨ cubeCoord x i = -1
+onFlip : ∀ (x : Cube n) (j : Fin n), cubeCoord (flipAt j x) j = -cubeCoord x j
+offFlip : ∀ (x : Cube n) (i j : Fin n), i ≠ j → cubeCoord (flipAt j x) i = cubeCoord x i
+b : Fin n → Cube n → ℝ := fun i x => cubeCoord x i * g i x
+i j : Fin n
+h : i ≠ j
+k : Cube n → ℝ := fun x => b i x * b j x
+pair : ∀ (x : Cube n), k x + k (flipAt j x) ≤ 2 * if g i x ≠ g i (flipAt j x) then 1 else 0
+s : ∑ x, k x + ∑ x, k x ≤ 2 * ∑ i_1, if g i i_1 ≠ g i (flipAt j i_1) then 1 else 0
+⊢ (∑ x, if g i x = g i (flipAt j x) then 0 else 1) = ↑{x | ¬g i x = g i (flipAt j x)}.card
+Submitted.lean:107:65: error: unsolved goals
+n : ℕ
+g : Fin n → Cube n → ℝ
+hinv : ∀ (i : Fin n) (x : Cube n), g i (flipAt i x) = g i x
+hsgn : ∀ (i : Fin n) (x : Cube n), g i x = 1 ∨ g i x = -1
+perm : ∀ (j : Fin n) (k : Cube n → ℝ), ∑ x, k (flipAt j x) = ∑ x, k x
+pm : ∀ (x : Cube n) (i : Fin n), cubeCoord x i = 1 ∨ cubeCoord x i = -1
+onFlip : ∀ (x : Cube n) (j : Fin n), cubeCoord (flipAt j x) j = -cubeCoord x j
+offFlip : ∀ (x : Cube n) (i j : Fin n), i ≠ j → cubeCoord (flipAt j x) i = cubeCoord x i
+b : Fin n → Cube n → ℝ := fun i x => cubeCoord x i * g i x
+crossBound : ∀ (i j : Fin n), i ≠ j → ∑ x, b i x * b j x ≤ ↑(sensitiveVertices (g i) j).card
+diag : ∀ (i : Fin n), ∑ x, b i x * b i x = 2 ^ n
+term : ∀ (i j : Fin n), ∑ x, b i x * b j x ≤ (if i = j then 2 ^ n else 0) + ↑(sensitiveVertices (g i) j).card
+rescale : ∀ (i : Fin n), 2 ^ n * averageSensitivity (g i) = ∑ j, ↑(sensitiveVertices (g i) j).card
+i : Fin n
+a✝ : i ∈ Finset.univ
+⊢ ∑ y, ∑ x, b y x * b i x = ∑ j, ∑ x, b i x * b j x
+Submitted.lean:80:31: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sensitiveVertices]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

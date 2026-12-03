@@ -1,0 +1,22 @@
+Submitted.lean:163:25: error: Application type mismatch: The argument
+  e
+has type
+  (slot i k.1, k.2) = (slot i l.1, l.2)
+but is expected to have type
+  k = l
+in the application
+  congrArg Prod.snd e
+Submitted.lean:204:8: error: Type mismatch: After simplification, term
+  toggle
+ has type
+  h (flip (fun b => z (i, b)) {j}) = !y i
+but is expected to have type
+  (h fun b => if b = j then !z (i, b) else z (i, b)) = !y i
+Submitted.lean:205:14: warning: This simp argument is unused:
+  other a e
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, e, y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

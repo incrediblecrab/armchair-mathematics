@@ -1,0 +1,63 @@
+```lean
+theorem fiberMass_sumTangent {m : ℕ} (f : Fin m → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hv : 1 ≤ ∑ i, (3 * f i - 2 * f i * Real.sqrt (f i)))
+    {a : ℝ} (ha : 0 ≤ a) :
+    1 ≤ 3 * (1 - a) * (∑ i, f i) + (m : ℝ) * a ^ 3 := by
+  calc
+    1 ≤ _ := hv
+    _ ≤ ∑ i, (3 * (1 - a) * f i + a ^ 3) := by
+      apply Finset.sum_le_sum
+      intro i _
+      have hx := Real.sq_sqrt (hf i)
+      have hd := mul_nonneg (sq_nonneg (Real.sqrt (f i) - a))
+        (show 0 ≤ 2 * Real.sqrt (f i) + a by positivity)
+      nlinarith only [hd, hx, congrArg (fun t : ℝ => t * Real.sqrt (f i)) hx,
+        congrArg (fun t : ℝ => t * a) hx]
+    _ = _ := by simp [Finset.sum_add_distrib, Finset.mul_sum]
+
+theorem fiberMass_cubicBudget {m : ℕ} (hm : 0 < m) (f : Fin m → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hv : 1 ≤ ∑ i, (3 * f i - 2 * f i * Real.sqrt (f i))) :
+    let S := ∑ i, f i
+    0 ≤ 3 * S - 1 ∧ 4 * S ^ 3 ≤ (m : ℝ) * (3 * S - 1) ^ 2 := by
+  let S := ∑ i, f i
+  change 0 ≤ 3 * S - 1 ∧ 4 * S ^ 3 ≤ (m : ℝ) * (3 * S - 1) ^ 2
+  have hS : 0 ≤ S := Finset.sum_nonneg fun i _ => hf i
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  let a := Real.sqrt (S / (m : ℝ))
+  have ha : 0 ≤ a := Real.sqrt_nonneg _
+  have ha₂ : a ^ 2 * (m : ℝ) = S :=
+    (div_eq_iff hm'.ne').mp (Real.sq_sqrt (div_nonneg hS hm'.le))
+  have ht := fiberMass_sumTangent f hf hv ha
+  change 1 ≤ 3 * (1 - a) * S + (m : ℝ) * a ^ 3 at ht
+  have hb : 2 * a * S ≤ 3 * S - 1 := by
+    nlinarith only [ht, congrArg (fun t : ℝ => t * a) ha₂]
+  have hpos : 0 ≤ 2 * a * S := by positivity
+  refine ⟨hpos.trans hb, ?_⟩
+  calc
+    4 * S ^ 3 = 4 * S ^ 2 * (a ^ 2 * (m : ℝ)) := by rw [ha₂]; ring
+    _ = (m : ℝ) * ((2 * a * S) * (2 * a * S)) := by ring
+    _ ≤ (m : ℝ) * ((3 * S - 1) * (3 * S - 1)) :=
+      mul_le_mul_of_nonneg_left (mul_self_le_mul_self hpos hb) hm'.le
+    _ = _ := by ring
+
+theorem fiberMass_twoDirectionHalf {m : ℕ} (hm : m ≤ 2) (f : Fin m → ℝ)
+    (hf : ∀ i, 0 ≤ f i)
+    (hv : 1 ≤ ∑ i, (3 * f i - 2 * f i * Real.sqrt (f i))) :
+    1 / 2 ≤ ∑ i, f i := by
+  have h := fiberMass_sumTangent f hf hv (a := 1 / 2) (by norm_num)
+  have hm' : (m : ℝ) ≤ 2 := by exact_mod_cast hm
+  linarith
+
+theorem fiberMass_threeDirectionObstruction :
+    ∃ f : Fin 3 → ℝ, (∀ i, f i ∈ Icc (0 : ℝ) 1) ∧
+      1 ≤ ∑ i, (3 * f i - 2 * f i * Real.sqrt (f i)) ∧
+      (∑ i, f i) < 1 / 2 := by
+  refine ⟨fun _ => 4 / 25, fun _ => ⟨by norm_num, by norm_num⟩, ?_, ?_⟩
+  · have hs : Real.sqrt (4 / 25 : ℝ) = 2 / 5 := by
+      rw [show (4 / 25 : ℝ) = (2 / 5 : ℝ) ^ 2 by norm_num,
+        Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2 / 5)]
+    norm_num [hs, Finset.sum_const]
+  · norm_num
+```

@@ -1,0 +1,17 @@
+Submitted.lean:141:6: error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)
+  T (D + n + 1) v
+Submitted.lean:150:2: error: Type mismatch: After simplification, term
+  aux (b - D) []
+    (of_eq_true (Eq.trans (congrFun' (congrArg Eq (Eq.trans (congrArg (HAdd.hAdd 0) he) (zero_add b))) b) (eq_self b)))
+ has type
+  ∀ (v : U (D + (b - D))), T (D + (b - D)) v ∈ S N b
+but is expected to have type
+  ∀ (v : U b), T b v ∈ S N b
+Problem.DiagLarge.diagonal_from_frame_and_pad (a b : ℕ) (ha : 2 ≤ a) (hb : a ^ 5 ≤ b)
+  (peeling :
+    ∃ w,
+      ∀ (m : ℕ),
+        a ^ 2 ≤ m → ∀ (v : U a (m + 1)), T (m + 1) v ∈ Submodule.span ℂ (Set.range fun q => N (w q.1) * T m q.2))
+  (padding : ∀ (z : W a) (v : U a (a ^ 2)), N z ^ ((a - 1) * a ^ 2) * T (a ^ 2) v ∈ S N (a * a ^ 2)) :
+  ∑ σ, ∏ i, MvPolynomial.X (i, σ i) ^ b ∈ S N b
+[exit 1]

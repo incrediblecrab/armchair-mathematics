@@ -1,0 +1,50 @@
+Submitted.lean:75:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:84:28: error(lean.invalidField): Invalid field `map_lineMap`: The environment does not contain `AffineMap.map_lineMap`, so it is not possible to project the field `map_lineMap` from an expression
+  b.coord j
+of type `Space →ᵃ[ℝ] ℝ`
+Submitted.lean:92:17: error(lean.unknownIdentifier): Unknown constant `AffineBasis.coord_apply_same`
+Submitted.lean:92:6: error: `simp` made no progress
+Submitted.lean:94:51: warning: This simp argument is unused:
+  hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AffineBasis.sum_coord_apply_eq_one.{u_1, u_5, u_6, u_7} {ι : Type u_1} {k : Type u_5} {V : Type u_6} {P : Type u_7}
+  [AddCommGroup V] [AddTorsor V P] [Ring k] [Module k V] (b : AffineBasis ι k P) [Fintype ι] (q : P) :
+  ∑ i, (b.coord i) q = 1
+AffineBasis.coord_apply.{u_1, u_5, u_6, u_7} {ι : Type u_1} {k : Type u_5} {V : Type u_6} {P : Type u_7}
+  [AddCommGroup V] [AddTorsor V P] [Ring k] [Module k V] (b : AffineBasis ι k P) [DecidableEq ι] (i j : ι) :
+  (b.coord i) (b j) = if i = j then 1 else 0
+Submitted.lean:110:7: error(lean.unknownIdentifier): Unknown constant `AffineMap.map_lineMap`
+AffineMap.lineMap_apply_module.{u_1, u_2} {k : Type u_1} {V1 : Type u_2} [Ring k] [AddCommGroup V1] [Module k V1]
+  (p₀ p₁ : V1) (c : k) : (AffineMap.lineMap p₀ p₁) c = (1 - c) • p₀ + c • p₁
+AffineMap.map_vadd.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} {V2 : Type u_4}
+  {P2 : Type u_5} [Ring k] [AddCommGroup V1] [Module k V1] [AddTorsor V1 P1] [AddCommGroup V2] [Module k V2]
+  [AddTorsor V2 P2] (f : P1 →ᵃ[k] P2) (p : P1) (v : V1) : f (v +ᵥ p) = f.linear v +ᵥ f p
+AffineMap.linearMap_vsub.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} {V2 : Type u_4}
+  {P2 : Type u_5} [Ring k] [AddCommGroup V1] [Module k V1] [AddTorsor V1 P1] [AddCommGroup V2] [Module k V2]
+  [AddTorsor V2 P2] (f : P1 →ᵃ[k] P2) (p1 p2 : P1) : f.linear (p1 -ᵥ p2) = f p1 -ᵥ f p2
+finrank_euclideanSpace.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι] :
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 ι) = Fintype.card ι
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+Submitted.lean:116:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+LinearIsometryEquiv.measurePreserving.{u_2, u_3} {E : Type u_2} {F : Type u_3} [NormedAddCommGroup F]
+  [InnerProductSpace ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (f : E ≃ₗᵢ[ℝ] F) :
+  MeasurePreserving (⇑f) volume volume
+Submodule.orthogonalDecomposition.{u_1, u_4} {𝕜 : Type u_1} {E : Type u_4} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E ≃ₗᵢ[𝕜] WithLp 2 (↥K × ↥Kᗮ)
+Submitted.lean:120:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measurePreserving_euclideanHausdorffMeasure`
+[exit 1]

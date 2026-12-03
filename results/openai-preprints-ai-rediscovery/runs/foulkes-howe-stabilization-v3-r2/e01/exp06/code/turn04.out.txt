@@ -1,0 +1,28 @@
+Submitted.lean:106:15: error: unsolved goals
+n : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+P₀ : Submodule ℂ (SymmetricAlgebra ℂ V)
+hp : ∀ (y : V), (symMonomialRaw n V fun x => y) ∈ P₀
+v : Fin n → V
+supp : (Fin n → Fin n) → Finset (Fin n) := fun f => Finset.image f Finset.univ
+term : (Fin n → Fin n) → SymmetricAlgebra ℂ V := fun f => symMonomialRaw n V fun i => v (f i)
+H : Finset (Fin n) → SymmetricAlgebra ℂ V := fun T => ∑ f, if supp f = T then term f else 0
+hsupp : ∀ (f : Fin n → Fin n) (T : Finset (Fin n)), supp f ⊆ T ↔ ∀ (i : Fin n), f i ∈ T
+hcum : ∀ (T : Finset (Fin n)), ∑ S ∈ T.powerset, H S = symMonomialRaw n V fun x => ∑ j ∈ T, v j
+hH : ∀ (T : Finset (Fin n)), H T ∈ P₀
+F : Finset (Fin n → Fin n) := {f | supp f = Finset.univ}
+hid : id ∈ F
+hc : ↑F.card ≠ 0
+⊢ ↑F.card * symMonomialRaw n V v = ↑F.card • symMonomialRaw n V v
+MultilinearMap.toLinearMap.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m : (i : ι) → M₁ i) (i : ι) : M₁ i →ₗ[R] M₂
+Function.update_self.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (a : α) (v : β a) (f : (a : α) → β a) :
+  Function.update f a v a = v
+Function.update_eq_self.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (a : α) (f : (a : α) → β a) :
+  Function.update f a (f a) = f
+Function.update_of_ne.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] {a a' : α} (h : a ≠ a') (v : β a')
+  (f : (a : α) → β a) : Function.update f a' v a = f a
+[exit 1]

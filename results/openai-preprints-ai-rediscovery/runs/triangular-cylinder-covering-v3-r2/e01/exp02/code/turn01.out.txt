@@ -1,0 +1,22 @@
+Submitted.lean:61:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.addHaar_image_smul`
+MeasureTheory.Measure.addHaar_preimage_smul.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] {r : ℝ} (hr : r ≠ 0)
+  (s : Set E) : μ ((fun x => r • x) ⁻¹' s) = ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| * μ s
+MeasureTheory.measure_iUnion_fintype_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] [Fintype ι] (μ : F) (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑ i, μ (s i)
+MeasureTheory.measure_union_le.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} (s t : Set α) : μ (s ∪ t) ≤ μ s + μ t
+MeasureTheory.measure_sdiff.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s₁ s₂ : Set α} (h : s₂ ⊆ s₁)
+  (h₂ : NullMeasurableSet s₂ μ) (h_fin : μ s₂ ≠ ⊤) : μ (s₁ \ s₂) = μ s₁ - μ s₂
+MeasureTheory.measure_preimage_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G) (A : Set G) : μ ((fun h => h + g) ⁻¹' A) = μ A
+AffineBasis.coord.{u_1, u_5, u_6, u_7} {ι : Type u_1} {k : Type u_5} {V : Type u_6} {P : Type u_7} [AddCommGroup V]
+  [AddTorsor V P] [Ring k] [Module k V] (b : AffineBasis ι k P) (i : ι) : P →ᵃ[k] k
+AffineBasis.convexHull_eq_nonneg_coord.{u_1, u_3, u_8} {R : Type u_1} {E : Type u_3} [Field R] [AddCommGroup E]
+  [Module R E] [LinearOrder R] [IsStrictOrderedRing R] {ι : Type u_8} (b : AffineBasis ι R E) :
+  (convexHull R) (range ⇑b) = {x | ∀ (i : ι), 0 ≤ (b.coord i) x}
+Submitted.lean:71:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_euclideanSpace`
+[exit 1]

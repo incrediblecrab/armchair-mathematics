@@ -1,0 +1,139 @@
+Submitted.lean:44:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+Submitted.lean:68:75: error: unsolved goals
+case e_a
+S : Set ↥RealL2
+k : ℕ
+D : ℝ
+hD : 0 ≤ D
+hfin : ∀ (T : Finset ↥RealL2), ↑T ⊆ S → UnitFits (↑T) k D
+hn : Nonempty ↑S
+o : ↑S := hn.some
+E : Type := EuclideanSpace ℝ (Fin k)
+V : ↑S → Type := fun z => ↑(Metric.closedBall 0 (D * dist z o))
+this : ∀ (z : ↑S), CompactSpace (V z) := fun z => isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (D * dist z o))
+C : ↑S × ↑S → Set ((z : ↑S) → V z) :=
+  fun p => {f | dist p.1 p.2 ≤ dist ↑(f p.1) ↑(f p.2) ∧ dist ↑(f p.1) ↑(f p.2) ≤ D * dist p.1 p.2}
+hC : ∀ (p : ↑S × ↑S), IsClosed (C p)
+s : Finset (↑S × ↑S)
+F : Finset ↑S := insert o (Finset.image Prod.fst s ∪ Finset.image Prod.snd s)
+T : Finset ↥RealL2 := Finset.image (fun z => ↑z) F
+memT : ∀ {z : ↑S}, z ∈ F → ↑z ∈ T
+ho : ↑o ∈ T
+hTS : ↑T ⊆ S
+g : ↑↑T → EuclideanSpace ℝ (Fin k)
+hg : ∀ (x y : ↑↑T), dist x y ≤ dist (g x) (g y) ∧ dist (g x) (g y) ≤ D * dist x y
+v : ↑S → E := fun z => if h : ↑z ∈ T then g ⟨↑z, h⟩ - g ⟨↑o, ho⟩ else 0
+z w : ↑S
+hz : ↑z ∈ T
+hw : ↑w ∈ T
+⊢ g ⟨↑z, hz⟩ + -1 • g ⟨↑o, ho⟩ = g ⟨↑z, hz⟩
+
+case e_a
+S : Set ↥RealL2
+k : ℕ
+D : ℝ
+hD : 0 ≤ D
+hfin : ∀ (T : Finset ↥RealL2), ↑T ⊆ S → UnitFits (↑T) k D
+hn : Nonempty ↑S
+o : ↑S := hn.some
+E : Type := EuclideanSpace ℝ (Fin k)
+V : ↑S → Type := fun z => ↑(Metric.closedBall 0 (D * dist z o))
+this : ∀ (z : ↑S), CompactSpace (V z) := fun z => isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (D * dist z o))
+C : ↑S × ↑S → Set ((z : ↑S) → V z) :=
+  fun p => {f | dist p.1 p.2 ≤ dist ↑(f p.1) ↑(f p.2) ∧ dist ↑(f p.1) ↑(f p.2) ≤ D * dist p.1 p.2}
+hC : ∀ (p : ↑S × ↑S), IsClosed (C p)
+s : Finset (↑S × ↑S)
+F : Finset ↑S := insert o (Finset.image Prod.fst s ∪ Finset.image Prod.snd s)
+T : Finset ↥RealL2 := Finset.image (fun z => ↑z) F
+memT : ∀ {z : ↑S}, z ∈ F → ↑z ∈ T
+ho : ↑o ∈ T
+hTS : ↑T ⊆ S
+g : ↑↑T → EuclideanSpace ℝ (Fin k)
+hg : ∀ (x y : ↑↑T), dist x y ≤ dist (g x) (g y) ∧ dist (g x) (g y) ≤ D * dist x y
+v : ↑S → E := fun z => if h : ↑z ∈ T then g ⟨↑z, h⟩ - g ⟨↑o, ho⟩ else 0
+z w : ↑S
+hz : ↑z ∈ T
+hw : ↑w ∈ T
+⊢ g ⟨↑w, hw⟩ + -1 • g ⟨↑o, ho⟩ = g ⟨↑w, hw⟩
+Submitted.lean:118:50: error(lean.invalidField): Invalid field `val`: The environment does not contain `Function.val`, so it is not possible to project the field `val` from an expression
+  y
+of type `↥RealL2 → Prop`
+Submitted.lean:118:61: error(lean.invalidField): Invalid field `property`: The environment does not contain `Function.property`, so it is not possible to project the field `property` from an expression
+  y
+of type `↥RealL2 → Prop`
+Submitted.lean:119:35: error: Application type mismatch: The argument
+  x
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i x
+Submitted.lean:129:47: error: Application type mismatch: The argument
+  t
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i t
+Submitted.lean:132:36: error: Application type mismatch: The argument
+  y
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i y
+Submitted.lean:133:38: error: Application type mismatch: The argument
+  y
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i y
+Submitted.lean:135:48: error: Application type mismatch: The argument
+  t
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i t
+Submitted.lean:136:24: error: Application type mismatch: The argument
+  pick v
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i (pick v)
+Submitted.lean:138:21: error: Application type mismatch: The argument
+  y
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i y
+Submitted.lean:138:27: error: Application type mismatch: The argument
+  pick v
+has type
+  ↑↑T
+but is expected to have type
+  Set ↥RealL2
+in the application
+  i (pick v)
+[exit 1]

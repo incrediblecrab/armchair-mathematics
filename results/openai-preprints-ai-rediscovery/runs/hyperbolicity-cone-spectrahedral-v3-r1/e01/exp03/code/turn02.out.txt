@@ -1,0 +1,40 @@
+Submitted.lean:81:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f a * (f a)⁻¹
+in the target expression
+  Polynomial.X + Polynomial.C (f b * (f a)⁻¹) =
+    Polynomial.C (f a) * Polynomial.C (f a)⁻¹ * Polynomial.X + Polynomial.C (f b * (f a)⁻¹)
+
+case e_a
+R K : Type
+inst✝¹ : CommRing R
+inst✝ : Field K
+a b : R
+D : Polynomial R
+f : R →+* K
+ha : f a ≠ 0
+h : Polynomial.eval₂ f (-f b / f a) D = 0
+q : Polynomial K
+hq : Polynomial.map f D = (Polynomial.X - Polynomial.C (-f b / f a)) * q
+⊢ Polynomial.X + Polynomial.C (f b * (f a)⁻¹) =
+    Polynomial.C (f a) * Polynomial.C (f a)⁻¹ * Polynomial.X + Polynomial.C (f b * (f a)⁻¹)
+Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map.{u_1, u_2} {R : Type u_1} [CommRing R] (K : Type u_2)
+  [Field K] [Algebra R K] [IsFractionRing R K] [IsDomain R] [IsGCDMonoid R] {p q : Polynomial R} (hp : p.IsPrimitive) :
+  p ∣ q ↔ Polynomial.map (algebraMap R K) p ∣ Polynomial.map (algebraMap R K) q
+Polynomial.IsPrimitive.dvd_of_fraction_map_dvd_fraction_map.{u_1, u_2} {R : Type u_1} [CommRing R] {K : Type u_2}
+  [Field K] [Algebra R K] [IsFractionRing R K] [IsDomain R] [IsGCDMonoid R] {p q : Polynomial R} (hp : p.IsPrimitive)
+  (h_dvd : Polynomial.map (algebraMap R K) p ∣ Polynomial.map (algebraMap R K) q) : p ∣ q
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.IsPrimitive.dvd_iff_map_dvd_map`
+Polynomial.IsPrimitive.dvd_iff_fraction_map_dvd_fraction_map: ∀ {R : Type ?u.89388} [inst : CommRing R]
+  (K : Type ?u.89387) [inst_1 : Field K] [inst_2 : Algebra R K] [IsFractionRing R K] [IsDomain R] [IsGCDMonoid R]
+  {p q : Polynomial R}, p.IsPrimitive → (p ∣ q ↔ Polynomial.map (algebraMap R K) p ∣ Polynomial.map (algebraMap R K) q)
+Polynomial.IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast: ∀ (p q : Polynomial ℤ),
+  p.IsPrimitive → (p ∣ q ↔ Polynomial.map (Int.castRingHom ℚ) p ∣ Polynomial.map (Int.castRingHom ℚ) q)
+Polynomial.map_dvd_map': ∀ {R : Type ?u.89081} {k : Type ?u.89080} [inst : Field R] [inst_1 : Field k] (f : R →+* k)
+  {x y : Polynomial R}, Polynomial.map f x ∣ Polynomial.map f y ↔ x ∣ y
+Submitted.lean:88:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown constant `UniqueFactorizationMonoid.normalizedGCDMonoid`
+[exit 1]

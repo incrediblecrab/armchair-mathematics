@@ -1,0 +1,25 @@
+Try this:
+  [apply] exact Finite.isCompact_convexHull ℝ h
+Submitted.lean:104:36: error: Application type mismatch: The argument
+  add_le_add_left (measure_iUnion_fintype_le volume C) ?m.178
+has type
+  volume (⋃ i, C i) + ?m.178 ≤ ∑ i, volume (C i) + ?m.178
+but is expected to have type
+  volume (edgeCore b) + volume (⋃ i, (fun x => 2 • x - b i) ⁻¹' edgeTet b) ≤ volume (edgeCore b) + ∑ i, volume (C i)
+in the application
+  LE.le.trans (measure_union_le (edgeCore b) (⋃ i, (fun x => 2 • x - b i) ⁻¹' edgeTet b))
+    (add_le_add_left (measure_iUnion_fintype_le volume C) ?m.178)
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+Submitted.lean:121:44: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:120:47: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:127:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

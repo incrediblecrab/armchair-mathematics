@@ -1,0 +1,42 @@
+Submitted.lean:46:14: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:48:16: warning: `EuclideanSpace.single_apply` has been deprecated: Use `PiLp.single_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ (p : ENNReal) (𝕜 : Type u_1) {ι : Type u_2} [inst : DecidableEq ι] [inst_1 : Zero 𝕜] (i : ι) (a : 𝕜) (j : ι),
+    (PiLp.single p i a).ofLp j = if j = i then a else 0
+instead of
+  ∀ {ι : Type u_1} {𝕜 : Type u_3} [inst : RCLike 𝕜] [inst_1 : DecidableEq ι] (i : ι) (a : 𝕜) (j : ι),
+    (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.single_apply` to `PiLp.single_apply x`).
+Submitted.lean:87:6: error: 'change' tactic failed, pattern
+  0 + ∑ i, x.ofLp i * (EuclideanSpace.single i 1).ofLp j = x.ofLp j
+is not definitionally equal to target
+  (w none • z none).ofLp j + ∑ i, (w (some i) • z (some i)).ofLp j = x.ofLp j
+Submitted.lean:48:16: warning: This simp argument is unused:
+  EuclideanSpace.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MeasureTheory.Measure.addHaar_smul.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (r : ℝ) (s : Set E) :
+  μ (r • s) = ENNReal.ofReal |r ^ Module.finrank ℝ E| * μ s
+MeasureTheory.Measure.addHaar_smul_of_nonneg.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] {r : ℝ} (hr : 0 ≤ r)
+  (s : Set E) : μ (r • s) = ENNReal.ofReal (r ^ Module.finrank ℝ E) * μ s
+MeasureTheory.measure_preimage_add.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) (A : Set G) : μ ((fun h => g + h) ⁻¹' A) = μ A
+Submitted.lean:114:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_preimage_add_left`
+Submitted.lean:115:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_euclideanSpace`
+[exit 1]

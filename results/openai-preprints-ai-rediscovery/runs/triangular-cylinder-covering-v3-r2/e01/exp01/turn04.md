@@ -1,0 +1,40 @@
+```lean
+theorem certificate_line_norm_sq (o b u : Space) (hu : ‖u‖ = 1) (s : ℝ) :
+    ‖(b + s • u) - o‖ ^ 2 =
+      (s + inner ℝ u (b - o)) ^ 2 + ‖b - o‖ ^ 2 - (inner ℝ u (b - o)) ^ 2 := by
+  rw [show b + s • u - o = (b - o) + s • u by abel, norm_add_sq_real]
+  rw [real_inner_smul_right, real_inner_comm (b - o) u, norm_smul, hu, Real.norm_eq_abs]
+  nlinarith [sq_abs s]
+
+theorem certificate_all_lines (ρ : ℝ → ENNReal)
+    (hρ : ∀ q : ℝ, (∫⁻ x : ℝ, ρ (q - x ^ 2)) = if 0 < q then 1 else 0)
+    (R : ℝ) (o b u : Space) (hu : ‖u‖ = 1) :
+    (∫⁻ s : ℝ, ρ (R ^ 2 - ‖b + s • u - o‖ ^ 2)) =
+      if 0 < R ^ 2 - ‖b - o‖ ^ 2 + (inner ℝ u (b - o)) ^ 2 then 1 else 0 := by
+  let a := inner ℝ u (b - o)
+  let q := R ^ 2 - ‖b - o‖ ^ 2 + a ^ 2
+  calc
+    _ = ∫⁻ s : ℝ, (fun x : ℝ => ρ (q - x ^ 2)) (s + a) := by
+      apply lintegral_congr
+      intro s
+      congr 1
+      rw [certificate_line_norm_sq o b u hu s]
+      dsimp [q, a]
+      ring
+    _ = ∫⁻ s : ℝ, ρ (q - s ^ 2) := by
+      first
+      | exact lintegral_add_right_eq_self (fun x : ℝ => ρ (q - x ^ 2)) a
+      | exact?
+    _ = _ := hρ q
+
+#check certificateDensity
+#check LinearIsometryEquiv.measurePreserving
+#check MeasureTheory.lintegral_prod
+#check MeasureTheory.MeasurePreserving.lintegral_comp_emb
+#find MeasureTheory.MeasurePreserving (WithLp.ofLp : WithLp 2 (_ × _) → _) _ _
+#find MeasureTheory.Measure.euclideanHausdorffMeasure _ = volume
+#find Measure.map _ (Measure.euclideanHausdorffMeasure _) = _
+#find Measure.comap _ (Measure.euclideanHausdorffMeasure _) = _
+#check Submodule.prodEquivOfIsCompl
+#check WithLp.prod_norm_sq_eq_of_L2
+```

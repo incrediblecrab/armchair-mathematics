@@ -1,0 +1,38 @@
+Submitted.lean:22:11: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+V : Type
+G : SimpleGraph V
+fill : V → Prop
+⊢ Std.Symm fun a b => a.1 = b.1 ∧ G.Adj a.2 b.2 ∨ a.1 ≠ b.1 ∧ a.2 = b.2 ∧ fill a.2
+Submitted.lean:25:14: error: unsolved goals
+V : Type
+G : SimpleGraph V
+fill : V → Prop
+⊢ Std.Irrefl fun a b => a.1 = b.1 ∧ G.Adj a.2 b.2 ∨ ¬a.1 = b.1 ∧ a.2 = b.2 ∧ fill a.2
+SimpleGraph.IsNClique.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) (s : Finset α) : Prop
+SimpleGraph.IsNClique.isClique.{u_1} {α : Type u_1} {G : SimpleGraph α} {n : ℕ} {s : Finset α}
+  (self : G.IsNClique n s) : G.IsClique ↑s
+SimpleGraph.IsNClique.card_eq.{u_1} {α : Type u_1} {G : SimpleGraph α} {n : ℕ} {s : Finset α} (self : G.IsNClique n s) :
+  s.card = n
+SimpleGraph.CliqueFree.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) : Prop
+SimpleGraph.IsClique.{u_1} {α : Type u_1} (G : SimpleGraph α) (s : Set α) : Prop
+SimpleGraph.IsIndepSet.{u_1} {α : Type u_1} (G : SimpleGraph α) (s : Set α) : Prop
+SimpleGraph.indepNum.{u_3} {α : Type u_3} (G : SimpleGraph α) : ℕ
+SimpleGraph.IsIndepSet.card_le_indepNum.{u_3} {α : Type u_3} {G : SimpleGraph α} [Finite α] {t : Finset α}
+  (tc : G.IsIndepSet ↑t) : t.card ≤ G.indepNum
+Submitted.lean:35:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.exists_isIndepSet_card_eq_indepNum`
+SimpleGraph.degree.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V) [Fintype ↑(G.neighborSet v)] : ℕ
+SimpleGraph.card_neighborFinset_eq_degree.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V)
+  [Fintype ↑(G.neighborSet v)] : (G.neighborFinset v).card = G.degree v
+SimpleGraph.mem_neighborFinset.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V) [Fintype ↑(G.neighborSet v)] (w : V) :
+  w ∈ G.neighborFinset v ↔ G.Adj v w
+Finset.card_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} (f : α ↪ β) : (Finset.map f s).card = s.card
+Submitted.lean:40:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_filter_add_card_filter_neg_eq_card`
+Finset.card_le_card_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.MapsTo f ↑s ↑t) (f_inj : Set.InjOn f ↑s) : s.card ≤ t.card
+Finset.exists_mem_ne.{u_1} {α : Type u_1} {s : Finset α} (hs : 1 < s.card) (a : α) : ∃ b ∈ s, b ≠ a
+Finset.exists_mem_notMem_of_card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s.card < t.card) : ∃ e ∈ t, e ∉ s
+Finset.card_le_one.{u_1} {α : Type u_1} {s : Finset α} : s.card ≤ 1 ↔ ∀ a ∈ s, ∀ b ∈ s, a = b
+Finset.card_attach.{u_1} {α : Type u_1} {s : Finset α} : s.attach.card = s.card
+Function.Embedding.sectR.{u_1, u_2} {α : Type u_1} (a : α) (β : Type u_2) : β ↪ α × β
+[exit 1]

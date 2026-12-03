@@ -1,0 +1,46 @@
+Submitted.lean:89:8: error: Type mismatch: After simplification, term
+  hw g
+ has type
+  (fun c =>
+      @ite ℂ (∀ i ∈ s, ∀ j ∈ s, g i = g j → c i = c j)
+        (Classical.propDecidable (∀ i ∈ s, ∀ j ∈ s, g i = g j → c i = c j)) 1 0) ∈
+    M
+but is expected to have type
+  (fun c => @ite ℂ (∀ i ∈ s, ∀ j ∈ s, g i = g j → c i = c j) Fintype.decidableForallFintype 1 0) ∈ M
+Submitted.lean:105:8: error: unsolved goals
+case pos
+L : Type u_1
+R : Type u_2
+inst✝¹ : Fintype L
+inst✝ : Fintype R
+s : Finset L
+M : Submodule ℂ ((L → R) → ℂ)
+hw : ∀ (g : L → R), (fun c => if ∀ i ∈ s, ∀ j ∈ s, g i = g j → c i = c j then 1 else 0) ∈ M
+k : Finset (L × L)
+keys : Finset (Finset (L × L)) := Finset.image (kernelPairs s) Finset.univ
+hkey : ∀ (c : L → R), kernelPairs s c ∈ keys
+U : Finset (L × L) := s ×ˢ s
+hbound : ∀ {q : Finset (L × L)}, q ∈ keys → q.card ≤ U.card
+n : ℕ
+ih : ∀ m < n, ∀ q ∈ keys, U.card - q.card = m → exactKernelCol s q ∈ M
+g : L → R
+left✝ : g ∈ Finset.univ
+c : L → R
+hq : kernelPairs s g ∈ keys
+hn : U.card - (kernelPairs s g).card = n
+bigger : Finset (Finset (L × L)) := {r ∈ keys | kernelPairs s g ⊂ r}
+W : (L → R) → ℂ := fun c => if kernelPairs s g ⊆ kernelPairs s c then 1 else 0
+hW : W ∈ M
+hsum : ∑ r ∈ bigger, exactKernelCol s r ∈ M
+hs : (∑ r ∈ bigger, exactKernelCol s r) c = if kernelPairs s c ∈ bigger then 1 else 0
+heq : kernelPairs s g = kernelPairs s c
+⊢ (if kernelPairs s g = kernelPairs s c then 1 else 0) =
+    (if kernelPairs s g ⊆ kernelPairs s c then 1 else 0) -
+      if kernelPairs s c ∈ keys ∧ kernelPairs s g ⊂ kernelPairs s c then 1 else 0
+Submitted.lean:136:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:142:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]
