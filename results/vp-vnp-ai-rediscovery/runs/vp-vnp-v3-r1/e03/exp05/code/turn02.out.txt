@@ -1,0 +1,94 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:272:6: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:271:6: error: Alternative `ind` has not been provided
+Submitted.lean:317:4: error: Type mismatch: After simplification, term
+  hd
+ has type
+  eval₂ (Int.castRingHom K) c ((template w o).coeff d) = ↑(p.coeff d)
+but is expected to have type
+  eval₂ (Int.castRingHom K) c ((template w o).coeff d) = eval₂ (Int.castRingHom K) c ↑(p.coeff d)
+Submitted.lean:321:4: error: Type mismatch: After simplification, term
+  hd
+ has type
+  eval₂ (Int.castRingHom K) c ((template w o).coeff d) = eval₂ (Int.castRingHom K) c ↑(p.coeff d)
+but is expected to have type
+  eval₂ (Int.castRingHom K) c ((template w o).coeff d) = ↑(p.coeff d)
+Ideal.exists_le_prime_disjoint.{u} {α : Type u} [CommSemiring α] (I : Ideal α) (S : Submonoid α)
+  (disjoint : Disjoint ↑I ↑S) : ∃ p, p.IsPrime ∧ I ≤ p ∧ Disjoint ↑p ↑S
+Submitted.lean:334:7: error(lean.unknownIdentifier): Unknown constant `Ideal.exists_le_prime`
+Submitted.lean:335:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.zeroLocus_empty_iff_eq_top`
+MvPolynomial.mem_zeroLocus_iff.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Field K] [Algebra k K]
+  {σ : Type u_3} {I : Ideal (MvPolynomial σ k)} {x : σ → K} : x ∈ zeroLocus K I ↔ ∀ p ∈ I, (aeval x) p = 0
+MvPolynomial.zeroLocus.{u_1, u_2, u_3} {k : Type u_1} (K : Type u_2) [Field k] [Field K] [Algebra k K] {σ : Type u_3}
+  (I : Ideal (MvPolynomial σ k)) : Set (σ → K)
+Ideal.map_eq_top_iff.{u_3, u_4} {R : Type u_3} {S : Type u_4} [CommRing R] [CommRing S] (f : R →+* S) {I : Ideal R}
+  (hf₁ : Function.Injective ⇑f) (hf₂ : f.IsIntegral) : Ideal.map f I = ⊤ ↔ I = ⊤
+Submitted.lean:339:7: error(lean.unknownIdentifier): Unknown constant `IsLocalization.idealMap_eq_top_iff`
+MvPolynomial.isLocalization.{u_1, u_2, u_3} {σ : Type u_1} {R : Type u_2} [CommRing R] (M : Submonoid R) (S : Type u_3)
+  [CommRing S] [Algebra R S] [IsLocalization M S] : IsLocalization (Submonoid.map C M) (MvPolynomial σ S)
+IsIntegralClosure.isLocalization.{u_1, u_2, u_3, u_4} (A : Type u_1) (K : Type u_2) [CommRing A] [Field K] [Algebra A K]
+  [IsFractionRing A K] (L : Type u_3) [Field L] (C : Type u_4) [CommRing C] [Algebra K L] [Algebra A L]
+  [IsScalarTower A K L] [Algebra C L] [IsIntegralClosure C A L] [Algebra A C] [IsScalarTower A C L] [IsDomain A]
+  [Algebra.IsAlgebraic K L] : IsLocalization (Algebra.algebraMapSubmonoid C (nonZeroDivisors A)) L
+IsIntegral.exists_multiple_integral_of_isLocalization.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] (M : Submonoid R)
+  {S : Type u_2} [CommRing S] [Algebra R S] {Rₘ : Type u_3} [CommRing Rₘ] [Algebra R Rₘ] [IsLocalization M Rₘ]
+  [Algebra Rₘ S] [IsScalarTower R Rₘ S] (x : S) (hx : IsIntegral Rₘ x) : ∃ m, IsIntegral R (m • x)
+Submitted.lean:343:7: error(lean.unknownIdentifier): Unknown constant `IsIntegralClosure.exists_algebraMap_eq`
+IsLocalization.surj.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2} [CommSemiring S]
+  [Algebra R S] [IsLocalization M S] (z : S) : ∃ x, z * (algebraMap R S) ↑x.2 = (algebraMap R S) x.1
+IsAlgClosed.exists_aeval_eq_zero.{u, u_1} (k : Type u) [Field k] {R : Type u_1} [CommSemiring R] [IsAlgClosed k]
+  [Algebra R k] [FaithfulSMul R k] (p : Polynomial R) (hp : p.degree ≠ 0) : ∃ x, (Polynomial.aeval x) p = 0
+[exit 1]

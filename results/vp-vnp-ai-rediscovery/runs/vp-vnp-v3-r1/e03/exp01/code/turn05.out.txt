@@ -1,0 +1,160 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:237:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Language.ring.Structure F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:239:9: error: unsolved goals
+case zero
+α F : Type
+inst : Field F
+v : α → F
+⊢ sorry () = 0
+Submitted.lean:243:14: error: unsolved goals
+case succ
+α : Type
+n : ℕ
+t : Language.ring.Term α
+ht : ∀ (F : Type) [inst : Field F] (v : α → F), sorry = ↑n
+F : Type
+inst : Field F
+v : α → F
+⊢ sorry () = ↑n + 1
+Submitted.lean:250:12: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:254:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Language.ring.Structure F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:259:18: error: unsolved goals
+case add
+I α : Type
+h : I → α
+p q : MvPolynomial I ℕ
+t : Language.ring.Term α
+ht : ∀ (F : Type) [inst : Field F] (v : α → F), sorry = (assignParam (v ∘ h)) p
+u : Language.ring.Term α
+hu : ∀ (F : Type) [inst : Field F] (v : α → F), sorry = (assignParam (v ∘ h)) q
+F : Type
+inst : Field F
+v : α → F
+⊢ sorry () = (assignParam (v ∘ h)) p + (assignParam (v ∘ h)) q
+Submitted.lean:269:17: error: unsolved goals
+case mul_X
+I α : Type
+h : I → α
+p : MvPolynomial I ℕ
+i : I
+t : Language.ring.Term α
+ht : ∀ (F : Type) [inst : Field F] (v : α → F), sorry = (assignParam (v ∘ h)) p
+F : Type
+inst : Field F
+v : α → F
+⊢ sorry () = (assignParam (v ∘ h)) p * v (h i)
+Submitted.lean:268:12: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:268:16: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:280:12: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:282:18: warning: declaration uses `sorry`
+Submitted.lean:287:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Language.ring.Structure F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:298:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Language.ring.Structure F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:300:6: error: Failed to rewrite using equation theorems for `degreeGuard`
+Submitted.lean:329:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Language.ring.Structure F
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:332:6: error: Failed to rewrite using equation theorems for `equalGuard`
+FirstOrder.Language.Formula.realize_imp.{u, v, w, u'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {φ ψ : L.Formula α} {v : α → M} : (φ.imp ψ).Realize v ↔ φ.Realize v → ψ.Realize v
+FirstOrder.Language.Sentence.realize_iff.{u, v, w} {L : FirstOrder.Language} (M : Type w) [L.Structure M]
+  {φ ψ : L.Sentence} : M ⊨ Language.Formula.iff φ ψ ↔ (M ⊨ φ ↔ M ⊨ ψ)
+FirstOrder.Language.Formula.iInf.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} {β : Type v'} [Finite α]
+  (f : α → L.Formula β) : L.Formula β
+FirstOrder.Language.Formula.iSup.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} {β : Type v'} [Finite α]
+  (f : α → L.Formula β) : L.Formula β
+FirstOrder.Language.Sentence.{u, v} (L : FirstOrder.Language) : Type (max u v)
+Submitted.lean:355:0: error: failed to synthesize
+  Language.ring.Structure ℚ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

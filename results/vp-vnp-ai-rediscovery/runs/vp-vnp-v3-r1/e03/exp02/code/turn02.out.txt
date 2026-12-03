@@ -1,0 +1,115 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:255:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:255:32: warning: Unused tactic linter: `(subst_vars; simp_all <;> omega)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:264:10: error(lean.unknownIdentifier): Unknown identifier `totalDegree_X_le`
+Submitted.lean:278:19: error(lean.unknownIdentifier): Unknown identifier `totalDegree_X_le`
+Submitted.lean:289:57: error: Application type mismatch: The argument
+  Finset.mem_antidiagonal.mp ?m.343
+has type
+  ?m.340.1 ∈ ?m.335 ∧ ?m.340.2 ∈ ?m.336 ∧ ?m.340.1 + ?m.340.2 = ?m.339
+but is expected to have type
+  ab.1 + ab.2 = j
+in the application
+  layer_pair_budget (↑t) j ab.1 ab.2 (Nat.pos_of_ne_zero hj) (Finset.mem_antidiagonal.mp ?m.343)
+Submitted.lean:289:85: error: Application type mismatch: The argument
+  hab
+has type
+  ab ∈ antidiagonal j
+but is expected to have type
+  ?m.340 ∈ Finset.antidiagonal ?m.337 ?m.338 ?m.339
+in the application
+  Finset.mem_antidiagonal.mp hab
+Submitted.lean:293:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_X_le`
+Finset.mem_antidiagonal.{u_1} {α : Type u_1} [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
+  {s t : Set α} {hs : s.IsPWO} {ht : t.IsPWO} {a : α} {x : α × α} :
+  x ∈ Finset.antidiagonal hs ht a ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 + x.2 = a
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+Polynomial.coeff_mul.{u} {R : Type u} [Semiring R] (p q : Polynomial R) (n : ℕ) :
+  (p * q).coeff n = ∑ x ∈ antidiagonal n, p.coeff x.1 * q.coeff x.2
+Polynomial.coeff_monomial.{u} {R : Type u} [Semiring R] (n : ℕ) (r : R) :
+  ((Polynomial.monomial n) r).coeff = fun₀ | n => r
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Polynomial.eval_eq_sum_range.{u} {R : Type u} [Semiring R] {p : Polynomial R} (x : R) :
+  Polynomial.eval x p = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i
+Polynomial.as_sum_range_C_mul_X_pow.{u} {R : Type u} [Semiring R] (p : Polynomial R) :
+  p = ∑ i ∈ Finset.range (p.natDegree + 1), Polynomial.C (p.coeff i) * Polynomial.X ^ i
+Polynomial.natDegree_sum_le_of_forall_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] {n : ℕ}
+  (f : ι → Polynomial S) (h : ∀ i ∈ s, (f i).natDegree ≤ n) : (∑ i ∈ s, f i).natDegree ≤ n
+Polynomial.natDegree_prod_le.{u, w} {R : Type u} {ι : Type w} (s : Finset ι) [CommSemiring R] (f : ι → Polynomial R) :
+  (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, (f i).natDegree
+Polynomial.natDegree_pow_le.{u} {R : Type u} [Semiring R] {p : Polynomial R} {n : ℕ} :
+  (p ^ n).natDegree ≤ n * p.natDegree
+MvPolynomial.aeval_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (aeval g) ((monomial d) r) = (algebraMap R S₁) r * d.prod fun i k => g i ^ k
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+MvPolynomial.homogeneousComponent_of_mem.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {m n : ℕ}
+  {p : MvPolynomial σ R} (h : p ∈ homogeneousSubmodule σ R n) : (homogeneousComponent m) p = if m = n then p else 0
+MvPolynomial.isHomogeneous_X.{u_1, u_3} {σ : Type u_1} (R : Type u_3) [CommSemiring R] (i : σ) : (X i).IsHomogeneous 1
+MvPolynomial.isHomogeneous_C.{u_1, u_3} (σ : Type u_1) {R : Type u_3} [CommSemiring R] (r : R) : (C r).IsHomogeneous 0
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → Polynomial R →+* R
+[exit 1]

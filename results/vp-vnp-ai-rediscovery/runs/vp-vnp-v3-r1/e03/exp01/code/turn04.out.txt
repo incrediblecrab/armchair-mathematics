@@ -1,0 +1,265 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:250:18: error: unsolved goals
+case add
+R V W : Type
+inst✝ : CommSemiring R
+r : ℕ
+h : V → W
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p q : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) =
+    (rename h) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+hq :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) q) =
+    (rename h) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) q)
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) +
+      (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) q) =
+    (rename h) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) +
+      (rename h) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) q)
+Submitted.lean:253:12: error: unsolved goals
+case mul_X.inl
+R V W : Type
+inst✝ : CommSemiring R
+r : ℕ
+h : V → W
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) =
+    (rename h) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+v : V
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) =
+    (rename h) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+Submitted.lean:254:12: error: unsolved goals
+case mul_X.inr.true
+R V W : Type
+inst✝ : CommSemiring R
+r : ℕ
+h : V → W
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) =
+    (rename h) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+i : Fin r
+hi : e i = true
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((rename (Sum.map h id)) p) =
+    (rename h) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+Submitted.lean:250:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:250:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:253:21: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:254:44: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:266:18: error: unsolved goals
+case add
+R S V : Type
+inst✝¹ : CommSemiring R
+inst✝ : CommSemiring S
+r : ℕ
+φ : R →+* S
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p q : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) =
+    (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+hq :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) q) =
+    (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) q)
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) +
+      (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) q) =
+    (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) +
+      (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) q)
+Submitted.lean:269:12: error: unsolved goals
+case mul_X.inl
+R S V : Type
+inst✝¹ : CommSemiring R
+inst✝ : CommSemiring S
+r : ℕ
+φ : R →+* S
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) =
+    (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+v : V
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) =
+    (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+Submitted.lean:270:12: error: unsolved goals
+case mul_X.inr.true
+R S V : Type
+inst✝¹ : CommSemiring R
+inst✝ : CommSemiring S
+r : ℕ
+φ : R →+* S
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) R
+hp :
+  (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) =
+    (map φ) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+i : Fin r
+hi : e i = true
+⊢ (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map φ) p) =
+    (map φ) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p)
+Submitted.lean:266:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:266:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:269:21: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:270:44: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:306:78: error: Type mismatch: After simplification, term
+  hn
+ has type
+  Not (φ (p.coeff d) = 0)
+but is expected to have type
+  Not (((map φ) p).coeff d = 0)
+FirstOrder.Language.Formula.iAlls.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} (β : Type v') [Finite β]
+  (φ : L.Formula (α ⊕ β)) : L.Formula α
+FirstOrder.Language.Formula.iExs.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} (β : Type v') [Finite β]
+  (φ : L.Formula (α ⊕ β)) : L.Formula α
+FirstOrder.Language.Formula.realize_iAlls.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} [Finite β] {φ : L.Formula (α ⊕ β)} {v : α → M} :
+  (Language.Formula.iAlls β φ).Realize v ↔ ∀ (i : β → M), φ.Realize fun a => Sum.elim v i a
+FirstOrder.Language.Formula.realize_iExs.{u, v, w, u', u_3} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {γ : Type u_3} [Finite γ] {φ : L.Formula (α ⊕ γ)} {v : α → M} :
+  (Language.Formula.iExs γ φ).Realize v ↔ ∃ i, φ.Realize (Sum.elim v i)
+FirstOrder.Language.BoundedFormula.alls.{u, v, u'} {L : FirstOrder.Language} {α : Type u'} {n : ℕ} :
+  L.BoundedFormula α n → L.Formula α
+FirstOrder.Language.BoundedFormula.exs.{u, v, u'} {L : FirstOrder.Language} {α : Type u'} {n : ℕ} :
+  L.BoundedFormula α n → L.Formula α
+FirstOrder.Language.BoundedFormula.realize_iInf.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} {n : ℕ} [Finite β] {f : β → L.BoundedFormula α n} {v : α → M} {v' : Fin n → M} :
+  (Language.BoundedFormula.iInf f).Realize v v' ↔ ∀ (b : β), (f b).Realize v v'
+FirstOrder.Language.BoundedFormula.realize_iSup.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} {n : ℕ} [Finite β] {f : β → L.BoundedFormula α n} {v : α → M} {v' : Fin n → M} :
+  (Language.BoundedFormula.iSup f).Realize v v' ↔ ∃ b, (f b).Realize v v'
+FirstOrder.Language.Formula.realize_iInf.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} [Finite β] {f : β → L.Formula α} {v : α → M} :
+  (Language.Formula.iInf f).Realize v ↔ ∀ (b : β), (f b).Realize v
+FirstOrder.Language.Formula.realize_iSup.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} [Finite β] {f : β → L.Formula α} {v : α → M} :
+  (Language.Formula.iSup f).Realize v ↔ ∃ b, (f b).Realize v
+FirstOrder.Language.Formula.realize_relabel.{u, v, w, u', v'} {L : FirstOrder.Language} {M : Type w} [L.Structure M]
+  {α : Type u'} {β : Type v'} {φ : L.Formula α} {g : α → β} {v : β → M} :
+  (Language.Formula.relabel g φ).Realize v ↔ φ.Realize (v ∘ g)
+FirstOrder.Language.Sentence.Realize.{u, v, w} {L : FirstOrder.Language} (M : Type w) [L.Structure M] (φ : L.Sentence) :
+  Prop
+FirstOrder.Language.Term.realize_var.{u, v, w, u'} {L : FirstOrder.Language} {M : Type w} [L.Structure M] {α : Type u'}
+  (v : α → M) (k : α) : Language.Term.realize v (Language.var k) = v k
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.Term.realize_add`
+Submitted.lean:350:7: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.Term.realize_mul`
+Submitted.lean:351:7: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.Term.realize_one`
+Submitted.lean:352:7: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.Term.realize_zero`
+Ring.instOneTermRing ℕ
+Ring.instAddTermRing ℕ
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+MvPolynomial.eval₂Hom_X.{u, v} {S : Type v} [CommRing S] {R : Type u} (c : ℤ →+* S) (f : MvPolynomial R ℤ →+* S)
+  (x : MvPolynomial R ℤ) : eval₂ c (⇑f ∘ X) x = f x
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (eval₂Hom f g) (C r) = f r
+[exit 1]

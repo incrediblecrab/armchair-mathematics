@@ -1,0 +1,86 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:235:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:246:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:297:84: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:297:84: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Finsupp.single_apply.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (fun₀ | a => b) a' = if a = a' then b else 0
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+Finsupp.single_eq_same.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] {a : α} {b : M} : (fun₀ | a => b) a = b
+Submitted.lean:347:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.coe_finset_sum`
+MvPolynomial.C_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a a' : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  C a * (monomial s) a' = (monomial s) (a * a')
+MvPolynomial.X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) : MvPolynomial σ R
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.coeff_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :
+  (p + q).coeff m = p.coeff m + q.coeff m
+MvPolynomial.coeff_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (a : R)
+  (p : MvPolynomial σ R) : (C a * p).coeff m = a * p.coeff m
+Equiv.ofBijective_apply.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) (a✝ : α) :
+  (Equiv.ofBijective f hf) a✝ = f a✝
+[exit 1]

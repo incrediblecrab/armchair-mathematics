@@ -1,0 +1,136 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:354:13: error: Type mismatch
+  h✝
+has type
+  WalkStock ?m.51 ?m.52 → S ⊆ ?m.52 → WalkStock (?m.51 + 1) (insert 0 ?m.52)
+but is expected to have type
+  WalkStock n✝ T✝ → S ⊆ T✝ → WalkStock (n✝ + 1) (insert 0 T✝)
+Submitted.lean:357:47: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Submitted.lean:364:13: error: Type mismatch
+  h✝
+has type
+  WalkStock ?m.51 ?m.52 → S ⊆ ?m.52 → WalkStock (?m.51 + 1) (insert 1 ?m.52)
+but is expected to have type
+  WalkStock n✝ T✝ → S ⊆ T✝ → WalkStock (n✝ + 1) (insert 1 T✝)
+Submitted.lean:367:47: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Submitted.lean:406:18: error: don't know how to synthesize implicit argument `T`
+  @walkBuild_mul R (Fin m × Fin m ⊕ Fin m) inst✝ 1 (1 + Finset.univ.card * (2 + 1)) S (walkY j)
+    (∑ i, walkDP walkX walkY t i * walkX i j) (fun {n} {T} => hy) (fun {n} {T} => walkBuild_sum term Finset.univ) ?m.234
+    ?m.235
+context:
+R : Type
+inst✝ : CommSemiring R
+m t : ℕ
+ih : WalkStock (m + t * (m * (3 * m + 3))) (Set.range (walkDP walkX walkY t))
+S : Set (WalkPoly R m) := ⋯
+j : Fin m
+term : ∀ (i : Fin m), WalkBuild 2 S (walkDP walkX walkY t i * walkX i j)
+hy : WalkBuild 1 S (walkY j)
+⊢ Set (MvPolynomial (Fin m × Fin m ⊕ Fin m) R)
+Submitted.lean:406:18: error: don't know how to synthesize implicit argument `n`
+  @walkBuild_mul R (Fin m × Fin m ⊕ Fin m) inst✝ 1 (1 + Finset.univ.card * (2 + 1)) S (walkY j)
+    (∑ i, walkDP walkX walkY t i * walkX i j) (fun {n} {T} => hy) (fun {n} {T} => walkBuild_sum term Finset.univ) ?m.234
+    ?m.235
+context:
+R : Type
+inst✝ : CommSemiring R
+m t : ℕ
+ih : WalkStock (m + t * (m * (3 * m + 3))) (Set.range (walkDP walkX walkY t))
+S : Set (WalkPoly R m) := ⋯
+j : Fin m
+term : ∀ (i : Fin m), WalkBuild 2 S (walkDP walkX walkY t i * walkX i j)
+hy : WalkBuild 1 S (walkY j)
+⊢ ℕ
+Submitted.lean:406:11: error: failed to infer `have` declaration type
+Submitted.lean:417:13: error: don't know how to synthesize implicit argument `T`
+  @walkBuild_mul R (Fin m × Fin m ⊕ Fin m) CommRing.toCommSemiring (1 + Finset.univ.card * (5 + 1))
+    (1 + Finset.univ.card * (0 + 1)) S (∏ i, (C 2 * walkY i + C (-1))) (∑ i, walkDP walkX walkY t i)
+    (fun {n} {T} => walkBuild_prod wt Finset.univ) (fun {n} {T} => walkBuild_sum val Finset.univ) ?m.216 ?m.217
+context:
+R : Type
+inst✝ : CommRing R
+m t s : ℕ
+hs : m + t * (m * (3 * m + 3)) + (7 * m + 3) ≤ s
+S : Set (WalkPoly R m) := ⋯
+val : ∀ (i : Fin m), WalkBuild 0 S (walkDP walkX walkY t i)
+wt : ∀ (i : Fin m), WalkBuild 5 S (C 2 * walkY i + C (-1))
+⊢ Set (MvPolynomial (Fin m × Fin m ⊕ Fin m) R)
+Submitted.lean:417:13: error: don't know how to synthesize implicit argument `n`
+  @walkBuild_mul R (Fin m × Fin m ⊕ Fin m) CommRing.toCommSemiring (1 + Finset.univ.card * (5 + 1))
+    (1 + Finset.univ.card * (0 + 1)) S (∏ i, (C 2 * walkY i + C (-1))) (∑ i, walkDP walkX walkY t i)
+    (fun {n} {T} => walkBuild_prod wt Finset.univ) (fun {n} {T} => walkBuild_sum val Finset.univ) ?m.216 ?m.217
+context:
+R : Type
+inst✝ : CommRing R
+m t s : ℕ
+hs : m + t * (m * (3 * m + 3)) + (7 * m + 3) ≤ s
+S : Set (WalkPoly R m) := ⋯
+val : ∀ (i : Fin m), WalkBuild 0 S (walkDP walkX walkY t i)
+wt : ∀ (i : Fin m), WalkBuild 5 S (C 2 * walkY i + C (-1))
+⊢ ℕ
+Submitted.lean:417:7: error: failed to infer `have` declaration type
+Submitted.lean:411:76: error: unsolved goals
+R : Type
+inst✝ : CommRing R
+m t s : ℕ
+hs : m + t * (m * (3 * m + 3)) + (7 * m + 3) ≤ s
+S : Set (WalkPoly R m) := Set.range (walkDP walkX walkY t)
+val : ∀ (i : Fin m), WalkBuild 0 S (walkDP walkX walkY t i)
+wt : ∀ (i : Fin m), WalkBuild 5 S (C 2 * walkY i + C (-1))
+⊢ Computes (walkVerifier R m t) s
+[exit 1]

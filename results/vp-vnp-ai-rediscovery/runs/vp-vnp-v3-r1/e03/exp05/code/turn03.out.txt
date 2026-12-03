@@ -1,0 +1,91 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+IsLocalization.mem_map_algebraMap_iff.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) (S : Type u_2)
+  [CommSemiring S] [Algebra R S] [IsLocalization M S] {I : Ideal R} {z : S} :
+  z ∈ Ideal.map (algebraMap R S) I ↔ ∃ x, z * (algebraMap R S) ↑x.2 = (algebraMap R S) ↑x.1
+Submitted.lean:358:7: error(lean.unknownIdentifier): Unknown constant `IsLocalization.mem_map_algebraMap_iff_exists`
+Submitted.lean:359:7: error(lean.unknownIdentifier): Unknown constant `IsLocalization.mem_comap_map`
+IsLocalization.eq_iff_exists.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) (S : Type u_2)
+  [CommSemiring S] [Algebra R S] [IsLocalization M S] {x y : R} :
+  (algebraMap R S) x = (algebraMap R S) y ↔ ∃ c, ↑c * x = ↑c * y
+Submitted.lean:361:7: error(lean.unknownIdentifier): Unknown constant `IsLocalization.exists_integer_multiples`
+IsLocalization.Away.lift.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_2} [CommSemiring S] [Algebra R S]
+  {P : Type u_3} [CommSemiring P] (x : R) [IsLocalization.Away x S] {g : R →+* P} (hg : IsUnit (g x)) : S →+* P
+IsLocalization.Away.lift_eq.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_2} [CommSemiring S]
+  [Algebra R S] {P : Type u_3} [CommSemiring P] (x : R) [IsLocalization.Away x S] {g : R →+* P} (hg : IsUnit (g x))
+  (a : R) : (IsLocalization.Away.lift x hg) ((algebraMap R S) a) = g a
+IsLocalization.injective.{u_1, u_2} {R : Type u_1} [CommRing R] {M : Submonoid R} (S : Type u_2) [CommRing S]
+  [Algebra R S] [IsLocalization M S] (hM : M ≤ nonZeroDivisors R) : Function.Injective ⇑(algebraMap R S)
+IsLocalization.Away.map.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommSemiring R] (S : Type u_2) [CommSemiring S]
+  [Algebra R S] {P : Type u_3} [CommSemiring P] (Q : Type u_4) [CommSemiring Q] [Algebra P Q] (f : R →+* P) (r : R)
+  [IsLocalization.Away r S] [IsLocalization.Away (f r) Q] : S →+* Q
+Ideal.Quotient.algebraQuotientOfLEComap.{u_3, u_5} {A : Type u_3} [Ring A] {R : Type u_5} [CommRing R] [Algebra R A]
+  {p : Ideal R} {P : Ideal A} [P.IsTwoSided] (h : p ≤ Ideal.comap (algebraMap R A) P) : Algebra (R ⧸ p) (A ⧸ P)
+Algebra.IsIntegral.quotient.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommRing R] [CommRing A] [Algebra R A]
+  {I : Ideal A} [Algebra.IsIntegral R A] : Algebra.IsIntegral (R ⧸ Ideal.comap (algebraMap R A) I) (A ⧸ I)
+Submitted.lean:368:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.algebraMap_quotient`
+Submitted.lean:369:7: error(lean.unknownIdentifier): Unknown constant `Ideal.IsPrime.isMaximal_of_isIntegral_of_isMaximal_comap`
+Submitted.lean:370:7: error(lean.unknownIdentifier): Unknown constant `Ideal.IsMaximal.of_isIntegral_of_isMaximal_comap`
+ZMod.castHom.{u_2} {n m : ℕ} (h : m ∣ n) (R : Type u_2) [Ring R] [CharP R m] : ZMod n →+* R
+Submitted.lean:372:7: error(lean.unknownIdentifier): Unknown constant `ZMod.charP_iff_prime_eq_zero`
+Submitted.lean:373:7: error(lean.unknownIdentifier): Unknown constant `Int.cast_zmod_eq_zero_iff_dvd`
+Submitted.lean:374:7: error(lean.unknownIdentifier): Unknown constant `IsAlgClosed.exists_ringHom_of_isIntegral`
+IsIntegralClosure.isLocalization.{u_1, u_2, u_3, u_4} (A : Type u_1) (K : Type u_2) [CommRing A] [Field K] [Algebra A K]
+  [IsFractionRing A K] (L : Type u_3) [Field L] (C : Type u_4) [CommRing C] [Algebra K L] [Algebra A L]
+  [IsScalarTower A K L] [Algebra C L] [IsIntegralClosure C A L] [Algebra A C] [IsScalarTower A C L] [IsDomain A]
+  [Algebra.IsAlgebraic K L] : IsLocalization (Algebra.algebraMapSubmonoid C (nonZeroDivisors A)) L
+IsLocalization.Away.surj.{u_1, u_2} {R : Type u_1} [CommSemiring R] {S : Type u_2} [CommSemiring S] [Algebra R S]
+  (x : R) [IsLocalization.Away x S] (z : S) : ∃ n a, z * (algebraMap R S) x ^ n = (algebraMap R S) a
+[exit 1]

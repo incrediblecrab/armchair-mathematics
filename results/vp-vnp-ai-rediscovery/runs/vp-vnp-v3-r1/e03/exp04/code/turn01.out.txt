@@ -1,0 +1,113 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:222:7: error(lean.unknownIdentifier): Unknown identifier `Basis.repr`
+Module.Basis.repr.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] (self : Module.Basis ι R M) : M ≃ₗ[R] ι →₀ R
+Module.Basis.sum_repr.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Fintype ι] (b : Module.Basis ι R M) (u : M) : ∑ i, (b.repr u) i • b i = u
+Module.Basis.repr_self.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] (b : Module.Basis ι R M) (i : ι) : b.repr (b i) = fun₀ | i => 1
+Module.Basis.equivFun.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Finite ι] (b : Module.Basis ι R M) : M ≃ₗ[R] ι → R
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M]
+  [StrongRankCondition R] [Module.Finite R M] : Module.Basis (Fin (Module.finrank R M)) R M
+Finsupp.mapRange.{u_1, u_4, u_5} {α : Type u_1} {M : Type u_4} {N : Type u_5} [Zero M] [Zero N] (f : M → N)
+  (hf : f 0 = 0) (g : α →₀ M) : α →₀ N
+Finsupp.mapRange_apply.{u_1, u_4, u_5} {α : Type u_1} {M : Type u_4} {N : Type u_5} [Zero M] [Zero N] {f : M → N}
+  {hf : f 0 = 0} {g : α →₀ M} {a : α} : (Finsupp.mapRange f hf g) a = f (g a)
+Finsupp.mapRange_add.{u_1, u_3, u_4} {ι : Type u_1} {M : Type u_3} {N : Type u_4} [AddZeroClass M] [AddZeroClass N]
+  {f : M → N} {hf : f 0 = 0} (hf' : ∀ (x y : M), f (x + y) = f x + f y) (v₁ v₂ : ι →₀ M) :
+  Finsupp.mapRange f hf (v₁ + v₂) = Finsupp.mapRange f hf v₁ + Finsupp.mapRange f hf v₂
+MvPolynomial.coeff_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (p q : MvPolynomial σ R)
+  (n : σ →₀ ℕ) : (p * q).coeff n = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, p.coeff x.1 * q.coeff x.2
+MvPolynomial.coeff_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (a : R)
+  (p : MvPolynomial σ R) : (C a * p).coeff m = a * p.coeff m
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+MvPolynomial.map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) : MvPolynomial σ R →+* MvPolynomial σ S₁
+MvPolynomial.map_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (n : σ) : (map f) (X n) = X n
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+Submitted.lean:238:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_le_iff`
+MvPolynomial.support.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : Finset (σ →₀ ℕ)
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ p.coeff m ≠ 0
+MvPolynomial.ext.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p q : MvPolynomial σ R) :
+  (∀ (m : σ →₀ ℕ), p.coeff m = q.coeff m) → p = q
+Submitted.lean:242:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff`
+Module.Basis.mk.{u_1, u_2, u_4} {ι : Type u_1} {R : Type u_2} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {v : ι → M} (hli : LinearIndependent R v) (hsp : ⊤ ≤ Submodule.span R (Set.range v)) : Module.Basis ι R M
+Fintype.linearCombination_apply.{u_1, u_2, u_3} {α : Type u_1} {M : Type u_2} (R : Type u_3) [Fintype α] [Semiring R]
+  [AddCommMonoid M] [Module R M] (v : α → M) (f : α → R) : (Fintype.linearCombination R v) f = ∑ i, f i • v i
+Fin.sum_univ_succ.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∑ i, f i = f 0 + ∑ i, f i.succ
+Fin.sum_univ_castSucc.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) :
+  ∑ i, f i = ∑ i, f i.castSucc + f (Fin.last n)
+MvPolynomial.map_aeval.{u, v, u_1, u_2} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] {B : Type u_2} [CommSemiring B] (g : σ → S₁) (φ : S₁ →+* B) (p : MvPolynomial σ R) :
+  φ ((aeval g) p) = (eval₂Hom (φ.comp (algebraMap R S₁)) fun i => φ (g i)) p
+MvPolynomial.aeval_map_algebraMap.{u_1, u_2, u_3, u_4} {R : Type u_1} (A : Type u_2) {B : Type u_3} {σ : Type u_4}
+  [CommSemiring R] [CommSemiring A] [CommSemiring B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
+  (x : σ → B) (p : MvPolynomial σ R) : (aeval x) ((map (algebraMap R A)) p) = (aeval x) p
+MvPolynomial.aeval_eq_eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (p : MvPolynomial σ R) : (aeval f) p = (eval₂Hom (algebraMap R S₁) f) p
+Submitted.lean:250:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval₂Hom_map`
+MvPolynomial.eval₂Hom_congr'.{u, v, u_1} {R : Type u} {S : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S]
+  {f₁ f₂ : R →+* S} {g₁ g₂ : σ → S} {p₁ p₂ : MvPolynomial σ R} :
+  f₁ = f₂ → (∀ i ∈ p₁.vars, i ∈ p₂.vars → g₁ i = g₂ i) → p₁ = p₂ → (eval₂Hom f₁ g₁) p₁ = (eval₂Hom f₂ g₂) p₂
+[exit 1]

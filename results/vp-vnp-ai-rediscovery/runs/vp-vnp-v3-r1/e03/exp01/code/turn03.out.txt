@@ -1,0 +1,84 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:286:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+MvPolynomial.totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : ℕ
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ p.coeff m ≠ 0
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+MvPolynomial.map_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (s : σ →₀ ℕ) (a : R) : (map f) ((monomial s) a) = (monomial s) (f a)
+MvPolynomial.aeval_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (aeval g) ((monomial d) r) = (algebraMap R S₁) r * d.prod fun i k => g i ^ k
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+Submitted.lean:309:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_le_iff`
+MvPolynomial.totalDegree_rename_le.{u, u_1, u_2} {R : Type u} {σ : Type u_1} {τ : Type u_2} [CommSemiring R] (f : σ → τ)
+  (p : MvPolynomial σ R) : ((rename f) p).totalDegree ≤ p.totalDegree
+FirstOrder.Language.ring : FirstOrder.Language
+FirstOrder.Language.BoundedFormula.iInf.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} {β : Type v'} {n : ℕ}
+  [Finite β] (f : β → L.BoundedFormula α n) : L.BoundedFormula α n
+FirstOrder.Language.BoundedFormula.iSup.{u, v, u', v'} {L : FirstOrder.Language} {α : Type u'} {β : Type v'} {n : ℕ}
+  [Finite β] (f : β → L.BoundedFormula α n) : L.BoundedFormula α n
+FirstOrder.Language.BoundedFormula.all.{u, v, u'} {L : FirstOrder.Language} {α : Type u'} {n : ℕ}
+  (f : L.BoundedFormula α (n + 1)) : L.BoundedFormula α n
+FirstOrder.Language.Term.equal.{u, v, u'} {L : FirstOrder.Language} {α : Type u'} (t₁ t₂ : L.Term α) : L.Formula α
+[exit 1]

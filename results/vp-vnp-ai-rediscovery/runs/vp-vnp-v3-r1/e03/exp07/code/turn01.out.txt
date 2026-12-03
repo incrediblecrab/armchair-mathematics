@@ -1,0 +1,111 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+FiniteField.pow_card.{u_1} {K : Type u_1} [GroupWithZero K] [Fintype K] (a : K) : a ^ Fintype.card K = a
+FiniteField.pow_card_sub_one_eq_one.{u_1} {K : Type u_1} [GroupWithZero K] [Fintype K] (a : K) (ha : a ≠ 0) :
+  a ^ (Fintype.card K - 1) = 1
+FiniteField.sum_pow_units.{u_1} (K : Type u_1) [Field K] [Fintype K] [DecidableEq K] (i : ℕ) :
+  ∑ x, ↑x ^ i = if Fintype.card K - 1 ∣ i then -1 else 0
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown identifier `FiniteField.sum_pow`
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Equiv.mulLeft₀.{u_1} {G₀ : Type u_1} [GroupWithZero G₀] (a : G₀) (ha : a ≠ 0) : Equiv.Perm G₀
+IsCyclic.exists_generator.{u_1} {α : Type u_1} [Group α] [IsCyclic α] : ∃ g, ∀ (x : α), x ∈ Subgroup.zpowers g
+IsCyclic.exists_ofOrder_eq_natCard.{u_1} {α : Type u_1} [Group α] [h : IsCyclic α] : ∃ g, orderOf g = Nat.card α
+isCyclic_iff_exists_orderOf_eq_natCard.{u_1} {α : Type u_1} [Group α] [Finite α] :
+  IsCyclic α ↔ ∃ g, orderOf g = Nat.card α
+orderOf_dvd_iff_pow_eq_one.{u_1} {G : Type u_1} [Monoid G] {x : G} {n : ℕ} : orderOf x ∣ n ↔ x ^ n = 1
+Fintype.card_units.{u_1} (α : Type u_1) [GroupWithZero α] [Fintype α] [DecidableEq α] :
+  Fintype.card αˣ = Fintype.card α - 1
+Fintype.sum_eq_single.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Fintype α] [AddCommMonoid M] {f : α → M} (a : α)
+  (h : ∀ (x : α), x ≠ a → f x = 0) : ∑ x, f x = f a
+Fintype.sum_eq_add_sum_subtype_ne.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Fintype α] [AddCommMonoid M] [DecidableEq α]
+  (f : α → M) (a : α) : ∑ i, f i = f a + ∑ i, f ↑i
+Finset.sum_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+Polynomial.eval₂_eq_sum_range.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S]
+  (f : R →+* S) (x : S) : Polynomial.eval₂ f x p = ∑ i ∈ Finset.range (p.natDegree + 1), f (p.coeff i) * x ^ i
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Polynomial.modByMonic_add_div.{u} {R : Type u} [Ring R] (p q : Polynomial R) : p %ₘ q + q * (p /ₘ q) = p
+Polynomial.natDegree_modByMonic_lt.{u} {R : Type u} [Ring R] (p : Polynomial R) {q : Polynomial R} (hmq : q.Monic)
+  (hq : q ≠ 1) : (p %ₘ q).natDegree < q.natDegree
+Polynomial.degree_modByMonic_lt.{u} {R : Type u} [Ring R] [Nontrivial R] (p : Polynomial R) {q : Polynomial R}
+  (_hq : q.Monic) : (p %ₘ q).degree < q.degree
+Polynomial.monic_X_pow_sub.{u} {R : Type u} [Ring R] {p : Polynomial R} {n : ℕ} (H : p.degree < ↑n) :
+  (Polynomial.X ^ n - p).Monic
+Polynomial.natDegree_X_pow_sub_X.{u} {R : Type u} {n : ℕ} [Ring R] [Nontrivial R] (hn : 1 < n) :
+  (Polynomial.X ^ n - Polynomial.X).natDegree = n
+Polynomial.Monic.sub_of_left.{u} {R : Type u} [Ring R] {p q : Polynomial R} (hp : p.Monic) (hpq : q.degree < p.degree) :
+  (p - q).Monic
+Polynomial.natDegree_sub_eq_left_of_natDegree_lt.{u} {R : Type u} [Ring R] {p q : Polynomial R}
+  (h : q.natDegree < p.natDegree) : (p - q).natDegree = p.natDegree
+Submitted.lean:246:7: error(lean.unknownIdentifier): Unknown constant `Algebra.traceForm_nondegenerate`
+Submitted.lean:247:7: error(lean.unknownIdentifier): Unknown identifier `Basis.traceDual`
+Module.Basis.traceDual.{w, u_3, u_4} {K : Type u_3} {L : Type u_4} [Field K] [Field L] [Algebra K L] {ι : Type w}
+  [FiniteDimensional K L] [Algebra.IsSeparable K L] [Finite ι] [DecidableEq ι] (b : Module.Basis ι K L) :
+  Module.Basis ι K L
+Submitted.lean:249:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trace_eq_sum_automorphisms`
+Submitted.lean:250:7: error(lean.unknownIdentifier): Unknown identifier `FiniteField.trace_eq_sum`
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = aeval (⇑φ ∘ X)
+AlgHom.ext.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A]
+  [Algebra R B] {φ₁ φ₂ : A →ₐ[R] B} (H : ∀ (x : A), φ₁ x = φ₂ x) : φ₁ = φ₂
+[exit 1]

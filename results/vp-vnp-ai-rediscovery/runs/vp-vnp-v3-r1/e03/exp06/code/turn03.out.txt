@@ -1,0 +1,142 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:233:21: error: unsolved goals
+case insert
+I K : Type
+inst✝ : Fintype K
+v : K → I
+i : I
+k : K
+s : Finset K
+hk : k ∉ s
+ih : (∑ k ∈ s, fun₀ | v k => 1) i = ∑ k ∈ s, if v k = i then 1 else 0
+⊢ (if v k = i then 1 else 0) + {x ∈ s | v x = i}.card = {x ∈ insert k s | v x = i}.card
+Submitted.lean:257:8: warning: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵m̵o̵n̵o̵m̵i̵a̵l̵_̵m̵u̵l̵m̲o̲n̲o̲m̲i̲a̲l̲_̲m̲u̲l̲_̲m̲o̲n̲o̲m̲i̲a̲l̲
+Submitted.lean:264:33: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if _a then a else 0) = if Function.Surjective v then a else 0
+Error: Application type mismatch: The argument
+  (walkVisits v).instDecidableEq (walkVisits id)
+has type
+  Decidable (walkVisits v = walkVisits id)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite A _a ((walkVisits v).instDecidableEq (walkVisits id))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : CommSemiring A
+v : I → I
+a : A
+⊢ (if walkVisits v = walkVisits id then a else 0) = if Function.Surjective v then a else 0
+Submitted.lean:277:54: error(lean.invalidField): Invalid field `surjective`: The environment does not contain `Function.surjective`, so it is not possible to project the field `surjective` from an expression
+  σ
+of type `I → I`
+Submitted.lean:279:4: error: Tactic `rfl` failed: The left-hand side
+  Equiv.ofBijective ⇑v ⋯
+is not definitionally equal to the right-hand side
+  v
+
+case right_neg
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : AddCommMonoid A
+f : (I → I) → A
+v : I ≃ I
+hv : v ∈ Finset.univ
+⊢ Equiv.ofBijective ⇑v ⋯ = v
+Submitted.lean:281:4: error: No applicable extensionality theorem found for type
+  A
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+Submitted.lean:284:4: error: Tactic `rfl` failed: The left-hand side
+  Finset.filter Function.Surjective Finset.univ
+is not definitionally equal to the right-hand side
+  ⇑v
+
+case hj
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : AddCommMonoid A
+f : (I → I) → A
+v : I ≃ I
+hv : v ∈ Finset.univ
+⊢ ⇑v ∈ Finset.filter Function.Surjective Finset.univ
+Finset.sum_bij'.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (j : (a : κ) → a ∈ t → ι)
+  (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t) (hj : ∀ (a : κ) (ha : a ∈ t), j a ha ∈ s)
+  (left_neg : ∀ (a : ι) (ha : a ∈ s), j (i a ha) ⋯ = a) (right_neg : ∀ (a : κ) (ha : a ∈ t), i (j a ha) ⋯ = a)
+  (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Submitted.lean:295:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_sum`
+Submitted.lean:296:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_prod`
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+MvPolynomial.totalDegree_sub.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (a b : MvPolynomial σ R) :
+  (a - b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : (C a).totalDegree = 0
+MvPolynomial.totalDegree_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] [Nontrivial R] (s : σ) :
+  (X s).totalDegree = 1
+[exit 1]

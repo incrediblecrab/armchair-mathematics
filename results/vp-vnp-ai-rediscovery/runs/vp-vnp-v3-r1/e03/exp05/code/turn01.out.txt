@@ -1,0 +1,106 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:273:12: error: overloaded, errors 
+  273:28 Unknown identifier `agree`
+  
+  273:28 Unknown identifier `agree`
+Submitted.lean:260:2: error: unsolved goals
+case mp
+V K : Type
+inst✝ : Field K
+p : MvPolynomial V K
+s : ℕ
+l : ℕ → MvPolynomial V K
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+k : ℕ
+hk : k < s
+hout : l k = p
+w : (i : Fin s) → Gate V ↑i
+c : Fin s → K
+hc : ∀ (i : Fin s), step X (C (c i)) (fun j => l ↑j) (w i) = l ↑i
+agree : ∀ (i : Fin s), (map (parameters c)) (template w i) = l ↑i
+⊢ ∃ w o c, (map (parameters c)) (template w o) = p
+Submitted.lean:257:47: error: unsolved goals
+case mpr
+V K : Type
+inst✝ : Field K
+p : MvPolynomial V K
+s : ℕ
+⊢ (∃ w o c, (map (parameters c)) (template w o) = p) → Computes p s
+Submitted.lean:274:4: warning: unused termination hints, function is not recursive
+Submitted.lean:276:4: error: unexpected identifier; expected command
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+MvPolynomial.map_map.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) [CommSemiring S₂] (g : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  (map g) ((map f) p) = (map (g.comp f)) p
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ p.coeff m ≠ 0
+MvPolynomial.vanishingIdeal_zeroLocus_eq_radical.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Field K]
+  [Algebra k K] {σ : Type u_3} [IsAlgClosed K] [Finite σ] (I : Ideal (MvPolynomial σ k)) :
+  vanishingIdeal k (zeroLocus K I) = I.radical
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown constant `IsIntegral.exists_multiple_integral`
+IsLocalization.exists_integer_multiple.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2}
+  [CommSemiring S] [Algebra R S] [IsLocalization M S] (a : S) : ∃ b, IsLocalization.IsInteger R (↑b • a)
+IsIntegralClosure.{u_1, u_2, u_3} (A : Type u_1) (R : Type u_2) (B : Type u_3) [CommRing R] [CommSemiring A]
+  [CommRing B] [Algebra R B] [Algebra A B] : Prop
+Ideal.exists_ideal_over_prime_of_isIntegral.{u_1, u_2} {R : Type u_1} [CommRing R] {S : Type u_2} [CommRing S]
+  [Algebra R S] [Algebra.IsIntegral R S] (P : Ideal R) [P.IsPrime] (I : Ideal S) (hIP : Ideal.under R I ≤ P) :
+  ∃ Q ≥ I, Q.IsPrime ∧ Ideal.under R Q = P
+IsAlgClosed.lift.{u, v, w} {M : Type w} [Field M] [IsAlgClosed M] {R : Type u} [CommRing R] [IsDomain R] {S : Type v}
+  [CommRing S] [IsDomain S] [Algebra R S] [Algebra R M] [Module.IsTorsionFree R S] [Module.IsTorsionFree R M]
+  [Algebra.IsAlgebraic R S] : S →ₐ[R] M
+[exit 1]

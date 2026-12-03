@@ -1,0 +1,111 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:273:12: warning: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b.trace_traceDual_mul, smul_ite, Module.Basis.equivFun_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:273:50: warning: This simp argument is unused:
+  smul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_smul_comm, b.trace_traceDual_mul, Module.Basis.equivFun_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R]
+  (p : Polynomial R) {ι : Type u_2} [Fintype ι] {f : ι → R} (hf : Function.Injective f)
+  (heval : ∀ (i : ι), Polynomial.eval (f i) p = 0) (hcard : p.natDegree < Fintype.card ι) : p = 0
+Polynomial.eq_zero_of_forall_eval_zero_of_natDegree_lt_card.{u} {R : Type u} [CommRing R] [IsDomain R]
+  (f : Polynomial R) (hf : ∀ (r : R), Polynomial.eval r f = 0) (hfR : ↑f.natDegree < Cardinal.mk R) : f = 0
+Submitted.lean:287:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eq_zero_of_natDegree_lt_card_of_isRoot`
+Polynomial.card_roots.{u} {R : Type u} [CommRing R] [IsDomain R] {p : Polynomial R} (hp0 : p ≠ 0) :
+  ↑p.roots.card ≤ p.degree
+Polynomial.mem_roots.{u} {R : Type u} {a : R} [CommRing R] [IsDomain R] {p : Polynomial R} (hp : p ≠ 0) :
+  a ∈ p.roots ↔ p.IsRoot a
+Multiset.toFinset_card_le.{u_1} {α : Type u_1} [DecidableEq α] (m : Multiset α) : m.toFinset.card ≤ m.card
+Polynomial.natDegree_sum_le_of_forall_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] {n : ℕ}
+  (f : ι → Polynomial S) (h : ∀ i ∈ s, (f i).natDegree ≤ n) : (∑ i ∈ s, f i).natDegree ≤ n
+Polynomial.natDegree_sum_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] (f : ι → Polynomial S) :
+  (∑ i ∈ s, f i).natDegree ≤ Finset.fold max 0 (Polynomial.natDegree ∘ f) s
+Submitted.lean:293:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.degree_sum_lt`
+Polynomial.coeff_monomial.{u} {R : Type u} [Semiring R] (n : ℕ) (r : R) :
+  ((Polynomial.monomial n) r).coeff = fun₀ | n => r
+Polynomial.eval_monomial.{u} {R : Type u} [Semiring R] {x : R} {n : ℕ} {a : R} :
+  Polynomial.eval x ((Polynomial.monomial n) a) = a * x ^ n
+sum_pow_char_pow.{u_2, u_3} {R : Type u_2} [CommSemiring R] (p n : ℕ) [ExpChar R p] {ι : Type u_3} (s : Finset ι)
+  (f : ι → R) : (∑ i ∈ s, f i) ^ p ^ n = ∑ i ∈ s, f i ^ p ^ n
+Submitted.lean:297:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_pow_char_pow`
+add_pow_char_pow.{u_1} {R : Type u_1} [CommSemiring R] (x y : R) (p n : ℕ) [hp : Fact (Nat.Prime p)] [CharP R p] :
+  (x + y) ^ p ^ n = x ^ p ^ n + y ^ p ^ n
+Finite.injective_iff_surjective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Injective f ↔ Function.Surjective f
+Submitted.lean:300:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.injective_iff_map_eq_zero`
+Fintype.bijective_iff_injective_and_card.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β) :
+  Function.Bijective f ↔ Function.Injective f ∧ Fintype.card α = Fintype.card β
+pow_right_strictMono₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [PartialOrder M₀] {a : M₀} [PosMulStrictMono M₀]
+  [ZeroLEOneClass M₀] (h : 1 < a) : StrictMono fun x => a ^ x
+Algebra.smul_def.{u, w} {R : Type u} {A : Type w} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) (x : A) :
+  r • x = (algebraMap R A) r * x
+CharTwo.neg_eq.{u_1} {R : Type u_1} [NonAssocRing R] [CharP R 2] (x : R) : -x = x
+ZMod.castHom.{u_2} {n m : ℕ} (h : m ∣ n) (R : Type u_2) [Ring R] [CharP R m] : ZMod n →+* R
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown constant `AlgHom.linearIndependent`
+Submitted.lean:307:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trace_eq_sum_automorphisms'`
+Submitted.lean:308:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trace_eq_sum_embeddings_gen`
+Submitted.lean:309:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trace_eq_sum_automorphisms_of_isGalois`
+Algebra.trace_apply.{u_1, u_2} (R : Type u_1) {S : Type u_2} [CommRing R] [CommRing S] [Algebra R S] (x : S) :
+  (Algebra.trace R S) x = (LinearMap.trace R S) ((Algebra.lmul R S) x)
+[exit 1]

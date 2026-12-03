@@ -1,0 +1,182 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:255:64: error: unsolved goals
+F V : Type
+inst✝ : CommSemiring F
+p : MvPolynomial V F
+s : ℕ
+v : V
+a b : F
+l : ℕ → MvPolynomial V F
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+k : ℕ
+hk : k < s
+hout : l k = p
+tail : ℕ → MvPolynomial V F :=
+  fun x =>
+    match x with
+    | 0 => X v
+    | 1 => C a
+    | 2 => C b
+    | 3 => C a * X v
+    | 4 => C a * X v + C b
+    | x => p * (C a * X v + C b)
+L : ℕ → MvPolynomial V F := fun i => if i < s then l i else tail (i - s)
+old : ∀ {i : ℕ}, i < s → L i = l i
+fresh : ∀ (j : ℕ), L (s + j) = tail j
+hzero : L s = tail 0
+hi : s + 3 < s + 6
+his : ¬s + 3 < s
+⊢ tail 3 = tail 1 * tail 0
+Submitted.lean:257:66: error: unsolved goals
+F V : Type
+inst✝ : CommSemiring F
+p : MvPolynomial V F
+s : ℕ
+v : V
+a b : F
+l : ℕ → MvPolynomial V F
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+k : ℕ
+hk : k < s
+hout : l k = p
+tail : ℕ → MvPolynomial V F :=
+  fun x =>
+    match x with
+    | 0 => X v
+    | 1 => C a
+    | 2 => C b
+    | 3 => C a * X v
+    | 4 => C a * X v + C b
+    | x => p * (C a * X v + C b)
+L : ℕ → MvPolynomial V F := fun i => if i < s then l i else tail (i - s)
+old : ∀ {i : ℕ}, i < s → L i = l i
+fresh : ∀ (j : ℕ), L (s + j) = tail j
+hzero : L s = tail 0
+hi : s + 4 < s + 6
+his : ¬s + 4 < s
+⊢ tail 4 = tail 3 + tail 2
+Submitted.lean:259:64: error: unsolved goals
+F V : Type
+inst✝ : CommSemiring F
+p : MvPolynomial V F
+s : ℕ
+v : V
+a b : F
+l : ℕ → MvPolynomial V F
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+k : ℕ
+hk : k < s
+hout : l k = p
+tail : ℕ → MvPolynomial V F :=
+  fun x =>
+    match x with
+    | 0 => X v
+    | 1 => C a
+    | 2 => C b
+    | 3 => C a * X v
+    | 4 => C a * X v + C b
+    | x => p * (C a * X v + C b)
+L : ℕ → MvPolynomial V F := fun i => if i < s then l i else tail (i - s)
+old : ∀ {i : ℕ}, i < s → L i = l i
+fresh : ∀ (j : ℕ), L (s + j) = tail j
+hzero : L s = tail 0
+hi : s + 5 < s + 6
+his : ¬s + 5 < s
+⊢ tail 5 = p * tail 4
+Submitted.lean:287:4: error: unsolved goals
+case refine_2
+F : Type
+inst✝ : Field F
+r k : ℕ
+u v : Fin k → MvPolynomial (Fin r) F → F
+h :
+  ∀ (p q : MvPolynomial (Fin r) F),
+    Computes p (1 + 6 * r) →
+      p.totalDegree ≤ r →
+        Computes q (1 + 6 * r) →
+          q.totalDegree ≤ r → ∑ e, (eval fun i => if e i = true then 1 else 0) (p * q) = ∑ j, u j p * v j q
+fac : Bool → Fin r → MvPolynomial (Fin r) F :=
+  fun b i => C (if b = true then 1 else -1) * X i + C (if b = true then 0 else 1)
+dmul : ∀ (p q : MvPolynomial (Fin r) F), (p * q).totalDegree ≤ p.totalDegree + q.totalDegree
+dadd : ∀ (p q : MvPolynomial (Fin r) F), (p + q).totalDegree ≤ max p.totalDegree q.totalDegree
+b : Bool
+i : Fin r
+⊢ (if b = true then 0 else 1).totalDegree ≤ 1
+Submitted.lean:321:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:325:53: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:341:4: error: Type mismatch: After simplification, term
+  Eq.trans (Eq.symm hab) (orth a b)
+ has type
+  @Eq F (∑ j, u j (D a) * v j (D b)) (if a = b then 1 else 0)
+but is expected to have type
+  @Eq F (((fun a j => u j (D a)) * fun j b => v j (D b)) a b) (if a = b then 1 else 0)
+Submitted.lean:301:20: warning: This simp argument is unused:
+  Nat.mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, Nat.mul_succ, Nat.add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
