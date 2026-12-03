@@ -717,6 +717,46 @@ Three extensions of folders already merged in this repository, proposed by a fol
     - OpenAlex lists one work citing 2601.21496, namely 2610.09312.
     - GitHub issue searches found only a lefttosolve review of the Chen–Huang–Sun paper (2408.03792) that does not concern this conjecture. The AI-result repositories have nothing on it.
   - *Verdict: HOLDS* as a rank-5 counterexample. It is a strengthening of the merged result in rank, not a new refutation of the conjecture as printed.
+- **E7. Rank 4 search: Chen's Conjecture 3.10 in type A₄ (the heptagon). Added on December 3, 2026.**
+  - *Why rank 4.* Rank 3 is proved (Theorem 5.1 of arXiv:2601.21496) and rank 5 fails (E6), so A₄ is the one rank left open. This is a systematic search. It found no failure, which is evidence and not a proof.
+  - *Seeds.* The 42 triangulations of the heptagon fall into 4 classes under the dihedral group of order 14. The count was computed, not recalled. The classes are the fan {02, 03, 04, 05}, {02, 03, 04, 46}, the zigzag {02, 03, 36, 46}, and {02, 03, 05, 35}. The last is the only class with an internal triangle (035).
+  - *Monomials, fixed before the run.* In each seed, p ranges over the 10 non-initial diagonals, and each product below is checked at every a = 1, …, 60.
+    - Pure powers: p^a.
+    - Pairs: p^a q^b for every non-initial q ≠ p compatible with p, with b = 1, 2, 3.
+    - Triples: p^a q^b r^c for every pair {q, r} of non-initial diagonals compatible with each other and with p, with b, c ∈ {1, 2, 3}.
+    - Initial diagonals are left out: multiplying by an initial variable only translates exponents.
+    - In total there are 4,393 chains (40 pure powers, 708 pairs and 3,645 triples), that is, 263,580 products checked. A monomial whose exponents are all at most 3 is reached once for each choice of the powered factor, so there are somewhat fewer distinct monomials. Their number was not computed.
+  - *Check.* Each monomial is tested for log-concavity in each of the 4 coordinate directions at every exponent (Definition 3.1 of arXiv:2610.09312v3), and internal zeros count as failures. Unimodality needs no separate pass. A positive log-concave row with no internal zeros is unimodal, and every unimodality failure contains a log-concavity failure where its valley begins.
+  - *Method* (runner, `drive.py search`: four jobs of 258, 342, 414 and 718 s).
+    - The Laurent polynomials of all 14 diagonals were computed by Ptolemy flips with exact integers. In each seed all 35 four-point Ptolemy relations hold as Laurent identities, and every coefficient is positive.
+    - The exchange matrix B has determinant 1 in all four seeds. So the map from F-polynomial exponents u to Laurent exponents, e₀ + B·u, is one-to-one, and each Laurent coefficient of M is a single coefficient of the product of F-polynomials.
+    - Products were computed as dense float64 arrays in u-coordinates, at most 67⁴ entries. The direction e_j becomes the integer shift B⁻¹e_j. All coefficients are sums of positive terms, so there is no cancellation.
+    - A point is flagged if c² ≤ (1 + 10⁻⁹)·c₋c₊. Flagged points that are not clear failures were to be settled in exact arithmetic, but none arose.
+  - *Validation.*
+    - E6 was reproduced with exact integers in the octagon seed. p₂₇·p₃₅^m first fails at m = 24, and M has 9,776 terms, with coefficient sum equal to the product formula. All 12 violations are in the c direction, and the row (−8, 7, −16, 7) is 85,189,605,930, 26,293,088,250, 8,413,788,240.
+    - GPT-6.2 Astra wrote a second, independent implementation: Laurent polynomials by Schiffler's T-paths (not Ptolemy), and single rows by a pruned multinomial convolution. Run on the runner, its polynomials equal the Ptolemy ones for every diagonal in all 42 heptagon triangulations and in the E6 seed (608 seed–diagonal pairs). Its row code reproduces the E6 row.
+    - The float pipeline was compared with an exact check in Laurent exponents, built on the T-path polynomials, for a ≤ 8 (pairs with b ≤ 2, triples with b = c = 1). All 7,336 products agree, though no violation occurred on either side.
+    - In 174 planted defects, one coefficient of a real 4-dimensional product was divided by 3 or set to 0. 137 of these created violations. The float and exact counts agree on every plant, and the one float near-tie was, in exact arithmetic, not a violation.
+    - At a = 60, 24 random rows (two diagonals per seed, each times a partner cubed) were recomputed exactly by the T-path row code. The worst relative error of the floats was 3.9 × 10⁻¹⁶, against the 10⁻⁹ flag margin.
+    - The fan seed passes, as Theorem 1.3 of 2610.09312 requires.
+  - *Result: no failure.* Across all 263,580 products there is no log-concavity violation, no internal zero, and no near-tie within 10⁻⁹, in any direction. So every row is also unimodal. The largest coefficient is about 9.2 × 10⁵³.
+  - *A₅: does the E6 failure appear at a lower power with another second diagonal? No.* In the E6 seed, p₃₅^m alone and p₃₅^m · q^b were checked in exact integers, for every one of the 12 non-initial q compatible with 35, b = 1, 2, 3 and m ≤ 60.
+    - Only q = 27 fails. It first fails at m = 24 for b = 1, m = 35 for b = 2 and m = 46 for b = 3, always in the c (p₁₄) direction.
+    - The other 11 partners, and the pure power, have no failure up to m = 60.
+    - Only p₃₅ was the powered diagonal, and only pairs were tried. Other powered diagonals and triples in the E6 seed were not checked.
+  - *Where an A₄ failure would sit, and why there may be none.*
+    - In the printed failing rows of the A₅ search, the whole nonzero row is short. It has 3, 5 and 7 entries for b = 1, 2 and 3, that is 2b + 1. So the failures sit at the edge of the support, as the search hypothesis assumed. This was observed only in the rows printed.
+    - All the failures found so far (E6 in A₅; c0120-r1 and c0121-r2 in A₇) are in odd rank, in seeds with an internal triangle.
+    - In odd rank B is singular, so distinct F-polynomial exponents can merge into one Laurent coefficient. In A₄ B is unimodular, and they cannot.
+    - The merging explanation was proposed by Astra and is a hypothesis: whether merging produces the E6 row was not checked.
+    - The one A₄ seed with an internal triangle, {02, 03, 05, 35}, was covered and passes.
+  - *Not covered.*
+    - Exponents a > 60.
+    - Second or third factors with exponent above 3.
+    - Products of four non-initial diagonals, which form a whole cluster disjoint from the seed.
+    - Ranks above 5 apart from the merged A₇ results.
+    - The screen is in floating point. It is exact in effect only because the measured error is more than six orders of magnitude below the flag margin and nothing was flagged.
+  - *Verdict: NO COUNTEREXAMPLE FOUND* in the stated range. Rank 4 remains open, and the smallest failing rank is still 4 or 5.
 - **E8. f011-r1: Stapledon's Conjecture 12.4 in the special case of a G-fixed interior lattice point (target f011). Added on December 3, 2026.** (E7 is reserved for the rank-4 search.)
   - *Statements, read on rendered pages.*
     - A. Stapledon, "Equivariant Ehrhart theory", arXiv:1003.5875v3. Page 2 gives the definition: "Σ_{m≥0} χ_{mP} t^m = φ[t] / ((1 − t) det[I − ρt]) in R(G)[[t]]".
