@@ -1,0 +1,20 @@
+/tmp/tmprz1mj0dd/transfer.cc: In function ‘int main()’:
+/tmp/tmprz1mj0dd/transfer.cc:192:19: error: ‘Clock’ has not been declared; did you mean ‘clock_t’?
+  192 |     auto deadline=Clock::now()+chrono::seconds(263);
+      |                   ^~~~~
+      |                   clock_t
+/tmp/tmprz1mj0dd/transfer.cc:197:12: error: ‘Clock’ has not been declared; did you mean ‘clock_t’?
+  197 |         if(Clock::now()>deadline)break;
+      |            ^~~~~
+      |            clock_t
+/tmp/tmprz1mj0dd/transfer.cc:222:16: error: ‘Clock’ has not been declared; did you mean ‘clock_t’?
+  222 |             if(Clock::now()>deadline || iter==99){limit=true;break;}
+      |                ^~~~~
+      |                clock_t
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 260, in <module>
+    subprocess.run([shutil.which("g++") or "clang++", "-std=c++17", "-O3",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-O3', '-march=native', '/tmp/tmprz1mj0dd/transfer.cc', '-o', '/tmp/tmprz1mj0dd/transfer']' returned non-zero exit status 1.
+[exit 1]

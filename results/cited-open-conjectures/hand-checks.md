@@ -30,6 +30,8 @@ Verdicts:
 | c0467-r1 | Stapledon, Equivariant Ehrhart theory (arXiv:1003.5875v3), Conjecture 12.2, cited in 2610.17988v1 Remark 8.9 | HOLDS (G = S₃ × C₅: φ[t] effective, φ[1] not a permutation character; no earlier refutation found) |
 | c0084-r2 | Boe–Graham strengthened parabolic Lookup Conjecture [BG03, Conj. 1.2], as paraphrased in 2611.33572v1 §1.2 | HOLDS-WEAK (true only if the upward neighbours must themselves lie in M_J; in the parabolic Bruhat graph the coset of z is a neighbour of x with defect 1; BG03 itself could not be read) |
 | c0202-p1 | Degni–Drisko, Gray-ordered binary necklaces (EJC 14 (2007) #R7), Conjecture 3.12 | FAILS (misreading: the predecessor x = (0¹⁸1)² is a power of an odd prime Gray necklace, the exception the conjecture makes) |
+| c0120-r1 | Chen, arXiv:2601.21496, Conjecture 5.11(1) (= Conjecture 1.1(1) of 2610.09312v3): cluster monomials of type A_n, n ≥ 4, are log-concave and unimodal | HOLDS (A₇, M = p₂₉p₃₇¹⁴ in a non-fan seed; slice 189189, 93522, 48048; also answers Question 8.2 negatively; no earlier record) |
+| c0084-r4 | as c0084-r2 | HOLDS-WEAK (the same F₄ witness as r2, in other notation; correction written to `targets/c0084/statement-corrected.md`) |
 | c0399 | Chin's Conjecture 1.2 (red mutations = h_Γ·n), cited in 2610.02548v1, posed in 2510.18031 | FAILS: not a counterexample (the witness is a nongeneric labeling, which the definitions exclude) |
 | c0399-r2, c0399-p1 | Chin's conjecture, corrected statement (generic labelings) | HOLDS-WEAK (generic, but each witness is a disjoint union of two tensor products whose periods differ; every component satisfies the conjecture exactly) |
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
@@ -463,6 +465,37 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
   - *Verdict: FAILS.* This is not a counterexample. The witness needs a reading Degni and Drisko did not intend.
   - *Related record.* sparklesviii23/solved-conjectures issue #15 ("Degni–Drisko Conjecture 3.12", closed December 2, 2026) reports Conjecture 3.12 "Proved for all lengths (written)", with manuscript, Lean and audit links. It is unrefereed and was not checked here.
 
+- **c0120-r1, Z. Chen, "Log-concavity and unimodality of cluster monomials of type A₃", arXiv:2601.21496 (v1 January 29, 2026; v4 May 13, 2026), Conjecture 5.11(1). Cited as Conjecture 1.1(1) of Chen, arXiv:2610.09312v3. Added on December 2, 2026.**
+  - *Original.* Read from rendered pages 7, 9 and 22 of 2601.21496. Page 22: "Conjecture 5.11. We conjecture that the following two statements hold. (1) The cluster monomials of type A_n with n ⩾ 4 are log-concave and unimodal. (2) The strongly isomorphism of cluster algebras keeps the log-concavity and unimodality of cluster monomials of type A_n with n ⩾ 4. Namely, the log-concavity and the unimodality of cluster monomials are independent of the choice of the initial seed."
+    - Log-concavity (Definition 3.1, page 7) is coordinatewise: a²_{…,i_j,…} ⩾ a_{…,i_j−1,…}·a_{…,i_j+1,…} for every j, with zeros outside the box.
+    - Definition 3.5 (page 9): "a cluster monomial is called log-concave (unimodal) if it is log-concave (unimodal) as a Laurent polynomial with respect to the initial cluster x". The initial seed is any vertex t₀ of the cluster pattern (page 5).
+    - So the conjecture covers all cluster monomials, not just cluster variables, and coordinatewise coefficients of the Laurent expansion, not the F-polynomial.
+    - Its intended scope is every initial seed. The citing paper, by the same author, says so (rendered page 23): "A positive answer to Question 8.2, together with Theorem 1.3, would prove part (1) of Conjecture 1.1 for every initial seed." Its Theorem 1.3 proves the fan case.
+    - The extracted statement and conventions in `targets/c0120/statement.md` are faithful. Unimodality is a separate clause, so refuting log-concavity suffices.
+  - *Witness.* A decagon with boundary edges 1 (type A₇). The initial triangulation (a, b, c, d, e, f, z) = (p₀₄, p₁₃, p₁₄, p₆₈, p₀₆, p₀₈, p₀₅) is not a fan: 06, 68 and 08 bound an internal triangle. M = p₂₉·p₃₇¹⁴, where the diagonals 29 and 37 do not cross.
+  - *Recomputation (search runner, exact integers, my own code).*
+    - All 35 diagonals were obtained from the initial triangulation by Ptolemy flips (breadth-first over triangulations). Each was checked by multiplying back. p₂₉ has 14 Laurent terms and p₃₇ has 12, all positive.
+    - p₃₇¹⁴ has 87,788 terms, and M has 342,804.
+    - The slice [a⁻⁶b⁷c⁻⁸d⁻¹⁴e¹³f⁰]M is 189189z⁻⁹ + 93522z⁻⁸ + 48048z⁻⁷. At z⁻⁸, 93522² − 189189·48048 = −343,788,588 < 0, as claimed.
+    - Over all exponents and directions, M has 127 log-concavity violations.
+  - *Verdict: HOLDS.* This refutes Conjecture 5.11(1) (Conjecture 1.1(1)) in its intended all-seeds scope.
+    - Theorem 1.3 of 2610.09312v3 says every cluster monomial is log-concave in fan coordinates. So this M is log-concave in a fan seed but not in this one, which also answers the citing paper's Question 8.2 and Conjecture 5.11(2) (seed independence) in the negative.
+    - Unimodality is not addressed: the exhibited slice is unimodal.
+    - The automatic audit is clean.
+  - *Novelty (December 2, 2026).*
+    - the-omega-institute/trureturing #34246 ("Preregister: Chen Question 8.2 on seed independence in type A", November 25, 2026, still open) probed types A₄, A₅ and A₆ up to total monomial degree four and found "no seed disagreement". The question is left unresolved there. Our witness is in A₇ with degree 15.
+    - No other record: searches of trureturing, open-math-agents, 1337isnot1337, sparklesviii23, kolinhuang0427, s66lem, Javiops and mxym/math issues and code turned up nothing, and lefttosolve returns 404 for both papers. Zenodo and DataCite list only the two papers.
+    - The ids appear on GitHub only in arXiv feed mirrors.
+
+- **c0084-r4, the second Boe–Graham witness. Added on December 2, 2026.**
+  - It is the same F₄ example as c0084-r2: the same w = (−I)AD, and x(v) = (−c, −d, a, b), i.e. x(e_i) = (e₃, e₄, −e₁, −e₂). Its certificate lists the same four neighbours in M_J (normals e₄, e₃ − e₄, e₃, e₃ + e₄, all of degree 22).
+  - So the same objection applies: the neighbour s_(e₂+e₄)x lies outside M_J, but its coset's maximal element z has q_w(z) = 1.
+  - *Verdict: HOLDS-WEAK,* for the same reason as r2.
+  - *Correction written.* BG03 is still unreadable, so `targets/c0084/statement-corrected.md` quotes the two readable restatements:
+    - Carrell–Kuttler, arXiv:math/0404393, page 5, giving the G/P form ("a Schubert variety X in G/P is rationally smooth at x if and only if |E(X,y)| = dim X for all y on an edge of Γ(X) containing x");
+    - the citing paper's own definition of the parabolic Bruhat graph (edges x → y "if txW_J = yW_J").
+  - It states the coset form, which needs zero defect at the maximal element of every neighbouring coset txW_J. It records that Carrell–Kuttler is a paraphrase, not BG03's wording.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -475,6 +508,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0599 should move to "already known": it is the k = 28 case of arXiv:2610.39461v1, Theorem 1.3.
 - c0399-r2 and c0399-p1 are generic but disconnected: at most a note that 2610.02548's Conjecture 1.2 should say "connected". c0061-p1 holds as a second witness. c0168-r1 is KNOWN (Van Ness; Wang–Zhu).
 - c0467-r1 holds (Stapledon 12.2 refuted, no prior record found). c0084-r2 is weak until BG03 is read. c0202-p1 is not a counterexample.
+- c0120-r1 holds: it refutes Chen's Conjecture 5.11(1) for arbitrary initial seeds and answers Question 8.2 negatively. c0084-r4 duplicates r2; the corrected c0084 statement uses the coset (G/P) form.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.

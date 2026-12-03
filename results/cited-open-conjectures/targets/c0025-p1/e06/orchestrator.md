@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Search for a counterexample in twisted maximal-rank actions without relying on the incomplete class-table census. In parallel, two explicit estimates could rule out entire families rather than just more parameters.",
+  "hypothesis": {
+    "idea": "Test three hypotheses: a twisted exceptional action has a low limiting derangement proportion; the binary symplectic-plane subtotal clears the bound in every simple rank; and 3-singular elements alone exclude every Ree parabolic with Suzuki Levi.",
+    "why": "The first test can identify a new candidate. The other two exploit exact structure already visible in the log: the symplectic centralizer is a quadratic norm kernel, and the Suzuki-Levi parabolic is 3-free.",
+    "compute": "1. For maximal-rank subsystem stabilizers in exceptional groups, enumerate the classes in the ambient Frobenius coset WF that miss every W-conjugate of the subsystem coset W_L wF. Rank actions by this missing mass, including nonsplit embeddings. Use it only as a screen: for the lowest cases, compute the full finite-group class sum at explicit q and account for disconnected stabilizers. 2. Factor the binary centralizer over f^e: for d=deg(f) its local order should be 2^{d(e-1)}(2^d−ε_f), with ε_f=1 for split and −1 for nonsplit. For m≥5, treating t+1 exactly gives baseline 1/3. Verify that losses from degrees 2, 3, and ≥4 are at most 1/40, 1/72, and 1/64, plus 1/330 for the degree-m endpoint, using N_d≤2^d/d for the number of irreducibles. The resulting lower bound exceeds 89/325. Sum directly for m=3,4. 3. Verify the Ree torus weights 1/6 and 1/4 for orders q²−q+1 and q²−1 at every q≥8. Both orders are divisible by 3, so the exact torus-averaging formula for 3-singular elements would give at least (1/6+1/4)·2/3=5/18, without assuming torus elements are regular."
+  }
+}
