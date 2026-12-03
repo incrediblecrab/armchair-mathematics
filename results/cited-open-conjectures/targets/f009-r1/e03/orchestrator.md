@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Make the Klein-four trace target exact in every degree: take the distinguished involution to be −I. Its only fixed lattice point in every dilate is 0, so its numerator is (1+t)^d. The standard crosspolytope has that same numerator at the identity. It therefore starts at D−y=0, and a small deformation can be tested for whether it separates the other two traces faster than it increases D−y.",
+  "hypothesis": {
+    "idea": "Search centrally symmetric perturbations of the standard crosspolytope C_d with G={I,−I,h,−h}, where h is a signed coordinate involution with at least one swapped coordinate pair. Start with P=conv(C_d ∪ {±v,±hv}) in Z^d; then add a second such orbit to the closest cases.",
+    "why": "In degree i, put D=h_i^*(P), b=binom(d,i), x=φ_i(h), and z=φ_i(−h). The smaller of the two multiplicities nontrivial on −I is exactly (D−b−|x−z|)/4. Also, 0 witnesses the hypothesis for P, and no proper face is stabilized by −I. Thus every nontrivial proper-face stabilizer is either ⟨h⟩ or ⟨−h⟩; there is no simultaneous fixed-point condition left to check.",
+    "compute": "For d=4,…,7, enumerate h up to signed-permutation conjugacy and inequivalent seeds v, starting with entries 0,±1, then allowing one entry ±2. Compute x and z from exact fixed-dilate counts in the projected polytopes (I±h)P/2 using their respective fixed lattices, not the projected lattice. Screen all four character multiplicities in degrees 2,…,d−1. For a negative, retain the vertices, exact counts through the failing degree, and a stabilizer-fixed lattice witness for each face orbit of dimension >1. For second-orbit extensions, prioritize face-valid hulls with the smallest margin D−b−|x−z| and x≠z, rather than zeros inherited unchanged from the crosspolytope."
+  }
+}

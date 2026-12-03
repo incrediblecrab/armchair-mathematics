@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At s=15, the group C₂ × A₄ gives a new eight-seed search. It has no 16-cycle, and its orbit counts force the small seeds to be chosen first, where intersection and signing failures are cheapest to detect.",
+  "hypothesis": {
+    "idea": "Search for a signable support on pencil vertices (b,x) in {0,1} × F₈, invariant under simultaneous translations T: x ↦ x+a and Frobenius σ: x ↦ x². Require symmetry only of the support, not of its signs.",
+    "why": "If a factor has proper T-stabilizer H, its intersection with a distinct translate by t is a two-edge set invariant under ⟨H,t⟩. An edge stabilizer has order at most two, so |H| ≤ 2. Likewise at most one factor is T-fixed. Each nonidentity translation fixes nine factors, forcing one T-fixed factor, two size-4 T-orbits for each of the seven order-2 stabilizers, and six size-8 T-orbits. Frobenius fixes four pencil vertices, hence exactly 1+C(4,2)−4=3 factors. These are the T-fixed factor and one representative from each size-4 orbit stabilized by translation by 1. Thus the full group has factor orbit sizes 1,4,4,12,12,12,12,24,24.",
+    "compute": "Enumerate the fixed factor first: it is the union of two of three matchings, namely within-layer translation by 1 and the cross-layer matchings of offsets 0 and 1. Generate the two size-4 seeds fixed by σ and translation by 1. On the four σ-fixed vertices these seeds and the fixed factor must use the three distinct 4-cycles, since each adjacent edge pair occurs in only one factor. Extend surviving pairs by the four size-12 and two size-24 orbits. On each addition check all translate intersections, edge-pair multiplicities, and rectangle XOR equations with independent flag bits. For any completion, lift and verify both margins are 16 and NNᵀ=15I+J−P on the explicit 242×242 matrix."
+  }
+}
