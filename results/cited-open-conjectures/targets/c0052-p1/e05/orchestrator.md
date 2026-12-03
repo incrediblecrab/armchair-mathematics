@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The 35,840 certified slices rule out failures in the tested two-size family. Two searches can now separate block-size contrast from repeated changes of order, while a third tests whether real stability explains the positive results.",
+  "hypothesis": {
+    "idea": "Test three possibilities in parallel: one dominant block creates a failing slice; repeated reorderings of three block sizes create one; or the full parity-reduced enumerator is real stable, which would imply real-rootedness of every slice.",
+    "why": "Permuting a dominant block tests whether its position matters. Reordering triples holds size and multiplicities fixed while varying insertion order. The stability test probes a sufficient condition rather than accumulating more positive slice counts.",
+    "compute": "1. Test every slice of all 120 permutations of (1,2,4,8,R) for R=16,17,32,33,64,65, pairing odd and even total sizes. 2. Test every slice of the 6^4 concatenations of four independently permuted copies of (1,4,12), both as given and with a final singleton. For either search, certify a failure with the ordered word, i, exact coefficients, and square-free factorization with Sturm counts accounting for multiplicities. 3. For every composition through N=9, strip the parity factor x or yz and write the enumerator as F(X,Y,Z) in squared variables. Test hyperbolicity in direction (1,1,1) exactly: by translation and scaling it suffices to check F(t+a,t,t+1) for real a and the equal-coordinate limit F(t+1,t,t). Use the discriminant of the generically square-free part to partition the a-line and Sturm-test a rational point in each interval; real-rootedness extends to endpoints by closure since the leading coefficient is constant. A failed pencil refutes only the stronger stability hypothesis, not the conjecture."
+  }
+}

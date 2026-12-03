@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "A partition certificate can exclude an entire neighborhood of Turán density, rather than one blow-up family at a time. It also gives a necessary condition for a counterexample: in every 3-partition of a K₄-free violator, the number of missing cross edges must be strictly less than seven times the number of internal edges.",
+  "hypothesis": {
+    "idea": "Quantify the density interval below the Turán bound in which (3) holds for every graph of fixed clique number r≥3. Search immediately outside that interval for graphs that survive the partition certificate.",
+    "why": "Write q=1−1/r. For any r-partition let T be its complete multipartite adjacency matrix, k the number of internal edges, and L the number of missing cross edges. The matrix N=T−qJ is negative semidefinite by Cauchy–Schwarz. Since s⁺ is the squared Frobenius distance from A to the negative semidefinite cone, s⁺≤‖A−N‖²_F=q²n²−(2/r)[(r−2)L−(3r−2)k]. This works for unbalanced parts as well.",
+    "compute": "Take a maximum r-cut with smallest part size a. Derive k(a−√L)≤2L√L: each vertex has internal degree at most √L, since otherwise maximality gives it more than √L neighbors in every part, and a random transversal of these neighborhoods avoids all L missing edges with positive probability, producing K_{r+1}. Likewise, the endpoints of each internal edge must together miss at least a−√L cross neighbors, by taking a transversal of their common neighborhoods in the other parts. Sum over internal edges. Thus √L≤a(r−2)/(7r−6) suffices. Convert this to an explicit density threshold via Turán stability; for surviving K₄-free bases, strengthen the test by computing the negative square sum of the normalized partition quotient before attempting exact spectral certification of any crossing."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A shared neighbor exposes a reduction that the order-22 search did not test. If a and b share y, then y,b and a complete a second pentagon along the edge between the original pentagon’s a- and b-facing vertices. The union has eight vertices and at most four edges to the rest of the graph. A reduction here could cover arbitrarily large graphs.",
+  "hypothesis": {
+    "idea": "The fused-pentagon patch cannot occur in a vertex-minimal counterexample: laws obtained from smaller planar replacements can be mixed to extend across the original patch.",
+    "why": "For a fixed exterior, its attainable distributions on the four attachment bits form a convex polytope. Minimality forces this polytope to meet the compatibility region of every valid smaller replacement. The laws need not agree across replacements; convexity is enough if their hull must meet the original patch’s region.",
+    "compute": "Start with four distinct exterior attachments on one face in their actual cyclic order. Enumerate planar subcubic replacements on fewer than eight vertices, retaining only those whose gluing preserves triangle-freeness and simplicity for the exterior adjacency case. For each replacement C and the original patch P, compute the rational polytope E_C or E_P of exterior mask distributions extendible by an independent-set law with marginals 3/8, using disjoint-mask coupling across the cut. Test whether a linear functional has max(E_C) strictly above max(E_P) for every retained C, where each maximum is of that same functional. If none exists, strict separation proves the reduction for that case; then test coincident attachments and fewer boundary edges. If a separator exists, use it to target exterior graphs, not as a counterexample: require an explicit glued graph and integer weights with 3Σw > 8 max_I w(I), verified by exact maximum-weight independent set."
+  }
+}

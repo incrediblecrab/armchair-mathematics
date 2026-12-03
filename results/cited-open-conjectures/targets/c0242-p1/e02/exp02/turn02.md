@@ -1,0 +1,4 @@
+REPORT:
+No counterexample exists in the specified five-jump family. Across the eight sizes \(n=8194+30h\), \(0\le h<8\), the exact search covered **2,097,152 size–gap tuples** and **16,991,125,504 admissible translations**. The successive survivor counts were **\(1,0,0,0\)** after requiring the first two, three, four, and five products \(W_i=\binom{n-1}{b_i}\prod_{j\ne i}|b_i-b_j|\) to agree.
+
+The sole solution to \(W_1=W_2\) was at \(n=8344\), with jumps \((3398,3400,3402,3444,3570)\). It fails the next equality: \(W_3/W_1=341996284/85858245\ne1\). The integer roots of the first-equality quadratic were independently checked against an exhaustive index of reduced binomial ratios. Since deficit at least four requires all five products to agree, this rules out the tested family for either starting value of \(F\), but leaves the unrestricted conjecture open.

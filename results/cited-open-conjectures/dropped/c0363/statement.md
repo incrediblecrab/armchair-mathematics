@@ -1,0 +1,9 @@
+> Open Problem 15.4 (Universal spectral threshold dominance). Conjecture 15.3, if true, would show that threshold graphs maximize Laplacian energy among all graphs of given order and size, and would be equivalent to Brouwer’s conjecture for Laplacian eigenvalue sums. It is verified for split graphs and for disjoint unions/complements of spectrally threshold dominated graphs, but remains open in general.
+
+- **Conjecture 15.3:** “Every graph is spectrally threshold dominated (Theorem 6.2): for every graph \(G\) and every \(k\), some threshold graph of the same order and size as \(G\) majorizes \(G\)’s top-\(k\) Laplacian eigenvalue sum.”
+- **Spectral threshold dominance and its energy consequence (§6.2, Theorem 6.2):** “A graph \(G\) is spectrally threshold dominated if, for every \(k\), some threshold graph of the same order and size majorizes \(G\)’s top-\(k\) Laplacian eigenvalue sum. Every spectrally threshold dominated graph admits a threshold graph of the same order and size with at least as large Laplacian energy.”
+- **Laplacian energy (§6.2):** “The Laplacian energy \(LE(G)=\sum_i|\mu_i-2m/n|\) (where \(\mu_i\) are the Laplacian eigenvalues and \(2m/n\) the average degree)”
+- **Order and size (§15, Open Problem 15.8; §6.2, Theorem 6.4):** “of order \(n\) and size \(m\)”; “on \(n\) vertices and \(m\) edges”
+- **Laplacian (§2):** “We write \(A(G)\) for the adjacency matrix, \(\mathrm{Deg}(G)\) for the diagonal degree matrix, \(L(G)=\mathrm{Deg}(G)-A(G)\) for the Laplacian”
+- **Threshold graph (§1):** “A threshold graph is a finite simple graph that can be built from a single vertex by repeatedly performing one of two operations: adding a new isolated vertex (adjacent to nothing already present), or adding a new dominating vertex (adjacent to everything already present).”
+- **Split graph (§1):** “split graphs (vertex set partitions into a clique and an independent set)”

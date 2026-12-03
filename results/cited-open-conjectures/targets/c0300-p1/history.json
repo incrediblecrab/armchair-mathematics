@@ -33,5 +33,19 @@
   "reason": "A vertex-minimal counterexample with a mixed pentagon cut must have a common neighbor on the right between the middle terminal a and at least one of b,c. Otherwise, adding ab or ac separately gives two smaller planar triangle-free subcubic graphs. By minimality each admits a 3/8 law. Their equal mixture has h_ab,h_ac\u22643/2 and h_abc=0 in eighths, so it extends across the pentagon.",
   "confirmed": false,
   "sandbox_runs": 36
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "A shared neighbor exposes a reduction that the order-22 search did not test. If a and b share y, then y,b and a complete a second pentagon along the edge between the original pentagon\u2019s a- and b-facing vertices. The union has eight vertices and at most four edges to the rest of the graph. A reduction here could cover arbitrarily large graphs.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The order-22 search tested marked deletions, not the fractional bound on the intact graphs. Test that gap directly, then move the mixed-pentagon search to order 24. Both searches can optimize over all vertex weights without assuming where an obstruction lies.",
+  "confirmed": false,
+  "sandbox_runs": 44
  }
 ]

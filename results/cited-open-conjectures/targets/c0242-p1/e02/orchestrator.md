@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Test three complementary spaces: unrestricted profiles via prime constraints, dense profiles with few runs, and sparse odd-n profiles where two reflected pairs determine the only possible third pair.",
+  "hypothesis": {
+    "idea": "A counterexample may need neither the square-row identity nor periodicity. In particular, two intervals on half the grid can produce a dense reflected profile, while three mirrored pairs at odd n obey different moment equations from the five-weight even-n family already excluded.",
+    "why": "The prime search makes no symmetry assumption. The other searches exploit reflection without guessing individual weights: interval signatures add, and for three mirrored pairs the odd centered moments give an exact formula for the missing distance.",
+    "compute": "1. Start with 8193≤n≤8320 not excluded by the prime bound. Put N=n−3. Process primes n/2<p≤N in descending order. With r=N−p, each window requires Σ_j (−1)^j C(r,j)[F(h+j)−F(h+p+j)]≡0 mod p for j=0,…,r. Extend the two endpoint blocks by matching their four residue vectors; fix F(0)=0 by complementation. Report the depth reached if enumeration is incomplete. 2. In the same range, search symmetric profiles whose lower half is a union of at most two intervals; also test complement-reflection for odd n. Compute each interval’s change to (S_0,S_1) by prefix subtraction, then hash-match disjoint intervals to cancel the baseline. Reflection determines S_2,S_3. 3. For odd n up to 32767, search three mirrored pairs. For odd distances x<y<z from the center measured as |2k−n|, put W(d)=d C(n,(n−d)/2). The singleton sign must be at y, so W(y)>W(x) and z²=y²+(y²−x²)W(x)/(W(y)−W(x)). Enumerate x,y, retaining only odd integer square roots y<z≤n; check signs and W(z)=W(y)−W(x). For every candidate from any search, output its explicit support and recompute all four window sums over the integers."
+  }
+}

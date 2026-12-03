@@ -1,0 +1,6 @@
+> The analogous proximity conjecture for several simultaneous labelings, posed in [GMO+ 25] together with a lower bound of 2k − 1 for k labelings, remains open for arbitrary matroids.
+
+- “A matroid \(M=(E,\mathcal I)\) consists of a pair formed by a finite ground set \(E\) and a set family \(\mathcal I\subseteq 2^E\) over \(E\) such that \(\varnothing\in\mathcal I\), \(X\subseteq Y\in\mathcal I\) implies \(X\in\mathcal I\), and for \(X,Y\in\mathcal I\) with \(|X|<|Y|\), there exists \(e\in Y\setminus X\) such that \(X\cup\{e\}\in\mathcal I\). A subset \(X\subseteq E\) is called independent if \(X\in\mathcal I\) and dependent otherwise. A base is a maximal independent set.”
+- “Let \(M\) be a finite matroid on ground set \(E\), let \(G\) be an abelian (additive) group, let \(\ell:E\to G\) label the elements, and write \(\ell(B):=\sum_{e\in B}\ell(e)\) for a subset \(B\subseteq E\). For a finite set \(F\subseteq G\), a base \(B\) is \(F\)-avoiding if \(\ell(B)\notin F\).”
+- “The distance between bases \(A\) and \(B\) is \(d(A,B):=|A\setminus B|\), which equals the number of basis exchanges needed to reach one from the other.”
+- “the proximity conjecture for general \(F\)-avoiding bases, which states that every base has an \(F\)-avoiding base within distance \(|F|\), provided that an \(F\)-avoiding base exists.”
