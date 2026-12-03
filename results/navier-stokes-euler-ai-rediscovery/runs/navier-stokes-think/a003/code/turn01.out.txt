@@ -1,0 +1,106 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:252:4: error: Type mismatch
+  HasFDerivAt.add (HasFDerivAt.comp x ?m.837 (DifferentiableAt.hasFDerivAt hv)) (DifferentiableAt.hasFDerivAt hp)
+has type
+  HasFDerivAt ((?m.835 ∘ fun x => v x t) + fun x => p x t)
+    (?m.836 ∘SL fderiv ℝ (fun x => v x t) x + fderiv ℝ (fun x => p x t) x) x
+but is expected to have type
+  HasFDerivAt (fun y => ‖v y t‖ ^ 2 / 2 + p y t) D x
+Submitted.lean:263:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun y => ‖v y t‖ ^ 2 / 2 + p y t) • fun x => v x t) x
+in the target expression
+  (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => (‖v y t‖ ^ 2 / 2 + p y t) • v y t) x) = D (v x t)
+
+nu : ℝ
+v f : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+x : V₃
+t : ℝ
+ht : DifferentiableWithinAt ℝ (v x) (Ici 0) t
+hv : DifferentiableAt ℝ (fun x => v x t) x
+hp : DifferentiableAt ℝ (fun x => p x t) x
+hd : divR (fun x => v x t) x = 0
+he :
+  derivWithin (v x) (Ici 0) t + (fderiv ℝ (fun x => v x t) x) (v x t) =
+    nu • Δ (fun x => v x t) x - gradient (fun x => p x t) x + f x t
+L : V₃ →L[ℝ] V₃ := fderiv ℝ (fun x => v x t) x
+D : V₃ →L[ℝ] ℝ := (innerSL ℝ) (v x t) ∘SL L + fderiv ℝ (fun x => p x t) x
+H : ℝ := ‖v x t‖ ^ 2 / 2 + p x t
+hn : HasFDerivAt (fun w => ‖w‖ ^ 2) (2 • (innerSL ℝ) (v x t)) (v x t)
+hq : HasFDerivAt (fun w => ‖w‖ ^ 2 / 2) ((innerSL ℝ) (v x t)) (v x t)
+hhead : HasFDerivAt (fun y => ‖v y t‖ ^ 2 / 2 + p y t) D x
+hz : (LinearMap.trace ℝ V₃) ↑L = 0
+hr : (LinearMap.trace ℝ V₃) ((↑D).smulRight (v x t)) = D (v x t)
+⊢ (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => (‖v y t‖ ^ 2 / 2 + p y t) • v y t) x) = D (v x t)
+Submitted.lean:275:2: error: `dsimp` made no progress
+[exit 1]

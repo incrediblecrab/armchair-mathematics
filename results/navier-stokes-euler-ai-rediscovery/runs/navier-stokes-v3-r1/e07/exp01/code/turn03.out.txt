@@ -1,0 +1,109 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:269:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : α), ‖w (i + 1) a‖ ^ 3 + ?m.855 * ((fun x => ‖w i x‖ ^ 2) + fun x => ‖w (i + 1) x‖ ^ 2) a ∂μ
+in the target expression
+  ∫ (x : α), ‖w (i + 1) x‖ ^ 3 + 3 / 2 * H * (‖w i x‖ ^ 2 + ‖w (i + 1) x‖ ^ 2) ∂μ =
+    F (i + 1) + 3 / 2 * H * (E i + E (i + 1))
+
+α : Type u_1
+V : Type u_2
+inst✝¹ : MeasurableSpace α
+inst✝ : NormedAddCommGroup V
+μ : Measure α
+n : ℕ
+w : ℕ → α → V
+q a : ℕ → ℝ
+B : ℝ
+hB : 0 ≤ B
+hq : ∀ i ≤ n, 0 ≤ q i
+ha : ∀ i < n, 0 ≤ a i
+hd : ∀ i < n, q (i + 1) = 2 * q i
+hend : ∀ (x : α), w n x = 0
+h₂ : ∀ i ≤ n, Integrable (fun x => ‖w i x‖ ^ 2) μ
+h₃ : ∀ i ≤ n, Integrable (fun x => ‖w i x‖ ^ 3) μ
+hbern : ∀ i < n, ∀ᵐ (x : α) ∂μ, ‖w i x - w (i + 1) x‖ ≤ B * q i * a i
+horth : ∀ i < n, q i * ∫ (x : α), ‖w i x‖ ^ 2 ∂μ ≤ a i ^ 2 + q i * ∫ (x : α), ‖w (i + 1) x‖ ^ 2 ∂μ
+E : ℕ → ℝ := fun i => ∫ (x : α), ‖w i x‖ ^ 2 ∂μ
+F : ℕ → ℝ := fun i => ∫ (x : α), ‖w i x‖ ^ 3 ∂μ
+z : ℕ → ℝ := fun i => √(q i * E i)
+hz : ∀ (i : ℕ), 0 ≤ z i
+hs : ∀ i ≤ n, z i ^ 2 = q i * E i
+i : ℕ
+hi : i < n
+hj : i + 1 ≤ n
+hi₂ : Integrable ((fun x => ‖w i x‖ ^ 2) + fun x => ‖w (i + 1) x‖ ^ 2) μ
+H : ℝ := B * q i * a i
+hH : 0 ≤ H
+⊢ ∫ (x : α), ‖w (i + 1) x‖ ^ 3 + 3 / 2 * H * (‖w i x‖ ^ 2 + ‖w (i + 1) x‖ ^ 2) ∂μ =
+    F (i + 1) + 3 / 2 * H * (E i + E (i + 1))
+[exit 1]

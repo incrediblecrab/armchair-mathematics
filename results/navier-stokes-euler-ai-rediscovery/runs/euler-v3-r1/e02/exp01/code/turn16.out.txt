@@ -1,0 +1,30 @@
+Submitted.lean:275:28: error: linarith failed to find a contradiction
+case h1
+U : X → X
+h : AdmissibleInit U
+hv : ∀ (x : X), vort U x = 0
+i : Fin 3
+Pj : Fin 3 → X →L[ℝ] ℝ := fun j => EuclideanSpace.proj j
+F : X → ℝ := ⇑(Pj i) ∘ U
+B : X → X := ⇑(col i) ∘ fderiv ℝ U
+hD : ContDiff ℝ ∞ (fderiv ℝ U)
+hB : ContDiff ℝ ∞ B
+hF : ContDiff ℝ ∞ F
+mf : MemLp F 2 volume
+mD : MemLp (fderiv ℝ U) 2 volume
+mB : MemLp B 2 volume
+hdF : ∀ (x : X), fderiv ℝ F x = Pj i ∘SL fderiv ℝ U x
+mb : ∀ (j : Fin 3), MemLp (fun x => (B x).ofLp j) 2 volume
+mdf : ∀ (j : Fin 3), MemLp (fun x => (fderiv ℝ F x) (e j)) 2 volume
+hfB : ∀ (x : X), (fderiv ℝ F x) (B x) = ‖B x‖ ^ 2
+hdv : ∀ (x : X), divR B x = 0
+H : ∫ (x : X), ‖B x‖ ^ 2 = 0
+hI : Integrable (fun x => ‖B x‖ ^ 2) volume
+hz : (fun x => ‖B x‖ ^ 2) =ᵐ[volume] 0
+heq : (fun x => ‖B x‖) ^ 2 = 0
+x : X
+hx : ‖B x‖ ^ 2 = 0
+a✝ : ‖(col i) (fderiv ℝ U x)‖ < 0
+⊢ False
+failed
+[exit 1]
