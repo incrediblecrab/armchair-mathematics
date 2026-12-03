@@ -12,5 +12,45 @@
   "reason": "The nearest observed equality is already explained by the top-degree formula. The main gap is the diagonal and near-diagonal interior: beyond n=44, no odd diagonal degree was tested, and the even-degree search stopped at d=24.",
   "confirmed": false,
   "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The exact rows through 301 already cover the largest untested region. Scanning by fixed total size lets each product serve two adjacent comparisons.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A finite exact computation can settle the top-degree deficits 2 through 14 for every m,n, rather than merely extending the scan beyond n=300. The existing certificates already cover the small-m cases.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Reduce the search to finitely many cases for each fixed m. Unlike extending the top-deficit scan, this can settle entire rows for every n and every degree, starting with m=3.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Target fixed degree rather than another fixed row. Eventual log-convexity of the LIS columns would reduce each degree to a finite search and explain why a negative balanced summand cannot persist at fixed degree.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The evidence favors the conjecture. Three independent tests can close every remaining case through n=300, check a whole new degree without an upper cutoff, and probe the near-diagonal regime where the observed ratios are closest to 1.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 8,
+  "action": "stop",
+  "reason": "The exact coefficient checks favor Conjecture 1.3. Every case with n\u2264300 is certified, and a failure at larger n would require m\u22659, degree d\u226513, and top-degree deficit m+n\u2212d\u226515 simultaneously. Targeted searches beyond n=300 found no negative full coefficient; negative individual summands were offset in the convolution. No counterexample was found, and the general conjecture remains unproved."
  }
 ]

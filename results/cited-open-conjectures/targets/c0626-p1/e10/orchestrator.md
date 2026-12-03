@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The thirteen-odd case in C₃⁷ has an exact symmetry: appending the negative total gives 30 terms of sum zero, so every 15-term zero sum is paired with its complement. This lets one solve for the last three singletons together rather than guess them independently.",
+  "hypothesis": {
+    "idea": "Test whether a cap-supported zero-total sequence T=U²W with eight indexed pairs and fourteen distinct residual singletons can avoid a 15-term zero sum.",
+    "why": "Appending −ΣS to a 29-term avoider preserves avoidance: one side of every complementary 15–15 split omits the appended term. Cap compression preserves total and avoidance and cannot increase the odd count. The resulting 30-term sequence must have exactly fourteen odd multiplicities: if it had at most twelve, deleting an odd occurrence (any occurrence if all are even) would give an excluded 29-term case with at most eleven odds. Conversely, deleting any odd occurrence from such a T gives the desired thirteen-odd witness.",
+    "compute": "Enumerate eight-pair cap cores and compatible eleven-singleton prefixes up to affine symmetry. For each resulting 27-term R, put t=ΣR and let N_j(R;s) count indexed j-subsets of sum s. Discard R if N₁₅(R;0)>0. Form M={x:N₁₄(R;−x)=0}. The exact completion test is to find distinct cap-compatible a,b,c in M, outside the eleven chosen singleton values, with c=−t−a−b. Indeed N₁₅(T)=2·(N₁₅(R;0)+Σ_{x∈{a,b,c}}N₁₄(R;−x)): exactly one side of each complementary split uses at most one of the last three terms. As a pruning rule and cross-check, M cannot contain both x and x−t: completing by x,x,x−t would then make R+x+x an eleven-odd avoider. Thus t=0 gives no completion, and otherwise M has at most 729 elements, one per coset of ⟨t⟩. Certify any hit by deleting an odd occurrence and reporting the explicit 29 terms and their exact indexed count."
+  }
+}

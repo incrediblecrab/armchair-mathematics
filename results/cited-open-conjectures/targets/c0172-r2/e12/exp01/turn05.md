@@ -1,0 +1,9 @@
+REPORT:
+
+**The hypothesis is ruled out for the fixed left shore.** Every legal right disk with exactly two adjacent interior core vertices admits at least one of the 32 left seam words, for every face marking and every number of private boundary vertices. The bound is sharp: each of the 32 words occurs as the *sole* surviving word of some right shore. This supports Conjecture 1.4 on this family, not in general.
+
+Splitting the 32 one-hub representatives gave 342 rim-neighbor pairs. All **1,368** splits with markings of the two new faces had a verified coloring of the joined graph. In 259 cases the original singleton word stopped working; testing only that word would have falsely reported failure. In 471 cases exactly one word survived.
+
+For arbitrary boundary lengths, I rooted the interval computation at edge `01`. At the interior edge `hk`, the transfer joined the faces `xhk` and `yhk` using simultaneous colors and open-neighbor masks for `x,y,h,k`, testing `k` only after its neighborhood was complete. A marked face had to be rainbow; giving its guard the missing fourth color then satisfied all three corners. The rules excluded duplicate `xy` edges and the five forbidden shared chords `16,17,26,35,36`. A second pass checked all **74,213** final rule images against **8,482** retained tables under inclusion. At the root the minimal seam languages were exactly the 32 distinct singletons, with no empty language. Thus every generated right shore contains at least one compatible word, even when the private-boundary interval repeats arbitrarily often.
+
+One sharp example has right boundary `012345670`, hubs `h,k`, and faces `k12 k23 k34 456 k46 670 k60 h01 0hk 1hk`. Mark exactly the first seven. Its sole common word is `01010232`; take `(h,k)=(0,2)` and left `(8,9)=(0,3)`. With missing-fourth-color guards, this coloring was checked directly on the open neighborhoods of all 26 vertices.

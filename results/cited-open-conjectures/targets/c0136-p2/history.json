@@ -5,5 +5,31 @@
   "reason": "An exponent above the prediction needs only one integral as a witness; an exponent below it requires controlling every integral at that genus. Test both directions while checking whether a theorem already settles either one.",
   "confirmed": false,
   "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At (g,p)=(21,7), the established bounds leave only exponents 7 and 8. Testing individual profiles avoids the cancellation in the seven-mark specialization and can settle the pair in either direction.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At (g,p)=(55,11), a counterexample with the fewest marks can only have 12, 23, or 34 marks. The Liu\u2013Xu n-point recursion has divisor (109+n)S, where S is the sum of the variables. By minimality and the lower-genus bounds, multiplying its numerator by 11^11 clears all 11-denominators. Since S is primitive, an excess requires n \u2261 1 mod 11. The DVV reduction gives n \u2264 40, and the one-point formula excludes n=1.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Buryak\u2019s Gaussian n-point formula offers a coefficientwise test that does not rely on sampled evaluations. If the denominator bound below holds, it rules out excess at every genus and proves equality at (55,11) and (50,5) using the existing lower witnesses. Only a shortfall could then falsify the conjecture.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 5,
+  "action": "stop",
+  "reason": "The upper bound and the explicit descendant certificate prove the conjecture. Write q=(p\u22121)/2 and g=tq+s with 0\u2264s<q. The coefficientwise bound gives \u03bd_p(D_g)\u2264t, settling t=0. For t\u22651, the admissible descendant \u27e8\u03c4_q^t \u03c4_{pt+3s\u22122}\u27e9_g, multiplied by p^t, has residue ((\u22121)^q/(8^q q!))^t/(24^s s!) modulo p. This is nonzero since p\u22655 and s<q<p. Its reduced denominator therefore attains exponent t in the defining lcm, so no counterexample exists."
  }
 ]

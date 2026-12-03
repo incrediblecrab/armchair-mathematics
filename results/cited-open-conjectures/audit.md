@@ -8,6 +8,7 @@ Made by `audit.py` (README, third amendment). The hand check decides; see [hand-
 | c0061-p1 | REFUTES | clean |
 | c0061-r1 | REFUTES | suspect |
 | c0061-r2 | REFUTES | clean |
+| c0084-p2 | REFUTES | suspect |
 | c0084-r2 | DOES-NOT-REFUTE | suspect |
 | c0084-r3 | REFUTES | suspect |
 | c0084-r4 | DOES-NOT-REFUTE | suspect |

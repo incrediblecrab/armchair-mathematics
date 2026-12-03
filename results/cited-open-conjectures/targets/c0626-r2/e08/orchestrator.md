@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At exactly 16 sites, at least ten sites have multiplicity four. Five independent pairs among them reduce the search to six weighted points in C₅². The same test covers every deficit partition, and the low-rank case can be excluded directly.",
+  "hypothesis": {
+    "idea": "Every 16-site candidate in C₅⁷ either has ten full sites of affine rank at most five, or admits five independent full pairs whose residual plane target is attainable.",
+    "why": "For ten full sites of affine rank d≤5, translate one to zero and choose d disjoint independent pairs by the endpoint lemma. Four picks per pair correct their entire span. If d≤2, the unpaired full sites supply all remaining picks. For d=3 or 4, the 18 other terms need only supply a quotient zero-sum of length 2–18 or 6–14, respectively; unpaired full sites fill the rest. The quotient Davenport constants are 17 and 13: take any block reaching the lower endpoint on its own, or accumulate shorter blocks until reaching it. For d=5, exactly ten picks are needed from 18 terms in C₅². Lifting any 13 to C₅³ forces a 5- or 10-sum; after a 5-sum, 13 remain and the same argument finishes.",
+    "compute": "For each remaining profile, choose five independent pairs (uᵢ,vᵢ) among ten full sites and quotient by their differences via π. The six residual capacities cⱼ sum to 18. Tabulate the missed targets for Σxⱼπ(gⱼ) with 0≤xⱼ≤cⱼ and Σxⱼ=10. Normalize a noncollinear residual triple to (0,e₁,e₂), leaving only 25³ placements per choice of triple; include line and point cases. An avoider must miss T=−4Σπ(uᵢ) for every eligible pairing. Use the table to constrain lifts and switch pairings to eliminate them. For any surviving lift, compute the original indexed N₃₀ exactly: a missed plane target alone is not a counterexample."
+  }
+}

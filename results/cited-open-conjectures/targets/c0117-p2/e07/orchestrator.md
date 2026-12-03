@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Exact coefficient comparisons establish the conjecture for every 1≤m≤n≤256 in every degree. The global bounds also rule out any failure with m≤6, degree d≤4, or deficit m+n−d≤32. The evidence favors the conjecture, but it does not prove it beyond these ranges.","hypothesis":null}

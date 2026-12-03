@@ -1,0 +1,6 @@
+REPORT:
+No counterexample. For all **540 tested values of \(N\)**, the coefficient of \(a^k b^{3N+6-k}\) in the minor with rows \((0,1,2)\) and columns \((N,N+1,N+2)\) was strictly positive at \(k=\lfloor3\log N\rfloor\). The search covered every \(N=1,\ldots,512\), then \(768,1024,2048,4096,8192,16384\), and both sides of each degree change \(k=m-1\to m\) for \(19\le m\le29\).
+
+I extracted \([t^k]\) from each of the six determinant products separately, using \(f_n(t)=P_{n+1,1}(t,1)=\prod_{j=1}^n(j+(n+1-j)t)\). For example, at \(N=4,\ k=4\), the three even products contributed \(37{,}914{,}872{,}429{,}472\) and the three odd products contributed \(37{,}796{,}624{,}875{,}968\). Their difference, **\(118{,}247{,}553{,}504\)**, is the exact coefficient of \(a^4b^{14}\).
+
+The scaled margin \(s_N=N^3(E_k-O_k)/O_k\) increased strictly across the sampled values and stayed below \(2/3\), including across all eleven targeted degree changes. At \(N=16384,\ k=29\), exact integer comparison gave \(0.666427827\le s_N<0.666427828\). Thus the shrinking *unscaled* margin is consistent with the positive bulk benchmark, not a sign reversal. This transition scale looks unpromising for a counterexample; the evidence favors the conjecture but does not prove it.
