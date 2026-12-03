@@ -1,0 +1,35 @@
+Complex.GammaSeq (s : ℂ) (n : ℕ) : ℂ
+Complex.GammaSeq_tendsto_Gamma (s : ℂ) : Filter.Tendsto s.GammaSeq Filter.atTop (nhds (Gamma s))
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `Complex.tendsto_GammaSeq`
+Complex.Gamma_add_one (s : ℂ) (h2 : s ≠ 0) : Gamma (s + 1) = s * Gamma s
+Complex.Gamma_ne_zero {s : ℂ} (hs : ∀ (m : ℕ), s ≠ -↑m) : Gamma s ≠ 0
+Complex.Gamma_ne_zero_of_re_pos {s : ℂ} (hs : 0 < s.re) : Gamma s ≠ 0
+Complex.differentiableAt_Gamma (s : ℂ) (hs : ∀ (m : ℕ), s ≠ -↑m) : DifferentiableAt ℂ Gamma s
+Complex.GammaIntegral (s : ℂ) : ℂ
+Submitted.lean:101:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_Gamma_le`
+Complex.betaIntegral (u v : ℂ) : ℂ
+Complex.betaIntegral_eq_Gamma_mul_div (u v : ℂ) (hu : 0 < u.re) (hv : 0 < v.re) :
+  u.betaIntegral v = Gamma u * Gamma v / Gamma (u + v)
+Submitted.lean:104:7: error(lean.unknownIdentifier): Unknown constant `Complex.betaIntegral_eq_Gamma_mul_div_Gamma`
+Submitted.lean:105:7: error(lean.unknownIdentifier): Unknown constant `Complex.logDeriv_Gamma`
+Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le.{v} {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  [CompleteSpace F] {c : ℂ} {R C : ℝ} {f : ℂ → F} (n : ℕ) (hR : 0 < R) (hf : DiffContOnCl ℂ f (Metric.ball c R))
+  (hC : ∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) : ‖iteratedDeriv n f c‖ ≤ ↑n.factorial * C / R ^ n
+Submitted.lean:107:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_iteratedDeriv_le_of_forall_mem_ball_norm_le`
+Complex.norm_deriv_le_of_forall_mem_sphere_norm_le.{v} {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F] {c : ℂ}
+  {R C : ℝ} {f : ℂ → F} (hR : 0 < R) (hd : DiffContOnCl ℂ f (Metric.ball c R))
+  (hC : ∀ z ∈ Metric.sphere c R, ‖f z‖ ≤ C) : ‖deriv f c‖ ≤ C / R
+Complex.norm_cpow_eq_rpow_re_of_pos {x : ℝ} (hx : 0 < x) (y : ℂ) : ‖↑x ^ y‖ = x ^ y.re
+Complex.norm_cpow_eq_rpow_re_of_nonneg {x : ℝ} (hx : 0 ≤ x) {y : ℂ} (hy : y.re ≠ 0) : ‖↑x ^ y‖ = x ^ y.re
+Complex.norm_exp (z : ℂ) : ‖cexp z‖ = Real.exp z.re
+Complex.norm_natCast (n : ℕ) : ‖↑n‖ = ↑n
+Complex.abs_im_le_norm (z : ℂ) : |z.im| ≤ ‖z‖
+Complex.abs_re_le_norm (z : ℂ) : |z.re| ≤ ‖z‖
+Complex.re_le_norm (z : ℂ) : z.re ≤ ‖z‖
+Complex.im_le_norm (z : ℂ) : z.im ≤ ‖z‖
+Submitted.lean:117:7: error(lean.unknownIdentifier): Unknown constant `Real.one_add_le_exp`
+Finset.prod_le_prod.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [CommMonoid N] [Preorder N] {f g : ι → N} {s : Finset ι}
+  [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i
+Finset.prod_range_div.{u_3} {G : Type u_3} [CommGroup G] (f : ℕ → G) (n : ℕ) :
+  ∏ i ∈ Finset.range n, f (i + 1) / f i = f n / f 0
+[exit 1]
