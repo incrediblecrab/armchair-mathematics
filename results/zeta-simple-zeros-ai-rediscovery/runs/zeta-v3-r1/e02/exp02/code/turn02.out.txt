@@ -1,0 +1,112 @@
+analyticOrderAt_id: ∀ {𝕜 : Type ?u.127041} [inst : NontriviallyNormedField 𝕜], analyticOrderAt id 0 = 1
+AnalyticAt.analyticOrderAt_eq_one_of_zero_deriv_ne_zero: ∀ {𝕜 : Type ?u.351654} {E : Type ?u.351653}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜},
+  AnalyticAt 𝕜 f x → f x = 0 → deriv f x ≠ 0 → analyticOrderAt f x = 1
+AnalyticAt.analyticOrderAt_sub_eq_one_of_deriv_ne_zero: ∀ {𝕜 : Type ?u.356797} {E : Type ?u.356796}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜},
+  AnalyticAt 𝕜 f x → deriv f x ≠ 0 → analyticOrderAt (fun x_1 => f x_1 - f x) x = 1
+Submitted.lean:35:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero: ∀ {𝕜 : Type ?u.261145} {E : Type ?u.261144}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [CharZero 𝕜]
+  [CompleteSpace E] {z₀ : 𝕜} {f : 𝕜 → E},
+  AnalyticAt 𝕜 f z₀ →
+    ∀ {n : ℕ}, analyticOrderAt f z₀ = ↑n ↔ (∀ k < n, iteratedDeriv k f z₀ = 0) ∧ iteratedDeriv n f z₀ ≠ 0
+AnalyticAt.analyticOrderAt_eq_natCast: ∀ {𝕜 : Type ?u.363356} {E : Type ?u.363355} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {n : ℕ} {z₀ : 𝕜},
+  AnalyticAt 𝕜 f z₀ →
+    (analyticOrderAt f z₀ = ↑n ↔ ∃ g, AnalyticAt 𝕜 g z₀ ∧ g z₀ ≠ 0 ∧ ∀ᶠ (z : 𝕜) in nhds z₀, f z = (z - z₀) ^ n • g z)
+analyticOrderAt_deriv_eq_iff: ∀ {𝕜 : Type ?u.89383} {E : Type ?u.89382} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [CharZero 𝕜] [CompleteSpace E] {z₀ : 𝕜} {f : 𝕜 → E},
+  AnalyticAt 𝕜 f z₀ → f z₀ = 0 → ∀ {n : ℕ}, analyticOrderAt f z₀ = ↑n + 1 ↔ analyticOrderAt (deriv f) z₀ = ↑n
+analyticOrderAt_deriv_of_pos: ∀ {𝕜 : Type ?u.495544} {E : Type ?u.495543} [inst : NontriviallyNormedField 𝕜]
+  [CharZero 𝕜] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace 𝕜 E] [CompleteSpace E] {f : 𝕜 → E} {z₀ : 𝕜},
+  AnalyticAt 𝕜 f z₀ → ∀ {n : ℕ}, analyticOrderAt f z₀ = ↑n + 1 → analyticOrderAt (deriv f) z₀ = ↑n
+Submitted.lean:39:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+differentiableOn_riemannZeta: DifferentiableOn ℂ riemannZeta {1}ᶜ
+differentiableAt_riemannZeta {s : ℂ} (hs' : s ≠ 1) : DifferentiableAt ℂ riemannZeta s
+DifferentiableOn.analyticAt.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {s : Set ℂ}
+  {f : ℂ → E} {z : ℂ} (hd : DifferentiableOn ℂ f s) (hz : s ∈ nhds z) : AnalyticAt ℂ f z
+dslope_same.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (f : 𝕜 → E) (a : 𝕜) : dslope f a a = deriv f a
+sub_smul_dslope.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (f : 𝕜 → E) (a b : 𝕜) : (b - a) • dslope f a b = f b - f a
+finsum_of_infinite_support.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] {f : α → M}
+  (hf : (Function.support f).Infinite) : ∑ᶠ (i : α), f i = 0
+finsum_mem_def.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (s : Set α) (f : α → M) :
+  ∑ᶠ (a : α) (_ : a ∈ s), f a = ∑ᶠ (a : α), s.indicator f a
+Std.HashMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.195} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.HashMap α Unit} {l : List α} {k : α} {h : k ∈ m.insertManyIfNewUnit l}, (m.insertManyIfNewUnit l)[k] = ()
+finsum_mem_range': ∀ {α : Type ?u.12233} {β : Type ?u.12232} {M : Type ?u.12231} [inst : AddCommMonoid M] {f : α → M}
+  {g : β → α}, InjOn g (Function.support (f ∘ g)) → ∑ᶠ (i : α) (_ : i ∈ range g), f i = ∑ᶠ (j : β), f (g j)
+PUnit.div_eq: ∀ (x y : PUnit.{?u.37768 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.45393} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.52796} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+finsum_mem_finset_product₃: ∀ {α : Type ?u.81827} {β : Type ?u.81826} {M : Type ?u.81825} [inst : AddCommMonoid M]
+  {γ : Type ?u.81824} (s : Finset (α × β × γ)) (f : α × β × γ → M),
+  ∑ᶠ (abc : α × β × γ) (_ : abc ∈ s), f abc = ∑ᶠ (a : α) (b : β) (c : γ) (_ : (a, b, c) ∈ s), f (a, b, c)
+Algebra.SubmersivePresentation.ofSubsingleton_map: ∀ (R : Type ?u.96962) (S : Type ?u.96961) [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Subsingleton S] (x : PUnit.{?u.96960 + 1}),
+  (Algebra.SubmersivePresentation.ofSubsingleton R S).map x = PUnit.unit
+finsum_mem_biUnion: ∀ {α : Type ?u.102544} {ι : Type ?u.102543} {M : Type ?u.102542} [inst : AddCommMonoid M]
+  {f : α → M} {I : Set ι} {t : ι → Set α},
+  I.PairwiseDisjoint t →
+    I.Finite →
+      (∀ i ∈ I, (t i).Finite) →
+        ∑ᶠ (a : α) (_ : a ∈ ⋃ x ∈ I, t x), f a = ∑ᶠ (i : ι) (_ : i ∈ I) (j : α) (_ : j ∈ t i), f j
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_right_as: ∀ {C : Type ?u.109712}
+  [inst : CategoryTheory.Category.{?u.109715, ?u.109712} C] {D : Type ?u.109711}
+  [inst_1 : CategoryTheory.Category.{?u.109714, ?u.109711} D] {E : Type ?u.109710}
+  [inst_2 : CategoryTheory.Category.{?u.109713, ?u.109710} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).right.as = PUnit.unit
+Std.DHashMap.Const.getD_unitOfList: ∀ {α : Type ?u.112381} {x : BEq α} {x_1 : Hashable α} {l : List α} {k : α}
+  {fallback : Unit}, Std.DHashMap.Const.getD (Std.DHashMap.Const.unitOfList l) k fallback = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.133311} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.137255 + 1}), max a b = PUnit.unit
+finsum_mem_def: ∀ {α : Type ?u.143011} {M : Type ?u.143010} [inst : AddCommMonoid M] (s : Set α) (f : α → M),
+  ∑ᶠ (a : α) (_ : a ∈ s), f a = ∑ᶠ (a : α), s.indicator f a
+Std.ExtHashMap.getElem!_unitOfList: ∀ {α : Type ?u.146049} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α}, (Std.ExtHashMap.unitOfList l)[k]! = ()
+Std.DHashMap.Internal.Raw₀.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.158751} [inst : BEq α]
+  [inst_1 : Hashable α] (m : Std.DHashMap.Internal.Raw₀ α fun x => Unit) {l : List α} {k : α} {fallback : Unit},
+  Std.DHashMap.Internal.Raw₀.Const.getD (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit m l)) k fallback = ()
+CategoryTheory.Limits.Types.isTerminalPUnit_from_apply: ∀ {X : Type ?u.172816} (x : X),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.Types.isTerminalPUnit.from X)) x = PUnit.unit
+Std.ExtTreeMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.177352} {cmp : α → α → Ordering}
+  {t : Std.ExtTreeMap α Unit cmp} [inst : Std.TransCmp cmp] {l : List α} {k : α} {h' : k ∈ t.insertManyIfNewUnit l},
+  (t.insertManyIfNewUnit l)[k] = ()
+Std.ExtDTreeMap.Const.get_unitOfList: ∀ {α : Type ?u.186775} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtDTreeMap.Const.unitOfList l cmp},
+  Std.ExtDTreeMap.Const.get (Std.ExtDTreeMap.Const.unitOfList l cmp) k h = ()
+Std.DTreeMap.Raw.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.191044} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap.Raw α (fun x => Unit) cmp} {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.insertManyIfNewUnit t l) k fallback = ()
+PUnit.lcm_eq: ∀ {x y : PUnit.{?u.192360 + 1}}, lcm x y = PUnit.unit
+maximum number of search results reached
+Submitted.lean:49:25: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+answer : ∀ (κ : ℝ), κ = 0 → SimpleCriticalLowerDensityAtLeast κ
+'Problem.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 1]
