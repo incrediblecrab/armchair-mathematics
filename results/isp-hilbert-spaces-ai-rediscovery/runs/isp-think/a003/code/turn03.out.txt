@@ -1,0 +1,83 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:937:29: error: unsolved goals
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : NormedSpace ℂ H
+inst✝ : CompleteSpace H
+T K : H →L[ℂ] H
+hKT : Commute K T
+hcompact : IsCompact (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (⇑K '' Metric.closedBall 0 1))
+c : ℂ
+hc : c ≠ 0
+hsp : c ∈ spectrum ℂ K
+hns : K ≠ (algebraMap ℂ (H →L[ℂ] H)) c
+hno : ¬∃ M, IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑M ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧ ∀ x ∈ M, T x ∈ M
+A : H →L[ℂ] H := (algebraMap ℂ (H →L[ℂ] H)) c - K
+hA : ∀ (x : H), A x = c • x - K x
+hKT' : ∀ (x : H), K (T x) = T (K x)
+hAT : ∀ (x : H), A (T x) = T (A x)
+hAK : ∀ (x : H), A (K x) = K (A x)
+p : H
+hp : A p ≠ 0
+hker : ∀ (x : H), A x = 0 → x = 0
+F : Set H := closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (⇑K '' Metric.closedBall 0 1)
+hne : F.Nonempty
+f : H → ℝ := fun z => ‖A z‖ + |‖z‖ - ‖c‖|
+hcont : Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] f
+v : H
+left✝ : v ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (⇑K '' Metric.closedBall 0 1)
+hmin : IsMinOn f (closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (⇑K '' Metric.closedBall 0 1)) v
+hd : 0 < f v
+hunit : ∀ (x : H), ‖x‖ = 1 → f v ≤ (‖K‖ + 1) * ‖A x‖
+k : NNReal := ⟨(‖K‖ + 1) / f v, ⋯⟩
+x : H
+hx : ¬x = 0
+hn : 0 < ‖x‖
+w : H := (↑‖x‖)⁻¹ • x
+hs : ‖(↑‖x‖)⁻¹‖ = ‖x‖⁻¹
+hw : ‖w‖ = 1
+hAw : ‖A w‖ = ‖A x‖ / ‖x‖
+hh : f v ≤ (‖K‖ + 1) * ‖A x‖ / ‖x‖
+⊢ ‖K‖ * ‖A x‖ * (f v)⁻¹ + ‖A x‖ * (f v)⁻¹ = ‖A x‖ * ↑⟨‖K‖ * (f v)⁻¹ + (f v)⁻¹, ⋯⟩
+Submitted.lean:976:60: error(lean.unknownIdentifier): Unknown identifier `K`
+Submitted.lean:977:60: error(lean.unknownIdentifier): Unknown identifier `K`
+[exit 1]

@@ -1,0 +1,71 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:917:26: error: unexpected token '('; expected ')', ',' or ':'
+Submitted.lean:917:6: error: typeclass instance problem is stuck
+  SeminormedAddCommGroup ?m.1286
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddCommGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:903:75: error: unsolved goals
+E : Type
+inst✝ : NormedAddCommGroup E
+Q : C(E, ℂ) → Prop
+hsmooth :
+  ∀ (r : ℝ),
+    0 < r →
+      ∀ (f : C(E, ℂ)),
+        (∀ (u v : E), ‖f u - f v‖ ≤ ‖u - v‖) →
+          ∃ g, Q g ∧ ∀ (z : E) (s : ℂ), (∀ (w : E), ‖w - z‖ ≤ r → f w = s) → g z = s
+x y : E
+hxy : x ≠ y
+r : ℝ := ‖x - y‖ / 8
+hr : 0 < r
+b : E → C(E, ℂ) := fun c => { toFun := fun z => ↑(max 0 (2 * r - max r ‖z - c‖)), continuous_toFun := ⋯ }
+clip : ∀ (u v : ℝ), |max 0 (2 * r - max r u) - max 0 (2 * r - max r v)| ≤ |u - v|
+lip : ∀ (c u v : E), ‖(b c) u - (b c) v‖ ≤ ‖u - v‖
+⊢ ∃ f g, Q f ∧ Q g ∧ f x ≠ 0 ∧ g y ≠ 0 ∧ ∀ (z : E), f z * g z = 0
+Submitted.lean:959:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:959:6: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:959:10: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact QuotientAddGroup.norm_mk_le_norm
+[exit 1]
