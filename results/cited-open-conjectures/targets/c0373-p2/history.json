@@ -1,0 +1,28 @@
+[
+ {
+  "epoch": 1,
+  "action": "team",
+  "reason": "Test small rows exhaustively, then use an independent counting method and a scaling limit to target failures beyond partition-enumeration range.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "At n=60 the weakest depth-4 ratio was at k=37, well beyond the central window. Complete rows will test that region without assuming the weakest index stays at the same fraction of n.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The exact rows through n=1030 favor the conjecture. The nearly doubling stopping depths make another right-tail transition a poor failure signal. A different test is whether the limiting LIS density loses log-concavity under repeated iteration.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "stop",
+  "reason": "No counterexample was found. Every row through n=1030 is certified at all depths. As n grew, the rows needed more iterations to reach the sufficient bound, but no entry became negative. The evidence favors the conjecture without proving it for all n."
+ }
+]

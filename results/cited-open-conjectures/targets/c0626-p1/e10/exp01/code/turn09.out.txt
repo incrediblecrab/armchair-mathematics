@@ -1,0 +1,29 @@
+/tmp/tmpzh5tbo3j/fiber.cpp: In function ‘void search(Bits, int, int)’:
+/tmp/tmpzh5tbo3j/fiber.cpp:37:50: error: reference to ‘sample’ is ambiguous
+   37 |                 if(!hits)copy(chosen,chosen+goal,sample);
+      |                                                  ^~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /tmp/tmpzh5tbo3j/fiber.cpp:5:
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpzh5tbo3j/fiber.cpp:9:42: note:                 ‘int sample [8]’
+    9 | static int ad[Q][Q], negv[Q], chosen[8], sample[8], goal;
+      |                                          ^~~~~~
+/tmp/tmpzh5tbo3j/fiber.cpp: In function ‘int main()’:
+/tmp/tmpzh5tbo3j/fiber.cpp:81:76: error: reference to ‘sample’ is ambiguous
+   81 |             if(hits){printf(" first=");for(int j=0;j<goal;j++)printf("%d,",sample[j]);}
+      |                                                                            ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpzh5tbo3j/fiber.cpp:9:42: note:                 ‘int sample [8]’
+    9 | static int ad[Q][Q], negv[Q], chosen[8], sample[8], goal;
+      |                                          ^~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 117, in <module>
+    subprocess.run([cc,"-O3","-std=c++17",str(path),"-o",str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', '/tmp/tmpzh5tbo3j/fiber.cpp', '-o', '/tmp/tmpzh5tbo3j/fiber']' returned non-zero exit status 1.
+[exit 1]

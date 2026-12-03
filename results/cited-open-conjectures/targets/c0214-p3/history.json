@@ -19,5 +19,40 @@
   "reason": "The bound at largest part 8 is exhaustive; the larger-family tests are not. One search through largest part 10 covers both missing layers and tests all 352,716 intervals, including asymmetric shapes not selected by any family.",
   "confirmed": false,
   "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "Search the first open layer exhaustively, but also test two ways positivity could fail farther out: widening a block interface and breaking the symmetry of a rank band whose linear coefficient is already known to be small.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The last round tested targeted families but left the first open layer untouched. An exhaustive search at \u03bb\u2081=11 covers exactly 999,362 new intervals; the full staircase supplies an exact checkpoint for the computation.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The narrow gap above the staircase minimum makes exact enumeration worthwhile, but another positive layer would not explain the sign. Test the minimum structurally and search larger shapes with two wide interfaces in parallel.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The column-8-only negative slope is the strongest lead, but it is not a counterexample. Test whether it survives two legal boundary changes: make column 8 the sole overlap, or keep column 9 and vary the cells that constrain its entries. In parallel, cover the first untested exhaustive layer.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The negative column-8 control is not a counterexample, but it identifies a specific interface to vary. The earlier chain-stretch argument can test that interface at every separation, rather than extrapolating from a few small shapes.",
+  "confirmed": false,
+  "sandbox_runs": 21
  }
 ]

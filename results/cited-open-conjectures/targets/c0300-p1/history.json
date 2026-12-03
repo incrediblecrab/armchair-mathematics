@@ -19,5 +19,19 @@
   "reason": "The missed-edge search reduces to adding one cubic vertex to a tight graph. If every maximum set misses adjacent cubic vertices u,v, it must contain both other neighbors of u: otherwise a single swap puts u in a maximum set. Deleting any such forced neighbor x lowers \u03b1 by one and the slack 8\u03b1\u22123n by five. Since the slack stays nonnegative, the proposed slack-four case is impossible, and the slack-five case leaves a tight core H.",
   "confirmed": false,
   "sandbox_runs": 14
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The search covered small cubic kernels and cuts of size one and two. A three-edge cut lets us test larger graphs for every possible weight obstruction while tracking only eight terminal states per side.",
+  "confirmed": false,
+  "sandbox_runs": 33
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A vertex-minimal counterexample with a mixed pentagon cut must have a common neighbor on the right between the middle terminal a and at least one of b,c. Otherwise, adding ab or ac separately gives two smaller planar triangle-free subcubic graphs. By minimality each admits a 3/8 law. Their equal mixture has h_ab,h_ac\u22643/2 and h_abc=0 in eighths, so it extends across the pentagon.",
+  "confirmed": false,
+  "sandbox_runs": 36
  }
 ]

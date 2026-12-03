@@ -1,0 +1,14 @@
+REPORT:
+No counterexample found. Competing uncovered stars can rule out a boundary word that the guarded exterior accepts. In the clearest example, however, **no retriangulation of the fully guarded exterior can rule out every surviving word**, regardless of its size.
+
+In the pocket search, 4,723 placements failed the reservation matching. Testing them against 85,786 guarded polygon triangulations gave 677 singleton intersections up to color renaming and **zero empty intersections**. Only two patches had a rejected proper boundary word for which every high star passed individually with all low stars enforced, but the high stars could not pass together.
+
+**Reproducible coupled example.** Start with a plane patch whose cells, in cyclic vertex order, are `(0,1,2,6)`, `(2,3,7)`, `(3,4,5,7)`, `(5,6,7)`, `(2,6,7)`, `(5,6,9)`, `(5,9,10)`, `(0,6,11)`. Insert vertices `12,13,14,8` respectively into the first four cells, joining each to every corner. The interface order is `0,1,2,3,4,5`; the uncovered vertices are `6` through `14`.
+
+For interface word `010212`, stars `8,11,13` force vertices `6,7` to have distinct colors from `{1,3}`. Star `12` then requires `6` to have color `3`, while star `14` requires `7` to have color `3`. Enumerating all \(4^9\) uncovered assignments and enforcing every other uncovered star gave exact counts **`(0, 6144, 6144, 0)`** for neither target passing, only `12`, only `14`, and both. This is a genuine two-star conflict, not a counterexample.
+
+The patch accepted **102 of 187** unrestricted interface words up to renaming. Among the 31 words proper on the interface cycle, it rejected exactly `010102`, `010123`, and `010212`. All three have the same color at `0` and `2`. For **any** fully guarded hexagonal exterior, draw the chord `0–2` on its free side and properly four-color the resulting planar graph. Its interface word therefore extends over the patch. The chord is used only for this existence argument, not in the exact support computation.
+
+For a concrete final graph, attach exterior triangles `(2,3,4)`, `(2,4,5)`, `(1,2,5)`, `(0,1,5)` and insert guards `15,16,17,18` respectively, each adjacent to its three corners. The expanded graph has 19 vertices, 48 edges, 30 triangular bounded faces, and outer walk `(0,5,10,9,6,11)`. An independent open-neighborhood count gave **240,648,192 unrestricted valid maps**; one is `0102132100001200000` in vertex order `0` through `18`.
+
+More broadly, all **444,992** tested center placements on **1,352** polygon-patch layouts accepted the entire proper boundary support of at least one planar cap, which likewise certifies compatibility with *every* fully guarded exterior on the opposite side. The competition mechanism is real, but exterior retriangulation is a dead end for these certified patches. The evidence favors Conjecture 1.4 on the tested families; it does not settle it in general.

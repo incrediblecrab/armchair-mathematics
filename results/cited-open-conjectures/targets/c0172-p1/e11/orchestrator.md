@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search for coupled star conflicts directly in legal disks, rather than filling blocked cores. A matching test can discard disks where several stars appear to compete but can actually use separate witnesses.",
+  "hypothesis": {
+    "idea": "Look for a cluster of uncovered vertices whose stars compete for the same neighbors, then test whether the guarded exterior excludes every boundary coloring that resolves the competition.",
+    "why": "Let W be the vertices incident to guarded faces of the base disk and U the remaining vertices. For each u in U, choose k(u)=min(3,|N(u)∩W|) neighbors in W. These chosen sets can all be made rainbow: retain the guarded-face edges, delete U–U edges, and replace each chosen star by a clique on its at most three leaves. The resulting graph is planar, so it has a proper four-coloring. Now let r(u)=min(3,deg(u))−k(u). If each u can reserve r(u) neighbors in U, with no vertex reserved twice globally, assign those witnesses distinct colors missing from its chosen set. Coloring each guard with its face's missing color finishes the map. Thus a failed matching is necessary for an obstruction, though not sufficient.",
+    "compute": "Generate guard placements on disks with recorded facial walks. Keep failed matchings and prioritize small Hall-deficient sets involving multiple high stars. On the interface N(U)∩W, compute two exact sets of words up to color renaming: those extending over U with every U-star passing, and those extending over W with every guarded face rainbow. Do not impose the auxiliary clique edges in this exact test. Where the intersection is small, hold the U-stars fixed and retriangulate only the guarded exterior to eliminate the surviving words. An empty intersection is the trigger to expand the guards, verify every bounded face, and independently count unrestricted maps on the final graph."
+  }
+}

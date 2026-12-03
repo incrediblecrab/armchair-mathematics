@@ -1,0 +1,10 @@
+REPORT:
+No counterexample. For every ten-point \(D\) consisting of \(k=10-r_s\le 3\) runs with a common step \(s\) of order at least four, the exact maximum is **1024 pairwise compatible holes**, for every cyclic modulus. The bound is attained by taking all subsets of one translate of \(D\). The corresponding maximum density is \(1024/2^n=2^{-|B|}\).
+
+- **One or two runs:** All 441 lower-rank strata and 4,765 full-rank strata were excluded at target 1025.
+- **Three runs, lower rank:** The eight length profiles gave 8 rank-zero, 2,482 rank-one and 163,301 rank-two strata, retaining torsion rather than saturating the equality lattices. Of the rank-two strata, 1,900 had no injective certificate target of order at most 32. For those, the largest exact minimum-anchor upper bound was **496**, including the empty hole. All other lower-rank strata had certified targets.
+- **Three runs, full rank:** The sweep through generated order 189 covered 50,425,381 valid normalized parameter tuples, including lower ranks. Above order 32, exactly 4,312 tuples survived the anchor bound; **all had rank two**. At orders through 32, all 15,062 affine target classes were excluded: 14,789 by anchor counts, 272 by verified binary bases, and one by weighted compatibility pruning. No weighted clique remained undecided.
+
+The small-target certificates transfer without assuming that 189 bounds lower-rank moduli. After anchoring a singleton at zero, hole points have labels in \(D-D\), and their common placements are witnessed by equal labels in \(D-D-D\). Preserving those equalities preserves compatibility. Keeping the ten points of \(D\) distinct also keeps distinct compatible holes distinct, because their union fits in one translate. For a binary-basis certificate, XOR of the columns on a hole therefore gives a coloring with 1024 colors, injective on every compatible family.
+
+**Scope:** This closes the stated run profiles, not every shift with \(r_s\ge7\). A fully occupied \(s\)-cycle contributes zero to \(10-r_s\), so that count measures only the *partial* runs. The computation supports the density conjecture on the tested class; it does not settle it in general.

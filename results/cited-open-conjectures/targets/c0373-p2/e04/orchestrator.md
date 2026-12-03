@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Every row through n=1030 is certified at all depths. As n grew, the rows needed more iterations to reach the sufficient bound, but no entry became negative. The evidence favors the conjecture without proving it for all n.","hypothesis":null}
