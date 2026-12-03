@@ -33,7 +33,8 @@ import auto  # noqa: E402  (the frozen version-2 pipeline)
 
 STATE = HERE / ".state"
 SLOTS = int(os.environ.get("SANDBOX_SLOTS", "16"))
-POLL_EVERY = 20
+POLL_EVERY = 45  # one shared listing per workflow at most every 45 s (the API quota is shared with other work on this account)
+QUOTA_RESERVE = 1000  # pause new dispatches while fewer API requests than this remain in the hour
 
 
 def slot():
@@ -58,13 +59,33 @@ def run_list(workflow="sandbox.yml"):
         fcntl.flock(lk, fcntl.LOCK_EX)
         if cache.exists() and time.time() - cache.stat().st_mtime < POLL_EVERY:
             return json.loads(cache.read_text())
-        q = subprocess.run(["gh", "run", "list", "-R", auto.REPO, "--workflow", workflow, "--limit", "400", "--json", "databaseId,displayTitle,status"], capture_output=True, text=True)
+        q = subprocess.run(["gh", "run", "list", "-R", auto.REPO, "--workflow", workflow, "--limit", "100", "--json", "databaseId,displayTitle,status"], capture_output=True, text=True)
         try:
             runs = json.loads(q.stdout)
         except Exception:
             runs = json.loads(cache.read_text()) if cache.exists() else []
         cache.write_text(json.dumps(runs))
         return runs
+
+
+def wait_for_quota():
+    """Pause before a dispatch while the account's hourly API quota is below QUOTA_RESERVE; the rate-limit endpoint itself costs nothing. Read at most once a minute, shared by every process."""
+    cache = STATE / "quota.json"
+    while True:
+        with open(STATE / "quota.lock", "w") as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX)
+            if cache.exists() and time.time() - cache.stat().st_mtime < 60:
+                q = json.loads(cache.read_text())
+            else:
+                r = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.core"], capture_output=True, text=True)
+                try:
+                    q = json.loads(r.stdout)
+                except Exception:
+                    q = {"remaining": QUOTA_RESERVE, "reset": time.time()}
+                cache.write_text(json.dumps(q))
+        if q.get("remaining", 0) >= QUOTA_RESERVE:
+            return
+        time.sleep(max(30, min(600, q.get("reset", time.time()) - time.time() + 5)))
 
 
 WORKFLOWS = {"sandbox.yml": ("sandbox", 1800), "search.yml": ("search", 3000), "lean-sandbox.yml": ("lean", 3600)}
@@ -78,6 +99,7 @@ def remote(code, name, workflow="sandbox.yml"):
         return "[script too large for the sandbox; split it]"
     held = slot()
     try:
+        wait_for_quota()
         tag = f"{name}-{uuid.uuid4().hex[:10]}"
         for attempt in range(8):
             ref = ["--ref", os.environ["WORKFLOW_REF"]] if os.environ.get("WORKFLOW_REF") and workflow != "sandbox.yml" else []  # run a check or Lean workflow as defined on a branch
