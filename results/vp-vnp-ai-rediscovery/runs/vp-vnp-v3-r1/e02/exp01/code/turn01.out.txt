@@ -1,0 +1,42 @@
+Algebra.adjoin.{u, v} (R : Type u) {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (s : Set A) : Subalgebra R A
+Algebra.subset_adjoin.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A} :
+  s ⊆ ↑(Algebra.adjoin R s)
+Algebra.FiniteType.{uR, uA} (R : Type uR) (A : Type uA) [CommSemiring R] [Semiring A] [Algebra R A] : Prop
+Algebra.FiniteType.of_surjective.{uR, uA, uB} {R : Type uR} {A : Type uA} {B : Type uB} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] [Algebra.FiniteType R A] (f : A →ₐ[R] B) (hf : Function.Surjective ⇑f) :
+  Algebra.FiniteType R B
+Subalgebra.fg_adjoin_finset.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A]
+  (s : Finset A) : (Algebra.adjoin R ↑s).FG
+Subalgebra.fg_top.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
+  ⊤.FG ↔ S.FG
+Subalgebra.fg_iff_finiteType.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A]
+  (S : Subalgebra R A) : S.FG ↔ Algebra.FiniteType R ↥S
+Ideal.exists_maximal.{u} (α : Type u) [Semiring α] [Nontrivial α] : ∃ M, M.IsMaximal
+Ideal.Quotient.field.{u_5} {R : Type u_5} [CommRing R] (I : Ideal R) [I.IsMaximal] : Field (R ⧸ I)
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `Algebra.IsAlgebraic.of_finiteType`
+IsAlgClosed.lift.{u, v, w} {M : Type w} [Field M] [IsAlgClosed M] {R : Type u} [CommRing R] [IsDomain R] {S : Type v}
+  [CommRing S] [IsDomain S] [Algebra R S] [Algebra R M] [Module.IsTorsionFree R S] [Module.IsTorsionFree R M]
+  [Algebra.IsAlgebraic R S] : S →ₐ[R] M
+Submitted.lean:235:7: error(lean.unknownIdentifier): Unknown constant `IsAlgClosed.liftHom`
+AlgebraicClosure.{u} (k : Type u) [Field k] : Type u
+MvPolynomial.map_injective.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (hf : Function.Injective ⇑f) : Function.Injective ⇑(map f)
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : coeff m ((map f) p) = f (coeff m p)
+MvPolynomial.map_map.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) [CommSemiring S₂] (g : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  (map g) ((map f) p) = (map (g.comp f)) p
+MvPolynomial.map_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (a : R) : (map f) (C a) = C (f a)
+MvPolynomial.map_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (n : σ) : (map f) (X n) = X n
+Subalgebra.val.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (S : Subalgebra R A) :
+  ↥S →ₐ[R] A
+Subalgebra.algebraMap_eq.{u_1, u_3, u_4} {α : Type u_1} {R : Type u_3} {A : Type u_4} [CommSemiring R] [CommSemiring A]
+  [Semiring α] [Algebra R A] [Algebra A α] (S : Subalgebra R A) : algebraMap (↥S) α = (algebraMap A α).comp ↑S.val
+Submitted.lean:244:7: error(lean.unknownIdentifier): Unknown identifier `SubalgebraClass.toSubalgebra`
+[exit 1]
