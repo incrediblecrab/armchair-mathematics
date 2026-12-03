@@ -334,12 +334,45 @@ theorem sum_Cf : (∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S
   exact WithTop.coe_inj.mp h
 
 /-- The coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)), read off term by term. -/
+theorem coeff_target_step1 :
+    alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j)) =
+      ∑ S ∈ pairs.powerset,
+        alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card)) := by
+  rw [g_expand, alt_sum]
+
+theorem coeff_target_step2 :
+    (∑ S ∈ pairs.powerset,
+        alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) :=
+  coeff_sum _ _ _
+
+theorem coeff_target_step3 :
+    (∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 :=
+  Polynomial.finsetSum_coeff _ _ _
+
+theorem coeff_target_step4 :
+    ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
+  refine Finset.sum_congr rfl (fun S _ => ?_)
+  rw [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
+
 theorem coeff_target_expand :
     ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
       ∑ S ∈ pairs.powerset,
         (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
-  rw [g_expand, alt_sum, coeff_sum, Polynomial.finsetSum_coeff]
-  simp only [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
+  rw [coeff_target_step1, coeff_target_step2, coeff_target_step3, coeff_target_step4]
 
 theorem coeff_target_ite :
     ∑ S ∈ pairs.powerset,
