@@ -1,0 +1,8 @@
+REPORT:
+No counterexample. Every one of the **27,367,620** tested trace choices admitted an incompatible-triple partition. The exact maximum for each choice was **1,024**, attaining density \(1,024/2^{25}=2^{-15}\). No clique optimization was needed.
+
+The search covered all **3,833 affine classes** of ten-point \(D\subset\mathbb Z/25\) with distinct-host overlap at least six, and all 7,140 unordered sparse trace pairs per representative. At maximum overlap 6, 7, and 8 (3,187, 603, and 42 classes), one mask pair per \(D\) worked for **every** trace choice. Only the overlap-9 interval class needed trace-specific masks; all 7,140 choices still passed.
+
+**Rebuildable noninterval certificate:** Take \(D=\{0,1,\ldots,8,10\}\), \(B=(\mathbb Z/25)\setminus D\), \(u=\{9\}\), \(v=\{11\}\), \(a=D\), and \(b=\{0,7,8\}\). Among the 25 translates of \(D\), only \(D\) itself contains \(b\), and only \(D\) itself contains \(a\triangle b=\{1,2,3,4,5,6,10\}\). Thus no host contains any of \(u\cup a,\ v\cup b,\ (u\triangle v)\cup(a\triangle b)\). The exact table sizes were \((|L_u|,|L_v|,|L_{u\triangle v}|)=(512,320,320)\).
+
+As \(x\) ranges over subsets of \(D\), the triples \((0,x),(u,x\triangle a),(v,x\triangle b)\) partition all 3,072 words. Each pair’s omission difference is one of the three sets above. Its omission **union** therefore cannot fit in a host either, so at most one word per triple can belong to the family. The 1,024 zero-trace words attain the bound: every corresponding set contains \(B\), including in self-pairs. This rules out the tested three-trace route, not the general conjecture.

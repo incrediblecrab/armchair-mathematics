@@ -19,5 +19,19 @@
   "reason": "At k=6, three different moves from the same cop position force the robber to have three distinct exits. This gives a necessary local configuration for a counterexample without assuming a dominating hexagon or a Petersen refuge.",
   "confirmed": false,
   "sandbox_runs": 18
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "At k=7, the four forced robber exits leave only 64 seed masks. Unlike a search over graph families, closing one mask rules out every P\u2087-free extension of that seed, regardless of order.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A single rooted search can test all k at once. Pin the first p=k\u22125 cops of the forced path, leaving its last two vertices b,c. Let Q be the robber\u2019s component after deleting the closed neighborhood of the pinned prefix, and set H=G[Q\u222a{b}] (H=G if p=0). The robber cannot leave Q safely. Any induced P\u2085 in H starting at b extends backward through the prefix to an induced P\u2096: only b touches the prefix, and only at its last vertex. Thus every counterexample projects to a two-cop obstruction with a forbidden *rooted* path.",
+  "confirmed": false,
+  "sandbox_runs": 36
  }
 ]

@@ -1,0 +1,6 @@
+REPORT:
+**The collision hypothesis is ruled out for this \(E_8\) top.** For \(J=S\setminus\{s_3,s_6\}\) and \(w=w_0s_3s_6\), the search found 258 zero-defect bottoms \(x=w_0a\) and 77 collision witnesses \(z=w_0b\). Of the \(258\cdot77=19{,}866\) pairs, **none** satisfied \(b\le a\), equivalently \(x\le z\). The proposed mechanism fails at Bruhat comparability, before neighbor eligibility matters.
+
+The parabolic assertion also holds for this entire top, including witnesses not arising from collisions. Of the 258 bottoms, 144 had no positive defect anywhere in \([x,w]\). The other 114 all had positive eligible upward neighbors: 54 had exactly one, 48 had two, and 12 had four. Degrees counted all 120 ambient reflections before filtering for eligibility.
+
+For an explicit one-neighbor case, take \(x=w_0(3243683243)\) in the paper’s numbering. Its sole eligible upward neighbor is \(z=s_3x=w_0(243683243)\). At \(x\), the missing reflections have roots \(\alpha_2+2\alpha_3+\alpha_4+\alpha_8\) and \(\alpha_6\); at \(z\), only \(\alpha_6\) is missing. Thus \(d_w(x)=118=\ell(w)\) and \(d_w(z)=119\): the defect appears because one missing reflection **disappears**, not because two merge. No counterexample was found; the general assertion remains unresolved by this computation.

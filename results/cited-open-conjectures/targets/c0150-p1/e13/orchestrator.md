@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The reported searches favor the conjecture through 29 vertices but do not prove it. Order 30 is the first unresolved case. The residue at a primitive 26th root gives three additional batching statistics, making an exhaustive comparison more practical without excluding any possible collision.",
+  "hypothesis": {
+    "idea": "Test whether the stable specialization separates all 14,830,871,802 trees of order 30. Within each centroid class and (ℓ,b,c) batch, further split by (h,a,s): h counts pendant triples attached through their middle vertex, and a,s count four-vertex sides of edge cuts shaped as paths and stars, respectively.",
+    "why": "At a primitive 26th root ζ, −(1−q^26)F_T evaluated at ζ sums the specializations of the four-vertex complements of connected 26-vertex sets. Once (ℓ,b,c) are fixed, the only variable terms are −h F₁F₃+a F_{P₄}+s F_{K₁,₃}: a pendant triple can accompany any outside leaf, giving c(ℓ−1)−h choices. Multiplication by D₄ gives numerators of degree at most 6, below deg Φ₂₆=12, so equality at ζ implies a rational identity. The three functions are linearly independent: the leading two pole coefficients at q=1 distinguish the two-edge forest from the three-edge trees, and the path minus the star is (1−q²)⁻²−[(1−q)(1−q³)]⁻¹, which is nonzero.",
+    "compute": "Enumerate 3,855,429,766 unordered rooted order-15 half-pairs and 10,975,442,036 unique-centroid trees with branch sizes at most 14. The primitive order-15 double pole separates these classes. Compare F_T(2) modulo 2^61−1 within each full batch, merging all branch profiles in it. For every repeated residue, compare canonical unrooted codes and exact D₃₀F_T polynomials. Return both edge lists and the common polynomial for any certified collision; otherwise report the enumerated counts for both classes."
+  }
+}

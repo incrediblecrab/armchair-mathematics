@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample by the proposed mechanism through \(\ell(w)=16\).** The exact search covered 12,340 full-support tops in the \((4,4,3)\) triangle group and 4,894,504 pairs \(x\le w\) sharing a right descent. In exactly **5,364** pairs, \(q_w(x)=0\) but some vertex in \([x,w]\) had positive defect. Every one had a positive upward reflection neighbor: \(h(x)=1\), never \(2\le h(x)<\infty\). The remaining pairs had \(h(x)=0\) (2,468,760) or \(h(x)=\infty\) (2,420,380).
+
+Degrees were computed in the full subword interval using every one-letter deletion of a reduced word, including deletions with nonreduced results. The first \(h=1\) cases occurred at top length 8. For example, \(w=10120121\) and \(x=021\) share right descent \(1\), and \(d_w(x)=8\). The five upward neighbors are \(0121,0201,0212,1021,010121\), with degrees \(9,9,8,8,8\), respectively. Both positive neighbors end in \(1\), so both qualify for \(J=\{s_1\}\) in this example.
+
+This rules out **absence of any positive upward neighbor** at a shared-descent base through the tested length. It does not rule out a parabolic failure where positive neighbors exist but none belongs to \(M_J\), or an ordinary failure at greater length.

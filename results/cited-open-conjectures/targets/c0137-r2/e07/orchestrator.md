@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Sextic unit divisors are the first unresolved degree for unequal totients. In the common case S(1)=S(−1)=2, endpoint divisibility cuts the search to at most 21,150 sextics before any resultant computation. This offers an exhaustive test across unbounded indices, not another bounded scan.",
+  "hypothesis": {
+    "idea": "Search for a nonreciprocal irreducible sextic divisor of S=Φ_n+Φ_m, starting with S(1)=S(−1)=2 and then handling the exceptional endpoint values.",
+    "why": "A monic sextic divisor f has no real roots and constant 1, so f(1) and f(−1) are positive. When both divide 2, parity forces them to equal the same v∈{1,2}. Thus f=x⁶+a x⁵+b x⁴−(a+e)x³+(v−2−b)x²+e x+1. Every root of S has modulus >3/5: on the closed disk of that radius the Möbius product bounds each summand’s absolute argument by Σ arcsin((3/5)^d) ≤ arcsin(3/5)+(5/2)arcsin(9/25)<π/2. The three conjugate-pair radii have product 1. By convexity in their logarithms, each Vieta bound is maximized at a permutation of (25/9,3/5,3/5), giving |a|,|e|≤7 and |b|≤23.",
+    "compute": "Enumerate that box and discard reciprocal, reducible, real-rooted and radius-ineligible sextics exactly. For each survivor use M=∏max(1,|α|) and B=−Σ log(1−min(|α|,1/|α|)), over all six roots. The Möbius product gives |log|Res(f,Φ_j)|−φ(j)log M|≤2^ω(j)B. For ordinary pairs the resultant is 1, so enumerate precisely the finite window φ(j)/2^ω(j)≤B/log M using its prime factorization. For prime-power-ratio pairs the larger totient is at least twice the smaller, so comparing the equal resultants gives the same window with 4B for the larger index. Round bounds outward and match opposite exact residues Φ_j mod f. Reuse this test on the remaining Vieta box with the actual endpoint divisibility filters. For any hit report n,m, f, C=gcd(S,x^Δ−1), and the exact positive-degree quotient S/(Cf); distinguish an exhausted endpoint class from a global exclusion."
+  }
+}

@@ -1,0 +1,19 @@
+**There is no counterexample: the proposed moment argument gives the stronger bound \(d\ge p+2\).** The point that needs checking is whether the final step uses a tiling hypothesis. It does not: polynomial interpolation gives that step for an arbitrary nonplanar \(p\)-point set. This is a deduction, not an attribution of the three-dimensional bound to an older source.
+
+Three classical leads are useful for the proposed searches:
+
+- **Subgroup construction.** At \(p=13\), take \(H=\{1,5,8,12\}\) and \(A=\{0\}\cup\bigcup_{i=1}^3 He_i\). Its frame determinant is \(1\). Its normalized directions are exactly the three axes and \(e_i+h e_j\) for \(i<j,\ h\in H\): the cross-axis ratios run through \(-H/H=H\). Thus it has exactly **15 directions**, attaining the stronger bound.
+- **Cap matchings.** Wallis’s *One-Factorizations* is a classical reference. There are six isomorphism classes of one-factorizations of \(K_8\), but one cannot fix a single field labelling per class: the height equations use the actual differences \(t-s\). The cyclic factorization is a useful exact control: match \(t\) with \(c-t\) and pair \(c/2\) with \(\infty\). Its kernel contains \(1,t,t^2\), since the chord slope of \(t^2\) is \(c\). The bound below implies that the **maximum nullity is exactly three**: four independent kernel functions including \(1,t\) would give a nonplanar lift with at most seven directions.
+- **Planar height lifts.** Rédei’s *Lacunary Polynomials over Finite Fields* and Lovász–Schrijver’s *Remarks on a theorem of Rédei* are the relevant planar sources for the extremal graph \(t^{(p+1)/2}=t\chi(t)\). Their planar result alone does not exclude lifts. A useful simplification is that a mixed slope indexed by a nonsquare \(u\) is unsplit exactly when \(h(ux)-h(x)=c_u x\) for every nonzero square \(x\). This imposes the matching constraints without enumerating all chords.
+
+**Why the obstruction works.** Translate \(A\) to contain \(0\), write \(t_a=a\cdot X\), and let \(M_j=\sum_a t_a^j\). There is a first nonzero \(M_r\) with \(r\le p-2\): choose a nonzero functional killing one chord. Its values on \(A\) collide but are not constant, so their multiplicities are not constant modulo \(p\). By Vandermonde rank, the only vectors orthogonal to the evaluations of \(1,T,\ldots,T^{p-2}\) on \(\mathbb F_p\) are the constant vectors.
+
+Let \(G\) be the product of the \(d\) distinct chord forms \(v\cdot X\). Off \(G=0\), the projected values exhaust \(\mathbb F_p\), so \(GM_r\) vanishes on \(\mathrm{PG}(2,p)\). The classical **Mercier–Rolland** description of its vanishing ideal gives
+\[
+GM_r=\det(X^{[p]},X,U),\qquad \deg U=r+d-p-1.
+\]
+Negative degree is already impossible. Restricting to \(v\cdot X=0\), the first two determinant columns generically span that plane, so \(v\cdot X\mid v\cdot U\).
+
+Suppose \(d\le p+1\), hence \(\deg U\le r\). Over \(\mathbb F_p(X)\), interpolate \(H(T)\) of degree \(<p\) by \(H(t_a)=a\cdot U\). **Its coefficients have no poles.** The only possible poles are chord forms \(v\cdot X\). Locally at such a form, group the nodes by cosets of \(\langle v\rangle\). Within each group the data are affine in \(t_a\), with regular slope \((v\cdot U)/(v\cdot X)\); between groups all node differences are units. The Chinese remainder theorem therefore combines the group interpolants without a pole. Homogeneity now gives \(m=\deg_T H\le\deg U\le r\).
+
+If \(m\ge2\), differentiating the zero polynomial \(M_{r-m+1}\) along \(U\) gives \(\sum_a t_a^{r-m}H(t_a)=0\), since \(r-m+1\) is invertible modulo \(p\). But that sum is the leading coefficient of \(H\) times \(M_r\): all lower moments vanish. Thus \(H\) is at most linear. Since \(0\in A\), its constant term is zero; since \(A\) spans, this forces \(U=qX\). The determinant is then zero, contradicting \(GM_r\ne0\).

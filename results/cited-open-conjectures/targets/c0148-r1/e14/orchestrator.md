@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The reported exact checks and proved cases cover every partition of size at most 16 for every negative integer k. Selected cases up to size 27 also yielded no negative Schur coefficient. This favors Wilson’s conjecture but does not prove it in general.","hypothesis":null}

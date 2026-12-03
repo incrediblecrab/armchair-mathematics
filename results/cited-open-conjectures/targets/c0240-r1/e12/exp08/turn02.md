@@ -1,0 +1,6 @@
+REPORT:
+No counterexample. The exact maximum for the anchored Fano-line block construction was **2,048 omissions on every one of the 187 noninterval targets** (90 affine classes). A strict win required 2,049. The maximum is attained by taking every subset of \(D\) as an omission: shift \(0\) witnesses every pair, including self-pairs, and the density is \(2^{11}/2^{29}=2^{-18}=2^{-|B|}\).
+
+For the starting target \((a,b)=(10,11)\), the best selection **without a common host** scored **1,024**. Across all targets, that score peaked at **1,152**, attained for four parameter pairs including \((9,11)\). Thus allowing the core to depend on the outside trace did produce families not contained in one host, but none matched the single-host family.
+
+The computation grouped blocks by their exact sets of hosting shifts. Two blocks were compatible precisely when those shift sets intersected. Since adding compatible blocks cannot lower the score, it sufficed to enumerate maximal cliques: **2,130** across all 187 targets. For each clique, all 128 subsets of \(Q\) were checked at each outside trace, counting each omission once. This rules out the proposed construction, not the general conjecture.

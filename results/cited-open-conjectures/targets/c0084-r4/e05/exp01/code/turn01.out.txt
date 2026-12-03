@@ -1,0 +1,25 @@
+F4 comparable pairs by kind (1..6 as in code): [(1, 227528), (2, 165773), (3, 1001), (4, 1001), (5, 1505), (6, 1)]
+E6: [(('all', 'comparable'), 396809), (('all', 'positive bottom'), 284908), (('all', 'zero, no witness'), 111077), (('all', 'zero, witness'), 824), (('all', 'zero, witness, detectors but none fixed'), 0), (('all', 'zero, witness, no detector'), 0), (('all', 'zero, witness, none fixed above'), 0), (('priority_AB', 'comparable'), 1001), (('priority_AB', 'positive bottom'), 1001), (('priority_AB', 'zero, no witness'), 0), (('priority_AB', 'zero, witness'), 0), (('priority_AB', 'zero, witness, detectors but none fixed'), 0), (('priority_AB', 'zero, witness, no detector'), 0), (('priority_AB', 'zero, witness, none fixed above'), 0)]
+Detector-count histograms among zero bottoms with a witness: [(('all', 1), 104), (('all', 2), 147), (('all', 4), 147), (('all', 7), 11), (('all', 8), 387), (('all', 10), 16), (('all', 14), 7), (('all', 18), 4), (('all', 20), 1)]
+F4 kind -> E6 (positive bottom, zero without witness, zero with witness): {1: (227528, 0, 0), 2: (54696, 111077, 0), 3: (1001, 0, 0), 4: (201, 0, 800), 5: (1481, 0, 24), 6: (1, 0, 0)}
+F4 COUNTEREXAMPLE
+x,w (word,length,degree,fixed): ('ABCDCBACBDCB', 12, 22, True) ('BACBACBCDCBACBCDCBACBC', 22, 22, True) K: BC
+positive witness: ('BACBACBCDCBACBDCB', 17, 23, True) cover chain: ['ABCDCBACBDCB', 'ABACDCBACBDCB', 'ACBACDCBACBDCB', 'BACBACDCBACBDCB', 'BCBACBCDCBACBDCB', 'BACBACBCDCBACBDCB']
+ALL eligible upward neighbors (left t, endpoint): [('B', ('ABACDCBACBDCB', 13, 22, True)), ('C', ('ACBCDCBACBDCB', 13, 22, True)), ('CBC', ('CBACBCDCBACBDCB', 15, 22, True)), ('BCB', ('BACBACDCBACBDCB', 15, 22, True))]
+priority fallback A=ae, B=bd, C=c, D=f; F4 kind 3
+x,w (word,length,degree,fixed): ('CB', 2, 7, True) ('BACBACB', 7, 7, True) K: B
+positive witness: ('ACB', 3, 8, True) cover chain: ['CB', 'ACB']
+ALL eligible upward neighbors (left t, endpoint): [('A', ('ACB', 3, 8, True)), ('B', ('BCB', 3, 7, True)), ('ABA', ('ABACB', 5, 7, True))]
+x,w (word,length,degree,fixed): ('cbd', 3, 14, True) ('bacbdcbaedcb', 12, 12, True) K: bd
+positive witness: ('cbd', 3, 14, True) cover chain: ['cbd']
+ALL eligible upward neighbors (left t, endpoint): [('a', ('acbd', 4, 13, False)), ('b', ('bcbd', 4, 14, False)), ('d', ('cdcb', 4, 14, False)), ('e', ('cbed', 4, 13, False)), ('aba', ('abacbd', 6, 13, False)), ('ded', ('dcedcb', 6, 13, False))]
+lifted F4 detectors (folded word,E6 word,E6 length,E6 degree,adjacent to lifted x): [('ACB', 'acbed', 5, 13, False)]
+ambient near miss A=ae, B=bd, C=c, D=f; F4 kind 4
+x,w (word,length,degree,fixed): ('BD', 2, 8, True) ('BCBDCBCD', 8, 8, True) K: BD
+positive witness: ('CBD', 3, 9, True) cover chain: ['BD', 'CBD']
+ALL eligible upward neighbors (left t, endpoint): [('C', ('CBD', 3, 9, True)), ('CBC', ('BCBCD', 5, 8, True))]
+x,w (word,length,degree,fixed): ('bdf', 3, 11, True) ('bcdcbfcbdcf', 11, 11, True) K: bdf
+positive witness: ('cbdf', 4, 12, True) cover chain: ['bdf', 'cbdf']
+ALL eligible upward neighbors (left t, endpoint): [('c', ('cbdf', 4, 12, True))]
+lifted F4 detectors (folded word,E6 word,E6 length,E6 degree,adjacent to lifted x): [('CBD', 'cbdf', 4, 12, True)]
+[exit 0]

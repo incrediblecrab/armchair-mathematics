@@ -1,0 +1,9 @@
+REPORT:
+
+**The octahedral-tree hypothesis is ruled out at \(k=3\).** Every finite tree of octahedra glued along distinct triangular faces, with edges subdivided so that the resulting graph has odd girth at least 9, admits a \((7:3)\)-coloring. This excludes the family as a source of counterexamples, not the conjecture in general.
+
+Of the \(4^{12}\) saturated edge assignments, **972,622** had odd girth at least 9, giving **21,977** centers up to symmetry. Exact walk tests on the 35 three-subsets of \([7]\) yielded **58 inclusion-minimal single-octahedron boundary tables** across 42 ordered seam signatures. Attaching children to all seven nonroot faces simultaneously added **zero** minimal tables and removed **zero**. Leaving a face unused only relaxes its constraint. All 58 tables contained between 2 and 12 corner orbits, so this fixed point excludes an empty table at **every finite depth**.
+
+An independent check found a common set of 2–8 orbits per signature. Across 175,816 rooted centers, **all 879,131 prescribed root-orbit cases** extended to one center coloring that put *every other face simultaneously* in its required set. Thus each child can relabel its palette to match its parent’s three corner sets; each shared path is then colored just once.
+
+The saturation reduction covers ordinary subdivisions: for each distinct core edge, the current shortest even and odd walks between its ends have lengths \(d_e,d_o\) with \(d_e+d_o\ge9\), taking a missing distance as infinite. Choose even \(e\in\{2,4,6,8\}\) with \(e\le d_e\) and \(9-e\le d_o\). Adding paths of lengths \(e,9-e\) preserves odd girth by the opposite-parity bounds. A coloring then extends to each original path by two-step backtracking. The resulting seven independent color classes cover each vertex exactly three times, so **\(7\alpha_w\ge3w(V)\) for every nonnegative weight vector** in this family.

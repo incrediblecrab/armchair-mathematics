@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At k=3, look for a bidirected cubic graph G made minimally strongly 3-connected by adding one oriented perfect matching of nonedges, all directed from Y to X.",
+    "why": "The matching gives every vertex degree pair (3,4) or (4,3). Each added arc can be critical only if deleting at most two vertices separates its endpoints in G. This targets cubic graphs with small separators rather than pruning arbitrary strongly connected seeds.",
+    "compute": "Enumerate connected cubic G on 12 vertices, then 14. For a balanced partition X,Y, let t be the number of crossing edges of G. There are t light X→Y arcs and t+n/2 heavy arcs, so parity, the light matching bound and the heavy forest bound leave only t=4 at n=12 and t=3,5 at n=14. Enumerate perfect matchings using only nonedge pairs separable in G by at most two other vertices. For each deletion set S, test strong connectivity by contracting the components of G−S; test arc deletions in the full digraph, removing only the specified direction.",
+    "progress_signal": "Count completions in which every added arc is critical, then count critical reverse crossings Y→X in the same completion. All t are needed. For a hit, retain the arc list, degree pairs, reachability for every |S|<3 and one separating S per arc."
+  },
+  {
+    "idea": "At (k,n,p)=(4,15,1), impose an arc-reversing involution that swaps seven pairs x_i,y_i and fixes z. Test a heavy tree with one fixed arc.",
+    "why": "At this order the tight profile has three light matching arcs, fifteen heavy arcs and every high semidegree equal to five. Reversal pairs fourteen heavy arcs: a separator witnessing one also witnesses its partner after applying the involution. This reduces simultaneous witness requirements without imposing twins or a cyclic lift.",
+    "compute": "Put r_0=c_0=z, r_i=y_i and c_i=x_i. For each edge ij of the path 1–2–3–0–4–5–6–7, include both r_i→c_j and r_j→c_i; add y_4→x_4. These are exactly the heavy arcs. On each three-index support enumerate the four involutions π, setting F={x_i→y_π(i)} on that support: 140 cases total. Only 49 loopless arc bits from X to X∪{z} remain free; reversal determines the opposite block. Solve the degrees and eight representative sole-crossing cuts jointly, adding a connectivity constraint whenever a deletion of at most three vertices disconnects a model.",
+    "progress_signal": "Track how many of the seven paired orbits and the one fixed arc are simultaneously critical in a strongly 4-connected completion. Eight is a hit only after expanding the arc list and verifying reachability and per-arc separators directly."
+  },
+  {
+    "idea": "At (k,n,p)=(3,17,3), test three high–high vertices Z as the only routes from seven X vertices to seven Y vertices, with no light X→Y arc.",
+    "why": "Deleting Z eliminates every directed cycle in the proposed family. Unlike the matching-interface cases, connectivity must come from the three surviving routes collectively, and heavy-arc selection becomes an exact minimal hitting-set problem once the light arcs are fixed.",
+    "compute": "Include x_i→x_j and y_j→y_i for 1≤j−i≤3. Let x_5,x_6,x_7 send respectively to {z_1}, {z_2,z_3}, Z; feed y_5,y_6,y_7 respectively from {z_a}, Z minus {z_a}, Z, testing a=1,2. These are all light arcs. Require every high semidegree to be four, forcing 19 heavy arcs. For each |S|≤2 enumerate nonempty-sided cuts A→B of V−S with no light crossing, recording the mask of allowed loopless heavy crossings. This is small: after two deletions each surviving chain still has a directed path through it in order, so A intersects it in a suffix of that order. Select heavy arcs meeting the degree requirements and hitting every mask, with a private mask for each selected arc.",
+    "progress_signal": "Report the maximum number of selected arcs with private masks in one degree-feasible hitting set. All 19 certify heavy criticality; each private mask supplies its separator S. For each light arc, deleting the other two out-neighbors of its low tail or in-neighbors of its low head supplies the remaining certificate."
+  }
+]

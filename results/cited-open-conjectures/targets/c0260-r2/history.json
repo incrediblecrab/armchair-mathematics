@@ -19,5 +19,40 @@
   "reason": "The 44-vertex cap left 11,821 unordered pairs of known fragment types untested. Boundary colorings can settle many of these pairs at once without solving each glued graph separately.",
   "confirmed": false,
   "sandbox_runs": 20
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The pair census settles every gluing of two fragments, but it does not settle a ring of three. The two-side palette swap does not automatically close around an odd ring. This gives a new test using the existing inventory.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The four-port composition proof relies on join edges forming a matching. Petersen semiblowups break that condition: two joins meet at each connector vertex. They also give cubic graphs of high resistance, making them a useful test outside the certified inventory.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The four-port certificate does not extend even to a triangle with one port per vertex. If all three pendant edges have color 0 and a 1+2 split uses disjoint strong palettes, both triangle edges crossing the split must have color 1. They meet at the singleton vertex. This rules out the shortcut, not an unrestricted coloring, and makes three-edge cuts a useful next test.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Only one edge switch of seed 584 has been tested. Rewiring a whole matching can change the graph\u2019s global connectivity without relying on another fragment construction. One successful coloring can also certify many rewirings at once.",
+  "confirmed": false,
+  "sandbox_runs": 41
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "An even cycle can start the cycle-growth argument without exporting a double: alternate ordinary color 1 with strong edges. This removes the hardest boundary case from epoch 7 and suggests an infinite-family result rather than another seed census.",
+  "confirmed": false,
+  "sandbox_runs": 42
  }
 ]

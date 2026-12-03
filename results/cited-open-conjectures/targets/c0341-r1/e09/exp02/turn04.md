@@ -1,0 +1,8 @@
+REPORT:
+No counterexample exists in the proposed family at \(k=2\). Every eligible octahedron–icosahedron or icosahedron–icosahedron gluing admits an actual \((5:2)\)-coloring in **all eight dihedral alignments**, even with unrestricted path-pair assignments on the nonrim edges.
+
+The key result is that every eligible disk extends all three integral rim-overlap states: \((2,2),(1,2),(2,1)\). Direct enumeration verified this for all **173** eligible octahedral assignments out of \(3^7\). For the icosahedral disk, an exact SAT computation tested whether *any* of the \(3^{25}\) assignments was eligible but failed to extend a prescribed state. All three queries were **UNSAT**. The eligibility test excluded path sums 3 and 5 on all 18 core triangles, 26 quadrilaterals, and 60 pentagons; a cycle using both private paths of one edge has length 7.
+
+Thus every disk has the **same fractional overlap polygon**: \(x,y\le2,\ x+y\ge3\). The last inequality holds because the two opposite-pair color unions are disjoint and together have mass \(8-x-y\le5\). The three verified states are exactly the triangle’s vertices, and combining palettes realizes every rational point. In fact, \((2,2)\) alone settles every gluing: both disks can use \(\{1,2\},\{3,4\},\{1,2\},\{3,4\}\) around the rim, up to color permutation.
+
+Seam-crossing cycles do not invalidate eligibility. A crossing odd cycle has an arc between consecutive rim visits whose parity differs from that of the shortest rim route. Closing that arc by the rim route gives an odd closed walk in one disk, of length at least 7. The rest of the crossing cycle is at least as long as that rim route because the square has no diagonal. This rules out the gluing hypothesis, not the conjecture.

@@ -1,0 +1,6 @@
+REPORT:
+**The exact maximum is 0 of 8 critical heavy-arc orbits.** All 140 light-matching cases admit a strongly 4-connected completion, but in every such completion each of the 15 heavy arcs can be deleted individually without losing strong 4-connectivity. The proposed tree therefore gives no counterexample.
+
+The obstruction already appears when requiring **one** critical heavy arc. Before testing connectivity, 14, 102, 9 and 15 cases admitted degree-feasible sole-crossing cuts for respectively 3, 4, 5 and 6 representative orbits, allowing the completion to vary by cut. These gave 3,442 distinct `(case, representative, forbidden-bit mask)` triples. For **every** triple, even the digraph containing all fixed arcs and every free arc permitted by the mask failed a reachability check after deleting at most three vertices. Omitting more arcs cannot restore the missing path. This independently confirms the SAT exclusion without relying on incompatible witnesses for different arcs.
+
+For a reproducible completion attaining zero, take support \(\{3,5,7\}\), swap \(3\) and \(5\), and use free row masks \((240,232,208,170,7,15,7)\), where bit \(j\) in row \(i\) adds \(x_i\to c_j\) and its reversal partner. This 68-arc digraph passed all 576 vertex-deletion checks. The exclusion settles this template only, not the general \(k\ge3\) question.

@@ -26,5 +26,33 @@
   "reason": "The evidence favors the (3,3)-vertex conclusion through nine vertices. At order ten, the degree and forest bounds leave exactly three cases up to reversal, so three parallel searches can settle the next order without sampling.",
   "confirmed": false,
   "sandbox_runs": 21
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The (4,6,0) case can be ruled out without enumeration. Fix a reverse three-matching M. For any heavy arc outside M, the cut lemma and predecessor bound force its witness to have X consisting of exactly three B vertices: a pure B-to-A split would leave an edge of M crossing. The two nontails in X need four exits each, so both hit the other two vertices of X and both deleted vertices. Exactly one deleted vertex is in A: zero would leave the nontails isolated in the heavy tree, and two would create a four-cycle. Thus the nontails are leaves with a common neighbor, and the critical tail has heavy degree at most two. Every tail of degree at least three has an edge outside M, so none exists. The nine-edge tree therefore has three degree-two B vertices and three B leaves. For each degree-two tail, an edge outside M forces its *other* head to neighbor two B leaves. There is only one possible such head, and the arc to it must lie in M (otherwise the other head would also need two leaves). Three matching arcs cannot share that head. This leaves just (5,5,0), q=4 at order ten.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "Split the three remaining order-11 profiles across three searches. Each forces a spanning heavy tree, and the (4,7,0) case has a new restriction on branching. An exhaustive search here can distinguish an excluded profile from one where sampling merely found nothing.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The (4,7,0), q=3 profile can be excluded by choosing the reverse three-matching M before counting leaves. Off M, the cut bounds force X\u2286B with 3\u2264|X|\u22644 and Y meeting B. If two A vertices are deleted, |X|=3 forces a heavy four-cycle. At |X|=4, the three B vertices outside X must all be forward-matched to attain indegree three. Thus X is the fixed set P of four unmatched B vertices, and P sends no arc to B\u2212P. If such a witness exists, choose M from P to A: strong connectivity guarantees a three-matching there, and every such witness must expose an edge of M. Otherwise keep any reverse three-matching. Now every off-M witness deletes exactly one A vertex: zero would isolate a nontail in the heavy tree. At least two nontails are therefore leaves at that deleted head, and the tested tail has heavy degree at most two. The ten-edge tree consequently has three degree-two B tails and four B leaves. Call a head rich if it has at least two leaf neighbors. Each degree-two tail links two heads; if an edge is off M, its opposite head must be rich. One rich head would force three matching edges into it. With two rich heads, the two nonrich heads each need a link to a rich head, forcing both links into M at their rich ends. No third matching edge remains disjoint: every other edge meets a rich head. This leaves two order-11 profiles and frees one search for k=4.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The (5,5,1), q=2 profile at k=3 now admits an exhaustive search without restricting the attachments of the eleventh vertex z. Every heavy-arc witness has either X disjoint from A or Y disjoint from B. This lets two independent searches compute criticality masks before their completions are paired.",
+  "confirmed": false,
+  "sandbox_runs": 35
  }
 ]
