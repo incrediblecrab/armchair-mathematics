@@ -1,0 +1,226 @@
+Submitted.lean:38:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at htop
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:34:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:10: warning: Unused tactic linter: `exact
+  hs.le_tsum k (fun j => mul_nonneg (hb _) (pow_nonneg (inv_nonneg.mpr hx'.le) _))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:215:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:239:6: warning: Unused tactic linter: `exact (u i).property` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:241:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:327:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:324:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:324:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:382:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:481:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:481:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:484:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:514:4: error(lean.unknownIdentifier): Unknown constant `differentiableOn_const.sub`
+Submitted.lean:541:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  closure (Ioo r 0)
+in the target expression
+  r ∈ closure (Ioo 0 r)
+
+car :
+  ∀ {g : ℂ → ℂ} {R : ℝ},
+    0 < R →
+      DiffContOnCl ℂ g (ball 0 R) →
+        (∀ z ∈ sphere 0 R, 0 ≤ (g z).re) →
+          ∀ (n : ℕ), ‖↑R ^ (n + 1) * (iteratedDeriv (n + 1) g 0 / ↑(n + 1).factorial)‖ ≤ 2 * (g 0).re
+X L : ℂ → ℂ
+r M : ℝ
+hr : 0 < r
+hL0 : L 0 = 0
+hL : ∀ z ∈ ball 0 r, HasDerivAt L (deriv X z / X z) z ∧ cexp (L z) = X z
+hM : ∀ z ∈ ball 0 r, ‖X z‖ ≤ M
+n : ℕ
+g : ℂ → ℂ := fun z => ↑(Real.log M) - L z
+hgd : DifferentiableOn ℂ g (ball 0 r)
+heq : deriv L =ᶠ[𝓝 0] fun z => deriv X z / X z
+hder : iteratedDeriv (n + 1) g 0 = -iteratedDeriv n (fun z => deriv X z / X z) 0
+A : ℝ := ‖iteratedDeriv n (fun z => deriv X z / X z) 0 / ↑(n + 1).factorial‖
+hinner : Ioo 0 r ⊆ {t | t ^ (n + 1) * A ≤ 2 * Real.log M}
+hclosed : IsClosed {t | t ^ (n + 1) * A ≤ 2 * Real.log M}
+⊢ r ∈ closure (Ioo 0 r)
+Complex.hasSum_taylorSeries_on_ball.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+  ⦃f : ℂ → E⦄ ⦃c : ℂ⦄ ⦃r : ℝ⦄ (hf : DifferentiableOn ℂ f (ball c r)) ⦃z : ℂ⦄ (hz : z ∈ ball c r) :
+  HasSum (fun n => (↑n.factorial)⁻¹ • (z - c) ^ n • iteratedDeriv n f c) (f z)
+HasFPowerSeriesAt.eq_formalMultilinearSeries.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p₁ p₂ : FormalMultilinearSeries 𝕜 𝕜 E} {f : 𝕜 → E} {x : 𝕜}
+  (h₁ : HasFPowerSeriesAt f p₁ x) (h₂ : HasFPowerSeriesAt f p₂ x) : p₁ = p₂
+iteratedDeriv_eq_iteratedFDeriv.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ} {f : 𝕜 → F} {x : 𝕜} :
+  iteratedDeriv n f x = (iteratedFDeriv 𝕜 n f x) fun x => 1
+FormalMultilinearSeries.apply_eq_pow_smul_coeff.{u, v} {𝕜 : Type u} {E : Type v} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : FormalMultilinearSeries 𝕜 𝕜 E} {n : ℕ} {z : 𝕜} :
+  ((p n) fun x => z) = z ^ n • p.coeff n
+Submitted.lean:549:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:550:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+PUnit.div_eq: ∀ (x y : PUnit.{?u.16723 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.19782} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.22913} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+CategoryTheory.Under.under_left: ∀ {T : Type ?u.46893} [inst : CategoryTheory.Category.{?u.46894, ?u.46893} T] {X : T}
+  (U : CategoryTheory.Under X), U.left = { as := PUnit.unit }
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.58245} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.60034 + 1}), max a b = PUnit.unit
+CategoryTheory.CostructuredArrow.mk_right: ∀ {C : Type ?u.60251} [inst : CategoryTheory.Category.{?u.60253, ?u.60251} C]
+  {D : Type ?u.60250} [inst_1 : CategoryTheory.Category.{?u.60252, ?u.60250} D] {T : D} {Y : C}
+  {S : CategoryTheory.Functor C D} (f : S.obj Y ⟶ T),
+  (CategoryTheory.CostructuredArrow.mk f).right = { as := PUnit.unit }
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.86926} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.93414} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+CategoryTheory.CostructuredArrow.preEquivalence.functor_obj_right_as: ∀ {C : Type ?u.99735}
+  [inst : CategoryTheory.Category.{?u.99738, ?u.99735} C] {D : Type ?u.99734}
+  [inst_1 : CategoryTheory.Category.{?u.99737, ?u.99734} D] {E : Type ?u.99733}
+  [inst_2 : CategoryTheory.Category.{?u.99736, ?u.99733} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow (CategoryTheory.CostructuredArrow.pre F G e) f),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.functor F f).obj g).right.as = PUnit.unit
+CategoryTheory.Bicategory.RightLift.ofIdComp_right_as: ∀ {B : Type ?u.137940} [inst : CategoryTheory.Bicategory B]
+  {a b c : B} {f : b ⟶ a} {g : c ⟶ a}
+  (t :
+    CategoryTheory.Bicategory.RightLift f (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id c) g)),
+  t.ofIdComp.right.as = PUnit.unit
+Std.DTreeMap.Const.getD_unitOfList: ∀ {α : Type ?u.175785} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Const.getD (Std.DTreeMap.Const.unitOfList l cmp) k fallback = ()
+Std.ExtTreeMap.getElem_unitOfList: ∀ {α : Type ?u.175964} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtTreeMap.unitOfList l cmp}, (Std.ExtTreeMap.unitOfList l cmp)[k] = ()
+Std.DTreeMap.Raw.Const.getD_unitOfList: ∀ {α : Type ?u.183867} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.unitOfList l cmp) k fallback = ()
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.197566}
+  [inst : CategoryTheory.Category.{?u.197568, ?u.197566} T] {D : Type ?u.197565}
+  [inst_1 : CategoryTheory.Category.{?u.197567, ?u.197565} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow Y ((CategoryTheory.Under.forget X).comp F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse F Y X).obj Y_1).left.as = PUnit.unit
+PUnit.neg_eq: ∀ (x : PUnit.{?u.198949 + 1}), -x = PUnit.unit
+PUnit.vadd_eq: ∀ {R : Type ?u.200644} (y : PUnit.{?u.200643 + 1}) (r : R), r +ᵥ y = PUnit.unit
+Equiv.equivPUnit_apply: ∀ (α : Sort ?u.202432) [inst : Unique α] (a : α), (Equiv.equivPUnit α) a = PUnit.unit
+Std.HashMap.Raw.getElem!_unitOfList: ∀ {α : Type ?u.227753} [inst : BEq α] [inst_1 : Hashable α] {l : List α} {k : α},
+  (Std.HashMap.Raw.unitOfList l)[k]! = ()
+CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.228660}
+  [inst : CategoryTheory.Category.{?u.228661, ?u.228660} T] (X : T × T)
+  (Y : CategoryTheory.StructuredArrow X.2 (CategoryTheory.Under.forget X.1)),
+  ((CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse X).obj Y).left.as = PUnit.unit
+maximum number of search results reached
+PUnit.div_eq: ∀ (x y : PUnit.{?u.24431 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.28890} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.33441} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+CategoryTheory.Under.under_left: ∀ {T : Type ?u.68416} [inst : CategoryTheory.Category.{?u.68417, ?u.68416} T] {X : T}
+  (U : CategoryTheory.Under X), U.left = { as := PUnit.unit }
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.85013} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.87622 + 1}), max a b = PUnit.unit
+CategoryTheory.CostructuredArrow.mk_right: ∀ {C : Type ?u.87939} [inst : CategoryTheory.Category.{?u.87941, ?u.87939} C]
+  {D : Type ?u.87938} [inst_1 : CategoryTheory.Category.{?u.87940, ?u.87938} D] {T : D} {Y : C}
+  {S : CategoryTheory.Functor C D} (f : S.obj Y ⟶ T),
+  (CategoryTheory.CostructuredArrow.mk f).right = { as := PUnit.unit }
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.126834} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.136312} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+CategoryTheory.CostructuredArrow.preEquivalence.functor_obj_right_as: ∀ {C : Type ?u.145513}
+  [inst : CategoryTheory.Category.{?u.145516, ?u.145513} C] {D : Type ?u.145512}
+  [inst_1 : CategoryTheory.Category.{?u.145515, ?u.145512} D] {E : Type ?u.145511}
+  [inst_2 : CategoryTheory.Category.{?u.145514, ?u.145511} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow (CategoryTheory.CostructuredArrow.pre F G e) f),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.functor F f).obj g).right.as = PUnit.unit
+CategoryTheory.Bicategory.RightLift.ofIdComp_right_as: ∀ {B : Type ?u.201278} [inst : CategoryTheory.Bicategory B]
+  {a b c : B} {f : b ⟶ a} {g : c ⟶ a}
+  (t :
+    CategoryTheory.Bicategory.RightLift f (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id c) g)),
+  t.ofIdComp.right.as = PUnit.unit
+Std.DTreeMap.Const.getD_unitOfList: ∀ {α : Type ?u.256478} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Const.getD (Std.DTreeMap.Const.unitOfList l cmp) k fallback = ()
+Std.ExtTreeMap.getElem_unitOfList: ∀ {α : Type ?u.256742} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtTreeMap.unitOfList l cmp}, (Std.ExtTreeMap.unitOfList l cmp)[k] = ()
+Std.DTreeMap.Raw.Const.getD_unitOfList: ∀ {α : Type ?u.268270} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.unitOfList l cmp) k fallback = ()
+Submitted.lean:552:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

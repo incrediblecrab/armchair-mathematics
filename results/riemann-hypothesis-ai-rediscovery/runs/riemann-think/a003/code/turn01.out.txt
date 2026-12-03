@@ -1,0 +1,105 @@
+Submitted.lean:39:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at htop
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:35:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:35:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:181:10: warning: Unused tactic linter: `exact
+  hs.le_tsum k (fun j => mul_nonneg (hb _) (pow_nonneg (inv_nonneg.mpr hx'.le) _))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:216:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:242:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:240:6: warning: Unused tactic linter: `exact (u i).property` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:242:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:323:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:328:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:325:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:325:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:383:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:497:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:524:44: error: unsolved goals
+N : ℕ
+hN : 1 ≤ N
+s t : ℂ
+a d : ℝ
+hs : a ≤ s.re
+ht : a ≤ t.re
+hd : 0 < d
+hds : d ≤ ‖s - 1‖
+hdt : d ≤ ‖t - 1‖
+S : Set ℂ := {z | a ≤ z.re}
+hS : Convex ℝ S
+hsS : s ∈ S
+htS : t ∈ S
+T : ℕ → ℝ → ℂ → ℂ := fun k v z => ↑k ^ (↑v - z)
+he : ∀ (k : ℕ), 1 ≤ k → ∀ (v : ℝ), T k v = fun z => Complex.exp (↑(Real.log ↑k) * (↑v - z))
+hnorm : ∀ (k : ℕ), 1 ≤ k → ∀ (v : ℝ), ∀ z ∈ S, ‖T k v z‖ ≤ ↑k ^ (v - a)
+hder : ∀ (k : ℕ), 1 ≤ k → ∀ (v : ℝ) (z : ℂ), HasDerivAt (T k v) (T k v z * -↑(Real.log ↑k)) z
+k : ℕ
+hk : 1 ≤ k
+v : ℝ
+hl : 0 ≤ Real.log ↑k
+z : ℂ
+hz : z ∈ S
+⊢ ‖Complex.log ↑k‖ = Real.log ↑k ∨ T k v z = 0
+Submitted.lean:525:16: warning: This simp argument is unused:
+  Complex.norm_real
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, abs_of_nonneg hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:525:35: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, abs_of_nonneg hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:525:53: warning: This simp argument is unused:
+  abs_of_nonneg hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

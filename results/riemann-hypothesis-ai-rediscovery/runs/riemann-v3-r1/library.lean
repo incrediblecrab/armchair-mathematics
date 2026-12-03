@@ -464,3 +464,165 @@ theorem notP_of_boundary_gap {U : Set ℂ} (hU : Bornology.IsBounded U)
   obtain ⟨z, hz, hzeta⟩ := zeta_zero_of_boundary_gap hU hpole hz₀ hc hb
   obtain ⟨hl, hu⟩ := hstrip z (subset_closure hz)
   exact fun hP => P_iff_right_half_strip.mp hP z hl hu hzeta
+
+-- from e03/library/l00
+noncomputable def cayleyFilledXi (s : ℂ) : ℂ :=
+  1 + s * (s - 1) * completedRiemannZeta₀ s
+
+theorem cayleyFilledXi_endpoints :
+    cayleyFilledXi 0 = 1 ∧ cayleyFilledXi 1 = 1 := by simp [cayleyFilledXi]
+
+theorem cayleyFilledXi_entire : Differentiable ℂ cayleyFilledXi := by
+  have hd : Differentiable ℂ completedRiemannZeta₀ := differentiable_completedZeta₀
+  unfold cayleyFilledXi
+  fun_prop
+
+theorem cayleyFilledXi_eq {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
+    cayleyFilledXi s = s * (s - 1) * completedRiemannZeta s := by
+  rw [cayleyFilledXi, completedRiemannZeta_eq]
+  field_simp [h0, sub_ne_zero.mpr h1.symm] <;> ring
+
+theorem cayleyFilledXi_symmetric (s : ℂ) : cayleyFilledXi (1 - s) = cayleyFilledXi s := by
+  simp only [cayleyFilledXi, completedRiemannZeta₀_one_sub]
+  ring
+
+set_option maxRecDepth 8192 in
+theorem cayley_bernoulli_six : bernoulli 6 = 1 / 42 := by decide +kernel
+
+theorem cayleyFilledXi_six : cayleyFilledXi 6 = 4 * (Real.pi : ℂ) ^ 3 / 63 := by
+  have hZ := riemannZeta_two_mul_nat (k := 3) (by decide)
+  norm_num [cayley_bernoulli_six, Nat.factorial] at hZ
+  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have hG : Complex.Gammaℝ 6 = ((Real.pi : ℂ) ^ 3)⁻¹ * 2 := by
+    rw [Complex.Gammaℝ_def, show -(6 : ℂ) / 2 = ((-3 : ℤ) : ℂ) by norm_num,
+      Complex.cpow_intCast, show (6 : ℂ) / 2 = 3 by norm_num]
+    simp
+  rw [cayleyFilledXi_eq (by norm_num) (by norm_num)]
+  rw [riemannZeta_def_of_ne_zero (by norm_num : (6 : ℂ) ≠ 0), hG] at hZ
+  field_simp [hp] at hZ ⊢
+  linear_combination hZ / 16
+
+theorem cayleyFilledXi_eq_zero_iff {s : ℂ} (hl : 1 / 2 < s.re) (h1 : s ≠ 1) :
+    cayleyFilledXi s = 0 ↔ riemannZeta s = 0 := by
+  have h0 : s ≠ 0 := by rintro rfl; norm_num at hl
+  have hG : s.Gammaℝ ≠ 0 := by
+    intro he
+    obtain ⟨n, hn⟩ := Complex.Gammaℝ_eq_zero_iff.mp he
+    subst s
+    norm_num [Complex.mul_re] at hl <;> linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [cayleyFilledXi_eq h0 h1, riemannZeta_def_of_ne_zero h0]
+  simp [h0, sub_ne_zero.mpr h1, hG]
+
+-- from e03/library/l01
+open Filter
+open scoped Topology
+
+noncomputable def liXiPull (w : ℂ) : ℂ :=
+  let s := (1 - w)⁻¹
+  1 + s * (s - 1) * completedRiemannZeta₀ s
+
+theorem P_of_liXiPull_log (g : ℂ → ℂ)
+    (hg : AnalyticOnNhd ℂ g (Metric.ball 0 1))
+    (hlocal : liXiPull =ᶠ[𝓝 0] (fun w => Complex.exp (g w))) : P := by
+  let U := Metric.ball (0 : ℂ) 1
+  have hU : IsOpen U := Metric.isOpen_ball
+  have hcv : Convex ℝ U := convex_ball _ _
+  have hzero : (0 : ℂ) ∈ U := Metric.mem_ball_self (by norm_num)
+  have hd : Differentiable ℂ completedRiemannZeta₀ := by exact?
+  have hX : DifferentiableOn ℂ liXiPull U := by
+    intro w hw
+    have hn : (1 : ℂ) - w ≠ 0 := by
+      intro he
+      have hw1 := sub_eq_zero.mp he
+      rw [← hw1] at hw
+      norm_num [U, Metric.mem_ball] at hw
+    have hS : DifferentiableAt ℂ (fun z : ℂ => (1 - z)⁻¹) w := by
+      fun_prop (disch := assumption)
+    have hF : DifferentiableAt ℂ
+        (fun s : ℂ => 1 + s * (s - 1) * completedRiemannZeta₀ s) ((1 - w)⁻¹) := by
+      fun_prop
+    exact (hF.comp w hS).differentiableWithinAt
+  have hE : DifferentiableOn ℂ (fun w => Complex.exp (g w)) U := by
+    intro w hw
+    exact (Complex.differentiableAt_exp.comp w (hg w hw).differentiableAt).differentiableWithinAt
+  have heq := (hX.analyticOnNhd hU).eqOn_of_preconnected_of_eventuallyEq
+    (hE.analyticOnNhd hU) hcv.isPreconnected hzero hlocal
+  apply P_iff_right_half_strip.mpr
+  intro s hhalf htop hz
+  have hs : s ≠ 0 := by rintro rfl; norm_num at hhalf
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at htop
+  let w := 1 - s⁻¹
+  have hw : w ∈ U := by
+    change dist w 0 < 1
+    rw [dist_zero_right, show w = (s - 1) / s by dsimp [w]; field_simp [hs],
+      norm_div, div_lt_one (norm_pos_iff.mpr hs)]
+    by_contra! hle
+    have hsq := pow_le_pow_left₀ (norm_nonneg s) hle 2
+    rw [Complex.sq_norm, Complex.sq_norm] at hsq
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.one_re,
+      Complex.one_im, sub_zero] at hsq
+    nlinarith
+  have hgamm : s.Gammaℝ ≠ 0 := by
+    intro h
+    obtain ⟨n, hn⟩ := Complex.Gammaℝ_eq_zero_iff.mp h
+    have hreal := congrArg Complex.re hn
+    norm_num [Complex.mul_re] at hreal
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [riemannZeta_def_of_ne_zero hs] at hz
+  have hcomp := (div_eq_zero_iff.mp hz).resolve_right hgamm
+  have hid : 1 + s * (s - 1) * completedRiemannZeta₀ s =
+      s * (s - 1) * completedRiemannZeta s := by
+    rw [completedRiemannZeta_eq]
+    field_simp [hs, sub_ne_zero.mpr (Ne.symm h1)] <;> ring
+  have hcoord : (1 - w)⁻¹ = s := by simp [w]
+  have hval : liXiPull w = 0 := by simp only [liXiPull, hcoord, hid, hcomp, mul_zero]
+  exact Complex.exp_ne_zero (g w) ((heq hw).symm.trans hval)
+
+-- from e03/library/l02
+theorem cayley_tail_bound (c : ℕ → ℝ) (hc : ∀ j, 0 ≤ c j)
+    {r R : ℝ} (hR : 0 < R) (hrR : r ≤ R) {w : ℂ} (hw : ‖w‖ ≤ r)
+    (hs : Summable (fun j : ℕ => c j * R ^ j)) (k : ℕ) :
+    ‖(∑' j : ℕ, (c j : ℂ) * w ^ j) -
+      ∑ j ∈ Finset.range k, (c j : ℂ) * w ^ j‖ ≤
+      (r / R) ^ k * ((∑' j : ℕ, c j * R ^ j) -
+        ∑ j ∈ Finset.range k, c j * R ^ j) := by
+  let f (j : ℕ) : ℂ := (c j : ℂ) * w ^ j
+  let g (j : ℕ) : ℝ := c j * R ^ j
+  change Summable g at hs
+  change ‖(∑' j, f j) - ∑ j ∈ Finset.range k, f j‖ ≤
+    (r / R) ^ k * ((∑' j, g j) - ∑ j ∈ Finset.range k, g j)
+  have ht (n d : ℕ) : ‖f (n + d)‖ ≤ (r / R) ^ d * g (n + d) := by
+    calc
+      ‖f (n + d)‖ = c (n + d) * (‖w‖ ^ n * ‖w‖ ^ d) := by
+        simp [f, norm_pow, pow_add, Real.norm_eq_abs, abs_of_nonneg (hc _)]
+      _ ≤ c (n + d) * (R ^ n * r ^ d) := by
+        apply mul_le_mul_of_nonneg_left _ (hc _)
+        exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hw.trans hrR) n)
+          (pow_le_pow_left₀ (norm_nonneg _) hw d) (by positivity) (by positivity)
+      _ = (r / R) ^ d * g (n + d) := by
+        dsimp only [g]
+        rw [div_pow, pow_add]
+        field_simp [hR.ne']
+  have hf : Summable f := hs.of_norm_bounded (fun n => by simpa using ht n 0)
+  have hgk : Summable (fun n : ℕ => g (n + k)) := (summable_nat_add_iff k).mpr hs
+  have hb := hgk.mul_left ((r / R) ^ k)
+  have hn : Summable (fun n : ℕ => ‖f (n + k)‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ht n k) hb
+  rw [← hf.sum_add_tsum_nat_add k, ← hs.sum_add_tsum_nat_add k]
+  simp only [add_sub_cancel_left]
+  calc
+    ‖∑' n : ℕ, f (n + k)‖ ≤ ∑' n : ℕ, ‖f (n + k)‖ := norm_tsum_le_tsum_norm hn
+    _ ≤ ∑' n : ℕ, (r / R) ^ k * g (n + k) := hn.tsum_le_tsum (fun n => ht n k) hb
+    _ = _ := tsum_mul_left
+
+theorem cayley_nonzero_of_real_sum_lt_two (c : ℕ → ℝ) (hc : ∀ j, 0 ≤ c j)
+    (hc0 : c 0 = 1) {R : ℝ} (hR : 0 < R)
+    (hs : Summable (fun j : ℕ => c j * R ^ j))
+    (hsmall : (∑' j : ℕ, c j * R ^ j) < 2)
+    {w : ℂ} (hw : ‖w‖ ≤ R) :
+    (∑' j : ℕ, (c j : ℂ) * w ^ j) ≠ 0 := by
+  intro hz
+  have h := cayley_tail_bound c hc hR le_rfl hw hs 1
+  have h' : (1 : ℝ) ≤ (∑' j : ℕ, c j * R ^ j) - 1 := by
+    simpa [hz, hc0, hR.ne'] using h
+  linarith
