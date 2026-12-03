@@ -6,7 +6,7 @@
 
 Its equivariant h*-series φ[t] is effective, but φ[1] takes the values 18, 12 and 6 at (g, z) for g the identity, a transposition and a 3-cycle. That makes the S₃-sign multiplicity (18 − 3·12 + 2·6)/6 = −1, so φ[1] is not a permutation representation.
 
-**In plain words:** Let a finite group act on a lattice polytope. Counting the lattice points of each dilate, element by element, gives a sequence of characters of the group, and these are packaged into one series of characters, the equivariant h*-series φ[t]. In 2010 Alan Stapledon conjectured that if every coefficient of φ[t] is the character of an honest representation, then their sum φ[1] is the character of the group permuting some finite set. He noted that this holds automatically for cyclic groups of prime order. It fails for the group S₃ × C₅ acting on a 14-dimensional polytope built as the join of two simple ones. Every coefficient of φ[t] is an honest representation, but no finite set can have φ[1] as its count of fixed points. The obstruction is checked in Lean. The computation of φ[t] from the polytope is exact, but it is a computer calculation, not a Lean proof.
+**In plain words:** Let a finite group act on a lattice polytope. Counting the lattice points of each dilate, element by element, gives a sequence of characters of the group, and these are packaged into one series of characters, the equivariant h*-series φ[t]. In 2010 Alan Stapledon conjectured that if every coefficient of φ[t] is the character of an honest representation, then their sum φ[1] is the character of the group permuting some finite set. He noted that this holds automatically for cyclic groups of prime order. It fails for the group S₃ × C₅ acting on a 14-dimensional polytope built as the join of two simple ones. Every coefficient of φ[t] is an honest representation, but no finite set can have φ[1] as its count of fixed points. Lean checks the whole argument, from Stapledon's definitions to the failure of the conjecture.
 
 ## The statement
 
@@ -77,26 +77,33 @@ Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). **It is partial.** It proves the obstruction that makes φ[1] fail to be a permutation representation. It does not prove that the witness polytope has this φ[t], or that φ[t] is effective.
+`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). **It is full.** It states Conjecture 12.2 from Stapledon's own definitions and proves it false with the witness above. Nothing in the chain from the polytope to the conclusion is left to computation outside Lean.
 
-**What is formal.** `StapledonEhrhart/Obstruction.lean`:
+**The statement.** `StapledonEhrhart/Statement.lean` defines `Conjecture122 : Prop`.
+- The lattice M′ is ℤ^ι for a finite type ι, and G is any finite group acting through a homomorphism ρ : G →* `Matrix ι ι ℤ`.
+- `IsSetup ρ ℓ V` holds when:
+  - the height v ↦ ℓ ⬝ v is G-invariant;
+  - P = conv V (Mathlib's `convexHull` in ℝ^ι) has its finitely many lattice points V at height 1;
+  - G permutes V;
+  - V spans ℝ^ι, which says that P has dimension rank M.
+- `ehrhartSeries ρ V g` is Σ_m #{lattice points of mP fixed by ρ(g)} t^m, with mP the dilate `(m : ℝ) • P`. That count is χ_mP(g), since the character of a permutation representation counts fixed points.
+- `phi ρ V i g` is the t^i coefficient of that series times `Matrix.charpolyRev (ρ g)` = det(I − tρ(g)). This is Stapledon's relation Σ χ_mP t^m = φ[t] / ((1 − t) det[I − ρt]) solved for φ[t]. On M′ = M ⊕ ℤ the determinant det(I − tρ(g)) equals (1 − t) det(I − tρ_M(g)), because G acts trivially on M′/M (page 10: M′_ℂ ≅ M_ℂ ⊕ ℂ).
+- Effective means every φ_i is the character of a finite-dimensional complex representation (`IsCharacter`).
+- The conclusion is `IsPermutationCharacter`: the class function Σ_{i<N} φ_i counts the fixed points of some finite G-set. It is required for every N with φ_i = 0 for all i ≥ N. An effective φ[t] is a polynomial (page 23), and then this sum is φ[1]. Requiring it only for such N adds a hypothesis, so refuting the formal statement refutes Stapledon's.
 
-- `IsPermutationCharacter f`: there is a finite G-set X with f(g) = #{x ∈ X | g • x = x} for every g, using Mathlib's `MulAction`. This is the conclusion of Conjecture 12.2 read through characters.
-- `fixed_iff`: in G = S₃ × C₅ (`Perm (Fin 3) × Multiplicative (ZMod 5)`), (p, z) fixes x exactly when (p, 1) and (1, z) both do.
-- `stab_sign_sum_nonneg`: summed over the stabiliser of x in S₃, the sign is nonnegative.
-- `sign_sum_nonneg`: for every finite G-set X, Σ_{p ∈ S₃} sign(p) · #X^{(p, z)} ≥ 0.
-- `phi1` is the class function with the values of φ[1] above. `phi1_sign_sum` computes its signed sum at z as −6, by `decide +kernel`.
-- `not_isPermutationCharacter_phi1`: `phi1` is not a permutation character.
+**The proof.** `not_conjecture122 : ¬ Conjecture122` in `StapledonEhrhart/Main.lean`.
+- *Coordinates* (`Witness.lean`). The R block uses the basis e_k + e_{k+1} of each even-sum lattice {a ∈ ℤ⁵ : Σa even}. In it z rotates coordinates, and the vertices 2f_k become the cyclic shifts of (1, −1, 1, −1, 1). So all of G acts on ℤ^15 by permuting coordinates. `isSetup` checks the hypotheses.
+- *Lattice points of mP* (`Geometry.lean`, `mem_iff`). A lattice point lies in mP exactly when it satisfies the 16 facet inequalities of the cone over P and has height m. One direction is convexity. For the other, the point is written explicitly as a nonnegative combination of the 17 vertices.
+- *Counting, for every m* (`Counting.lean`, `Series.lean`).
+  - The fixed lattice points of the cone over Q are parametrised by (τ, n, r, j), and those over one block of R by a = β + 2y with β a 0/1 vector of even weight.
+  - Each parameter set is split into translated copies of ℕ^k. That turns every Ehrhart series into a sum of terms X^s / ∏(1 − X^e).
+  - P is the join of Q and R, so the series of P is the product of the two blocks' series (`ehrhart_of_params`).
+- *Determinants* (`Determinants.lean`). det(I − tρ(g)) is computed by block decomposition. The 5-cycle uses an explicit LU factorisation.
+- *φ[t]* (`phiSeries_rep`). At the 15 representatives (p, z^j), p ∈ {1, (0 1), (0 1 2)}, power-series algebra gives φ[t] = φ_Q · φ_R with the factors in the table above. φ is a class function for any setup (`ClassFunction.lean`), so `phi_eq` gives φ_i(g) for all 30 elements, and φ_i = 0 for i ≥ 9.
+- *Effectiveness* (`Characters.lean`, `effective`). The trivial, sign and standard representations of S₃, and the trivial and reduced regular representations of C₅, are explicit integer matrix representations. Every φ_i equals Σ mult(i, a, b) · χ_a ⊠ χ_b with the nonnegative multiplicities listed above, checked by `decide +kernel` over the 30 elements.
+- *Conclusion.* `phi_sum` shows that Σ_{i<9} φ_i is the class function `phi1` of `Obstruction.lean`. `not_isPermutationCharacter_phi1` shows that `phi1` is not a permutation character: for every finite G-set, the sign-weighted count of (p, z)-fixed points over p ∈ S₃ is at least 0, but here it is −6.
 
-**What is computation, and what is written.**
-- *Computation:* the values of φ[1], and the effectiveness of φ[t] (the gate and the hand check).
-- *Written:*
-  - the factorisation φ_P = φ_Q · φ_R;
-  - the claim that finitely many fixed-point counts determine each series (Ehrhart quasi-polynomials of the fixed polytopes).
-
-**Why not full.** A full statement would quantify over finite groups acting on lattices and over lattice polytopes, and define φ[t] through equivariant Ehrhart series. Refuting it would mean proving, for all 30 group elements and all dilations m, the lattice-point counts of the fixed polytopes of a 14-dimensional polytope. Mathlib has no Ehrhart theory, no generating functions for lattice points in rational polytopes, and no quasi-polynomiality theorem. Proving effectiveness would also need the 15 irreducible characters of S₃ × C₅ as characters of explicit representations. We judged this not feasible here.
-
-`StapledonEhrhart/Audit.lean` fails the build on `sorryAx` or on any axiom other than the standard three. Its output on GitHub Actions (December 2, 2026), compiling the modules as one file in the repository's Lean sandbox:
+`StapledonEhrhart/Audit.lean` fails the build on `sorryAx` or on any axiom other than the standard three. No proof uses `native_decide`. Its output on GitHub Actions (December 3, 2026), compiling the modules as one file in the repository's Lean sandbox:
 
 ```
 Stapledon122.fixed_iff depends on: [propext, Classical.choice, Quot.sound]
@@ -105,9 +112,18 @@ Stapledon122.sign_sum_nonneg depends on: [propext, Classical.choice, Quot.sound]
 Stapledon122.sign_sum_nonneg_of_isPermutationCharacter depends on: [propext, Classical.choice, Quot.sound]
 Stapledon122.phi1_sign_sum depends on: [propext, Classical.choice, Quot.sound]
 Stapledon122.not_isPermutationCharacter_phi1 depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.isSetup depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.mem_iff depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_conj depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.ehrhart_of_params depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phiSeries_rep depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_eq depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.effective depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.phi_sum depends on: [propext, Classical.choice, Quot.sound]
+Stapledon122.not_conjecture122 depends on: [propext, Classical.choice, Quot.sound]
 ```
 
-Planted defects: the same file with the signed sum claimed as +6 is rejected by `decide`, and a `sorry` theorem fails the audit (exit 1).
+Planted defects (December 3, 2026, same sandbox), each exit 1: with one coefficient of φ₃ at the identity changed from 704 to 705, the power-series identity, the decomposition into characters and the value of φ[1] all fail, and the audit reports `sorryAx` from the failed proof; a theorem proved by `sorry` fails the audit.
 
 ## What is not claimed
 
@@ -131,4 +147,4 @@ The human input was a correction to the statement. The citing paper (Clarke, arX
 
 ## Credit
 
-Conjecture 12.2 and the setting are due to Alan Stapledon. The citation is due to Oliver Clarke. The witness was found by an automated search, after a person corrected the statement, and checked by hand; not refereed.
+Conjecture 12.2 and the setting are due to Alan Stapledon. The citation is due to Oliver Clarke. The witness was found by an automated search, after a person corrected the statement, and checked by hand; not refereed. The Lean proof was drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic).
