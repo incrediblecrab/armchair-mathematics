@@ -1,0 +1,16 @@
+Submitted.lean:55:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Submitted.lean:61:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+WeakSpace.{u_6, u_7} (𝕜 : Type u_6) (E : Type u_7) [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
+  [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] : Type u_7
+WeakDual.isCompact_closedBall.{u_1, u_3} {𝕜 : Type u_1} {E : Type u_3} [NontriviallyNormedField 𝕜]
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [ProperSpace 𝕜] (x' : StrongDual 𝕜 E) (r : ℝ) :
+  IsCompact (⇑WeakDual.toStrongDual ⁻¹' Metric.closedBall x' r)
+InnerProductSpace.toDual.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+Submodule.topologicalClosure_minimal.{u, v} {R : Type u} {M : Type v} [Semiring R] [TopologicalSpace M]
+  [AddCommMonoid M] [Module R M] [ContinuousConstSMul R M] [ContinuousAdd M] (s : Submodule R M) {t : Submodule R M}
+  (h : s ≤ t) (ht : IsClosed ↑t) : s.topologicalClosure ≤ t
+ContinuousLinearMap.adjoint_inner_right.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [RCLike 𝕜]
+  [NormedAddCommGroup E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 F] [CompleteSpace E]
+  [CompleteSpace F] (A : E →L[𝕜] F) (x : E) (y : F) : inner 𝕜 x ((ContinuousLinearMap.adjoint A) y) = inner 𝕜 (A x) y
+[exit 0]

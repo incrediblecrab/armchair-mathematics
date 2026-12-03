@@ -1,0 +1,29 @@
+Submitted.lean:45:6: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Eq ℝ ‖v‖ 1
+but is expected to have type
+  @Eq ℝ ‖↑v‖ 1
+Submitted.lean:58:32: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t, Complex.norm_real, abs_of_nonneg (inv_nonneg.mpr hpos.le)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:58:50: warning: This simp argument is unused:
+  abs_of_nonneg (inv_nonneg.mpr hpos.le)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t, Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:81:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

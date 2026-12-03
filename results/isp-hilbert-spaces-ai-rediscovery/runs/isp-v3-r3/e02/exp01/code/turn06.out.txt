@@ -1,0 +1,50 @@
+exists_dual_vector.{u, v} (𝕜 : Type v) [RCLike 𝕜] {E : Type u} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] (x : E)
+  (h : ‖x‖ ≠ 0) : ∃ g, ‖g‖ = 1 ∧ g x = ↑‖x‖
+exists_dual_vector'.{u, v} (𝕜 : Type v) [RCLike 𝕜] {E : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [Nontrivial E]
+  (x : E) : ∃ g, ‖g‖ = 1 ∧ g x = ↑‖x‖
+Submodule.mkQ.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] (p : Submodule R M) :
+  M →ₗ[R] M ⧸ p
+Submodule.mkQ_apply.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] (p : Submodule R M)
+  (x : M) : p.mkQ x = Submodule.Quotient.mk x
+Submitted.lean:117:7: error(lean.unknownIdentifier): Unknown constant `Submodule.mkQ_eq_zero`
+Submodule.mkQL.{u_1, u_3} {R : Type u_1} [Ring R] {M : Type u_3} [TopologicalSpace M] [AddCommGroup M] [Module R M]
+  (S : Submodule R M) : M →L[R] M ⧸ S
+Submodule.mkQL_apply.{u_1, u_3} {R : Type u_1} [Ring R] {M : Type u_3} [TopologicalSpace M] [AddCommGroup M]
+  [Module R M] (S : Submodule R M) (x : M) : S.mkQL x = S.mkQ x
+Submodule.Quotient.mk_eq_zero.{u_1, u_2} {R : Type u_1} {M : Type u_2} {x : M} [Ring R] [AddCommGroup M] [Module R M]
+  (p : Submodule R M) : Submodule.Quotient.mk x = 0 ↔ x ∈ p
+Submodule.closed_of_finiteDimensional.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜]
+  [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E]
+  [T2Space E] (s : Submodule 𝕜 E) [FiniteDimensional 𝕜 ↥s] : IsClosed ↑s
+Submitted.lean:122:7: error(lean.unknownIdentifier): Unknown constant `Submodule.exists_inner_ne_zero_of_notMem`
+Submodule.orthogonal_eq_bot_iff.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] : Kᗮ = ⊥ ↔ K = ⊤
+Submodule.orthogonal_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : Kᗮᗮ = K
+Submodule.orthogonalProjectionOnto.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E →L[𝕜] ↥K
+Submodule.starProjection.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] : E →L[𝕜] E
+ContinuousLinearMap.smulRight.{u_4, u_6, u_9, u_10} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁]
+  {M₂ : Type u_6} [TopologicalSpace M₂] [AddCommMonoid M₂] {R : Type u_9} {S : Type u_10} [Semiring R] [Semiring S]
+  [Module R M₁] [Module R M₂] [Module R S] [Module S M₂] [IsScalarTower R S M₂] [TopologicalSpace S]
+  [ContinuousSMul S M₂] (c : M₁ →L[R] S) (f : M₂) : M₁ →L[R] M₂
+ContinuousLinearMap.isClosed_ker.{u_1, u_2, u_4, u_6} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂]
+  [AddCommMonoid M₂] [Module R₁ M₁] [Module R₂ M₂] [T1Space M₂] (f : M₁ →SL[σ₁₂] M₂) : IsClosed ↑(↑f).ker
+Submodule.Quotient.normedAddCommGroup.{u_1, u_3} {M : Type u_1} [SeminormedAddCommGroup M] {R : Type u_3} [Ring R]
+  [Module R M] (S : Submodule R M) [hS : IsClosed ↑S] : NormedAddCommGroup (M ⧸ S)
+Submodule.Quotient.normedSpace.{u_1, u_3, u_4} {M : Type u_1} [SeminormedAddCommGroup M] {R : Type u_3} [Ring R]
+  [Module R M] (S : Submodule R M) (𝕜 : Type u_4) [NormedField 𝕜] [NormedSpace 𝕜 M] [SMul 𝕜 R] [IsScalarTower 𝕜 R M] :
+  NormedSpace 𝕜 (M ⧸ S)
+IsClosed.submodule_topologicalClosure_eq.{u, v} {R : Type u} {M : Type v} [Semiring R] [TopologicalSpace M]
+  [AddCommMonoid M] [Module R M] [ContinuousConstSMul R M] [ContinuousAdd M] {s : Submodule R M} (hs : IsClosed ↑s) :
+  s.topologicalClosure = s
+Submodule.topologicalClosure_minimal.{u, v} {R : Type u} {M : Type v} [Semiring R] [TopologicalSpace M]
+  [AddCommMonoid M] [Module R M] [ContinuousConstSMul R M] [ContinuousAdd M] (s : Submodule R M) {t : Submodule R M}
+  (h : s ≤ t) (ht : IsClosed ↑t) : s.topologicalClosure ≤ t
+Submitted.lean:133:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.ker_comp`
+Submodule.subtypeL.{u_1, u_2} {R : Type u_1} [Semiring R] {M : Type u_2} [TopologicalSpace M] [AddCommMonoid M]
+  [Module R M] (p : Submodule R M) : ↥p →L[R] M
+Submitted.lean:135:7: error(lean.unknownIdentifier): Unknown constant `Submodule.toClosedSubmodule`
+[exit 1]

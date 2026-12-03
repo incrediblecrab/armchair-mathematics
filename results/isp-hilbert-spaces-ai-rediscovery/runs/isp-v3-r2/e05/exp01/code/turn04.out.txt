@@ -1,0 +1,17 @@
+Orthonormal.sum_inner_products_le.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} (x : E) {v : ι → E} {s : Finset ι} (hv : Orthonormal 𝕜 v) :
+  ∑ i ∈ s, ‖inner 𝕜 (v i) x‖ ^ 2 ≤ ‖x‖ ^ 2
+Submitted.lean:93:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.norm_sum`
+Orthonormal.inner_right_finsupp.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} {v : ι → E} (hv : Orthonormal 𝕜 v) (l : ι →₀ 𝕜) (i : ι) :
+  inner 𝕜 (v i) ((Finsupp.linearCombination 𝕜 v) l) = l i
+Submodule.starProjection.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] : E →L[𝕜] E
+Submodule.starProjection_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (v : E) :
+  U.starProjection v = ↑(U.orthogonalProjectionOnto v)
+Submitted.lean:97:7: error(lean.unknownIdentifier): Unknown identifier `OrthogonalProjection`
+Submitted.lean:98:7: error(lean.unknownIdentifier): Unknown constant `Continuous.finset_sum`
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+[exit 1]

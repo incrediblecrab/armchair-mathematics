@@ -1,0 +1,35 @@
+Submitted.lean:57:36: warning: This simp argument is unused:
+  map_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, map_mul, aeval_C, aeval_X, pow_two, mul_apply_eq_comp, ContinuousLinearMap.algebraMap_apply, hJ,
+    hL, smul_smul, inv_mul_cancel₀ hc, one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+lp.hasSum_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : HasSum (fun i => ‖↑f i‖ ^ p.toReal) (‖f‖ ^ p.toReal)
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown constant `lp.hasSum_norm_pow`
+lp.norm_rpow_eq_tsum.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : ‖f‖ ^ p.toReal = ∑' (i : α), ‖↑f i‖ ^ p.toReal
+lp.single_apply.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) (j : α) : ↑(lp.single p i a) j = Pi.single i a j
+summable_nat_add_iff.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] {f : ℕ → G}
+  (k : ℕ) : (Summable fun n => f (n + k)) ↔ Summable f
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Summable.tendsto_sum_nat_add`
+tendsto_sum_nat_add.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [T2Space G]
+  (f : ℕ → G) : Tendsto (fun i => ∑' (k : ℕ), f (k + i)) atTop (𝓝 0)
+Summable.tsum_le_tsum_of_inj.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [AddCommMonoid α] [Preorder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [OrderClosedTopology α] {f : ι → α} {g : κ → α} (e : ι → κ)
+  (he : Function.Injective e) (hs : ∀ c ∉ Set.range e, 0 ≤ g c) (h : ∀ (i : ι), f i ≤ g (e i)) (hf : Summable f)
+  (hg : Summable g) : tsum f ≤ tsum g
+Submitted.lean:73:7: error(lean.unknownIdentifier): Unknown identifier `tsum_le_tsum_of_inj`
+norm_sub_sq.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y : E) : ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * RCLike.re (inner 𝕜 x y) + ‖y‖ ^ 2
+norm_sub_sq_real.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * inner ℝ x y + ‖y‖ ^ 2
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = Complex.normSq z
+Complex.mul_conj (z : ℂ) : z * (starRingEnd ℂ) z = ↑(Complex.normSq z)
+Submitted.lean:78:7: error(lean.unknownIdentifier): Unknown constant `Filter.Tendsto.squeeze_zero`
+tendsto_iff_norm_sub_tendsto_zero.{u_1, u_4} {α : Type u_1} {E : Type u_4} [SeminormedAddCommGroup E] {f : α → E}
+  {a : Filter α} {b : E} : Tendsto f a (𝓝 b) ↔ Tendsto (fun e => ‖f e - b‖) a (𝓝 0)
+[exit 1]

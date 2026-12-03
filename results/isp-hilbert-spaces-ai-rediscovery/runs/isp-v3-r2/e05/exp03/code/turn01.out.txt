@@ -1,0 +1,42 @@
+Submitted.lean:27:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.induction_on_degree`
+Submitted.lean:28:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.induction_on_mul`
+Submitted.lean:29:7: error(lean.unknownIdentifier): Unknown constant `IsAlgClosed.induction_on_degree`
+Submitted.lean:30:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.exists_root_of_degree_pos`
+IsAlgClosed.exists_root.{u} {k : Type u} [Field k] [IsAlgClosed k] (p : Polynomial k) (hp : p.degree ≠ 0) :
+  ∃ x, p.IsRoot x
+Polynomial.dvd_iff_isRoot.{u} {R : Type u} {a : R} [CommRing R] {p : Polynomial R} :
+  Polynomial.X - Polynomial.C a ∣ p ↔ p.IsRoot a
+Polynomial.natDegree_mul.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : Polynomial R} (hp : p ≠ 0)
+  (hq : q ≠ 0) : (p * q).natDegree = p.natDegree + q.natDegree
+Polynomial.natDegree_X_sub_C.{u} {R : Type u} [Ring R] [Nontrivial R] (x : R) :
+  (Polynomial.X - Polynomial.C x).natDegree = 1
+Submodule.orthogonal_orthogonal_eq_closure.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [CompleteSpace E] : Kᗮᗮ = K.topologicalClosure
+Submodule.orthogonal_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : Kᗮᗮ = K
+Submodule.mem_orthogonal'.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) (v : E) : v ∈ Kᗮ ↔ ∀ u ∈ K, inner 𝕜 v u = 0
+Submodule.mem_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) (v : E) : v ∈ Kᗮ ↔ ∀ u ∈ K, inner 𝕜 u v = 0
+Submitted.lean:39:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.pow_apply`
+ContinuousLinearMap.mul_apply.{u_1, u_2} {F : Type u_1} {α : outParam (Type u_2)} {inst✝ : FunLike F α α}
+  {inst✝¹ : Mul F} [self : IsMulApplyEqComp F α] (f g : F) (x : α) : (f * g) x = f (g x)
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+ContinuousLinearMap.algebraMap_apply.{u_1, u_2, u_3} {R : Type u_1} {S : Type u_2} {M : Type u_3} [Semiring R]
+  [TopologicalSpace M] [AddCommGroup M] [Module R M] [CommSemiring S] [Module S M] [SMulCommClass R S M] [SMul S R]
+  [IsScalarTower S R M] [ContinuousConstSMul S M] [IsTopologicalAddGroup M] (r : S) (m : M) :
+  ((algebraMap S (M →L[R] M)) r) m = r • m
+ContinuousLinearMap.smulRight.{u_4, u_6, u_9, u_10} {M₁ : Type u_4} [TopologicalSpace M₁] [AddCommMonoid M₁]
+  {M₂ : Type u_6} [TopologicalSpace M₂] [AddCommMonoid M₂] {R : Type u_9} {S : Type u_10} [Semiring R] [Semiring S]
+  [Module R M₁] [Module R M₂] [Module R S] [Module S M₂] [IsScalarTower R S M₂] [TopologicalSpace S]
+  [ContinuousSMul S M₂] (c : M₁ →L[R] S) (f : M₂) : M₁ →L[R] M₂
+tendsto_nhds_unique.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [T2Space X] {f : Y → X} {l : Filter Y}
+  {a b : X} [l.NeBot] (ha : Tendsto f l (𝓝 a)) (hb : Tendsto f l (𝓝 b)) : a = b
+inner_smul_right.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y : E) (r : 𝕜) : inner 𝕜 x (r • y) = r * inner 𝕜 x y
+inner_smul_left.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y : E) (r : 𝕜) : inner 𝕜 (r • x) y = (starRingEnd 𝕜) r * inner 𝕜 x y
+[exit 1]

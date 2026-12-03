@@ -1,0 +1,65 @@
+Submitted.lean:35:58: error: unsolved goals
+H : Type u_1
+inst✝¹ : NormedAddCommGroup H
+inst✝ : NormedSpace ℂ H
+T : H →L[ℂ] H
+f : H →L[ℂ] ℂ
+e x : H
+he : f e ≠ 0
+hx : x ≠ 0
+ho : ∀ (k : ℕ), f ((T ^ k) x) = 0
+L : ℕ → H →L[ℂ] ℂ := fun k => f ∘SL (T ^ k)
+M : Submodule ℂ H := ⨅ k, (↑(L k)).ker
+v : H
+⊢ (∀ (i : ℕ), f ((↑T ^ i) v) = 0) ↔ ∀ (k : ℕ), f ((⇑T)^[k] v) = 0
+Submitted.lean:40:25: error: Application type mismatch: The argument
+  Iff.symm Set.mem_iInter
+has type
+  (∀ (i : ?m.175), ?m.176 ∈ ?m.177 i) ↔ ?m.176 ∈ ⋂ i, ?m.177 i
+but is expected to have type
+  (∀ (k : ℕ), f ((T ^ k) v) = 0) ↔ v ∈ ⋂ k, {v | (L k) v = 0}
+in the application
+  Iff.trans (hm v) (Iff.symm Set.mem_iInter)
+Submitted.lean:54:7: error: Application type mismatch: The argument
+  WeakDual
+has type
+  (𝕜 : Type ?u.2) →
+    (E : Type ?u.1) →
+      [inst : CommSemiring 𝕜] →
+        [inst_1 : TopologicalSpace 𝕜] →
+          [ContinuousAdd 𝕜] →
+            [ContinuousConstSMul 𝕜 𝕜] →
+              [inst_4 : AddCommMonoid E] → [Module 𝕜 E] → [TopologicalSpace E] → Type (max ?u.2 ?u.1)
+but is expected to have type
+  ?m.1 → Sort ?u.3
+in the application
+  @Function.eval ?m.1 WeakDual
+WeakDual.eval_continuous.{u_2, u_4} {𝕜 : Type u_2} {E : Type u_4} [CommSemiring 𝕜] [TopologicalSpace 𝕜]
+  [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] (y : E) :
+  Continuous fun x => x y
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `WeakDual.continuous_eval`
+WeakDual.toStrongDual.{u_2, u_4} {𝕜 : Type u_2} {E : Type u_4} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
+  [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] : WeakDual 𝕜 E ≃ₗ[𝕜] StrongDual 𝕜 E
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.toWeakDual`
+StrongDual.toWeakDual.{u_2, u_4} {𝕜 : Type u_2} {E : Type u_4} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
+  [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] : StrongDual 𝕜 E ≃ₗ[𝕜] WeakDual 𝕜 E
+WeakDual.coe_toStrongDual.{u_2, u_4} {𝕜 : Type u_2} {E : Type u_4} [CommSemiring 𝕜] [TopologicalSpace 𝕜]
+  [ContinuousAdd 𝕜] [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] (x' : WeakDual 𝕜 E) :
+  ⇑(WeakDual.toStrongDual x') = ⇑x'
+InnerProductSpace.toDual_apply_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] {x y : E} : ((InnerProductSpace.toDual 𝕜 E) x) y = inner 𝕜 x y
+Submodule.orthogonalProjectionOnto.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E →L[𝕜] ↥K
+OrthogonalFamily.{u_1, u_2, u_4, u_5} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {ι : Type u_4} (G : ι → Type u_5) [(i : ι) → SeminormedAddCommGroup (G i)]
+  [(i : ι) → InnerProductSpace 𝕜 (G i)] (V : (i : ι) → G i →ₗᵢ[𝕜] E) : Prop
+OrthonormalBasis.repr_apply_apply.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (v : E) (i : ι) :
+  (b.repr v).ofLp i = inner 𝕜 (b i) v
+Submodule.orthogonal_orthogonal_eq_closure.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [CompleteSpace E] : Kᗮᗮ = K.topologicalClosure
+IsCompact.inter_right.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t) :
+  IsCompact (s ∩ t)
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+[exit 1]
