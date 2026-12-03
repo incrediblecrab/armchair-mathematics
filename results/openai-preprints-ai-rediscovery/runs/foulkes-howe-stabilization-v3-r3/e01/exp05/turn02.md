@@ -1,0 +1,149 @@
+```lean
+namespace DiagonalAssembly
+
+noncomputable section
+
+private theorem sum_counts {ι : Type*} [Fintype ι] [DecidableEq ι] (l : List ι) :
+    ∑ i : ι, l.count i = l.length := by
+  induction l with
+  | nil => simp
+  | cons x l ih =>
+    calc
+      ∑ i : ι, (x :: l).count i = ∑ i : ι, (l.count i + if i = x then 1 else 0) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        by_cases h : i = x
+        · subst i
+          simp
+        · simp [h, Ne.symm h]
+      _ = (x :: l).length := by simp [Finset.sum_add_distrib, ih]
+
+private theorem extract_repeated {ι R : Type*} [DecidableEq ι] [CommMonoid R]
+    (F : ι → R) (s : ι) (l : List ι) (p : ℕ) (hp : p ≤ l.count s) :
+    ∃ t : List ι, t.length + p = l.length ∧
+      (l.map F).prod = (t.map F).prod * F s ^ p := by
+  induction l generalizing p with
+  | nil =>
+    have : p = 0 := by simpa using hp
+    subst p
+    exact ⟨[], by simp, by simp⟩
+  | cons x l ih =>
+    cases p with
+    | zero => exact ⟨x :: l, by simp, by simp⟩
+    | succ p =>
+      by_cases h : x = s
+      · subst x
+        have hq : p ≤ l.count s := by simp at hp; omega
+        obtain ⟨t, ht, he⟩ := ih p hq
+        refine ⟨t, by simp only [List.length_cons]; omega, ?_⟩
+        simp only [List.map_cons, List.prod_cons, he, pow_succ]
+        ac_rfl
+      · have hq : p + 1 ≤ l.count s := by simpa [List.count_cons, h, Ne.symm h] using hp
+        obtain ⟨t, ht, he⟩ := ih (p+1) hq
+        refine ⟨x :: t, by simp only [List.length_cons]; omega, ?_⟩
+        simp only [List.map_cons, List.prod_cons, he, mul_assoc]
+
+def S {W R : Type*} [CommSemiring R] [Algebra ℂ R] (N : W → R) (d : ℕ) : Submodule ℂ R :=
+  Submodule.span ℂ (Set.range (fun f : Fin d → W => ∏ i, N (f i)))
+
+private theorem norm_mul {W R : Type*} [CommSemiring R] [Algebra ℂ R]
+    (N : W → R) (w : W) {d : ℕ} {x : R} (hx : x ∈ S N d) :
+    N w * x ∈ S N (d+1) := by
+  induction hx using Submodule.span_induction with
+  | mem y hy =>
+    obtain ⟨f, rfl⟩ := hy
+    exact Submodule.subset_span ⟨Fin.cons w f, by simp [Fin.prod_univ_succ]⟩
+  | zero => simp
+  | add y z _ _ hy hz => simpa only [mul_add] using (S N (d+1)).add_mem hy hz
+  | smul c y _ hy => simpa only [mul_smul_comm] using (S N (d+1)).smul_mem c hy
+
+private theorem list_mul {W R : Type*} [CommSemiring R] [Algebra ℂ R]
+    (N : W → R) (l : List W) {d : ℕ} {x : R} (hx : x ∈ S N d) :
+    (l.map N).prod * x ∈ S N (l.length + d) := by
+  induction l with
+  | nil => simpa using hx
+  | cons w l ih => simpa [Nat.succ_add, mul_assoc] using norm_mul N w ih
+
+theorem assemble {W R : Type*} [CommSemiring R] [Algebra ℂ R]
+    {U : ℕ → Type*} (N : W → R) (T : (m : ℕ) → U m → R)
+    (D p b : ℕ) (frame : Fin D → W) (hD : 0 < D) (hb : D + D * p ≤ b)
+    (peel : ∀ m, D ≤ m → ∀ v : U (m+1),
+      T (m+1) v ∈ Submodule.span ℂ (Set.range (fun q : Fin D × U m =>
+        N (frame q.1) * T m q.2)))
+    (pad : ∀ s v, N (frame s) ^ p * T D v ∈ S N (D+p)) :
+    ∀ v, T b v ∈ S N b := by
+  classical
+  let F : Fin D → R := fun s => N (frame s)
+  have aux (n : ℕ) : ∀ (l : List (Fin D)), l.length + (D+n) = b →
+      ∀ v : U (D+n), (l.map F).prod * T (D+n) v ∈ S N b := by
+    induction n with
+    | zero =>
+      intro l hl v
+      obtain ⟨s, hs⟩ : ∃ s : Fin D, p ≤ l.count s := by
+        by_contra! h
+        have hsum : ∑ s : Fin D, (l.count s + 1) ≤ ∑ _s : Fin D, p :=
+          Finset.sum_le_sum fun s _ => h s
+        simp [Finset.sum_add_distrib, sum_counts] at hsum
+        omega
+      obtain ⟨t, ht, he⟩ := extract_repeated F s l p hs
+      have h := list_mul N (t.map frame) (pad s v)
+      have hd : t.length + (D+p) = b := by omega
+      simp only [List.map_map, List.length_map, hd] at h
+      rw [he, mul_assoc]
+      exact h
+    | succ n ih =>
+      intro l hl v
+      have hmem := peel (D+n) (by omega) v
+      induction hmem using Submodule.span_induction with
+      | mem y hy =>
+        obtain ⟨⟨s,v'⟩, rfl⟩ := hy
+        have hl' : (s :: l).length + (D+n) = b := by simp only [List.length_cons]; omega
+        simpa [F, mul_assoc, mul_comm, mul_left_comm] using ih (s :: l) hl' v'
+      | zero => simp
+      | add y z _ _ hy hz => simpa only [mul_add] using (S N b).add_mem hy hz
+      | smul c y _ hy => simpa only [mul_smul_comm] using (S N b).smul_mem c hy
+  have he : D + (b-D) = b := by omega
+  simpa only [he, List.map_nil, List.prod_nil, one_mul] using
+    aux (b-D) [] (by simp [he])
+
+abbrev W (a : ℕ) := Fin a → ℂ
+abbrev R (a : ℕ) := MvPolynomial (Fin a × Fin a) ℂ
+abbrev U (a m : ℕ) := Fin a → Fin m → W a
+def L {a : ℕ} (i : Fin a) (w : W a) : R a :=
+  ∑ t : Fin a, MvPolynomial.C (w t) * MvPolynomial.X (i, t)
+def N {a : ℕ} (w : W a) : R a := ∏ i : Fin a, L i w
+def T {a : ℕ} (m : ℕ) (v : U a m) : R a :=
+  ∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a, ∏ j : Fin m, L i (v (σ i) j)
+
+theorem diagonal_of_peeling_and_padding (a b : ℕ) (ha : 2 ≤ a) (hb : a ^ 5 ≤ b)
+    (peeling : ∃ w : Fin (a^2) → W a, ∀ m, a^2 ≤ m → ∀ v : U a (m+1),
+      T (m+1) v ∈ Submodule.span ℂ (Set.range (fun q : Fin (a^2) × U a m =>
+        N (w q.1) * T m q.2)))
+    (padding : ∀ (z : W a) (v : U a (a^2)),
+      N z ^ ((a-1) * a^2) * T (a^2) v ∈ S N (a * a^2)) :
+    (∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a,
+      (MvPolynomial.X (i, σ i) : R a) ^ b) ∈ S N b := by
+  classical
+  let D := a^2
+  have hD : 0 < D := by dsimp [D]; positivity
+  have h1 : a-1+1 = a := by omega
+  have hDD : D ≤ D*D := by simpa using Nat.mul_le_mul_left D (show 1 ≤ D by omega)
+  have hbound : D + D * ((a-1)*D) ≤ b := by
+    calc
+      _ ≤ D*D + D*((a-1)*D) := Nat.add_le_add_right hDD _
+      _ = (a-1+1)*D^2 := by ring
+      _ = a^5 := by rw [h1]; dsimp [D]; ring
+      _ ≤ b := hb
+  have hdeg : D + ((a-1)*D) = a*D := by
+    calc
+      _ = (a-1+1)*D := by ring
+      _ = _ := by rw [h1]
+  obtain ⟨w, hw⟩ := peeling
+  have h := assemble (U := U a) N T D ((a-1)*D) b w hD hbound hw
+    (fun s v => by rw [hdeg]; exact padding (w s) v)
+    (fun r _ t => if t = r then 1 else 0)
+  simpa [T, L, apply_ite, ite_mul] using h
+
+end
+end DiagonalAssembly
+```

@@ -1,0 +1,70 @@
+MultilinearMap.mkPiAlgebra.{uR, uι, u_1} (R : Type uR) (ι : Type uι) [CommSemiring R] (A : Type u_1) [CommSemiring A]
+  [Algebra R A] [Fintype ι] : MultilinearMap R (fun x => A) A
+MultilinearMap.mkPiAlgebra_apply.{uR, uι, u_1} {R : Type uR} {ι : Type uι} [CommSemiring R] {A : Type u_1}
+  [CommSemiring A] [Algebra R A] [Fintype ι] (m : ι → A) : (MultilinearMap.mkPiAlgebra R ι A) m = ∏ i, m i
+MultilinearMap.compLinearMap.{uR, uι, v₁, v₁', v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₁' : ι → Type v₁'}
+  {M₂ : Type v₂} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)]
+  [Module R M₂] [(i : ι) → AddCommMonoid (M₁' i)] [(i : ι) → Module R (M₁' i)] (g : MultilinearMap R M₁' M₂)
+  (f : (i : ι) → M₁ i →ₗ[R] M₁' i) : MultilinearMap R M₁ M₂
+MultilinearMap.codRestrict.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) (p : Submodule R M₂) (h : ∀ (v : (i : ι) → M₁ i), f v ∈ p) : MultilinearMap R M₁ ↥p
+MultilinearMap.toLinearMap.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m : (i : ι) → M₁ i) (i : ι) : M₁ i →ₗ[R] M₂
+MultilinearMap.toLinearMap_apply.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m : (i : ι) → M₁ i) (i : ι) (x : M₁ i) :
+  (f.toLinearMap m i) x = f (Function.update m i x)
+Submodule.span_induction.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {s : Set M} {p : (x : M) → x ∈ Submodule.span R s → Prop} (mem : ∀ (x : M) (h : x ∈ s), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : M) (hx : x ∈ Submodule.span R s) (hy : y ∈ Submodule.span R s), p x hx → p y hy → p (x + y) ⋯)
+  (smul : ∀ (a : R) (x : M) (hx : x ∈ Submodule.span R s), p x hx → p (a • x) ⋯) {x : M} (hx : x ∈ Submodule.span R s) :
+  p x hx
+Submodule.span_le.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M}
+  {p : Submodule R M} : Submodule.span R s ≤ p ↔ s ⊆ ↑p
+Submodule.map_subtype_top.{u_1, u_5} {R : Type u_1} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  (p : Submodule R M) : Submodule.map p.subtype ⊤ = p
+Submodule.dualAnnihilator.{u_3, u_4} {R : Type u_3} {M : Type u_4} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (W : Submodule R M) : Submodule R (Module.Dual R M)
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `Submodule.dualAnnihilator_dualCoannihilator`
+Submodule.exists_le_ker_of_notMem.{u_3, u_4} {K : Type u_3} {V : Type u_4} [DivisionRing K] [AddCommGroup V]
+  [Module K V] {p : Submodule K V} {v : V} (hv : v ∉ p) : ∃ f, f v ≠ 0 ∧ p ≤ f.ker
+Submodule.exists_dual_map_eq_bot_of_notMem.{u_3, u_4} {R : Type u_3} {M : Type u_4} [Ring R] [AddCommGroup M]
+  [Module R M] {p : Submodule R M} {x : M} (hx : x ∉ p) (hp' : Module.Projective R (M ⧸ p)) :
+  ∃ f, f x ≠ 0 ∧ Submodule.map f p = ⊥
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : Polynomial R}
+  (ext : ∀ (r : R), Polynomial.eval r p = Polynomial.eval r q) : p = q
+Polynomial.coeff_sum.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (n : ℕ)
+  (f : ℕ → R → Polynomial S) : (p.sum f).coeff n = p.sum fun a b => (f a b).coeff n
+Polynomial.coeff_C_mul_X_pow.{u} {R : Type u} [Semiring R] (x : R) (k n : ℕ) :
+  (Polynomial.C x * Polynomial.X ^ k).coeff n = if n = k then x else 0
+Polynomial.eval_finsetSum.{u, y} {R : Type u} {ι : Type y} [Semiring R] (s : Finset ι) (g : ι → Polynomial R) (x : R) :
+  Polynomial.eval x (∑ i ∈ s, g i) = ∑ i ∈ s, Polynomial.eval x (g i)
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Equiv.Perm.prod_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∏ x ∈ s, f (σ x) = ∏ x ∈ s, f x
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.card_perm`
+Finset.strongInductionOn.{u_1, u_4} {α : Type u_1} {p : Finset α → Sort u_4} (s : Finset α) :
+  ((s : Finset α) → ((t : Finset α) → t ⊂ s → p t) → p s) → p s
+Finset.induction_on.{u_3} {α : Type u_3} {motive : Finset α → Prop} [DecidableEq α] (s : Finset α) (empty : motive ∅)
+  (insert : ∀ (a : α) (s : Finset α), a ∉ s → motive s → motive (insert a s)) : motive s
+Function.update_self.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (a : α) (v : β a) (f : (a : α) → β a) :
+  Function.update f a v a = v
+Function.update_eq_self.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (a : α) (f : (a : α) → β a) :
+  Function.update f a (f a) = f
+Submitted.lean:71:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_univ_succ`
+Pi.add_apply.{u_1, u_5} {ι : Type u_1} {M : ι → Type u_5} [(i : ι) → Add (M i)] (f g : (i : ι) → M i) (i : ι) :
+  (f + g) i = f i + g i
+smul_mul_assoc.{u_5, u_6} {α : Type u_5} {β : Type u_6} [Mul β] [SMul α β] [IsScalarTower α β β] (r : α) (x y : β) :
+  r • x * y = r • (x * y)
+mul_smul_comm.{u_5, u_6} {α : Type u_5} {β : Type u_6} [Mul β] [SMul α β] [SMulCommClass α β β] (s : α) (x y : β) :
+  x * s • y = s • (x * y)
+smul_pow.{u_1, u_2} {M : Type u_1} {N : Type u_2} [Monoid M] [Monoid N] [MulAction M N] [IsScalarTower M N N]
+  [SMulCommClass M N N] (r : M) (x : N) (n : ℕ) : (r • x) ^ n = r ^ n • x ^ n
+add_pow.{u_1} {R : Type u_1} [CommSemiring R] (x y : R) (n : ℕ) :
+  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)
+[exit 1]

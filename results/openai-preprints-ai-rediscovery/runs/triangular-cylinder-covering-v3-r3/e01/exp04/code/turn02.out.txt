@@ -1,0 +1,98 @@
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+fun B =>
+  Option.rec
+    (Decidable.rec (fun h => none) (fun h => some ⟨Real.wrapped✝.1, NNReal.instZero._proof_1⟩)
+      (Decidable.rec (fun h => isFalse ⋯) (fun h => isTrue ⋯) (Classical.choice ⋯)))
+    (fun val =>
+      some
+        ⟨Real.wrapped✝¹.1
+            (Decidable.rec (fun h => (Classical.choice ⋯).1) (fun h => ⟨Real.wrapped✝².1, ⋯⟩)
+                (Decidable.rec (fun h => isTrue h) (fun h => isFalse ⋯) (Classical.choice ⋯))).1
+            val.1,
+          ⋯⟩)
+    (Decidable.rec
+      (fun h =>
+        some
+          (Decidable.rec (fun h => ⟨Real.wrapped✝.1, NNReal.instConditionallyCompleteLinearOrderBot._proof_8⟩)
+            (fun h =>
+              ⟨Real.wrapped✝³.1
+                  (Decidable.rec (fun h => Real.wrapped✝.1) (fun h => (Classical.choice ⋯).1)
+                    (Decidable.rec (fun h => isFalse ⋯)
+                      (fun h => Decidable.rec (fun h => isFalse ⋯) (fun h_1 => isTrue ⋯) (Classical.choice ⋯))
+                      (Classical.choice ⋯))),
+                ⋯⟩)
+            (Decidable.rec (fun h => isFalse ⋯)
+              (fun h =>
+                Decidable.rec (fun h => isFalse ⋯) (fun h_1 => isTrue ⋯)
+                  (Decidable.rec (fun h => isFalse ⋯)
+                    (fun h => Decidable.rec (fun h => isFalse ⋯) (fun h_1 => isTrue ⋯) (Classical.choice ⋯))
+                    (Classical.choice ⋯)))
+              (Classical.choice ⋯))))
+      (fun h => none)
+      (Decidable.rec
+        (fun h =>
+          Decidable.rec (fun h_1 => isFalse ⋯) (fun h => isTrue ⋯)
+            (Decidable.rec (fun h => isTrue h) (fun h => isFalse ⋯) (Classical.choice ⋯)))
+        (fun h => isTrue ⋯) (Classical.choice ⋯)))
+MeasureTheory.IsAddFundamentalDomain.{u_1, u_2} (G : Type u_1) {α : Type u_2} [Zero G] [VAdd G α] [MeasurableSpace α]
+  (s : Set α) (μ : Measure α := by volume_tac) : Prop
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `IsometryEquiv.ofSurjective`
+LinearMap.rangeRestrict.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}
+  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : M →ₛₗ[τ₁₂] ↥f.range
+LinearEquiv.ofInjective.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_M₂ : Module R₂ M₂} {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} (f : M →ₛₗ[σ₁₂] M₂) [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (h : Function.Injective ⇑f) :
+  M ≃ₛₗ[σ₁₂] ↥f.range
+LinearEquiv.ofBijective.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_M₂ : Module R₂ M₂} {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} (f : M →ₛₗ[σ₁₂] M₂) [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (hf : Function.Bijective ⇑f) :
+  M ≃ₛₗ[σ₁₂] M₂
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofFinrankEq`
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.nonempty_linearIsometryEquiv_iff_finrank_eq`
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+OrthonormalBasis.equiv.{u_1, u_2, u_3, u_4, u_7} {ι : Type u_1} {ι' : Type u_2} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] {E' : Type u_7} [Fintype ι'] [NormedAddCommGroup E']
+  [InnerProductSpace 𝕜 E'] (b : OrthonormalBasis ι 𝕜 E) (b' : OrthonormalBasis ι' 𝕜 E') (e : ι ≃ ι') : E ≃ₗᵢ[𝕜] E'
+stdOrthonormalBasis.{u_7, u_8} (𝕜 : Type u_7) [RCLike 𝕜] (E : Type u_8) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [FiniteDimensional 𝕜 E] : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E
+Submodule.subtypeₗᵢ.{u_5, u_11} {E : Type u_5} [SeminormedAddCommGroup E] {R' : Type u_11} [Ring R'] [Module R' E]
+  (p : Submodule R' E) : ↥p →ₗᵢ[R'] E
+IsometryEquiv.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] (e : X ≃ᵢ Y) (d : ℝ) (s : Set X) :
+  μH[d] (⇑e '' s) = μH[d] s
+MeasureTheory.Measure.addHaar_image_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E →ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f '' s) = ENNReal.ofReal |LinearMap.det f| * μ s
+MeasureTheory.measure_iUnion_fintype_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] [Fintype ι] (μ : F) (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑ i, μ (s i)
+MeasureTheory.measure_iUnion_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' (i : ι), μ (s i)
+MeasureTheory.measure_biUnion_finset_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] {μ : F} (I : Finset ι) (s : ι → Set α) :
+  μ (⋃ i ∈ I, s i) ≤ ∑ i ∈ I, μ (s i)
+MeasureTheory.Measure.addHaar_smul.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (r : ℝ) (s : Set E) :
+  μ (r • s) = ENNReal.ofReal |r ^ Module.finrank ℝ E| * μ s
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} (hf : ∀ a ∈ s, f a ≠ ⊤) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+ENNReal.toReal_le_toReal {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a.toReal ≤ b.toReal ↔ a ≤ b
+ENNReal.mul_lt_top {a b : ENNReal} : a < ⊤ → b < ⊤ → a * b < ⊤
+AffineIsometryEquiv.constVAdd.{u_1, u_2, u_10} (𝕜 : Type u_1) {V : Type u_2} (P : Type u_10) [NormedField 𝕜]
+  [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P] [NormedAddTorsor V P] (v : V) : P ≃ᵃⁱ[𝕜] P
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown constant `Isometry.add_left`
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown identifier `Metric.isometry_add_left`
+Convex.linear_image.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} (hs : Convex 𝕜 s) (f : E →ₗ[𝕜] F) :
+  Convex 𝕜 (⇑f '' s)
+LinearMap.image_convexHull.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] (f : E →ₗ[𝕜] F) (s : Set E) :
+  ⇑f '' (convexHull 𝕜) s = (convexHull 𝕜) (⇑f '' s)
+real_inner_smul_right.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) (r : ℝ) :
+  inner ℝ x (r • y) = r * inner ℝ x y
+real_inner_self_eq_norm_sq.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x : F) :
+  inner ℝ x x = ‖x‖ ^ 2
+csInf_le.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] {s : Set α} {a : α} (h₁ : BddBelow s) (h₂ : a ∈ s) :
+  sInf s ≤ a
+[exit 1]

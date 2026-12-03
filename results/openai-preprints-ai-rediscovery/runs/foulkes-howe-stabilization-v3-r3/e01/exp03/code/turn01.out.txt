@@ -1,0 +1,51 @@
+Matrix.vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) : Matrix (Fin n) (Fin n) R
+Matrix.det_vandermonde_ne_zero_iff.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R] {v : Fin n → R} :
+  (Matrix.vandermonde v).det ≠ 0 ↔ Function.Injective v
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+Matrix.mulVec_surjective_iff_isUnit.{u, u_2} {m : Type u} [DecidableEq m] {R : Type u_2} [CommRing R] [Fintype m]
+  {A : Matrix m m R} : Function.Surjective A.mulVec ↔ IsUnit A
+Matrix.vecMul_surjective_iff_isUnit.{u, u_2} {m : Type u} [DecidableEq m] {R : Type u_2} [CommRing R] [Fintype m]
+  {A : Matrix m m R} : (Function.Surjective fun v => Matrix.vecMul v A) ↔ IsUnit A
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown constant `Matrix.exists_mulVec_eq`
+Matrix.vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : n → α
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `Matrix.vecMul_mul`
+Matrix.mul_nonsing_inv.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A * A⁻¹ = 1
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+Finset.card_compl.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) : sᶜ.card = Fintype.card α - s.card
+Finset.card_biUnion_le.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [DecidableEq M] {s : Finset ι} {t : ι → Finset M} :
+  (s.biUnion t).card ≤ ∑ a ∈ s, (t a).card
+Finset.equivFin.{u_1} {α : Type u_1} (s : Finset α) : ↥s ≃ Fin s.card
+Fintype.equivFinOfCardEq.{u_1} {α : Type u_1} [Fintype α] {n : ℕ} (h : Fintype.card α = n) : α ≃ Fin n
+Fin.prod_univ_succAbove.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) (x : Fin (n + 1)) :
+  ∏ i, f i = f x * ∏ i, f (x.succAbove i)
+Fin.succAbove {n : ℕ} (p : Fin (n + 1)) (i : Fin n) : Fin (n + 1)
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Submodule.sum_mem.{u, v, w} {R : Type u} {M : Type v} {ι : Type w} [Semiring R] [AddCommMonoid M]
+  {module_M : Module R M} (p : Submodule R M) {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → ∑ i ∈ t, f i ∈ p
+MvPolynomial.C_mul'.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} [CommSemiring R] {p : MvPolynomial σ R} :
+  MvPolynomial.C a * p = a • p
+MvPolynomial.smul_eq_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) (a : R) :
+  a • p = MvPolynomial.C a * p
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.prod_update_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] {s : Finset ι} {i : ι}
+  (h : i ∈ s) (f : ι → M) (b : M) : ∏ x ∈ s, Function.update f i b x = b * ∏ x ∈ s \ {i}, f x
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Finset.card_le_card_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.MapsTo f ↑s ↑t) (f_inj : Set.InjOn f ↑s) : s.card ≤ t.card
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+Finset.card_le_one.{u_1} {α : Type u_1} {s : Finset α} : s.card ≤ 1 ↔ ∀ a ∈ s, ∀ b ∈ s, a = b
+Set.range_comp.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {ι : Sort u_4} (g : α → β) (f : ι → α) :
+  Set.range (g ∘ f) = g '' Set.range f
+[exit 1]

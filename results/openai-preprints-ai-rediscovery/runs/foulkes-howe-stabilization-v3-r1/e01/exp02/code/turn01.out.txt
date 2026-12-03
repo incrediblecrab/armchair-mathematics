@@ -1,0 +1,65 @@
+Submodule.span_mul_span.{u, v} (R : Type u) [CommSemiring R] {A : Type v} [Semiring A] [Algebra R A] (S T : Set A) :
+  Submodule.span R S * Submodule.span R T = Submodule.span R (S * T)
+Submodule.span_pow.{u, v} {R : Type u} [CommSemiring R] {A : Type v} [Semiring A] [Algebra R A] (s : Set A) (n : ℕ) :
+  Submodule.span R s ^ n = Submodule.span R (s ^ n)
+Submodule.mul_mem_mul.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] [IsScalarTower R A A]
+  {M N : Submodule R A} {m n : A} (hm : m ∈ M) (hn : n ∈ N) : m * n ∈ M * N
+Submodule.smul_mem.{u, v} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] {module_M : Module R M}
+  (p : Submodule R M) {x : M} (r : R) (h : x ∈ p) : r • x ∈ p
+Set.image_univ.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} : f '' Set.univ = Set.range f
+Set.range_comp.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {ι : Sort u_4} (g : α → β) (f : ι → α) :
+  Set.range (g ∘ f) = g '' Set.range f
+Set.mem_pow.{u_1} {α : Type u_1} [Monoid α] {s : Set α} {a : α} {n : ℕ} :
+  a ∈ s ^ n ↔ ∃ f, (List.ofFn fun i => ↑(f i)).prod = a
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_mem_prod`
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Equiv.Perm.sum_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∑ x ∈ s, f (σ x) = ∑ x ∈ s, f x
+Finset.sum_bij'.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (j : (a : κ) → a ∈ t → ι)
+  (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t) (hj : ∀ (a : κ) (ha : a ∈ t), j a ha ∈ s)
+  (left_neg : ∀ (a : ι) (ha : a ∈ s), j (i a ha) ⋯ = a) (right_neg : ∀ (a : κ) (ha : a ∈ t), i (j a ha) ⋯ = a)
+  (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.sum_erase_add.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι)
+  (f : ι → M) {a : ι} (h : a ∈ s) : ∑ x ∈ s.erase a, f x + f a = ∑ x ∈ s, f x
+Finset.sum_erase_eq_sub.{u_1, u_3} {ι : Type u_1} {G : Type u_3} {s : Finset ι} [AddCommGroup G] [DecidableEq ι]
+  {f : ι → G} {a : ι} (h : a ∈ s) : ∑ x ∈ s.erase a, f x = ∑ x ∈ s, f x - f a
+Finset.sum_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] (h : s₁ ⊆ s₂) : ∑ x ∈ s₂ \ s₁, f x + ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Equiv.swap_apply_of_ne_of_ne.{u_1} {α : Sort u_1} [DecidableEq α] {a b x : α} : x ≠ a → x ≠ b → (Equiv.swap a b) x = x
+Equiv.swap_apply_left.{u_1} {α : Sort u_1} [DecidableEq α] (a b : α) : (Equiv.swap a b) a = b
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown constant `Equiv.mul_apply`
+Equiv.Perm.mul_apply.{u_4} {α : Type u_4} (f g : Equiv.Perm α) (x : α) : (f * g) x = f (g x)
+List.prod_append.{u_1} {α : Type u_1} [Mul α] [One α] [Std.LawfulLeftIdentity (fun x1 x2 => x1 * x2) 1]
+  [Std.Associative fun x1 x2 => x1 * x2] {l₁ l₂ : List α} : (l₁ ++ l₂).prod = l₁.prod * l₂.prod
+List.flatMap_cons.{u, v} {α : Type u} {β : Type v} {x : α} {xs : List α} {f : α → List β} :
+  List.flatMap f (x :: xs) = f x ++ List.flatMap f xs
+Multiset.prod_map_mul.{u_2, u_5} {ι : Type u_2} {M : Type u_5} [CommMonoid M] {m : Multiset ι} {f g : ι → M} :
+  (Multiset.map (fun i => f i * g i) m).prod = (Multiset.map f m).prod * (Multiset.map g m).prod
+Multiset.prod_add.{u_5} {M : Type u_5} [CommMonoid M] (s t : Multiset M) : (s + t).prod = s.prod * t.prod
+Finset.prod_update_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] {s : Finset ι} {i : ι}
+  (h : i ∈ s) (f : ι → M) (b : M) : ∏ x ∈ s, Function.update f i b x = b * ∏ x ∈ s \ {i}, f x
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.prod_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∏ j, ∏ i ∈ s with g i = j, f i = ∏ i ∈ s, f i
+Submitted.lean:74:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_congr`
+Equiv.Perm.extendDomain.{u_9, u_10} {α' : Type u_9} {β' : Type u_10} (e : Equiv.Perm α') {p : β' → Prop}
+  [DecidablePred p] (f : α' ≃ Subtype p) : Equiv.Perm β'
+Equiv.Perm.ofSubtype.{u_4} {α : Type u_4} {p : α → Prop} [DecidablePred p] : Equiv.Perm (Subtype p) →* Equiv.Perm α
+Equiv.Perm.decomposeFin {n : ℕ} : Equiv.Perm (Fin n.succ) ≃ Fin n.succ × Equiv.Perm (Fin n)
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+[exit 1]

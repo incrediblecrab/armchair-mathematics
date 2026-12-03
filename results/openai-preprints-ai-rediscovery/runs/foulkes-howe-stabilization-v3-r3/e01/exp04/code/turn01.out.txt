@@ -1,0 +1,96 @@
+Submitted.lean:53:38: error: unsolved goals
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ 1 ∈ normSpan N 0 ↔ ?convert_6 Fin.elim0 ∈ Submodule.span ?convert_1 (Set.range ?convert_6)
+
+case convert_1
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ Type ?u.19
+
+case convert_2
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ Semiring ?convert_1
+
+case convert_3
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ AddCommMonoid ?convert_5
+
+case convert_4
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ Module ?convert_1 ?convert_5
+
+case convert_5
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ Type ?u.21
+
+case convert_6
+W : Type u_1
+R : Type u_2
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+N : W → R
+⊢ (Fin 0 → W) → ?convert_5
+MvPolynomial.esymm.{u_5, u_6} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ] (n : ℕ) : MvPolynomial σ R
+MvPolynomial.psum.{u_5, u_6} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ] (n : ℕ) : MvPolynomial σ R
+Submitted.lean:85:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.NewtonIdentities`
+MvPolynomial.psum_eq_mul_esymm_sub_sum.{u_1, u_2} (σ : Type u_1) [Fintype σ] (R : Type u_2) [CommRing R] (k : ℕ)
+  (h : 0 < k) :
+  MvPolynomial.psum σ R k =
+    (-1) ^ (k + 1) * ↑k * MvPolynomial.esymm σ R k -
+      ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+        (-1) ^ a.1 * MvPolynomial.esymm σ R a.1 * MvPolynomial.psum σ R a.2
+Submitted.lean:87:7: error(lean.unknownIdentifier): Unknown constant `Finset.esymm`
+Submitted.lean:88:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.interpolate`
+Lagrange.interpolate.{u_1, u_2} {F : Type u_1} [Field F] {ι : Type u_2} [DecidableEq ι] (s : Finset ι) (v : ι → F) :
+  (ι → F) →ₗ[F] Polynomial F
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown identifier `Lagrange.interpolate_eq_self`
+Submitted.lean:91:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_eq_sum_eval`
+Polynomial.eq_of_infinite_eval_eq.{u} {R : Type u} [CommRing R] [IsDomain R] (p q : Polynomial R)
+  (h : {x | Polynomial.eval x p = Polynomial.eval x q}.Infinite) : p = q
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Submitted.lean:94:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eval_finset_prod`
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_prod`
+Finset.prod_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
+  ∏ i ∈ s, (f i + g i) = ∑ t ∈ s.powerset, (∏ i ∈ t, f i) * ∏ i ∈ s \ t, g i
+Finset.sum_pow_mul_eq_add_pow.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] (a b : R) (s : Finset ι) :
+  ∑ t ∈ s.powerset, a ^ t.card * b ^ (s.card - t.card) = (a + b) ^ s.card
+Submitted.lean:98:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.sum_sign_of_cycleType`
+Matrix.permanent.{u_1, u_2} {n : Type u_1} [DecidableEq n] [Fintype n] {R : Type u_2} [CommSemiring R]
+  (M : Matrix n n R) : R
+MultilinearMap.map_sum.{uR, uι, v₁, v₂, u_1} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) {α : ι → Type u_1} (g : (i : ι) → α i → M₁ i) [DecidableEq ι] [Fintype ι]
+  [(i : ι) → Fintype (α i)] : (f fun i => ∑ j, g i j) = ∑ r, f fun i => g i (r i)
+MultilinearMap.sum_apply.{u_8, u_9, u_10, u_11} {F : Type u_8} {α : Type u_9} {β : Type u_10} {ι : Type u_11}
+  [FunLike F α β] [AddCommMonoid β] [AddCommMonoid F] [IsZeroApply F α β] [IsAddApply F α β] (s : Finset ι) (f : ι → F)
+  (x : α) : (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+Finset.sum_bij'.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (j : (a : κ) → a ∈ t → ι)
+  (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t) (hj : ∀ (a : κ) (ha : a ∈ t), j a ha ∈ s)
+  (left_neg : ∀ (a : ι) (ha : a ∈ s), j (i a ha) ⋯ = a) (right_neg : ∀ (a : κ) (ha : a ∈ t), i (j a ha) ⋯ = a)
+  (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+[exit 1]

@@ -1,0 +1,53 @@
+Submitted.lean:41:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:51:6: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+x : Cube ι
+⊢ 2 ^ Fintype.card ι = sorry ()
+Submitted.lean:52:32: warning: This simp argument is unused:
+  Cube
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jf_sign_mul_self, Fintype.card_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:52:38: warning: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jf_sign_mul_self, Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:69:13: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+x : Cube ι
+hc : ↑(Fintype.card (Cube ι)) ≠ 0
+⊢ f x * sorry () = 2 ^ Fintype.card ι * f x
+Submitted.lean:72:21: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:76:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Function.update_of_ne.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] {a a' : α} (h : a ≠ a') (v : β a')
+  (f : (a : α) → β a) : Function.update f a' v a = f a
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.abs_sum_le_sum_abs.{u_1, u_9} {ι : Type u_1} {G : Type u_9} [AddCommGroup G] [LinearOrder G]
+  [IsOrderedAddMonoid G] (f : ι → G) (s : Finset ι) : |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i|
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+[exit 1]

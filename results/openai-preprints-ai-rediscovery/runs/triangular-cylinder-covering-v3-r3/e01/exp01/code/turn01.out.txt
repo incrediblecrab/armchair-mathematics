@@ -1,0 +1,20 @@
+intervalIntegral.integral_comp_neg.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} (f : ℝ → E) :
+  ∫ (x : ℝ) in a..b, f (-x) = ∫ (x : ℝ) in -b..-a, f x
+Submitted.lean:74:7: error(lean.unknownIdentifier): Unknown constant `IntervalIntegrable.comp_neg`
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_add.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f g : ℝ → E}
+  {μ : Measure ℝ} (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
+  ∫ (x : ℝ) in a..b, f x + g x ∂μ = ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+intervalIntegral.integral_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] (c : E) : ∫ (x : ℝ) in a..b, c = (b - a) • c
+intervalIntegral.integral_add_adjacent_intervals.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b c : ℝ} {f : ℝ → E} {μ : Measure ℝ} (hab : IntervalIntegrable f μ a b) (hbc : IntervalIntegrable f μ b c) :
+  ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in b..c, f x ∂μ = ∫ (x : ℝ) in a..c, f x ∂μ
+intervalIntegral.integral_congr.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
+  {μ : Measure ℝ} {a b : ℝ} (h : EqOn f g [[a, b]]) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+integral_id {a b : ℝ} : ∫ (x : ℝ) in a..b, x = (b ^ 2 - a ^ 2) / 2
+[exit 1]

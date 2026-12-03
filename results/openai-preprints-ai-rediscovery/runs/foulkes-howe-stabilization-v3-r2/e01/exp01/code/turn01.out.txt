@@ -1,0 +1,82 @@
+SymmetricAlgebra.equivMvPolynomial.{uκ, uR, uM} {κ : Type uκ} {R : Type uR} {M : Type uM} [CommSemiring R]
+  [AddCommMonoid M] [Module R M] (b : Module.Basis κ R M) : SymmetricAlgebra R M ≃ₐ[R] MvPolynomial κ R
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.equivMvPolynomial_apply`
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.equivMvPolynomial_ι`
+SymmetricAlgebra.lift.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  {A : Type u_3} [CommSemiring A] [Algebra R A] : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A)
+SymmetricAlgebra.lift_ι_apply.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M]
+  [Module R M] {A : Type u_3} [CommSemiring A] [Algebra R A] (f : M →ₗ[R] A) (a : M) :
+  (SymmetricAlgebra.lift f) ((SymmetricAlgebra.ι R M) a) = f a
+SymmetricAlgebra.algHom_ext.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M]
+  [Module R M] {A : Type u_3} [CommSemiring A] [Algebra R A] {F G : SymmetricAlgebra R M →ₐ[R] A}
+  (h : ↑F ∘ₗ SymmetricAlgebra.ι R M = ↑G ∘ₗ SymmetricAlgebra.ι R M) : F = G
+MvPolynomial.funext.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] {σ : Type u_2}
+  {p q : MvPolynomial σ R} (h : ∀ (x : σ → R), (MvPolynomial.eval x) p = (MvPolynomial.eval x) q) : p = q
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.aeval_injective`
+MvPolynomial.aeval_eq_eval.{v, u_1} {S₁ : Type v} {σ : Type u_1} [CommSemiring S₁] (f : σ → S₁) :
+  ⇑(MvPolynomial.aeval f) = ⇑(MvPolynomial.eval f)
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff_prod`
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : MvPolynomial.coeff m ((MvPolynomial.monomial n) a) = if n = m then a else 0
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.prod_X`
+MvPolynomial.monomial_sum_one.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {α : Type u_2} (s : Finset α)
+  (f : α → σ →₀ ℕ) : (MvPolynomial.monomial (∑ i ∈ s, f i)) 1 = ∏ i ∈ s, (MvPolynomial.monomial (f i)) 1
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Equiv.Perm.{u_1} (α : Sort u_1) : Sort (max 1 u_1)
+Fintype.bijective_iff_surjective_and_card.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β) :
+  Function.Bijective f ↔ Function.Surjective f ∧ Fintype.card α = Fintype.card β
+Finite.surjective_iff_bijective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Surjective f ↔ Function.Bijective f
+Submodule.dualAnnihilator.{u_3, u_4} {R : Type u_3} {M : Type u_4} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (W : Submodule R M) : Submodule R (Module.Dual R M)
+Submodule.dualCoannihilator.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (Φ : Submodule R (Module.Dual R M)) : Submodule R M
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `Submodule.dualAnnihilator_dualCoannihilator_eq`
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `Submodule.dualCoannihilator_dualAnnihilator_eq`
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `Submodule.coe_dualCoannihilator`
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Submodule.fg_mul`
+Submodule.FG.mul.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommSemiring R] [Semiring A] [Algebra R A]
+  {M N : Submodule R A} (hm : M.FG) (hn : N.FG) : (M * N).FG
+Submodule.FG.pow.{u_1, u_2} {R : Type u_1} {A : Type u_2} [CommSemiring R] [Semiring A] [Algebra R A]
+  {M : Submodule R A} (h : M.FG) (n : ℕ) : (M ^ n).FG
+Submodule.fg_iff_finiteDimensional.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (s : Submodule K V) : s.FG ↔ FiniteDimensional K ↥s
+Module.Finite.of_surjective.{u_1, u_4, u_6, u_7} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] {S : Type u_7} {P : Type u_6} [Semiring S] [AddCommMonoid P] [Module S P] {σ : R →+* S}
+  [hM : Module.Finite R M] (f : M →ₛₗ[σ] P) (hf : Function.Surjective ⇑f) : Module.Finite S P
+LinearMap.finiteDimensional_range.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V] (f : V →ₗ[K] V₂) : FiniteDimensional K ↥f.range
+Submodule.finiteDimensional_of_le.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  {S₁ S₂ : Submodule K V} [FiniteDimensional K ↥S₂] (h : S₁ ≤ S₂) : FiniteDimensional K ↥S₁
+LinearMap.lsum.{u, v, x, i, u_1} (R : Type u) {M : Type v} {ι : Type x} [Semiring R] (φ : ι → Type i)
+  [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)] [DecidableEq ι] (S : Type u_1) [AddCommMonoid M]
+  [Module R M] [Fintype ι] [Semiring S] [Module S M] [SMulCommClass R S M] :
+  ((i : ι) → φ i →ₗ[R] M) ≃ₗ[S] ((i : ι) → φ i) →ₗ[R] M
+Submitted.lean:78:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.ext_span`
+MultilinearMap.ext_of_span_eq_top.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {ι : Type u_2} [Finite ι] {M : ι → Type u_3}
+  {N : Type u_4} {γ : ι → Type u_5} [CommSemiring R] [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)]
+  [AddCommMonoid N] [Module R N] {g : ⦃i : ι⦄ → γ i → M i} (hg : ∀ (i : ι), Submodule.span R (Set.range g) = ⊤)
+  {φ φ' : MultilinearMap R M N} (h : ∀ (j : (i : ι) → γ i), (φ fun i => g (j i)) = φ' fun i => g (j i)) : φ = φ'
+MultilinearMap.mkPiAlgebra.{uR, uι, u_1} (R : Type uR) (ι : Type uι) [CommSemiring R] (A : Type u_1) [CommSemiring A]
+  [Algebra R A] [Fintype ι] : MultilinearMap R (fun x => A) A
+MultilinearMap.domDomCongr.{uR, v₂, v₃, u_1, u_2} {R : Type uR} {M₂ : Type v₂} {M₃ : Type v₃} [Semiring R]
+  [AddCommMonoid M₂] [AddCommMonoid M₃] [Module R M₂] [Module R M₃] {ι₁ : Type u_1} {ι₂ : Type u_2} (σ : ι₁ ≃ ι₂)
+  (m : MultilinearMap R (fun x => M₂) M₃) : MultilinearMap R (fun x => M₂) M₃
+MultilinearMap.compLinearMap.{uR, uι, v₁, v₁', v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₁' : ι → Type v₁'}
+  {M₂ : Type v₂} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)]
+  [Module R M₂] [(i : ι) → AddCommMonoid (M₁' i)] [(i : ι) → Module R (M₁' i)] (g : MultilinearMap R M₁' M₂)
+  (f : (i : ι) → M₁ i →ₗ[R] M₁' i) : MultilinearMap R M₁ M₂
+Module.Basis.constr.{u_7, u_10, u_11, u_12, u_13} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10} {R : Type u_11}
+  {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) [Module R M'] (S : Type u_13)
+  [Semiring S] [Module S M'] [SMulCommClass R S M'] : (ι → M') ≃ₗ[S] M →ₗ[R] M'
+Module.Basis.ofVectorSpace.{u_3, u_4} (K : Type u_3) (V : Type u_4) [DivisionRing K] [AddCommGroup V] [Module K V] :
+  Module.Basis (↑(Module.Basis.ofVectorSpaceIndex K V)) K V
+Module.Free.chooseBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M] :
+  Module.Basis (Module.Free.ChooseBasisIndex R M) R M
+[exit 1]

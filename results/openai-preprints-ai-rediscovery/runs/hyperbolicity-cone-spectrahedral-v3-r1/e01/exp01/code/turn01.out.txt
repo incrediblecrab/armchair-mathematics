@@ -1,0 +1,29 @@
+Submitted.lean:32:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:33:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:33:4: warning: Unused tactic linter: `(induction Q using MvPolynomial.induction_on) <;>
+  simp_all [MvPolynomial.eval₂_add, MvPolynomial.eval₂_mul, Function.comp_def]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:42:50: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Submitted.lean:47:71: error: unsolved goals
+ι J : Type
+inst✝¹ : Fintype ι
+inst✝ : Fintype J
+f : J → ι
+Q : MvPolynomial J ℝ
+e : ι → ℝ
+N : ℕ
+hN : 0 < N
+A : J → Matrix (Fin N) (Fin N) ℝ
+hA : ∀ (i : J), (A i).IsSymm
+hK : hyperbolicityCone Q (e ∘ f) = {x | (∑ i, x i • A i).PosSemidef}
+B : ι → Matrix (Fin N) (Fin N) ℝ := fun i => ∑ j, if f j = i then A j else 0
+hsym : ∀ (i : ι), (B i).IsSymm
+hsum : ∀ (x : ι → ℝ), ∑ i, x i • B i = ∑ j, x (f j) • A j
+x : ι → ℝ
+⊢ (∑ j, (x ∘ f) j • A j).PosSemidef ↔ (∑ j, x (f j) • A j).PosSemidef
+[exit 1]

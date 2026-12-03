@@ -1,0 +1,31 @@
+Submitted.lean:138:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:142:42: error: invalid `▸` notation, expected result type of cast is 
+  ↑z ∈ S
+however, the equality 
+  Eq.symm hz
+of type 
+  x = (offEmbedding S) z
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:166:37: error: Function expected at
+  Finset.inter_subset_right ?m.132
+but this term has type
+  ?m.129 ∈ ?m.128
+
+Note: Expected a function because this term is being applied to the argument
+  { x }
+Submitted.lean:166:63: error: Application type mismatch: The argument
+  firstNeighbors r v
+has type
+  Finset V
+of sort `Type` but is expected to have type
+  ?m.129 ∈ ?m.127 ∩ ?m.128
+of sort `Prop` in the application
+  Finset.inter_subset_right (firstNeighbors r v)
+[exit 1]

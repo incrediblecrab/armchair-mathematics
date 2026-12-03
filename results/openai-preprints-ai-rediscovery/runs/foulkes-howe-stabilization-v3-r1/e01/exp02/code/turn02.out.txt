@@ -1,0 +1,56 @@
+MvPolynomial.esymm.{u_5, u_6} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ] (n : ℕ) : MvPolynomial σ R
+MvPolynomial.psum.{u_5, u_6} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ] (n : ℕ) : MvPolynomial σ R
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.psum_eq`
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.esymm_mul_psum`
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.psum_toFun`
+Multiset.esymm.{u_1} {R : Type u_1} [CommSemiring R] (s : Multiset R) (n : ℕ) : R
+Submitted.lean:72:7: error(lean.unknownIdentifier): Unknown constant `Multiset.esymm_succ`
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+Finset.sum_pow.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommSemiring R] {s : Finset α} (x : α → R)
+  (n : ℕ) : s.sum x ^ n = ∑ k ∈ s.sym n, ↑(↑k).countPerms * (Multiset.map x ↑k).prod
+Finset.sum_pow_eq_sum_piAntidiag.{u_1, u_2} {α : Type u_1} {R : Type u_2} [DecidableEq α] [CommSemiring R]
+  (s : Finset α) (f : α → R) (n : ℕ) :
+  (∑ i ∈ s, f i) ^ n = ∑ k ∈ s.piAntidiag n, ↑(Nat.multinomial s k) * ∏ i ∈ s, f i ^ k i
+Finset.sum_biUnion.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {t : κ → Finset ι} (hs : (↑s).PairwiseDisjoint t) :
+  ∑ x ∈ s.biUnion t, f x = ∑ x ∈ s, ∑ i ∈ t x, f i
+Finset.sum_powerset_apply_card.{u_2, u_3} {α : Type u_2} {β : Type u_3} [AddCommMonoid α] (f : ℕ → α) {x : Finset β} :
+  ∑ m ∈ x.powerset, f m.card = ∑ m ∈ Finset.range (x.card + 1), x.card.choose m • f m
+Finset.prod_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
+  ∏ i ∈ s, (f i + g i) = ∑ t ∈ s.powerset, (∏ i ∈ t, f i) * ∏ i ∈ s \ t, g i
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Finset.sum_involution.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (g : (a : ι) → a ∈ s → ι) (hg₁ : ∀ (a : ι) (ha : a ∈ s), f a + f (g a ha) = 0)
+  (hg₃ : ∀ (a : ι) (ha : a ∈ s), f a ≠ 0 → g a ha ≠ a) (g_mem : ∀ (a : ι) (ha : a ∈ s), g a ha ∈ s)
+  (hg₄ : ∀ (a : ι) (ha : a ∈ s), g (g a ha) ⋯ = a) : ∑ x ∈ s, f x = 0
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Submitted.lean:82:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.ofBijective`
+Equiv.Perm.viaFintypeEmbedding.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [DecidableEq β] (e : Equiv.Perm α)
+  (f : α ↪ β) : Equiv.Perm β
+Submitted.lean:84:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.subsetCongr`
+Equiv.Perm.exists_map_finset_eq.{u_2} {β : Type u_2} (s t : Finset β) (h : s.card = t.card) :
+  ∃ σ, Finset.map (Equiv.toEmbedding σ) s = t
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.exists_extends`
+Equiv.Perm.extendDomain_apply_image.{u_9, u_10} {α' : Type u_9} {β' : Type u_10} (e : Equiv.Perm α') {p : β' → Prop}
+  [DecidablePred p] (f : α' ≃ Subtype p) (a : α') : (e.extendDomain f) ↑(f a) = ↑(f (e a))
+Finset.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (h : s.card = t.card) :
+  ↥s ≃ ↥t
+Equiv.ofInjective.{u_3, u_4} {α : Sort u_3} {β : Type u_4} (f : α → β) (hf : Function.Injective f) : α ≃ ↑(Set.range f)
+Fintype.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α = Fintype.card β) : α ≃ β
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+List.prod_ofFn.{u_2} {M : Type u_2} [CommMonoid M] {n : ℕ} {f : Fin n → M} : (List.ofFn f).prod = ∏ i, f i
+Submitted.lean:93:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_mem`
+Submitted.lean:94:7: error(lean.unknownIdentifier): Unknown constant `Submodule.prod_mem_pow`
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_mem_pow`
+Finset.prod_induction_nonempty.{u_1, u_7} {ι : Type u_1} {s : Finset ι} {M : Type u_7} [CommMonoid M] (f : ι → M)
+  (p : M → Prop) (hom : ∀ (a b : M), p a → p b → p (a * b)) (nonempty : s.Nonempty) (base : ∀ x ∈ s, p (f x)) :
+  p (∏ x ∈ s, f x)
+Finset.prod_induction.{u_1, u_7} {ι : Type u_1} {s : Finset ι} {M : Type u_7} [CommMonoid M] (f : ι → M) (p : M → Prop)
+  (hom : ∀ (a b : M), p a → p b → p (a * b)) (unit : p 1) (base : ∀ x ∈ s, p (f x)) : p (∏ x ∈ s, f x)
+[exit 1]

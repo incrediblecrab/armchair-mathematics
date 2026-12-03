@@ -1,0 +1,76 @@
+MvPolynomial.mkDerivation.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A) :
+  Derivation R (MvPolynomial σ R) A
+MvPolynomial.mkDerivation_X.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A)
+  (i : σ) : (MvPolynomial.mkDerivation R f) (MvPolynomial.X i) = f i
+Submitted.lean:74:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.mkDerivationₛ`
+Submitted.lean:75:7: error(lean.unknownIdentifier): Unknown constant `Derivation.leibniz_finset_prod`
+Submitted.lean:76:7: error(lean.unknownIdentifier): Unknown constant `Derivation.leibniz_prod`
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+Submitted.lean:78:7: error(lean.unknownIdentifier): Unknown constant `Derivation.map_sum`
+Derivation.toLinearMap.{u_1, u_2, u_3} {R : Type u_1} {A : Type u_2} {M : Type u_3} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (self : Derivation R A M) : A →ₗ[R] M
+Derivation.map_one_eq_zero.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) : D 1 = 0
+Submodule.mul_induction_on.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] [IsScalarTower R A A]
+  {M N : Submodule R A} {C : A → Prop} {r : A} (hr : r ∈ M * N) (hm : ∀ m ∈ M, ∀ n ∈ N, C (m * n))
+  (ha : ∀ (x y : A), C x → C y → C (x + y)) : C r
+Submodule.mul_induction_on'.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A]
+  [IsScalarTower R A A] {M N : Submodule R A} {C : (r : A) → r ∈ M * N → Prop}
+  (mem_mul_mem : ∀ (m : A) (hm : m ∈ M) (n : A) (hn : n ∈ N), C (m * n) ⋯)
+  (add : ∀ (x : A) (hx : x ∈ M * N) (y : A) (hy : y ∈ M * N), C x hx → C y hy → C (x + y) ⋯) {r : A} (hr : r ∈ M * N) :
+  C r hr
+Submodule.span_induction.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {s : Set M} {p : (x : M) → x ∈ Submodule.span R s → Prop} (mem : ∀ (x : M) (h : x ∈ s), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : M) (hx : x ∈ Submodule.span R s) (hy : y ∈ Submodule.span R s), p x hx → p y hy → p (x + y) ⋯)
+  (smul : ∀ (a : R) (x : M) (hx : x ∈ Submodule.span R s), p x hx → p (a • x) ⋯) {x : M} (hx : x ∈ Submodule.span R s) :
+  p x hx
+Submodule.one_le.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] {P : Submodule R A} :
+  1 ≤ P ↔ 1 ∈ P
+Submodule.one_eq_span.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] : 1 = R ∙ 1
+Submodule.mem_one.{u, v} {R : Type u} [CommSemiring R] {A : Type v} [Semiring A] [Algebra R A] {x : A} :
+  x ∈ 1 ↔ ∃ y, (algebraMap R A) y = x
+Submitted.lean:87:7: error(lean.unknownIdentifier): Unknown constant `Submodule.pow_le_pow_right`
+Finset.mul_prod_erase.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : f a * ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x
+Finset.prod_update_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] {s : Finset ι} {i : ι}
+  (h : i ∈ s) (f : ι → M) (b : M) : ∏ x ∈ s, Function.update f i b x = b * ∏ x ∈ s \ {i}, f x
+Finset.sdiff_singleton_eq_erase.{u_1} {α : Type u_1} [DecidableEq α] (a : α) (s : Finset α) : s \ {a} = s.erase a
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.sum_add_distrib.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f g : ι → M} :
+  ∑ x ∈ s, (f x + g x) = ∑ x ∈ s, f x + ∑ x ∈ s, g x
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+Submodule.sum_mem.{u, v, w} {R : Type u} {M : Type v} {ι : Type w} [Semiring R] [AddCommMonoid M]
+  {module_M : Module R M} (p : Submodule R M) {t : Finset ι} {f : ι → M} : (∀ c ∈ t, f c ∈ p) → ∑ i ∈ t, f i ∈ p
+Nat.cast_smul_eq_nsmul.{u_1, u_3} (R : Type u_1) {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] (n : ℕ)
+  (b : M) : ↑n • b = n • b
+Submodule.pow_subset_pow.{u, v} {R : Type u} [Semiring R] {A : Type v} [Semiring A] [Module R A] [IsScalarTower R A A]
+  (M : Submodule R A) {n : ℕ} : ↑M ^ n ⊆ ↑(M ^ n)
+Finset.prod_fn.{u_7, u_8, u_9} {α : Type u_7} {M : α → Type u_8} {ι : Type u_9} [(a : α) → CommMonoid (M a)]
+  (s : Finset ι) (g : ι → (a : α) → M a) : ∏ c ∈ s, g c = fun a => ∏ c ∈ s, g c a
+LinearMap.map_smul.{u_1, u_8, u_10} {R : Type u_1} {M : Type u_8} {M₂ : Type u_10} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M₂] [Module R M] [Module R M₂] (fₗ : M →ₗ[R] M₂) (c : R) (x : M) : fₗ (c • x) = c • fₗ x
+List.map_cons.{u, v} {α : Type u} {β : Type v} {f : α → β} {a : α} {l : List α} :
+  List.map f (a :: l) = f a :: List.map f l
+Fintype.prod_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∏ x, f x = ∏ x, g x
+Finset.sum_sub_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [SubtractionCommMonoid G] (f g : ι → G) :
+  ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x - ∑ x ∈ s, g x
+Finset.mul_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+Finset.sum_mul.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+Finset.prod_erase.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) {f : ι → M}
+  {a : ι} (h : f a = 1) : ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x
+Equiv.mulRight.{u_5} {G : Type u_5} [Group G] (a : G) : Equiv.Perm G
+Nat.cast_ne_zero.mpr : ?m.4 ≠ 0 → ↑?m.4 ≠ 0
+Submitted.lean:110:0: error: Unexpected name `Problem` after `end`: The current section is unnamed
+
+Hint: Delete the name `Problem` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵P̵r̵o̵b̵l̵e̵m̵
+[exit 1]

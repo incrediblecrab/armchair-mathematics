@@ -1,0 +1,29 @@
+Submitted.lean:236:71: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+k : ℕ
+w : ℕ → ℕ
+f : (I → Bool) → Bool
+x : I → Bool
+F : Finset (Finset I)
+hv : ChPack k f x F
+ho : ChBest k w f F
+hw : ∀ (j r : ℕ), 0 < j → j < r → r ≤ k → w r < w j
+M : Finset (Finset I) := {B ∈ F | 1 < B.card}
+U : Finset I := M.biUnion fun B => B
+charge : I → Finset I → ℕ := fun i A => if i ∈ chOutside f x A then w A.card else 0
+step : ∀ B ∈ M, ∀ i ∈ B, w (B.card - 1) - w B.card ≤ ∑ A ∈ F, charge i A
+A : Finset I
+hA : A ∈ F
+hsub : {i ∈ U | i ∈ chOutside f x A} ⊆ chOutside f x A
+⊢ (U ∩ chOutside f x A).card = {i ∈ U | i ∈ chOutside f x A}.card ∨ w A.card = 0
+Submitted.lean:237:24: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [charge]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

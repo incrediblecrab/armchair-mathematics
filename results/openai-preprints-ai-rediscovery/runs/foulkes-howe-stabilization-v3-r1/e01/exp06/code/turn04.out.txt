@@ -1,0 +1,23 @@
+MultilinearMap.toLinearMap.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m : (i : ι) → M₁ i) (i : ι) : M₁ i →ₗ[R] M₂
+MultilinearMap.toLinearMap_apply.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m : (i : ι) → M₁ i) (i : ι) (x : M₁ i) :
+  (f.toLinearMap m i) x = f (Function.update m i x)
+Pi.basisFun.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] : Module.Basis η R (η → R)
+Module.Basis.constr.{u_7, u_10, u_11, u_12, u_13} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10} {R : Type u_11}
+  {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) [Module R M'] (S : Type u_13)
+  [Semiring S] [Module S M'] [SMulCommClass R S M'] : (ι → M') ≃ₗ[S] M →ₗ[R] M'
+Module.Basis.constr_basis.{u_7, u_10, u_11, u_12, u_13} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10}
+  {R : Type u_11} {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) [Module R M']
+  (S : Type u_13) [Semiring S] [Module S M'] [SMulCommClass R S M'] (f : ι → M') (i : ι) : ((b.constr S) f) (b i) = f i
+LinearMap.range_comp_le_range.{u_1, u_2, u_3, u_5, u_6, u_7} {R : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3}
+  {M : Type u_5} {M₂ : Type u_6} {M₃ : Type u_7} [Semiring R] [Semiring R₂] [Semiring R₃] [AddCommMonoid M]
+  [AddCommMonoid M₂] [AddCommMonoid M₃] [Module R M] [Module R₂ M₂] [Module R₃ M₃] {τ₁₂ : R →+* R₂} {τ₂₃ : R₂ →+* R₃}
+  {τ₁₃ : R →+* R₃} [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃] [RingHomSurjective τ₂₃] [RingHomSurjective τ₁₃] (f : M →ₛₗ[τ₁₂] M₂)
+  (g : M₂ →ₛₗ[τ₂₃] M₃) : (g ∘ₛₗ f).range ≤ g.range
+Submodule.mem_comap.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {x : M}
+  {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R₂ M₂} : x ∈ Submodule.comap f p ↔ f x ∈ p
+[exit 0]

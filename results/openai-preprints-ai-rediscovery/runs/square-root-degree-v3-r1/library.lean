@@ -1105,3 +1105,41 @@ theorem three_stride {u : ℕ → ℕ → ℤ} {n m a b c : ℕ}
   omega
 
 end BlockStride
+
+-- from e07/library/l00
+namespace HashCutBarrier
+
+theorem minority_charge {α : Type*} [Fintype α] (p : α → ℤ)
+    (mass : ∑ i, p i = 1) (A B : Finset α) (sub : A ⊆ B)
+    (minor : ∑ i ∈ B, p i ≤ 0) :
+    2 * |∑ i ∈ A, p i| ≤ (∑ i, p i ^ 2) - 1 := by
+  classical
+  have sqBound (z : ℤ) : z ≤ z ^ 2 := by
+    have hz : 0 ≤ z * (z - 1) := by
+      rcases le_or_gt z 0 with h | h
+      · exact mul_nonneg_of_nonpos_of_nonpos h (by omega)
+      · exact mul_nonneg h.le (by omega)
+    nlinarith only [hz]
+  have parts (g : α → ℤ) {s t : Finset α} (hs : s ⊆ t) :
+      (∑ i ∈ t \ s, g i) + (∑ i ∈ s, g i) = ∑ i ∈ t, g i :=
+    Finset.sum_sdiff hs
+  have cut (s : Finset α) :
+      1 - 2 * (∑ i ∈ s, p i) ≤ ∑ i, p i ^ 2 := by
+    have hp : (∑ i ∈ Finset.univ \ s, p i) ≤ ∑ i ∈ Finset.univ \ s, p i ^ 2 :=
+      Finset.sum_le_sum fun i _ => sqBound (p i)
+    have hn : (∑ i ∈ s, -(p i)) ≤ ∑ i ∈ s, p i ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      nlinarith only [sqBound (-(p i))]
+    rw [Finset.sum_neg_distrib] at hn
+    have hlin := parts p (Finset.subset_univ s)
+    rw [mass] at hlin
+    have hsq := parts (fun i => p i ^ 2) (Finset.subset_univ s)
+    linarith only [hp, hn, hlin, hsq]
+  by_cases h : 0 ≤ ∑ i ∈ A, p i
+  · rw [abs_of_nonneg h]
+    linarith only [cut (B \ A), parts p sub, minor]
+  · rw [abs_of_neg (lt_of_not_ge h)]
+    linarith only [cut A]
+
+end HashCutBarrier

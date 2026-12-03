@@ -1,0 +1,68 @@
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume'`
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_eq_volume`
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.isAddHaarMeasure_h`
+MeasureTheory.Measure.addHaarMeasure_unique.{u_1} {G : Type u_1} [AddGroup G] [TopologicalSpace G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] (μ : Measure G)
+  [SigmaFinite μ] [μ.IsAddLeftInvariant] (K₀ : TopologicalSpace.PositiveCompacts G) :
+  μ = μ ↑K₀ • Measure.addHaarMeasure K₀
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.eq_smul_of_isAddHaarMeasure`
+MeasureTheory.Measure.addHaarScalarFactor.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] (μ' μ : Measure G) [μ.IsAddHaarMeasure]
+  [IsFiniteMeasureOnCompacts μ'] [μ'.IsAddLeftInvariant] : NNReal
+OrthonormalBasis.equiv.{u_1, u_2, u_3, u_4, u_7} {ι : Type u_1} {ι' : Type u_2} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] {E' : Type u_7} [Fintype ι'] [NormedAddCommGroup E']
+  [InnerProductSpace 𝕜 E'] (b : OrthonormalBasis ι 𝕜 E) (b' : OrthonormalBasis ι' 𝕜 E') (e : ι ≃ ι') : E ≃ₗᵢ[𝕜] E'
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `Module.finrank_range_of_injective`
+LinearEquiv.finrank_eq.{u, v, w} {R : Type u} {M : Type v} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N) : Module.finrank R M = Module.finrank R N
+finrank_euclideanSpace.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι] :
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 ι) = Fintype.card ι
+finCongr {n m : ℕ} (eq : n = m) : Fin n ≃ Fin m
+LinearIsometryEquiv.toLinearEquiv.{u_1, u_2, u_11, u_12} {R : Type u_1} {R₂ : Type u_2} [Semiring R] [Semiring R₂]
+  {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {E : Type u_11} {E₂ : Type u_12}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (self : E ≃ₛₗᵢ[σ₁₂] E₂) :
+  E ≃ₛₗ[σ₁₂] E₂
+LinearIsometryEquiv.symm_apply_apply.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {E : Type u_5} {E₂ : Type u_6}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E) :
+  e.symm (e x) = x
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+MeasureTheory.Measure.smul_apply.{u_1, u_6} {α : Type u_1} {R : Type u_6} [SMul R ENNReal]
+  [IsScalarTower R ENNReal ENNReal] {_m : MeasurableSpace α} (c : R) (μ : Measure α) (s : Set α) : (c • μ) s = c • μ s
+ENNReal.toReal_mul {a b : ENNReal} : (a * b).toReal = a.toReal * b.toReal
+ENNReal.toReal_ofReal {r : ℝ} (h : 0 ≤ r) : (ENNReal.ofReal r).toReal = r
+ENNReal.toReal_mono {a b : ENNReal} (hb : b ≠ ⊤) (h : a ≤ b) : a.toReal ≤ b.toReal
+AffineIsometryEquiv.isometry.{u_1, u_2, u_5, u_10, u_11} {𝕜 : Type u_1} {V : Type u_2} {V₂ : Type u_5} {P : Type u_10}
+  {P₂ : Type u_11} [NormedField 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] [PseudoMetricSpace P]
+  [NormedAddTorsor V P] [SeminormedAddCommGroup V₂] [NormedSpace 𝕜 V₂] [PseudoMetricSpace P₂] [NormedAddTorsor V₂ P₂]
+  (e : P ≃ᵃⁱ[𝕜] P₂) : Isometry ⇑e
+MeasureTheory.Measure.addHaar_image_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E →ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f '' s) = ENNReal.ofReal |LinearMap.det f| * μ s
+AffineMap.decomp.{u_1, u_2, u_4} {k : Type u_1} {V1 : Type u_2} {V2 : Type u_4} [Ring k] [AddCommGroup V1] [Module k V1]
+  [AddCommGroup V2] [Module k V2] (f : V1 →ᵃ[k] V2) : ⇑f = ⇑f.linear + fun x => f 0
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `AffineMap.linearMap_vadd`
+AffineMap.map_vadd.{u_1, u_2, u_3, u_4, u_5} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} {V2 : Type u_4}
+  {P2 : Type u_5} [Ring k] [AddCommGroup V1] [Module k V1] [AddTorsor V1 P1] [AddCommGroup V2] [Module k V2]
+  [AddTorsor V2 P2] (f : P1 →ᵃ[k] P2) (p : P1) (v : V1) : f (v +ᵥ p) = f.linear v +ᵥ f p
+LinearMap.toAffineMap.{u_1, u_2, u_3} {k : Type u_1} {V₁ : Type u_2} {V₂ : Type u_3} [Ring k] [AddCommGroup V₁]
+  [Module k V₁] [AddCommGroup V₂] [Module k V₂] (f : V₁ →ₗ[k] V₂) : V₁ →ᵃ[k] V₂
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.isAddHaarMeasure_volume`
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+Module.finrank_fin_fun.{u} (R : Type u) [Semiring R] [StrongRankCondition R] {n : ℕ} : Module.finrank R (Fin n → R) = n
+Nat.cast_ofNat.{u_1} {R : Type u_1} {n : ℕ} [NatCast R] [n.AtLeastTwo] : ↑(OfNat.ofNat n) = OfNat.ofNat n
+Submitted.lean:74:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.IsCompact.measure_lt_top`
+Submitted.lean:81:68: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Measure.euclideanHausdorffMeasure, Measure.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] exact EuclideanSpace.euclideanHausdorffMeasure_eq_volume 2
+[exit 1]

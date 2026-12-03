@@ -1,0 +1,108 @@
+Submitted.lean:127:2: error: Tactic `apply` failed: could not unify the conclusion of `congrArg fun z => (↑a.factorial ^ b)⁻¹ • z`
+  (↑a.factorial ^ b)⁻¹ • ?m.272 = (↑a.factorial ^ b)⁻¹ • ?m.273
+with the goal
+  out (∏ x, (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v x (σ i))) =
+    (↑a.factorial ^ b)⁻¹ • ∑ σ, symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)
+
+Note: The full type of `congrArg fun z => (↑a.factorial ^ b)⁻¹ • z` is
+  ?m.272 = ?m.273 → (↑a.factorial ^ b)⁻¹ • ?m.272 = (↑a.factorial ^ b)⁻¹ • ?m.273
+
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+q : SymPow a V →ₗ[ℂ] RowT a V
+hq :
+  ∀ (v : Fin a → V),
+    q (symMonomial a V v) =
+      (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v (σ i))
+p : Submodule ℂ (SymmetricAlgebra ℂ V) := symPowSubmodule b V
+r : Submodule ℂ (SymmetricAlgebra ℂ V)
+hr : IsCompl p r
+proj : SymmetricAlgebra ℂ V →ₗ[ℂ] ↥p := p.projectionOnto r hr
+out : RowT a V →ₗ[ℂ] SymPow a (SymPow b V) := PiTensorProduct.lift ((monoML a (SymPow b V)).compLinearMap fun x => proj)
+μ : ↥(symPowSubmodule b (SymPow a V)) →ₗ[ℂ] SymPow a (SymPow b V) :=
+  out ∘ₗ (SymmetricAlgebra.lift q).toLinearMap ∘ₗ (symPowSubmodule b (SymPow a V)).subtype
+v : Fin b → Fin a → V
+⊢ out (∏ x, (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v x (σ i))) =
+    (↑a.factorial ^ b)⁻¹ • ∑ σ, symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)
+Submitted.lean:125:48: warning: This simp argument is unused:
+  row_const_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Fintype.prod_sum, map_smul, map_sum, inv_pow, canonicalFormula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:125:64: warning: This simp argument is unused:
+  Fintype.prod_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, row_const_smul, map_smul, map_sum, inv_pow, canonicalFormula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:125:82: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, row_const_smul, Fintype.prod_sum, map_sum, inv_pow,
+    canonicalFormula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:126:4: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, row_const_smul, Fintype.prod_sum, map_smul, inv_pow,
+    canonicalFormula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:126:13: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, row_const_smul, Fintype.prod_sum, map_smul, map_sum,
+    canonicalFormula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:2: error: unsolved goals
+case neg
+a : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+v : Fin a → V
+f : Fin a → Fin a
+a✝¹ : f ∈ Finset.univ
+i j : Fin a
+a✝ : j ∈ Finset.univ
+h : ¬i = f j
+⊢ { toOneHom := OneHom.mulSingle (fun x => SymmetricAlgebra ℂ V) (f j), map_mul' := ⋯ } ((SymmetricAlgebra.ι ℂ V) (v j))
+      i =
+    1
+Submitted.lean:172:31: warning: This simp argument is unused:
+  Pi.mulSingle
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MonoidHom.mulSingle, Function.update, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:45: warning: This simp argument is unused:
+  Function.update
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MonoidHom.mulSingle, Pi.mulSingle, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:65: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MonoidHom.mulSingle, Pi.mulSingle, Function.update, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:207:2: error: 'change' tactic failed, pattern
+  ∑ f, g f = ?m.229
+is not definitionally equal to target
+  ∑ x, cut ((PiTensorProduct.tprod ℂ) fun i => ∏ j, if i = x j then (SymmetricAlgebra.ι ℂ V) (v j) else 1) =
+    ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v (σ i))
+[exit 1]

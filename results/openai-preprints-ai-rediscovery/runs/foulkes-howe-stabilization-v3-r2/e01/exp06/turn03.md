@@ -1,0 +1,33 @@
+```lean
+#check MultilinearMap.mkPiAlgebra
+#check MultilinearMap.compLinearMap
+#check MultilinearMap.codRestrict
+#check MultilinearMap.map_update_add
+#check MultilinearMap.map_update_smul
+#check MultilinearMap.map_update_zero
+#check Submodule.span_induction
+#check Submodule.map_span
+#check Submodule.map_subtype_top
+#check Submodule.map_injective_of_injective
+#check Submodule.mem_map
+#check Finset.prod_univ_sum
+#check Fintype.prod_sum
+#check Finset.sum_fiberwise
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_subset
+#check Finset.sum_sdiff
+#check Finset.strongInductionOn
+#check Finset.ssubset_iff_subset_ne
+#check Finset.image_subset_iff
+#check Finset.sum_subtype
+#check Equiv.ofBijective
+#check Finite.surjective_iff_bijective
+#check Fintype.bijective_iff_surjective_and_card
+#check Fintype.card_perm
+#check Equiv.prod_comp
+#check Fintype.sum_equiv
+#check Finset.sum_bij'
+#check Submodule.smul_mem_iff
+#check Finset.sum_pow
+#check MultilinearMap.ext_of_diag
+```

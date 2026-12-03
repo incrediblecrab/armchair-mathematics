@@ -1,0 +1,42 @@
+MonoidHom.mulSingle_apply.{u, v} {I : Type u} {f : I → Type v} [DecidableEq I] [(i : I) → MulOneClass (f i)] (i : I)
+  (x : f i) : (MonoidHom.mulSingle f i) x = Pi.mulSingle i x
+Pi.mulSingle_eq_same.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → One (M i)] [DecidableEq ι] (i : ι)
+  (x : M i) : Pi.mulSingle i x i = x
+Pi.mulSingle_eq_of_ne.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → One (M i)] [DecidableEq ι] {i i' : ι}
+  (h : i' ≠ i) (x : M i) : Pi.mulSingle i x i' = 1
+Pi.mulSingle_apply.{u_1, u_9} {ι : Type u_1} [DecidableEq ι] {M : Type u_9} [One M] (i : ι) (x : M) (i' : ι) :
+  Pi.mulSingle i x i' = if i' = i then x else 1
+Finset.prod_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → CommMonoid (M a)] (a : α)
+  (s : Finset ι) (g : ι → (a : α) → M a) : (∏ c ∈ s, g c) a = ∏ c ∈ s, g c a
+Submitted.lean:131:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_apply'`
+PiTensorProduct.map_tprod.{u_1, u_4, u_7, u_11} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {t : ι → Type u_11} [(i : ι) → AddCommMonoid (t i)]
+  [(i : ι) → Module R (t i)] (f : (i : ι) → s i →ₗ[R] t i) (x : (i : ι) → s i) :
+  (PiTensorProduct.map f) ((PiTensorProduct.tprod R) x) = ⨂ₜ[R] (i : ι), (f i) (x i)
+MultilinearMap.map_coord_zero.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) {m : (i : ι) → M₁ i} (i : ι) (h : m i = 0) : f m = 0
+Submitted.lean:134:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.map_coord_zero_of_eq`
+Fintype.piFinset_univ.{u_3, u_4} {α : Type u_3} {β : α → Type u_4} [DecidableEq α] [Fintype α]
+  [(a : α) → Fintype (β a)] : (Fintype.piFinset fun a => Finset.univ) = Finset.univ
+Fintype.sum_subtype_add_sum_subtype.{u_4, u_7} {M : Type u_4} {ι : Type u_7} [Fintype ι] [AddCommMonoid M]
+  (p : ι → Prop) (f : ι → M) [DecidablePred p] : ∑ i, f ↑i + ∑ i, f ↑i = ∑ i, f i
+Finset.sum_eq_zero.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (h : ∀ x ∈ s, f x = 0) : ∑ x ∈ s, f x = 0
+Finset.smul_prod.{u_1, u_2, u_4} {M : Type u_1} {N : Type u_2} {ι : Type u_4} [CommMonoid N] [Monoid M] [MulAction M N]
+  [IsScalarTower M N N] [SMulCommClass M N N] (s : Finset ι) (b : M) (f : ι → N) :
+  b ^ s.card • ∏ x ∈ s, f x = ∏ x ∈ s, b • f x
+Finset.prod_smul.{u_1, u_2, u_4} {M : Type u_1} {N : Type u_2} {ι : Type u_4} [CommMonoid N] [CommMonoid M]
+  [MulAction M N] [IsScalarTower M N N] [SMulCommClass M N N] (s : Finset ι) (b : ι → M) (f : ι → N) :
+  ∏ i ∈ s, b i • f i = (∏ i ∈ s, b i) • ∏ i ∈ s, f i
+Submitted.lean:140:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_smul_distrib`
+Submitted.lean:141:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_const_smul`
+Finset.mul_prod_erase.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : f a * ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x
+Finset.smul_sum.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {γ : Type u_3} [AddCommMonoid N] [DistribSMul M N] {r : M}
+  {f : γ → N} {s : Finset γ} : r • ∑ x ∈ s, f x = ∑ x ∈ s, r • f x
+Finset.prod_mul_distrib.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] {f g : ι → M} :
+  ∏ x ∈ s, f x * g x = (∏ x ∈ s, f x) * ∏ x ∈ s, g x
+Algebra.smul_def.{u, w} {R : Type u} {A : Type w} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) (x : A) :
+  r • x = (algebraMap R A) r * x
+[exit 1]

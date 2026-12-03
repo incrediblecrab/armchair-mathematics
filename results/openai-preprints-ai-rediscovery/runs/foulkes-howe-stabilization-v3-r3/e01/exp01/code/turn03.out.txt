@@ -1,0 +1,64 @@
+Submitted.lean:50:70: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+Submitted.lean:47:58: error: unsolved goals
+n : ℕ
+W : Type u_1
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+⊢ Submodule.span ℂ (⇑(symPowSubmodule n W).subtype '' Set.range (symMonomial n W)) = symPowSubmodule n W
+Submitted.lean:91:12: warning: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+Submitted.lean:96:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_subtype`
+Finset.sum_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.prod_univ_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  [Fintype ι] (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ i, ∑ j ∈ t i, f i j = ∑ x ∈ Fintype.piFinset t, ∏ i, f i (x i)
+Fintype.piFinset_univ.{u_3, u_4} {α : Type u_3} {β : α → Type u_4} [DecidableEq α] [Fintype α]
+  [(a : α) → Fintype (β a)] : (Fintype.piFinset fun a => Finset.univ) = Finset.univ
+MvPolynomial.lcoeff_apply.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p : MvPolynomial σ R) :
+  (MvPolynomial.lcoeff R m) p = MvPolynomial.coeff m p
+Submitted.lean:102:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_add`
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : MvPolynomial.coeff m (∑ x ∈ s, f x) = ∑ x ∈ s, MvPolynomial.coeff m (f x)
+MvPolynomial.monomial_zero'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] :
+  ⇑(MvPolynomial.monomial 0) = ⇑MvPolynomial.C
+Submitted.lean:105:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_eq_prod_singleAlgHom`
+PiTensorProduct.tprodMonoidHom.{u_1, u_3, u_4} {ι : Type u_1} (R : Type u_3) {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → NonAssocSemiring (A i)] [(i : ι) → Module R (A i)] [∀ (i : ι), SMulCommClass R (A i) (A i)]
+  [∀ (i : ι), IsScalarTower R (A i) (A i)] : ((i : ι) → A i) →* PiTensorProduct R fun i => A i
+PiTensorProduct.tprod_prod.{u_1, u_3, u_4, u_5} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → CommSemiring (A i)] [(i : ι) → Algebra R (A i)] {κ : Type u_5} (s : Finset κ) (x : κ → (i : ι) → A i) :
+  (PiTensorProduct.tprod R) (∏ k ∈ s, x k) = ∏ k ∈ s, (PiTensorProduct.tprod R) (x k)
+MonoidHom.mulSingle_apply.{u, v} {I : Type u} {f : I → Type v} [DecidableEq I] [(i : I) → MulOneClass (f i)] (i : I)
+  (x : f i) : (MonoidHom.mulSingle f i) x = Pi.mulSingle i x
+Pi.mulSingle_apply.{u_1, u_9} {ι : Type u_1} [DecidableEq ι] {M : Type u_9} [One M] (i : ι) (x : M) (i' : ι) :
+  Pi.mulSingle i x i' = if i' = i then x else 1
+Submitted.lean:110:7: error(lean.unknownIdentifier): Unknown identifier `Pi.mulSingle_apply_same`
+Submitted.lean:111:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_mulSingle`
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Module.End.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] : Type v
+Submodule.projectionOnto_apply_left.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (h : IsCompl p q) (x : ↥p) : (p.projectionOnto q h) ↑x = x
+Submitted.lean:116:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.CAlgHom`
+Algebra.linearMap.{u, w} (R : Type u) (A : Type w) [CommSemiring R] [Semiring A] [Algebra R A] : R →ₗ[R] A
+LinearMap.mulLeft.{u_14, u_15} (R : Type u_14) {A : Type u_15} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+  [SMulCommClass R A A] (a : A) : A →ₗ[R] A
+LinearMap.smul_apply.{u_1, u_3, u_5, u_8, u_10} {R : Type u_1} {R₂ : Type u_3} {S : Type u_5} {M : Type u_8}
+  {M₂ : Type u_10} [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂]
+  {σ₁₂ : R →+* R₂} [DistribSMul S M₂] [SMulCommClass R₂ S M₂] (a : S) (f : M →ₛₗ[σ₁₂] M₂) (x : M) : (a • f) x = a • f x
+MvPolynomial.monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (s : σ →₀ ℕ) : R →ₗ[R] MvPolynomial σ R
+Submitted.lean:121:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_smul`
+Finset.smul_prod.{u_1, u_2, u_4} {M : Type u_1} {N : Type u_2} {ι : Type u_4} [CommMonoid N] [Monoid M] [MulAction M N]
+  [IsScalarTower M N N] [SMulCommClass M N N] (s : Finset ι) (b : M) (f : ι → N) :
+  b ^ s.card • ∏ x ∈ s, f x = ∏ x ∈ s, b • f x
+Finset.prod_smul.{u_1, u_2, u_4} {M : Type u_1} {N : Type u_2} {ι : Type u_4} [CommMonoid N] [CommMonoid M]
+  [MulAction M N] [IsScalarTower M N N] [SMulCommClass M N N] (s : Finset ι) (b : ι → M) (f : ι → N) :
+  ∏ i ∈ s, b i • f i = (∏ i ∈ s, b i) • ∏ i ∈ s, f i
+[exit 1]

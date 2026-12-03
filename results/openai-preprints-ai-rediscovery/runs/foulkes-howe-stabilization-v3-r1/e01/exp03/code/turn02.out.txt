@@ -1,0 +1,56 @@
+Submitted.lean:69:10: error(lean.unknownIdentifier): Unknown constant `Finset.ite_sum_zero_left`
+Submitted.lean:69:36: warning: Possibly looping simp theorem: `padCount.eq_1`
+
+Note: Possibly caused by: `Finset.card_filter` and `Finset.sum_boole`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Submitted.lean:69:46: warning: Possibly looping simp theorem: `Finset.card_filter`
+
+Note: Possibly caused by: `Finset.sum_boole`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Submitted.lean:69:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:67:22: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [padExp, hk, hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:74:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:115:2: error: Type mismatch
+  Finsupp.linearCombination ℂ fun p => if h : ∃ f, padIndex f = p then F h.choose else 0
+has type
+  ((Fin a × Fin d →₀ ℕ) →₀ ℂ) →ₗ[ℂ] M
+but is expected to have type
+  MvPolynomial (Fin a × Fin d) ℂ →ₗ[ℂ] M
+Submitted.lean:126:9: error: typeclass instance problem is stuck
+  Module ℂ ?m.63
+
+Note: Lean will not try to resolve this typeclass instance problem because the second and fourth type arguments to `Module` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:130:7: error(lean.unknownIdentifier): Unknown constant `Finset.ite_sum_zero_left`
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+Fintype.prod_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [CommMonoid M] (f : α₁ ⊕ α₂ → M) : ∏ x, f x = (∏ a₁, f (Sum.inl a₁)) * ∏ a₂, f (Sum.inr a₂)
+Fintype.sum_option.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Fintype α] [AddCommMonoid M] (f : Option α → M) :
+  ∑ i, f i = f none + ∑ i, f (some i)
+Submitted.lean:134:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.prod_X`
+Submitted.lean:135:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.prod_monomial`
+Equiv.sumCompl.{u_9} {α : Type u_9} (p : α → Prop) [DecidablePred p] : { a // p a } ⊕ { a // ¬p a } ≃ α
+Equiv.Set.union.{u_3} {α : Type u_3} {s t : Set α} [DecidablePred fun x => x ∈ s] (H : Disjoint s t) :
+  ↑(s ∪ t) ≃ ↑s ⊕ ↑t
+Finset.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (e : ι ≃ κ) (hst : ∀ (i : ι), i ∈ s ↔ e i ∈ t) (hfg : ∀ i ∈ s, f i = g (e i)) :
+  ∑ i ∈ s, f i = ∑ i ∈ t, g i
+Submitted.lean:139:7: error(lean.unknownIdentifier): Unknown constant `Equiv.invPerm`
+Submitted.lean:140:7: error(lean.unknownIdentifier): Unknown constant `Equiv.permInv`
+[exit 1]

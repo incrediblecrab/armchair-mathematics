@@ -624,3 +624,18 @@ theorem threeAxis_finite_menu_rounding
   have H := hmin _ (hmem u v w)
   rw [← he] at H
   exact H
+
+-- from e06/library/l00
+theorem twoBand_diamond_price (a b p q : ℝ) (hc : |a| + |b| = 1)
+    (hside : 2*(a*p + b*q) ≤ (|b|-|a|)^2/4) :
+    let A := (p-a)^2 + (q-b)^2 - (|b|-|a|)^2/4
+    0 < A ∧ 1/Real.sqrt A ≤ 1/Real.sqrt (p^2+q^2+1/2) := by
+  intro A
+  have hsq : (|a|+|b|)^2 = 1 := by rw [hc]; norm_num
+  have he : a^2+b^2 = (1+(|b|-|a|)^2)/2 := by
+    nlinarith only [hsq, sq_abs a, sq_abs b]
+  have h : p^2+q^2+1/2 ≤ A := by
+    dsimp [A]
+    nlinarith only [hside,he]
+  have hr : 0 < p^2+q^2+1/2 := by positivity
+  exact ⟨hr.trans_le h,one_div_le_one_div_of_le (Real.sqrt_pos.mpr hr) (Real.sqrt_le_sqrt h)⟩

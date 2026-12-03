@@ -1,0 +1,107 @@
+PiTensorProduct.tprod_mul_tprod.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → NonUnitalNonAssocSemiring (A i)] [(i : ι) → Module R (A i)] [∀ (i : ι), SMulCommClass R (A i) (A i)]
+  [∀ (i : ι), IsScalarTower R (A i) (A i)] (x y : (i : ι) → A i) :
+  (PiTensorProduct.tprod R) x * (PiTensorProduct.tprod R) y = (PiTensorProduct.tprod R) (x * y)
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.algebraMap`
+PiTensorProduct.singleAlgHom.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) :
+  A i →ₐ[R] PiTensorProduct R fun i => A i
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.includeRight`
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.single`
+PiTensorProduct.one_def.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → AddCommMonoidWithOne (A i)] [(i : ι) → Module R (A i)] : 1 = (PiTensorProduct.tprod R) 1
+PiTensorProduct.lift.tprod.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E]
+  {φ : MultilinearMap R s E} (f : (i : ι) → s i) : (PiTensorProduct.lift φ) ((PiTensorProduct.tprod R) f) = φ f
+PiTensorProduct.lift_tprod.{u_1, u_4, u_7} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] :
+  PiTensorProduct.lift (PiTensorProduct.tprod R) = LinearMap.id
+PiTensorProduct.map.{u_1, u_4, u_7, u_11} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {t : ι → Type u_11} [(i : ι) → AddCommMonoid (t i)]
+  [(i : ι) → Module R (t i)] (f : (i : ι) → s i →ₗ[R] t i) :
+  (PiTensorProduct R fun i => s i) →ₗ[R] PiTensorProduct R fun i => t i
+PiTensorProduct.ext.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E]
+  {φ₁ φ₂ : (PiTensorProduct R fun i => s i) →ₗ[R] E}
+  (H : φ₁.compMultilinearMap (PiTensorProduct.tprod R) = φ₂.compMultilinearMap (PiTensorProduct.tprod R)) : φ₁ = φ₂
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_mul`
+LinearMap.exists_leftInverse_of_injective.{u_3, u_4, u_5} {K : Type u_3} {V : Type u_4} {V' : Type u_5} [DivisionRing K]
+  [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V'] (f : V →ₗ[K] V') (hf_inj : f.ker = ⊥) :
+  ∃ g, g ∘ₗ f = LinearMap.id
+Submodule.exists_isCompl.{u_3, u_4} {K : Type u_3} {V : Type u_4} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (p : Submodule K V) : ∃ q, IsCompl p q
+Submodule.linearProjOfIsCompl.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  (p q : Submodule R E) (h : IsCompl p q) : E →ₗ[R] ↥p
+Submodule.linearProjOfIsCompl_apply_left.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (h : IsCompl p q) (x : ↥p) : (p.projectionOnto q h) ↑x = x
+MultilinearMap.ext_of_span_eq_top.{u_1, u_2, u_3, u_4, u_5} {R : Type u_1} {ι : Type u_2} [Finite ι] {M : ι → Type u_3}
+  {N : Type u_4} {γ : ι → Type u_5} [CommSemiring R] [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)]
+  [AddCommMonoid N] [Module R N] {g : ⦃i : ι⦄ → γ i → M i} (hg : ∀ (i : ι), Submodule.span R (Set.range g) = ⊤)
+  {φ φ' : MultilinearMap R M N} (h : ∀ (j : (i : ι) → γ i), (φ fun i => g (j i)) = φ' fun i => g (j i)) : φ = φ'
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.ext_on`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.map_mem_span`
+Submodule.map_span.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] [Semiring R₂] {σ₁₂ : R →+* R₂} [AddCommMonoid M₂] [Module R₂ M₂]
+  [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (s : Set M) :
+  Submodule.map f (Submodule.span R s) = Submodule.span R₂ (⇑f '' s)
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown constant `Submodule.span_range_subtype`
+Submodule.map_subtype_top.{u_1, u_5} {R : Type u_1} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  (p : Submodule R M) : Submodule.map p.subtype ⊤ = p
+Submodule.map_injective_of_injective.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  [RingHomSurjective σ₁₂] {f : M →ₛₗ[σ₁₂] M₂} (hf : Function.Injective ⇑f) : Function.Injective (Submodule.map f)
+MultilinearMap.codRestrict.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) (p : Submodule R M₂) (h : ∀ (v : (i : ι) → M₁ i), f v ∈ p) : MultilinearMap R M₁ ↥p
+MultilinearMap.mkPiAlgebra_apply.{uR, uι, u_1} {R : Type uR} {ι : Type uι} [CommSemiring R] {A : Type u_1}
+  [CommSemiring A] [Algebra R A] [Fintype ι] (m : ι → A) : (MultilinearMap.mkPiAlgebra R ι A) m = ∏ i, m i
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeffLM`
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : MvPolynomial.coeff m ((MvPolynomial.monomial n) a) = if n = m then a else 0
+Submitted.lean:72:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_prod`
+Submitted.lean:73:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.prod_monomial`
+Finsupp.finsetSum_apply.{u_1, u_2, u_10} {α : Type u_1} {ι : Type u_2} {N : Type u_10} [AddCommMonoid N] (S : Finset ι)
+  (f : ι → α →₀ N) (a : α) : (∑ i ∈ S, f i) a = ∑ i ∈ S, (f i) a
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Fintype.bijective_iff_injective_and_card.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β) :
+  Function.Bijective f ↔ Function.Injective f ∧ Fintype.card α = Fintype.card β
+Finite.surjective_iff_bijective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Surjective f ↔ Function.Bijective f
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+Finset.sum_bij'.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (j : (a : κ) → a ∈ t → ι)
+  (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t) (hj : ∀ (a : κ) (ha : a ∈ t), j a ha ∈ s)
+  (left_neg : ∀ (a : ι) (ha : a ∈ s), j (i a ha) ⋯ = a) (right_neg : ∀ (a : κ) (ha : a ∈ t), i (j a ha) ⋯ = a)
+  (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Equiv.ofInjective.{u_3, u_4} {α : Sort u_3} {β : Type u_4} (f : α → β) (hf : Function.Injective f) : α ≃ ↑(Set.range f)
+Function.update.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (f : (a : α) → β a) (a' : α) (v : β a') (a : α) :
+  β a
+Function.updateFinset.{u_1, u_2} {ι : Type u_1} {π : ι → Sort u_2} [DecidableEq ι] (x : (i : ι) → π i) (s : Finset ι)
+  (y : (i : ↥s) → π ↑i) (i : ι) : π i
+Finset.prod_update_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] {s : Finset ι} {i : ι}
+  (h : i ∈ s) (f : ι → M) (b : M) : ∏ x ∈ s, Function.update f i b x = b * ∏ x ∈ s \ {i}, f x
+Finset.prod_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+Finset.prod_ite_eq.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if a = x then b x else 1) = if a ∈ s then b a else 1
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.lsingle`
+Algebra.TensorProduct.includeLeft.{uR, uS, uA, uB} {R : Type uR} {S : Type uS} {A : Type uA} {B : Type uB}
+  [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B] [Algebra R B] [CommSemiring S] [Algebra S A]
+  [SMulCommClass R S A] : A →ₐ[S] TensorProduct R A B
+TensorProduct.map.{u_1, u_2, u_7, u_8, u_12, u_14} {R : Type u_1} {R₂ : Type u_2} [CommSemiring R] [CommSemiring R₂]
+  {σ₁₂ : R →+* R₂} {M : Type u_7} {N : Type u_8} {M₂ : Type u_12} {N₂ : Type u_14} [AddCommMonoid M] [AddCommMonoid N]
+  [AddCommMonoid M₂] [AddCommMonoid N₂] [Module R M] [Module R N] [Module R₂ M₂] [Module R₂ N₂] (f : M →ₛₗ[σ₁₂] M₂)
+  (g : N →ₛₗ[σ₁₂] N₂) : TensorProduct R M N →ₛₗ[σ₁₂] TensorProduct R₂ M₂ N₂
+TensorProduct.lift.{u_1, u_2, u_7, u_8, u_17} {R : Type u_1} {R₂ : Type u_2} [CommSemiring R] [CommSemiring R₂]
+  {σ₁₂ : R →+* R₂} {M : Type u_7} {N : Type u_8} {P₂ : Type u_17} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P₂]
+  [Module R M] [Module R N] [Module R₂ P₂] (f' : M →ₛₗ[σ₁₂] N →ₛₗ[σ₁₂] P₂) : TensorProduct R M N →ₛₗ[σ₁₂] P₂
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown constant `SymmetricPower.lift`
+SymmetricPower.tprod.{u, v} (R : Type u) {ι : Type u} [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R M] :
+  MultilinearMap R (fun x => M) (SymmetricPower R ι M)
+Submitted.lean:92:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.isInternal`
+Submitted.lean:93:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.GradedAlgebra`
+SymmetricAlgebra.equivMvPolynomial.{uκ, uR, uM} {κ : Type uκ} {R : Type uR} {M : Type uM} [CommSemiring R]
+  [AddCommMonoid M] [Module R M] (b : Module.Basis κ R M) : SymmetricAlgebra R M ≃ₐ[R] MvPolynomial κ R
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff_prod`
+[exit 1]

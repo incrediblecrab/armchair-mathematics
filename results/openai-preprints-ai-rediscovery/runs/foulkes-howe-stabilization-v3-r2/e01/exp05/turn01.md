@@ -1,0 +1,36 @@
+```lean
+#check Matrix.vandermonde
+#check Matrix.det_vandermonde
+#check Matrix.vandermonde_mulVec
+#check Matrix.inv_mul_of_invertible
+#check Matrix.nonsing_inv_mul
+#check Matrix.mulVec_mulVec
+#check Matrix.mulVec
+#check Matrix.mul_apply
+#check Matrix.isUnit_iff_isUnit_det
+#check Matrix.vandermonde_apply
+#check LinearMap.lsum
+#check Finset.exists_subset_card_eq
+#check Finset.equivFin
+#check Fintype.equivFinOfCardEq
+#check Submodule.sum_mem
+#check Finset.prod_update_of_mem
+#check Finset.prod_erase_mul
+#check Function.update_self
+#check Function.update_of_ne
+#check Equiv.prod_comp
+#check Equiv.swap_apply_self
+#check Finset.card_biUnion_le
+#check Finset.card_compl
+#check Finset.ssubset_iff_subset_ne
+#check Finset.card_lt_card
+#check Finset.exists_max_image
+#check Finset.card_image_iff
+#check Finset.card_image_le
+#check Finset.card_image_of_injOn
+#check Finset.one_lt_card
+#check Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+#check Finset.image_erase_subset
+#check Finset.induction_on
+#check Submodule.span_induction
+```

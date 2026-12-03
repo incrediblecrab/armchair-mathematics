@@ -1,0 +1,72 @@
+Submitted.lean:62:45: error: unexpected token 'private'; expected ')', ',' or ':'
+MultilinearMap.codRestrict.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) (p : Submodule R M₂) (h : ∀ (v : (i : ι) → M₁ i), f v ∈ p) : MultilinearMap R M₁ ↥p
+PiTensorProduct.singleAlgHom.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) :
+  A i →ₐ[R] PiTensorProduct R fun i => A i
+PiTensorProduct.singleAlgHom_apply.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) (a : A i) :
+  (PiTensorProduct.singleAlgHom i) a = (PiTensorProduct.tprod R) ((MonoidHom.mulSingle A i) a)
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.single`
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_update`
+PiTensorProduct.lift.tprod.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E]
+  {φ : MultilinearMap R s E} (f : (i : ι) → s i) : (PiTensorProduct.lift φ) ((PiTensorProduct.tprod R) f) = φ f
+Submitted.lean:92:28: error(lean.invalidField): Invalid field `tprod_apply`: The environment does not contain `LinearEquiv.tprod_apply`, so it is not possible to project the field `tprod_apply` from an expression
+  PiTensorProduct.lift
+of type
+  MultilinearMap ?m.2 ?m.4 ?m.7 ≃ₗ[?m.2] (PiTensorProduct ?m.2 fun i => ?m.4 i) →ₗ[?m.2] ?m.7
+PiTensorProduct.lift_tprod.{u_1, u_4, u_7} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] :
+  PiTensorProduct.lift (PiTensorProduct.tprod R) = LinearMap.id
+PiTensorProduct.tprod_prod.{u_1, u_3, u_4, u_5} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → CommSemiring (A i)] [(i : ι) → Algebra R (A i)] {κ : Type u_5} (s : Finset κ) (x : κ → (i : ι) → A i) :
+  (PiTensorProduct.tprod R) (∏ k ∈ s, x k) = ∏ k ∈ s, (PiTensorProduct.tprod R) (x k)
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.prod_tprod`
+Equiv.Perm.sum_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∑ x ∈ s, f (σ x) = ∑ x ∈ s, f x
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Submitted.lean:99:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_subtype`
+Fintype.sum_subtype_add_sum_subtype.{u_4, u_7} {M : Type u_4} {ι : Type u_7} [Fintype ι] [AddCommMonoid M]
+  (p : ι → Prop) (f : ι → M) [DecidablePred p] : ∑ i, f ↑i + ∑ i, f ↑i = ∑ i, f i
+Finite.injective_iff_surjective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Injective f ↔ Function.Surjective f
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+MvPolynomial.lcoeff_apply.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (p : MvPolynomial σ R) :
+  (MvPolynomial.lcoeff R m) p = MvPolynomial.coeff m p
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (MvPolynomial.monomial s) a * (MvPolynomial.monomial s') b = (MvPolynomial.monomial (s + s')) (a * b)
+MvPolynomial.monomial_sum_one.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {α : Type u_2} (s : Finset α)
+  (f : α → σ →₀ ℕ) : (MvPolynomial.monomial (∑ i ∈ s, f i)) 1 = ∏ i ∈ s, (MvPolynomial.monomial (f i)) 1
+Submitted.lean:106:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.prod_monomial`
+Finsupp.single_apply.{u_1, u_5} {α : Type u_1} {M : Type u_5} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (fun₀ | a => b) a' = if a = a' then b else 0
+Finset.prod_pi_mulSingle.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [DecidableEq ι] [(a : ι) → CommMonoid (M a)]
+  (a : ι) (f : (a : ι) → M a) (s : Finset ι) : ∏ a' ∈ s, Pi.mulSingle a' (f a') a = if a ∈ s then f a else 1
+Finset.univ_pi_univ.{u_3, u_4} {α : Type u_3} {β : α → Type u_4} [DecidableEq α] [Fintype α] [(a : α) → Fintype (β a)] :
+  (Finset.univ.pi fun a => Finset.univ) = Finset.univ
+MultilinearMap.compLinearMap_apply.{uR, uι, v₁, v₁', v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁}
+  {M₁' : ι → Type v₁'} {M₂ : Type v₂} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂]
+  [(i : ι) → Module R (M₁ i)] [Module R M₂] [(i : ι) → AddCommMonoid (M₁' i)] [(i : ι) → Module R (M₁' i)]
+  (g : MultilinearMap R M₁' M₂) (f : (i : ι) → M₁ i →ₗ[R] M₁' i) (m : (i : ι) → M₁ i) :
+  (g.compLinearMap f) m = g fun i => (f i) (m i)
+LinearMap.compMultilinearMap.{uR, uι, v₁, v₂, v₃} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  {M₃ : Type v₃} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [AddCommMonoid M₃]
+  [(i : ι) → Module R (M₁ i)] [Module R M₂] [Module R M₃] (g : M₂ →ₗ[R] M₃) (f : MultilinearMap R M₁ M₂) :
+  MultilinearMap R M₁ M₃
+Finset.prod_ite_eq.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if a = x then b x else 1) = if a ∈ s then b a else 1
+Finset.prod_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Submitted.lean:115:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.card_perm`
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+Fintype.card_fun.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [Fintype α] [Fintype β] :
+  Fintype.card (α → β) = Fintype.card β ^ Fintype.card α
+[exit 1]

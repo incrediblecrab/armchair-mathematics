@@ -1,0 +1,84 @@
+Submitted.lean:107:33: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.198
+has type
+  ?m.195.1 ∈ ?m.190 ∧ ?m.195.2 ∈ ?m.191 ∧ ?m.195.1 + ?m.195.2 = ?m.194
+but is expected to have type
+  q.1 + q.2 = m
+Submitted.lean:107:60: error: Application type mismatch: The argument
+  hqsum
+has type
+  q ∈ Finset.HasAntidiagonal.antidiagonal m
+but is expected to have type
+  ?m.195 ∈ Finset.antidiagonal ?m.192 ?m.193 ?m.194
+in the application
+  Finset.mem_antidiagonal.mp hqsum
+Try this:
+  [apply] exact Module.Projective.exists_dual_eq_one ℂ hne
+Submitted.lean:127:51: error: Type mismatch: After simplification, term
+  h t
+ has type
+  ∑ k ∈ s, t ^ k • f k ∈ S
+but is expected to have type
+  ∑ x ∈ s, t ^ x • Submodule.Quotient.mk (f x) = 0
+Submitted.lean:129:17: warning: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+Submitted.lean:132:14: warning: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+Submitted.lean:116:15: error: unsolved goals
+R : Type u_1
+inst✝¹ : AddCommGroup R
+inst✝ : Module ℂ R
+S : Submodule ℂ R
+s : Finset ℕ
+f : ℕ → R
+h : ∀ (t : ℂ), ∑ k ∈ s, t ^ k • f k ∈ S
+n : ℕ
+hn : n ∈ s
+hnot : f n ∉ S
+hne : S.mkQ (f n) ≠ 0
+φ : Module.Dual ℂ (R ⧸ S)
+hφ : φ (S.mkQ (f n)) = 1
+g : R →ₗ[ℂ] ℂ := φ ∘ₗ S.mkQ
+p : Polynomial ℂ := ∑ k ∈ s, (Polynomial.monomial k) (g (f k))
+hp : p = 0
+hc : p.coeff n = Polynomial.coeff 0 n
+hzero : φ (Submodule.Quotient.mk (f n)) = 0
+⊢ False
+Submitted.lean:134:8: warning: This simp argument is unused:
+  hφ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hzero
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.esymm.{u_5, u_6} (σ : Type u_5) (R : Type u_6) [CommSemiring R] [Fintype σ] (n : ℕ) : MvPolynomial σ R
+MvPolynomial.mul_esymm_eq_sum.{u_1, u_2} (σ : Type u_1) [Fintype σ] (R : Type u_2) [CommRing R] (k : ℕ) :
+  ↑k * MvPolynomial.esymm σ R k =
+    (-1) ^ (k + 1) *
+      ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 < k,
+        (-1) ^ a.1 * MvPolynomial.esymm σ R a.1 * MvPolynomial.psum σ R a.2
+Submitted.lean:138:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.mul_esymm_eq_psum_add_sum`
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq κ] (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s with g i ∈ t, f i
+Finset.prod_sdiff.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} [DecidableEq ι]
+  (h : s₁ ⊆ s₂) : (∏ x ∈ s₂ \ s₁, f x) * ∏ x ∈ s₁, f x = ∏ x ∈ s₂, f x
+Finset.prod_sdiff_eq_div.{u_1, u_3} {ι : Type u_1} {G : Type u_3} {s₁ s₂ : Finset ι} [CommGroup G] [DecidableEq ι]
+  {f : ι → G} (h : s₁ ⊆ s₂) : ∏ x ∈ s₂ \ s₁, f x = (∏ x ∈ s₂, f x) / ∏ x ∈ s₁, f x
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.prod_attach.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → M) :
+  ∏ x ∈ s.attach, f ↑x = ∏ x ∈ s, f x
+Finset.prod_pow.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] (s : Finset ι) (n : ℕ) (f : ι → M) :
+  ∏ x ∈ s, f x ^ n = (∏ x ∈ s, f x) ^ n
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : Polynomial R}
+  (ext : ∀ (r : R), Polynomial.eval r p = Polynomial.eval r q) : p = q
+exists_dual_vector.{u, v} (𝕜 : Type v) [RCLike 𝕜] {E : Type u} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] (x : E)
+  (h : ‖x‖ ≠ 0) : ∃ g, ‖g‖ = 1 ∧ g x = ↑‖x‖
+Submitted.lean:149:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.ext_of_diag`
+Submodule.Quotient.mk_eq_zero.{u_1, u_2} {R : Type u_1} {M : Type u_2} {x : M} [Ring R] [AddCommGroup M] [Module R M]
+  (p : Submodule R M) : Submodule.Quotient.mk x = 0 ↔ x ∈ p
+[exit 1]

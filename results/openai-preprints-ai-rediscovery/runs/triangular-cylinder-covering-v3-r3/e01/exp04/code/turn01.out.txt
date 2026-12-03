@@ -1,0 +1,36 @@
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+MeasureTheory.Measure.hausdorffMeasure.{u_2} {X : Type u_2} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℝ) : Measure X
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_image_le`
+LipschitzWith.hausdorffMeasure_image_le.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {K : NNReal} {f : X → Y} (h : LipschitzWith K f)
+  {d : ℝ} (hd : 0 ≤ d) (s : Set X) : μH[d] (f '' s) ≤ ↑K ^ d * μH[d] s
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.Lebesgue.eq_smul`
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.IsAddHaar`
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.addHaar_image_eq_smul`
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `LinearEquiv.map_addHaar`
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown constant `LinearEquiv.addHaar_image`
+MeasureTheory.Measure.addHaar_image_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E →ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f '' s) = ENNReal.ofReal |LinearMap.det f| * μ s
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measurePreserving_euclideanHausdorffMeasure`
+Submitted.lean:55:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measure_iUnion_fintype_le`
+Submitted.lean:56:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measure_biUnion_finset_le`
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown identifier `RealInnerProductSpace.orthogonalProjection`
+inner_self_eq_norm_sq_to_K.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x : E) : inner 𝕜 x x = ↑‖x‖ ^ 2
+Convex.midpoint_mem.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+  [AddCommGroup E] [Module 𝕜 E] [Invertible 2] {s : Set E} {x y : E} (h : Convex 𝕜 s) (hx : x ∈ s) (hy : y ∈ s) :
+  midpoint 𝕜 x y ∈ s
+AffineMap.image_convexHull.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Ring 𝕜] [PartialOrder 𝕜]
+  [AddCommGroup E] [AddCommGroup F] [Module 𝕜 E] [Module 𝕜 F] (f : E →ᵃ[𝕜] F) (s : Set E) :
+  ⇑f '' (convexHull 𝕜) s = (convexHull 𝕜) (⇑f '' s)
+Submitted.lean:61:7: error(lean.unknownIdentifier): Unknown identifier `ConvexHull`
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+[exit 1]

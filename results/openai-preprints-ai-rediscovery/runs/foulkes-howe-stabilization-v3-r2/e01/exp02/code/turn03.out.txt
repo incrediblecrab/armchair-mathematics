@@ -1,0 +1,125 @@
+Submitted.lean:50:43: error: unexpected token 'theorem'; expected ')', ',' or ':'
+Submitted.lean:59:53: error(lean.unknownIdentifier): Unknown constant `Set.image_range`
+Submitted.lean:56:58: error: unsolved goals
+n : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+⊢ Submodule.span ℂ (⇑(symPowSubmodule n V).subtype '' Set.range (symMonomial n V)) = symPowSubmodule n V
+Submitted.lean:110:16: warning: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+Submitted.lean:119:48: error(lean.unknownIdentifier): Unknown constant `Finset.prod_smul_distrib`
+Submitted.lean:123:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.279 ?m.276 = Finset.sum ?m.279 ?m.277
+with the goal
+  out (∏ x, (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v x (σ i))) =
+    (↑a.factorial ^ b)⁻¹ • ∑ σ, symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.279, ?m.276 x = ?m.277 x) → Finset.sum ?m.279 ?m.276 = Finset.sum ?m.279 ?m.277
+
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+q : SymPow a V →ₗ[ℂ] RowT a V
+hq :
+  ∀ (v : Fin a → V),
+    q (symMonomial a V v) =
+      (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v (σ i))
+p : Submodule ℂ (SymmetricAlgebra ℂ V) := symPowSubmodule b V
+r : Submodule ℂ (SymmetricAlgebra ℂ V)
+hr : IsCompl p r
+proj : SymmetricAlgebra ℂ V →ₗ[ℂ] ↥p := p.linearProjOfIsCompl r hr
+out : RowT a V →ₗ[ℂ] SymPow a (SymPow b V) := PiTensorProduct.lift ((monoML a (SymPow b V)).compLinearMap fun x => proj)
+μ : ↥(symPowSubmodule b (SymPow a V)) →ₗ[ℂ] SymPow a (SymPow b V) :=
+  out ∘ₗ (SymmetricAlgebra.lift q).toLinearMap ∘ₗ (symPowSubmodule b (SymPow a V)).subtype
+v : Fin b → Fin a → V
+⊢ out (∏ x, (↑a.factorial)⁻¹ • ∑ σ, (PiTensorProduct.tprod ℂ) fun i => (SymmetricAlgebra.ι ℂ V) (v x (σ i))) =
+    (↑a.factorial ^ b)⁻¹ • ∑ σ, symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)
+Submitted.lean:119:74: warning: This simp argument is unused:
+  Finset.prod_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.card_univ, Fintype.card_fin,
+    Fintype.prod_sum, map_smul, map_sum, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:4: warning: This simp argument is unused:
+  Finset.card_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Fintype.card_fin,
+    Fintype.prod_sum, map_smul, map_sum, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:22: warning: This simp argument is unused:
+  Fintype.card_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.prod_sum, map_smul, map_sum, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:40: warning: This simp argument is unused:
+  Fintype.prod_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin, map_smul, map_sum, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:58: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin, Fintype.prod_sum, map_sum, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:68: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin, Fintype.prod_sum, map_smul, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:120:77: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [SymmetricAlgebra.lift_ι_apply, hq, Finset.prod_smul_distrib, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin, Fintype.prod_sum, map_smul, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.lcoeff.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) : MvPolynomial σ R →ₗ[R] R
+Submitted.lean:133:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.lmonomial`
+Submitted.lean:134:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_one`
+MvPolynomial.monomial_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s : σ →₀ ℕ} :
+  (MvPolynomial.monomial s) 0 = 0
+Finsupp.single_apply.{u_1, u_5} {α : Type u_1} {M : Type u_5} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (fun₀ | a => b) a' = if a = a' then b else 0
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_subtype`
+Finset.sum_subtype.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {p : ι → Prop} {F : Fintype (Subtype p)}
+  (s : Finset ι) (h : ∀ (x : ι), x ∈ s ↔ p x) (f : ι → M) : ∑ a ∈ s, f a = ∑ a, f ↑a
+Finset.sum_dite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f : p → ι → M) (g : ¬p → ι → M) :
+  (∑ x ∈ s, if h : p then f h x else g h x) = if h : p then ∑ x ∈ s, f h x else ∑ x ∈ s, g h x
+Finset.sum_bij_ne_zero.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → f a ≠ 0 → κ)
+  (hi : ∀ (a : ι) (h₁ : a ∈ s) (h₂ : f a ≠ 0), i a h₁ h₂ ∈ t)
+  (i_inj :
+    ∀ (a₁ : ι) (h₁₁ : a₁ ∈ s) (h₁₂ : f a₁ ≠ 0) (a₂ : ι) (h₂₁ : a₂ ∈ s) (h₂₂ : f a₂ ≠ 0),
+      i a₁ h₁₁ h₁₂ = i a₂ h₂₁ h₂₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, g b ≠ 0 → ∃ a, ∃ (h₁ : a ∈ s) (h₂ : f a ≠ 0), i a h₁ h₂ = b)
+  (h : ∀ (a : ι) (h₁ : a ∈ s) (h₂ : f a ≠ 0), f a = g (i a h₁ h₂)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Equiv.ofBijective_apply.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) (a✝ : α) :
+  (Equiv.ofBijective f hf) a✝ = f a✝
+PiTensorProduct.singleAlgHom_apply.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) (a : A i) :
+  (PiTensorProduct.singleAlgHom i) a = (PiTensorProduct.tprod R) ((MonoidHom.mulSingle A i) a)
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_one`
+Submitted.lean:144:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.prod_singleAlgHom`
+Submitted.lean:145:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_smul_distrib`
+inv_pow.{u_1} {α : Type u_1} [DivisionMonoid α] (a : α) (n : ℕ) : a⁻¹ ^ n = (a ^ n)⁻¹
+[exit 1]

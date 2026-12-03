@@ -1,0 +1,78 @@
+Submitted.lean:107:30: error: failed to prove nonzeroness
+Submitted.lean:136:60: error: unsolved goals
+b : ℕ
+J N : Finset (Fin b)
+hd : Disjoint J N
+M : Type u_1
+inst✝ : CommMonoid M
+v : Fin b → M
+w : M
+g : { j // j ∉ J ∪ N } → M
+hw : ∀ j ∈ N, v j = w
+hg : ∀ (t : { j // j ∉ J ∪ N }), v ↑t = g t
+E : ↥(J ∪ N) ⊕ { a // a ∉ J ∪ N } ≃ Fin b := ⋯
+⊢ Fintype (Subtype (Membership.mem J))
+Submitted.lean:164:32: error: unsolved goals
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+x : Fin a → Fin b → V
+J S : Finset (Fin b)
+w : V
+hJS : Disjoint J S
+hcard : (a - 1) * J.card ≤ S.card
+hc : ∀ j ∉ J, ∀ (i i' : Fin a), x i j = x i' j
+hw : ∀ j ∈ S, ∀ (i : Fin a), x i j = w
+N : Finset (Fin b)
+hNS : N ⊆ S
+hN : N.card = (a - 1) * J.card
+hd : Disjoint J N
+d : ℕ := a * J.card
+L : Fin d ≃ Fin a × ↥J := Fintype.equivOfCardEq ⋯
+h : 1 + (a - 1) = a
+⊢ J.card + (a - 1) * J.card = a * J.card
+Submitted.lean:170:53: error: unsolved goals
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+ha : 2 ≤ a
+x : Fin a → Fin b → V
+J S : Finset (Fin b)
+w : V
+hJS : Disjoint J S
+hcard : (a - 1) * J.card ≤ S.card
+hc : ∀ j ∉ J, ∀ (i i' : Fin a), x i j = x i' j
+hw : ∀ j ∈ S, ∀ (i : Fin a), x i j = w
+N : Finset (Fin b)
+hNS : N ⊆ S
+hN : N.card = (a - 1) * J.card
+hd : Disjoint J N
+d : ℕ := a * J.card
+L : Fin d ≃ Fin a × ↥J := Fintype.equivOfCardEq ⋯
+hK : (J ∪ N).card = d
+⊢ d = Fintype.card { x // x ∈ J ∨ x ∈ N }
+Submitted.lean:169:18: warning: This simp argument is unused:
+  Nat.add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, Nat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:169:31: warning: This simp argument is unused:
+  Nat.one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, Nat.add_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:170:62: warning: This simp argument is unused:
+  hK
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

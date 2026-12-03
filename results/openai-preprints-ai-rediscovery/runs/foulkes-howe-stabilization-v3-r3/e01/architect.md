@@ -1,0 +1,42 @@
+{
+  "direction": "P",
+  "overview": "Blueprint with k = 5, not a compiled proof. Work with a rows of a polynomial variables. The key is to separate two bounds: a fixed frame of a² vectors lets one remove common factors until the residual row degree is a²; a residual symmetric row polynomial of degree d can be handled once (a−1)d copies of any one common factor are available. Pigeonholing the removed factors then gives the threshold a⁵.",
+  "lemmas": [
+    {
+      "name": "canonical_existsUnique",
+      "lean_statement": "theorem canonical_existsUnique (a b : ℕ) (V : Type u) [AddCommGroup V] [Module ℂ V]\n    [FiniteDimensional ℂ V] :\n    ∃! μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V),\n      IsCanonicalMap a b V μ",
+      "informal_proof": "Choose a basis of V. The symmetric algebra in basis coordinates is a polynomial algebra, by the mutually inverse maps sending basis vectors to variables and variables to basis vectors. Under these maps the defining span for SymPow n has basis the monomials of total degree n: expand products of linear forms for one inclusion, and use products of basis vectors for the other. Applying this twice gives a basis of the source indexed by multisets of b degree-a basis monomials. Define μ on each such basis element by canonicalFormula on an enumeration. Permuting entries within a row reindexes the permutation sum; permuting rows reindexes the sum and the inner products. Thus the value is independent of enumeration. Both sides of the canonicality identity are multilinear in the ab entries, so agreement on basis entries gives agreement everywhere. Canonicality prescribes every basis value, giving uniqueness.",
+      "hardest": false
+    },
+    {
+      "name": "surjective_of_diagonal_span",
+      "lean_statement": "theorem surjective_of_diagonal_span (a b : ℕ)\n    (h :\n      let L (i : Fin a) (w : Fin a → ℂ) : MvPolynomial (Fin a × Fin a) ℂ :=\n        ∑ t : Fin a, MvPolynomial.C (w t) * MvPolynomial.X (i, t)\n      let N (w : Fin a → ℂ) := ∏ i : Fin a, L i w\n      (∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a,\n          (MvPolynomial.X (i, σ i) : MvPolynomial (Fin a × Fin a) ℂ) ^ b) ∈\n        Submodule.span ℂ (Set.range (fun w : Fin b → Fin a → ℂ =>\n          ∏ j : Fin b, N (w j))))\n    (V : Type u) [AddCommGroup V] [Module ℂ V]\n    (μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V))\n    (hμ : IsCanonicalMap a b V μ) : Function.Surjective μ",
+      "informal_proof": "First use W = ℂᵃ. Embed SymPow a (SymPow b W) linearly into the row polynomial ring by sending a product of b-forms p₁,…,pₐ to the permutation average of ∏ᵢ p_{σ(i)}(Xᵢ). This is injective: on the multiset monomial basis the images have nonempty disjoint monomial supports, with positive rational coefficients. The product of the b-th powers of the a distinct basis vectors maps to the diagonal sum in h divided by a!. The outer a-th power of the split form ∏ⱼ wⱼ maps to ∏ⱼ N(wⱼ). Thus h expresses the former vector as a linear combination of such split powers. Substitute arbitrary vectors vᵢ of V for the basis of W, using the induced symmetric-algebra maps restricted to the defining spans. Each specialized split power is in the range of μ: apply hμ to rows constant in their a entries, so all (a!)ᵇ summands coincide and the normalization cancels. Products of the vᵢᵇ span the target, since polarization in characteristic zero expresses every inner degree-b monomial as a linear combination of pure b-th powers.",
+      "hardest": false
+    },
+    {
+      "name": "exists_row_peeling_frame",
+      "lean_statement": "theorem exists_row_peeling_frame (a : ℕ) (ha : 2 ≤ a) :\n    let L (i : Fin a) (w : Fin a → ℂ) : MvPolynomial (Fin a × Fin a) ℂ :=\n      ∑ t : Fin a, MvPolynomial.C (w t) * MvPolynomial.X (i, t)\n    let N (w : Fin a → ℂ) := ∏ i : Fin a, L i w\n    let T (m : ℕ) (v : Fin a → Fin m → Fin a → ℂ) :=\n      ∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a, ∏ j : Fin m, L i (v (σ i) j)\n    ∃ w : Fin (a ^ 2) → Fin a → ℂ, ∀ (m : ℕ), a ^ 2 ≤ m →\n      ∀ v : Fin a → Fin (m + 1) → Fin a → ℂ,\n        T (m + 1) v ∈ Submodule.span ℂ (Set.range (fun q :\n          Fin (a ^ 2) × (Fin a → Fin m → Fin a → ℂ) =>\n          N (w q.1) * T m q.2))",
+      "informal_proof": "Put D = a² and choose wₛ = (1,s,…,s^{a−1}) at D distinct complex scalars. Any a frame vectors span by Vandermonde. Before taking the permutation sum, expand the first D−a+1 factors of each row into products of distinct frame vectors. This needs only successive linear expansion: before each choice at least a unused frame vectors remain, so the next vector is a linear combination of unused ones. In every expanded term each row misses at most a−1 frame indices. Since a(a−1) < D, some index s occurs in every row. Remove one such occurrence per row to factor out N(wₛ), leaving m factors per row. Now sum over row permutations: N(wₛ) is fixed, and each residual product becomes a T m.",
+      "hardest": false
+    },
+    {
+      "name": "padded_row_orbit_mem",
+      "lean_statement": "theorem padded_row_orbit_mem (a d : ℕ) (ha : 2 ≤ a) (z : Fin a → ℂ)\n    (v : Fin a → Fin d → Fin a → ℂ) :\n    let L (i : Fin a) (w : Fin a → ℂ) : MvPolynomial (Fin a × Fin a) ℂ :=\n      ∑ t : Fin a, MvPolynomial.C (w t) * MvPolynomial.X (i, t)\n    let N (w : Fin a → ℂ) := ∏ i : Fin a, L i w\n    N z ^ ((a - 1) * d) *\n        (∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a, ∏ j : Fin d, L i (v (σ i) j)) ∈\n      Submodule.span ℂ (Set.range (fun w : Fin (a * d) → Fin a → ℂ =>\n        ∏ j : Fin (a * d), N (w j)))",
+      "informal_proof": "Write Sₘ for the span of products of m norms N(w); bilinearity gives Sᵣ Sₛ ⊆ Sᵣ₊ₛ. Set Aᵢ(y) = Lᵢ(y) ∏_{k≠i} Lₖ(z). For 1 ≤ r ≤ a the elementary symmetric polynomial eᵣ in the Aᵢ(y) equals N(z)^{r−1} times the coefficient of tʳ in N(z+t y), by subset expansion. That coefficient belongs to S₁ by interpolation at a+1 distinct complex scalars. Hence eᵣ belongs to Sᵣ. Newton's identities, inducting on m, now put the power sum ∑ᵢ Aᵢ(y)ᵐ in Sₘ for every m; for m=0 it is a scalar. Polarize in y to obtain ∑ᵢ ∏ₛ Aᵢ(yₛ) ∈ Sₘ for any list of m arguments: take the alternating subset sum of the power sums evaluated at subset sums and divide by m!. Finally sum ∏_{r,j} A_{f(r)}(v(r,j)) over injective assignments f of the a row labels to the a rows. Inclusion-exclusion on collisions expresses this as a signed sum over sets of imposed equalities. For each such set, the unrestricted assignment sum factors over its connected components B into mixed power sums with |B|d arguments. Their product lies in Sₐd. The injective assignments are exactly permutations; in each term every row contributes Lᵢ(z) precisely (a−1)d times. This gives exactly the polynomial in the statement, without dividing by N(z).",
+      "hardest": true
+    },
+    {
+      "name": "diagonal_span_of_large",
+      "lean_statement": "theorem diagonal_span_of_large (a b : ℕ) (ha : 2 ≤ a) (hb : a ^ 5 ≤ b) :\n    let L (i : Fin a) (w : Fin a → ℂ) : MvPolynomial (Fin a × Fin a) ℂ :=\n      ∑ t : Fin a, MvPolynomial.C (w t) * MvPolynomial.X (i, t)\n    let N (w : Fin a → ℂ) := ∏ i : Fin a, L i w\n    (∑ σ : Equiv.Perm (Fin a), ∏ i : Fin a,\n        (MvPolynomial.X (i, σ i) : MvPolynomial (Fin a × Fin a) ℂ) ^ b) ∈\n      Submodule.span ℂ (Set.range (fun w : Fin b → Fin a → ℂ =>\n        ∏ j : Fin b, N (w j)))",
+      "informal_proof": "Take D = a². Iterating exists_row_peeling_frame down to degree D expresses each T b as a linear combination of terms consisting of b−D frame norms times one T D. Formally, induct on b−D using span induction and linearity of multiplication. Since b ≥ a⁵ ≥ D + D·((a−1)D), one of the D frame indices occurs at least (a−1)D times in each term. Group that many equal norms with T D and apply padded_row_orbit_mem to put the group in SₐD. Multiplying by the remaining b−aD norms puts the whole term in S_b. Specialize the vector in slot (r,j) to the r-th coordinate basis vector, independent of j; T b then simplifies to the displayed diagonal sum.",
+      "hardest": false
+    },
+    {
+      "name": "answer_P",
+      "lean_statement": "theorem answer_P : P.{u} := by\n  refine ⟨5, ?_⟩\n  intro V instA instM instF a b ha hb\n  obtain ⟨μ, hμ, hu⟩ := canonical_existsUnique a b V\n  exact ⟨μ, hμ, surjective_of_diagonal_span a b\n    (diagonal_span_of_large a b ha (by omega)) V μ hμ, hu⟩",
+      "informal_proof": "Use k = 5. The bound in P implies a⁵ ≤ b, so the diagonal-span criterion gives surjectivity of the unique canonical map.",
+      "hardest": false
+    }
+  ]
+}

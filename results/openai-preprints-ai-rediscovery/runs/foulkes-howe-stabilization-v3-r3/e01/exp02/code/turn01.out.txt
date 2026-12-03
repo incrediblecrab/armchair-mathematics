@@ -1,0 +1,70 @@
+PiTensorProduct.{u_1, u_4, u_7} {ι : Type u_1} (R : Type u_4) [CommSemiring R] (s : ι → Type u_7)
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] : Type (max (max u_1 u_4) u_7)
+PiTensorProduct.lift.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E] :
+  MultilinearMap R s E ≃ₗ[R] (PiTensorProduct R fun i => s i) →ₗ[R] E
+PiTensorProduct.tprod.{u_1, u_4, u_7} {ι : Type u_1} (R : Type u_4) [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] : MultilinearMap R s (PiTensorProduct R fun i => s i)
+PiTensorProduct.tprod_mul_tprod.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → NonUnitalNonAssocSemiring (A i)] [(i : ι) → Module R (A i)] [∀ (i : ι), SMulCommClass R (A i) (A i)]
+  [∀ (i : ι), IsScalarTower R (A i) (A i)] (x y : (i : ι) → A i) :
+  (PiTensorProduct.tprod R) x * (PiTensorProduct.tprod R) y = (PiTensorProduct.tprod R) (x * y)
+PiTensorProduct.singleAlgHom.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) :
+  A i →ₐ[R] PiTensorProduct R fun i => A i
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.includeRight`
+Submitted.lean:52:7: error: Invalid field notation: Function `Function.algebra` does not have a usable parameter of type `Function` for which to substitute `PiTensorProduct`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+Submitted.lean:53:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.prod_tprod`
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `TensorProduct.includeLeft`
+MultilinearMap.mkPiAlgebra.{uR, uι, u_1} (R : Type uR) (ι : Type uι) [CommSemiring R] (A : Type u_1) [CommSemiring A]
+  [Algebra R A] [Fintype ι] : MultilinearMap R (fun x => A) A
+MultilinearMap.mkPiAlgebra_apply.{uR, uι, u_1} {R : Type uR} {ι : Type uι} [CommSemiring R] {A : Type u_1}
+  [CommSemiring A] [Algebra R A] [Fintype ι] (m : ι → A) : (MultilinearMap.mkPiAlgebra R ι A) m = ∏ i, m i
+MultilinearMap.compLinearMap.{uR, uι, v₁, v₁', v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₁' : ι → Type v₁'}
+  {M₂ : Type v₂} [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)]
+  [Module R M₂] [(i : ι) → AddCommMonoid (M₁' i)] [(i : ι) → Module R (M₁' i)] (g : MultilinearMap R M₁' M₂)
+  (f : (i : ι) → M₁ i →ₗ[R] M₁' i) : MultilinearMap R M₁ M₂
+MultilinearMap.map_sum.{uR, uι, v₁, v₂, u_1} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) {α : ι → Type u_1} (g : (i : ι) → α i → M₁ i) [DecidableEq ι] [Fintype ι]
+  [(i : ι) → Fintype (α i)] : (f fun i => ∑ j, g i j) = ∑ r, f fun i => g i (r i)
+MultilinearMap.map_piecewise_add.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [DecidableEq ι] (m m' : (i : ι) → M₁ i) (t : Finset ι) :
+  f (t.piecewise (m + m') m') = ∑ s ∈ t.powerset, f (s.piecewise m m')
+Submodule.exists_isCompl.{u_3, u_4} {K : Type u_3} {V : Type u_4} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (p : Submodule K V) : ∃ q, IsCompl p q
+Submodule.linearProjOfIsCompl.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  (p q : Submodule R E) (h : IsCompl p q) : E →ₗ[R] ↥p
+Submodule.linearProjOfIsCompl_apply_left.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (h : IsCompl p q) (x : ↥p) : (p.projectionOnto q h) ↑x = x
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (MvPolynomial.aeval f) (MvPolynomial.C r) = (algebraMap R S₁) r
+MvPolynomial.aeval.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) : MvPolynomial σ R →ₐ[R] S₁
+LinearMap.range_eq_top.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}
+  [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} : f.range = ⊤ ↔ Function.Surjective ⇑f
+Submodule.span_induction.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {s : Set M} {p : (x : M) → x ∈ Submodule.span R s → Prop} (mem : ∀ (x : M) (h : x ∈ s), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : M) (hx : x ∈ Submodule.span R s) (hy : y ∈ Submodule.span R s), p x hx → p y hy → p (x + y) ⋯)
+  (smul : ∀ (a : R) (x : M) (hx : x ∈ Submodule.span R s), p x hx → p (a • x) ⋯) {x : M} (hx : x ∈ Submodule.span R s) :
+  p x hx
+Finset.prod_univ_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  [Fintype ι] (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ i, ∑ j ∈ t i, f i j = ∑ x ∈ Fintype.piFinset t, ∏ i, f i (x i)
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.ext_of_diag`
+MultilinearMap.sum_apply.{u_8, u_9, u_10, u_11} {F : Type u_8} {α : Type u_9} {β : Type u_10} {ι : Type u_11}
+  [FunLike F α β] [AddCommMonoid β] [AddCommMonoid F] [IsZeroApply F α β] [IsAddApply F α β] (s : Finset ι) (f : ι → F)
+  (x : α) : (∑ i ∈ s, f i) x = ∑ i ∈ s, (f i) x
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+Finset.sum_const.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (b : M) :
+  ∑ _x ∈ s, b = s.card • b
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+[exit 1]

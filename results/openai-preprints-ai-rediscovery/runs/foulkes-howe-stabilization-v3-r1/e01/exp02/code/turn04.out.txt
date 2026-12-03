@@ -1,0 +1,35 @@
+Submitted.lean:125:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.256, ?m.258 x + ∑ x ∈ ?m.256, ?m.259 x
+in the target expression
+  ∑ i, oTerm c i * oP a j = ∑ x, (oD j) (oTerm c x) + ∑ i, oFill c i j
+
+a d : ℕ
+c : Fin a → Option (Fin d)
+j : Fin d
+D : Derivation ℂ (ORing a d) (ORing a d) := oD j
+step :
+  ∀ (σ : Equiv.Perm (Fin a)),
+    oTerm c σ * oP a j = D (oTerm c σ) + ∑ i, if c i = none then oTerm (Function.update c i (some j)) σ else 0
+⊢ ∑ i, oTerm c i * oP a j = ∑ x, (oD j) (oTerm c x) + ∑ i, oFill c i j
+Submitted.lean:147:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulActionHomClass (Derivation ℂ (ORing a d) (ORing a d)) ℂ (ORing a d) (ORing a d)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:143:60: error: unsolved goals
+a d : ℕ
+j : Fin d
+c : Fin a → Option (Fin d) := fun x => none
+h : ↑a.factorial • oP a j = (oD j) (↑a.factorial • 1) + ∑ i, oFill c i j
+he : oCol c = ↑a.factorial • 1
+⊢ MulActionHomClass (Derivation ℂ (ORing a d) (ORing a d)) ℂ (ORing a d) (ORing a d)
+Submitted.lean:155:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  oCol c * oP a j - ∑ i, oFill c i j
+in the target expression
+  (oD j) (oCol c) ∈ oM a d * oM a d
+
+a d : ℕ
+c : Fin a → Option (Fin d)
+j : Fin d
+h : oCol c * oP a j = (oD j) (oCol c) + ∑ i, oFill c i j
+⊢ (oD j) (oCol c) ∈ oM a d * oM a d
+[exit 1]

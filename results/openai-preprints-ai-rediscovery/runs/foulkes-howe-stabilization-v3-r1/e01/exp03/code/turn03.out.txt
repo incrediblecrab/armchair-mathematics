@@ -1,0 +1,49 @@
+Submitted.lean:126:8: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.basisMonomials_apply`
+Submitted.lean:122:65: error: unsolved goals
+a d : ℕ
+M : Type u_1
+inst✝¹ : AddCommGroup M
+inst✝ : Module ℂ M
+F : (Fin a → Fin d → Option (Fin d)) → M
+hF : ∀ (f g : Fin a → Fin d → Option (Fin d)), padIndex f = padIndex g → F f = F g
+f : Fin a → Fin d → Option (Fin d)
+h : ∃ g, padIndex g = padIndex f
+⊢ (have B := MvPolynomial.basisMonomials (Fin a × Fin d) ℂ;
+      (B.constr ℂ) fun p => if h : ∃ f, padIndex f = p then F h.choose else 0)
+      ((MvPolynomial.monomial (padIndex f)) 1) =
+    F f
+Submitted.lean:177:74: error: unsolved goals
+a d : ℕ
+r : Fin d → Fin a
+s : Equiv.Perm (Fin a)
+h : Fin d
+a✝ : h ∈ Finset.univ
+⊢ MvPolynomial.X (s (r h), h) =
+    ∏ i,
+      match if i = s (r h) then some h else none with
+      | none => 1
+      | some j => MvPolynomial.X (i, j)
+Submitted.lean:182:8: warning: This simp argument is unused:
+  apply_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [padVar]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.basisMonomials.{u, v} (σ : Type u) (R : Type v) [CommSemiring R] :
+  Module.Basis (σ →₀ ℕ) R (MvPolynomial σ R)
+Submitted.lean:200:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.basisMonomials_apply`
+Submitted.lean:201:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.lsum`
+Submitted.lean:202:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.toFinsupp`
+Module.Basis.constr_basis.{u_7, u_10, u_11, u_12, u_13} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10}
+  {R : Type u_11} {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) [Module R M']
+  (S : Type u_13) [Semiring S] [Module S M'] [SMulCommClass R S M'] (f : ι → M') (i : ι) : ((b.constr S) f) (b i) = f i
+Equiv.piCongrLeft_symm_apply.{w, u_1, u_4} {α : Sort u_1} {β : Sort u_4} (P : β → Sort w) (e : α ≃ β)
+  (g : (b : β) → P b) (a : α) : (Equiv.piCongrLeft P e).symm g a = g (e a)
+Equiv.sumPiEquivProdPi_apply.{u_9, u_10, u_11} {ι : Type u_10} {ι' : Type u_11} (π : ι ⊕ ι' → Type u_9)
+  (f : (i : ι ⊕ ι') → π i) : (Equiv.sumPiEquivProdPi π) f = (fun i => f (Sum.inl i), fun i' => f (Sum.inr i'))
+Finset.card_union_of_disjoint.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] :
+  Disjoint s t → (s ∪ t).card = s.card + t.card
+Finset.disjoint_left.{u_2} {α : Type u_2} {s t : Finset α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+Finset.prod_const_one.{u_1, u_3} {ι : Type u_1} {M : Type u_3} {s : Finset ι} [CommMonoid M] : ∏ _x ∈ s, 1 = 1
+[exit 1]

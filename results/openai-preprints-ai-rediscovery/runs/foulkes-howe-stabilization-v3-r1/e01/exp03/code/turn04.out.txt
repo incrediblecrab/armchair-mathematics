@@ -1,0 +1,82 @@
+Submitted.lean:73:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (U → A)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:79:13: error: unsolved goals
+b d : ℕ
+U : Type u_1
+A : Type u_2
+M : Type u_3
+inst✝² : Fintype U
+inst✝¹ : Fintype A
+inst✝ : AddCommMonoid M
+e : Fin d ⊕ U ≃ Fin b
+T : (Fin d → A) → M
+E : (Fin b → A) ≃ (Fin d → A) × (U → A) :=
+  (Equiv.piCongrLeft (fun x => A) e).symm.trans (Equiv.sumPiEquivProdPi fun x => A)
+⊢ Fintype.card A ^ Fintype.card U • ∑ x, T x = sorry () • ∑ x, T x
+Submitted.lean:106:6: error(lean.unknownIdentifier): Unknown identifier `pad_restr_sum`
+Submitted.lean:87:27: error: unsolved goals
+a b d : ℕ
+U : Type u_1
+inst✝² : Fintype U
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+e : Fin d ⊕ U ≃ Fin b
+z : Option (Fin d) → V
+g : U → V
+μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V)
+hμ : IsCanonicalMap a b V μ
+C : Fin d → Fin a → Option (Fin d)
+A : Type := Equiv.Perm (Fin a)
+v : Fin b → Fin a → V := fun j => Sum.elim (fun h i => z (C h i)) (fun t x => g t) (e.symm j)
+T : (Fin d → A) → SymPow a (SymPow b V) := fun τ => padOut e z g fun i h => C h ((τ h) i)
+heq :
+  ∀ (σ : Fin b → A),
+    (symMonomial a (SymPow b V) fun i => symMonomial b V fun j => v j ((σ j) i)) = T fun h => σ (e (Sum.inl h))
+hcan : ((↑a.factorial ^ b)⁻¹ • ∑ x, T fun h => x (e (Sum.inl h))) ∈ μ.range
+⊢ (∑ τ, padOut e z g fun i h => C h ((τ h) i)) ∈ μ.range
+Submitted.lean:103:25: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:129:45: warning: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.card_erase_of_mem, ← pow_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:133:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:133:53: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:133:16: warning: Unused tactic linter: `simp [MvPolynomial.basisMonomials]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:133:53: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Equiv.sumCompl_apply_inl.{u_9} {α : Type u_9} {p : α → Prop} [DecidablePred p] (x : { a // p a }) :
+  (Equiv.sumCompl p) (Sum.inl x) = ↑x
+Equiv.sumCompl_apply_inr.{u_9} {α : Type u_9} {p : α → Prop} [DecidablePred p] (x : { a // ¬p a }) :
+  (Equiv.sumCompl p) (Sum.inr x) = ↑x
+Finset.prod_union.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} [DecidableEq ι]
+  (h : Disjoint s₁ s₂) : ∏ x ∈ s₁ ∪ s₂, f x = (∏ x ∈ s₁, f x) * ∏ x ∈ s₂, f x
+Finset.prod_attach.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → M) :
+  ∏ x ∈ s.attach, f ↑x = ∏ x ∈ s, f x
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Finset.disjoint_of_subset_right.{u_2} {α : Type u_2} {s t u : Finset α} (h : t ⊆ u) (d : Disjoint s u) : Disjoint s t
+Fintype.card_coe.{u_1} {α : Type u_1} (s : Finset α) [Fintype ↥s] : Fintype.card ↥s = s.card
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Submodule.span_le.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M}
+  {p : Submodule R M} : Submodule.span R s ≤ p ↔ s ⊆ ↑p
+[exit 1]

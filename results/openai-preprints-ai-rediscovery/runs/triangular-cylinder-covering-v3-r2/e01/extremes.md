@@ -1,0 +1,30 @@
+{
+  "reduction": "Neither Lean theorem is settled here. Analytically, a counterexample needs at least three linearly independent axes. To see this, suppose all axes are parallel to a plane and slice K parallel to it, over a height interval of length h and midpoint t₀. Let w_e(t) be the width of slice t in planar direction e, and g(t)=min_e w_e(t). Each w_e and also g are nonnegative and concave. The planar plank theorem gives totalArea ≥ ∫g: on each slice, approximate the measurable transverse sets of the cylinders from outside by open intervals, then use compactness to take a finite plank cover. Concavity gives ∫g ≥ h g(t₀)/2. Choosing e minimizing width at t₀ gives minShadowArea ≤ ∫w_e ≤ h g(t₀), proving the requested half bound in this regime. Independently, writing V=vol(K), D=diam(K), A=minShadowArea and S=totalArea, every cover satisfies V ≤ DS by integration along its axes. Thus failure also requires V < DA/2.",
+  "extreme_profiles": "The half bound is attained at every scale by the tetrahedron Kₙ joining a centered x-segment of length n at z=0 to a centered y-segment of length n at z=1. For n≥√2, D=n, V=n²/6 and A=n/2. Slice t is a rectangle of sides n(1−t) and nt. Cover the lower half by one x-cylinder and the upper half by one y-cylinder: S=n∫₀¹min(t,1−t)dt=n/4. This simultaneously realizes the tent profile for g and equality in the midpoint width estimate. Crucially, growing n does not turn equality into failure even if arbitrary tilted axes are added: the first certificate below rules that out for n≥2. The remaining tetrahedral target is therefore a genuinely three-directional cover, using non-edge axes, not simply a thinner version of the equality example.",
+  "families": [
+    {
+      "idea": "Rule out every cover improvement for the entire growing family Kₙ, n≥2, with one weighted ball.",
+      "why": "A measure of mass n/4 supported on Kₙ whose integral along every line is at most 1 certifies S≥n/4 for arbitrary Borel bases and arbitrary axes.",
+      "compute": "Take the ball centered at (0,0,1/2) of radius R=n/4, with density 1/(π√(R²−r²)) inside and zero outside, then restrict to Kₙ. Before restriction every secant line has integral 1. The lower x-cylinder base is the triangle in (y,t) with vertices (0,0),(±n/4,1/2). It lies in the projected ball disk since R≥1/2. Almost every x-line over this triangle retains its entire ball chord: its |x| is at most R, while the tetrahedral slice allows |x|≤n(1−t)/2. Thus the lower half has mass exactly the triangle area n/8. The upper half gives another n/8 by symmetry.",
+      "progress_signal": "This gives the exact optimum S=n/4 for all n≥2, not just its leading growth rate. At n=√2 the tetrahedron is regular and the base triangle no longer fits the certificate disk."
+    },
+    {
+      "idea": "Exclude covers using only edge directions on every tetrahedron, even with all six directions present.",
+      "why": "For a tetrahedron, A=3V/D: if L(u) is its longest u-chord, the projected set of fibers of length at least t is a translate of the shadow scaled by 1−t/L(u), by the barycentric inequalities for K∩(K−tu). Integrating gives shadowArea(u)=3V/L(u).",
+      "compute": "Give K density 1+1_O, where O is the central octahedron on which every barycentric coordinate is ≤1/2. Its weighted mass is 3V/2, since the four deleted corner tetrahedra each have volume V/8. On a line parallel to edge ij of length d, put s=λᵢ+λⱼ. The ordinary chord has length sd, and the part in O has length at most min(s,1−s)d. Hence the weighted line integral is at most d≤D. Integration over the bases gives DS≥3V/2.",
+      "progress_signal": "Any tetrahedral counterexample must spend positive base area on non-edge axes. Refining or repartitioning edge-parallel cylinders alone cannot beat half."
+    },
+    {
+      "idea": "Quantify the many-direction extreme by the concentration of fiber lengths.",
+      "why": "The crude volume bound loses the fact that a positive-area base cannot select only the longest fiber. This loss has a computable dependence on the number m of distinct directions.",
+      "compute": "Merge parallel cylinders and trim their bases to their shadows. Let fᵢ be the resulting fraction of shadow area. A cylinder captures at most 3fᵢ−2fᵢ^(3/2) of V: the decreasing rearrangement H(r) of chord length, parametrized by enclosed area fraction r², is concave by planar Brunn–Minkowski on its superlevel sets. Thus H(r)/(1−r) is nondecreasing, so the top f fraction captures no more mass than for the tent H(r)=1−r. Summing and applying Jensen yields S/A≥sₘ, where 3sₘ−2sₘ^(3/2)/√m=1 and 0<sₘ≤1.",
+      "progress_signal": "This gives s₂=1/2 and sₘ=1/3+2/(9√(3m))+O(1/m). Approaching 1/3 would require unboundedly many directions with individually vanishing shadow fractions; it is not necessary to take that limit merely to challenge 1/2."
+    },
+    {
+      "idea": "Resolve the remaining regular-tetrahedron profile through a convergent sequence of exact covering problems.",
+      "why": "It already attains half, but neither the thin-body ball certificate nor the six-edge certificate decides what off-edge axes can do.",
+      "compute": "Take nested tetrahedral subdivisions of mesh tending to zero and growing nested direction nets dense on the sphere. Assign each cell one net axis; for each axis charge the area of the union of the assigned projected triangles or quadrilaterals, computed by planar polygon overlay. Minimize the sum. Every assignment covers the whole tetrahedron, not just sampled points. Conversely, enlarge any finite measurable-base cover to relatively open bases with arbitrarily small extra area. A Lebesgue number then lets every sufficiently fine cell fit in one open cylinder; compact containment lets its axis be perturbed into the net.",
+      "progress_signal": "The mesh optima decrease to the actual infimum. For unit edge length, a single certified cost below 1/(4√2) would give a strict geometric counterexample to formalize. Values converging to that threshold from above would not prove P; ruling out this profile requires a lower bound uniform in the mesh."
+    }
+  ]
+}

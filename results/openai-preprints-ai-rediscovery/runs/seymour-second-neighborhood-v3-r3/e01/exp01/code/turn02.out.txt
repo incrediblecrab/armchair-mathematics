@@ -1,0 +1,65 @@
+Submitted.lean:54:12: error: Function expected at
+  restrictOff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `restrictOff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:55:58: error: Function expected at
+  lostVia
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `lostVia` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:58:35: error(lean.unknownIdentifier): Unknown identifier `first_map_off`
+Submitted.lean:56:45: error: unsolved goals
+x✝¹ : Sort u_1
+restrictOff : x✝¹
+x✝ : Sort u_2
+lostVia : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+S : Finset V
+v : { x // x ∉ S }
+hb : (secondNeighbors r ↑v).card ≤ (firstNeighbors r ↑v).card
+⊢ GoodAt sorry v ↔ gap r ↑v + (secondNeighbors r ↑v ∩ S).card + sorry ≤ (firstNeighbors r ↑v ∩ S).card
+Submitted.lean:73:50: error: Function expected at
+  lostVia
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  r
+
+Hint: The identifier `lostVia` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:79:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:80:36: error(lean.unknownIdentifier): Unknown identifier `offEmbedding`
+Submitted.lean:74:41: error: unsolved goals
+x✝ : Sort u_1
+lostVia : x✝
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+h : MinimalBad r
+S : Finset V
+x : V
+hx : x ∈ S
+y : V
+hy : y ∉ S
+W : Type := { z // z ∉ S }
+this : Nonempty W := Nonempty.intro ⟨y, hy⟩
+⊢ ∃ v ∉ S, gap r v + (secondNeighbors r v ∩ S).card + sorry ≤ (firstNeighbors r v ∩ S).card
+[exit 1]

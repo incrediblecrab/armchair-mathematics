@@ -1,0 +1,41 @@
+Submitted.lean:236:71: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+k : ℕ
+w : ℕ → ℕ
+f : (I → Bool) → Bool
+x : I → Bool
+F : Finset (Finset I)
+hv : ChPack k f x F
+ho : ChBest k w f F
+hw : ∀ (j r : ℕ), 0 < j → j < r → r ≤ k → w r < w j
+M : Finset (Finset I) := {B ∈ F | 1 < B.card}
+U : Finset I := M.biUnion fun B => B
+charge : I → Finset I → ℕ := fun i A => if i ∈ chOutside f x A then w A.card else 0
+step : ∀ B ∈ M, ∀ i ∈ B, w (B.card - 1) - w B.card ≤ ∑ A ∈ F, charge i A
+A : Finset I
+hA : A ∈ F
+hsub : {i ∈ U | i ∈ chOutside f x A} ⊆ chOutside f x A
+⊢ ↑{a ∈ U | a ∈ chOutside f x A}.card * w A.card = {a ∈ U | a ∈ chOutside f x A}.card * w A.card
+Submitted.lean:219:67: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:298:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

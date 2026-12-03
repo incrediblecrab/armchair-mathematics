@@ -1,0 +1,41 @@
+Submitted.lean:88:36: error: unsolved goals
+n : ℕ
+W : Type u
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+p : Submodule ℂ (SymPow n W)
+h : ∀ (x : W), (symMonomial n W fun x_1 => x) ∈ p
+v : Fin n → W
+A : Type u := SymmetricAlgebra ℂ W
+I : Type := Fin n
+Q : Submodule ℂ (SymmetricAlgebra ℂ W) := Submodule.map (symPowSubmodule n W).subtype p
+support : (I → I) → Finset I := fun g => Finset.image g Finset.univ
+term : (I → I) → A := fun g => ∏ i, (SymmetricAlgebra.ι ℂ W) (v (g i))
+C : Finset I → A := fun s => ∑ g with support g = s, term g
+s : Finset I
+hsum : ∑ j ∈ s, (SymmetricAlgebra.ι ℂ W) (v j) = ∑ j, if j ∈ s then (SymmetricAlgebra.ι ℂ W) (v j) else 0
+g : Fin n → I
+a✝ : g ∈ Finset.univ
+⊢ (∀ (i : Fin n), g i ∈ s) ↔ ∀ (x : I), g x ∈ s
+Submitted.lean:75:59: error: unsolved goals
+n : ℕ
+W : Type u
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℂ W
+p : Submodule ℂ (SymPow n W)
+h : ∀ (x : W), (symMonomial n W fun x_1 => x) ∈ p
+v : Fin n → W
+A : Type u := SymmetricAlgebra ℂ W
+I : Type := Fin n
+Q : Submodule ℂ (SymmetricAlgebra ℂ W) := Submodule.map (symPowSubmodule n W).subtype p
+support : (I → I) → Finset I := fun g => Finset.image g Finset.univ
+term : (I → I) → A := fun g => ∏ i, (SymmetricAlgebra.ι ℂ W) (v (g i))
+C : Finset I → A := fun s => ∑ g with support g = s, term g
+s : Finset I
+hsum : ∑ j ∈ s, (SymmetricAlgebra.ι ℂ W) (v j) = ∑ j, if j ∈ s then (SymmetricAlgebra.ι ℂ W) (v j) else 0
+g : Fin n → I
+a✝ : g ∈ Finset.univ
+hh : (∀ i ∈ Finset.univ, g i ∈ s) ↔ support g ∈ s.powerset
+⊢ (if support g ∈ s.powerset then ∏ i, (SymmetricAlgebra.ι ℂ W) (v (g i)) else 0) =
+    if support g ∈ s.powerset then ∏ i, (SymmetricAlgebra.ι ℂ W) (v (g i)) else 0
+[exit 1]

@@ -1,0 +1,32 @@
+```lean
+#check Matrix.vandermonde
+#check Matrix.det_vandermonde_ne_zero_iff
+#check Matrix.det_vandermonde
+#check Matrix.mulVec_surjective_iff_isUnit
+#check Matrix.vecMul_surjective_iff_isUnit
+#check Matrix.exists_mulVec_eq
+#check Matrix.vecMul
+#check Matrix.vecMul_mul
+#check Matrix.mul_nonsing_inv
+#check Matrix.nonsing_inv_mul
+#check Finset.exists_subset_card_eq
+#check Finset.card_compl
+#check Finset.card_biUnion_le
+#check Finset.equivFin
+#check Fintype.equivFinOfCardEq
+#check Fin.prod_univ_succAbove
+#check Fin.succAbove
+#check Finset.prod_erase_mul
+#check Equiv.prod_comp
+#check Submodule.sum_mem
+#check MvPolynomial.C_mul'
+#check MvPolynomial.smul_eq_C_mul
+#check Finset.sum_mul
+#check Finset.sum_comm
+#check Finset.prod_update_of_mem
+#check Finset.card_lt_card
+#check Finset.card_le_card_of_injOn
+#check Finset.card_image_of_injective
+#check Finset.card_le_one
+#check Set.range_comp
+```

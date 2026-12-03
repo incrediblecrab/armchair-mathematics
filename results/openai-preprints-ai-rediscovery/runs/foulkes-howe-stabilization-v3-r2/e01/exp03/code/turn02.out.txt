@@ -1,0 +1,80 @@
+Submitted.lean:70:4: error: unsolved goals
+case pos
+L : Type u_1
+R : Type u_2
+inst✝ : DecidableEq L
+k : L
+s : Finset L
+hk : k ∉ s
+c : L → R
+hs : Set.InjOn c ↑s
+j : L
+hj : j ∈ s
+he : c j = c k
+hb : ¬Set.InjOn c ↑(insert k s)
+hv : matchCount k s c = 1
+⊢ 1 = 1 - if Set.InjOn c (insert k ↑s) then 1 else 0
+Submitted.lean:91:26: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ ↑(insert q s)
+but is expected to have type
+  p ∈ s
+in the application
+  hnot p hp
+Submitted.lean:83:4: error: unsolved goals
+case neg
+L : Type u_1
+R : Type u_2
+inst✝ : DecidableEq L
+k : L
+s : Finset L
+hk : k ∉ s
+c : L → R
+hs : Set.InjOn c ↑s
+hm : ¬∃ j ∈ s, c j = c k
+hnot : ∀ j ∈ s, c j ≠ c k
+hi : Set.InjOn c ↑(insert k s)
+hv : matchCount k s c = 0
+⊢ 0 = 1 - if Set.InjOn c (insert k ↑s) then 1 else 0
+Submitted.lean:95:2: error: unsolved goals
+case neg
+L : Type u_1
+R : Type u_2
+inst✝ : DecidableEq L
+k : L
+s : Finset L
+hk : k ∉ s
+c : L → R
+hs : ¬Set.InjOn c ↑s
+hb : ¬Set.InjOn c ↑(insert k s)
+⊢ ¬Set.InjOn c (insert k ↑s)
+Submitted.lean:82:29: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [distinctCol, hs, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:94:29: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [distinctCol, hs, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:97:27: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [distinctCol, hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finset.union_insert.{u_1} {α : Type u_1} [DecidableEq α] (a : α) (s t : Finset α) : s ∪ insert a t = insert a (s ∪ t)
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+Finset.sum_const.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (b : M) :
+  ∑ _x ∈ s, b = s.card • b
+Finset.disjoint_insert_left.{u_2} {α : Type u_2} [DecidableEq α] {s t : Finset α} {a : α} :
+  Disjoint (insert a s) t ↔ a ∉ t ∧ Disjoint s t
+[exit 1]

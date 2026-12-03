@@ -1,0 +1,60 @@
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:681:18: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:677:46: error: unsolved goals
+case hW
+a b t : ℝ
+hc : |a| + |b| = 1
+ht : |t| ≤ 1
+W : ℝ := 1 + (|b| - |a|) * t
+aperture : ℝ → ℝ → Set ℝ := fun c L => Icc (c - L / 2) (c + L / 2)
+ha : 0 ≤ |a|
+hb : 0 ≤ |b|
+⊢ W = |a|
+
+a b t : ℝ
+hc : |a| + |b| = 1
+ht : |t| ≤ 1
+W : ℝ := 1 + (|b| - |a|) * t
+aperture : ℝ → ℝ → Set ℝ := fun c L => Icc (c - L / 2) (c + L / 2)
+ha : 0 ≤ |a|
+hb : 0 ≤ |b|
+hW : W = |a|
+⊢ 0 ≤ W ∧
+    (t ≤ 0 → aperture 0 (1 + t) ⊆ aperture (a * t) W ∧ aperture (b * t) W ⊆ aperture 0 (1 - t)) ∧
+      (0 ≤ t → aperture (a * t) W ⊆ aperture 0 (1 + t) ∧ aperture 0 (1 - t) ⊆ aperture (b * t) W)
+[exit 1]

@@ -1,0 +1,33 @@
+Submitted.lean:164:74: error: Application type mismatch: The argument
+  x✝
+has type
+  I
+of sort `Type` but is expected to have type
+  ¬?m.57 = ?m.58
+of sort `Prop` in the application
+  (Iff.not Finset.Subset.antisymm_iff).mp x✝
+Submitted.lean:170:2: error: unsolved goals
+case neg
+I : Type
+k : ℕ
+w : ℕ → ℕ
+f : (I → Bool) → Bool
+x : I → Bool
+F : Finset (Finset I)
+A D : Finset I
+hv : ChPack k f x F
+ho : ChBest k w f F
+hA : A ∈ F
+hd : D ⊂ A
+hw : ∀ (j r : ℕ), 0 < j → j < r → r ≤ k → w r < w j
+hn : ¬D.Nonempty
+he : D = ∅
+⊢ f (flip x ∅) = f x
+Submitted.lean:171:14: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

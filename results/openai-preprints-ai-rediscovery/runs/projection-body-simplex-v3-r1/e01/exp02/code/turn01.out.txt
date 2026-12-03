@@ -1,0 +1,14 @@
+Try this:
+  [apply] abel_nf
+Convex.sum_mem.{u_1, u_3, u_5} {R : Type u_1} {E : Type u_3} {ι : Type u_5} [Field R] [AddCommGroup E] [Module R E]
+  {s : Set E} {t : Finset ι} {w : ι → R} {z : ι → E} [LinearOrder R] [IsStrictOrderedRing R] (hs : Convex R s)
+  (h₀ : ∀ i ∈ t, 0 ≤ w i) (h₁ : ∑ i ∈ t, w i = 1) (hz : ∀ i ∈ t, z i ∈ s) : ∑ i ∈ t, w i • z i ∈ s
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Convex.sum_mem_of_le_one`
+EuclideanSpace.single_apply.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜)
+  (j : ι) : (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+Submitted.lean:88:7: error(lean.unknownIdentifier): Unknown constant `PiLp.sum_apply`
+convexHull_min.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+  {s t : Set E} : s ⊆ t → Convex 𝕜 t → (convexHull 𝕜) s ⊆ t
+convex_convexHull.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [Semiring 𝕜] [PartialOrder 𝕜] [AddCommMonoid E] [Module 𝕜 E]
+  (s : Set E) : Convex 𝕜 ((convexHull 𝕜) s)
+[exit 1]

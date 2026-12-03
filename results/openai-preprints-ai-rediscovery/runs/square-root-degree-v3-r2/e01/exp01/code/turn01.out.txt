@@ -1,0 +1,39 @@
+Submitted.lean:62:77: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+x : Cube ι
+⊢ (↑(Fintype.card (Cube ι)))⁻¹ * ∑ y, ∑ x_1, f y * (character x_1 y * character x_1 x) =
+    (↑(Fintype.card (Cube ι)))⁻¹ * ∑ y, f y * ∑ s, character s y * character s x
+Submitted.lean:66:13: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+x : Cube ι
+⊢ (2 ^ Fintype.card ι)⁻¹ * (f x * 2 ^ Fintype.card ι) = f x
+Submitted.lean:67:31: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [char_kernel, Cube, Fintype.card_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:83:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:83:49: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown constant `Finset.map_preimage`
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_preimage_le`
+Finset.filter_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α ↪ β} {s : Finset α} {p : β → Prop} [DecidablePred p] :
+  Finset.filter p (Finset.map f s) = Finset.map f (Finset.filter (p ∘ ⇑f) s)
+Finset.card_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} (f : α ↪ β) : (Finset.map f s).card = s.card
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+Finset.equivFin.{u_1} {α : Type u_1} (s : Finset α) : ↥s ≃ Fin s.card
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+Finset.prod_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
+  ∏ i ∈ s, (f i + g i) = ∑ t ∈ s.powerset, (∏ i ∈ t, f i) * ∏ i ∈ s \ t, g i
+Finset.powerset_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.powerset = Finset.univ
+[exit 1]

@@ -1,0 +1,86 @@
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_one`
+PiTensorProduct.one_def.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → AddCommMonoidWithOne (A i)] [(i : ι) → Module R (A i)] : 1 = (PiTensorProduct.tprod R) 1
+PiTensorProduct.singleAlgHom_apply.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) (a : A i) :
+  (PiTensorProduct.singleAlgHom i) a = (PiTensorProduct.tprod R) ((MonoidHom.mulSingle A i) a)
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.single`
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.prod_single`
+Submitted.lean:51:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_eq_prod_single`
+PiTensorProduct.lift.tprod.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E]
+  {φ : MultilinearMap R s E} (f : (i : ι) → s i) : (PiTensorProduct.lift φ) ((PiTensorProduct.tprod R) f) = φ f
+PiTensorProduct.lift_tprod.{u_1, u_4, u_7} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] :
+  PiTensorProduct.lift (PiTensorProduct.tprod R) = LinearMap.id
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_smul`
+MultilinearMap.map_smul_univ.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [CommSemiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) [Fintype ι] (c : ι → R) (m : (i : ι) → M₁ i) : (f fun i => c i • m i) = (∏ i, c i) • f m
+MultilinearMap.codRestrict.{uR, uι, v₁, v₂} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂} [Semiring R]
+  [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) (p : Submodule R M₂) (h : ∀ (v : (i : ι) → M₁ i), f v ∈ p) : MultilinearMap R M₁ ↥p
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown constant `MultilinearMap.map_span`
+MultilinearMap.map_sum_finset.{uR, uι, v₁, v₂, u_1} {R : Type uR} {ι : Type uι} {M₁ : ι → Type v₁} {M₂ : Type v₂}
+  [Semiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  (f : MultilinearMap R M₁ M₂) {α : ι → Type u_1} (g : (i : ι) → α i → M₁ i) (A : (i : ι) → Finset (α i))
+  [DecidableEq ι] [Fintype ι] : (f fun i => ∑ j ∈ A i, g i j) = ∑ r ∈ Fintype.piFinset A, f fun i => g i (r i)
+Submitted.lean:59:7: error(lean.unknownIdentifier): Unknown constant `Submodule.span_range_subtype`
+Submodule.map_subtype_top.{u_1, u_5} {R : Type u_1} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  (p : Submodule R M) : Submodule.map p.subtype ⊤ = p
+Submodule.map_span.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] [Semiring R₂] {σ₁₂ : R →+* R₂} [AddCommMonoid M₂] [Module R₂ M₂]
+  [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (s : Set M) :
+  Submodule.map f (Submodule.span R s) = Submodule.span R₂ (⇑f '' s)
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+Matrix.vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) : Matrix (Fin n) (Fin n) R
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `Matrix.vandermonde_mulVec`
+Matrix.eq_zero_of_mulVec_eq_zero.{u_1, u_2} {m : Type u_1} {R : Type u_2} [CommRing R] [Fintype m] [DecidableEq m]
+  {M : Matrix m m R} [NoZeroDivisors R] (hM : M.det ≠ 0) {v : m → R} (hv : M.mulVec v = 0) : v = 0
+Matrix.mulVec_injective_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : Function.Injective A.mulVec ↔ IsUnit A
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `Module.Dual.exists_dual_vector`
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `Submodule.dualAnnihilator_dualCoannihilator_eq`
+Submodule.dualAnnihilator.{u_3, u_4} {R : Type u_3} {M : Type u_4} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (W : Submodule R M) : Submodule R (Module.Dual R M)
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : Polynomial R}
+  (ext : ∀ (r : R), Polynomial.eval r p = Polynomial.eval r q) : p = q
+Polynomial.coeff_X_pow.{u} {R : Type u} [Semiring R] (k n : ℕ) : (Polynomial.X ^ k).coeff n = if n = k then 1 else 0
+Polynomial.coeff_C_mul_X_pow.{u} {R : Type u} [Semiring R] (x : R) (k n : ℕ) :
+  (Polynomial.C x * Polynomial.X ^ k).coeff n = if n = k then x else 0
+Polynomial.eval_finset_sum.{u, y} {R : Type u} {ι : Type y} [Semiring R] (s : Finset ι) (g : ι → Polynomial R) (x : R) :
+  Polynomial.eval x (∑ i ∈ s, g i) = ∑ i ∈ s, Polynomial.eval x (g i)
+Fin.sum_univ_eq_sum_range.{u_1} {α : Type u_1} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) :
+  ∑ i, f ↑i = ∑ i ∈ Finset.range n, f i
+Finset.prod_update_of_mem.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] {s : Finset ι} {i : ι}
+  (h : i ∈ s) (f : ι → M) (b : M) : ∏ x ∈ s, Function.update f i b x = b * ∏ x ∈ s \ {i}, f x
+Finset.prod_pi_mulSingle.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [DecidableEq ι] [(a : ι) → CommMonoid (M a)]
+  (a : ι) (f : (a : ι) → M a) (s : Finset ι) : ∏ a' ∈ s, Pi.mulSingle a' (f a') a = if a ∈ s then f a else 1
+Submitted.lean:77:12: error: Function expected at
+  (PiTensorProduct.singleAlgHom ?m.18) i
+but this term has type
+  PiTensorProduct ?m.8 fun i => ?m.17 i
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:77:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:80:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+IsIntegral.mem_span_pow: ∀ {R : Type ?u.49261} {S : Type ?u.49260} [inst : CommRing R] [inst_1 : Ring S]
+  [inst_2 : Algebra R S] [Nontrivial R] {x y : S},
+  IsIntegral R x → (∃ f, y = (Polynomial.aeval x) f) → y ∈ Submodule.span R (Set.range fun i => x ^ ↑i)
+Submitted.lean:81:42: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[exit 1]

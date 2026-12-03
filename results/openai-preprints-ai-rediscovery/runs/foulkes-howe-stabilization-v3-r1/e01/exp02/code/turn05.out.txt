@@ -1,0 +1,37 @@
+Submitted.lean:178:10: error: failed to elaborate eliminator, expected type is not available
+Submitted.lean:179:4: error: No goals to be solved
+Submitted.lean:265:89: error: unsolved goals
+a d : ℕ
+x : Fin a
+t : Finset (Fin a)
+hx : x ∉ t
+ih : ∀ (L : Fin a → List (Fin d)), ∑ σ, oPart σ t L ∈ oM a d ^ ∑ i ∈ t, (L i).length
+L : Fin a → List (Fin d)
+extra : Fin a → ORing a d := fun k => ∑ σ, oPart σ t L * oRow (σ k) (L x)
+N : ℕ := ∑ i ∈ t, (L i).length + (L x).length
+M : Submodule ℂ (ORing a d) := oM a d ^ N
+total : ∑ k, extra k ∈ M
+k : Fin a
+hk : k ∈ t
+F : Fin a → List (Fin d) := fun i => L i ++ if i = k then L x else []
+hf : ∀ (i : Fin a), (F i).length = (L i).length + if i = k then (L x).length else 0
+hN : ∑ i ∈ t, (F i).length = N
+σ : Equiv.Perm (Fin a)
+hrow : ∀ (i : Fin a), oRow (σ i) (F i) = oRow (σ i) (L i) * if i = k then oRow (σ i) (L x) else 1
+⊢ (∏ x_1 ∈ t, if x_1 = k then oRow (σ x_1) (L x_1) * oRow (σ x_1) (L x) else oRow (σ x_1) (L x_1)) =
+    (∏ i ∈ t, oRow (σ i) (L i)) * oRow (σ k) (L x)
+Submitted.lean:269:27: warning: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [oPart, hrow, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:269:52: warning: This simp argument is unused:
+  hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [oPart, hrow, Finset.prod_mul_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

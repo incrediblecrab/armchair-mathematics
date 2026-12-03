@@ -1,0 +1,33 @@
+Submitted.lean:70:26: error: unsolved goals
+F : SectionParam →ᵃ[ℝ] Space
+hinj : Function.Injective ⇑F.linear
+L : SectionParam →ₗ[ℝ] Space := F.linear
+e : SectionParam ≃ₗᵢ[ℝ] ↥L.range :=
+  (stdOrthonormalBasis ℝ SectionParam).equiv (stdOrthonormalBasis ℝ ↥L.range) (finCongr ⋯)
+g : SectionParam →ₗ[ℝ] SectionParam := ↑e.symm.toLinearEquiv ∘ₗ L.rangeRestrict
+h : SectionParam → Space := fun x => F 0 + ↑(e x)
+x y : SectionParam
+⊢ edist ↑(e x) ↑(e y) = edist x y
+Submitted.lean:76:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:59:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ENNReal.toReal_add {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : (a + b).toReal = a.toReal + b.toReal
+ENNReal.toReal_mono {a b : ENNReal} (hb : b ≠ ⊤) (h : a ≤ b) : a.toReal ≤ b.toReal
+ENNReal.sum_ne_top.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} : ∑ a ∈ s, f a ≠ ⊤ ↔ ∀ a ∈ s, f a ≠ ⊤
+ENNReal.mul_ne_top {a b : ENNReal} : a ≠ ⊤ → b ≠ ⊤ → a * b ≠ ⊤
+AffineMap.comp_apply.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {k : Type u_1} {V1 : Type u_2} {P1 : Type u_3} {V2 : Type u_4}
+  {P2 : Type u_5} {V3 : Type u_6} {P3 : Type u_7} [Ring k] [AddCommGroup V1] [Module k V1] [AddTorsor V1 P1]
+  [AddCommGroup V2] [Module k V2] [AddTorsor V2 P2] [AddCommGroup V3] [Module k V3] [AddTorsor V3 P3] (f : P2 →ᵃ[k] P3)
+  (g : P1 →ᵃ[k] P2) (p : P1) : (f.comp g) p = f (g p)
+IsCompact.measure_ne_top.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} [TopologicalSpace α] {μ : Measure α}
+  [IsFiniteMeasureOnCompacts μ] ⦃K : Set α⦄ (hK : IsCompact K) : μ K ≠ ⊤
+ENNReal.toReal_pos {a : ENNReal} (ha₀ : a ≠ 0) (ha_top : a ≠ ⊤) : 0 < a.toReal
+[exit 1]

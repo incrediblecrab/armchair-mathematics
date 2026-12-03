@@ -1,0 +1,70 @@
+Finsupp.linearCombination.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} (R : Type u_5) [Semiring R] [AddCommMonoid M]
+  [Module R M] (v : α → M) : (α →₀ R) →ₗ[R] M
+Finsupp.linearCombination_single.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} (R : Type u_5) [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} (c : R) (a : α) : ((Finsupp.linearCombination R v) fun₀ | a => c) = c • v a
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (MvPolynomial.monomial s) a * (MvPolynomial.monomial s') b = (MvPolynomial.monomial (s + s')) (a * b)
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_add`
+MvPolynomial.monomial_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s : σ →₀ ℕ} :
+  (MvPolynomial.monomial s) 0 = 0
+MvPolynomial.X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) : MvPolynomial σ R
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Equiv.piCongrLeft.{w, u_1, u_4} {α : Sort u_1} {β : Sort u_4} (P : β → Sort w) (e : α ≃ β) :
+  ((a : α) → P (e a)) ≃ ((b : β) → P b)
+Equiv.piCongrLeft'.{u_1, u_4, u_9} {α : Sort u_1} {β : Sort u_4} (P : α → Sort u_9) (e : α ≃ β) :
+  ((a : α) → P a) ≃ ((b : β) → P (e.symm b))
+Equiv.sumPiEquivProdPi.{u_9, u_10, u_11} {ι : Type u_10} {ι' : Type u_11} (π : ι ⊕ ι' → Type u_9) :
+  ((i : ι ⊕ ι') → π i) ≃ ((i : ι) → π (Sum.inl i)) × ((i' : ι') → π (Sum.inr i'))
+Equiv.piEquivPiSubtypeProd.{u_9, u_10} {α : Type u_9} (p : α → Prop) (β : α → Type u_10) [DecidablePred p] :
+  ((i : α) → β i) ≃ ((i : { x // p x }) → β ↑i) × ((i : { x // ¬p x }) → β ↑i)
+Fintype.prod_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∏ x, f x = ∏ x, g x
+Finset.prod_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∏ j, ∏ i ∈ s with g i = j, f i = ∏ i ∈ s, f i
+Finset.prod_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∏ j ∈ t, ∏ i ∈ s with g i = j, f i = ∏ i ∈ s, f i
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_pow_eq_prod_pow_div`
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+Finsupp.finsetSum_apply.{u_1, u_2, u_10} {α : Type u_1} {ι : Type u_2} {N : Type u_10} [AddCommMonoid N] (S : Finset ι)
+  (f : ι → α →₀ N) (a : α) : (∑ i ∈ S, f i) a = ∑ i ∈ S, (f i) a
+Finsupp.single_apply.{u_1, u_5} {α : Type u_1} {M : Type u_5} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (fun₀ | a => b) a' = if a = a' then b else 0
+Fintype.truncEquivFin.{u_4} (α : Type u_4) [DecidableEq α] [Fintype α] : Trunc (α ≃ Fin (Fintype.card α))
+Fintype.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α = Fintype.card β) : α ≃ β
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+Finset.prod_subtype.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] {p : ι → Prop} {F : Fintype (Subtype p)}
+  (s : Finset ι) (h : ∀ (x : ι), x ∈ s ↔ p x) (f : ι → M) : ∏ a ∈ s, f a = ∏ a, f ↑a
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+Finset.prod_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+Submitted.lean:76:7: error(lean.unknownIdentifier): Unknown constant `Fintype.prod_eq_prod_subtype_mul_prod_subtype`
+Submitted.lean:77:7: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_map_count`
+Submitted.lean:78:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_pow_count`
+MvPolynomial.X_pow_eq_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {e : ℕ} {n : σ} [CommSemiring R] :
+  MvPolynomial.X n ^ e = (MvPolynomial.monomial fun₀ | n => e) 1
+Finsupp.lsum.{u_1, u_2, u_3, u_5, u_6, u_8} {α : Type u_1} {M : Type u_2} {N : Type u_3} {R : Type u_5} {R₂ : Type u_6}
+  (S : Type u_8) [Semiring R] [Semiring R₂] [Semiring S] [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R₂ N]
+  {σ : R →+* R₂} [Module S N] [SMulCommClass R₂ S N] : (α → M →ₛₗ[σ] N) ≃ₗ[S] (α →₀ M) →ₛₗ[σ] N
+AddMonoidAlgebra.single.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] (m : M) (r : R) : AddMonoidAlgebra R M
+[exit 1]

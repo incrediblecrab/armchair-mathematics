@@ -1,0 +1,90 @@
+Submitted.lean:54:65: error: unsolved goals
+ι : Type u_1
+s : Finset ι
+x : Cube ι
+⊢ ∏ i ∈ s, -sign (x i) = (-1) ^ s.card * ∏ i ∈ s, sign (x i)
+Submitted.lean:55:43: warning: This simp argument is unused:
+  Finset.prod_mul_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [character, gateNeg, gate_sign_not]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:97:2: error: 'change' tactic failed, pattern
+  (if (!decide (x 0 = b)) = true then ?m.25 else ?m.26) = ?m.28
+is not definitionally equal to target
+  (if gateNeg x 0 = b then f (gateNeg (Fin.tail x)) else -f (gateNeg (gateNeg (Fin.tail x)))) =
+    -if x 0 = b then f (Fin.tail x) else -f (gateNeg (Fin.tail x))
+Submitted.lean:129:9: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype (Fin (n + 1)) (fun a => Bool) (instDecidableEqFin (n + 1)) (Fin.fintype (n + 1)) fun a => Bool.fintype
+inferred
+  @Pi.instFintype (Fin (n + 1)) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (Fin.fintype (n + 1))
+    fun a => Bool.fintype
+Submitted.lean:130:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?F
+in the target expression
+  (average fun x => gateLift b f x * character (Finset.map (Fin.succEmb n) t) x) =
+    (fourierCoeff f t - (-1) ^ t.card * fourierCoeff f t) / 2
+
+n : ℕ
+b : Bool
+f : Cube (Fin n) → ℝ
+t : Finset (Fin n)
+⊢ (average fun x => gateLift b f x * character (Finset.map (Fin.succEmb n) t) x) =
+    (fourierCoeff f t - (-1) ^ t.card * fourierCoeff f t) / 2
+Submitted.lean:138:9: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype (Fin (n + 1)) (fun a => Bool) (instDecidableEqFin (n + 1)) (Fin.fintype (n + 1)) fun a => Bool.fintype
+inferred
+  @Pi.instFintype (Fin (n + 1)) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (Fin.fintype (n + 1))
+    fun a => Bool.fintype
+Submitted.lean:139:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  average ?F
+in the target expression
+  (average fun x => gateLift b f x * character (insert 0 (Finset.map (Fin.succEmb n) t)) x) =
+    sign b * (fourierCoeff f t + (-1) ^ t.card * fourierCoeff f t) / 2
+
+n : ℕ
+b : Bool
+f : Cube (Fin n) → ℝ
+t : Finset (Fin n)
+⊢ (average fun x => gateLift b f x * character (insert 0 (Finset.map (Fin.succEmb n) t)) x) =
+    sign b * (fourierCoeff f t + (-1) ^ t.card * fourierCoeff f t) / 2
+Submitted.lean:175:31: error(lean.unknownIdentifier): Unknown constant `Finset.insert_empty_eq`
+Submitted.lean:178:37: error(lean.unknownIdentifier): Unknown constant `Fin.succEmb_apply`
+Submitted.lean:179:4: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+b : Bool
+f : Cube (Fin n) → ℝ
+hz : fourierCoeff (gateLift b f) (insert 0 ∅) = sign b * (fourierCoeff f ∅ + fourierCoeff f ∅) / 2
+i : Fin n
+h : fourierCoeff (gateLift b f) {(Fin.succEmb n) i} = (fourierCoeff f {i} - -fourierCoeff f {i}) / 2
+a✝ : fourierCoeff (gateLift b f) {i.succ} < fourierCoeff f {i}
+⊢ False
+failed
+Submitted.lean:181:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fourierCoeff (gateLift b f) (insert 0 ∅)
+in the target expression
+  fourierCoeff (gateLift b f) {0} + ∑ i, fourierCoeff (gateLift b f) {i.succ} =
+    ∑ i, fourierCoeff f {i} + sign b * fourierCoeff f ∅
+
+n : ℕ
+b : Bool
+f : Cube (Fin n) → ℝ
+hz : fourierCoeff (gateLift b f) (insert 0 ∅) = sign b * (fourierCoeff f ∅ + fourierCoeff f ∅) / 2
+hj : ∀ (i : Fin n), fourierCoeff (gateLift b f) {i.succ} = fourierCoeff f {i}
+⊢ fourierCoeff (gateLift b f) {0} + ∑ i, fourierCoeff (gateLift b f) {i.succ} =
+    ∑ i, fourierCoeff f {i} + sign b * fourierCoeff f ∅
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Equiv.curry.{u_10, u_11, u_9} (α : Type u_9) (β : Type u_10) (γ : Sort u_11) : (α × β → γ) ≃ (α → β → γ)
+Equiv.arrowCongr.{u_1, u_2, u_3, u_4} {α₁ : Sort u_1} {β₁ : Sort u_2} {α₂ : Sort u_3} {β₂ : Sort u_4} (e₁ : α₁ ≃ α₂)
+  (e₂ : β₁ ≃ β₂) : (α₁ → β₁) ≃ (α₂ → β₂)
+Finset.card_biUnion_le.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [DecidableEq M] {s : Finset ι} {t : ι → Finset M} :
+  (s.biUnion t).card ≤ ∑ a ∈ s, (t a).card
+Finset.sum_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∑ x ∈ s, f x = ∑ x ∈ t, g x
+[exit 1]

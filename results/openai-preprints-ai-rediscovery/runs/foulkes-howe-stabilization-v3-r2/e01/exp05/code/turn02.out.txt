@@ -1,0 +1,20 @@
+Submitted.lean:124:86: error: unsolved goals
+case pos
+a b D : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+N : Submodule ℂ (SymPow a (SymPow b V))
+w : Fin a → Fin b → V
+i : Fin a
+j : Fin b
+A : Finset (Fin D)
+L : Fin D → V
+hx : w i j ∈ Submodule.span ℂ (L '' ↑A)
+hw : bcGrid w ∉ N
+F : V →ₗ[ℂ] SymPow a (SymPow b V) := bcSlot (fun k => symMonomial b V (w k)) i ∘ₗ bcSlot (w i) j
+x : V
+k : Fin a
+h : k = i
+⊢ (bcSlot (w i) j) x = symMonomial b V (Function.update (w i) j x)
+[exit 1]

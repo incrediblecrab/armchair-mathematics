@@ -1,0 +1,48 @@
+Submitted.lean:74:69: error: unsolved goals
+n : ℕ
+f : Cube n → ℝ
+i : Fin n
+a✝ : i ∈ Finset.univ
+⊢ ↑{x | ¬f x = f (flipAt i x)}.card = ∑ a, if f a = f (flipAt i a) then 0 else 1
+Submitted.lean:79:56: warning: This simp argument is unused:
+  Finset.sum_boole
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bucketMean, bucketCut, sensitiveVertices, Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:93:44: warning: This simp argument is unused:
+  Function.update_of_ne hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bucketVertex, bucketFlip, flipAt, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Fintype.piFinset.{u_1, u_4} {α : Type u_1} [DecidableEq α] [Fintype α] {δ : α → Type u_4} (t : (a : α) → Finset (δ a)) :
+  Finset ((a : α) → δ a)
+Fintype.card_piFinset.{u_4, u_6} {ι : Type u_4} {α : ι → Type u_6} [DecidableEq ι] [Fintype ι]
+  (s : (i : ι) → Finset (α i)) : (Fintype.piFinset s).card = ∏ i, (s i).card
+Finset.card_pi.{u_4, u_6} {ι : Type u_4} {α : ι → Type u_6} [DecidableEq ι] (s : Finset ι)
+  (t : (i : ι) → Finset (α i)) : (s.pi t).card = ∏ i ∈ s, (t i).card
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_le_iff`
+MvPolynomial.totalDegree_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (s : σ →₀ ℕ) {c : R}
+  (hc : c ≠ 0) : ((MvPolynomial.monomial s) c).totalDegree = s.sum fun x e => e
+MvPolynomial.support_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {α : Type u_2} [DecidableEq σ]
+  {s : Finset α} {f : α → MvPolynomial σ R} : (∑ x ∈ s, f x).support ⊆ s.biUnion fun x => (f x).support
+MvPolynomial.eval_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {f : σ → R} :
+  (MvPolynomial.eval f) ((MvPolynomial.monomial s) a) = a * s.prod fun n e => f n ^ e
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (MvPolynomial.coeff v p)
+Finsupp.mapDomain.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] (f : α → β)
+  (v : α →₀ M) : β →₀ M
+Finsupp.prod_mapDomain_index.{u_1, u_2, u_5, u_6} {α : Type u_1} {β : Type u_2} {M : Type u_5} {N : Type u_6}
+  [AddCommMonoid M] [CommMonoid N] {f : α → β} {s : α →₀ M} {h : β → M → N} (h_zero : ∀ (b : β), h b 0 = 1)
+  (h_add : ∀ (b : β) (m₁ m₂ : M), h b (m₁ + m₂) = h b m₁ * h b m₂) :
+  (Finsupp.mapDomain f s).prod h = s.prod fun a m => h (f a) m
+Finsupp.sum_mapDomain_index.{u_1, u_2, u_5, u_6} {α : Type u_1} {β : Type u_2} {M : Type u_5} {N : Type u_6}
+  [AddCommMonoid M] [AddCommMonoid N] {f : α → β} {s : α →₀ M} {h : β → M → N} (h_zero : ∀ (b : β), h b 0 = 0)
+  (h_add : ∀ (b : β) (m₁ m₂ : M), h b (m₁ + m₂) = h b m₁ + h b m₂) :
+  (Finsupp.mapDomain f s).sum h = s.sum fun a m => h (f a) m
+one_add_mul_le_pow.{u_1} {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} (H : -2 ≤ a) (n : ℕ) :
+  1 + ↑n * a ≤ (1 + a) ^ n
+[exit 1]

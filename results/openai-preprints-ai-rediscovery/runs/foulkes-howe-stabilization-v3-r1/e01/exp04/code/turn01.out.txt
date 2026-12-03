@@ -1,0 +1,59 @@
+Submitted.lean:61:60: warning: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:69:54: error: Application type mismatch: The argument
+  h
+has type
+  ∀ w ∈ s, L w ∈ U
+but is expected to have type
+  ?m.55 ⊆ ↑?m.56
+in the application
+  Submodule.span_le.mpr h
+Submitted.lean:69:37: error: Invalid argument name `p` for function `Iff.mpr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `a`: p̵a̲
+  • `b`: p̵b̲
+  • `x`: p̵x̲
+Matrix.vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) : Matrix (Fin n) (Fin n) R
+Matrix.det_vandermonde.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} (v : Fin n → R) :
+  (Matrix.vandermonde v).det = ∏ i, ∏ j > i, (v j - v i)
+Matrix.linearIndependent_rows_of_det_ne_zero.{v, u_1} {m : Type u_1} [DecidableEq m] [Fintype m] {R : Type v}
+  [CommRing R] [IsDomain R] {A : Matrix m m R} (hA : A.det ≠ 0) : LinearIndependent R fun i => A i
+Matrix.linearIndependent_rows_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : LinearIndependent K A.row ↔ IsUnit A
+LinearIndependent.span_eq_top_of_card_eq_finrank.{u, v, u_1} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V]
+  [Module K V] {ι : Type u_1} [Fintype ι] [Nonempty ι] {b : ι → V} (lin_ind : LinearIndependent K b)
+  (card_eq : Fintype.card ι = Module.finrank K V) : Submodule.span K (Set.range b) = ⊤
+Submodule.span_induction.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  {s : Set M} {p : (x : M) → x ∈ Submodule.span R s → Prop} (mem : ∀ (x : M) (h : x ∈ s), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : M) (hx : x ∈ Submodule.span R s) (hy : y ∈ Submodule.span R s), p x hx → p y hy → p (x + y) ⋯)
+  (smul : ∀ (a : R) (x : M) (hx : x ∈ Submodule.span R s), p x hx → p (a • x) ⋯) {x : M} (hx : x ∈ Submodule.span R s) :
+  p x hx
+Submitted.lean:77:7: error(lean.unknownIdentifier): Unknown constant `Submodule.map_subtype_span`
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+Finset.card_biUnion_le.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [DecidableEq M] {s : Finset ι} {t : ι → Finset M} :
+  (s.biUnion t).card ≤ ∑ a ∈ s, (t a).card
+Finset.exists_le_card_fiber_of_mul_le_card_of_maps_to.{u, v} {α : Type u} {β : Type v} [DecidableEq β] {s : Finset α}
+  {t : Finset β} {f : α → β} {n : ℕ} (hf : ∀ a ∈ s, f a ∈ t) (ht : t.Nonempty) (hn : t.card * n ≤ s.card) :
+  ∃ y ∈ t, n ≤ {x ∈ s | f x = y}.card
+Finset.prod_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∏ x ∈ s, f x = ∏ x ∈ t, g x
+Finset.prod_erase_mul.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : (∏ x ∈ s.erase a, f x) * f a = ∏ x ∈ s, f x
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+Fintype.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α = Fintype.card β) : α ≃ β
+Finset.card_compl.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) : sᶜ.card = Fintype.card α - s.card
+Finset.card_sdiff_of_subset.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] (h : s ⊆ t) :
+  (t \ s).card = t.card - s.card
+Multiset.prod_map_erase.{u_2, u_5} {ι : Type u_2} {M : Type u_5} [CommMonoid M] {m : Multiset ι} {f : ι → M}
+  [DecidableEq ι] {a : ι} (h : a ∈ m) : f a * (Multiset.map f (m.erase a)).prod = (Multiset.map f m).prod
+[exit 1]

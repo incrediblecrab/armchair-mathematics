@@ -1,0 +1,35 @@
+Submitted.lean:82:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min (1 - t) (1 - r)
+in the target expression
+  (fun x => 2 * x * min (1 - t) (1 - x)) r = (fun x => 2 * x * (1 - t)) r
+
+x t : ℝ
+hx : 0 ≤ x
+ht : 0 ≤ t
+z : ℝ
+hz : 0 ≤ z
+hzt : z ≤ t
+r : ℝ
+hr : r ∈ Icc 0 z
+⊢ (fun x => 2 * x * min (1 - t) (1 - x)) r = (fun x => 2 * x * (1 - t)) r
+Submitted.lean:93:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min (1 - t) (1 - r)
+in the target expression
+  (fun x => 2 * x * min (1 - t) (1 - x)) r = (fun x => 2 * x * (1 - x)) r
+
+x t : ℝ
+hx : 0 ≤ x
+ht : 0 ≤ t
+flat : ∀ (z : ℝ), 0 ≤ z → z ≤ t → ∫ (r : ℝ) in 0..z, 2 * r * min (1 - t) (1 - r) = (1 - t) * z ^ 2
+h : ¬x ≤ t
+htx : t ≤ x
+hc : Continuous fun r => 2 * r * min (1 - t) (1 - r)
+r : ℝ
+hr : r ∈ Icc t x
+⊢ (fun x => 2 * x * min (1 - t) (1 - x)) r = (fun x => 2 * x * (1 - x)) r
+Submitted.lean:120:25: error: unsolved goals
+case ha
+t : ℝ
+ht : t < 1
+⊢ 0 ≤ t
+[exit 1]

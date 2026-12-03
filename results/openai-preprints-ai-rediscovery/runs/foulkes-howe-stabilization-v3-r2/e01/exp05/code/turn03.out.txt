@@ -1,0 +1,10 @@
+Finset.strongInductionOn.{u_1, u_4} {α : Type u_1} {p : Finset α → Sort u_4} (s : Finset α) :
+  ((s : Finset α) → ((t : Finset α) → t ⊂ s → p t) → p s) → p s
+Finset.erase_ssubset.{u_1} {α : Type u_1} [DecidableEq α] {a : α} {s : Finset α} (h : a ∈ s) : s.erase a ⊂ s
+Equiv.swap_apply_left.{u_1} {α : Sort u_1} [DecidableEq α] (a b : α) : (Equiv.swap a b) a = b
+Equiv.swap_apply_of_ne_of_ne.{u_1} {α : Sort u_1} [DecidableEq α] {a b x : α} : x ≠ a → x ≠ b → (Equiv.swap a b) x = x
+Finset.nonempty_of_ne_empty.{u_1} {α : Type u_1} {s : Finset α} (h : s ≠ ∅) : s.Nonempty
+Finset.card_pos.{u_1} {α : Type u_1} {s : Finset α} : 0 < s.card ↔ s.Nonempty
+Function.update_eq_self.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] (a : α) (f : (a : α) → β a) :
+  Function.update f a (f a) = f
+[exit 0]

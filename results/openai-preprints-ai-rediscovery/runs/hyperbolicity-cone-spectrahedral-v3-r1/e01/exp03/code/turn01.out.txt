@@ -1,0 +1,19 @@
+MvPolynomial.funext_set.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] {σ : Type u_2} {p q : MvPolynomial σ R}
+  (s : σ → Set R) (hs : ∀ (i : σ), (s i).Infinite)
+  (h : ∀ x ∈ Set.univ.pi s, (MvPolynomial.eval x) p = (MvPolynomial.eval x) q) : p = q
+Polynomial.C_dvd_iff_dvd_coeff.{u} {R : Type u} [Semiring R] (r : R) (φ : Polynomial R) :
+  Polynomial.C r ∣ φ ↔ ∀ (i : ℕ), r ∣ φ.coeff i
+Polynomial.dvd_iff_isRoot.{u} {R : Type u} {a : R} [CommRing R] {p : Polynomial R} :
+  Polynomial.X - Polynomial.C a ∣ p ↔ p.IsRoot a
+Polynomial.eval_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (f : R →+* S)
+  (x : S) : Polynomial.eval x (Polynomial.map f p) = Polynomial.eval₂ f x p
+IsFractionRing.injective.{u_1, u_5} (R : Type u_1) [CommRing R] (K : Type u_5) [CommRing K] [Algebra R K]
+  [IsFractionRing R K] : Function.Injective ⇑(algebraMap R K)
+Submitted.lean:53:40: error(lean.unknownIdentifier): Unknown constant `Polynomial.C_dvd_iff_dvd_coeff.mp`
+Submitted.lean:54:40: error(lean.unknownIdentifier): Unknown constant `Polynomial.C_dvd_iff_dvd_coeff.mp`
+Submitted.lean:59:13: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

@@ -1,0 +1,27 @@
+Submitted.lean:43:34: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+J : Finset (Finset I)
+cert : Finset I → Finset I
+hd : ∀ A ∈ J, ∀ B ∈ J, A ≠ B → Disjoint A B
+hc : ∀ B ∈ J, ∀ (y : I → Bool), (∀ i ∈ cert B, y i = flip x B i) → f y ≠ f x
+hind : ∀ A ∈ J, ∀ B ∈ J, A ≠ B → Disjoint (cert A) B
+U : Finset I := J.biUnion id
+Z : Finset (Finset I) := {S ∈ U.powerset | f (flip x S) = f x}
+⊢ f (flip x ∅) = f x
+Submitted.lean:91:4: error: Type mismatch: After simplification, term
+  Fintype.card_le_of_injective F hF
+ has type
+  J.card ≤ Fintype.card I - Fintype.card { x_1 // f (flip (flip x S) {x_1}) = f (flip x S) }
+but is expected to have type
+  J.card ≤ {x_1 | ¬f (flip (flip x S) {x_1}) = f (flip x S)}.card
+Submitted.lean:43:46: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,21 @@
+Submitted.lean:46:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if Good f x S then ?m.32 else ?m.33
+in the target expression
+  S.card ≤ if (∀ A ∈ S, ∀ B ∈ S, A ≠ B → Disjoint A B) ∧ ∀ B ∈ S, B.Nonempty ∧ f (flip x B) ≠ f x then S.card else 0
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S : Finset (Finset I)
+h : Good f x S
+⊢ S.card ≤ if (∀ A ∈ S, ∀ B ∈ S, A ≠ B → Disjoint A B) ∧ ∀ B ∈ S, B.Nonempty ∧ f (flip x B) ≠ f x then S.card else 0
+pow_unbounded_of_one_lt.{u_3} {R : Type u_3} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R]
+  {y : R} [ExistsAddOfLE R] (x : R) (hy1 : 1 < y) : ∃ n, x < y ^ n
+pow_le_pow_right₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [Preorder M₀] {a : M₀} {m n : ℕ} [ZeroLEOneClass M₀]
+  [PosMulMono M₀] (ha : 1 ≤ a) (hmn : m ≤ n) : a ^ m ≤ a ^ n
+Finset.card_biUnion_le.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [DecidableEq M] {s : Finset ι} {t : ι → Finset M} :
+  (s.biUnion t).card ≤ ∑ a ∈ s, (t a).card
+Finset.card_image_iff.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β] :
+  (Finset.image f s).card = s.card ↔ Set.InjOn f ↑s
+[exit 1]
