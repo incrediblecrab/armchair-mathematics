@@ -1,0 +1,112 @@
+Submitted.lean:38:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at htop
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:34:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:10: warning: Unused tactic linter: `exact
+  hs.le_tsum k (fun j => mul_nonneg (hb _) (pow_nonneg (inv_nonneg.mpr hx'.le) _))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:215:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:239:6: warning: Unused tactic linter: `exact (u i).property` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:241:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:327:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:324:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:324:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:382:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+ContractingWith.{u_1} {α : Type u_1} [EMetricSpace α] (K : NNReal) (f : α → α) : Prop
+ContractingWith.fixedPoint.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} (f : α → α) (hf : ContractingWith K f)
+  [Nonempty α] [CompleteSpace α] : α
+ContractingWith.fixedPoint_isFixedPt.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} {f : α → α}
+  (hf : ContractingWith K f) [Nonempty α] [CompleteSpace α] : Function.IsFixedPt f (ContractingWith.fixedPoint f hf)
+ContractingWith.fixedPoint_unique.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} {f : α → α}
+  (hf : ContractingWith K f) [Nonempty α] [CompleteSpace α] {x : α} (hx : Function.IsFixedPt f x) :
+  x = ContractingWith.fixedPoint f hf
+ContractingWith.exists_fixedPoint.{u_1} {α : Type u_1} [EMetricSpace α] {K : NNReal} {f : α → α} [CompleteSpace α]
+  (hf : ContractingWith K f) (x : α) (hx : edist x (f x) ≠ ⊤) :
+  ∃ y,
+    Function.IsFixedPt f y ∧
+      Tendsto (fun n => f^[n] x) atTop (𝓝 y) ∧ ∀ (n : ℕ), edist (f^[n] x) y ≤ edist x (f x) * ↑K ^ n / (1 - ↑K)
+ContractingWith.efixedPoint.{u_1} {α : Type u_1} [EMetricSpace α] {K : NNReal} (f : α → α) [CompleteSpace α]
+  (hf : ContractingWith K f) (x : α) (hx : edist x (f x) ≠ ⊤) : α
+ContractingWith.dist_inequality.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} {f : α → α} (hf : ContractingWith K f)
+  (x y : α) : dist x y ≤ (dist x (f x) + dist y (f y)) / (1 - ↑K)
+Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {C : ℝ} {s : Set E} {x y : E} {f' : E → E →L[𝕜] G}
+  (hf : ∀ x ∈ s, HasFDerivWithinAt f (f' x) s x) (bound : ∀ x ∈ s, ‖f' x‖ ≤ C) (hs : Convex ℝ s) (xs : x ∈ s)
+  (ys : y ∈ s) : ‖f y - f x‖ ≤ C * ‖y - x‖
+Convex.norm_image_sub_le_of_norm_hasDerivWithin_le.{u_3, u_4} {𝕜 : Type u_3} {G : Type u_4} [RCLike 𝕜]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f f' : 𝕜 → G} {s : Set 𝕜} {x y : 𝕜} {C : ℝ}
+  (hf : ∀ x ∈ s, HasDerivWithinAt f (f' x) s x) (bound : ∀ x ∈ s, ‖f' x‖ ≤ C) (hs : Convex ℝ s) (xs : x ∈ s)
+  (ys : y ∈ s) : ‖f y - f x‖ ≤ C * ‖y - x‖
+Convex.norm_image_sub_le_of_norm_deriv_le.{u_3, u_4} {𝕜 : Type u_3} {G : Type u_4} [RCLike 𝕜] [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : 𝕜 → G} {s : Set 𝕜} {x y : 𝕜} {C : ℝ} (hf : ∀ x ∈ s, DifferentiableAt 𝕜 f x)
+  (bound : ∀ x ∈ s, ‖deriv f x‖ ≤ C) (hs : Convex ℝ s) (xs : x ∈ s) (ys : y ∈ s) : ‖f y - f x‖ ≤ C * ‖y - x‖
+convex_closedBall.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [NormedSpace ℝ E] (a : E) (r : ℝ) :
+  Convex ℝ (Metric.closedBall a r)
+lipschitzWith_iff_dist_le_mul.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] [PseudoMetricSpace β] {K : NNReal}
+  {f : α → β} : LipschitzWith K f ↔ ∀ (x y : α), dist (f x) (f y) ≤ ↑K * dist x y
+Submitted.lean:486:7: error(lean.unknownIdentifier): Unknown identifier `isClosed_closedBall.completeSpace_coe`
+HasDerivAt.div_const.{u, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_2} [NormedDivisionRing 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c : 𝕜 → 𝕜'} {c' : 𝕜'} (hc : HasDerivAt c c' x) (d : 𝕜') :
+  HasDerivAt (fun x => c x / d) (c' / d) x
+Submitted.lean:488:7: error(lean.unknownIdentifier): Unknown constant `DifferentiableAt.analyticAt`
+Submitted.lean:489:7: error(lean.unknownIdentifier): Unknown constant `AnalyticAt.differentiableAt_deriv`
+AnalyticAt.deriv.{v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} [CompleteSpace F] (h : AnalyticAt 𝕜 f x) : AnalyticAt 𝕜 (deriv f) x
+riemannZeta_conj (s : ℂ) : riemannZeta ((starRingEnd ℂ) s) = (starRingEnd ℂ) (riemannZeta s)
+Submitted.lean:492:7: error(lean.unknownIdentifier): Unknown constant `Complex.conj_riemannZeta`
+Submitted.lean:493:7: error(lean.unknownIdentifier): Unknown identifier `riemannZeta_def_of_one_lt_re`
+zeta_eq_tsum_one_div_nat_cpow {s : ℂ} (hs : 1 < s.re) : riemannZeta s = ∑' (n : ℕ), 1 / ↑n ^ s
+Complex.cpow_conj (x n : ℂ) (hx : x.arg ≠ Real.pi) : x ^ (starRingEnd ℂ) n = (starRingEnd ℂ) ((starRingEnd ℂ) x ^ n)
+Complex.conj_cpow (x n : ℂ) (hx : x.arg ≠ Real.pi) : (starRingEnd ℂ) x ^ n = (starRingEnd ℂ) (x ^ (starRingEnd ℂ) n)
+DifferentiableAt.conj_conj.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] [StarRing 𝕜] {x : 𝕜} [NormedStarGroup 𝕜]
+  {f : 𝕜 → 𝕜} (hf : DifferentiableAt 𝕜 f x) :
+  DifferentiableAt 𝕜 (⇑(starRingEnd 𝕜) ∘ f ∘ ⇑(starRingEnd 𝕜)) ((starRingEnd 𝕜) x)
+Submitted.lean:498:7: error(lean.unknownIdentifier): Unknown constant `DifferentiableOn.conj_conj`
+Submitted.lean:499:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiableAt_conj_conj`
+AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f g : E → F} {U : Set E} (hf : AnalyticOnNhd 𝕜 f U) (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) {z₀ : E}
+  (h₀ : z₀ ∈ U) (hfg : f =ᶠ[𝓝 z₀] g) : EqOn f g U
+Submitted.lean:501:7: error(lean.unknownIdentifier): Unknown identifier `isPreconnected_compl_singleton_of_one_lt_rank`
+Submitted.lean:502:7: error(lean.unknownIdentifier): Unknown constant `Complex.isConnected_compl_singleton`
+Complex.dist_conj_conj (z w : ℂ) : dist ((starRingEnd ℂ) z) ((starRingEnd ℂ) w) = dist z w
+[exit 1]

@@ -1,0 +1,32 @@
+```lean
+#check ContractingWith
+#check ContractingWith.fixedPoint
+#check ContractingWith.fixedPoint_isFixedPt
+#check ContractingWith.fixedPoint_unique
+#check ContractingWith.exists_fixedPoint
+#check ContractingWith.efixedPoint
+#check ContractingWith.dist_inequality
+#check Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le
+#check Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+#check Convex.norm_image_sub_le_of_norm_deriv_le
+#check convex_closedBall
+#check lipschitzWith_iff_dist_le_mul
+#check isClosed_closedBall.completeSpace_coe
+#check HasDerivAt.div_const
+#check DifferentiableAt.analyticAt
+#check AnalyticAt.differentiableAt_deriv
+#check AnalyticAt.deriv
+#check riemannZeta_conj
+#check Complex.conj_riemannZeta
+#check riemannZeta_def_of_one_lt_re
+#check zeta_eq_tsum_one_div_nat_cpow
+#check Complex.cpow_conj
+#check Complex.conj_cpow
+#check DifferentiableAt.conj_conj
+#check DifferentiableOn.conj_conj
+#check Complex.differentiableAt_conj_conj
+#check AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check isPreconnected_compl_singleton_of_one_lt_rank
+#check Complex.isConnected_compl_singleton
+#check Complex.dist_conj_conj
+```

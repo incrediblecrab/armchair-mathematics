@@ -1,0 +1,177 @@
+Submitted.lean:38:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at htop
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:34:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:10: warning: Unused tactic linter: `exact
+  hs.le_tsum k (fun j => mul_nonneg (hb _) (pow_nonneg (inv_nonneg.mpr hx'.le) _))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:215:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:239:6: warning: Unused tactic linter: `exact (u i).property` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:241:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:327:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:324:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:324:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:382:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:474:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instDivInvMonoid', which is 'noncomputable'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:505:75: error: unsolved goals
+w : ℂ
+hd : 1 - w ≠ 0
+ha : 1 + 4 * w ^ 2 ≠ 0
+hb : 1 + w ^ 2 / 4 ≠ 0
+A : HasDerivAt ((fun x => 1) + fun y => 4 * (id ^ 2) y) (0 + 4 * (↑2 * id w ^ (2 - 1) * 1)) w
+B : HasDerivAt ((fun x => 1) + fun x => (id ^ 2) x / 4) (0 + ↑2 * id w ^ (2 - 1) * 1 / 4) w
+D : HasDerivAt (((fun x => 1) - id) ^ 4) (↑4 * ((fun x => 1) - id) w ^ (4 - 1) * (0 - 1)) w
+h :
+  deriv shiftedLiToy w =
+    (((0 + 4 * (↑2 * id w ^ (2 - 1) * 1)) * ((fun x => 1) + fun x => (id ^ 2) x / 4) w +
+            ((fun x => 1) + fun y => 4 * (id ^ 2) y) w * (0 + ↑2 * id w ^ (2 - 1) * 1 / 4)) *
+          (((fun x => 1) - id) ^ 4) w -
+        (((fun x => 1) + fun y => 4 * (id ^ 2) y) * ((fun x => 1) + fun x => (id ^ 2) x / 4)) w *
+          (↑4 * ((fun x => 1) - id) w ^ (4 - 1) * (0 - 1))) /
+      (((fun x => 1) - id) ^ 4) w ^ 2
+⊢ -(id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w * (((fun x => 1) - id) ^ 4) w * w * (4 + w ^ 2)⁻¹ * 320) +
+                                      id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w *
+                                              (((fun x => 1) - id) ^ 4) w *
+                                            w ^ 2 *
+                                          (4 + w ^ 2)⁻¹ *
+                                        640 -
+                                    id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w *
+                                            (((fun x => 1) - id) ^ 4) w *
+                                          w ^ 3 *
+                                        (4 + w ^ 2)⁻¹ *
+                                      640 +
+                                  id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w *
+                                          (((fun x => 1) - id) ^ 4) w *
+                                        w ^ 4 *
+                                      (4 + w ^ 2)⁻¹ *
+                                    320 -
+                                id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w * (((fun x => 1) - id) ^ 4) w *
+                                      w ^ 5 *
+                                    (4 + w ^ 2)⁻¹ *
+                                  64 +
+                              id w * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4)) w * (((fun x => 1) - id) ^ 4) w *
+                                  (4 + w ^ 2)⁻¹ *
+                                64 -
+                            id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * w *
+                                (4 + w ^ 2)⁻¹ *
+                              20 +
+                          id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * w ^ 2 *
+                              (4 + w ^ 2)⁻¹ *
+                            40 -
+                        id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * w ^ 3 *
+                            (4 + w ^ 2)⁻¹ *
+                          40 +
+                      id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * w ^ 4 *
+                          (4 + w ^ 2)⁻¹ *
+                        20 -
+                    id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * w ^ 5 *
+                        (4 + w ^ 2)⁻¹ *
+                      4 +
+                  id w * ((fun x => 1) + fun y => (id ^ 2) y * 4) w * (((fun x => 1) - id) ^ 4) w * (4 + w ^ 2)⁻¹ * 4 -
+                (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+                        ((fun x => 1) - id) w ^ 3 *
+                      w *
+                    (4 + w ^ 2)⁻¹ *
+                  160 +
+              (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+                      ((fun x => 1) - id) w ^ 3 *
+                    w ^ 2 *
+                  (4 + w ^ 2)⁻¹ *
+                320 -
+            (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+                    ((fun x => 1) - id) w ^ 3 *
+                  w ^ 3 *
+                (4 + w ^ 2)⁻¹ *
+              320 +
+          (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+                  ((fun x => 1) - id) w ^ 3 *
+                w ^ 4 *
+              (4 + w ^ 2)⁻¹ *
+            160 -
+        (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+                ((fun x => 1) - id) w ^ 3 *
+              w ^ 5 *
+            (4 + w ^ 2)⁻¹ *
+          32 +
+      (((fun x => 1) + fun y => (id ^ 2) y * 4) * ((fun x => 1) + fun x => (id ^ 2) x * (1 / 4))) w *
+            ((fun x => 1) - id) w ^ 3 *
+          (4 + w ^ 2)⁻¹ *
+        32 =
+    (((fun x => 1) - id) ^ 4) w ^ 2 * 8 + (((fun x => 1) - id) ^ 4) w ^ 2 * w * 16 +
+              (((fun x => 1) - id) ^ 4) w ^ 2 * w * (4 + w ^ 2)⁻¹ * 4 +
+            (((fun x => 1) - id) ^ 4) w ^ 2 * w ^ 2 * 16 -
+          (((fun x => 1) - id) ^ 4) w ^ 2 * w ^ 2 * (4 + w ^ 2)⁻¹ * 4 +
+        (((fun x => 1) - id) ^ 4) w ^ 2 * w ^ 3 * (4 + w ^ 2)⁻¹ * 16 -
+      (((fun x => 1) - id) ^ 4) w ^ 2 * w ^ 4 * (4 + w ^ 2)⁻¹ * 16
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:526:52: error: unsolved goals
+w : ℂ
+hd : 1 - w ≠ 0
+ha : 1 + 4 * w ^ 2 ≠ 0
+hb : 1 + w ^ 2 / 4 ≠ 0
+⊢ 8388608 + w * 16777216 + w * (4 + w ^ 2)⁻¹ * 4194304 + w ^ 2 * 16777216 - w ^ 2 * (4 + w ^ 2)⁻¹ * 4194304 +
+        w ^ 3 * (4 + w ^ 2)⁻¹ * 16777216 -
+      w ^ 4 * (4 + w ^ 2)⁻¹ * 16777216 =
+    8388608 + w * 17825792 + w ^ 2 * 15728640 + w ^ 3 * 3932160 - w ^ 4 * 3932160 - w ^ 5 * 983040 + w ^ 6 * 983040 +
+                            w ^ 7 * 245760 -
+                          w ^ 8 * 245760 -
+                        w ^ 9 * 61440 +
+                      w ^ 10 * 61440 +
+                    w ^ 11 * 15360 -
+                  w ^ 12 * 15360 -
+                w ^ 13 * 4096 +
+              w ^ 13 * (4 + w ^ 2)⁻¹ * 1024 +
+            w ^ 14 * 4096 -
+          w ^ 14 * (4 + w ^ 2)⁻¹ * 1024 +
+        w ^ 15 * (4 + w ^ 2)⁻¹ * 4096 -
+      w ^ 16 * (4 + w ^ 2)⁻¹ * 4096
+[exit 1]
