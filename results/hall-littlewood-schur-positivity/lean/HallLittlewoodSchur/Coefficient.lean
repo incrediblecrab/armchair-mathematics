@@ -372,28 +372,4 @@ theorem coeff_target :
   rw [g_expand, coeff_alt_sum, coeff_target_ite, coeff_target_filter]
   exact sum_Cf
 
--- Diagnostic (temporary): which terms with the 2¹⁵ choices written out does the kernel accept?
-open Lean Meta Elab Term in
-run_elab do
-  let probe (name : String) (stx : Term) : TermElabM Unit := do
-    try
-      let e ← elabTerm stx none
-      synthesizeSyntheticMVarsNoPostponing
-      let e ← instantiateMVars e
-      let ty ← instantiateMVars (← inferType e)
-      let n := Name.mkSimple ("diagProbe_" ++ name)
-      let decl := Declaration.defnDecl { name := n, levelParams := [],
-        type := ty, value := e, hints := .opaque, safety := .safe, all := [n] }
-      addDecl decl
-      logInfo m!"DIAG {name}: kernel accepted"
-    catch ex =>
-      logInfo m!"DIAG {name}: failed: {ex.toMessageData}"
-  probe "A_sum" (← `(∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))))
-  probe "B_coeff_of_sum" (← `((∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
-      (Finsupp.equivFunOnFinite.symm m0)))
-  probe "C_coeff_of_alt_of_sum" (← `((alt (∑ S ∈ pairs.powerset, monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
-      (Finsupp.equivFunOnFinite.symm m0)))
-  probe "D_sum_of_coeffs" (← `(∑ S ∈ pairs.powerset, (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
-      (Finsupp.equivFunOnFinite.symm m0)))
-
 end HallLittlewoodSchur
