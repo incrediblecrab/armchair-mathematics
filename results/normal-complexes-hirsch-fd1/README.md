@@ -58,6 +58,31 @@ As checks of the definitions in the same file (not in the package), fd = 1 for t
 NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
 ```
 
+## Beyond 1.05n
+
+**Witness:** five copies of ∆ in a chain, boundary edge 35 of each copy glued to boundary edge 01 of the next. It is a pure normal 2-complex on n = 27 vertices with fd = 1, and diam ≥ 29 > 28.35 = 1.05n.
+
+Page 2 of the same paper: "However, all known counterexamples to such a linear bound exceed it only by a small constant factor: to our knowledge, no pure normal complex is known whose dual graph has diameter larger than 1.05n, and whether such complexes exist is still open [San13, §5]." The sentence restricts neither the dimension nor the class (polytopes, manifolds). [San13] is the survey by Francisco Santos, [arXiv:1307.5900](https://arxiv.org/abs/1307.5900). Its §5 (page 32) sets a harder target: "Even the construction of polytopes (or pure, normal simplicial complexes, for that matter) with diameter exceeding 2n seems an extremely ambitious goal at this point." The 1.05 matches its introduction (page 2), where the known counterexamples violate the Hirsch bound "by a constant and small factor (25% in the case of unbounded polyhedra, 5% for bounded polytopes)", a factor over n − d rather than over n.
+
+**The chain.** Copy 0 is ∆ on the vertices 0 to 6. For i = 1 to 4, vertex 0 of copy i is vertex 3 of copy i − 1, vertex 1 of copy i is vertex 5 of copy i − 1, and vertices 2 to 6 of copy i are new, numbered 5i + 2 to 5i + 6. Consecutive copies share only the glued edge, so n = 5 · 5 + 2 = 27, with 50 facets. The glued edge lies in exactly two facets, 345 of copy i − 1 and 012 of copy i, and these are the only adjacent facets from different copies. A walk from 012 of copy 0 to 345 of copy 4 crosses each copy in at least 5 steps and each gluing in 1 step, so it has length at least 5 · 5 + 4 = 29. Each vertex link is a path or a 4-cycle, so every link of a nonempty face is flag. The minimal nonface 013 of copy 0 makes the chain not flag, so fd = 1.
+
+**Already known, before the paper.** Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings and Hirsch type bounds on abstractions of polytopes*, [Electronic Journal of Combinatorics 25(1), P1.60](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i1p60), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), answers the existence question. Its complexes satisfy Serre's condition (S₂). Its Theorem 2.16 shows that, for a pure complex, this is the same as "locally connected" (Definition 2.11: any two facets are joined by a path of facets each containing their intersection), which is normality. Its Theorem 5.3, µ(3, 8k + 2) ≥ 10k − 1, glues copies of its Figure 7 along a facet and exceeds 1.05n from k = 2 (n = 18, diameter 19); the ratio tends to 5/4. Its Theorem 5.1, µ(4, 4k + 4) ≥ 6k, gives 3-dimensional complexes with ratio tending to 3/2 (not rebuilt here). We rebuilt the Theorem 5.3 complexes for k = 2, 3, 4 from Figure 7 (gluing A, B, C of each copy to I, J, K of the previous one) and recomputed them on the runner (December 3, 2026), together with the chain for t = 1 to 10: pure, normal, n = 18, 26 and 34, diameter exactly 19, 29 and 39, and fd = 2. So the chain is a weaker instance of Holmes's gluing idea. What it adds is fd = 1, which the Theorem 5.3 complexes we rebuilt do not have, and a Lean proof.
+
+With t copies the chain has n = 5t + 2 and diameter exactly 6t − 1 (computed on the runner for t = 1 to 10, proved in Lean only for t = 5), so diam/n tends to 6/5. Nothing here approaches Santos's 2n, and in dimension 2 nothing can: page 2 of the paper improves the Larman–Barnette bound for normal complexes to 2^(d−2)(n − d), which is 2(n − 3) for d = 3. Nothing here concerns polytopes.
+
+**Lean.** `NormalHirsch/Beyond105.lean` uses the definitions of `NormalHirsch/Question93.lean`. `Beyond105` says that there are N, d and a complex Δ on `Fin N` that is pure of dimension d − 1 and normal, with (105/100) · n < diam(Δ) in ℚ, where n is the size of its vertex set. The theorem is `NormalHirsch.beyond105 : Beyond105`, through `NormalHirsch.exists_two_complex_beyond_105`, which also fixes d = 3 and fd = 1. `NormalHirsch.chain5_spec` collects the properties of the chain Δ₅: a complex, pure with d = 3, normal, fd = 1, 27 vertices and diam ≥ 29. The 50 facets are listed with their levels, and `chainFacets_eq` checks by `decide +kernel` that they are exactly the images of the ten facets of ∆ under the five vertex maps; `copyMap_glue` checks that consecutive copies share exactly the glued edge and that other copies share nothing. Three general lemmas keep each kernel check small. The link of a nonempty face is flag when no vertex link contains a triangle (`link_flag_gen`), so fd = 1 needs only the minimal nonface 013 and a triangle check on the facets. Normality is certified by breadth-first search inside each star (`normal_of_bfs`). The diameter bound uses a level function on the facets, 0 at 012 of copy 0 and 29 at 345 of copy 4, that rises by at most 1 along each edge of the dual graph (`level_le_diam`).
+
+In a separate file (not in the package), the same checks reject four planted defects: an added facet 015, which puts the triangle 125 into the link of vertex 0; two triangles meeting only at a vertex, whose star fails the breadth-first search; level 30 on the last facet, whose neighbour has level 28; and the chain with facet 345 of copy 0 removed, where 012 of copy 1 is not reached from 012 of copy 0 in 30 steps.
+
+`NormalHirsch/Audit.lean` checks the new theorems as it checks `not_question93`. Output of a single-file build with the same content as the modules, compiled on the repository's Lean sandbox on GitHub Actions (Lean v4.33.1, December 3, 2026):
+
+```text
+NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.chain5_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.exists_two_complex_beyond_105 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.beyond105 depends on: [propext, Classical.choice, Quot.sound]
+```
+
 ## What is not claimed
 
 This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example. The sentence after the question discusses 3-dimensional complexes, and the authors may have intended d ≥ 4. For normal 3-dimensional complexes with fd = 1 the question remains open: the paper's bounds there are n − 7 (for n ≥ 14) and 2(n − 4), and nothing here improves them.
@@ -72,8 +97,9 @@ The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 
 - A web search for the question with "counterexample" found nothing on it. The survey by Francisco Santos ([arXiv:1307.5900](https://arxiv.org/abs/1307.5900)) does not treat this case.
 - A search for Hirsch-type diameter bounds on triangulated surfaces with boundary found the pseudomanifold constructions of Francisco Criado and Francisco Santos ([arXiv:1603.06238](https://arxiv.org/abs/1603.06238)). We did not check whether those are normal. It found no normal surface example.
 
+
 ## Credit
 
-Question 9.3 and the flag deficiency are due to Bruno Benedetti and Giuliamaria Menara. The witness was found by an automated search.
+Question 9.3 and the flag deficiency are due to Bruno Benedetti and Giuliamaria Menara. The witness was found by an automated search. The chain of the section "Beyond 1.05n" was proposed by GPT-6.2 Astra (OpenAI) and checked by recomputation; its Lean proof was written by Claude Opus 5.5 (Anthropic), with the general lemmas drafted with GPT-6.2 Astra.
 
 Found by the arXiv sweep (../arxiv-sweeps/) and checked by hand; not refereed.

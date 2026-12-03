@@ -1,4 +1,5 @@
 import NormalHirsch.Question93
+import NormalHirsch.Beyond105
 
 /-!
 # Axiom audit
@@ -6,8 +7,9 @@ import NormalHirsch.Question93
 `#assert_standard_axioms foo` walks the transitive dependencies of `foo` with
 `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice`
 and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the
-theorem below uses only Lean's three standard axioms. Whether the statement says what the paper
-says is checked by reading `NormalHirsch.Question93` and the definitions above it.
+theorems below use only Lean's three standard axioms. Whether the statements say what the paper
+says is checked by reading `NormalHirsch.Question93`, `NormalHirsch.Beyond105` and the definitions in
+`NormalHirsch/Question93.lean`.
 -/
 
 section AxiomAudit
@@ -25,3 +27,6 @@ elab "#assert_standard_axioms " id:ident : command => do
 end AxiomAudit
 
 #assert_standard_axioms NormalHirsch.not_question93
+#assert_standard_axioms NormalHirsch.chain5_spec
+#assert_standard_axioms NormalHirsch.exists_two_complex_beyond_105
+#assert_standard_axioms NormalHirsch.beyond105
