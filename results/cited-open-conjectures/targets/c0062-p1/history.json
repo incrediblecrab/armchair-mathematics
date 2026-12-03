@@ -12,5 +12,61 @@
   "reason": "The strongest untested cases are interior targets of length four or five. Full columns can be stripped from the source in that many variables: both monic bases shift by a determinant power, and the normalized integral form gains only a product of positive t-integers. Thus (6,4,2) \u2192 (4,3,3,2) is a sharper test than its suggested shift (7,5,3,1) \u2192 (5,4,4,3).",
   "confirmed": false,
   "sandbox_runs": 8
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "Test the large-k interior, where the degree grows proportionally to k. The endpoint results do not control this regime, and one negative limiting value would give a way to find an explicit finite counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The first correction band is positive in the tested case, but that argument does not control overlapping corrections at deficits of 2k and above. The four-variable pair (6,4,2) \u2192 (4,3,3,2) is small enough to test those overlaps exactly for all k rather than sampling more specializations.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The six-variable pair has a negative first correction that is provably outweighed for deficits below 2k. The unresolved question is what happens when several corrections overlap. One exact numerator tests every overlap, not just the next band.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "One five-variable elimination tests two interior targets for every k: (5,4,3,2,2) lies in the dominance interval from (4,4,3,3,2) to (6,5,4,1). Independent results at k=2,3,5 provide checkpoints for both.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "For (10,5) \u2192 (5,5,5), the bottom coefficient at k=2 is just 1 after large cancellations. The rectangular target is minimal among size-15 partitions of length at most three, so the same triangular elimination also yields every other three-variable target for this source.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Two auxiliary variables can bound the source length without restricting the target length. One degree-15 computation can therefore test every two-row source against the entire Hall\u2013Littlewood basis, including the targets missed by the three-variable search.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "The degree-15 search closed every two-row source for all k. Three-row sources are the next untested block. A dual Cauchy extraction also makes it possible to test much taller sources without increasing the number of variables.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The first upper-edge overlap has an exact worst case: at deficit k+s with 0\u2264s<k, only k=s+1 needs testing. This can rule out the whole band for a fixed r or produce an explicit counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 26
  }
 ]

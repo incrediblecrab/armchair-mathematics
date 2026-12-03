@@ -1,0 +1,7 @@
+REPORT:
+
+**The size-15 hypothesis is false.** All **9,680** pairs with \(\ell(\lambda)<\ell(\mu)\) and strictly positive proper dominance excess have \(C_{\lambda\mu}(k)\in\mathbb Z_{\ge0}[t]\) for **every integer \(k\ge1\)**. Together with the reported smaller-size certificates and the prefix and column reductions, this rules out a counterexample to Conjecture 1.5 through size 15. The conjecture remains open in larger sizes.
+
+I computed \(A_{\lambda\mu}(q,t)=[P_\mu(t)]J_\lambda(q,t)\) by horizontal-strip branching and triangular elimination in the Hall–Littlewood basis. The 9,680 numerators contained **8,974,706 nonzero monomials**. With \(B=\deg_t A_{\lambda\mu}\), all **539,867** finite checks for \(1\le k\le B+2\) passed exact division by \((1-t)^{15}\) and coefficient nonnegativity. For larger \(k\), all **19,530,353 bands** and **375,307 gaps** passed: the coefficient formulas on these regions have degree at most 14, and every required forward difference through total order 14 was nonnegative. No difference or actual coefficient was flagged.
+
+Independent Macdonald Gram–Schmidt and Hall–Littlewood basis conversion agreed on **every target** at \(k=2,3\). The quotients had respectively **950,233** and **1,232,856** positive coefficients, with no gaps in any support. All leading coefficients were 1, but the lowest nonzero coefficient need not be: for \(\lambda=(13,2)\), \(\mu=(11,2,1,1)\), the support at \(k=2\) is \([6,165]\), with \([t^6]C=2\) and \([t^{165}]C=1\).

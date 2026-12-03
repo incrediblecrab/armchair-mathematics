@@ -1,0 +1,7 @@
+REPORT:
+
+**Neither unit square residue modulo 120 gives a counterexample for any \(N\ge6\).** Let \(H(k)\) be the least index span containing \(k\) squares, optimized over both residues and all starts. Beating the benchmark requires \(H(k)<T_k\). For \(k\ge5\), the exact minimum of \(H(k)-T_k\) is **\(1\)**, attained only at \(k=5\) and \(k=8\).
+
+The computation covers arbitrarily large \(k\). Write \(k-1=16h+j\), sort the roots \(r_i\) of each residue in one period, and extend by \(r_{i+16}=r_i+120\). For each start, the span is \(((120h+r_{i+j})^2-r_i^2)/120\). Skipping a root or shifting the window right cannot improve it. In all 512 choices of residue, start, and \(j\), the excess over \(T_k\) is a quadratic in \(h\) with leading coefficient \(24\). Its exact minimum forward increment is \(22\) for residue \(1\) and \(26\) for residue \(49\), so only the first admissible \(h\) needs checking.
+
+At the first open target, \(k=13\), the minimum span is \(69\), from roots \(1\) through \(91\) in residue \(1\). That requires **70 terms**, versus 57 allowed for a counterexample. The only negative optimized excess occurs at \(k=4\): starting at \(49\) with step \(120\) gives roots \(7,13,17,23\) in five terms. This is outside the conjectured range; at \(N=6\) the benchmark already has four squares. The modulus-120 unit-residue hypothesis is therefore ruled out, without settling other moduli.

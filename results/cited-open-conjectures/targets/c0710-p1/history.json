@@ -1,0 +1,37 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "A first failure must occur where the benchmark is tightest: a competing progression reaches its kth square in fewer terms than the benchmark does. For each fixed step, this can be tested over all translations without imposing an arbitrary bound on the starting term.",
+  "confirmed": false,
+  "sandbox_runs": 5
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The searches at large steps mostly fixed the starting residue. An exhaustive search at moderate steps can test every primitive residue and translation for every length, so a negative result would exclude a whole range of steps.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "A winning cluster must contain two consecutive hits with a small index gap. Factoring the difference of their squares finds every possible residue for such a cluster without scanning all residues modulo each step.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The sweeps exclude every reduced step through 262144. Instead of raising that cutoff, vary the step while preserving four hits exactly. This reaches large steps without enumerating their residue classes.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The four-hit seeds rarely produced a fifth hit. The close-pair search is exhaustive, and a divisor bound can discard whole families of steps before any pairs are enumerated.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ }
+]

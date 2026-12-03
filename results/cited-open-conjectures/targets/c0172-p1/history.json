@@ -26,5 +26,26 @@
   "reason": "The two-hole searches found parity rectangles with just one surviving joint type. Rather than sample more fixed frames, search for hole locations and guards together: each surviving coloring can rule out every placement it solves, not just the one that produced it.",
   "confirmed": false,
   "sandbox_runs": 72
+ },
+ {
+  "epoch": 5,
+  "action": "synth",
+  "reason": "The last search found that two uncovered components had very different effects on the same parity rectangle. Gluing patches along a path lets us test whether two components can eliminate complementary colorings, while retaining the exact information needed to certify incompatibility.",
+  "confirmed": false,
+  "sandbox_runs": 101
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "On seed 12030002, testing component {9,11} leaves only BC in the even/even rectangle. BC is one rim type, not one coloring. Changing the triangulation near the other component offers a way to eliminate all BC witnesses that adding guards to the same faces cannot.",
+  "confirmed": false,
+  "sandbox_runs": 104
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The missing seed makes the BC-only result unusable as a control. Search reproducible frames directly for an empty even/even rectangle: each even rim needs adjacent colors distinct and at least one opposite pair equal, so four equality branches cover the entire rectangle.",
+  "confirmed": false,
+  "sandbox_runs": 111
  }
 ]

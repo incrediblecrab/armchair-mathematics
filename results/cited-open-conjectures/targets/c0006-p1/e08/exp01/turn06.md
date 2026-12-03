@@ -1,0 +1,9 @@
+REPORT:
+
+**No certified counterexample at \((5,7)\). The number of the 406 deletion pairs that survive the initial lock test is unknown.** Table 15 reports the clique-Ramsey lower bound, but the ordered 29-vertex colouring itself was absent from the offline inputs. No repair branch was run on the published witness.
+
+**At least 385 of the 406 deletions require a flip.** The blue-\(\mathrm{AP}_7\)-free edge bound forces at least 276 red edges on 29 vertices, so some vertex \(v\) has red degree at least 20. Any 19 of its red neighbours, scanned in cyclic order starting just after \(v\), contain a red increasing four-vertex path: otherwise longest-path ranks partition them into three blue cliques of size at most six. That path closes through \(v\) to form a red \(\mathrm{MC}_5\). A zero-flip deletion retaining \(v\) must hit one fixed such path at some \(x\), then hit another such path avoiding \(x\). This allows at most \(4\cdot4=16\) pairs. Deleting \(v\) leaves at least 253 red edges on 28 vertices, hence another vertex of red degree at least 19 and another red \(\mathrm{MC}_5\). The second deletion must hit that cycle, allowing at most five more pairs.
+
+Exact enumeration on the 27 surviving ranks found **15 edges in no \(\mathrm{AP}_7\) traversal**. This rules out 26,448 of the 80,730 five-subsets as fully locked cycles. For each of the remaining 54,282, every cycle edge occurs in a traversal avoiding the other four cycle edges; whether its other five traversal edges are blue depends on the missing mask. A seed-independent SAT attempt to prove that all deletions fail returned **UNKNOWN** after 180,090 conflicts.
+
+Deletion alone therefore has at most 21 chances. The red-to-blue repair hypothesis is neither verified nor ruled out, and there is no certificate raising the Table 9 lower bound from 27 to 28.

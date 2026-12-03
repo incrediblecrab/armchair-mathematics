@@ -1,0 +1,8 @@
+REPORT:
+Every finite connected \(P_6\)-free graph with a dominating induced \(C_6\) has cop number at most three. The exact branch search closed **all 50 seeds: 25 splits, 25 leaves, no unresolved branches**. This excludes the entire proposed family as a source of counterexamples, without bounding the order of the graph. It does not settle Sivaraman’s conjecture in general.
+
+The rim alone did not suffice. Its 51 admissible exterior neighborhood types allowed 1,206 edges between distinct types. With all types present, the robber fixed point retained all 506 initially safe states across all 56 rim cop placements. But with rim vertices numbered cyclically \(0,\ldots,5\), omitting just the types \(\{0,3\}\) and \(\{0,1,3\}\) emptied the fiber for placement \((2,3,4)\) by round two. Thus any counterexample must realize at least one of those types.
+
+At each split, the search adjoined one representative of a required type, up to seed symmetries preserving the allowed types. This does **not** assume vertices of the same type are twins: every actual robber move projects to an allowed abstract move, and other vertices of the chosen type remain possible. An empty fiber therefore certifies a cop win in every completion covered by that branch.
+
+At depths 0 through 7, the numbers of seeds tested were **1, 2, 3, 6, 10, 13, 13, 2**; the numbers closed without splitting were **0, 0, 0, 1, 5, 5, 12, 2**. An independent computation using all 360 labelled six-vertex path graphs and the dual cop-winning recurrence reproduced the tree. Every terminal case or omitted-type exclusion had a winning placement by round nine: on the actual graph, three cops can choose a seed of at most 13 vertices and capture by their tenth turn.

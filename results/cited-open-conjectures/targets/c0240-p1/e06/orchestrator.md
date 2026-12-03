@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The eight-point search can skip every shape whose only overlaps above four are r_s=r_{−s}=5. This leaves a six-edge direction or two distinct high-overlap directions to target, rather than all five-edge templates.",
+  "hypothesis": {
+    "idea": "Test whether every eight-point complement D has maximum compatible-hole family size 256. By the previous involution reduction, start with a non-involutory s with r_s≥5. Keep only shapes with r_s≥6 or with r_t≥5 for some t outside {0,s,−s}, including an involution t.",
+    "why": "For the skipped case, let k be the minimum placement count in a compatible family. A block has 37 subsets of size at most two. Its larger subsets have at most 2·16+⌊(56−10)·5/4⌋=89 incidences with other blocks, since a five-point overlap contributes 16 and each smaller overlap contributes at most 5r/4. An anchor with k placements thus bounds the family by k(37+⌊89/(k−1)⌋). This gives 252 and 243 for k=2,3. For k=4 it gives 264, but the anchor contains a pair, whose four subsets were counted in all four blocks; subtract 12 to get 252. A triple with five placements would need all three pair differences in {s,−s}, forcing it to be a coset of order three; its placement count would then be divisible by three, not five. Thus k≥5 leaves only holes of size at most two: a pair anchors at most 5·37=185 holes, and without a pair the bound is 58. A one-placement anchor forces a star.",
+    "compute": "Enumerate all-modulus strata of the surviving equal-step templates, retaining torsion cycles. Use labelled two-sum equalities to screen overlaps and anchor-union sizes, then refine surviving strata by labelled three-sum equalities before solving the weighted placement-mask clique problem at target 257. For any hit, output n, D, and 257 distinct holes and verify directly that every pairwise union, including self-pairs, lies in a translate of D."
+  }
+}
