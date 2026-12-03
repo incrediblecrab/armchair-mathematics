@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Rank 52 is only where a leaf-count bound becomes inconclusive. Graphs with leaves remain open even at low rank, and pruning to one short tail per attachment vertex could make that search finite.",
+  "hypothesis": {
+    "idea": "Any counterexample with leaves can be reduced to its 2-core C with at most one pendant path of length 1 or 2 at each attachment vertex. For cycle rank at most 51, at most five of those vertices can have degree two in C.",
+    "why": "First prove that every tree attached at a core vertex a has height at most floor(D/2) in a counterexample. Otherwise replace the rest of the graph by a path of length equal to its greatest distance from a. The resulting tree has diameter at most D and a center on the attached-tree side, giving the original graph radius at most ceil(D/2), contrary to 2r−D≥3. Now retain just one deepest path per root: core eccentricities are unchanged, and a retained tail vertex of eccentricity below r would give its root eccentricity below r too, since its own tree has height below r. Deleting leaves decreases R. Shortening a remaining tail by two while retaining at least one edge lowers R by at least one and radius by at most one.",
+    "compute": "For a reduced graph let h≤2 be the maximum tail length. Since rad(G)≤rad(C)+h and C passes through rank 51, failure requires R(G)−R(C)<h. Adding a tail at a distinct degree-two core vertex costs at least b=1/√3−√2(1/√2−1/√3), even if neighboring roots already have tails: both old neighbors have degree at least two. Other tails have positive cost, and 6b>2. Enumerate bicyclic and tricyclic cores with at most five marked degree-two roots and optional tails at branch vertices. Apply corridor reduction between marked or branch vertices, then compute every eccentricity and the exact degree-pair sum for any survivor."
+  }
+}

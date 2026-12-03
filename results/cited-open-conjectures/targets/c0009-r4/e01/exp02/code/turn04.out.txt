@@ -1,0 +1,20 @@
+/tmp/tmpovysoxvt/runs.cpp: In function ‘bool bad(const int*, int)’:
+/tmp/tmpovysoxvt/runs.cpp:32:22: error: conversion of scalar ‘int’ to vector ‘V’ {aka ‘__vector(32) unsigned char’} involves truncation
+   32 |         V edge=((diff<k)|(diff>m-k))&(last<100);
+      |                  ~~~~^~
+/tmp/tmpovysoxvt/runs.cpp:32:31: error: conversion of scalar ‘int’ to vector ‘V’ {aka ‘__vector(32) unsigned char’} involves truncation
+   32 |         V edge=((diff<k)|(diff>m-k))&(last<100);
+      |                           ~~~~^~~~
+/tmp/tmpovysoxvt/runs.cpp:38:21: error: conversion of scalar ‘int’ to vector ‘V’ {aka ‘__vector(32) unsigned char’} involves truncation
+   38 |             V hit=(l>=a)|(r>=a);
+      |                    ~^~~
+/tmp/tmpovysoxvt/runs.cpp:38:28: error: conversion of scalar ‘int’ to vector ‘V’ {aka ‘__vector(32) unsigned char’} involves truncation
+   38 |             V hit=(l>=a)|(r>=a);
+      |                           ~^~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 168, in <module>
+    subprocess.run([cc, "-O3", "-march=native", "-std=c++17", str(p), "-o", str(e)], check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-march=native', '-std=c++17', '/tmp/tmpovysoxvt/runs.cpp', '-o', '/tmp/tmpovysoxvt/runs']' returned non-zero exit status 1.
+[exit 1]

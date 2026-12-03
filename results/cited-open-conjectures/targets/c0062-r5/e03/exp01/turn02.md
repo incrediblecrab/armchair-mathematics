@@ -1,0 +1,8 @@
+REPORT:
+The hypothesis is ruled out for \(\lambda=(5,4,3,2,1)\). For **all 73 dominated targets** \(\mu\), including the diagonal, the coefficient of \(P_\mu(t)\) in \(J_\lambda(t^k,t)/(1-t)^{15}\) is a polynomial with nonnegative integer coefficients for **every integer \(k\ge1\)**. This source cannot yield a counterexample; the general conjecture remains open.
+
+Vertical Pieri at \(k=141\), followed by multiplication by \((1-t)^{15}\), recovered 33,831 nonzero numerator entries \(A_{ab}\) across the 73 targets. The degree bound \(b\le140\) makes the decoding \(141a+b\) unique. Re-specializing the decoded numerators at \(k=2,3,4\) reproduced the full direct Pieri results for every target.
+
+For the priority target \(\mu=(4,4,3,2,2)\), the smallest numerator entry was \(-1381\), but no normalized coefficient was negative. At \(k=5\) the first and last nonzero degrees were \(5\) and \(124\), with \([t^{64}]C=2{,}296{,}941{,}546\). At \(k=141\) they were \(141\) and \(2844\), with \([t^{1492}]C=52{,}051{,}571{,}225{,}994{,}044{,}747\).
+
+**All-\(k\) certificate.** For each target, put \(D=\max\{b:A_{ab}\ne0\}\). All 3,994 quotients for \(1\le k\le D\), counted across targets, divided exactly and had no negative coefficient. For \(k>D\), write \(d=jk+s\), \(0\le s<k\). The coefficient sum is polynomial of degree at most 14 in \(k-D-1\) for each fixed \(s<D\), and of total degree at most 14 in \((s-D,k-s-1)\) for \(s\ge D\). Exact forward differences gave **396,107 positive and 1,045,963 zero Newton coefficients; none were negative**. The fully included numerator sum vanished identically on the tail for every target. Since the Newton basis is nonnegative on nonnegative integers, this covers every remaining \(k,d\), not just the sampled values.

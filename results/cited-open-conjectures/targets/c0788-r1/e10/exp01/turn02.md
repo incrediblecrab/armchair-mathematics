@@ -1,0 +1,6 @@
+REPORT:
+No counterexample: **none of the 32-point cores in this family extends to an avoiding 33-point set**. The search covered all \(614{,}656^2=377{,}801{,}998{,}336\) disjoint pair assignments. Exactly eight distinct cores had \(D_{16}(0)=0\).
+
+For each label row \(h\), a subset-sum DP tracked horizontal parity and the sum of \((y-h)/4\bmod 4\). It rejected a profile only when \(k=4\) or \(8\) points could be completed to a zero sum by whole pairs from the other row: those pairs have fixed total height and attain every even horizontal sum. Of the \(3^8=6{,}561\) profiles per row, \(6{,}272\) were rejected at \(k=4\) and another \(285\) at \(k=8\). The four surviving row sets gave 16 cores. Exact counting found \(D_{16}(0)=5{,}120{,}000\) for eight; the eight avoiding cores were unions of two parallel full rows.
+
+For each avoiding core, all 224 outside points \(w\) were tested. Across the 1,792 tests, \(D_{15}(-w)\) took the values \(120,\ 4{,}200,\ 63{,}700,\ 496{,}860,\ 2{,}186{,}184,\ 5{,}725{,}720,\ 9{,}202{,}050\), each exactly 256 times. Thus even the least productive extension creates **120 distinct 16-point zero sums**. This rules out the proposed family, not other 33-point sets in \(C_{16}^2\).

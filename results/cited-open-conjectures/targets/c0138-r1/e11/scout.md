@@ -1,0 +1,13 @@
+The strongest lead is the **repeated-defect quartic**: every winner in the proposed window must have \(1\le |d|\le18\). That reduces the winner search to at most 576 fixed quartic Thue equations, and a theorem of Bennett eliminates \(|d|=1\) outright. I know of no certified counterexample from the literature.
+
+1. **Quartic — binomial Thue equations.** Write \(D=|d|\). Since \(\min(p^4,kq^4)\le kq^4\), a winner needs \(D^3p^3k<q^5\). The repeated-defect identity gives
+   \[
+   (p/q)^4=k(1-q^{-4})+u^4q^{-4}>8^4,
+   \]
+   so \(D^3<125000^2/(8^3\cdot5000)<19^3\). Thus it suffices to take \(9\le u\le24\), \(1\le D\le18\), and \(k=u^4\pm D\), and enumerate the convergents of each \(\sqrt[4]k\) through denominator 125000. This tests all possible winners, including those from mixed CRT roots. Michael Bennett’s 2001 theorem on \(\lvert ax^n-by^n\rvert=1\) gives at most one positive solution for fixed positive \(a,b\) and \(n\ge3\); here \((u,1)\) already supplies it when \(D=1\). For larger \(D\), the classical Tzanakis–de Weger method is an alternative if solutions beyond the denominator window are wanted.
+
+2. **Quintic — lattice search rather than polynomial identities.** For fixed \(h,t\), put \(A=ht^5\). A winner near \(p^5=Av^6\) needs \(D=O_{h,t}(v^{4/5})\), hence \(\lvert p-A^{1/5}v^{6/5}\rvert=O_{h,t}(v^{-4})\). Elkies’s *Rational points near curves and small nonzero \(\lvert x^3-y^2\rvert\) via lattice reduction* is a methodological precedent for finding isolated near-integer points; its Hall examples are not themselves quintic witnesses. There is also a reason not to prioritize fixed-\(h,t\) polynomial families: for coprime polynomials \(p,v\) of degrees \(6m,5m\), Mason–Stothers gives \(\deg(p^5-Av^6)\ge19m+1\) for nonzero defect. The winner bound would require degree at most \(4m\). This obstruction does **not** exclude isolated integer hits.
+
+3. **Septic — a linear-congruence sieve for the larger numerators.** Combining the stated bounds \(D^3p^3k<q^{11}\) and \(k>p^7/(2q^7)\) gives \(D^3p^{10}<2q^{18}\). Wherever \(p^{10}\ge16q^{12}\), this forces \(D<q^2/2\). In that range the **signed** defect of a winner must equal the centered residue of \(p^7\bmod q^2\). For \(p=r+hq\), that residue comes from the linear progression \(r^7+7r^6hq\bmod q^2\), rather than a cubic progression modulo \(q^4\). Given its centered value \(e\), reject unless \(2q\le|e|\), \(|e|^3p^{10}<2q^{18}\), and \(q^7\mid p^7-e\). The last test recovers \(k\) by exact division. The proposed \(q^4\) sieve still covers the smaller numerators.
+
+These are literature-based techniques and exact search reductions, not enumeration results. I have no tested-pair counts, best \(R\), or certificate establishing that the conjecture is false.

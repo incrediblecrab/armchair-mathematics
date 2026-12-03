@@ -33,5 +33,33 @@
   "reason": "The k=5, m=10 search reduces to s=4 through 10, rather than 24. A minimum-degree root forces a two-vertex cover in its neighborhood complement, and the edge budget rules out stars. This gives a small exhaustive search without relying on the earlier enumerations.",
   "confirmed": false,
   "sandbox_runs": 12
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Target k=6, m=n\u2212s=11. Here sat(11,P\u2086)=10: clone a leaf of the logged ten-vertex tree; the new twin pair is repaired by extending a five-vertex path starting at the original leaf. Conversely, fewer than ten edges forces two tree components. Both cannot have order at least six, a tree component of order 3\u20135 fails an internal repair, and a K\u2081 or K\u2082 cannot repair an edge to the center of another P\u2086-free tree, whose radius is at most two. The strict witness budget therefore gives 5(\u03b4\u2212s)\u226414, leaving only \u03b4=s+1,s+2.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "At k=5, m=11, \u03b4=s+3, the 48-edge complement case can be excluded analytically, leaving only 47 edges. Compare an omitted set O for repair g with another omitted set O\u2032. Write Y=O\u2032\u2216O, j=|Y|, R=F\u2212O\u2212g, and t=49\u2212e(F). For every Z\u2286Y, (7\u2212j)|Z|\u2264\u03a3_{z\u2208Z}d_R(z)+t+1: each z has at most j neighbors in O\u2216O\u2032, its degree deficit and its edges to O\u2229O\u2032 are charged to the slack of O\u2032, and counting both endpoints of g costs an internal edge of O\u2032. At t=1, at most three newcomers lie on the path: any four path vertices span at least two edges of R. If i newcomers are off the path, the inequality gives (7\u2212j)i\u22642. Starting with j\u22646 and using j\u22643+i forces i=0. For j=1,2,3 the largest possible path-degree sums are 3,6,8, respectively, all too small for the inequality. Thus every repair would omit the same O, impossible when repairing an edge incident to O.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Target an entire degree branch rather than another order: the logged exclusion for \u03b4=s+2 appears to extend from p\u2264m\u22122 to p=m\u22121 whenever k\u22656. This would also replace the reported enumeration at (k,m)=(6,11) and settle the remaining branch at (6,10).",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "At m=13, a single argument with \u0394\u22649 covers both remaining degree branches. The key new test is to repair every edge of a forced K\u2086,\u2086, not just one: the individual repairs can choose either side, but their choices together force a degree contradiction.",
+  "confirmed": false,
+  "sandbox_runs": 18
  }
 ]

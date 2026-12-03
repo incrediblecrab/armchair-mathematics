@@ -1,0 +1,8 @@
+REPORT:
+No counterexample was found. Outside the completed catalog windows, the search found **0 distinct triples passing the radical screen, 0 with a pure-power side, and 0 gain violations** through \(c=10^{38}\) for the entire requested conductor interval. The Cremona records were unavailable offline, so this is a bounded-height exclusion, not an all-heights inspection of every isomorphism class.
+
+The search covered a superset of the requested curves. For primitive root gaps \((a,b,c)\), every odd prime dividing \(abc\) has \(v_\ell(j)<0\), so it divides the curve’s conductor. Thus conductor at most \(499999\) forces \(N=\operatorname{rad}(abc)\le999998\). Ordering the three entry radicals as \(i<j<h\) gives \(ij^2<ijh=N\); enumerating entries on the two smaller supports and testing their sum and absolute difference recovers every possible triple up to the height cutoff. **None lay outside the catalog windows**, even before requiring \(b^2>N^3\). For supports with at most two odd primes, the same null result extends through \(c=10^{40}\).
+
+As a control, the unmasked run through \(c=10^9\) recovered 79,124 triples. Four passed the radical screen: \((1,4374,4375)\), \((2,6436341,6436343)\), \((121,48234375,48234496)\), and \((343,59049,59392)\). Only the second and fourth had a pure-power side of degree at least four, yielding three assignments. The strongest was Reyssat’s \(23^5-109\cdot9^5=2\): with \(P=45126\), its exact certificate is \(6436341^2-P^3=-50{,}466{,}109{,}792{,}095\).
+
+The conductor hypothesis is ruled out in the stated height ranges. A curve in the requested records with larger primitive gaps remains untested; the unrestricted conjecture is unresolved.

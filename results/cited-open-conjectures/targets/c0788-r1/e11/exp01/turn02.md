@@ -1,0 +1,5 @@
+REPORT: Every 33-point subset of \(C_{16}^2\) whose projection meets at least 28 of the 32 cells in \(C_{16}\times\{0,1\}\) contains a 16-point zero sum. This excludes the proposed family, not an unrestricted counterexample at \(n=16\).
+
+The 35,960 four-hole masks formed 67 orbits under symmetries that lift to \(C_{16}^2\). For every mask, the matched eight-from-each-row equations had rank 25 on 28 lift bits. The eight avoiding lifts were exactly \(z(x,r)=a_r+s(x\bmod 2)\), with \(a_0,a_1,s\in\mathbb F_2\). Thus every avoiding core lies on two parallel rows.
+
+For each core, the exact subset-count table \(D\) was used to retain an extension \(E\) precisely when \(D_{16-|T|}(-\sum T)=0\) for every nonempty \(T\subseteq E\). Counting labeled core–extension pairs, the totals for \(|E|=0,1,2,3,4,5\) were **287,680; 4,837,120; 7,235,200; 1,150,720; 287,680; 0**. Each core had exactly one avoiding four-point extension: restoring the four missing points on its two rows. None admitted a fifth point anywhere in \(C_{16}^2\).
