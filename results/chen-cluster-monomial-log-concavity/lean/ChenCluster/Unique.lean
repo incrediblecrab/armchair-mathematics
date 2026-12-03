@@ -93,15 +93,15 @@ private lemma expansion_zero {n : ℕ} (d : (Fin n → ℤ) →₀ ℤ)
   change d a = 0
   by_contra hn
   have ha : a ∈ d.support := Finsupp.mem_support_iff.mpr hn
-  have hc : coeff (e a) p = (d a : ℚ) := by
+  have hc : p.coeff (e a) = (d a : ℚ) := by
     calc
-      coeff (e a) p =
-          ∑ b ∈ d.support, coeff (e a) (monomial (e b) (d b : ℚ)) := by
+      p.coeff (e a) =
+          ∑ b ∈ d.support, (monomial (e b) (d b : ℚ)).coeff (e a) := by
         dsimp only [p]
         first
         | apply MvPolynomial.coeff_sum
         | exact map_sum (MvPolynomial.lcoeff ℚ (e a)) _ _
-      _ = coeff (e a) (monomial (e a) (d a : ℚ)) := by
+      _ = (monomial (e a) (d a : ℚ)).coeff (e a) := by
         apply Finset.sum_eq_single_of_mem a ha
         intro b hb hba
         have hne : e b ≠ e a := fun h => hba (hinj hb ha h)
