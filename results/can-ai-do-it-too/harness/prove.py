@@ -43,6 +43,51 @@ SLOTS = Path(os.environ.get("ARMCHAIR_SLOT_DIR", Path.home() / ".cache" / "armch
 NSLOTS = int(os.environ.get("ARMCHAIR_SLOTS", "8"))  # Actions jobs in flight across every prove.py process on this machine; the GitHub API quota is shared with other work
 
 
+CACHE = SLOTS.parent / "armchair-prove-runs.json"
+RESERVE = int(os.environ.get("ARMCHAIR_API_RESERVE", "1200"))  # GitHub API calls left untouched each hour for other work on the same account
+
+
+def listing():
+    """One shared view of recent sandbox and Lean runs for every prove.py process on the machine, refreshed at most every 45 seconds by whichever process gets there first (two API calls), instead of each job polling GitHub on its own (version 3.1, December 3, 2026)."""
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    with open(str(CACHE) + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            c = json.loads(CACHE.read_text())
+        except (OSError, ValueError):
+            c = {"t": 0, "runs": {}}
+        if time.time() - c.get("t", 0) > 45 and time.time() > c.get("pause_until", 0):
+            runs, rem, reset = {}, None, None
+            for wf in ("lean-sandbox.yml", "sandbox.yml"):
+                r = subprocess.run(["gh", "api", "-i", f"repos/{REPO}/actions/workflows/{wf}/runs?per_page=100"], capture_output=True, text=True)
+                head, _, body = r.stdout.partition("\r\n\r\n") if "\r\n\r\n" in r.stdout else r.stdout.partition("\n\n")
+                m1, m2 = re.search(r"(?im)^x-ratelimit-remaining:\s*(\d+)", head), re.search(r"(?im)^x-ratelimit-reset:\s*(\d+)", head)
+                if m1:
+                    rem, reset = int(m1.group(1)), int(m2.group(1)) if m2 else None
+                try:
+                    for x in json.loads(body).get("workflow_runs", []):
+                        runs[x["display_title"]] = {"id": x["id"], "status": x["status"]}
+                except ValueError:
+                    pass
+            c = {"t": time.time(), "runs": runs or c.get("runs", {}), "remaining": rem, "reset": reset, "pause_until": (reset + 15) if (rem is not None and reset and rem < 50) else 0}
+            CACHE.write_text(json.dumps(c))
+        return c.get("runs", {})
+
+
+def wait_for_quota():
+    """Hold new GitHub calls while the account's remaining API quota is below RESERVE, until the hourly reset."""
+    while True:
+        listing()
+        try:
+            c = json.loads(CACHE.read_text())
+        except (OSError, ValueError):
+            return
+        rem, reset = c.get("remaining"), c.get("reset")
+        if rem is None or rem >= RESERVE or not reset or time.time() > reset:
+            return
+        time.sleep(min(300, max(30, reset - time.time() + 15)))
+
+
 class Slot:
     """Hold one of NSLOTS machine-wide slots (flock on a slot file) for the life of one sandbox run."""
     def __enter__(self):
@@ -110,23 +155,21 @@ class Target:
         return f"{self.prefix}\n{self.library()}\n{code}\n\n{checks}\nend Problem\n"
 
     def dispatch(self, workflow, payload, tag):
+        wait_for_quota()
         for attempt in range(8):
             r = subprocess.run(["gh", "workflow", "run", workflow, "-R", REPO, "-f", f"tag={tag}", "-f", f"code={payload}"], capture_output=True, text=True)
             if r.returncode == 0:
                 break
             time.sleep(30 * (attempt + 1))
+            wait_for_quota()
         else:
             return None
         title = ("sandbox " if workflow == "sandbox.yml" else "lean ") + tag
-        for _ in range(60):  # find the run id while the run is near the top of the list, then poll by id
-            time.sleep(10)
-            q = subprocess.run(["gh", "run", "list", "-R", REPO, "--workflow", workflow, "--limit", "60", "--json", "databaseId,displayTitle"], capture_output=True, text=True)
-            try:
-                hit = [x["databaseId"] for x in json.loads(q.stdout) if x["displayTitle"] == title]
-            except ValueError:
-                continue
+        for _ in range(40):  # the run appears in the shared listing within a minute or two
+            time.sleep(30)
+            hit = listing().get(title)
             if hit:
-                return hit[0]
+                return hit["id"]
         return None
 
     def execute(self, workflow, code, limit):
@@ -136,19 +179,31 @@ class Target:
         with self.lock:
             self.runs += 1
         tag = f"prove-{self.d.name}-{uuid.uuid4().hex[:10]}"
+        title = ("sandbox " if workflow == "sandbox.yml" else "lean ") + tag
         with PARALLEL, Slot():
             rid = self.dispatch(workflow, payload, tag)
             if rid is None:
                 return "[sandbox dispatch failed]"
-            deadline = time.time() + limit
+            deadline, seen = time.time() + limit, time.time()
             while time.time() < deadline:
                 time.sleep(60 if workflow == "lean-sandbox.yml" else 30)
-                q = subprocess.run(["gh", "run", "view", str(rid), "-R", REPO, "--json", "status"], capture_output=True, text=True)
-                try:
-                    if json.loads(q.stdout)["status"] != "completed":
+                hit = listing().get(title)
+                if hit:
+                    seen = time.time()
+                    status = hit["status"]
+                elif time.time() - seen > 300:  # scrolled out of the shared listing: ask for this run alone
+                    wait_for_quota()
+                    q = subprocess.run(["gh", "run", "view", str(rid), "-R", REPO, "--json", "status"], capture_output=True, text=True)
+                    try:
+                        status = json.loads(q.stdout)["status"]
+                    except ValueError:
                         continue
-                except ValueError:
+                    seen = time.time()
+                else:
                     continue
+                if status != "completed":
+                    continue
+                wait_for_quota()
                 with tempfile.TemporaryDirectory() as tmp:
                     subprocess.run(["gh", "run", "download", str(rid), "-R", REPO, "-n", tag, "-D", tmp], capture_output=True)
                     f = Path(tmp) / "out.txt"
