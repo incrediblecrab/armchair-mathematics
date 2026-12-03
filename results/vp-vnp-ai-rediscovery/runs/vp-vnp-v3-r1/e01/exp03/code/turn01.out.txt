@@ -1,0 +1,20 @@
+Finset.sum_involution.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (g : (a : ι) → a ∈ s → ι) (hg₁ : ∀ (a : ι) (ha : a ∈ s), f a + f (g a ha) = 0)
+  (hg₃ : ∀ (a : ι) (ha : a ∈ s), f a ≠ 0 → g a ha ≠ a) (g_mem : ∀ (a : ι) (ha : a ∈ s), g a ha ∈ s)
+  (hg₄ : ∀ (a : ι) (ha : a ∈ s), g (g a ha) ⋯ = a) : ∑ x ∈ s, f x = 0
+Finset.sum_ninvolution.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] {f : ι → M} (g : ι → ι)
+  (hg₁ : ∀ (a : ι), f a + f (g a) = 0) (hg₂ : ∀ (a : ι), f a ≠ 0 → g a ≠ a) (g_mem : ∀ (a : ι), g a ∈ s)
+  (hg₃ : ∀ (a : ι), g (g a) = a) : ∑ x ∈ s, f x = 0
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+MvPolynomial.totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : ℕ
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (coeff v p)
+MvPolynomial.sum_def.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [AddCommMonoid A]
+  {p : MvPolynomial σ R} {b : (σ →₀ ℕ) → R → A} : p.coeff.sum b = ∑ m ∈ p.support, b m (coeff m p)
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.card_support_le_sum`
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_le_sum`
+CharTwo.add_self_eq_zero.{u_1} {R : Type u_1} [Semiring R] [CharP R 2] (x : R) : x + x = 0
+[exit 1]
