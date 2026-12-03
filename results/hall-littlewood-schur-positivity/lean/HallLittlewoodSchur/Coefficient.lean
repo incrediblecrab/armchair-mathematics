@@ -333,19 +333,32 @@ theorem sum_Cf : (∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S
   rw [Finset.sum_congr rfl hval, ← WithTop.coe_sum] at h
   exact WithTop.coe_inj.mp h
 
+/-- The coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)), read off term by term. -/
+theorem coeff_target_expand :
+    ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
+  rw [g_expand, alt_sum, coeff_sum, Polynomial.finsetSum_coeff]
+  simp only [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
+
+theorem coeff_target_ite :
+    ∑ S ∈ pairs.powerset,
+        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 =
+      ∑ S ∈ pairs.powerset, if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0 := by
+  refine Finset.sum_congr rfl (fun S _ => ?_)
+  rw [← Polynomial.C_eq_intCast, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+  split_ifs with h1 h2 h2 <;> first | omega | simp
+
+theorem coeff_target_filter :
+    (∑ S ∈ pairs.powerset, if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0) =
+      ∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S i) := by
+  rw [← Finset.sum_filter, ← Finset.powersetCard_eq_filter]
+
 /-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). -/
 theorem coeff_target :
     ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11
       = -1 := by
-  rw [g_expand, alt_sum, coeff_sum, Polynomial.finsetSum_coeff]
-  simp only [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
-  have hterm : ∀ S ∈ pairs.powerset,
-      (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 =
-        if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0 := by
-    intro S _
-    rw [← Polynomial.C_eq_intCast, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
-    split_ifs with h1 h2 h2 <;> first | omega | simp
-  rw [Finset.sum_congr rfl hterm, ← Finset.sum_filter, ← Finset.powersetCard_eq_filter]
+  rw [coeff_target_expand, coeff_target_ite, coeff_target_filter]
   exact sum_Cf
 
 end HallLittlewoodSchur
