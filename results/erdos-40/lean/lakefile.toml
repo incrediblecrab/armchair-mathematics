@@ -1,11 +1,15 @@
 name = "erdos40"
 defaultTargets = ["Erdos40"]
 
-# Pinned to the formal-conjectures commit whose `FormalConjectures/ErdosProblems/40.lean` states Erdős #40. The theorems here are about that file's `Erdos40.Erdos40For` and `sumRep`, imported rather than restated. The pin also fixes Mathlib at leanprover-community/mathlib4 v4.33.1 (0df444a360ea).
+# Erdős #40 is stated in `FormalConjectures/ErdosProblems/40.lean` of google-deepmind/formal-conjectures at commit e5f428182a3ee32dde401eceb4a94ba0382e8434, vendored with its dependencies in lean/vendor/formal-conjectures at the repository root and ported to Mathlib v4.36.0 (fc4f59e577fe); the root README lists every line changed in porting. The theorems here are about that file's `Erdos40.Erdos40For` and `sumRep`, imported rather than restated.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
 [[require]]
 name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "e5f428182a3ee32dde401eceb4a94ba0382e8434"
+path = "../../../lean/vendor/formal-conjectures"
 
 [leanOptions]
 pp.unicode.fun = true
