@@ -87,7 +87,7 @@ NormalHirsch.beyond105 depends on: [propext, Classical.choice, Quot.sound]
 
 This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example. The sentence after the question discusses 3-dimensional complexes, and the authors may have intended d ≥ 4. For normal 3-dimensional complexes with fd = 1 the question remains open: the paper's bounds there are n − 7 (for n ≥ 14) and 2(n − 4), and nothing here improves them.
 
-The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 the normal complexes M_{n,d} with fd = 1 are defined for every d ≥ 3, and for d = 3 their diameter is 3 (n = 8) or 4 (n ≥ 9), within the Hirsch bound. We found no normal 2-dimensional complex beyond the Hirsch bound in the paper or in the sources below. Small triangulated surfaces with this property could still be on record somewhere we did not look.
+The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 the normal complexes M_{n,d} with fd = 1 are defined for every d ≥ 3, and for d = 3 their diameter is 3 (n = 8) or 4 (n ≥ 9), within the Hirsch bound. The witness itself was on record before the paper. Under A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6 it is the complex of Figure 4 in Holmes ([arXiv:1611.07354](https://arxiv.org/abs/1611.07354), Proposition A.5), a normal 2-complex on 7 vertices with diameter 5, which Holmes uses to show that 5 is the largest such diameter for 7 vertices. Holmes does not compute flag deficiency. That ∆ has fd = 1, and so answers Question 9.3 as printed, is what this folder adds. An earlier version of this section said we had found no normal 2-dimensional complex beyond the Hirsch bound on record: we had not searched the literature on Stanley–Reisner rings with Serre's condition (S₂), where normal complexes appear as "locally connected" dual graphs.
 
 ## Prior work checked (December 2, 2026)
 
@@ -97,6 +97,7 @@ The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 
 - A web search for the question with "counterexample" found nothing on it. The survey by Francisco Santos ([arXiv:1307.5900](https://arxiv.org/abs/1307.5900)) does not treat this case.
 - A search for Hirsch-type diameter bounds on triangulated surfaces with boundary found the pseudomanifold constructions of Francisco Criado and Francisco Santos ([arXiv:1603.06238](https://arxiv.org/abs/1603.06238)). We did not check whether those are normal. It found no normal surface example.
 
+- Found December 3, 2026, while checking the section "Beyond 1.05n": Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings and Hirsch type bounds on abstractions of polytopes*, [Electronic Journal of Combinatorics 25(1), P1.60](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i1p60), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354). Its Theorem 2.16 makes its "locally connected" dual graphs exactly those of normal complexes. Its Figure 4 is ∆ up to relabeling, and its Theorem 5.3 gives normal 2-complexes with diameter above 1.05n.
 
 ## Credit
 
