@@ -1,0 +1,73 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:888:19: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [div_eq_mul_inv, one_mul, inv_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+fourier_coe_apply {T : ℝ} {n : ℤ} {x : ℝ} : (fourier n) ↑x = Complex.exp (2 * ↑Real.pi * Complex.I * ↑n * ↑x / ↑T)
+fourier_add' {T : ℝ} {m n : ℤ} {x : AddCircle T} : ↑((m + n) • x).toCircle = (fourier m) x * (fourier n) x
+Submitted.lean:906:7: error(lean.unknownIdentifier): Unknown identifier `fourier_apply_add`
+AddCircle.toCircle_apply_mk {T : ℝ} (x : ℝ) : AddCircle.toCircle ↑x = Circle.exp (2 * Real.pi / T * x)
+AddCircle.toCircle_add {T : ℝ} (x y : AddCircle T) : (x + y).toCircle = x.toCircle * y.toCircle
+MeasureTheory.integral_add_left_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure G} [AddGroup G] [MeasurableAdd G] [μ.IsAddLeftInvariant]
+  (f : G → E) (g : G) : ∫ (x : G), f (g + x) ∂μ = ∫ (x : G), f x ∂μ
+MeasureTheory.integral_add_right_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {μ : Measure G} [AddGroup G] [MeasurableAdd G] [μ.IsAddRightInvariant]
+  (f : G → E) (g : G) : ∫ (x : G), f (x + g) ∂μ = ∫ (x : G), f x ∂μ
+Submitted.lean:911:7: error(lean.unknownIdentifier): Unknown constant `Complex.cos_apply`
+Complex.ofReal_cos (x : ℝ) : ↑(Real.cos x) = Complex.cos ↑x
+Real.cos_le_cos_of_nonneg_of_le_pi {x y : ℝ} (hx₁ : 0 ≤ x) (hy₂ : y ≤ Real.pi) (hxy : x ≤ y) : Real.cos y ≤ Real.cos x
+Real.cos_pi_div_three : Real.cos (Real.pi / 3) = 1 / 2
+Real.cos_pi_sub (x : ℝ) : Real.cos (Real.pi - x) = -Real.cos x
+Submitted.lean:916:7: error(lean.unknownIdentifier): Unknown constant `AddCircle.norm_coe_le`
+Nat.log2_self_le {n : ℕ} (h : n ≠ 0) : 2 ^ n.log2 ≤ n
+Nat.lt_log2_self {n : ℕ} : n < 2 ^ (n.log2 + 1)
+Nat.lt_pow_succ_log_self {b : ℕ} (hb : 1 < b) (x : ℕ) : x < b ^ (Nat.log b x).succ
+summable_of_isBigO_nat.{u_1} {E : Type u_1} [SeminormedAddCommGroup E] [CompleteSpace E] {f : ℕ → E} {g : ℕ → ℝ}
+  (hg : Summable g) (h : f =O[atTop] g) : Summable f
+Summable.of_norm_bounded_eventually.{u_1, u_3} {ι : Type u_1} {E : Type u_3} [SeminormedAddCommGroup E]
+  [CompleteSpace E] {f : ι → E} {g : ι → ℝ} (hg : Summable g) (h : ∀ᶠ (i : ι) in cofinite, ‖f i‖ ≤ g i) : Summable f
+Submitted.lean:922:7: error(lean.unknownIdentifier): Unknown identifier `cauchySeq_of_le_telescope`
+cauchySeq_of_summable_dist.{u_1} {α : Type u_1} [PseudoMetricSpace α] {f : ℕ → α}
+  (h : Summable fun n => dist (f n) (f n.succ)) : CauchySeq f
+ContinuousMap.dist_apply_le_dist.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [CompactSpace α]
+  [PseudoMetricSpace β] {f g : C(α, β)} (x : α) : dist (f x) (g x) ≤ dist f g
+ContinuousMap.norm_le.{u_1, u_3} {α : Type u_1} {E : Type u_3} [TopologicalSpace α] [CompactSpace α]
+  [SeminormedAddCommGroup E] (f : C(α, E)) {C : ℝ} (C0 : 0 ≤ C) : ‖f‖ ≤ C ↔ ∀ (x : α), ‖f x‖ ≤ C
+[exit 1]

@@ -1,0 +1,69 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:927:15: error: unsolved goals
+W : ℕ → ℝ
+hW : ∀ (k : ℕ), 1 ≤ W k
+hs : Summable fun k => Real.log (W k) / 2 ^ k
+h2 : 0 < Real.log 2
+hq : ∀ (k : ℕ), 0 ≤ Real.log (W k) / Real.log 2
+hg : Summable fun n => (1 / 2) ^ n
+hkg : Summable fun k => ↑k * (1 / 2) ^ k
+hsum : Summable fun b => (Real.log 2)⁻¹ * (Real.log (W b) / 2 ^ b) + (1 / 2) ^ b + 3 * (↑b * (1 / 2) ^ b)
+k : ℕ
+hh : ↑⌈Real.log (W k) / Real.log 2⌉₊ ≤ Real.log (W k) / Real.log 2 + 1
+hb : ↑(dyadicCopies W k) ≤ Real.log (W k) / Real.log 2 + 1 + 3 * ↑k
+⊢ Real.log (W k) * (Real.log 2)⁻¹ * 2⁻¹ ^ k + ↑k * 2⁻¹ ^ k * 3 + 2⁻¹ ^ k =
+    Real.log (W k) * (Real.log 2)⁻¹ * 2⁻¹ ^ k + ↑k * (1 / 2) ^ k * 3 + (1 / 2) ^ k
+Submitted.lean:927:29: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inv_pow, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:927:38: warning: This simp argument is unused:
+  inv_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_div, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
