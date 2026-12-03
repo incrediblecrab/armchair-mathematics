@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "At s=15, an order-11 obstruction could rule out every point-transitive quotient at once. In parallel, two intransitive actions reduce the 105-factor search to seven and four seeds respectively. Neither is ruled out by the earlier symmetry exclusions.",
+  "hypothesis": {
+    "idea": "Test three hypotheses: an order-11 automorphism is impossible; a signable support exists with a 7:3 pencil action; or one exists with an A₅ pencil action.",
+    "why": "For order 11, a fixed point forces exactly five fixed pencil blocks and hence 11 fixed points. Their signed submatrix would have Gram matrix 5I₁₁, impossible by its determinant. A fixed-point-free action instead has 11 orbits; on a nontrivial character its unsigned matrix B satisfies BB*=14I₁₁. Since 2⁵≡−1 mod 11, conjugation fixes the prime above 2, giving an even valuation on the left determinant but 11 on the right. This would exclude all point-transitive supports admitting a signing, without assuming the signing is invariant.",
+    "compute": "First verify both order-11 cases, including equality of the fixed point and block counts. Independently search two actions on the 16 pencil labels. For 7:3, fix two labels and act on two copies of F₇ by simultaneous translation and doubling; at one fixed label the neighbor-pairs have three orbits of length 7 and four of length 21. For A₅, fix one label and conjugate the 15 involutions of A₅; the neighbor-pairs have four orbits. In each search choose one stabilizer-invariant 2-factor per orbit, enforce pairwise overlap two, and reject partial supports as soon as their rectangle equations are inconsistent. Do not require an A₅-invariant signing. For any survivor, output the lifted binary N and verify all row and column sums are 16 and NNᵀ=15I+J−P on all 242 rows."
+  }
+}
