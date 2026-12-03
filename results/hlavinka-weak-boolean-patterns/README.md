@@ -1,8 +1,8 @@
-# Is weak k-booleanness a pattern avoidance condition?
+# Weak k-booleanness is not a pattern avoidance condition for any k ≥ 3
 
-**Witness:** w = 5 6 4 3 7 11 10 9 8 2 1 is weak 3-boolean; its pattern w′ = 5 6 4 3 10 9 8 7 2 1 (delete the entry 7) is not, since inv(w′) = 28 > 27 = 3 × 9.
+**Witness:** w = 5 6 4 3 7 11 10 9 8 2 1 is weak 3-boolean; its pattern w′ = 5 6 4 3 10 9 8 7 2 1 (delete the entry 7) is not, since inv(w′) = 28 > 27 = 3 × 9. **For every k ≥ 3:** w_k = (4k−1, 4k−2, 2k−2, 2k−3, …, 3, 1, 2, 2k−1, 4k−3, 4k−4, …, 2k) ∈ S_{4k−1} is weak k-boolean; deleting the entry 2k − 1 leaves a pattern with 4k² − 2k − 2 > k(4k − 3) inversions, so it is not.
 
-**In plain words:** A permutation can be built by repeatedly swapping neighbouring entries. A recent paper calls it "weak 3-boolean" if some shortest way of building it uses each kind of swap at most three times, and guesses that this property can be described by a list of forbidden patterns. Any property of that kind is inherited by every pattern inside a permutation. We found a permutation of 11 entries that has the property, but removing a single entry leaves one that does not. So the guess is false for k = 3.
+**In plain words:** A permutation can be built by repeatedly swapping neighbouring entries. A recent paper calls it "weak k-boolean" if some shortest way of building it uses each kind of swap at most k times, and guesses that this property can be described by a list of forbidden patterns. Any property of that kind is inherited by every pattern inside a permutation. We found a permutation of 11 entries that is weak 3-boolean, but removing a single entry leaves one that is not. The same construction works for every k ≥ 3, with 4k − 1 entries. So the guess is false for every k ≥ 3. For k = 1 and k = 2 it is known to be true.
 
 ## The statement
 
@@ -27,6 +27,25 @@ has length 30 and uses **each of s_1, …, s_10 exactly three times**. So w is w
 Weak 3-booleanness is therefore not closed under taking patterns, and it is not a pattern avoidance condition. Among the eleven single-entry deletions of w, only the deletion of 7 fails this count.
 
 This is consistent with the paper's Lemma 5.4, which says w′ is weak (2k−2) = 4-boolean. It is also consistent with the refinement reported on page 49, which covers reduced words using one transposition only twice; ours uses every transposition three times.
+
+## Every k ≥ 3
+
+Put n = 4k − 1. Let L = s_2 s_4 ⋯ s_{2k−2} s_1 s_3 ⋯ s_{2k−1} and R = s_{2k+1} s_{2k+3} ⋯ s_{4k−3} s_{2k+2} s_{2k+4} ⋯ s_{4k−2} s_{2k} be the bipartite Coxeter words on s_1, …, s_{2k−1} and on s_{2k}, …, s_{4k−2}, and write B⁻ for B without its last letter. The word
+
+R^{k−1} R⁻ s_{2k−1} s_{2k} L^{k−1} L⁻
+
+has length 4k² − 2k = k(n − 1) and uses each of s_1, …, s_{4k−2} exactly k times. Read as swaps of positions, first letter first (as for the word above), its product is
+
+**w_k = (4k−1, 4k−2, 2k−2, 2k−3, …, 3, 1, 2, 2k−1, 4k−3, 4k−4, …, 2k) ∈ S_{4k−1}.**
+
+- **The product.** L permutes positions 1, …, 2k as a single 2k-cycle (odd positions step one way, even positions the other), so L^k reverses those positions. Likewise R^k reverses positions 2k, …, 4k − 1. Since R = R⁻ s_{2k} and L = L⁻ s_{2k−1}, the word has the same product as R^k s_{2k} s_{2k−1} s_{2k} L^k s_{2k−1}, and following each position through gives w_k.
+- **The pattern.** The entry 2k − 1 (at position 2k + 1) is inverted only with 4k − 1 and 4k − 2. Deleting it gives w′_k = (4k−2, 4k−3, 2k−2, …, 3, 1, 2, 4k−4, …, 2k−1) ∈ S_{4k−2}. The non-inverted pairs of positions i < j of w′_k are the (2k − 2)² pairs with 3 ≤ i ≤ 2k < j and the pair (2k − 1, 2k), so inv(w′_k) = C(4k−2, 2) − (2k − 2)² − 1 = 4k² − 2k − 2.
+- **w_k is weak k-boolean.** inv(w_k) = inv(w′_k) + 2 = 4k² − 2k, the length of the word, so the word is reduced.
+- **w′_k is not.** A word over s_1, …, s_{4k−3} that uses each letter at most k times has at most k(4k − 3) = 4k² − 3k letters, fewer than 4k² − 2k − 2 exactly when k ≥ 3.
+
+So for every k ≥ 3, weak k-booleanness is not closed under taking patterns and is not a pattern avoidance condition. For k = 2 the deletion has 2(n − 2) inversions, which is consistent with Lemma 5.4. The paper also reports computational evidence, communicated by Yibo Gao, that weak 3-booleanness is likely a pattern avoidance condition (page 49); the k = 3 witness shows that it is not.
+
+The k = 3 member, 11 10 4 3 1 2 5 9 8 7 6, is the inverse of the witness w above. Taking inverses reverses reduced words and preserves both weak k-booleanness and pattern containment, so the family is the k = 3 witness carried to every k. The k = 4 member, 15 14 6 5 4 3 1 2 7 13 12 11 10 9 8, and the family for every k ≥ 3 were proposed by a later automated run, with a sketch of the proof, and checked by hand. A computation on GitHub Actions during that check confirmed, for every k = 2, …, 40, the product, the reducedness, the letter counts, the two inversions of the entry 2k − 1 and the count after deleting it; that script is not part of this folder's gate.
 
 ## Lean
 
@@ -57,6 +76,36 @@ Hlavinka55.not_isPatternAvoidanceCondition_three depends on: [propext, Classical
 Hlavinka55.not_conjecture55 depends on: [propext, Classical.choice, Quot.sound]
 ```
 
+### Every k ≥ 3
+
+`HlavinkaWeakBoolean/Family.lean` proves the family for every k, using the definitions of `Main.lean` unchanged. Nothing in it is checked for particular values of k only.
+
+- `kword k` is the word R^{k−1} R⁻ s_{2k−1} s_{2k} L^{k−1} L⁻, built from lists of letters (`kword_three` spells it out for k = 3). `kword_count_eq`: each of s_1, …, s_{4k−2} occurs exactly k times.
+- `natProd` multiplies a word out as a function on ℕ, and `wordProd_val` says it agrees with `wordProd` on `Fin n`. `natProd_Lw` and `natProd_Rw` show that L and R act on their blocks as a rotation `rot`; `rot_iterate` and `rot_self` show that the k-th power reverses the block.
+- `wk_apply`: the product `wk k` of the word is w_k, in one-line notation (`W k`, 0-indexed), for every k ≥ 2.
+- `wp k` is w′_k (`wp_apply`), and `contains_wk_wp`: w_k contains w′_k, by deleting position 2k + 1.
+- `inv_wp`: inv(w′_k) ≥ 4k² − 2k − 2, by bounding the non-inverted pairs. `inv_wk`: inv(w_k) ≥ inv(w′_k) + 2, from the two inversions of the deleted entry.
+- `weakBoolean_wk`: w_k is weak k-boolean for every k ≥ 2. The word has at most k(4k − 2) letters, and no word with product w_k is shorter than inv(w_k) ≥ 4k² − 2k (`inv_wordProd_le`).
+- `not_weakBoolean_wp`: w′_k is not weak k-boolean for k ≥ 3.
+- `not_isPatternAvoidanceCondition` (also stated as `not_conjecture55_forall`): for every k ≥ 3, weak k-booleanness is not a pattern avoidance condition.
+
+The proofs were drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic). `Audit.lean` checks these theorems too. Output of the audit for the whole package, from a GitHub Actions run of `lean-sandbox.yml` (run 47176080211, December 3, 2026, Lean v4.36.0) on a single file that concatenates `Main.lean`, `Family.lean` and `Audit.lean` in import order:
+
+```
+Hlavinka55.weakBoolean_w depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_weakBoolean_w' depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.contains_w_w' depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_isPatternAvoidanceCondition_three depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_conjecture55 depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.wk_apply depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.wp_apply depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.contains_wk_wp depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.weakBoolean_wk depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_weakBoolean_wp depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_isPatternAvoidanceCondition depends on: [propext, Classical.choice, Quot.sound]
+Hlavinka55.not_conjecture55_forall depends on: [propext, Classical.choice, Quot.sound]
+```
+
 ## How it was checked
 
 `src/final_check.py` uses only the Python standard library.
@@ -70,7 +119,7 @@ Gate output on GitHub Actions (December 2, 2026): 16 of 16 checks passed.
 
 ## What is not claimed
 
-This answers Conjecture 5.5 for k = 3 only. For k = 2 the paper proves the statement, and k ≥ 4 is not examined here.
+This answers Conjecture 5.5 for every k ≥ 3, read as a statement about each k. For k = 1 and k = 2 the statement is true (the paper proves k = 2), and nothing here bears on them. The gate in `src/final_check.py` checks only the k = 3 witness; the family is checked by the Lean proof.
 
 Nothing is claimed about the paper's main results on homological mirror symmetry, or about the geometric uses of weak booleanness.
 
@@ -81,8 +130,14 @@ Nothing is claimed about the paper's main results on homological mirror symmetry
 - The one pull request on lefttosolve2/open-math-agents for the id, [#148391](https://github.com/lefttosolve2/open-math-agents/pull/148391), is a closed Lean statement of that other conjecture.
 - A web search for "weak k-boolean" with "counterexample" found only the paper and Gao and Hänni's [arXiv:2007.08490](https://arxiv.org/abs/2007.08490) on the strong notion.
 
+Checked again for the family (December 3, 2026):
+
+- The published version of Gao and Hänni (*Boolean elements in the Bruhat order*, Combinatorial Theory 5(3) (2025) #13, page 18, rendered) asks: "Question 4.5. Is there another notion of k-boolean permutations that can be characterized by pattern avoidance, for general k?" The family shows that Hlavinka's weak notion is not such a notion for any k ≥ 3. The arXiv version, which has only v1, has no Question 4.5.
+- The hand check reports that Bridget Tenner's [arXiv:1106.2839](https://arxiv.org/abs/1106.2839) and [arXiv:2002.10503](https://arxiv.org/abs/2002.10503) study repeated letters in reduced words one letter at a time, not a cap on all letters at once.
+- The hand check also reports that OpenAlex lists no works citing arXiv:2611.12751, and that a GitHub issue search for "weak k-boolean", "weak 4-boolean" and "Hlavinka Conjecture 5.5" found nothing but this folder.
+
 ## Credit
 
-Definition 5.2 and Conjecture 5.5 are Josephine Hlavinka's. The strong notion and its non-pattern example are due to Yibo Gao and Kaarel Hänni. The witness was found by an automated search.
+Definition 5.2 and Conjecture 5.5 are Josephine Hlavinka's. The strong notion and its non-pattern example are due to Yibo Gao and Kaarel Hänni. The witness was found by an automated search. The family for every k ≥ 3 was proposed by a later automated run and checked by hand. Its Lean proof was drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic).
 
 Found by the arXiv sweep (../arxiv-sweeps/) and checked by hand; not refereed.
