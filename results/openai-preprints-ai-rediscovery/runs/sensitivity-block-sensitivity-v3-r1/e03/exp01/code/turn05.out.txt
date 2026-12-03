@@ -1,0 +1,37 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:177:20: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Fintype.card_congr.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+Finset.card_bij.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : (a : α) → a ∈ s → β)
+  (hi : ∀ (a : α) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : α) (ha₁ : a₁ ∈ s) (a₂ : α) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) : s.card = t.card
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+Finset.sup_le.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {a : α} : (∀ b ∈ s, f b ≤ a) → s.sup f ≤ a
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+Fintype.card_prod.{u_3, u_4} (α : Type u_3) (β : Type u_4) [Fintype α] [Fintype β] :
+  Fintype.card (α × β) = Fintype.card α * Fintype.card β
+Fintype.card_subtype_compl.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { x // p x }]
+  [Fintype { x // ¬p x }] : Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x }
+Finset.card_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.card = Fintype.card α
+Equiv.prodCongr.{u_10, u_11, u_12, u_9} {α₁ : Type u_9} {α₂ : Type u_10} {β₁ : Type u_11} {β₂ : Type u_12}
+  (e₁ : α₁ ≃ α₂) (e₂ : β₁ ≃ β₂) : α₁ × β₁ ≃ α₂ × β₂
+Fin.divNat {m n : ℕ} (i : Fin (m * n)) : Fin m
+Fin.modNat {m n : ℕ} (i : Fin (m * n)) : Fin n
+finProdFinEquiv {m n : ℕ} : Fin m × Fin n ≃ Fin (m * n)
+exists_nat_gt.{u_1} {R : Type u_1} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] (x : R) :
+  ∃ n, x < ↑n
+one_add_mul_le_pow.{u_1} {R : Type u_1} [Ring R] [LinearOrder R] [IsStrictOrderedRing R] {a : R} (H : -2 ≤ a) (n : ℕ) :
+  1 + ↑n * a ≤ (1 + a) ^ n
+[exit 0]

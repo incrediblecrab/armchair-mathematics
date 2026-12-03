@@ -1,0 +1,34 @@
+Submitted.lean:75:12: error(lean.unknownIdentifier): Unknown identifier `coeff`
+Submitted.lean:66:75: error: unsolved goals
+case neg
+ι : Type
+p : MvPolynomial ι ℂ
+i : ι
+k : ℕ
+hp : p.totalDegree ≤ k + 1
+d : ι →₀ ℕ
+hd : d ∈ p.support
+hi : ¬d i = 0
+hc : sorry * ↑(d i) ≠ 0
+⊢ ((monomial (d - fun₀ | i => 1)) (p.coeff d * ↑(d i))).totalDegree ≤ k
+Submitted.lean:113:28: error(lean.unknownIdentifier): Unknown identifier `coeff`
+Submitted.lean:113:62: error(lean.unknownIdentifier): Unknown identifier `coeff`
+Submitted.lean:116:14: error(lean.unknownIdentifier): Unknown identifier `coeff`
+Submitted.lean:122:54: error(lean.unknownIdentifier): Unknown identifier `coeff`
+Submitted.lean:122:69: error: unsolved goals
+ι : Type
+inst✝ : Fintype ι
+p : MvPolynomial ι ℂ
+hp : p.totalDegree ≤ 1
+L : (ι →₀ ℕ) → (ι → ℂ) →ₗ[ℂ] ℂ
+hL : ∀ d ∈ p.support, ∀ (x : ι → ℂ), (eval x) ((monomial d) sorry) = (eval 0) ((monomial d) sorry) + (L d) x
+x y : ι → ℂ
+⊢ ∑ x ∈ p.support, (eval y) ((monomial x) (p.coeff x)) = ∑ d ∈ p.support, (eval y) ((monomial d) sorry)
+Submitted.lean:284:11: error: Type mismatch
+  (qc_cc A) (e.symm (e (Polynomial.C a)))
+has type
+  A
+but is expected to have type
+  Prop
+Submitted.lean:284:48: error: unexpected token ')'; expected command
+[exit 1]

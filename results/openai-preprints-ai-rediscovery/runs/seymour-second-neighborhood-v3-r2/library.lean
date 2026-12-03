@@ -260,3 +260,610 @@ theorem templateBlowup_good_of_certificate {V : Type} [Fintype V] [DecidableEq V
   let v : Sigma F := ⟨i, Classical.choice (inferInstance : Nonempty (F i))⟩
   obtain ⟨hf, hs⟩ := templateBlowup_cards F r hr v
   exact ⟨v, by rw [hf, hs]; exact hi⟩
+
+-- from e02/library/l00
+theorem tight_internal_rejection {V : Type} [Fintype V] [DecidableEq V]
+    (r : V → V → Prop) (hr : IsOriented r) (v : V) (k : ℕ) (hk : 0 < k)
+    (hmin : ∀ x, (firstNeighbors r v).card ≤ (firstNeighbors r x).card)
+    (hgap : (secondNeighbors r v).card + k = (firstNeighbors r v).card)
+    (hexp : ∀ x (U : Finset V), U ⊆ firstNeighbors r x →
+      U.card < (firstNeighbors r x).card →
+      U.card ≤ ((U.biUnion (firstNeighbors r)) \ U).card) :
+    let A := firstNeighbors r v
+    let B := secondNeighbors r v
+    let D := fun x => firstNeighbors r x ∩ A
+    let L := A.filter (fun x => (D x).card = k)
+    let T := fun x => ((D x).biUnion D) \ D x
+    ∀ t ∈ L, k + (D t \ L).card ≤ (T t ∩ L).card →
+      (firstNeighbors r t).card ≤ (secondNeighbors r t).card := by
+  classical
+  intro A B D L T t ht htest
+  change B.card + k = A.card at hgap
+  change ∀ x, A.card ≤ (firstNeighbors r x).card at hmin
+  have nm (x z : V) : z ∈ firstNeighbors r x ↔ r x z := by
+    simp [firstNeighbors]
+  have path {x u z : V} (hxu : r x u) (huz : r u z)
+      (hn : z ∉ firstNeighbors r x) : z ∈ secondNeighbors r x := by
+    apply (template_mem_secondNeighbors r x z).2
+    refine ⟨?_, fun e => hn ((nm x z).2 e), u, hxu, huz⟩
+    rintro rfl
+    exact hr.asymmetric hxu huz
+  have tight {i : V} (hi : i ∈ L) : firstNeighbors r i = D i ∪ B := by
+    have hiA : i ∈ A := (Finset.mem_filter.mp hi).1
+    have hiD : (D i).card = k := (Finset.mem_filter.mp hi).2
+    apply Finset.eq_of_subset_of_card_le
+    · intro z hz
+      by_cases h : z ∈ A
+      · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mpr ⟨hz, h⟩))
+      · exact Finset.mem_union.mpr (.inr (path ((nm v i).1 hiA) ((nm i z).1 hz) h))
+    · calc
+        (D i ∪ B).card ≤ (D i).card + B.card := Finset.card_union_le _ _
+        _ = A.card := by omega
+        _ ≤ _ := hmin i
+  have covers {i : V} (hi : i ∈ L) : B ⊆ firstNeighbors r i := by
+    intro b hb
+    rw [tight hi]
+    exact Finset.mem_union.mpr (.inr hb)
+  let E := (B.biUnion (firstNeighbors r)) \ B
+  have hdeg := hmin t
+  have hE : B.card ≤ E.card := hexp t B (covers ht) (by omega)
+  have avoids {z : V} (hz : z ∈ E) (hl : z ∈ L) : False := by
+    obtain ⟨b, hb, hbz⟩ := Finset.mem_biUnion.mp (Finset.mem_sdiff.mp hz).1
+    exact hr.asymmetric ((nm z b).1 (covers hl hb)) ((nm b z).1 hbz)
+  have split : E ⊆ (E \ D t) ∪ (D t \ L) := by
+    intro z hz
+    by_cases h : z ∈ D t
+    · exact Finset.mem_union.mpr (.inr (Finset.mem_sdiff.mpr ⟨h, avoids hz⟩))
+    · exact Finset.mem_union.mpr (.inl (Finset.mem_sdiff.mpr ⟨hz, h⟩))
+  have loss := (Finset.card_le_card split).trans (Finset.card_union_le _ _)
+  have extSub : E \ D t ⊆ secondNeighbors r t := by
+    intro z hz
+    obtain ⟨he, hnD⟩ := Finset.mem_sdiff.mp hz
+    obtain ⟨hu, hnB⟩ := Finset.mem_sdiff.mp he
+    obtain ⟨b, hb, hbz⟩ := Finset.mem_biUnion.mp hu
+    apply path ((nm t b).1 (covers ht hb)) ((nm b z).1 hbz)
+    rw [tight ht]
+    exact fun h => (Finset.mem_union.mp h).elim hnD hnB
+  have intSub : T t ∩ L ⊆ secondNeighbors r t := by
+    intro z hz
+    obtain ⟨hi, hl⟩ := Finset.mem_inter.mp hz
+    obtain ⟨hu, hnD⟩ := Finset.mem_sdiff.mp hi
+    obtain ⟨u, htu, huz⟩ := Finset.mem_biUnion.mp hu
+    apply path ((nm t u).1 (Finset.mem_inter.mp htu).1)
+      ((nm u z).1 (Finset.mem_inter.mp huz).1)
+    exact fun h => hnD (Finset.mem_inter.mpr ⟨h, (Finset.mem_filter.mp hl).1⟩)
+  have disj : Disjoint (E \ D t) (T t ∩ L) :=
+    Finset.disjoint_left.mpr fun _ he hl =>
+      avoids (Finset.mem_sdiff.mp he).1 (Finset.mem_inter.mp hl).2
+  have both : (E \ D t) ∪ (T t ∩ L) ⊆ secondNeighbors r t := by
+    intro z hz
+    exact (Finset.mem_union.mp hz).elim (fun h => extSub h) (fun h => intSub h)
+  have lower := Finset.card_le_card both
+  rw [Finset.card_union_of_disjoint disj] at lower
+  have upper := Finset.card_union_le (D t) B
+  rw [← tight ht] at upper
+  have htD : (D t).card = k := (Finset.mem_filter.mp ht).2
+  omega
+
+-- from e02/library/l01
+theorem internal_arc_capacity {V : Type} [Fintype V] [DecidableEq V]
+    (r : V → V → Prop) (hr : IsOriented r) (S : Finset V) :
+    2 * (∑ x ∈ S, (firstNeighbors r x ∩ S).card) + S.card ≤ S.card * S.card := by
+  classical
+  let R := fun x y => r y x
+  have count (f : V → V → Prop) (x : V) :
+      (firstNeighbors f x ∩ S).card = ∑ y ∈ S, if f x y then (1 : ℕ) else 0 := by
+    have e : firstNeighbors f x ∩ S = S.filter (f x) := by
+      ext z
+      simp [firstNeighbors, and_comm]
+    rw [e, ← Finset.sum_filter]
+    simp
+  have flip : (∑ x ∈ S, (firstNeighbors r x ∩ S).card) =
+      ∑ y ∈ S, (firstNeighbors R y ∩ S).card := by
+    calc
+      _ = ∑ x ∈ S, ∑ y ∈ S, if r x y then (1 : ℕ) else 0 :=
+        Finset.sum_congr rfl fun x _ => count r x
+      _ = ∑ y ∈ S, ∑ x ∈ S, if r x y then (1 : ℕ) else 0 := Finset.sum_comm
+      _ = _ := Finset.sum_congr rfl fun y _ => (count R y).symm
+  have row (x : V) (hx : x ∈ S) :
+      (firstNeighbors r x ∩ S).card + (firstNeighbors R x ∩ S).card + 1 ≤ S.card := by
+    let O := firstNeighbors r x ∩ S
+    let I := firstNeighbors R x ∩ S
+    have dis : Disjoint O I := by
+      apply Finset.disjoint_left.mpr
+      intro z ho hi
+      have h₁ : r x z := by simpa [firstNeighbors] using (Finset.mem_inter.mp ho).1
+      have h₂ : r z x := by simpa [firstNeighbors, R] using (Finset.mem_inter.mp hi).1
+      exact hr.asymmetric h₁ h₂
+    have hn : x ∉ O ∪ I := by simp [O, I, firstNeighbors, R, hr.loopless x]
+    have sub : insert x (O ∪ I) ⊆ S := by
+      intro z hz
+      rcases Finset.mem_insert.mp hz with rfl | hz
+      · exact hx
+      · rcases Finset.mem_union.mp hz with h | h <;> exact (Finset.mem_inter.mp h).2
+    simpa [hn, Finset.card_union_of_disjoint dis] using Finset.card_le_card sub
+  calc
+    _ = ∑ x ∈ S, ((firstNeighbors r x ∩ S).card +
+        (firstNeighbors R x ∩ S).card + 1) := by
+      simp [Finset.sum_add_distrib, ← flip, two_mul]
+    _ ≤ ∑ _x ∈ S, S.card := Finset.sum_le_sum row
+    _ = _ := by simp
+
+-- from e02/library/l02
+theorem six_root_good_child_of_second_le_four {V : Type} [Fintype V]
+    (r : V → V → Prop) (hr : IsOriented r) (v : V)
+    (hdeg : (firstNeighbors r v).card = 6)
+    (hmin : ∀ x, 6 ≤ (firstNeighbors r x).card)
+    (hsec : (secondNeighbors r v).card ≤ 4) :
+    ∃ t ∈ firstNeighbors r v, (firstNeighbors r t).card ≤ (secondNeighbors r t).card := by
+  classical
+  let N := firstNeighbors r
+  let A := N v
+  let B := secondNeighbors r v
+  let D := fun x => N x ∩ A
+  let S := A ∪ B
+  change A.card = 6 at hdeg
+  change B.card ≤ 4 at hsec
+  change ∀ x, 6 ≤ (N x).card at hmin
+  have nm (x z : V) : z ∈ N x ↔ r x z := by simp [N, firstNeighbors]
+  have path {x u z : V} (hxu : r x u) (huz : r u z) (hn : z ∉ N x) :
+      z ∈ secondNeighbors r x := by
+    apply (template_mem_secondNeighbors r x z).2
+    refine ⟨?_, fun e => hn ((nm x z).2 e), u, hxu, huz⟩
+    rintro rfl
+    exact hr.asymmetric hxu huz
+  have cover {a : V} (ha : a ∈ A) : N a ⊆ D a ∪ B := by
+    intro z hz
+    by_cases h : z ∈ A
+    · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mpr ⟨hz, h⟩))
+    · exact Finset.mem_union.mpr (.inr (path ((nm v a).1 ha) ((nm a z).1 hz) h))
+  have upper {a : V} (ha : a ∈ A) : (N a).card ≤ (D a).card + B.card :=
+    (Finset.card_le_card (cover ha)).trans (Finset.card_union_le _ _)
+  have low {a : V} (ha : a ∈ A) : 2 ≤ (D a).card := by
+    have := upper ha
+    have := hmin a
+    omega
+  have small : ∃ t ∈ A, (D t).card ≤ 2 := by
+    by_contra! h
+    have l : (∑ _x ∈ A, (3 : ℕ)) ≤ ∑ x ∈ A, (D x).card :=
+      Finset.sum_le_sum fun x hx => h x hx
+    have c := internal_arc_capacity r hr A
+    change 2 * (∑ x ∈ A, (D x).card) + A.card ≤ A.card * A.card at c
+    rw [hdeg] at c
+    simp [hdeg] at l
+    omega
+  obtain ⟨t, ht, h₂⟩ := small
+  have hu := upper ht
+  have hl := hmin t
+  have dt : (D t).card = 2 := le_antisymm h₂ (low ht)
+  have b4 : B.card = 4 := by omega
+  have t6 : (N t).card = 6 := by omega
+  have tight : N t = D t ∪ B := Finset.eq_of_subset_of_card_le (cover ht)
+    ((Finset.card_union_le _ _).trans (by omega))
+  have dis : Disjoint A B := Finset.disjoint_left.mpr fun z ha hb =>
+    ((template_mem_secondNeighbors r v z).1 hb).2.1 ((nm v z).1 ha)
+  have s10 : S.card = 10 := by
+    change (A ∪ B).card = 10
+    rw [Finset.card_union_of_disjoint dis, hdeg, b4]
+  have into {a : V} (ha : a ∈ A) : N a ⊆ S := by
+    intro z hz
+    rcases Finset.mem_union.mp (cover ha hz) with h | h
+    · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mp h).2)
+    · exact Finset.mem_union.mpr (.inr h)
+  obtain ⟨i, j, _, he⟩ := Finset.card_eq_two.mp dt
+  have sink : ∃ u ∈ D t, ∀ z ∈ D t, ¬ r u z := by
+    rw [he]
+    by_cases h : r i j
+    · refine ⟨j, by simp, ?_⟩
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hr.asymmetric h
+      · exact hr.loopless _
+    · refine ⟨i, by simp, ?_⟩
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hr.loopless _
+      · exact h
+  obtain ⟨u, hut, hsink⟩ := sink
+  have uint : D u ⊆ secondNeighbors r t := by
+    intro z hz
+    obtain ⟨huz, hza⟩ := Finset.mem_inter.mp hz
+    apply path ((nm t u).1 (Finset.mem_inter.mp hut).1) ((nm u z).1 huz)
+    exact fun hn => hsink z (Finset.mem_inter.mpr ⟨hn, hza⟩) ((nm u z).1 huz)
+  refine ⟨t, ht, ?_⟩
+  change (N t).card ≤ (secondNeighbors r t).card
+  by_contra hbad
+  let C := secondNeighbors r t \ S
+  have dc : Disjoint (D u) C := Finset.disjoint_left.mpr fun z hd hc =>
+    (Finset.mem_sdiff.mp hc).2 (Finset.mem_union.mpr (.inl (Finset.mem_inter.mp hd).2))
+  have sc : D u ∪ C ⊆ secondNeighbors r t := by
+    intro z hz
+    exact (Finset.mem_union.mp hz).elim (fun h => uint h) (fun h => (Finset.mem_sdiff.mp h).1)
+  have c3 : C.card ≤ 3 := by
+    have l := Finset.card_le_card sc
+    rw [Finset.card_union_of_disjoint dc] at l
+    have := low (Finset.mem_inter.mp hut).2
+    omega
+  have lb (b : V) (hb : b ∈ B) : 3 ≤ (N b ∩ S).card := by
+    have htb : b ∈ N t := by rw [tight]; exact Finset.mem_union.mpr (.inr hb)
+    have sub : N b ⊆ (N b ∩ S) ∪ C := by
+      intro z hz
+      by_cases h : z ∈ S
+      · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mpr ⟨hz, h⟩))
+      · exact Finset.mem_union.mpr (.inr (Finset.mem_sdiff.mpr
+          ⟨path ((nm t b).1 htb) ((nm b z).1 hz) (fun hn => h (into ht hn)), h⟩))
+    have := (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
+    have := hmin b
+    omega
+  have la : (∑ _x ∈ A, (6 : ℕ)) ≤ ∑ x ∈ A, (N x ∩ S).card := by
+    apply Finset.sum_le_sum
+    intro x hx
+    rw [Finset.inter_eq_left.mpr (into hx)]
+    exact hmin x
+  have lbb : (∑ _x ∈ B, (3 : ℕ)) ≤ ∑ x ∈ B, (N x ∩ S).card :=
+    Finset.sum_le_sum lb
+  have cap := internal_arc_capacity r hr S
+  change 2 * (∑ x ∈ A ∪ B, (N x ∩ S).card) + S.card ≤ S.card * S.card at cap
+  rw [Finset.sum_union dis, s10] at cap
+  simp [hdeg] at la
+  simp [b4] at lbb
+  omega
+
+-- from e02/library/l03
+theorem five_small_exit_forces_strict_good {V : Type} [Fintype V] [DecidableEq V]
+    (r : V → V → Prop) (hr : IsOriented r)
+    (hmin : ∀ x, 6 ≤ (firstNeighbors r x).card)
+    (B : Finset V) (hb : B.card = 5)
+    (hsmall : ((B.biUnion (firstNeighbors r)) \ B).card ≤ 4) :
+    ∀ b ∈ B, (firstNeighbors r b).card < (secondNeighbors r b).card := by
+  classical
+  let N := firstNeighbors r
+  let I := fun x => N x ∩ B
+  let C := (B.biUnion N) \ B
+  change C.card ≤ 4 at hsmall
+  change ∀ x, 6 ≤ (N x).card at hmin
+  have nm (x z : V) : z ∈ N x ↔ r x z := by simp [N, firstNeighbors]
+  have path {x u z : V} (hxu : r x u) (huz : r u z) (hn : z ∉ N x) :
+      z ∈ secondNeighbors r x := by
+    apply (template_mem_secondNeighbors r x z).2
+    refine ⟨?_, fun e => hn ((nm x z).2 e), u, hxu, huz⟩
+    rintro rfl
+    exact hr.asymmetric hxu huz
+  have sub {b : V} (h : b ∈ B) : N b ⊆ I b ∪ C := by
+    intro z hz
+    by_cases hzB : z ∈ B
+    · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mpr ⟨hz, hzB⟩))
+    · exact Finset.mem_union.mpr (.inr (Finset.mem_sdiff.mpr
+        ⟨Finset.mem_biUnion.mpr ⟨b, h, hz⟩, hzB⟩))
+  have upper {b : V} (h : b ∈ B) : (N b).card ≤ (I b).card + C.card :=
+    (Finset.card_le_card (sub h)).trans (Finset.card_union_le _ _)
+  have low {b : V} (h : b ∈ B) : 2 ≤ (I b).card := by
+    have := upper h
+    have := hmin b
+    omega
+  have cap := internal_arc_capacity r hr B
+  change 2 * (∑ x ∈ B, (I x).card) + B.card ≤ B.card * B.card at cap
+  rw [hb] at cap
+  have two {b : V} (h : b ∈ B) : (I b).card = 2 := by
+    have hl := low h
+    by_contra hn
+    have gt : 2 < (I b).card := by omega
+    have hs : (∑ _x ∈ B, (2 : ℕ)) < ∑ x ∈ B, (I x).card :=
+      Finset.sum_lt_sum (fun x hx => low hx) ⟨b, h, gt⟩
+    simp [hb] at hs
+    omega
+  have full {b : V} (h : b ∈ B) : N b = I b ∪ C := by
+    have := two h
+    have := hmin b
+    exact Finset.eq_of_subset_of_card_le (sub h) ((Finset.card_union_le _ _).trans (by omega))
+  have covers {b : V} (h : b ∈ B) : C ⊆ N b := by
+    rw [full h]
+    exact fun _ hz => Finset.mem_union.mpr (.inr hz)
+  intro b hB
+  change (N b).card < (secondNeighbors r b).card
+  have ib := two hB
+  have up := upper hB
+  have lb := hmin b
+  have c4 : C.card = 4 := by omega
+  let J := fun x => N x ∩ C
+  have hex : ∃ c ∈ C, (J c).card ≤ 1 := by
+    by_contra! h
+    have lo : (∑ _x ∈ C, (2 : ℕ)) ≤ ∑ x ∈ C, (J x).card :=
+      Finset.sum_le_sum fun x hx => h x hx
+    have hi := internal_arc_capacity r hr C
+    change 2 * (∑ x ∈ C, (J x).card) + C.card ≤ C.card * C.card at hi
+    rw [c4] at hi
+    simp [c4] at lo
+    omega
+  obtain ⟨c, hc, hc1⟩ := hex
+  have out5 : 5 ≤ (N c \ C).card := by
+    have sp : N c ⊆ J c ∪ (N c \ C) := by
+      intro z hz
+      by_cases h : z ∈ C
+      · exact Finset.mem_union.mpr (.inl (Finset.mem_inter.mpr ⟨hz, h⟩))
+      · exact Finset.mem_union.mpr (.inr (Finset.mem_sdiff.mpr ⟨hz, h⟩))
+    have := (Finset.card_le_card sp).trans (Finset.card_union_le _ _)
+    have := hmin c
+    omega
+  have away {z : V} (hz : z ∈ N c) : z ∉ B :=
+    fun h => hr.asymmetric ((nm c z).1 hz) ((nm z c).1 (covers h hc))
+  have extSub : N c \ C ⊆ secondNeighbors r b := by
+    intro z hz
+    obtain ⟨hn, ho⟩ := Finset.mem_sdiff.mp hz
+    apply path ((nm b c).1 (covers hB hc)) ((nm c z).1 hn)
+    rw [full hB]
+    exact fun h => (Finset.mem_union.mp h).elim
+      (fun hi => away hn (Finset.mem_inter.mp hi).2) ho
+  obtain ⟨i, j, _, he⟩ := Finset.card_eq_two.mp ib
+  have sink : ∃ u ∈ I b, ∀ z ∈ I b, ¬ r u z := by
+    rw [he]
+    by_cases h : r i j
+    · refine ⟨j, by simp, ?_⟩
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hr.asymmetric h
+      · exact hr.loopless _
+    · refine ⟨i, by simp, ?_⟩
+      intro z hz
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hz
+      rcases hz with rfl | rfl
+      · exact hr.loopless _
+      · exact h
+  obtain ⟨u, hu, hsink⟩ := sink
+  have intSub : I u ⊆ secondNeighbors r b := by
+    intro z hz
+    obtain ⟨huz, hzB⟩ := Finset.mem_inter.mp hz
+    apply path ((nm b u).1 (Finset.mem_inter.mp hu).1) ((nm u z).1 huz)
+    exact fun hn => hsink z (Finset.mem_inter.mpr ⟨hn, hzB⟩) ((nm u z).1 huz)
+  have dis : Disjoint (I u) (N c \ C) :=
+    Finset.disjoint_left.mpr fun z hi ho =>
+      away (Finset.mem_sdiff.mp ho).1 (Finset.mem_inter.mp hi).2
+  have both : I u ∪ (N c \ C) ⊆ secondNeighbors r b := by
+    intro z hz
+    exact (Finset.mem_union.mp hz).elim (fun h => intSub h) (fun h => extSub h)
+  have hbound := Finset.card_le_card both
+  rw [Finset.card_union_of_disjoint dis, two (Finset.mem_inter.mp hu).2] at hbound
+  omega
+
+-- from e02/library/l04
+def flowCovered {V : Type} [Fintype V] (y : V → ℕ) (p q : V → Prop) : Prop := by
+  classical
+  exact (∑ i, if p i then y i else 0) ≤ ∑ i, if q i then y i else 0
+
+private theorem flowCovered_weaken {V : Type} [Fintype V] {y : V → ℕ}
+    {p q p' q' : V → Prop} (h : flowCovered y p q)
+    (hp : ∀ i, p' i → p i) (hq : ∀ i, q i → q' i) : flowCovered y p' q' := by
+  classical
+  have mono {s t : V → Prop} (hst : ∀ i, s i → t i) :
+      (∑ i, if s i then y i else 0) ≤ ∑ i, if t i then y i else 0 := by
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases hi : s i
+    · simp [hi, hst i hi]
+    · simp [hi]
+  exact ((mono hp).trans h).trans (mono hq)
+
+private def flowProbe {V : Type} (r : V → V → Prop) (D : Finset V) :
+    V ⊕ Unit → V ⊕ Unit → Prop
+  | .inl i, .inl j => r i j
+  | .inl i, .inr _ => i ∈ D
+  | .inr _, _ => False
+
+private theorem flowProbe_oriented {V : Type} {r : V → V → Prop}
+    (hr : IsOriented r) (D : Finset V) : IsOriented (flowProbe r D) := by
+  constructor
+  · intro x
+    cases x with
+    | inl i => exact hr.loopless i
+    | inr u => exact id
+  · intro x z hxz
+    cases x <;> cases z
+    · exact hr.asymmetric hxz
+    · exact id
+    · exact False.elim hxz
+    · exact False.elim hxz
+
+theorem flowBall_exact_completion_test {V : Type} [Fintype V]
+    (r : V → V → Prop) (hr : IsOriented r) (B : Finset V) (y : V → ℕ) :
+    ((∀ k, flowCovered y (fun i => r i k) (fun i => k ∈ secondNeighbors r i)) ∧
+     (∀ D : Finset V, D ⊆ B → flowCovered y (fun i => i ∈ D)
+       (fun i => i ∉ D ∧ ∃ j ∈ D, r i j))) ↔
+    (∀ (W : Type) [Fintype W] (s : V ⊕ W → V ⊕ W → Prop), IsOriented s →
+      (∀ i j, s (.inl i) (.inl j) ↔ r i j) →
+      (∀ i (t : W), s (.inl i) (.inr t) → i ∈ B) →
+      ∀ z, flowCovered y (fun i => s (.inl i) z)
+        (fun i => z ∈ secondNeighbors s (.inl i))) := by
+  classical
+  constructor
+  · intro h W _ s _ hbase hboundary z
+    cases z with
+    | inl k =>
+      apply flowCovered_weaken (h.1 k)
+      · exact fun i hi => (hbase i k).1 hi
+      · intro i hi
+        obtain ⟨hne, hn, j, hij, hjk⟩ := (template_mem_secondNeighbors r i k).1 hi
+        exact (template_mem_secondNeighbors s _ _).2
+          ⟨fun e => hne (Sum.inl.inj e), fun e => hn ((hbase i k).1 e),
+           .inl j, (hbase i j).2 hij, (hbase j k).2 hjk⟩
+    | inr t =>
+      let D := Finset.univ.filter (fun i => s (.inl i) (.inr t))
+      have hd (i : V) : i ∈ D ↔ s (.inl i) (.inr t) := by simp [D]
+      have hD : D ⊆ B := fun i hi => hboundary i t ((hd i).1 hi)
+      apply flowCovered_weaken (h.2 D hD)
+      · exact fun i hi => (hd i).2 hi
+      · rintro i ⟨hi, j, hj, hij⟩
+        exact (template_mem_secondNeighbors s _ _).2
+          ⟨by simp, fun e => hi ((hd i).2 e), .inl j, (hbase i j).2 hij, (hd j).1 hj⟩
+  · intro h
+    have test (D : Finset V) (hD : D ⊆ B) (z : V ⊕ Unit) :
+        flowCovered y (fun i => flowProbe r D (.inl i) z)
+          (fun i => z ∈ secondNeighbors (flowProbe r D) (.inl i)) :=
+      h Unit (flowProbe r D) (flowProbe_oriented hr D) (fun _ _ => Iff.rfl)
+        (fun _ _ hi => hD hi) z
+    constructor
+    · intro k
+      apply flowCovered_weaken (test ∅ (Finset.empty_subset B) (.inl k))
+      · exact fun _ hi => hi
+      · intro i hi
+        obtain ⟨hne, hn, w, hiw, hwk⟩ := (template_mem_secondNeighbors _ _ _).1 hi
+        cases w with
+        | inl j =>
+          exact (template_mem_secondNeighbors r i k).2
+            ⟨fun e => hne (congrArg (Sum.inl : V → V ⊕ Unit) e), hn, j, hiw, hwk⟩
+        | inr t => exact False.elim hwk
+    · intro D hD
+      apply flowCovered_weaken (test D hD (.inr ()))
+      · exact fun _ hi => hi
+      · intro i hi
+        obtain ⟨_, hn, w, hiw, hwt⟩ := (template_mem_secondNeighbors _ _ _).1 hi
+        cases w with
+        | inl j => exact ⟨hn, j, hwt, hiw⟩
+        | inr t => exact False.elim hwt
+
+-- from e02/library/l05
+noncomputable def flowPredSet {I J : Type} [Fintype J] (e : I → J → Prop)
+    (D : Finset I) : Finset J := by
+  classical
+  exact Finset.univ.filter (fun j => ∃ i ∈ D, e i j)
+
+private theorem flowPredSet_mem {I J : Type} [Fintype J] (e : I → J → Prop)
+    (D : Finset I) (j : J) : j ∈ flowPredSet e D ↔ ∃ i ∈ D, e i j := by
+  classical
+  simp [flowPredSet]
+
+private theorem flowPredSet_mono {I J : Type} [Fintype J] (e : I → J → Prop)
+    {D T : Finset I} (h : D ⊆ T) : flowPredSet e D ⊆ flowPredSet e T := by
+  intro j hj
+  obtain ⟨i, hi, hij⟩ := (flowPredSet_mem e D j).1 hj
+  exact (flowPredSet_mem e T j).2 ⟨i, h hi, hij⟩
+
+private def flowCopies {I : Type} (m : I → ℕ) (S : Finset I) :
+    Finset (Σ i, Fin (m i)) :=
+  S.sigma (fun _ => Finset.univ)
+
+private theorem flowCopies_mem {I : Type} (m : I → ℕ) (S : Finset I)
+    (x : Σ i, Fin (m i)) : x ∈ flowCopies m S ↔ x.1 ∈ S := by
+  simp [flowCopies]
+
+private theorem flowCopies_card {I : Type} (m : I → ℕ) (S : Finset I) :
+    (flowCopies m S).card = ∑ i ∈ S, m i := by
+  simp [flowCopies, Finset.card_sigma]
+
+theorem flow_weighted_hall {I J : Type} [Fintype I] [Fintype J]
+    (m : I → ℕ) (n : J → ℕ) (e : I → J → Prop) :
+    (∀ D : Finset I, (∑ i ∈ D, m i) ≤ ∑ j ∈ flowPredSet e D, n j) ↔
+    ∃ f : (Σ i, Fin (m i)) → (Σ j, Fin (n j)),
+      Function.Injective f ∧ ∀ x, e x.1 (f x).1 := by
+  classical
+  let L := Σ i, Fin (m i)
+  let R := Σ j, Fin (n j)
+  let adj (x : L) : Finset R := Finset.univ.filter (fun z => e x.1 z.1)
+  have hadj (x : L) (z : R) : z ∈ adj x ↔ e x.1 z.1 := by simp [adj]
+  have hall : (∀ U : Finset L, U.card ≤ (U.biUnion adj).card) ↔
+      ∃ f : L → R, Function.Injective f ∧ ∀ x, f x ∈ adj x :=
+    Finset.all_card_le_biUnion_card_iff_existsInjective' adj
+  have merge (U : Finset L) :
+      U.biUnion adj = flowCopies n (flowPredSet e (U.image Sigma.fst)) := by
+    ext z
+    rw [flowCopies_mem, Finset.mem_biUnion, flowPredSet_mem]
+    constructor
+    · rintro ⟨x, hx, hxz⟩
+      exact ⟨x.1, Finset.mem_image_of_mem _ hx, (hadj x z).1 hxz⟩
+    · rintro ⟨i, hi, hiz⟩
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hi
+      exact ⟨x, hx, (hadj x z).2 hiz⟩
+  constructor
+  · intro h
+    obtain ⟨f, hf, he⟩ := hall.mp (by
+      intro U
+      rw [merge, flowCopies_card]
+      have sub : U ⊆ flowCopies m (U.image Sigma.fst) := fun x hx =>
+        (flowCopies_mem _ _ x).2 (Finset.mem_image_of_mem _ hx)
+      have hc := Finset.card_le_card sub
+      rw [flowCopies_card] at hc
+      exact hc.trans (h _))
+    exact ⟨f, hf, fun x => (hadj x _).1 (he x)⟩
+  · rintro ⟨f, hf, he⟩ D
+    have hc := hall.mpr ⟨f, hf, fun x => (hadj x _).2 (he x)⟩ (flowCopies m D)
+    rw [merge, flowCopies_card, flowCopies_card] at hc
+    have sub : (flowCopies m D).image Sigma.fst ⊆ D := by
+      intro i hi
+      obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hi
+      exact (flowCopies_mem _ _ x).1 hx
+    exact hc.trans (Finset.sum_le_sum_of_subset_of_nonneg (flowPredSet_mono e sub)
+      (by intros; exact Nat.zero_le _))
+
+private theorem flowCovered_sets_iff {V : Type} [Fintype V] (y : V → ℕ)
+    (p q : V → Prop) (S T : Finset V)
+    (hp : ∀ i, i ∈ S ↔ p i) (hq : ∀ i, i ∈ T ↔ q i) :
+    flowCovered y p q ↔ (∑ i ∈ S, y i) ≤ ∑ i ∈ T, y i := by
+  classical
+  have mass (s : V → Prop) (D : Finset V) (hs : ∀ i, i ∈ D ↔ s i) :
+      (∑ i, if s i then y i else 0) = ∑ i ∈ D, y i := by
+    rw [← Finset.sum_filter]
+    apply Finset.sum_congr ?_ (fun _ _ => rfl)
+    ext i
+    simpa only [Finset.mem_filter, Finset.mem_univ, true_and] using (hs i).symm
+  unfold flowCovered
+  rw [mass p S hp, mass q T hq]
+
+theorem flow_exterior_cut_iff {V : Type} [Fintype V]
+    (r : V → V → Prop) (y : V → ℕ) (D : Finset V) :
+    flowCovered y (fun i => i ∈ D) (fun i => i ∉ D ∧ ∃ j ∈ D, r i j) ↔
+    2 * (∑ i ∈ D, y i) ≤ ∑ i ∈ flowPredSet (fun b i => i = b ∨ r i b) D, y i := by
+  classical
+  let N := flowPredSet (fun b i => i = b ∨ r i b) D
+  have memN (i : V) : i ∈ N ↔ ∃ j ∈ D, i = j ∨ r i j :=
+    flowPredSet_mem _ D i
+  have sub : D ⊆ N := fun i hi => (memN i).2 ⟨i, hi, Or.inl rfl⟩
+  have diff (i : V) : i ∈ N \ D ↔ i ∉ D ∧ ∃ j ∈ D, r i j := by
+    constructor
+    · intro hi
+      obtain ⟨hn, hd⟩ := Finset.mem_sdiff.mp hi
+      obtain ⟨j, hj, he⟩ := (memN i).1 hn
+      rcases he with rfl | he
+      · exact (hd hj).elim
+      · exact ⟨hd, j, hj, he⟩
+    · rintro ⟨hi, j, hj, hij⟩
+      exact Finset.mem_sdiff.mpr ⟨(memN i).2 ⟨j, hj, Or.inr hij⟩, hi⟩
+  calc
+    _ ↔ ((∑ i ∈ D, y i) ≤ ∑ i ∈ N \ D, y i) :=
+      flowCovered_sets_iff y _ _ D (N \ D) (fun _ => Iff.rfl) diff
+    _ ↔ 2 * (∑ i ∈ D, y i) ≤ ∑ i ∈ N, y i := by
+      have hc : (∑ i ∈ N \ D, y i) + (∑ i ∈ D, y i) = ∑ i ∈ N, y i :=
+        Finset.sum_sdiff sub
+      omega
+
+open Classical in
+theorem flow_exterior_matching {V : Type} [Fintype V]
+    (r : V → V → Prop) (B : Finset V) (y : V → ℕ) :
+    (∀ D : Finset V, D ⊆ B → flowCovered y (fun i => i ∈ D)
+      (fun i => i ∉ D ∧ ∃ j ∈ D, r i j)) ↔
+    ∃ f : (Σ b : V, Fin (if b ∈ B then 2 * y b else 0)) → (Σ i : V, Fin (y i)),
+      Function.Injective f ∧ ∀ x, (f x).1 = x.1 ∨ r (f x).1 x.1 := by
+  classical
+  let m (i : V) := if i ∈ B then 2 * y i else 0
+  let e (b i : V) := i = b ∨ r i b
+  rw [← flow_weighted_hall m y e]
+  have mass (D : Finset V) :
+      (∑ i ∈ D, m i) = 2 * ∑ i ∈ D.filter (fun i => i ∈ B), y i := by
+    rw [Finset.mul_sum, Finset.sum_filter]
+  constructor
+  · intro h D
+    let T := D.filter (fun i => i ∈ B)
+    have ht : T ⊆ B := fun i hi => (Finset.mem_filter.mp hi).2
+    have sub : T ⊆ D := fun i hi => (Finset.mem_filter.mp hi).1
+    rw [mass]
+    exact ((flow_exterior_cut_iff r y T).mp (h T ht)).trans
+      (Finset.sum_le_sum_of_subset_of_nonneg (flowPredSet_mono e sub)
+        (by intros; exact Nat.zero_le _))
+  · intro h D hD
+    apply (flow_exterior_cut_iff r y D).mpr
+    have hd : D.filter (fun i => i ∈ B) = D := by
+      ext i
+      exact Finset.mem_filter.trans ⟨And.left, fun hi => ⟨hi, hD hi⟩⟩
+    have hc := h D
+    rwa [mass, hd] at hc

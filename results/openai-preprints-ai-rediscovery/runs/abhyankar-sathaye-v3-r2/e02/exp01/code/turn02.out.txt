@@ -1,0 +1,35 @@
+Submitted.lean:28:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eval₂ (RingHom.comp ?g ?f) (?g ?x) ?p
+in the target expression
+  eval₂ (algebraMap k A) ((algebraMap k A) a) d = 0
+
+k : Type u_1
+A : Type u_2
+inst✝³ : Field k
+inst✝² : CommRing A
+inst✝¹ : IsDomain A
+inst✝ : Algebra k A
+φ : A[X] →ₐ[k] A[X]
+hX : φ X = X
+t s : A[X]
+d : k[X]
+a : k
+hd : d ≠ 0
+ha : eval a d = 0
+hs : φ s = (aeval X) d * t
+hinj : eval ((algebraMap k A) a) (φ s) = 0 → eval ((algebraMap k A) a) s = 0
+b : A := (algebraMap k A) a
+hc : φ (C b) = C b
+⊢ eval₂ (algebraMap k A) ((algebraMap k A) a) d = 0
+Submitted.lean:31:22: error(lean.unknownIdentifier): Unknown identifier `chart_eval_aeval`
+IsAlgClosed.exists_root.{u} {k : Type u} [Field k] [IsAlgClosed k] (p : k[X]) (hp : p.degree ≠ 0) : ∃ x, p.IsRoot x
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : R[X]} (h : p.natDegree = 0) : p = C (p.coeff 0)
+Polynomial.hom_eval₂.{u, v, w} {R : Type u} {S : Type v} {T : Type w} [Semiring R] (p : R[X]) [Semiring S] [Semiring T]
+  (f : R →+* S) (g : S →+* T) (x : S) : g (eval₂ f x p) = eval₂ (g.comp f) (g x) p
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_bind₁`
+Polynomial.derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : R[X]} [HasUniqueDiv R] :
+  derivative p = 0 ↔ p.natDegree = 0
+Submitted.lean:49:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.aeval_injective_of_transcendental`
+[exit 1]

@@ -1,0 +1,67 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:293:18: error: unsolved goals
+case add
+t : ℂ
+p q : Polynomial ℝ
+hp : (Polynomial.aeval (star t)) p = star ((Polynomial.aeval t) p)
+hq : (Polynomial.aeval (star t)) q = star ((Polynomial.aeval t) q)
+⊢ (Polynomial.aeval ((starRingEnd ℂ) t)) p + (Polynomial.aeval ((starRingEnd ℂ) t)) q =
+    (starRingEnd ℂ) ((Polynomial.aeval t) p) + (starRingEnd ℂ) ((Polynomial.aeval t) q)
+Submitted.lean:293:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:293:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:294:48: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.aeval_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.IsHomogeneous.eval₂_smul.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : R) (p : σ → S) :
+  MvPolynomial.eval₂ f (f c • p) F = f (c ^ d) * MvPolynomial.eval₂ f p F
+Submitted.lean:312:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eval₂_smul_of_tower`
+Submitted.lean:313:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eval₂_mul`
+MvPolynomial.IsHomogeneous.eval_smul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {F : MvPolynomial σ R}
+  {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) : (MvPolynomial.eval (c • p)) F = c ^ d * (MvPolynomial.eval p) F
+Submitted.lean:315:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsWeightedHomogeneous.eval₂_smul`
+Submitted.lean:316:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.prod_mul_distrib`
+Finsupp.degree_apply.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] (d : σ →₀ R) :
+  Finsupp.degree d = ∑ i ∈ d.support, d i
+Finsupp.weight_apply.{u_1, u_2, u_3} {σ : Type u_1} {M : Type u_2} {R : Type u_3} [Semiring R] (w : σ → M)
+  [AddCommMonoid M] [Module R M] (f : σ →₀ R) : (Finsupp.weight w) f = f.sum fun i c => c • w i
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+Submitted.lean:320:7: error(lean.unknownIdentifier): Unknown constant `Finset.prod_pow_sum`
+MvPolynomial.map_eval₂Hom.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] [CommSemiring S₂] (f : R →+* S₁) (g : σ → S₁) (φ : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  φ ((MvPolynomial.eval₂Hom f g) p) = (MvPolynomial.eval₂Hom (φ.comp f) fun i => φ (g i)) p
+MvPolynomial.map_eval₂.{u, v, w, x} {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) (g : S₂ → MvPolynomial S₃ R) (p : MvPolynomial S₂ R) :
+  (MvPolynomial.map f) (MvPolynomial.eval₂ MvPolynomial.C g p) =
+    MvPolynomial.eval₂ MvPolynomial.C (⇑(MvPolynomial.map f) ∘ g) ((MvPolynomial.map f) p)
+[exit 1]

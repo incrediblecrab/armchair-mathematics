@@ -1,0 +1,70 @@
+Submitted.lean:129:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:136:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:163:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:168:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:168:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:169:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:169:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:170:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:171:40: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:187:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:223:12: error: Type mismatch: After simplification, term
+  hg x
+ has type
+  @LE.le ℝ Real.instLE (↑(sensitivityAt g x)) (K * u (g x))
+but is expected to have type
+  @LE.le ℝ Real.instLE (↑(sensitivityAt g x)) (K * u (g x))
+Submitted.lean:231:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  edgeLoad (fun x => 1) ?f ?x
+in the target expression
+  edgeLoad (fun x => 1) (wComp f (wIter f g k)) x ≤ K * L ^ k * L * u (wComp f (wIter f g k) x)
+
+case succ
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+u : Bool → ℝ
+f : (I → Bool) → Bool
+g : (J → Bool) → Bool
+K L : ℝ
+hK : 0 ≤ K
+hL : 0 ≤ L
+hg : ∀ (y : J → Bool), ↑(sensitivityAt g y) ≤ K * u (g y)
+hf : ∀ (z : I → Bool), edgeLoad u f z ≤ L * u (f z)
+k : ℕ
+ih : ∀ (x : wIterIndex I J k → Bool), ↑(sensitivityAt (wIter f g k) x) ≤ K * L ^ k * u (wIter f g k x)
+x : wIterIndex I J (k + 1) → Bool
+hin : ∀ (y : wIterIndex I J k → Bool), edgeLoad (fun x => 1) (wIter f g k) y ≤ K * L ^ k * u (wIter f g k y)
+hs : edgeLoad (fun x => 1) (wComp f (wIter f g k)) x ≤ K * L ^ k * L * u (wComp f (wIter f g k) x)
+⊢ ↑(sensitivityAt (wIter f g (k + 1)) x) ≤ K * L ^ (k + 1) * u (wIter f g (k + 1) x)
+[exit 1]

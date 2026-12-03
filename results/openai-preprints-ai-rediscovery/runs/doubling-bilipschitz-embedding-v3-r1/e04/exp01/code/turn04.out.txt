@@ -1,0 +1,50 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:6: error: linarith failed to find a contradiction
+I : Type u_1
+p : I → ℝ
+a step : ℝ
+A : Finset I
+hwin : ∀ i ∈ A, a ≤ p i ∧ p i < a + ↑0 * step
+hsep : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → step ≤ |p i - p j|
+hn : ¬A = ∅
+i : I
+hi : i ∈ A
+l : a ≤ p i
+u : p i < a + ↑0 * step
+⊢ False
+failed
+Submitted.lean:569:25: error: Application type mismatch: The argument
+  hu
+has type
+  u ∈ insert v A
+but is expected to have type
+  u ∈ A
+in the application
+  hfar u hu
+[exit 1]

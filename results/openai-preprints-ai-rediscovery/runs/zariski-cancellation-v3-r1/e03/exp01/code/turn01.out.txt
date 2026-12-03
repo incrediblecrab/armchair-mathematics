@@ -1,0 +1,38 @@
+Submitted.lean:311:28: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.111[X]
+  
+  MvPolynomial.X : ?m.112 → MvPolynomial ?m.112 ?m.111
+Submitted.lean:318:10: error: Ambiguous term
+  C_mul_X_pow_eq_monomial
+Possible interpretations:
+  Polynomial.C_mul_X_pow_eq_monomial : Polynomial.C ?m.171 * Polynomial.X ^ ?m.173 = (Polynomial.monomial ?m.173) ?m.171
+  
+  MvPolynomial.C_mul_X_pow_eq_monomial : MvPolynomial.C ?m.174 * MvPolynomial.X ?m.173 ^ ?m.175 =
+    (MvPolynomial.monomial fun₀ | ?m.173 => ?m.175) ?m.174
+Submitted.lean:329:24: error: Ambiguous term
+  C_mul_X_pow_eq_monomial
+Possible interpretations:
+  Polynomial.C_mul_X_pow_eq_monomial : Polynomial.C ?m.72 * Polynomial.X ^ ?m.74 = (Polynomial.monomial ?m.74) ?m.72
+  
+  MvPolynomial.C_mul_X_pow_eq_monomial : MvPolynomial.C ?m.75 * MvPolynomial.X ?m.74 ^ ?m.76 =
+    (MvPolynomial.monomial fun₀ | ?m.74 => ?m.76) ?m.75
+Submitted.lean:329:24: error: Ambiguous term
+  C_mul_X_pow_eq_monomial
+Possible interpretations:
+  Polynomial.C_mul_X_pow_eq_monomial : Polynomial.C ?m.72 * Polynomial.X ^ ?m.74 = (Polynomial.monomial ?m.74) ?m.72
+  
+  MvPolynomial.C_mul_X_pow_eq_monomial : MvPolynomial.C ?m.75 * MvPolynomial.X ?m.74 ^ ?m.76 =
+    (MvPolynomial.monomial fun₀ | ?m.74 => ?m.76) ?m.75
+Polynomial.coeff_derivative.{u} {R : Type u} [Semiring R] (p : Polynomial R) (n : ℕ) :
+  (Polynomial.derivative p).coeff n = p.coeff (n + 1) * (↑n + 1)
+Polynomial.C_dvd_iff_dvd_coeff.{u} {R : Type u} [Semiring R] (r : R) (φ : Polynomial R) :
+  Polynomial.C r ∣ φ ↔ ∀ (i : ℕ), r ∣ φ.coeff i
+Derivation.map_algebraMap.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (r : R) : D ((algebraMap R A) r) = 0
+IsUnit.dvd_mul_right.{u_1} {α : Type u_1} [Monoid α] {a b u : α} (hu : IsUnit u) : a ∣ b * u ↔ a ∣ b
+IsUnit.dvd_mul_left.{u_1} {α : Type u_1} [CommMonoid α] {a b u : α} (hu : IsUnit u) : a ∣ u * b ↔ a ∣ b
+mul_left_cancel₀.{u_1} {M₀ : Type u_1} [Mul M₀] [Zero M₀] [IsLeftCancelMulZero M₀] {a b c : M₀} (ha : a ≠ 0)
+  (h : a * b = a * c) : b = c
+[exit 1]

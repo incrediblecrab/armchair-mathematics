@@ -97,3 +97,14 @@ theorem wheel6_first_moment_rate (m : ℕ) (hm : m ≠ 0) :
   exact_mod_cast wheel6_first_moment_numerator m hm
 
 end Problem
+
+-- from e02/library/l00
+theorem thinning_equalized_edge {L : Type*} [DecidableEq L]
+    (U V : Finset L) (k : ℕ) (hU : U.card ≤ k) (hV : V.card ≤ k) {q : ℝ}
+    (hq : 0 < q) :
+    q^(U ∪ V).card * q^(k-U.card) * q^(k-V.card) =
+      (q^k)^2 / q^(U ∩ V).card := by
+  rw [eq_div_iff (pow_pos hq _).ne', ← pow_add, ← pow_add, ← pow_add, ← pow_mul]
+  congr 1
+  have := Finset.card_union_add_card_inter U V
+  omega
