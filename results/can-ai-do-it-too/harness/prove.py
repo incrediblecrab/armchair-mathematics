@@ -37,7 +37,7 @@ _spec.loader.exec_module(auto)
 ask, first_json, model_cli = auto.ask, auto.first_json, auto.model_cli
 
 REPO = auto.REPO
-EPOCHS, SANDBOX_RUNS, OUT_CHARS = 14, 500, 20000
+EPOCHS, SANDBOX_RUNS, OUT_CHARS = int(os.environ.get("ARMCHAIR_EPOCHS", "40")), int(os.environ.get("ARMCHAIR_SANDBOX_RUNS", "1500")), 20000  # version 3.1 (December 3, 2026): was 14 and 500
 PARALLEL = threading.BoundedSemaphore(int(os.environ.get("ARMCHAIR_PAR", "4")))
 SLOTS = Path(os.environ.get("ARMCHAIR_SLOT_DIR", Path.home() / ".cache" / "armchair-prove-slots"))
 NSLOTS = int(os.environ.get("ARMCHAIR_SLOTS", "8"))  # Actions jobs in flight across every prove.py process on this machine; the GitHub API quota is shared with other work
@@ -66,7 +66,7 @@ FORBIDDEN = re.compile(r"\b(sorry|admit|axiom|native_decide|implemented_by|exter
 # The Lean runner holds this repository's Lean tree and its packages (among them google-deepmind/formal-conjectures, whose files record which problems are solved), so no Lean block that can read files, start processes or run metaprograms is compiled at all.
 LEAKY = re.compile(r"#eval|#print|#exit|include_str|include_bytes|by_elab|term_elab|\b(IO|System|initialize|builtin_initialize|run_cmd|run_meta|run_elab|run_tac|elab|elab_rules|macro|macro_rules|syntax|unsafe|native_decide|implemented_by|extern)\b|\bLean\.(Elab|Meta|Environment|Compiler|IR)")
 SANDBOX = ("Sandbox: you may run code. A ```python block runs as Python 3.12 with numpy, sympy, networkx, scipy and python-sat, networking off, 300 seconds. "
-           "A ```lean block is compiled by Lean 4 v4.33.1 with Mathlib v4.33.1, networking off, 30 minutes, without #eval, #print, IO or metaprogramming: it is placed after the FORMAL STATEMENT's definitions and the VERIFIED LIBRARY, inside `namespace Problem`, so do not repeat `import` lines, the definitions or the library; `sorry` is allowed while exploring. You see only what the run prints or the compiler reports.")
+           "A ```lean block is compiled by Lean 4 with this repository's pinned stable Mathlib, networking off, 30 minutes, without #eval, #print, IO or metaprogramming: it is placed after the FORMAL STATEMENT's definitions and the VERIFIED LIBRARY, inside `namespace Problem`, so do not repeat `import` lines, the definitions or the library; `sorry` is allowed while exploring. You see only what the run prints or the compiler reports.")
 
 
 def claude_cli():
@@ -364,9 +364,9 @@ Output only JSON: {{"direction": "...", "overview": "...", "lemmas": [{{"name": 
                 break
             act = first_json(ask(self.goal() + f"""
 
-You direct this research and decide the next step. Actions: "team" (three new lines of attack in parallel), "swarm" (many independent proposals through standard techniques of the area, merged and pursued), "synth" (combine ideas across all earlier rounds), "deepen" (one line of attack with a long budget; give it), "extremes" (analyse where the statement is tightest and pursue that regime), "blueprint" (split one direction into Lean lemmas proved in parallel; give the direction), "stop" (only if nothing promising is left). If you believe an argument already settles the question, do not stop: choose "blueprint" for that direction so it is checked in Lean. Epoch {e + 1} of at most {EPOCHS}; runs used: {self.runs} of {SANDBOX_RUNS}.
+You direct this research and decide the next step. Actions: "team" (three new lines of attack in parallel), "swarm" (many independent proposals through standard techniques of the area, merged and pursued), "synth" (combine ideas across all earlier rounds), "deepen" (one line of attack with a long budget; give it), "extremes" (analyse where the statement is tightest and pursue that regime), "blueprint" (split one direction into Lean lemmas proved in parallel; give the direction). The research continues until the question is settled in Lean; when a line is exhausted, choose a different action or a different direction rather than repeating it. If you believe an argument already settles the question, choose "blueprint" for that direction so it is checked in Lean. Epoch {e + 1} of at most {EPOCHS}; runs used: {self.runs} of {SANDBOX_RUNS}.
 
-Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"extremes"|"blueprint"|"stop", "reason": "...", "direction": null or "P" or "notP" or "bound", "hypothesis": null or {{"idea": "...", "why": "...", "compute": "..."}}}}
+Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"extremes"|"blueprint", "reason": "...", "direction": null or "P" or "notP" or "bound", "hypothesis": null or {{"idea": "...", "why": "...", "compute": "..."}}}}
 
 ===== HISTORY OF ACTIONS =====
 {json.dumps(h, indent=1)}
@@ -375,10 +375,9 @@ Output only JSON: {{"action": "team"|"swarm"|"synth"|"deepen"|"extremes"|"bluepr
 {self.log()}""", self.d / f"e{e + 1:02d}" / "orchestrator.md", "high"), "{") or {"action": "team"}
             a = act.get("action", "team")
             d = self.d / f"e{e + 1:02d}"
-            if a == "stop":
-                h.append({"epoch": e + 1, "action": "stop", "reason": act.get("reason", "")})
-                hist.write_text(json.dumps(h, indent=1))
-                break
+            if a == "stop":  # version 3.1: stopping is not an option; an exhausted orchestrator gets a fresh round of proposals
+                h.append({"epoch": e + 1, "action": "stop-refused", "reason": act.get("reason", "")})
+                a = "synth" if list(self.d.glob("e*/**/analyst.md")) else "swarm"
             ok = {"team": lambda: self.team(d), "swarm": lambda: self.swarm(d), "synth": lambda: self.synth(d),
                   "deepen": lambda: self.deepen(d, act.get("hypothesis") or {"idea": "the most promising direction in the log"}),
                   "extremes": lambda: self.extremes(d), "blueprint": lambda: self.blueprint(d, act.get("direction") or "the more promising one")}.get(a, lambda: self.team(d))()
