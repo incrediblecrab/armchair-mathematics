@@ -1,0 +1,33 @@
+integrable_one_add_norm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {r : ℝ} (hnr : ↑(Module.finrank ℝ E) < r) :
+  Integrable (fun x => (1 + ‖x‖) ^ (-r)) μ
+Submitted.lean:37:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integrable_one_add_norm`
+MeasureTheory.Measure.integrable_pow_neg_integrablePower: ∀ {E : Type ?u.466} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] (μ : Measure E) [h : μ.HasTemperateGrowth],
+  Integrable (fun x => (1 + ‖x‖) ^ (-↑μ.integrablePower)) μ
+integrable_one_add_norm: ∀ {E : Type ?u.2510} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {r : ℝ},
+  ↑(Module.finrank ℝ E) < r → Integrable (fun x => (1 + ‖x‖) ^ (-r)) μ
+MeasureTheory.memLp_two_iff_integrable_sq.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : AEStronglyMeasurable f μ) : MemLp f 2 μ ↔ Integrable (fun x => f x ^ 2) μ
+MeasureTheory.memLp_two_iff_integrable_sq_norm.{u_1, u_2} {α : Type u_1} {F : Type u_2} {m : MeasurableSpace α}
+  {μ : Measure α} [NormedAddCommGroup F] {f : α → F} (hf : AEStronglyMeasurable f μ) :
+  MemLp f 2 μ ↔ Integrable (fun x => ‖f x‖ ^ 2) μ
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+MeasureTheory.Integrable.const_mul.{u_1, u_8} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_8}
+  [NormedRing 𝕜] {f : α → 𝕜} (h : Integrable f μ) (c : 𝕜) : Integrable (fun x => c * f x) μ
+ContDiff.continuous_iteratedFDeriv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω}
+  {m : ℕ} (hm : ↑m ≤ n) (hf : ContDiff 𝕜 n f) : Continuous fun x => iteratedFDeriv 𝕜 m f x
+norm_iteratedFDeriv_zero.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} :
+  ‖iteratedFDeriv 𝕜 0 f x‖ = ‖f x‖
+Real.rpow_neg {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹
+Real.rpow_natCast (x : ℝ) (n : ℕ) : x ^ ↑n = x ^ n
+finrank_euclideanSpace.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι] :
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 ι) = Fintype.card ι
+Try this:
+  [apply] exact integrable_one_add_norm hs
+[exit 1]

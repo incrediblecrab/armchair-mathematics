@@ -1,0 +1,226 @@
+Submitted.lean:91:56: error: unsolved goals
+q : X → ℝ
+x : X
+a : ℝ
+h : DifferentiableAt ℝ q x
+⊢ (toDual ℝ X).symm (fderiv ℝ (fun y => a * q y) x) = a • (toDual ℝ X).symm (fderiv ℝ q x)
+Submitted.lean:92:18: warning: This simp argument is unused:
+  scaleFDeriv a h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gradient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:98:10: error: typeclass instance problem is stuck
+  IsScalarTower ℝ ?m.53 (EuclideanSpace ℝ (Fin 3))
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, fourth, and fifth type arguments to `IsScalarTower` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:126:2: error: Type mismatch: After simplification, term
+  HasDerivWithinAt.derivWithin (HasDerivWithinAt.const_smul a hc) (uniqueDiffOn_Ici 0 t ht)
+ has type
+  @Eq X (derivWithin (a • fun s => w x (a * s)) (Ici 0) t) ((a * a) • derivWithin (w x) (Ici 0) (a * t))
+but is expected to have type
+  @Eq X (derivWithin (fun s => a • w x (a * s)) (Ici 0) t) ((a * a) • derivWithin (w x) (Ici 0) (a * t))
+fun w x => Laplacian.laplacian w x : (X → X) → X → X
+Std.HashMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.192} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.HashMap α Unit} {l : List α} {k : α} {h : k ∈ m.insertManyIfNewUnit l}, (m.insertManyIfNewUnit l)[k] = ()
+PUnit.div_eq: ∀ (x y : PUnit.{?u.37765 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.45390} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.52793} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+Algebra.SubmersivePresentation.ofSubsingleton_map: ∀ (R : Type ?u.96959) (S : Type ?u.96958) [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Subsingleton S] (x : PUnit.{?u.96957 + 1}),
+  (Algebra.SubmersivePresentation.ofSubsingleton R S).map x = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_right_as: ∀ {C : Type ?u.109709}
+  [inst : CategoryTheory.Category.{?u.109712, ?u.109709} C] {D : Type ?u.109708}
+  [inst_1 : CategoryTheory.Category.{?u.109711, ?u.109708} D] {E : Type ?u.109707}
+  [inst_2 : CategoryTheory.Category.{?u.109710, ?u.109707} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).right.as = PUnit.unit
+Std.DHashMap.Const.getD_unitOfList: ∀ {α : Type ?u.112378} {x : BEq α} {x_1 : Hashable α} {l : List α} {k : α}
+  {fallback : Unit}, Std.DHashMap.Const.getD (Std.DHashMap.Const.unitOfList l) k fallback = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.133308} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.137252 + 1}), max a b = PUnit.unit
+Std.ExtHashMap.getElem!_unitOfList: ∀ {α : Type ?u.146046} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α}, (Std.ExtHashMap.unitOfList l)[k]! = ()
+Std.DHashMap.Internal.Raw₀.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.158748} [inst : BEq α]
+  [inst_1 : Hashable α] (m : Std.DHashMap.Internal.Raw₀ α fun x => Unit) {l : List α} {k : α} {fallback : Unit},
+  Std.DHashMap.Internal.Raw₀.Const.getD (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit m l)) k fallback = ()
+CategoryTheory.Limits.Types.isTerminalPUnit_from_apply: ∀ {X : Type ?u.172813} (x : X),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.Types.isTerminalPUnit.from X)) x = PUnit.unit
+Std.ExtTreeMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.177349} {cmp : α → α → Ordering}
+  {t : Std.ExtTreeMap α Unit cmp} [inst : Std.TransCmp cmp] {l : List α} {k : α} {h' : k ∈ t.insertManyIfNewUnit l},
+  (t.insertManyIfNewUnit l)[k] = ()
+Std.ExtDTreeMap.Const.get_unitOfList: ∀ {α : Type ?u.186772} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtDTreeMap.Const.unitOfList l cmp},
+  Std.ExtDTreeMap.Const.get (Std.ExtDTreeMap.Const.unitOfList l cmp) k h = ()
+Std.DTreeMap.Raw.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.191041} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap.Raw α (fun x => Unit) cmp} {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.insertManyIfNewUnit t l) k fallback = ()
+PUnit.lcm_eq: ∀ {x y : PUnit.{?u.192357 + 1}}, lcm x y = PUnit.unit
+Std.ExtHashMap.getElem_unitOfList: ∀ {α : Type ?u.195612} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α} {h : k ∈ Std.ExtHashMap.unitOfList l},
+  (Std.ExtHashMap.unitOfList l)[k] = ()
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.198571} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+PUnit.compl_eq: ∀ (a : PUnit.{?u.209555 + 1}), aᶜ = PUnit.unit
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.213300} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+maximum number of search results reached
+Submitted.lean:132:6: error: Function expected at
+  Δ ?m.4
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:132:18: error: Function expected at
+  Δ ?m.12
+but this term has type
+  ?m.10
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Std.HashMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.112} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.HashMap α Unit} {l : List α} {k : α} {h : k ∈ m.insertManyIfNewUnit l}, (m.insertManyIfNewUnit l)[k] = ()
+PUnit.div_eq: ∀ (x y : PUnit.{?u.20141 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.24214} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.28197} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+Algebra.SubmersivePresentation.ofSubsingleton_map: ∀ (R : Type ?u.51819) (S : Type ?u.51818) [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Subsingleton S] (x : PUnit.{?u.51817 + 1}),
+  (Algebra.SubmersivePresentation.ofSubsingleton R S).map x = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_right_as: ∀ {C : Type ?u.58641}
+  [inst : CategoryTheory.Category.{?u.58644, ?u.58641} C] {D : Type ?u.58640}
+  [inst_1 : CategoryTheory.Category.{?u.58643, ?u.58640} D] {E : Type ?u.58639}
+  [inst_2 : CategoryTheory.Category.{?u.58642, ?u.58639} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).right.as = PUnit.unit
+Std.DHashMap.Const.getD_unitOfList: ∀ {α : Type ?u.60068} {x : BEq α} {x_1 : Hashable α} {l : List α} {k : α}
+  {fallback : Unit}, Std.DHashMap.Const.getD (Std.DHashMap.Const.unitOfList l) k fallback = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.71236} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.73332 + 1}), max a b = PUnit.unit
+Std.ExtHashMap.getElem!_unitOfList: ∀ {α : Type ?u.78046} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α}, (Std.ExtHashMap.unitOfList l)[k]! = ()
+Std.DHashMap.Internal.Raw₀.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.84880} [inst : BEq α]
+  [inst_1 : Hashable α] (m : Std.DHashMap.Internal.Raw₀ α fun x => Unit) {l : List α} {k : α} {fallback : Unit},
+  Std.DHashMap.Internal.Raw₀.Const.getD (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit m l)) k fallback = ()
+CategoryTheory.Limits.Types.isTerminalPUnit_from_apply: ∀ {X : Type ?u.92429} (x : X),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.Types.isTerminalPUnit.from X)) x = PUnit.unit
+Std.ExtTreeMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.94847} {cmp : α → α → Ordering}
+  {t : Std.ExtTreeMap α Unit cmp} [inst : Std.TransCmp cmp] {l : List α} {k : α} {h' : k ∈ t.insertManyIfNewUnit l},
+  (t.insertManyIfNewUnit l)[k] = ()
+Std.ExtDTreeMap.Const.get_unitOfList: ∀ {α : Type ?u.99866} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtDTreeMap.Const.unitOfList l cmp},
+  Std.ExtDTreeMap.Const.get (Std.ExtDTreeMap.Const.unitOfList l cmp) k h = ()
+Std.DTreeMap.Raw.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.102137} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap.Raw α (fun x => Unit) cmp} {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.insertManyIfNewUnit t l) k fallback = ()
+PUnit.lcm_eq: ∀ {x y : PUnit.{?u.102841 + 1}}, lcm x y = PUnit.unit
+Std.ExtHashMap.getElem_unitOfList: ∀ {α : Type ?u.104602} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α} {h : k ∈ Std.ExtHashMap.unitOfList l},
+  (Std.ExtHashMap.unitOfList l)[k] = ()
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.106199} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+PUnit.compl_eq: ∀ (a : PUnit.{?u.112065 + 1}), aᶜ = PUnit.unit
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.114064} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+maximum number of search results reached
+Submitted.lean:133:6: error: Function expected at
+  Δ ?m.4
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Std.HashMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.108} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.HashMap α Unit} {l : List α} {k : α} {h : k ∈ m.insertManyIfNewUnit l}, (m.insertManyIfNewUnit l)[k] = ()
+PUnit.div_eq: ∀ (x y : PUnit.{?u.20137 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.24210} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.28193} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+Algebra.SubmersivePresentation.ofSubsingleton_map: ∀ (R : Type ?u.51815) (S : Type ?u.51814) [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [inst_3 : Subsingleton S] (x : PUnit.{?u.51813 + 1}),
+  (Algebra.SubmersivePresentation.ofSubsingleton R S).map x = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_right_as: ∀ {C : Type ?u.58637}
+  [inst : CategoryTheory.Category.{?u.58640, ?u.58637} C] {D : Type ?u.58636}
+  [inst_1 : CategoryTheory.Category.{?u.58639, ?u.58636} D] {E : Type ?u.58635}
+  [inst_2 : CategoryTheory.Category.{?u.58638, ?u.58635} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).right.as = PUnit.unit
+Std.DHashMap.Const.getD_unitOfList: ∀ {α : Type ?u.60064} {x : BEq α} {x_1 : Hashable α} {l : List α} {k : α}
+  {fallback : Unit}, Std.DHashMap.Const.getD (Std.DHashMap.Const.unitOfList l) k fallback = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.71232} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.73328 + 1}), max a b = PUnit.unit
+Std.ExtHashMap.getElem!_unitOfList: ∀ {α : Type ?u.78042} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α}, (Std.ExtHashMap.unitOfList l)[k]! = ()
+Std.DHashMap.Internal.Raw₀.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.84876} [inst : BEq α]
+  [inst_1 : Hashable α] (m : Std.DHashMap.Internal.Raw₀ α fun x => Unit) {l : List α} {k : α} {fallback : Unit},
+  Std.DHashMap.Internal.Raw₀.Const.getD (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit m l)) k fallback = ()
+CategoryTheory.Limits.Types.isTerminalPUnit_from_apply: ∀ {X : Type ?u.92425} (x : X),
+  (CategoryTheory.ConcreteCategory.hom (CategoryTheory.Limits.Types.isTerminalPUnit.from X)) x = PUnit.unit
+Std.ExtTreeMap.getElem_insertManyIfNewUnit_list: ∀ {α : Type ?u.94843} {cmp : α → α → Ordering}
+  {t : Std.ExtTreeMap α Unit cmp} [inst : Std.TransCmp cmp] {l : List α} {k : α} {h' : k ∈ t.insertManyIfNewUnit l},
+  (t.insertManyIfNewUnit l)[k] = ()
+Std.ExtDTreeMap.Const.get_unitOfList: ∀ {α : Type ?u.99862} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtDTreeMap.Const.unitOfList l cmp},
+  Std.ExtDTreeMap.Const.get (Std.ExtDTreeMap.Const.unitOfList l cmp) k h = ()
+Std.DTreeMap.Raw.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.102133} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap.Raw α (fun x => Unit) cmp} {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.insertManyIfNewUnit t l) k fallback = ()
+PUnit.lcm_eq: ∀ {x y : PUnit.{?u.102837 + 1}}, lcm x y = PUnit.unit
+Std.ExtHashMap.getElem_unitOfList: ∀ {α : Type ?u.104598} {x : BEq α} {x_1 : Hashable α} [inst : EquivBEq α]
+  [inst_1 : LawfulHashable α] {l : List α} {k : α} {h : k ∈ Std.ExtHashMap.unitOfList l},
+  (Std.ExtHashMap.unitOfList l)[k] = ()
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.106195} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+PUnit.compl_eq: ∀ (a : PUnit.{?u.112061 + 1}), aᶜ = PUnit.unit
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.114060} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+maximum number of search results reached
+Submitted.lean:135:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instInv', which is 'noncomputable'
+Submitted.lean:155:11: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+Submitted.lean:168:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:168:6: warning: Unused tactic linter: `simpa [norm_smul, Pi.smul_apply, smul_eq_mul] using h.const_smul ‖a‖` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

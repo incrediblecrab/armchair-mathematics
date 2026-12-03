@@ -1,0 +1,28 @@
+Submitted.lean:58:52: error: unsolved goals
+p : X → ℝ
+c : ℝ
+x : X
+hp : Differentiable ℝ p
+⊢ fderiv ℝ (fun y => p y - c) x = fderiv ℝ p x
+Submitted.lean:59:18: warning: This simp argument is unused:
+  fderiv_sub (hp x) (differentiableAt_const c)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gradient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Convex.is_const_of_fderivWithin_eq_zero.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {s : Set E} {x y : E} (hs : Convex ℝ s)
+  (hf : DifferentiableOn 𝕜 f s) (hf' : ∀ x ∈ s, fderivWithin 𝕜 f s x = 0) (hx : x ∈ s) (hy : y ∈ s) : f x = f y
+Convex.eqOn_of_fderivWithin_eq.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {𝕜 : Type u_3}
+  {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E] [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f g : E → G} {s : Set E} {x : E} (hs : Convex ℝ s) (hf : DifferentiableOn 𝕜 f s)
+  (hg : DifferentiableOn 𝕜 g s) (hs' : UniqueDiffOn 𝕜 s) (hf' : EqOn (fderivWithin 𝕜 f s) (fderivWithin 𝕜 g s) s)
+  (hx : x ∈ s) (hfgx : f x = g x) : EqOn f g s
+eq_of_fderiv_eq.{u_3, u_4, u_5} {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {E : Type u_5} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f g : E → G}
+  (hf : Differentiable 𝕜 f) (hg : Differentiable 𝕜 g) (hf' : ∀ (x : E), fderiv 𝕜 f x = fderiv 𝕜 g x) (x : E)
+  (hfgx : f x = g x) : f = g
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown identifier `EulerPatch.global_iff_compatible`
+[exit 1]

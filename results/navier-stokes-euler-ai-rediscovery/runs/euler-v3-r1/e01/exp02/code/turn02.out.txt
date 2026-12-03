@@ -1,0 +1,111 @@
+Submitted.lean:50:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  RCLike (Fin 3)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:52:13: error: Application type mismatch: The argument
+  e 1
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 1)
+Submitted.lean:52:25: error: Application type mismatch: The argument
+  e 2
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 2)
+Submitted.lean:53:13: error: Application type mismatch: The argument
+  e 2
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 2)
+Submitted.lean:53:25: error: Application type mismatch: The argument
+  e 0
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 0)
+Submitted.lean:54:13: error: Application type mismatch: The argument
+  e 0
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 0)
+Submitted.lean:54:25: error: Application type mismatch: The argument
+  e 1
+has type
+  EuclideanSpace (Fin 3) ℝ
+but is expected to have type
+  SimSpace
+in the application
+  d (e 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:58:84: error: unsolved goals
+U : SimSpace → SimSpace
+A k : ℝ
+x : SimSpace
+hU : DifferentiableAt ℝ U (k • x)
+⊢ sorry (fun y => A • U (k • y)) x = A ^ 2 * k * sorry U (k • x)
+Submitted.lean:59:13: warning: declaration uses `sorry`
+Submitted.lean:59:28: warning: This simp argument is unused:
+  similarity_derivative U A k x _ hU
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [simHelDensity, PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:59:64: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [simHelDensity, similarity_derivative U A k x _ hU, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:59:81: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [simHelDensity, similarity_derivative U A k x _ hU, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:62:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:63:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MeasureTheory.Measure.addHaar_preimage_smul.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] {r : ℝ} (hr : r ≠ 0)
+  (s : Set E) : μ ((fun x => r • x) ⁻¹' s) = ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| * μ s
+MeasureTheory.Measure.map_addHaar_smul.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+  [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] {r : ℝ} (hr : r ≠ 0) :
+  Measure.map (fun x => r • x) μ = ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • μ
+Submitted.lean:66:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_comp_smul`
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_comp_mul_left`
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+Real.rpow_natCast_mul {x : ℝ} (hx : 0 ≤ x) (n : ℕ) (z : ℝ) : x ^ (↑n * z) = (x ^ n) ^ z
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+finrank_euclideanSpace.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι] :
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 ι) = Fintype.card ι
+[exit 1]
