@@ -1,0 +1,90 @@
+Submitted.lean:124:36: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  σ
+of type `Fin a → Fin a`
+Submitted.lean:125:12: error: Tactic `rfl` failed: The left-hand side
+  (Equiv.ofBijective ⇑a✝.symm ⋯).symm
+is not definitionally equal to the right-hand side
+  a✝
+
+case right_neg
+a : ℕ
+V : Type u
+inst✝³ : AddCommGroup V
+inst✝² : Module ℂ V
+A : Type u_1
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+g : Fin a → V →ₗ[ℂ] A
+r : (SymPow a V →ₗ[ℂ] A) →ₗ[ℂ] (Fin a → V) → A :=
+  { toFun := fun l v => l (symMonomial a V v), map_add' := ⋯, map_smul' := ⋯ }
+Q : Submodule ℂ ((Fin a → V) → A) := r.range
+supp : (Fin a → Fin a) → Finset (Fin a) := fun f => Finset.image f Finset.univ
+H : Finset (Fin a) → (Fin a → V) → A := fun T v => ∑ f, if supp f = T then ∏ j, (g (f j)) (v j) else 0
+hsupp : ∀ (f : Fin a → Fin a) (T : Finset (Fin a)), supp f ⊆ T ↔ ∀ (i : Fin a), f i ∈ T
+hc : ∀ (T : Finset (Fin a)), ∑ S ∈ T.powerset, H S ∈ Q
+hH : ∀ (T : Finset (Fin a)), H T ∈ Q
+l : SymPow a V →ₗ[ℂ] A
+hl : r l = H Finset.univ
+v : Fin a → V
+hv : l (symMonomial a V v) = H Finset.univ v
+F : Finset (Fin a → Fin a) := {f | supp f = Finset.univ}
+good : ∀ (f : Fin a → Fin a), f ∈ F ↔ Function.Bijective f
+a✝ : Fin a ≃ Fin a
+ha✝ : a✝ ∈ Finset.univ
+⊢ (Equiv.ofBijective ⇑a✝.symm ⋯).symm = a✝
+Submitted.lean:127:10: error(lean.unknownIdentifier): Unknown constant `Equiv.symm_injective`
+Submitted.lean:128:4: error: No goals to be solved
+Submitted.lean:132:46: error: Application type mismatch: The argument
+  hf
+has type
+  f ∈ Finset.univ
+but is expected to have type
+  ⇑f ∈ F
+in the application
+  (good ⇑f).mp hf
+Submitted.lean:133:4: error: Type mismatch: After simplification, term
+  Equiv.prod_comp e fun i => (g i) (v (e.symm i))
+ has type
+  ∏ x, (g (f x)) (v x) = ∏ x, (g x) (v (f.symm x))
+but is expected to have type
+  ⇑f.symm ∈ F
+Submitted.lean:73:15: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PiTensorProduct.tprod.{u_1, u_4, u_7} {ι : Type u_1} (R : Type u_4) [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] : MultilinearMap R s (PiTensorProduct R fun i => s i)
+PiTensorProduct.lift.{u_1, u_4, u_7, u_9} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {s : ι → Type u_7}
+  [(i : ι) → AddCommMonoid (s i)] [(i : ι) → Module R (s i)] {E : Type u_9} [AddCommMonoid E] [Module R E] :
+  MultilinearMap R s E ≃ₗ[R] (PiTensorProduct R fun i => s i) →ₗ[R] E
+Submitted.lean:137:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tmul_mul_tmul`
+PiTensorProduct.tprod_mul_tprod.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → NonUnitalNonAssocSemiring (A i)] [(i : ι) → Module R (A i)] [∀ (i : ι), SMulCommClass R (A i) (A i)]
+  [∀ (i : ι), IsScalarTower R (A i) (A i)] (x y : (i : ι) → A i) :
+  (PiTensorProduct.tprod R) x * (PiTensorProduct.tprod R) y = (PiTensorProduct.tprod R) (x * y)
+PiTensorProduct.singleAlgHom.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : ι → Type u_4} [CommSemiring R]
+  [(i : ι) → Semiring (A i)] [(i : ι) → Algebra R (A i)] [DecidableEq ι] (i : ι) :
+  A i →ₐ[R] PiTensorProduct R fun i => A i
+Submitted.lean:140:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.includeRight`
+Submitted.lean:141:7: error: Invalid field notation: Function `Function.algebra` does not have a usable parameter of type `Function` for which to substitute `PiTensorProduct`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+Submitted.lean:142:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.commSemiring`
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.commRing`
+Submitted.lean:144:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.tprod_one`
+Submitted.lean:145:7: error(lean.unknownIdentifier): Unknown constant `PiTensorProduct.single`
+LinearMap.exists_leftInverse_of_injective.{u_3, u_4, u_5} {K : Type u_3} {V : Type u_4} {V' : Type u_5} [DivisionRing K]
+  [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V'] (f : V →ₗ[K] V') (hf_inj : f.ker = ⊥) :
+  ∃ g, g ∘ₗ f = LinearMap.id
+LinearMap.leftInverse.{u_3, u_4, u_5} {K : Type u_3} {V : Type u_4} {V' : Type u_5} [DivisionRing K] [AddCommGroup V]
+  [AddCommGroup V'] [Module K V] [Module K V'] (f : V →ₗ[K] V') : V' →ₗ[K] V
+SymmetricAlgebra.lift.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  {A : Type u_3} [CommSemiring A] [Algebra R A] : (M →ₗ[R] A) ≃ (SymmetricAlgebra R M →ₐ[R] A)
+Submitted.lean:149:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.mulRight`
+Equiv.mulRight.{u_5} {G : Type u_5} [Group G] (a : G) : Equiv.Perm G
+[exit 1]

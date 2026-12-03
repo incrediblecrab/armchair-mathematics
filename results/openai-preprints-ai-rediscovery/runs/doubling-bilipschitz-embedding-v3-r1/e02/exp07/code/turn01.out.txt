@@ -1,0 +1,38 @@
+Submitted.lean:141:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv f x
+in the target expression
+  DifferentiableWithinAt ℝ f (interior (Set.Ici 1)) x
+
+case hf'
+t : ℝ
+ht : 1 ≤ t
+f : ℝ → ℝ := fun x => Real.log x - 2 * ((x - 1) / (x + 1))
+hd : ∀ (x : ℝ), 1 ≤ x → HasDerivAt f (x⁻¹ - 2 * ((1 * (x + 1) - (x - 1) * 1) / (x + 1) ^ 2)) x
+x : ℝ
+hx : x ∈ interior (Set.Ici 1)
+hx' : x ∈ Set.Ici 1
+⊢ DifferentiableWithinAt ℝ f (interior (Set.Ici 1)) x
+Submitted.lean:136:42: error: unsolved goals
+case hf'_nonneg
+t : ℝ
+ht : 1 ≤ t
+f : ℝ → ℝ := ⋯
+hd : ∀ (x : ℝ), 1 ≤ x → HasDerivAt f (x⁻¹ - 2 * ((1 * (x + 1) - (x - 1) * 1) / (x + 1) ^ 2)) x
+⊢ ∀ x ∈ interior (Set.Ici 1), 0 ≤ deriv f x
+Submitted.lean:151:18: error(lean.unknownIdentifier): Unknown constant `Set.left_mem_Ici`
+Submitted.lean:167:48: error: No goals to be solved
+Submitted.lean:170:30: error: No goals to be solved
+Finset.sum_mul_sq_le_sq_mul_sq.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommSemiring R] [LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R) :
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+norm_sum_le.{u_3, u_9} {ι : Type u_3} {E : Type u_9} [SeminormedAddCommGroup E] (s : Finset ι) (f : ι → E) :
+  ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖
+sum_inner.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {ι : Type u_4} (s : Finset ι) (f : ι → E) (x : E) : inner 𝕜 (∑ i ∈ s, f i) x = ∑ i ∈ s, inner 𝕜 (f i) x
+inner_sum.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {ι : Type u_4} (s : Finset ι) (f : ι → E) (x : E) : inner 𝕜 x (∑ i ∈ s, f i) = ∑ i ∈ s, inner 𝕜 x (f i)
+real_inner_le_norm.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  inner ℝ x y ≤ ‖x‖ * ‖y‖
+Finset.sum_fiberwise.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] [DecidableEq κ]
+  [Fintype κ] (s : Finset ι) (g : ι → κ) (f : ι → M) : ∑ j, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+[exit 1]

@@ -1,0 +1,41 @@
+Submitted.lean:49:4: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_add_right, real_inner_smul_right, hb, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+stdOrthonormalBasis.{u_7, u_8} (𝕜 : Type u_7) [RCLike 𝕜] (E : Type u_8) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [FiniteDimensional 𝕜 E] : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E
+OrthonormalBasis.reindex.{u_1, u_2, u_3, u_4} {ι : Type u_1} {ι' : Type u_2} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] [Fintype ι'] (b : OrthonormalBasis ι 𝕜 E) (e : ι ≃ ι') :
+  OrthonormalBasis ι' 𝕜 E
+OrthonormalBasis.repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] (self : OrthonormalBasis ι 𝕜 E) : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι
+LinearEquiv.finrank_eq.{u, v, w} {R : Type u} {M : Type v} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N) : Module.finrank R M = Module.finrank R N
+Module.finrank_prod.{u, v, v'} {R : Type u} {M : Type v} {M' : Type v'} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M'] [Module R M] [Module R M'] [StrongRankCondition R] [Module.Free R M] [Module.Free R M']
+  [Module.Finite R M] [Module.Finite R M'] : Module.finrank R (M × M') = Module.finrank R M + Module.finrank R M'
+WithLp.prodContinuousLinearEquiv.{u_1, u_2, u_3} (p : ENNReal) (𝕜 : Type u_1) (α : Type u_2) (β : Type u_3)
+  [TopologicalSpace α] [TopologicalSpace β] [Semiring 𝕜] [AddCommGroup α] [AddCommGroup β] [Module 𝕜 α] [Module 𝕜 β] :
+  WithLp p (α × β) ≃L[𝕜] α × β
+WithLp.prod_continuous_toLp.{u_2, u_3} (p : ENNReal) (α : Type u_2) (β : Type u_3) [TopologicalSpace α]
+  [TopologicalSpace β] : Continuous (WithLp.toLp p)
+WithLp.prod_inner_apply.{u_1, u_4, u_5} {𝕜 : Type u_1} {E : Type u_4} {F : Type u_5} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] (x y : WithLp 2 (E × F)) :
+  inner 𝕜 x y = inner 𝕜 x.ofLp.1 y.ofLp.1 + inner 𝕜 x.ofLp.2 y.ofLp.2
+WithLp.toLp_add.{u_4} (p : ENNReal) {V : Type u_4} [AddCommGroup V] (x y : V) :
+  WithLp.toLp p (x + y) = WithLp.toLp p x + WithLp.toLp p y
+WithLp.toLp_smul.{u_1, u_4} (p : ENNReal) {K : Type u_1} {V : Type u_4} [SMul K V] (c : K) (x : V) :
+  WithLp.toLp p (c • x) = c • WithLp.toLp p x
+MeasureTheory.MeasurePreserving.symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  (e : α ≃ᵐ β) {μa : Measure α} {μb : Measure β} (h : MeasurePreserving (⇑e) μa μb) : MeasurePreserving (⇑e.symm) μb μa
+Submitted.lean:114:7: error(lean.unknownIdentifier): Unknown constant `WithLp.prodHomeomorph`
+WithLp.volume_preserving_toLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving (WithLp.toLp 2) volume volume
+WithLp.volume_preserving_ofLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving WithLp.ofLp volume volume
+[exit 1]

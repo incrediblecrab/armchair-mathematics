@@ -1,0 +1,82 @@
+Submitted.lean:90:4: error: unsolved goals
+case neg
+I : Type
+q : ℕ
+hq : q ≤ 6
+e : Fin q ↪ I
+x : I → Bool
+v : ℕ
+hv : v < 64
+k t : Fin q
+hb : (v ^^^ 2 ^ ↑k).testBit ↑t = if ↑t = ↑k then !v.testBit ↑t else v.testBit ↑t
+ht : ¬t = k
+hval : ↑t ≠ ↑k
+he : e t ≠ e k
+⊢ (if v.testBit ↑t = (2 ^ ↑k).testBit ↑t then x (e t) else !x (e t)) = if v.testBit ↑t = true then !x (e t) else x (e t)
+Submitted.lean:89:73: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, s2MaskBits, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:92:43: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, s2MaskBits, hval, he, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:92:47: warning: This simp argument is unused:
+  hval
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, s2MaskBits, hb, he, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:92:57: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s2MaskPoint, flip, s2MaskBits, hb, hval, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:238:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:239:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:238:8: warning: Unused tactic linter: `have hh := Finset.card_erase_add_one hi` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:239:8: warning: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:281:80: error: Application type mismatch: The argument
+  Finset.mem_univ z
+has type
+  z ∈
+    @Finset.univ (Fin 4 → Bool)
+      (@Pi.instFintype (Fin 4) (fun a => Bool) (instDecidableEqFin 4) (Fin.fintype 4) fun a => Bool.fintype)
+but is expected to have type
+  z ∈
+    @Finset.univ (Fin 4 → Bool)
+      (@Pi.instFintype (Fin 4) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (Fin.fintype 4) fun a =>
+        Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ z)
+Submitted.lean:293:58: error: Application type mismatch: The argument
+  Finset.mem_univ z
+has type
+  z ∈
+    @Finset.univ (Fin 4 → Bool)
+      (@Pi.instFintype (Fin 4) (fun a => Bool) (instDecidableEqFin 4) (Fin.fintype 4) fun a => Bool.fintype)
+but is expected to have type
+  z ∈
+    @Finset.univ (Fin 4 → Bool)
+      (@Pi.instFintype (Fin 4) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (Fin.fintype 4) fun a =>
+        Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ z)
+[exit 1]

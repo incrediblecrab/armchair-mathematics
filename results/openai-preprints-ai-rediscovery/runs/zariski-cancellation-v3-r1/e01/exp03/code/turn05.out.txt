@@ -1,0 +1,32 @@
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (MvPolynomial.X 0) = Polynomial.X
+MvPolynomial.finSuccEquiv_X_succ.{u} {R : Type u} [CommSemiring R] {n : ℕ} {j : Fin n} :
+  (MvPolynomial.finSuccEquiv R n) (MvPolynomial.X j.succ) = Polynomial.C (MvPolynomial.X j)
+Polynomial.derivative_map.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (p : Polynomial R) (f : R →+* S) :
+  Polynomial.derivative (Polynomial.map f p) = Polynomial.map f (Polynomial.derivative p)
+Polynomial.iterate_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} {x : ℕ} (hx : p.natDegree < x) :
+  (⇑Polynomial.derivative)^[x] p = 0
+Submitted.lean:29:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.iterate_derivative_eq_zero_of_natDegree_lt`
+Polynomial.mapAlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B
+MvPolynomial.totalDegree_sub.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (a b : MvPolynomial σ R) :
+  (a - b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : MvPolynomial σ R) (n : ℕ) :
+  (a ^ n).totalDegree ≤ n * a.totalDegree
+AlgEquiv.ofAlgHom_apply.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) (a : A₁) : (AlgEquiv.ofAlgHom f g h₁ h₂) a = f a
+AlgEquiv.ofAlgHom_symm_apply.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) (a : A₂) : (AlgEquiv.ofAlgHom f g h₁ h₂).symm a = g a
+MvPolynomial.pderiv_C.{u, v} {R : Type u} {σ : Type v} {a : R} [CommSemiring R] {i : σ} :
+  (MvPolynomial.pderiv i) (MvPolynomial.C a) = 0
+MvPolynomial.pderiv_X_self.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  (MvPolynomial.pderiv i) (MvPolynomial.X i) = 1
+MvPolynomial.pderiv_X_of_ne.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i j : σ} (h : j ≠ i) :
+  (MvPolynomial.pderiv i) (MvPolynomial.X j) = 0
+MvPolynomial.pderiv_pow.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ} {f : MvPolynomial σ R} {n : ℕ} :
+  (MvPolynomial.pderiv i) (f ^ n) = ↑n * f ^ (n - 1) * (MvPolynomial.pderiv i) f
+[exit 1]

@@ -1,0 +1,35 @@
+Submitted.lean:132:17: warning: This simp argument is unused:
+  AffineBasis.coord_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hstep, hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:134:17: warning: This simp argument is unused:
+  AffineBasis.coord_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hstep, hij.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:179:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+ProbabilityTheory.BrownianReal.measurePreserving_ofLp_multivariateGaussian: ∀ (I : Finset NNReal),
+  MeasurePreserving WithLp.ofLp (ProbabilityTheory.multivariateGaussian 0 (ProbabilityTheory.BrownianReal.covMatrix I))
+    (ProbabilityTheory.BrownianReal.projectiveFamily I)
+PiLp.volume_preserving_ofLp: ∀ (ι : Type ?u.807) [inst : Fintype ι], MeasurePreserving WithLp.ofLp volume volume
+WithLp.volume_preserving_ofLp: ∀ (U : Type ?u.863) (V : Type ?u.862) [inst : NormedAddCommGroup U]
+  [inst_1 : InnerProductSpace ℝ U] [inst_2 : MeasurableSpace U] [inst_3 : BorelSpace U] [inst_4 : FiniteDimensional ℝ U]
+  [inst_5 : NormedAddCommGroup V] [inst_6 : InnerProductSpace ℝ V] [inst_7 : MeasurableSpace V] [inst_8 : BorelSpace V]
+  [inst_9 : FiniteDimensional ℝ V], MeasurePreserving WithLp.ofLp volume volume
+WithLp.volume_preserving_ofLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving WithLp.ofLp volume volume
+Submitted.lean:183:7: error(lean.unknownIdentifier): Unknown constant `WithLp.measurePreserving_ofLp`
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Submitted.lean:185:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.measurePreserving`
+Submitted.lean:186:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.volume_preserving_orthonormalBasis_repr`
+[exit 1]

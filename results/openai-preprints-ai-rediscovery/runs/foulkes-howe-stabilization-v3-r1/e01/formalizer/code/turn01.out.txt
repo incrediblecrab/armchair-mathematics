@@ -1,0 +1,57 @@
+Submitted.lean:170:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:173:66: warning: This simp argument is unused:
+  Pi.mulSingle_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rowFun, Finset.prod_apply, MonoidHom.mulSingle_apply, fun j => Ne.symm (hi j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:997:10: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:1077:34: warning: This simp argument is unused:
+  Module.Basis.constr_basis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Transfer.monoML_apply, f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1086:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.zero', which is 'noncomputable'
+Submitted.lean:1090:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Finsupp.single', which is 'noncomputable'
+Submitted.lean:1106:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Finsupp.instAddCommMonoid', which is 'noncomputable'
+Submitted.lean:1110:12: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.commRing', which is 'noncomputable'
+Submitted.lean:1126:18: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tick, h, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1132:23: warning: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+Submitted.lean:1168:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.lsum`
+Submitted.lean:1169:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.lsum_monomial`
+MvPolynomial.basisMonomials.{u, v} (σ : Type u) (R : Type v) [CommSemiring R] :
+  Module.Basis (σ →₀ ℕ) R (MvPolynomial σ R)
+Finsupp.lsum_single.{u_1, u_2, u_3, u_5, u_6, u_8} {α : Type u_1} {M : Type u_2} {N : Type u_3} {R : Type u_5}
+  {R₂ : Type u_6} (S : Type u_8) [Semiring R] [Semiring R₂] [Semiring S] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R₂ N] {σ : R →+* R₂} [Module S N] [SMulCommClass R₂ S N] (f : α → M →ₛₗ[σ] N) (i : α)
+  (m : M) : (((Finsupp.lsum S) f) fun₀ | i => m) = (f i) m
+Finset.prod_subtype.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] {p : ι → Prop} {F : Fintype (Subtype p)}
+  (s : Finset ι) (h : ∀ (x : ι), x ∈ s ↔ p x) (f : ι → M) : ∏ a ∈ s, f a = ∏ a, f ↑a
+Finset.prod_attach.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → M) :
+  ∏ x ∈ s.attach, f ↑x = ∏ x ∈ s, f x
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Fintype.prod_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [CommMonoid γ] (f : α₁ × α₂ → γ) : ∏ x, f x = ∏ x, ∏ y, f (x, y)
+Finset.prod_union.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} [DecidableEq ι]
+  (h : Disjoint s₁ s₂) : ∏ x ∈ s₁ ∪ s₂, f x = (∏ x ∈ s₁, f x) * ∏ x ∈ s₂, f x
+Finset.prod_mul_prod_compl.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [Fintype ι] [DecidableEq ι]
+  (s : Finset ι) (f : ι → M) : (∏ i ∈ s, f i) * ∏ i ∈ sᶜ, f i = ∏ i, f i
+[exit 1]

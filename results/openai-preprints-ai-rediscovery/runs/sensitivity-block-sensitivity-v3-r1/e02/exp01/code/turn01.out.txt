@@ -1,0 +1,50 @@
+Submitted.lean:94:49: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+x : I → Bool
+A : Finset I
+i j : I
+h : j = i
+k : j ∈ A
+⊢ (if i ∈ A then x i else !x i) = !if i ∈ A then !x i else x i
+
+case neg
+I : Type
+inst✝ : Fintype I
+x : I → Bool
+A : Finset I
+i j : I
+h : j = i
+k : j ∉ A
+⊢ (if i ∈ A then x i else !x i) = !if i ∈ A then !x i else x i
+Submitted.lean:98:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.flip_erase_one`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:136:0: warning: automatically included section variable(s) unused in theorem `Problem.PS.fresh_part`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:154:50: error: Application type mismatch: The argument
+  hA
+has type
+  A ∈ insert T K
+but is expected to have type
+  A ∈ K
+in the application
+  hb hA
+Submitted.lean:155:22: error: Application type mismatch: The argument
+  hA
+has type
+  A ∈ insert T K
+but is expected to have type
+  A ∈ K
+in the application
+  hk hA
+Submitted.lean:165:11: error: `simp` made no progress
+[exit 1]

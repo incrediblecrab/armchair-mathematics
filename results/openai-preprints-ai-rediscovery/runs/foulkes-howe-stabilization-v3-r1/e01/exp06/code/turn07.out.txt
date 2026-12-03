@@ -1,0 +1,18 @@
+Submitted.lean:252:41: warning: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+Submitted.lean:536:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:545:2: error: Type mismatch: After simplification, term
+  Eq.symm he
+ has type
+  @Eq (SymPow a (SymPow b E)) (μ₀ ((symPowMap b (symPowMap a down)) z))
+    (symMonomial a (SymPow b E) fun i => symMonomial b E fun i_1 => down (up ((Pi.basisFun ℂ (Fin a)) i)))
+but is expected to have type
+  @Eq (SymPow a (SymPow b (Fin a → ℂ))) (μ₀ ((symPowMap b (symPowMap a down)) z))
+    (symMonomial a (SymPow b (Fin a → ℂ)) fun i => symMonomial b (Fin a → ℂ) fun x => (Pi.basisFun ℂ (Fin a)) i)
+[exit 1]

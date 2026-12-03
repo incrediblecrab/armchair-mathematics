@@ -1,0 +1,39 @@
+Submitted.lean:58:7: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instRCLike', which is 'noncomputable'
+Try this:
+  [apply] exact Measure.measurePreserving_swap
+Submitted.lean:70:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  measureSpaceOfInnerProductSpace.toMeasurableSpace = WithLp.measurableSpace 2 ((i : Fin 3) → (fun x => ℝ) i)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.98} {β : α → Sort ?u.97} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_4
+c : Cylinder
+A : Submodule ℝ Space := ℝ ∙ c.axis
+hs : MeasurePreserving Prod.swap (volume.prod volume) (volume.prod volume)
+hp : MeasurePreserving (Prod.map (⇑(edgeAxisIso c)) id) (volume.prod volume) (volume.prod volume)
+hm :
+  MeasurePreserving (⇑A.orthogonalDecomposition.symm ∘ WithLp.toLp 2 ∘ Prod.map (⇑(edgeAxisIso c)) id ∘ Prod.swap)
+    (volume.prod volume) volume
+⊢ measureSpaceOfInnerProductSpace.toMeasurableSpace = WithLp.measurableSpace 2 ((i : Fin 3) → (fun x => ℝ) i)
+Submitted.lean:101:42: error: failed to prove positivity/nonnegativity/nonzeroness
+Submitted.lean:77:54: error: unsolved goals
+c : Cylinder
+hdim : 1 + Module.finrank ℝ ↥(ℝ ∙ c.axis)ᗮ = Fintype.card (Fin 3)
+hne : c.axis ≠ 0
+h₂ : Module.finrank ℝ ↥(edgePlane c) = 2
+s : Set ↥(edgePlane c) := Subtype.val ⁻¹' c.base
+himg : Subtype.val '' s = c.base
+he : Isometry Subtype.val
+⊢ volume.addHaarScalarFactor μH[↑2] • μH[↑2] s = volume.addHaarScalarFactor μH[↑2] • μH[↑2] (Subtype.val '' s)
+Submitted.lean:145:10: error(lean.unknownIdentifier): Unknown identifier `measure_eq_zero_of_subset_zero`
+Submitted.lean:146:10: error: No goals to be solved
+MeasureTheory.le_lintegral_add.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (f g : α → ENNReal) :
+  ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ ≤ ∫⁻ (a : α), f a + g a ∂μ
+Submitted.lean:152:7: error(lean.unknownIdentifier): Unknown identifier `lintegral_add_le`
+Submitted.lean:153:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurable_measure_prodMk_left`
+Submitted.lean:154:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurable_measure_prodMk_left_of_measurableSet`
+Submitted.lean:155:27: error: A placeholder `_` cannot be used where a function is expected
+[exit 1]

@@ -1,0 +1,30 @@
+Finset.powersetCard.{u_1} {α : Type u_1} (n : ℕ) (s : Finset α) : Finset (Finset α)
+Finset.mem_powersetCard.{u_1} {α : Type u_1} {n : ℕ} {s t : Finset α} : s ∈ Finset.powersetCard n t ↔ s ⊆ t ∧ s.card = n
+Finset.card_powersetCard.{u_1} {α : Type u_1} (n : ℕ) (s : Finset α) : (Finset.powersetCard n s).card = s.card.choose n
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.sum_comm'.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : γ → Finset α} {t' : Finset α} {s' : α → Finset γ} (h : ∀ (x : γ) (y : α), x ∈ s ∧ y ∈ t x ↔ x ∈ s' y ∧ y ∈ t')
+  {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t x, f x y = ∑ y ∈ t', ∑ x ∈ s' y, f x y
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.card_le_card_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.MapsTo f ↑s ↑t) (f_inj : Set.InjOn f ↑s) : s.card ≤ t.card
+Finset.card_bij.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : (a : α) → a ∈ s → β)
+  (hi : ∀ (a : α) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : α) (ha₁ : a₁ ∈ s) (a₂ : α) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) : s.card = t.card
+Nat.choose_mul {n k s : ℕ} (hsk : s ≤ k) : n.choose k * k.choose s = n.choose s * (n - s).choose (k - s)
+Nat.choose_symm {n k : ℕ} (hk : k ≤ n) : n.choose (n - k) = n.choose k
+Nat.mul_pow (a b n : ℕ) : (a * b) ^ n = a ^ n * b ^ n
+pow_lt_pow_iff_left₀.{u_2} {M₀ : Type u_2} [MonoidWithZero M₀] [LinearOrder M₀] [PosMulStrictMono M₀] {a b : M₀} {n : ℕ}
+  [MulPosMono M₀] (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : n ≠ 0) : a ^ n < b ^ n ↔ a < b
+Nat.pow_lt_pow_iff_left {a b n : ℕ} (hn : n ≠ 0) : a ^ n < b ^ n ↔ a < b
+Finset.card_sdiff_of_subset.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] (h : s ⊆ t) :
+  (t \ s).card = t.card - s.card
+Finset.sdiff_union_of_subset.{u_1} {α : Type u_1} [DecidableEq α] {s₁ s₂ : Finset α} (h : s₁ ⊆ s₂) : s₂ \ s₁ ∪ s₁ = s₂
+Finset.union_sdiff_of_subset.{u_1} {α : Type u_1} [DecidableEq α] {s t : Finset α} (h : s ⊆ t) : s ∪ t \ s = t
+Finset.sdiff_union_self_eq_union.{u_1} {α : Type u_1} [DecidableEq α] {s t : Finset α} : s \ t ∪ t = s ∪ t
+[exit 0]

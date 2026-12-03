@@ -1,0 +1,30 @@
+Submitted.lean:158:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:164:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:264:15: error: unsolved goals
+L : Type u_1
+R : Type u_2
+A : Type u_3
+inst✝⁴ : Fintype L
+inst✝³ : Fintype R
+inst✝² : DecidableEq L
+inst✝¹ : AddCommGroup A
+inst✝ : Module ℂ A
+N : Submodule ℂ A
+z : (L → R) → A
+d : L → R
+hw : ∀ (g : L → R), ColumnExpr R Finset.univ (weakCol g Finset.univ)
+hp : ∀ (p : L → L), ∑ c, packingCol Finset.univ p c • z c ∈ N
+hz : ∀ (c : L → R), kernelPairs Finset.univ d = kernelPairs Finset.univ c → z c = z d
+M : Submodule ℂ ((L → R) → ℂ) := Submodule.comap (colorSumLm z) N
+hle : packingSpan R Finset.univ ≤ M
+k : Finset (L × L) := kernelPairs Finset.univ d
+hsum : ∑ c, exactKernelCol Finset.univ k c • z c ∈ N
+t : Finset (L → R) := {c | k = kernelPairs Finset.univ c}
+hd : d ∈ t
+hn : ↑t.card ≠ 0
+⊢ t.card • z d = ↑t.card • z d
+[exit 1]

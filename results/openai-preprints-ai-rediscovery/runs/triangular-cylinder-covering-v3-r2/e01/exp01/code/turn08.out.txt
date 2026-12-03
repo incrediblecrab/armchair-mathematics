@@ -1,0 +1,13 @@
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+Submitted.lean:188:7: error(lean.unknownIdentifier): Unknown identifier `integral_Ioo_eq_integral_Ioc`
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+integral_id {a b : ℝ} : ∫ (x : ℝ) in a..b, x = (b ^ 2 - a ^ 2) / 2
+Continuous.integrableOn_Icc.{u_1, u_6} {X : Type u_1} {E : Type u_6} [MeasurableSpace X] [TopologicalSpace X]
+  [NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {f : X → E} {a b : X} [IsFiniteMeasureOnCompacts μ]
+  [Preorder X] [CompactIccSpace X] [T2Space X] (hf : Continuous f) : IntegrableOn f (Icc a b) μ
+[exit 1]

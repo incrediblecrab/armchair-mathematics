@@ -1,0 +1,60 @@
+Submitted.lean:177:30: error: unsolved goals
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+A : Type u := SymmetricAlgebra ℂ V
+T : Type u := PiTensorProduct ℂ fun x => A
+ell : (Fin a → A) →* T := { toFun := fun x => (PiTensorProduct.tprod ℂ) x, map_one' := ⋯, map_mul' := ⋯ }
+ins : Fin a → V → Fin a → A := fun i x => Function.update 1 i ((SymmetricAlgebra.ι ℂ V) x)
+g : Fin a → V →ₗ[ℂ] T := fun i => (PiTensorProduct.tprod ℂ).toLinearMap 1 i ∘ₗ SymmetricAlgebra.ι ℂ V
+l : SymPow a V →ₗ[ℂ] T
+hl : ∀ (v : Fin a → V), l (symMonomial a V v) = ∑ σ, ∏ i, (g i) (v (σ i))
+F : SymmetricAlgebra ℂ (SymPow a V) →ₐ[ℂ] T := SymmetricAlgebra.lift l
+hF : ∀ (x : SymPow a V), F ((SymmetricAlgebra.ι ℂ (SymPow a V)) x) = l x
+v : Fin b → Fin a → V
+σ : Fin b → Equiv.Perm (Fin a)
+a✝¹ : σ ∈ Finset.univ
+i : Fin a
+j : Fin b
+a✝ : j ∈ Finset.univ
+k : Fin a
+x✝ : k ∈ ?m.419
+hki : k ≠ i
+⊢ Function.update 1 i ((SymmetricAlgebra.ι ℂ V) (v j ((σ j) i))) k = 1
+Submitted.lean:177:86: error: `simp` made no progress
+Submitted.lean:178:19: error: unsolved goals
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+A : Type u := SymmetricAlgebra ℂ V
+T : Type u := PiTensorProduct ℂ fun x => A
+ell : (Fin a → A) →* T := { toFun := fun x => (PiTensorProduct.tprod ℂ) x, map_one' := ⋯, map_mul' := ⋯ }
+ins : Fin a → V → Fin a → A := fun i x => Function.update 1 i ((SymmetricAlgebra.ι ℂ V) x)
+g : Fin a → V →ₗ[ℂ] T := fun i => (PiTensorProduct.tprod ℂ).toLinearMap 1 i ∘ₗ SymmetricAlgebra.ι ℂ V
+l : SymPow a V →ₗ[ℂ] T
+hl : ∀ (v : Fin a → V), l (symMonomial a V v) = ∑ σ, ∏ i, (g i) (v (σ i))
+F : SymmetricAlgebra ℂ (SymPow a V) →ₐ[ℂ] T := SymmetricAlgebra.lift l
+hF : ∀ (x : SymPow a V), F ((SymmetricAlgebra.ι ℂ (SymPow a V)) x) = l x
+v : Fin b → Fin a → V
+σ : Fin b → Equiv.Perm (Fin a)
+a✝¹ : σ ∈ Finset.univ
+i : Fin a
+j : Fin b
+a✝ : j ∈ Finset.univ
+⊢ (SymmetricAlgebra.ι ℂ V) (v j ((σ j) i)) = ?m.430
+Submitted.lean:175:10: error: invalid 'calc' step, left-hand side is
+  ∏ x ∈ ?m.419, ins i (v j ((σ j) i)) x : A
+but is expected to be
+  ∏ c, ins c (v j ((σ j) c)) i : A
+Try this:
+  [apply] exact PiTensorProduct.lift.tprod fun i => symMonomialRaw b V (w i)
+Submitted.lean:177:44: warning: This simp argument is unused:
+  Function.update_of_ne (Ne.symm hki)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ins]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

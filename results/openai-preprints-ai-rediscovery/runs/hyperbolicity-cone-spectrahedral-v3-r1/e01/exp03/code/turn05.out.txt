@@ -1,0 +1,21 @@
+Submitted.lean:198:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:209:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L.map ⇑graphCubicRay
+in the target expression
+  (graphCubicRay.mapMatrix L).det = Polynomial.X ^ N * Polynomial.C E.det
+
+N : ℕ
+L : Matrix (Fin N) (Fin N) (Polynomial (MvPolynomial (Fin 3) ℝ))
+E : Matrix (Fin N) (Fin N) ℝ
+hE : E.det ≠ 0
+hL : L.map ⇑graphCubicRay = Polynomial.X • E.map ⇑Polynomial.C
+hD :
+  ∀ (x : Fin 3 → ℝ),
+    (∀ (i : Fin 3), 0 < x i) →
+      Polynomial.eval₂ (MvPolynomial.eval x) (-(MvPolynomial.eval x) graphCubicB / (MvPolynomial.eval x) graphCubicA)
+          L.det =
+        0
+⊢ (graphCubicRay.mapMatrix L).det = Polynomial.X ^ N * Polynomial.C E.det
+[exit 1]

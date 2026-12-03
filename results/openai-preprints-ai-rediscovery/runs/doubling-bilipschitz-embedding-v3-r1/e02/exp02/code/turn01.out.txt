@@ -1,0 +1,30 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:164:2: error: Tactic `apply` failed: could not unify the conclusion of `(div_le_iff₀ ?m.229).mpr`
+  ?m.217 / (2 * D) ≤ ?m.216
+with the goal
+  d * D⁻¹ * (1 / 2) ≤ q
+
+Note: The full type of `(div_le_iff₀ ?m.229).mpr` is
+  ?m.217 ≤ ?m.216 * (2 * D) → ?m.217 / (2 * D) ≤ ?m.216
+
+d D s ε m p q : ℝ
+hD : 1 ≤ D
+hs : s ≤ d
+he : 0 ≤ ε
+he' : ε ≤ s / (16 * D)
+hproxy : d - 2 * ε ≤ D * m
+hext : m ≤ p + 2 * ε
+hproj : p ≤ q + s / (4 * D)
+hpos : 0 < D
+hε : ε * (16 * D) ≤ s
+heD : ε ≤ D * ε
+h₁ : D * m ≤ D * (p + 2 * ε)
+h₂ : D * p ≤ D * (q + s / (4 * D))
+hcancel : D * (s / (4 * D)) = s / 4
+⊢ d * D⁻¹ * (1 / 2) ≤ q
+[exit 1]

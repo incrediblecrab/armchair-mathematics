@@ -1,0 +1,22 @@
+Submitted.lean:180:6: error: linarith failed to find a contradiction
+case pos
+w : Fin 4 → ℝ
+hw : ∑ i, w i = 0
+hn : ∑ i, fiberBaryOffset w i = 1
+j : Fin 4
+t : ℝ
+ht : 0 < t
+hv : (fun i => (if i = j then 1 else 0) + t * w i) ∈ fiberBarySimplex
+hb : fiberBaryOffset w j ≤ 1
+hj : -w j ≤ fiberBaryOffset w j
+a✝ : (if True then 1 else 0) + w j < 0
+⊢ False
+failed
+Submitted.lean:178:17: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

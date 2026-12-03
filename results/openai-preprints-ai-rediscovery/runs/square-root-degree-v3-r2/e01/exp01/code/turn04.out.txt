@@ -1,0 +1,19 @@
+Submitted.lean:318:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:337:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:361:18: error: `simp` made no progress
+Equiv.sumCompl.{u_9} {α : Type u_9} (p : α → Prop) [DecidablePred p] : { a // p a } ⊕ { a // ¬p a } ≃ α
+Equiv.sumPiEquivProdPi.{u_9, u_10, u_11} {ι : Type u_10} {ι' : Type u_11} (π : ι ⊕ ι' → Type u_9) :
+  ((i : ι ⊕ ι') → π i) ≃ ((i : ι) → π (Sum.inl i)) × ((i' : ι') → π (Sum.inr i'))
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Equiv.piCongrLeft.{w, u_1, u_4} {α : Sort u_1} {β : Sort u_4} (P : β → Sort w) (e : α ≃ β) :
+  ((a : α) → P (e a)) ≃ ((b : β) → P b)
+Submitted.lean:377:7: error(lean.unknownIdentifier): Unknown constant `Finset.univ_map_equiv_toEmbedding`
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+[exit 1]

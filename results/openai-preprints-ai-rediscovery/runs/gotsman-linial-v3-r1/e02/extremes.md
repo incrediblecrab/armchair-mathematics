@@ -1,0 +1,30 @@
+{
+  "reduction": "Neither Lean theorem is proved. A paper reduction is that P is equivalent, up to a factor of two in the constant, to every degree-d threshold having at least one coordinate of influence ≤ Kd/√n. Indeed, writing a_i for coordinate influence and I for their sum, the mean total influence after fixing coordinate i is exactly I−a_i. Repeatedly fixing a least-influential coordinate gives I ≤ Kd∑_{j=1}^n j^(−1/2) ≤ 2Kd√n; restrictions preserve the degree bound. Conversely, P gives the coordinate bound by averaging. More sharply, take a nonempty restriction maximizing I/√m, where m is its remaining dimension. At this restriction every retained subset T satisfies ∑_{i∈T}a_i ≤ I√(|T|/m), by averaging over assignments outside T. Taking T to omit just i gives a_i ≥ I/(2m) for every i.",
+  "extreme_profiles": "Write L=m/d² and δ=I/m. The deciding ratio is δ√L. Failure requires L→∞ and, on the maximizing restrictions, even the least coordinate influence must exceed d/√m by an unbounded factor. A few influential coordinates cannot carry the example. The first possible fixed degree is two; a separate possibility is divergence only along d→∞. A tight-order benchmark in both regimes is a polynomial in Hamming weight with roots in the d central half-integer gaps. Its influence is m·2^(1−m)∑_r binom(m−1,r) over those gaps, so I/(d√m)→√(2/π) for d=o(√m). A disproof needs an unbounded gain, not merely a better constant.",
+  "families": [
+    {
+      "idea": "Find a large set of variables on which conditional thresholds are affine or nearly affine.",
+      "why": "This certifies one low-influence coordinate; it is unnecessary to partition the entire polynomial into tractable pieces.",
+      "compute": "Join two variables when they occur in a common monomial. On an independent set S, fixing the complement leaves an affine polynomial, so ∑_{i∈S}a_i ≤ √|S|. More generally, if the conditional threshold differs from a conditional affine threshold on an average ε fraction of vertices, then min_{i∈S}a_i ≤ 1/√|S|+2ε: disagreement at either edge endpoint accounts for the error.",
+      "progress_signal": "A maximizing restriction with ratio R=I/(d√m) must have independence number ≤ 4m/(R²d²). Finding even an approximately affine set of size Ω(m/d²) with ε=O(d/√m) rules that restriction out."
+    },
+    {
+      "idea": "Separate the signed threshold expectation from its absolute-value bound using independent squared block sums.",
+      "why": "For k blocks of even size b, let H=∑_j S_j², multilinearized on the cube. In the log's signed edge identity, each block contributes B=|S_j| except that B=−b at S_j=0. Thus EB=0 and Var B=b+b²Pr(S_j=0)=Θ(b^(3/2)). At k=b, independence and |B|≤b give a bounded standardized fourth moment for G=∑B, hence E|G|=Θ(√k·b^(3/4)). Even an L¹ bound on G therefore loses an unbounded factor over √(kb).",
+      "compute": "The actual influence is O(√(kb)) uniformly in k,b and the threshold. For one edge, the two energies are U+(T±1)², where T sums b−1 signs and U is the independent energy of k−1 blocks. For k≥4 reserve two blocks with energy V. For s≥0, Pr(V∈[s,s+√b]) ≤ C b^(−1/2) exp(−cs/b): the annulus contains O(√b+√s) lattice points by covering them with unit squares, and each has binomial mass ≤ C b^(−1) exp(−cs/b). The other k−3 blocks have probability O(1/√k) in any interval of length b by Berry–Esseen, since Var(S²)=2b(b−1) and the third absolute centered moment is O(b³). Summing the annulus estimate over bins of width b gives O(1/√(bk)) mass for U in any interval of length √b.",
+      "progress_signal": "The crossing interval has length 4|T|, so it takes only O(1) such intervals in expectation. Multiplying by kb edges per vertex gives the claimed influence bound. For k≤3, conditioning outside each block leaves at most two Hamming-weight crossings. Thus this growing family rules out the unsigned proof strategy, not P."
+    },
+    {
+      "idea": "Compute the exact asymptotic effect of independently replicating an arbitrary fixed integer-valued block polynomial q.",
+      "why": "This tests whether summing many copies can amplify a particularly sensitive block, at any degree d.",
+      "compute": "Let b be the block size, σ²=Var(q)>0, and D=∑_i E|q(X)−q(X^i)|. For H_k the sum of k independent copies, lim_{k→∞} sup_t I(sgn(H_k−t))/√(kb) = D/(σ√(2πb)). Indeed, if h is the maximal lattice span of q, each edge's half-open crossing interval contains exactly |q(X)−q(X^i)|/h lattice sites for the other blocks' sum. The lattice local central limit theorem bounds each site's mass by (1+o(1))h/(σ√(2πk)), with matching asymptotics for all the finitely many required sites at t=kEq.",
+      "progress_signal": "The Fourier degree bound and Cauchy–Schwarz give D ≤ 2σ√(bd), so the limiting ratio to d√(kb) is at most √(2/(πd)). This rules out amplification in the fixed-block limit; the local limit estimate is not uniform over changing block polynomials."
+    },
+    {
+      "idea": "Test overlapping squared sums on a k×k sign matrix: H is the sum of all row-sum squares and column-sum squares.",
+      "why": "This quadratic escapes independent-block smoothing and has equal influence on every coordinate. Its variance is 4k²(k−1), while a typical edge jump is Θ(√k). The question is whether any threshold captures much more than the resulting 1/k fraction of edges.",
+      "compute": "At entry (1,1), let A,B be its row and column sums excluding that entry. The endpoint energies are H±=U+(A±1)²+(B±1)², with U the sum of the unaffected squares. The coefficients of ∏_{(i,j)≠(1,1)}(1+x_i y_j) count the joint row and column positive counts exactly, hence give p_k(t)=Pr(min(H+,H−)<t≤max(H+,H−)). For asymptotics, condition on the first row and column outside the entry: permutation symmetry leaves only the two counts determining A,B as boundary types.",
+      "progress_signal": "The exact deciding ratio is (k/2) sup_t p_k(t). Unbounded growth would disprove P on paper. In the other direction, a uniform O(1/k) conditional interval bound for U at width √k suffices: the required interval has length 4|A+B| and E|A+B|=O(√k)."
+    }
+  ]
+}

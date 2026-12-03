@@ -1,0 +1,57 @@
+Submitted.lean:46:59: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_add_right, inner_smul_right, hx, c.unit_axis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+p : Submodule ℝ Space
+s : Set ↥p
+h : Isometry Subtype.val
+⊢ volume.addHaarScalarFactor μH[↑2] • μH[↑2] (Subtype.val '' s) = volume.addHaarScalarFactor μH[↑2] • μH[↑2] s
+Submitted.lean:75:0: warning: declaration uses `sorry`
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Submitted.lean:85:7: error(lean.unknownIdentifier): Unknown constant `Isometry.hausdorffMeasure_image_le`
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Isometry.hausdorffMeasure_image_eq`
+InnerProductSpace.euclideanHausdorffMeasure_eq_volume.{u_3} {V : Type u_3} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : μHE[Module.finrank ℝ V] = volume
+Submitted.lean:88:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.toSpanSingleton`
+LinearIsometry.toSpanSingleton.{u_1, u_4} (𝕜 : Type u_1) (E : Type u_4) [SeminormedAddCommGroup E]
+  [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] {v : E} (hv : ‖v‖ = 1) : 𝕜 →ₗᵢ[𝕜] E
+LinearIsometryEquiv.symm_apply_apply.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {E : Type u_5} {E₂ : Type u_6}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E) :
+  e.symm (e x) = x
+Submodule.orthogonalDecomposition_symm_apply.{u_1, u_4} {𝕜 : Type u_1} {E : Type u_4} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (a✝ : WithLp 2 (↥K × ↥Kᗮ)) :
+  K.orthogonalDecomposition.symm a✝ = ↑a✝.fst + ↑a✝.snd
+Submodule.mem_orthogonal_singleton_iff_inner_right.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 u v = 0
+Submodule.mem_orthogonal_singleton_iff_inner_left.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 v u = 0
+Submodule.finrank_add_finrank_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] (K : Submodule 𝕜 E) :
+  Module.finrank 𝕜 ↥K + Module.finrank 𝕜 ↥Kᗮ = Module.finrank 𝕜 E
+finrank_span_singleton.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V] {v : V}
+  (hv : v ≠ 0) : Module.finrank K ↥(K ∙ v) = 1
+WithLp.volume_preserving_toLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:97:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_prod_swap`
+MeasureTheory.MeasurePreserving.id.{u_1} {α : Type u_1} [MeasurableSpace α] (μ : Measure α) : MeasurePreserving id μ μ
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+Submitted.lean:100:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurable_measure_prodMk_left`
+Submitted.lean:101:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.MeasurableSet.measurable_measure_prodMk_left`
+MeasureTheory.lintegral_add_left.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hf : Measurable f) (g : α → ENNReal) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.setLIntegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (s : Set α)
+  (c : ENNReal) : ∫⁻ (x : α) in s, c ∂μ = c * μ s
+AffineMap.continuous_of_finiteDimensional.{u, v, w, u_1, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type w} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace 𝕜]
+  {PE : Type u_1} {PF : Type u_2} [MetricSpace PE] [NormedAddTorsor E PE] [MetricSpace PF] [NormedAddTorsor F PF]
+  [FiniteDimensional 𝕜 E] (f : PE →ᵃ[𝕜] PF) : Continuous ⇑f
+[exit 1]

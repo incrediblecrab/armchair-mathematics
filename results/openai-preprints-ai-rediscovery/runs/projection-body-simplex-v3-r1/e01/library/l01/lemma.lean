@@ -1,0 +1,227 @@
+import Mathlib
+
+open Set MeasureTheory
+open scoped RealInnerProductSpace
+
+namespace Problem
+
+abbrev E (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+noncomputable def simplex (d : ℕ) : Set (E d) :=
+  convexHull ℝ (insert 0 (range fun i : Fin d => EuclideanSpace.single i (1 : ℝ)))
+
+def IsConvexBody {d : ℕ} (K : Set (E d)) : Prop :=
+  IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty
+
+noncomputable def project {d : ℕ} (u : E d) : E d →L[ℝ] E d :=
+  (ℝ ∙ u)ᗮ.starProjection
+
+noncomputable def projectionVolume {d : ℕ} (K : Set (E d)) (u : E d) : ℝ :=
+  (Measure.euclideanHausdorffMeasure (d - 1) (project u '' K)).toReal
+
+def projectionBody {d : ℕ} (K : Set (E d)) : Set (E d) :=
+  {x | ∀ u : E d, ‖u‖ = 1 → ⟪u, x⟫ ≤ projectionVolume K u}
+
+noncomputable def bodyVolume {d : ℕ} (K : Set (E d)) : ℝ := (volume K).toReal
+
+noncomputable def ratio {d : ℕ} (K : Set (E d)) : ℝ :=
+  bodyVolume (projectionBody K) / bodyVolume K ^ (d - 1)
+
+def P : Prop :=
+  ∀ d : ℕ, 2 ≤ d → ∀ K : Set (E d), IsConvexBody K → ratio K ≤ ratio (simplex d)
+
+
+-- from e01/library/l00
+theorem witness_arithmetic : ((11 : ℝ) * 10^10 / (Nat.factorial 10 : ℝ))^2 >
+    (21 : ℝ) * 20^20 / (Nat.factorial 20 : ℝ) := by norm_num [Nat.factorial]
+
+open scoped Pointwise
+
+private theorem hausdorffVolumeOnSpace {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
+    (s : Set V) :
+    Measure.euclideanHausdorffMeasure (Module.finrank ℝ V) s = volume s := by
+  let e := (stdOrthonormalBasis ℝ V).repr
+  have hm : MeasurableEmbedding (⇑e) :=
+    e.toHomeomorph.toMeasurableEquiv.measurableEmbedding
+  rw [← e.isometry.euclideanHausdorffMeasure_image s,
+    EuclideanSpace.euclideanHausdorffMeasure_eq_volume, ← e.measurePreserving.map_eq,
+    hm.map_apply, Set.preimage_image_eq _ e.injective]
+
+theorem projectionVolume_eq_baseVolume {d : ℕ} (u : E d) (hu : ‖u‖ = 1) (K : Set (E d)) :
+    projectionVolume K u = (volume ((ℝ ∙ u)ᗮ.orthogonalProjectionOnto '' K)).toReal := by
+  let L := ℝ ∙ u
+  have hne : u ≠ 0 := by intro h; simp [h] at hu
+  have hd := L.finrank_add_finrank_orthogonal
+  have hone : Module.finrank ℝ L = 1 := finrank_span_singleton hne
+  have hdim : Module.finrank ℝ (E d) = d := by simp [E, finrank_euclideanSpace]
+  have hr : Module.finrank ℝ Lᗮ = d - 1 := by omega
+  have him : project u '' K =
+      Lᗮ.subtypeₗᵢ '' (Lᗮ.orthogonalProjectionOnto '' K) := by
+    rw [Set.image_image]
+    rfl
+  unfold projectionVolume
+  rw [him, Lᗮ.subtypeₗᵢ.isometry.euclideanHausdorffMeasure_image,
+    ← hr, hausdorffVolumeOnSpace]
+
+theorem split_preserves_volume {d : ℕ} (u : E d) :
+    MeasurePreserving (WithLp.ofLp ∘ (ℝ ∙ u).orthogonalDecomposition)
+      volume (volume.prod volume) :=
+  (WithLp.volume_preserving_ofLp _ _).comp (ℝ ∙ u).orthogonalDecomposition.measurePreserving
+
+private theorem interval_extrusion {s : Set ℝ} (hc : IsCompact s) (hv : Convex ℝ s)
+    (hne : s.Nonempty) {t : ℝ} (ht : 0 ≤ t) :
+    volume (s + Icc 0 t) = ENNReal.ofReal t + volume s := by
+  obtain ⟨a, ha⟩ := hc.exists_isLeast hne
+  obtain ⟨b, hb⟩ := hc.exists_isGreatest hne
+  have hab := ha.2 hb.1
+  have he : s = Icc a b := Subset.antisymm
+    (fun x hx => ⟨ha.2 hx, hb.2 hx⟩) (hv.ordConnected.out ha.1 hb.1)
+  rw [he, Set.Icc_add_Icc hab ht, add_zero, Real.volume_Icc, Real.volume_Icc,
+    ← ENNReal.ofReal_add ht (sub_nonneg.mpr hab)]
+  congr 1
+  ring
+
+theorem coordinate_extrusion {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] (K : Set (ℝ × V))
+    (hK : IsCompact K) (hV : Convex ℝ K) {t : ℝ} (ht : 0 ≤ t) :
+    volume (K + Icc 0 t ×ˢ ({0} : Set V)) =
+      volume K + ENNReal.ofReal t * volume (Prod.snd '' K) := by
+  let D := Icc 0 t ×ˢ ({0} : Set V)
+  let F := fun (s : Set (ℝ × V)) (y : V) => (fun a : ℝ => (a, y)) ⁻¹' s
+  let B := Prod.snd '' K
+  have hB : MeasurableSet B := (hK.image continuous_snd).measurableSet
+  have hD : IsCompact D := isCompact_Icc.prod isCompact_singleton
+  have fibadd (y : V) : F (K + D) y = F K y + Icc 0 t := by
+    ext x
+    constructor
+    · rintro ⟨⟨a,b⟩,hab,⟨c,z⟩,⟨hc,hz⟩,he⟩
+      change z = 0 at hz
+      subst z
+      have hb : b = y := by simpa using congrArg Prod.snd he
+      subst b
+      exact ⟨a, hab, c, hc, congrArg Prod.fst he⟩
+    · rintro ⟨a,ha,c,hc,he⟩
+      exact ⟨(a,y), ha, (c,0), ⟨hc,rfl⟩, Prod.ext he (add_zero y)⟩
+  have hf (y : V) : volume (F (K + D) y) =
+      B.indicator (fun _ => ENNReal.ofReal t) y + volume (F K y) := by
+    rw [fibadd]
+    by_cases hy : y ∈ B
+    · rw [Set.indicator_of_mem hy]
+      obtain ⟨⟨x,b⟩,hx,rfl⟩ := hy
+      apply interval_extrusion _ _ ⟨x,hx⟩ ht
+      · have he : F K b = Prod.fst '' (K ∩ Prod.snd ⁻¹' ({b} : Set V)) := by
+          ext a
+          constructor
+          · intro ha
+            exact ⟨(a,b), ⟨ha,rfl⟩, rfl⟩
+          · rintro ⟨⟨a',b'⟩,⟨ha,hb⟩,he⟩
+            change b' = b at hb
+            change a' = a at he
+            subst b'
+            subst a'
+            exact ha
+        rw [he]
+        exact (hK.inter_right (isClosed_singleton.preimage continuous_snd)).image continuous_fst
+      · intro a ha c hc l m hl hm hsum
+        have h := hV (show (a,b) ∈ K from ha) (show (c,b) ∈ K from hc) hl hm hsum
+        change (l • a + m • c, l • b + m • b) ∈ K at h
+        change (l • a + m • c, b) ∈ K
+        simpa only [← add_smul, hsum, one_smul] using h
+    · have he : F K y = ∅ := Set.eq_empty_iff_forall_notMem.mpr
+          (fun a ha => hy ⟨(a,y),ha,rfl⟩)
+      simp [he, hy]
+  change (volume.prod volume) (K + D) =
+    (volume.prod volume) K + ENNReal.ofReal t * volume B
+  rw [Measure.prod_apply_symm (hK.add hD).measurableSet, Measure.prod_apply_symm hK.measurableSet]
+  change (∫⁻ y : V, volume (F (K + D) y)) =
+    (∫⁻ y : V, volume (F K y)) + ENNReal.ofReal t * volume B
+  simp_rw [hf]
+  rw [lintegral_add_left (measurable_const.indicator hB), lintegral_indicator hB]
+  simp [add_comm]
+
+theorem volume_segment_extrusion {d : ℕ} (K : Set (E d)) (hK : IsCompact K)
+    (hconv : Convex ℝ K) (u : E d) (hu : ‖u‖ = 1) {t : ℝ} (ht : 0 ≤ t) :
+    volume (K + ((fun r : ℝ => r • u) '' Icc 0 t)) = volume K +
+      ENNReal.ofReal t * volume ((ℝ ∙ u)ᗮ.orthogonalProjectionOnto '' K) := by
+  let L := ℝ ∙ u
+  have hne : u ≠ 0 := by intro h; simp [h] at hu
+  let e : ℝ ≃ₗᵢ[ℝ] ↥L :=
+    { LinearEquiv.toSpanNonzeroSingleton ℝ (E d) u hne with
+      norm_map' := by intro r; change ‖r • u‖ = ‖r‖; simp [norm_smul, hu] }
+  let g : E d ≃ₗ[ℝ] (ℝ × ↥Lᗮ) :=
+    (L.orthogonalDecomposition.toLinearEquiv.trans (WithLp.linearEquiv 2 ℝ (↥L × ↥Lᗮ))).trans
+      (e.symm.toLinearEquiv.prodCongr (LinearEquiv.refl ℝ ↥Lᗮ))
+  have mid : MeasurePreserving (id : ↥Lᗮ → ↥Lᗮ) volume volume := by
+    first | exact MeasurePreserving.id _ | exact MeasurePreserving.id | exact ⟨measurable_id, Measure.map_id⟩
+  have mg : MeasurePreserving (⇑g) volume volume :=
+    (e.symm.measurePreserving.prod mid).comp (split_preserves_volume u)
+  have cg : Continuous (⇑g) := g.toLinearMap.continuous_of_finiteDimensional
+  have hvol (A : Set (E d)) (hA : IsCompact A) : volume (g '' A) = volume A := calc
+    volume (g '' A) = volume (g ⁻¹' (g '' A)) :=
+      (mg.measure_preimage (hA.image cg).measurableSet.nullMeasurableSet).symm
+    _ = volume A := by rw [Set.preimage_image_eq _ g.injective]
+  have hproj (x : E d) : (g x).2 = Lᗮ.orthogonalProjectionOnto x := by
+    change (WithLp.ofLp (L.orthogonalDecomposition x)).2 = _
+    rw [Submodule.orthogonalDecomposition_apply]
+  have hfst (x : E d) : (g x).1 = e.symm (L.orthogonalProjectionOnto x) := by
+    change e.symm ((WithLp.ofLp (L.orthogonalDecomposition x)).1) = _
+    rw [Submodule.orthogonalDecomposition_apply]
+  have hgseg (r : ℝ) : g (r • u) = (r,0) := by
+    have h₁ : L.orthogonalProjectionOnto (r • u) = e r := by
+      change L.orthogonalProjectionOnto (↑(e r)) = e r
+      simp <;> exact?
+    have h₂ : Lᗮ.orthogonalProjectionOnto (r • u) = 0 := by
+      apply Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal
+      have hh : r • u ∈ L := (e r).property
+      first
+      | exact L.le_orthogonal_orthogonal hh
+      | simpa only [Submodule.orthogonal_orthogonal] using hh
+      | simpa using hh
+      | exact?
+    exact Prod.ext (by rw [hfst,h₁,e.symm_apply_apply]) ((hproj _).trans h₂)
+  let S := (fun r : ℝ => r • u) '' Icc 0 t
+  have hS : IsCompact S := isCompact_Icc.image (continuous_id.smul continuous_const)
+  have hseg : g '' S = Icc 0 t ×ˢ ({0} : Set ↥Lᗮ) := by
+    ext ⟨a,y⟩
+    constructor
+    · rintro ⟨_,⟨r,hr,rfl⟩,he⟩
+      rw [← he, hgseg]
+      exact ⟨hr,rfl⟩
+    · rintro ⟨ha,hy⟩
+      change y = 0 at hy
+      subst y
+      exact ⟨a • u,⟨a,ha,rfl⟩,hgseg a⟩
+  have hadd : g '' (K + S) = g '' K + g '' S := by
+    ext z
+    constructor
+    · rintro ⟨_,⟨x,hx,y,hy,rfl⟩,rfl⟩
+      exact ⟨g x,⟨x,hx,rfl⟩,g y,⟨y,hy,rfl⟩,(g.map_add x y).symm⟩
+    · rintro ⟨_,⟨x,hx,rfl⟩,_,⟨y,hy,rfl⟩,rfl⟩
+      exact ⟨x+y,⟨x,hx,y,hy,rfl⟩,g.map_add x y⟩
+  have hbase : Prod.snd '' (g '' K) = Lᗮ.orthogonalProjectionOnto '' K := by
+    ext y
+    constructor
+    · rintro ⟨_,⟨x,hx,rfl⟩,he⟩
+      exact ⟨x,hx,(hproj x).symm.trans he⟩
+    · rintro ⟨x,hx,rfl⟩
+      exact ⟨g x,⟨x,hx,rfl⟩,hproj x⟩
+  have hext := coordinate_extrusion (g '' K) (hK.image cg) (hconv.linear_image g.toLinearMap) ht
+  change volume (K + S) = _
+  rw [← hvol (K + S) (hK.add hS), hadd, hseg, hext, hvol K hK, hbase]
+
+theorem bodyVolume_segment_extrusion {d : ℕ} (K : Set (E d)) (hK : IsCompact K)
+    (hc : Convex ℝ K) (u : E d) (hu : ‖u‖ = 1) {t : ℝ} (ht : 0 ≤ t) :
+    bodyVolume (K + ((fun r : ℝ => r • u) '' Icc 0 t)) =
+      bodyVolume K + t * projectionVolume K u := by
+  have hB := hK.image (ℝ ∙ u)ᗮ.orthogonalProjectionOnto.continuous
+  have hkfin : volume K ≠ ⊤ := by first | exact hK.measure_lt_top.ne | finiteness
+  have hbfin : volume ((ℝ ∙ u)ᗮ.orthogonalProjectionOnto '' K) ≠ ⊤ := by
+    first | exact hB.measure_lt_top.ne | finiteness
+  unfold bodyVolume
+  rw [volume_segment_extrusion K hK hc u hu ht, projectionVolume_eq_baseVolume u hu K,
+    ENNReal.toReal_add hkfin (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hbfin),
+    ENNReal.toReal_mul, ENNReal.toReal_ofReal ht]
+
+
+end Problem

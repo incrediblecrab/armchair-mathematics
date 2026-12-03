@@ -1,0 +1,89 @@
+Submitted.lean:52:34: error: Tactic `apply` failed: could not unify the conclusion of `@measurableSet_lt`
+  MeasurableSet {a | ?f a < ?g a}
+with the goal
+  MeasurableSet fun a => Real.lt✝ |a.2| (n * (1 - t) / 2)
+
+Note: The full type of `@measurableSet_lt` is
+  ∀ {α : Type ?u.23} {δ : Type ?u.22} [inst : TopologicalSpace α] {mα : MeasurableSpace α} [OpensMeasurableSpace α]
+    {mδ : MeasurableSpace δ} [inst_2 : LinearOrder α] [SecondCountableTopology α] [OrderClosedTopology α] {f g : δ → α},
+    Measurable f → Measurable g → MeasurableSet {a | f a < g a}
+
+case hp.h₁
+ρ : ℝ → ENNReal
+hm : Measurable ρ
+n t : ℝ
+⊢ MeasurableSet fun a => Real.lt✝ |a.2| (n * (1 - t) / 2)
+Submitted.lean:52:34: error: Tactic `apply` failed: could not unify the conclusion of `@measurableSet_lt`
+  MeasurableSet {a | ?f a < ?g a}
+with the goal
+  MeasurableSet fun a => Real.lt✝ |a.1| (n * t / 2)
+
+Note: The full type of `@measurableSet_lt` is
+  ∀ {α : Type ?u.23} {δ : Type ?u.22} [inst : TopologicalSpace α] {mα : MeasurableSpace α} [OpensMeasurableSpace α]
+    {mδ : MeasurableSpace δ} [inst_2 : LinearOrder α] [SecondCountableTopology α] [OrderClosedTopology α] {f g : δ → α},
+    Measurable f → Measurable g → MeasurableSet {a | f a < g a}
+
+case hp.h₂
+ρ : ℝ → ENNReal
+hm : Measurable ρ
+n t : ℝ
+⊢ MeasurableSet fun a => Real.lt✝ |a.1| (n * t / 2)
+Submitted.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  indicator (And (-(n * t / 2) < y)) ?f (y < n * t / 2)
+in the target expression
+  ∫⁻ (x : ℝ), certSection ρ n t y x = (Ioo (-(n * t / 2)) (n * t / 2)).indicator (fun x => 1) y
+
+case pos
+ρ : ℝ → ENNReal
+hz : ∀ q ≤ 0, ρ q = 0
+hl : ∀ (q : ℝ), ∫⁻ (x : ℝ), ρ (q - x ^ 2) = if 0 < q then 1 else 0
+n t : ℝ
+hn : 2 ≤ n
+ht : t ≤ 1 / 2
+y : ℝ
+hd : 0 ≤ 1 / 2 - t
+hy : |y| < n * t / 2
+⊢ ∫⁻ (x : ℝ), certSection ρ n t y x = (Ioo (-(n * t / 2)) (n * t / 2)).indicator (fun x => 1) y
+Submitted.lean:99:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:114:61: error: unsolved goals
+case pos
+ρ : ℝ → ENNReal
+hm : Measurable ρ
+hz : ∀ q ≤ 0, ρ q = 0
+hl : ∀ (q : ℝ), ∫⁻ (x : ℝ), ρ (q - x ^ 2) = if 0 < q then 1 else 0
+n : ℝ
+hn : 2 ≤ n
+t : ℝ
+hm' : AEMeasurable (fun p => certSection ρ n t p.1 p.2) volume
+ht : ¬t ≤ 1 / 2
+x y : ℝ
+h1 : 1 - (1 - t) = t
+h2 : (n / 4) ^ 2 - y ^ 2 - (t - 1 / 2) ^ 2 - x ^ 2 = (n / 4) ^ 2 - x ^ 2 - (1 - t - 1 / 2) ^ 2 - y ^ 2
+hx : |x| < n * (1 - t) / 2
+hy : |y| < n * t / 2
+⊢ ρ ((n / 4) ^ 2 - y ^ 2 - (t - 2⁻¹) ^ 2 - x ^ 2) = ρ ((n / 4) ^ 2 - x ^ 2 - (1 - t - 2⁻¹) ^ 2 - y ^ 2)
+Submitted.lean:123:41: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [certSection, h1, hx, hy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:162:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:162:25: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:189:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:279:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+[exit 1]

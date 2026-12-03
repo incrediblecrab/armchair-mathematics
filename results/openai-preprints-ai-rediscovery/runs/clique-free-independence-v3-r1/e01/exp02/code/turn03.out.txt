@@ -1,0 +1,33 @@
+Submitted.lean:63:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'choices', which is 'noncomputable'
+Submitted.lean:178:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun j => j ∪ o) a
+in the target expression
+  (a ∪ o) ∩ N = (b ∪ o) ∩ N
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+G : SimpleGraph V
+v : V
+N o : Finset V
+hN : ∀ (x : V), x ∈ N ↔ G.Adj v x
+ho : Independent G o
+hsep : ∀ x ∈ o, x ≠ v ∧ x ∉ N
+D : ℝ
+hD : 1 ≤ D
+hm : ↑(available G N o).card * ↑(choices G (available G N o)).card ≤ 12 * ∑ j ∈ choices G (available G N o), ↑j.card
+S : Finset V := available G N o
+F : Finset (Finset V) := choices G S
+hv : v ∉ N
+hjN : ∀ {j : Finset V}, j ∈ F → ∀ {x : V}, x ∈ j → x ∈ N
+restore : ∀ j ∈ F, (j ∪ o) ∩ N = j
+hvj : ∀ j ∈ F, v ∉ j ∪ o
+hno : insert v o ∉ Finset.image (fun j => j ∪ o) F
+f : Finset V → ℝ
+a : Finset V
+ha : a ∈ ↑F
+b : Finset V
+hb : b ∈ ↑F
+hab : (fun j => j ∪ o) a = (fun j => j ∪ o) b
+⊢ (a ∪ o) ∩ N = (b ∪ o) ∩ N
+[exit 1]

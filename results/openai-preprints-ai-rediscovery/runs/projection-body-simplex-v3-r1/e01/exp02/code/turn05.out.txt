@@ -1,0 +1,102 @@
+Submitted.lean:39:4: warning: Try `simp at hu` instead of `simpa using hu`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:41:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:45:59: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:41:47: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:45:59: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact Isometry.euclideanHausdorffMeasure_image hf s
+Submitted.lean:59:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:62:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:59:4: warning: Unused tactic linter: `have hraw : Measure.hausdorffMeasure m (f '' s) = Measure.hausdorffMeasure m s := by
+  first
+  | exact?
+  | symm; exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:62:4: warning: Unused tactic linter: `simp [Measure.euclideanHausdorffMeasure, Measure.smul_apply, hraw]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact EuclideanSpace.euclideanHausdorffMeasure_eq_volume m
+Submitted.lean:69:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:69:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:70:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:71:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:72:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:69:4: warning: Unused tactic linter: `symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:69:10: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:70:4: warning: Unused tactic linter: `rw [← hd]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:71:4: warning: Unused tactic linter: `first
+| exact?
+| symm; exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:72:4: warning: Unused tactic linter: `simp [Measure.euclideanHausdorffMeasure, E]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:103:67: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:103:67: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:112:4: error: `simp` made no progress
+Submitted.lean:112:4: error: `simp` made no progress
+Submitted.lean:108:35: error: unsolved goals
+case e'_9
+m : ℕ
+V a b : ℝ
+h :
+  ∀ (c : ℝ),
+    HasDerivAt (((fun x => 1) - fun y => id y * c) ^ m)
+      (↑m * ((fun x => 1) - fun y => id y * c) 0 ^ (m - 1) * (0 - 1 * c)) 0
+⊢ ↑m * V ^ 2 * (a + b) = V ^ 2 * (↑m * b) + V ^ 2 * (↑m * a)
+EuclideanSpace.euclideanHausdorffMeasure_eq_volume: ∀ (d : ℕ), μHE[d] = volume
+Submitted.lean:114:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MeasureTheory.euclideanHausdorffMeasure_homothety_image: ∀ {𝕜 : Type ?u.265702} {V : Type ?u.265701}
+  {P : Type ?u.265700} [inst : NormedField 𝕜] [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace 𝕜 V]
+  [inst_3 : MeasurableSpace P] [inst_4 : MetricSpace P] [inst_5 : NormedAddTorsor V P] [inst_6 : BorelSpace P] (d : ℕ)
+  (x : P) {c : 𝕜}, c ≠ 0 → ∀ (s : Set P), μHE[d] (⇑(AffineMap.homothety x c) '' s) = ‖c‖₊ ^ d • μHE[d] s
+Isometry.euclideanHausdorffMeasure_image: ∀ {X : Type ?u.791716} {Y : Type ?u.791715} [inst : EMetricSpace X]
+  [inst_1 : MeasurableSpace X] [inst_2 : BorelSpace X] [inst_3 : EMetricSpace Y] [inst_4 : MeasurableSpace Y]
+  [inst_5 : BorelSpace Y] {f : X → Y} {d : ℕ}, Isometry f → ∀ (s : Set X), μHE[d] (f '' s) = μHE[d] s
+Submitted.lean:115:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

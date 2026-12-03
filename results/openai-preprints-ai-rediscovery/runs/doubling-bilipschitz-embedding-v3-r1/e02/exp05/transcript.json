@@ -1,0 +1,8 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom itertools import product\nfrom fractions import Fraction\nimport numpy as np\n\n# Coordinates in eighths. Each atom is a 1/4-side cube.\ncells = list(product(range(4), repeat=5))\ncoverage = np.zeros((len(cells), 5), dtype=int)\nendpoints = set()\nobjective = Fraction(0)\nfor i in range(5):\n    for t in product(range(4), repeat=4):\n        p = list(2*u+1 for u in t)\n        for e in (0, 8):\n            endpoints.add(tuple(p[:i] + [e] + p[i:]))\n        for s in range(4):\n            atom = t[:i] + (s,) + t[i:]\n            index = sum(u * 4**(4-j) for j,u in enumerate(atom))\n            coverage[index,i] += 1\n        objective += Fraction(1, 4**4)\ncost = Fraction(int(coverage.max(axis=1).sum()), 4**5)\nassert coverage.min() == coverage.max() == 1\nprint(\"objective, cost, optimality upper bound:\", objective, cost, 5*cost)\nX = np.array(sorted(endpoints), dtype=int)\ndef d2(x):\n    return ((X-x)**2).sum(axis=1)\n# One representative per orbit of face permutations and coordinate reflections.\nreps = [np.array([0] + [1]*k + [3]*(4-k)) for k in range(5)]\ndelta2 = min(int(d[d>0].min()) for x in reps for d in [d2(x)])\ncounts = [int((d2(x) < 4*delta2).sum()) for x in reps]\nprint(\"endpoints, minimum squared separation (eighths), counts at r=2*sep:\",\n      len(X), delta2, counts)\nprint(\"intrinsic doubling lower bound from singleton half-balls:\", max(counts))\n```\n",
+  "output": "objective, cost, optimality upper bound: 5 1 5\nendpoints, minimum squared separation (eighths), counts at r=2*sep: 2560 2 [9, 15, 19, 21, 21]\nintrinsic doubling lower bound from singleton half-balls: 21\n[exit 0]\n",
+  "final": false
+ }
+]

@@ -1,0 +1,72 @@
+Submitted.lean:347:12: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:353:14: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:498:77: error: unsolved goals
+L : Type u_1
+inst✝³ : Fintype L
+inst✝² : DecidableEq L
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V)
+hμ : IsCanonicalMap a b V μ
+p : L → Fin b
+y : L → V
+t : Fin b → V
+T : (L → Fin a) → Fin b → Fin a → V := packedTable p y t
+out : (L → Fin a) → SymPow a (SymPow b V) := packedOut p y t
+inp : (L → Fin a) → SymPow b (SymPow a V) := fun c => symMonomial b (SymPow a V) fun j => symMonomial a V (T c j)
+e : (Fin b → Equiv.Perm (Fin a)) → Equiv.Perm (L → Fin a) := fun σ => Equiv.piCongrRight fun l => Equiv.symm (σ (p l))
+he : ∀ (σ : Fin b → Equiv.Perm (Fin a)) (c : L → Fin a) (l : L), (e σ) c l = (Equiv.symm (σ (p l))) (c l)
+ht : ∀ (σ : Fin b → Equiv.Perm (Fin a)) (c : L → Fin a) (j : Fin b) (i : Fin a), T c j ((σ j) i) = T ((e σ) c) j i
+σ : Fin b → Equiv.Perm (Fin a)
+c : L → Fin a
+hh : (Function.Injective fun l => (p l, (e σ) c l)) ↔ Function.Injective fun l => (p l, c l)
+⊢ (if Function.Injective fun l => (p l, c l) then 1 else 0) = if Function.Injective fun l => (p l, c l) then 1 else 0
+Submitted.lean:532:35: error: failed to prove nonzeroness
+Submitted.lean:535:42: error: Function expected at
+  Finset.smul_sum
+but this term has type
+  ?m.563 • ∑ x ∈ ?m.565, ?m.564 x = ∑ x ∈ ?m.565, ?m.563 • ?m.564 x
+
+Note: Expected a function because this term is being applied to the argument
+  (packedWeight p c)
+Submitted.lean:531:10: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.card_perm, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:657:45: error: Application type mismatch: The argument
+  h
+has type
+  (fun i => ⟨↑i, ⋯⟩) i = (fun i => ⟨↑i, ⋯⟩) j
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val h
+Submitted.lean:683:82: error: Application type mismatch: The argument
+  h
+has type
+  (fun l => (r l, c l)) l = (fun l => (r l, c l)) m
+but is expected to have type
+  (fun l => (p l, c l)) l = (fun l => (p l, c l)) m
+in the application
+  congrArg Prod.snd h
+Submitted.lean:690:31: error: Application type mismatch: The argument
+  he
+has type
+  (fun l => (p l, c l)) l = (fun l => (p l, c l)) m
+but is expected to have type
+  (fun l => (r l, c l)) l = (fun l => (r l, c l)) m
+in the application
+  congrArg Prod.snd he
+Submitted.lean:704:6: warning: Try `simp at h` instead of `simpa using h`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]

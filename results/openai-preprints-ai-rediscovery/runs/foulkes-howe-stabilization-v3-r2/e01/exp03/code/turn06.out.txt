@@ -1,0 +1,20 @@
+Submitted.lean:61:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (L → Fin a)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:62:92: error: unsolved goals
+L : Type u_1
+inst✝² : Fintype L
+a b : ℕ
+V : Type u
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+μ : SymPow b (SymPow a V) →ₗ[ℂ] SymPow a (SymPow b V)
+hμ : IsCanonicalMap a b V μ
+p : L → Fin b
+y : L → V
+t : Fin b → V
+⊢ (∑ c ∈ sorry,
+      packedWeight p c • symMonomial a (SymPow b V) fun i => symMonomial b V fun j => packedTable p y t c j i) ∈
+    μ.range
+[exit 1]

@@ -1,0 +1,29 @@
+Submitted.lean:44:14: warning: This simp argument is unused:
+  calAt_W
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [calV, calAt, calW]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:60:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Ideal.Quotient.liftₐ.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0) :
+  A ⧸ I →ₐ[R₁] B
+Ideal.Quotient.liftₐ_apply.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0)
+  (x : A ⧸ I) : (Ideal.Quotient.liftₐ I f hI) x = (Ideal.Quotient.lift I (↑f) hI) x
+Ideal.Quotient.liftₐ_comp.{u_1, u_3, u_4} {R₁ : Type u_1} {A : Type u_3} {B : Type u_4} [CommSemiring R₁] [Ring A]
+  [Algebra R₁ A] [Semiring B] [Algebra R₁ B] (I : Ideal A) [I.IsTwoSided] (f : A →ₐ[R₁] B) (hI : ∀ a ∈ I, f a = 0) :
+  (Ideal.Quotient.liftₐ I f hI).comp (Ideal.Quotient.mkₐ R₁ I) = f
+Ideal.Quotient.algHom_ext.{u_1, u_3, u_5} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  {I : Ideal A} [I.IsTwoSided] {S : Type u_5} [Semiring S] [Algebra R₁ S] ⦃f g : A ⧸ I →ₐ[R₁] S⦄
+  (h : f.comp (Ideal.Quotient.mkₐ R₁ I) = g.comp (Ideal.Quotient.mkₐ R₁ I)) : f = g
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+Ideal.span_le.{u} {α : Type u} [Semiring α] {s : Set α} {I : Ideal α} : Ideal.span s ≤ I ↔ s ⊆ ↑I
+Set.singleton_subset_iff.{u_1} {α : Type u_1} {a : α} {s : Set α} : {a} ⊆ s ↔ a ∈ s
+RingHom.mem_ker.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [FunLike F R S]
+  [rcf : RingHomClass F R S] {f : F} {r : R} : r ∈ RingHom.ker f ↔ f r = 0
+[exit 0]

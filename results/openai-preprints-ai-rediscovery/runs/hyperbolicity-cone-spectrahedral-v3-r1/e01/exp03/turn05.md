@@ -1,0 +1,193 @@
+```lean
+theorem graph_clear_denominators {R : Type} [CommRing R] (a b : R) (D : Polynomial R) :
+    ∃ (n : ℕ) (c : R), ∀ (K : Type) [Field K] (f : R →+* K), f a ≠ 0 →
+      D.eval₂ f (-(f b) / f a) * (f a) ^ n = f c := by
+  induction D using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨n, c, hc⟩ := hp
+    obtain ⟨m, d, hd⟩ := hq
+    refine ⟨n + m, c * a ^ m + d * a ^ n, ?_⟩
+    intro K _ f ha
+    simp only [Polynomial.eval₂_add, map_add, map_mul, map_pow, pow_add]
+    rw [← hc K f ha, ← hd K f ha]
+    ring
+  | monomial n r =>
+    refine ⟨n, r * (-b) ^ n, ?_⟩
+    intro K _ f ha
+    simp only [Polynomial.eval₂_monomial, map_mul, map_pow, map_neg, div_pow]
+    field_simp [ha]
+
+theorem graph_root_transfer {ι : Type} (s : ι → Set ℝ) (hs : ∀ i, (s i).Infinite)
+    (a b : MvPolynomial ι ℝ) (D : Polynomial (MvPolynomial ι ℝ))
+    (ha : ∀ x ∈ Set.univ.pi s, MvPolynomial.eval x a ≠ 0)
+    (hD : ∀ x ∈ Set.univ.pi s,
+      D.eval₂ (MvPolynomial.eval x) (-(MvPolynomial.eval x b) / MvPolynomial.eval x a) = 0)
+    {K : Type} [Field K] (f : MvPolynomial ι ℝ →+* K) (hf : f a ≠ 0) :
+    D.eval₂ f (-(f b) / f a) = 0 := by
+  obtain ⟨n, c, h⟩ := graph_clear_denominators a b D
+  have hc : c = 0 := by
+    apply MvPolynomial.funext_set s hs
+    intro x hx
+    simpa only [hD x hx, zero_mul, map_zero] using (h ℝ (MvPolynomial.eval x) (ha x hx)).symm
+  have he := h K f hf
+  rw [hc, map_zero, mul_eq_zero] at he
+  exact he.resolve_right (pow_ne_zero _ hf)
+
+theorem graph_linear_primitive {R : Type} [CommRing R] [IsDomain R]
+    {a b : R} (hab : IsRelPrime a b) :
+    (Polynomial.C a * Polynomial.X + Polynomial.C b).IsPrimitive := by
+  intro r hr
+  apply hab
+  · simpa [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+      using ((Polynomial.C_dvd_iff_dvd_coeff r _).mp hr 1)
+  · simpa [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+      using ((Polynomial.C_dvd_iff_dvd_coeff r _).mp hr 0)
+
+theorem graph_map_dvd {R K : Type} [CommRing R] [Field K] (a b : R) (D : Polynomial R)
+    (f : R →+* K) (ha : f a ≠ 0) (h : D.eval₂ f (-(f b) / f a) = 0) :
+    (Polynomial.C a * Polynomial.X + Polynomial.C b).map f ∣ D.map f := by
+  have hd : Polynomial.X - Polynomial.C (-(f b) / f a) ∣ D.map f := by
+    apply Polynomial.dvd_iff_isRoot.mpr
+    simpa only [Polynomial.IsRoot, Polynomial.eval_map] using h
+  obtain ⟨q, hq⟩ := hd
+  refine ⟨Polynomial.C ((f a)⁻¹) * q, ?_⟩
+  rw [hq, ← mul_assoc]
+  congr 1
+  have hu : Polynomial.C (f a) * Polynomial.C ((f a)⁻¹) = (1 : Polynomial K) := by
+    rw [← Polynomial.C_mul, mul_inv_cancel₀ ha, Polynomial.C_1]
+  simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_X,
+    add_mul, div_eq_mul_inv, neg_mul, map_neg, sub_neg_eq_add, map_mul]
+  rw [mul_right_comm _ Polynomial.X _, hu, one_mul]
+
+theorem rational_graph_dvd {ι : Type} (s : ι → Set ℝ) (hs : ∀ i, (s i).Infinite)
+    (a b : MvPolynomial ι ℝ) (D : Polynomial (MvPolynomial ι ℝ))
+    (hab : IsRelPrime a b)
+    (ha : ∀ x ∈ Set.univ.pi s, MvPolynomial.eval x a ≠ 0)
+    (hD : ∀ x ∈ Set.univ.pi s,
+      D.eval₂ (MvPolynomial.eval x) (-(MvPolynomial.eval x b) / MvPolynomial.eval x a) = 0) :
+    Polynomial.C a * Polynomial.X + Polynomial.C b ∣ D := by
+  classical
+  let F := FractionRing (MvPolynomial ι ℝ)
+  let f := algebraMap (MvPolynomial ι ℝ) F
+  have ha0 : a ≠ 0 := by
+    intro h
+    let x := fun i => (hs i).nonempty.choose
+    have hx : x ∈ Set.univ.pi s := fun i _ => (hs i).nonempty.choose_spec
+    exact ha x hx (by simp [h])
+  have hf : f a ≠ 0 := by
+    intro h
+    apply ha0
+    apply IsFractionRing.injective (MvPolynomial ι ℝ) F
+    change f a = f 0
+    simpa only [map_zero] using h
+  apply (graph_linear_primitive hab).dvd_of_fraction_map_dvd_fraction_map (K := F)
+  exact graph_map_dvd a b D f hf (graph_root_transfer s hs a b D ha hD f hf)
+
+noncomputable def graphCubicA : MvPolynomial (Fin 3) ℝ :=
+  MvPolynomial.X 0 * MvPolynomial.X 1 + MvPolynomial.X 0 * MvPolynomial.X 2 +
+    MvPolynomial.X 1 * MvPolynomial.X 2
+
+noncomputable def graphCubicB : MvPolynomial (Fin 3) ℝ :=
+  MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2
+
+theorem graph_X_prime (i : Fin 3) : Prime (MvPolynomial.X i : MvPolynomial (Fin 3) ℝ) := by
+  let f : MvPolynomial (Fin 3) ℝ →+* MvPolynomial (Fin 3) ℝ :=
+    MvPolynomial.eval₂Hom MvPolynomial.C (fun j => if j = i then 0 else MvPolynomial.X j)
+  have fx (j : Fin 3) : f (MvPolynomial.X j) = (if j = i then 0 else MvPolynomial.X j) := by
+    simp [f]
+  have hk (p : MvPolynomial (Fin 3) ℝ) : MvPolynomial.X i ∣ p - f p := by
+    induction p using MvPolynomial.induction_on
+    · simp [f]
+    · rename_i p q hp hq
+      rw [map_add, show p + q - (f p + f q) = (p - f p) + (q - f q) by ring]
+      exact dvd_add hp hq
+    · rename_i p j hp
+      by_cases h : j = i
+      · subst j
+        simp [fx]
+      · rw [map_mul, fx, if_neg h, ← sub_mul]
+        exact dvd_mul_of_dvd_left hp _
+  refine ⟨?_, ?_, ?_⟩
+  · intro h
+    simpa using congrArg (MvPolynomial.eval (fun _ : Fin 3 => (1 : ℝ))) h
+  · intro h
+    simpa [fx] using h.map f
+  · intro p q hpq
+    have hh : f p * f q = 0 := by simpa [fx] using map_dvd f hpq
+    rcases mul_eq_zero.mp hh with h | h
+    · exact Or.inl (by simpa only [h, sub_zero] using hk p)
+    · exact Or.inr (by simpa only [h, sub_zero] using hk q)
+
+theorem graphCubic_coprime : IsRelPrime graphCubicA graphCubicB := by
+  have hr (i : Fin 3) : IsRelPrime graphCubicA (MvPolynomial.X i) := by
+    apply IsRelPrime.symm
+    apply ((graph_X_prime i).irreducible.isRelPrime_iff_not_dvd).2
+    intro hd
+    let x := fun j : Fin 3 => if j = i then (0 : ℝ) else 1
+    have hz : MvPolynomial.eval x graphCubicA = 0 := by
+      simpa [x] using map_dvd (MvPolynomial.eval x) hd
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
+    have ho : MvPolynomial.eval x graphCubicA = 1 := by
+      rcases hi with h | h | h <;>
+        simp [graphCubicA, x, h, show (0 : Fin 3) ≠ 1 by decide,
+          show (0 : Fin 3) ≠ 2 by decide, show (1 : Fin 3) ≠ 0 by decide,
+          show (1 : Fin 3) ≠ 2 by decide, show (2 : Fin 3) ≠ 0 by decide,
+          show (2 : Fin 3) ≠ 1 by decide]
+    exact one_ne_zero (ho.symm.trans hz)
+  exact ((hr 0).mul_right (hr 1)).mul_right (hr 2)
+
+theorem graphCubicA_pos (x : Fin 3 → ℝ) (hx : ∀ i, 0 < x i) :
+    0 < MvPolynomial.eval x graphCubicA := by
+  simp only [graphCubicA, map_add, map_mul, MvPolynomial.eval_X]
+  exact add_pos (add_pos (mul_pos (hx 0) (hx 1)) (mul_pos (hx 0) (hx 2)))
+    (mul_pos (hx 1) (hx 2))
+
+theorem graphCubic_dvd (D : Polynomial (MvPolynomial (Fin 3) ℝ))
+    (hD : ∀ x : Fin 3 → ℝ, (∀ i, 0 < x i) →
+      D.eval₂ (MvPolynomial.eval x)
+        (-(MvPolynomial.eval x graphCubicB) / MvPolynomial.eval x graphCubicA) = 0) :
+    Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB ∣ D := by
+  apply rational_graph_dvd (fun _ => Set.Ioi (0 : ℝ)) (fun _ => Set.Ioi_infinite 0)
+    graphCubicA graphCubicB D graphCubic_coprime
+  · intro x hx
+    exact (graphCubicA_pos x (fun i => hx i (Set.mem_univ i))).ne'
+  · intro x hx
+    exact hD x (fun i => hx i (Set.mem_univ i))
+
+noncomputable def graphCubicRay :
+    Polynomial (MvPolynomial (Fin 3) ℝ) →+* Polynomial ℝ :=
+  Polynomial.eval₂RingHom
+    (MvPolynomial.eval₂Hom Polynomial.C (fun _ => (Polynomial.X : Polynomial ℝ))) 0
+
+theorem graphCubic_ray_bound (D : Polynomial (MvPolynomial (Fin 3) ℝ))
+    (hd : Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB ∣ D)
+    (hn : graphCubicRay D ≠ 0) : 3 ≤ (graphCubicRay D).natDegree := by
+  have hb : graphCubicRay (Polynomial.C graphCubicA * Polynomial.X + Polynomial.C graphCubicB) =
+      (Polynomial.X : Polynomial ℝ) ^ 3 := by
+    simp [graphCubicRay, graphCubicB, pow_succ]
+  have hr := map_dvd graphCubicRay hd
+  rw [hb] at hr
+  simpa using Polynomial.natDegree_le_of_dvd hr hn
+
+theorem graphCubic_det (u v w z : ℝ) :
+    (!![u + z, z, z; z, v + z, z; z, z, w + z] : Matrix (Fin 3) (Fin 3) ℝ).det =
+      u * v * w + z * (u * v + u * w + v * w) := by
+  simp [Matrix.det_fin_three] <;> ring
+
+theorem graphCubic_pencil_size {N : ℕ}
+    (L : Matrix (Fin N) (Fin N) (Polynomial (MvPolynomial (Fin 3) ℝ)))
+    (E : Matrix (Fin N) (Fin N) ℝ) (hE : E.det ≠ 0)
+    (hL : L.map graphCubicRay = (Polynomial.X : Polynomial ℝ) • E.map Polynomial.C)
+    (hD : ∀ x : Fin 3 → ℝ, (∀ i, 0 < x i) →
+      L.det.eval₂ (MvPolynomial.eval x)
+        (-(MvPolynomial.eval x graphCubicB) / MvPolynomial.eval x graphCubicA) = 0) :
+    3 ≤ N := by
+  have hr : graphCubicRay L.det = Polynomial.X ^ N * Polynomial.C E.det := by
+    rw [RingHom.map_det, hL, Matrix.det_smul, Fintype.card_fin, ← RingHom.map_det]
+  have hx : (Polynomial.X : Polynomial ℝ) ^ N ≠ 0 := pow_ne_zero _ Polynomial.X_ne_zero
+  have hc : (Polynomial.C E.det : Polynomial ℝ) ≠ 0 := by simpa using hE
+  have hn : graphCubicRay L.det ≠ 0 := hr ▸ mul_ne_zero hx hc
+  have hd := graphCubic_ray_bound L.det (graphCubic_dvd L.det hD) hn
+  rw [hr, Polynomial.natDegree_mul hx hc] at hd
+  simpa using hd
+```

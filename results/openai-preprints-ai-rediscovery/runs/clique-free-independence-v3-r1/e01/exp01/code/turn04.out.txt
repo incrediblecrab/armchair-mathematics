@@ -1,0 +1,41 @@
+Submitted.lean:190:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:252:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:283:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:286:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:314:66: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+r : ℕ
+hr : r ≤ 2
+hg : G.CliqueFree r
+hf : G.CliqueFree 2
+he : ∀ (u v : V), ¬G.Adj u v
+hbot : G = ⊥
+⊢ 2 * ↑G.edgeFinset.card / ↑(Fintype.card V) < 2
+Submitted.lean:331:8: warning: This simp argument is unused:
+  hbot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [averageDegree]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

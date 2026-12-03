@@ -1,0 +1,98 @@
+Submitted.lean:37:85: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:102:58: error: unsolved goals
+case pos
+ι : Type
+d : ι →₀ ℕ
+i j k : ι
+hd : 2 = (Finsupp.weight 1) d
+card : ∀ (v : ι →₀ ℕ), (v.sum fun x => id) = (Finsupp.weight 1) v
+hm : k ::ₘ {k} = Finsupp.toMultiset d
+hi : i = k
+hj : j = k
+⊢ d k = (Finsupp.weight 1) d
+
+case neg
+ι : Type
+d : ι →₀ ℕ
+i j k : ι
+hd : 2 = (Finsupp.weight 1) d
+card : ∀ (v : ι →₀ ℕ), (v.sum fun x => id) = (Finsupp.weight 1) v
+hm : k ::ₘ {j} = Finsupp.toMultiset d
+hi : i = k
+hj : ¬j = k
+⊢ 1 = d k
+
+case pos
+ι : Type
+d : ι →₀ ℕ
+i j k : ι
+hd : 2 = (Finsupp.weight 1) d
+card : ∀ (v : ι →₀ ℕ), (v.sum fun x => id) = (Finsupp.weight 1) v
+hm : i ::ₘ {k} = Finsupp.toMultiset d
+hi : ¬i = k
+hj : j = k
+⊢ 1 = d k
+
+case neg
+ι : Type
+d : ι →₀ ℕ
+i j k : ι
+hd : 2 = (Finsupp.weight 1) d
+card : ∀ (v : ι →₀ ℕ), (v.sum fun x => id) = (Finsupp.weight 1) v
+hm : i ::ₘ {j} = Finsupp.toMultiset d
+hi : ¬i = k
+hj : ¬j = k
+⊢ 0 = d k
+Submitted.lean:121:16: warning: This simp argument is unused:
+  Multiset.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Finsupp.single_apply, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:121:37: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Multiset.count_cons, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:147:12: error: don't know how to synthesize placeholder for argument `w`
+context:
+ι : Type
+inst✝ : Fintype ι
+p : MvPolynomial ι ℝ
+hp : p.IsHomogeneous 2
+atom :
+  ∀ (i j : ι) (c : ℝ),
+    (quadraticPoly fun u v => if u = i then if v = j then c else 0 else 0) =
+      MvPolynomial.C c * MvPolynomial.X i * MvPolynomial.X j
+d : ι →₀ ℕ
+h : d ∈ p.support
+hcoeff : MvPolynomial.coeff d p ≠ 0
+i j : ι
+hij : d = (fun₀ | i => 1) + fun₀ | j => 1
+c : ℝ := ⋯
+⊢ Matrix ι ι ℝ
+Submitted.lean:165:2: error: unsolved goals
+case refine_1
+ι : Type
+inst✝ : Fintype ι
+p : MvPolynomial ι ℝ
+hp : p.IsHomogeneous 2
+atom :
+  ∀ (i j : ι) (c : ℝ),
+    (quadraticPoly fun u v => if u = i then if v = j then c else 0 else 0) =
+      MvPolynomial.C c * MvPolynomial.X i * MvPolynomial.X j
+mono : ∀ d ∈ p.support, ∃ Q, (MvPolynomial.monomial d) (MvPolynomial.coeff d p) = quadraticPoly Q
+sums :
+  ∀ (s : Finset (ι →₀ ℕ)),
+    (∀ d ∈ s, d ∈ p.support) → ∃ Q, ∑ d ∈ s, (MvPolynomial.monomial d) (MvPolynomial.coeff d p) = quadraticPoly Q
+U : Matrix ι ι ℝ
+hU : ∑ d ∈ p.support, (MvPolynomial.monomial d) (MvPolynomial.coeff d p) = quadraticPoly U
+heq : p = quadraticPoly U
+i j : ι
+⊢ 2⁻¹ * U i j + 2⁻¹ * U j i = 2⁻¹ * (U i j + U j i)
+[exit 1]

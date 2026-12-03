@@ -1,0 +1,101 @@
+Submitted.lean:80:54: error: unsolved goals
+c : Cylinder
+hdim : 1 + Module.finrank ℝ ↥(ℝ ∙ c.axis)ᗮ = Fintype.card (Fin 3)
+hne : c.axis ≠ 0
+h₂ : Module.finrank ℝ ↥(edgePlane c) = 2
+s : Set ↥(edgePlane c) := Subtype.val ⁻¹' c.base
+himg : Subtype.val '' s = c.base
+he : Isometry Subtype.val
+⊢ volume.addHaarScalarFactor μH[↑2] • μH[↑2] s = volume.addHaarScalarFactor μH[↑2] • μH[↑2] (Subtype.val '' s)
+Submitted.lean:103:4: warning: This simp argument is unused:
+  he.hausdorffMeasure_image (d := (2 : ℝ)) (Or.inl (by norm_num)) s
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Measure.euclideanHausdorffMeasure, Measure.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LinearIsometryEquiv.measurePreserving.{u_2, u_3} {E : Type u_2} {F : Type u_3} [NormedAddCommGroup F]
+  [@InnerProductSpace Real F Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)]
+  [NormedAddCommGroup E]
+  [@InnerProductSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)]
+  [MeasurableSpace E]
+  [@BorelSpace E
+      (@UniformSpace.toTopologicalSpace E
+        (@PseudoMetricSpace.toUniformSpace E
+          (@SeminormedAddCommGroup.toPseudoMetricSpace E (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹))))
+      inst✝²]
+  [MeasurableSpace F]
+  [@BorelSpace F
+      (@UniformSpace.toTopologicalSpace F
+        (@PseudoMetricSpace.toUniformSpace F
+          (@SeminormedAddCommGroup.toPseudoMetricSpace F (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝))))
+      inst✝³]
+  [@FiniteDimensional Real E Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup E inst✝¹)
+      (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+        (@InnerProductSpace.toNormedSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+          inst✝⁴))]
+  [@FiniteDimensional Real F Real.instDivisionRing (@NormedAddCommGroup.toAddCommGroup F inst✝)
+      (@NormedSpace.toModule Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+        (@InnerProductSpace.toNormedSpace Real F Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+          inst✝⁵))]
+  (f :
+    @LinearIsometryEquiv Real Real Real.semiring Real.semiring
+      (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+      (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ E F
+      (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+      (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+        (@InnerProductSpace.toNormedSpace Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+          inst✝⁴))
+      (@NormedSpace.toModule Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+        (@InnerProductSpace.toNormedSpace Real F Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+          inst✝⁵))) :
+  @MeasurePreserving E F inst✝² inst✝³
+    (@DFunLike.coe
+      (@LinearIsometryEquiv Real Real Real.semiring Real.semiring
+        (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+        (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ E F
+        (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+        (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+          (@InnerProductSpace.toNormedSpace Real E Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) inst✝⁴))
+        (@NormedSpace.toModule Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+          (@InnerProductSpace.toNormedSpace Real F Real.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝) inst✝⁵)))
+      E (fun a => F)
+      (@EquivLike.toFunLike
+        (@LinearIsometryEquiv Real Real Real.semiring Real.semiring
+          (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+          (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯ E F
+          (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+          (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+            (@InnerProductSpace.toNormedSpace Real E Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) inst✝⁴))
+          (@NormedSpace.toModule Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+            (@InnerProductSpace.toNormedSpace Real F Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝) inst✝⁵)))
+        E F
+        (@LinearIsometryEquiv.instEquivLike Real Real E F Real.semiring Real.semiring
+          (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring))
+          (@RingHom.id Real (@Semiring.toNonAssocSemiring Real Real.semiring)) ⋯ ⋯
+          (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+          (@NormedSpace.toModule Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹)
+            (@InnerProductSpace.toNormedSpace Real E Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup E inst✝¹) inst✝⁴))
+          (@NormedSpace.toModule Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝)
+            (@InnerProductSpace.toNormedSpace Real F Real.instRCLike
+              (@NormedAddCommGroup.toSeminormedAddCommGroup F inst✝) inst✝⁵))))
+      f)
+    (@volume E (@measureSpaceOfInnerProductSpace E inst✝¹ inst✝⁴ inst✝⁶ inst✝² inst✝⁷))
+    (@volume F (@measureSpaceOfInnerProductSpace F inst✝ inst✝⁵ inst✝⁸ inst✝³ inst✝⁹))
+Submitted.lean:165:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_eq`
+PiLp.volume_preserving_toLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving (WithLp.toLp 2) volume volume
+MeasureTheory.measure_mono_null.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} {s t : Set α} (h : s ⊆ t) (ht : μ t = 0) : μ s = 0
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} (hf : ∀ a ∈ s, f a ≠ ⊤) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+Finset.mul_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+isClosed_iInter.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] {f : ι → Set X} (h : ∀ (i : ι), IsClosed (f i)) :
+  IsClosed (⋂ i, f i)
+Set.setOf_forall.{u_2, u_5} {β : Type u_2} {ι : Sort u_5} (p : ι → β → Prop) : {x | ∀ (i : ι), p i x} = ⋂ i, {x | p i x}
+[exit 1]

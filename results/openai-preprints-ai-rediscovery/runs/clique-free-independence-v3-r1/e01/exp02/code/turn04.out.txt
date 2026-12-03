@@ -1,0 +1,93 @@
+Submitted.lean:93:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:82:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:93:8: warning: Unused tactic linter: `simpa [add_comm] using
+  (Finset.prod_add S (fun _ : V => (1 / 4 : ℝ)) (fun _ : V => (1 : ℝ))).symm` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:361:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if _a then 1 else 0) = if v ∈ N x then 1 else 0
+Error: Application type mismatch: The argument
+  Finset.decidableMem x (N v)
+has type
+  Decidable (x ∈ N v)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℝ _a (Finset.decidableMem x (N v))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+G : SimpleGraph V
+N : V → Finset V
+hN : ∀ (v x : V), x ∈ N v ↔ G.Adj v x
+D : ℝ
+hmax : ∀ (v : V), ↑(N v).card ≤ D
+t : Finset V
+hf : ∀ (S : Finset V), {v | v ∈ S} = S
+hfirst : (∑ v, if v ∈ t then D else 0) = ↑t.card * D
+hi : ∀ (v : V), ↑(t ∩ N v).card = ∑ x ∈ t, if x ∈ N v then 1 else 0
+x v : V
+a✝ : v ∈ Finset.univ
+hh : x ∈ N v ↔ v ∈ N x
+⊢ (if x ∈ N v then 1 else 0) = if v ∈ N x then 1 else 0
+Submitted.lean:401:2: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+G : SimpleGraph V
+N : V → Finset V
+hN : ∀ (v x : V), x ∈ N v ↔ G.Adj v x
+D : ℝ
+hD : 1 ≤ D
+hmax : ∀ (v : V), ↑(N v).card ≤ D
+hbip : ∀ (v : V), ∃ L R, N v ⊆ L ∪ R ∧ Independent G L ∧ Independent G R
+A : ℝ
+hA : ∀ (t : Finset V), Independent G t → ↑t.card ≤ A
+C : Finset (Finset V) := choices G Finset.univ
+hvert : ∀ (v : V), ↑C.card * Real.log D ≤ 24 * ∑ t ∈ C, score D v (N v) t
+he : ∅ ∈ C
+hc : 0 < ↑C.card
+ht : ∀ t ∈ C, ∑ v, score D v (N v) t ≤ 2 * D * A
+hs : ∑ v, ∑ t ∈ C, score D v (N v) t ≤ ↑C.card * (2 * D * A)
+hv : ↑C.card * (↑(Fintype.card V) * Real.log D) ≤ ∑ i, 24 * ∑ t ∈ C, score D i (N i) t
+h : 48 * D * A < ↑(Fintype.card V) * Real.log D
+hbad : 48 * D * A * ↑C.card < ↑(Fintype.card V) * Real.log D * ↑C.card
+⊢ False
+failed
+Submitted.lean:416:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:417:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:418:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:419:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:416:6: warning: Unused tactic linter: `exact hi.le_indepNum` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:417:6: warning: Unused tactic linter: `have hnt : G.IsNIndepSet t.card t := ⟨hi, rfl⟩` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:418:6: warning: Unused tactic linter: `first
+| exact hnt.le_indepNum
+| exact hnt.card_le_indepNum
+| exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:419:6: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

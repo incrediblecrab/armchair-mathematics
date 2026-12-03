@@ -1,0 +1,64 @@
+Submitted.lean:51:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:52:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:53:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:54:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:55:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:51:4: warning: Unused tactic linter: `exact hf.euclideanHausdorffMeasure_image _ _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:52:4: warning: Unused tactic linter: `unfold Measure.euclideanHausdorffMeasure` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:53:4: warning: Unused tactic linter: `simp only [Measure.smul_apply, smul_eq_mul]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:54:4: warning: Unused tactic linter: `congr 1` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:55:4: warning: Unused tactic linter: `first
+| exact hf.hausdorffMeasure_image _ _
+| exact hf.hausdorffMeasure_image _
+| exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofFinrankEq`
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.finrank_prod`
+WithLp.linearEquiv.{u_1, u_4} (p : ENNReal) (K : Type u_1) (V : Type u_4) [Semiring K] [AddCommGroup V] [Module K V] :
+  WithLp p V ≃ₗ[K] V
+Submodule.reflection.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E ≃ₗᵢ[𝕜] E
+Submodule.reflection_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] (p : E) :
+  K.reflection p = 2 • K.starProjection p - p
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown identifier `reflection_sub`
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown identifier `reflection_sub_of_norm_eq`
+Submodule.reflection_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] :
+  Kᗮ.reflection = K.reflection.trans (LinearIsometryEquiv.neg 𝕜)
+Submodule.reflection_singleton_apply.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (u v : E) : (𝕜 ∙ u).reflection v = 2 • (inner 𝕜 u v / ↑‖u‖ ^ 2) • u - v
+WithLp.volume_preserving_ofLp.{u_4, u_5} (U : Type u_4) (V : Type u_5) [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [MeasurableSpace U] [BorelSpace U] [FiniteDimensional ℝ U] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] : MeasurePreserving WithLp.ofLp volume volume
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `WithLp.measurableEquiv`
+WithLp.prod_norm_sq_eq_of_L2.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SeminormedAddCommGroup α]
+  [SeminormedAddCommGroup β] (x : WithLp 2 (α × β)) : ‖x‖ ^ 2 = ‖x.fst‖ ^ 2 + ‖x.snd‖ ^ 2
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `WithLp.prod_continuousLinearEquiv`
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measurableEmbedding`
+MeasureTheory.MeasurePreserving.lintegral_comp.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν) {f : β → ENNReal}
+  (hf : Measurable f) : ∫⁻ (a : α), f (g a) ∂μ = ∫⁻ (b : β), f b ∂ν
+Submitted.lean:74:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:77:8: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.nonempty_of_finrank_eq`
+Submitted.lean:78:2: error: No goals to be solved
+[exit 1]

@@ -1,0 +1,29 @@
+LinearIsometry.equivRange.{u_5, u_9, u_11, u_12} {E : Type u_5} {F : Type u_9} [SeminormedAddCommGroup E]
+  [NormedAddCommGroup F] {R : Type u_11} {S : Type u_12} [Semiring R] [Ring S] [Module S E] [Module R F] {σ₁₂ : R →+* S}
+  {σ₂₁ : S →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (f : F →ₛₗᵢ[σ₁₂] E) : F ≃ₛₗᵢ[σ₁₂] ↥f.range
+Submitted.lean:143:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.range_toSpanSingleton`
+LinearEquiv.toSpanNonzeroSingleton.{u_1, u_4} (R : Type u_1) (M : Type u_4) [Ring R] [IsDomain R] [AddCommGroup M]
+  [Module R M] [Module.IsTorsionFree R M] (x : M) (h : x ≠ 0) : R ≃ₗ[R] ↥(R ∙ x)
+LinearIsometryEquiv.ofSurjective.{u_1, u_2, u_6, u_9} {R : Type u_1} {R₂ : Type u_2} {E₂ : Type u_6} {F : Type u_9}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E₂] [Module R₂ E₂] [NormedAddCommGroup F] [Module R F] (f : F →ₛₗᵢ[σ₁₂] E₂)
+  (hfr : Function.Surjective ⇑f) : F ≃ₛₗᵢ[σ₁₂] E₂
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Convex.linear_image.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] {s : Set E} (hs : Convex 𝕜 s) (f : E →ₗ[𝕜] F) :
+  Convex 𝕜 (⇑f '' s)
+WithLp.linearEquiv.{u_1, u_4} (p : ENNReal) (K : Type u_1) (V : Type u_4) [Semiring K] [AddCommGroup V] [Module K V] :
+  WithLp p V ≃ₗ[K] V
+LinearEquiv.prodCongr.{u, v, w, y, z} {R : Type u} {M : Type v} {M₂ : Type w} {M₃ : Type y} {M₄ : Type z} [Semiring R]
+  [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄] {module_M : Module R M}
+  {module_M₂ : Module R M₂} {module_M₃ : Module R M₃} {module_M₄ : Module R M₄} (e₁ : M ≃ₗ[R] M₂) (e₂ : M₃ ≃ₗ[R] M₄) :
+  (M × M₃) ≃ₗ[R] M₂ × M₄
+Submitted.lean:150:7: error(lean.unknownIdentifier): Unknown constant `Submodule.orthogonalProjectionOnto_apply_of_mem`
+Submodule.orthogonalProjectionOnto_apply_of_mem_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {K : Submodule 𝕜 E} [K.HasOrthogonalProjection] {v : E} (hv : v ∈ Kᗮ) :
+  K.orthogonalProjectionOnto v = 0
+[exit 1]
