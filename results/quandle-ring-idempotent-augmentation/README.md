@@ -75,7 +75,7 @@ Gate output on GitHub Actions (December 2, 2026), without the Lean file: 22 of 2
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea).
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe).
 
 **The statement.** `QuandleRingIdempotent/Statement.lean` states Conjecture 6.2 twice:
 

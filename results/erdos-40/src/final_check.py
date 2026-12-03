@@ -9,7 +9,9 @@ In the prose of the documentation every numeral must be accounted for: decimals 
 
 Problem statuses are not read from the site, which has shown none since October 6, 2026: check_status compares each status the documentation claims (STATUS_CLAIMS) with teorth/erdosproblems' data/problems.yaml and, when present, the tracker database.
 
-formal-conjectures is read at two commits: the pin, which lean/ builds against, and the later main-branch commit FC_HEAD that refs/fetch.sh downloads beside it for notes.md §1.2. An excerpt marked fc: must be in the pinned file, one marked fchead: in the main-branch file, and check_upstream compares the two sets of files.
+formal-conjectures is read at two commits: the pin, whose files the repository vendors in lean/vendor/formal-conjectures and lean/ builds against, and the later main-branch commit FC_HEAD that refs/fetch.sh downloads beside it for notes.md §1.2. The pin is the commit named in the first line of the vendored upstream.sha256. An excerpt marked fc: must be in the pinned file, downloaded, and in the vendored file; one marked fchead: in the main-branch file; and check_upstream compares the two sets of files.
+
+The Lean records in results/ are written by scripts/reproduce.sh's lean and plants stages, which lean.yml runs on GitHub Actions; check_lean_verify and check_lean_plants require each record to name its Actions run and to have been made from the current sources. The records of the earlier local run, with Lean 4.33.1, are kept as SUPERSEDED names them and are only read to say what the current ones replace.
 
 Usage: python src/final_check.py [--write] [--strict] [--plant NAME] [--list]
   --write       regenerate the generated tables in the documentation, then exit
@@ -42,7 +44,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ("README.md", "notes.md", "lean/README.md", "lean/Erdos40/README.md", "src/README.md", "results/README.md", "refs/README.md", "scripts/README.md")
 SUBFOLDER_WORD_LIMIT = 200
-FC_PKG = ROOT / "lean" / ".lake" / "packages" / "formal_conjectures"
+# The vendored formal-conjectures, as lean/lakefile.toml reaches it, relative to lean/; its upstream.sha256 names the pinned commit and hashes the vendored files.
+FC_REL = re.search(r'^path = "([^"]+)"$', (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8"), re.M).group(1)
+FC_PKG = (ROOT / "lean" / FC_REL).resolve()
+FC_LIST = f"{FC_REL}/upstream.sha256"
+# The records of the local run with Lean 4.33.1 that the GitHub Actions records replaced; kept, not checked against the sources.
+SUPERSEDED = {"verify": "results/lean_verify-2026-11-01.log", "plants": "results/lean_plants-2026-11-01.json"}
+RUN_RE = r"https://github\.com/[\w.-]+/[\w.-]+/actions/runs/\d+"
 FC_FILES = {
     "fc_28.lean": "FormalConjectures/ErdosProblems/28.lean",
     "fc_40.lean": "FormalConjectures/ErdosProblems/40.lean",
@@ -179,7 +187,7 @@ class Ctx:
         return [int(x) for x in raw.split()]
 
     def fc_pin(self):
-        m = re.search(r'^rev = "([0-9a-f]{40})"$', self.text("lean/lakefile.toml"), re.M)
+        m = re.search(r"^# google-deepmind/formal-conjectures ([0-9a-f]{40})$", self.text(f"lean/{FC_LIST}"), re.M)
         return m.group(1)
 
     def fc_head(self):
@@ -307,7 +315,7 @@ FACTS = [
     ("notes.md", "Pull request 6762 removes `answer(sorry) ↔` from the yes-or-no statements", [("fchead_log_40.json", [PR_6762], []), ("fc_40.lean", ["answer(sorry) ↔ ∃ g"], []), ("fc_158.lean", ["answer(sorry) ↔ ∀ A"], []), ("fchead_40.lean", [], ["answer(sorry)"]), ("fchead_158.lean", [], ["answer(sorry)"])]),
     ("notes.md", "Pull request 7327 replaces the hole in `erdos_40` with a definition whose body is `sorry`", [("fchead_log_40.json", [PR_7327], [])]),
     ("notes.md", "a descendant of the pin", [("fchead_compare.json", ['"status": "ahead"', '"behind_by": 0', '"sha": "e5f428182a3ee32dde401eceb4a94ba0382e8434"'], [])]),
-    ("notes.md", "The new commit's `lake-manifest.json` pins the same Mathlib revision as `lean/lake-manifest.json`.", [("fchead_lake-manifest.json", [MATHLIB_REV], []), ("repo:lean/lake-manifest.json", [MATHLIB_REV], [])]),
+    ("notes.md", "The new commit's `lake-manifest.json` pins the same Mathlib revision as the pin's.", [("fchead_lake-manifest.json", [MATHLIB_REV], []), ("fc_lake-manifest.json", [MATHLIB_REV], [])]),
     ("notes.md", "note's Table 1", [("zenodo_18452185_v7.pdf", ["Table 1: Greedy B2 [2] set"], [])]),
     ("notes.md", "on February 1, 2026, R. Zeraoulia wrote", [("thread_158.html", ["counterexample to Problem 158 may exist. Zeraoulia Rafik — 23:05 on 01 Feb 2026"], [])]),
     ("notes.md", "linking a Zenodo record (DOI 10.5281/zenodo.18452185)", [("thread_158.html", ["raw:https://zenodo.org/records/18452185"], []), ("zenodo_18452185.json", ['"doi": "10.5281/zenodo.18452185"'], [])]),
@@ -510,13 +518,29 @@ def render_note_table(ctx, doc):
     return "\n".join(out) + "\n"
 
 
-def parse_verify_log(ctx):
-    log = ctx.text("results/lean_verify.log")
+def time_used(log):
+    """Wall time in seconds and peak memory, as /usr/bin/time -l (BSD, bytes) or -v (GNU, kbytes) reports them: (seconds, rss, unit, flag)."""
+    m = re.search(r"^\s*([0-9.]+) real\b", log, re.M)
+    r = re.search(r"^\s*(\d+)\s+maximum resident set size$", log, re.M)
+    if m and r:
+        return m.group(1), int(r.group(1)), "bytes", "-l"
+    m = re.search(r"^\s*Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (?:(\d+):)?(\d+):([0-9.]+)$", log, re.M)
+    r = re.search(r"^\s*Maximum resident set size \(kbytes\): (\d+)$", log, re.M)
+    if m and r:
+        secs = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+        return f"{secs:.2f}", int(r.group(1)), "kbytes", "-v"
+    raise ValueError("the log has no time and memory report from /usr/bin/time -l or -v")
+
+
+def parse_verify_log(ctx, rel="results/lean_verify.log"):
+    log = ctx.text(rel)
     def one(pattern):
         m = re.search(pattern, log, re.M)
         if not m:
-            raise ValueError(f"results/lean_verify.log has no line matching {pattern!r}")
+            raise ValueError(f"{rel} has no line matching {pattern!r}")
         return m
+    real, rss, unit, flag = time_used(log)
+    run = re.search(r"^# run: (\S+)$", log, re.M)
     return {
         "date": one(r"^# date: (\S+)$").group(1),
         "lean": one(r"^# Lean \(version ([0-9.]+),").group(1),
@@ -525,8 +549,8 @@ def parse_verify_log(ctx):
         "statements": one(r"^statements: (.*) match FormalConjectures$").group(1).split(", "),
         "probe": one(r"^probe: (\d+) constants checked, (\d+) problems$"),
         "replayed": re.findall(r"^replayed (\S+)$", log, re.M),
-        "real": one(r"^\s*([0-9.]+) real\b").group(1),
-        "rss": int(one(r"^\s*(\d+)\s+maximum resident set size$").group(1)),
+        "real": real, "rss": rss, "rss_unit": unit, "time_flag": flag,
+        "run": run.group(1) if run else None,
         "exit": int(one(r"^# verify\.sh exit (\d+)$").group(1)),
         "hashes": dict((f, h) for h, f in re.findall(r"^# ([0-9a-f]{64}) (\S+)$", log, re.M)),
     }
@@ -534,22 +558,32 @@ def parse_verify_log(ctx):
 
 def render_lean_summary(ctx, doc):
     v = parse_verify_log(ctx)
+    old = parse_verify_log(ctx, SUPERSEDED["verify"])
     stm = ", ".join(f"`{s}`" for s in v["statements"])
     mods = v["replayed"]
     mod_text = ", ".join(f"`{m}`" for m in mods[:-1]) + f" and `{mods[-1]}`"
-    return (f"Run on {iso_date_words(v['date'])} with Lean {v['lean']} on {v['platform']}: `verify.sh` exited {v['exit']}. "
+    where = f"on GitHub Actions, run {v['run']}, " if v["run"] else ""
+    return (f"Run on {iso_date_words(v['date'])} with Lean {v['lean']} {where}on {v['platform']}: `verify.sh` exited {v['exit']}. "
             f"All {v['pass'].group(1)} listed theorems depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; "
             f"the statements of {stm} match formal-conjectures at the pin; the probe checked {v['probe'].group(1)} constants and found {v['probe'].group(2)} problems; "
-            f"and the kernel replayed {mod_text}. Wall time {v['real']} s; maximum resident set size {fmt_int(v['rss'])} bytes, as `/usr/bin/time -l` reports it.\n")
+            f"and the kernel replayed {mod_text}. Wall time {v['real']} s; maximum resident set size {fmt_int(v['rss'])} {v['rss_unit']}, as `/usr/bin/time {v['time_flag']}` reports it. "
+            f"This run supersedes the local run of {iso_date_words(old['date'])} with Lean {old['lean']} on {old['platform']}, which built formal-conjectures from a checkout of the pin and whose log is kept as `{SUPERSEDED['verify']}`.\n")
 
 
 def render_plants_table(ctx, doc):
     d = ctx.js("results/lean_plants.json")
     cases = d["cases"]
     ok = sum(1 for c in cases if c["ok"])
-    lean = re.search(r"version ([0-9.]+)", d["lean"]).group(1)
-    stamp = re.sub(r"([+-]\d\d):(\d\d)$", r"\1\2", d["date"])
-    out = [f"Run on {iso_date_words(stamp)} with Lean {lean} on {d['platform']}: {ok} of {len(cases)} cases behaved as expected.", "",
+    def when(rec):
+        lean = re.search(r"version ([0-9.]+)", rec["lean"]).group(1)
+        stamp = re.sub(r"([+-]\d\d):(\d\d)$", r"\1\2", rec["date"])
+        return iso_date_words(stamp), lean
+    date, lean = when(d)
+    old = ctx.js(SUPERSEDED["plants"])
+    odate, olean = when(old)
+    where = f"on GitHub Actions, run {d['run']}, " if d.get("run") else ""
+    out = [f"Run on {date} with Lean {lean} {where}on {d['platform']}: {ok} of {len(cases)} cases behaved as expected. "
+           f"This run supersedes the local run of {odate} with Lean {olean}, kept as `{SUPERSEDED['plants']}` and its `.log`.", "",
            "| case | planted | expected | observed | probe alone |", "|---|---|---|---|---|"]
     def where(rc, step):
         return f"exit {rc}" + (f" at step {step}" if step is not None else "")
@@ -563,7 +597,10 @@ def render_lean_env(ctx, doc):
     tool = ctx.text("lean/lean-toolchain").strip()
     out = ["| component | revision | requested as |", "|---|---|---|", f"| Lean | `{tool}` | `lean/lean-toolchain` |"]
     for p in ctx.manifest():
-        out.append(f"| {p['name']} | `{p['rev']}` | `{p['inputRev']}` |")
+        if p["type"] == "path":
+            out.append(f"| {p['name']} | vendored from `{ctx.fc_pin()}` | `{p['dir']}` |")
+        else:
+            out.append(f"| {p['name']} | `{p['rev']}` | `{p['inputRev']}` |")
     return "\n".join(out) + "\n"
 
 
@@ -632,10 +669,9 @@ def check_excerpts(ctx):
     problems, unchecked = [], 0
     notes = ctx.docs["notes.md"]
     for name, rel in FC_FILES.items():
-        pkg = FC_PKG / rel
         ref = ROOT / "refs" / name
-        if pkg.exists() and ref.exists() and pkg.read_bytes() != ctx.file(f"refs/{name}"):
-            problems.append(f"refs/{name} differs from the built formal-conjectures {rel}")
+        if ref.exists() and ctx.file(f"lean/{FC_REL}/{rel}") != ctx.file(f"refs/{name}"):
+            problems.append(f"refs/{name} differs from the vendored formal-conjectures {rel}")
     for m in re.finditer(r"<!-- (fc|fchead|src): (\S+) -->\n```lean\n(.*?)```", notes, re.S):
         kind, name, block = m.groups()
         # an excerpt may stop before the end of its last line, as a statement does before `:= by`
@@ -660,9 +696,7 @@ def check_excerpts(ctx):
         if name not in FC_FILES:
             problems.append(f"unknown formal-conjectures excerpt source {name}")
             continue
-        texts = []
-        if (FC_PKG / FC_FILES[name]).exists():
-            texts.append(("the built package", (FC_PKG / FC_FILES[name]).read_text(encoding="utf-8")))
+        texts = [("the vendored package", ctx.text(f"lean/{FC_REL}/{FC_FILES[name]}"))]
         if (ROOT / "refs" / name).exists():
             texts.append((f"refs/{name}", ctx.text(f"refs/{name}")))
         if not texts:
@@ -676,7 +710,7 @@ def check_excerpts(ctx):
     if len(blocks) != len(marked):
         problems.append(f"{len(blocks) - len(marked)} Lean block(s) in notes.md carry no source marker")
     if unchecked and not problems:
-        raise Skip(f"{unchecked} formal-conjectures excerpt(s) unchecked: their refs/fc_*.lean or refs/fchead_*.lean file, or the built formal-conjectures package, is absent")
+        raise Skip(f"{unchecked} formal-conjectures excerpt(s) unchecked: their refs/fc_*.lean or refs/fchead_*.lean file is absent")
     return problems
 
 
@@ -866,8 +900,8 @@ def check_upstream(ctx):
 def check_hex_versions(ctx):
     problems = []
     pin = ctx.fc_pin()
-    revs = {pin} | {p["rev"] for p in ctx.manifest()} | ({ctx.fc_head()} - {None})
-    inputs = {p["inputRev"] for p in ctx.manifest()} | {ctx.text("lean/lean-toolchain").strip().split(":")[-1]}
+    revs = {pin} | {p["rev"] for p in ctx.manifest() if "rev" in p} | ({ctx.fc_head()} - {None})
+    inputs = {p["inputRev"] for p in ctx.manifest() if "inputRev" in p} | {ctx.text("lean/lean-toolchain").strip().split(":")[-1]}
     recorded = set()
     for rel in ("results/greedy_b2g.json", "results/theorem_b_check.json", "results/lean_plants.json"):
         recorded |= set(re.findall(r"[0-9a-f]{64}", ctx.text(rel)))
@@ -1074,7 +1108,7 @@ def check_theorem_b(ctx):
 def lean_hashes(ctx):
     lean = ROOT / "lean"
     files = sorted(p.relative_to(lean).as_posix() for p in list(lean.glob("*.lean")) + list(lean.glob("Erdos40/*.lean")))
-    files += ["verify.sh", "lakefile.toml", "lake-manifest.json", "lean-toolchain"]
+    files += ["verify.sh", "lakefile.toml", "lake-manifest.json", "lean-toolchain", FC_LIST]
     return {f: sha256(ctx.file(f"lean/{f}")) for f in files}
 
 
@@ -1083,6 +1117,27 @@ def local_path_problems(name, text):
     marks = ["/" + "Users" + "/", "/" + "home" + "/", "/private/var/"]
     found = [m for m in marks + [home] if m in text]
     return [f"{name} contains a local path ({found[0]})"] if found else []
+
+
+def check_vendored(ctx):
+    """The vendored formal-conjectures files are those upstream.sha256 records: every listed file has its hash, and every Lean file there is listed. lean/verify.sh step 0 also compares the unmodified ones with upstream at the pin, over the network."""
+    problems = []
+    lines = [ln.split() for ln in ctx.text(f"lean/{FC_LIST}").splitlines() if ln and not ln.startswith("#")]
+    listed = set()
+    for parts in lines:
+        h, f = parts[0], parts[1]
+        listed.add(f)
+        if not (FC_PKG / f).exists() and f"lean/{FC_REL}/{f}" not in ctx.files:
+            problems.append(f"the vendored formal-conjectures lacks {f}")
+        elif sha256(ctx.file(f"lean/{FC_REL}/{f}")) != h:
+            problems.append(f"the vendored {f} differs from the hash upstream.sha256 records")
+    present = {p.relative_to(FC_PKG).as_posix() for p in FC_PKG.rglob("*.lean") if ".lake" not in p.parts}
+    for f in sorted(present - listed):
+        problems.append(f"the vendored {f} is not listed in upstream.sha256")
+    for name, rel in FC_FILES.items():
+        if rel not in listed:
+            problems.append(f"{rel}, which notes.md quotes as {name}, is not vendored")
+    return problems
 
 
 def check_lean_plants(ctx):
@@ -1094,6 +1149,8 @@ def check_lean_plants(ctx):
         problems.append(f"lean_plants.json was recorded for other sources: {', '.join(changed)}")
     if d["formal_conjectures"] != ctx.fc_pin():
         problems.append("lean_plants.json records another formal-conjectures pin")
+    if not re.fullmatch(RUN_RE, d.get("run") or ""):
+        problems.append("lean_plants.json names no GitHub Actions run; the records are made by lean.yml")
     names = [c["name"] for c in d["cases"]]
     if tuple(names) != PLANT_CASES:
         problems.append(f"the plant cases are {names}")
@@ -1142,6 +1199,8 @@ def check_lean_verify(ctx):
     modules = re.search(r'^MODULES="([^"]*)"', verify, re.M).group(1).split()
     if v["exit"] != 0:
         problems.append(f"verify.sh exited {v['exit']}")
+    if not re.fullmatch(RUN_RE, v["run"] or ""):
+        problems.append("results/lean_verify.log names no GitHub Actions run; the records are made by lean.yml")
     if int(v["pass"].group(1)) != expected or v["pass"].group(2) != ctx.fc_pin() or v["pass"].group(3).split() != modules:
         problems.append("the PASS line disagrees with verify.sh or the pin")
     if f"{expected} axiom reports clean; statement check passed" not in ctx.text("results/lean_verify.log"):
@@ -1226,7 +1285,7 @@ CHECKS = [
     ("upstream", check_upstream), ("hex_versions", check_hex_versions), ("generated", check_generated), ("claims", check_claims),
     ("greedy_hash", check_greedy_hash), ("greedy_b2", check_greedy_b2), ("greedy_rule", check_greedy_rule),
     ("greedy_numbers", check_greedy_numbers), ("claimed_numbers_source", check_claimed_numbers_source), ("theorem_b", check_theorem_b),
-    ("lean_plants", check_lean_plants), ("lean_verify", check_lean_verify), ("hygiene", check_hygiene),
+    ("vendored", check_vendored), ("lean_plants", check_lean_plants), ("lean_verify", check_lean_verify), ("hygiene", check_hygiene),
 ]
 
 
@@ -1425,6 +1484,20 @@ def plant_lean_plants(ctx):
     c["exit"] = 0
 
 
+def plant_vendored(ctx):
+    rel = f"lean/{FC_REL}/{FC_FILES['fc_40.lean']}"
+    ctx.files[rel] = ctx.file(rel) + b"-- a line added to the vendored file\n"
+
+
+def plant_lean_plants_run(ctx):
+    ctx.js("results/lean_plants.json")["run"] = None
+
+
+def plant_lean_verify_run(ctx):
+    t = ctx.text("results/lean_verify.log")
+    ctx.files["results/lean_verify.log"] = re.sub(r"^# run: .*\n", "", t, count=1, flags=re.M).encode()
+
+
 def plant_lean_verify(ctx):
     t = ctx.text("results/lean_verify.log")
     ctx.files["results/lean_verify.log"] = t.replace("replayed Erdos40.Equivalence\n", "", 1).encode()
@@ -1449,7 +1522,8 @@ PLANTS = {
     "greedy_hash": ("greedy_hash", plant_greedy_hash),
     "greedy_b2": ("greedy_b2", plant_greedy_b2), "greedy_rule": ("greedy_rule", plant_greedy_rule), "greedy_numbers": ("greedy_numbers", plant_greedy_numbers),
     "note_source": ("claimed_numbers_source", plant_note_source), "theorem_b": ("theorem_b", plant_theorem_b), "theorem_b_limit": ("theorem_b", plant_theorem_b_limit),
-    "lean_plants": ("lean_plants", plant_lean_plants), "lean_verify": ("lean_verify", plant_lean_verify),
+    "vendored": ("vendored", plant_vendored), "lean_plants": ("lean_plants", plant_lean_plants), "lean_plants_run": ("lean_plants", plant_lean_plants_run),
+    "lean_verify": ("lean_verify", plant_lean_verify), "lean_verify_run": ("lean_verify", plant_lean_verify_run),
     "hygiene": ("hygiene", plant_hygiene), "hygiene_readme": ("hygiene", plant_hygiene_readme),
 }
 

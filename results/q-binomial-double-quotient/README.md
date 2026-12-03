@@ -27,7 +27,7 @@ This is consistent with the paper's own sufficient condition. The remark after P
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `QBinomialDoubleQuotient/Main.lean` states the "in particular" question as `QBinomial72.Question72`, a `Prop` over `ℤ[X]` built from the paper's own definitions:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `QBinomialDoubleQuotient/Main.lean` states the "in particular" question as `QBinomial72.Question72`, a `Prop` over `ℤ[X]` built from the paper's own definitions:
 
 - [n]_q is `∑ i < n, X^i`.
 - The Gaussian polynomial is given by the product formula of page 1, without division: `G · ∏_{j<k} (1 − X^{j+1}) = ∏_{j<k} (1 − X^{N−j})`.

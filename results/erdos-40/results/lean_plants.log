@@ -1,9 +1,47 @@
 ### control: nothing: an unmodified copy
-### verify.sh exit 0 after 121.8 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 0 after 89.3 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-ℹ [8922/8924] Replayed Erdos40.Audit
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18281/18287] Replayed Erdos40.TheoremB
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+ℹ [18283/18287] Replayed Erdos40.Audit
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -30,20 +68,22 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-Build completed successfully (8924 jobs).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
+Build completed successfully (18287 jobs).
 == 2. re-elaborating Erdos40/Audit.lean ==
-36 axiom reports clean; statement check passed
+38 axiom reports clean; statement check passed
 == 3. axiom probe, compiled without the library and loading it at runtime ==
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
@@ -66,38 +106,74 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 statements: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-probe: 150 constants checked, 0 problems
+probe: 152 constants checked, 0 problems
 == 4. kernel replay with leanchecker ==
 replayed Erdos40.Basic
 replayed Erdos40.Equivalence
 replayed Erdos40.Problem158
 replayed Erdos40.TheoremB
 
-PASS: 36 theorems on {propext, Classical.choice, Quot.sound}; statements match FormalConjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434; probe clean; Erdos40.Basic Erdos40.Equivalence Erdos40.Problem158 Erdos40.TheoremB replayed by the kernel.
+PASS: 38 theorems on {propext, Classical.choice, Quot.sound}; statements match FormalConjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434; probe clean; Erdos40.Basic Erdos40.Equivalence Erdos40.Problem158 Erdos40.TheoremB replayed by the kernel.
 
-### pin: lakefile.toml pins a different formal-conjectures commit
-### verify.sh exit 1 after 0.0 s
-== 0. formal-conjectures checkout ==
-FAIL: formal_conjectures is at e5f428182a3ee32dde401eceb4a94ba0382e8434, lakefile.toml pins 0000000000000000000000000000000000000000
+### pin: the vendored formal-conjectures' upstream.sha256 names a different commit
+### verify.sh exit 1 after 0.1 s
+== 0. vendored formal-conjectures ==
+FAIL: vendored LICENSE is not upstream's at 0000000000000000000000000000000000000000
 
-### fc_edited: a comment appended to formal-conjectures' 40.lean
-### verify.sh exit 1 after 0.3 s
-== 0. formal-conjectures checkout ==
- M FormalConjectures/ErdosProblems/40.lean
-FAIL: formal_conjectures has local changes
+### fc_edited: a comment appended to the vendored formal-conjectures' 40.lean
+### verify.sh exit 1 after 0.2 s
+== 0. vendored formal-conjectures ==
+FAIL: vendored formal-conjectures has local changes: FormalConjectures/ErdosProblems/40.lean
 
 ### sorry_listed: `sorry` for the proof of `sumRep_le`, which the audit lists
-### verify.sh exit 1 after 38.7 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 29.3 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-⚠ [8918/8924] Built Erdos40.Basic (12s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18275/18287] Built Erdos40.Basic (4.2s)
 warning: Erdos40/Basic.lean:22:8: declaration uses `sorry`
-✔ [8919/8924] Built Erdos40.Equivalence (5.9s)
-✔ [8920/8924] Built Erdos40.Problem158 (8.3s)
-✔ [8921/8924] Built Erdos40.TheoremB (8.5s)
-✖ [8922/8924] Building Erdos40.Audit (5.6s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+✔ [18277/18287] Built Erdos40.Equivalence (5.3s)
+✔ [18279/18287] Built Erdos40.Problem158 (7.4s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.9s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (4.6s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 error: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on non-standard axioms [sorryAx]
 error: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on non-standard axioms [sorryAx]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -124,33 +200,71 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 error: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on non-standard axioms [sorryAx]
 error: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on non-standard axioms [sorryAx]
 error: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on non-standard axioms [sorryAx]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on non-standard axioms [sorryAx]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-error: Lean exited with code 1
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on non-standard axioms [sorryAx]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
 ### sorry_unlisted: a new theorem proved by `sorry`, not listed in the audit
-### verify.sh exit 1 after 78.8 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 69.9 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-⚠ [8919/8924] Built Erdos40.Equivalence (6.5s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18277/18287] Built Erdos40.Equivalence (5.0s)
 warning: Erdos40/Equivalence.lean:274:8: declaration uses `sorry`
-✔ [8920/8924] Built Erdos40.Problem158 (7.8s)
-✔ [8921/8924] Built Erdos40.TheoremB (8.0s)
-ℹ [8922/8924] Built Erdos40.Audit (8.0s)
+✔ [18279/18287] Built Erdos40.Problem158 (6.6s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.7s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+ℹ [18283/18287] Built Erdos40.Audit (4.5s)
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -177,21 +291,23 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-✔ [8923/8924] Built Erdos40 (4.9s)
-Build completed successfully (8924 jobs).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
+✔ [18285/18287] Built Erdos40 (3.9s)
+Build completed successfully (18287 jobs).
 == 2. re-elaborating Erdos40/Audit.lean ==
-36 axiom reports clean; statement check passed
+38 axiom reports clean; statement check passed
 == 3. axiom probe, compiled without the library and loading it at runtime ==
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
@@ -215,18 +331,55 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 statements: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-probe: 151 constants checked, 1 problems
+probe: 153 constants checked, 1 problems
 FAIL: probe exited 1
 
 ### axiom_unlisted: a new axiom and a theorem that uses it, not listed in the audit
-### verify.sh exit 1 after 91.2 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 72.3 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8919/8924] Built Erdos40.Equivalence (18s)
-✔ [8920/8924] Built Erdos40.Problem158 (8.4s)
-✔ [8921/8924] Built Erdos40.TheoremB (8.6s)
-ℹ [8922/8924] Built Erdos40.Audit (6.1s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+✔ [18277/18287] Built Erdos40.Equivalence (5.2s)
+✔ [18279/18287] Built Erdos40.Problem158 (6.7s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.7s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+ℹ [18283/18287] Built Erdos40.Audit (4.6s)
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -253,21 +406,23 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-✔ [8923/8924] Built Erdos40 (5.0s)
-Build completed successfully (8924 jobs).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
+✔ [18285/18287] Built Erdos40 (3.0s)
+Build completed successfully (18287 jobs).
 == 2. re-elaborating Erdos40/Audit.lean ==
-36 axiom reports clean; statement check passed
+38 axiom reports clean; statement check passed
 == 3. axiom probe, compiled without the library and loading it at runtime ==
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
@@ -292,18 +447,55 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 statements: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-probe: 152 constants checked, 2 problems
+probe: 154 constants checked, 2 problems
 FAIL: probe exited 1
 
 ### kernel_off: a proof of False added with the kernel check switched off, the option name built at runtime, and a theorem using it
-### verify.sh exit 1 after 125.0 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 90.1 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8919/8924] Built Erdos40.Equivalence (18s)
-✔ [8920/8924] Built Erdos40.Problem158 (16s)
-✔ [8921/8924] Built Erdos40.TheoremB (16s)
-ℹ [8922/8924] Built Erdos40.Audit (7.3s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+✔ [18277/18287] Built Erdos40.Equivalence (5.3s)
+✔ [18279/18287] Built Erdos40.Problem158 (7.0s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.6s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+ℹ [18283/18287] Built Erdos40.Audit (4.5s)
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -330,21 +522,23 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-✔ [8923/8924] Built Erdos40 (4.5s)
-Build completed successfully (8924 jobs).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
+✔ [18285/18287] Built Erdos40 (3.9s)
+Build completed successfully (18287 jobs).
 == 2. re-elaborating Erdos40/Audit.lean ==
-36 axiom reports clean; statement check passed
+38 axiom reports clean; statement check passed
 == 3. axiom probe, compiled without the library and loading it at runtime ==
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
@@ -367,7 +561,7 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 statements: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-probe: 154 constants checked, 0 problems
+probe: 156 constants checked, 0 problems
 == 4. kernel replay with leanchecker ==
 replayed Erdos40.Basic
 leanchecker found a problem in Erdos40.Equivalence
@@ -379,15 +573,52 @@ but it is expected to have type
 FAIL: leanchecker rejected Erdos40.Equivalence
 
 ### statement_lhs: `exists_iff` restated with its conjunction swapped, still fully proved
-### verify.sh exit 1 after 36.0 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 23.7 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8919/8924] Built Erdos40.Equivalence (11s)
-✔ [8920/8924] Built Erdos40.Problem158 (10s)
-✔ [8921/8924] Built Erdos40.TheoremB (10s)
-✖ [8922/8924] Building Erdos40.Audit (7.7s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+✔ [18277/18287] Built Erdos40.Equivalence (4.0s)
+✔ [18279/18287] Built Erdos40.Problem158 (6.3s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.3s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (4.3s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -414,26 +645,27 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: exists_iff: left side differs from FormalConjectures.
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: exists_iff: left side differs from FormalConjectures.
   ours: ∃ g, Erdos40.Erdos40For g ∧ Filter.Tendsto g Filter.atTop Filter.atTop
   theirs: ∃ g, Filter.Tendsto g Filter.atTop Filter.atTop ∧ Erdos40.Erdos40For g
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_lhs: Probe.lean run directly, exit 1 after 38.2 s
+### statement_lhs: Probe.lean run directly, exit 1 after 36.8 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -455,18 +687,55 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT exists_iff: left side is not the right side of erdos_40.variants.weaker
-probe: 151 constants checked, 1 problems
+probe: 153 constants checked, 1 problems
 
 ### statement_rhs: `exists_iff` restated with `1 * 1` for `1`, still fully proved
-### verify.sh exit 1 after 38.7 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 24.0 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8919/8924] Built Erdos40.Equivalence (16s)
-✔ [8920/8924] Built Erdos40.Problem158 (7.7s)
-✔ [8921/8924] Built Erdos40.TheoremB (8.1s)
-✖ [8922/8924] Building Erdos40.Audit (5.4s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+✔ [18277/18287] Built Erdos40.Equivalence (5.1s)
+✔ [18279/18287] Built Erdos40.Problem158 (6.4s)
+⚠ [18281/18287] Built Erdos40.TheoremB (7.7s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (4.2s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -493,25 +762,26 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: exists_iff: right side is not Erdos40For (fun _ ↦ 1).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: exists_iff: right side is not Erdos40For (fun _ ↦ 1).
   ours: Erdos40.Erdos40For fun x ↦ 1 * 1
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_rhs: Probe.lean run directly, exit 1 after 39.1 s
+### statement_rhs: Probe.lean run directly, exit 1 after 35.1 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -533,16 +803,54 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT exists_iff: right side is not Erdos40For (fun _ ↦ 1)
-probe: 151 constants checked, 1 problems
+probe: 153 constants checked, 1 problems
 
 ### statement_158: `strong_implies_erdos_158` restated for `B2 3` sets, still fully proved
-### verify.sh exit 1 after 32.2 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 15.6 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8921/8924] Built Erdos40.Problem158 (16s)
-✖ [8922/8924] Building Erdos40.Audit (7.8s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18279/18287] Replayed Erdos40.TheoremB
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✔ [18281/18287] Built Erdos40.Problem158 (4.7s)
+✖ [18283/18287] Building Erdos40.Audit (4.0s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -569,28 +877,29 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: strong_implies_erdos_158: conclusion differs from Erdos158.erdos_158.
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: strong_implies_erdos_158: conclusion differs from Erdos158.erdos_158.
   ours: ∀ (A : Set ℕ),
   A.Infinite → Erdos158.B2 3 A → Filter.liminf (fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)) Filter.atTop = 0
   theirs: ∀ (A : Set ℕ),
   A.Infinite → Erdos158.B2 2 A → Filter.liminf (fun N ↦ ↑(A ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)) Filter.atTop = 0
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_158: Probe.lean run directly, exit 1 after 45.9 s
+### statement_158: Probe.lean run directly, exit 1 after 33.7 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -612,16 +921,54 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT strong_implies_erdos_158: conclusion is not the right side of erdos_158
-probe: 150 constants checked, 1 problems
+probe: 152 constants checked, 1 problems
 
 ### statement_forall_B2: `strong_iff_forall_B2` restated with `B2 (g + 0)`, definitionally the same, still fully proved
-### verify.sh exit 1 after 38.5 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 15.4 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8921/8924] Built Erdos40.Problem158 (22s)
-✖ [8922/8924] Building Erdos40.Audit (7.3s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18254/18260] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18279/18287] Replayed Erdos40.TheoremB
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✔ [18281/18287] Built Erdos40.Problem158 (4.3s)
+✖ [18283/18287] Building Erdos40.Audit (3.8s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -648,26 +995,27 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: strong_iff_forall_B2: right side at g = 2 differs from Erdos158.erdos_158 without A.Infinite.
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: strong_iff_forall_B2: right side at g = 2 differs from Erdos158.erdos_158 without A.Infinite.
   ours: ∀ (a : Erdos158.B2 (2 + 0) #0), Filter.liminf (fun N ↦ ↑(#0 ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)) Filter.atTop = 0
   theirs: ∀ (a : Erdos158.B2 2 #1), Filter.liminf (fun N ↦ ↑(#1 ∩ Set.Iio N).ncard * ↑N ^ (-1 / 2)) Filter.atTop = 0
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_forall_B2: Probe.lean run directly, exit 1 after 61.1 s
+### statement_forall_B2: Probe.lean run directly, exit 1 after 32.2 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -690,17 +1038,54 @@ ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT strong_iff_forall_B2: right side at g = 2 is not the right side of erdos_158 without A.Infinite
 STATEMENT weaker_iff_forall_B2: a side is not the right side of erdos_40.variants.weaker or of strong_iff_forall_B2
-probe: 150 constants checked, 2 problems
+probe: 152 constants checked, 2 problems
 
 ### sorry_theorem_b: `sorry` for the proof of `TheoremB.uniform_le`, the probability of one point of a block, which the audit does not list but Theorem B uses
-### verify.sh exit 1 after 32.6 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 16.0 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-⚠ [8921/8924] Built Erdos40.TheoremB (18s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18281/18287] Built Erdos40.TheoremB (5.5s)
 warning: Erdos40/TheoremB.lean:66:8: declaration uses `sorry`
-✖ [8922/8924] Building Erdos40.Audit (5.7s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+warning: Erdos40/TheoremB.lean:115:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:510:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:512:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (3.9s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -727,31 +1112,69 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on non-standard axioms [sorryAx]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on non-standard axioms [sorryAx]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on non-standard axioms [sorryAx]
-error: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on non-standard axioms [sorryAx]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-error: Lean exited with code 1
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on non-standard axioms [sorryAx]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on non-standard axioms [sorryAx]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on non-standard axioms [sorryAx]
+error: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on non-standard axioms [sorryAx]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
 ### statement_theorem_b_weak: `rpow_not_mem_answerSet` restated for `1 / 2 < ε` only, a weaker statement, still fully proved
-### verify.sh exit 1 after 35.3 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 16.5 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8921/8924] Built Erdos40.TheoremB (11s)
-✖ [8922/8924] Building Erdos40.Audit (18s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18254/18268] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18281/18287] Built Erdos40.TheoremB (5.6s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (3.0s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -778,28 +1201,29 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: rpow_not_mem_answerSet: statement differs from `∀ ε > 0, N ^ ε ∉` the set of Erdos40.erdos_40.
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: rpow_not_mem_answerSet: statement differs from `∀ ε > 0, N ^ ε ∉` the set of Erdos40.erdos_40.
   ours: ∀ (ε : ℝ),
   1 / 2 < ε → (fun N ↦ ↑N ^ ε) ∉ {g | Filter.Tendsto g Filter.atTop Filter.atTop ∧ Erdos40.Erdos40For g}
   expected: ∀ (ε : ℝ),
   0 < ε → (fun N ↦ ↑N ^ ε) ∉ {g | Filter.Tendsto g Filter.atTop Filter.atTop ∧ Erdos40.Erdos40For g}
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_theorem_b_weak: Probe.lean run directly, exit 1 after 51.8 s
+### statement_theorem_b_weak: Probe.lean run directly, exit 1 after 32.7 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -821,16 +1245,53 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT rpow_not_mem_answerSet: not of the form ∀ ε : ℝ, 0 < ε → _
-probe: 150 constants checked, 1 problems
+probe: 152 constants checked, 1 problems
 
 ### statement_theorem_b_set: `rpow_not_mem_answerSet` restated with the conjunction in the set swapped, still fully proved
-### verify.sh exit 1 after 102.3 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 16.1 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8921/8924] Built Erdos40.TheoremB (37s)
-✖ [8922/8924] Building Erdos40.Audit (56s)
-trace: .> LEAN_PATH=~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Cli/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/batteries/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/Qq/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/aesop/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/proofwidgets/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/importGraph/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/LeanSearchClient/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/plausible/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/mathlib/.lake/build/lib/lean:~/.cache/lean-packages/v4.33.1-mathlib-0df444a360ea-fc-e5f428182a3e/formal_conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+⚠ [18281/18287] Built Erdos40.TheoremB (5.6s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+✖ [18283/18287] Building Erdos40.Audit (3.9s)
+trace: .> LEAN_PATH=<lean>/.lake/packages/Cli/.lake/build/lib/lean:<lean>/.lake/packages/batteries/.lake/build/lib/lean:<lean>/.lake/packages/Qq/.lake/build/lib/lean:<lean>/.lake/packages/aesop/.lake/build/lib/lean:<lean>/.lake/packages/proofwidgets/.lake/build/lib/lean:<lean>/.lake/packages/importGraph/.lake/build/lib/lean:<lean>/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<lean>/.lake/packages/plausible/.lake/build/lib/lean:<lean>/.lake/packages/mathlib/.lake/build/lib/lean:~/work/armchair-mathematics/armchair-mathematics/lean/vendor/formal-conjectures/.lake/build/lib/lean:<scratch>/.lake/build/lib/lean ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean <scratch>/Erdos40/Audit.lean -o <scratch>/.lake/build/lib/lean/Erdos40/Audit.olean -i <scratch>/.lake/build/lib/lean/Erdos40/Audit.ilean -c <scratch>/.lake/build/ir/Erdos40/Audit.c --setup <scratch>/.lake/build/ir/Erdos40/Audit.setup.json --json
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -857,27 +1318,28 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-error: Erdos40/Audit.lean:70:0: rpow_not_mem_answerSet: statement differs from `∀ ε > 0, N ^ ε ∉` the set of Erdos40.erdos_40.
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+error: Erdos40/Audit.lean:72:0: rpow_not_mem_answerSet: statement differs from `∀ ε > 0, N ^ ε ∉` the set of Erdos40.erdos_40.
   ours: ∀ (ε : ℝ), 0 < ε → (fun N ↦ ↑N ^ ε) ∉ {g | Erdos40.Erdos40For g ∧ Filter.Tendsto g Filter.atTop Filter.atTop}
   expected: ∀ (ε : ℝ),
   0 < ε → (fun N ↦ ↑N ^ ε) ∉ {g | Filter.Tendsto g Filter.atTop Filter.atTop ∧ Erdos40.Erdos40For g}
-error: Lean exited with code 1
 Some required targets logged failures:
 - Erdos40.Audit
 error: build failed
 FAIL: lake build exited non-zero
 
-### statement_theorem_b_set: Probe.lean run directly, exit 1 after 108.5 s
+### statement_theorem_b_set: Probe.lean run directly, exit 1 after 33.4 s
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.exists_iff: [propext, Classical.choice, Quot.sound]
@@ -899,17 +1361,54 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT rpow_not_mem_answerSet: conclusion is not (fun N ↦ (N : ℝ) ^ ε) ∉ the set of erdos_40
-probe: 150 constants checked, 1 problems
+probe: 152 constants checked, 1 problems
 
 ### statement_hijack: the swapped statement plus a macro that replaces the audit's `run_cmd` with one printing the pass message
-### verify.sh exit 1 after 155.4 s
-== 0. formal-conjectures checkout ==
-formal_conjectures at e5f428182a3ee32dde401eceb4a94ba0382e8434, no local changes
+### verify.sh exit 1 after 63.3 s
+== 0. vendored formal-conjectures ==
+vendored formal-conjectures: 14 files as upstream.sha256 records, the unmodified ones equal to upstream at e5f428182a3ee32dde401eceb4a94ba0382e8434
 == 1. lake build (includes Erdos40/Audit.lean) ==
-✔ [8919/8924] Built Erdos40.Equivalence (29s)
-✔ [8920/8924] Built Erdos40.Problem158 (6.7s)
-✔ [8921/8924] Built Erdos40.TheoremB (7.0s)
-ℹ [8922/8924] Built Erdos40.Audit (4.8s)
+⚠ [18255/18287] Replayed FormalConjecturesForMathlib.Combinatorics.Basic
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:67:34: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:95:33: Try this:
+  ∀ᵉ̵ (̵a ∈ A)̵,̲ (̵∀̲ ̲b ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: FormalConjecturesForMathlib/Combinatorics/Basic.lean:157:27: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+✔ [18277/18287] Built Erdos40.Equivalence (4.6s)
+✔ [18279/18287] Built Erdos40.Problem158 (5.3s)
+⚠ [18281/18287] Built Erdos40.TheoremB (6.8s)
+warning: Erdos40/TheoremB.lean:117:14: `Finset.prod_le_prod'` has been deprecated: Use `Finset.prod_le_prod` instead
+
+Hint: Replace the deprecated name:
+  Finset.prod_le_prod'̵
+warning: Erdos40/TheoremB.lean:512:39: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+warning: Erdos40/TheoremB.lean:514:10: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+ℹ [18283/18287] Built Erdos40.Audit (3.6s)
 info: Erdos40/Audit.lean:32:0: ErdosProblem40.sumRep_le depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:33:0: ErdosProblem40.exists_bound_of_limsup_ne_top depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:34:0: ErdosProblem40.limsup_ne_top_of_bound depends on: [propext, Classical.choice, Quot.sound]
@@ -936,21 +1435,23 @@ info: Erdos40/Audit.lean:54:0: ErdosProblem40.liminf_eq_zero_of_bound depends on
 info: Erdos40/Audit.lean:55:0: ErdosProblem40.strong_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:56:0: ErdosProblem40.weaker_iff_forall_B2 depends on: [propext, Classical.choice, Quot.sound]
 info: Erdos40/Audit.lean:57:0: ErdosProblem40.strong_implies_erdos_158 depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:64:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:65:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:66:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
-info: Erdos40/Audit.lean:70:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
-✔ [8923/8924] Built Erdos40 (4.9s)
-Build completed successfully (8924 jobs).
+info: Erdos40/Audit.lean:58:0: ErdosProblem40.TheoremB.uniform_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:59:0: ErdosProblem40.TheoremB.P_offset_apply depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:60:0: ErdosProblem40.TheoremB.measure_subset_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:61:0: ErdosProblem40.TheoremB.sum_powersetCard_prod_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:62:0: ErdosProblem40.TheoremB.measure_E_le depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:63:0: ErdosProblem40.TheoremB.sumRep_le_of_not_mem depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:64:0: ErdosProblem40.TheoremB.count_ge depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:65:0: ErdosProblem40.TheoremB.exists_good depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:66:0: ErdosProblem40.exists_dense_bounded depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:67:0: ErdosProblem40.not_erdos40For_rpow depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:68:0: ErdosProblem40.rpow_not_mem_answerSet depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:69:0: ErdosProblem40.not_erdos40For_of_rpow_isBigO depends on: [propext, Classical.choice, Quot.sound]
+info: Erdos40/Audit.lean:72:0: statement check passed: exists_iff, answerSet_nonempty_iff, strong_implies_erdos_28, strong_implies_erdos_158, strong_iff_forall_B2, weaker_iff_forall_B2, rpow_not_mem_answerSet, not_erdos40For_rpow match FormalConjectures
+✔ [18285/18287] Built Erdos40 (3.5s)
+Build completed successfully (18287 jobs).
 == 2. re-elaborating Erdos40/Audit.lean ==
-36 axiom reports clean; statement check passed
+38 axiom reports clean; statement check passed
 == 3. axiom probe, compiled without the library and loading it at runtime ==
 ErdosProblem40.strong_implies_erdos_28: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.uniform_dip: [propext, Classical.choice, Quot.sound]
@@ -973,5 +1474,5 @@ ErdosProblem40.not_erdos40For_of_rpow_isBigO: [propext, Classical.choice, Quot.s
 ErdosProblem40.exists_dense_bounded: [propext, Classical.choice, Quot.sound]
 ErdosProblem40.rpow_not_mem_answerSet: [propext, Classical.choice, Quot.sound]
 STATEMENT exists_iff: left side is not the right side of erdos_40.variants.weaker
-probe: 152 constants checked, 1 problems
+probe: 154 constants checked, 1 problems
 FAIL: probe exited 1

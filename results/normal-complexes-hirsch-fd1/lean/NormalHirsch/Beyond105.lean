@@ -440,9 +440,27 @@ def NoTri (F G H : Finset (Fin 27)) : Prop :=
   ∀ v ∈ F, ∀ a ∈ F, ∀ b ∈ F, ∀ c ∈ G, v ≠ a → v ≠ b → v ≠ c → a ≠ b → a ≠ c → b ≠ c →
     v ∈ G → a ∈ G → v ∈ H → b ∈ H → c ∈ H → False
 
+/-- `Decidable (p → q)` from its two parts, so the instance below is built without one instance search over the whole implication chain. -/
+def decImp {p q : Prop} (_ : Decidable p) (_ : Decidable q) : Decidable (p → q) := inferInstance
+
+-- Under Lean v4.36.0 one instance search over the whole statement first timed out and then, with the quantifiers given, failed on the chain of eleven implications, so every step is given explicitly.
 instance (F G H : Finset (Fin 27)) : Decidable (NoTri F G H) :=
-  inferInstanceAs (Decidable (∀ v ∈ F, ∀ a ∈ F, ∀ b ∈ F, ∀ c ∈ G, v ≠ a → v ≠ b → v ≠ c → a ≠ b →
-    a ≠ c → b ≠ c → v ∈ G → a ∈ G → v ∈ H → b ∈ H → c ∈ H → False))
+  @Finset.decidableDforallFinset _ F _ fun v _ =>
+    @Finset.decidableDforallFinset _ F _ fun a _ =>
+      @Finset.decidableDforallFinset _ F _ fun b _ =>
+        @Finset.decidableDforallFinset _ G _ fun c _ =>
+          decImp (inferInstance : Decidable (v ≠ a))
+            (decImp (inferInstance : Decidable (v ≠ b))
+            (decImp (inferInstance : Decidable (v ≠ c))
+            (decImp (inferInstance : Decidable (a ≠ b))
+            (decImp (inferInstance : Decidable (a ≠ c))
+            (decImp (inferInstance : Decidable (b ≠ c))
+            (decImp (inferInstance : Decidable (v ∈ G))
+            (decImp (inferInstance : Decidable (a ∈ G))
+            (decImp (inferInstance : Decidable (v ∈ H))
+            (decImp (inferInstance : Decidable (b ∈ H))
+            (decImp (inferInstance : Decidable (c ∈ H))
+            ((inferInstance : Decidable False))))))))))))
 
 /-- `NoTri` for every triple of facets that pairwise share at least two vertices. -/
 theorem chain_noTri_bool : chainList.all (fun F => chainList.all (fun G =>

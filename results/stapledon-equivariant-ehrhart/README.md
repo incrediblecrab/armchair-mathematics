@@ -79,7 +79,7 @@ Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). **It is full.** It states Conjecture 12.2 from Stapledon's own definitions and proves it false with the witness above. Nothing in the chain from the polytope to the conclusion is left to computation outside Lean.
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). **It is full.** It states Conjecture 12.2 from Stapledon's own definitions and proves it false with the witness above. Nothing in the chain from the polytope to the conclusion is left to computation outside Lean.
 
 **The statement.** `StapledonEhrhart/Statement.lean` defines `Conjecture122 : Prop`.
 - The lattice M′ is ℤ^ι for a finite type ι, and G is any finite group acting through a homomorphism ρ : G →* `Matrix ι ι ℤ`.

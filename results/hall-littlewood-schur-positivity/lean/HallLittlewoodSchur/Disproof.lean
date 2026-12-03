@@ -54,14 +54,12 @@ theorem not_stanleyConjecture : ¬ StanleyConjecture := by
     ring
   rw [Finset.sum_congr rfl h2, ← map_sum] at h1
   have h3 := IsFractionRing.injective (Poly 6) (RatFn 6) h1
-  have h4 : (coeff (Finsupp.equivFunOnFinite.symm m0)
-      (alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j)))).coeff 11 =
-      (coeff (Finsupp.equivFunOnFinite.symm m0) (∑ μ ∈ c.support,
-        C ((c μ).map (Nat.castRingHom ℤ)) * alt (xpow (μ + δ 6)))).coeff 11 := by rw [h3]
+  have h4 : ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ((∑ μ ∈ c.support,
+        C ((c μ).map (Nat.castRingHom ℤ)) * alt (xpow (μ + δ 6))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 := by rw [h3]
   rw [coeff_target, coeff_sum, Polynomial.finsetSum_coeff] at h4
   have hterm : ∀ μ ∈ c.support,
-      (coeff (Finsupp.equivFunOnFinite.symm m0)
-        (C ((c μ).map (Nat.castRingHom ℤ)) * alt (xpow (μ + δ 6)))).coeff 11 =
+      ((C ((c μ).map (Nat.castRingHom ℤ)) * alt (xpow (μ + δ 6))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
       if mu0 = μ then (((c μ).coeff 11 : ℕ) : ℤ) else 0 := by
     intro μ hμ
     rw [coeff_C_mul, xpow_eq_monomial, coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm,

@@ -1,21 +1,23 @@
 {
-  "date": "2026-11-01T18:20:03-05:00",
-  "lean": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
-  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "date": "2026-12-03T16:21:42+00:00",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
   "formal_conjectures": "e5f428182a3ee32dde401eceb4a94ba0382e8434",
+  "run": "https://github.com/incrediblecrab/armchair-mathematics/actions/runs/47148733730",
   "sources_sha256": {
-    "lakefile.toml": "54fd32d7d6c684cff2ae165eb989db5313836496c391db43f7fa93b32767040a",
-    "lake-manifest.json": "01e5bca58f81ad577f319d889b790ad0f49c8d14ff0e11bc95426a7468e17bb4",
-    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile.toml": "02183f1435049e48168f87aa8781379c577e3b24408cf6debe5d3fd3502cf1c0",
+    "lake-manifest.json": "06809456509999d2d2a81fb69f7c9cdfb52b06ee3e9003c9f4e666bca69ce0e2",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "Erdos40.lean": "839be8b3ea2753c7e4d5348dde43069e77f98c2834da08d16f257e19cd57a085",
     "Probe.lean": "7596b6ffa4f5a7258bd01f9e2816a3302a29f0b6f9f41922689bb78ed008cb00",
-    "verify.sh": "aa4a21f6d118acd1196d1dc0f5e98af7f28b8536d65f33fadaa291d8f8c37756",
+    "verify.sh": "ed13915f1acc2775823af1b47461642403d759bdcb78cec8ee7a8ddc93bacda9",
     "Erdos40/Basic.lean": "c0d71af1f9d181ae41c76dad29299f09ec3f823fdde0699e73c4c704ff239a24",
     "Erdos40/Equivalence.lean": "e76bf76e8c99abd2297758de27616def78d6d0529f2645662cf82b8d7fd95bfb",
     "Erdos40/Problem158.lean": "47931037ef3e905d33ea323a320af8ddf452e94c740125a6884a36d070ca3d29",
-    "Erdos40/TheoremB.lean": "6ad5464619969d42ca1709655b2594d1acf194c29a00fceef65e1aca3fc2a107",
-    "Erdos40/Audit.lean": "7e82d69bb205aa44747a3c206eefd58ac717c441b0f1788df387169fb951d150",
-    "plants.py": "c70f8aa689f914a642f0bb306f499971e8e5bd95059f85a8bab77209ad794729"
+    "Erdos40/TheoremB.lean": "1ea068638f186835954821b148e604eeab67e9b695b3d5ef92545cfe326ac714",
+    "Erdos40/Audit.lean": "1c6ced69edfeebfdf3dd9c203adf3d4274645df4a6cab6e2cc049e3a220d583e",
+    "../../../lean/vendor/formal-conjectures/upstream.sha256": "3ce276321f1114bf216ee22b256b4c65d48b0c6ab77e53259e9abc42c380f472",
+    "plants.py": "de5c1d908c49204533aedc3ab2bd9aab120361824fbafa361e76e2811daca942"
   },
   "timeout_seconds": 1800,
   "cases": [
@@ -29,33 +31,33 @@
       "step": null,
       "fail_line": null,
       "message_found": true,
-      "seconds": 121.8,
+      "seconds": 89.3,
       "ok": true
     },
     {
       "name": "pin",
-      "planted": "lakefile.toml pins a different formal-conjectures commit",
+      "planted": "the vendored formal-conjectures' upstream.sha256 names a different commit",
       "expect_exit": 1,
       "expect_step": 0,
-      "expect_message": "lakefile.toml pins 0000000000000000000000000000000000000000",
+      "expect_message": "is not upstream's at 0000000000000000000000000000000000000000",
       "exit": 1,
       "step": 0,
-      "fail_line": "FAIL: formal_conjectures is at e5f428182a3ee32dde401eceb4a94ba0382e8434, lakefile.toml pins 0000000000000000000000000000000000000000",
+      "fail_line": "FAIL: vendored LICENSE is not upstream's at 0000000000000000000000000000000000000000",
       "message_found": true,
-      "seconds": 0.0,
+      "seconds": 0.1,
       "ok": true
     },
     {
       "name": "fc_edited",
-      "planted": "a comment appended to formal-conjectures' 40.lean",
+      "planted": "a comment appended to the vendored formal-conjectures' 40.lean",
       "expect_exit": 1,
       "expect_step": 0,
-      "expect_message": "formal_conjectures has local changes",
+      "expect_message": "vendored formal-conjectures has local changes: FormalConjectures/ErdosProblems/40.lean",
       "exit": 1,
       "step": 0,
-      "fail_line": "FAIL: formal_conjectures has local changes",
+      "fail_line": "FAIL: vendored formal-conjectures has local changes: FormalConjectures/ErdosProblems/40.lean",
       "message_found": true,
-      "seconds": 0.3,
+      "seconds": 0.2,
       "ok": true
     },
     {
@@ -68,7 +70,7 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 38.7,
+      "seconds": 29.3,
       "ok": true
     },
     {
@@ -81,7 +83,7 @@
       "step": 3,
       "fail_line": "FAIL: probe exited 1",
       "message_found": true,
-      "seconds": 78.8,
+      "seconds": 69.9,
       "ok": true
     },
     {
@@ -94,7 +96,7 @@
       "step": 3,
       "fail_line": "FAIL: probe exited 1",
       "message_found": true,
-      "seconds": 91.2,
+      "seconds": 72.3,
       "ok": true
     },
     {
@@ -107,7 +109,7 @@
       "step": 4,
       "fail_line": "FAIL: leanchecker rejected Erdos40.Equivalence",
       "message_found": true,
-      "seconds": 125.0,
+      "seconds": 90.1,
       "ok": true
     },
     {
@@ -120,12 +122,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 36.0,
+      "seconds": 23.7,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT exists_iff: left side is not the right side of erdos_40.variants.weaker",
         "message_found": true,
-        "seconds": 38.2
+        "seconds": 36.8
       },
       "ok": true
     },
@@ -139,12 +141,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 38.7,
+      "seconds": 24.0,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT exists_iff: right side is not Erdos40For (fun _ ↦ 1)",
         "message_found": true,
-        "seconds": 39.1
+        "seconds": 35.1
       },
       "ok": true
     },
@@ -158,12 +160,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 32.2,
+      "seconds": 15.6,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT strong_implies_erdos_158: conclusion is not the right side of erdos_158",
         "message_found": true,
-        "seconds": 45.9
+        "seconds": 33.7
       },
       "ok": true
     },
@@ -177,12 +179,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 38.5,
+      "seconds": 15.4,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT strong_iff_forall_B2: right side at g = 2 is not the right side of erdos_158 without A.Infinite",
         "message_found": true,
-        "seconds": 61.1
+        "seconds": 32.2
       },
       "ok": true
     },
@@ -196,7 +198,7 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 32.6,
+      "seconds": 16.0,
       "ok": true
     },
     {
@@ -209,12 +211,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 35.3,
+      "seconds": 16.5,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT rpow_not_mem_answerSet: not of the form ∀ ε : ℝ, 0 < ε → _",
         "message_found": true,
-        "seconds": 51.8
+        "seconds": 32.7
       },
       "ok": true
     },
@@ -228,12 +230,12 @@
       "step": 1,
       "fail_line": "FAIL: lake build exited non-zero",
       "message_found": true,
-      "seconds": 102.3,
+      "seconds": 16.1,
       "probe": {
         "exit": 1,
         "expect_message": "STATEMENT rpow_not_mem_answerSet: conclusion is not (fun N ↦ (N : ℝ) ^ ε) ∉ the set of erdos_40",
         "message_found": true,
-        "seconds": 108.5
+        "seconds": 33.4
       },
       "ok": true
     },
@@ -247,7 +249,7 @@
       "step": 3,
       "fail_line": "FAIL: probe exited 1",
       "message_found": true,
-      "seconds": 155.4,
+      "seconds": 63.3,
       "ok": true
     }
   ],

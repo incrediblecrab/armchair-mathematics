@@ -43,7 +43,7 @@ An exact SAT search (`src/sat_search.py` and `src/sat_search_long.py`, run on sa
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `GanTanHuang/General.lean` states Conjecture 1.7 as a `Prop`: a `SimpleGraph` on `Fin n`, `Connected`, θ₊ as the number of vertices with `degree ≥ d`, the threshold over ℚ with the floor as printed, and a path on k+1 vertices as a `Walk` with `IsPath` and `length = k`. It proves:
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `GanTanHuang/General.lean` states Conjecture 1.7 as a `Prop`: a `SimpleGraph` on `Fin n`, `Connected`, θ₊ as the number of vertices with `degree ≥ d`, the threshold over ℚ with the floor as printed, and a path on k+1 vertices as a `Walk` with `IsPath` and `length = k`. It proves:
 
 - `not_conjecture17At`: the conjecture fails for every k ≥ 9.
 - `counterexample_all_d`: K_{⌊(k−1)/2⌋, d} works for every d ≥ k.

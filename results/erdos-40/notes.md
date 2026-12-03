@@ -4,7 +4,7 @@ Erdős problem 40 is open, and nothing here solves it. These notes prove two red
 
 Each claim carries one of four labels:
 
-* **[Lean]**: proved in `lean/`, about the definitions of formal-conjectures at the commit pinned in `lean/lakefile.toml`, with the checks of §8.
+* **[Lean]**: proved in `lean/`, about the definitions of formal-conjectures at the pinned commit, whose files the repository vendors in `lean/vendor/formal-conjectures` at its root, with the checks of §8.
 * **[written]**: a complete written proof in this file, not machine-checked.
 * **[source]**: quoted from a source listed in §9, with the quotation checked mechanically against the fetched text.
 * **[computation]**: a finite computation. No finite computation decides the questions here, so these are illustrative.
@@ -98,7 +98,7 @@ theorem erdos_40 :
     {g : ℕ → ℝ | Tendsto g atTop atTop ∧ Erdos40For g} = erdos_40.answer := by
 ```
 
-The new commit's `lake-manifest.json` pins the same Mathlib revision as `lean/lake-manifest.json`. The pin has not been moved, and everything §8 records was checked against the pinned commit and holds for it.
+The new commit's `lake-manifest.json` pins the same Mathlib revision as the pin's. The pin has not been moved: the vendored files are the pin's, and everything §8 records was checked against them and holds for them.
 
 *Whether the results still match the new statements* [written]. No machine checked this: nothing in `lean/` was built against the new commit. From the diff and `lean/Erdos40/Audit.lean`: the definitions the theorems use, `Erdos40For`, `B2`, `sumRep` and the statement of `erdos_28`, are unchanged, and so is the set on the left of `erdos_40`, against which `answerSet_nonempty_iff` and `rpow_not_mem_answerSet` are compared. The new statements of `erdos_40.variants.weaker` and `erdos_158` are, as text, the right sides of the old ones, and those right sides are what `exists_iff`, `weaker_iff_forall_B2`, `strong_implies_erdos_158` and `strong_iff_forall_B2` are compared with. So the theorems here should still say what the new statements say. The audit as written would not confirm it: it takes those right sides with `iff?`, which fails on a statement that is no longer an `↔`, so `lake build`, and with it `verify.sh`, would fail at the audit until the comparison takes the whole statement instead. None of the theorems here mentions `erdos_40.answer`.
 
@@ -391,28 +391,28 @@ A negative answer for any one $g$ empties $\mathcal{G}$. A positive answer for a
 
 *The Lean proofs.* `lean/verify.sh` runs five steps and stops at the first failure.
 
-0. The formal-conjectures checkout is the commit pinned in `lean/lakefile.toml`, with no local changes. The statement checks compare against formal-conjectures as built here, so this comes first.
+0. The vendored formal-conjectures files are the ones its `upstream.sha256` records, with no Lean file unlisted, and each file not marked modified is byte for byte upstream's at the commit `upstream.sha256` names, which this step downloads to compare. The statement checks compare against formal-conjectures as built here, so this comes first.
 1. `lake build`, which includes `lean/Erdos40/Audit.lean`. There, `#assert_axioms` fails the build if a listed theorem depends, transitively, on any axiom outside `propext`, `Classical.choice` and `Quot.sound`, `sorryAx` included; and a `run_cmd` block compares eight statements, as `Expr`s, with the formal-conjectures declarations they are meant to match.
 2. Re-elaborates `Audit.lean` and requires one clean axiom report per listed theorem and the statement check's pass message.
 3. Runs `lean/Probe.lean`, which imports only `Lean` and loads the compiled modules at runtime, so nothing they define can change how it runs. It checks the axioms of every constant the four modules add, auxiliary ones included, requires the main theorems to exist, and repeats the statement comparisons.
 4. Replays `Erdos40.Basic`, `Erdos40.Equivalence`, `Erdos40.Problem158` and `Erdos40.TheoremB` through the kernel with `leanchecker`, one module per call, in a separate process.
 
-The last committed run, from `results/lean_verify.log`:
+`lean.yml` runs this script and the planted defects below on GitHub Actions, through the `lean` and `plants` stages of `scripts/reproduce.sh`, and the records in `results/` are that job's output. The last committed run, from `results/lean_verify.log`:
 
 <!-- generated: lean_summary -->
-Run on November 1, 2026 at 17:44:04 (UTC−05:00) with Lean 4.33.1 on Darwin arm64: `verify.sh` exited 0. All 36 listed theorems depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; the statements of `exists_iff`, `answerSet_nonempty_iff`, `strong_implies_erdos_28`, `strong_implies_erdos_158`, `strong_iff_forall_B2`, `weaker_iff_forall_B2`, `rpow_not_mem_answerSet`, `not_erdos40For_rpow` match formal-conjectures at the pin; the probe checked 150 constants and found 0 problems; and the kernel replayed `Erdos40.Basic`, `Erdos40.Equivalence`, `Erdos40.Problem158` and `Erdos40.TheoremB`. Wall time 197.56 s; maximum resident set size 6,201,802,752 bytes, as `/usr/bin/time -l` reports it.
+Run on December 3, 2026 at 16:19:33 (UTC+00:00) with Lean 4.36.0 on GitHub Actions, run https://github.com/incrediblecrab/armchair-mathematics/actions/runs/47148733730, on Linux x86_64: `verify.sh` exited 0. All 38 listed theorems depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; the statements of `exists_iff`, `answerSet_nonempty_iff`, `strong_implies_erdos_28`, `strong_implies_erdos_158`, `strong_iff_forall_B2`, `weaker_iff_forall_B2`, `rpow_not_mem_answerSet`, `not_erdos40For_rpow` match formal-conjectures at the pin; the probe checked 152 constants and found 0 problems; and the kernel replayed `Erdos40.Basic`, `Erdos40.Equivalence`, `Erdos40.Problem158` and `Erdos40.TheoremB`. Wall time 128.14 s; maximum resident set size 9,484,396 kbytes, as `/usr/bin/time -v` reports it. This run supersedes the local run of November 1, 2026 at 17:44:04 (UTC−05:00) with Lean 4.33.1 on Darwin arm64, which built formal-conjectures from a checkout of the pin and whose log is kept as `results/lean_verify-2026-11-01.log`.
 <!-- end generated -->
 
-*Planted defects.* `lean/plants.py` tests `verify.sh`. For each case it copies the project to a scratch directory, links the built packages (a private copy of formal-conjectures for the two cases that alter it), applies one defect, and runs `verify.sh` there. A case passes only if `verify.sh` exits 1 at the expected step with the expected message; the control, an unmodified copy, must exit 0 and print `PASS:`. The six statement cases also run the probe alone and require it to catch the change. `results/lean_plants.json` records each case, with the hashes of the sources it tested.
+*Planted defects.* `lean/plants.py` tests `verify.sh`. For each case it copies the project to a scratch directory, links the built packages and the vendored formal-conjectures (a private copy of it for the two cases that alter it), applies one defect, and runs `verify.sh` there. A case passes only if `verify.sh` exits 1 at the expected step with the expected message; the control, an unmodified copy, must exit 0 and print `PASS:`. The six statement cases also run the probe alone and require it to catch the change. `results/lean_plants.json` records each case, with the hashes of the sources it tested.
 
 <!-- generated: plants_table -->
-Run on November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1 on macOS-27.2-arm64-arm-64bit-Mach-O: 15 of 15 cases behaved as expected.
+Run on December 3, 2026 at 16:21:42 (UTC+00:00) with Lean 4.36.0 on GitHub Actions, run https://github.com/incrediblecrab/armchair-mathematics/actions/runs/47148733730, on Linux-7.0.0-1020-azure-x86_64-with-glibc2.43: 15 of 15 cases behaved as expected. This run supersedes the local run of November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1, kept as `results/lean_plants-2026-11-01.json` and its `.log`.
 
 | case | planted | expected | observed | probe alone |
 |---|---|---|---|---|
 | `control` | nothing: an unmodified copy | exit 0 | exit 0 |  |
-| `pin` | lakefile.toml pins a different formal-conjectures commit | exit 1 at step 0 | exit 1 at step 0 |  |
-| `fc_edited` | a comment appended to formal-conjectures' 40.lean | exit 1 at step 0 | exit 1 at step 0 |  |
+| `pin` | the vendored formal-conjectures' upstream.sha256 names a different commit | exit 1 at step 0 | exit 1 at step 0 |  |
+| `fc_edited` | a comment appended to the vendored formal-conjectures' 40.lean | exit 1 at step 0 | exit 1 at step 0 |  |
 | `sorry_listed` | `sorry` for the proof of `sumRep_le`, which the audit lists | exit 1 at step 1 | exit 1 at step 1 |  |
 | `sorry_unlisted` | a new theorem proved by `sorry`, not listed in the audit | exit 1 at step 3 | exit 1 at step 3 |  |
 | `axiom_unlisted` | a new axiom and a theorem that uses it, not listed in the audit | exit 1 at step 3 | exit 1 at step 3 |  |
@@ -434,20 +434,20 @@ Run on November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1 on macOS-27.2
 <!-- generated: lean_env -->
 | component | revision | requested as |
 |---|---|---|
-| Lean | `leanprover/lean4:v4.33.1` | `lean/lean-toolchain` |
-| formal_conjectures | `e5f428182a3ee32dde401eceb4a94ba0382e8434` | `e5f428182a3ee32dde401eceb4a94ba0382e8434` |
-| mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` | `v4.33.1` |
-| plausible | `b7eb3304aeae834b12dda98993a37f6a41f6f0bb` | `main` |
-| LeanSearchClient | `5f4d51b81cbd3f6b32b156bfad9056621a040404` | `main` |
-| importGraph | `16f02aa7642864af59f1ff0e384a015994db9118` | `main` |
-| proofwidgets | `4be2e3d5087eeb272cf5a8853b8f9dd025ef5957` | `main` |
-| aesop | `3448c0bcc5ce01b2d1546e483ec3620e32df3d0e` | `master` |
-| Qq | `92c15be17b7caf78c2ad767ec40f89052d908d81` | `master` |
-| batteries | `4488d40d070b9700d4d5a6aa342f0d40c31b2a2d` | `main` |
-| Cli | `6130a47896ce867c6a4a55373441e59e565bad0f` | `v4.33.0` |
+| Lean | `leanprover/lean4:v4.36.0` | `lean/lean-toolchain` |
+| mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` | `v4.36.0` |
+| formal_conjectures | vendored from `e5f428182a3ee32dde401eceb4a94ba0382e8434` | `../../../lean/vendor/formal-conjectures` |
+| plausible | `054b228ce0ac61d767c6e71ba73a24728f191b72` | `main` |
+| LeanSearchClient | `4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9` | `main` |
+| importGraph | `8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0` | `main` |
+| proofwidgets | `2f0f3520daeac2d9310ff25b7a877a0e5cdaa203` | `main` |
+| aesop | `66ff77cf0c4c898799e4b94d14db55f7a02d0c5a` | `master` |
+| Qq | `ff055a2fcc835935e0ae607339b455a5f5896b4b` | `master` |
+| batteries | `b4b25a3886a16daacaf6615c2eea7170a6e8f458` | `main` |
+| Cli | `50810f72af7618bee62fe9800dc26e806c188703` | `v4.36.0` |
 <!-- end generated -->
 
-`lean/lake-manifest.json` is committed, so these revisions are fixed. A fresh clone has not been tested here: `lake build` fetches the packages the manifest pins, and Mathlib's `lake exe cache get` downloads its compiled files instead of rebuilding them.
+`lean/lake-manifest.json` is committed, so these revisions are fixed. The run above started from a fresh checkout: `lake build` fetched the packages the manifest pins, and Mathlib's `lake exe cache get` downloaded its compiled files instead of rebuilding them.
 
 *What is trusted.* The kernel replay covers this project's four modules, not their imports: `leanchecker` ran without `--fresh`, so Mathlib and formal-conjectures are trusted as compiled at the pin. The informal-to-formal correspondence of §1.2 is argued, not machine-checked, and the Lean statements are checked against formal-conjectures' statements, not against the site's. The explicit constants of Theorem B in §4.2, the two readings of $\gg$, and the remarks on `erdos_158` in §3 are written proofs. Theorem B and its Corollary are machine-checked by the proof of §4.1.
 
@@ -459,7 +459,7 @@ Read, and checked mechanically where quoted (`refs/README.md` says which claim e
 
 * erdosproblems.com: the pages of problems 28, 39, 40, 158 and 1191, the LaTeX view of problem 40, and the discussion threads of problems 28, 40 and 158, fetched September 23, 2026 and again on November 2, 2026, when the quotations were rechecked; and the owner's blog post announcing that the site no longer shows statuses. The site is maintained by Thomas Bloom.
 * teorth/erdosproblems, the site's companion repository: `data/problems.yaml` on its main branch, for the statuses of problems 40 and 1191.
-* formal-conjectures at `e5f428182a3ee32dde401eceb4a94ba0382e8434`: `ErdosProblems/28.lean`, `40.lean`, `158.lean` and `Combinatorics/Additive/Convolution.lean`.
+* formal-conjectures at `e5f428182a3ee32dde401eceb4a94ba0382e8434`: `ErdosProblems/28.lean`, `40.lean`, `158.lean` and `Combinatorics/Additive/Convolution.lean`, and its `lake-manifest.json`.
 * formal-conjectures' main branch at `7bdc4a42f24c0316f81c73b26121794b2bed96a3`, read on November 2, 2026: the same four files, `ErdosProblems/1191.lean` and `lake-manifest.json`, and GitHub's lists of the commits to the files of problems 40, 158 and 1191.
 * J. Pliego, *On the Erdős-Turán Conjecture and the growth of $B_{2}[g]$ sequences*, [arXiv:2405.04154](https://arxiv.org/abs/2405.04154) (v1, May 7, 2024; the only version, with no journal reference).
 * J. Cilleruelo, *Probabilistic constructions of B2[g] sequences*, preprint dated June 3, 2008, from the author's page at the Universidad Autónoma de Madrid.

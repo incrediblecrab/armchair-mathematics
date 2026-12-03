@@ -8,7 +8,7 @@
 |---|---|
 | `site_*`, `thread_*`, `bib_*`, `blog_9.html` | the problem pages, the threads of §1 and §6, the problem's two sources, the status change |
 | `teorth_problems.yaml` | the statuses of §1.1 and §3 |
-| `fc_*.lean` | the excerpts of §1.2 and §3, at the pin |
+| `fc_*` | §1.2 and §3 at the pin, and its Mathlib revision |
 | `fchead_*` | formal-conjectures' main branch and its commit lists, §1.2 and §3 |
 | `pliego_*`, `arxiv_*`, `cilleruelo_*`, `obryant_*`, `zenodo_*` | the papers of §3, §4 and §6; `obryant_*.tex` has the reviews the PDF omits |
 | `oeis_A005282.txt`, `b005282.txt` | the known answer in §6 |

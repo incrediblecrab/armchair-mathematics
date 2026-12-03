@@ -1,7 +1,7 @@
 name: Lean proofs
 on:
   push:
-    paths: [lean/**, results/*/lean/**, results/*/lean-pnt/**, .github/workflows/lean.yml]
+    paths: [lean/**, results/*/lean/**, results/*/lean-pnt/**, results/erdos-40/scripts/reproduce.sh, .github/workflows/lean.yml]
   pull_request:
   workflow_dispatch:
 # On a problem branch a newer push cancels its older, still-running build; on main every run completes.
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   lean:
-    name: Build every problem's Lean (Lean v4.33.1, shared Mathlib)
+    name: Build every problem's Lean (Lean v4.36.0, shared Mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -33,7 +33,41 @@ jobs:
         run: |
           lake env lean ../results/caiolo-ferroni-hoster-ai-rediscovery/lean/CaioloFerroniHoster.lean 2>&1 | tee "$RUNNER_TEMP/cfh.txt"
           grep -q "'caiolo_ferroni_hoster_7_3_false' depends on axioms: \[propext, Classical.choice, Quot.sound\]" "$RUNNER_TEMP/cfh.txt"
-          ! grep -q "declaration uses 'sorry'" "$RUNNER_TEMP/cfh.txt"
+          ! grep -qE "declaration uses [\`']sorry" "$RUNNER_TEMP/cfh.txt"
+  erdos-40:
+    name: Erdős 40 verify.sh and its planted defects, which write the records in results/erdos-40/results
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: results/erdos-40/lean
+          build: false
+          test: false
+          lint: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GNU time, which the lean stage reads wall time and memory from, and the Python packages reproduce.sh requires
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q time
+          python3 -m pip install numpy mpmath
+      - name: The lean and plants stages of scripts/reproduce.sh (verify.sh, then every planted defect)
+        env:
+          PY: python3
+        run: bash results/erdos-40/scripts/reproduce.sh lean plants
+      - name: Keep the records for committing to results/erdos-40/results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: erdos-40-lean-records
+          path: |
+            results/erdos-40/results/lean_verify.log
+            results/erdos-40/results/lean_plants.json
+            results/erdos-40/results/lean_plants.log
+          if-no-files-found: ignore
+          retention-days: 90
   lean-pnt:
     name: Erdős 200 without the PNT hypothesis (PrimeNumberTheoremAnd, Lean v4.32.2)
     runs-on: ubuntu-latest

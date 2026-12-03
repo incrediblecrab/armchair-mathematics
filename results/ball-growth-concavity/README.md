@@ -46,7 +46,7 @@ Gate output on GitHub Actions (December 2, 2026): 11 of 11 checks passed.
 
 ## Lean
 
-`lean/` is a Lake project on the repository's pin (Lean v4.33.1, Mathlib 0df444a360ea). `BallGrowth/Question69.lean` states the question in its "in other words" form. `ball S n` is the set of products of at most n elements of S, and `ExpGrowth S` asks for some c > 1 with cⁿ ≤ |B_n| for every n. That is at least as strong as any usual definition of exponential growth, so the hypothesis is not weakened. `Question69` says that for every group G with a finite symmetric generating set S of exponential growth, ln |B_{2n}| + ln |B_{2n+4}| ≤ 2 ln |B_{2n+2}| for every n ≥ 0.
+`lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). `BallGrowth/Question69.lean` states the question in its "in other words" form. `ball S n` is the set of products of at most n elements of S, and `ExpGrowth S` asks for some c > 1 with cⁿ ≤ |B_n| for every n. That is at least as strong as any usual definition of exponential growth, so the hypothesis is not weakened. `Question69` says that for every group G with a finite symmetric generating set S of exponential growth, ln |B_{2n}| + ln |B_{2n+4}| ≤ 2 ln |B_{2n+2}| for every n ≥ 0.
 
 The group is Mathlib's free product `Monoid.CoprodI` of `Multiplicative (ZMod 3)` and `Multiplicative (ZMod 5)`, so no model of the free product has to be trusted. S is {x, x⁻¹, y, y⁻¹}, where x⁻¹ = x² and y⁻¹ = y⁴. The proof goes through Mathlib's reduced words (`Word.equiv`):
 

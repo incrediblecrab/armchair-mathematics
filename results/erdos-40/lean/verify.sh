@@ -6,32 +6,37 @@ cd "$(dirname "$0")"
 export PATH="$HOME/.elan/bin:$PATH"
 command -v lake >/dev/null || { echo "FAIL: lake not on PATH (install elan)"; exit 1; }
 
-EXPECTED_AXIOM_LINES=36
+EXPECTED_AXIOM_LINES=38
 MODULES="Erdos40.Basic Erdos40.Equivalence Erdos40.Problem158 Erdos40.TheoremB"
 fail() { echo "FAIL: $*"; exit 1; }
 
-echo "== 0. formal-conjectures checkout =="
-# The statement check in step 1 compares against formal-conjectures as built here, so that checkout must be the pinned commit with no local edits.
-pin=$(sed -n 's/^rev = "\([0-9a-f]\{40\}\)"$/\1/p' lakefile.toml)
-[ -n "$pin" ] || fail "no 40-hex rev in lakefile.toml"
-fc=.lake/packages/formal_conjectures
-if [ -d "$fc" ]; then
-  head=$(git -C "$fc" rev-parse HEAD) || fail "cannot read the formal_conjectures commit"
-  [ "$head" = "$pin" ] || fail "formal_conjectures is at $head, lakefile.toml pins $pin"
-  dirty=$(git -C "$fc" status --porcelain --untracked-files=all) || fail "cannot read formal_conjectures status"
-  [ -z "$dirty" ] || { echo "$dirty"; fail "formal_conjectures has local changes"; }
-  echo "formal_conjectures at $pin, no local changes"
-else
-  echo "formal_conjectures not fetched yet; lake build fetches the pinned commit, and step 0 runs again after it"
-fi
+echo "== 0. vendored formal-conjectures =="
+# The statement check in step 1 compares against formal-conjectures as vendored in this repository. Its files must be the ones upstream.sha256 records, none unlisted, and each file not marked modified must equal upstream's at the commit that upstream.sha256 names.
+fc=$(sed -n 's/^path = "\(.*\)"$/\1/p' lakefile.toml)
+[ -n "$fc" ] && [ -d "$fc" ] || fail "lakefile.toml names no vendored formal-conjectures directory"
+list="$fc/upstream.sha256"
+[ -f "$list" ] || fail "no upstream.sha256 in the vendored formal-conjectures"
+pin=$(sed -n 's/^# google-deepmind\/formal-conjectures \([0-9a-f]\{40\}\)$/\1/p' "$list")
+[ -n "$pin" ] || fail "upstream.sha256 names no 40-hex formal-conjectures commit"
+sha() { if command -v sha256sum >/dev/null; then sha256sum "$@" | cut -d' ' -f1; else shasum -a 256 "$@" | cut -d' ' -f1; fi; }
+listed=$(grep -v '^#' "$list" | awk '{print $2}' | sort)
+present=$(cd "$fc" && find . -name '*.lean' -not -path './.lake/*' | sed 's|^\./||' | sort)
+unlisted=$(comm -13 <(echo "$listed") <(echo "$present"))
+[ -z "$unlisted" ] || fail "vendored formal-conjectures has files upstream.sha256 does not list: $unlisted"
+nfiles=0
+while read -r h f mark; do
+  [ -f "$fc/$f" ] || fail "vendored formal-conjectures lacks $f"
+  [ "$(sha "$fc/$f")" = "$h" ] || fail "vendored formal-conjectures has local changes: $f"
+  if [ "$mark" != modified ]; then
+    up=$(curl -sfL --retry 3 "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/$pin/$f" | sha)
+    [ "$up" = "$h" ] || fail "vendored $f is not upstream's at $pin"
+  fi
+  nfiles=$((nfiles + 1))
+done < <(grep -v '^#' "$list")
+echo "vendored formal-conjectures: $nfiles files as upstream.sha256 records, the unmodified ones equal to upstream at $pin"
 
 echo "== 1. lake build (includes Erdos40/Audit.lean) =="
 lake build || fail "lake build exited non-zero"
-if [ -z "${head:-}" ]; then
-  head=$(git -C "$fc" rev-parse HEAD) || fail "cannot read the formal_conjectures commit"
-  [ "$head" = "$pin" ] || fail "formal_conjectures is at $head, lakefile.toml pins $pin"
-  [ -z "$(git -C "$fc" status --porcelain --untracked-files=all)" ] || fail "formal_conjectures has local changes"
-fi
 
 echo "== 2. re-elaborating Erdos40/Audit.lean =="
 out=$(lake env lean Erdos40/Audit.lean 2>&1) || { echo "$out"; fail "Audit.lean did not elaborate"; }

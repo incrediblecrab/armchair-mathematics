@@ -48,7 +48,7 @@ abbrev Ω := (i : ℕ × ℕ) → Fin (len d i.1)
 
 /-- The offsets are independent and uniform. -/
 noncomputable def P : Measure (Ω d) :=
-  Measure.infinitePi fun i : ℕ × ℕ ↦ (PMF.uniformOfFintype (Fin (len d i.1))).toMeasure
+  Measure.infinitePi fun i : ℕ × ℕ ↦ ProbabilityTheory.uniformOn (Set.univ : Set (Fin (len d i.1)))
 
 instance : IsProbabilityMeasure (P d) := by unfold P; infer_instance
 
@@ -64,11 +64,29 @@ theorem coe_p (x : ℕ) : (p d x : ℝ≥0∞) = ((len d (level d x) : ℝ≥0�
   rw [p, ENNReal.coe_inv (by exact_mod_cast NeZero.ne _), ENNReal.coe_natCast]
 
 theorem uniform_le (n : ℕ) [NeZero n] (t : Set (Fin n)) (ht : t.Subsingleton) :
-    (PMF.uniformOfFintype (Fin n)).toMeasure t ≤ (n : ℝ≥0∞)⁻¹ := by
+    ProbabilityTheory.uniformOn (Set.univ : Set (Fin n)) t ≤ (n : ℝ≥0∞)⁻¹ := by
   rcases ht.eq_empty_or_singleton with rfl | ⟨a, rfl⟩
   · simp
-  · rw [PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton a), PMF.uniformOfFintype_apply,
-      Fintype.card_fin]
+  · rw [ProbabilityTheory.uniformOn_univ, Measure.count_singleton, Fintype.card_fin, one_div]
+
+/-- The measure of each block's offset is the uniform probability measure: a set `s` of offsets has probability `|s| / |Fin n|`. Until Lean v4.36.0 `P` was built from `PMF.uniformOfFintype`, which Mathlib then removed; this is the same measure. -/
+theorem uniform_apply (n : ℕ) [NeZero n] (s : Set (Fin n)) [DecidablePred (· ∈ s)] :
+    ProbabilityTheory.uniformOn (Set.univ : Set (Fin n)) s =
+      (Fintype.card s : ℝ≥0∞) / (Fintype.card (Fin n) : ℝ≥0∞) := by
+  rw [ProbabilityTheory.uniformOn_univ, ← Set.toFinset_card s, ← Measure.count_apply_finset,
+    Set.coe_toFinset]
+
+/-- Under `P` the offset chosen in block `i` lies in a set `s` of offsets with probability `|s| / |Fin (len i.1)|`. -/
+theorem P_offset_apply (i : ℕ × ℕ) (s : Set (Fin (len d i.1))) [DecidablePred (· ∈ s)] :
+    P d {ω | ω i ∈ s} =
+      (Fintype.card s : ℝ≥0∞) / (Fintype.card (Fin (len d i.1)) : ℝ≥0∞) := by
+  have key : (P d).map (fun ω ↦ ω i) =
+      ProbabilityTheory.uniformOn (Set.univ : Set (Fin (len d i.1))) := by
+    unfold P
+    exact Measure.infinitePi_map_eval _ i
+  calc P d {ω | ω i ∈ s} = (P d).map (fun ω ↦ ω i) s :=
+        (Measure.map_apply (measurable_pi_apply i) MeasurableSet.of_discrete).symm
+    _ = _ := by rw [key, uniform_apply]
 
 theorem eq_of_key {x y : ℕ} (h : key d x = key d y)
     (hr : x % len d (level d x) = y % len d (level d y)) : x = y := by
@@ -92,7 +110,7 @@ theorem measure_subset_le (F : Finset ℕ) :
     exact (hω x hx).2
   calc P d {ω | ∀ x ∈ F, x ∈ S d ω}
       ≤ P d (Set.pi ((F.image (key d) : Finset _) : Set (ℕ × ℕ)) t) := measure_mono hsub
-    _ = ∏ i ∈ F.image (key d), (PMF.uniformOfFintype (Fin (len d i.1))).toMeasure (t i) := by
+    _ = ∏ i ∈ F.image (key d), ProbabilityTheory.uniformOn (Set.univ : Set (Fin (len d i.1))) (t i) := by
         unfold P
         exact Measure.infinitePi_pi _ (fun _ _ ↦ MeasurableSet.of_discrete)
     _ ≤ ∏ i ∈ F.image (key d), ∏ x ∈ F with key d x = i, (p d x : ℝ≥0∞) := by

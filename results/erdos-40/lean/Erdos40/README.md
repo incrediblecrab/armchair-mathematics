@@ -1,6 +1,6 @@
 # Erdos40
 
-**Objective.** The Lean sources: theorems about the definitions of formal-conjectures at the commit pinned in `../lakefile.toml`, each using no axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
+**Objective.** The Lean sources: theorems about the definitions of formal-conjectures at the pinned commit, as vendored in the repository, each using no axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
 
 **Inputs.** formal-conjectures' `Erdos40.Erdos40For`, `Erdos40.erdos_40`, `sumRep`, `Erdos28.erdos_28`, `Erdos158.B2` and `Erdos158.erdos_158`, imported rather than restated, and Mathlib's `Measure.infinitePi`.
 

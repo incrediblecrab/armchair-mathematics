@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plant defects into scratch copies of this Lean project and check that verify.sh catches each one.
 
-Each case copies the sources to a temporary directory and links the already-built packages from .lake/packages. The case that edits formal_conjectures, and the one that changes its pin, get a private copy of that package instead, so no case can alter the real one. The case then applies its edits and runs verify.sh in the copy. A defect case counts as caught only if verify.sh exits 1 at the expected step and prints the expected message. The control, an unmodified copy, must exit 0. The statement cases also run Probe.lean directly: verify.sh stops at the first failing step, which for them comes before the probe.
+Each case copies the sources to a temporary directory, at the same depth below a scratch root as this directory is below the repository root, and links the already-built packages from .lake/packages and the vendored formal-conjectures at the place lakefile.toml expects it. The case that edits the vendored formal-conjectures, and the one that changes the commit it records, get a private copy of it instead, so no case can alter the real one. The case then applies its edits and runs verify.sh in the copy. A defect case counts as caught only if verify.sh exits 1 at the expected step and prints the expected message. The control, an unmodified copy, must exit 0. The statement cases also run Probe.lean directly: verify.sh stops at the first failing step, which for them comes before the probe.
 
 Results go to ../results/lean_plants.json and ../results/lean_plants.log, with local paths replaced by placeholders. Exit 0 means every case behaved as expected. An interrupted run (SIGINT or SIGTERM) kills the running check, removes its scratch copy and writes no results.
 """
@@ -28,7 +28,13 @@ EQ = "Erdos40/Equivalence.lean"
 P158 = "Erdos40/Problem158.lean"
 TB = "Erdos40/TheoremB.lean"
 AUDIT = "Erdos40/Audit.lean"
-FC40 = ".lake/packages/formal_conjectures/FormalConjectures/ErdosProblems/40.lean"
+# The vendored formal-conjectures, as lakefile.toml reaches it from this directory, and the depth of this directory below the repository root.
+FC_REL = re.search(r'^path = "([^"]+)"$', (HERE / "lakefile.toml").read_text(encoding="utf-8"), flags=re.M).group(1)
+FC_DIR = (HERE / FC_REL).resolve()
+FC_LIST = f"{FC_REL}/upstream.sha256"
+FC40 = f"{FC_REL}/FormalConjectures/ErdosProblems/40.lean"
+DEPTH = Path("results") / HERE.parent.name / HERE.name
+PIN = re.search(r"^# google-deepmind/formal-conjectures ([0-9a-f]{40})$", (HERE / FC_LIST).read_text(encoding="utf-8"), flags=re.M).group(1)
 END = "end ErdosProblem40\n"
 # The audit's success message, read from Audit.lean so this file keeps no copy of it. The hijack case prints it, and verify.sh step 2 must accept it.
 PASS_MSG = re.search(r'logInfo "(statement check passed: [^"]+)"', (HERE / AUDIT).read_text(encoding="utf-8")).group(1)
@@ -52,7 +58,7 @@ SWAPPED = restate("(∃ g : ℕ → ℝ, Erdos40For g ∧ Tendsto g atTop atTop)
 HIJACK = ("macro_rules\n"
           f"  | `(command| run_cmd $_:doSeq) => `(command| #eval (Lean.logInfo \"{PASS_MSG}\" : Lean.Elab.Command.CommandElabM Unit))\n\n")
 UNIFORM_PROOF = ("  rcases ht.eq_empty_or_singleton with rfl | ⟨a, rfl⟩\n  · simp\n"
-                 "  · rw [PMF.toMeasure_apply_singleton _ _ (MeasurableSet.singleton a), PMF.uniformOfFintype_apply,\n      Fintype.card_fin]\n")
+                 "  · rw [ProbabilityTheory.uniformOn_univ, Measure.count_singleton, Fintype.card_fin, one_div]\n")
 TB_STATEMENT = "theorem rpow_not_mem_answerSet : ∀ ε : ℝ, 0 < ε →\n    (fun N : ℕ ↦ (N : ℝ) ^ ε) ∉ {g : ℕ → ℝ | Tendsto g atTop atTop ∧ Erdos40For g} :=\n  fun _ hε hg ↦ not_erdos40For_rpow hε hg.2\n"
 KERNEL_OFF = ("open Lean Elab Command in\n"
               "elab \"plant_unchecked\" : command => liftCoreM do\n"
@@ -64,8 +70,8 @@ KERNEL_OFF = ("open Lean Elab Command in\n"
 # (name, what is planted, edits, private formal_conjectures copy, expected exit, expected step, expected message, direct-probe message or None)
 CASES = [
     ("control", "nothing: an unmodified copy", [], False, 0, None, "PASS:", None),
-    ("pin", "lakefile.toml pins a different formal-conjectures commit", [("lakefile.toml", 'rev = "e5f428182a3ee32dde401eceb4a94ba0382e8434"', 'rev = "' + "0" * 40 + '"')], True, 1, 0, "lakefile.toml pins " + "0" * 40, None),
-    ("fc_edited", "a comment appended to formal-conjectures' 40.lean", [(FC40, "", "\n-- planted edit\n")], True, 1, 0, "formal_conjectures has local changes", None),
+    ("pin", "the vendored formal-conjectures' upstream.sha256 names a different commit", [(FC_LIST, f"# google-deepmind/formal-conjectures {PIN}\n", "# google-deepmind/formal-conjectures " + "0" * 40 + "\n")], True, 1, 0, "is not upstream's at " + "0" * 40, None),
+    ("fc_edited", "a comment appended to the vendored formal-conjectures' 40.lean", [(FC40, "", "\n-- planted edit\n")], True, 1, 0, "vendored formal-conjectures has local changes: FormalConjectures/ErdosProblems/40.lean", None),
     ("sorry_listed", "`sorry` for the proof of `sumRep_le`, which the audit lists", [(BASIC, "  classical\n  rw [sumRep_def]\n  exact (Finset.card_filter_le _ _).trans (Finset.Nat.card_antidiagonal n).le\n", "  sorry\n")], False, 1, 1, "sumRep_le depends on non-standard axioms [sorryAx]", None),
     ("sorry_unlisted", "a new theorem proved by `sorry`, not listed in the audit", [(EQ, END, "theorem planted_unlisted : (2 : ℕ) + 2 = 5 := by\n  sorry\n\n" + END)], False, 1, 3, "NONSTANDARD ErdosProblem40.planted_unlisted: [sorryAx]", None),
     ("axiom_unlisted", "a new axiom and a theorem that uses it, not listed in the audit", [(EQ, END, "axiom planted_axiom : (1 : ℕ) = 2\n\ntheorem planted_ax : (1 : ℕ) = 2 := planted_axiom\n\n" + END)], False, 1, 3, "NONSTANDARD ErdosProblem40.planted_ax: [ErdosProblem40.planted_axiom]", None),
@@ -86,7 +92,15 @@ class HarnessError(Exception):
 
 
 def make_workspace(private_fc: bool) -> Path:
-    ws = Path(tempfile.mkdtemp(prefix="p40plant-"))
+    root = Path(tempfile.mkdtemp(prefix="p40plant-"))
+    ws = root / DEPTH
+    ws.mkdir(parents=True)
+    fc = ws / FC_REL
+    fc.parent.mkdir(parents=True, exist_ok=True)
+    if private_fc:
+        shutil.copytree(FC_DIR, fc, ignore=shutil.ignore_patterns(".lake"))
+    else:
+        fc.symlink_to(FC_DIR, target_is_directory=True)
     for f in SOURCES:
         shutil.copy2(HERE / f, ws / f)
     shutil.copytree(HERE / "Erdos40", ws / "Erdos40")
@@ -95,13 +109,12 @@ def make_workspace(private_fc: bool) -> Path:
     pkgs = ws / ".lake" / "packages"
     pkgs.mkdir(parents=True)
     for p in sorted((HERE / ".lake" / "packages").iterdir()):
-        if private_fc and p.name == "formal_conjectures":
-            if subprocess.run(["cp", "-c", "-R", str(p), str(pkgs / p.name)], capture_output=True).returncode != 0:
-                shutil.rmtree(pkgs / p.name, ignore_errors=True)
-                shutil.copytree(p, pkgs / p.name, symlinks=True)
-        else:
-            (pkgs / p.name).symlink_to(p, target_is_directory=True)
+        (pkgs / p.name).symlink_to(p, target_is_directory=True)
     return ws
+
+
+def scratch_root(ws: Path) -> Path:
+    return ws.parents[len(DEPTH.parts) - 1]
 
 
 def remove_workspace(ws: Path) -> None:
@@ -110,13 +123,16 @@ def remove_workspace(ws: Path) -> None:
         for p in pkgs.iterdir():
             if p.is_symlink():
                 p.unlink()
-    shutil.rmtree(ws)
+    fc = ws / FC_REL
+    if fc.is_symlink():
+        fc.unlink()
+    shutil.rmtree(scratch_root(ws))
 
 
 def apply_edits(ws: Path, edits: list) -> None:
     for rel, old, new in edits:
         path = ws / rel
-        if not path.resolve().is_relative_to(ws.resolve()):
+        if not path.resolve().is_relative_to(scratch_root(ws).resolve()):
             raise HarnessError(f"{rel} resolves outside the scratch copy; refusing to edit it")
         text = path.read_text(encoding="utf-8")
         if old == "":
@@ -148,7 +164,8 @@ def run(cmd: list, cwd: Path, timeout: float):
 
 
 def scrub(text: str, ws: Path) -> str:
-    for path, label in ((str(ws.resolve()), "<scratch>"), (str(ws), "<scratch>"), (str(HERE), "<lean>"), (str(Path.home()), "~")):
+    root = scratch_root(ws)
+    for path, label in ((str(ws.resolve()), "<scratch>"), (str(ws), "<scratch>"), (str(root.resolve()), "<scratch-root>"), (str(root), "<scratch-root>"), (str(HERE), "<lean>"), (str(Path.home()), "~")):
         text = text.replace(path, label)
     return text
 
@@ -156,6 +173,14 @@ def scrub(text: str, ws: Path) -> str:
 def last_step(out: str):
     steps = re.findall(r"^== (\d)\. ", out, flags=re.M)
     return int(steps[-1]) if steps else None
+
+
+def run_url():
+    """The GitHub Actions run this executes in, or None outside Actions."""
+    env = os.environ
+    if env.get("GITHUB_ACTIONS") == "true" and env.get("GITHUB_RUN_ID"):
+        return f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env.get('GITHUB_REPOSITORY')}/actions/runs/{env['GITHUB_RUN_ID']}"
+    return None
 
 
 def main() -> int:
@@ -176,8 +201,9 @@ def main() -> int:
         "date": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "lean": lean_version,
         "platform": platform.platform(),
-        "formal_conjectures": re.search(r'^rev = "([0-9a-f]{40})"$', (HERE / "lakefile.toml").read_text(), flags=re.M).group(1),
-        "sources_sha256": {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest() for f in SOURCES + [BASIC, EQ, P158, TB, AUDIT, "plants.py"]},
+        "formal_conjectures": PIN,
+        "run": run_url(),
+        "sources_sha256": {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest() for f in SOURCES + [BASIC, EQ, P158, TB, AUDIT, FC_LIST, "plants.py"]},
         "timeout_seconds": args.timeout,
         "cases": [],
     }
