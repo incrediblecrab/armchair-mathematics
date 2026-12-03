@@ -1,0 +1,18 @@
+Submitted.lean:70:13: error: unsolved goals
+f : SimSpace → ℝ
+k : ℝ
+hk : 0 < k
+d : SimSpace ≃ₜ SimSpace :=
+  { toFun := fun x => k • x, invFun := fun x => k⁻¹ • x, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+hm : MeasurableEmbedding fun x => k • x
+⊢ 0 ≤ k ^ 3 ∨ ∫ (x : EuclideanSpace ℝ (Fin 3)), f x ∂volume = 0
+Submitted.lean:123:4: error: Type mismatch: After simplification, term
+  similarity_helicity_dilation U hU (s ^ (-a)) hk
+ has type
+  @Eq ℝ (∫ (x : SimSpace), simHelDensity (fun y => s ^ (-a) • U (s ^ (-b) • y)) x)
+    (s ^ (2 * b - 2 * a) * ∫ (y : SimSpace), simHelDensity U y)
+but is expected to have type
+  @Eq ℝ (∫ (x : SimSpace), simHelDensity (simSlice U a b s) x)
+    (s ^ (2 * b - 2 * a) * ∫ (x : SimSpace), simHelDensity U x)
+[exit 1]

@@ -1,0 +1,67 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+IsLocalMax.deriv_eq_zero {f : ℝ → ℝ} {a : ℝ} (h : IsLocalMax f a) : deriv f a = 0
+Submitted.lean:220:7: error(lean.unknownIdentifier): Unknown constant `IsLocalMax.second_deriv_nonpos`
+Submitted.lean:221:7: error(lean.unknownIdentifier): Unknown constant `IsLocalMax.iteratedDeriv_two_nonpos`
+IsLocalMax.comp_continuous.{u, v, x} {α : Type u} {β : Type v} {δ : Type x} [TopologicalSpace α] [Preorder β]
+  {f : α → β} [TopologicalSpace δ] {g : δ → α} {b : δ} (hf : IsLocalMax f (g b)) (hg : ContinuousAt g b) :
+  IsLocalMax (f ∘ g) b
+IsCompact.exists_isMaxOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x
+IsMaxOn.isLocalMax.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [Preorder β] {f : α → β} {s : Set α} {a : α}
+  (hf : IsMaxOn f s a) (hs : s ∈ 𝓝 a) : IsLocalMax f a
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown identifier `isLocalMax_iff`
+strictMonoOn_of_deriv_pos {D : Set ℝ} (hD : Convex ℝ D) {f : ℝ → ℝ} (hf : ContinuousOn f D)
+  (hf' : ∀ x ∈ interior D, 0 < deriv f x) : StrictMonoOn f D
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `Convex.strictMonoOn_of_deriv_pos`
+Convex.norm_image_sub_le_of_norm_fderiv_le.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {C : ℝ} {s : Set E} {x y : E}
+  (hf : ∀ x ∈ s, DifferentiableAt 𝕜 f x) (bound : ∀ x ∈ s, ‖fderiv 𝕜 f x‖ ≤ C) (hs : Convex ℝ s) (xs : x ∈ s)
+  (ys : y ∈ s) : ‖f y - f x‖ ≤ C * ‖y - x‖
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+EuclideanSpace.single_apply.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜)
+  (j : ι) : (EuclideanSpace.single i a).ofLp j = if j = i then a else 0
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.laplacian`
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.laplacian_eq_sum`
+Real.hasDerivAt_exp (x : ℝ) : HasDerivAt Real.exp (Real.exp x) x
+Submitted.lean:234:7: error(lean.unknownIdentifier): Unknown identifier `Metric.isCompact_closedBall`
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, ball x ε ⊆ s
+Metric.closedBall_mem_nhds.{u} {α : Type u} [PseudoMetricSpace α] (x : α) {ε : ℝ} (ε0 : 0 < ε) : closedBall x ε ∈ 𝓝 x
+[exit 1]
