@@ -1,0 +1,12 @@
+REPORT:
+No 22-vertex counterexample survived at \(k=6\). The search exhausted both maximum-degree cases, \(\Delta(G)=7\) and \(8\), for a smallest counterexample. Combined with the research log’s prior order and degree exclusions, this raises the lower bound for a finite \(P_6\)-free graph requiring four cops to **23 vertices**. It does not settle the conjecture.
+
+With a cop stationed at a maximum-degree vertex \(g\), write \(R=G-N[g]\). The two-mobile-cop game was computed with passes and repeated cop positions allowed. A winning entrance collection excludes every completion containing it: the robber is confined to \(R\), and the cops need not use any additional entrance edges.
+
+| Case | Exact result |
+|---|---|
+| \(\Delta(G)=8\), connected \(R\) on 13 vertices | Among 134,943 connected \(P_6\)-free residuals of internal maximum degree at most 5, exactly 22 resisted two cops alone; none survived a compatible nonempty entrance. Internal degrees 7 and 8 yielded no resistant residual. At internal degree 6, only one residual survived the eight-entrance collection screen; it had no degree-feasible \(P_6\)-free completion. |
+| \(\Delta(G)=7\), connected \(R\) on 14 vertices | Among 145,253 residuals of internal maximum degree at most 5, exactly 30 resisted two cops alone; none survived a compatible nonempty entrance. At internal degree 7, all 51 templates were exhausted. At internal degree 6, the two-guard screen excluded 481 of 485 templates. The remaining four were exhausted separately: 30 entrance-multiset orbits yielded 12 two-cop-resistant completion leaves, none with a resistant nonempty outer entrance. |
+| \(\Delta(G)=7\), residual of orders \(13+1\) | The isolate \(u\) has \(N(u)\subseteq N[g]\), so it folds to \(g\) and cannot occur in a smallest counterexample. |
+
+The closest degree-8 case illustrates why resistance alone is insufficient. It had six resistant entrance types. Of the 1,287 eight-entrance multisets with repetition, exactly one respected the residual vertices’ degree bounds. But all 15 pairs of *distinct* types forced an edge to avoid an induced \(P_6\). In the unique multiset, a singleton entrance with four neighbors in \(R\) therefore needed degree \(4+1+7=12\): four residual neighbors, \(g\), and all seven other entrances. That contradiction closes the last layout without mistaking restricted-game evasion for an unrestricted three-cop certificate.

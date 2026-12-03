@@ -676,6 +676,47 @@ Three extensions of folders already merged in this repository, proposed by a fol
     - OpenAlex lists no citing works for Hlavinka (arXiv:2611.12751). Of the 8 works citing Gao–Hänni, the only one about this notion is Hlavinka itself.
     - GitHub issue search for "weak k-boolean", "weak 4-boolean" and "Hlavinka Conjecture 5.5", and the trees of the AI-result repositories, turned up nothing but our own folder. Lefttosolve's page for the paper lists only the abstract-level statement. Semantic Scholar was rate-limited and is not counted.
   - *Verdict: HOLDS.* The k = 4 claim is correct, and the family refutes Conjecture 5.5 for every k ≥ 3. A merged update of `results/hlavinka-weak-boolean-patterns` could state the all-k result, with the proof above and the k = 2, …, 40 computation.
+- **E5. f005-r1: Benedetti–Menara Question 9.3 for 3-dimensional complexes (d = 4; target f005). Added on December 3, 2026.**
+  - *Statement, rendered page 21 of arXiv:2611.08071v1.* "Question 9.3. Do normal complexes with fd(∆) = 1 satisfy the Hirsch bound? By Main Theorem B and Proposition 8.3, the maximum of diam(∆) over normal 3-dimensional complexes with fd = 1 on n vertices lies between n − 7 (for n ≥ 14) and 2(n − 4)." Proposition 8.3 (page 17) gives the family M_{n,4} with diam = n − 7. The paper reports no normal fd = 1 complex above the Hirsch bound in this dimension.
+  - *The witness, recomputed* (runner, `drive.py sandbox`; new general-dimension code). The complex has the 14 facets 0127, 0257, 1237, 0258, 1367, 0568, 1368, 0368, 1568, 0348, 1569, 0349, 1459, 3459 on n = 10 vertices.
+    - The facets are distinct 4-sets, so this is a pure simplicial 3-complex, with f-vector (1, 10, 37, 40, 14).
+    - It is normal: for every face, including the empty one, the facets containing it induce a connected subgraph of the dual graph.
+    - fd = 1: the only face with a non-flag link is the empty face (missing triangle 013, whose edges are all present), and every nonempty face has a flag link (every clique of its 1-skeleton is a face).
+    - The diameter, by BFS from every facet, is 7, realized by 0127 and 3459, against n − d = 6.
+    - Controls: our 2-dimensional witness again gives normal, fd = 1 and diameter 5. Two tetrahedra sharing a vertex are rejected as not normal. A stacked 3-ball is flag (fd = 0) with diameter 3. The boundary of the 4-simplex gives fd = 3, because the link of an edge is an empty triangle.
+  - *Holmes's 3-dimensional examples have fd = 2.* B. Holmes, arXiv:1611.07354v3 (published in EJC 2018 as "On the diameter of dual graphs of Stanley–Reisner rings and Hirsch type bounds on abstractions of polytopes"), works with (S₂) complexes, which by his Theorem 2.16 are the normal ones. I built his d = 4 complexes from the rendered figures and proofs.
+    - Figure 8 (page 15) has 18 facets on A–H: n = 8, diameter 6 = n − d + 2, normal, fd = 2. The link of vertex H has the missing triangle ABF with all edges present.
+    - Proposition A.12 (Figure 8 plus EFGI) gives n = 9, diameter 7, fd = 2.
+    - Proposition A.13 (appending EFGx₁, FGx₁x₂, …), for j = 1, …, 4, gives diameter n − d + 2 with fd = 2.
+    - Theorem 5.1 (k copies glued facet to facet, EFGH of one copy to ABCD of the next), for k = 2 and 3, gives n = 4k + 4, diameter 6k and fd = 2.
+    - All are normal and violate Hirsch by more than the witness does, but none has fd = 1. Holmes never computes fd.
+  - *Other prior work.*
+    - OpenAlex lists no works citing Benedetti–Menara. It lists six citing Holmes's EJC paper, all in commutative algebra; I read only their titles, not their constructions.
+    - Santos's survey says nothing about flag deficiency.
+    - In the AI-result repositories, s66lem/conjectures has a folder on Benedetti–Menara Conjecture 7.1 (r = 2), and trureturing has a refutation of normality preservation under flag completion (the paper's Question 9.1). Neither concerns Question 9.3.
+    - GitHub issue searches for the question and for "locally flag normal complex Hirsch" found nothing. Lefttosolve's page for the paper lists only the abstract.
+  - *Verdict: HOLDS, with a caveat on scope.* The complex is a genuine negative answer to Question 9.3 in dimension 3, the dimension the paper's sentence after the question has in view. No earlier fd = 1 example was found: Holmes's 3-dimensional examples all have fd = 2. The caveat is that the six works citing Holmes were checked by title only.
+  - *Not done.* I did not check whether chaining the witness raises the ratio above 1. It violates Hirsch by 1 at n = 10.
+- **E6. f008-r1: Chen's Conjecture 3.10 in rank 5 (target f008). Added on December 3, 2026.**
+  - *Statement, rendered page 10 of arXiv:2601.21496.* "Conjecture 3.10 ([CHS26, Conjecture 5.5]). The cluster monomials of type A_n (n ⩾ 3) are log-concave." As in the corrected statement, log-concavity is with respect to the initial cluster, and the initial seed is arbitrary. The conjecture is one statement for all n ≥ 3. The paper proves n = 3 (Theorem 5.1), and arXiv:2610.09312 proves it for fan seeds in every rank.
+  - *Recomputation* (runner, the c0120/c0121 Ptolemy code).
+    - Setup: octagon with boundary edges 1, and the initial cluster (a, b, c, d, f) = (p₀₄, p₁₃, p₁₄, p₄₆, p₀₆). This is a valid triangulation and not a fan.
+    - All 20 diagonals were computed as Laurent polynomials. All 70 Ptolemy relations hold and every coefficient is positive.
+    - 27 and 35 do not cross, and {02, 25, 26, 27, 35} is a triangulation, so M = p₂₇·p₃₅²⁴ is a cluster monomial.
+    - M has 9,776 terms. Its coefficient sum equals the product formula.
+    - The row with (a, b, d, f)-exponents (−8, 7, −16, 7) is 85,189,605,930, 26,293,088,250, 8,413,788,240 at c⁻⁹, c⁻⁸, c⁻⁷, which is 1,051,723,530 · (81, 25, 8). At c⁻⁸, a² − a₋a₊ = −25,440,814,821,780,200,700 < 0, so M is not log-concave there.
+    - M has 12 violations in total, all in the c direction. The row is decreasing, so unimodality is not violated.
+    - For this pair, p₂₇·p₃₅^m first fails at m = 24. This is consistent with our earlier exploratory search, which found nothing in A₅ up to degree 10.
+  - *Relation to our merged result.*
+    - It is the same phenomenon as c0120-r1 in a smaller rank: a non-fan seed, and a product of two compatible cluster variables with one of them to a high power, failing in one coordinate direction.
+    - As printed, Conjecture 3.10 (n ≥ 3) and Conjecture 5.11(1) (n ≥ 4) are single statements over all ranks, and the merged A₇ witness already refutes both. This witness refutes nothing that the merged result leaves standing.
+    - What it adds is the rank: the conjecture fails already in type A₅, so the smallest failing rank is 4 or 5 (n = 3 is proved).
+    - It also refutes the corrected f008 target, ranks 4 to 6, at n = 5. Rank 4 remains open.
+  - *Prior work.*
+    - trureturing #34246 probed A₄ to A₆ only up to total degree 4.
+    - OpenAlex lists one work citing 2601.21496, namely 2610.09312.
+    - GitHub issue searches found only a lefttosolve review of the Chen–Huang–Sun paper (2408.03792) that does not concern this conjecture. The AI-result repositories have nothing on it.
+  - *Verdict: HOLDS* as a rank-5 counterexample. It is a strengthening of the merged result in rank, not a new refutation of the conjecture as printed.
 
 - **c0330-r1 (Zhang–You–Zhao conjecture on sat(n, K_s ∨ P_k), cited as Conjecture 1.1 of arXiv:2610.34990v1). Checked by hand on December 3, 2026.** The audit's diagnosis is confirmed on the rendered pages. The citing paper (page 1) and the original preprint (arXiv:2511.20213v1, abstract, page 1) both define H-saturated with "for any edge e ∈ E(Ḡ)", the missing edges. The bar was lost in the text layer, so our extracted statement printed E(G). The run's witnesses, the edgeless graphs on 6 and 3 vertices for K₃ ∨ P₃ and P₃, are saturated only under that misprint. Adding any missing edge gives a graph with one edge, which contains neither target, so neither host is saturated. By hand at k = s = 3 and n = 6: K₃ ∨ P₃ is K₆ minus an edge, so a 6-vertex graph is K₃ ∨ P₃-saturated exactly when it has 13 edges, and sat(3, P₃) = 1 (one edge plus an isolated vertex). Both sides equal 13 = 3 + 9 + 1, as the citing paper's Theorem 1.2 (s = 3, proved) also gives. The run also targeted s = 3, which that theorem settles. Verdict: FAILS (statement misprint from the text layer; not a counterexample). `targets/c0330/statement-corrected.md` now restores E(Ḡ), quotes Conjecture 5.2 of the preprint (page 25), and restricts the open target to s ≥ 4.
 
