@@ -1,0 +1,63 @@
+Submitted.lean:100:37: error: Application type mismatch: The argument
+  HasDerivAt.prodMk hx (hasDerivAt_id t)
+has type
+  HasDerivAt (fun x_1 => (x x_1, id x_1)) (v (x t) t, 1) t
+but is expected to have type
+  HasDerivAt (Prod.mk (x t)) ?m.164 t
+in the application
+  HasFDerivAt.comp_hasDerivAt t (DifferentiableAt.hasFDerivAt hd) (HasDerivAt.prodMk hx (hasDerivAt_id t))
+Submitted.lean:110:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  derivWithin (fun x_1 => v (x t) x_1) (Ici t) t
+in the target expression
+  derivWithin (fun x_1 => v (x t) x_1) (Ici 0) t + (fderiv ℝ (fun x => v x t) (x t)) (v (x t) t) =
+    -gradient (fun x => p x t) (x t)
+
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+x : ℝ → X
+t : ℝ
+ht : 0 < t
+hx : HasDerivAt x (v (x t) t) t
+V : X × ℝ → X := fun y => v y.1 y.2
+hn : univ ×ˢ Ici 0 ∈ nhds (x t, t)
+hd : DifferentiableAt ℝ V (x t, t)
+D : X × ℝ →L[ℝ] X := fderiv ℝ V (x t, t)
+hpath : HasDerivAt (fun s => v (x s) s) (D (v (x t) t, 1)) t
+htime : HasDerivAt (fun x_1 => v (x t) x_1) (D (0, 1)) t
+hspaceMap : HasFDerivAt (fun y => (y, t)) ((ContinuousLinearMap.id ℝ X).prod 0) (x t)
+hspace : fderiv ℝ (V ∘ fun y => (y, t)) (x t) = fderiv ℝ V (x t, t) ∘SL (ContinuousLinearMap.id ℝ X).prod 0
+hpart : (fderiv ℝ (fun x => v x t) (x t)) (v (x t) t) = D (v (x t) t, 0)
+he :
+  derivWithin (fun x_1 => v (x t) x_1) (Ici 0) t + (fderiv ℝ (fun x => v x t) (x t)) (v (x t) t) =
+    -gradient (fun x => p x t) (x t)
+⊢ HasDerivAt (fun s => v (x s) s) (-gradient (fun x => p x t) (x t)) t
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+PiLp.proj.{u_1, u_2, u_4} (p : ENNReal) {𝕜 : Type u_1} {ι : Type u_2} (β : ι → Type u_4) [Semiring 𝕜]
+  [(i : ι) → NormedAddCommGroup (β i)] [(i : ι) → Module 𝕜 (β i)] (i : ι) : PiLp p β →L[𝕜] β i
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : Inner.inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+HasGradientAt.hasFDerivAt.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜] [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] [CompleteSpace F] {f : F → 𝕜} {f' x : F} :
+  HasGradientAt f f' x → HasFDerivAt f ((InnerProductSpace.toDual 𝕜 F) f') x
+DifferentiableAt.hasGradientAt.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜] [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] [CompleteSpace F] {f : F → 𝕜} {x : F} (h : DifferentiableAt 𝕜 f x) :
+  HasGradientAt f (gradient f x) x
+HasDerivAt.prodMk.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f₁ : 𝕜 → F} {f₁' : F} {x : 𝕜} {G : Type w} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f₂ : 𝕜 → G}
+  {f₂' : G} (hf₁ : HasDerivAt f₁ f₁' x) (hf₂ : HasDerivAt f₂ f₂' x) : HasDerivAt (fun x => (f₁ x, f₂ x)) (f₁', f₂') x
+hasDerivAt_pi.{u, u_1, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {ι : Type u_1} {E' : ι → Type u_2}
+  [(i : ι) → NormedAddCommGroup (E' i)] [(i : ι) → NormedSpace 𝕜 (E' i)] {φ : 𝕜 → (i : ι) → E' i}
+  {φ' : (i : ι) → E' i} : HasDerivAt φ φ' x ↔ ∀ (i : ι), HasDerivAt (fun x => φ x i) (φ' i) x
+Submitted.lean:123:7: error(lean.unknownIdentifier): Unknown constant `PiLp.hasDerivAt`
+is_const_of_deriv_eq_zero.{u_3, u_4} {𝕜 : Type u_3} {G : Type u_4} [RCLike 𝕜] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+  {f : 𝕜 → G} (hf : Differentiable 𝕜 f) (hf' : ∀ (x : 𝕜), deriv f x = 0) (x y : 𝕜) : f x = f y
+Convex.is_const_of_fderivWithin_eq_zero.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {s : Set E} {x y : E} (hs : Convex ℝ s)
+  (hf : DifferentiableOn 𝕜 f s) (hf' : ∀ x ∈ s, fderivWithin 𝕜 f s x = 0) (hx : x ∈ s) (hy : y ∈ s) : f x = f y
+Submitted.lean:126:7: error(lean.unknownIdentifier): Unknown constant `Convex.eqOn_of_deriv`
+UniqueDiffWithinAt.{u, v} (R : Type u) {E : Type v} [Semiring R] [AddCommGroup E] [Module R E] [TopologicalSpace E]
+  (s : Set E) (x : E) : Prop
+[exit 1]

@@ -1,0 +1,13 @@
+Submitted.lean:143:6: error: Type mismatch: After simplification, term
+  AEStronglyMeasurable.smul
+    (AEStronglyMeasurable.add (AEStronglyMeasurable.mul hN hN)
+      (AEStronglyMeasurable.mul htwo (MemLp.aestronglyMeasurable hp)))
+    (MemLp.aestronglyMeasurable hv)
+ has type
+  @AEStronglyMeasurable (EuclideanSpace ℝ (Fin 3) × ℝ) (EuclideanSpace ℝ (Fin 3)) (PiLp.topologicalSpace 2 fun x => ℝ)
+    Prod.instMeasurableSpace Prod.instMeasurableSpace ((((fun x => ‖V x‖) * fun x => ‖V x‖) + (fun x => 2) * Q) • V) μ
+but is expected to have type
+  @AEStronglyMeasurable (EuclideanSpace ℝ (Fin 3) × ℝ) (EuclideanSpace ℝ (Fin 3))
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace Prod.instMeasurableSpace Prod.instMeasurableSpace
+    (fun z => (‖V z‖ * ‖V z‖ + 2 * Q z) • V z) μ
+[exit 1]

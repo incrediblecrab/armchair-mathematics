@@ -1,0 +1,20 @@
+Submitted.lean:111:33: error: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℝ≥0∞
+  
+  ∞ : ℕ∞ω
+Submitted.lean:111:38: error: unsolved goals
+v : EuclideanSpace ℝ (Fin 3) → ℝ → EuclideanSpace ℝ (Fin 3)
+p : EuclideanSpace ℝ (Fin 3) → ℝ → ℝ
+T : ℝ
+X : Type := EuclideanSpace ℝ (Fin 3)
+μ : Measure ℝ := volume.restrict (Ioc 0 T)
+V : X × ℝ → X := ↿v
+Q : X × ℝ → ℝ := ↿p
+F : X × ℝ → X := fun z => (‖V z‖ ^ 2 + 2 * Q z) • V z
+hv : MemLp V 3 (volume.prod μ)
+hp : MemLp Q (3 / 2) (volume.prod μ)
+h3 : Integrable (fun z => ‖V z‖ ^ 3) (volume.prod μ)
+⊢ ¬3 * 2⁻¹ = sorry ()
+[exit 1]
