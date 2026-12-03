@@ -37,7 +37,7 @@ A reader extracts the statement and its definitions from the paper. An orchestra
 | deepen | one experimenter gets more time on a single hypothesis |
 | extremes (version 2) | asks where the statement is tightest as the objects grow, and builds there |
 
-Version 2 also re-checks before stopping. A separate [think-only swarm](harness/think.py) asks for one exact program per call, with no conversation. Every script an agent writes runs on this repository's [`sandbox.yml`](../../.github/workflows/sandbox.yml) with networking off. A run ends when an independent verifier confirms an answer, the orchestrator stops, or the fixed budget runs out.
+**Version 3 (December 2, 2026), for proofs:** [harness/prove.py](harness/prove.py) gives the agents no paper, only a neutral statement and its Lean formalization, lets them compile Lean as well as run Python, keeps the lemmas they prove in a verified library, and counts a result only when Lean accepts a proof of the question in either direction; its targets and rules are in the [preregistration](prereg.md). Version 2 also re-checks before stopping. A separate [think-only swarm](harness/think.py) asks for one exact program per call, with no conversation. Every script an agent writes runs on this repository's [`sandbox.yml`](../../.github/workflows/sandbox.yml) with networking off. A run ends when an independent verifier confirms an answer, the orchestrator stops, or the fixed budget runs out.
 
 ## How a test stays honest
 
