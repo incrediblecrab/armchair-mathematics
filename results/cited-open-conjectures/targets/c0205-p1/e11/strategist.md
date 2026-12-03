@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Target k=3, n=11, (a,b,c)=(5,6,0), q=4. This is the order-11 case where a common completion could still realize all ten heavy-arc witnesses.",
+    "why": "The competing (4,7) case can be ruled out directly. Its three A→B arcs form a matching, so each A vertex misses at most one other A vertex. If a heavy witness tail side X met A, the log's no-mixed-witness bound would force Y⊆A. But |Y|≥2 because the heavy head has indegree at least four, so an A vertex in X would send a second arc into Y. Thus X⊆B. Such an X needs at least three vertices: with two, the vertex other than the heavy tail has at most three available exits. Lemma 2.1 therefore permits at most two heavy arcs per A head, giving at most eight, not ten.",
+    "compute": "Fix the four A→B arcs up to color-preserving isomorphism: 4K2, P4+K2, or P3+2K2 with its center on either side. Use one shared set of 80 Boolean variables for the remaining possible arcs. Impose the degree constraints and ten-edge heavy tree. Give each selected heavy arc its own partition (X,S,Y), with |S|=2 and that arc alone crossing X→Y. For connectivity, check all 67 deletion sets and add a cut clause whenever a model fails. Shard by the orbit of the unique indegree-five A vertex.",
+    "progress_signal": "A model yields adjacency masks, 67 successful strong-connectivity checks, and a cut witness per arc, using degree witnesses for nonheavy arcs. A completed UNSAT shard excludes that placement; UNSAT for all shards closes order 11. A timeout does neither."
+  },
+  {
+    "idea": "At k=4, test noncyclic three-sheet lifts on 18 vertices with three branched heavy trees.",
+    "why": "The lifts have degree pairs (4,5) and (5,4) by construction. Noncommuting sheet permutations let a separator distinguish individual copies without imposing twin neighborhoods or the global cyclic symmetry of the earlier shift families.",
+    "compute": "Use types A0,A1,A2,B0,B1,B2. With rows as tails, J the 3×3 all-ones matrix and Eij a unit entry, set quotient multiplicities AA=J+E22, BB=J−E00+E10+E20, AB=E01+E12, BA=[[1,1,1],[1,0,0],[0,1,0]]. Lift each entry by permutation matchings on three sheets. Write c=(012). Single same-type entries use c or its inverse; the doubled same-type entry uses both. Doubled different-type entries use identity and either c or its inverse. All remaining matchings use identity except two of the twelve nonheavy single different-type entries, each given any transposition. This gives exactly 38,016 labeled assignments, all loopless and simple.",
+    "progress_signal": "Among strong-4 lifts, record the largest number of the 15 heavy arcs critical in one lift. Fifteen is decisive: output its permutations, all 988 deletion checks, and one sole-crossing cut per arc. A smaller exhaustive maximum excludes precisely this lift family."
+  },
+  {
+    "idea": "At k=3, repair the heavy cycles in the logged 12-vertex seed, then permute columns of its arc matrix rather than rematching I+A(D).",
+    "why": "The seed's heavy graph is C4+C8, so no relabeling of columns alone can work. Two degree-preserving switches can break one edge of each cycle, leaving P4+P8. Independent column permutations then change directed replacement paths while preserving that forest and every vertex's degree pair; they need not preserve any split history.",
+    "compute": "In the supplied mask labeling, delete 2→1, 5→8, 6→5, 1→2 and add 2→8, 5→1, 6→2, 1→5. Keep rows fixed. Permute head labels independently within A={1,5,7,9,11,13} and B={2,4,6,8,10,14}; discard matrices with a loop. There are only (6!)²=518,400 assignments before filtering. For each strong-3 survivor, test the ten heavy arcs for criticality under the same assignment.",
+    "progress_signal": "Ten jointly critical heavy arcs, together with all 79 deletion checks and the degree witnesses for the other 32 arcs, certify a counterexample. Otherwise the exact maximum over loopless strong assignments measures what the two switches repaired without mistaking individually attainable cuts for a common certificate."
+  }
+]

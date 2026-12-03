@@ -1,0 +1,4 @@
+REPORT:
+No counterexample. The exact Gaussian recurrence gave **zero even-degree plateaus** in all 3,486 rectangles with \(3\le b\le7\), \(b\le c\le1000\), and \(bc\) even. Across all 2,189,945 even ranks \(2\le k\le d=bc/2\), the coefficient of \(G(b,c)\) rose by exactly one 4,736 times and by at least two otherwise. For \(b\ge5\), the only unit rise in each rectangle was at \(k=2\).
+
+Since \(G(2,d)\) rises by one at those even ranks, the minimum even-rank increment of the difference was **zero, not negative**. At odd ranks \(G(2,d)\) is flat and \(G(b,c)\) is nondecreasing through the midpoint. With \(D_0=0\) and symmetry, this verifies nonnegativity and unimodality for every tested difference. The control gave \(D=q^3+\cdots+q^9\). The plateau hypothesis is dead in the specified range; this computation did not test \(a=3\).

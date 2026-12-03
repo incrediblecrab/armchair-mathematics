@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists in the proposed family.** Exact expansion of the Gaussian products found no negative lower-half first difference in **319 parameter pairs** (\(2\le m\le12,\ 4\le s\le32\)), covering **60,575 ranks**. The minimum margin for \(k\ge4\) was exactly zero. Six pairs tied at the midpoint; for example, at \((a,b,c,d)=(3,5,6,10)\) and \(k=15\), both Gaussian first differences are zero.
+
+**The interval certificate works for all \(m\ge2,\ s\ge4\).** Write \(G(r,s)=\begin{bmatrix}r+s\\r\end{bmatrix}_q\) and \(d=ms\). Iterating (23) on \(G(3,d)\) gives the same tail \(q^{6m}G(3,d-4m)\) as the partition \((3^m)\) in \(G(3m,s)\). After canceling it, each \(0\le g<m\) requires one lower-half increment at \(6g\) and one at each rank in \([6g+2,d+2g]\).
+
+The partition \((3^g,1^{3m-3g})\) supplies the increment at \(6g\). For \(1\le j\le m-g\), take \((3^g,2^j,1^{3m-3g-2j})\). Set \(L=6g+2j\), \(A=g(s-4)\), and \(B=(g+j)s-4g-2j\). Its third geometric factor has degree \(C=B+(3m-3g-2j)s\ge B\). Multiplying by \(1-q\) cancels that factor’s denominator, so the summand’s first difference at \(L+t\) is **exactly \(1+\min(A,t)\)** for \(0\le t\le B\). This formula held on all **10,527 intervals** tested. In general, \(B=g(s-4)+j(s-2)\ge2\), so intervals starting two ranks apart leave no gap. The first starts at \(6g+2\); the last ends at \(L+B=d+2g\).
+
+Distinct \(g\) use distinct partitions, so even overlapping demands are met with full multiplicity. Every summand of (23) has nonnegative first differences through the common midpoint. Thus the Gaussian difference is nondecreasing there from constant coefficient zero, and symmetry gives nonnegativity and unimodality throughout. Since \(3\mid bc\), swapping \(b,c\) if needed puts every unequal \(a=3\) comparison in this family.

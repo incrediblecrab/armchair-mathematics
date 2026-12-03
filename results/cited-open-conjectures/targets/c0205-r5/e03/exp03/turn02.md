@@ -1,0 +1,7 @@
+REPORT:
+
+**The exact maximum is 0, not 9.** No strongly 4-connected completion of the prescribed two-path forward graph has even one heavy arc certified by a two-vertex shore. This rules out the hypothesis, not counterexamples requiring larger shores.
+
+The obstruction is an explicit three-vertex deletion. The forward arcs have exactly four heads, \(B=\{7,8,9,10\}\). Suppose a heavy arc \(u\to v\) has a private tail shore \(\{u,w\}\) with separator \(S\). Since \(w\) cannot send an arc across the cut, its only possible successors are \(u\) and the three vertices of \(S\). Minimum outdegree four forces it to use all four, so \(w\in X\) and \(w\to u\) is forward. Hence \(u\in B\). Both \(w\) and \(v\) lie in \(X\), so every \(Y\)-successor of \(u\) belongs to \(S\) and is also a forward successor of \(w\). Thus **deleting \(B\setminus\{u\}\)** leaves no arc from \(X\cup\{u\}\) to \(Y\setminus B=\{11,12,13\}\), contradicting strong 4-connectivity. The dual argument excludes a two-vertex head shore because the forward arcs also have exactly four tails, \(\{0,1,2,3\}\).
+
+Zero is attained, so the exclusion is not due to lack of strong completions. One completion has outgoing row masks `(240,449,561,1604,99,30,27,6179,10378,13324,2648,13600,11012,5508)`, with bit \(v\) in row \(u\) denoting \(u\to v\). It passes **all 470** vertex-deletion tests. Exact private-cut enumeration gives **50 of 63 arcs critical**: all 50 nonheavy arcs and none of its 13 heavy arcs. That last count is for this completion only.

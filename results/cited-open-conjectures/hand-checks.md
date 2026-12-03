@@ -513,3 +513,5 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.
 - c0061 should not be listed as a counterexample to Stanley's conjecture. At most it is a note that the paraphrase in 2610.41155v1, §1.3, and in the symmetric functions catalogue, omits the fixed number of variables.
+
+- **c0084-r3 (Boe–Graham parabolic lookup conjecture).** Recorded from the automatic audit (`audit/c0084-r3.md`), not a separate recomputation: the witness lives in an affine Weyl group, while BG03's conjecture concerns finite type, and the run used the uncorrected extracted statement (the corrected one, `targets/c0084/statement-corrected.md`, was written after it started). Not a counterexample to the conjecture as posed. Verdict: FAILS (outside the conjecture's setting).

@@ -1,0 +1,6 @@
+REPORT:
+**The two prescribed heavy paths are ruled out.** For each hub-head placement, all 36 choices of the bridge \(a\to b\) admit a strongly 3-connected completion. Yet in every such completion, **all 15 heavy arcs are individually removable**. The exact maximum number of critical heavy arcs is **0**, not 14 or 15, for every one of the 72 cases.
+
+I checked strong connectivity after all \(1+14+\binom{14}{2}=106\) deletions of at most two vertices. To test a heavy arc \(e=u\to v\) for criticality, I enumerated partitions \(L,S,R\) with \(u\in L\), \(v\in R\), and \(|S|\le2\). On a single adjacency matrix I imposed the prescribed degrees, the unique bridge, strong connectivity, and the requirement that \(e\) be the sole arc from \(L\) to \(R\). This test is exact: if \(e\) is critical, take \(L\) to be the vertices reachable from \(u\) in \((D-e)-S\); conversely, such a partition certifies that \(v\) is unreachable. The test was UNSAT for each of the 15 arcs under each placement, even with the bridge choice left free. An independent encoding gave the same result.
+
+Thus every strong completion tested by this exhaustive search has exactly **35 critical arcs out of 50**: the nonheavy arcs are critical by degree, and none of the heavy arcs is. This gives no counterexample and does not settle the general \(k\ge3\) question.
