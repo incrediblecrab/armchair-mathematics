@@ -1,0 +1,35 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:104:35: error: unsolved goals
+case e'_8
+a b c d : ℝ
+hd : d ≠ 0
+hn : ∀ (x : ℝ), (x - c) ^ 2 + d ^ 2 ≠ 0
+x : ℝ
+⊢ (fun y => Real.arctan (y * d⁻¹ - c * d⁻¹)) = Real.arctan ∘ fun x => -(c * d⁻¹) + d⁻¹ * id x
+
+case e'_9
+a b c d : ℝ
+hd : d ≠ 0
+hn : ∀ (x : ℝ), (x - c) ^ 2 + d ^ 2 ≠ 0
+x : ℝ
+⊢ d / ((x - c) ^ 2 + d ^ 2) = 1 / (1 + ((x - c) / d) ^ 2) * (1 / d)
+Real.arctan_inv_of_pos {x : ℝ} (h : 0 < x) : Real.arctan x⁻¹ = Real.pi / 2 - Real.arctan x
+Submitted.lean:112:7: error(lean.unknownIdentifier): Unknown constant `Real.arctan_add_arctan_inv_of_pos`
+ContinuousLinearMap.intervalIntegral_comp_comm.{u_2, u_5, u_6} {𝕜 : Type u_2} {E : Type u_5} {F : Type u_6}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {μ : MeasureTheory.Measure ℝ} {f : ℝ → E} [RCLike 𝕜]
+  [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace F] [CompleteSpace E]
+  (L : E →L[𝕜] F) (hf : IntervalIntegrable f μ a b) : ∫ (x : ℝ) in a..b, L (f x) ∂μ = L (∫ (x : ℝ) in a..b, f x ∂μ)
+Complex.imCLM_apply (z : ℂ) : imCLM z = z.im
+Submitted.lean:115:7: error(lean.unknownIdentifier): Unknown constant `Complex.integral_im`
+intervalIntegral.integral_neg.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : MeasureTheory.Measure ℝ} : ∫ (x : ℝ) in a..b, -f x ∂μ = -∫ (x : ℝ) in a..b, f x ∂μ
+Complex.inv_re (z : ℂ) : z⁻¹.re = z.re / normSq z
+Complex.inv_im (z : ℂ) : z⁻¹.im = -z.im / normSq z
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = normSq z
+Complex.normSq_apply (z : ℂ) : normSq z = z.re * z.re + z.im * z.im
+[exit 1]
