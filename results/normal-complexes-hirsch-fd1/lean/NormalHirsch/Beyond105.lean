@@ -440,9 +440,12 @@ def NoTri (F G H : Finset (Fin 27)) : Prop :=
   ∀ v ∈ F, ∀ a ∈ F, ∀ b ∈ F, ∀ c ∈ G, v ≠ a → v ≠ b → v ≠ c → a ≠ b → a ≠ c → b ≠ c →
     v ∈ G → a ∈ G → v ∈ H → b ∈ H → c ∈ H → False
 
+-- Under Lean v4.36.0, finding this instance by one search over the whole statement times out, so the four bounded quantifiers are given explicitly.
 instance (F G H : Finset (Fin 27)) : Decidable (NoTri F G H) :=
-  inferInstanceAs (Decidable (∀ v ∈ F, ∀ a ∈ F, ∀ b ∈ F, ∀ c ∈ G, v ≠ a → v ≠ b → v ≠ c → a ≠ b →
-    a ≠ c → b ≠ c → v ∈ G → a ∈ G → v ∈ H → b ∈ H → c ∈ H → False))
+  @Finset.decidableDforallFinset _ F _ fun v _ =>
+    @Finset.decidableDforallFinset _ F _ fun a _ =>
+      @Finset.decidableDforallFinset _ F _ fun b _ =>
+        @Finset.decidableDforallFinset _ G _ fun c _ => inferInstance
 
 /-- `NoTri` for every triple of facets that pairwise share at least two vertices. -/
 theorem chain_noTri_bool : chainList.all (fun F => chainList.all (fun G =>
