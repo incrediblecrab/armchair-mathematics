@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test whether overlapping last-column recurrences obstruct a lift for G(5,3), with three rows and ordered column residues (1,3,4) modulo 5. Use multidegrees (6,6,6), (8,6,4), (9,8,6), and (11,7,5).",
+    "why": "The last column has 15 possible exponent triples of total 4. A coefficient of total 9 or 14 can be reconstructed from several of those 15 coefficients. The reconstructions must agree; unlike a one-row string, this gives compatibility equations between distinct starting coefficients.",
+    "compute": "Write f = Σ_u X₃^u f_u/u!, where X₃ is the last column. Equation (1.4) gives D^(first two columns)_{q,δ} f_u = −(1+q|u|)f_{u+δ} for every positive order divisible by 5. Keep all f_v with |v|=4 as unknowns. For each larger feasible u, choose the lexicographically first v≤u of total 4 and reconstruct f_u by taking δ=u−v. Substitute into every recurrence, including those from the other choices of v. There are at most 1,290 scalar unknowns even before multidegree pruning; the only denominator introduced is 1+4q.",
+    "progress_signal": "Compute the exact rational rank r of the reduced stack at zero. A specified (r+1)-minor nonzero at q=7 modulo 1009 certifies a formal loss: reconstruction is invertible onto the full solution space both at zero and at the test point. Failure to lift one prescribed set of starting coefficients is not enough."
+  },
+  {
+    "idea": "Test the alternating column representation of S₆ in two rows at bidegrees (5,5), (6,5), (6,6), and (7,6), using six-point lattice alternants.",
+    "why": "This sector has an independent exact classical benchmark: the alternating Hilbert coefficient is the area/dinv coefficient of the n=6 q,t-Catalan polynomial. Alternation kills a deletion that creates a repeated lattice point, but surviving deletions can carry different Euler weights. That isolates a possible rank gain without relying on a modular estimate of classical nullity.",
+    "compute": "Index columns by six distinct pairs (i,j) summing coordinatewise to the target bidegree, in lexicographic wedge order. In divided powers, deletion (u,v) replaces one (i,j) by (i−u,j−v) with coefficient 1+q(i+j−u−v); discard negative coordinates and repetitions, and include the sorting sign. Stack all positive deletions. Orders above total degree minus 8 have zero target, since six distinct nonnegative lattice points have total degree at least 8. Enumerate the 132 Dyck paths for the classical coefficient h.",
+    "progress_signal": "For N source wedges the exact classical rank is N−h, also directly checkable at zero. A pivot minor of size N−h+1 nonzero at q=2 modulo 1009 disproves the conjecture. If ranks tie, h independent rational-function nullvectors certify equality in that bidegree."
+  },
+  {
+    "idea": "Look for a classical relation among hit operators that disappears under deformation in G(2,5), with all five column totals odd, three rows, and multidegree (4,4,3) or (5,3,3). Fix the fifth column and symmetrize the first four.",
+    "why": "At total degree 11 the possible column-size patterns are (7,1,1,1,1), (5,3,1,1,1), and (3,3,3,1,1). An order-four hit can act on a residual column of size 1 or 3. A classical cancellation between orders two and four can therefore leave a detectable first-order term. The residue and symmetry restrictions are direct summands, not arbitrary truncations.",
+    "compute": "In monomial orbit sums build the full adjoint hit matrix M(q)=M₀+qM₁ from (1.3), including orders 2, 4, and 6; larger orders have no all-odd input. There are at most 2,225 target orbits. Test the induced map ker M₀ → coker M₀, z ↦ [M₁z]. Screen modulo 1009 and recover any witness over the rationals. If that map vanishes, solve M₀z₁=−M₁z and test [M₁z₁] at second order.",
+    "progress_signal": "An exact triple M₀z=0, ηM₀=0, ηM₁z≠0 suffices: M(q)z/q=M₁z is a formal hit independent of lifts of a classical image basis. At second order use M(q)(z+qz₁)/q²=M₁z₁ with ηM₁z₁≠0. Vanishing at both orders is not proof of equality; the existing evidence still favors the conjecture."
+  }
+]

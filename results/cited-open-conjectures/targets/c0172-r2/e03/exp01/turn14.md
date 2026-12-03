@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample.** The search exhausted every marking of every nonisomorphic vertex-deleted disk with **2 through 14 core vertices**: 41,433,307 disks and 127,301,354,019,079 disk–marking pairs. Markings are counted on each representative disk, not modulo its symmetries. All markings also passed on 60 larger disks selected for branching separators and runs of adjacent degree-three boundary vertices, with core orders from 21 to 55.
+
+The proposed mechanism creates genuine conflicts, but none ruled out all colorings. At core order 14, a single core coloring worked for every marking on 32,488,045 of 35,980,100 disks. Among disks with adjacent degree-three boundary vertices, that fraction dropped from about 90% overall to 64% (2,292,133 of 3,576,774). **Every remaining disk still passed** when the coloring was allowed to depend on the marking.
+
+The coverage test was exact. For each proposed marking, the solver required rainbow colors on marked triangles and tested the original open neighborhoods of untouched vertices. Each guard then received its triangle’s missing color, and the expanded neighborhoods were checked directly. For a witness with failing core vertices \(B\), the marking solver excluded exactly those markings that used only rainbow faces and touched every vertex of \(B\). Exhaustion meant no marking remained uncovered.
+
+**A reproducible near miss** shows why both restrictions must be relaxed. Take outer cycle `6–7–4–2–0–3–6` and bounded faces `012, 013, 124, 134, 345, 356, 457, 567`; mark the first four, leaving adjacent degree-three vertices 6 and 7 untouched. Exactly **432** labeled core colorings extend. None already passes on the bare core, and none makes every bounded face rainbow. Yet the expanded graph has **74,880** valid labeled colorings. One assigns `0,1,2,2,0,1,2,3` to vertices 0 through 7 and `3` to all four guards. Its open-neighborhood color counts, in that order followed by the guards, are `3,3,3,4,3,3,3,3,3,3,3,3`.
+
+The hypothesis looks unpromising as a route to a counterexample: adjacent untouched vertices can defeat both coloring shortcuts simultaneously without defeating the paper’s condition. This favors Conjecture 1.4 on the tested family; it does not prove it for all near-triangulations.

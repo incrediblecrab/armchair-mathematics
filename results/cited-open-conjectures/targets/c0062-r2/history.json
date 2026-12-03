@@ -5,5 +5,33 @@
   "reason": "At k=1 the claim follows from Kostka\u2013Foulkes positivity and the normalized hook factors. Start at k=2 and test three regimes in parallel rather than assuming a small-degree search will expose a failure.",
   "confirmed": false,
   "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The first round varied k extensively but tested few shapes. A shape-by-shape sweep at k=2,3 can find a failure that every tested family misses, and one matrix calculation covers all source\u2013target pairs of a given size.",
+  "confirmed": false,
+  "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The exhaustive scan varies shape but stops at k=3; the all-k scan covers only 13 selected pairs. Test every dominance pair through size 9 for all k. This targets a failure that first appears when adjacent q-layers separate, without guessing which shapes or k to sample.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Rectangular complementation can turn the certified entries through size 12 into exact tests through size 132 without building another Macdonald matrix. It targets a specific failure mechanism: division by a positive hook factor can expose a negative coefficient that multiplication had masked.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Size 13 is the first unresolved size. An all-k sweep there tests for a smallest counterexample without guessing its shape. Equal-length pairs need no new computation: deleting a common first column preserves the monic transition coefficient in that many variables, and restoring it multiplies the normalized coefficient by the t-integers of the deleted cells.",
+  "confirmed": false,
+  "sandbox_runs": 16
  }
 ]

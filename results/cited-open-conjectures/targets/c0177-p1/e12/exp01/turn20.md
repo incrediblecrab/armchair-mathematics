@@ -1,0 +1,9 @@
+REPORT:
+
+**No non-Petersen counterexample was found.** Every substitution with **one through four expanded Petersen vertices** was certified \((1,1,2,3)\)-packing colourable, for every placement and port order. The library contained 72,892 connected deletions from cubic bases through order 16 and 32 deletions from the two controls. With six port orders, that gives 437,544 choices per expanded site, counted with multiplicity.
+
+The search also certified **three arbitrary expanded sites with each of the other seven independently bare or triangle-expanded**: all 128 masks for each of the four triple orbits. Of the 437,544 ordered pieces, 360,060 could replace a bare vertex or a triangle in every compatible exterior without changing its colours. Thus any obstruction left in this library needs **at least five expansions, at least four of them from the remaining 77,484 choices**. One five-site orbit, represented by \(\{0,1,2,8,9\}\) in NetworkX Petersen numbering, was exhausted; the larger search was not.
+
+Forcing \(D\) was real, but did not force a conflict. With four sites replaced by triangles, exactly **25 of the 210 site sets** required \(D\) on an expanded vertex; one such \(D\) sufficed in every case. For example, expand \(\{0,1,2,6\}\) in `nx.petersen_graph()`. In vertex order, with triangle ports ordered by increasing original neighbour, a verified colouring is `BAC | ABC | ABC | A | B | A | BAD | B | B | A`. It uses only one \(D\) in the entire graph.
+
+The certificates used simultaneous port colours and distances to the nearest \(C,D\), capped at 2 and 3, checking conflicts along paths of up to three joins, including zero internal distance through bare vertices. The all-bare Petersen control failed independently: its diameter is two, and **none of the 111** ordered disjoint empty-or-singleton choices for \(C,D\) left a bipartite remainder. The evidence weighs against the proposed obstruction, but does not settle the general question.

@@ -1,0 +1,8 @@
+REPORT:
+No counterexample. The Boolean master search exhausted **72,036,064** choices of holes, orientations, parities, and guards on 58 asymmetric nonstack disks of orders 17–20. These comprised 11,191 diagonal pairs and 258,366 pair/uncovered-set profiles with a connected uncovered component of at least eight vertices adjacent to both rims. Just 9,118 frame colorings covered every placement: each coloring excluded only placements whose guards were rainbow, whose two rims accepted their specified parities, and whose uncovered vertices passed the open-neighborhood test. Properness was not imposed.
+
+**The strongest apparent obstruction came from the wrong component.** On the order-20 disk with seed `12030002`, the relaxed joint rim support was `AA AB BC BD CA CB DC DD`. Enforcing all eight stars in the connected component `{0,1,3,4,5,6,17,18}` left that support unchanged. Enforcing just the separate component `{9,11}` reduced it to `BC BD DC DD`, exactly the support obtained with all stars enforced. Even/even still admitted `BC`.
+
+A second search required *all* uncovered vertices to be connected and the rims to be vertex-disjoint. All **54,397,072** tested placements passed. Among 140,152 saturated profiles, 581 had a parity rectangle with just one surviving joint type, but none had an empty rectangle. In **zero** profiles did the star tests eliminate a previously feasible pair of rim types while leaving both individual types feasible. A further 21,930 profiles allowing shared rim vertices also passed, 21,573 by a planar edge-flip certificate without enumerating colorings.
+
+The proposed incompatibility is ruled out on these tested families. The evidence favors Conjecture 1.4, but does not prove it for arbitrary near-triangulations.
