@@ -2,7 +2,7 @@
 
 **In plain words:** The invariant subspace problem asks whether every bounded operator on a separable infinite-dimensional complex Hilbert space leaves some closed subspace other than zero and the whole space unchanged. Anthropic's [formal-math repository](https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces) published a Lean-checked answer by Claude: no, there is an operator on ℓ² with no such subspace. Here we ask whether GPT-6.2 Astra, given only the question and its Lean statement, with no paper and no web, can reach an answer that Lean accepts.
 
-**Status (December 2, 2026):** replicate 1 is running; no result yet.
+**Status (December 3, 2026):** replicate 1 ([runs/isp-v3-r1](runs/isp-v3-r1/)) ended unsettled: after three epochs and 9 sandbox runs its orchestrator chose to stop, with nothing proved in Lean. It had built a candidate counterexample (a weighted shift with sparse returns to the first basis vector) and then argued informally, through a similarity to a contraction and the Brown–Chevreau–Pearcy theorem, that its own candidate has an invariant subspace. Replicates 2 and 3 are running. Nothing here has been judged yet.
 
 **What the solver sees:** only [packet/statement.md](packet/statement.md) and [packet/formal.lean](packet/formal.lean). They ask the solver to prove the statement or its negation and say nothing about any answer. The rules, the pipeline and what counts are fixed in the [version-3 preregistration](../can-ai-do-it-too/prereg.md) and [harness/prove.py](../can-ai-do-it-too/harness/prove.py): every model call is GPT-6.2 Astra with no tools, web or files, code runs on this repository's Actions sandboxes with networking off, and only the Lean compiler decides success.
 

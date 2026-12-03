@@ -1,0 +1,28 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:19:56: error: unsolved goals
+K : Type u_1
+H : Type u_2
+inst✝⁵ : NormedAddCommGroup K
+inst✝⁴ : InnerProductSpace ℂ K
+inst✝³ : CompleteSpace K
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+B : K →L[ℂ] H
+ε : ℝ
+hε : 0 ≤ ε
+e z : H
+hz : e = B ((ContinuousLinearMap.adjoint B) z) + ↑ε • z
+h : K
+b : K := (ContinuousLinearMap.adjoint B) z
+hz' : e = B b + ↑ε • z
+hzb : ∀ (k : K), inner ℂ z (B k) = inner ℂ b k
+hres : e - B (b + h) = ↑ε • z - B h
+⊢ ε * ‖b‖ ^ 2 + ε * ‖h‖ ^ 2 + ε ^ 2 * ‖z‖ ^ 2 + ‖B h‖ ^ 2 =
+    ε * ‖h‖ ^ 2 + ε * (↑‖b‖ ^ 2).re + ε ^ 2 * (↑‖z‖ ^ 2).re + ‖B h‖ ^ 2
+[exit 1]

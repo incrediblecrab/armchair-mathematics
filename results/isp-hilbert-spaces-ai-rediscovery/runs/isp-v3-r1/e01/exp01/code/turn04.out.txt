@@ -1,0 +1,22 @@
+Submitted.lean:19:19: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+Submitted.lean:19:19: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gramSynth, ContinuousLinearMap.smulRight_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finsupp.range_linearCombination.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} (R : Type u_5) [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} : (Finsupp.linearCombination R v).range = Submodule.span R (Set.range v)
+Finsupp.linearCombination_apply.{u_1, u_2, u_5} {α : Type u_1} {M : Type u_2} (R : Type u_5) [Semiring R]
+  [AddCommMonoid M] [Module R M] {v : α → M} (l : α →₀ R) : (Finsupp.linearCombination R v) l = l.sum fun i a => a • v i
+Metric.infDist_le_dist_of_mem.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} {x y : α} (h : y ∈ s) :
+  Metric.infDist x s ≤ dist x y
+Metric.infDist_lt_iff.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} {x : α} {r : ℝ} (hs : s.Nonempty) :
+  Metric.infDist x s < r ↔ ∃ y ∈ s, dist x y < r
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown identifier `Metric.infDist_zero_iff_mem_closure`
+EuclideanSpace.inner_single_left.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] [Fintype ι] (i : ι)
+  (a : 𝕜) (v : EuclideanSpace 𝕜 ι) : inner 𝕜 (EuclideanSpace.single i a) v = (starRingEnd 𝕜) a * v.ofLp i
+[exit 1]
