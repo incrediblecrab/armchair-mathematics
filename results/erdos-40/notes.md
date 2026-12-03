@@ -400,19 +400,19 @@ A negative answer for any one $g$ empties $\mathcal{G}$. A positive answer for a
 `lean.yml` runs this script and the planted defects below on GitHub Actions, through the `lean` and `plants` stages of `scripts/reproduce.sh`, and the records in `results/` are that job's output. The last committed run, from `results/lean_verify.log`:
 
 <!-- generated: lean_summary -->
-Run on November 1, 2026 at 17:44:04 (UTC−05:00) with Lean 4.33.1 on Darwin arm64: `verify.sh` exited 0. All 36 listed theorems depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; the statements of `exists_iff`, `answerSet_nonempty_iff`, `strong_implies_erdos_28`, `strong_implies_erdos_158`, `strong_iff_forall_B2`, `weaker_iff_forall_B2`, `rpow_not_mem_answerSet`, `not_erdos40For_rpow` match formal-conjectures at the pin; the probe checked 150 constants and found 0 problems; and the kernel replayed `Erdos40.Basic`, `Erdos40.Equivalence`, `Erdos40.Problem158` and `Erdos40.TheoremB`. Wall time 197.56 s; maximum resident set size 6,201,802,752 bytes, as `/usr/bin/time -l` reports it.
+Run on December 3, 2026 at 16:19:33 (UTC+00:00) with Lean 4.36.0 on GitHub Actions, run https://github.com/incrediblecrab/armchair-mathematics/actions/runs/47148733730, on Linux x86_64: `verify.sh` exited 0. All 38 listed theorems depend on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; the statements of `exists_iff`, `answerSet_nonempty_iff`, `strong_implies_erdos_28`, `strong_implies_erdos_158`, `strong_iff_forall_B2`, `weaker_iff_forall_B2`, `rpow_not_mem_answerSet`, `not_erdos40For_rpow` match formal-conjectures at the pin; the probe checked 152 constants and found 0 problems; and the kernel replayed `Erdos40.Basic`, `Erdos40.Equivalence`, `Erdos40.Problem158` and `Erdos40.TheoremB`. Wall time 128.14 s; maximum resident set size 9,484,396 kbytes, as `/usr/bin/time -v` reports it. This run supersedes the local run of November 1, 2026 at 17:44:04 (UTC−05:00) with Lean 4.33.1 on Darwin arm64, which built formal-conjectures from a checkout of the pin and whose log is kept as `results/lean_verify-2026-11-01.log`.
 <!-- end generated -->
 
 *Planted defects.* `lean/plants.py` tests `verify.sh`. For each case it copies the project to a scratch directory, links the built packages and the vendored formal-conjectures (a private copy of it for the two cases that alter it), applies one defect, and runs `verify.sh` there. A case passes only if `verify.sh` exits 1 at the expected step with the expected message; the control, an unmodified copy, must exit 0 and print `PASS:`. The six statement cases also run the probe alone and require it to catch the change. `results/lean_plants.json` records each case, with the hashes of the sources it tested.
 
 <!-- generated: plants_table -->
-Run on November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1 on macOS-27.2-arm64-arm-64bit-Mach-O: 15 of 15 cases behaved as expected.
+Run on December 3, 2026 at 16:21:42 (UTC+00:00) with Lean 4.36.0 on GitHub Actions, run https://github.com/incrediblecrab/armchair-mathematics/actions/runs/47148733730, on Linux-7.0.0-1020-azure-x86_64-with-glibc2.43: 15 of 15 cases behaved as expected. This run supersedes the local run of November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1, kept as `results/lean_plants-2026-11-01.json` and its `.log`.
 
 | case | planted | expected | observed | probe alone |
 |---|---|---|---|---|
 | `control` | nothing: an unmodified copy | exit 0 | exit 0 |  |
-| `pin` | lakefile.toml pins a different formal-conjectures commit | exit 1 at step 0 | exit 1 at step 0 |  |
-| `fc_edited` | a comment appended to formal-conjectures' 40.lean | exit 1 at step 0 | exit 1 at step 0 |  |
+| `pin` | the vendored formal-conjectures' upstream.sha256 names a different commit | exit 1 at step 0 | exit 1 at step 0 |  |
+| `fc_edited` | a comment appended to the vendored formal-conjectures' 40.lean | exit 1 at step 0 | exit 1 at step 0 |  |
 | `sorry_listed` | `sorry` for the proof of `sumRep_le`, which the audit lists | exit 1 at step 1 | exit 1 at step 1 |  |
 | `sorry_unlisted` | a new theorem proved by `sorry`, not listed in the audit | exit 1 at step 3 | exit 1 at step 3 |  |
 | `axiom_unlisted` | a new axiom and a theorem that uses it, not listed in the audit | exit 1 at step 3 | exit 1 at step 3 |  |
@@ -434,17 +434,17 @@ Run on November 1, 2026 at 18:20:03 (UTC−05:00) with Lean 4.33.1 on macOS-27.2
 <!-- generated: lean_env -->
 | component | revision | requested as |
 |---|---|---|
-| Lean | `leanprover/lean4:v4.33.1` | `lean/lean-toolchain` |
-| formal_conjectures | `e5f428182a3ee32dde401eceb4a94ba0382e8434` | `e5f428182a3ee32dde401eceb4a94ba0382e8434` |
-| mathlib | `0df444a360eaa60ab8c11dca51a86af692955474` | `v4.33.1` |
-| plausible | `b7eb3304aeae834b12dda98993a37f6a41f6f0bb` | `main` |
-| LeanSearchClient | `5f4d51b81cbd3f6b32b156bfad9056621a040404` | `main` |
-| importGraph | `16f02aa7642864af59f1ff0e384a015994db9118` | `main` |
-| proofwidgets | `4be2e3d5087eeb272cf5a8853b8f9dd025ef5957` | `main` |
-| aesop | `3448c0bcc5ce01b2d1546e483ec3620e32df3d0e` | `master` |
-| Qq | `92c15be17b7caf78c2ad767ec40f89052d908d81` | `master` |
-| batteries | `4488d40d070b9700d4d5a6aa342f0d40c31b2a2d` | `main` |
-| Cli | `6130a47896ce867c6a4a55373441e59e565bad0f` | `v4.33.0` |
+| Lean | `leanprover/lean4:v4.36.0` | `lean/lean-toolchain` |
+| mathlib | `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` | `v4.36.0` |
+| formal_conjectures | vendored from `e5f428182a3ee32dde401eceb4a94ba0382e8434` | `../../../lean/vendor/formal-conjectures` |
+| plausible | `054b228ce0ac61d767c6e71ba73a24728f191b72` | `main` |
+| LeanSearchClient | `4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9` | `main` |
+| importGraph | `8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0` | `main` |
+| proofwidgets | `2f0f3520daeac2d9310ff25b7a877a0e5cdaa203` | `main` |
+| aesop | `66ff77cf0c4c898799e4b94d14db55f7a02d0c5a` | `master` |
+| Qq | `ff055a2fcc835935e0ae607339b455a5f5896b4b` | `master` |
+| batteries | `b4b25a3886a16daacaf6615c2eea7170a6e8f458` | `main` |
+| Cli | `50810f72af7618bee62fe9800dc26e806c188703` | `v4.36.0` |
 <!-- end generated -->
 
 `lean/lake-manifest.json` is committed, so these revisions are fixed. The run above started from a fresh checkout: `lake build` fetched the packages the manifest pins, and Mathlib's `lake exe cache get` downloaded its compiled files instead of rebuilding them.

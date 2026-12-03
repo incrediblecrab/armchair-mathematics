@@ -356,7 +356,7 @@ The tracker also labels how each solved problem was settled. Over the 16 solved 
 
 Propositions 1 and 2 above are informal proofs, and the bound they imply is the one Erdős and Graham already credit to the prime number theorem. What was missing was a machine check. DeepMind's `FormalConjectures/ErdosProblems/200.lean` states the problem and the known variant, and both declarations are `sorry` — verified directly in the revision pinned here (`e5f4281`), at lines 44 and 52 of that file.
 
-[`lean/`](lean/) closes the second one. The development is 673 lines of Lean 4 against Mathlib `fc4f59e5` (toolchain `v4.36.0`), and imports `formal-conjectures`' own statement file (commit `e5f428182a3e`, vendored in the repository's `lean/vendor/formal-conjectures`), so the statement being proved is *their* statement rather than a paraphrase of it.
+[`lean/`](lean/) closes the second one. The development is 618 lines of Lean 4 against Mathlib `fc4f59e5` (toolchain `v4.36.0`), and imports `formal-conjectures`' own statement file (commit `e5f428182a3e`, vendored in the repository's `lean/vendor/formal-conjectures`), so the statement being proved is *their* statement rather than a paraphrase of it.
 
 | theorem | content |
 |---|---|
