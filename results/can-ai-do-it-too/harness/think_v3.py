@@ -25,12 +25,17 @@ REPAIR_TURNS = 5
 
 
 def siblings(d):
-    slug = d.name[: -len("-think")]
+    slug = re.sub(r"-think\d*$", "", d.name)
     return sorted(d.parent.glob(f"{slug}-v3-r*"), key=lambda p: int(re.search(r"r(\d+)$", p.name).group(1)))
 
 
+def think_dirs(d):
+    slug = re.sub(r"-think\d*$", "", d.name)
+    return sorted(d.parent.glob(f"{slug}-think*"))
+
+
 def settled(d):
-    return any((r / "SUCCESS.md").exists() for r in siblings(d)) or (d / "SUCCESS.md").exists()
+    return any((r / "SUCCESS.md").exists() for r in siblings(d) + think_dirs(d))
 
 
 def corpus(d):
@@ -42,10 +47,11 @@ def corpus(d):
                 parts.append(f"===== {r.name}/{name} =====\n{f.read_text(errors='replace')[:30000]}")
         for c in sorted((r / "candidates").glob("*.json")) if (r / "candidates").exists() else []:
             parts.append(f"===== {r.name}/candidates/{c.name} =====\n{c.read_text(errors='replace')[:20000]}")
-    for a in sorted(d.glob("a*/transcript.json"))[-3:]:  # this track's own latest attempts
-        tr = json.loads(a.read_text())
-        if tr:
-            parts.append(f"===== deep-think {a.parent.name} (final report) =====\n{tr[-1]['reply'][:15000]}")
+    for t in think_dirs(d):  # the latest attempts of this loop and of its sibling deep-think loops on the same target
+        for a in sorted(t.glob("a*/transcript.json"))[-3:]:
+            tr = json.loads(a.read_text() or "[]")
+            if tr and tr[-1].get("final"):
+                parts.append(f"===== deep-think {t.name}/{a.parent.name} (final report) =====\n{tr[-1]['reply'][:15000]}")
     return "\n\n".join(parts)[:CORPUS_CHARS]
 
 
