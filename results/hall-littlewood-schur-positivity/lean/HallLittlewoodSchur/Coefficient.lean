@@ -343,19 +343,52 @@ theorem finsetSum_coeff_int {ι' : Type*} (s : Finset ι') (f : ι' → Polynomi
     (∑ x ∈ s, f x).coeff n = ∑ x ∈ s, (f x).coeff n :=
   Polynomial.finsetSum_coeff s f n
 
-/-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). -/
+theorem coeff_target_step1 :
+    alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j)) =
+      ∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card)) := by
+  rw [g_expand, alt_sum]
+
+theorem coeff_target_step2 :
+    (∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+        (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) :=
+  coeff_sum_poly _ _ _
+
+theorem coeff_target_step3 :
+    (∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 :=
+  finsetSum_coeff_int _ _ _
+
+theorem coeff_target_step4 :
+    ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
+  refine Finset.sum_congr rfl (fun S _ => ?_)
+  rw [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
+
+theorem coeff_target_ite :
+    ∑ S ∈ pairs.powerset,
+        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 =
+      ∑ S ∈ pairs.powerset, if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0 := by
+  refine Finset.sum_congr rfl (fun S _ => ?_)
+  rw [← Polynomial.C_eq_intCast, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+  split_ifs with h1 h2 h2 <;> first | omega | simp
+
+theorem coeff_target_filter :
+    (∑ S ∈ pairs.powerset, if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0) =
+      ∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S i) := by
+  rw [← Finset.sum_filter, ← Finset.powersetCard_eq_filter]
+
+/-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). The proof is split into the steps above so that the kernel checks each one separately; checked in one piece it overflows the kernel's stack under v4.36.0. -/
 theorem coeff_target :
     ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11
       = -1 := by
-  rw [g_expand, alt_sum, coeff_sum_poly, finsetSum_coeff_int]
-  simp only [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
-  have hterm : ∀ S ∈ pairs.powerset,
-      (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 =
-        if S.card = 11 then Cf (fun i => lam0 i + score S i) else 0 := by
-    intro S _
-    rw [← Polynomial.C_eq_intCast, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
-    split_ifs with h1 h2 h2 <;> first | omega | simp
-  rw [Finset.sum_congr rfl hterm, ← Finset.sum_filter, ← Finset.powersetCard_eq_filter]
+  rw [coeff_target_step1, coeff_target_step2, coeff_target_step3, coeff_target_step4,
+    coeff_target_ite, coeff_target_filter]
   exact sum_Cf
 
 end HallLittlewoodSchur
