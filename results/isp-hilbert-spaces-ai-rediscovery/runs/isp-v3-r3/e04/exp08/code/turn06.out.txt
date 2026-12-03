@@ -1,0 +1,60 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ContinuousMultilinearMap.mkPiRing.{u, v, u_1} (R : Type u) (ι : Type v) {M : Type u_1} [Fintype ι] [CommRing R]
+  [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [ContinuousMul R] [ContinuousSMul R M]
+  (z : M) : ContinuousMultilinearMap R (fun x => R) M
+ContinuousMultilinearMap.mkPiRing_apply.{u, v, u_1} {R : Type u} {ι : Type v} {M : Type u_1} [Fintype ι] [CommRing R]
+  [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [ContinuousMul R] [ContinuousSMul R M]
+  (z : M) (m : ι → R) : (ContinuousMultilinearMap.mkPiRing R ι z) m = (∏ i, m i) • z
+ContinuousMultilinearMap.norm_mkPiRing.{u, v, wG} {𝕜 : Type u} {ι : Type v} {G : Type wG} [NontriviallyNormedField 𝕜]
+  [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [Fintype ι] (z : G) : ‖ContinuousMultilinearMap.mkPiRing 𝕜 ι z‖ = ‖z‖
+FormalMultilinearSeries.le_radius_of_bound.{u_1, u_3, u_4} {𝕜 : Type u_1} {E : Type u_3} {F : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  (p : FormalMultilinearSeries 𝕜 E F) (C : ℝ) {r : NNReal} (h : ∀ (n : ℕ), ‖p n‖ * ↑r ^ n ≤ C) : ↑r ≤ p.radius
+FormalMultilinearSeries.le_radius_of_bound_nnreal.{u_1, u_3, u_4} {𝕜 : Type u_1} {E : Type u_3} {F : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  (p : FormalMultilinearSeries 𝕜 E F) (C : NNReal) {r : NNReal} (h : ∀ (n : ℕ), ‖p n‖₊ * r ^ n ≤ C) : ↑r ≤ p.radius
+Submitted.lean:412:7: error(lean.unknownIdentifier): Unknown constant `FormalMultilinearSeries.lt_radius_of_summable_norm`
+FormalMultilinearSeries.hasFPowerSeriesOnBall.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [CompleteSpace F] (p : FormalMultilinearSeries 𝕜 E F) (h : 0 < p.radius) : HasFPowerSeriesOnBall p.sum p 0 p.radius
+Submitted.lean:414:7: error(lean.unknownIdentifier): Unknown constant `FormalMultilinearSeries.analyticAt`
+FormalMultilinearSeries.sum.{u_1, u_3, u_4} {𝕜 : Type u_1} {E : Type u_3} {F : Type u_4} [Semiring 𝕜] [AddCommMonoid E]
+  [AddCommMonoid F] [Module 𝕜 E] [Module 𝕜 F] [TopologicalSpace E] [TopologicalSpace F] [ContinuousAdd E]
+  [ContinuousAdd F] [ContinuousConstSMul 𝕜 E] [ContinuousConstSMul 𝕜 F] (p : FormalMultilinearSeries 𝕜 E F) (x : E) : F
+HasFPowerSeriesOnBall.analyticAt_of_mem.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [CompleteSpace F] {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {x y : E} {r : ENNReal}
+  (hf : HasFPowerSeriesOnBall f p x r) (h : y ∈ Metric.eball x r) : AnalyticAt 𝕜 f y
+HasFPowerSeriesOnBall.analyticOnNhd.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [CompleteSpace F] {f : E → F} {p : FormalMultilinearSeries 𝕜 E F} {x : E} {r : ENNReal}
+  (hf : HasFPowerSeriesOnBall f p x r) : AnalyticOnNhd 𝕜 f (Metric.eball x r)
+HasFPowerSeriesOnBall.differentiableOn.{u, v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {p : FormalMultilinearSeries 𝕜 E F} {r : ENNReal} {f : E → F} {x : E} [CompleteSpace F]
+  (h : HasFPowerSeriesOnBall f p x r) : DifferentiableOn 𝕜 f (Metric.eball x r)
+AnalyticAt.differentiableAt.{u, v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} :
+  AnalyticAt 𝕜 f x → DifferentiableAt 𝕜 f x
+Metric.mem_eball.{u} {α : Type u} [EDist α] {x y : α} {ε : ENNReal} : y ∈ Metric.eball x ε ↔ edist y x < ε
+edist_dist.{u} {α : Type u} [PseudoMetricSpace α] (x y : α) : edist x y = ENNReal.ofReal (dist x y)
+ENNReal.ofReal_lt_ofReal_iff {p q : ℝ} (h : 0 < q) : ENNReal.ofReal p < ENNReal.ofReal q ↔ p < q
+ENNReal.coe_nnreal_eq (r : NNReal) : ↑r = ENNReal.ofReal ↑r
+Submitted.lean:424:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiableOn_tsum`
+Submitted.lean:425:7: error(lean.unknownIdentifier): Unknown identifier `differentiableOn_tsum_of_summable_norm`
+ContinuousMultilinearMap.mkPiRing_apply_one_eq_self.{u, v, u_1} {R : Type u} {ι : Type v} {M : Type u_1} [Fintype ι]
+  [CommRing R] [AddCommMonoid M] [Module R M] [TopologicalSpace R] [TopologicalSpace M] [ContinuousMul R]
+  [ContinuousSMul R M] (f : ContinuousMultilinearMap R (fun x => R) M) :
+  ContinuousMultilinearMap.mkPiRing R ι (f fun x => 1) = f
+[exit 1]

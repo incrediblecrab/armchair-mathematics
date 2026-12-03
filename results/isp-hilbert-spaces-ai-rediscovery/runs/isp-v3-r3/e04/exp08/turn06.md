@@ -1,0 +1,22 @@
+```lean
+#check ContinuousMultilinearMap.mkPiRing
+#check ContinuousMultilinearMap.mkPiRing_apply
+#check ContinuousMultilinearMap.norm_mkPiRing
+#check FormalMultilinearSeries.le_radius_of_bound
+#check FormalMultilinearSeries.le_radius_of_bound_nnreal
+#check FormalMultilinearSeries.lt_radius_of_summable_norm
+#check FormalMultilinearSeries.hasFPowerSeriesOnBall
+#check FormalMultilinearSeries.analyticAt
+#check FormalMultilinearSeries.sum
+#check HasFPowerSeriesOnBall.analyticAt_of_mem
+#check HasFPowerSeriesOnBall.analyticOnNhd
+#check HasFPowerSeriesOnBall.differentiableOn
+#check AnalyticAt.differentiableAt
+#check Metric.mem_eball
+#check edist_dist
+#check ENNReal.ofReal_lt_ofReal_iff
+#check ENNReal.coe_nnreal_eq
+#check Complex.differentiableOn_tsum
+#check differentiableOn_tsum_of_summable_norm
+#check ContinuousMultilinearMap.mkPiRing_apply_one_eq_self
+```

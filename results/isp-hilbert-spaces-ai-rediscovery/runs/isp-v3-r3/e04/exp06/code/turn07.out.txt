@@ -1,0 +1,68 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:428:69: error: unsolved goals
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+F : ℕ → Submodule ℂ H
+u r : H
+hann : ∀ (n : ℕ), ∀ w ∈ F n, inner ℂ r w = 0
+hfill : u - r ∈ closure (⋃ n, ↑(F n))
+f : StrongDual ℂ H := (InnerProductSpace.toDual ℂ H) r
+hs : ⋃ n, ↑(F n) ⊆ ↑(↑f).ker
+hfr : f (u - r) = 0
+hr : inner ℂ r (u - r) = 0
+n : ℕ
+w : H
+hw : w ∈ F n
+v : H := u - r - w
+hv : inner ℂ r v = 0
+hv' : inner ℂ v r = 0
+⊢ ↑‖r + v‖ ^ 2 = ↑‖r‖ ^ 2 + ↑‖v‖ ^ 2
+Submitted.lean:426:45: warning: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, hr, hann n w hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:429:12: warning: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_right, hv, hv']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:429:28: warning: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, hv, hv']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:429:45: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, hv']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:429:49: warning: This simp argument is unused:
+  hv'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
