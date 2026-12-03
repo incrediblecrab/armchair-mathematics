@@ -1,0 +1,44 @@
+import Mathlib
+
+open MvPolynomial
+
+namespace Problem
+
+def Computes {R : Type} {V : Type} [CommSemiring R] (f : MvPolynomial V R) (s : ℕ) : Prop :=
+  ∃ l : ℕ → MvPolynomial V R,
+    (∀ k < s, (∃ v : V, l k = X v) ∨ (∃ a : R, l k = C a) ∨
+      (∃ i < k, ∃ j < k, l k = l i + l j) ∨ (∃ i < k, ∃ j < k, l k = l i * l j)) ∧
+    ∃ k < s, l k = f
+
+structure Family (F : Type) [CommSemiring F] where
+  vars : ℕ → Type
+  [fin : ∀ n, Fintype (vars n)]
+  poly : ∀ n, MvPolynomial (vars n) F
+
+attribute [instance] Family.fin
+
+def VP (F : Type) [CommSemiring F] : Set (Family F) :=
+  {f | ∃ a : ℕ, ∀ n, Fintype.card (f.vars n) ≤ n ^ a + a ∧ (f.poly n).totalDegree ≤ n ^ a + a ∧
+    Computes (f.poly n) (n ^ a + a)}
+
+def VNP (F : Type) [CommSemiring F] : Set (Family F) :=
+  {f | ∃ (r : ℕ → ℕ) (g : ∀ n, MvPolynomial (f.vars n ⊕ Fin (r n)) F),
+    ({ vars := fun n => f.vars n ⊕ Fin (r n), poly := g } : Family F) ∈ VP F ∧
+      ∀ n, f.poly n = ∑ e : Fin (r n) → Bool, aeval (Sum.elim X fun i => if e i then 1 else 0) (g n)}
+
+def P : Prop := ∀ (F : Type) [Field F], VP F ⊂ VNP F
+
+
+theorem computes_rename {R V W : Type} [CommSemiring R] (h : V → W)
+    {p : MvPolynomial V R} {s : ℕ} (hp : Computes p s) : Computes (rename h p) s := by
+  obtain ⟨l, hl, k, hk, hout⟩ := hp
+  refine ⟨fun i => rename h (l i), ?_, k, hk, congrArg (rename h) hout⟩
+  intro t ht
+  rcases hl t ht with ⟨v, hv⟩ | ⟨c, hc⟩ | ⟨i, hi, j, hj, hadd⟩ | ⟨i, hi, j, hj, hmul⟩
+  · exact Or.inl ⟨h v, by simp [hv]⟩
+  · exact Or.inr (Or.inl ⟨c, by simp [hc]⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨i, hi, j, hj, by simp [hadd]⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨i, hi, j, hj, by simp [hmul]⟩))
+
+
+end Problem
