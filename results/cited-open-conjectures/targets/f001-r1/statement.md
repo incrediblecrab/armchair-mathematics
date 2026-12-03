@@ -1,0 +1,17 @@
+Statement (Igor Makhlin, MathOverflow question 190646, "On a positivity property of Hall-Littlewood polynomials", current revision 4 of December 17, 2014, quoted from the text returned by the Stack Exchange API; HTML tags removed):
+
+> Here's the new, more thought through version.
+>
+> Consider a sequence of nonnegative integers $\lambda=(\lambda_1,\ldots,\lambda_n)$ with $\lambda_i\ge \lambda_{i+1}+2$ (the weight $\lambda-2\rho$ is dominant, in terms of $\mathfrak{gl}_n$ weights). Next, consider the polynomial $$P_\lambda(x_1,\ldots,x_n;t)=\sum\limits_{\sigma\in S_n} \sigma\left(x_1^{\lambda_1}\ldots x_n^{\lambda_n}\prod\limits_{i<j}\dfrac{x_i-tx_j}{x_i-x_j}\right).$$ This can, probably, be rightfully referred to as the Hall-Littlewood polynomial (all parts are distinct, so no normalization is needed). I'm just trying to accentuate the fact that I'm concerned with this specific polynomial, not an element of $\Lambda_{\mathbb{C}[t]}$. (Or is then "Hall-Littlewood polynomial" not the appropriate term?)
+>
+> Anyway, I strongly believe that with our assumption on $\lambda$ in place the polynomial $P_\lambda(x_1,\ldots,x_n;-t)$ has positive coefficients. As I mentioned in the first version, this is confirmed by my observations and a certain geometrical argument.
+
+Definitions and conventions from the thread:
+
+- $\sigma \in S_n$ acts by permuting the variables $x_1,\ldots,x_n$. The number of variables is $n$, the length of $\lambda$; the question stresses that $P_\lambda$ is "this specific polynomial, not an element of $\Lambda_{\mathbb{C}[t]}$".
+- The entries of $\lambda$ are nonnegative integers, so a last entry $0$ is allowed (after an entry of at least $2$).
+- Richard Stanley's first comment (December 13, 2014) refuted the unrestricted first revision with $P_{2,2}(x;-t)=m_{2,2}+(t+1)m_{2,1,1}+(-t^3+3t+2)m_{1,1,1,1}$; that $\lambda$ violates the gap condition, and Makhlin then restricted the question to the gap condition above.
+
+Added by a person (pending the reviewer's check), fixing the reading and recording what is already known:
+
+"Has positive coefficients" is read as: $P_\lambda(x_1,\ldots,x_n;-t)$ is a polynomial in $\mathbb{Z}[x_1,\ldots,x_n,t]$, and the coefficient of every monomial $x_1^{\alpha_1}\cdots x_n^{\alpha_n}t^k$ is nonnegative. Zero coefficients are allowed: Stanley's example shows the question cannot mean strictly positive. This is also the formal statement on lefttosolve.com (`mo-190646`), which is listed as open. Stanley's stronger claim in the same thread (Schur positivity of $P_\lambda(x;-t)$ in $n$ variables) is false: for $n = 6$ and $\lambda = (10,8,6,4,2,0)$ the coefficient of $s_{(6,6,6,4,4,4)}$ is $t^8+2t^9+3t^{10}-t^{11}$ (a verified result of ours). That does not refute the monomial statement: for that same $\lambda$, every monomial coefficient was found to be a polynomial in $t$ with nonnegative coefficients. Makhlin's later remark (December 24, 2014) that each $t^i$-coefficient is the character of a $\mathfrak{gl}_n$-representation is therefore wrong in general, so his argument for the monomial statement is in doubt. A counterexample is a length $n$, a sequence $\lambda$ of $n$ nonnegative integers with $\lambda_i \ge \lambda_{i+1}+2$ for all $i < n$, and an exponent vector $(\alpha, k)$ such that the coefficient of $x^\alpha t^k$ in $P_\lambda(x_1,\ldots,x_n;-t)$ is negative. The polynomial must have exactly $n$ variables: padding $\lambda$ with extra zero entries breaks the gap condition.

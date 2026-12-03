@@ -37,6 +37,7 @@ Verdicts:
 | c0413 | Elhamdadi–Nunez–Singh Conjecture 6.2 (integral quandle-ring idempotents have augmentation 1), cited as Conjecture 1.2 of 2610.20306v1 | HOLDS |
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
+| c0121-r2 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) / Question 8.2 (seed independence), and with it the unimodality half of Chen's Conjecture 5.11(1) (arXiv:2601.21496) | HOLDS (A₇, M = p₁₈¹⁹p₃₆: a positive slice 27C, 26C, 27C, with C = 5,370,856,920, that falls and then rises, so it is not unimodal; M is a single monomial in the comparison seed; no earlier record) |
 
 One item holds outright, with no prior record found so far: c0413. Four are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), c0105 from a public repository note (mxym/math), and c0035 from another (Javiops/conjeturas-resultados, December 1, 2026). The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
@@ -496,6 +497,34 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - the citing paper's own definition of the parabolic Bruhat graph (edges x → y "if txW_J = yW_J").
   - It states the coset form, which needs zero defect at the maximal element of every neighbouring coset txW_J. It records that Carrell–Kuttler is a paraphrase, not BG03's wording.
 
+- **c0121-r2, Z. Chen, "Log-concavity and unimodality of cluster monomials in fan coordinates of type A_n", arXiv:2610.09312v3, Conjecture 1.1(2) and Question 8.2 (seed independence). It also bears on Chen, arXiv:2601.21496v4, Conjecture 5.11(1)–(2). Added on December 3, 2026.**
+  - *Statements, read on the rendered pages.*
+    - 2610.09312v3, page 3: "Conjecture 1.1 ([CHS26, Conjecture 5.5], [Che26, Conjecture 5.11]). Let n ≥ 4. (1) Cluster monomials of type A_n are log-concave and unimodal. (2) For each cluster monomial of type A_n, these properties are independent of the choice of the initial seed."
+    - The same paper, page 23: "Question 8.2. Let n ≥ 4 and M be an arbitrary cluster monomial of type A_n. Are log-concavity and unimodality of its Laurent expansion independent of the choice of initial seed?"
+    - Pages 2–3 (§1.2): "Unless otherwise specified, log-concavity of a Laurent polynomial refers to its coefficients along each coordinate direction, with all other exponents fixed. Unimodality is understood in the same way; see Definition 3.7."
+    - Page 9, Definition 3.7: "We call f unimodal if, for every nonzero coordinate slice a = {a_q}_{q∈ℤ}, we can choose an integer q₀ such that a_q ≤ a_{q+1} (q < q₀), a_q ≥ a_{q+1} (q ≥ q₀). Note that we choose q₀ after fixing the other exponents. Thus, different slices may have different modes." Definition 3.1 (page 7) says the same for sequences.
+    - 2601.21496v4, page 22: "Conjecture 5.11. We conjecture that the following two statements hold. (1) The cluster monomials of type A_n with n ⩾ 4 are log-concave and unimodal. (2) [...] Namely, the log-concavity and the unimodality of cluster monomials are independent of the choice of the initial seed."
+    - Chen's own definition of unimodality (2601.21496v4, (3.3), page 8) puts "there exists l_j ⩽ k_j ⩽ n_j" before "for any i₁, …, i_{j−1}, i_{j+1}, … i_m", which could be read as one mode per direction. The slice below has no mode at all, so it fails under either reading.
+  - *Witness (from the run).* Use the coefficient-free decagon model with boundary edges equal to 1. The failing seed is (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉) and M = p₁₈¹⁹ p₃₆. The slice fixes the exponents of (a, b, c, d, e, f) at (−11, 8, −9, 4, −19, 3) and varies z. The comparison seed is {13, 36, 68, 18, 16, 35, 08}.
+  - *Recomputation.* The script is new, reusing the c0120-r1 Laurent arithmetic, and ran on the runner (`drive.py search`, 58 s).
+    - All 35 diagonals were computed as Laurent polynomials in the failing seed by Ptolemy flips with exact division. All 210 four-point Ptolemy relations hold identically, and every diagonal has positive coefficients. The failing seed's seven diagonals are pairwise noncrossing, and 18 and 36 do not cross.
+    - M has 1,050,198 terms. Its coefficient sum, 672,749,994,932,560,009,201, equals (sum for p₁₈)¹⁹ × (sum for p₃₆).
+    - The slice is z⁻⁹, z⁻⁸, z⁻⁷ ↦ 145,013,136,840, 139,642,279,920, 145,013,136,840, that is C·(27, 26, 27) with C = 5,370,856,920. It is zero at z⁻¹⁰ and z⁻⁶. This matches the run's certificate exactly.
+    - At q = −8, a_q² − a_{q−1}a_{q+1} = −1,528,843,514,920,929,979,200 = −53C² < 0, so the slice is not log-concave.
+    - The slice is positive on an interval (no internal zeros) and strictly falls and then strictly rises, so no q₀ satisfies Definition 3.7: it is not unimodal. The unimodality test was checked on planted sequences: (2, 1, 2) and (1, 0, 1) fail, and (1, 3, 3, 2) and (5) pass.
+    - Over all 6,704,569 coordinate slices of M in this seed, exactly 3 are not unimodal, all in direction z. The other two are (−10, 7, −8, 3, −19, 5), with values 40,281,426,900, 38,938,712,670, 42,966,855,360, and (−10, 6, −7, 2, −19, 6), with values 18,955,965,600, 18,324,100,080, 18,797,999,220. There are 100 log-concavity violations at nonzero points, and no internal zeros in any direction.
+    - In the comparison seed, recomputed from scratch, M is the single monomial x₃₆ x₁₈¹⁹. Every nonzero slice is a singleton, so M is log-concave and unimodal there. The same holds in any fan seed by the paper's Theorem 1.3, which does not need to be invoked here.
+  - *Verdict: HOLDS.*
+    - It answers Question 8.2 negatively for unimodality as well as for log-concavity, so Conjecture 1.1(2) and Chen's 5.11(2) fail for each property separately. The same M is unimodal and log-concave in the comparison seed and fails both in the failing seed.
+    - It also refutes the unimodality half of Chen's Conjecture 5.11(1) (= Conjecture 1.1(1)), in the all-seeds scope used for c0120-r1. The merged c0120-r1 witness refutes only log-concavity: its slice 189,189, 93,522, 48,048 is decreasing, hence unimodal. The same caveat applies as there: if 5.11(1) were read as a statement about fan seeds only, Theorem 1.3 proves it and this witness does not refute it. The text of 5.11(2) and Question 8.2 shows that arbitrary initial seeds are meant.
+    - The failing seed is not a fan (no vertex lies on all seven diagonals), so it does not contradict Theorem 1.3.
+  - *Novelty (December 3, 2026).*
+    - the-omega-institute/trureturing #34246 (Question 8.2, November 25, 2026, still open; three comments, the last on November 25) probed A₄ to A₆ through total monomial degree four. It found "no seed disagreement" and left the question unresolved. This M is in A₇ with degree 20.
+    - GitHub issue search for both arXiv ids, "Chen Question 8.2", "cluster monomial unimodal" and "unimodality cluster monomial seed" returned only #34246. One further query hit the secondary rate limit and was not retried.
+    - The file trees of open-math-agents, 1337isnot1337, mxym/math, Javiops, kolinhuang0427, s66lem, sparklesviii23 and PrincipiaMathOrg have no matching folder. trureturing's tree listing is truncated, so it was covered only by the issue search.
+    - lefttosolve returns 404 for both papers. DataCite lists only the two arXiv papers. Zenodo phrase searches found nothing relevant. A web search found no reported counterexample.
+    - The arXiv versions are unchanged: 2610.09312 is at v3 (November 11, 2026) and 2601.21496 at v4 (May 13, 2026).
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -509,6 +538,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0399-r2 and c0399-p1 are generic but disconnected: at most a note that 2610.02548's Conjecture 1.2 should say "connected". c0061-p1 holds as a second witness. c0168-r1 is KNOWN (Van Ness; Wang–Zhu).
 - c0467-r1 holds (Stapledon 12.2 refuted, no prior record found). c0084-r2 is weak until BG03 is read. c0202-p1 is not a counterexample.
 - c0120-r1 holds: it refutes Chen's Conjecture 5.11(1) for arbitrary initial seeds and answers Question 8.2 negatively. c0084-r4 duplicates r2; the corrected c0084 statement uses the coset (G/P) form.
+- c0121-r2 holds: the same family of problem as c0120-r1, but with a slice that is not unimodal (27C, 26C, 27C). It refutes the unimodality half of Chen's Conjecture 5.11(1), which c0120-r1 does not, and answers Question 8.2 negatively for unimodality too (M is a single monomial in the comparison seed).
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.
