@@ -1,0 +1,44 @@
+intervalIntegral.integral_mul_deriv_eq_deriv_mul.{u_1} {a b : ℝ} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A]
+  [CompleteSpace A] {u v u' v' : ℝ → A} (hu : ∀ x ∈ uIcc a b, HasDerivAt u (u' x) x)
+  (hv : ∀ x ∈ uIcc a b, HasDerivAt v (v' x) x) (hu' : IntervalIntegrable u' MeasureTheory.volume a b)
+  (hv' : IntervalIntegrable v' MeasureTheory.volume a b) :
+  ∫ (x : ℝ) in a..b, u x * v' x = u b * v b - u a * v a - ∫ (x : ℝ) in a..b, u' x * v x
+intervalIntegral.integral_deriv_mul_eq_sub.{u_1} {a b : ℝ} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A]
+  [CompleteSpace A] {u v u' v' : ℝ → A} (hu : ∀ x ∈ uIcc a b, HasDerivAt u (u' x) x)
+  (hv : ∀ x ∈ uIcc a b, HasDerivAt v (v' x) x) (hu' : IntervalIntegrable u' MeasureTheory.volume a b)
+  (hv' : IntervalIntegrable v' MeasureTheory.volume a b) :
+  ∫ (x : ℝ) in a..b, u' x * v x + u x * v' x = u b * v b - u a * v a
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : MeasureTheory.Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+intervalIntegral.integral_mul_const.{u_8} {a b : ℝ} {μ : MeasureTheory.Measure ℝ} {𝕜 : Type u_8} [RCLike 𝕜] (r : 𝕜)
+  (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, f x * r ∂μ = (∫ (x : ℝ) in a..b, f x ∂μ) * r
+intervalIntegral.norm_integral_le_of_norm_le_const.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b C : ℝ} {f : ℝ → E} (h : ∀ x ∈ uIoc a b, ‖f x‖ ≤ C) : ‖∫ (x : ℝ) in a..b, f x‖ ≤ C * |b - a|
+intervalIntegral.norm_integral_le_integral_norm.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  {f : ℝ → E} {μ : MeasureTheory.Measure ℝ} (h : a ≤ b) : ‖∫ (x : ℝ) in a..b, f x ∂μ‖ ≤ ∫ (x : ℝ) in a..b, ‖f x‖ ∂μ
+intervalIntegral.norm_integral_le_abs_of_norm_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  {f : ℝ → E} {μ : MeasureTheory.Measure ℝ} {g : ℝ → ℝ} (h : ∀ᵐ (t : ℝ) ∂μ.restrict (uIoc a b), ‖f t‖ ≤ g t)
+  (hbound : IntervalIntegrable g μ a b) : ‖∫ (t : ℝ) in a..b, f t ∂μ‖ ≤ |∫ (t : ℝ) in a..b, g t ∂μ|
+HasDerivAt.cexp.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ] {f : 𝕜 → ℂ} {f' : ℂ} {x : 𝕜}
+  (hf : HasDerivAt f f' x) : HasDerivAt (fun x => cexp (f x)) (cexp (f x) * f') x
+Submitted.lean:101:7: error(lean.unknownIdentifier): Unknown constant `Complex.hasDerivAt_ofReal`
+Complex.ofRealCLM : ℝ →L[ℝ] ℂ
+ContinuousLinearMap.hasDerivAt ofRealCLM : HasDerivAt (⇑ofRealCLM) (ofRealCLM 1) ?m.6
+HasDerivAt.ofReal_comp {z : ℝ} {f : ℝ → ℝ} {u : ℝ} (hf : HasDerivAt f u z) : HasDerivAt (fun y => ↑(f y)) (↑u) z
+Complex.norm_exp_ofReal_mul_I (x : ℝ) : ‖cexp (↑x * I)‖ = 1
+Complex.norm_exp (z : ℂ) : ‖cexp z‖ = Real.exp z.re
+iteratedDeriv_succ.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {n : ℕ} {f : 𝕜 → F} : iteratedDeriv (n + 1) f = deriv (iteratedDeriv n f)
+ContDiff.continuous_iteratedDeriv.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : 𝕜 → F} {n : WithTop ℕ∞} (m : ℕ) (h : ContDiff 𝕜 n f) (hmn : ↑m ≤ n) :
+  Continuous (iteratedDeriv m f)
+ContDiff.differentiable_iteratedDeriv.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : 𝕜 → F} {n : WithTop ℕ∞} (m : ℕ) (h : ContDiff 𝕜 n f) (hmn : ↑m < n) :
+  Differentiable 𝕜 (iteratedDeriv m f)
+Submitted.lean:110:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.contDiff_iteratedDeriv`
+Continuous.intervalIntegrable.{u_5} {E : Type u_5} [NormedAddCommGroup E] {μ : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsLocallyFiniteMeasure μ] {u : ℝ → E} (hu : Continuous u) (a b : ℝ) : IntervalIntegrable u μ a b
+Complex.Gamma (s : ℂ) : ℂ
+Complex.Gammaℝ (s : ℂ) : ℂ
+completedRiemannZeta (s : ℂ) : ℂ
+[exit 1]

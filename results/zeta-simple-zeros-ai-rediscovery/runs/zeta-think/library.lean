@@ -62,3 +62,7 @@ theorem certified_family_le_simpleCriticalZeroCount {T : ℝ} {k : ℕ}
     k = (Set.range x).ncard := by
       simpa using (Set.ncard_range_of_injective hinj).symm
     _ ≤ S.ncard := Set.ncard_le_ncard (by rintro _ ⟨i, rfl⟩; exact hxS i) hS
+
+-- from e04/library/l00
+theorem answer (κ : ℝ) (hκ : κ = 0) : SimpleCriticalLowerDensityAtLeast κ :=
+  density_of_nonpos (le_of_eq hκ)

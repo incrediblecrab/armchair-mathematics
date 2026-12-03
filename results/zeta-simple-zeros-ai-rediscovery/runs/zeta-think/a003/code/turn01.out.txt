@@ -1,0 +1,66 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:120:74: error: unsolved goals
+case e'_8
+s : ℂ
+hs : s.re = 1 / 2
+A : ℂ → ℂ
+hA : DifferentiableAt ℂ A s
+hA0 : A s ≠ 0
+hreal : ∀ᶠ (u : ℝ) in 𝓝 0, (A (s + ↑u * I) * riemannZeta (s + ↑u * I)).im = 0
+c : ℝ
+hc : c ≠ 0
+hcoef : 1 - c * (deriv A s / A s).re ≠ 0
+hs1 : s ≠ 1
+hz : DifferentiableAt ℂ riemannZeta s
+d : ℂ := deriv A s * riemannZeta s + A s * deriv riemannZeta s
+hp : HasDerivAt (fun z => A z * riemannZeta z) d s
+hl : HasDerivAt (fun w => s + w * I) I 0
+hp' : HasDerivAt (fun z => A z * riemannZeta z) d (s + 0 * I)
+⊢ (fun w => A (s + w * I) * riemannZeta (s + w * I)) = (fun z => A z * riemannZeta z) ∘ fun w => s + I * w
+Submitted.lean:130:29: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  hreal
+has type
+  (𝓝 0).sets.1 {x | (fun u => (A (s + ↑u * I) * riemannZeta (s + ↑u * I)).im = 0) x}
+which does not have the necessary form.
+Submitted.lean:161:12: error: unsolved goals
+s : ℂ
+hs : s.re = 1 / 2
+A : ℂ → ℂ
+hA : DifferentiableAt ℂ A s
+hA0 : A s ≠ 0
+hreal : ∀ᶠ (u : ℝ) in 𝓝 0, (A (s + ↑u * I) * riemannZeta (s + ↑u * I)).im = 0
+c : ℝ
+hc : c ≠ 0
+hcoef : 1 - c * (deriv A s / A s).re ≠ 0
+hs1 : s ≠ 1
+hz : DifferentiableAt ℂ riemannZeta s
+d : ℂ := deriv A s * riemannZeta s + A s * deriv riemannZeta s
+hp : HasDerivAt (fun z => A z * riemannZeta z) d s
+hl : HasDerivAt (fun w => s + w * I) I 0
+hp' : HasDerivAt (fun z => A z * riemannZeta z) d (s + 0 * I)
+hd : HasDerivAt (fun w => A (s + w * I) * riemannZeta (s + w * I)) (d * I) 0
+hi : HasDerivAt (fun u => (A (s + ↑u * I) * riemannZeta (s + ↑u * I)).im) (d * I).im 0
+hi0 : HasDerivAt (fun x => 0) (d * I).im 0
+hdre : d.re = 0
+him : (A s * riemannZeta s).im = 0
+hratio : deriv A s * riemannZeta s = deriv A s / A s * (A s * riemannZeta s)
+hrel : (deriv A s / A s).re * (A s * riemannZeta s).re + (A s * deriv riemannZeta s).re = 0
+haux : (A s * (riemannZeta s + ↑c * deriv riemannZeta s)).re = (1 - c * (deriv A s / A s).re) * (A s * riemannZeta s).re
+hder : deriv riemannZeta s ≠ 0
+hzero : riemannZeta s = 0
+left✝ : 0 < s.re
+right✝ : s.re < 1
+⊢ (A s).re * (c * (deriv riemannZeta s).re) - (A s).im * (c * (deriv riemannZeta s).im) = 0
+Submitted.lean:161:21: warning: This simp argument is unused:
+  haux
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hzero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
