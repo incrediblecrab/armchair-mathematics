@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The slack-four computation can test more than the line q=2p. At slack five, a structural split makes the unrestricted search cheaper: either a degree-two type confines the family to a specific box, or every type has only affine weight.",
+  "hypothesis": {
+    "idea": "Test three cases in parallel: the full slack-four parameter range, odd-slack families containing a maximum-degree type, and slack-five families without such a type.",
+    "why": "Let d=n-p-q and let a,b count a type’s off-core omissions and additions. Flip its core deviations in the anchor to obtain Z. When d=2(a+b), the two compatibility inequalities force every member F to satisfy |Z\\F|≤a and |F\\Z|≤b, so the clique is product-bounded. When d=2(a+b)+1, up to complementation the bounds are a+1 and b, with |Z|=p+2a+1. Only pairs on the outer omission layer can violate intersection. Writing P=Z\\F and Q=F\\Z, two such members conflict exactly when both their P sets and their Q sets are disjoint.",
+    "compute": "1. Reweight the existing slack-four cliques for independent p,q≥4. Discard product-bounded degree-two cliques and compare the remaining affine weights with the exact split benchmark B. 2. For the odd-slack box, put m=|Z| and u=n-m. On each boundary rank |Q|=l, the direct-product EKR bound gives density at most max((a+1)/m,l/u). Add the full interior and compare with B, starting at (3t+5,t,2t). Wherever this upper bound exceeds B, optimize the boundary ranks jointly; a layerwise excess is not a certificate. 3. On that same slack-five line, remove degree-two vertices from both oriented anchor graphs and enumerate maximal clique weights. Each is affine in t, so its difference from the quadratic benchmark can be checked exactly at the integer minimum for t≥6. For any strict win, output the actual types and verify all pair and self-pair inequalities."
+  }
+}
