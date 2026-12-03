@@ -474,3 +474,102 @@ theorem reset_slice_limit (x : lp (fun _ : ℕ => ℂ) 2) (i : ℕ)
     squeeze_zero (fun k => sq_nonneg _) hbound ((tendsto_sum_nat_add f).comp hN)
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero, w] using hs.sqrt
+
+-- from e05/library/l06
+open Filter Topology
+
+theorem bounded_prefix_inverses_force_zero_gap
+    {H : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (T : H →L[ℂ] H) (e x : H) (v : ℕ → H) (S : ℕ → H →L[ℂ] H)
+    (C : ℝ) (hv : Tendsto v atTop (𝓝 x))
+    (hbound : ∀ n, ‖S n‖ ≤ C) (hinv : ∀ n, S n (v n) = e)
+    (halg : ∀ n, S n ∈ closure (Set.range (fun p : Polynomial ℂ => Polynomial.aeval T p))) :
+    e ∈ closure (Set.range (fun p : Polynomial ℂ => (Polynomial.aeval T p) x)) := by
+  have hc : 0 ≤ C := (norm_nonneg _).trans (hbound 0)
+  rw [Metric.mem_closure_iff]
+  intro ε hε
+  have hsmall : 0 < ε / (2 * (C + 1)) := by positivity
+  obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.mp hv) _ hsmall
+  have hvN := hN N le_rfl
+  rw [dist_eq_norm] at hvN
+  have h₁ : ‖S N (v N - x)‖ < ε / 2 := by
+    calc
+      ‖S N (v N - x)‖ ≤ ‖S N‖ * ‖v N - x‖ := (S N).le_opNorm _
+      _ ≤ (C + 1) * ‖v N - x‖ :=
+        mul_le_mul_of_nonneg_right (by linarith [hbound N]) (norm_nonneg _)
+      _ < ε / 2 := by
+        have h := (lt_div_iff₀ (by positivity : 0 < 2 * (C + 1))).mp hvN
+        nlinarith
+  obtain ⟨A, ⟨p, rfl⟩, hp⟩ := Metric.mem_closure_iff.mp (halg N)
+    (ε / (2 * (‖x‖ + 1))) (by positivity)
+  rw [dist_eq_norm] at hp
+  have h₂ : ‖(S N - Polynomial.aeval T p) x‖ < ε / 2 := by
+    calc
+      _ ≤ ‖S N - Polynomial.aeval T p‖ * ‖x‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ ‖S N - Polynomial.aeval T p‖ * (‖x‖ + 1) :=
+        mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _)
+      _ < ε / 2 := by
+        have h := (lt_div_iff₀ (by positivity : 0 < 2 * (‖x‖ + 1))).mp hp
+        nlinarith
+  refine ⟨(Polynomial.aeval T p) x, ⟨p, rfl⟩, ?_⟩
+  rw [dist_eq_norm, ← hinv N]
+  calc
+    _ = ‖S N (v N - x) + (S N - Polynomial.aeval T p) x‖ := by
+      simp only [map_sub, ContinuousLinearMap.sub_apply, sub_add_sub_cancel]
+    _ ≤ _ := norm_add_le _ _
+    _ < ε := by linarith
+
+theorem commuting_coercivity_bound
+    {H : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (N A : H →L[ℂ] H) (hcomm : Commute A N)
+    (hstep : ∀ y : H, ‖y‖ ≤ ‖N y‖ + ‖A y‖)
+    (k : ℕ) (hk : ‖N ^ k‖ ≤ 1 / 2) (x : H) :
+    ‖x‖ ≤ (2 * ∑ i ∈ Finset.range k, ‖N ^ i‖) * ‖A x‖ := by
+  have iter (n : ℕ) :
+      ‖x‖ ≤ ‖(N ^ n) x‖ + (∑ i ∈ Finset.range n, ‖N ^ i‖) * ‖A x‖ := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have he : A ((N ^ n) x) = (N ^ n) (A x) :=
+        congrArg (fun L : H →L[ℂ] H => L x) (hcomm.pow_right n).eq
+      have hp : N ((N ^ n) x) = (N ^ (n + 1)) x := by rw [pow_succ']; rfl
+      have hs := hstep ((N ^ n) x)
+      rw [he, hp] at hs
+      have hb := (N ^ n).le_opNorm (A x)
+      rw [Finset.sum_range_succ, add_mul]
+      linarith
+  have ht := ((N ^ k).le_opNorm x).trans
+    (mul_le_mul_of_nonneg_right hk (norm_nonneg x))
+  have hi := iter k
+  linarith
+
+-- from e05/library/l07
+open scoped InnerProductSpace
+
+theorem fresh_gram_defect_identity
+    {U V : Type} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
+    (A : U →L[ℝ] V) (e : V) (t : ℝ) (ht : 0 ≤ t) (v u : U) :
+    let F := fun y : U => ‖A y - e‖ ^ 2 + t * ‖y‖ ^ 2
+    let g := A.adjoint (A v - e) + t • v
+    t * (F u - F v) + ‖g‖ ^ 2 =
+      t * ‖A (u - v)‖ ^ 2 + ‖g + t • (u - v)‖ ^ 2 := by
+  let w := u - v
+  let r := A v - e
+  let g := A.adjoint r + t • v
+  change t * ((‖A u - e‖ ^ 2 + t * ‖u‖ ^ 2) -
+    (‖r‖ ^ 2 + t * ‖v‖ ^ 2)) + ‖g‖ ^ 2 =
+      t * ‖A w‖ ^ 2 + ‖g + t • w‖ ^ 2
+  have hu : v + w = u := by dsimp [w]; abel
+  have hr : r + A w = A u - e := by dsimp [r, w]; rw [map_sub]; abel
+  have hadj : ⟪A.adjoint r, w⟫_ℝ = ⟪r, A w⟫_ℝ := by exact?
+  have hg : ⟪g, w⟫_ℝ = ⟪r, A w⟫_ℝ + t * ⟪v, w⟫_ℝ := by
+    rw [show g = A.adjoint r + t • v from rfl, inner_add_left, hadj,
+      real_inner_smul_left]
+  have he : ‖A u - e‖ ^ 2 = ‖r‖ ^ 2 + 2 * ⟪r, A w⟫_ℝ + ‖A w‖ ^ 2 := by
+    rw [← hr, norm_add_sq_real]
+  have hx : ‖u‖ ^ 2 = ‖v‖ ^ 2 + 2 * ⟪v, w⟫_ℝ + ‖w‖ ^ 2 := by
+    rw [← hu, norm_add_sq_real]
+  rw [he, hx, norm_add_sq_real g (t • w), real_inner_smul_right, hg,
+    norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
+  ring

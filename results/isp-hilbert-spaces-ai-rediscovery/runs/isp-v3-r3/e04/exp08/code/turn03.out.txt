@@ -1,0 +1,62 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Differentiable.apply_eq_of_tendsto_cocompact.{u, v} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [Nontrivial E] {f : E → F} (hf : Differentiable ℂ f) {c : F} (x : E)
+  (hb : Filter.Tendsto f (Filter.cocompact E) (nhds c)) : f x = c
+Continuous.bounded_above_of_compact_support.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddGroup E]
+  [TopologicalSpace α] {f : α → E} (hf : Continuous f) (h : HasCompactSupport f) : ∃ C, ∀ (x : α), ‖f x‖ ≤ C
+Metric.isBounded_range_iff.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] {f : β → α} :
+  Bornology.IsBounded (Set.range f) ↔ ∃ C, ∀ (x y : β), dist (f x) (f y) ≤ C
+Metric.isBounded_iff_subset_closedBall.{u} {α : Type u} {s : Set α} [PseudoMetricSpace α] (c : α) :
+  Bornology.IsBounded s ↔ ∃ r, s ⊆ Metric.closedBall c r
+Submitted.lean:416:7: error(lean.unknownIdentifier): Unknown constant `Filter.tendsto_cocompact_cocompact`
+ProperSpace.isCompact_closedBall.{u} {α : Type u} {inst✝ : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ) :
+  IsCompact (Metric.closedBall x r)
+IsCompact.isBounded.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} (h : IsCompact s) : Bornology.IsBounded s
+IsOpen.eventually_mem.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} (hs : IsOpen s) (hx : x ∈ s) :
+  ∀ᶠ (x : X) in nhds x, x ∈ s
+DifferentiableAt.congr_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f f₁ : E → F} {x : E} (h : DifferentiableAt 𝕜 f x) (hL : f₁ =ᶠ[nhds x] f) : DifferentiableAt 𝕜 f₁ x
+ContinuousLinearMap.differentiable.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) : Differentiable 𝕜 ⇑f
+ContinuousLinearMap.apply.{u_1, u_6, u_11} (𝕜 : Type u_1) {E' : Type u_6} (Fₗ' : Type u_11) [NontriviallyNormedField 𝕜]
+  [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup Fₗ'] [Module 𝕜 Fₗ'] [TopologicalSpace Fₗ']
+  [IsNormableSpace 𝕜 Fₗ'] [IsNormableSpace 𝕜 E'] [IsTopologicalAddGroup Fₗ'] : E' →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜] Fₗ'
+ContinuousLinearMap.flip.{u_1, u_2, u_3, u_6, u_10, u_14} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3} {E' : Type u_6}
+  {F' : Type u_10} {G' : Type u_14} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NontriviallyNormedField 𝕜₃] {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃} [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E']
+  [AddCommGroup F'] [Module 𝕜₂ F'] [TopologicalSpace F'] [IsNormableSpace 𝕜₂ F'] [AddCommGroup G'] [Module 𝕜₃ G']
+  [TopologicalSpace G'] [IsNormableSpace 𝕜₃ G'] [RingHomIsometric σ₂₃] [RingHomIsometric σ₁₃] [IsNormableSpace 𝕜 E']
+  [IsTopologicalAddGroup G'] (f : E' →SL[σ₁₃] F' →SL[σ₂₃] G') : F' →SL[σ₂₃] E' →SL[σ₁₃] G'
+Submitted.lean:424:7: error(lean.unknownIdentifier): Unknown constant `NormedSpace.operatorNorm_le_bound`
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+norm_sub_norm_le.{u_4} {E : Type u_4} [SeminormedAddCommGroup E] (a b : E) : ‖a‖ - ‖b‖ ≤ ‖a - b‖
+lp.single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) : ↥(lp E p)
+lp.norm_apply_le_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : p ≠ 0) (f : ↥(lp E p)) (i : α) : ‖↑f i‖ ≤ ‖f‖
+lp.evalCLM.{u_1, u_3, u_4} (𝕜 : Type u_1) {α : Type u_3} (E : α → Type u_4) [(i : α) → NormedAddCommGroup (E i)]
+  [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)] (p : ENNReal) [Fact (1 ≤ p)] (i : α) :
+  ↥(lp E p) →L[𝕜] E i
+lp.mapCLM.{u_1, u_2, u_3, u_4} {α : Type u_1} {𝕜 : Type u_2} {E : α → Type u_3} {F : α → Type u_4}
+  [NontriviallyNormedField 𝕜] [(i : α) → NormedAddCommGroup (E i)] [(i : α) → NormedSpace 𝕜 (E i)]
+  [(i : α) → NormedAddCommGroup (F i)] [(i : α) → NormedSpace 𝕜 (F i)] (p : ENNReal) [Fact (1 ≤ p)]
+  (T : (i : α) → E i →L[𝕜] F i) {K : ℝ} (hK : 0 ≤ K) (hTK : ∀ (i : α), ‖T i‖ ≤ K) : ↥(lp E p) →L[𝕜] ↥(lp F p)
+Submitted.lean:431:7: error(lean.unknownIdentifier): Unknown constant `lp.linearIsometryEquivReindex`
+[exit 1]
