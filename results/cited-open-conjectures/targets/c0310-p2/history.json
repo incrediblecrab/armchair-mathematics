@@ -40,5 +40,38 @@
   "reason": "The cubic is the first coefficient not covered by the quadratic certificate. There is a way to group all shifts of total size three into nonnegative determinants at once, leaving only shifts of size at most two to analyze.",
   "confirmed": false,
   "sandbox_runs": 43
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors positivity. The quartic is the first unresolved coefficient, and its new negative three-step term can be summed exactly across columns before estimating it.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The evidence favors positivity. The 57,853-minor quartic check can answer a stronger question on the same grid: does any coefficient fail through total degree 62? One exact integer determinant per minor tests every coefficient at once.",
+  "confirmed": false,
+  "sandbox_runs": 59
+ },
+ {
+  "epoch": 9,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the statement, but it is not proved. Every coefficient of every minor through total degree 62 is strictly positive. In higher degrees, the outer five coefficient layers at each end are known to be nonnegative, and targeted searches found no negative interior coefficient. The negative intermediate terms do not survive in the full determinant, so none is a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 59
+ },
+ {
+  "epoch": 10,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the statement but does not prove it. Exact checks found every coefficient strictly positive for every minor of total degree D \u2264 62. By symmetry and the all-degree bounds on the outer five layers, a counterexample would require D \u2265 63 and a negative coefficient at some 5 \u2264 k \u2264 \u230aD/2\u230b. Targeted searches in that range found negative intermediate terms, but none in a full determinant.",
+  "confirmed": false,
+  "sandbox_runs": 59
+ },
+ {
+  "epoch": 11,
+  "action": "stop",
+  "reason": "No counterexample was found; the exact evidence favors the statement but does not prove it. Every minor of total degree D \u2264 62 has strictly positive coefficients in degree D. In higher degrees, symmetry and the outer-layer bounds restrict a possible negative coefficient to 5 \u2264 k \u2264 \u230aD/2\u230b. Targeted searches there found negative intermediate terms, but none in a full Hankel minor."
  }
 ]

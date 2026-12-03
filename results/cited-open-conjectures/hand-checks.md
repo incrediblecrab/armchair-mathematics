@@ -618,3 +618,5 @@ Three extensions of folders already merged in this repository, proposed by a fol
   - *Caveats.*
     - The refinement is an unnumbered remark whose proof is omitted, so this is a correction to a side claim. It is not a new refutation of Conjecture 5.5, which the merged witness already refutes.
     - Prior work: GitHub issue search for the arXiv id and for "weak boolean permutation pattern" turned up nothing relevant. The web search found only the paper itself and Gao–Hänni.
+
+- **c0330-r1.** Recorded from the automatic audit (`audit/c0330-r1.md`): the construction refutes only a literal "existing edge" wording of the saturation condition; under the intended "missing edge" test neither host graph is saturated, and the claimed equality is exact. Degenerate reading; not a counterexample. Verdict: FAILS (statement-wording artefact). A corrected statement is needed before more runs on this target.

@@ -40,5 +40,19 @@
   "reason": "At n=13, a counterexample\u2019s augmented adjacency matrix can differ from an inclusion-minimal core by at most one entry for k=3 and by none for k=4,5. This gives an unrestricted search that postpones vertex pairing until the final perfect-matching test.",
   "confirmed": false,
   "sandbox_runs": 74
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "At n=14, k=5 is excluded without enumeration. The two heavy trees have at least four leaves, but only 14\u00b77\u221212\u00b78=2 unused zero slots in total. Some leaf therefore uses all seven of its zeros in its sole witness. For a row leaf, the witness needs one other row avoiding those seven columns and the heavy head. That row must have ones in all six remaining columns, which are tight. It is thus a tight row contributing six tight\u2013tight entries, contradicting q=5. The column case is the transpose. This leaves three distinct order-14 searches.",
+  "confirmed": false,
+  "sandbox_runs": 79
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At n=14, k=4 the bounds leave p=0 and (d,q)=(7,4),(7,5),(8,4). The tight\u2013tight block contains a 4-matching: otherwise a vertex cover of size at most three blocks every arc from the tight-tail side to the tight-head side. Thus each tight line has at most q\u22123 tight\u2013tight entries. In the last two profiles the heavy forest consists of two trees, each of order at least five. A leaf cannot spend all its zeros on its witness: a companion line would then have entries only on tight lines, impossible for a tight companion by the matching bound or for a slack companion because there are no isolates. This excludes (8,4), with only two unused zeros. In (7,5) exactly four zeros are unused, forcing two paths with one unused zero per leaf. A row leaf's witness then needs two companion rows confined to six columns, at most one slack. Neither can be tight, so both occupy all six columns and are leaves sharing a head. That would make a three-vertex path component. The column case is symmetric.",
+  "confirmed": false,
+  "sandbox_runs": 80
  }
 ]

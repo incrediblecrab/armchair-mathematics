@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Split the three order-15 tuples not covered by the latest zero count. In the two with p+ℓ=4, at least two and four heavy edges, respectively, require a witness using low copies on both sides. Indeed, an all-high witness side has size at least four by the slack bound. Its edge spends at least three high-high zeros at each endpoint and at least d−4 at one endpoint, where d is the opposite high shore size. That endpoint must be a leaf among edges admitting all-high witnesses: a second such edge would spend at least d−1 zeros with at most d−2 available. Since d≤8, the maximum degree is two. These edges therefore form disjoint stars on at most three vertices, covering at most ten edges in either tuple.",
+  "hypothesis": {
+    "idea": "Search (r,s,p,ℓ,h)=(7,8,0,4,12), (8,8,1,3,15), and (7,8,0,5,13) independently. Enumerate both-low witnesses by their low subsets rather than guessing their high sides.",
+    "why": "Fix nonempty low row and column subsets I,J with no entry in I×J. The eligible high rows are exactly those missing J, and the eligible high columns are exactly those missed by I. Expansion of I and J bounds the total size of I, J, and both eligible sets by 13+(p+ℓ−4). A witness needs size 13. Thus the first two searches must take every eligible high copy; the third can omit at most one.",
+    "compute": "For each canonical heavy forest and compatible block completion, combine its all-high witness mask with the heavy edges isolated by these both-low rectangles. Require full coverage for one common completion, including protected matching entries when testing rectangles. For any survivor, contract a compatible matching, list the degree pairs, verify all 121 deletion sets, and output a sole-crossing partition for every arc. Report any incomplete search as partial, not an exclusion."
+  }
+}

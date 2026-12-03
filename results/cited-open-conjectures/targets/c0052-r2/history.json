@@ -40,5 +40,26 @@
   "reason": "The six gamma roots shared separators across all 7,176 tested prefixes of size 36. Backward propagation can test whether those separators persist across all 2^35 prefixes without checking every profile individually.",
   "confirmed": false,
   "sandbox_runs": 28
+ },
+ {
+  "epoch": 7,
+  "action": "extremes",
+  "reason": "The fixed-suffix certificate covers billions of prefixes but only one row at one size. Fixing the row defect instead makes it possible to test infinitely many sizes exactly, including profiles where several unequal blocks grow together.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "For defect 4, one linear inequality suffices for real-rootedness. The large-final-block result already proves it without knowing the prefix. Test whether a bounded suffix of short blocks can do the same, which could settle every quartic row at every size.",
+  "confirmed": false,
+  "sandbox_runs": 40
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "Defect 5 is the last quadratic gamma case; defect 6 is the first that needs two separators. Test both while keeping an independent search focused on collisions within actual higher-degree rows.",
+  "confirmed": false,
+  "sandbox_runs": 43
  }
 ]
