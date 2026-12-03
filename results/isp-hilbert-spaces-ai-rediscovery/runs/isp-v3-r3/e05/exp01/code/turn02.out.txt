@@ -1,0 +1,81 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+tsum_mul_tsum_of_summable_norm.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {ι' : Type u_3} [NormedRing R]
+  [CompleteSpace R] {f : ι → R} {g : ι' → R} (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) :
+  (∑' (x : ι), f x) * ∑' (y : ι'), g y = ∑' (z : ι × ι'), f z.1 * g z.2
+tsum_mul_tsum_of_summable_norm'.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {ι' : Type u_3} [NormedRing R] {f : ι → R}
+  {g : ι' → R} (hf : Summable fun x => ‖f x‖) (h'f : Summable f) (hg : Summable fun x => ‖g x‖) (h'g : Summable g) :
+  (∑' (x : ι), f x) * ∑' (y : ι'), g y = ∑' (z : ι × ι'), f z.1 * g z.2
+Submitted.lean:855:7: error(lean.unknownIdentifier): Unknown identifier `tsum_mul_tsum_eq_tsum_prod`
+Summable.tsum_mul_tsum.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [TopologicalSpace α] [T3Space α]
+  [NonUnitalNonAssocSemiring α] [IsTopologicalSemiring α] {f : ι → α} {g : κ → α} (hf : Summable f) (hg : Summable g)
+  (hfg : Summable fun x => f x.1 * g x.2) : (∑' (x : ι), f x) * ∑' (y : κ), g y = ∑' (z : ι × κ), f z.1 * g z.2
+Summable.tsum_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {f : β × γ → α} (h : Summable f) :
+  ∑' (p : β × γ), f p = ∑' (b : β) (c : γ), f (b, c)
+Summable.prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] {f : β × γ → α} (h : Summable f) : Summable fun b => ∑' (c : γ), f (b, c)
+Summable.mul_of_nonneg.{u_2, u_3} {ι : Type u_2} {ι' : Type u_3} {f : ι → ℝ} {g : ι' → ℝ} (hf : Summable f)
+  (hg : Summable g) (hf' : 0 ≤ f) (hg' : 0 ≤ g) : Summable fun x => f x.1 * g x.2
+Summable.mul_norm.{u_1, u_2, u_3} {R : Type u_1} {ι : Type u_2} {ι' : Type u_3} [NormedRing R] {f : ι → R} {g : ι' → R}
+  (hf : Summable fun x => ‖f x‖) (hg : Summable fun x => ‖g x‖) : Summable fun x => ‖f x.1 * g x.2‖
+Summable.of_norm_bounded.{u_1, u_3} {ι : Type u_1} {E : Type u_3} [SeminormedAddCommGroup E] [CompleteSpace E]
+  {f : ι → E} {g : ι → ℝ} (hg : Summable g) (h : ∀ (i : ι), ‖f i‖ ≤ g i) : Summable f
+Equiv.summable_iff.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  {f : β → α} (e : γ ≃ β) : Summable (f ∘ ⇑e) ↔ Summable f
+Equiv.tsum_eq.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  (e : γ ≃ β) (f : β → α) : ∑' (c : γ), f (e c) = ∑' (b : β), f b
+Equiv.prodShear.{u_9, u_10, u_11, u_12} {α₁ : Type u_9} {α₂ : Type u_10} {β₁ : Type u_11} {β₂ : Type u_12}
+  (e₁ : α₁ ≃ α₂) (e₂ : α₁ → β₁ ≃ β₂) : α₁ × β₁ ≃ α₂ × β₂
+Equiv.addRight.{u_5} {G : Type u_5} [AddGroup G] (a : G) : Equiv.Perm G
+Equiv.subLeft.{u_5} {G : Type u_5} [AddGroup G] (a : G) : G ≃ G
+Submitted.lean:867:7: error(lean.unknownIdentifier): Unknown constant `Summable.tsum_smul`
+Summable.tsum_mul_left.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [NonUnitalNonAssocSemiring α]
+  [TopologicalSpace α] [IsTopologicalSemiring α] {f : ι → α} [T2Space α] [L.NeBot] (a : α) (hf : Summable f L) :
+  ∑'[L] (i : ι), a * f i = a * ∑'[L] (i : ι), f i
+Summable.tsum_mul_right.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [NonUnitalNonAssocSemiring α]
+  [TopologicalSpace α] [IsTopologicalSemiring α] {f : ι → α} [T2Space α] [L.NeBot] (a : α) (hf : Summable f L) :
+  ∑'[L] (i : ι), f i * a = (∑'[L] (i : ι), f i) * a
+HasSum.tsum_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α] {L : SummationFilter β}
+  {f : β → α} {a : α} [T2Space α] [L.NeBot] (ha : HasSum f a L) : ∑'[L] (b : β), f b = a
+fourierCoeff.{u_1} {T : ℝ} [hT : Fact (0 < T)] {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  (f : AddCircle T → E) (n : ℤ) : E
+fourierCoeff_fourier {T : ℝ} [hT : Fact (0 < T)] (n : ℤ) : fourierCoeff ⇑(fourier n) = Pi.single n 1
+Submitted.lean:873:7: error(lean.unknownIdentifier): Unknown identifier `fourierCoeff_tsum`
+hasSum_fourier_series_of_summable {T : ℝ} [hT : Fact (0 < T)] {f : C(AddCircle T, ℂ)} (h : Summable (fourierCoeff ⇑f)) :
+  HasSum (fun i => fourierCoeff (⇑f) i • fourier i) f
+Submitted.lean:875:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.fourierCoeff`
+Submitted.lean:876:7: error(lean.unknownIdentifier): Unknown identifier `laurent_norm_bound_of_approx_character`
+[exit 1]

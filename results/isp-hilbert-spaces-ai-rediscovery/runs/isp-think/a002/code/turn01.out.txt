@@ -1,0 +1,63 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:923:6: error: Tactic `assumption` failed
+
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : H →L[ℂ] H
+u x : H
+hu : orbitClosure T u = ⊤
+C : ℝ
+hC : 0 ≤ C
+F : H → (ℕ →₀ ℂ) →ₗ[ℂ] H := fun v => Finsupp.linearCombination ℂ fun k => (⇑T)^[k] v
+hsingle : ∀ (v : H) (k : ℕ), ((F v) fun₀ | k => 1) = (⇑T)^[k] v
+h : ∀ (a : ℕ →₀ ℂ), ‖(F x) a‖ ≤ C * ‖(F u) a‖
+D : Submodule ℂ H := (F u).range
+hspan : orbitSpan T u ≤ D
+hd : ∀ (z : H), z ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑D
+rep : ↥D → ℕ →₀ ℂ := fun v => Classical.choose ⋯
+hrep : ∀ (v : ↥D), (F u) (rep v) = ↑v
+b : ↥D → H := fun v => (F x) (rep v)
+hfactor : ∀ (v : ↥D) (a : ℕ →₀ ℂ), (F u) a = ↑v → b v = (F x) a
+L : ↥D →ₗ[ℂ] H := { toFun := b, map_add' := ⋯, map_smul' := ⋯ }
+hL : ∀ (v : ↥D), ‖L v‖ ≤ C * ‖v‖
+K : ↥D →L[ℂ] H := L.mkContinuous C hL
+B : H →L[ℂ] H := K.extend D.subtypeL
+hrange : Set.range ⇑D.subtypeL = ↑D
+z : H
+⊢ z ∈ closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑D
+[exit 1]

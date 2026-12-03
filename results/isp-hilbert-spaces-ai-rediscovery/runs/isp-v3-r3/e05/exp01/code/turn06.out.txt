@@ -1,0 +1,75 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+spectrum.mem_iff.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Ring A] [Algebra R A] {r : R} {a : A} :
+  r ∈ spectrum R a ↔ ¬IsUnit ((algebraMap R A) r - a)
+spectrum.norm_le_norm_of_mem.{u_1, u_2} {𝕜 : Type u_1} {A : Type u_2} [NormedField 𝕜] [NormedRing A] [NormedAlgebra 𝕜 A]
+  [CompleteSpace A] [NormOneClass A] {a : A} {k : 𝕜} (hk : k ∈ spectrum 𝕜 a) : ‖k‖ ≤ ‖a‖
+spectrum.le_nnnorm_of_mem.{u_3} {A : Type u_3} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [NormOneClass A]
+  {a : A} {r : NNReal} (hr : r ∈ spectrum NNReal a) : r ≤ ‖a‖₊
+Submitted.lean:858:7: error(lean.unknownIdentifier): Unknown constant `spectrum.norm_le_norm`
+Submitted.lean:859:7: error(lean.unknownIdentifier): Unknown constant `spectrum.not_isUnit_sub_of_mem`
+Commute.isUnit_mul_iff.{u_1} {M : Type u_1} [Monoid M] {a b : M} (h : Commute a b) :
+  IsUnit (a * b) ↔ IsUnit a ∧ IsUnit b
+isUnit_of_mul_isUnit_left.{u_1} {M : Type u_1} [Monoid M] [IsDedekindFiniteMonoid M] {x y : M} (hu : IsUnit (x * y)) :
+  IsUnit x
+isUnit_of_mul_isUnit_right.{u_1} {M : Type u_1} [Monoid M] [IsDedekindFiniteMonoid M] {x y : M} (hu : IsUnit (x * y)) :
+  IsUnit y
+Commute.sub_left.{u} {R : Type u} [NonUnitalNonAssocRing R] {a b c : R} : Commute a c → Commute b c → Commute (a - b) c
+Commute.sub_right.{u} {R : Type u} [NonUnitalNonAssocRing R] {a b c : R} : Commute a b → Commute a c → Commute a (b - c)
+Submitted.lean:865:7: error(lean.unknownIdentifier): Unknown constant `Commute.algebraMap_left`
+Algebra.commutes.{u, w} {R : Type u} {A : Type w} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) (x : A) :
+  (algebraMap R A) r * x = x * (algebraMap R A) r
+Algebra.algebraMap_eq_smul_one.{u, w} {R : Type u} {A : Type w} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) :
+  (algebraMap R A) r = r • 1
+Int.induction_on {motive : ℤ → Prop} (i : ℤ) (zero : motive 0) (succ : ∀ (i : ℕ), motive ↑i → motive (↑i + 1))
+  (pred : ∀ (i : ℕ), motive (-↑i) → motive (-↑i - 1)) : motive i
+zpow_add.{u_3} {G : Type u_3} [Group G] (a : G) (m n : ℤ) : a ^ (m + n) = a ^ m * a ^ n
+zpow_add₀.{u_2} {G₀ : Type u_2} [GroupWithZero G₀] {a : G₀} (ha : a ≠ 0) (m n : ℤ) : a ^ (m + n) = a ^ m * a ^ n
+zpow_sub₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] {a : G₀} (ha : a ≠ 0) (m n : ℤ) : a ^ (m - n) = a ^ m / a ^ n
+Units.val_mul.{u} {α : Type u} [Monoid α] (a b : αˣ) : ↑(a * b) = ↑a * ↑b
+Submitted.lean:873:7: error(lean.unknownIdentifier): Unknown constant `Units.val_inv_mul`
+Units.mul_inv.{u} {α : Type u} [Monoid α] (a : αˣ) : ↑a * ↑a⁻¹ = 1
+Units.inv_mul.{u} {α : Type u} [Monoid α] (a : αˣ) : ↑a⁻¹ * ↑a = 1
+spectrum.map_polynomial_aeval.{u_2} {A : Type u_2} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] (a : A)
+  (p : Polynomial ℂ) : spectrum ℂ ((Polynomial.aeval a) p) = (fun k => Polynomial.eval k p) '' spectrum ℂ a
+fourier_one {T : ℝ} {x : AddCircle T} : (fourier 1) x = ↑x.toCircle
+Submitted.lean:878:7: error(lean.unknownIdentifier): Unknown identifier `fourier_zsmul`
+fourier_add {T : ℝ} {m n : ℤ} {x : AddCircle T} : (fourier (m + n)) x = (fourier m) x * (fourier n) x
+fourier_zero {T : ℝ} {x : AddCircle T} : (fourier 0) x = 1
+Circle.norm_coe (z : Circle) : ‖↑z‖ = 1
+Summable.of_norm.{u_1, u_3} {ι : Type u_1} {E : Type u_3} [SeminormedAddCommGroup E] [CompleteSpace E] {f : ι → E}
+  (hf : Summable fun a => ‖f a‖) : Summable f
+Submitted.lean:887:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

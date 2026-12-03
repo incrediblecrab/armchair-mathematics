@@ -1,0 +1,72 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AddCircle.haarAddCircle {T : ℝ} [hT : Fact (0 < T)] : Measure (AddCircle T)
+Submitted.lean:856:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.integralCLM`
+Submitted.lean:857:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.integral_clm`
+ContinuousMap.integral_apply.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {E : Type u_3} [MeasurableSpace X]
+  {μ : Measure X} [NormedAddCommGroup E] [TopologicalSpace Y] [CompactSpace Y] [NormedSpace ℝ E] [CompleteSpace E]
+  {f : X → C(Y, E)} (hf : Integrable f μ) (y : Y) : (∫ (x : X), f x ∂μ) y = ∫ (x : X), (f x) y ∂μ
+ContinuousMap.mulRight.{u_5} {X : Type u_5} [TopologicalSpace X] [Mul X] [SeparatelyContinuousMul X] (x : X) : C(X, X)
+Submitted.lean:860:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.mulRight`
+fourier_add {T : ℝ} {m n : ℤ} {x : AddCircle T} : (fourier (m + n)) x = (fourier m) x * (fourier n) x
+fourier_neg {T : ℝ} {n : ℤ} {x : AddCircle T} : (fourier (-n)) x = (starRingEnd ℂ) ((fourier n) x)
+fourier_apply {T : ℝ} {n : ℤ} {x : AddCircle T} : (fourier n) x = ↑(n • x).toCircle
+fourierCoeff_eq_intervalIntegral.{u_1} {T : ℝ} [hT : Fact (0 < T)] {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℂ E] (f : AddCircle T → E) (n : ℤ) (a : ℝ) :
+  fourierCoeff f n = (1 / T) • ∫ (x : ℝ) in a..a + T, (fourier (-n)) ↑x • f ↑x
+ContinuousMap.hasSum_apply.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {γ : Type u_3} [AddCommMonoid β] [ContinuousAdd β] {f : γ → C(α, β)} {g : C(α, β)} {L : SummationFilter γ}
+  (hf : HasSum f g L) (x : α) : HasSum (fun i => (f i) x) (g x) L
+HasSum.mapL.{u_4, u_6, u_7, u_8, u_9} {ι : Type u_4} {R : Type u_6} {R₂ : Type u_7} {M : Type u_8} {M₂ : Type u_9}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂] [TopologicalSpace M]
+  [TopologicalSpace M₂] {σ : R →+* R₂} {L : SummationFilter ι} {f : ι → M} (φ : M →SL[σ] M₂) {x : M}
+  (hf : HasSum f x L) : HasSum (fun b => φ (f b)) (φ x) L
+Submitted.lean:867:7: error(lean.unknownIdentifier): Unknown identifier `hasSum_fourier_series_apply_of_summable`
+p : ℝ
+inst✝ : Fact (0 < p)
+n : ℤ
+f : C(AddCircle p, ℂ)
+c : ℂ := fourierCoeff (⇑f) n
+⊢ ℂ
+Submitted.lean:872:0: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'fourierCoeff', which is 'noncomputable'
+Submitted.lean:879:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:882:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Try this:
+  [apply] exact fourier_add
+[exit 1]
