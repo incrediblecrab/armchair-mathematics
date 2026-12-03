@@ -1,0 +1,10 @@
+title = "A cluster monomial of type A₇ that is not log-concave"
+source = "Zhichao Chen, arXiv:2601.21496v1, Conjecture 5.11(1), page 22 (https://arxiv.org/abs/2601.21496v1); cited as Conjecture 1.1(1) of Zhichao Chen, arXiv:2610.09312v3 (https://arxiv.org/abs/2610.09312v3)"
+question = "For n ≥ 4, is every cluster monomial of type Aₙ log-concave (coordinatewise in its Laurent expansion, for any initial seed) and unimodal?"
+insight = "[Lean] No. In type A₇ (a decagon with a non-fan initial triangulation), the cluster monomial p₂₉·p₃₇¹⁴ has the coefficient row 189189, 93522, 48048, and 93522² < 189189·48048. The same monomial is log-concave in a fan seed, so log-concavity depends on the seed. Unimodality is not refuted."
+statement = "Let $n\\ge4$ and let $\\mathcal A$ be a coefficient-free cluster algebra of type $A_n$ with any initial seed $(\\mathbf x,B)$. Every cluster monomial $M$ is log-concave, i.e. its Laurent expansion $\\sum_\\alpha c_\\alpha\\mathbf x^\\alpha$ in $\\mathbf x$ satisfies $c_\\alpha^2\\ge c_{\\alpha-e_j}c_{\\alpha+e_j}$ for all $\\alpha,j$, and unimodal (Conjecture 5.11(1) of arXiv:2601.21496)."
+status = "disproved"
+established = "[Lean] From the definition by seed mutation: with $B_0$ the exchange matrix of the triangulation $(p_{04},p_{13},p_{14},p_{68},p_{06},p_{08},p_{05})$ of a decagon (type $A_7$), the mutation sequence $2,0,1,6,4,2,3,5$ gives a cluster containing $p_{37},p_{29}$, and the Laurent expansion of $p_{29}p_{37}^{14}$ has coefficients $189189,93522,48048$ at $a^{-6}b^7c^{-8}d^{-14}e^{13}f^0z^{q}$, $q=-9,-8,-7$; standard axioms only. [computation] The expansion has 342804 terms and 127 log-concavity violations; in a fan seed the same monomial is log-concave."
+lean = "full"
+topics = ["cluster algebras", "log-concavity", "combinatorics"]
+gate = "src/final_check.py"
