@@ -1,0 +1,277 @@
+```lean
+namespace WitnessJet
+
+section
+variable {R V : Type} [CommSemiring R]
+local notation "A" => MvPolynomial V R
+
+private def seen (l : ℕ → A) (n : ℕ) : Set A :=
+  {q | ∃ i < n, l i = q}
+
+private def step (S : Set A) (q : A) : Prop :=
+  (∃ v : V, q = X v) ∨ (∃ a : R, q = C a) ∨
+  (∃ u ∈ S, ∃ v ∈ S, q = u + v) ∨ (∃ u ∈ S, ∃ v ∈ S, q = u * v)
+
+private def covered (n : ℕ) (S : Set A) : Prop :=
+  ∃ l : ℕ → A, (∀ i, step (seen l i) (l i)) ∧ S ⊆ seen l n
+
+private theorem seen_mono (l : ℕ → A) {n m : ℕ} (h : n ≤ m) :
+    seen l n ⊆ seen l m := by
+  rintro q ⟨i, hi, he⟩
+  exact ⟨i, hi.trans_le h, he⟩
+
+private theorem step_mono {S T : Set A} (h : S ⊆ T) {q : A} :
+    step S q → step T q := by
+  rintro (hv | hc | ⟨u, hu, v, hv, he⟩ | ⟨u, hu, v, hv, he⟩)
+  · exact Or.inl hv
+  · exact Or.inr (Or.inl hc)
+  · exact Or.inr (Or.inr (Or.inl ⟨u, h hu, v, h hv, he⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨u, h hu, v, h hv, he⟩))
+
+private theorem weaken {n m : ℕ} {S T : Set A} (h : covered n S)
+    (hn : n ≤ m) (hT : T ⊆ S) : covered m T := by
+  obtain ⟨l, hl, hs⟩ := h
+  exact ⟨l, hl, fun _ hx => seen_mono l hn (hs (hT hx))⟩
+
+private theorem push {n : ℕ} {S : Set A} {p : A} (h : covered n S)
+    (hp : step S p) : covered (n + 1) (insert p S) := by
+  obtain ⟨l, hl, hs⟩ := h
+  let L (i : ℕ) := if i < n then l i else if i = n then p else 0
+  have old {t : ℕ} (ht : t ≤ n) : seen l t ⊆ seen L t := by
+    rintro q ⟨i, hi, he⟩
+    exact ⟨i, hi, by simpa [L, hi.trans_le ht] using he⟩
+  have keep : S ⊆ seen L n := fun _ hx => old le_rfl (hs hx)
+  refine ⟨L, ?_, ?_⟩
+  · intro i
+    rcases lt_trichotomy i n with hi | hi | hi
+    · have he : L i = l i := by simp [L, hi]
+      rw [he]
+      exact step_mono (old hi.le) (hl i)
+    · subst i
+      have he : L n = p := by simp [L]
+      rw [he]
+      exact step_mono keep hp
+    · exact Or.inr (Or.inl ⟨0, by simp [L, hi.not_gt, hi.ne']⟩)
+  · rintro q (rfl | hq)
+    · exact ⟨n, by omega, by simp [L]⟩
+    · exact seen_mono L (Nat.le_succ n) (keep hq)
+
+private theorem extract {n : ℕ} {S : Set A} {q : A} (h : covered n S)
+    (hq : q ∈ S) : Computes q n := by
+  obtain ⟨l, hl, hs⟩ := h
+  refine ⟨l, ?_, hs hq⟩
+  intro k _
+  rcases hl k with hv | hc |
+    ⟨u, ⟨i, hi, hu⟩, v, ⟨j, hj, hv⟩, he⟩ |
+    ⟨u, ⟨i, hi, hu⟩, v, ⟨j, hj, hv⟩, he⟩
+  · exact Or.inl hv
+  · exact Or.inr (Or.inl hc)
+  · exact Or.inr (Or.inr (Or.inl ⟨i, hi, j, hj, by simpa only [hu, hv] using he⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨i, hi, j, hj, by simpa only [hu, hv] using he⟩))
+
+private theorem products {ι : Type} {n : ℕ} {S : Set A} (h : covered n S)
+    (K : Finset ι) (u v : ι → A) (hK : ∀ i ∈ K, u i ∈ S ∧ v i ∈ S) :
+    covered (n + 2 * K.card + 1) (insert (∑ i ∈ K, u i * v i) S) := by
+  classical
+  induction K using Finset.induction_on with
+  | empty =>
+    have hz : step S (0 : A) := Or.inr (Or.inl ⟨0, by simp⟩)
+    simpa using push h hz
+  | @insert i K hi ih =>
+    let z := ∑ j ∈ K, u j * v j
+    have pre : covered (n + 2 * K.card + 1) (insert z S) :=
+      ih (fun j hj => hK j (Finset.mem_insert_of_mem hj))
+    obtain ⟨hu, hv⟩ := hK i (Finset.mem_insert_self _ _)
+    have mulGate : step (insert z S) (u i * v i) :=
+      Or.inr (Or.inr (Or.inr ⟨u i, Or.inr hu, v i, Or.inr hv, rfl⟩))
+    have addGate : step (insert (u i * v i) (insert z S)) (u i * v i + z) :=
+      Or.inr (Or.inr (Or.inl
+        ⟨u i * v i, Or.inl rfl, z, Or.inr (Or.inl rfl), rfl⟩))
+    apply weaken (push (push pre mulGate) addGate)
+    · simp [hi] <;> omega
+    · rw [Finset.sum_insert hi]
+      rintro q (he | hq)
+      · exact Or.inl he
+      · exact Or.inr (Or.inr (Or.inr hq))
+
+private theorem fill {n w : ℕ} {S : Set A} (h : covered n S) (f : ℕ → A)
+    (t : ℕ) (hf : ∀ i < t, ∀ (b : ℕ) (T : Set A), S ⊆ T → covered b T →
+      covered (b + w) (insert (f i) T)) :
+    covered (n + t * w) (S ∪ {q | ∃ i < t, q = f i}) := by
+  induction t with
+  | zero =>
+    apply weaken h (by simp)
+    rintro q (hq | ⟨i, hi, _⟩)
+    · exact hq
+    · omega
+  | succ t ih =>
+    let T : Set A := S ∪ {q | ∃ i < t, q = f i}
+    have pre : covered (n + t * w) T := ih (fun i hi => hf i (by omega))
+    have post := hf t (by omega) _ T (fun _ hx => Or.inl hx) pre
+    apply weaken post
+    · simp [Nat.succ_mul, Nat.add_assoc]
+    · rintro q (hq | ⟨i, hi, rfl⟩)
+      · exact Or.inr (Or.inl hq)
+      · by_cases he : i = t
+        · exact Or.inl (congrArg f he)
+        · exact Or.inr (Or.inr ⟨i, by omega, rfl⟩)
+
+noncomputable def diag {W : Type} :
+    MvPolynomial (V ⊕ W) R →ₐ[R] Polynomial A :=
+  aeval (Sum.elim (fun v : V => Polynomial.C (X v : A))
+    (fun _ : W => Polynomial.X))
+
+theorem diagonalCoeff {W : Type} {p : MvPolynomial (V ⊕ W) R} {s : ℕ}
+    (hp : Computes p s) (d : ℕ) :
+    Computes ((diag p).coeff d) (s * ((d + 1) * (2 * (d + 1) + 1))) := by
+  classical
+  obtain ⟨l, hl, k, hk, hout⟩ := hp
+  let c (i j : ℕ) := (diag (l i)).coeff j
+  let S (t : ℕ) : Set A := {q | ∃ i < t, ∃ j ≤ d, q = c i j}
+  let w := 2 * (d + 1) + 1
+  have sim (t : ℕ) : t ≤ s → covered (t * ((d + 1) * w)) (S t) := by
+    induction t with
+    | zero =>
+      intro _
+      refine ⟨fun _ => 0, fun _ => Or.inr (Or.inl ⟨0, by simp⟩), ?_⟩
+      rintro q ⟨i, hi, _⟩
+      omega
+    | succ t ih =>
+      intro hts
+      have ht : t < s := by omega
+      have bt := ih ht.le
+      have cells (m : ℕ) (hm : m < d + 1) (b : ℕ) (T : Set A)
+          (hS : S t ⊆ T) (H : covered b T) :
+          covered (b + w) (insert (c t m) T) := by
+        have wire {i j : ℕ} (hi : i < t) (hj : j ≤ d) : c i j ∈ T :=
+          hS ⟨i, hi, j, hj, rfl⟩
+        have single (hh : step T (c t m)) : covered (b + w) (insert (c t m) T) :=
+          weaken (push H hh) (by dsimp [w]; omega) (fun _ hx => hx)
+        rcases hl t ht with ⟨v, he⟩ | ⟨a, he⟩ |
+          ⟨i, hi, j, hj, he⟩ | ⟨i, hi, j, hj, he⟩
+        · apply single
+          cases v with
+          | inl v =>
+            by_cases hz : m = 0
+            · subst m
+              exact Or.inl ⟨v, by simp [c, diag, he]⟩
+            · exact Or.inr (Or.inl ⟨0, by simp [c, diag, he, Polynomial.coeff_C, hz]⟩)
+          | inr v =>
+            by_cases ho : m = 1
+            · subst m
+              exact Or.inr (Or.inl ⟨1, by simp [c, diag, he]⟩)
+            · exact Or.inr (Or.inl ⟨0, by
+                simp [c, diag, he, Polynomial.coeff_X, Ne.symm ho]⟩)
+        · apply single
+          have ha : diag (C a : MvPolynomial (V ⊕ W) R) = Polynomial.C (C a : A) := by
+            simp only [diag, aeval_C] <;> rfl
+          by_cases hz : m = 0
+          · subst m
+            exact Or.inr (Or.inl ⟨a, by simp [c, he, ha]⟩)
+          · exact Or.inr (Or.inl ⟨0, by simp [c, he, ha, Polynomial.coeff_C, hz]⟩)
+        · exact single (Or.inr (Or.inr (Or.inl
+            ⟨c i m, wire hi (by omega), c j m, wire hj (by omega),
+              by simp [c, he]⟩)))
+        · obtain ⟨K, heq, hc, hmem⟩ : ∃ K : Finset (ℕ × ℕ),
+              c t m = (∑ x ∈ K, c i x.1 * c j x.2) ∧
+              K.card = m + 1 ∧ ∀ x ∈ K, x.1 + x.2 = m := by
+            simp only [c, he, map_mul, Polynomial.coeff_mul]
+            refine ⟨_, rfl, ?_, ?_⟩
+            · first | simpa | exact?
+            · intro x hx
+              first | simpa using hx | exact?
+          have hK (x : ℕ × ℕ) (hx : x ∈ K) : c i x.1 ∈ T ∧ c j x.2 ∈ T := by
+            have := hmem x hx
+            exact ⟨wire hi (by omega), wire hj (by omega)⟩
+          have conv := products H K (fun x => c i x.1) (fun x => c j x.2) hK
+          rw [heq]
+          exact weaken conv (by dsimp only [w]; omega) (fun _ hx => hx)
+      have post := fill bt (c t) (d + 1) cells
+      apply weaken post
+      · simp [Nat.succ_mul]
+      · rintro q ⟨i, hi, j, hj, he⟩
+        by_cases hit : i = t
+        · subst i
+          exact Or.inr ⟨j, by omega, he⟩
+        · exact Or.inl ⟨i, by omega, j, hj, he⟩
+  have hm : c k d ∈ S s := ⟨k, hk, d, le_rfl, rfl⟩
+  simpa only [c, hout, w] using extract (sim s le_rfl) hm
+
+end
+
+theorem monomialMoment {V : Type} [Fintype V] {r : ℕ}
+    (d : (V ⊕ Fin r) →₀ ℕ) (a : ZMod 2) (hd : ∀ i, d (.inr i) ≤ 1) :
+    (∑ e : Fin r → Bool, plugBits e (monomial d a)) =
+      (diag (monomial d a)).coeff r := by
+  classical
+  let z : MvPolynomial V (ZMod 2) := C a * ∏ v : V, X v ^ d (.inl v)
+  have full {B : Type} [CommMonoid B] (f : V ⊕ Fin r → B) :
+      d.prod (fun v k => f v ^ k) = ∏ v, f v ^ d v := by
+    change (∏ v ∈ d.support, f v ^ d v) = _
+    apply Finset.prod_subset (Finset.subset_univ _)
+    intro v _ hv
+    have hz : d v = 0 := by
+      by_contra h
+      exact hv (Finsupp.mem_support_iff.mpr h)
+    simp [hz]
+  have ht : plugBits (fun _ : Fin r => true) (monomial d a) = z := by
+    rw [plugBits, aeval_monomial, full, Fintype.prod_sum_type]
+    simp [z]
+  have powers (K : Finset (Fin r)) :
+      (∏ i ∈ K, (Polynomial.X : Polynomial (MvPolynomial V (ZMod 2))) ^ d (.inr i)) =
+        Polynomial.X ^ (∑ i ∈ K, d (.inr i)) := by
+    induction K using Finset.induction_on with
+    | empty => simp
+    | @insert i K hi ih => simp [hi, ih, pow_add]
+  have he : diag (monomial d a) =
+      Polynomial.C z * Polynomial.X ^ (∑ i : Fin r, d (.inr i)) := by
+    rw [diag, aeval_monomial, full, Fintype.prod_sum_type]
+    change Polynomial.C (C a) *
+      ((∏ v : V, Polynomial.C (X v : MvPolynomial V (ZMod 2))) ^ d (.inl v)) *
+       (∏ i : Fin r, (Polynomial.X : Polynomial (MvPolynomial V (ZMod 2))) ^ d (.inr i))) = _
+    rw [powers]
+    simp only [z, map_mul, map_prod, map_pow, mul_assoc]
+  rw [sum_plugBits_monomial, ht, he, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+  by_cases hall : ∀ i, d (.inr i) ≠ 0
+  · have hone (i : Fin r) : d (.inr i) = 1 := by
+      have := hd i
+      have := hall i
+      omega
+    simp [hone]
+  · obtain ⟨i, hi⟩ : ∃ i, d (.inr i) = 0 := by simpa using hall
+    have hlt : (∑ j : Fin r, d (.inr j)) < ∑ _j : Fin r, (1 : ℕ) :=
+      Finset.sum_lt_sum (fun j _ => hd j) ⟨i, Finset.mem_univ i, by simp [hi]⟩
+    have hne : (∑ j : Fin r, d (.inr j)) < r := by simpa using hlt
+    simp [hall, hne.ne']
+
+end WitnessJet
+
+theorem computes_boolSum_multilinear_zmodTwo {V : Type} [Fintype V] {r s : ℕ}
+    (p : MvPolynomial (V ⊕ Fin r) (ZMod 2)) (hs : Computes p s)
+    (hm : ∀ d ∈ p.support, ∀ i : Fin r, d (.inr i) ≤ 1) :
+    Computes (∑ e : Fin r → Bool, plugBits e p)
+      (s * ((r + 1) * (2 * (r + 1) + 1))) := by
+  classical
+  have sumcoeff {I : Type} (K : Finset I) (f : I → Polynomial (MvPolynomial V (ZMod 2))) :
+      (∑ i ∈ K, f i).coeff r = ∑ i ∈ K, (f i).coeff r := by
+    induction K using Finset.induction_on with
+    | empty => simp
+    | @insert i K hi ih => simp [hi, ih]
+  have he : (∑ e : Fin r → Bool, plugBits e p) = (WitnessJet.diag p).coeff r := by
+    calc
+      _ = ∑ e : Fin r → Bool, ∑ d ∈ p.support, plugBits e (monomial d (p.coeff d)) := by
+        apply Finset.sum_congr rfl
+        intro e _
+        rw [← map_sum]
+        exact congrArg (plugBits e) p.as_sum
+      _ = ∑ d ∈ p.support, ∑ e : Fin r → Bool, plugBits e (monomial d (p.coeff d)) :=
+        Finset.sum_comm
+      _ = ∑ d ∈ p.support, (WitnessJet.diag (monomial d (p.coeff d))).coeff r :=
+        Finset.sum_congr rfl fun d hd => WitnessJet.monomialMoment d _ (hm d hd)
+      _ = (WitnessJet.diag p).coeff r := by
+        simpa only [map_sum, sumcoeff] using
+          (congrArg (fun q : MvPolynomial (V ⊕ Fin r) (ZMod 2) =>
+            (WitnessJet.diag q).coeff r) p.as_sum).symm
+  rw [he]
+  exact WitnessJet.diagonalCoeff hs r
+```
