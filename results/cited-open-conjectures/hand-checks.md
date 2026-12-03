@@ -567,3 +567,54 @@ These are the four corrections drafted for selection 3. Each was read against th
   - Two further notes were added. EM's genericity condition is equivalent to the citing paper's Definition 5.1. EM's Appendix A.2–A.3 already verified two non-realizable examples: the pseudoline arrangement on the cover of Oriented Matroids and a Vámos lifting.
 
 Three lines of `selection-3.md` are now out of date and were not edited. Line 93 says c0115 is for p = 3 only, and line 126 says deciding c0115 needs t ≥ 11. Line 95 says the c0275 exponents were not reconciled.
+
+## Extensions of merged results
+
+Three extensions of folders already merged in this repository, proposed by a follow-up model (GPT-6.2 Astra) without computation. Each claim was treated as wrong until it was recomputed exactly. The scripts were new, ran on the runner through `drive.py sandbox` (300 s), and were checked with planted defects. Statements were read on rendered pages. Added on December 3, 2026.
+
+- **E1. Chains of the Benedetti–Menara witness (`results/normal-complexes-hirsch-fd1`).**
+  - *Construction.* Take t copies of Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} and glue boundary edge 35 of copy i to boundary edge 01 of copy i + 1. Both orientations were built: 3 → 0, 5 → 1, and 3 → 1, 5 → 0.
+  - *Computed, t = 1 to 10, both orientations, identical results.*
+    - n = 5t + 2, with 10t facets and 18t − (t − 1) edges, so only the glued edge is identified.
+    - Every facet has three distinct vertices, and no two facets have the same vertex set.
+    - The complex is pure, normal (the star of every face, including the empty face, is connected in the dual graph) and has fd = 1.
+    - The diameter, by BFS from every facet, is exactly 6t − 1. It is realized by 012 in the first copy and 345 in the last.
+    - diam/n = 0.714, 0.917, 1.000, 1.045, 1.074, 1.094, 1.108, 1.119, 1.128, 1.135 for t = 1, …, 10, tending to 6/5. It exceeds 1.05n from t = 5 (n = 27, diameter 29).
+  - *Controls.* Gluing at one vertex only is rejected as not normal. Two triangles meeting at a vertex are rejected as not normal. A strip of 8 triangles has diameter 7 = n − 3 and fd = 0. The single copy reproduces the merged certificate (diameter 5, fd = 1).
+  - *What the paper says* (arXiv:2611.08071v1, page 2, rendered): "However, all known counterexamples to such a linear bound exceed it only by a small constant factor: to our knowledge, no pure normal complex is known whose dual graph has diameter larger than 1.05n, and whether such complexes exist is still open [San13, §5]."
+  - *Context.*
+    - The 1.05 matches Santos's survey (arXiv:1307.5900, text layer, not rendered), whose introduction says the known counterexamples exceed the Hirsch bound "by a constant and small factor (25% in the case of unbounded polyhedra, 5% for bounded polytopes)". Santos's §5, the reference given, sets a larger target: "Even the construction of polytopes (or pure, normal simplicial complexes, for that matter) with diameter exceeding 2n seems an extremely ambitious goal at this point."
+    - Hähnle's conjecture (quoted in Criado–Santos, arXiv:1603.06238) bounds normal (d − 1)-complexes by dn, that is 3n here.
+    - Benedetti–Menara's own Main Theorem B gives 2(n − 3) for these complexes. The chain is consistent with all three.
+    - Criado–Santos's superlinear constructions are pure complexes and pseudo-manifolds, not normal ones.
+  - *Verdict: HOLDS, modestly.* The chain is a pure normal 2-complex with fd = 1 and diameter larger than 1.05n for every t ≥ 5, approaching 1.2n. This answers, in the positive, the existence question as worded on page 2.
+  - *Caveats.*
+    - The construction is elementary. Chaining any normal complex along a ridge gives the ratio (δ + 1)/(n − d + 1) in the limit, which is above 1 for any non-Hirsch example. In dimension 2 this may be folklore that the authors' "to our knowledge" overlooks.
+    - It does not approach Santos's 2n, and it says nothing about polytopes.
+    - Prior work searched: GitHub issues for the arXiv id and the authors (only trureturing #29020, about Question 9.1, which is unrelated), and a web search. Nothing found.
+- **E2. Pushing the quandle-ring idempotent into one conjugacy class (`results/quandle-ring-idempotent-augmentation`).**
+  - *Construction.* F_g(i, j) = (g(i), j + 1) on {0, …, 4} × ℤ/30, a permutation of 150 points.
+  - *Computed.*
+    - g ↦ F_g is injective on A₅. Every F_g has cycle type 30⁵, so all 60 images lie in one conjugacy class C of S₁₅₀, and they are odd permutations.
+    - F(y x y⁻¹) = F(y) F(x) F(y)⁻¹ holds for all 3,600 pairs, so the image is a subquandle.
+    - The pushforward F_*(u), squared with every product computed in S₁₅₀ (not through A₅), equals F_*(u). It is nonzero with augmentation 0. A planted change of one coefficient breaks idempotence.
+    - Since the product of two image elements stays in the image, ℤ[image] is a subring of ℤ[C], so the subquandle inclusion suffices. The direct computation confirms it.
+  - *C is connected.* C is closed under conjugation, so ⟨C⟩ is a normal subgroup of S₁₅₀ containing odd permutations, hence all of S₁₅₀. Inn(C) acts by conjugation by ⟨C⟩, which is transitive on C. This step is a proof, not a computation.
+  - *Scope in the sources* (rendered).
+    - ENS (arXiv:2207.09257v1) poses Conjecture 6.2 for every quandle and does not single out connected ones. Their page 2 calls the data support for "triviality of idempotents of integral quandle rings of finite latin quandles", which is their separate Conjecture 3.10 of [8].
+    - Ta (arXiv:2610.20306v1, page 2): "While the idempotent conjecture is false in general, Conjectures 1.1 and 1.2 remain open in general." Ta does not name connected quandles as a separate case either. C is not semi-latin (x commutes with x⁷, which lies in C), so it is outside Ta's semi-latin setting too.
+  - *Verdict: HOLDS, as a strengthening.* ENS Conjecture 6.2 fails already for a finite connected quandle, C with |C| = 150!/(30⁵·5!).
+  - *Caveats.*
+    - This is not a new refutation: the conjecture as posed has no connectedness hypothesis, and our merged result already refutes it.
+    - The embedding trick is elementary and works for any finite group in place of A₅, given a large enough cyclic factor.
+    - Prior work: GitHub issue search for the ENS id and for "quandle ring idempotent augmentation" turned up nothing relevant. The web search found the Jabłonowski counterexamples to the idempotent conjecture (Alexander quandles, which satisfy 6.2), and nothing on augmentation 0 for connected quandles.
+- **E3. Hlavinka's page 49 refinement (`results/hlavinka-weak-boolean-patterns`).**
+  - *The statement* (arXiv:2611.12751v1, page 49, rendered, after the proof of Lemma 5.4): "Indeed, a refinement of the argument above (which we omit due to space and relevance to the work writ large) shows that if w admits a reduced expression which uses every elementary transposition but one at most 3 times, and which uses the remaining transposition only twice, then any single letter deletion of w is weak 3-boolean."
+  - *Computed.*
+    - W = w ⊕ 321 = 5 6 4 3 7 11 10 9 8 2 1 14 13 12 ∈ S₁₄ is the product of w's 30-letter word followed by s₁₂s₁₃s₁₂. The word has length 33 = inv(W), so it is reduced. Its letter counts are s₁ to s₁₀ three times each, s₁₁ never, s₁₂ twice and s₁₃ once, so the refinement's hypothesis holds literally.
+    - Deleting the entry 7 gives D = 5 6 4 3 10 9 8 7 2 1 13 12 11 = w′ ⊕ 321, with inv(D) = 31. The count alone does not exclude D, since 31 ≤ 3 × 12.
+    - D is not weak 3-boolean, because D maps {1, …, 10} to itself. Each letter of a reduced word adds one inversion of D. A letter s₁₀ would swap a value ≤ 10 with a value > 10, an inversion D does not have, so s₁₀ never occurs. The word then splits into commuting parts, and its s₁ … s₉ part is a reduced word for w′. Since inv(w′) = 28 > 27 = 3 × 9, some letter occurs at least four times.
+  - *Verdict: HOLDS-WEAK.* This refutes the refinement as literally worded. But the witness is decomposable: the letter used twice sits in a separate block and plays no role in the failure. A search for an indecomposable witness found none: dropping one letter of w's word and keeping it reduced never left an entry in at most one inversion.
+  - *Caveats.*
+    - The refinement is an unnumbered remark whose proof is omitted, so this is a correction to a side claim. It is not a new refutation of Conjecture 5.5, which the merged witness already refutes.
+    - Prior work: GitHub issue search for the arXiv id and for "weak boolean permutation pattern" turned up nothing relevant. The web search found only the paper itself and Gao–Hänni.
