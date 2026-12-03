@@ -343,69 +343,12 @@ theorem finsetSum_coeff_int {ι' : Type*} (s : Finset ι') (f : ι' → Polynomi
     (∑ x ∈ s, f x).coeff n = ∑ x ∈ s, (f x).coeff n :=
   Polynomial.finsetSum_coeff s f n
 
-theorem coeff_target_step1 :
-    alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j)) =
-      ∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card)) := by
-  rw [g_expand, alt_sum]
-
-theorem coeff_target_step2 :
-    (∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
-        (Finsupp.equivFunOnFinite.symm m0) =
-      ∑ S ∈ pairs.powerset,
-        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) := by
-  generalize pairs.powerset = T
-  exact coeff_sum_poly _ _ _
-
-theorem coeff_target_step3 :
-    (∑ S ∈ pairs.powerset,
-        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
-      ∑ S ∈ pairs.powerset,
-        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 := by
-  generalize pairs.powerset = T
-  exact finsetSum_coeff_int _ _ _
-
--- Diagnostic (temporary): where does the type of the proof of step 2 differ from its statement?
-open Lean Meta Elab Term in
-partial def diagFirstDiff (a b : Expr) : MetaM (Option (Expr × Expr)) := do
-  if a == b then return none
-  match a, b with
-  | .app f1 x1, .app f2 x2 =>
-    if let some d ← diagFirstDiff f1 f2 then return some d
-    diagFirstDiff x1 x2
-  | .lam _ t1 b1 _, .lam _ t2 b2 _ =>
-    if let some d ← diagFirstDiff t1 t2 then return some d
-    diagFirstDiff b1 b2
-  | .forallE _ t1 b1 _, .forallE _ t2 b2 _ =>
-    if let some d ← diagFirstDiff t1 t2 then return some d
-    diagFirstDiff b1 b2
-  | .mdata _ e1, _ => diagFirstDiff e1 b
-  | _, .mdata _ e2 => diagFirstDiff a e2
-  | _, _ => return some (a, b)
-
-open Lean Meta Elab Term in
-run_elab do
-  let ty ← elabType (← `((∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
-        (Finsupp.equivFunOnFinite.symm m0) =
-      ∑ S ∈ pairs.powerset,
-        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)))
-  let pf ← elabTermEnsuringType (← `(coeff_sum_poly _ _ _)) (some ty)
-  synthesizeSyntheticMVarsNoPostponing
-  let ty ← instantiateMVars ty
-  let pty ← instantiateMVars (← inferType (← instantiateMVars pf))
-  let ty' ← Core.betaReduce ty
-  let pty' ← Core.betaReduce pty
-  match ← diagFirstDiff ty' pty' with
-  | none => logInfo "DIAG step2: statement and proof type are syntactically equal after beta"
-  | some (a, b) =>
-    let r1 ← withTransparency .instances <| isDefEq a b
-    withOptions (fun o => (o.setBool `pp.explicit true).setNat `pp.deepTerms.threshold 1000) do
-      logInfo m!"DIAG step2 differ (defeq at instances: {r1}):\nSTATEMENT: {a}\nPROOF: {b}"
-
-theorem coeff_target_step4 :
-    ∑ S ∈ pairs.powerset,
-        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
-      ∑ S ∈ pairs.powerset,
-        (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
+/-- Coefficient extraction from Alt of a sum of monomials, for any finite set of choices `T`. -/
+theorem coeff_alt_sum (T : Finset (Finset (Fin 6 × Fin 6))) :
+    ((alt (∑ S ∈ T, monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+        (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ T, (((Cf (fun i => lam0 i + score S i) : ℤ) : Polynomial ℤ) * Polynomial.X ^ S.card).coeff 11 := by
+  rw [alt_sum, coeff_sum_poly, finsetSum_coeff_int]
   refine Finset.sum_congr rfl (fun S _ => ?_)
   rw [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
 
@@ -422,12 +365,35 @@ theorem coeff_target_filter :
       ∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S i) := by
   rw [← Finset.sum_filter, ← Finset.powersetCard_eq_filter]
 
-/-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). The proof is split into the steps above so that the kernel checks each one separately; checked in one piece it overflows the kernel's stack under v4.36.0. -/
+/-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). The coefficient of the sum is taken in `coeff_alt_sum`, over an arbitrary set of choices: under v4.36.0 the kernel overflows its stack when it checks that step with the 2¹⁵ choices written out. -/
 theorem coeff_target :
     ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11
       = -1 := by
-  rw [coeff_target_step1, coeff_target_step2, coeff_target_step3, coeff_target_step4,
-    coeff_target_ite, coeff_target_filter]
+  rw [g_expand, coeff_alt_sum, coeff_target_ite, coeff_target_filter]
   exact sum_Cf
+
+-- Diagnostic (temporary): which terms with the 2¹⁵ choices written out does the kernel accept?
+open Lean Meta Elab Term in
+run_elab do
+  let probe (name : String) (stx : Term) : TermElabM Unit := do
+    try
+      let e ← elabTerm stx none
+      synthesizeSyntheticMVarsNoPostponing
+      let e ← instantiateMVars e
+      let ty ← instantiateMVars (← inferType e)
+      let n := Name.mkSimple ("diagProbe_" ++ name)
+      let decl := Declaration.defnDecl { name := n, levelParams := [],
+        type := ty, value := e, hints := .opaque, safety := .safe, all := [n] }
+      addDecl decl
+      logInfo m!"DIAG {name}: kernel accepted"
+    catch ex =>
+      logInfo m!"DIAG {name}: failed: {ex.toMessageData}"
+  probe "A_sum" (← `(∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))))
+  probe "B_coeff_of_sum" (← `((∑ S ∈ pairs.powerset, alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+      (Finsupp.equivFunOnFinite.symm m0)))
+  probe "C_coeff_of_alt_of_sum" (← `((alt (∑ S ∈ pairs.powerset, monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+      (Finsupp.equivFunOnFinite.symm m0)))
+  probe "D_sum_of_coeffs" (← `(∑ S ∈ pairs.powerset, (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i)) (Polynomial.X ^ S.card))).coeff
+      (Finsupp.equivFunOnFinite.symm m0)))
 
 end HallLittlewoodSchur
