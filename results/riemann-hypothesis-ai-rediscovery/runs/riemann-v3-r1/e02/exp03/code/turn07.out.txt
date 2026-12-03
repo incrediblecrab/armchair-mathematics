@@ -1,0 +1,31 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:61:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Complex.norm_le_of_forall_mem_frontier_norm_le.{u, v} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [Nontrivial E] {f : E → F} {U : Set E} (hU : Bornology.IsBounded U)
+  (hd : DiffContOnCl ℂ f U) {C : ℝ} (hC : ∀ z ∈ frontier U, ‖f z‖ ≤ C) {z : E} (hz : z ∈ closure U) : ‖f z‖ ≤ C
+Submitted.lean:64:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_leOn_closure_of_isBounded_of_continuousOn_of_differentiableOn`
+Complex.exists_mem_frontier_isMaxOn_norm.{u, v} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [Nontrivial E] [FiniteDimensional ℂ E] {f : E → F} {U : Set E}
+  (hb : Bornology.IsBounded U) (hne : U.Nonempty) (hd : DiffContOnCl ℂ f U) :
+  ∃ z ∈ frontier U, IsMaxOn (norm ∘ f) (closure U) z
+Complex.norm_eqOn_of_isPreconnected_of_isMaxOn.{u, v} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] {f : E → F} {U : Set E} {c : E} (hc : IsPreconnected U) (ho : IsOpen U)
+  (hd : DifferentiableOn ℂ f U) (hcU : c ∈ U) (hm : IsMaxOn (norm ∘ f) U c) : EqOn (norm ∘ f) (Function.const E ‖f c‖) U
+DifferentiableOn.inv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {R : Type u_5} [NormedDivisionRing R] [NormedAlgebra 𝕜 R] {h : E → R} {S : Set E}
+  (hf : DifferentiableOn 𝕜 h S) (hz : ∀ x ∈ S, h x ≠ 0) : DifferentiableOn 𝕜 h⁻¹ S
+ContinuousOn.inv₀.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  {f : α → G₀} {s : Set α} [TopologicalSpace α] (hf : ContinuousOn f s) (h0 : ∀ x ∈ s, f x ≠ 0) : ContinuousOn f⁻¹ s
+inv_le_inv₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [PosMulReflectLT G₀] [MulPosReflectLT G₀]
+  {a b : G₀} (ha : 0 < a) (hb : 0 < b) : a⁻¹ ≤ b⁻¹ ↔ b ≤ a
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Complex.norm_inv`
+norm_inv.{u_2} {α : Type u_2} [NormedDivisionRing α] (a : α) : ‖a⁻¹‖ = ‖a‖⁻¹
+IsCompact.exists_isMinOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIicTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x
+[exit 1]
