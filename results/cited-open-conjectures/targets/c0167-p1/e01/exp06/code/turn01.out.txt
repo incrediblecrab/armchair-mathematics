@@ -1,0 +1,22 @@
+unit-cell seed 0 charpoly: t**2*(t - 1)*(t + 1)*(t + 2)**3*(t**4 - 6*t**3 - 7*t**2 + 10*t + 6)
+  shift -2 (positive,negative,zero) (8, 0, 3)
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 49, in <module>
+    a = inertia(p, x)
+        ^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 35, in inertia
+    q = p.shift(x)
+        ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polytools.py", line 3109, in shift
+    return f.per(f.rep.shift(a))
+                 ^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/polyclasses.py", line 902, in shift
+    return f._shift(f.dom.convert(a))
+                    ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/domain.py", line 456, in convert
+    return self.from_sympy(element)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/domains/integerring.py", line 76, in from_sympy
+    raise CoercionFailed("expected an integer, got %s" % a)
+sympy.polys.polyerrors.CoercionFailed: expected an integer, got -8/5
+[exit 1]

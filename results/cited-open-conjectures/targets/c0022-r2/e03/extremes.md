@@ -1,0 +1,30 @@
+{
+  "reduction": "No counterexample found. Diameter 5 (Bose–Mesner rank 6) is the first setting not ruled out by (2); only distance 3 can win there. There is an exact two-statistic test. Write u_i=u_i(θ₁), h_i=u_{i−1}−u_i, λ=k−θ₁, z=h_d/(1−u_d), and R=h_{d−1}/h_d. The last two rows of (7) give z=λ(−u_d)/[c_d(1−u_d)] and R=(c_d+b_{d−1}−λ)/c_{d−1}. Distance d−2 beats BOTH endpoints exactly when (1+R)z>4(d−1)/d² and Rz/(1−z)>(2d−3)/(d−1)². Thus at d=5 the complete failure test is z>max{16/[25(1+R)],7/(16R+7)}. The thresholds meet at R=7/9, z=9/25; this is a three-way tie, not a counterexample.",
+  "extreme_profiles": "At growing diameter, the two deciding statistics are the last two cosine drops together, as a fraction of 1−u_d, and the penultimate drop alone, as a fraction of 1−u_{d−1}. Their critical scales are respectively 4/d and 2/d. For a statistic asymptotic to A·d^(−α), α<1 wins its comparison, α>1 loses, and at α=1 the coefficient decides unless it equals the threshold coefficient. In particular, if z∼a/d and R→r>0, the strict leading-order winning region is a(1+r)>4 and ar>2. A large final drop alone is not enough. There is a sharper optimization for antipodal double covers that are binary coset graphs of even codes with n distinct coordinate generators. Put p=w/n for minimum dual weight w. The fractions of generators and distinct-coordinate pairs detected by a minimum word are p and p₂=2np(1−p)/(n−1). Distance-regularity makes the pair average the layer-2 average; antipodal reversal makes the normalized deficits at d,d−1,d−2 proportional to 1,1−p,1−p₂. The ratio (1−p₂)/(1−p)=1/(1−p)−2np/(n−1) is minimized at p=1−√((n−1)/(2n)), with limiting minimum 2√2−2. Thus at fixed d and unbounded n, d=13 is the first diameter where this relaxed d−2 versus d−1 test can succeed. There is also a finite exclusion: the minimum is 2√(2n/(n−1))−2n/(n−1), which for n≥d exceeds ((d−2)/(d−1))² at d=7 and 8. All smaller eligible interior distances there are excluded because 1−u_i is a scaled average of binary cut metrics, so 1−u_d≤2(1−u_i) for i>d/2. This rules out the entire antipodal binary class through diameter 8, including extrapolations of the logged diameter-7 endpoint reversal.",
+  "families": [
+    {
+      "idea": "Shortened self-dual Reed–Muller codes: an explicit family reaching both critical coefficients from the losing side.",
+      "why": "Shorten RM(t,2t+1) at one coordinate to get C. Its dual is the punctured code. Set n=2^(2t+1)−1 and L=2^(t+1)−1. The minimum dual weight and the distance of the all-ones coset from zero are both L: a minimum affine-flat word through the deleted coordinate punctures to odd weight L. Every minimum dual word is odd, so every corresponding character detects the all-ones coset.",
+      "compute": "Here p=L/n and n=(L²+2L−1)/2. At the all-ones coset and its one- and two-coordinate translates, the normalized Fourier deficits average to 1, 1−p, 1−p₂. Exactly p₂=2np(1−p)/(n−1). Hence p₂=4/L−16/L²+O(L⁻³) and (p₂−p)/(1−p)=2/L−8/L²+O(L⁻³). Both leading coefficients are critical; the respective thresholds are 4/L−4/L² and 2/L+1/L²+O(L⁻³).",
+      "progress_signal": "This is a near miss, not a graph certificate. If the quotient were distance-regular, cosine −1 at L would force d=L by strict cosine monotonicity. But its order is 2^((n+1)/2), whereas a radius-L ball contains at most Σ_{j≤L} binom(n,j)=2^o(n) vertices. Thus the large members are not distance-regular."
+    },
+    {
+      "idea": "Even subcodes of binary quadratic-residue codes, the natural prime-length continuation of the Golay example.",
+      "why": "For prime n≡7 mod 8, shorten the extended binary quadratic-residue code to C and puncture it to Q=C⊥. Self-duality, double evenness and coordinate transitivity imply that if the extended minimum weight is δ, then Q has minimum weight w=δ−1, all its minimum words are odd, and Q=C∪(1+C).",
+      "compute": "The all-ones coset has distance w and cosine −1 if the quotient is distance-regular. It must then be the unique antipode: the standard embedding is injective. Every geodesic from zero extends to that antipode, so distances to the two cosets 0 and 1 add to w. Consequently Q must be perfect, with Σ_{j=0}^{(w−1)/2} binom(n,j)=2^((n−1)/2).",
+      "progress_signal": "The perfect binary code parameter theorem leaves only n=7 and 23 in this family (Hamming and Golay parameters). Thus increasing the prime cannot amplify the known Golay drop into a counterexample."
+    },
+    {
+      "idea": "Doubled Grassmann graphs in dimension 2r+1, with r fixed and field order q growing.",
+      "why": "These realized graphs separate two different extremes: the penultimate drop can be arbitrarily larger than the final drop while still being too small to change the winner.",
+      "compute": "Put s=√q and v=q^(−r). From the even and odd layer formulas in the log, S_d=(s−v)/(s−1)+v/s, z=v/(sS_d), and R=(s²+s−1−sv)/(1−v). Thus z∼q^(−r−1/2) and R∼q, each with leading coefficient 1.",
+      "progress_signal": "Already at the minimum rank r=2, diameter 5, R diverges but Rz∼q^(−3/2). The absolute penultimate drop, not its ratio to the final drop, rules out this extreme."
+    },
+    {
+      "idea": "Hermitian forms graphs of all ranks d≥2 and prime-power orders q; the finite sweep extends to a symbolic exclusion.",
+      "why": "Rank-character duality makes the entire θ₁ deficit sequence quadratic in x_i=(−q)^(−i). At fixed q the final drop fraction is z∼(q²−1)q^(−2d) and R→q², exponentially below the critical scale.",
+      "compute": "The rank-j character sum on rank-one forms is θ^(j)=(q^(2d)(−q)^(−j)−1)/(q+1), so θ₁=θ^(2). Interchanging the rank-i and rank-2 character averages gives u_i(θ^(2))=u₂(θ^(i)). Using a₁=q−2 in the layer-2 recurrence yields 1−u_i proportional to f_i=1−x_i²−q(q−1)q^(−2d)(1−x_i), with the same positive factor for every i.",
+      "progress_signal": "For 2≤i<d, f_{i+1}<1 and f_i>1−3·4^(−i)>(i/(i+1))². Hence (i+1)²/f_{i+1}>i²/f_i; the first step follows from Lemma 4.1. Distance d wins strictly for every parameter, not just those tested."
+    }
+  ]
+}

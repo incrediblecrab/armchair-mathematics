@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The one-cap exclusion does not rule out a three-arc interface between two unrestricted halves. At k=3, both connectivity and arc minimality can be tested exactly on one half, making this a targeted search at orders 12–22 without fixing a heavy tree.",
+  "hypothesis": {
+    "idea": "Take two copies of a strongly 2-connected digraph W. Choose ordered triples of distinct input vertices A and output vertices B, allowing overlap. Join b_i in each copy to a_i in the other. Search for W such that no vertex has augmented degree pair (d⁻_W(v)+1[v∈A], d⁺_W(v)+1[v∈B])=(3,3), but the joined digraph is minimally strongly 3-connected.",
+    "why": "Each interface arc is private: delete the other two tails in its copy. For connectivity, split deletions leave both halves strong and at least one link each way. For deletions confined to W, contract the intact mate to a hub. For criticality of an internal arc e, a witness cannot spend both deletions in the mate: W−e is strong, so every use of e can be rerouted. In every remaining case the mate loses at most one vertex, stays strong, and can again be contracted exactly.",
+    "compute": "Search |W|=6 through 11, quotienting the terminal patterns by relabeling. Require the hub graph (hub→A, B→hub) to remain strong after every set of at most two W-vertex deletions. For each internal arc not already degree-critical, require a failed hub test after removing that arc and choosing either up to two W deletions, or one mate terminal deletion and up to one W deletion. A deleted mate terminal disables precisely its incident interface links, including both directions if it lies in A∩B. For any hit, expand both copies and output the adjacency rows, degree pairs, and a private cut for every arc after checking every deletion set of size at most two."
+  }
+}

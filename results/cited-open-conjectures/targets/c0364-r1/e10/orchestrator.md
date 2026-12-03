@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The two unresolved delayed-row classes admit a smaller exact test. In both, the ballot condition connecting the deleted rows to the remaining tableau reduces to the location of the last 3. Splitting on that row gives just five cases, without bounding partition widths.",
+  "hypothesis": {
+    "idea": "Every screened rank-eight boundary admitting delayed rows (p,q)=(4,5) or (5,6) in the unresolved common-leading-pair regime has at least four tableaux in total. The four need not belong to the same class.",
+    "why": "Write m=μ₁=μ₂=μ₃. The equal leading input and output pairs and δ₁=1 force rows 1 and 2 to be 1^(m−1) and 2^(m−1). Delete them and the remaining 1 and 2 in rows p and q. After relabeling, the remainder is a rank-six LR tableau with inner shape (λ₃,…,λ₈)+e_(p−2)+e_(q−2), outer shape (ν₃,…,ν₈), and content (μ₃,…,μ₈). Since p<q, ballot for 1 versus 2 is automatic. For 2 versus 3 it fails exactly when the last 3 is read before the delayed 2. Thus the last 3 must lie in an original row r>q; a 3 in row q is read before its 2.",
+    "compute": "Split on r=6,7,8 for (4,5) and r=7,8 for (5,6). In each reduced LR array require a relabeled 1 in row r and none below it; enforce that reinserting the two deleted boxes gives a valid skew filling. Keep the screened gap support and Horn-strict inequalities. Homogenize each lifted cell with height h and compute its integral height-one generators modulo height-zero directions. Each height-zero direction lifts to an ordinary integral hive, so addition injects the full fiber at a generator boundary into every boundary it covers. Count all rank-eight tableaux at each distinct generator boundary, not just its flagged class. For any count of three, retain the explicit triple and four affinely independent rational hives as the dimension certificate; otherwise retain the generators and exact coverage certificates."
+  }
+}

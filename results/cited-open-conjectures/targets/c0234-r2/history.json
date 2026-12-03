@@ -5,5 +5,33 @@
   "reason": "Start with q=4 and even k. The smallest allowed field gives only three nonbacktracking continuations per step. Also, k and k\u22121 have the same target girth when k is even: truncating the last coordinate maps any BC to a BC because distinct neighbors have distinct zeroth coordinates. Thus absence of a target-length BC at k\u22121 implies absence at k.",
   "confirmed": false,
   "sandbox_runs": 9
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "An exact midpoint search at q=4 tests every circuit through a fixed edge, not just those arising from the weight construction. At half-length n=13 it needs only 3^12 paths per prescribed first edge.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The missing step is necessity: does every target circuit give a weight solution? A midpoint determinant identity appears to prove this for odd half-lengths at k=2n\u22124. If so, an exhaustive zero weight count would certify a counterexample without assuming edge-transitivity.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The even-half-length case appears to admit an exact decision test too. Unlike another restricted search at (5,97), a zero count here would exclude every target circuit, regardless of starting edge.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The F\u2084 witness at half-length 17 extends to every half-length 2^s+1. This suggests testing whether a short block of modified weights can also settle 19 and infinitely many larger lengths, rather than counting witnesses at 19 alone.",
+  "confirmed": false,
+  "sandbox_runs": 17
  }
 ]

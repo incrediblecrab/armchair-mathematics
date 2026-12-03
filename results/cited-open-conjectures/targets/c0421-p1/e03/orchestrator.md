@@ -1,0 +1,1 @@
+{"action":"stop","reason":"Every odd prime up to 100,000 has an exact surviving witness. Even at p=61, where the measured ratio T/m was highest, overlaps left 14 of 30 nonresidues untouched. The evidence favors the conjecture, but does not prove it for all primes. No counterexample was found.","hypothesis":null}

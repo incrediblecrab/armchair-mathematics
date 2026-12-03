@@ -1,0 +1,8 @@
+REPORT:
+**All 15,740 six-nonagon disks extended all three prescribed \((7:3)\) square states.** The four-nonagon check also reproduced exactly 55 disks, with all 165 extensions successful. There is no counterexample to Conjecture 1 from an incompatible pair of disks in this family.
+
+The six-face enumeration found 1,390 plane dual cores without facial digons, retaining separating parallel edges. Marking the exterior vertex and restoring parallel-edge bundles to degrees \(4,9,9,9,9,9,9\) gave the 15,740 disks up to embedded isomorphism and reflection, after rejecting cuts that violate primal simplicity or odd girth. For each of the **47,220** disk–state pairs, the search reconstructed a triple from \([7]\) at every primal vertex and checked disjointness on every edge and agreement at all four boundary vertices. The full triple palette mattered: only 10,379 disks extended all three states through \(C_7\), and 1,789 extended none through \(C_7\).
+
+The exact feasible region is therefore the same for every disk. At scale \(M\), let \(x=3M-|\phi(a)\cap\phi(c)|\) and \(y=3M-|\phi(b)\cap\phi(d)|\). Boundary disjointness forces \(x,y\ge0\) and \(x+y\le M\). Conversely, combining \(x\) copies of the first-pair-different state, \(y\) of the second-pair-different state, and \(M-x-y\) of the equal-pairs state realizes every integer point, up to color relabeling. Rotation preserves this triangle, so no rotated pair has disjoint regions.
+
+This verifies the disk-extension hypothesis, not the general conjecture. In the stated face-count argument it gives \(19\le\sum(9-h)\le 3F/4\), raising the minimum to **26 odd faces** for a \(k=3\) counterexample.

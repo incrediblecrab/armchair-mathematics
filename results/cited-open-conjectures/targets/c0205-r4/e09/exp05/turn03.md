@@ -1,0 +1,6 @@
+REPORT:
+**Zero joint cut choices admit both degree tables.** The two planted cuts are degree-feasible together, but adding a witness for just \(q_5\to p_3\) makes them infeasible, even before requiring strong 3-connectivity. This rules out the specified planting, not the general \(k=3\) conjecture.
+
+The plants force 18 nonheavy arcs: all six arcs within each of \(\{q_1,q_4,q_5\}\) and \(\{p_1,p_2,p_4\}\), all three arcs from the Q triple to \(q_7\), and all three from \(p_7\) to the P triple. In particular, \(q_5\to q_4\to p_3\) survives deletion of \(q_5\to p_3\), so any witness separator must contain \(q_4\).
+
+I enumerated all \(\binom{14}{2}2^{12}=372{,}736\) candidate cuts for \(q_5\to p_3\). Of these, 45,984 had no other heavy crossing, 650 had no other forced crossing, 327 passed the residual row bounds, and 57 also passed the column bounds. For each of those 57, an integral flow test forbade the other crossings and capped light-arc use at one per matching endpoint. Completing the degree tables required **27** more arcs; the maximum flow values were **21, 22, 23, 24, 25, 26** for **8, 2, 21, 21, 3, 2** cuts, respectively. None reached 27, so there was no completion to submit to the 137 connectivity checks.

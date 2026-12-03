@@ -1,0 +1,4 @@
+REPORT:
+No counterexample is possible for \(d\le 4\). For \(d=1,2,3,4\), the admissible distances in (2) are respectively \(\{1\},\{2\},\{2,3\},\{3,4\}\). Each set is contained in \(\{d-1,d\}\). The first possible challenger is \(i=3\) at \(d=5\), where its score would have to **strictly exceed both** endpoint scores.
+
+For the exact family check, take \(K_{m,m}\), \(m\ge2\), with all edges between two parts of size \(m\) and none within either part. Its distance layers about any vertex have sizes \(1,m,m-1\), and its layer matrix has characteristic polynomial \(t(t-m)(t+m)\), so \(\theta_1=0\). Recurrence (5) gives \(v_2(t)=(t^2-m)/m\), hence \(u_1=0\) and \(u_2=v_2(0)/v_2(m)=-1/(m-1)\). The scores at distances \(1,2\) are therefore \(1\) and \(4(m-1)/m\). Distance \(2=d\) uniquely maximizes, with \(c_2(K_{m,m})^2=4-4/m\) increasing from \(2\) toward \(4\). This confirms the small-diameter exclusion without settling the conjecture for \(d\ge5\).

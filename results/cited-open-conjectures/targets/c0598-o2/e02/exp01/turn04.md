@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample at \(k=6\).** Of the \(9\cdot2^{17}=1,179,648\) variant–mask pairs, exactly **67** were \(P_6\)-free and had no dominating triple. All 67 had domination number 4, but **52 had cop number 2 and 15 had cop number 3**. Five survived in each ordering of the distance-2 and antipodal trims, and 57 survived when both trims were antipodal. No other variant survived.
+
+**The same three-cop start wins on all 67 graphs:** put two cops on hexagon vertex 0 and one on vertex 1. For every robber start \(r\) not immediately capturable, I verified a legal simultaneous cop move to a placement \(D\) with \(N[r]\subseteq N[D]\). Whether the robber moves or passes, the cops capture on their second turn. An independent check of all **2,596,920** six-vertex subsets across the 67 graphs found zero induced \(P_6\)'s.
+
+The untrimmed construction fails for a local reason. Label the hexagon \(h_i\) modulo 6, let \(a_0,a_1\) attach to the even and odd vertices, and let \(b_i,c_i\) attach to the translates by \(i\) of \(\{0,1,3\},\{0,1,4\}\), respectively. If \(a_0b_0\) is absent, then \(h_5,h_4,a_0,h_2,h_1,b_0\) induce a \(P_6\). If \(a_0c_1\) is absent, then \(h_3,h_4,a_0,h_0,h_1,c_1\) induce a \(P_6\). Thus a \(P_6\)-free filling must contain both edge orbits. By rotation, **the two exterior vertices \(a_0,a_1\) already dominate the whole graph**.
+
+An explicit tight example has 20 vertices and 60 edges. Keep the hexagon and the \(a_j\) attachments above. Attach \(b_i\) to \(h_i,h_{i+3}\), attach \(c_i\) to \(h_{i+1},h_{i+4}\), and add \(b_ic_{i+d}\) for \(d\in\{0,1,3,4\}\), with no other edges. At the two-cop evasion fixed point, **every one of the 210 cop multisets** retained between 4 and 15 safe robber starts, totaling 1,404 safe states. Thus \(c(G)=3\): this family attains \(k-3\), but the exhaustive search rules it out as a way to exceed the bound at \(k=6\).
