@@ -1,54 +1,46 @@
-# Leak audit: Abhyankar–Sathaye packet
+# Leak audit: Abhyankar–Sathaye packet (n ≥ 1 version)
 
-## Findings
+## What the solver sees, item by item
 
-### 1. The threshold `n ≥ 4` — strong leak
+**1. "for every integer $n \ge 1$" / `∀ n : ℕ, 1 ≤ n → …`**
+After the December 2 edit, no dimension is singled out. $n \ge 1$ is the natural lower bound: $n = 0$ is degenerate under `Fin (n - 1)`, and $n = 1$ is trivially true. This is the standard universal form of the conjecture. **No leak.**
 
-It appears as "for every integer $n \ge 4$" in STATEMENT and as `∀ n : ℕ, 4 ≤ n → …` in FORMAL `Problem.P`.
+There is one structural effect, but it comes from the problem itself, not the packet. P quantifies over all $n$, so proving P would include the famous $n = 3$ case, while ¬P needs only one dimension. A well-read solver told the question is "settled" may guess ¬P is more likely. Any faithful statement of the general conjecture has this property. Fixing $n$ would be strictly worse, since it brings back the threshold hint. **Inherent, not removable. Not counted.**
 
-A neutral statement of this classical question would range over all $n$, or start at $n \ge 3$, where the open range begins ($n = 2$ is Abhyankar–Moh–Suzuki). Cutting off at 4 and excluding exactly the case $n = 3$ is unnatural, and an informed solver can read several things from it:
+**2. "A polynomial $F$ … is a *coordinate* if there are a $\mathbb{C}$-algebra automorphism $\varphi$ … with $\varphi(z_i) = F$; equivalently, $F$ is one component of a polynomial automorphism of $\mathbb{C}^n$."**
+Both are the standard definitions. The geometric rephrasing could, in principle, make a reader think of Jacobians of automorphisms, which is the method of step 6. But this equivalence is textbook, and it says nothing about gradients or critical points. **Negligible.** It can optionally be dropped.
 
-- **The question was settled, and recently.** The cutoff only makes sense if something new is known from $n = 4$ on but not at $n = 3$. Strong.
-- **The answer is negative.** A counterexample built in a fixed dimension survives adding variables ($F \in R[z_5,\dots,z_n]$), so a negative result naturally takes the form "every $n \ge d$". Experts also know that the famous candidate noncoordinates with zero fibre $\mathbb{C}^3$, the Vénéreau-type polynomials, live in $\mathbb{C}^{[4]}$. "$n \ge 4$, but not 3" therefore points at a dimension-4 counterexample. Moderate to strong.
-- **The size of the witness.** The minimal dimension of the construction is 4 ($R = \mathbb{C}[h,u,v,w]$), and the threshold gives this away directly. Moderate.
+**3. "$\mathbb{C}[z_1, \dots, z_n]/(F) \cong \mathbb{C}[t_1, \dots, t_{n-1}]$"**
+The algebraic, zero-fibre-only formulation is the classical one. The statement contains no "fibre", "zero fibre", "hypersurface", "gradient", "critical point", "Jacobian", "embedding", or "locally nilpotent". Nothing in it points to the cusp perturbation, Maubach's kernel, the lifting lemma, or the Shpilrain–Yu obstruction. **No leak.**
 
-The ANSWER NOTES already flag this under "Doubtful points". Restricting $P$ to $n = 4$ alone would carry the same hint.
+**4. Variable names `z_i` and `F`**
+The notes say the paper's introduction writes $\mathbb{C}[z_1..z_n]/(f)$. The A–S literature more often uses $x_i$ or $X_i$, so `z` mildly mirrors the source. However, `z` is common for complex variables generally, and the choice reveals no direction, method or author. `F` is generic. **Negligible.** Optionally rename to $x_1, \dots, x_n$.
 
-### 2. "For $n \ge 1$ let …" followed by "for every integer $n \ge 4$" — minor amplifier
+**5. Ordering and template**
+- `answer_P` is listed before `answer_notP`.
+- The wording is "prove $P$ or prove not-$P$".
+- The declaration names are neutral (`IsCoordinate`, `QuotientIsPolynomialRing`, `P`).
 
-The definitions are set up for all $n \ge 1$, and then the proposition jumps to 4. The contrast draws attention to the cutoff. This is weak on its own and disappears with the fix for finding 1.
+All of this is the symmetric standard template. **No leak.**
 
-### 3. Checked and judged neutral
+**6. Attribution, recency, background**
+There is no conjecture name, no poser, no dates, no mention that $n = 2$ holds (Abhyankar–Moh–Suzuki) or that $n = 3$ is open, and no hint of recent work. The statement leaves out the name "Abhyankar–Sathaye", which is mildly unusual, but a solver will recognize the problem anyway, and the omission signals nothing about the resolution. **No leak.**
 
-- **Field $\mathbb{C}$.** This is the standard characteristic-0 setting.
-- **Definition of coordinate.** It is given via automorphisms, plus the "component of a polynomial automorphism" gloss. Both are standard. There is no mention of gradient, Jacobian, critical points, fibres, locally nilpotent derivations, or the Shpilrain–Yu obstruction.
-- **Hypothesis wording.** "the quotient … is isomorphic, as a $\mathbb{C}$-algebra, to $\mathbb{C}[t_1,\dots,t_{n-1}]$" is the standard algebraic phrasing.
-- **Lean names.** `IsCoordinate`, `QuotientIsPolynomialRing`, `P`, `answer_P`, `answer_notP` are neutral. `answer_P` comes first, which is the conventional order.
-- **"Decide whether $P$ holds: prove $P$ or prove not-$P$."** This is symmetric.
-- **Background, attribution, dates.** None are given, and the conjecture is not named. Leaving out the name is fine, since experts recognize it anyway.
-- **`Fin (n - 1)` truncated subtraction.** This is harmless for $n \ge 1$.
-- **Expressions copied verbatim from the official file** (`Ideal.span {F}`, `≃ₐ[ℂ]`). The solver cannot see the source, so these reveal nothing.
+**7. Choice of field ℂ**
+The conjecture is standard over ℂ, or characteristic zero, and the official result uses ℂ. **No leak.**
 
-### 4. Inherent residual (cannot be fully removed)
+**8. Fidelity check (not a leak issue)**
+- At $n = 1$, `MvPolynomial (Fin 0) ℂ ≅ ℂ`, which forces $F = a(z - c)$, a coordinate. So nothing is trivial there.
+- The official $n = 4$ theorem refutes P directly.
+- The formal file matches the statement.
 
-With the cutoff removed, proving $P$ would require settling $n = 3$, the notorious hard case. Proving ¬$P$ needs only one witness in some dimension. A solver may still guess that ¬$P$ is the intended side. This asymmetry comes from the "settled question" framing itself, not from the packet, and it is much weaker than the explicit cutoff.
+## Summary
+I found no wording, emphasis, definition, name or convention that reveals that the question has been settled, the direction of the answer, the method or witness (cusp $x = u^3 + hv$, $y = -u^2 + hw$, the critical point $(2, 0, -1/2, 1/2)$, the dimension 4), or who settled it. The only residual signal is the inherent meta-inference in item 1.
 
-## VERDICT: leaky
+VERDICT: not-leaky
 
-## Minimal edits
+**Edits required:** none.
 
-1. **FORMAL:** in `def P`, replace `4 ≤ n` with `1 ≤ n`.
-   - Do not drop the bound altogether. At $n = 0$, $F = 0$ gives $\mathbb{C}/(0) \cong$ `MvPolynomial (Fin 0) ℂ`, but `Fin 0` is empty, so `IsCoordinate` fails and $P$ becomes trivially false.
-   - At $n = 1$, $P$ holds, since the quotient being $\mathbb{C}$ forces $\deg F = 1$.
-2. **STATEMENT:** replace "for every integer $n \ge 4$" with "for every integer $n \ge 1$". The opening "For $n \ge 1$ …" then matches, which also removes finding 2.
-
-These edits preserve fidelity. Widening the range of $n$ only strengthens $P$, so ¬$P$ still follows at once from the official theorem at $n = 4$:
-
-```
-⟨F, hq, hnc⟩ := exists_noncoordinate_polynomial 4 le_rfl
-hnc (h 4 (by norm_num) F hq)
-```
-
-Update the ANSWER NOTES accordingly. The "restricted to the dimensions the official result covers" sentence and the derivation using `le_rfl` both need to change to the `(by norm_num)` form.
-
-If you prefer a classical-looking range, `3 ≤ n` (the open range) is an acceptable alternative, but `1 ≤ n` singles out no dimension at all.
+**Optional cosmetic hardening:**
+- Rename $z_1, \dots, z_n$ to $x_1, \dots, x_n$ in the statement, to avoid mirroring the paper's notation.
+- Optionally drop "equivalently, $F$ is one component of a polynomial automorphism of $\mathbb{C}^n$". The automorphism definition alone suffices and matches `IsCoordinate`.
