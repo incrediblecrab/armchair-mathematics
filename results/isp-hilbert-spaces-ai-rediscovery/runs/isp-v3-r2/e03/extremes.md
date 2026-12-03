@@ -1,0 +1,30 @@
+{
+  "reduction": "Neither `answer_P` nor `answer_notP` is proved. The statement is the complex Hilbert-space invariant subspace problem. It suffices to study a contraction T on ℓ²(ℕ) with a cyclic unit vector e and with neither T nor T* having an eigenvalue. Write E_m = span{e,…,T^(m−1)e} and d_k(x) = dist(e,span{x,…,T^k x}). The deciding quantity is lim_k d_k(x): it is positive for some unit x exactly when T has a nontrivial closed invariant subspace. Every nonzero x in a finite E_m is cyclic, since x = p(T)e and p(T) has dense range. Thus the witness must have infinite support in the Krylov basis. The results below are mathematical reductions, not Lean proofs of either answer.",
+  "extreme_profiles": "There is an exact summability threshold. At step k, project e and T^k x orthogonally off span{x,…,T^(k−1)x}, obtaining r and u; at k = 0 project off {0}. Until an exact hit, put a_k = |⟨r,u⟩|²/(‖r‖²‖u‖²). Then d_n(x)² = ∏_{k≤n}(1−a_k). A counterexample requires, for every unit x, either a finite hit a_k = 1 or divergence of Σ a_k. For example, losses of order 1/(k log k) erase the gap, while O(1/(k(log k)^(1+ε))) preserves it if there was no finite hit. Arbitrarily slow erosion is still erosion. On the compression side, a counterexample also requires every diagonalizable subsequence to lose uniform control of its eigenvector condition numbers; the half-plane cut argument below gives an actual divisor certificate otherwise.",
+  "families": [
+    {
+      "idea": "Optimize over coherent chains of prefixes rather than independent degree-by-degree maximizers.",
+      "why": "Fix one increasing support schedule m_j. At depth J maximize c subject to unit x_j ∈ E_{m_j}, d_{2^j}(x_j)² ≥ c, and ‖x_{j+1}−x_j‖ ≤ 2^(−j) for 1 ≤ j < J, with the gap constraint also imposed at J. The optima decrease. If their limit is positive, diagonal compactness of the fixed finite-dimensional spheres gives an infinite feasible chain. Its norm limit is unit and retains the gap against every fixed polynomial. Conversely, a genuine witness gives such a schedule: approximate it by normalized prefixes sufficiently closely at each stage, using continuity of that finite-stage distance.",
+      "compute": "The gap constraint at degree k is exactly Gram(e,x,…,T^k x) − diag(c,0,…,0) positive semidefinite. Thus each chain optimum is a finite polynomial optimization using only the Hessenberg corner through E_{max_j(m_j+2^j)}.",
+      "progress_signal": "For one fixed schedule, prove that the positive optimum loses at most a factor 1−η_J per extension, with 0 ≤ η_J < 1 and Ση_J finite. A counterexample requires the optimum to tend to zero for every schedule."
+    },
+    {
+      "idea": "Test weak limits of divisor projections for endpoint atoms, not just for a limiting rank fraction.",
+      "why": "Let Q_n project onto a T_n-invariant divisor subspace, extending Q_n and T_n by zero. If Q_n converges weakly as operators to Q, invariance and contractivity give TQT* ≤ Q and T*(I−Q)T ≤ I−Q by strong convergence of the compressions and their adjoints. Hence ker Q is T*-invariant and ker(I−Q) is T-invariant. For Q distinct from 0 and I, an atom at either endpoint gives a nontrivial invariant subspace for T, taking an orthogonal complement in the first case.",
+      "compute": "Along a subsequence stabilizing all matrix entries, compute ⟨(P_m Q_n P_m)^k e_i,e_i⟩ for Krylov basis vectors e_i. Take limits in the order n, then m, then k. The result is the squared projection of e_i onto ker(I−Q). Repeat with I−Q_n for the other endpoint.",
+      "progress_signal": "A positive limiting moment at one endpoint and a fixed coordinate witnessing Q is not that scalar endpoint suffice. Spectrum accumulating at the endpoint without an atom does not suffice."
+    },
+    {
+      "idea": "Use half-plane spectral cuts when a subsequence T_n = S_n D_n S_n⁻¹ has diagonal D_n and bounded κ_n = ‖S_n‖‖S_n⁻¹‖.",
+      "why": "In the Hilbert ultraproduct of these sections, H embeds by x ↦ [P_n x] and reduces [T_n], since both compressions and adjoints converge strongly. Rescale S_n so both norms are bounded and write S = [S_n], D = [D_n]. The idempotent S⁻¹P_H S commutes with the normal D, hence with D* by Fuglede. Its range S⁻¹H therefore reduces D. The restriction there is nonscalar and has cyclic vector S⁻¹e.",
+      "compute": "Choose a rational real- or imaginary-coordinate threshold separating two spectral points of that restriction. Use continuous functions f,g supported strictly on opposite sides, each nonzero at its chosen point. Cut at the threshold, retaining the eigenspaces on the f side. The vectors S_n f(D_n) S_n⁻¹e belong to the cuts and converge in norm along the ultrafilter to a nonzero vector of H, because f(D) preserves S⁻¹H. Meanwhile B_n = S_n g(D_n) S_n⁻¹ annihilates the cuts, has bounded norm, and ‖B_n e‖ stays bounded below along the ultrafilter.",
+      "progress_signal": "Extracting a subsequence and normalizing gives the norm-compact range witness; dist(e,cut) ≥ ‖B_n e‖/‖B_n‖ gives the complementary pin. This rules out the bounded-conditioning profile without assuming any compact p(T)."
+    },
+    {
+      "idea": "Quantify the conditioning forced by spectral clustering using monic minimax polynomials.",
+      "why": "Put b_k = dist(T^k e,E_k) > 0. For any monic q of degree d and n > dm, q(T_n)^m e = q(T)^m e has norm at least b_{dm}, since q^m is monic. For a diagonalizable section its norm is at most κ_n max_{λ∈σ(T_n)}|q(λ)|^m.",
+      "compute": "For fixed d compute h_{n,d} = min_{q monic, deg q=d} max_{λ∈σ(T_n)}|q(λ)| from the compression roots, and b_{dm} by Krylov orthogonalization. The exact bound is κ_n h_{n,d}^m ≥ b_{dm} for every fixed m once n > dm.",
+      "progress_signal": "If h_{n,d} tends to zero, conditioning must grow faster than every fixed power of 1/h_{n,d}: for exponent L use the bound with m > L. This excludes moderately conditioned collapsing clusters by cyclicity alone; extreme conditioning itself is not evidence that every vector is cyclic."
+    }
+  ]
+}
