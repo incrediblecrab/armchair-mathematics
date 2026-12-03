@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Plant a five-colouring on a factor of pentagons, then choose a perfect matching that defeats every four-colouring.",
+    "why": "Label each pentagon cyclically 0 through 4. Matching position i only to position i±1 modulo 5 on another pentagon preserves a proper 2-homogeneous five-colouring. Conversely, every proper four-colouring must give the two cycle neighbours of some vertex on each pentagon the same colour: otherwise it properly colours the square of that pentagon, which is K5.",
+    "compute": "Try 4 and 6 pentagons, with a 300-second counterexample-guided SAT run for each. Generate a matching with connected union, then test the resulting graph for four colours by forbidding improper edges and monochromatic or rainbow neighbourhoods. For each four-colouring found, require the next matching to contain an edge that makes this colouring improper or violates the neighbourhood rule at either endpoint. This eliminates every matching that the same colouring handles.",
+    "progress_signal": "A checked four-colour UNSAT proof and the matching list suffice: the position labels are already the five-colour witness. If the matching generator instead proves UNSAT, that rules out the entire tested parameter, not just the sampled graphs."
+  },
+  {
+    "idea": "Look for two individually colourable fragments whose four-colour boundary states are incompatible across a three-edge cut.",
+    "why": "The paper's two-edge gluing lemma aligns one ordered pair by renaming colours. Three ports retain equality information that renaming cannot erase: a vertex-deleted K4 forces three distinct port colours, whereas a vertex-deleted K3,3 forces exactly two. Compatibility depends on both the port colours and the colours expected across the cut.",
+    "compute": "Delete one vertex from each connected cubic graph through order 10, extending to 12 if needed; retain connected fragments. Tabulate realizable four-colour states (P,E), where P gives the three port colours and E gives their exterior neighbour colours, counted when checking the ports. Canonicalize all six entries under one colour renaming. Test each pair of tables under all six port matchings: after aligning ports, (P,E) must meet (E,P). For empty intersections, assemble the graph and solve directly for five colours.",
+    "progress_signal": "The number of compatible state types ranks near misses. Zero types certifies the four-colour obstruction; a five-colouring of that same glued graph completes the counterexample. Save the two fragments, port matching, colouring and direct four-colour UNSAT proof."
+  },
+  {
+    "idea": "Search cubic plane graphs with adjacent pentagonal faces for a four-colour obstruction forced by face parity.",
+    "why": "Identify four colours with the group F2². Properness gives each edge a nonzero endpoint difference, and exactly two difference values must occur at each vertex. Around each face the differences sum to zero, so all three label counts have the parity of the face length. A pentagon therefore forces counts (3,1,1), while a square requires all counts even. Adjacent faces constrain the same edge labels.",
+    "compute": "Enumerate duals of 4-connected plane triangulations on 9, 10, 11 or 13 vertices having adjacent degree-five vertices and a degree-four vertex. These duals have neither a pentagon factor nor a nontrivial three-edge cut. Solve the three-label edge constraints at vertices and faces. This test is exact in both directions: facial cycles span the cycle space, so any satisfying edge labelling integrates to a vertex four-colouring.",
+    "progress_signal": "Count which placements of the tripled label on a marked pentagon extend globally; zero gives an exact four-colour obstruction. On each zero, test unrestricted existence by selecting an equal neighbour pair at each vertex and contracting all selected equalities. If no original edge or required minority-versus-majority inequality collapses, distinct colours on the resulting classes give an explicit witness, even if five colours do not suffice."
+  }
+]
