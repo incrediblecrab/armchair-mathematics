@@ -1,0 +1,139 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:221:73: error: unexpected token 'set_option'; expected 'lemma'
+Submitted.lean:260:37: error: `dsimp` made no progress
+Submitted.lean:268:6: error: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const t 1) (hasDerivAt_id t)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => 1) + id) 1
+    t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun s => 1 + s) 1 t
+Submitted.lean:333:17: error: linarith failed to find a contradiction
+T c d a b : ℝ
+E Y : ℝ → ℝ
+hc : 0 < c
+hd : 0 < d
+ha : 0 ≤ a
+hb : 0 < b
+hE : ∀ t ∈ Ico 0 T, 0 ≤ E t
+hY : ∀ t ∈ Ico 0 T, 0 ≤ Y t
+hODE :
+  ∀ t ∈ Ico 0 T,
+    ∃ e y,
+      HasDerivWithinAt E e (Ico 0 T) t ∧
+        HasDerivWithinAt Y y (Ico 0 T) t ∧ e ≤ -d * Y t + a / (1 + t) ^ 3 ∧ y ≤ c * Y t ^ 3 + b / (1 + t) ^ 6
+hblow : ∀ t ∈ Ico 0 T, ∀ (B : ℝ), ∃ s ∈ Ico 0 T, t ≤ s ∧ B < Y s
+S : Set ℝ := Ico 0 T
+A : ℝ → ℝ := fun t => E t + a / 2 / (1 + t) ^ 2 + d * b / 20 / (1 + t) ^ 4
+L : ℝ := sInf (A '' S)
+U : ℝ → ℝ := fun t => A t - L
+V : ℝ → ℝ := fun t => Y t + b / 5 / (1 + t) ^ 5
+hlower : BddBelow (A '' S)
+hU : ∀ t ∈ S, 0 ≤ U t
+hV : ∀ t ∈ S, 0 < V t
+hYV : ∀ t ∈ S, Y t ≤ V t
+hUV : ∀ t ∈ S, ∃ u v, HasDerivWithinAt U u S t ∧ HasDerivWithinAt V v S t ∧ u ≤ -d * V t ∧ v ≤ c * V t ^ 3
+anti : ∀ (F : ℝ → ℝ), (∀ t ∈ S, ∃ r, HasDerivWithinAt F r S t ∧ r ≤ 0) → AntitoneOn F S
+Q : ℝ → ℝ := fun t => c * U t - d / V t
+hQ : AntitoneOn Q S
+hprod : ∀ t ∈ S, d ≤ c * U t * V t
+G : ℝ → ℝ := fun t => c * U t ^ 2 + 2 * d ^ 2 * t
+t : ℝ
+ht : t ∈ S
+u v : ℝ
+hu : HasDerivWithinAt U u S t
+left✝ : HasDerivWithinAt V v S t
+hu' : u ≤ -d * V t
+right✝ : v ≤ c * V t ^ 3
+h₁ : c * U t * u ≤ c * U t * (-d * V t)
+h₂ : d * d ≤ d * (c * U t * V t)
+a✝ : 0 < c * (2 * U t * u) + { cauchy := 2 * (d.cauchy * d.cauchy) }
+⊢ False
+failed
+Submitted.lean:305:25: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_mul, zero_add, add_zero, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:305:45: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_mul, mul_zero, zero_add, zero_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,35 @@
+Submitted.lean:123:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:144:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((((fun z => ‖z‖ ^ 2) ∘ fun x => v x t) + fun y => 2 * p y t) • fun x => v x t) x
+in the target expression
+  2 * ⟪v x t, derivWithin (fun x_1 => v x x_1) (Ici 0) t⟫_ℝ +
+      (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => (‖v y t‖ ^ 2 + 2 * p y t) • v y t) x) =
+    0
+
+v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+hvt : DifferentiableWithinAt ℝ (fun x_1 => v x x_1) (Ici 0) t
+hvx : DifferentiableAt ℝ (fun x => v x t) x
+hpx : DifferentiableAt ℝ (fun x => p x t) x
+heq : derivWithin (fun x_1 => v x x_1) (Ici 0) t + (fderiv ℝ (fun x => v x t) x) (v x t) = -gradient (fun x => p x t) x
+hdiv : (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun x => v x t) x) = 0
+hrank : ∀ (l : V₃ →L[ℝ] ℝ) (w : V₃), (LinearMap.trace ℝ V₃) ↑(l.smulRight w) = l w
+hn : HasFDerivAt (fun z => ‖z‖ ^ 2) (2 • (innerSL ℝ) (v x t)) (v x t)
+htime : HasDerivWithinAt (fun s => ‖v x s‖ ^ 2) (2 * ⟪v x t, derivWithin (fun x_1 => v x x_1) (Ici 0) t⟫_ℝ) (Ici 0) t
+hp2 : HasFDerivAt (fun y => 2 * p y t) (2 • fderiv ℝ (fun x => p x t) x) x
+hflux :
+  HasFDerivAt ((((fun z => ‖z‖ ^ 2) ∘ fun x => v x t) + fun y => 2 * p y t) • fun x => v x t)
+    ((((fun z => ‖z‖ ^ 2) ∘ fun x => v x t) + fun y => 2 * p y t) x • fderiv ℝ (fun x => v x t) x +
+      ((2 • (innerSL ℝ) (v x t)) ∘SL fderiv ℝ (fun x => v x t) x + 2 • fderiv ℝ (fun x => p x t) x).smulRight (v x t))
+    x
+hg : ⟪v x t, gradient (fun x => p x t) x⟫_ℝ = (fderiv ℝ (fun x => p x t) x) (v x t)
+he :
+  ⟪v x t, derivWithin (fun x_1 => v x x_1) (Ici 0) t⟫_ℝ + ⟪v x t, (fderiv ℝ (fun x => v x t) x) (v x t)⟫_ℝ =
+    -(fderiv ℝ (fun x => p x t) x) (v x t)
+⊢ 2 * ⟪v x t, derivWithin (fun x_1 => v x x_1) (Ici 0) t⟫_ℝ +
+      (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => (‖v y t‖ ^ 2 + 2 * p y t) • v y t) x) =
+    0
+[exit 1]
