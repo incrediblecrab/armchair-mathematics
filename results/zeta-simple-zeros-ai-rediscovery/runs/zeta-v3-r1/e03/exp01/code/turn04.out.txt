@@ -1,0 +1,37 @@
+Submitted.lean:104:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv ?k (fun w => f w + u * deriv f w) z
+in the target expression
+  iteratedDeriv k (f + fun w => u * deriv f w) z = 0
+
+case left
+f : ℂ → ℂ
+z u : ℂ
+m : ℕ
+hf : AnalyticAt ℂ f z
+hu : u ≠ 0
+hm : analyticOrderAt f z = ↑(m + 1)
+hud : AnalyticAt ℂ (fun w => u * deriv f w) z
+hlow : ∀ k < m + 1, iteratedDeriv k f z = 0
+htop : iteratedDeriv (m + 1) f z ≠ 0
+hjet : ∀ (k : ℕ), iteratedDeriv k (fun w => f w + u * deriv f w) z = iteratedDeriv k f z + u * iteratedDeriv (k + 1) f z
+k : ℕ
+hk : k < m
+⊢ iteratedDeriv k (f + fun w => u * deriv f w) z = 0
+Submitted.lean:105:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedDeriv ?k (fun w => f w + u * deriv f w) z
+in the target expression
+  iteratedDeriv m (f + fun w => u * deriv f w) z ≠ 0
+
+case right
+f : ℂ → ℂ
+z u : ℂ
+m : ℕ
+hf : AnalyticAt ℂ f z
+hu : u ≠ 0
+hm : analyticOrderAt f z = ↑(m + 1)
+hud : AnalyticAt ℂ (fun w => u * deriv f w) z
+hlow : ∀ k < m + 1, iteratedDeriv k f z = 0
+htop : iteratedDeriv (m + 1) f z ≠ 0
+hjet : ∀ (k : ℕ), iteratedDeriv k (fun w => f w + u * deriv f w) z = iteratedDeriv k f z + u * iteratedDeriv (k + 1) f z
+⊢ iteratedDeriv m (f + fun w => u * deriv f w) z ≠ 0
+[exit 1]

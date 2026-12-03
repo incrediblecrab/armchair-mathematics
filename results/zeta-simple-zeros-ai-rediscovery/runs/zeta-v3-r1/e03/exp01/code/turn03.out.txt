@@ -1,0 +1,46 @@
+iteratedDeriv_add.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {n : ℕ} {x : 𝕜} {f g : 𝕜 → F} (hf : ContDiffAt 𝕜 (↑n) f x) (hg : ContDiffAt 𝕜 (↑n) g x) :
+  iteratedDeriv n (f + g) x = iteratedDeriv n f x + iteratedDeriv n g x
+iteratedDeriv_fun_add.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {n : ℕ} {x : 𝕜} {f g : 𝕜 → F} (hf : ContDiffAt 𝕜 (↑n) f x) (hg : ContDiffAt 𝕜 (↑n) g x) :
+  iteratedDeriv n (fun i => f i + g i) x = iteratedDeriv n f x + iteratedDeriv n g x
+iteratedDeriv_const_mul.{u_1, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_5} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {n : ℕ} {f : 𝕜 → 𝔸} (c : 𝔸) (hf : ContDiffAt 𝕜 (↑n) f x) :
+  iteratedDeriv n (fun x => c * f x) x = c * iteratedDeriv n f x
+iteratedDeriv_const_smul.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : 𝕜} {R : Type u_3} [DistribSMul R F] [SMulCommClass 𝕜 R F]
+  [ContinuousConstSMul R F] {n : ℕ} {f : 𝕜 → F} (h : ContDiffAt 𝕜 (↑n) f x) (c : R) :
+  iteratedDeriv n (c • f) x = c • iteratedDeriv n f x
+iteratedDeriv_succ.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {n : ℕ} {f : 𝕜 → F} : iteratedDeriv (n + 1) f = deriv (iteratedDeriv n f)
+iteratedDeriv_succ'.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type u_2} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {n : ℕ} {f : 𝕜 → F} : iteratedDeriv (n + 1) f = iteratedDeriv n (deriv f)
+AnalyticAt.contDiffAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  [CompleteSpace F] (h : AnalyticAt 𝕜 f x) : ContDiffAt 𝕜 n f x
+AnalyticAt.deriv.{v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} [CompleteSpace F] (h : AnalyticAt 𝕜 f x) : AnalyticAt 𝕜 (deriv f) x
+Submitted.lean:97:7: error(lean.unknownIdentifier): Unknown constant `ContDiffAt.iteratedDeriv_add`
+Submitted.lean:98:7: error(lean.unknownIdentifier): Unknown constant `AnalyticAt.analyticOrderAt_mul`
+completedRiemannZeta_eq (s : ℂ) : completedRiemannZeta s = completedRiemannZeta₀ s - 1 / s - 1 / (1 - s)
+completedRiemannZeta₀_one_sub (s : ℂ) : completedRiemannZeta₀ (1 - s) = completedRiemannZeta₀ s
+riemannZeta_def_of_ne_zero {s : ℂ} (hs : s ≠ 0) : riemannZeta s = completedRiemannZeta s / s.Gammaℝ
+Submitted.lean:102:7: error(lean.unknownIdentifier): Unknown identifier `riemannZeta_def`
+completedRiemannZeta_conj (s : ℂ) : completedRiemannZeta ((starRingEnd ℂ) s) = (starRingEnd ℂ) (completedRiemannZeta s)
+riemannZeta_conj (s : ℂ) : riemannZeta ((starRingEnd ℂ) s) = (starRingEnd ℂ) (riemannZeta s)
+Complex.integral_boundary_rect_eq_zero_of_differentiableOn.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  (f : ℂ → E) (z w : ℂ) (H : DifferentiableOn ℂ f (uIcc z.re w.re ×ℂ uIcc z.im w.im)) :
+  (((∫ (x : ℝ) in z.re..w.re, f (↑x + ↑z.im * I)) - ∫ (x : ℝ) in z.re..w.re, f (↑x + ↑w.im * I)) +
+        I • ∫ (y : ℝ) in z.im..w.im, f (↑w.re + ↑y * I)) -
+      I • ∫ (y : ℝ) in z.im..w.im, f (↑z.re + ↑y * I) =
+    0
+Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable.{u} {E : Type u} [NormedAddCommGroup E]
+  [NormedSpace ℂ E] (f : ℂ → E) (z w : ℂ) (s : Set ℂ) (hs : s.Countable)
+  (Hc : ContinuousOn f (uIcc z.re w.re ×ℂ uIcc z.im w.im))
+  (Hd : ∀ x ∈ Ioo (min z.re w.re) (max z.re w.re) ×ℂ Ioo (min z.im w.im) (max z.im w.im) \ s, DifferentiableAt ℂ f x) :
+  (((∫ (x : ℝ) in z.re..w.re, f (↑x + ↑z.im * I)) - ∫ (x : ℝ) in z.re..w.re, f (↑x + ↑w.im * I)) +
+        I • ∫ (y : ℝ) in z.im..w.im, f (↑w.re + ↑y * I)) -
+      I • ∫ (y : ℝ) in z.im..w.im, f (↑z.re + ↑y * I) =
+    0
+Submitted.lean:107:7: error(lean.unknownIdentifier): Unknown constant `Complex.integral_boundary_rect_sub_inv`
+[exit 1]
