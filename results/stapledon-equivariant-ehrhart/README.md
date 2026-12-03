@@ -162,7 +162,7 @@ In degree 10, h*₁₀ = 14 > 0 but φ₁₀(σ) = −14, so φ₁₀ is 14 copi
 
 **Lean.** Same package, same definitions as Conjecture 12.2 (`phi`, `IsSetup`, `polytope`).
 - *The statement* (`StapledonEhrhart/Statement124.lean`). `Conjecture124` is the conjecture as printed: for every setup with φ[t] a polynomial (`PhiIsPolynomial`: φ_i(g) = 0 for all g once i is large), every i with φ_i(1) > 0 has `trivialMult` = (Σ_g φ_i(g))/|G| ≠ 0. `Conjecture124Fixed` adds `HasFixedInteriorPoint`: a lattice point v₀ with ρ(g)v₀ = v₀ for all g that lies in Mathlib's `intrinsicInterior ℝ P`, the interior of P relative to its affine span, which is M_ℝ × 1. The hypothesis h*_i > 0 is kept as printed, which only weakens the formal conjecture.
-- *The proof* (`FreeSum.lean`, `FreeSumCount.lean`, `Main124.lean`), for Q = conv(e₁, …, eₙ, −w) ⊂ ℤⁿ with any positive weights w and n = 14, w = (6, 1¹³) at the end.
+- *The proof* (`FreeSum.lean`, `FreeSumCount.lean`, `Main124.lean`), for Q = conv(e₁, …, eₙ, −w) ⊂ ℤⁿ with any positive weights w and n = 14, w = (6, 1¹³) at the end. This is the same simplex as K = ℤ¹⁵/ℤw with w = (6, 1¹⁴) above: eliminating the coordinate whose weight is 1 identifies K with ℤ¹⁴, and its basis image becomes −w′ with w′ = (6, 1¹³).
   - `isSetup`: the hypotheses of §4; the vertices span ℝ¹⁸.
   - `mem_iff`: a lattice point (u, v, h) lies in mP exactly when h = m and (v, m − ‖x(u)‖_∞) lies in the cone over Q. One direction is convexity of the 6 · 15 facet inequalities; the other writes the point with explicit nonnegative weights on the 23 vertices.
   - `z0_interior`: the origin (0, 0, 1) is σ-fixed and lies in `intrinsicInterior ℝ P`, via an explicit ball inside P within its affine span.
@@ -172,7 +172,7 @@ In degree 10, h*₁₀ = 14 > 0 but φ₁₀(σ) = −14, so φ₁₀ is 14 copi
   - `not_conjecture124Fixed : ¬ Conjecture124Fixed`, and `not_conjecture124 : ¬ Conjecture124` as a corollary (that part was already known).
 - Proposition 6.12 is not used: the factorisation is proved for this P directly. No proof uses `native_decide`.
 
-Audit output on GitHub Actions (December 3, 2026), compiling all modules of the package (old and new) concatenated as one file in the repository's Lean sandbox, with the module doc comments removed to fit the sandbox's size limit. The package's own `lake build` in `lean.yml` had not yet run when this was written:
+Audit output on GitHub Actions (December 3, 2026), compiling all modules of the package (old and new) concatenated as one file in the repository's Lean sandbox, with the module doc comments removed to fit the sandbox's size limit. The package's own `lake build` in `lean.yml` has since passed on this branch (run 47192687482, December 3, 2026); the sandbox output was:
 
 ```
 Stapledon122.fixed_iff depends on: [propext, Classical.choice, Quot.sound]
