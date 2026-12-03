@@ -5,7 +5,9 @@ import Mathlib
 
 I. Makhlin, MathOverflow question 190646 (December 2014): "Consider a sequence of nonnegative
 integers λ = (λ_1, …, λ_n) with λ_i ≥ λ_{i+1} + 2 […] consider the polynomial
-P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} ⋯ x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j))."
+P_λ(x_1, …, x_n; t) = Σ_{σ∈S_n} σ(x_1^{λ_1} ⋯ x_n^{λ_n} ∏_{i<j} (x_i − t x_j)/(x_i − x_j)).
+[…] I strongly believe that with our assumption on λ in place the polynomial P_λ(x_1, …, x_n; −t)
+has positive coefficients."
 
 R. Stanley, comment of December 21, 2014: "under your condition on λ, the expansion of
 P_λ(x;−t) in terms of Schur functions has coefficients that are polynomials in t with nonnegative
@@ -19,6 +21,8 @@ Formalisation.
   s_μ = det(x_i^{μ_j + n − j}) / det(x_i^{n − j}) = Alt(x^{μ+δ}) / ∏_{i<j} (x_i − x_j).
 * `StanleyConjecture`: for every n and every admissible λ there are c_μ ∈ ℕ[t], finitely many
   nonzero, indexed by partitions μ with at most n parts, such that P_λ(x; −t) = Σ c_μ(t) s_μ.
+* `MakhlinMonomial`: Makhlin's own question. For every n and every admissible λ, P_λ(x; −t) is a
+  polynomial in ℤ[t][x_1, …, x_n] whose coefficient of every monomial x^α t^k is nonnegative.
 
 `not_stanleyConjecture` refutes it with n = 6, λ = (10, 8, 6, 4, 2, 0): any such expansion would
 have as coefficient of s_(6,6,6,4,4,4) a polynomial whose t¹¹ coefficient is −1.
@@ -72,5 +76,14 @@ def StanleyConjecture : Prop :=
     ∃ c : (Fin n → ℕ) →₀ Polynomial ℕ, (∀ μ ∈ c.support, Antitone μ) ∧
       P lam (-Polynomial.X) =
         ∑ μ ∈ c.support, ι (C ((c μ).map (Nat.castRingHom ℤ))) * schur μ
+
+/-- Makhlin's own question (revision 4 of December 17, 2014): "with our assumption on λ in place
+the polynomial P_λ(x_1, …, x_n; −t) has positive coefficients". Read as: for every n and every
+admissible λ, P_λ(x; −t) is a polynomial in ℤ[t][x_1, …, x_n] (some `p : Poly n` equal to it as a
+rational function) in which the coefficient of every monomial x^α t^k is nonnegative. -/
+def MakhlinMonomial : Prop :=
+  ∀ (n : ℕ) (lam : Fin n → ℕ), Admissible lam →
+    ∃ p : Poly n, ι p = P lam (-Polynomial.X) ∧
+      ∀ (α : Fin n →₀ ℕ) (k : ℕ), 0 ≤ (p.coeff α).coeff k
 
 end HallLittlewoodSchur

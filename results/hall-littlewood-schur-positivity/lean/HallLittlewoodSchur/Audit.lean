@@ -1,4 +1,5 @@
 import HallLittlewoodSchur.Disproof
+import HallLittlewoodSchur.Makhlin
 
 /-!
 # Axiom audit
@@ -6,8 +7,9 @@ import HallLittlewoodSchur.Disproof
 `#assert_standard_axioms foo` walks the transitive dependencies of `foo` with
 `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice`
 and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the
-theorems below use only Lean's three standard axioms. Whether the statement says what Makhlin and
-Stanley wrote is checked by reading `HallLittlewoodSchur/Statement.lean`.
+theorems below use only Lean's three standard axioms. Whether the statements say what Makhlin and
+Stanley wrote is checked by reading `HallLittlewoodSchur/Statement.lean`. The audit cannot see
+hypotheses: `not_makhlinMonomial_of_witnessValue` assumes `WitnessValue`, which is not proved.
 -/
 
 section AxiomAudit
@@ -31,3 +33,8 @@ end AxiomAudit
 #assert_standard_axioms HallLittlewoodSchur.coeff_target
 #assert_standard_axioms HallLittlewoodSchur.Cf_partition
 #assert_standard_axioms HallLittlewoodSchur.not_stanleyConjecture
+#assert_standard_axioms HallLittlewoodSchur.vdm_mul_iff
+#assert_standard_axioms HallLittlewoodSchur.admissible_lam12
+#assert_standard_axioms HallLittlewoodSchur.not_makhlinMonomial_of_witnessValue
+#assert_standard_axioms HallLittlewoodSchur.vdm_mul_p3
+#assert_standard_axioms HallLittlewoodSchur.P_lam3
