@@ -1,0 +1,24 @@
+Continuous.clm_apply.{u_1, u_2, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {X : Type u_5} [TopologicalSpace X] {f : X → E →L[𝕜] F} {g : X → E} (hf : Continuous f) (hg : Continuous g) :
+  Continuous fun x => (f x) (g x)
+norm_iteratedFDeriv_fderiv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ} :
+  ‖iteratedFDeriv 𝕜 n (fderiv 𝕜 f) x‖ = ‖iteratedFDeriv 𝕜 (n + 1) f x‖
+Submitted.lean:176:7: error(lean.unknownIdentifier): Unknown identifier `norm_iteratedFDeriv_fderiv_right`
+Submitted.lean:177:7: error(lean.unknownIdentifier): Unknown identifier `norm_fderiv_fderiv`
+ContDiffAt.isSymmSndFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 2 ≤ n) : IsSymmSndFDerivAt 𝕜 f x
+IsSymmSndFDerivAt.eq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E}
+  (h : IsSymmSndFDerivAt 𝕜 f x) (v w : E) : ((fderiv 𝕜 (fderiv 𝕜 f) x) v) w = ((fderiv 𝕜 (fderiv 𝕜 f) x) w) v
+ContinuousLinearMap.apply.{u_1, u_4, u_7} (𝕜 : Type u_1) {E : Type u_4} (Fₗ : Type u_7) [SeminormedAddCommGroup E]
+  [SeminormedAddCommGroup Fₗ] [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E] [NormedSpace 𝕜 Fₗ] :
+  E →L[𝕜] (E →L[𝕜] Fₗ) →L[𝕜] Fₗ
+Submitted.lean:181:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.norm_le_pi_norm_mul`
+Submitted.lean:182:7: error(lean.unknownIdentifier): Unknown constant `PiLp.norm_le_of_forall_le`
+MeasureTheory.Integrable.bdd_mul.{u_1, u_8} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_8}
+  [NormedRing 𝕜] {f g : α → 𝕜} {c : ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (hf_bound : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ c) : Integrable (fun x => f x * g x) μ
+[exit 1]

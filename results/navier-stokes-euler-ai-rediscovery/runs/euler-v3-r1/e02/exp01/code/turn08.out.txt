@@ -1,0 +1,29 @@
+Submitted.lean:111:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:111:62: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:121:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?a * ?b‖
+in the target expression
+  ‖(f * g) x‖ ≤ K * D * ((1 + ‖x‖) * H x)
+
+f g H : X → ℝ
+K D : ℝ
+hf : Continuous f
+hg : Continuous g
+hfK : ∀ (x : X), ‖f x‖ ≤ K * (1 + ‖x‖)
+hgD : ∀ (x : X), ‖g x‖ ≤ D * H x
+hi : Integrable (fun x => (1 + ‖x‖) * H x) volume
+x : X
+⊢ ‖(f * g) x‖ ≤ K * D * ((1 + ‖x‖) * H x)
+Submitted.lean:190:87: error: Application type mismatch: The argument
+  ℝ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Continuous ?m.819
+of sort `Prop` in the application
+  Continuous.inner (continuous hW) ℝ
+[exit 1]

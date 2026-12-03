@@ -1,0 +1,74 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:228:35: error: unsolved goals
+w : X × ℝ → ℝ
+D : X × ℝ →L[ℝ] ℝ
+x₀ y : X
+T τ n F : ℝ
+r s : ℝ → ℝ
+hr : HasDerivAt r (-(r τ / 2)) τ
+hs : HasDerivAt s (-s τ) τ
+hw : HasFDerivAt w D (x₀ + r τ • y, T - s τ)
+hphys : D (0, 1) + n = F
+hx : HasDerivAt ((fun x => x₀) + fun y_1 => r y_1 • y) (0 + -(r τ / 2) • y) τ
+ht : HasDerivAt ((fun x => T) - s) (0 - -s τ) τ
+hp :
+  HasDerivAt (fun x => (((fun x => x₀) + fun y_1 => r y_1 • y) x, ((fun x => T) - s) x)) (0 + -(r τ / 2) • y, 0 - -s τ)
+    τ
+h :
+  deriv (fun u => s u * w (x₀ + r u • y, T - s u)) τ =
+    -s τ * (w ∘ fun x => (((fun x => x₀) + fun y_1 => r y_1 • y) x, ((fun x => T) - s) x)) τ +
+      s τ * D (0 + -(r τ / 2) • y, 0 - -s τ)
+hv : (0 + -(r τ / 2) • y, 0 - -s τ) = -(r τ / 2) • (y, 0) + s τ • (0, 1)
+⊢ -(s τ * w (((fun x => x₀) + fun y_1 => r y_1 • y) τ, ((fun x => T) - s) τ)) + s τ * w (x₀ + r τ • y, -s τ + T) +
+        s τ ^ 2 * D (0, 1) +
+      s τ ^ 2 * n =
+    s τ ^ 2 * D (0, 1) + s τ ^ 2 * n
+Submitted.lean:239:47: warning: This simp argument is unused:
+  RingHom.id_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,38 @@
+Submitted.lean:118:4: error: Type mismatch
+  HasFDerivAt.comp x (ContinuousLinearMap.hasFDerivAt ?m.193) (DifferentiableAt.hasFDerivAt (hB x))
+has type
+  HasFDerivAt (⇑?m.193 ∘ B) (?m.193 ∘SL fderiv ℝ B x) x
+but is expected to have type
+  HasFDerivAt (fun y => (B y).ofLp i) (EuclideanSpace.proj i ∘SL fderiv ℝ B x) x
+LinearMap.trace_id.{u_1, u_2} (R : Type u_1) [CommRing R] (M : Type u_2) [AddCommGroup M] [Module R M] [Module.Free R M]
+  [Module.Finite R M] : (LinearMap.trace R M) LinearMap.id = ↑(Module.finrank R M)
+Submitted.lean:148:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.trace_smul`
+Submitted.lean:149:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.trace_add`
+Real.rpow_neg {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹
+Real.rpow_natCast (x : ℝ) (n : ℕ) : x ^ ↑n = x ^ n
+Continuous.rpow_const.{u_1} {α : Type u_1} [TopologicalSpace α] {f : α → ℝ} {p : ℝ} (hf : Continuous f)
+  (h : ∀ (x : α), f x ≠ 0 ∨ 0 ≤ p) : Continuous fun x => f x ^ p
+MeasureTheory.norm_integral_le_integral_norm.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} (f : α → G) : ‖∫ (a : α), f a ∂μ‖ ≤ ∫ (a : α), ‖f a‖ ∂μ
+MeasureTheory.integral_mono.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) (h : f ≤ g) :
+  ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+PiLp.norm_apply_le.{u_2, u_4} {p : ENNReal} {ι : Type u_2} {β : ι → Type u_4} [hp : Fact (1 ≤ p)] [Fintype ι]
+  [(i : ι) → SeminormedAddCommGroup (β i)] (x : PiLp p β) (i : ι) : ‖x.ofLp i‖ ≤ ‖x‖
+EuclideanSpace.norm_single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] [Fintype ι] (i : ι)
+  (a : 𝕜) : ‖EuclideanSpace.single i a‖ = ‖a‖
+ContDiff.continuous_fderiv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f)
+  (hn : n ≠ 0) : Continuous (fderiv 𝕜 f)
+ContDiff.fderiv_right.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {m n : ℕ∞ω}
+  (hf : ContDiff 𝕜 n f) (hmn : m + 1 ≤ n) : ContDiff 𝕜 m (fderiv 𝕜 f)
+ContinuousLinearMap.continuous₂.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {G : Type u_4} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] (f : E →L[𝕜] F →L[𝕜] G) :
+  Continuous (Function.uncurry fun x y => (f x) y)
+[exit 1]
