@@ -803,7 +803,7 @@ private theorem hyperplane_flag_count (rs : List ℕ) (hr : ∀ s ∈ rs, s < 4)
 -- Vector labels retain parallel copies and the zero loop. The comparison
 -- below is with the actual flats of the resulting Mathlib matroid.
 private def points (x : Box) : Set Ground :=
-  Sum.elim (fun v => v ∈ x.1) (fun a => a ∈ x.2)
+  Set.ofPred (Sum.elim (fun v => v ∈ x.1) (fun a => a ∈ x.2))
 
 private theorem points_le {x y : Box} : points x ⊆ points y ↔ x ≤ y := by
   constructor
@@ -1220,7 +1220,7 @@ private theorem solve_act (r : P → ℕ) (hr : StrictMono r) (w : ℕ → A)
     exact h _ t rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro t ht
     have hs : (∑ p ∈ below t, w (r t - r p) * solve r hr w (act r w f) p) =
         ∑ p ∈ below t, w (r t - r p) * f p := by

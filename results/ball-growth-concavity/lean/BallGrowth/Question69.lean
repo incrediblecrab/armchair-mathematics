@@ -352,7 +352,7 @@ private theorem sum_letter_weights (F : ℕ × Bool → ℕ) :
 
 theorem card_E (k : ℕ) (b : Bool) : (E k b).card = f k b := by
   induction k using Nat.strong_induction_on generalizing b with
-  | h k ih =>
+  | ind k ih =>
     rcases k with _ | k
     · cases b <;> decide +kernel
     rcases k with _ | n

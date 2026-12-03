@@ -288,7 +288,7 @@ theorem mapDomain_eq_iff (σ : Perm (Fin 6)) (d : Fin 6 →₀ ℕ) :
     simpa using h (σ.symm i)
 
 theorem coeff_alt_monomial (d : Fin 6 →₀ ℕ) (a : Polynomial ℤ) :
-    coeff (Finsupp.equivFunOnFinite.symm m0) (alt (monomial d a)) = (Cf d : Polynomial ℤ) * a := by
+    (alt (monomial d a)).coeff (Finsupp.equivFunOnFinite.symm m0) = (Cf d : Polynomial ℤ) * a := by
   unfold alt Cf
   rw [coeff_sum, Int.cast_sum, Finset.sum_mul]
   refine Finset.sum_congr rfl (fun σ _ => ?_)
@@ -335,8 +335,7 @@ theorem sum_Cf : (∑ S ∈ pairs.powersetCard 11, Cf (fun i => lam0 i + score S
 
 /-- The t¹¹ coefficient of the coefficient of x^{(11,10,9,6,5,4)} in Alt(x^λ ∏_{i<j}(x_i + t x_j)). -/
 theorem coeff_target :
-    (coeff (Finsupp.equivFunOnFinite.symm m0)
-      (alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j)))).coeff 11
+    ((alt (xpow lam0 * ∏ i, ∏ j ∈ Ioi i, ((X i : Poly 6) - C (-Polynomial.X) * X j))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11
       = -1 := by
   rw [g_expand, alt_sum, coeff_sum, Polynomial.finsetSum_coeff]
   simp only [coeff_alt_monomial, Finsupp.coe_equivFunOnFinite_symm]
