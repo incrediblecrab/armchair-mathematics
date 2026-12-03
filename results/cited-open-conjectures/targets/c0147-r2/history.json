@@ -19,5 +19,52 @@
   "reason": "The moment tests leave the signs of individual coefficients unresolved. Reciprocity makes a complete exact test of both shapes feasible: at k=3,4,5, no degree above 83 needs to be computed.",
   "confirmed": false,
   "sandbox_runs": 5
+ },
+ {
+  "epoch": 4,
+  "action": "synth",
+  "reason": "The certified k=3,4,5 results already determine every signed layer for \u03bc=(3,3,2,2,1,1). For \u03bc=(4,3,3,2,1), one additional k=2 computation of degree 64 suffices. Neither proposed high-degree specialization is needed.",
+  "confirmed": false,
+  "sandbox_runs": 24
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Two cells inside saturation is the first regime not covered by the existing branching certificates. It introduces two successive subtractions, yet the exact calculation needs only partitions of tail size. This is a better counterexample search than testing more rectangle lifts, whose factors preserve positivity.",
+  "confirmed": false,
+  "sandbox_runs": 25
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The two-cell scan found no failure. Test the next subtraction depth, but use the other two searches for regimes it misses: untested slopes of a decoded shape and targets far from saturation.",
+  "confirmed": false,
+  "sandbox_runs": 29
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "For \u03bc=(5,3,2,1), the certified slope k=15 already determines every signed layer for all 32 Schur targets. Testing the remaining slopes can either expose a negative coefficient missed at k=15 or settle this shape for every k.",
+  "confirmed": false,
+  "sandbox_runs": 30
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The two-cell scan found no failure, but it does not cover the third branch subtraction. Test that subtraction across a family rather than drawing a conclusion from one small example.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The evidence favors positivity, but one degree-12 Gram matrix can test an entire batch of source partitions at every slope. That is more informative than testing a fourth subtraction for one target.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 10,
+  "action": "stop",
+  "reason": "The evidence favors positivity. For eight new partitions of size 12, exact certificates exclude a negative coefficient for all 297 dominated source\u2013target pairs at every positive integer k. The fourth-subtraction case remains untested, but there is no sign violation pointing to it. No counterexample was found; the computations do not prove the conjecture for all partitions."
  }
 ]

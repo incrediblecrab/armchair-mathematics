@@ -1,0 +1,17 @@
+REPORT:
+
+**No counterexample.** At the conjectured order \(N=\lfloor(a-1)(b-\tfrac12)\rfloor\), the unequal-clique, varying-interface family is excluded for **every \(b\ge5\) and \(5\le a\le11\)**. It does, however, give an explicit avoiding coloring of \(K_{N-1}\) for **all \(a,b\ge3\)**. Thus the construction proves the conjectured lower bound, not a contradiction.
+
+With \(k=a-1\), direct state exhaustion for \(k=4,5\) retained respectively 34 and 2,296 final nondominated states, with no accepting state. For \(k=6,\ldots,10\), the all-\(b\) SAT relaxations excluded respectively 3, 9, 9, 19 and 19 outer-width profiles, exhausting all profiles up to reflection. These relaxations imposed necessary matching and red-rectangle constraints on the Boolean product across the middle blocks; their exclusions do not require repeated interfaces. For \(k=11,12\), respectively 18 and 21 of 38 profiles remained unresolved. Those are not exclusions.
+
+**Reproducible \(N-1\) construction.** Set \(h=\lfloor k/2\rfloor\) and \(m=h+1\). Take \(b\) consecutive red cliques. Both end cliques have width \(k-1\). One interior clique has width \(m\); all other interior cliques have width \(k\). Give each interior clique consecutive increasing integer ranks, starting at \(0\) before and at the width-\(m\) clique, and at \(m-k\) after it. In each end clique, mark vertices at offsets \(0,2,4,\ldots\) counted from the **outside** end.
+
+- Between consecutive interior cliques, an edge is blue iff its ranks are nondecreasing from left to right.
+- The first interface is blue iff the end vertex is marked or the interior rank is at least \(m\). The last interface is blue iff the end vertex is marked or the interior rank is negative.
+- First-to-last edges are red iff both endpoints are marked. All other nonconsecutive edges are blue.
+
+An increasing blue \(b\)-vertex path must visit every clique. Its interior ranks form a weakly increasing sequence in \(0,\ldots,m-1\), and both endpoints must be marked. Thus there are exactly \(h^2\binom{m+b-3}{b-2}\) such paths, **none with a blue closing edge**.
+
+For the red check, alternating-path edge intervals are nested in either orientation. A red edge across consecutive interior cliques spans at most \(k\) vertices. A path starting across the first–last interface stays in the end cliques: marked vertices have no red edge to the interior, and once an edge lies inside a clique, the remaining path stays there. If a putative \(k+1\)-vertex path uses \(p\ge q\) vertices in the two ends, the \(q\) outermost selected vertices on the larger side must be marked. They must fit in the outermost \((k-1)-(p-q)=2q-2\) positions, which contain only \(q-1\) marks. At a terminal adjacent interface the same argument applies with *unmarked* vertices when the end clique is the larger side. When it is the smaller side, the path uses at most \(\lfloor(k-1)/2\rfloor\) unmarked end vertices and at most \(m\) interior vertices, totaling at most \(k\).
+
+Independent integer recounts gave **(direct red, reflected red, blue cycle) \(=(0,0,0)\)** in all 100 tests with \(2\le k\le26\) and \(b\in\{3,4,5,7\}\). For example, \((a,b)=(9,7)\) gives an avoiding \(K_{51}\) with exactly 2,016 increasing blue seven-vertex paths and no blue cycle. The counterexample threshold is \(K_{52}\), not \(K_{51}\). The evidence favors the conjectured threshold within this family; it does not establish the unrestricted upper bound.

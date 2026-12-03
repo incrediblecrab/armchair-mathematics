@@ -12,5 +12,33 @@
   "reason": "The finite checks leave infinitely many untested d even at small sizes. Gaussian-binomial interpolation can certify every d for a given Schur coefficient using finitely many exact evaluations.",
   "confirmed": false,
   "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "extremes",
+  "reason": "The unbounded-d gap has structure: for each fixed off-diagonal pair, the leading large-d coefficient profile is strictly positive in its interior. An effective bound would confine any counterexample for that pair to a finite search.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Search Schur shapes within four boxes of a column. This reaches many nonrow partitions beyond size 11 without computing their full Schur expansions. The column coefficient itself is a product; the neighboring coefficients involve exact subtractions where positivity could first fail.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A zero at a positive alphabet gives a sharper test than a zero diagonal: Schur positivity would force the entire finite-variable specialization to vanish. One nonzero evaluation elsewhere would therefore identify a counterexample without first searching every Schur coefficient.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The balanced-family checks leave most two-row inputs open. A two-variable Cauchy identity can test every two-row input of a fixed size against the same Schur index in one triangular solve, including cases with a zero diagonal.",
+  "confirmed": false,
+  "sandbox_runs": 18
  }
 ]

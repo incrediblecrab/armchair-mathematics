@@ -1,0 +1,47 @@
+mix.cpp: In function ‘void search(int, Row&, double, int)’:
+mix.cpp:187:34: error: reference to ‘visit’ is ambiguous
+  187 |  if(score<=best+1e-10||(best>=0&&visit>cutopt))return;
+      |                                  ^~~~~
+In file included from /usr/include/x86_64-linux-gnu/c++/15/bits/stdc++.h:82,
+                 from mix.cpp:2:
+/usr/include/c++/15/variant:1927:5: note: candidates are: ‘template<class _Visitor, class ... _Variants> constexpr std::__detail::__variant::__visit_result_t<_Visitor, _Variants ...> std::visit(_Visitor&&, _Variants&& ...)’
+ 1927 |     visit(_Visitor&& __visitor, _Variants&&... __variants)
+      |     ^~~~~
+mix.cpp:175:59: note:                 ‘int visit’
+  175 | vector<array<int,2>> splits[3];Row winner;double best;int visit,cutopt;
+      |                                                           ^~~~~
+mix.cpp:188:2: error: reference to ‘visit’ is ambiguous
+  188 |  visit++;if(h==int(edges.size())){winner=r;best=score;outcol=c;return;}
+      |  ^~~~~
+/usr/include/c++/15/variant:1927:5: note: candidates are: ‘template<class _Visitor, class ... _Variants> constexpr std::__detail::__variant::__visit_result_t<_Visitor, _Variants ...> std::visit(_Visitor&&, _Variants&& ...)’
+ 1927 |     visit(_Visitor&& __visitor, _Variants&&... __variants)
+      |     ^~~~~
+mix.cpp:175:59: note:                 ‘int visit’
+  175 | vector<array<int,2>> splits[3];Row winner;double best;int visit,cutopt;
+      |                                                           ^~~~~
+mix.cpp: In function ‘int witness(const int*, int*)’:
+mix.cpp:201:41: error: reference to ‘visit’ is ambiguous
+  201 |  copy(layout,layout+ksites,tar);best=-1;visit=0;cutopt=12000;
+      |                                         ^~~~~
+/usr/include/c++/15/variant:1927:5: note: candidates are: ‘template<class _Visitor, class ... _Variants> constexpr std::__detail::__variant::__visit_result_t<_Visitor, _Variants ...> std::visit(_Visitor&&, _Variants&& ...)’
+ 1927 |     visit(_Visitor&& __visitor, _Variants&&... __variants)
+      |     ^~~~~
+mix.cpp:175:59: note:                 ‘int visit’
+  175 | vector<array<int,2>> splits[3];Row winner;double best;int visit,cutopt;
+      |                                                           ^~~~~
+mix.cpp:206:52: error: reference to ‘visit’ is ambiguous
+  206 |  for(auto [sc,i]:ctx){if(sc<=best+1e-10||(best>=0&&visit>cutopt))break;Row r=exts[i].r;search(0,r,sc,exts[i].col);}
+      |                                                    ^~~~~
+/usr/include/c++/15/variant:1927:5: note: candidates are: ‘template<class _Visitor, class ... _Variants> constexpr std::__detail::__variant::__visit_result_t<_Visitor, _Variants ...> std::visit(_Visitor&&, _Variants&& ...)’
+ 1927 |     visit(_Visitor&& __visitor, _Variants&&... __variants)
+      |     ^~~~~
+mix.cpp:175:59: note:                 ‘int visit’
+  175 | vector<array<int,2>> splits[3];Row winner;double best;int visit,cutopt;
+      |                                                           ^~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 205, in <module>
+    subprocess.run(["g++","-std=c++17","-O3","-shared","-fPIC","mix.cpp","-o","mix.so"],cwd=p,check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O3', '-shared', '-fPIC', 'mix.cpp', '-o', 'mix.so']' returned non-zero exit status 1.
+[exit 1]

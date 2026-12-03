@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample.** For the specified 12-vertex core \(K\), every \(P_6\)-free graph in the proposed family admits a three-cop win, for **every finite bank size**, including repeated traces and arbitrary edges within each trace class.
+
+Of the 4,095 nonempty traces, exactly 203 admit a rooted \(P_4\) but no rooted \(P_5\): their counts at sizes \(4,7,8,9,10\) are \(6,12,63,92,30\). The exact two-mobile-cop fixed point with the robber confined to \(K\) eliminates 197. A winning mobile-cop strategy remains legal when more bank vertices are added: the cop at \(v\) still confines the robber to the same \(K\). The six surviving traces are precisely the stars \(S_i=\{p\in K:i\in p\}\).
+
+**The obstruction is an explicit dominating triple.** Bank vertices of distinct star types must be adjacent. Up to label symmetry, the two possible nonedges give the induced paths \(x_1-v-x_0-02-45-23\) and \(x_3-v-x_0-01-45-12\), where \(x_i\) has trace \(S_i\). Now choose any bank vertex \(x_i\) and any deleted pair \(ab\in\{03,14,25\}\) not containing \(i\). Place cops at \(x_i,ia,ib\). The first dominates \(v\), every other bank type, and all core pairs containing \(i\). The cop at \(ia\) dominates every bank vertex of type \(i\). A core pair not containing \(i\) can intersect both \(ia\) and \(ib\) only if it is \(ab\), which is absent. Thus every robber start permits capture on the first cop turn, regardless of same-type bank edges.
+
+As a check, the 63 nonempty star subsets with one vertex per type form nine symmetry classes. All 63 had zero induced \(P_6\)s and exact cop number **3**. In 45, every \(G-N[u]\) was connected and contained an induced \(P_5\); nevertheless, in all 63, only \(v\) passed the full stationary-cop test. This rules out the proposed construction, not Sivaraman’s conjecture.

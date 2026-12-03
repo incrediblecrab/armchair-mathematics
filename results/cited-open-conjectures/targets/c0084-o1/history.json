@@ -5,5 +5,40 @@
   "reason": "It suffices to test J empty. For maximal w, [e,w] is a union of right W_J-cosets, so ty \u2264 w iff tyj \u2264 w for every j in W_J. Thus defect is constant on each coset. Every full upward neighbor of maximal x leaves its coset, and its coset maximum has the same defect. A counterexample for any J would therefore already be a counterexample in the full Bruhat graph.",
   "confirmed": false,
   "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "Search by codimension rather than top length. A failing start must have codimension at least 5: every point of codimension at most 2 has zero defect by Bruhat thinness, and a positive point only one rank above the start would already be a reflection neighbor. This gives a sharp starting depth without restricting the length of the top.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "At corank five, a failure has a precise signature: a positive point two ranks above a zero start, but no positive cover of that start. All longer upward reflection edges land at corank at most two, where defect is zero. This makes two new corank-five searches cheap enough to run alongside the affine G\u2082 corank-six search.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "The affine G\u2082 corank-six search only tested starts obtained by descending from selected corank-five near misses. Remove that restriction, while testing two new diagrams at corank five, where a failure has an exact signature: a zero start with only zero covers and a positive point two ranks above it.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test ordinary affine G\u2082 at corank six for all top lengths. The 293 zero starts needing detection through length 40 all had detectors; an exact finite reduction can decide whether that persists without assuming the depth-five cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 15
+ },
+ {
+  "epoch": 6,
+  "action": "team",
+  "reason": "The all-length affine G\u2082 result rules out corank six there. At corank seven, a positive corank-three point can sit four ranks above the start, invisible to a direct reflection by parity. Test that case alongside two searches that remove restrictions from earlier experiments.",
+  "confirmed": false,
+  "sandbox_runs": 19
  }
 ]

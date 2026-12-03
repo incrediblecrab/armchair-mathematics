@@ -1,0 +1,7 @@
+REPORT:
+
+**The eight-rank doubling hypothesis is ruled out.** Every 21-vertex colouring obtained by doubling eight ranks of a 13-vertex \((\mathrm{MC}_4,\mathrm{AP}_5)\)-avoider contains a blue \(\mathrm{AP}_7\). The minimum is exactly **one**. This excludes the proposed family, not other 21-vertex colourings; whether \(R_{\mathrm{ord}}(\mathrm{MC}_4,\mathrm{AP}_7)=21\) remains open.
+
+For the log’s seed, none of the 1,287 masks survived; the minimum was four blue copies. I then tested all 1,287 masks on each of the **362 red-maximal quotients**. This is exhaustive: every avoiding quotient extends to a red-maximal one, and adding red cross-block edges can only remove blue paths. An independent joint SAT encoding, with neither quotient nor mask fixed, was UNSAT; a separate checker verified the empty clause after 28,387 reverse-unit-propagation additions.
+
+**Closest colouring, reproducible from scratch:** On \([13]\), index the pairs \((i,j)\), \(i<j\), lexicographically starting at bit 0. Colour a pair red iff its bit is set in `0x2e471ebd2ff7f7f0bf8`. Double ranks \(\{2,3,5,6,7,8,11,12\}\), using blue internal edges and inherited cross-block colours. Direct enumeration of all 5,985 increasing four-tuples and 116,280 increasing seven-tuples gave counts **\((0,1)\)**. The unique blue path visits \(7,15,8,12,9,11,10\), in that order. Leaving rank 5 undoubled instead gives a 20-vertex colouring with independently checked counts **\((0,0)\)**, certifying \(R_{\mathrm{ord}}(\mathrm{MC}_4,\mathrm{AP}_7)\ge 21\), not \(22\).

@@ -1,0 +1,88 @@
+Rebuilt transpositions and oriented coset orbit.
+/tmp/fi22_transport_c9blcqcl/classes.cc: In member function ‘L Test::dfs(int, bool)’:
+/tmp/fi22_transport_c9blcqcl/classes.cc:98:26: error: reference to ‘tm’ is ambiguous
+   98 |    if((++nodes%16)==0 && tm()>deadline)throw Timed{};
+      |                          ^~
+In file included from /usr/include/time.h:43,
+                 from /usr/include/c++/15/ctime:47,
+                 from /usr/include/c++/15/bits/chrono.h:43,
+                 from /usr/include/c++/15/chrono:45,
+                 from /tmp/fi22_transport_c9blcqcl/classes.cc:4:
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc: In function ‘L analyze(Bucket&, V, int, L, const V&, int, const std::vector<int>&)’:
+/tmp/fi22_transport_c9blcqcl/classes.cc:129:29: error: reference to ‘tm’ is ambiguous
+  129 |    Test test(a,p,c,min(263.,tm()+(tm()<160?3.:9.)));
+      |                             ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:129:35: error: reference to ‘tm’ is ambiguous
+  129 |    Test test(a,p,c,min(263.,tm()+(tm()<160?3.:9.)));
+      |                                   ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:133:39: error: reference to ‘tm’ is ambiguous
+  133 |  if(!known){Test t(a,a.p,a.c,min(263.,tm()+(tm()<160?4.:11.)));a.cent=t.dfs(0,true);}
+      |                                       ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:133:45: error: reference to ‘tm’ is ambiguous
+  133 |  if(!known){Test t(a,a.p,a.c,min(263.,tm()+(tm()<160?4.:11.)));a.cent=t.dfs(0,true);}
+      |                                             ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc: In function ‘int main(int, char**)’:
+/tmp/fi22_transport_c9blcqcl/classes.cc:161:15: error: reference to ‘tm’ is ambiguous
+  161 |  for(;mass<D&&tm()<262;trials++){
+      |               ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:167:29: error: reference to ‘tm’ is ambiguous
+  167 |    for(int e=1;e<o&&mass<D&&tm()<262;e++)if(o%e==0){
+      |                             ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:173:43: error: reference to ‘tm’ is ambiguous
+  173 |        if(cent)for(int j=2;j<o/e&&mass<D&&tm()<262;j++)if(gcd(j,o/e)==1)
+      |                                           ^~
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:7:8: note: candidates are: ‘struct tm’
+    7 | struct tm
+      |        ^~
+/tmp/fi22_transport_c9blcqcl/classes.cc:21:8: note:                 ‘double tm()’
+   21 | double tm(){return chrono::duration<double>(chrono::steady_clock::now()-st).count();}
+      |        ^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 294, in <module>
+    subprocess.run([cc,"-std=c++17","-O3",str(tmp/"classes.cc"),"-o",str(tmp/"classes")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/c++', '-std=c++17', '-O3', '/tmp/fi22_transport_c9blcqcl/classes.cc', '-o', '/tmp/fi22_transport_c9blcqcl/classes']' returned non-zero exit status 1.
+[exit 1]

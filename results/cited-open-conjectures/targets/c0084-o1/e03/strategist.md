@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "In ordinary affine G₂, look one cover below the reported corank-five near misses. A corank-six start x may lose both known detectors at once.",
+    "why": "If u has defect zero and its two positive neighbors v₁,v₂ cover u, then every lower cover x of u still lies below both positive points. But ℓ(vᵢ)−ℓ(x)=2, so neither vᵢ can be a reflection neighbor of x. The open question is whether a different detector replaces them.",
+    "compute": "Take J=∅ and enumerate tops w of length at most 28 with exactly one right descent, avoiding the rank-two Grassmannian tops already studied. Build the top six layers by downward covers. From one reduced word per vertex, evaluate every single-letter deletion, including nonreduced products, and reverse all retained reflection edges. For each depth-five u with q(u)=0 and two positive covers, test every lower cover x using q(y)=|U(y)|−(ℓ(w)−ℓ(y)), where U is the full upward star in I_w.",
+    "progress_signal": "Among zero-defect x so obtained, record the minimum number of positive vertices in U(x), separately reporting if there are no eligible x. A minimum of zero gives a certificate: reduced words for x<u<v₁≤w, the complete U(x), and upward counts and coranks for x, v₁ and every member of U(x)."
+  },
+  {
+    "idea": "In the hyperbolic triangle m_ab=3, m_ac=m_bc=4, target a degree increase inside the nonstandard infinite dihedral subgroup H=⟨a,cbc⟩, one step above the proposed start.",
+    "why": "All standard generator pairs are finite, but the normalized roots of a and cbc have inner product −3/2. An H-slice with two maxima of intrinsic length k has alternating degrees k and k+1 by Proposition 3.2. This gives a specific place to look for positive defect, rather than merely requiring two braid patterns in the top word.",
+    "compute": "Use J=∅. Start with w=(cab)^3c: its slice on H contains both alternating products of intrinsic length three but neither of length four. Then enumerate tops through length 14, coset minima h of length at most three, and k=2,3,4. Retain Hh when both alternating length-k products times h lie below w and neither length-(k+1) product does. In each retained slice find y→z where the slice degree rises and the full defects satisfy q(y)=0<q(z). Test lower covers x of y outside Hh against their entire upward stars.",
+    "progress_signal": "Distinguish slices where the degree increase survives in the full group from those where it does not. A hit requires q(x)=0 and no positive upward neighbor; output x<y<z≤w and full reflection-degree counts at x, z and every upward neighbor of x. The two-maxima slice alone is not a hit."
+  },
+  {
+    "idea": "In affine C₃, use the nonspecial quotient J={0,2,3}. Look for positive defect at a point on a diagonal through x that no affine reflection sends x to.",
+    "why": "With s₀ reflecting in v₁=1/2, s₁,s₂ the adjacent swaps and s₃ the last sign change, the quotient orbit of (1/2,0,0) has exactly one half-integral coordinate per point. If that coordinate is i, an integer displacement k(eᵢ±eⱼ) preserves its position, whereas a reflection in that diagonal direction moves it to j. Thus such a point can be hidden even though it is collinear with x in a root direction.",
+    "compute": "Enumerate quotient tops of minimal length L≤20 in doubled integer coordinates. Generate each ideal by projected subwords. Count distinct reflection images in the ideal using the mirrors vᵢ=m/2 and vᵢ±vⱼ=m for integer m; quotient defect is this degree minus L. For each zero-defect x, find positive z=x+k(eᵢ±eⱼ) with nonzero integer k and verify x≤z by the subword test. Check every upward reflection image of x, including those that change the half-integral coordinate.",
+    "progress_signal": "Count comparable hidden positives, then count how many of their starts have no detector on any of the three coordinate classes. For a hit, give the subword witness, the complete upward coset star with degrees, and the maximal lifts of x,z,w. Both degree and top length increase by ℓ(w₀(J))=5, so the defect certificate transfers unchanged."
+  }
+]

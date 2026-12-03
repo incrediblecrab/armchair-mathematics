@@ -1,0 +1,4 @@
+REPORT:
+**The two-flank mechanism did not occur in any of the 256 tops.** There were 9,856 triples \((w,x,z)\) with \(q_w(x)=0\) and both flanks strictly larger at \(z\). Every one had \(q_w(z)=0\), so the qualifying pair set is empty and the requested minimum is undefined. Positive defect itself was common: 21,120 of the 27,296 one-\(c\) vertices had positive defect, counting each top separately.
+
+The stronger check also found **no zero-defect vertex below a positive-defect vertex** among all 224,924 interval vertices counted with top multiplicity. Intervals were enumerated by subwords in free-product normal form. Single-letter deletions from each reduced word gave all downward reflection neighbors, including noncovers; reversing those edges gave the full upward stars and allowed positivity to be propagated downward. Thus checking \(x\) alone sufficed for these tops. This rules out the proposed family as a source of counterexamples, not a counterexample elsewhere.

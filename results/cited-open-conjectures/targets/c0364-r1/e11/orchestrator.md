@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target the 13,654 uncertified positive-leading-gap supports at δ₁=1. A tied Horn inequality can be tight in only one delayed-one class. This lets us test whether all classes can have small coefficients simultaneously, without bounding partition widths.",
+  "hypothesis": {
+    "idea": "After swapping inputs so μ₁>μ₂, write the coefficient as the sum of rank-seven coefficients for (λ_tail+e_p, μ_tail; ν_tail) over admissible p. Every summand is positive. For their sum to be three, three classes must all be point fibers, or two classes must be a point and a segment with exactly two integer hives.",
+    "why": "For a tail Horn inequality indexed by (I,J,K), let h be its slack before adding e_p. Adjoining the leading index to all three subsets gives a parent Horn inequality of slack 1+h, so parent strictness implies h≥0. The shifted slack is h+1[p∈I]. If h=0, the lift is a unit tie; on the surviving screen it must be Weyl. Its subset size is at least two, so it must have size seven in the parent and six in the tail. Thus only the class indexed by the unique p outside I can inherit that equality. The side-cost bound also forces at least two admissible classes.",
+    "compute": "Enumerate jointly realizable unit-tie patterns by integer linear feasibility, splitting gaps of one from larger gaps where the shift changes a tail plateau. Assign each tie to its unique possible class and compute each shifted fiber dimension d_p on its face. Discard cells with Σ min(4,d_p+1)≥4 using the reported rank-seven exclusions. For three surviving point fibers, extract an integral boundary immediately; for two classes, impose exactly two integer hives in the segment. Verify any resulting triple by direct LR counting and four affinely independent rational parent hives; retain infeasibility certificates for excluded cells."
+  }
+}

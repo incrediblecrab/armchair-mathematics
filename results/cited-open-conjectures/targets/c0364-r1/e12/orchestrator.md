@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target the unresolved (1,2,7) Weyl orbit at arbitrary width. Its unit slack splits into two nonnegative tableau statistics, and one branch is exactly an ordinary rank-seven LR coefficient. This gives a dimension test that the earlier bounded-width doubling search did not use.",
+  "hypothesis": {
+    "idea": "On λ₁+μ₂−ν₂=1, the rank-eight screens force at least four tableaux across the two branches. Start where λ₁>λ₂ and ν₁>ν₂, so neither the inner gap nor the ballot condition rules out the rank-seven branch.",
+    "why": "Let a₂₁,a₂₂ count ones and twos in row 2. Then (λ₁−λ₂−a₂₁)+(μ₂−a₂₂)=1: column strictness makes the first term nonnegative, and content makes the second nonnegative. In branch (1,0), all twos are in row 2. Delete them and merge the first two rows’ ones into a single top row. This gives the rank-seven triple ((λ₂,…,λ₈),(μ₁,μ₃,…,μ₈);(ν₁−1,ν₃,…,ν₈)). The merge is reversible: ν₁−λ₁≥μ₂ supplies the ballot condition before the row-2 ones are read, and lower-row ones still have to end by column λ₂. In branch (0,1), exactly one two occurs below row 2, giving six disjoint cases indexed by its row.",
+    "compute": "Stratify the reduced triple by Horn feasibility and tight equalities. Discard cells with a feasible rank-seven fiber of dimension ≥3 using the reported lower-rank exclusion; retain infeasible cells because branch (0,1) may still contribute. On the survivors, fix the delayed two’s row and impose the original row-count, column and ballot inequalities. Sum the seven disjoint counts, not just the nonempty flags. For any total of three, retain the boundary, enumerate its three tableaux exactly, and certify failure with four affinely independent rational hives in the full fiber. Do not treat agreement at doubling as an exclusion."
+  }
+}

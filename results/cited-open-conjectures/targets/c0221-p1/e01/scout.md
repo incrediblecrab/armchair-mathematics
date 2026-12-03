@@ -1,0 +1,14 @@
+I don’t know a pre-paper counterexample. The closest precedent I know is **Hivert and Thiéry, “Deformation of symmetric functions and the rational Steenrod algebra,”** for the one-row symmetric-group deformation. I would use it for the operator algebra, not as evidence that unequal residues or multiple rows preserve rank. Three older constructions give concrete tests here:
+
+1. **Unequal residues: start with a derivative of the reflection discriminant.** Steinberg’s classical harmonic construction gives an explicit vector to try to lift in \(G(4,1,4)\). Take
+   \[
+   \Delta=\Bigl(\prod_{j=1}^4x_j^3\Bigr)\prod_{i<j}(x_j^4-x_i^4),
+   \qquad h=\partial_1^3\partial_2^2\partial_3\Delta.
+   \]
+   In divided powers, \(h\) has coefficients proportional to \(\operatorname{sgn}(\sigma)\) on the permutations \(b=\sigma(0,1,2,3)\), and zero elsewhere. Thus \(h\) spans exactly the proposed degree-30 classical line in residue order \((0,1,2,3)\). The ordinary \(S_4\) coinvariant basis gives the compressed Hilbert series \(\prod_{i=1}^4(1+t+\cdots+t^{i-1})\), confirming the dimensions \(3,1\) at \(B=5,6\). The test is whether **a lift** \(h+qh_1+\cdots\) exists; showing \(D_{q,4}h\ne0\) alone would not exclude one.
+
+2. **Odd column totals: normalize all order-two maps at once.** In Macaulay’s divided-power coordinates, rescale each basis monomial with column totals \(t_j\) by \(\prod_j c_{t_j}\), where \(c_1=1\) and \(c_t=c_{t-2}/(1+q(t-2))\) for odd \(t\ge3\). Every nonzero order-two lowering then has coefficient \((1+q(t-2))c_t/c_{t-2}=1\), including the mixed derivative. Every order-four lowering from total \(t\) has coefficient \(1/(1+q(t-2))\). This gives a smaller comparison: compute the **same classical order-two kernel** at both parameters, then restrict the higher-order maps to it. The change of basis is invertible both at zero and at one, and does not assume that two reconstruction paths agree.
+
+3. **Multilinear sign component: use lattice-diagram determinants and row-label symmetry.** Adapt the Garsia–Haiman determinant construction: for each block \(B\) use the row \((\prod_{i\in B}x_{ij})_{j=1}^5\), padding with an all-ones row for an empty column. Two empty columns give identical rows, hence zero. This also prunes the **target**: after deleting \(S\) from \(s\) labels, the sign component vanishes if \(s-|S|<4\). Thus only singleton and pair deletions matter for six labels; only sizes one through three matter for seven. Stack targets of each size before applying classical Young symmetrizers for the row-label group \(S_s\). Both \(M_0\) and \(M_1\) are then equivariant, so the first-order obstruction \(\ker M_0\to\operatorname{coker}M_0\) can be tested one Specht type at a time.
+
+These give exact classical vectors and matrix reductions, but not a formal rank loss. I have no nonzero minor or obstruction pairing certifying that the conjecture is false.

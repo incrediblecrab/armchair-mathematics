@@ -1,0 +1,11 @@
+REPORT:
+
+**The corank-six hypothesis holds in affine \(G_2\) at every top length.** The exhaustive partition gave 9,276 top regions and 905,969 top–start classes. Of 388,326 zero-defect start classes, 1,267 had positive defect strictly above. Every one had a positive upward reflection neighbor: **936 had exactly two, and 331 had exactly four**. Each unbounded region is counted once.
+
+**Exhaustion certificate.** In simple-root evaluation coordinates, write the top uniquely as \(p\,t_{(a,b)+f_h}h\), where \(p,h\in W(G_2)\), \(a,b\ge0\), and \((f_h)_i=\mathbf1_{(h(1,1))_i<0}\). The chamber containing the image of \((1,1)/12\) determines \(p\), including when the translation lies on a wall. In each of the 144 states \((p,h)\), length is \(L_{p,h}+10a+6b\).
+
+For reflection drops \(k=1,3,5\), the coordinate offsets satisfy \(\max(|i|,|j|)\le3\lfloor(12+k)/2\rfloor+1\): the translation norm changes by at most \(12+k\), its slopes on either side of the mirror have magnitude at least two, and folding a coroot step changes either coordinate by at most three. Imposing the exact length and affine-reflection tests gave **1,189, 1,547, and 2,213 rule boxes**, respectively.
+
+Each coordinate guard is a singleton or an integer tail. Starting with cap zero at depth zero, a singleton \(\{u\}\) contributes cap \(u+1\); a tail \([l,\infty)\) with offset \(i\) contributes \(\max(l,C_{\rm target}-i)\), using the target cap at remaining depth. Taking maxima gave region counts **144, 972, 2,098, 3,527, 5,193, 7,108, 9,276** at depths zero through six, with depth-six coordinate caps at most \((9,8)\). Clipping at these caps preserves every allowed path of offsets. It also preserves endpoint equality: paths from the same top meet exactly when their final states and total offsets agree. The rule-and-cap SHA-256 was `bcdba4026be9df870bcfa243b9f4bc18c53207738ab7733cab522a3ffe9426d4`.
+
+Only covers were used to propagate “positive strictly above”; **all** upward reflections were counted for \(q_w(y)=|U_w(y)|-(\ell(w)-\ell(y))\). By Lemma 6.1, a positive ordinary detector at a maximal start also gives a positive quotient detector at its coset maximum. Thus there is no corrected parabolic counterexample in affine \(G_2\) with maximal representatives six ranks apart. Other coranks remain undecided by this computation.

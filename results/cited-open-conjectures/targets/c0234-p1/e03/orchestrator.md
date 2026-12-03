@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The two halves of a target circuit cannot be independent: closure determines the second half from the first up to one field scalar. This gives an exhaustive polynomial-factorization test, not just another search for structured witnesses.",
+  "hypothesis": {
+    "idea": "Write the two n-move shear products as W=[[A,B],[C,D]] and T, with W starting left. For even n, a closing tail exists exactly when A-D=aX^n, where a is the leading coefficient of A. For odd n, it exists exactly when B+hC=bX^n for some nonzero h, where b is the leading coefficient of B.",
+    "why": "Closure says T-W^{-1} is divisible by X^n. Both matrices have degree at most n, and their degree-n terms occupy opposite corners. For even n this forces T=[[D+tX^n,-B],[-C,A-aX^n]]; det(T)=1 gives t(A-aX^n)=aD, so evaluation at zero gives t=a. For odd n it forces T=[[D,-B+bX^n],[-C+tX^n,A]], and det(T)=1 gives B+(b/t)C=bX^n. Conversely, in the even case T is W with every increment negated; in the odd case T=[[D,hC],[B/h,A]] is obtained by conjugating W to swap the shear types. Both are legal alternating tails with nonzero increments.",
+    "compute": "Start with n=11 (k=18) over F_8 and F_9, neither covered by the reported ranges or lifts. Put Y=X². Exhaust C=Xc(Y) with deg(c)=4 and b,h nonzero, set B=bX^11-hC, and factor 1+BC in F_q[Y]. Enumerate every ordered factorization AD=1+BC with A(0)=D(0)=1 and both degrees 5 in Y. Test each W by peeling its 11 alternating shears by leading-term cancellation, requiring nonzero increments and identity remainder. Replay any hit under (1). If there is no hit, retain the field modulus, enumeration code, and exact counts: the necessity argument makes zero survivors a certificate of no length-22 BC. If both fields give hits, apply the same test to the next uncovered half-lengths; for even n enumerate D and a, then factor (D(D+aX^n)-1)/X²=(B/X)(C/X) in F_q[Y]."
+  }
+}
