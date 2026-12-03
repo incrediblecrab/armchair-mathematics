@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. All 130,305 interior gaps through n=512 are strictly positive. Lemma 3.8 covers the linear upper tail where the smallest relative gaps are predicted, and the large-n tests near k=2√n also certify positive gaps. The evidence favors Chen’s conjecture but does not prove it for every n and k.","hypothesis":null}

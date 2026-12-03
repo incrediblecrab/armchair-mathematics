@@ -6,3 +6,4 @@ c0526: part (c) claimed proved (Shi–Wang, arXiv:2611.24720, November 18, 2026)
 c0168: already refuted (Wang–Zhu, hexagon:2611.01139v1, November 27, 2026; Henry Van Ness, github.com/henryvn27/cazenave-20829, November 28, 2026, with Lean); see hand-checks.md. No further runs.
 c0202: claimed proved for all lengths (sparklesviii23/solved-conjectures issue #15, closed December 2, 2026; unrefereed); our run's claim misread the conjecture's exception (hand-checks.md). No further runs.
 f007: the unimodality half of Chen's Conjecture 5.11(1) is refuted by our own run c0121-r2 (hand-checks.md, December 3, 2026). No runs.
+c0115: refuted in substance by pairs in Wang–Shi, arXiv:2610.34730v2 (November 19, 2026, §5); our smaller t = 16 pair is a note, not a first refutation (hand-checks.md). No further runs.

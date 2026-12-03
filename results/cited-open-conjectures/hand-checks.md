@@ -38,6 +38,7 @@ Verdicts:
 | c0599 | Petingi–Rodríguez Conjecture 10 (ν-min regular graphs stable under adding K_{d+1}), cited in 2610.36127v1 | KNOWN (arXiv:2610.39461v1, Theorem 1.3 and Construction 5.1, the same graph and bound) |
 | c0522 | Lou–Yu conjecture on the minimum degree of minimally k-extendable graphs with ν ≤ 4k, cited as Conjecture 1.1 of 2611.22690v1 | FAILS: not a counterexample (the witness, three disjoint edges, is disconnected; k-extendable graphs are connected by the standard definition, which the citing paper relies on) |
 | c0121-r2 | Chen, arXiv:2610.09312v3, Conjecture 1.1(2) / Question 8.2 (seed independence), and with it the unimodality half of Chen's Conjecture 5.11(1) (arXiv:2601.21496) | HOLDS (A₇, M = p₁₈¹⁹p₃₆: a positive slice 27C, 26C, 27C, with C = 5,370,856,920, that falls and then rises, so it is not unimodal; M is a single monomial in the comparison seed; no earlier record) |
+| c0115-r1 | Bhunia–Fernández-Córdoba–Vela–Villanueva rank-and-kernel conjecture (Des. Codes Cryptogr. 92 (2024), "for any t ≥ 3 and p prime"), cited in §9 of 2610.18409v1; corrected statement | KNOWN in substance: the pair H^{3,4,0} and H^{2,1,2,2} (p = 2, t = 16, both with rank 51 and kernel dimension 8, inequivalent) is correct, but Wang–Shi, arXiv:2610.34730v2 (November 19, 2026), already exhibit inequivalent same-s pairs with equal rank and kernel at t = 33 and t = 21 without naming the conjecture; our pair is smaller and crosses s |
 
 One item holds outright, with no prior record found so far: c0413. Four are already known: c0599 and c0110 from arXiv:2610.39461v1 (c0110 by complementation), c0105 from a public repository note (mxym/math), and c0035 from another (Javiops/conjeturas-resultados, December 1, 2026). The novelty status was re-checked on December 2, 2026. All checks were done by a non-specialist using exact computation, and none has been seen by the papers' authors or by a specialist. The scripts and their full outputs are kept outside the repository, in a session scratch folder. The numbers below are copied from those outputs.
 
@@ -525,6 +526,34 @@ One item holds outright, with no prior record found so far: c0413. Four are alre
     - lefttosolve returns 404 for both papers. DataCite lists only the two arXiv papers. Zenodo phrase searches found nothing relevant. A web search found no reported counterexample.
     - The arXiv versions are unchanged: 2610.09312 is at v3 (November 11, 2026) and 2601.21496 at v4 (May 13, 2026).
 
+- **c0115-r1, the Z_{p^s}-linear GH rank-and-kernel conjecture, run on the corrected statement. Added on December 3, 2026.**
+  - *Definitions, read on rendered pages.*
+    - Published [6], Des. Codes Cryptogr. 92 (2024), page 2 of the open-access PDF: the codes are C = Φ_s(𝒞) for a Z_{p^s}-additive 𝒞 of type (n; t₁, …, t_s), with Carlet's Gray map φ_s(u) = (u_{s−1}, …, u_{s−1}) + (u₀, …, u_{s−2})Y_{s−1}. "Two codes of length n over Z_p, C₁ and C₂, are equivalent if there is a vector a ∈ Z_p^n and a permutation of coordinates π ∈ S_n such that C₂ = {a + π(c) : c ∈ C₁}." The conjecture is on page 20 (quoted in `targets/c0115/statement-corrected.md`) and compares codes of the same length with any s.
+    - Citing paper (2610.18409v1): Definition 3.1 (page 7), "A code H^{t₁,...,t_s} with s ≥ 2 is called reduced if t₁ ≥ 2". Theorem 7.2 (page 17): two reduced codes of the same length are equivalent if and only if s = s′ and t_i = t′_i. Corollary 7.9 (page 20) says the equivalence notions of [8], [19, 6] and the citing paper give the same classification.
+  - *The pair.* A = H^{3,4,0} (s = 3) and B = H^{2,1,2,2} (s = 4).
+    - Both have t + 1 = Σ (s − i + 1) t_i = 17, so t = 16 and length 2^16.
+    - Both are reduced (t₁ ≥ 2) and nonlinear: for p = 2, the only linear reduced codes have s = 2 and t₁ = 2, and the kernel dimension 8 is below 17.
+    - The types differ, so by Theorem 7.2 the codes are inequivalent. The run's construction is the canonical generator matrix (all-ones row, then t₁ − 1 rows of order 2^s, t₂ rows with entries in 2Z, and so on, with all columns) under Carlet's Gray map.
+  - *Recomputation.* The script is new and ran on the runner (`drive.py search`, 378 s). Both codes were built as 131,072 explicit binary words of length 65,536.
+    - Rank: bit-packed elimination gives 51 for both.
+    - Kernel: exact. Membership in C uses an injective 64-coordinate projection plus a full-vector comparison, and every codeword was tested as a kernel candidate after a 64-word prefilter. |K| = 256, so the kernel dimension is 8, for both.
+    - Kernel blocks: 128 blocks of 512 coordinates in each code. The local rank is 11 on every block of A and 14 on every block of B. This profile is invariant under translation and permutation, so it gives an independent proof of inequivalence.
+    - Controls: H^{1,0,3} is linear with rank = kernel dimension = 6. H^{2,0,0} has kernel dimension 3, as in FVV Example 4.2. The Z₄ code H^{3,2} has rank 9 and kernel dimension 6, as the Z₄ formulas give.
+  - *Formula checks.*
+    - The Z₈ closed rank formula gives 51 for A, and Wang–Shi's Theorem 1 with their Table 3 (ρ₄, transcribed from the rendered page 14) gives 51 for B.
+    - The FVV kernel formula ker = σ + Σt_i (arXiv:1801.05189, Theorem 4.2, rendered pages 12–13, σ = 1 for reduced codes) gives 8 for both.
+    - The local ranks agree with the descent to H^{3,4} (rank 11) and H^{2,1,2} (rank 14) proved in Bhunia, arXiv:2610.00142v2, and restated in Wang–Shi §3.4.
+  - *Earlier results, and why the verdict is KNOWN.*
+    - X. Wang and M. Shi, "The rank of Z_{2^s}-linear Hadamard codes", arXiv:2610.34730. v1 is from October 26, 2026 and already has the Z₁₆ coefficient table; v2 is from November 19, 2026. In v2, §5 (rendered page 16) states: "the two codes H^{2,8,0,2} and H^{5,0,7,0}, which have the same total rank 674 and the same kernel dimension 13". It also gives H^{2,1,0,4,0} and H^{2,0,3,1,1}, both of length 2^21 and kernel dimension 8, with I₅ starting at 175 for both. In each pair the types differ and are reduced, so the codes are inequivalent by Theorem 7.2.
+    - These pairs refute the published conjecture at t = 33 and t = 21, even with s fixed. Wang–Shi use them only to illustrate their rank-sequence invariant, and they do not mention the conjecture of [6].
+    - I recomputed the s = 4 pair from their Table 3: rank 674 and kernel dimension 13 for both, with t = 33. The s = 5 pair's ranks were not recomputed, because their Table 4 was not transcribed.
+    - No paper found proves that rank and kernel classify the codes for p = 2 across all s. Wang–Shi report that they do classify the Z₄ and the Z₈ families each on their own. [6] reports a check only for t ≤ 11 when p = 2.
+  - *Verdict: KNOWN (in substance).* The run's pair is correct and refutes the conjecture as published. It is smaller (t = 16) and mixes s = 3 with s = 4. Whether t = 16 is the smallest failing length was not checked; [6] rules out t ≤ 11.
+  - *Searches.*
+    - Semantic Scholar and OpenAlex citations of the DCC paper: 13 citing works in OpenAlex, of which the relevant ones are Bhunia's four 2026 preprints and 2610.18409. Wang–Shi was found through arXiv search.
+    - The zbMATH API was tried and returned no usable result.
+    - GitHub issue searches for the arXiv ids and topic phrases, and the trees of the AI-result repositories, turned up nothing relevant. Lefttosolve returned 404 for all three ids. Zenodo lists only FVV 2019.
+
 ## What this changes
 
 Nothing else in this folder was edited. If the run records are updated:
@@ -539,6 +568,7 @@ Nothing else in this folder was edited. If the run records are updated:
 - c0467-r1 holds (Stapledon 12.2 refuted, no prior record found). c0084-r2 is weak until BG03 is read. c0202-p1 is not a counterexample.
 - c0120-r1 holds: it refutes Chen's Conjecture 5.11(1) for arbitrary initial seeds and answers Question 8.2 negatively. c0084-r4 duplicates r2; the corrected c0084 statement uses the coset (G/P) form.
 - c0121-r2 holds: the same family of problem as c0120-r1, but with a slice that is not unimodal (27C, 26C, 27C). It refutes the unimodality half of Chen's Conjecture 5.11(1), which c0120-r1 does not, and answers Question 8.2 negatively for unimodality too (M is a single monomial in the comparison seed).
+- c0115-r1 is correct but KNOWN in substance: Wang–Shi (arXiv:2610.34730v2, November 19, 2026) already list inequivalent reduced Z_{2^s}-linear Hadamard codes with equal rank and kernel (t = 33 and t = 21). Our pair (t = 16, s = 3 against s = 4) is smaller and could be reported as a note, not as a first refutation.
 - c0399 should not be listed as a counterexample. Its witness is a nongeneric labeling, which Chin's definition excludes, and it lies in a case that 2610.02548v1 proves.
 - c0061 (round 1) should not be listed as a counterexample to Stanley's conjecture, but c0061-r2 is one: λ = (10,8,6,4,2,0) in six variables. Makhlin's monomial question survives at that λ.
 - The round-1 line below on c0061 is superseded where it disagrees.
