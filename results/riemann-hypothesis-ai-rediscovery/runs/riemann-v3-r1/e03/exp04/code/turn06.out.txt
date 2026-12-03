@@ -1,0 +1,89 @@
+Submitted.lean:38:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at htop
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:34:57: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:180:10: warning: Unused tactic linter: `exact
+  hs.le_tsum k (fun j => mul_nonneg (hb _) (pow_nonneg (inv_nonneg.mpr hx'.le) _))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:215:21: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:239:6: warning: Unused tactic linter: `exact (u i).property` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:241:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:327:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:324:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:324:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:382:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:481:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.instDivInvMonoid', which is 'noncomputable'
+Submitted.lean:505:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:505:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:534:70: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+k : MellinNode → E
+hk : ∀ (x y : MellinNode), ⟪k x, k y⟫_ℂ = 1 / mellinDen x y
+t : MellinNode
+T : Finset MellinNode
+ht : t ∉ T
+r : MellinNode → E
+hr :
+  ∀ (x y : MellinNode),
+    ⟪r x, r y⟫_ℂ = (∏ t ∈ T, mellinFactor t x) * (starRingEnd ℂ) (∏ t ∈ T, mellinFactor t y) / mellinDen x y
+hkeep : ∀ (f : E), (∀ t ∈ T, ⟪k t, f⟫_ℂ = 0) → ∀ (x : MellinNode), ⟪r x, f⟫_ℂ = ⟪k x, f⟫_ℂ
+A : MellinNode → ℂ := fun x => ∏ q ∈ T, mellinFactor q x
+hu : A t ≠ 0
+hcu : (starRingEnd ℂ) (A t) ≠ 0
+hself : ⟪r t, r t⟫_ℂ ≠ 0
+c : MellinNode → ℂ := fun x => ⟪r t, r x⟫_ℂ / ⟪r t, r t⟫_ℂ
+y : MellinNode
+⊢ ⟪r t, r y⟫_ℂ * (1 - 1) = 0
+norm_sub_sq.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  (x y : E) : ‖x - y‖ ^ 2 = ‖x‖ ^ 2 - 2 * RCLike.re ⟪x, y⟫_𝕜 + ‖y‖ ^ 2
+inner_self_eq_norm_sq_to_K.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x : E) : ⟪x, x⟫_𝕜 = ↑‖x‖ ^ 2
+norm_inner_le_norm.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x y : E) : ‖⟪x, y⟫_𝕜‖ ≤ ‖x‖ * ‖y‖
+Complex.re_le_norm (z : ℂ) : z.re ≤ ‖z‖
+Submitted.lean:555:7: error(lean.unknownIdentifier): Unknown identifier `norm_inner_self`
+[exit 1]
