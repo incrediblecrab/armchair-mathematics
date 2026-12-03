@@ -1,0 +1,7 @@
+REPORT:
+
+**No counterexample.** At \((26,2,2)\), 15,440 of the 27,440 three-band profiles were valid. The maximum was **10,270,936 sets**, exactly the all-split product benchmark. Only the fixed choices \((m,e)=(12,0)\) and \((14,0)\) attained it, each for all ten cutpoint pairs.
+
+Of the 14,880 valid profiles that changed prefix length, the best had **10,135,372 sets**, a deficit of **135,564**. One attaining profile uses \((12,0)\) through rank 15 and \((13,0)\) thereafter (cutpoints 11 and 15). Against the size-12 product, it gained at no rank and lost exactly 113,256 sets at rank 16, 20,592 at rank 17, and 1,716 at rank 18. The fixed size-14 maximizer, by contrast, lost respectively \(792, 8{,}580, 41{,}184, 113{,}256, 188{,}760, 169{,}884\) sets at ranks \(7\) through \(12\), and gained exactly those counts at the reflected ranks \(19\) through \(14\); all other ranks tied.
+
+**Compatibility was decisive.** For all 11,026 nonempty layer pairs, including self-pairs, the computation minimized \(\sum_i\max(0,u_i+v_i-d_i)\) over the allowed cell occupancies and compared it with \(\max(2,k+\ell-24)\). All 516 profiles whose raw counts exceeded the benchmark failed. For example, the raw leader had 11,762,920 sets, but it contains both \(\{1,\ldots,6\}\) and \(\{6,\ldots,18\}\), whose intersection is just \(\{6\}\). This rules out the specified rank-dependent prefix hypothesis, not other families at \(n=26\) or the conjecture generally.
