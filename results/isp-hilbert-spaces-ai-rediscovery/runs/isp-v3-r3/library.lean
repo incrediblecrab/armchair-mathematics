@@ -101,3 +101,215 @@ theorem P_iff_exists_noncyclic :
     exact (exists_invariant_iff_exists_noncyclic T).mp (h H hdim T)
   · intro h H _ _ _ _ hdim T
     exact (exists_invariant_iff_exists_noncyclic T).mpr (h H hdim T)
+
+-- from e02/library/l00
+theorem orbitClosure_linear_seed_eq_closed_range
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T : H →L[ℂ] H) (u : H) (hu : orbitClosure T u = ⊤) (c : ℂ) :
+    orbitClosure T (T u - c • u) =
+      (LinearMap.range (T.toLinearMap - c • LinearMap.id)).topologicalClosure := by
+  let A : H →L[ℂ] H := T - c • ContinuousLinearMap.id ℂ H
+  have hcomm (v : H) : A (T v) = T (A v) := by
+    change T (T v) - c • T v = T (T v - c • v)
+    simp
+  change orbitClosure T (A u) = (LinearMap.range A.toLinearMap).topologicalClosure
+  apply le_antisymm
+  · apply orbitClosure_le_of_iterates_mem
+    · exact isClosed_closure
+    · intro n
+      change ((T : H → H)^[n]) (A u) ∈ closure (LinearMap.range A.toLinearMap : Set H)
+      apply subset_closure
+      change ∃ v : H, A v = ((T : H → H)^[n]) (A u)
+      induction n with
+      | zero => exact ⟨u, rfl⟩
+      | succ n ih =>
+        obtain ⟨v, hv⟩ := ih
+        exact ⟨T v, by rw [hcomm, hv, Function.iterate_succ_apply']⟩
+  · let M := orbitClosure T (A u)
+    have hpre : orbitClosure T u ≤ M.comap A.toLinearMap := by
+      apply orbitClosure_le_of_invariant
+      · exact (orbitClosure_closed T (A u)).preimage A.continuous
+      · intro v hv
+        change A (T v) ∈ M
+        rw [hcomm]
+        exact orbitClosure_invariant T (A u) hv
+      · exact iterate_mem_orbitClosure T (A u) 0
+    rw [hu] at hpre
+    change closure (LinearMap.range A.toLinearMap : Set H) ⊆ (M : Set H)
+    refine closure_minimal ?_ (orbitClosure_closed T (A u))
+    rintro y ⟨v, rfl⟩
+    exact hpre (show v ∈ (⊤ : Submodule ℂ H) from trivial)
+
+-- from e02/library/l01
+theorem least_norm_interpolant
+    {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (k : E) (hk : k ≠ 0) :
+    IsLeast {r : ℝ | ∃ v : E, inner ℂ k v = 1 ∧ ‖v‖ = r} ‖k‖⁻¹ := by
+  have hp : 0 < ‖k‖ := norm_pos_iff.mpr hk
+  have hkk : inner ℂ k k ≠ 0 := by simpa using hk
+  constructor
+  · refine ⟨(inner ℂ k k)⁻¹ • k, ?_, ?_⟩
+    · rw [inner_smul_right, inv_mul_cancel₀ hkk]
+    · rw [norm_smul, norm_inv, inner_self_eq_norm_sq_to_K]
+      simp [sq, hp.ne']
+  · rintro r ⟨v, hv, rfl⟩
+    have h : ‖inner ℂ k v‖ ≤ ‖k‖ * ‖v‖ := norm_inner_le_norm k v
+    rw [hv, norm_one] at h
+    rw [← one_div, div_le_iff₀ hp]
+    simpa [mul_comm] using h
+
+-- from e02/library/l02
+theorem least_norm_onb_interpolant
+    {E ι : Type} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [CompleteSpace E] (e : OrthonormalBasis ι ℂ E)
+    (L : E →L[ℂ] ℂ) (hL : L ≠ 0) :
+    IsLeast {r : ℝ | ∃ v : E, L v = 1 ∧ ‖v‖ = r}
+      (Real.sqrt (∑ i, ‖L (e i)‖ ^ 2))⁻¹ := by
+  let k := (InnerProductSpace.toDual ℂ E).symm L
+  have hLk : (InnerProductSpace.toDual ℂ E) k = L :=
+    (InnerProductSpace.toDual ℂ E).apply_symm_apply L
+  have hrepr (v : E) : inner ℂ k v = L v := by
+    change ((InnerProductSpace.toDual ℂ E) k) v = L v
+    rw [hLk]
+  have hk : k ≠ 0 := by
+    intro hz
+    exact hL (by simpa [hz] using hLk.symm)
+  have hnorm : ‖k‖ = Real.sqrt (∑ i, ‖L (e i)‖ ^ 2) := calc
+    ‖k‖ = ‖e.repr k‖ := (e.repr.norm_map k).symm
+    _ = _ := by
+      rw [EuclideanSpace.norm_eq]
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [e.repr_apply_apply, ← hrepr, norm_inner_symm]
+  simpa only [hrepr, hnorm] using least_norm_interpolant k hk
+
+-- from e02/library/l05
+theorem chebyshev_seed_screen_growth
+    (c : ℂ) (p : ℕ → ℂ) (h0 : p 0 = 1) (h1 : p 1 = c)
+    (hr : ∀ j, p (j + 2) = c * p (j + 1) - p j) (N : ℕ) :
+    (N : ℝ) ≤ 2 * ∑ j ∈ Finset.range (N + 2), ‖p j‖ ^ 2 := by
+  have hdet (j : ℕ) : p (j + 1) ^ 2 - p j * p (j + 2) = 1 := by
+    induction j with
+    | zero =>
+      rw [hr 0]
+      norm_num [h0, h1] <;> ring
+    | succ j ih =>
+      calc
+        _ = p (j + 1) ^ 2 - p j * p (j + 2) := by
+          rw [hr (j + 1), hr j]
+          ring
+        _ = 1 := ih
+  have hlocal (j : ℕ) :
+      2 ≤ ‖p j‖ ^ 2 + 2 * ‖p (j + 1)‖ ^ 2 + ‖p (j + 2)‖ ^ 2 := by
+    have h := norm_sub_le (p (j + 1) ^ 2) (p j * p (j + 2))
+    rw [hdet j, norm_one, norm_pow, norm_mul] at h
+    nlinarith [sq_nonneg (‖p j‖ - ‖p (j + 2)‖)]
+  have hsum (n : ℕ) :
+      2 * (n : ℝ) + ‖p n‖ ^ 2 + 3 * ‖p (n + 1)‖ ^ 2 ≤
+        4 * ∑ j ∈ Finset.range (n + 2), ‖p j‖ ^ 2 := by
+    induction n with
+    | zero =>
+      norm_num [Finset.sum_range_succ, h0, h1] <;> nlinarith [sq_nonneg ‖c‖]
+    | succ n ih =>
+      rw [show n.succ + 2 = (n + 2) + 1 by omega, Finset.sum_range_succ]
+      push_cast
+      linarith [hlocal n]
+  linarith [hsum N, sq_nonneg ‖p N‖, sq_nonneg ‖p (N + 1)‖]
+
+-- from e02/library/l06
+theorem normalized_annihilator_of_notMem
+    {H : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    (M : Submodule ℂ H) (hM : IsClosed (M : Set H)) (u : H) (hu : u ∉ M) :
+    ∃ f : H →L[ℂ] ℂ, f u = 1 ∧ M ≤ LinearMap.ker f.toLinearMap := by
+  let _ : IsClosed (M : Set H) := hM
+  have hq : M.mkQL u ≠ 0 := fun h => hu ((Submodule.Quotient.mk_eq_zero M).mp h)
+  have hn : ‖M.mkQL u‖ ≠ 0 := (norm_pos_iff.mpr hq).ne'
+  obtain ⟨g, _, hg⟩ := exists_dual_vector ℂ (M.mkQL u) hn
+  have hgu : g (M.mkQL u) ≠ 0 := by
+    rw [hg]
+    change ((‖M.mkQL u‖ : ℝ) : ℂ) ≠ 0
+    exact fun h => hn (congrArg Complex.re h)
+  refine ⟨(g (M.mkQL u))⁻¹ • (g.comp M.mkQL), ?_, ?_⟩
+  · change (g (M.mkQL u))⁻¹ * g (M.mkQL u) = 1
+    exact inv_mul_cancel₀ hgu
+  · intro v hv
+    have hz : M.mkQL v = 0 := (Submodule.Quotient.mk_eq_zero M).mpr hv
+    change (g (M.mkQL u))⁻¹ * g (M.mkQL v) = 0
+    rw [hz, map_zero, mul_zero]
+
+-- from e02/library/l07
+theorem linear_seed_eq_eigenfunctional_ker
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T : H →L[ℂ] H) (u : H) (hu : orbitClosure T u = ⊤) (c : ℂ)
+    (f : H →L[ℂ] ℂ) (hfu : f u = 1) (hf : ∀ v : H, f (T v) = c * f v) :
+    orbitClosure T (T u - c • u) = LinearMap.ker f.toLinearMap := by
+  let M := orbitClosure T (T u - c • u)
+  have hx : T u - c • u ∈ M := iterate_mem_orbitClosure T _ 0
+  have hi (v : H) (hv : v ∈ M) : T v ∈ M := orbitClosure_invariant T _ hv
+  change M = LinearMap.ker f.toLinearMap
+  apply le_antisymm
+  · apply orbitClosure_le_of_invariant
+    · exact f.isClosed_ker
+    · intro v hv
+      change f v = 0 at hv
+      change f (T v) = 0
+      rw [hf, hv, mul_zero]
+    · change f (T u - c • u) = 0
+      simp [hf]
+  · let B : H →L[ℂ] H := ContinuousLinearMap.id ℂ H - f.smulRight u
+    have hpre : orbitClosure T u ≤ M.comap B.toLinearMap := by
+      apply orbitClosure_le_of_invariant
+      · exact (orbitClosure_closed T _).preimage B.continuous
+      · intro v hv
+        change v - f v • u ∈ M at hv
+        change T v - f (T v) • u ∈ M
+        simpa [hf, smul_sub, smul_smul, mul_comm (f v) c] using
+          M.add_mem (hi _ hv) (M.smul_mem (f v) hx)
+      · change u - f u • u ∈ M
+        simp [hfu]
+    rw [hu] at hpre
+    intro v hv
+    change f v = 0 at hv
+    have h : v - f v • u ∈ M := hpre (show v ∈ (⊤ : Submodule ℂ H) from trivial)
+    simpa [hv] using h
+
+-- from e02/library/l08
+theorem proper_linear_seed_iff_normalized_eigenfunctional
+    {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (T : H →L[ℂ] H) (u : H) (hu : orbitClosure T u = ⊤) (c : ℂ) :
+    orbitClosure T (T u - c • u) ≠ ⊤ ↔
+      ∃ f : H →L[ℂ] ℂ, f u = 1 ∧ ∀ v : H, f (T v) = c * f v := by
+  let M := orbitClosure T (T u - c • u)
+  let A : H →L[ℂ] H := T - c • ContinuousLinearMap.id ℂ H
+  have hcomm (v : H) : A (T v) = T (A v) := by
+    change T (T v) - c • T v = T (T v - c • v)
+    simp
+  constructor
+  · intro hp
+    have huM : u ∉ M := by
+      intro hx
+      have h := orbitClosure_le_of_invariant T u M (orbitClosure_closed T _)
+        (fun v hv => orbitClosure_invariant T _ hv) hx
+      rw [hu] at h
+      exact hp (le_antisymm le_top h)
+    obtain ⟨f, hfu, hfM⟩ :=
+      normalized_annihilator_of_notMem M (orbitClosure_closed T _) u huM
+    have hpre : orbitClosure T u ≤ M.comap A.toLinearMap := by
+      apply orbitClosure_le_of_invariant
+      · exact (orbitClosure_closed T _).preimage A.continuous
+      · intro v hv
+        change A (T v) ∈ M
+        rw [hcomm]
+        exact orbitClosure_invariant T _ hv
+      · exact iterate_mem_orbitClosure T (T u - c • u) 0
+    rw [hu] at hpre
+    refine ⟨f, hfu, fun v => ?_⟩
+    have hv : A v ∈ M := hpre (show v ∈ (⊤ : Submodule ℂ H) from trivial)
+    have hz : f (T v - c • v) = 0 := hfM hv
+    simpa [sub_eq_zero] using hz
+  · rintro ⟨f, hfu, hf⟩
+    rw [linear_seed_eq_eigenfunctional_ker T u hu c f hfu hf]
+    intro heq
+    have hv : u ∈ LinearMap.ker f.toLinearMap := by rw [heq]; trivial
+    exact one_ne_zero (hfu.symm.trans hv)
