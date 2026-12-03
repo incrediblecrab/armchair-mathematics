@@ -1,8 +1,19 @@
-# A cluster monomial of type A₇ that is not log-concave
+# Cluster monomials of type A₇ that are not log-concave and not unimodal
 
-**Witness:** Type A₇: the decagon with initial triangulation (a, b, c, d, e, f, z) = (p₀₄, p₁₃, p₁₄, p₆₈, p₀₆, p₀₈, p₀₅), boundary edges 1, coefficient-free. The cluster monomial M = p₂₉ · p₃₇¹⁴ (the diagonals 29 and 37 do not cross) has the coordinate slice [a⁻⁶ b⁷ c⁻⁸ d⁻¹⁴ e¹³ f⁰] M = 189189 z⁻⁹ + 93522 z⁻⁸ + 48048 z⁻⁷. Since 93522² − 189189 · 48048 = −343,788,588 < 0, M is not log-concave in this initial seed.
+**Witness:** Type A₇: a decagon, boundary edges 1, coefficient-free.
+- **Not log-concave.** In the initial triangulation (a, b, c, d, e, f, z) = (p₀₄, p₁₃, p₁₄, p₆₈, p₀₆, p₀₈, p₀₅), the cluster monomial M = p₂₉ · p₃₇¹⁴ has the coordinate slice [a⁻⁶ b⁷ c⁻⁸ d⁻¹⁴ e¹³ f⁰] M = 189189 z⁻⁹ + 93522 z⁻⁸ + 48048 z⁻⁷. Since 93522² − 189189 · 48048 = −343,788,588 < 0, M is not log-concave in this initial seed.
+- **Not unimodal, and seed-dependent.** In the initial triangulation (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉), the cluster monomial M₂ = p₃₆ · p₁₈¹⁹ has the slice [a⁻¹¹ b⁸ c⁻⁹ d⁴ e⁻¹⁹ f³] M₂ = C(27 z⁻⁹ + 26 z⁻⁸ + 27 z⁻⁷), with C = 5,370,856,920 and zeros on both sides. It falls and then rises, so it is neither unimodal nor log-concave.
+  - The seed {13, 36, 68, 18, 16, 35, 08} belongs to the same cluster algebra.
+  - In it, M₂ is the single monomial x₃₆ x₁₈¹⁹, which is log-concave and unimodal.
 
-**In plain words:** A cluster algebra is built from an initial list of variables by repeatedly replacing one variable with a ratio of two monomials. Every variable produced this way is a Laurent polynomial in the initial ones, with positive coefficients. In type A, the variables correspond to the diagonals of a polygon. A cluster monomial is a product of powers of variables that can appear together. Zhichao Chen conjectured that for type A_n with n ≥ 4, every cluster monomial is log-concave along each coordinate: in each row of its coefficients, the square of every entry is at least the product of its two neighbours. Unimodality was part of the same conjecture. In a decagon (type A₇), with a non-fan initial triangulation, the monomial p₂₉ · p₃₇¹⁴ has a row 189189, 93522, 48048, and 93522² is smaller than 189189 · 48048. Lean checks this in full, from the definition of a cluster algebra by mutation.
+**In plain words:** A cluster algebra is built from an initial list of variables by repeatedly replacing one variable with a ratio of two monomials. Every variable produced this way is a Laurent polynomial in the initial ones, with positive coefficients. In type A, the variables correspond to the diagonals of a polygon. A cluster monomial is a product of powers of variables that can appear together.
+
+Zhichao Chen conjectured that for type A_n with n ≥ 4, every cluster monomial is log-concave and unimodal along each coordinate, whichever cluster is chosen as initial cluster. Log-concave means the square of every coefficient is at least the product of its two neighbours; unimodal means each row rises and then falls. He also conjectured that these properties do not depend on the initial cluster. In a decagon (type A₇) all three claims fail:
+- p₂₉ · p₃₇¹⁴ has a row 189189, 93522, 48048, which is not log-concave.
+- p₃₆ · p₁₈¹⁹ has a row proportional to 27, 26, 27, which dips in the middle, so it is not unimodal.
+- That same monomial is a single term, hence log-concave and unimodal, when another cluster of the same algebra is chosen as initial cluster.
+
+Lean checks all of this in full, from the definition of a cluster algebra by mutation.
 
 ## The statement
 
@@ -22,6 +33,10 @@
 - §2.2 defines type A_n as mutation-equivalence to the exchange matrix of a path.
 - Its Theorem 1.3 proves log-concavity in fan coordinates.
 - On rendered page 23 it says "A positive answer to Question 8.2, together with Theorem 1.3, would prove part (1) of Conjecture 1.1 for every initial seed". So the conjecture is meant for every initial seed.
+- Rendered page 3: "Conjecture 1.1 ([CHS26, Conjecture 5.5], [Che26, Conjecture 5.11]). Let n ≥ 4. (1) Cluster monomials of type A_n are log-concave and unimodal. (2) For each cluster monomial of type A_n, these properties are independent of the choice of the initial seed."
+- Rendered page 23, Question 8.2: "Let n ≥ 4 and M be an arbitrary cluster monomial of type A_n. Are log-concavity and unimodality of its Laurent expansion independent of the choice of initial seed?" The same page explains what is compared: "we fix a cluster monomial M and compare its Laurent expansions in different initial clusters of the same algebra."
+- Rendered page 9, Definition 3.7: "We call f unimodal if, for every nonzero coordinate slice a = {a_q}_{q∈ℤ}, we can choose an integer q₀ such that a_q ≤ a_{q+1} (q < q₀), a_q ≥ a_{q+1} (q ≥ q₀). Note that we choose q₀ after fixing the other exponents. Thus, different slices may have different modes."
+- In 2601.21496v4, (3.3) on page 8 states unimodality with the quantifier "there exists l_j ⩽ k_j ⩽ n_j" placed before "for any i₁, …, i_{j−1}, i_{j+1}, …, i_m". That could be read as one mode per direction, which is stronger. The slice of M₂ has no mode at all, so it fails under either reading.
 - Conjecture 3.10 of 2601.21496, credited to Chen, Huang and Sun ([CHS24], Conjecture 5.5), is the earlier log-concavity conjecture for n ≥ 3.
 - Version 1 of 2610.09312 (October 7, 2026, page 3) said "Thus, Theorem 1.3 proves the conjecture in [CHS26, Conjecture 5.5] and part (1) of Conjecture 1.1 for fan initial triangulations". Version 3 (November 11, 2026) drops the claim about [CHS26, Conjecture 5.5] and keeps only part (1) for fan initial triangulations.
 
@@ -35,12 +50,24 @@
   - in the slice above, a² < (left)(right) at z⁻⁸.
 - **Further violations.** M has 127 coordinate violations in all.
 - **The same M in a fan seed.** In the fan triangulation at vertex 0, M is log-concave. As Chen's Theorem 1.3 predicts, its expansion there has only 2,856 terms, and every coordinate slice has at most two nonzero terms.
-- **Seed independence.** Log-concavity of a cluster monomial depends on the initial seed, so Conjecture 5.11(2) also fails, and the citing paper's Question 8.2 has a negative answer.
-- **Unimodality is not refuted.** The exhibited slice 189189, 93522, 48048 is unimodal.
+- **The slice of M is unimodal.** 189189, 93522, 48048 is decreasing, so this witness refutes only log-concavity.
+
+**The second witness, M₂ = p₃₆ · p₁₈¹⁹ (run c0121-r2).**
+- **The failing seed.** Take the triangulation (a, b, c, z, d, e, f) = (p₀₂, p₂₄, p₀₄, p₀₅, p₅₇, p₇₉, p₅₉), with exchange matrix B_fail. It is not a fan: no vertex lies on all seven diagonals. Two mutations, at a and d, take B_fail to the exchange matrix of a path.
+- **The comparison seed.** Mutating at 0, 1, 2, 0, 5, 4, 6, 3, 5, 2 reaches (p₃₅, p₁₃, p₃₆, p₁₈, p₆₈, p₁₆, p₀₈), with exchange matrix B_comp, so M₂ = x₂ x₃¹⁹ is a cluster monomial. Mutating back along the reversed sequence returns to the failing seed. So both seeds belong to one cluster algebra.
+- **The failing slice.** In the failing seed, p₁₈ and p₃₆ have 11 terms each, and M₂ has 1,050,198 terms. The slice in z at a⁻¹¹ b⁸ c⁻⁹ d⁴ e⁻¹⁹ f³ is 0, 27C, 26C, 27C, 0 (C = 5,370,856,920).
+  - At z⁻⁸, (26C)² − (27C)(27C) = −53C² < 0.
+  - The slice strictly falls and then strictly rises, so no q₀ satisfies Definition 3.7.
+  - Exactly 3 of M₂'s coordinate slices in this seed are not unimodal, all in direction z.
+- **The comparison slice.** In the comparison seed, M₂ is the single monomial x₂ x₃¹⁹. Every nonzero slice has one term, so it is log-concave and unimodal.
+- **What this refutes.**
+  - The unimodality half of Conjecture 5.11(1) (Conjecture 1.1(1)), which the first witness leaves open.
+  - Conjecture 5.11(2) (Conjecture 1.1(2), Question 8.2), for log-concavity and for unimodality separately.
+  - The first witness already showed seed dependence for log-concavity, but only by computation in a fan seed. Here it is proved in Lean.
 
 ## How it was checked
 
-`src/final_check.py` uses only the Python standard library. It runs in about 8 seconds within the 300-second sandbox on GitHub Actions.
+`src/final_check.py` uses only the Python standard library. It runs in about 50 seconds within the 300-second sandbox on GitHub Actions.
 
 - **Route A (polygon model).** It computes all 35 diagonals from the initial triangulation by Ptolemy flips with exact Laurent division, and the full product M. That gives the slice, 342,804 terms and 127 violations.
 - **Route B (seed mutation, no polygon).** It mutates (x, B₀) at 2, 0, 1, 6, 4, 2, 3, 5 with the Fomin–Zelevinsky formulas, and checks at every step that new × old equals the exchange binomial. The results agree with route A. The three slice coefficients are recomputed by enumerating the multiplicities of the 12 terms of p₃₇ (multinomial counts), without forming the product.
@@ -54,7 +81,13 @@
   - Deleting one interior coefficient of M adds a violation that the checker reports.
   - With the middle value raised to 95343 (above √(189189 · 48048) ≈ 95342.3), the slice would be log-concave.
 
-Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
+- **The second witness.**
+  - *Route A.* It computes all 35 diagonals from the failing seed by Ptolemy flips. Then it forms the full product M₂ (1,050,198 terms), which gives the slice 0, 27C, 26C, 27C, 0. Of the coordinate slices, exactly 3 are not unimodal, all in direction z.
+  - *Route B.* Seed mutation from the failing seed along 0, 1, 2, 0, 5, 4, 6, 3, 5, 2 reaches the comparison seed, with x₂ = p₃₆ and x₃ = p₁₈. From the comparison seed the reversed sequence returns to the failing seed, with the same matrix. The three slice values are recomputed by multinomial enumeration over the terms of p₁₈.
+  - *The comparison seed.* There M₂ is the single monomial x₂ x₃¹⁹.
+  - *Planted sequences.* The unimodality test rejects (2, 1, 2) and (1, 0, 1), and accepts (1, 3, 3, 2) and (5).
+
+Gate output on GitHub Actions: 19 of 19 checks passed on December 2, 2026, and 30 of 30 with the second witness on December 3, 2026.
 
 ## Lean
 
@@ -68,7 +101,7 @@ Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
 - `clusterMonomial B l a` is ∏ y_i^{a_i} for the cluster y reached along l.
 - `IsLaurentExpansion` says M = Σ_α c_α x^α, with c finitely supported on ℤⁿ.
 - `LogConcave` is Definition 3.1.
-- `Conjecture511 U` says: for every n ≥ 4, every skew-symmetric B of type A_n, and every cluster monomial, the monomial is log-concave and satisfies `U`. Here `U` is any predicate standing for unimodality.
+- `Conjecture511 U` says: for every n ≥ 4, every skew-symmetric B of type A_n, and every cluster monomial, the monomial is log-concave and satisfies `U`. `not_conjecture511` refutes it for every `U`. `Conjecture511U` is the instance with `U` = unimodality (Definition 3.7), which `not_conjecture511U` refutes through unimodality alone.
 
 **The proof.**
 - `ChenCluster/Laurent.lean` is a library of Laurent polynomials as lists, with exponents as lists of seven integers. It proves that `ev` into ℱ respects products and powers, and that lists with equal coefficients have equal value. A list with positive coefficients is nonzero in ℱ, by clearing denominators and evaluating at 1. The coefficient of a product is a convolution, and the truncated power `truncPow` is exact inside its boxes (`truncPow_spec`).
@@ -81,7 +114,23 @@ Gate output on GitHub Actions (December 2, 2026): 19 of 19 checks passed.
   - `typeA_B0`: one mutation of B₀, at 3, gives a path.
   - `not_conjecture511`: `¬ Conjecture511 U` for every `U`.
 
-No `native_decide`, `sorry` or new axiom is used. `ChenCluster/Audit.lean` fails the build otherwise. Its output on GitHub Actions (December 2, 2026), compiling the five modules as one file in the repository's Lean sandbox:
+**The second witness and seed dependence (December 3, 2026).**
+- `ChenCluster/Unimodal.lean` defines `Unimodal` (Definition 3.7: every nonzero coordinate slice has a mode q₀, chosen per slice) and `LaurentUnimodal`. It sets `Conjecture511U := Conjecture511 (fun _ M => LaurentUnimodal M)`, so unimodality is no longer an arbitrary predicate. It also proves that a slice that falls and then rises has no mode (`not_unimodal_of_dip`), and that a single Laurent monomial is log-concave and unimodal.
+- `ChenCluster/SeedStatement.lean` defines Laurent expansions in an arbitrary cluster y (`IsExpansionIn`), with `LogConcaveIn` and `UnimodalIn`. For the initial cluster these are `LaurentLogConcave` and `LaurentUnimodal` (`logConcaveIn_initCluster`, by `Iff.rfl`). `SeedIndependence` is Conjecture 5.11(2): for every n ≥ 4, every skew-symmetric B of type A_n, every cluster monomial and every seed reached from (x, B) by mutation, the property holds in x exactly when it holds in that seed's cluster.
+- `ChenCluster/LaurentAt.lean` evaluates Laurent lists at a cluster of nonzero elements. Its `back_step` reads an exchange relation backwards: if σ′ = μ_k(σ) and the variables of σ′ are known in y-coordinates, a certified list gives σ_k in y-coordinates.
+- `ChenCluster/TruncW.lean` is a faster exact truncation, `truncFrom`. It merges sorted lists linearly (`mergeAdd`), and keeps, at each level, only exponents within bounds on 11 linear functionals (the coordinates, b+c, a+b, a−z and a+c). It can resume from a stored list for an intermediate level, so a long power is checked in stages. `truncFrom_spec` carries exactness within the bounds from one stage to the next.
+- `ChenCluster/Witness2.lean` holds the data and proofs.
+  - *The failing seed as initial seed.* The kernel checks the ten mutations to the comparison seed (`allOKU`). It computes the truncated power p₁₈¹⁹ in five stages, against stored levels 4, 8, 12, 16 and 19 (`st1` to `st5`; at most 324 terms per level, 7 at the top), and checks that the bounds of each level follow from the one below (`pc1` to `pc5`). `ex19` makes the top level exact. It never forms the full product.
+    - `cU_at` gives the slice coefficients 27C, 26C, 27C.
+    - `not_unimodal_cU` and `not_logConcave_cU` show the slice is neither unimodal nor log-concave.
+    - `not_conjecture511U` refutes the unimodality half of Conjecture 5.11(1).
+  - *The comparison seed as initial seed.*
+    - `MS = clusterMonomial Bcomp [] aU` is x₂ x₃¹⁹. By `expansion_unique` its only Laurent expansion is the single monomial, so it is log-concave and unimodal (`logConcaveIn_comp`, `unimodalIn_comp`).
+    - The kernel checks the ten mutations to the failing seed y (`allOKS`) and that every variable along the way is a positive Laurent list, hence nonzero (`posAll_ok`).
+    - `back_chain` then reads the same exchange relations backwards. That gives x₂ and x₃ as Laurent lists in y (`L_comp`), so the expansion of MS in y is the product above (`MS_expansion_y`), and it is neither log-concave nor unimodal.
+  - `not_seedIndependence` concludes `¬ SeedIndependence`; `seed_dependence_logConcave` and `seed_dependence_unimodal` state the two properties separately.
+
+No `native_decide`, `sorry` or new axiom is used. `ChenCluster/Audit.lean` fails the build otherwise. Its output on GitHub Actions (December 3, 2026), compiling all ten modules as one file in the repository's Lean sandbox (about ten minutes):
 
 ```
 ChenCluster.run_spec depends on: [propext, Classical.choice, Quot.sound]
@@ -93,31 +142,45 @@ ChenCluster.expansion_unique depends on: [propext, Classical.choice, Quot.sound]
 ChenCluster.not_laurentLogConcave_M0 depends on: [propext, Classical.choice, Quot.sound]
 ChenCluster.typeA_B0 depends on: [propext, Classical.choice, Quot.sound]
 ChenCluster.not_conjecture511 depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.back_step depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.truncFrom_spec depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.ex19 depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.cU_at depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.not_unimodal_cU depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.not_conjecture511U depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.back_chain depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.unimodalIn_comp depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.seed_dependence_logConcave depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.seed_dependence_unimodal depends on: [propext, Classical.choice, Quot.sound]
+ChenCluster.not_seedIndependence depends on: [propext, Classical.choice, Quot.sound]
 ```
 
-Planted defects: the same file with the middle coefficient claimed as 95343 fails in the kernel, and a `sorry` theorem fails the audit (exit 1).
+Planted defects: the first five modules with the middle coefficient claimed as 95343 fail in the kernel, and a `sorry` theorem fails the audit (exit 1, December 2). On December 3, 2026 the full file was run again with two defects planted: `value2_8` claimed as 139642279921 is rejected by the kernel, and a `sorry` inside `truncFrom_spec` makes the audit fail for it and for every theorem that uses it (exit 1).
 
 **What the formal statement fixes.**
 - The initial cluster is the coordinate variables of ℱ. Any initial seed of a cluster algebra is of this form after an isomorphism of fields.
 - B ranges over all skew-symmetric matrices of type A_n.
-- The conjecture's (2) and its unimodality clause are not formalised.
+- `Conjecture511 U` takes unimodality as a parameter `U`; `Conjecture511U` fixes `U` to Definition 3.7.
+- `SeedIndependence` compares the initial seed with every seed reached from it by mutation. That is a special case of comparing two arbitrary seeds of the same algebra, so its refutation refutes (2).
 
 ## What is not claimed
 
-- **Unimodality is not refuted.** The exhibited slice is unimodal. The formal statement treats unimodality as an arbitrary predicate, so a log-concavity failure refutes the conjunction however unimodality is defined.
 - **Cluster variables.** In this seed every cluster variable, as opposed to cluster monomial, is log-concave, consistent with Chen–Huang–Sun's theorem.
 - **Smaller witnesses.** An exploratory search found no failing monomial u^a v^b in type A₄ up to total degree 12, or in type A₅ up to degree 10, over every initial triangulation up to symmetry. That search is not part of the gate. The least degree, type and seed of a failure are not known. A₆ and the other seeds of A₇ were not searched to completion.
 - This is unrefereed, and has not been seen by the author or by a specialist.
 
 ## Provenance
 
-Found autonomously by the frozen version-2 pipeline (run `targets/c0120-r1/` in `results/cited-open-conjectures/` on the `cited-open-conjectures` branch), given only the citing paper (arXiv:2610.09312v3) and the label "Conjecture 1.1(1)". There was no human correction. The run's `statement.md` is byte-identical to the base `targets/c0120/statement.md`, the statement extracted from the citing paper, and no `statement-corrected.md` exists for c0120. The result was then checked by hand.
+Both witnesses were found autonomously by the frozen version-2 pipeline, with no human correction, and then checked by hand.
 
-## Prior work checked (December 2, 2026)
+- **The second witness** comes from run `targets/c0121-r2/`, given only the citing paper (arXiv:2610.09312v3) and the label "Conjecture 1.1(2); restated as Question 8.2". Its `statement.md` is byte-identical to the base `targets/c0121/statement.md`, and no `statement-corrected.md` exists for c0121. Its hand check is the c0121-r2 section of `hand-checks.md`.
+- **The first witness:** found autonomously by the frozen version-2 pipeline (run `targets/c0120-r1/` in `results/cited-open-conjectures/` on the `cited-open-conjectures` branch), given only the citing paper (arXiv:2610.09312v3) and the label "Conjecture 1.1(1)". There was no human correction. The run's `statement.md` is byte-identical to the base `targets/c0120/statement.md`, the statement extracted from the citing paper, and no `statement-corrected.md` exists for c0120. The result was then checked by hand.
+
+## Prior work checked (December 2 and 3, 2026)
 
 - **arXiv.** 2601.21496 is at version 4, and 2610.09312 at version 3. Both state the conjecture as open.
 - **GitHub.**
-  - Issue [the-omega-institute/trureturing#34246](https://github.com/the-omega-institute/trureturing/issues/34246) ("Preregister: Chen Question 8.2 on seed independence in type A", November 25, 2026) is open. It reports probing types A₄, A₅ and A₆ up to total monomial degree 4, with "no seed disagreement". Our witness is in type A₇ at degree 15.
+  - Issue [the-omega-institute/trureturing#34246](https://github.com/the-omega-institute/trureturing/issues/34246) ("Preregister: Chen Question 8.2 on seed independence in type A", November 25, 2026) is open. It reports probing types A₄, A₅ and A₆ up to total monomial degree 4, with "no seed disagreement". Our witnesses are in type A₇, at degrees 15 and 20. On December 3, 2026 it was still open, with three comments, the last on November 25.
   - The hand check searched issues and code in open-math-agents, 1337isnot1337/solved-conjectures, sparklesviii23, kolinhuang0427, s66lem, Javiops/conjeturas-resultados and mxym/math, and found nothing.
 - **lefttosolve.** lefttosolve.com returns 404 for both papers.
 - **Zenodo and DataCite** list only the two papers.
@@ -126,4 +189,4 @@ Found autonomously by the frozen version-2 pipeline (run `targets/c0120-r1/` in 
 
 ## Credit
 
-Conjecture 5.11 and the definitions are due to Zhichao Chen; the earlier conjecture for n ≥ 3 is Chen, Huang and Sun's. The witness was found by an automated search and checked by hand; not refereed.
+Conjecture 5.11 and the definitions are due to Zhichao Chen; the earlier conjecture for n ≥ 3 is Chen, Huang and Sun's. Both witnesses were found by an automated search and checked by hand; not refereed. The modules added on December 3, 2026 were written with Claude Opus 5.5.

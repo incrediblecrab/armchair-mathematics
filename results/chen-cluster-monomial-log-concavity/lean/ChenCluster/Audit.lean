@@ -1,4 +1,5 @@
 import ChenCluster.Disproof
+import ChenCluster.Witness2
 
 /-!
 # Axiom audit
@@ -33,3 +34,14 @@ end AxiomAudit
 #assert_standard_axioms ChenCluster.not_laurentLogConcave_M0
 #assert_standard_axioms ChenCluster.typeA_B0
 #assert_standard_axioms ChenCluster.not_conjecture511
+#assert_standard_axioms ChenCluster.back_step
+#assert_standard_axioms ChenCluster.truncFrom_spec
+#assert_standard_axioms ChenCluster.ex19
+#assert_standard_axioms ChenCluster.cU_at
+#assert_standard_axioms ChenCluster.not_unimodal_cU
+#assert_standard_axioms ChenCluster.not_conjecture511U
+#assert_standard_axioms ChenCluster.back_chain
+#assert_standard_axioms ChenCluster.unimodalIn_comp
+#assert_standard_axioms ChenCluster.seed_dependence_logConcave
+#assert_standard_axioms ChenCluster.seed_dependence_unimodal
+#assert_standard_axioms ChenCluster.not_seedIndependence
