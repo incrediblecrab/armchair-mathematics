@@ -1,0 +1,6 @@
+REPORT:
+No counterexample. For every \(b\in\mathbb Z/7\), the exact maximum over all \(4^7=16{,}384\) local-rule assignments was \(16{,}777{,}216=2^{24}\), one short of the target. This gives density \(2^{-39}=2^{-|B|}\). The proposed perturbation is ruled out within the tested rules, not for unrestricted families.
+
+I computed each nonempty placement-mask weight by descending superset subtraction from \(2^{|\bigcap_{t\in T}(D_b+t)|}\), then aggregated by active-index mask. If a pairwise-intersecting collection selects a singleton \(\{i\}\), every selected mask contains \(i\). Otherwise its weight is at most the total weight of masks of size at least two. In all **114,688** cases, that total was no greater than the largest index-star weight. Its maximum across the search was **9,306,112**.
+
+For each \(b\), all 16,383 assignments with at least one specified height attained \(2^{24}\). An explicit tie uses rules \((0,0,0,0,0,0,0)\) and selects exactly the masks containing index \(0\): the accepted holes are precisely the subsets of \(D_b\). The all-majority optimum was **9,328** for \(b\in\{0,1,3\}\) and **8,816** otherwise. The uniform-height Fano collection itself fell from **16,777,216** before the move to **2,883,584** after it for every \(b\).

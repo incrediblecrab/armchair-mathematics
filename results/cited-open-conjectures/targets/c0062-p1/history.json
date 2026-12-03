@@ -68,5 +68,31 @@
   "reason": "The first upper-edge overlap has an exact worst case: at deficit k+s with 0\u2264s<k, only k=s+1 needs testing. This can rule out the whole band for a fixed r or produce an explicit counterexample.",
   "confirmed": false,
   "sandbox_runs": 26
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "One three-variable computation can test all 19 three-row sources of size 15 against all 176 targets for every k. Unlike another upper-edge test, it covers every coefficient and reuses the certified two-row block.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Test sources of width at most three, rather than adding one more degree to the three-row search. A determinant shift reduces every such pair to a three-variable calculation with a two-row input. Each reduced pair also tests an infinite family: restoring the shift multiplies the normalized coefficient only by positive t-integers.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At degree 15, every four-row source has width at least four, so none of the 27 sources is covered by either completed block. Three new coefficient extractions suffice to test all 27 against all 176 targets for every k.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 14,
+  "action": "stop",
+  "reason": "No counterexample was found. For every k\u22651, the exact tests found no negative coefficient in any of the 9,504 degree-15 pairs with at most four source rows. A separate test found none for sources of size at most 20 with at most three columns. This evidence favors Conjecture 1.5 but does not prove it: even at degree 15, sources with at least five rows and four columns remain outside those two checks."
  }
 ]

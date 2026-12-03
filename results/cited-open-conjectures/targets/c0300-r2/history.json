@@ -19,5 +19,38 @@
   "reason": "A short path can expose a port obstruction without finding a second tight patch. Its feasibility depends on one exact probability, and the test still works when the independence bound has slack.",
   "confirmed": false,
   "sandbox_runs": 15
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A pentagon needs expected independent-set size at least 15/8 but can contribute at most 2. That leaves only 1/8 of slack and tests correlations among five ports that the two-port searches did not measure.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The previous joins kept the tight patches disjoint. Overlapping tight patches must agree on the entire distribution of their shared vertices, not just on each vertex\u2019s 3/8 marginal. That gives an exact compatibility test even when the union has slack in the independence bound.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Check HT06 directly. The searches support the fractional bound in the tested families, but even a graph with \u03c7_f > 8/3 would not refute the claim that Heckman and Thomas conjectured otherwise.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 7,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the statement as written. The citing paper attributes both the independence theorem and the fractional conjecture to HT06, though the primary text was not independently verified. Several tested graphs attain \u03c7_f = 8/3 exactly; none yielded weights with 8\u03b1_w < 3w(V). These results do not prove the fractional bound, and a graph violating it would refute the conjecture, not the claim that it was made.",
+  "confirmed": false,
+  "sandbox_runs": 23
+ },
+ {
+  "epoch": 8,
+  "action": "stop",
+  "reason": "No counterexample emerged. The 8-cycle with chords 04 and 15 attains equality: the chords block both alternating 4-sets, and the eight translates of {0,2,5} cover each vertex exactly three times, so \u03b1=3 and \u03c7_f=8/3. The citing paper supports the attribution, though HT06 was not independently checked. A graph with \u03c7_f>8/3 would refute the conjecture, not the statement that Heckman and Thomas made it."
  }
 ]

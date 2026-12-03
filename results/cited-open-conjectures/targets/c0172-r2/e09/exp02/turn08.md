@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists in the tested hub family.** Every simple disk obtained by cycling three or more of the specified sectors admits a coloring satisfying Conjecture 1.4, for **every** independent choice of marked faces. This covers arbitrary compatible mixtures of spoke-length pairs \((3,3),(3,4),(4,3)\) from the two published shores. It does not settle the conjecture for other near-triangulations.
+
+With the published markings, exactly one initial spoke word survived, up to color renaming, in **62 of 272** equal-spoke triples. For alternating quadruples, exactly one survived in **10 of 89** cases rooted on a short spoke and **14 of 89** rooted on a long spoke. None had zero returns.
+
+The all-length computation used 16 directed sector geometries. For each, it retained spoke-word and neighbor-mask guarantees valid for every marking. Closure required the *entire* initial word to match in one labeled palette. The test unioned the two incident masks at each nonhub spoke vertex and all incident masks at the hub before checking the neighborhood bound. The transfer reached a fixed point after **1,552 prefix extensions**: all **154** undominated closures had a return. The deepest generated prefix had length 11; this was exhaustion, not a length cutoff.
+
+**Rebuildable one-return example:** Take three left shores, each guarding all listed faces except `089` and `789`. Their incoming and outgoing spokes, written hub-first, are respectively `3456 → 3210`, `3210 → 3456`, and `4321 → 4567`. Identify each outgoing spoke pointwise with the next incoming spoke, cyclically. The resulting 40-vertex disk has unique normalized initial word `0121`. A valid coloring on local vertices `0`–`9` is `1020121203`, `1020313203`, `2313012110`, respectively; give each guard the color missing from its face. Thus even this single return is a genuine coloring, not an artifact of the transfer.

@@ -5,5 +5,19 @@
   "reason": "Start where the independence bound is tight. There, a fractional coloring at 8/3 must use only maximum independent sets and give every vertex marginal exactly 3/8. This makes the conjectured extension easier to test than on graphs with slack.",
   "confirmed": false,
   "sandbox_runs": 2
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "Search over all vertex weightings rather than betting on a missed edge. Suppressing degree-two paths gives a small exact feasibility test for many planar graphs, including those with slack in the independence bound.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The missed-edge search reduces to adding one cubic vertex to a tight graph. If every maximum set misses adjacent cubic vertices u,v, it must contain both other neighbors of u: otherwise a single swap puts u in a maximum set. Deleting any such forced neighbor x lowers \u03b1 by one and the slack 8\u03b1\u22123n by five. Since the slack stays nonnegative, the proposed slack-four case is impossible, and the slack-five case leaves a tight core H.",
+  "confirmed": false,
+  "sandbox_runs": 14
  }
 ]

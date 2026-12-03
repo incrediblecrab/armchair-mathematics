@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample among the 48 tops \(w=bcabcab\,sB\) in \(B_3*\langle s\rangle\), with \(s^2=e\) and \(J=\varnothing\). Across all 32,700 source–top pairs, 3,164 had zero defect at the source and positive defect somewhere above it. Of these, **3,052 had exactly two positive upward reflection neighbors, 96 had four, and 16 had six**. Degrees included jumps: I enumerated all downward reflection neighbors by single-letter deletions from reduced words, retaining nonreduced deletion products. Positive reachability was computed separately along covers.
+
+The protected-positive test produced **eight** distinct \((B,x)\) pairs with \(q_w(x)=0\) and every factorization neighbor of defect zero. They are exactly \(B\in\{e,b\}\), \(x\in\{c,bc,cb,bcb\}\). In every case, exactly two upward neighbors in \(K=I_A I_B\) detected positive defect. For every \(B\) of length at least two, every eligible protected source already had defect at least two.
+
+For an exact example, take \(B=b\), \(w=bcabcabsb\), \(x=bcb\), and \(z=bcabsb\), all reduced. Positions \(1,2,4\) embed \(x\) in \(z\); positions \(1,2,3,4,8,9\) embed \(z\) in \(w\). Here \(\ell(w)=d_w(x)=9\) and \(d_w(z)=10\). The complete upward star of \(x\) has degree **10** at `bacb` and `bcbc`, and degree **9** at `abcb`, `bcba`, `bcbs`, and `bcsb`. Thus both neighbors containing `s` miss the protected positive, but the two neighbors in \(K\) detect it. This exhausts the proposed family, not the general assertion.

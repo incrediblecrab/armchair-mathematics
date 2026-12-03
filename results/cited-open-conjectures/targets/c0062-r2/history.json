@@ -54,5 +54,26 @@
   "reason": "Size 15 is the first possible failure. Exhausting it for every k tests all remaining shapes, including failures that appear only at large k and would escape another fixed-k sweep.",
   "confirmed": false,
   "sandbox_runs": 29
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "Size 16 is the first possible failure. Test it exhaustively, but also test two families where the size can grow without building a larger transition matrix. This distinguishes evidence about small size from evidence about shape.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Size 16 is the first unresolved size. The evidence favors positivity, but the last round did not complete that sweep. A target-dependent cancellation makes the exact all-k test cheaper without changing any coefficient being tested.",
+  "confirmed": false,
+  "sandbox_runs": 38
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "The reported all-k certificates rule out every size through 16. Test size 17 for a smallest failure, and use bounded length and bounded width to reach larger sizes without constructing full partition matrices. The evidence favors positivity but does not settle these ranges.",
+  "confirmed": false,
+  "sandbox_runs": 41
  }
 ]

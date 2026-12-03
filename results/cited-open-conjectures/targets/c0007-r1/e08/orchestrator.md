@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (5,6), sweep columns from 25 down to 2. This gives an exact AP₆ test, not just necessary peeling constraints. At every cut, at most three unprocessed rows can be blocked, and the 88–90 edge budget allows at most two missed counting credits.",
+  "hypothesis": {
+    "idea": "Before column j, mark b if processed blue edges af,bf exist with a<b<j<f. Block c if processed blue edges af,bf,be,ce exist with a<b<c<j<e<f. For the blue row set S of column j, reject exactly when S meets a blocked row: that edge completes the AP₆ in order a,f,b,e,c,j. Then mark every row of S except its minimum, and block every row of S larger than its least previously marked member, if one exists. Use the marks from before the update.",
+    "why": "If d₁<⋯<d_q<j are blocked, each d_i must be red to every vertex in (d_i,j]. Thus d₁,…,d_q,j form a red clique, so q≤3. Moreover (d_i,j] must avoid a red K_{5−i}, giving j−d₁≤18, j−d₂≤12 and j−d₃≤5 whenever defined. The middle bound follows because a triangle-free red graph on 13 vertices has red degree at most five to avoid a blue K₆, forcing at least 46 blue edges versus the peeling limit of 42.",
+    "compute": "Charge each blue entry, in priority order, to the column minimum; a previously unmarked nonminimum row; the least previously marked member of S; or a previously marked row now blocked. The four capacities are respectively 24 columns, 23 rows (2–24), 22 columns (3–24), and 21 rows (3–23), totalling 90. Search budgets 90, 89, 88 in that order, pruning as soon as irrevocably missed credits exceed 90 minus the budget. Enforce the blocked-row clique constraints at each cut. Return either a 25-vertex mask checked directly against all five- and six-sets, or checked exclusions covering all three budgets; only the latter refutes the formula."
+  }
+}

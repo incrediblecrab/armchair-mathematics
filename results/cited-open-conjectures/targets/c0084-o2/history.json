@@ -54,5 +54,26 @@
   "reason": "Earlier top extensions sometimes erased every detector but also erased every positive above the source. A vertex of defect at least two cannot lose all its defect when the top rises by one cover. This gives a way to search for detector loss while guaranteeing that a positive survives.",
   "confirmed": false,
   "sandbox_runs": 43
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "The top-cover search did not test sources whose detectors disappear together with a defect-one witness while a different positive survives. A direct search removes that assumption. In parallel, affine C\u2083 offers a way to test unbounded top lengths rather than extending another length cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "In (4,6,2), one top cover erased two of four detectors while leaving a positive above the source. The length-31 search used a seed filter, so it did not decide whether some other zero in those same tops lost its last detector. Test those tops directly, starting with the known near miss as a control.",
+  "confirmed": false,
+  "sandbox_runs": 47
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The affine B\u2083 search through length 41 tested only selected sources and top extensions. It could miss a zero whose last detector disappears while a different positive survives. The unfiltered search in (4,6,2) already closed that gap through length 31.",
+  "confirmed": false,
+  "sandbox_runs": 48
  }
 ]

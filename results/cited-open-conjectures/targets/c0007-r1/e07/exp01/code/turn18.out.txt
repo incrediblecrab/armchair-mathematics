@@ -1,0 +1,38 @@
+/tmp/tmpghbpch3_/q.cpp: In function ‘void insertD(int, int)’:
+/tmp/tmpghbpch3_/q.cpp:34:44: error: reference to ‘sample’ is ambiguous
+   34 |         if(stages[4]==1){copy(ordr,ordr+18,sample);copy(B,B+18,sa);}
+      |                                            ^~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /tmp/tmpghbpch3_/q.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpghbpch3_/q.cpp:9:20: note:                 ‘int sample [18]’
+    9 | int B[18],ordr[18],sample[18],sa[18],Tadj[12];
+      |                    ^~~~~~
+/tmp/tmpghbpch3_/q.cpp: In function ‘int main()’:
+/tmp/tmpghbpch3_/q.cpp:78:48: error: reference to ‘sample’ is ambiguous
+   78 |             int y=0;for(int j=0;j<18;j++)if(sa[sample[i]]>>sample[j]&1)y|=1<<j;
+      |                                                ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpghbpch3_/q.cpp:9:20: note:                 ‘int sample [18]’
+    9 | int B[18],ordr[18],sample[18],sa[18],Tadj[12];
+      |                    ^~~~~~
+/tmp/tmpghbpch3_/q.cpp:78:60: error: reference to ‘sample’ is ambiguous
+   78 |             int y=0;for(int j=0;j<18;j++)if(sa[sample[i]]>>sample[j]&1)y|=1<<j;
+      |                                                            ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpghbpch3_/q.cpp:9:20: note:                 ‘int sample [18]’
+    9 | int B[18],ordr[18],sample[18],sa[18],Tadj[12];
+      |                    ^~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 129, in <module>
+    subprocess.run([cc,'-O3','-std=c++17',str(d/'q.cpp'),'-o',str(d/'q')],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', '/tmp/tmpghbpch3_/q.cpp', '-o', '/tmp/tmpghbpch3_/q']' returned non-zero exit status 1.
+[exit 1]

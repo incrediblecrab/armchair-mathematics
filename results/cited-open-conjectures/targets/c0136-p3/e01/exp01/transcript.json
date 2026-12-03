@@ -1,0 +1,13 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom fractions import Fraction as F\nfrom math import comb, factorial\n\nprimes = (5, 7, 11, 13)\nH = max(p * (p - 1) // 2 + 1 for p in primes)\nS = {1: [F(1, 24**h * factorial(h)) for h in range(H + 1)]}\n\nfor n in range(2, max(primes) + 1):\n    row = []\n    for h in range(H + 1):\n        split = F(0)\n        for j in range(1, n // 2 + 1):\n            k = n - j\n            multiplicity = 1 if j == k else 2\n            convolution = sum(S[j][b] * S[k][h - b] for b in range(h + 1))\n            split += multiplicity * comb(n, j) * j**2 * k**2 * convolution\n        lower = n**3 * row[h - 1] / 12 if h else F(0)\n        row.append((lower + split / (2 * n)) / (2 * h + n - 1))\n    assert row[0] == F(n)**(n - 3)\n    assert 24 * row[1] == n**n - sum(\n        factorial(k - 2) * comb(n, k) * n**(n - k) for k in range(2, n + 1)\n    )\n    S[n] = row\n\ndef strip(x, p):\n    assert x > 0\n    v = 0\n    while x % p == 0:\n        x //= p\n        v += 1\n    return v, x\n\nprint(\"p g d v_p(S) leading_unit_of_S r\")\nfor p in primes:\n    g, d = p * (p - 1) // 2 + 1, (3 * p - 1) // 2\n    assert p * d == 3 * g - 3 + p\n    s = S[p][g]\n    a, u = strip(s.numerator, p)\n    b, w = strip(s.denominator, p)\n    scaled = p**(p + 1) * s\n    assert scaled.denominator % p != 0\n    r = scaled.numerator * pow(scaled.denominator, -1, p) % p\n    print(p, g, d, a - b, u * pow(w, -1, p) % p, r)\n```\n",
+  "output": "p g d v_p(S) leading_unit_of_S r\n5 11 7 -4 2 0\n7 22 10 -6 2 0\n11 56 16 -10 6 0\n13 79 19 -12 9 0\n[exit 0]\n",
+  "final": false
+ },
+ {
+  "turn": 2,
+  "reply": "REPORT:\n\nNone of the four equal-exponent integrals is a counterexample. Evaluating the supplied recurrence over \\(\\mathbb Q\\) gave \\(\\nu_p(S(g,p))=1-p\\) in every case, with these exact residues:\n\n| \\(p\\) | \\(g\\) | \\(d\\) | \\(p^{p-1}S(g,p)\\bmod p\\) | \\(r=p^{p+1}S(g,p)\\bmod p\\) |\n|---:|---:|---:|---:|---:|\n| 5 | 11 | 7 | 2 | 0 |\n| 7 | 22 | 10 | 2 | 0 |\n| 11 | 56 | 16 | 6 | 0 |\n| 13 | 79 | 19 | 9 | 0 |\n\nHolmes\u2019s bound makes every summand of \\(p^{p+1}S(g,p)\\) \\(p\\)-integral. Each nonconstant exponent tuple belongs to a cyclic orbit of \\(p\\) equal summands, so its orbit contributes zero modulo \\(p\\). Since \\(pd=3g-3+p\\), the only fixed tuple is \\((d,\\ldots,d)\\). Thus \\(p^{p+1}\\langle\\tau_d^p\\rangle_g\\equiv r=0\\pmod p\\) in all four cases.\n\nThe denominator of each tested integral therefore has \\(p\\)-exponent **at most \\(p\\)**, the conjectured exponent for \\(D_g\\). This rules out all four proposed witnesses without determining \\(\\nu_p(D_g)\\).\n",
+  "final": true
+ }
+]

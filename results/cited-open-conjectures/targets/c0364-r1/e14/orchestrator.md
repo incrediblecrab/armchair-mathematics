@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No explicit counterexample was found. The reported exclusions through seven parts favor the conjecture, and all 10,319,859 tested conjugate-ribbon triples satisfy one of the two formulas for every M, not just at M=2. Unresolved rank-eight cases prevent a general conclusion.","hypothesis":null}

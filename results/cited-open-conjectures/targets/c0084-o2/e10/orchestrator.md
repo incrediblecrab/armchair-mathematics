@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "In (4,6,2), one top cover erased two of four detectors while leaving a positive above the source. The length-31 search used a seed filter, so it did not decide whether some other zero in those same tops lost its last detector. Test those tops directly, starting with the known near miss as a control.",
+  "hypothesis": {
+    "idea": "A zero excluded by the seed filter may have no positive neighbor even though a positive lies two upward edges away. Search every source, compressing each interval by the left and right descents of its top rather than filtering on a proposed witness.",
+    "why": "For fixed w, defect is constant on each block C = W_{D_L(w)} y W_{D_R(w)}. By Bruhat lifting, multiplication by a descent generator preserves the orientation of a reflection edge unless it swaps its endpoints; a swapped edge stays inside one block. Thus an upward edge to another block lifts from every representative, and so does a directed path. A zero block that reaches a positive block but has no edge to one is exactly a failure.",
+    "compute": "For each block D, delete every letter of one reduced word for its maximum, retaining nonreduced deletion products. For C distinct from D, let k(D,C) count deletions landing in C. By double-counting edges, the number of upward neighbors in D from max(C) is |D|k(D,C)/|C|. Sum over D and subtract ℓ(w)−ℓ(max(C)) to get q_w(max(C)); there are no internal upward edges at a block maximum. Test positive reachability against positive adjacency. First reproduce the two surviving detectors at the length-30 control, then test its subtops and sweep all (4,6,2) tops beyond the complete length-14 bound toward 31 without the seed filter. Report the last fully exhausted length. Independently expand any hit into explicit x,z,w and exact degrees at x, z, and every upward reflection neighbor of x."
+  }
+}
