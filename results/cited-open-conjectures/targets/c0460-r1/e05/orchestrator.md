@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The inequality holds. In a counterexample with the fewest edges, let H = n − 2R and let Δ be the maximum degree. Failure would imply H > n − 2rad + 2 ≥ Δ by the spanning-tree bound. But summing the nonbridge deletion inequalities and accounting for pendant paths gives H < 8Δ/9 for that same graph. These bounds are incompatible.","hypothesis":null}

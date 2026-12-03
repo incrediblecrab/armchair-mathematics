@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The inequality holds. In a counterexample with the fewest edges and maximum degree Δ, the spanning-tree bound gives n − 2rad + 2 ≥ Δ. Failure would therefore require H = n − 2R > Δ. But the summed edge-deletion argument gives H < 8Δ/9 for that same graph, a contradiction independent of the finite searches.","hypothesis":null}

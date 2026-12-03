@@ -33,5 +33,26 @@
   "reason": "An edge root already suffices for equality on the balanced four-partite graph. Test it before moving to triangle roots: the squared-norm certificate then needs only six vertex draws instead of eight.",
   "confirmed": false,
   "sandbox_runs": 43
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Weight each root by the reciprocal of its closed nonneighborhood size. This gives every part of a complete four-partite graph total weight one, so the resulting PSD witness meets the target exactly on every such graph, including the unbalanced example that defeated the edge witness.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The claimed six-vertex certificate would rule out every counterexample with clique number three, not just the templates searched. Its omitted coefficients are the decisive uncertainty; auditing them takes priority over another family search.",
+  "confirmed": false,
+  "sandbox_runs": 53
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "The clique-three audit suggests a concrete next test for clique number four: keep degree centering, but replace each reciprocal degree by its value on the balanced extremizer. The resulting PSD witness is still exact at equality, and its error depends on at most six vertex draws. That makes an exact flag certificate possible without handling variable denominators.",
+  "confirmed": false,
+  "sandbox_runs": 58
  }
 ]

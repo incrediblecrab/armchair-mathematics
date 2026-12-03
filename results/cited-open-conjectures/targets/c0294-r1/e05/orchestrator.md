@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At c=5, k=2, failure of the degree-score bound at r=10 need not lead to an unbounded orientation search. Counting pairs of anchors instead should rule out every r≥39, leaving a finite interval in which to seek a counterexample.",
+  "hypothesis": {
+    "idea": "Fix one class A. For each transversal T of the other four classes, group the anchors x∈A for which T+x is Hamiltonian into at most four bins. Within each bin, one directed path through T closes at every anchor. If a pair x,y shares a bin on two vertex-disjoint transversals T,U, then x→T→y→U→x is a 2-balanced cycle.",
+    "why": "If T is strong, the four paths obtained by cutting a directed 4-cycle suffice: every viable anchor has both an in- and an outneighbor on the cycle and can be inserted at a cut. If T is nonstrong, it is transitive or a directed triangle plus a source or sink, so it has at most three Hamilton paths. Assign each viable anchor to just one eligible bin. Without a 2-balanced cycle, the transversals on which any fixed pair shares a bin are pairwise intersecting. There are at most r³ of them, since the r⁴ transversals partition into r³ matchings of size r.",
+    "compute": "Verify the bin construction on all four-vertex orientations and anchor patterns. Let H be total bin membership; the source/sink count gives H≥3r⁵/8. For bin sizes n padded to four per transversal, compare H²/(8r⁴)−H/2 ≤ Σ binom(n,2) ≤ binom(r,2)r³. These bounds contradict each other when 9r²−352r+256>0, hence for every r≥39. Use integer bin balancing to sharpen the cutoff, then enumerate the logged Q bound over the remaining r and target the smallest surviving parameter. A surviving inequality is not a counterexample: require an explicit regular orientation and an exact zero-cycle certificate."
+  }
+}

@@ -1,0 +1,6 @@
+REPORT:
+**The signed-lift hypothesis is excluded.** Of the \(2^{26}=67,108,864\) tree-normalized signings, exactly \(62,977,103\) give strongly 3-connected lifts. Among these, \(62,961,808\) have no critical heavy arc, \(15,295\) have exactly one critical heavy pair, and none have two or more. All lifts have ten vertices of each degree pair \((3,4)\) and \((4,3)\). Thus the obstruction is arc-minimality: the best lift has only **58 of 70** arcs critical.
+
+The exhaustive test covered \(1,377,810\) projected cut profiles with exactly two deleted vertices. It counted a heavy representative only when **one lifted arc**, not the pair, was the sole crossing; sheet exchange then certifies its mate. Two deletions suffice because any smaller witness can be extended while retaining a vertex on each shore, specifically the endpoints for a sole-crossing witness.
+
+An explicit maximizer uses the supplied masks with sign one exactly on \(3\to1,\ 4\to0,\ 6\to4\). Direct reachability checks passed for all \(211\) vertex-deletion sets of size at most two. Its only critical heavy pair lies over \(6\to4\): after deleting \((3,0)\) and \((4,0)\), the sole arc from the remaining sheet-0 vertices to sheet 1 is \((6,0)\to(4,1)\). The other twelve heavy arcs are dispensable. This excludes the specified family only; it does not settle the general \((3,3)\)-vertex question.

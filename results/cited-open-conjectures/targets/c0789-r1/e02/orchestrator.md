@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At s=15, an order-15 rotation reduces the search to seven signed 2-factors. This symmetry was not covered by the A₆ search: A₆ has no element of order 15. Signing can be tested from the start without losing any signable support in this family.",
+  "hypothesis": {
+    "idea": "Seek a (121,16,2) biplane with a signable support. Label the 16 pencil lines through one point by ∞ and Z₁₅, and rotate the finite labels. The other 120 points are the edges of K₁₆. For each d=1,…,7 choose a 2-factor F_d whose neighbors at ∞ are {0,d}; its 15 translates supply all factors with that neighbor distance. These seven orbits account for all 105 nonpencil lines.",
+    "why": "The rectangle signing equations are affine over F₂ with right-hand side 1. XORing all 15 rotations of a solution therefore gives a rotation-invariant solution. Orient each finite edge canonically as i→i+j for 1≤j≤7, and each remaining edge away from ∞. After normalizing the pencil signs, orthogonality to the pencil columns says exactly that each signed factor is a union of directed cycles.",
+    "compute": "First enumerate feasible 7×7 integer matrices M,Q: M_dj counts edges of finite distance j in F_d, and Q_dj is their signed sum relative to the canonical orientation. Each row of M sums to 14, |Q_dj|≤M_dj, and Q_dj≡M_dj mod 2. Summing intersections over the 15 shifts gives MMᵀ=14I+26J; summing signed inner products gives QQᵀ=16I because the two edges at ∞ have opposite signs. For surviving profiles, search directed factors, requiring every two distinct developed factors, including translates of one seed, to share exactly two edges with cancelling sign products. Lift any solution to a 242×242 binary incidence matrix N and verify all row and column sums are 16 and NNᵀ=15I+J−P for a fixed-point-free involution P. An exhaustive failure excludes only this rotational family."
+  }
+}

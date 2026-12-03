@@ -26,5 +26,33 @@
   "reason": "Test the smallest support size not already excluded at q=9, r=k=5. Seven support points hold at most 56 residual copies after stripping equal 9-blocks, so a sequence of length 85 has at least four such blocks and succeeds by the existing extraction result. Eight points are the first live case, and an affinely spanning support has only 81 residue patterns to test.",
   "confirmed": false,
   "sandbox_runs": 51
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Nine points are the smallest unresolved support at q=9, r=k=5. The rank-three kernel makes an exhaustive lift test practical to attempt: each projective direction sees only 243 of the 3^15 possible lift states.",
+  "confirmed": false,
+  "sandbox_runs": 54
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test ten-point supports at q=9, r=k=5, starting with B=1. The 473 known nine-coordinate kernel classes give at most 473\u00b7243=114,939 extensions before deduplication, and the first witness test needs only 11 cap patterns per kernel.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The ten-point B=2,3 cases need no lift search: two disjoint nine-term zero sums suffice on any support. Together they supply every length 0,9,18. If reserved blocks supply every multiple of 9 through their total length 9s, with 2\u2264s<5, at least 85\u22129s\u226549 terms remain. Tagging 49 gives a zero sum of length 9j, 1\u2264j\u22645. If j\u22655\u2212s, complete it to 45 from the reserve. Otherwise j\u2264s+1, so adjoining this block extends the reserve without a gap. This closes ten points together with the earlier B=1 exclusion.",
+  "confirmed": false,
+  "sandbox_runs": 58
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "At q=9, k=r=5, every unresolved eleven-point sequence has one point of multiplicity m between 9 and 17. Translating it to zero preserves all 45-term zero sums and lets its copies supply any length from 0 to m, not just 0 or 9. This gives a stronger test on the existing eleven-point kernel classes.",
+  "confirmed": false,
+  "sandbox_runs": 63
  }
 ]

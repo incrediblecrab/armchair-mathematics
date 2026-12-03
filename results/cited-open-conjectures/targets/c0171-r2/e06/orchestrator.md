@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A bridge replacement could rule out all chains of cyclic blocks at once. The key is to compare the cost of a rooted component with that of a path of the same depth, while accounting for the edge to the rest of the graph.",
+  "hypothesis": {
+    "idea": "A minimum counterexample consists of one bridgeless core with pendant paths, at most one of which has length greater than one.",
+    "why": "Cut a bridge xy whose two sides are not paths rooted at an endpoint. Let the x-side A have the smaller rooted depth h. Replace A by a path of depth h rooted at x. Every eccentricity outside A is unchanged, and no vertex inside can improve on x, since the opposite side has depth at least h. To compare R, first cap A at x with a fresh path of length L > max(2, diam(A)). The capped graph has diameter L+h. The sharp diameter bound R ≥ diam/2+√2−1 compares it directly with the path of length L+h. Cancelling the common cap gives exactly the desired replacement inequality when d_y=2. For the actual d_y≥2 it only improves: the increase on xy is (1/√2−1/√d_x)/√d_y. The replacement therefore preserves radius, does not increase R, and strictly reduces order. The untouched side ensures the result is not an even path.",
+    "compute": "Verify the sharp diameter theorem and its hypotheses, then formalize the cancellation and the resulting one-core reduction. For two distinct pendant paths of length at least two, trim their final leaves simultaneously: radius drops by at most one, while each trim saves 1/√2−(1−1/√2)/√d ≥ 1/2, where d≥2 is the degree two steps back. This leaves at most one long arm. For the all-length-one case, test only cores B with R(B)−rad(B)<1 and markings that hit a farthest vertex of every center of B: otherwise adding the leaves cannot produce a violation. Certify any survivor by exact degree-pair counts and eccentricities."
+  }
+}

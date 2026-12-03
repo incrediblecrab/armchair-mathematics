@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Seventeen odd multiplicities remain open in the length-29 search. The six-double matching test can be strengthened: two disjoint parallel pairs among the projected singletons reduce a nine-of-eighteen test in dimension four to a seven-of-fourteen test in dimension three. The latter can be tabulated once and shared across all matchings.",
+  "hypothesis": {
+    "idea": "Every zero-total cap extension T=d₁²⋯d₆²W with eighteen distinct singletons W admits a balanced split. Test the six affinely independent doubles first, where all fifteen matchings give rank-four quotients.",
+    "why": "For a matching let L span its three pair differences. The doubles lift any balanced split of W modulo L: each matched block a²b² contributes signed difference 0 or ±(a−b) when split two against two. Now work in Q=G/L. If two disjoint pairs of W have differences ±v for the same nonzero v, remove them and project modulo ⟨v⟩. Any balanced split of the remaining fourteen lifts, because orienting the two removed pairs contributes every element of ⟨v⟩. Thus avoidance requires failure for every eligible pair removal, not just one per matching.",
+    "compute": "Tabulate, up to affine equivalence, the fourteen-term histograms in F₃³ having no seven-subset summing to half their total, using exact subset DP. For each matching and direction v, form the line totals of projected W. A line with occupancies (a,b,c) and total m supplies up to min(⌊m/2⌋,m−max(a,b,c)) disjoint unequal pairs. For every feasible choice of two pairs, subtract two per chosen pair from its line total; the resulting histogram must be in the failure table. Enforce these constraints jointly on the same eighteen singleton indicators with ΣW=Σdᵢ. Keep dependent matching types separate rather than assuming rank four. For any surviving explicit T, delete one occurrence and compute the full indexed N₁₅; only a zero coefficient certifies a counterexample."
+  }
+}

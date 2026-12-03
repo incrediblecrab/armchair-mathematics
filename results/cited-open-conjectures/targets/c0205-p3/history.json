@@ -61,5 +61,33 @@
   "reason": "Split the three remaining order-14 profiles across independent searches. A shared-neighbor constraint can prune witness allocations before vertex pairing, especially when several companion rows must fit in six columns.",
   "confirmed": false,
   "sandbox_runs": 90
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The (8,3) profile can be excluded by counting leaves instead of enumerating shores. Its 14 unused zeros cannot accommodate an isolate: an isolate of line sum 5+t spends 9\u2212t, and the other two trees need at least four leaves. An ordinary sum-five leaf spends at least two: with one unused zero its two companions would be identical slack lines sharing a heavy neighbor, forbidden by the contained-support obstruction. A larger leaf spends at least one: with zero unused it needs at least two isolate companions. There are only two units of line-sum excess above five, so an isolate would force expenditure at least 9\u2212t+8\u2212(2\u2212t)=15.\n\nWith no isolates, consider a pure X-shore witness U and let r count its entering heavy tails. If r=3, no internal X arc enters U. Degree balance and at least three arcs leaving U then require at least |U|+3 heavy entries, but the forest on U and its three tails permits only |U|+2. If r=1, its sole arc and the absence of isolates force U to be a singleton, contradicting indegree at least four. Thus r=2, with one internal entering predecessor. Besides the pivot head, U needs at least two vertices: a lone companion could have indegree at most three. Those companions are forest leaves at the second heavy tail. Call such a pair a cherry.\n\nBoth shores must supply witnesses. If X alone did so, every head would have degree at most two. The b=11\u2212|X|\u22653 degree-two heads would connect at least b+1 distinct tails in the forest, each needing its own cherry to witness the other incident arc. This requires |X|\u22653b+2>8. Moreover, a cherry's own leaf edge cannot be witnessed on the opposite shore: its center either has degree above two or its only possible partner is itself a leaf. It therefore needs a *different* cherry center on the same shore. Since the three matching gates guarantee pure witnesses, each shore needs two cherry centers, hence at least eight leaves overall. To fit 14 unused zeros, both excess units must occur on distinct sum-six leaves spending one each. But such a leaf needs three slack companions at its single available slack column, forcing a triple of leaves at one center and at least nine leaves overall.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Search for a heavy arc that requires a mixed cut. An uncrossing argument appears to force such an arc in every k=3, p=0 counterexample, regardless of order. This would exclude q=3 outright, including the last order-14 profile, and give a concrete constraint for searching q=4.",
+  "confirmed": false,
+  "sandbox_runs": 96
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "A stronger isolate bound would finish order 14 without enumerating shores: at (14,3,0,8,3), two isolates spend at least 18\u22122=16 unused zeros, but only 14 are available. The same bound would narrow the order-15 three-gate search to a specific forest profile. This is an exclusion argument, not a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 98
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Target the unresolved (n,k,p,d,q)=(15,3,1,8,2) profile. Its 17-zero budget rules out every heavy-forest isolate and leaves only three nontrivial trees with six to eight leaves. The two gates also restrict every heavy blocker, including blockers for arcs incident with the doubly slack vertex.",
+  "confirmed": false,
+  "sandbox_runs": 99
  }
 ]

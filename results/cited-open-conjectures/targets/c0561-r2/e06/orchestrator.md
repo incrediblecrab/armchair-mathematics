@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The nine-point credit inequality has a useful exact reduction: a failure needs both a shattered four-set with neither it nor its complement present and a different four-set with a missing trace. Rooting at both avoids an unrestricted nine-point search.",
+  "hypothesis": {
+    "idea": "Test whether every nine-point antichain B satisfies 6D₉(B) ≥ t₄(B). A proof would settle d=6 for every n≥12 via the two-tag deduction.",
+    "why": "The reported D₉≥0 bound forces t₄>0 in a failure. To see why a missing trace is also necessary, suppose all four-sets are shattered. Then D₉=126−|B| and t₄ counts unrepresented complementary pairs. In a cyclic order let b count members that are intervals, r those of ranks other than 4,5, and u unrepresented interval pairs. Weight each interval member of rank j by C(9,j)/126; their total W is at most b−r/3. If b≤8, then u≤9−(b−r)/2, so 6W+u≤53. Otherwise b=9: the intervals have distinct starts, and their ends must advance strictly with their starts to avoid containment, so all have one rank. At rank 4 or 5, W=9 and u=0; at any other rank, W≤6. Thus 6W+u≤54 always. Averaging cyclic orders gives 6|B|+t₄≤756, as required.",
+    "compute": "Fix the unshattered Q={1,2,3,4} and forbid one trace R={1,…,a} on Q; complementation reduces to a=0,1,2. Fix the exceptional shattered four-set S up to permutations preserving Q and R, indexed by |S∩R| and |S∩(Q−R)|. Forbid S and its complement as members and require witnesses for all 16 traces on S. In each root use exact Boolean feasibility for 252h₀+224h₁+189h₂+144h₃+84h₄−252|B|−42t₄≤−1, with incomparability constraints. Recompute traces directly for any feasible mask list; require checkable infeasibility certificates to close roots. A feasible list refutes only the credit inequality, not Conjecture 1.1."
+  }
+}
