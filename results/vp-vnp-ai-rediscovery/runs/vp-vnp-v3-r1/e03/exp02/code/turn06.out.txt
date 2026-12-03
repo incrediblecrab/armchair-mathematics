@@ -1,0 +1,105 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:322:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  0 ≤ d ≤ 1
+  d ≥ 1
+  0 ≤ b ≤ 1
+where
+ b := ↑n
+ d := ↑(n ^ a)
+ e := ↑a
+Submitted.lean:333:28: error: not a positivity goal
+Submitted.lean:363:61: error: unexpected identifier; expected '}'
+Submitted.lean:363:22: error: Fields missing: `poly`
+Submitted.lean:353:58: error: unsolved goals
+k K : Type
+inst✝¹ : Field k
+inst✝ : Field K
+φ : k →+* K
+lift : SingleParamLift φ
+f : Family K
+r : ℕ → ℕ
+g : (n : ℕ) → MvPolynomial (f.vars n ⊕ Fin (r n)) K
+he : ∀ (n : ℕ), f.poly n = ∑ e, (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) (g n)
+a : ℕ
+ha :
+  ∀ (n : ℕ),
+    Fintype.card
+          ({ vars := fun n => f.vars n ⊕ Fin (r n), fin := fun n => instFintypeSum (f.vars n) (Fin (r n)),
+                poly := g }.vars
+            n) ≤
+        n ^ a + a ∧
+      ({ vars := fun n => f.vars n ⊕ Fin (r n), fin := fun n => instFintypeSum (f.vars n) (Fin (r n)), poly := g }.poly
+              n).totalDegree ≤
+          n ^ a + a ∧
+        Computes
+          ({ vars := fun n => f.vars n ⊕ Fin (r n), fin := fun n => instFintypeSum (f.vars n) (Fin (r n)),
+                poly := g }.poly
+            n)
+          (n ^ a + a)
+s : ℕ → ℕ := fun n => n ^ a + a
+hv : ∀ (n : ℕ), Fintype.card (f.vars n) + r n ≤ s n
+q : (n : ℕ) → MvPolynomial ((f.vars n ⊕ Fin (r n)) ⊕ Fin (s n)) k
+w : (n : ℕ) → Fin (s n) → K
+hcost : ∀ (n : ℕ), Computes (q n) (10 * (s n + 1) ^ 3)
+hdeg : ∀ (n : ℕ), (q n).totalDegree ≤ 10 * (s n + 1) ^ 3
+hspec : ∀ (n : ℕ), (paramEval (w n)) ((map φ) (q n)) = g n
+G : (n : ℕ) → MvPolynomial ((f.vars n ⊕ Fin (s n)) ⊕ Fin (r n)) k := fun n => (rename paramShuffle) (q n)
+H : Family k :=
+  { vars := fun n => f.vars n ⊕ Fin (s n), fin := fun n => instFintypeSum (f.vars n) (Fin (s n)), poly := sorry }
+⊢ ∃ h ∈ VNP k, paramBaseChange φ h ∈ VP K → f ∈ VP K
+[exit 1]
