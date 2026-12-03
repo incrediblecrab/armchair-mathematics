@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. Exact tests through N=17 and a certificate covering every degree-six row for two blocks with even first multiplicity favor the conjecture. The known stability failure is a nonreal pencil from an unreachable input, not a row of any specified multiset. The conjecture remains unproved.","hypothesis":null}

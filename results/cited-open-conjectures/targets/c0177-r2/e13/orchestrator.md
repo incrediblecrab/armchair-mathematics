@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "The cap census tested millions of joins but did not establish a minimum order for a counterexample. An exhaustive small-order search can either find the smallest obstruction or give a lower bound that applies to all connected subcubic graphs, not just cubic graphs.",
+  "hypothesis": {
+    "idea": "Search for a smallest counterexample among cubic graphs, graphs with exactly one degree-two vertex, and graphs with exactly two adjacent degree-two vertices; all other vertices have degree three.",
+    "why": "A smallest counterexample has no leaf: deleting a leaf preserves distances among the remaining vertices, and the leaf can always take a low colour different from its neighbour's. Now add edges between nonadjacent degree-two vertices until none remain. Adding edges preserves noncolourability. The remaining degree-two vertices form a clique, and three would form an isolated triangle. The only exceptional endpoint is Petersen itself; checking Petersen minus one edge suffices for all its proper spanning subgraphs by edge transitivity.",
+    "compute": "Verify a colouring of Petersen minus one edge, then enumerate the three reduced degree patterns up to isomorphism in increasing order, targeting order 20 first and then 22. Precompute distances in each intact graph. Starting with empty high classes A,B, find an odd cycle in G−(A∪B) and branch on every distance-eligible assignment of a cycle vertex to A or B: every extension must hit that cycle. A bipartite residual gives a witness. For any failure other than Petersen, output the edge list and independently certify it by enumerating every eligible B and every maximal eligible A disjoint from B, with a residual odd cycle for each. If none fails, report the largest fully exhausted order."
+  }
+}

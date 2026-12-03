@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The unrestricted A₁ shadow has an unused exact constraint at slope −1: the lower-to-apex line misses both intervening layers. Combined with the slope-zero extremum, it can test a two-point apex without bounding the sizes, gaps, or heights of the other fibers.",
+  "hypothesis": {
+    "idea": "Every lift of A₁ with at most two points above the apex has an odd plane direction. Target the two-point apex with arbitrary finite fibers elsewhere.",
+    "why": "Write D for the apex height mask, L_j and B_j for the actual lower and upper masks at x=j, and C=M₋₁. At xy slope −1 the apex line starts at lower x=2 and passes through the absent middle x=1 and upper x=0. No lower-to-upper pair has this slope. Thus D L₂* = H₋₁(Z³) exactly over F₂: the factor 3 is the layer separation, not a polynomial cube. At slope zero the existing cancellation instead isolates the three fibers L₋₁,C,D and gives width(D)=2 width(L₋₁)+width(C). These constraints involve the same apex but different lower columns.",
+    "compute": "Carry D symbolically through the four boundary equations and verify H₀=L₋₁* C and H₋₁=B₋₂ C* in both factorization branches. In r=0, compare widths at slopes −3 and 2: the opposite middle fibers at ±5 have equal widths, forcing width(t₁)=width(t₂). The slope −1 and zero identities should then force width(C)=0. This rules out a doubleton D: normalize the consecutive slope sets C−L₋₁ and (D−C)/2 to common extrema 0,h. The latter is {0,h}; if f is the least positive slope of the former, f/3 is a unique lower-to-apex slope below every positive consecutive slope. Concentrate the remaining budget on r=1 using the full dilation identity, not just its width. For a singleton apex, check the existing central-symmetry reduction without a second shadow: a normal annihilating both exceptional point vectors puts both at zero. Audit any proposed counterexample on generic, single-secant, and cross-product normals."
+  }
+}
