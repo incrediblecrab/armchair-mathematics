@@ -12,5 +12,19 @@
   "reason": "A diameter bound may rule out the entire two-terminal gadget search at once. Test that obstruction in parallel with two families it does not settle.",
   "confirmed": false,
   "sandbox_runs": 5
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Two subdivisions of the same edge raise the radius by at most one. Take a BFS tree rooted at a center. If the edge is in the tree, subdividing it twice increases the tree diameter by at most two, so its radius is at most rad+1. Otherwise the old BFS paths survive, and each new vertex is adjacent to an old endpoint.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A counterexample in an untested kernel must contain enough independent cycles made entirely of direct edges. This gives a filter before enumerating chain parities and excludes an infinite class, not just the next kernel size.",
+  "confirmed": false,
+  "sandbox_runs": 12
  }
 ]

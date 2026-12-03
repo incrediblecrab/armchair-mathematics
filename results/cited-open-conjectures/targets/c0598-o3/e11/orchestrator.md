@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A three-cop chase rules out the entire C₆-free branch at k=6 and gives a stronger search target than an arbitrary induced C₆: every vertex of a counterexample must lie on an induced C₆ reached in a specific robber-winning state.",
+  "hypothesis": {
+    "idea": "Test whether the forced cop-to-move state (cops 1,2,3; robber 5) on an induced cycle 0–1–2–3–4–5–0 can sustain evasion in any P₆-free extension.",
+    "why": "Start all three cops at any v₀. Leave one at v₀, advance two to v₁, then leave one at v₁ and advance one to v₂. Choose each advance along a shortest route to the robber inside its component outside the earlier guards’ closed neighborhoods. A safe robber reply stays in that component. With cops at v₀,v₁,v₂, a shortest remaining route from v₂ to the safe robber r has exactly two edges: a shorter route permits capture, and a longer one extends v₀–v₁–v₂ to an induced P₆. Write the route v₂–v₃–r. Slide the cops to v₁,v₂,v₃. Any safe reply s must move from r and miss v₁,v₂,v₃. It must see v₀, since otherwise v₀–v₁–v₂–v₃–r–s is an induced P₆. Thus the six vertices induce the claimed cycle, with r=4 and s=5.",
+    "compute": "From that state move to (0,2,4). The robber must flee to an outside vertex x whose cycle neighborhood is exactly {1,5}, {3,5}, or {1,3,5}: it sees 5, misses all evens, and a singleton trace gives an induced P₆. Pin x, then test the move to (1,3,5). Its reply y must see x and miss all odds; retain the empty cycle trace, except when x has a two-element trace, where y–x followed by four consecutive cycle vertices gives a P₆. Branch on the surviving pins and run the pinned-state game with arbitrary outside multiplicities and all legal cop moves, targeting this state rather than every opening. If a branch survives, require an explicit finite realization with zero induced P₆ and unrestricted three-cop evasion from every opening before claiming a counterexample."
+  }
+}

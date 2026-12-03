@@ -68,5 +68,26 @@
   "reason": "A high-high zero count excludes all three remaining order-15 tuples with p=0, \u2113=3. Each heavy edge xy has an all-high witness side. If that side consists of t rows and the opposite side contains q low columns, expansion gives q\u2264r\u2212t (also true for q=0). Thus x spends at least 15\u22123\u2212t\u2212q\u2265s\u22123 high-high zeros, and y spends t\u22121\u22652 since t\u22653. Transposing gives the column case. Every edge therefore spends at least two zeros at each endpoint. The expenditures are disjoint, so x must be a leaf: a second edge would require at least s\u22121 zeros with at most s\u22122 available. Hence every component is a star or isolate, with maximum degree at most floor(max(r,s)/3). For (7,8) the 15\u2212h\u22644 components cover at most 12 vertices; for (6,9) the three components also cover at most 12. Both require 15.",
   "confirmed": false,
   "sandbox_runs": 45
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "Split the three order-15 tuples not covered by the latest zero count. In the two with p+\u2113=4, at least two and four heavy edges, respectively, require a witness using low copies on both sides. Indeed, an all-high witness side has size at least four by the slack bound. Its edge spends at least three high-high zeros at each endpoint and at least d\u22124 at one endpoint, where d is the opposite high shore size. That endpoint must be a leaf among edges admitting all-high witnesses: a second such edge would spend at least d\u22121 zeros with at most d\u22122 available. Since d\u22648, the maximum degree is two. These edges therefore form disjoint stars on at most three vertices, covering at most ten edges in either tuple.",
+  "confirmed": false,
+  "sandbox_runs": 49
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Leaf waste excludes two of the three outstanding order-15 tuples, leaving (r,s,p,\u2113,h)=(7,8,0,4,12). In each excluded tuple the heavy forest has two trees of size at most 11, hence no isolates and at least four leaves. Both have total zero-waste budget \u03c3=6.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Search a cyclic family that starts at order 16 for k=3 and also tests larger k. It has only three heavy-arc orbits, while \u2113=k+1 allows witnesses using low copies on both sides. The smaller-order exclusions do not settle this family.",
+  "confirmed": false,
+  "sandbox_runs": 52
  }
 ]

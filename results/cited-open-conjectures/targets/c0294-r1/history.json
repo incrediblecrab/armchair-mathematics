@@ -5,5 +5,26 @@
   "reason": "At c=5, r=2 is the first nontrivial part size, and r=3 is the first with an interior value 1<k<r. These cases are small enough to search over all orientations, not just symmetric constructions.",
   "confirmed": false,
   "sandbox_runs": 4
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The triangle-reversal family obstructed paths at one anchor pair but still had 2-balanced cycles elsewhere. At (c,r,k) = (5,4,2), test the necessary obstruction at every anchor pair simultaneously, without restricting how edges between classes are oriented.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Target (c,r,k) = (5,5,3). The count of at least 1,325 Hamiltonian transversals across 625 disjoint-transversal groups guarantees three disjoint directed 5-cycles. This gives a sound symmetry reduction for testing k = 3 without assuming the cycles merge.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The (5,5,3) count gives a smaller test for (5,5,2): every putative counterexample contains a three-per-class selection with all outdegrees in [4,8], and that selection must also lack a 2-balanced cycle. This reduces the first search from 250 orientation bits to 90.",
+  "confirmed": false,
+  "sandbox_runs": 13
  }
 ]

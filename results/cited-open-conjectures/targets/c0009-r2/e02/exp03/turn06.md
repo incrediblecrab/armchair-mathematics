@@ -1,0 +1,7 @@
+REPORT:
+
+**\(R_{\mathrm{ref}}(P_7^{\mathrm{alt}},C_4^{\mathrm{mon}})=21\)**, exactly the conjectured value. The repair hypothesis is ruled out: red-to-blue budgets **0, 1, and 2 are all UNSAT**, and so is every larger budget. The published seed was unavailable locally, but the upper-bound computation excluded **every** coloring of the ordered \(K_{21}\), so no seed or flip list can succeed.
+
+**Lower certificate.** On vertices \(0,\ldots,19\), index pairs \((i,j)\), \(i<j\), lexicographically starting at bit 0. Color a pair blue iff its bit is set in `0x6b4d1e1a1f07f2fd4fd07fa12fffff825ff92ffc7ff00`; otherwise color it red. There are 111 blue edges. Independent enumeration of all 77,520 seven-subsets found **0** red paths in rank order \((0,6,1,5,2,4,3)\) and **0** in its reflection \((6,0,5,1,4,2,3)\). Among all 4,845 quadruples \(i<j<k<l\), **0** had \(ij,jk,kl,il\) all blue.
+
+**Upper certificate.** On \(K_{21}\), the SAT encoding’s path constraints were expanded and checked against the exact sets of 116,280 embeddings in each orientation; all 5,985 blue-cycle perimeters were forbidden. The UNSAT proof used the walk \((0,20,1,19,2,18,3)\): its six edges cannot all be red, and successive refutations excluded red prefixes of lengths \(5,4,3,2,1,0\). Independent reverse-unit-propagation checking verified respectively 44, 901, 6,560, 72,075, 216,939, and 1,242,303 clause additions. The last case had no assumed red edges and reached a contradiction with no unverified additions used. This settles \((7,4)\), not the conjecture for other pairs.
