@@ -1,0 +1,16 @@
+**The strongest bound I can justify here in Lean is \(\kappa=0\).** The published unconditional results are much stronger: Bui–Conrey–Young, *More than 41% of the zeros of the zeta function are on the critical line*, give a lower proportion of **0.4058 for simple zeros on the critical line**, with all nontrivial zeros counted with multiplicity in the denominator. This is the right quantity for `answer`. The five-twelfths bound of Pratt–Robles–Zaharescu–Zeindler is for the on-line count; it cannot itself be substituted for the simple-zero proportion. I would check their separate simple-zero constant before quoting it.
+
+1. **Odd-order zeros.** Hardy’s real \(Z(t)\) has the same zero orders as \(\zeta(1/2+it)\). Opposite signs at two nonzero endpoints therefore certify an odd-order zero between them. Selberg’s sign-change method is relevant because it reaches the \(T\log T\) scale, but a positive proportion without an explicit bound above \(1/3\) does not suffice for this route. The pointwise accounting gives \(S\ge(3O-N)/2\): a simple zero contributes \(1+2\) to \(N+2S\), and every other odd-order zero contributes at least \(3\). Thus \(O\ge(7/20-2\varepsilon/3)N\) gives exactly \(S\ge(1/40-\varepsilon)N\). The published simple-zero bound already implies the proposed odd-zero estimate via \(O\ge S\); the challenge is proving such an estimate independently in Lean.
+
+2. **Derivative moments.** Bui–Heath-Brown, *On simple zeros of the Riemann zeta-function*, is a close precedent for using mollified discrete moments of \(\zeta'(\rho)\). Their \(19/27\) simple-zero bound **assumes RH**. The distinction matters: an estimate for a sum over all zeros does not give the needed first-moment lower bound over *line* zeros. Once that restricted estimate is available, the bridge is elementary: the linear Taylor coefficient at a zero is \(\zeta'(\rho)\), so a nonzero derivative certifies order one; Cauchy–Schwarz on the nonzero weights then gives \((aN)^2\le S\,bN\). For an unconditional route, the closer precedent is Levinson–Conrey’s mollified auxiliary-function method: a multiple zero of \(\zeta\) is a common zero of \(\zeta\) and \(\zeta'\), so a linear combination of the two also vanishes there. This is why the choice of auxiliary function matters for simplicity.
+
+3. **Certified disks.** Rouché’s theorem gives exactly one zero **with multiplicity** under the proposed boundary inequality. Uniqueness gives simplicity; the functional equation gives a second zero at \(1-\bar\rho\) in the same disk, so uniqueness also gives \(\Re\rho=1/2\). A useful computational alternative is **Turing’s method**: if the certified total multiplicity equals the number of disjoint Hardy-\(Z\) sign-change intervals, every interval contains exactly one simple line zero. Platt–Trudgian’s verification of RH up to \(3\cdot10^{12}\) is a finite-height precedent. No fixed-height verification yields a positive liminf: by Riemann–von Mangoldt, the number of certificates would need to grow on the \(T\log T\) scale.
+
+With the supplied verified lemma in scope, the replacement theorem needs no changes to the definitions:
+
+```lean
+theorem answer (κ : ℝ) (hκ : κ = 0) : SimpleCriticalLowerDensityAtLeast κ := by
+  exact density_of_nonpos (le_of_eq hκ)
+```
+
+No positive-density analytic estimate was formalized here.

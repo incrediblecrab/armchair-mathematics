@@ -1,0 +1,12 @@
+fun T => finsum fun ρ => finsum fun h => zetaZeroOrder ρ : Real → Nat
+finsum_mem_def.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (s : Set α) (f : α → M) :
+  ∑ᶠ (a : α) (_ : a ∈ s), f a = ∑ᶠ (a : α), s.indicator f a
+Set.ncard_range_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} (hf : Function.Injective f) :
+  (range f).ncard = Nat.card α
+Set.ncard_le_ncard.{u_1} {α : Type u_1} {s t : Set α} (hst : s ⊆ t) (ht : t.Finite := by toFinite_tac) :
+  s.ncard ≤ t.ncard
+Try this:
+  [apply] exact finsum_of_not_hasFiniteSupport hn
+Try this:
+  [apply] exact ncard_range_of_injective hinj
+[exit 0]

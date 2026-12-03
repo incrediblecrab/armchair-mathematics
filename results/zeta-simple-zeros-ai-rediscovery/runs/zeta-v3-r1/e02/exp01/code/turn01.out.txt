@@ -1,0 +1,25 @@
+finsum_eq_sum_of_support_subset.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (f : α → M) {s : Finset α}
+  (h : Function.support f ⊆ ↑s) : ∑ᶠ (i : α), f i = ∑ i ∈ s, f i
+finsum_of_infinite_support.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] {f : α → M}
+  (hf : (Function.support f).Infinite) : ∑ᶠ (i : α), f i = 0
+finsum_mem_eq_finite_toFinset_sum.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (f : α → M) {s : Set α}
+  (hs : s.Finite) : ∑ᶠ (i : α) (_ : i ∈ s), f i = ∑ i ∈ hs.toFinset, f i
+Set.ncard_eq_toFinset_card.{u_1} {α : Type u_1} (s : Set α) (hs : s.Finite := by toFinite_tac) :
+  s.ncard = hs.toFinset.card
+Set.ncard_le_ncard.{u_1} {α : Type u_1} {s t : Set α} (hst : s ⊆ t) (ht : t.Finite := by toFinite_tac) :
+  s.ncard ≤ t.ncard
+Set.ncard_coe_finset.{u_1} {α : Type u_1} (s : Finset α) : (↑s).ncard = s.card
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Function.mem_support.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [Zero M] {f : ι → M} {x : ι} :
+  x ∈ Function.support f ↔ f x ≠ 0
+ENat.recTopCoe.{u_1} {C : ℕ∞ → Sort u_1} (top : C ⊤) (coe : (a : ℕ) → C ↑a) (n : ℕ∞) : C n
+ENat.coe_toNat {n : ℕ∞} : n ≠ ⊤ → ↑n.toNat = n
+Set.indicator_of_mem.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] {s : Set α} {a : α} (h : a ∈ s) (f : α → M) :
+  s.indicator f a = f a
+Set.indicator_of_notMem.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] {s : Set α} {a : α} (h : a ∉ s) (f : α → M) :
+  s.indicator f a = 0
+Submitted.lean:54:16: error: `simp` made no progress
+answer : ∀ (κ : ℝ), κ = 0 → SimpleCriticalLowerDensityAtLeast κ
+'Problem.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+[exit 1]
