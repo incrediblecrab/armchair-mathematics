@@ -1,0 +1,62 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:0: warning: automatically included section variable(s) unused in theorem `Problem.quadJac_action`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:140:13: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:145:47: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ℂ
+L : Matrix ι ι ℂ
+Q : ι → Matrix ι ι ℂ
+x y : ι → ℂ
+i : ι
+h : ∀ (j k : ι), (x j - y j) * ((x k + y k) / 2) + (x j + y j) / 2 * (x k - y k) = x j * x k - y j * y k
+⊢ ∑ x_1, L i x_1 * x x_1 - ∑ x, L i x * y x +
+      ∑ x_1, ∑ x_2, (Q i x_1 x_2 * x x_1 * x x_2 - Q i x_1 x_2 * y x_1 * y x_2) =
+    ∑ x_1, L i x_1 * x x_1 - ∑ x, L i x * y x + ∑ x_1, ∑ x_2, Q i x_1 x_2 * x x_1 * x x_2 -
+      ∑ x, ∑ x_1, Q i x x_1 * y x * y x_1
+Submitted.lean:152:13: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_sub, Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:211:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:211:29: warning: Unused tactic linter: `congr 1 <;> ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

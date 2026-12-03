@@ -1,0 +1,29 @@
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Function.update_of_ne.{u, v} {α : Sort u} {β : α → Sort v} [DecidableEq α] {a a' : α} (h : a ≠ a') (v : β a')
+  (f : (a : α) → β a) : Function.update f a' v a = f a
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : #(image f s) = #s
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑(#({x ∈ s | p x}))
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  #({i ∈ s | p i}) = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq κ] (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s with g i ∈ t, f i
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Finset.sdiff_singleton_eq_erase.{u_1} {α : Type u_1} [DecidableEq α] (a : α) (s : Finset α) : s \ {a} = s.erase a
+Finset.erase_insert_of_ne.{u_1} {α : Type u_1} [DecidableEq α] {a b : α} {s : Finset α} (h : a ≠ b) :
+  (insert a s).erase b = insert a (s.erase b)
+Finset.prod_insert.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} {a : ι} [CommMonoid M] {f : ι → M}
+  [DecidableEq ι] : a ∉ s → ∏ x ∈ insert a s, f x = f a * ∏ x ∈ s, f x
+Bool.xor_assoc (x y z : Bool) : (x ^^ y ^^ z) = (x ^^ (y ^^ z))
+[exit 0]

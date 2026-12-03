@@ -1,0 +1,71 @@
+Submitted.lean:199:6: error: Type mismatch
+  Finset.le_sup (Finset.mem_univ B)
+has type
+  ampScore f u.x B ≤ Finset.univ.sup (ampScore f u.x)
+but is expected to have type
+  ampScore f u.x B ≤ blockSensitivityAt f u.x
+Submitted.lean:197:28: error: unsolved goals
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+f : (I → Bool) → Bool
+u : AmpPack f K
+inj : Function.Injective u.block
+B : Finset (Finset I) := Finset.image u.block Finset.univ
+good : (∀ A ∈ B, ∀ D ∈ B, A ≠ D → Disjoint A D) ∧ ∀ D ∈ B, D.Nonempty ∧ f (flip u.x D) ≠ f u.x
+⊢ ((∀ A ∈ B, ∀ B_1 ∈ B, ¬A = B_1 → Disjoint A B_1) → ∃ x ∈ B, x.Nonempty → f (flip u.x x) = f u.x) → B = ∅
+Submitted.lean:197:47: warning: This simp argument is unused:
+  good
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ampScore]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:268:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:269:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:292:48: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hm
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:306:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:307:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:354:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Nat.succ ?n
+in the target expression
+  (s + 1) ^ 2 + 2 * (s + 1) ≤ 3 * (s + 1) ^ 2
+
+case succ
+h : ∀ (n : ℕ) (f : (Fin n → Bool) → Bool), blockSensitivity f ≤ sensitivity f ^ 2 + 2 * sensitivity f
+s : ℕ
+⊢ (s + 1) ^ 2 + 2 * (s + 1) ≤ 3 * (s + 1) ^ 2
+[exit 1]

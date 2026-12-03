@@ -1,0 +1,128 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:252:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:252:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:262:13: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_left'`
+Submitted.lean:260:25: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:271:2: error: Type mismatch: After simplification, term
+  hb
+ has type
+  b ∈ c.base
+but is expected to have type
+  b + a • c.axis - (a * ‖c.axis‖ ^ 2) • c.axis ∈ c.base
+Submitted.lean:300:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:300:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:306:27: error: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.
+Initial goal:
+  K : Set Space
+  c : Cylinder
+  o : Space
+  s : ℝ
+  hs : 0 < s
+  h : ∀ x ∈ K, o + s • x ∈ c.carrier
+  L : sorry := sorry
+  hle : μHE[2] (projection c.axis '' K) ≤ sorry ^ 2 * μHE[2] c.base
+  ⊢ sorry ^ 2 ≠ ∞
+Remaining goals after safe rules:
+  K : Set Space
+  c : Cylinder
+  o : Space
+  s : ℝ
+  hs : 0 < s
+  h : ∀ x ∈ K, o + s • x ∈ c.carrier
+  L : sorry := ⋯
+  hle : μHE[2] (projection c.axis '' K) ≤ sorry ^ 2 * μHE[2] c.base
+  ⊢ sorry ≠ ∞
+Submitted.lean:308:40: error: unsolved goals
+K : Set Space
+c : Cylinder
+o : Space
+s : ℝ
+hs : 0 < s
+h : ∀ x ∈ K, o + s • x ∈ c.carrier
+L : sorry := sorry
+hle : μHE[2] (projection c.axis '' K) ≤ sorry ^ 2 * μHE[2] c.base
+htop : sorry ^ 2 * μHE[2] c.base ≠ ∞
+hreal : (μHE[2] (projection c.axis '' K)).toReal ≤ (sorry ^ 2 * μHE[2] c.base).toReal
+⊢ sorry () = s⁻¹
+Submitted.lean:309:10: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, abs_of_pos hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:309:13: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, abs_of_pos hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:309:31: warning: This simp argument is unused:
+  abs_of_pos hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:310:53: warning: This simp argument is unused:
+  hLn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ENNReal.toReal_mul, ENNReal.toReal_pow] at hreal
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

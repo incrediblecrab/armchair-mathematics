@@ -1,0 +1,52 @@
+Submitted.lean:59:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:59:55: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:76:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:96:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:96:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:184:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:255:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:255:17: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:475:2: error: linarith failed to find a contradiction
+α : Type u_1
+β : Type u_2
+inst✝¹ : Fintype α
+inst✝ : Fintype β
+f g : Cube (α ⊕ β) → ℝ
+hf : IsBoolean f
+ho : jf_OddCube f
+hg : IsBoolean g
+hj : jf_IsJunta (Finset.image Sum.inl Finset.univ) g
+hgap :
+  (4 * ↑(fourierDegree f) * average fun x => if f x = g x then 0 else 1) < ∑ i, fourierCoeff f {i} - √↑(fourierDegree f)
+J : Finset (α ⊕ β) := Finset.image Sum.inl Finset.univ
+ht : ∑ i ∈ Finset.univ \ J, |fourierCoeff f {i}| ≤ 4 * ↑(fourierDegree f) * average fun x => if f x = g x then 0 else 1
+hJ : ∑ i ∈ J, fourierCoeff f {i} = ∑ a, fourierCoeff f {Sum.inl a}
+hid : ∑ x ∈ Finset.univ \ J, fourierCoeff f {x} + ∑ a, fourierCoeff f {Sum.inl a} = ∑ x, fourierCoeff f {x}
+hlo : ∑ i ∈ Finset.univ \ J, fourierCoeff f {i} ≤ ∑ i ∈ Finset.univ \ J, |fourierCoeff f {i}|
+η : Cube β
+he : ∑ a, fourierCoeff f {Sum.inl a} ≤ singletonSum (jf_fold f η)
+hd : fourierDegree (jf_fold f η) ≤ fourierDegree f
+a✝ : singletonSum (jf_fold f η) ≤ √↑(fourierDegree f)
+⊢ False
+failed
+[exit 1]

@@ -1,0 +1,88 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:277:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:277:13: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:277:17: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:286:64: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, real_inner_smul_right, smul_sub, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:289:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:294:60: error: unsolved goals
+v x : Space
+hv : ‖v‖ = 1
+hvv : inner ℝ v v = 1
+⊢ ‖x‖ ^ 2 - inner ℝ x v ^ 2 * 2 + ‖inner ℝ x v • v‖ ^ 2 = ‖x‖ ^ 2 - inner ℝ x v ^ 2
+Submitted.lean:297:29: warning: This simp argument is unused:
+  hvv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [projection, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right,
+    real_inner_comm x v, real_inner_self_eq_norm_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:315:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  projection ?v (?x - ?y)
+in the target expression
+  x - inner ℝ v x • v - projection v a = projection v (projection u x) - projection v a + inner ℝ u x • projection v u
+
+u v x a : Space
+R δ ρ : ℝ
+hv : ‖v‖ = 1
+hu : ‖u‖ = 1
+huv : ‖u - v‖ ≤ δ
+hx : ‖x‖ ≤ R
+ha : ‖projection u x - a‖ ≤ ρ
+hd : ‖projection v u‖ ≤ δ
+hc : |inner ℝ u x| ≤ R
+⊢ x - inner ℝ v x • v - projection v a = projection v (projection u x) - projection v a + inner ℝ u x • projection v u
+[exit 1]

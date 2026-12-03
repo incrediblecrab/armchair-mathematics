@@ -1,0 +1,94 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ℝ≥0∞) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.lintegral_prod_symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] (f : α × β → ℝ≥0∞) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (y : β), ∫⁻ (x : α), f (x, y) ∂μ ∂ν
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+MeasureTheory.MeasurePreserving.lintegral_comp.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν) {f : β → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), f (g a) ∂μ = ∫⁻ (b : β), f b ∂ν
+MeasureTheory.Measure.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : Measurable f) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+Submitted.lean:256:7: error(lean.unknownIdentifier): Unknown constant `Real.map_mul_left₀`
+Submitted.lean:257:7: error(lean.unknownIdentifier): Unknown constant `Real.map_mul_left`
+Real.volume_preimage_mul_left {a : ℝ} (h : a ≠ 0) (s : Set ℝ) :
+  volume ((fun x => a * x) ⁻¹' s) = ENNReal.ofReal |a⁻¹| * volume s
+Submitted.lean:259:7: error(lean.unknownIdentifier): Unknown constant `Real.volume_image_mul_left`
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ℝ≥0∞) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.lintegral_const_mul.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ℝ≥0∞) {f : α → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_mul_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ℝ≥0∞) {f : α → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), f a * r ∂μ = (∫⁻ (a : α), f a ∂μ) * r
+MeasureTheory.lintegral_add_left.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ≥0∞}
+  (hf : Measurable f) (g : α → ℝ≥0∞) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_congr_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f g : α → ℝ≥0∞}
+  (h : f =ᵐ[μ] g) : ∫⁻ (a : α), f a ∂μ = ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_mono.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} ⦃f g : α → ℝ≥0∞⦄
+  (hfg : f ≤ g) : ∫⁻ (a : α), f a ∂μ ≤ ∫⁻ (a : α), g a ∂μ
+Submitted.lean:266:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.setLIntegral_mono_set`
+MeasureTheory.lintegral_prod_swap.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite μ] [SFinite ν] (f : α × β → ℝ≥0∞) :
+  ∫⁻ (z : β × α), f z.swap ∂ν.prod μ = ∫⁻ (z : α × β), f z ∂μ.prod ν
+Submitted.lean:268:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_swap`
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.Measure.prod_apply_symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] [SFinite μ] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (y : β), μ ((fun x => (x, y)) ⁻¹' s) ∂ν
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+Submitted.lean:273:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_pow`
+integral_pow {a b : ℝ} (n : ℕ) : ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+Real.volume_Ioc {a b : ℝ} : volume (Ioc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.lintegral_lintegral_swap.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] ⦃f : α → β → ℝ≥0∞⦄
+  (hf : AEMeasurable (Function.uncurry f) (μ.prod ν)) :
+  ∫⁻ (x : α), ∫⁻ (y : β), f x y ∂ν ∂μ = ∫⁻ (y : β), ∫⁻ (x : α), f x y ∂μ ∂ν
+MeasureTheory.lintegral_indicator_one.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) : ∫⁻ (a : α), s.indicator 1 a ∂μ = μ s
+MeasureTheory.lintegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (c : ℝ≥0∞) :
+  ∫⁻ (x : α), c ∂μ = c * μ univ
+ENNReal.ofReal_mul {p q : ℝ} (hp : 0 ≤ p) : ENNReal.ofReal (p * q) = ENNReal.ofReal p * ENNReal.ofReal q
+ENNReal.mul_inv_cancel {a : ℝ≥0∞} (h0 : a ≠ 0) (ht : a ≠ ∞) : a * a⁻¹ = 1
+Set.indicator_le_indicator.{u_2, u_3} {α : Type u_2} {M : Type u_3} [Preorder M] [Zero M] {s : Set α} {f g : α → M}
+  {a : α} (h : f a ≤ g a) : s.indicator f a ≤ s.indicator g a
+[exit 1]

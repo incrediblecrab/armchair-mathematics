@@ -1,0 +1,53 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:165:53: error: Application type mismatch: The argument
+  hj
+has type
+  j ∈ insert h U
+but is expected to have type
+  j ∈ U
+in the application
+  hu hj
+Submitted.lean:295:64: error: unexpected token ':'; expected '⟩'
+Submitted.lean:275:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:284:36: error: Type mismatch: After simplification, term
+  hk
+ has type
+  1 ≤ k
+but is expected to have type
+  0 < k
+Submitted.lean:277:11: error: unsolved goals
+case inr
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+f : (I → Bool) → Bool
+x : I → Bool
+k : ℕ
+same : ∀ (y : I → Bool), f y = f x → sensitivityAt f y ≤ k
+B S : J → Finset I
+w : J → ℝ
+hw : ∀ (j : J), 0 ≤ w j
+cert : ∀ (j : J) (y : I → Bool), (∀ i ∈ S j, y i = flip x (B j) i) → f y ≠ f x
+load : ∀ (i : I), (∑ j, if i ∈ B j then w j else 0) ≤ 1
+j₀ : J
+hk : {j₀}.card ≤ k
+kp : 0 < ↑k
+H : J → J → Prop := fun j h => ∃ i ∈ S j, i ∈ B h
+D : J → J → Prop := fun j h => H j h ∨ H h j
+self : ∀ (j : J), H j j
+M : J → ℝ := fun j => ∑ h with (D j) h, w h
+dominates : ∀ (j : J), w j ≤ M j
+⊢ (∑ j, w j) ^ 2 ≤ ↑k * (2 * ∑ j, w j * ↑(S j).card - ∑ j, w j ^ 2)
+[exit 1]

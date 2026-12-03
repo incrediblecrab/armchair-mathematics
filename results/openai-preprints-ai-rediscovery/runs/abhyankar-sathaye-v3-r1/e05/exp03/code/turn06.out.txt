@@ -1,0 +1,84 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:143:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:144:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (MvPolynomial.X i) = g (MvPolynomial.X i)) : f = g
+Submitted.lean:160:41: error: unsolved goals
+case «0»
+R : Type := MvPolynomial (Fin 2) ℂ
+x : R := X 0
+y : R := X 1
+f : R →ₐ[ℂ] R := aeval ![x + (y + x ^ 3) ^ 2, y + x ^ 3]
+g : R →ₐ[ℂ] R := aeval ![x - y ^ 2, y - (x - y ^ 2) ^ 3]
+⊢ (aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 0) -
+      (aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 1) ^ 2 =
+    (AlgHom.id ℂ R) (X 0)
+
+case «1»
+R : Type := MvPolynomial (Fin 2) ℂ
+x : R := X 0
+y : R := X 1
+f : R →ₐ[ℂ] R := aeval ![x + (y + x ^ 3) ^ 2, y + x ^ 3]
+g : R →ₐ[ℂ] R := aeval ![x - y ^ 2, y - (x - y ^ 2) ^ 3]
+⊢ (aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 1) -
+      ((aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 0) -
+          (aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 1) ^ 2) ^
+        3 =
+    (AlgHom.id ℂ R) (X 1)
+Submitted.lean:164:41: error: unsolved goals
+case «0»
+R : Type := MvPolynomial (Fin 2) ℂ
+x : R := X 0
+y : R := X 1
+f : R →ₐ[ℂ] R := aeval ![x + (y + x ^ 3) ^ 2, y + x ^ 3]
+g : R →ₐ[ℂ] R := aeval ![x - y ^ 2, y - (x - y ^ 2) ^ 3]
+hfg : f.comp g = AlgHom.id ℂ R
+⊢ (aeval ![X 0 - X 1 ^ 2, X 1 - (X 0 - X 1 ^ 2) ^ 3]) (X 0) +
+      ((aeval ![X 0 - X 1 ^ 2, X 1 - (X 0 - X 1 ^ 2) ^ 3]) (X 1) +
+          (aeval ![X 0 - X 1 ^ 2, X 1 - (X 0 - X 1 ^ 2) ^ 3]) (X 0) ^ 3) ^
+        2 =
+    (AlgHom.id ℂ R) (X 0)
+
+case «1»
+R : Type := MvPolynomial (Fin 2) ℂ
+x : R := X 0
+y : R := X 1
+f : R →ₐ[ℂ] R := aeval ![x + (y + x ^ 3) ^ 2, y + x ^ 3]
+g : R →ₐ[ℂ] R := aeval ![x - y ^ 2, y - (x - y ^ 2) ^ 3]
+hfg : f.comp g = AlgHom.id ℂ R
+⊢ (aeval ![X 0 - X 1 ^ 2, X 1 - (X 0 - X 1 ^ 2) ^ 3]) (X 1) +
+      (aeval ![X 0 - X 1 ^ 2, X 1 - (X 0 - X 1 ^ 2) ^ 3]) (X 0) ^ 3 =
+    (AlgHom.id ℂ R) (X 1)
+Submitted.lean:153:46: error: unsolved goals
+R : Type := MvPolynomial (Fin 2) ℂ
+x : R := X 0
+y : R := X 1
+f : R →ₐ[ℂ] R := aeval ![x + (y + x ^ 3) ^ 2, y + x ^ 3]
+g : R →ₐ[ℂ] R := aeval ![x - y ^ 2, y - (x - y ^ 2) ^ 3]
+hfg : f.comp g = AlgHom.id ℂ R
+hgf : g.comp f = AlgHom.id ℂ R
+⊢ (aeval ![X 0 + (X 1 + X 0 ^ 3) ^ 2, X 1 + X 0 ^ 3]) (X 0) = X 0 + (X 1 + X 0 ^ 3) ^ 2
+[exit 1]

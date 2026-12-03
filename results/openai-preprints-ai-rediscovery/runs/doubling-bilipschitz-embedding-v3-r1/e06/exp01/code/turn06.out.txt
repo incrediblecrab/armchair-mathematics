@@ -1,0 +1,92 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WithLp.linearEquiv.{u_1, u_4} (p : ℝ≥0∞) (K : Type u_1) (V : Type u_4) [Semiring K] [AddCommGroup V] [Module K V] :
+  WithLp p V ≃ₗ[K] V
+Submodule.equivMapOfInjective.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (i : Function.Injective ⇑f)
+  (p : Submodule R M) : ↥p ≃ₛₗ[σ₁₂] ↥(Submodule.map f p)
+LinearEquiv.submoduleMap.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_M₂ : Module R₂ M₂} {σ₁₂ : R →+* R₂}
+  {σ₂₁ : R₂ →+* R} {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} {re₂₁ : RingHomInvPair σ₂₁ σ₁₂} (e : M ≃ₛₗ[σ₁₂] M₂)
+  (p : Submodule R M) : ↥p ≃ₛₗ[σ₁₂] ↥(Submodule.map (↑e) p)
+LinearMap.finrank_range_of_inj.{u, v, w} {R : Type u} {M : Type v} {N : Type w} [Semiring R] [AddCommMonoid M]
+  [Module R M] [AddCommMonoid N] [Module R N] {f : M →ₗ[R] N} (hf : Function.Injective ⇑f) :
+  Module.finrank R ↥f.range = Module.finrank R M
+Matrix.PosSemidef.isHermitian.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian
+Matrix.PosSemidef.eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.PosSemidef) (i : n) : 0 ≤ ⋯.eigenvalues i
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A =
+    ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Matrix.IsHermitian.eigenvectorUnitary.{u_3, u_4} {𝕜 : Type u_3} [RCLike 𝕜] {n : Type u_4} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : ↥(Matrix.unitaryGroup n 𝕜)
+Submitted.lean:508:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.ofReal`
+Matrix.nonneg_iff_posSemidef.{u_1, u_3} {𝕜 : Type u_1} {n : Type u_3} [RCLike 𝕜] {A : Matrix n n 𝕜} :
+  0 ≤ A ↔ A.PosSemidef
+Submitted.lean:510:7: error(lean.unknownIdentifier): Unknown constant `Matrix.posSemidef_iff_nonneg`
+CFC.sqrt_mul_sqrt_self.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A]
+  [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A]
+  [T2Space A] (a : A) (ha : 0 ≤ a := by cfc_tac) : CFC.sqrt a * CFC.sqrt a = a
+CFC.sqrt_nonneg.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A] [Module ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] (a : A) : 0 ≤ CFC.sqrt a
+IsSelfAdjoint.star_eq.{u_1} {R : Type u_1} [Star R] {x : R} (hx : IsSelfAdjoint x) : star x = x
+IsSelfAdjoint.of_nonneg.{u_1} {R : Type u_1} [NonUnitalSemiring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+  {x : R} (hx : 0 ≤ x) : IsSelfAdjoint x
+CStarAlgebra.nonneg_iff_eq_star_mul_self.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
+  [StarRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A]
+  [T2Space A] {a : A} : 0 ≤ a ↔ ∃ b, a = star b * b
+Matrix.star_eq_conjTranspose.{v, u_2} {m : Type u_2} {α : Type v} [Star α] (M : Matrix m m α) : star M = Mᴴ
+Matrix.col_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} (A : Matrix m n α) (i : n) (j : m) :
+  A.col i j = A j i
+WithLp.ofLp_toLp.{u_4} (p : ℝ≥0∞) {V : Type u_4} (x : V) : (WithLp.toLp p x).ofLp = x
+LinearIsometryEquiv.ofEq.{u_4, u_10} {E : Type u_4} [SeminormedAddCommGroup E] {R' : Type u_10} [Ring R'] [Module R' E]
+  (p q : Submodule R' E) (hpq : p = q) : ↥p ≃ₗᵢ[R'] ↥q
+Subtype.dist_eq.{u_1} {α : Type u_1} [PseudoMetricSpace α] {p : α → Prop} (x y : Subtype p) : dist x y = dist ↑x ↑y
+Submitted.lean:527:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:533:13: warning: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.col_apply, Real.dist_eq, sq_abs, Matrix.mul_apply, Matrix.conjTranspose_apply, star_trivial,
+    ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

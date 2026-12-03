@@ -1,0 +1,48 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:276:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:305:55: error: Application type mismatch: The argument
+  budget
+has type
+  ∀ (j : J), v j * M j ≤ 1
+but is expected to have type
+  ∀ (j : J), v j * ∑ h with (D j) h, w h ≤ 1
+in the application
+  extract_family D loop (fun x x_1 h => Or.elim h Or.inr Or.inl) w v hw hv budget
+Submitted.lean:330:17: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_left price (sq_nonneg u)) ?m.816
+has type
+  u ^ 2 * ∑ j, w j * v j + ?m.816 ≤ u ^ 2 * ↑k + ?m.816
+but is expected to have type
+  E + u ^ 2 * ∑ j, w j * v j ≤ E + u ^ 2 * ↑k
+Submitted.lean:366:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:368:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:369:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:313:17: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

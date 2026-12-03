@@ -1,0 +1,43 @@
+Submitted.lean:210:67: error: Application type mismatch: The argument
+  hi
+has type
+  I
+of sort `Type` but is expected to have type
+  ?m.192 ∈ B a
+of sort `Prop` in the application
+  hsub a hi
+Submitted.lean:210:79: error: Application type mismatch: The argument
+  hj
+has type
+  hi ∈ B a
+but is expected to have type
+  ?m.193 ∈ B b
+in the application
+  hsub b hj
+Submitted.lean:213:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:312:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:315:43: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:312:43: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [flip, Finset.mem_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:330:63: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype Q (fun a => Bool) (fun a b => instDecidableEqProd a b) (instFintypeProd (Fin 4) (Fin 2)) fun a =>
+    Bool.fintype
+inferred
+  @Pi.instFintype Q (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeProd (Fin 4) (Fin 2))
+    fun a => Bool.fintype
+[exit 1]

@@ -1,0 +1,29 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+WfDvdMonoid.induction_on_irreducible.{u_1} {α : Type u_1} [CommMonoidWithZero α] [WfDvdMonoid α] {motive : α → Prop}
+  (a : α) (zero : motive 0) (unit : ∀ (u : α), IsUnit u → motive u)
+  (mul : ∀ (a i : α), a ≠ 0 → Irreducible i → motive a → motive (i * a)) : motive a
+UniqueFactorizationMonoid.induction_on_prime.{u_1} {α : Type u_1} [CommMonoidWithZero α] [UniqueFactorizationMonoid α]
+  {P : α → Prop} (a : α) (h₁ : P 0) (h₂ : ∀ (x : α), IsUnit x → P x)
+  (h₃ : ∀ (a p : α), a ≠ 0 → Prime p → P a → P (p * a)) : P a
+Polynomial.natDegree_mul_le.{u} {R : Type u} [Semiring R] {p q : R[X]} : (p * q).natDegree ≤ p.natDegree + q.natDegree
+dvd_mul_left.{u_1} {α : Type u_1} [CommSemigroup α] (a b : α) : a ∣ b * a
+dvd_mul_right.{u_1} {α : Type u_1} [Semigroup α] (a b : α) : a ∣ a * b
+Submitted.lean:176:75: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:176:51: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

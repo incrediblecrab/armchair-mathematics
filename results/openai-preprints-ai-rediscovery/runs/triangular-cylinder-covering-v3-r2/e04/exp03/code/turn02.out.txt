@@ -1,0 +1,74 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:280:40: error: `IntervalIntegrable (fun x => a ^ 2) volume (-a)
+  a` is not a `fun_prop` goal! Consider marking `IntervalIntegrable` with `@[fun_prop]`.
+Submitted.lean:280:54: error: `IntervalIntegrable (fun x => x ^ 2) volume (-a)
+  a` is not a `fun_prop` goal! Consider marking `IntervalIntegrable` with `@[fun_prop]`.
+Submitted.lean:296:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), ((fun x => x ^ 2) - fun x => ?m.1171) a + d a ∂ν
+in the target expression
+  2 * a ^ 3 / 3 + ∫ (x : ℝ), x ^ 2 - a ^ 2 + d x ∂ν ≤ ∫ (x : ℝ), x ^ 2 ∂ν
+
+a : ℝ
+ha : 0 ≤ a
+ν : Measure ℝ
+inst✝ : IsFiniteMeasure ν
+hcap : ν ≤ volume
+hm : ν.real univ = 2 * a
+h2 : Integrable (fun x => x ^ 2) ν
+I : Set ℝ := Icc (-a) a
+d : ℝ → ℝ := I.indicator fun x => a ^ 2 - x ^ 2
+hI : MeasurableSet I
+hdint : Integrable d volume
+hd : ∀ (x : ℝ), d x = max (a ^ 2 - x ^ 2) 0
+hv : ∫ (x : ℝ), d x = 4 * a ^ 3 / 3
+hle : ∫ (x : ℝ), d x ∂ν ≤ 4 * a ^ 3 / 3
+hpen : (fun x => max (x ^ 2 - a ^ 2) 0) = fun x => x ^ 2 - a ^ 2 + d x
+⊢ 2 * a ^ 3 / 3 + ∫ (x : ℝ), x ^ 2 - a ^ 2 + d x ∂ν ≤ ∫ (x : ℝ), x ^ 2 ∂ν
+MeasureTheory.Measure.eq_of_le_of_measure_univ_eq.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ ν : Measure α}
+  [IsFiniteMeasure μ] (hμν : μ ≤ ν) (h_univ : μ univ = ν univ) : μ = ν
+Submitted.lean:301:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_le_of_measure_univ_le`
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_le_of_measure_univ_le'`
+MeasureTheory.Measure.ext_iff_of_iUnion_eq_univ.{u_2, u_5} {α : Type u_2} {ι : Type u_5} {m0 : MeasurableSpace α}
+  {μ ν : Measure α} [Countable ι] {s : ι → Set α} (hs : ⋃ i, s i = univ) :
+  μ = ν ↔ ∀ (i : ι), μ.restrict (s i) = ν.restrict (s i)
+MeasureTheory.charFun_apply.{u_2} {E : Type u_2} {mE : MeasurableSpace E} {μ : Measure E} [Inner ℝ E] (t : E) :
+  charFun μ t = ∫ (x : E), Complex.exp (↑(inner ℝ x t) * Complex.I) ∂μ
+Submitted.lean:305:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.charFun_map`
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.charFun_map_inner`
+Submitted.lean:307:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_pow`
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+ContinuousOn.integrableOn_compact.{u_1, u_6} {X : Type u_1} {E : Type u_6} [MeasurableSpace X] [TopologicalSpace X]
+  [NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {K : Set X} {f : X → E} [IsFiniteMeasureOnCompacts μ]
+  [T2Space X] (hK : IsCompact K) (hf : ContinuousOn f K) : IntegrableOn f K μ
+[exit 1]

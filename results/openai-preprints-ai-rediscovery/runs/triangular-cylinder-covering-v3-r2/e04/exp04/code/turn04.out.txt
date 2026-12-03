@@ -1,0 +1,98 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:341:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SFinite incidentLevelMeasure
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:361:49: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.577
+
+Note: Expected a function because this term is being applied to the argument
+  (incidentCost Y p.swap)
+Submitted.lean:361:84: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.583
+
+Note: Expected a function because this term is being applied to the argument
+  (F p)
+Submitted.lean:365:46: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.648
+
+Note: Expected a function because this term is being applied to the argument
+  (incidentCost X p)
+Submitted.lean:365:79: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.654
+
+Note: Expected a function because this term is being applied to the argument
+  (F p)
+Submitted.lean:368:34: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.708
+
+Note: Expected a function because this term is being applied to the argument
+  (incidentCost X p + incidentCost Y p.swap)
+Submitted.lean:371:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : ℝ × ℝ), (incidentCost X + fun p => incidentCost Y p.swap) a + ?g a ∂?m.717
+in the target expression
+  ∫⁻ (p : ℝ × ℝ), incidentCost X p + incidentCost Y p.swap + F p =
+    ((∫⁻ (p : ℝ × ℝ), incidentCost X p) + ∫⁻ (p : ℝ × ℝ), incidentCost Y p.swap) + ∫⁻ (p : ℝ × ℝ), F p
+
+X Y Z : Set (ℝ × ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+cover :
+  ∀ (x y z : ℝ), x ∈ Icc 0 1 → y ∈ Icc 0 1 → max 0 (x + y - 1) ≤ z → z ≤ min x y → (x, z) ∈ X ∨ (y, z) ∈ Y ∨ (x, y) ∈ Z
+F : ℝ × ℝ → ℝ≥0∞ := Z.indicator fun x => ENNReal.ofReal (1 / 2)
+hswap : Measurable fun p => incidentCost Y p.swap
+hF : ∫⁻ (p : ℝ × ℝ), F p = ENNReal.ofReal (1 / 2) * volume Z
+⊢ ∫⁻ (p : ℝ × ℝ), incidentCost X p + incidentCost Y p.swap + F p =
+    ((∫⁻ (p : ℝ × ℝ), incidentCost X p) + ∫⁻ (p : ℝ × ℝ), incidentCost Y p.swap) + ∫⁻ (p : ℝ × ℝ), F p
+Submitted.lean:335:89: error: unsolved goals
+X Y Z : Set (ℝ × ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+cover :
+  ∀ (x y z : ℝ), x ∈ Icc 0 1 → y ∈ Icc 0 1 → max 0 (x + y - 1) ≤ z → z ≤ min x y → (x, z) ∈ X ∨ (y, z) ∈ Y ∨ (x, y) ∈ Z
+F : ℝ × ℝ → ℝ≥0∞ := Z.indicator fun x => ENNReal.ofReal (1 / 2)
+hswap : Measurable fun p => incidentCost Y p.swap
+hF : ∫⁻ (p : ℝ × ℝ), F p = ENNReal.ofReal (1 / 2) * volume Z
+⊢ SFinite incidentLevelMeasure
+[exit 1]

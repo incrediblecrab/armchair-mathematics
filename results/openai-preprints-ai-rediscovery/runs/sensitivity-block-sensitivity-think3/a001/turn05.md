@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` is proved. Lean accepted `quadratic_of_one_sided_le_two_of_eight_le` without `sorry`: if sensitivity is at most two on one output color and \(s(f)\ge 8\), then \(\mathrm{bs}(f)\le s(f)^2\).
+
+The stronger compiled result concerns \(m\) sensitive blocks at \(x\), allowing repetitions, with each coordinate in at most \(d\) blocks. If sensitivity is at most two on color \(c\) and at most \(k>0\) on the other color, then \(m\le d(8k-6)\) when \(f(x)=c\), and \(m\le d(2k-1)\) otherwise. The latter bound comes from a certificate of size at most \(2k-1\). In particular, when \(s(f)\le2\), choosing \(c\ne f(x)\) gives \(m\le3d\) at every input.
+
+The main gap is when both colors have sensitivity at least three. The certificate proof uses the fact that, after one sensitive edge returns to the certificate face, at most one other edge can leave the opposite-color set. The next step is to handle two such exits: charge points at distance two to pairs of exit directions and bound how often the same pair is charged.

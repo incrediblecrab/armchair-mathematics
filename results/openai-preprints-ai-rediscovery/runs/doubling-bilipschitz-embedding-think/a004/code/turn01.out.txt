@@ -1,0 +1,163 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:510:28: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:519:12: error: Application type mismatch: The argument
+  add_le_add_right (le_max_left ?m.181 ?m.182) ?m.183
+has type
+  ?m.183 + ?m.181 ≤ ?m.183 + max ?m.181 ?m.182
+but is expected to have type
+  v i y + dist x y ≤ (fun x => max (v i x) (g x)) y + dist x y
+in the application
+  LE.le.trans (hv i (Finset.mem_insert_self i T) x y) (add_le_add_right (le_max_left ?m.181 ?m.182) ?m.183)
+Submitted.lean:520:31: error: Application type mismatch: The argument
+  add_le_add_right (le_max_right ?m.198 ?m.199) ?m.200
+has type
+  ?m.200 + ?m.199 ≤ ?m.200 + max ?m.198 ?m.199
+but is expected to have type
+  g y + dist x y ≤ (fun x => max (v i x) (g x)) y + dist x y
+in the application
+  LE.le.trans (hg x y) (add_le_add_right (le_max_right ?m.198 ?m.199) ?m.200)
+Submitted.lean:551:23: error(lean.unknownIdentifier): Unknown identifier `i`
+Submitted.lean:656:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [he, self]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:659:12: error: linarith failed to find a contradiction
+case inl
+X : Type u_1
+I : Type u_2
+K : Type u_3
+inst✝² : PseudoMetricSpace X
+inst✝¹ : Fintype X
+inst✝ : Fintype I
+m : ℕ
+s : I → ℝ
+hs : ∀ (i : I), 0 < s i
+hsep : ∀ (i j : I), i ≠ j → 2 * s i ≤ s j ∨ 2 * s j ≤ s i
+A : I → Finset X
+hdepth : ∀ (x : X), {i | ∃ a ∈ A i, dist x a < s i}.card ≤ m
+u : I → K → X → ℝ
+ur : ∀ (i : I) (l : K) (x : X), 0 ≤ u i l x ∧ u i l x ≤ s i / 8
+ulip : ∀ (i : I) (l : K) (x y : X), u i l x ≤ u i l y + dist x y
+v : I → X → X → ℝ := fun i a x => s i - dist x a
+vlip : ∀ (i : I) (a x y : X), v i a x ≤ v i a y + dist x y
+h : I → X → ℝ
+hlip : ∀ (i : I) (x y : X), h i x ≤ h i y + dist x y
+_hpos : ∀ (i : I) (x : X), 0 ≤ h i x
+hdom : ∀ (i : I), ∀ i_1 ∈ A i, ∀ (x : X), v i i_1 x ≤ h i x
+hleast : ∀ (i : I) (x : X) (z : ℝ), 0 ≤ z → (∀ i_1 ∈ A i, v i i_1 x ≤ z) → h i x ≤ z
+hmark : ∀ (i : I), ∀ x ∈ A i, h i x = s i
+depth : ∀ (x : X), {i | 0 < h i x}.card ≤ m
+g : Fin m → X → ℝ
+hg : ∀ (n : Fin m) (x y : X), g n x ≤ g n y + dist x y
+pick : ∀ (i : I) (x : X), 0 < h i x → ∃ n, g n x = h i x
+w : Fin m × K → I → X → ℝ := fun p i x => min (u i p.2 x) (s i / 4 - |g p.1 x - s i|)
+wlip : ∀ (p : Fin m × K) (i : I) (x y : X), w p i x ≤ w p i y + dist x y
+G : Fin m × K → X → ℝ
+hG : ∀ (p : Fin m × K) (x y : X), G p x ≤ G p y + dist x y
+_hGpos : ∀ (p : Fin m × K) (x : X), 0 ≤ G p x
+Gdom : ∀ (p : Fin m × K), ∀ i ∈ Finset.univ, ∀ (x : X), w p i x ≤ G p x
+Gleast : ∀ (p : Fin m × K) (x : X) (z : ℝ), 0 ≤ z → (∀ i ∈ Finset.univ, w p i x ≤ z) → G p x ≤ z
+n : Fin m
+l : K
+i : I
+z : X
+hz : |g n z - s i| ≤ s i / 8
+self : w (n, l) i z = u i l z
+j : I
+a✝¹ : j ∈ Finset.univ
+he : ¬j = i
+H : 2 * s j ≤ s i
+a✝ : |g n z - s j| < s j / 4
+⊢ False
+failed
+Submitted.lean:660:12: error: linarith failed to find a contradiction
+case inr
+X : Type u_1
+I : Type u_2
+K : Type u_3
+inst✝² : PseudoMetricSpace X
+inst✝¹ : Fintype X
+inst✝ : Fintype I
+m : ℕ
+s : I → ℝ
+hs : ∀ (i : I), 0 < s i
+hsep : ∀ (i j : I), i ≠ j → 2 * s i ≤ s j ∨ 2 * s j ≤ s i
+A : I → Finset X
+hdepth : ∀ (x : X), {i | ∃ a ∈ A i, dist x a < s i}.card ≤ m
+u : I → K → X → ℝ
+ur : ∀ (i : I) (l : K) (x : X), 0 ≤ u i l x ∧ u i l x ≤ s i / 8
+ulip : ∀ (i : I) (l : K) (x y : X), u i l x ≤ u i l y + dist x y
+v : I → X → X → ℝ := fun i a x => s i - dist x a
+vlip : ∀ (i : I) (a x y : X), v i a x ≤ v i a y + dist x y
+h : I → X → ℝ
+hlip : ∀ (i : I) (x y : X), h i x ≤ h i y + dist x y
+_hpos : ∀ (i : I) (x : X), 0 ≤ h i x
+hdom : ∀ (i : I), ∀ i_1 ∈ A i, ∀ (x : X), v i i_1 x ≤ h i x
+hleast : ∀ (i : I) (x : X) (z : ℝ), 0 ≤ z → (∀ i_1 ∈ A i, v i i_1 x ≤ z) → h i x ≤ z
+hmark : ∀ (i : I), ∀ x ∈ A i, h i x = s i
+depth : ∀ (x : X), {i | 0 < h i x}.card ≤ m
+g : Fin m → X → ℝ
+hg : ∀ (n : Fin m) (x y : X), g n x ≤ g n y + dist x y
+pick : ∀ (i : I) (x : X), 0 < h i x → ∃ n, g n x = h i x
+w : Fin m × K → I → X → ℝ := fun p i x => min (u i p.2 x) (s i / 4 - |g p.1 x - s i|)
+wlip : ∀ (p : Fin m × K) (i : I) (x y : X), w p i x ≤ w p i y + dist x y
+G : Fin m × K → X → ℝ
+hG : ∀ (p : Fin m × K) (x y : X), G p x ≤ G p y + dist x y
+_hGpos : ∀ (p : Fin m × K) (x : X), 0 ≤ G p x
+Gdom : ∀ (p : Fin m × K), ∀ i ∈ Finset.univ, ∀ (x : X), w p i x ≤ G p x
+Gleast : ∀ (p : Fin m × K) (x : X) (z : ℝ), 0 ≤ z → (∀ i ∈ Finset.univ, w p i x ≤ z) → G p x ≤ z
+n : Fin m
+l : K
+i : I
+z : X
+hz : |g n z - s i| ≤ s i / 8
+self : w (n, l) i z = u i l z
+j : I
+a✝¹ : j ∈ Finset.univ
+he : ¬j = i
+H : 2 * s i ≤ s j
+a✝ : |g n z - s j| < s j / 4
+⊢ False
+failed
+Submitted.lean:679:76: error: failed to prove positivity/nonnegativity/nonzeroness
+[exit 1]

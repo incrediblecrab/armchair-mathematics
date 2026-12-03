@@ -1,0 +1,88 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:253:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_le_of_measure_univ_eq`
+MeasureTheory.Measure.le_iff.{u_1} {α : Type u_1} {mα : MeasurableSpace α} {μ₁ μ₂ : Measure α} :
+  μ₁ ≤ μ₂ ↔ ∀ (s : Set α), MeasurableSet s → μ₁ s ≤ μ₂ s
+MeasureTheory.Measure.restrict_le_self.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α} :
+  μ.restrict s ≤ μ
+MeasureTheory.Measure.le_restrict_apply.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} (s t : Set α) :
+  μ (t ∩ s) ≤ (μ.restrict s) t
+MeasureTheory.Measure.restrict_eq_self_of_ae_mem.{u_2} {α : Type u_2} {_m0 : MeasurableSpace α} ⦃s : Set α⦄
+  ⦃μ : Measure α⦄ (hs : ∀ᵐ (x : α) ∂μ, x ∈ s) : μ.restrict s = μ
+MeasureTheory.Measure.restrict_mono.{u_2} {α : Type u_2} {_m0 : MeasurableSpace α} ⦃s s' : Set α⦄ (hs : s ⊆ s')
+  ⦃μ ν : Measure α⦄ (hμν : μ ≤ ν) : μ.restrict s ≤ ν.restrict s'
+MeasureTheory.Measure.restrict_apply_univ.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} (s : Set α) :
+  (μ.restrict s) univ = μ s
+MeasureTheory.Measure.restrict_apply.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α}
+  (ht : MeasurableSet t) : (μ.restrict s) t = μ (t ∩ s)
+MeasureTheory.integral_mono_measure.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [OrderClosedTopology E] {f : α → E} {ν : Measure α} (hle : μ ≤ ν) (hf : 0 ≤ᵐ[ν] f) (hfi : Integrable f ν) :
+  ∫ (a : α), f a ∂μ ≤ ∫ (a : α), f a ∂ν
+MeasureTheory.Integrable.mono_measure.{u_1, u_5} {α : Type u_1} {ε : Type u_5} {m : MeasurableSpace α} {μ ν : Measure α}
+  [TopologicalSpace ε] [ContinuousENorm ε] {f : α → ε} (h : Integrable f ν) (hμ : μ ≤ ν) : Integrable f μ
+MeasureTheory.integral_nonneg.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f : α → E} (hf : 0 ≤ f) : 0 ≤ ∫ (x : α), f x ∂μ
+MeasureTheory.integral_eq_zero_iff_of_nonneg.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.integral_eq_zero_iff_of_nonneg_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.integral_const.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [hE : CompleteSpace E] (c : E) : ∫ (x : α), c ∂μ = μ.real univ • c
+MeasureTheory.integrable_const.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] [IsFiniteMeasure μ] (c : β) : Integrable (fun x => c) μ
+MeasureTheory.integral_add_compl.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s)
+  (hfi : Integrable f μ) : ∫ (x : X) in s, f x ∂μ + ∫ (x : X) in sᶜ, f x ∂μ = ∫ (x : X), f x ∂μ
+MeasureTheory.integrableOn_const.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {C : ε'} (hs : μ s ≠ ∞ := by finiteness)
+  (hC : ‖C‖ₑ ≠ ∞ := by finiteness) : IntegrableOn (fun x => C) s μ
+intervalIntegral.integral_of_le.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f : ℝ → E}
+  {μ : Measure ℝ} (h : a ≤ b) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in Ioc a b, f x ∂μ
+MeasureTheory.integral_Icc_eq_integral_Ioc.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : Measure X} [PartialOrder X] {x y : X}
+  [NullSingletonClass μ] : ∫ (t : X) in Icc x y, f t ∂μ = ∫ (t : X) in Ioc x y, f t ∂μ
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.integral_map.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {β : Type u_6} [MeasurableSpace β] {φ : α → β} (hφ : AEMeasurable φ μ)
+  {f : β → G} (hfm : AEStronglyMeasurable f (Measure.map φ μ)) : ∫ (y : β), f y ∂Measure.map φ μ = ∫ (x : α), f (φ x) ∂μ
+MeasureTheory.Measure.ext_of_charFun.{u_3} {E : Type u_3} [MeasurableSpace E] {μ ν : Measure E} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [BorelSpace E] [SecondCountableTopology E] [CompleteSpace E] [IsFiniteMeasure μ]
+  [IsFiniteMeasure ν] (h : charFun μ = charFun ν) : μ = ν
+Submitted.lean:275:7: error(lean.unknownIdentifier): Unknown identifier `ProbabilityTheory.ext_of_charFun`
+Submitted.lean:276:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_map_inner_eq`
+Submitted.lean:277:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.ext_of_map_eq`
+innerSL.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] :
+  E →L⋆[𝕜] E →L[𝕜] 𝕜
+OrthonormalBasis.repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] (self : OrthonormalBasis ι 𝕜 E) : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι
+[exit 1]

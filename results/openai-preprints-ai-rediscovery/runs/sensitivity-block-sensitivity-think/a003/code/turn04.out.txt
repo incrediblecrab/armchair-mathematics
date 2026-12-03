@@ -1,0 +1,123 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:231:4: error: unsolved goals
+case pos.calc.step
+I : Type
+p : ℝ
+hp : 0 ≤ p
+hp' : p ≤ 1
+f : (I → Bool) → Bool
+i : I
+t : List I
+ih :
+  ∀ (x : I → Bool),
+    t.Nodup →
+      (∃ y, bpFace t x y ∧ f y = true) →
+        ∃ y,
+          bpFace t x y ∧
+            f y = true ∧ ∏ k ∈ t.toFinset, bpFactor p f y k ≤ bpAvg p (fun v => if f v = true then 1 else 0) t x
+x : I → Bool
+hnd : (i :: t).Nodup
+hlive : ∃ y, bpFace (i :: t) x y ∧ f y = true
+hi : i ∉ t
+ht : t.Nodup
+C : Bool → I → Bool := fun b => Function.update x i b
+H : (I → Bool) → ℝ := fun v => if f v = true then 1 else 0
+M : Bool → ℝ := fun b => bpAvg p H t (C b)
+live : Bool → Prop := fun b => ∃ v, bpFace t (C b) v ∧ f v = true
+he : ∃ b, live b
+b : Bool
+hb : live b
+hmin : live !b → M b ≤ M !b
+y : I → Bool
+hcell : bpFace t (C b) y
+hy : f y = true
+V : ℝ := ∏ k ∈ t.toFinset, bpFactor p f y k
+hprod : V ≤ M b
+hV : 0 ≤ V
+hm : ∀ (c : Bool), 0 ≤ M c
+hbi : y i = b
+havg : bpAvg p H (i :: t) x = bpBit p b * M b + (bpBit p !b) * M !b
+ho : live !b
+⊢ (bpBit p b * M !b) + (bpBit p !b) * M b ≤ bpBit p b * M b + (bpBit p !b) * M !b
+Submitted.lean:332:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:391:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if f _a = false then if y k = true then p else 1 - p else 1) =
+      if f (flip z {k}) = false then if y k = true then p else 1 - p else 1
+Error: Application type mismatch: The argument
+  instDecidableEqBool (g i (flip y {k})) false
+has type
+  Decidable (g i (flip y {k}) = false)
+but is expected to have type
+  Decidable (f _a = false)
+in the application
+  @ite ℝ (f _a = false) (instDecidableEqBool (g i (flip y {k})) false)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+f : (I → Bool) → Bool
+hzero : (f fun x => false) = false
+B : J → Finset I
+hon : ∀ (j : J), f (flip (fun x => false) (B j)) = true
+w : J → ℝ
+hw : ∀ (j : J), 0 ≤ w j
+load : ∀ (i : I), (∑ j, if i ∈ B j then w j else 0) ≤ 1
+p δ L : ℝ
+hp : 0 ≤ p
+hp' : p ≤ 1
+hδ : 0 ≤ δ
+reject : ∀ (y : I → Bool), f y = false → (∑ i, if y i = false ∧ f (flip y {i}) = true then 1 else 0) ≤ L
+accept :
+  ∀ (z : I → Bool) (i : I) (S : Finset I),
+    f z = true →
+      z i = true →
+        f (flip z {i}) = false →
+          i ∉ S → δ ≤ ∏ k ∈ S, if f (flip z {k}) = false then if z k = true then p else 1 - p else 1
+x : I → Bool := fun x => false
+Good : Finset I → Prop := fun S => ∀ (y : I → Bool), (∀ k ∉ S, y k = false) → f y = false
+candidates : Finset (Finset I) := Finset.filter Good Finset.univ
+hemp : ∅ ∈ candidates
+S : Finset I
+hmem : S ∈ candidates
+hmax : ∀ x' ∈ candidates, x'.card ≤ S.card
+hS : Good S
+T : Finset I := Finset.univ \ S
+outside : ∀ {i : I}, i ∈ T → i ∉ S
+mass : ∑ j, w j ≤ ↑T.card
+g : I → (I → Bool) → Bool := fun i y => f (flip y {i})
+H : I → (I → Bool) → ℝ := fun i y => if g i y = true then 1 else 0
+zero_face : ∀ {y : I → Bool}, bpFace S.toList x y → f y = false
+live : ∀ i ∈ T, ∃ y, bpFace S.toList x y ∧ g i y = true
+i : I
+hi : i ∈ T
+ni : i ∉ S
+y : I → Bool
+hy : bpFace S.toList x y
+hg : g i y = true
+hd : ∏ k ∈ S.toList.toFinset, bpFactor p (g i) y k ≤ bpAvg p (fun v => if g i v = true then 1 else 0) S.toList x
+z : I → Bool := flip y {i}
+hiy : y i = false
+hiz : z i = true
+hz : f z = true
+hz' : f (flip z {i}) = false
+hcap : δ ≤ ∏ k ∈ S, if f (flip z {k}) = false then if z k = true then p else 1 - p else 1
+k : I
+hk : k ∈ S
+hki : k ≠ i
+hkz : z k = y k
+⊢ (if f (flip (flip y {k}) {i}) = false then if y k = true then p else 1 - p else 1) =
+    if f (flip z {k}) = false then if y k = true then p else 1 - p else 1
+[exit 1]

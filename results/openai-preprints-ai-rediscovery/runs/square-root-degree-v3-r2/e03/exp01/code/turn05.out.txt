@@ -1,0 +1,84 @@
+Submitted.lean:70:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:66:20: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2, Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:88:16: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:88:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:88:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:101:49: error: unsolved goals
+ι : Type u_1
+inst✝ : DecidableEq ι
+S : Finset ι
+x : Cube ι
+i : ι
+away : ∀ (T : Finset ι), i ∉ T → character T (stepFlip x i) = character T x
+hi : i ∈ S
+y : Cube ι
+⊢ ∏ x ∈ insert i S, sign (y x) = sign (y i) * ∏ x ∈ S.erase i, sign (y x)
+Submitted.lean:104:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:118:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:118:76: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:126:19: error(lean.unknownIdentifier): Unknown constant `Finset.insert_empty_eq`
+Submitted.lean:126:4: error: Type mismatch: After simplification, term
+  corner_mass_flip f x i ∅
+ has type
+  @Eq ℝ (f (stepFlip x i)) (f x - 2 * cornerMass f x (insert i ∅))
+but is expected to have type
+  @Eq ℝ (f (stepFlip x i)) (f x - 2 * cornerMass f x {i})
+Submitted.lean:129:32: error: linarith failed to find a contradiction
+case h1
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+hf : IsBoolean f
+x : Cube ι
+i : ι
+he : ∀ (y : Cube ι), cornerMass f y ∅ = f y
+hh : f (stepFlip x i) = f x - 2 * cornerMass f x {i}
+hx : f x = -1
+hy : f (stepFlip x i) = 1
+a✝ : cornerMass f x {i} < 0
+⊢ False
+failed
+Submitted.lean:129:32: error: linarith failed to find a contradiction
+case h2
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube ι → ℝ
+hf : IsBoolean f
+x : Cube ι
+i : ι
+he : ∀ (y : Cube ι), cornerMass f y ∅ = f y
+hh : f (stepFlip x i) = f x - 2 * cornerMass f x {i}
+hx : f x = 1
+hy : f (stepFlip x i) = -1
+a✝ : 0 < cornerMass f x {i}
+⊢ False
+failed
+[exit 1]

@@ -1,0 +1,84 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:275:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => incidentCost B (x, y)
+in the target expression
+  (fun a => ∫⁻ (y : ℝ), incidentCost B (a, y) ∂volume) x ≤ (fun a => volume (Prod.mk a ⁻¹' B)) x
+
+B : Set (ℝ × ℝ)
+hB : MeasurableSet B
+x : ℝ
+S : Set ℝ := Prod.mk x ⁻¹' B
+hS : MeasurableSet S
+he : (fun y => incidentCost B (x, y)) = ((fun y => x * y) ⁻¹' S).indicator fun x_1 => ENNReal.ofReal x
+⊢ (fun a => ∫⁻ (y : ℝ), incidentCost B (a, y) ∂volume) x ≤ (fun a => volume (Prod.mk a ⁻¹' B)) x
+Submitted.lean:294:83: error: unexpected token '('; expected ']'
+Submitted.lean:294:8: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `And.intro` has 2 explicit field, but only 1 was provided
+Submitted.lean:294:38: error: unsolved goals
+x y : ℝ
+hx0 : 0 ≤ x
+hx1 : x ≤ 1
+hy0 : 0 ≤ y
+hy1 : y ≤ 1
+⊢ x + y - 1 ≤ x * y
+MeasureTheory.Measure.prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν) (s ×ˢ t) = μ s * ν t
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.setLIntegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (s : Set α) (c : ℝ≥0∞) :
+  ∫⁻ (x : α) in s, c ∂μ = c * μ s
+MeasureTheory.lintegral_add_left.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ≥0∞}
+  (hf : Measurable f) (g : α → ℝ≥0∞) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.integral_Icc_eq_integral_Ioc.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : Measure X} [PartialOrder X] {x y : X}
+  [NullSingletonClass μ] : ∫ (t : X) in Icc x y, f t ∂μ = ∫ (t : X) in Ioc x y, f t ∂μ
+MeasureTheory.ae_restrict_mem.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) : ∀ᵐ (x : α) ∂μ.restrict s, x ∈ s
+Continuous.integrableOn_Icc.{u_1, u_6} {X : Type u_1} {E : Type u_6} [MeasurableSpace X] [TopologicalSpace X]
+  [NormedAddCommGroup E] {μ : Measure X} [OpensMeasurableSpace X] {f : X → E} {a b : X} [IsFiniteMeasureOnCompacts μ]
+  [Preorder X] [CompactIccSpace X] [T2Space X] (hf : Continuous f) : IntegrableOn f (Icc a b) μ
+Continuous.intervalIntegrable.{u_5} {E : Type u_5} [NormedAddCommGroup E] {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
+  {u : ℝ → E} (hu : Continuous u) (a b : ℝ) : IntervalIntegrable u μ a b
+intervalIntegral.integral_comp_sub_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d - x) = ∫ (x : ℝ) in d - b..d - a, f x
+intervalIntegral.integral_sub.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f g : ℝ → E}
+  {μ : Measure ℝ} (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) :
+  ∫ (x : ℝ) in a..b, f x - g x ∂μ = ∫ (x : ℝ) in a..b, f x ∂μ - ∫ (x : ℝ) in a..b, g x ∂μ
+intervalIntegral.integral_const_mul.{u_2} {𝕜 : Type u_2} {a b : ℝ} {μ : Measure ℝ} [NormedDivisionRing 𝕜]
+  [NormedAlgebra ℝ 𝕜] (r : 𝕜) (f : ℝ → 𝕜) : ∫ (x : ℝ) in a..b, r * f x ∂μ = r * ∫ (x : ℝ) in a..b, f x ∂μ
+intervalIntegral.integral_congr.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
+  {μ : Measure ℝ} {a b : ℝ} (h : EqOn f g (uIcc a b)) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+Submitted.lean:310:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_prod_prod`
+measurableSet_le.{u_1, u_4} {α : Type u_1} {δ : Type u_4} [TopologicalSpace α] {mα : MeasurableSpace α}
+  [OpensMeasurableSpace α] {mδ : MeasurableSpace δ} [PartialOrder α] [OrderClosedTopology α] [SecondCountableTopology α]
+  {f g : δ → α} (hf : Measurable f) (hg : Measurable g) : MeasurableSet {a | f a ≤ g a}
+[exit 1]

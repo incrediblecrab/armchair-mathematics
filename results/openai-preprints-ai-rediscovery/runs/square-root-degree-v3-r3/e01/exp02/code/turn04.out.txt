@@ -1,0 +1,87 @@
+Submitted.lean:57:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:57:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(Fintype.card (Cube (Fin n)))
+in the target expression
+  2 ^ n * ((↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * character s x) x) = ∑ x, f x * character s x
+
+n : ℕ
+f : Cube (Fin n) → ℝ
+s : Finset (Fin n)
+cardCube : ↑(Fintype.card (Cube (Fin n))) = 2 ^ n
+⊢ 2 ^ n * ((↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * character s x) x) = ∑ x, f x * character s x
+Submitted.lean:136:22: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:13: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:144:24: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:145:2: error: Type mismatch
+  LE.le.trans (Finset.abs_sum_le_sum_abs ?m.37 ?m.50) (Finset.sum_le_sum ?m.52)
+has type
+  |∑ i ∈ ?m.50, ?m.37 i| ≤ ∑ i ∈ ?m.50, ?m.49 i
+but is expected to have type
+  |(∑ x, C (f x) * X ^ layerWeight x).coeff k| ≤ (∑ x, X ^ layerWeight x).coeff k
+Submitted.lean:142:42: warning: This simp argument is unused:
+  Polynomial.coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_X_add_one_pow] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:144:53: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerPoly, Polynomial.finset_sum_coeff, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:144:77: warning: This simp argument is unused:
+  Polynomial.coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [layerPoly, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:166:58: error: unsolved goals
+case «0»
+j : ℕ
+hj : 0 ≤ 5
+⊢ 1 / 160 * (((1 + X) ^ 11).coeff 3 - ((1 + X) ^ 11).coeff 8) +
+      1 / 32 * (((1 + X) ^ 11).coeff 0 - ((1 + X) ^ 11).coeff 11) =
+    0
+
+case «1»
+j : ℕ
+hj : 1 ≤ 5
+⊢ 1 / 160 * (((1 - X) * (1 + X) ^ 10).coeff 3 - ((1 - X) * (1 + X) ^ 10).coeff 8) +
+      1 / 32 * (((1 + X) ^ 10).coeff 0 - ((1 - X) * (1 + X) ^ 10).coeff 11) =
+    1
+
+case «2»
+j : ℕ
+hj : 2 ≤ 5
+⊢ ((1 - X) ^ 2).coeff 0 * ((1 + X) ^ 9).coeff 0 - 1 = 0
+
+case «3»
+j : ℕ
+hj : 3 ≤ 5
+⊢ -(1 / 16) + 1 / 32 * (((1 - X) ^ 3).coeff 0 * ((1 + X) ^ 8).coeff 0 + 1) = 0
+
+case «4»
+j : ℕ
+hj : 4 ≤ 5
+⊢ ((1 - X) ^ 4).coeff 0 * ((1 + X) ^ 7).coeff 0 - 1 = 0
+
+case «5»
+j : ℕ
+hj : 5 ≤ 5
+⊢ -(1 / 16) + 1 / 32 * (((1 - X) ^ 5).coeff 0 * ((1 + X) ^ 6).coeff 0 + 1) = 0
+[exit 1]

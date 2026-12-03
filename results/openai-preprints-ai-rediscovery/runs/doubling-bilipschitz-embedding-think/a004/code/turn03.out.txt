@@ -1,0 +1,181 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:515:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:560:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:560:32: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:574:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:574:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:720:73: error: unexpected token '('; expected ']'
+Submitted.lean:720:45: error: don't know how to synthesize implicit argument `a`
+  @mul_le_mul_of_nonneg_left ℝ Real.instMul Real.instZero Real.instPreorder ?m.553 t (64 * |F j x - F j y|)
+    Real.instIsOrderedRing.toPosMulMono hj
+context:
+S : Set ↥RealL2
+inst✝ : Fintype ↑S
+b : ℕ
+hb : DoublingAtMost S b
+I : Type u_1
+J : Type u_2
+p : I → ↑S → ℝ
+u : J → ↑S → ℝ
+plip : ∀ (i : I) (x y : ↑S), |p i x - p i y| ≤ dist x y
+ulip : ∀ (j : J) (x y : ↑S), |u j x - u j y| ≤ dist x y
+menu : ∀ (i : I) (x : ↑S), ∃ j, u j x = p i x
+C : ℝ
+hC : 1 ≤ C
+detect : ∀ (x y : ↑S), ∃ i, dist x y ≤ C * |p i x - p i y|
+n : ℕ
+hn : 144 * (2 * (64 * C) + 8) < 2 ^ n
+r : J × J → ↑S → ℝ := ⋯
+slow : ∀ (j : J × J) (x y : ↑S), r j x - r j y ≤ dist x y / 16
+f : J × J → Fin (b ^ n + 1) → ↑S → ℝ
+hf : ∀ (j : J × J) (j_1 : Fin (b ^ n + 1)) (x y : ↑S), |f j j_1 x - f j j_1 y| ≤ dist x y
+cover :
+  ∀ (j : J × J) (x y : ↑S),
+    0 < r j x →
+      8 * r j x ≤ dist x y →
+        dist x y ≤ 64 * C * r j x → r j x ≤ 2 * r j y → r j y ≤ 2 * r j x → ∃ j_1, r j x ≤ |f j j_1 x - f j j_1 y|
+F : J ⊕ (J × J) × Fin (b ^ n + 1) → ↑S → ℝ := ⋯
+x y : ↑S
+i : I
+hi : dist x y ≤ C * |p i x - p i y|
+a : J
+ha : u a x = p i x
+b' : J
+hb' : u b' y = p i y
+t : ℝ := ⋯
+hd : dist x y ≤ C * t
+ht : t ≤ dist x y
+j : J ⊕ (J × J) × Fin (b ^ n + 1)
+hj : t ≤ 64 * |F j x - F j y|
+⊢ ℝ
+Submitted.lean:720:26: error: unsolved goals
+S : Set ↥RealL2
+inst✝ : Fintype ↑S
+b : ℕ
+hb : DoublingAtMost S b
+I : Type u_1
+J : Type u_2
+p : I → ↑S → ℝ
+u : J → ↑S → ℝ
+plip : ∀ (i : I) (x y : ↑S), |p i x - p i y| ≤ dist x y
+ulip : ∀ (j : J) (x y : ↑S), |u j x - u j y| ≤ dist x y
+menu : ∀ (i : I) (x : ↑S), ∃ j, u j x = p i x
+C : ℝ
+hC : 1 ≤ C
+detect : ∀ (x y : ↑S), ∃ i, dist x y ≤ C * |p i x - p i y|
+n : ℕ
+hn : 144 * (2 * (64 * C) + 8) < 2 ^ n
+r : J × J → ↑S → ℝ := fun j x => |u j.1 x - u j.2 x| / 32
+slow : ∀ (j : J × J) (x y : ↑S), r j x - r j y ≤ dist x y / 16
+f : J × J → Fin (b ^ n + 1) → ↑S → ℝ
+hf : ∀ (j : J × J) (j_1 : Fin (b ^ n + 1)) (x y : ↑S), |f j j_1 x - f j j_1 y| ≤ dist x y
+cover :
+  ∀ (j : J × J) (x y : ↑S),
+    0 < r j x →
+      8 * r j x ≤ dist x y →
+        dist x y ≤ 64 * C * r j x → r j x ≤ 2 * r j y → r j y ≤ 2 * r j x → ∃ j_1, r j x ≤ |f j j_1 x - f j j_1 y|
+F : J ⊕ (J × J) × Fin (b ^ n + 1) → ↑S → ℝ := Sum.elim u fun z => f z.1 z.2
+x y : ↑S
+i : I
+hi : dist x y ≤ C * |p i x - p i y|
+a : J
+ha : u a x = p i x
+b' : J
+hb' : u b' y = p i y
+t : ℝ := |u a x - u b' y|
+hd : dist x y ≤ C * t
+ht : t ≤ dist x y
+j : J ⊕ (J × J) × Fin (b ^ n + 1)
+hj : t ≤ 64 * |F j x - F j y|
+⊢ C * t ≤ 64 * C * |F j x - F j y|
+Submitted.lean:711:2: error: unsolved goals
+case refine_2
+S : Set ↥RealL2
+inst✝ : Fintype ↑S
+b : ℕ
+hb : DoublingAtMost S b
+I : Type u_1
+J : Type u_2
+p : I → ↑S → ℝ
+u : J → ↑S → ℝ
+plip : ∀ (i : I) (x y : ↑S), |p i x - p i y| ≤ dist x y
+ulip : ∀ (j : J) (x y : ↑S), |u j x - u j y| ≤ dist x y
+menu : ∀ (i : I) (x : ↑S), ∃ j, u j x = p i x
+C : ℝ
+hC : 1 ≤ C
+detect : ∀ (x y : ↑S), ∃ i, dist x y ≤ C * |p i x - p i y|
+n : ℕ
+hn : 144 * (2 * (64 * C) + 8) < 2 ^ n
+r : J × J → ↑S → ℝ := fun j x => |u j.1 x - u j.2 x| / 32
+slow : ∀ (j : J × J) (x y : ↑S), r j x - r j y ≤ dist x y / 16
+f : J × J → Fin (b ^ n + 1) → ↑S → ℝ
+hf : ∀ (j : J × J) (j_1 : Fin (b ^ n + 1)) (x y : ↑S), |f j j_1 x - f j j_1 y| ≤ dist x y
+cover :
+  ∀ (j : J × J) (x y : ↑S),
+    0 < r j x →
+      8 * r j x ≤ dist x y →
+        dist x y ≤ 64 * C * r j x → r j x ≤ 2 * r j y → r j y ≤ 2 * r j x → ∃ j_1, r j x ≤ |f j j_1 x - f j j_1 y|
+F : J ⊕ (J × J) × Fin (b ^ n + 1) → ↑S → ℝ := Sum.elim u fun z => f z.1 z.2
+x y : ↑S
+i : I
+hi : dist x y ≤ C * |p i x - p i y|
+a : J
+ha : u a x = p i x
+b' : J
+hb' : u b' y = p i y
+t : ℝ := |u a x - u b' y|
+hd : dist x y ≤ C * t
+ht : t ≤ dist x y
+⊢ ∃ j, t ≤ 64 * |F j x - F j y|
+[exit 1]

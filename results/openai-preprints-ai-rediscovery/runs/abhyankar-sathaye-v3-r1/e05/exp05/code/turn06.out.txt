@@ -1,0 +1,93 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:125:39: error: unsolved goals
+n : ℕ
+a : ℂ
+ha : a ≠ 0
+v : MvPolynomial (Fin n) ℂ
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+V : R := (rename Fin.succ) v
+sub : R → R →ₐ[ℂ] R := fun z => aeval fun i => Fin.cases z (fun j => X j.succ) i
+z : R
+⊢ (aeval fun i => Fin.cases z (fun j => X j.succ) i) (X 0) = z
+Submitted.lean:126:63: error: unsolved goals
+n : ℕ
+a : ℂ
+ha : a ≠ 0
+v : MvPolynomial (Fin n) ℂ
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+V : R := (rename Fin.succ) v
+sub : R → R →ₐ[ℂ] R := fun z => aeval fun i => Fin.cases z (fun j => X j.succ) i
+s0 : ∀ (z : R), (sub z) (X 0) = z
+z : R
+j : Fin n
+⊢ (aeval fun i => Fin.cases z (fun j => X j.succ) i) (X j.succ) = X j.succ
+Submitted.lean:130:27: error: unsolved goals
+n : ℕ
+a : ℂ
+ha : a ≠ 0
+v : MvPolynomial (Fin n) ℂ
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+V : R := (rename Fin.succ) v
+sub : R → R →ₐ[ℂ] R := fun z => aeval fun i => Fin.cases z (fun j => X j.succ) i
+s0 : ∀ (z : R), (sub z) (X 0) = z
+ss : ∀ (z : R) (j : Fin n), (sub z) (X j.succ) = X j.succ
+sc : ∀ (z : R) (b : ℂ), (sub z) (C b) = C b
+z : R
+i : Fin n
+m✝ : Fin (n + 1) →₀ ℕ
+⊢ ((sub z) ((rename Fin.succ) (X i))).coeff m✝ = ((rename Fin.succ) (X i)).coeff m✝
+Submitted.lean:141:6: error: 'change' tactic failed, pattern
+  f (g (X 0)) = X 0
+is not definitionally equal to target
+  ((f.comp g) (X 0)).coeff m✝ = ((AlgHom.id ℂ R) (X 0)).coeff m✝
+Submitted.lean:144:6: error: 'change' tactic failed, pattern
+  f (g (X j.succ)) = X j.succ
+is not definitionally equal to target
+  ((f.comp g) (X j.succ)).coeff m✝ = ((AlgHom.id ℂ R) (X j.succ)).coeff m✝
+Submitted.lean:149:6: error: 'change' tactic failed, pattern
+  g (f (X 0)) = X 0
+is not definitionally equal to target
+  ((g.comp f) (X 0)).coeff m✝ = ((AlgHom.id ℂ R) (X 0)).coeff m✝
+Submitted.lean:152:6: error: 'change' tactic failed, pattern
+  g (f (X j.succ)) = X j.succ
+is not definitionally equal to target
+  ((g.comp f) (X j.succ)).coeff m✝ = ((AlgHom.id ℂ R) (X j.succ)).coeff m✝
+Submitted.lean:132:12: warning: This simp argument is unused:
+  ss
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:156:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.irreducible_X`
+MvPolynomial.prime_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommRing R] {i : σ} [IsCancelMulZero R] [Nontrivial R] :
+  Prime (X i)
+MulEquiv.irreducible_iff.{u_1, u_2, u_3} {F : Type u_1} {M : Type u_2} {N : Type u_3} [Monoid M] [Monoid N] {x : M}
+  [EquivLike F M N] [MulEquivClass F M N] (f : F) : Irreducible (f x) ↔ Irreducible x
+Irreducible.isUnit_or_isUnit.{u_1} {M : Type u_1} [Monoid M] {p : M} (self : Irreducible p) ⦃a b : M⦄ :
+  p = a * b → IsUnit a ∨ IsUnit b
+MvPolynomial.isUnit_iff_totalDegree_of_isReduced.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R]
+  {P : MvPolynomial σ R} [IsReduced R] : IsUnit P ↔ IsUnit (P.coeff 0) ∧ P.totalDegree = 0
+Polynomial.aeval_algHom_apply.{u, z, u_2, u_3} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] {F : Type u_3} [FunLike F A B] [AlgHomClass F R A B] (f : F) (x : A)
+  (p : Polynomial R) : (Polynomial.aeval (f x)) p = f ((Polynomial.aeval x) p)
+Polynomial.aeval_algHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (x : A) : Polynomial.aeval (f x) = f.comp (Polynomial.aeval x)
+Polynomial.aeval_map_algebraMap.{u_1, u_2, u_3} {R : Type u_1} (A : Type u_2) {B : Type u_3} [CommSemiring R]
+  [CommSemiring A] [Semiring B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B] (x : B)
+  (p : Polynomial R) : (Polynomial.aeval x) (Polynomial.map (algebraMap R A) p) = (Polynomial.aeval x) p
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+Submitted.lean:165:7: error(lean.unknownIdentifier): Unknown constant `AlgHom.comp_aeval_apply`
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+[exit 1]

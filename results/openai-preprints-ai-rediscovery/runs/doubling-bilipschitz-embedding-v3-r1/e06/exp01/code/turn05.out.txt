@@ -1,0 +1,90 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.PosSemidef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) :
+  Prop
+Submitted.lean:499:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.exists_eq_conjTranspose_mul_self`
+Submitted.lean:500:7: error(lean.unknownIdentifier): Unknown constant `Matrix.posSemidef_iff_eq_conjTranspose_mul_self`
+Matrix.posSemidef_conjTranspose_mul_self.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R]
+  [PartialOrder R] [StarRing R] [Fintype m] [StarOrderedRing R] (A : Matrix m n R) : (A.conjTranspose * A).PosSemidef
+Submitted.lean:502:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.sqrt`
+Submitted.lean:503:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.sqrt_mul_self`
+Matrix.rank_conjTranspose_mul_self.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m]
+  [Field R] [PartialOrder R] [StarRing R] [StarOrderedRing R] (A : Matrix m n R) : (A.conjTranspose * A).rank = A.rank
+Matrix.rank_transpose_mul_self.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m] [Field R]
+  [LinearOrder R] [IsStrictOrderedRing R] (A : Matrix m n R) : (A.transpose * A).rank = A.rank
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Matrix.rank_le_card_width.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card n
+Matrix.rank_le_card_height.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card m
+Matrix.rank_eq_finrank_span_cols.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  (A : Matrix m n R) : A.rank = Module.finrank R ↥(Submodule.span R (Set.range A.col))
+Submitted.lean:511:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_finrank_range`
+Matrix.range_mulVecLin.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [Fintype n]
+  (M : Matrix m n R) : M.mulVecLin.range = Submodule.span R (Set.range M.col)
+Matrix.col.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} (A : Matrix m n α) : n → m → α
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+EuclideanSpace.{u_7, u_8} (𝕜 : Type u_7) (n : Type u_8) : Type (max u_7 u_8)
+WithLp.toLp.{u_1} (p : ℝ≥0∞) {V : Type u_1} (ofLp : V) : WithLp p V
+WithLp.ofLp.{u_1} {p : ℝ≥0∞} {V : Type u_1} (self : WithLp p V) : V
+Submitted.lean:518:7: error(lean.unknownIdentifier): Unknown constant `PiLp.linearEquiv`
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+EuclideanSpace.real_norm_sq_eq.{u_7} {n : Type u_7} [Fintype n] (x : EuclideanSpace ℝ n) : ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+EuclideanSpace.dist_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x y : EuclideanSpace 𝕜 n) :
+  dist x y = √(∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2)
+stdOrthonormalBasis.{u_3, u_4} (𝕜 : Type u_3) [RCLike 𝕜] (E : Type u_4) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [FiniteDimensional 𝕜 E] : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E
+OrthonormalBasis.repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] (self : OrthonormalBasis ι 𝕜 E) : E ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 ι
+Submitted.lean:524:7: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_map_eq`
+LinearEquiv.finrank_eq.{u, v, w} {R : Type u} {M : Type v} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N) : Module.finrank R M = Module.finrank R N
+Submitted.lean:526:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometryEquiv.ofFinrankEq`
+Submitted.lean:527:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.ofFinrankLe`
+LinearIsometryEquiv.dist_map.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {E : Type u_4} {E₂ : Type u_5}
+  [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂]
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup E₂] [Module R E] [Module R₂ E₂] (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x y : E) :
+  dist (e x) (e y) = dist x y
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+Submitted.lean:531:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.finrank_eq_card`
+[exit 1]

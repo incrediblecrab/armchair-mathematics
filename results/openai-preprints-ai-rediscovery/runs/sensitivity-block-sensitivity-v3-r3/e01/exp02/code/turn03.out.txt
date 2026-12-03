@@ -1,0 +1,39 @@
+Submitted.lean:70:65: error: Application type mismatch: The argument
+  e
+has type
+  Equiv.Perm J → ℕ
+but is expected to have type
+  Finset (Equiv.Perm J)
+in the application
+  Equiv.Perm.sum_comp (pairSwitch i j) e
+Submitted.lean:99:10: error: unsolved goals
+case empty
+J I : Type
+inst✝³ : Fintype J
+inst✝² : Fintype I
+inst✝¹ : DecidableEq J
+inst✝ : DecidableEq I
+f : (I → Bool) → Bool
+g : J ↪ I
+base : Equiv.Perm J → I → Bool
+S U : Finset J
+hu : ∀ j ∈ U, j ∉ S
+hb : ∀ i ∈ S, ∀ j ∈ U, ∀ (π : Equiv.Perm J), base ((pairSwitch i j) π) = base π
+ht : ∅ ⊆ S
+⊢ U = ∅ ∨ ∀ (i : Equiv.Perm J), (if ¬f (base i) = f (flip (base i) ∅) then 1 else 0) = 0
+Submitted.lean:99:26: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pairV, pairD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finset.exists_subset_card_eq.{u_1} {α : Type u_1} {s : Finset α} {n : ℕ} (hns : n ≤ s.card) : ∃ t ⊆ s, t.card = n
+Finset.card_compl.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) : sᶜ.card = Fintype.card α - s.card
+Finset.sum_erase_add.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι)
+  (f : ι → M) {a : ι} (h : a ∈ s) : ∑ x ∈ s.erase a, f x + f a = ∑ x ∈ s, f x
+Equiv.swap_apply_of_ne_of_ne.{u_1} {α : Sort u_1} [DecidableEq α] {a b x : α} : x ≠ a → x ≠ b → (Equiv.swap a b) x = x
+Nat.le_of_mul_le_mul_left {a b c : ℕ} (h : c * a ≤ c * b) (hc : 0 < c) : a ≤ b
+Finset.card_erase_of_mem.{u_1} {α : Type u_1} {s : Finset α} {a : α} [DecidableEq α] :
+  a ∈ s → (s.erase a).card = s.card - 1
+[exit 1]

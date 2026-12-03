@@ -1,0 +1,62 @@
+AlgEquiv.ofRingEquiv.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] {f : A₁ ≃+* A₂}
+  (hf : ∀ (x : R), f ((algebraMap R A₁) x) = (algebraMap R A₂) x) : A₁ ≃ₐ[R] A₂
+IsScalarTower.of_algebraMap_eq.{u, v, w} {R : Type u} {S : Type v} {A : Type w} [CommSemiring R] [CommSemiring S]
+  [Semiring A] [Algebra R S] [Algebra S A] [Algebra R A]
+  (h : ∀ (x : R), (algebraMap R A) x = (algebraMap S A) ((algebraMap R S) x)) : IsScalarTower R S A
+RingHom.algebraMap_toAlgebra.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommSemiring R] [CommSemiring S] (i : R →+* S) :
+  algebraMap R S = i
+Submitted.lean:304:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.CAlgHom`
+MvPolynomial.sumAlgEquiv.{u, v, w} (R : Type u) (S₁ : Type v) (S₂ : Type w) [CommSemiring R] :
+  MvPolynomial (S₁ ⊕ S₂) R ≃ₐ[R] MvPolynomial S₁ (MvPolynomial S₂ R)
+MvPolynomial.renameEquiv.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} (R : Type u_4) [CommSemiring R] (f : σ ≃ τ) :
+  MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R
+finSumFinEquiv {m n : ℕ} : Fin m ⊕ Fin n ≃ Fin (m + n)
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+Polynomial.algebraMap_apply.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) :
+  (algebraMap R (Polynomial A)) r = Polynomial.C ((algebraMap R A) r)
+AlgEquiv.restrictScalars.{u, v, w, u₁} (R : Type u) {S : Type v} {A : Type w} {B : Type u₁} [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
+  [IsScalarTower R S A] [IsScalarTower R S B] (f : A ≃ₐ[S] B) : A ≃ₐ[R] B
+Submitted.lean:311:7: error(lean.unknownIdentifier): Unknown constant `AlgEquiv.toRingEquiv_eq_coe`
+MvPolynomial.algHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  [Algebra R A] {f g : MvPolynomial σ R →ₐ[R] A} (hf : ∀ (i : σ), f (X i) = g (X i)) : f = g
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.algebraMap_eq.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] : algebraMap R (MvPolynomial σ R) = C
+MvPolynomial.algebraMap_apply.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (r : R) : (algebraMap R (MvPolynomial σ S₁)) r = C ((algebraMap R S₁) r)
+MvPolynomial.constantCoeff_C.{u, u_1} {R : Type u} (σ : Type u_1) [CommSemiring R] (r : R) : constantCoeff (C r) = r
+AlgHom.toRingHom_eq_coe.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) : f.toRingHom = ↑f
+Submitted.lean:321:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasUniqueDiv A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:333:44: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.CAlgHom`
+Submitted.lean:337:4: error: 'change' tactic failed, pattern
+  e.symm (C (X i)) = Polynomial.C (α (X i))
+is not definitionally equal to target
+  ((↑e.symm).comp β) (X i) = (Polynomial.CAlgHom.comp α) (X i)
+Submitted.lean:340:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:343:4: error: 'change' tactic failed, pattern
+  e.symm (C b) = Polynomial.C (α b)
+is not definitionally equal to target
+  ((↑e.symm).comp β) b = (Polynomial.CAlgHom.comp α) b
+Submitted.lean:349:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

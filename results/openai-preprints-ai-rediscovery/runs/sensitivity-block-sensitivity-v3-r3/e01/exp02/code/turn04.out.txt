@@ -1,0 +1,49 @@
+Submitted.lean:178:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  insert (?f ?a) (Finset.image ?f ?s)
+in the target expression
+  flip (flip x {h (π i)}) (insert (g (π i)) (Finset.image (fun a => g (π a)) (S.erase i))) =
+    flip (flip x (Finset.image (fun a => g (π a)) S)) {h (π i)}
+
+I J : Type
+inst✝³ : Fintype I
+inst✝² : Fintype J
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq J
+f : (I → Bool) → Bool
+x : I → Bool
+g h : J ↪ I
+hne : ∀ (j : J), g j ≠ h j
+hw : ∀ (j : J), f (flip x {g j, h j}) ≠ f x
+S : Finset J
+U : Finset J := Sᶜ
+N : ℕ := Fintype.card (Equiv.Perm J)
+s : ℕ := sensitivity f
+X : Equiv.Perm J → I → Bool := pairV g (fun x_1 => x) S
+B : J → Equiv.Perm J → I → Bool := fun i π => flip x {g (π i), h (π i)}
+Y : J → Equiv.Perm J → I → Bool := fun i π => flip (X π) {h (π i)}
+hu : ∀ j ∈ U, j ∉ S
+i : J
+hi : i ∈ S
+π : Equiv.Perm J
+hn : g (π i) ∉ Finset.image (fun a => g (π a)) (S.erase i)
+⊢ flip (flip x {h (π i)}) (insert (g (π i)) (Finset.image (fun a => g (π a)) (S.erase i))) =
+    flip (flip x (Finset.image (fun a => g (π a)) S)) {h (π i)}
+Submitted.lean:212:4: error: Type mismatch: After simplification, term
+  Finset.sum_le_sum fun i x => hone i
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (↑S.card * N) (↑S.card * front + ∑ x ∈ S, mid x + ∑ x ∈ S, tail x)
+but is expected to have type
+  @LE.le ℕ instLENat (S.card * N) (S.card * front + ∑ i ∈ S, mid i + ∑ i ∈ S, tail i)
+Submitted.lean:245:67: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:260:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

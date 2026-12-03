@@ -1,0 +1,444 @@
+import Mathlib
+
+open scoped BigOperators
+
+namespace Problem
+
+abbrev Cube (ι : Type*) := ι → Bool
+
+def sign (b : Bool) : ℝ := if b then -1 else 1
+
+noncomputable def average {α : Type*} [Fintype α] (f : α → ℝ) : ℝ :=
+  (Fintype.card α : ℝ)⁻¹ * ∑ x, f x
+
+noncomputable def character {ι : Type*} (s : Finset ι) (x : Cube ι) : ℝ :=
+  ∏ i ∈ s, sign (x i)
+
+noncomputable def fourierCoeff {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (s : Finset ι) : ℝ := by
+  classical
+  exact average (fun x => f x * character s x)
+
+noncomputable def fourierDegree {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun s : Finset ι => fourierCoeff f s ≠ 0)).sup Finset.card
+
+def IsBoolean {α : Type*} (f : α → ℝ) : Prop :=
+  ∀ x, f x = -1 ∨ f x = 1
+
+noncomputable def singletonSum {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  ∑ i, fourierCoeff f {i}
+
+def P : Prop :=
+  ∃ C : ℝ, ∀ n : ℕ, ∀ f : Cube (Fin n) → ℝ, IsBoolean f →
+    singletonSum f ≤ C * Real.sqrt (fourierDegree f)
+
+
+-- from e03/library/l00
+private def foldPoint {ι : Type*} [DecidableEq ι] (i j : ι) (b : Bool)
+    (x : Cube ι) : Cube ι := Function.update x j (if b then !(x i) else x i)
+
+private def flipEquiv {ι : Type*} [DecidableEq ι] (j : ι) : Cube ι ≃ Cube ι := by
+  let g (x : Cube ι) := Function.update x j (!(x j))
+  have hg (x : Cube ι) : g (g x) = x := by
+    funext a
+    by_cases h : a = j
+    · subst a; simp [g]
+    · simp [g, Function.update_of_ne h]
+  exact ⟨g,g,hg,hg⟩
+
+private theorem coeffAvg {ι : Type*} [Fintype ι] (J : Fintype (Cube ι))
+    (f : Cube ι → ℝ) (S : Finset ι) :
+    fourierCoeff f S = @average _ J (fun x => f x * character S x) := by
+  have aux (I K : Fintype (Cube ι)) (g : Cube ι → ℝ) :
+      @average _ I g = @average _ K g := by rw [Subsingleton.elim I K]
+  unfold fourierCoeff
+  exact aux _ _ _
+
+private theorem average_fold {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (i j : ι) (hij : i ≠ j) (s : Bool) (f : Cube ι → ℝ) :
+    average (fun x => f (foldPoint i j s x)) =
+      average (fun x => (1 + sign s * sign (x i) * sign (x j)) * f x) := by
+  let e := flipEquiv j
+  have hei (x : Cube ι) : e x i = x i := Function.update_of_ne hij _ _
+  have hej (x : Cube ι) : e x j = !(x j) := Function.update_self _ _ _
+  let G (x : Cube ι) := (1 + sign s * sign (x i) * sign (x j)) * f x
+  have wt (u v w : Bool) : 1 + sign u * sign v * sign w =
+      if (if u then !v else v) = w then 2 else 0 := by
+    cases u <;> cases v <;> cases w <;> norm_num [sign]
+  have hp (x : Cube ι) : G x + G (e x) = 2 * f (foldPoint i j s x) := by
+    dsimp only [G]
+    rw [hei, hej, wt, wt]
+    by_cases h : (if s then !(x i) else x i) = x j
+    · simp [foldPoint,h]
+    · have diff (a b : Bool) (h : a ≠ b) : a = !b := by
+        cases a <;> cases b <;> simp_all
+      have ht := diff _ _ h
+      rw [if_neg h, if_pos ht]
+      unfold foldPoint
+      rw [ht]
+      change 0 * f x + 2 * f (e x) = 2 * f (e x)
+      ring
+  have H := Finset.sum_congr (s₁ := Finset.univ) rfl (fun x _ => hp x)
+  rw [Finset.sum_add_distrib, e.sum_comp G, ← Finset.mul_sum] at H
+  unfold average
+  apply congrArg ((Fintype.card (Cube ι) : ℝ)⁻¹ * ·)
+  change _ = ∑ x, G x
+  linarith only [H]
+
+private theorem ch_update {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∉ S) (x : Cube ι) (b : Bool) :
+    character S (Function.update x j b) = character S x := by
+  unfold character
+  apply Finset.prod_congr rfl
+  intro a ha
+  rw [Function.update_of_ne (show a ≠ j by rintro rfl; exact hj ha)]
+
+private theorem ch_ins {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∉ S) (x : Cube ι) :
+    character (insert j S) x = sign (x j) * character S x := by
+  simp [character,hj]
+
+private theorem ch_split {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∈ S) (x : Cube ι) :
+    character S x = sign (x j) * character (S.erase j) x := by
+  simpa only [Finset.insert_erase hj] using ch_ins (Finset.notMem_erase j S) x
+
+private theorem ch_toggle {ι : Type*} [DecidableEq ι] {i j : ι} (hij : i ≠ j)
+    {S : Finset ι} (hj : j ∉ S) (x : Cube ι) :
+    sign (x i) * sign (x j) * character S x =
+      character (insert j (if i ∈ S then S.erase i else insert i S)) x := by
+  by_cases hi : i ∈ S
+  · have hn : j ∉ S.erase i := fun h => hj (Finset.mem_of_mem_erase h)
+    rw [if_pos hi, ch_ins hn x, ch_split hi x]
+    cases hx : x i <;> cases hy : x j <;> simp [sign]
+  · have hn : j ∉ insert i S := by simp [Ne.symm hij,hj]
+    rw [if_neg hi, ch_ins hn x, ch_ins hi x]
+    ring
+
+private theorem fold_coeff_away {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool)
+    {S : Finset ι} (hj : j ∉ S) :
+    fourierCoeff (fun x => f (foldPoint i j b x)) S =
+      fourierCoeff f S + sign b *
+        fourierCoeff f (insert j (if i ∈ S then S.erase i else insert i S)) := by
+  have hp (x : Cube ι) : character S (foldPoint i j b x) = character S x :=
+    ch_update hj x _
+  calc
+    _ = average (fun x => f (foldPoint i j b x) * character S (foldPoint i j b x)) := by
+      simp only [coeffAvg (inferInstance : Fintype (Cube ι)), hp]
+    _ = average (fun x => (1 + sign b * sign (x i) * sign (x j)) *
+        (f x * character S x)) := average_fold i j hij b (fun x => f x * character S x)
+    _ = _ := by
+      have hx (x : Cube ι) : (1 + sign b * sign (x i) * sign (x j)) *
+          (f x * character S x) = f x * character S x + sign b *
+          (f x * character (insert j (if i ∈ S then S.erase i else insert i S)) x) := by
+        rw [← ch_toggle hij hj x]
+        ring
+      simp only [coeffAvg (inferInstance : Fintype (Cube ι)),average]
+      simp_rw [hx, Finset.sum_add_distrib, ← Finset.mul_sum]
+      ring
+
+private theorem fold_coeff_hit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool)
+    {S : Finset ι} (hj : j ∈ S) :
+    fourierCoeff (fun x => f (foldPoint i j b x)) S = 0 := by
+  let e := flipEquiv j
+  have hei (x : Cube ι) : e x i = x i := Function.update_of_ne hij _ _
+  have hej (x : Cube ι) : e x j = !(x j) := Function.update_self _ _ _
+  have hp (x : Cube ι) : foldPoint i j b (e x) = foldPoint i j b x := by
+    unfold foldPoint
+    rw [hei]
+    funext a
+    by_cases h : a = j
+    · subst a; simp
+    · simp only [Function.update_of_ne h]
+      exact Function.update_of_ne h _ _
+  let G (x : Cube ι) := f (foldPoint i j b x) * character S x
+  have hG (x : Cube ι) : G (e x) = -G x := by
+    dsimp only [G]
+    rw [hp, ch_split hj (e x), ch_split hj x, hej]
+    have ha : character (S.erase j) (e x) = character (S.erase j) x :=
+      ch_update (Finset.notMem_erase _ _) x _
+    rw [ha]
+    cases h : x j <;> simp [sign]
+  have hh := e.sum_comp G
+  simp_rw [hG, Finset.sum_neg_distrib] at hh
+  have hz : ∑ x, G x = 0 := by linarith only [hh]
+  rw [coeffAvg (inferInstance : Fintype (Cube ι))]
+  change (Fintype.card (Cube ι) : ℝ)⁻¹ * (∑ x, G x) = 0
+  rw [hz,mul_zero]
+
+private theorem fold_degree {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool) :
+    fourierDegree (fun x => f (foldPoint i j b x)) ≤ fourierDegree f := by
+  classical
+  have hd {S : Finset ι} (h : fourierCoeff f S ≠ 0) : S.card ≤ fourierDegree f :=
+    Finset.le_sup (f := Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+  apply Finset.sup_le
+  intro S hm
+  have hn := (Finset.mem_filter.mp hm).2
+  by_cases hj : j ∈ S
+  · exact False.elim (hn (fold_coeff_hit f hij b hj))
+  rw [fold_coeff_away f hij b hj] at hn
+  by_cases h : fourierCoeff f S = 0
+  · rw [h,zero_add] at hn
+    have hd' := hd (right_ne_zero_of_mul hn)
+    apply le_trans _ hd'
+    by_cases hi : i ∈ S
+    · have hj' : j ∉ S.erase i := fun h' => hj (Finset.mem_of_mem_erase h')
+      rw [if_pos hi, Finset.card_insert_of_notMem hj', Finset.card_erase_add_one hi]
+    · rw [if_neg hi]
+      exact Finset.card_le_card ((Finset.subset_insert i S).trans (Finset.subset_insert j _))
+  · exact hd h
+
+private theorem fold_singletonSum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool) :
+    singletonSum (fun x => f (foldPoint i j b x)) =
+      singletonSum f + (sign b - 1) * fourierCoeff f {j} + sign b *
+        ∑ a ∈ (Finset.univ.erase j).erase i, fourierCoeff f (insert j (insert i {a})) := by
+  let V := (Finset.univ.erase j).erase i
+  let F (a : ι) := fourierCoeff (fun x => f (foldPoint i j b x)) {a}
+  let c (a : ι) := fourierCoeff f {a}
+  let q (a : ι) := fourierCoeff f (insert j (insert i {a}))
+  have spl (g : ι → ℝ) : ∑ a, g a = (∑ a ∈ V, g a) + g i + g j := by
+    have hi : i ∈ (Finset.univ : Finset ι).erase j := Finset.mem_erase.mpr ⟨hij,Finset.mem_univ _⟩
+    dsimp only [V]
+    rw [Finset.sum_erase_add _ _ hi, Finset.sum_erase_add _ _ (Finset.mem_univ j)]
+  have hj0 : F j = 0 := fold_coeff_hit f hij b (Finset.mem_singleton_self j)
+  have hi' : F i = c i + sign b * c j := by
+    have H := fold_coeff_away f hij b (S := {i}) (by simp [Ne.symm hij])
+    simpa [F,c] using H
+  have hfar : ∑ a ∈ V, F a = (∑ a ∈ V, c a) + sign b * ∑ a ∈ V, q a := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    have hai : a ≠ i := (Finset.mem_erase.mp ha).1
+    have haj : a ≠ j := (Finset.mem_erase.mp (Finset.mem_erase.mp ha).2).1
+    have H := fold_coeff_away f hij b (S := {a}) (by simp [Ne.symm haj])
+    simpa [F,c,q,Ne.symm hai] using H
+  change (∑ a, F a) = (∑ a, c a) + (sign b - 1) * c j + sign b * ∑ a ∈ V, q a
+  rw [spl F,spl c,hj0,hi',hfar]
+  ring
+
+private theorem fold_odd {ι : Type*} [DecidableEq ι] (f : Cube ι → ℝ)
+    (hf : ∀ x : Cube ι, f (fun a => !(x a)) = -f x) (i j : ι) (b : Bool)
+    (x : Cube ι) :
+    f (foldPoint i j b (fun a => !(x a))) = -f (foldPoint i j b x) := by
+  rw [← hf (foldPoint i j b x)]
+  congr 1
+  funext a
+  by_cases h : a = j
+  · subst a; cases b <;> simp [foldPoint]
+  · simp [foldPoint, Function.update_of_ne h]
+
+-- from e03/library/l01
+private theorem descent_arith {n : ℕ} (hn : 14 ≤ n)
+    (w : Fin n → ℤ) (t : Fin n → Fin n → ℝ) (k : ℤ)
+    (hk : 17 < k) (hs : ∑ i, w i = 2*k)
+    (hd : ∀ i, t i i = 0) (sym : ∀ i j, t i j = t j i)
+    (hu : ∀ i j, i ≠ j → t i j ≤ -(2*(k : ℝ)-34))
+    (hl : ∀ i j, i ≠ j → 2*(k : ℝ)-34-2*w i ≤ t i j)
+    (hr : ∀ i, ∃ z : ℤ, 4*(w i : ℝ) + ∑ j, t i j = 8*z)
+    (hg : k = 18 → ∃ z : ℤ, ∑ i, ∑ j, t i j = 48*z) : False := by
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
+  have hw (i : Fin n) : 2*k-34 ≤ w i := by
+    obtain ⟨j,hj⟩ := exists_ne i
+    have h₁ := hl i j (Ne.symm hj)
+    have h₂ := hu i j (Ne.symm hj)
+    exact_mod_cast (show 2*(k:ℝ)-34 ≤ w i by linarith)
+  have hnw := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hw i)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hs] at hnw
+  have hna : (14 : ℤ) ≤ n := by exact_mod_cast hn
+  have h18 : k = 18 := by
+    by_contra h
+    have h19 : 19 ≤ k := by omega
+    nlinarith [mul_nonneg (show (0:ℤ) ≤ (n:ℤ)-14 by omega)
+      (show 0 ≤ 2*k-34 by omega)]
+  subst k
+  have hwr (i : Fin n) : 2 ≤ w i := by simpa using hw i
+  have hn18 : (n : ℤ) ≤ 18 := by norm_num at hnw; omega
+  obtain ⟨i,hi⟩ : ∃ i, w i = 2 := by
+    by_contra! h
+    have h3 (i : Fin n) : 3 ≤ w i := by have := hwr i; have := h i; omega
+    have hh := Finset.sum_le_sum (s := Finset.univ) (fun i _ => h3 i)
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hs] at hh
+    omega
+  let U (i j : Fin n) : ℝ := (if j = i then 2 else 0) - 2
+  have hU (i : Fin n) : ∑ j, U i j = 2 - 2*n := by
+    simp [U, Finset.sum_sub_distrib, nsmul_eq_mul, mul_comm]
+  have htop (i j : Fin n) : t i j ≤ U i j := by
+    by_cases h : i = j
+    · subst j; simp [U,hd]
+    · have hh := hu i j h
+      norm_num [U,Ne.symm h] at hh ⊢
+      exact hh
+  have htight (a b : Fin n) (ha : w a = 2) : t a b = U a b := by
+    apply le_antisymm (htop a b)
+    by_cases h : a = b
+    · subst b; simp [U,hd]
+    · have h' := hl a b h
+      rw [ha] at h'
+      norm_num [U,Ne.symm h] at h' ⊢
+      linarith
+  obtain ⟨v,hv⟩ := hr i
+  simp_rw [htight i _ hi] at hv
+  rw [hU, hi] at hv
+  have hv' : (4*(2:ℤ) + (2-2*(n:ℤ))) = 8*v := by exact_mod_cast hv
+  have hn17 : n = 17 := by omega
+  let d (i : Fin n) : ℝ := w i - 2
+  have d0 (i : Fin n) : 0 ≤ d i := by
+    dsimp [d]; exact sub_nonneg.mpr (by exact_mod_cast hwr i)
+  have hsum : ∑ i, d i = 2 := by
+    have hs' : ∑ i, (w i : ℝ) = 2*18 := by exact_mod_cast hs
+    norm_num [d, Finset.sum_sub_distrib, hs', hn17, nsmul_eq_mul]
+  have hbot (a b : Fin n) : U a b - 2*d a*d b ≤ t a b := by
+    by_cases he : a = b
+    · subst b
+      simp [U,hd] <;> nlinarith [sq_nonneg (d a)]
+    by_cases hb : w b = 2
+    · rw [sym a b, htight b a hb]
+      simp [d,U,he,Ne.symm he,hb]
+    have hb' : (3:ℤ) ≤ w b := by have := hwr b; omega
+    have hdb : 1 ≤ d b := by
+      have hb'' : (3:ℝ) ≤ w b := by exact_mod_cast hb'
+      dsimp [d]; linarith
+    have h' := hl a b he
+    norm_num at h'
+    have hp := mul_nonneg (d0 a) (sub_nonneg.mpr hdb)
+    simp [U,Ne.symm he]
+    dsimp [d] at hp ⊢
+    nlinarith only [h',hp]
+  have h₁ := Finset.sum_le_sum (s := Finset.univ) (fun a _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun b _ => hbot a b))
+  have h₂ := Finset.sum_le_sum (s := Finset.univ) (fun a _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun b _ => htop a b))
+  obtain ⟨z,hz⟩ := hg rfl
+  simp_rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hsum, hU] at h₁
+  simp_rw [hU] at h₂
+  rw [hz] at h₁ h₂
+  simp [hn17, nsmul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum, hsum] at h₁ h₂
+  have z₁ : (-11:ℤ) ≤ z := by
+    by_contra! h
+    have h' : (z:ℝ) ≤ -12 := by exact_mod_cast (show z ≤ -12 by omega)
+    linarith
+  have z₂ : z ≤ -12 := by
+    by_contra! h
+    have h' : (-11:ℝ) ≤ z := by exact_mod_cast (show -11 ≤ z by omega)
+    linarith
+  omega
+
+private def cutToggle {ι : Type*} [DecidableEq ι] (i : ι) : Cube ι ≃ Cube ι where
+  toFun x j := if i = j then !(x j) else x j
+  invFun x j := if i = j then !(x j) else x j
+  left_inv x := by funext j; by_cases h : i = j <;> simp [h]
+  right_inv x := by funext j; by_cases h : i = j <;> simp [h]
+
+private theorem cut_toggle_sign {ι : Type*} [DecidableEq ι] (i j : ι) (x : Cube ι) :
+    sign (cutToggle i x j) = (if i = j then (-1 : ℝ) else 1) * sign (x j) := by
+  by_cases h : i = j
+  · subst j
+    cases e : x i <;> simp [cutToggle, e, sign]
+  · simp [cutToggle, h]
+
+private theorem cut_toggle_char {ι : Type*} [DecidableEq ι] (i : ι) (s : Finset ι)
+    (x : Cube ι) :
+    character s (cutToggle i x) = (if i ∈ s then (-1 : ℝ) else 1) * character s x := by
+  unfold character
+  simp only [cut_toggle_sign, Finset.prod_mul_distrib]
+  suffices h : (∏ j ∈ s, (if i = j then (-1 : ℝ) else 1)) =
+      (if i ∈ s then -1 else 1) by rw [h]
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert j s hj ih =>
+    by_cases hij : i = j
+    · subst j; simp [hj, ih]
+    · simp [hij, hj, ih]
+
+private theorem cut_char_self {ι : Type*} (s : Finset ι) (x : Cube ι) :
+    character s x * character s x = 1 := by
+  unfold character
+  rw [← Finset.prod_mul_distrib]
+  exact Finset.prod_eq_one fun i _ => by cases e : x i <;> norm_num [sign]
+
+private theorem cut_orth {ι : Type*} [Fintype ι] [DecidableEq ι] (s t : Finset ι) :
+    average (fun x => character s x * character t x) = if s = t then 1 else 0 := by
+  by_cases hst : s = t
+  · subst t
+    have hc : (Fintype.card (Cube ι) : ℝ) ≠ 0 := by positivity
+    simp only [if_pos rfl, average, cut_char_self, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul, mul_one]
+    exact inv_mul_cancel₀ hc
+  · rw [if_neg hst]
+    have hex : ∃ i, ¬ (i ∈ s ↔ i ∈ t) := by
+      classical
+      by_contra h
+      apply hst
+      apply Finset.ext
+      intro i
+      by_contra hi
+      exact h ⟨i, hi⟩
+    obtain ⟨i, hi⟩ := hex
+    let F (x : Cube ι) := character s x * character t x
+    have hn (x : Cube ι) : F (cutToggle i x) = -F x := by
+      simp only [F, cut_toggle_char]
+      by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp_all
+    have e : -(∑ x, F x) = ∑ x, F x := by
+      simpa only [hn, Finset.sum_neg_distrib] using (cutToggle i).sum_comp F
+    have hz : ∑ x, F x = 0 := by linarith only [e]
+    change _ * (∑ x, F x) = 0
+    rw [hz, mul_zero]
+
+private theorem cut_avg_sum {α β : Type*} [Fintype α] (U : Finset β) (g : β → α → ℝ) :
+    average (fun x => ∑ s ∈ U, g s x) = ∑ s ∈ U, average (g s) := by
+  unfold average
+  rw [Finset.sum_comm, Finset.mul_sum]
+
+private theorem cut_avg_scale {α : Type*} [Fintype α] (a : ℝ) (g : α → ℝ) :
+    average (fun x => a * g x) = a * average g := by
+  unfold average
+  rw [← Finset.mul_sum]
+  ring
+
+private theorem cut_avg_combo {α : Type*} [Fintype α] [Nonempty α] (g h : α → ℝ) :
+    average (fun x => 1 - 2*g x + h x) = 1 - 2*average g + average h := by
+  have hc : (Fintype.card α : ℝ) ≠ 0 := by positivity
+  unfold average
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+  field_simp [hc] <;> ring
+
+private theorem cut_bessel {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (hf : IsBoolean f)
+    (U : Finset (Finset ι)) : ∑ s ∈ U, (fourierCoeff f s)^2 ≤ 1 := by
+  classical
+  let g (x : Cube ι) := ∑ t ∈ U, fourierCoeff f t * character t x
+  have expand (h : Cube ι → ℝ) :
+      average (fun x => g x * h x) =
+        ∑ t ∈ U, fourierCoeff f t * average (fun x => h x * character t x) := by
+    calc
+      _ = average (fun x => ∑ t ∈ U, fourierCoeff f t * (h x * character t x)) := by
+        apply congrArg average
+        funext x
+        dsimp only [g]
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun t _ => by ring
+      _ = _ := by
+        rw [cut_avg_sum U (fun t x => fourierCoeff f t * (h x * character t x))]
+        exact Finset.sum_congr rfl fun t _ => cut_avg_scale _ _
+  have proj (s : Finset ι) (hs : s ∈ U) :
+      average (fun x => g x * character s x) = fourierCoeff f s := by
+    rw [expand (character s)]
+    simp [cut_orth, mul_ite, hs]
+  have hgf : average (fun x => g x * f x) = ∑ s ∈ U, (fourierCoeff f s)^2 := by
+    simpa only [fourierCoeff, pow_two] using expand f
+  have hgg : average (fun x => g x * g x) = ∑ s ∈ U, (fourierCoeff f s)^2 := by
+    rw [expand g]
+    exact Finset.sum_congr rfl fun s hs => by rw [proj s hs, pow_two]
+  have hnon : 0 ≤ average (fun x => (f x - g x)^2) := by unfold average; positivity
+  have he (x : Cube ι) : (f x - g x)^2 = 1 - 2*(g x*f x) + g x*g x := by
+    rcases hf x with hx | hx <;> rw [hx] <;> ring
+  simp_rw [he] at hnon
+  rw [cut_avg_combo (fun x => g x*f x) (fun x => g x*g x), hgf, hgg] at hnon
+  linarith
+
+
+end Problem

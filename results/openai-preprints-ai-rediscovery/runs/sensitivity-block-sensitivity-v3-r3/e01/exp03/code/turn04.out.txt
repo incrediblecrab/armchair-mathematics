@@ -1,0 +1,80 @@
+Submitted.lean:153:27: error: Application type mismatch: The argument
+  hp
+has type
+  slot a p = slot a q
+but is expected to have type
+  (Fintype.equivFin ↥(B a)) p = (Fintype.equivFin ↥(B a)) q
+in the application
+  congrArg Fin.val hp
+Submitted.lean:169:6: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+d m : ℕ
+hs : sensitivity f ≤ d
+B : Fin m → Finset I
+hd : Pairwise fun a b => Disjoint (B a) (B b)
+hsmall : ∀ (a : Fin m), (B a).card ≤ d
+hb : ∀ (a : Fin m), f (flip x (B a)) ≠ f x
+U : Finset I := Finset.univ.biUnion B
+hmem : ∀ (k : ↥U), ∃ a, ↑k ∈ B a
+owner : ↥U → Fin m := fun k => Classical.choose ⋯
+ho : ∀ (k : ↥U), ↑k ∈ B (owner k)
+howner : ∀ (k : ↥U) (a : Fin m), owner k = a ↔ ↑k ∈ B a
+slot : (a : Fin m) → ↥(B a) → Fin d := fun a k => Fin.castLE ⋯ ((Fintype.equivFin ↥(B a)) k)
+hslot : ∀ (a : Fin m), Function.Injective (slot a)
+aux : ∀ {a b : Fin m} {i j : I} (hi : i ∈ B a) (hj : j ∈ B b), a = b → slot a ⟨i, hi⟩ = slot b ⟨j, hj⟩ → i = j
+e : ↥U ↪ Fin m × Fin d := { toFun := fun k => (owner k, slot (owner k) ⟨↑k, ⋯⟩), inj' := ⋯ }
+hz : (wire x U e fun x => false) = x
+a : Fin m
+i : I
+hi : i ∈ U
+ha : i ∈ B a
+he : owner ⟨i, hi⟩ = a
+⊢ ({ toFun := fun k => (owner k, slot (owner k) ⟨↑k, ⋯⟩), inj' := ⋯ } ⟨i, ⋯⟩).1 = a
+Submitted.lean:171:6: error: unsolved goals
+case neg
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+d m : ℕ
+hs : sensitivity f ≤ d
+B : Fin m → Finset I
+hd : Pairwise fun a b => Disjoint (B a) (B b)
+hsmall : ∀ (a : Fin m), (B a).card ≤ d
+hb : ∀ (a : Fin m), f (flip x (B a)) ≠ f x
+U : Finset I := Finset.univ.biUnion B
+hmem : ∀ (k : ↥U), ∃ a, ↑k ∈ B a
+owner : ↥U → Fin m := fun k => Classical.choose ⋯
+ho : ∀ (k : ↥U), ↑k ∈ B (owner k)
+howner : ∀ (k : ↥U) (a : Fin m), owner k = a ↔ ↑k ∈ B a
+slot : (a : Fin m) → ↥(B a) → Fin d := fun a k => Fin.castLE ⋯ ((Fintype.equivFin ↥(B a)) k)
+hslot : ∀ (a : Fin m), Function.Injective (slot a)
+aux : ∀ {a b : Fin m} {i j : I} (hi : i ∈ B a) (hj : j ∈ B b), a = b → slot a ⟨i, hi⟩ = slot b ⟨j, hj⟩ → i = j
+e : ↥U ↪ Fin m × Fin d := { toFun := fun k => (owner k, slot (owner k) ⟨↑k, ⋯⟩), inj' := ⋯ }
+hz : (wire x U e fun x => false) = x
+a : Fin m
+i : I
+hi : i ∈ U
+ha : i ∉ B a
+he : ¬owner ⟨i, hi⟩ = a
+⊢ ¬({ toFun := fun k => (owner k, slot (owner k) ⟨↑k, ⋯⟩), inj' := ⋯ } ⟨i, ⋯⟩).1 = a
+Submitted.lean:170:38: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wire, hi, flip, row, e, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:38: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wire, hi, flip, row, e, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:194:2: error: `dsimp` made no progress
+[exit 1]

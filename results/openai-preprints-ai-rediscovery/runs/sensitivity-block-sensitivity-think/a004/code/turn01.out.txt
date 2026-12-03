@@ -1,0 +1,76 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:185:50: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+A : Finset (I → Bool)
+hne : A.Nonempty
+p : I → Bool → ℝ
+hp : ∀ (i : I) (b : Bool), 0 ≤ p i b
+hnorm : ∀ (i : I), ∑ b, p i b = 1
+d : ℝ
+hd : 0 ≤ d
+hexit : ∀ y ∈ A, d ≤ ∏ i, if flip y {i} ∈ A then 1 else p i (y i)
+k : (I → Bool) → I → Bool → ℝ := fun y i b => if flip y {i} ∈ A ∧ b ≠ y i then 0 else p i b
+box : (I → Bool) → ℝ := fun y => ∏ i, if flip y {i} ∈ A then p i (y i) else 1
+hk : ∀ (y : I → Bool) (i : I) (b : Bool), 0 ≤ k y i b
+covered : ∀ (z : I → Bool), ∏ i, p i (z i) ≤ ∑ y ∈ A, ∏ i, k y i (z i)
+hbox : ∀ (y : I → Bool), ∑ z, ∏ i, k y i (z i) = box y
+⊢ 1 = ∏ i, (p i true + p i false)
+Submitted.lean:181:39: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [k, h, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:187:14: warning: This simp argument is unused:
+  hnorm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:254:4: error: failed to synthesize
+  MulLeftMono ℝ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:298:36: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S : Finset I
+hcert : ∀ (z : I → Bool), f (epPin S x z) = f x
+hessential : ∀ j ∈ S, ∃ z, f (flip (epPin S x z) {j}) ≠ f x
+p : I → Bool → ℝ
+hp : ∀ (i : I) (b : Bool), 0 ≤ p i b
+hnorm : ∀ (i : I), ∑ b, p i b = 1
+a d : I → ℝ
+ha : ∀ (i : I), 0 ≤ a i
+hd : ∀ (i : I), 0 ≤ d i
+R : ℝ
+hbase : ∀ (y : I → Bool), f y = f x → ∑ i with y i = x i ∧ f (flip y {i}) ≠ f y, a i ≤ R
+hopp :
+  ∀ (y : I → Bool) (j : I),
+    f y ≠ f x → y j ≠ x j → f (flip y {j}) = f x → d j ≤ ∏ i, if i ≠ j ∧ f (flip y {i}) ≠ f y then p i (y i) else 1
+v : I → (I → Bool) → I → Bool := fun j z => flip (epPin S x z) {j}
+A : I → Finset (I → Bool) := fun j => {z | f (v j z) ≠ f x}
+mass : (I → Bool) → ℝ := fun z => ∏ i, p i (z i)
+memA : ∀ (j : I) (z : I → Bool), z ∈ A j ↔ f (v j z) ≠ f x
+hp1 : ∀ (i : I) (b : Bool), p i b ≤ 1
+hmass : ∀ j ∈ S, d j ≤ ∑ z ∈ A j, mass z
+hrow : ∀ (z : I → Bool), (∑ j ∈ S, if z ∈ A j then a j else 0) ≤ R
+⊢ ∏ i, (p i true + p i false) = 1
+Submitted.lean:301:10: warning: This simp argument is unused:
+  hnorm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

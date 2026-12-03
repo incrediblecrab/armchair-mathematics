@@ -1,0 +1,400 @@
+```lean
+namespace SignedSubstitution
+
+attribute [local instance] Classical.propDecidable
+
+private theorem av_sum {α β : Type*} [Fintype α] (s : Finset β)
+    (g : β → α → ℝ) :
+    average (fun x => ∑ i ∈ s, g i x) = ∑ i ∈ s, average (g i) := by
+  unfold average
+  rw [Finset.sum_comm, Finset.mul_sum]
+
+private theorem av_left {α : Type*} [Fintype α] (c : ℝ) (g : α → ℝ) :
+    average (fun x => c * g x) = c * average g := by
+  unfold average
+  rw [← Finset.mul_sum]
+  ring
+
+private theorem av_right {α : Type*} [Fintype α] (g : α → ℝ) (c : ℝ) :
+    average (fun x => g x * c) = average g * c := by
+  unfold average
+  rw [← Finset.sum_mul]
+  ring
+
+private theorem av_add {α : Type*} [Fintype α] (g h : α → ℝ) :
+    average (fun x => g x + h x) = average g + average h := by
+  simp only [average, Finset.sum_add_distrib, mul_add]
+
+private theorem av_const {α : Type*} [Fintype α] [Nonempty α] (c : ℝ) :
+    average (fun _ : α => c) = c := by
+  have hc : (Fintype.card α : ℝ) ≠ 0 := by
+    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card α).ne'
+  simp [average, nsmul_eq_mul, hc]
+
+private theorem av_swap {α β : Type*} [Fintype α] [Fintype β] (g : α → β → ℝ) :
+    average (fun x => average (g x)) =
+      average (fun y => average (fun x => g x y)) := by
+  unfold average
+  simp only [← Finset.mul_sum]
+  conv_lhs => rw [Finset.sum_comm]
+  ring
+
+private theorem av_equiv {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (g : β → ℝ) : average (fun x => g (e x)) = average g := by
+  unfold average
+  rw [Fintype.card_congr e, e.sum_comp g]
+
+private theorem reconstruct {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (x : Cube ι) :
+    (∑ s, fourierCoeff f s * character s x) = f x := by
+  classical
+  have kernel (y : Cube ι) : (∑ s : Finset ι, character s y * character s x) =
+      if y = x then (Fintype.card (Cube ι) : ℝ) else 0 := by
+    calc
+      _ = ∏ i, (1 + sign (y i) * sign (x i)) := by
+        rw [Finset.prod_one_add]
+        have hu : (Finset.univ : Finset ι).powerset = Finset.univ := by ext; simp
+        simp only [hu, character, Finset.prod_mul_distrib]
+      _ = _ := by
+        split_ifs with h
+        · subst y
+          have hs (b : Bool) : sign b * sign b = 1 := by cases b <;> norm_num [sign]
+          norm_num [hs, Cube, Fintype.card_pi]
+        · obtain ⟨i, hi⟩ : ∃ i, y i ≠ x i := by
+            by_contra! hh
+            exact h (funext hh)
+          apply Finset.prod_eq_zero (Finset.mem_univ i)
+          cases hy : y i <;> cases hx : x i <;> simp_all [sign]
+  calc
+    _ = ∑ s, average (fun y => (f y * character s y) * character s x) := by
+      simp only [av_right, fourierCoeff]
+    _ = average (fun y => ∑ s : Finset ι, f y * (character s y * character s x)) := by
+      rw [av_sum]
+      simp only [mul_assoc]
+    _ = average (fun y => f y * (if y = x then (Fintype.card (Cube ι) : ℝ) else 0)) := by
+      simp only [← Finset.mul_sum, kernel]
+    _ = _ := by
+      have hc : (Fintype.card (Cube ι) : ℝ) ≠ 0 := by
+        exact_mod_cast (Fintype.card_pos : 0 < Fintype.card (Cube ι)).ne'
+      simp [average, mul_ite] <;> field_simp [hc]
+
+private theorem av_proj {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ↪ β) (g : Cube α → ℝ) :
+    average (fun x : Cube β => g (fun i => x (e i))) = average g := by
+  classical
+  have h (s : Finset α) :
+      average (fun x : Cube β => character s (fun i => x (e i))) = average (character s) := by
+    have h₁ := CylinderCharge.density_character (fun _ : β => 0) (s.map e)
+    have h₂ := CylinderCharge.density_character (fun _ : α => 0) s
+    simp [CylinderCharge.density, character] at h₁ h₂ ⊢
+    exact h₁.trans h₂.symm
+  calc
+    _ = average (fun x : Cube β =>
+          ∑ s, fourierCoeff g s * character s (fun i => x (e i))) :=
+      congrArg average (funext fun x => (reconstruct g _).symm)
+    _ = ∑ s, fourierCoeff g s * average (character s) := by
+      simp only [av_sum, av_left, h]
+    _ = average (fun z : Cube α => ∑ s, fourierCoeff g s * character s z) := by
+      simp only [av_sum, av_left]
+    _ = _ := congrArg average (funext (reconstruct g))
+
+private def flip {ι : Type*} (u : Cube ι) : Cube ι ≃ Cube ι where
+  toFun x i := Bool.xor (u i) (x i)
+  invFun x i := Bool.xor (u i) (x i)
+  left_inv x := by
+    funext i
+    change Bool.xor (u i) (Bool.xor (u i) (x i)) = x i
+    cases u i <;> cases x i <;> rfl
+  right_inv x := by
+    funext i
+    change Bool.xor (u i) (Bool.xor (u i) (x i)) = x i
+    cases u i <;> cases x i <;> rfl
+
+private theorem sx (u v : Bool) : sign (Bool.xor u v) = sign u * sign v := by
+  cases u <;> cases v <;> norm_num [sign, Bool.xor]
+
+private theorem coeff_flip {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (u : Cube ι) (s : Finset ι) :
+    fourierCoeff (fun x => f (flip u x)) s = character s u * fourierCoeff f s := by
+  let G (x : Cube ι) := f (flip u x) * character s x
+  have inv (x : Cube ι) : flip u (flip u x) = x := (flip u).left_inv x
+  have ch (x : Cube ι) : character s (flip u x) = character s u * character s x := by
+    simp [character, flip, sx, Finset.prod_mul_distrib]
+  calc
+    _ = average (fun x => G (flip u x)) := (av_equiv (flip u) G).symm
+    _ = average (fun x => character s u * (f x * character s x)) := by
+      apply congrArg average
+      funext x
+      simp only [G, inv, ch]
+      ring
+    _ = _ := av_left _ _
+
+private theorem coeff_one {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    fourierCoeff f {i} = average (fun x => f x * sign (x i)) := by
+  simp [fourierCoeff, character]
+
+private theorem card_bound {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (s : Finset ι) (hs : fourierCoeff f s ≠ 0) : s.card ≤ fourierDegree f := by
+  classical
+  unfold fourierDegree
+  exact Finset.le_sup (Finset.mem_filter.mpr ⟨Finset.mem_univ s, hs⟩)
+
+private inductive Rep {ι : Type*} (d : ℕ) : (Cube ι → ℝ) → Prop where
+  | near (s : Finset ι) (hs : s.card ≤ d) (f : Cube ι → ℝ)
+      (hf : ∀ x y : Cube ι, (∀ i ∈ s, x i = y i) → f x = f y) : Rep d f
+  | plus {f g : Cube ι → ℝ} (hf : Rep d f) (hg : Rep d g) :
+      Rep d (fun x => f x + g x)
+
+private theorem rep_const {ι : Type*} (d : ℕ) (c : ℝ) :
+    Rep d (fun _ : Cube ι => c) :=
+  .near ∅ (by simp) _ (by intros; rfl)
+
+private theorem rep_mono {ι : Type*} {d b : ℕ} {f : Cube ι → ℝ}
+    (hd : d ≤ b) (h : Rep d f) : Rep b f := by
+  induction h with
+  | near s hs f hf => exact .near s (hs.trans hd) f hf
+  | plus _ _ ih₁ ih₂ => exact .plus ih₁ ih₂
+
+private theorem rep_mul {ι : Type*} {d b : ℕ} {f g : Cube ι → ℝ}
+    (h : Rep d f) (k : Rep b g) : Rep (d+b) (fun x => f x * g x) := by
+  classical
+  induction h with
+  | near s hs f hf =>
+    induction k with
+    | near t ht g hg =>
+      refine .near (s ∪ t) (le_trans (by apply Finset.card_union_le)
+        (Nat.add_le_add hs ht)) _ ?_
+      intro x y he
+      rw [hf x y (fun i hi => he i (Finset.mem_union_left _ hi)),
+          hg x y (fun i hi => he i (Finset.mem_union_right _ hi))]
+    | plus _ _ ih₁ ih₂ => simpa only [mul_add] using Rep.plus ih₁ ih₂
+  | plus _ _ ih₁ ih₂ => simpa only [add_mul] using Rep.plus ih₁ ih₂
+
+private theorem rep_scale {ι : Type*} {d : ℕ} {f : Cube ι → ℝ} (c : ℝ)
+    (h : Rep d f) : Rep d (fun x => c * f x) := by
+  simpa only [zero_add] using rep_mul (rep_const 0 c) h
+
+private theorem rep_sum {α ι : Type*} (s : Finset α) {d : ℕ} (g : α → Cube ι → ℝ)
+    (h : ∀ i ∈ s, Rep d (g i)) : Rep d (fun x => ∑ i ∈ s, g i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa only [Finset.sum_empty] using (rep_const (ι := ι) d 0)
+  | @insert i s hi ih =>
+    simp only [Finset.sum_insert hi]
+    exact .plus (h i (by simp)) (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
+
+private theorem rep_prod {α ι : Type*} (s : Finset α) (d : α → ℕ)
+    (g : α → Cube ι → ℝ) (h : ∀ i, Rep (d i) (g i)) :
+    Rep (∑ i ∈ s, d i) (fun x => ∏ i ∈ s, g i x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using (rep_const (ι := ι) 0 1)
+  | @insert i s hi ih =>
+    simpa only [Finset.sum_insert hi, Finset.prod_insert hi] using rep_mul (h i) ih
+
+private theorem rep_degree {ι : Type*} [Fintype ι] {d : ℕ} {f : Cube ι → ℝ}
+    (h : Rep d f) : fourierDegree f ≤ d := by
+  classical
+  have van (t : Finset ι) (ht : d < t.card) : fourierCoeff f t = 0 := by
+    induction h with
+    | near s hs f hf =>
+      obtain ⟨i, hit, his⟩ : ∃ i ∈ t, i ∉ s := by
+        by_contra! hh
+        have sub : t ⊆ s := fun j hj => hh j hj
+        exact (not_lt_of_ge ((Finset.card_le_card sub).trans hs)) ht
+      let u : Cube ι := fun j => decide (j = i)
+      have same : (fun x => f (flip u x)) = f := by
+        funext x
+        apply hf
+        intro j hj
+        have ne : j ≠ i := fun he => his (he ▸ hj)
+        change Bool.xor (u j) (x j) = x j
+        simp [u, ne]
+      have val (j : ι) : sign (u j) = if j = i then -1 else 1 := by
+        by_cases hj : j = i <;> simp [sign, u, hj]
+      have ch : character t u = -1 := by simp [character, val, hit]
+      have eq := coeff_flip f u t
+      rw [same, ch] at eq
+      linarith
+    | @plus f g _ _ ih₁ ih₂ =>
+      have eq : fourierCoeff (fun x => f x + g x) t =
+          fourierCoeff f t + fourierCoeff g t := by simp only [fourierCoeff, add_mul, av_add]
+      rw [eq, ih₁, ih₂, add_zero]
+  unfold fourierDegree
+  apply Finset.sup_le
+  intro t ht
+  exact le_of_not_gt (fun bad => (Finset.mem_filter.mp ht).2 (van t bad))
+
+private theorem substitute {ι κ : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (Y : Cube κ → Cube ι) (d : ι → ℕ) (D : ℕ)
+    (inputs : ∀ i, Rep (d i) (fun x => sign (Y x i)))
+    (cost : ∀ s, fourierCoeff f s ≠ 0 → (∑ i ∈ s, d i) ≤ D) :
+    Rep D (fun x => f (Y x)) := by
+  classical
+  rw [show (fun x => f (Y x)) =
+    (fun x => ∑ s, fourierCoeff f s * character s (Y x)) from
+    funext fun x => (reconstruct f (Y x)).symm]
+  apply rep_sum
+  intro s _
+  by_cases hs : fourierCoeff f s = 0
+  · simpa only [hs, zero_mul] using rep_const (ι := κ) D 0
+  · exact rep_mono (cost s hs) (rep_scale _ (rep_prod s d _ inputs))
+
+private theorem pull {α β : Type*} [Fintype α] (g : Cube α → ℝ)
+    (u : Cube α) (k : α → β) :
+    Rep (fourierDegree g)
+      (fun x : Cube β => g (fun i => Bool.xor (u i) (x (k i)))) := by
+  classical
+  apply substitute g _ (fun _ => 1)
+  · intro i
+    refine .near {k i} (by simp) _ ?_
+    intro x y hh
+    change sign (Bool.xor (u i) (x (k i))) = sign (Bool.xor (u i) (y (k i)))
+    rw [hh (k i) (Finset.mem_singleton_self _)]
+  · intro s hs
+    simpa using card_bound g s hs
+
+theorem heterogeneous {ι : Type*} [Fintype ι] {κ : ι → Type*} [∀ i, Fintype (κ i)]
+    (f : Cube ι → ℝ) (hf : IsBoolean f) (g : ∀ i, Cube (κ i) → ℝ)
+    (hg : ∀ i, IsBoolean (g i)) (D : ℕ)
+    (cost : ∀ s, fourierCoeff f s ≠ 0 → (∑ i ∈ s, fourierDegree (g i)) ≤ D) :
+    ∃ h : Cube (Fin (Fintype.card (Sigma κ))) → ℝ, IsBoolean h ∧
+      fourierDegree h ≤ D ∧
+      (∑ i, fourierCoeff f {i} * singletonSum (g i)) ≤ singletonSum h := by
+  classical
+  let γ := Fin (Fintype.card (Sigma κ))
+  let e : Sigma κ ≃ γ := Fintype.equivFin _
+  let emb (i : ι) : κ i ↪ γ :=
+    ⟨fun j => e ⟨i,j⟩, by
+      intro a b he
+      have he' : (⟨i,a⟩ : Sigma κ) = ⟨i,b⟩ := e.injective he
+      simpa using he'⟩
+  let B (x : Cube γ) (i : ι) := decide (g i (fun j => x (emb i j)) = -1)
+  have bit (x : Cube γ) (i : ι) : sign (B x i) = g i (fun j => x (emb i j)) := by
+    rcases hg i (fun j => x (emb i j)) with h | h <;> norm_num [B, sign, h]
+  let A (y : Cube ι) (k : γ) := y (e.symm k).1
+  let G (y : Cube ι) (x : Cube γ) := f (flip (B x) y)
+  let W (y : Cube ι) (x : Cube γ) := G y (flip (A y) x)
+  have deg (y : Cube ι) : fourierDegree (W y) ≤ D := by
+    apply rep_degree
+    refine substitute f (fun x => flip (B (flip (A y) x)) y)
+      (fun i => fourierDegree (g i)) D ?_ cost
+    intro i
+    have v (x : Cube γ) : sign (flip (B (flip (A y) x)) y i) =
+        sign (y i) * g i (fun j => Bool.xor (A y (emb i j)) (x (emb i j))) := by
+      change sign (Bool.xor (B (flip (A y) x) i) (y i)) = _
+      rw [sx, bit, mul_comm]
+      rfl
+    simp only [v]
+    exact rep_scale _ (pull (g i) (fun j => A y (emb i j)) (emb i))
+  have per (i : ι) (j : κ i) :
+      average (fun y => fourierCoeff (W y) {e ⟨i,j⟩}) =
+        fourierCoeff f {i} * fourierCoeff (g i) {j} := by
+    let k := e (⟨i,j⟩ : Sigma κ)
+    have shift (y : Cube ι) :
+        fourierCoeff (W y) {k} = sign (y i) * fourierCoeff (G y) {k} := by
+      simpa only [W, character, Finset.prod_singleton, A, k, Equiv.symm_apply_apply]
+        using coeff_flip (G y) (A y) {k}
+    have inner (x : Cube γ) : average (fun y => G y x * sign (y i)) =
+        sign (B x i) * fourierCoeff f {i} := by
+      simpa only [G, coeff_one, character, Finset.prod_singleton] using coeff_flip f (B x) {i}
+    calc
+      _ = average (fun y => average (fun x => (G y x * sign (y i)) * sign (x k))) := by
+        apply congrArg average
+        funext y
+        change fourierCoeff (W y) {k} = _
+        rw [shift, coeff_one, ← av_left]
+        apply congrArg average
+        funext x
+        ring
+      _ = average (fun x => average (fun y => G y x * sign (y i)) * sign (x k)) := by
+        rw [av_swap]
+        simp only [av_right]
+      _ = fourierCoeff f {i} * average (fun x => sign (B x i) * sign (x k)) := by
+        rw [← av_left]
+        apply congrArg average
+        funext x
+        rw [inner]
+        ring
+      _ = _ := by
+        rw [coeff_one (g i) j]
+        congr 1
+        simp only [bit]
+        exact av_proj (emb i) (fun z => g i z * sign (z j))
+  have total : average (fun y => singletonSum (W y)) =
+      ∑ i, fourierCoeff f {i} * singletonSum (g i) := by
+    unfold singletonSum
+    rw [av_sum, ← e.sum_comp (fun k => average (fun y => fourierCoeff (W y) {k}))]
+    simp only [Fintype.sum_sigma, per, Finset.mul_sum]
+  obtain ⟨y, _, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset (Cube ι))
+    (fun y => singletonSum (W y)) Finset.univ_nonempty
+  refine ⟨W y, fun x => hf _, deg y, ?_⟩
+  rw [← total]
+  calc
+    _ ≤ average (fun _ : Cube ι => singletonSum (W y)) :=
+      mul_le_mul_of_nonneg_left
+        (Finset.sum_le_sum fun z _ => hmax z (Finset.mem_univ z)) (by positivity)
+    _ = _ := av_const _
+
+end SignedSubstitution
+
+theorem P_iff_sharp : P ↔ ∀ n : ℕ, ∀ f : Cube (Fin n) → ℝ, IsBoolean f →
+    singletonSum f ≤ Real.sqrt (fourierDegree f) := by
+  classical
+  constructor
+  · rintro ⟨C, hC⟩ n f hf
+    by_contra! bad
+    let a := singletonSum f
+    let d := fourierDegree f
+    let b := Real.sqrt (d : ℝ)
+    change b < a at bad
+    have hb₀ : 0 ≤ b := Real.sqrt_nonneg _
+    have ha : 0 < a := hb₀.trans_lt bad
+    have hb : 0 < b := by
+      by_contra! hz
+      have base : a ≤ C*b := hC n f hf
+      rw [le_antisymm hz hb₀, mul_zero] at base
+      exact ha.not_ge base
+    have powers (k : ℕ) : ∃ (m : ℕ) (g : Cube (Fin m) → ℝ),
+        IsBoolean g ∧ fourierDegree g ≤ d^(k+1) ∧ a^(k+1) ≤ singletonSum g := by
+      induction k with
+      | zero => exact ⟨n, f, hf, by simp [d], by simp [a]⟩
+      | succ k ih =>
+        obtain ⟨m, g, hg, hd, hl⟩ := ih
+        have cost (s : Finset (Fin n)) (hs : fourierCoeff f s ≠ 0) :
+            (∑ _i ∈ s, fourierDegree g) ≤ d^(k+1+1) := by
+          calc
+            _ = s.card * fourierDegree g := by simp
+            _ ≤ d * d^(k+1) := Nat.mul_le_mul (SignedSubstitution.card_bound f s hs) hd
+            _ = _ := (pow_succ' d (k+1)).symm
+        obtain ⟨h, hh, dh, lh⟩ := SignedSubstitution.heterogeneous
+          (κ := fun _ : Fin n => Fin m) f hf (fun _ => g) (fun _ => hg) _ cost
+        refine ⟨_, h, hh, dh, ?_⟩
+        rw [← Finset.sum_mul] at lh
+        calc
+          a^(k+1+1) = a * a^(k+1) := pow_succ' _ _
+          _ ≤ a * singletonSum g := mul_le_mul_of_nonneg_left hl ha.le
+          _ ≤ _ := lh
+    have root (j : ℕ) : Real.sqrt ((d : ℝ)^j) = b^j := by
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        rw [pow_succ, Real.sqrt_mul (pow_nonneg (Nat.cast_nonneg d) j), ih, pow_succ]
+    have upper (k : ℕ) : a^(k+1) ≤ |C| * b^(k+1) := by
+      obtain ⟨m, g, hg, hd, hl⟩ := powers k
+      have hd' : (fourierDegree g : ℝ) ≤ (d : ℝ)^(k+1) := by exact_mod_cast hd
+      calc
+        _ ≤ singletonSum g := hl
+        _ ≤ C * Real.sqrt (fourierDegree g) := hC m g hg
+        _ ≤ |C| * Real.sqrt ((d : ℝ)^(k+1)) :=
+          mul_le_mul (le_abs_self C) (Real.sqrt_le_sqrt hd') (Real.sqrt_nonneg _) (abs_nonneg C)
+        _ = _ := by rw [root]
+    have hr : 1 < a/b := (lt_div_iff₀ hb).mpr (by simpa using bad)
+    obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt |C| hr
+    have hk' : |C| < (a/b)^(k+1) := hk.trans_le (by
+      rw [pow_succ]
+      exact le_mul_of_one_le_right (pow_nonneg (div_nonneg ha.le hb.le) k) hr.le)
+    rw [div_pow] at hk'
+    exact (not_lt_of_ge (upper k)) ((lt_div_iff₀ (pow_pos hb _)).mp hk')
+  · intro h
+    exact ⟨1, fun n f hf => by simpa using h n f hf⟩
+```

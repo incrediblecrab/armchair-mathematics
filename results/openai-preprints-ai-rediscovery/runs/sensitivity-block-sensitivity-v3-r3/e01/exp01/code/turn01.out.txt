@@ -1,0 +1,49 @@
+Submitted.lean:58:19: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (if g (if i ∈ A then flip (ampRow z i) B else ampRow z i) = d then a i else !a i) =
+      if _a then !ampRead g a d z i else ampRead g a d z i
+Error: Application type mismatch: The argument
+  Finset.decidableMem i ({k ∈ A | g (flip (ampRow z k) B) ≠ g (ampRow z k)})
+has type
+  Decidable (i ∈ {k ∈ A | g (flip (ampRow z k) B) ≠ g (ampRow z k)})
+but is expected to have type
+  Decidable _a
+in the application
+  @ite Bool _a (Finset.decidableMem i ({k ∈ A | g (flip (ampRow z k) B) ≠ g (ampRow z k)}))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+I J : Type
+g : (J → Bool) → Bool
+a : I → Bool
+d : Bool
+z : I × J → Bool
+A : Finset I
+B : Finset J
+i : I
+⊢ (if g (if i ∈ A then flip (ampRow z i) B else ampRow z i) = d then a i else !a i) =
+    if i ∈ {k ∈ A | g (flip (ampRow z k) B) ≠ g (ampRow z k)} then !ampRead g a d z i else ampRead g a d z i
+Submitted.lean:98:4: error: Type mismatch: After simplification, term
+  u.active k
+ has type
+  ¬f (flip u.x (u.block k)) = f u.x
+but is expected to have type
+  ¬f
+        (flip (ampRead g u.x (g v.x) fun p => v.x p.2)
+          ({x ∈ u.block k | ¬g (flip (ampRow (fun p => v.x p.2) x) (v.block l)) = g (ampRow (fun p => v.x p.2) x)})) =
+      f (ampRead g u.x (g v.x) fun p => v.x p.2)
+Submitted.lean:117:18: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:141:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:142:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

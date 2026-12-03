@@ -1,0 +1,91 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:43:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:62: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (AlgEquiv.ofBijective ?f ?hf) ?a
+in the target expression
+  (AlgEquiv.ofBijective E ⋯) Polynomial.X = F
+
+m : ℕ
+F : MvPolynomial (Fin (m + 1)) ℂ
+e : (MvPolynomial (Fin (m + 1)) ℂ ⧸ Ideal.span {F}) ≃ₐ[ℂ] MvPolynomial (Fin m) ℂ
+b : MvPolynomial (Fin m) ℂ →ₐ[ℂ] MvPolynomial (Fin (m + 1)) ℂ
+hsec : ∀ (s : MvPolynomial (Fin m) ℂ), e ((Ideal.Quotient.mk (Ideal.span {F})) (b s)) = s
+pole : MvPolynomial (Fin (m + 1)) ℂ → ℕ
+hconst : ∀ (r : MvPolynomial (Fin (m + 1)) ℂ) (s : MvPolynomial (Fin m) ℂ), pole (r - b s) ≤ pole r
+hgrow : ∀ (q : MvPolynomial (Fin (m + 1)) ℂ), q ≠ 0 → pole q < pole (F * q)
+E : (MvPolynomial (Fin m) ℂ)[X] →ₐ[ℂ] MvPolynomial (Fin (m + 1)) ℂ := Polynomial.eval₂AlgHom b F ⋯
+ρ : MvPolynomial (Fin (m + 1)) ℂ →ₐ[ℂ] MvPolynomial (Fin m) ℂ := (↑e).comp (Ideal.Quotient.mkₐ ℂ (Ideal.span {F}))
+hρb : ∀ (s : MvPolynomial (Fin m) ℂ), ρ (b s) = s
+hqF : (Ideal.Quotient.mk (Ideal.span {F})) F = 0
+hρF : ρ F = 0
+hF : F ≠ 0
+hEC : ∀ (s : MvPolynomial (Fin m) ℂ), E (Polynomial.C s) = b s
+hEX : E Polynomial.X = F
+red : ∀ (p : (MvPolynomial (Fin m) ℂ)[X]), ρ (E p) = p.coeff 0
+hinj : Function.Injective ⇑E
+hsurj : Function.Surjective ⇑E
+⊢ (AlgEquiv.ofBijective E ⋯) Polynomial.X = F
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨hinj, hsurj⟩
+  has type
+    Function.Injective ⇑E ∧ Function.Surjective ⇑E
+  but is expected to have type
+    Function.Bijective ⇑E
+  in the application
+    AlgEquiv.ofBijective E ⋯
+Submitted.lean:201:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (↑p).1 * (1 + (↑p).2 * (↑p).1 ^ r) = _a
+Error: Application type mismatch: The argument
+  p
+has type
+  { p // p.1 + p.2 * p.1 ^ (r + 1) = ↑c }
+but is expected to have type
+  { p // p.1 + p.2 * p.1 ^ (r + 1) = _a }
+in the application
+  ↑p
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+A : Type u_1
+inst✝ : CommRing A
+c : Aˣ
+r : ℕ
+p : { p // p.1 + p.2 * p.1 ^ (r + 1) = ↑c }
+⊢ (↑p).1 * (1 + (↑p).2 * (↑p).1 ^ r) = ↑c
+Submitted.lean:221:16: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a - (↑p).1 = (↑p).2 * (↑p).1 ^ (r + 1)
+Error: Application type mismatch: The argument
+  p
+has type
+  { p // p.1 + p.2 * p.1 ^ (r + 1) = ↑c }
+but is expected to have type
+  { p // p.1 + p.2 * p.1 ^ (r + 1) = _a }
+in the application
+  ↑p
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+A : Type u_1
+inst✝ : CommRing A
+c : Aˣ
+r : ℕ
+hu : ∀ (p : { p // p.1 + p.2 * p.1 ^ (r + 1) = ↑c }), IsUnit (↑p).1
+p : { p // p.1 + p.2 * p.1 ^ (r + 1) = ↑c }
+u : Aˣ := ⋯.unit
+hx : ↑u = (↑p).1
+⊢ ↑c - (↑p).1 = (↑p).2 * (↑p).1 ^ (r + 1)
+[exit 1]

@@ -1,0 +1,22 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:156:45: error: unsolved goals
+case calc.step
+H : UnitSeedBound
+n : ℕ
+f : (Fin n → Bool) → Bool
+x : Fin n → Bool
+a✝¹ : x ∈ Finset.univ
+T : (Fin n → Bool) → Fin n → Bool := fun y i => if y i = true then !x i else x i
+T0 : (T fun x => false) = x
+Tf : ∀ (y : Fin n → Bool) (B : Finset (Fin n)), T (flip y B) = flip (T y) B
+g : (Fin n → Bool) → Bool := fun y => decide (f (T y) ≠ f x)
+g0 : (g fun x => false) = false
+y : Fin n → Bool
+a✝ : y ∈ Finset.univ
+⊢ Finset.univ.sup (sensitivityAt f) ≤ Finset.univ.sup (sensitivityAt f)
+[exit 1]

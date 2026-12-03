@@ -1,0 +1,603 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:310:51: error: unexpected token '*'; expected ']'
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨0, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨0, ⋯⟩ - r < ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨0, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨0, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨0, ⋯⟩ - r < ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨0, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨0, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨0, ⋯⟩ - r < ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨0, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨0, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨0, ⋯⟩ - r < ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨0, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨1, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨1, ⋯⟩ - r < ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨1, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨1, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨1, ⋯⟩ - r < ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨1, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨1, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨1, ⋯⟩ - r < ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨1, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨1, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨1, ⋯⟩ - r < ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨1, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨2, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨2, ⋯⟩ - r < ![t 0 - r, t 1 - r, 1 - r - (t 0 - r) - (t 1 - r)] ⟨2, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨2, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (t 0 - r)
+a✝ : t ⟨2, ⋯⟩ - r < ![t 0 - r, 1 - r - (t 0 - r), 1 - r - (t 0 - r) - (1 - r - (t 0 - r))] ⟨2, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨2, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case pos.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨2, ⋯⟩ - r < ![1 - r, t 1 - r, 1 - r - (1 - r) - (t 1 - r)] ⟨2, ⋯⟩
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.left
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨2, ⋯⟩ < 0
+⊢ False
+failed
+Submitted.lean:310:36: error: linarith failed to find a contradiction
+case neg.right
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+h✝¹ : ¬t 0 - r ≤ 1 - r
+h✝ : ¬t 1 - r ≤ 1 - r - (1 - r)
+a✝ : t ⟨2, ⋯⟩ - r < ![1 - r, 1 - r - (1 - r), 1 - r - (1 - r) - (1 - r - (1 - r))] ⟨2, ⋯⟩
+⊢ False
+failed
+Submitted.lean:286:47: error: unsolved goals
+case refine_2
+t : Fin 3 → ℝ
+ht : ∀ (i : Fin 3), t i ≤ 1
+hp : 0 < incidentRepairRadius t
+d : ℝ := (∑ i, t i - 1) / 2
+r : ℝ := min (t 0) (min (t 1) (min (t 2) d))
+hr : 0 < r
+he : incidentRepairRadius t = r
+h₀ : r ≤ t 0
+h' : r ≤ min (t 1) (min (t 2) d)
+h₁ : r ≤ t 1
+h'' : r ≤ min (t 2) d
+h₂ : r ≤ t 2
+hd : r ≤ (t 0 + t 1 + t 2 - 1) / 2
+hr₁ : r ≤ 1
+a : ℝ := min (t 0 - r) (1 - r)
+b : ℝ := min (t 1 - r) (1 - r - a)
+⊢ ∑ i, ![a, b, 1 - r - a - b] i = 1 - r
+[exit 1]

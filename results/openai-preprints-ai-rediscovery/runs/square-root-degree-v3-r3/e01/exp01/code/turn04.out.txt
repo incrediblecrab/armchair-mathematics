@@ -1,0 +1,58 @@
+Submitted.lean:73:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:73:51: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:123:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:122:16: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:152:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {p ∈ ?s | p.1 = ?i}
+in the target expression
+  ∏ i ∈ s with i.1 = i, sign (z i) = ∏ i_1 ∈ gateFiber s i, sign ((fun j => z (i, j)) i_1)
+
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+s : Finset (ι × κ)
+z : Cube (ι × κ)
+i : ι
+a✝ : i ∈ Finset.univ
+⊢ ∏ i ∈ s with i.1 = i, sign (z i) = ∏ i_1 ∈ gateFiber s i, sign ((fun j => z (i, j)) i_1)
+Submitted.lean:159:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {p ∈ ?s | p.1 = ?i}
+in the target expression
+  {p ∈ s | p.1 = i}.card = (gateFiber s i).card
+
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+s : Finset (ι × κ)
+i : ι
+⊢ {p ∈ s | p.1 = i}.card = (gateFiber s i).card
+Submitted.lean:169:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [h] at hb
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+pow_unbounded_of_one_lt.{u_3} {R : Type u_3} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R]
+  {y : R} [ExistsAddOfLE R] (x : R) (hy1 : 1 < y) : ∃ n, x < y ^ n
+Submitted.lean:292:7: error(lean.unknownIdentifier): Unknown constant `Real.sqrt_pow`
+Equiv.prod_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [CommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∏ i, g (e i) = ∏ i, g i
+Submitted.lean:294:7: error(lean.unknownIdentifier): Unknown constant `Finset.map_equiv`
+Equiv.finsetCongr_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} (e : α ≃ β) (s : Finset α) :
+  e.finsetCongr s = Finset.map e.toEmbedding s
+[exit 1]

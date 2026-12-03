@@ -1,0 +1,14 @@
+Submitted.lean:130:29: warning: This simp argument is unused:
+  Sigma.mk.inj_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [x', tsRow, flip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:184:35: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Pi.instFintype (Sigma J) (fun a => Bool) (fun a b => a.instDecidableEqSigma b) Sigma.instFintype fun a =>
+    Bool.fintype
+inferred
+  @Pi.instFintype (Sigma J) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) Sigma.instFintype fun a =>
+    Bool.fintype
+[exit 1]

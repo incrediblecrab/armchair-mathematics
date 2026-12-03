@@ -1,0 +1,51 @@
+Submitted.lean:73:44: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:70:16: warning: There exists a global instance of type class `Fintype (Cube (Fin 9))`.
+Please rely on this instance and remove the `[Fintype (Cube (Fin 9))]` assumption.
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Submitted.lean:82:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:167:75: error: unsolved goals
+d : Fin 22
+f : Cube (Fin 9) → ℝ
+hf : ∀ (x : Cube (Fin 9)), |f x| ≤ 1
+hz : ∀ (s : Point), ↑d < cost s → fourierCoeff f s = 0
+hz' : ∑ t, ∑ q ∈ rows ↑d, ↑q.2 * (f (pts t) * ↑(poly q.1 t)) = 0
+t : Point
+a✝ : t ∈ Finset.univ
+⊢ (60 * ↑(score t) - ∑ x ∈ rows ↑d, ↑x.2 * ↑(poly x.1 t)) * f (pts t) =
+    60 * (↑(score t) * f (pts t)) - ∑ x ∈ rows ↑d, ↑x.2 * (↑(poly x.1 t) * f (pts t))
+Submitted.lean:170:28: warning: This simp argument is unused:
+  mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:170:37: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual, mul_sub, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:170:63: warning: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual, mul_sub, Finset.mul_sum, mul_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:170:78: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [residual, mul_sub, Finset.mul_sum, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

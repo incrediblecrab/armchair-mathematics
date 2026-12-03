@@ -1,0 +1,126 @@
+```lean
+open scoped ENNReal
+
+noncomputable def incidentCost (B : Set (ℝ × ℝ)) (p : ℝ × ℝ) : ℝ≥0∞ :=
+  ((fun q : ℝ × ℝ => (q.1, q.1 * q.2)) ⁻¹' B).indicator
+    (fun q => ENNReal.ofReal q.1) p
+
+theorem incidentCost_measurable {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) :
+    Measurable (incidentCost B) := by
+  apply Measurable.indicator
+  · fun_prop
+  · apply hB.preimage
+    fun_prop
+
+theorem incidentCost_integral {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) :
+    (∫⁻ p, incidentCost B p) ≤ volume B := by
+  rw [Measure.volume_eq_prod ℝ ℝ, lintegral_prod _ (incidentCost_measurable hB).aemeasurable,
+    Measure.prod_apply hB]
+  apply lintegral_mono
+  intro x
+  let S := Prod.mk x ⁻¹' B
+  have hS : MeasurableSet S := hB.preimage (by fun_prop)
+  have he : (fun y : ℝ => incidentCost B (x,y)) =
+      ((fun y : ℝ => x*y) ⁻¹' S).indicator (fun _ => ENNReal.ofReal x) := by
+    funext y
+    by_cases h : (x,x*y) ∈ B <;> simp [incidentCost, S, Set.indicator, h]
+  change (∫⁻ y : ℝ, incidentCost B (x,y)) ≤ volume S
+  rw [he, lintegral_indicator (hS.preimage (by fun_prop)), setLIntegral_const]
+  by_cases hx : 0 < x
+  · rw [Real.volume_preimage_mul_left (ne_of_gt hx), abs_of_pos (inv_pos.mpr hx),
+      ← mul_assoc, ← ENNReal.ofReal_mul hx.le, mul_inv_cancel₀ (ne_of_gt hx)]
+    simp
+  · simp [ENNReal.ofReal_of_nonpos (le_of_not_gt hx)]
+
+theorem incidentCost_integral_swap {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) :
+    (∫⁻ p : ℝ × ℝ, incidentCost B p.swap) ≤ volume B := by
+  have he : (∫⁻ p : ℝ × ℝ, incidentCost B p.swap) = ∫⁻ p, incidentCost B p := by
+    rw [Measure.volume_eq_prod ℝ ℝ, lintegral_prod_swap]
+  rw [he]
+  exact incidentCost_integral hB
+
+theorem incidentSheet_height {x y : ℝ} (hx : x ∈ Icc (0:ℝ) 1) (hy : y ∈ Icc (0:ℝ) 1) :
+    max 0 (x+y-1) ≤ x*y ∧ x*y ≤ min x y := by
+  obtain ⟨hx0, hx1⟩ := hx
+  obtain ⟨hy0, hy1⟩ := hy
+  constructor
+  · apply max_le (mul_nonneg hx0 hy0)
+    nlinarith [mul_nonneg (sub_nonneg.mpr hx1) (sub_nonneg.mpr hy1)]
+  · apply le_min
+    · nlinarith [mul_nonneg hx0 (sub_nonneg.mpr hy1)]
+    · nlinarith [mul_nonneg hy0 (sub_nonneg.mpr hx1)]
+
+def incidentLayers : Set (ℝ × (ℝ × ℝ)) :=
+  {q | q.2.1 ∈ Icc q.1 1 ∧ q.2.2 ∈ Icc q.1 1}
+
+theorem incidentLayers_measurable : MeasurableSet incidentLayers := by
+  change MeasurableSet (({q : ℝ × (ℝ × ℝ) | q.1 ≤ q.2.1} ∩ {q | q.2.1 ≤ 1}) ∩
+    ({q | q.1 ≤ q.2.2} ∩ {q | q.2.2 ≤ 1}))
+  apply MeasurableSet.inter <;> apply MeasurableSet.inter <;> apply measurableSet_le <;> fun_prop
+
+noncomputable def incidentLevelMeasure : Measure ℝ := volume.restrict (Icc (0:ℝ) (1/2))
+
+theorem incidentLayers_mass :
+    (incidentLevelMeasure.prod volume) incidentLayers = ENNReal.ofReal (7/24:ℝ) := by
+  rw [Measure.prod_apply incidentLayers_measurable]
+  calc
+    _ = ∫⁻ s : ℝ in Icc (0:ℝ) (1/2), ENNReal.ofReal ((1-s)^2) := by
+      apply lintegral_congr_ae
+      filter_upwards [ae_restrict_mem (μ := (volume : Measure ℝ))
+        (s := Icc (0:ℝ) (1/2)) measurableSet_Icc] with s hs
+      change volume ((Icc s 1) ×ˢ (Icc s 1)) = ENNReal.ofReal ((1-s)^2)
+      rw [Measure.volume_eq_prod ℝ ℝ, Measure.prod_prod, Real.volume_Icc, pow_two,
+        ENNReal.ofReal_mul (by linarith [hs.2] : 0 ≤ 1-s)]
+    _ = _ := by
+      have hi : IntegrableOn (fun s : ℝ => (1-s)^2) (Icc (0:ℝ) (1/2)) :=
+        (show Continuous (fun s : ℝ => (1-s)^2) by fun_prop).integrableOn_Icc
+      rw [← ofReal_integral_eq_lintegral_ofReal hi
+        (Filter.Eventually.of_forall (fun s => sq_nonneg (1-s))),
+        integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1/2)]
+      rw [intervalIntegral.integral_comp_sub_left (fun s : ℝ => s^2) 1, integral_pow]
+      norm_num
+
+theorem incidentSheet_area (X Y Z : Set (ℝ × ℝ))
+    (hX : MeasurableSet X) (hY : MeasurableSet Y) (hZ : MeasurableSet Z)
+    (cover : ∀ x y z : ℝ, x ∈ Icc (0:ℝ) 1 → y ∈ Icc (0:ℝ) 1 →
+      max 0 (x+y-1) ≤ z → z ≤ min x y → (x,z) ∈ X ∨ (y,z) ∈ Y ∨ (x,y) ∈ Z) :
+    ENNReal.ofReal (7/24:ℝ) ≤ volume X + volume Y + ENNReal.ofReal (1/2:ℝ) * volume Z := by
+  let F : ℝ × ℝ → ℝ≥0∞ := Z.indicator (fun _ => ENNReal.ofReal (1/2:ℝ))
+  have hswap : Measurable (fun p : ℝ × ℝ => incidentCost Y p.swap) :=
+    (incidentCost_measurable hY).comp (by fun_prop)
+  have hF : (∫⁻ p, F p) = ENNReal.ofReal (1/2:ℝ) * volume Z := by
+    exact (lintegral_indicator hZ _).trans (setLIntegral_const _ _)
+  rw [← incidentLayers_mass, Measure.prod_apply_symm incidentLayers_measurable]
+  calc
+    _ ≤ ∫⁻ p : ℝ × ℝ, incidentCost X p + incidentCost Y p.swap + F p := by
+      apply lintegral_mono
+      intro p
+      let S := ((fun s : ℝ => (s,p)) ⁻¹' incidentLayers) ∩ Icc 0 (1/2)
+      change volume.restrict (Icc (0:ℝ) (1/2)) ((fun s : ℝ => (s,p)) ⁻¹' incidentLayers) ≤ _
+      rw [Measure.restrict_apply (incidentLayers_measurable.preimage (by fun_prop))]
+      change volume S ≤ _
+      have bound {t : ℝ} (ht : S ⊆ Icc 0 t) : volume S ≤ ENNReal.ofReal t :=
+        (measure_mono ht).trans_eq (by simp [Real.volume_Icc])
+      by_cases hn : S.Nonempty
+      · obtain ⟨s, hs⟩ := hn
+        have hx : p.1 ∈ Icc (0:ℝ) 1 := ⟨hs.2.1.trans hs.1.1.1, hs.1.1.2⟩
+        have hy : p.2 ∈ Icc (0:ℝ) 1 := ⟨hs.2.1.trans hs.1.2.1, hs.1.2.2⟩
+        obtain ⟨hl,hu⟩ := incidentSheet_height hx hy
+        rcases cover _ _ _ hx hy hl hu with hh | hh | hh
+        · have hb := bound (t := p.1) (fun u hu => ⟨hu.2.1, hu.1.1.1⟩)
+          have hc : volume S ≤ incidentCost X p := by
+            simpa [incidentCost, Set.indicator, hh] using hb
+          simpa using add_le_add (add_le_add hc (zero_le (incidentCost Y p.swap))) (zero_le (F p))
+        · have hb := bound (t := p.2) (fun u hu => ⟨hu.2.1, hu.1.2.1⟩)
+          have hc : volume S ≤ incidentCost Y p.swap := by
+            simpa [incidentCost, Set.indicator, mul_comm p.2 p.1, hh] using hb
+          simpa using add_le_add (add_le_add (zero_le (incidentCost X p)) hc) (zero_le (F p))
+        · have hb := bound (t := 1/2) (fun u hu => hu.2)
+          have hc : volume S ≤ F p := by simpa [F, Set.indicator, hh] using hb
+          simpa using add_le_add (zero_le (incidentCost X p + incidentCost Y p.swap)) hc
+      · simp [Set.not_nonempty_iff_eq_empty.mp hn]
+    _ = (∫⁻ p, incidentCost X p) + (∫⁻ p : ℝ × ℝ, incidentCost Y p.swap) + ∫⁻ p, F p := by
+      rw [lintegral_add_left ((incidentCost_measurable hX).add hswap),
+        lintegral_add_left (incidentCost_measurable hX)]
+    _ ≤ _ := add_le_add (add_le_add (incidentCost_integral hX) (incidentCost_integral_swap hY)) hF.le
+```

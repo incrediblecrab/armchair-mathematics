@@ -1,0 +1,13 @@
+Submitted.lean:696:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+MvPolynomial.uniqueAlgEquiv.{u, u_2} (R : Type u) [CommSemiring R] (σ : Type u_2) [Unique σ] :
+  MvPolynomial σ R ≃ₐ[R] Polynomial R
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+[exit 0]
