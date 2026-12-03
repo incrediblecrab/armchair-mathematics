@@ -1,0 +1,37 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(u i) ^ j * ↑(u i) ^ d - ↑(u i) ^ j
+in the target expression
+  ‖↑(u i ^ j * u i ^ d) - ↑(u i) ^ j‖ < ε
+
+ι : Type u_1
+inst✝ : Fintype ι
+u : ι → Circle
+ε : ℝ
+hε : 0 < ε
+K : ℕ
+f : ℕ → ι → Circle := fun n i => u i ^ n
+j d : ℕ
+hd : K ≤ d
+h : dist (f (j + d)) (f j) < ε
+i : ι
+hi : ‖↑(u i ^ j * u i ^ d) - ↑(u i) ^ j‖ < ε
+he : ↑(u i) ^ j * ↑(u i) ^ d - ↑(u i) ^ j = ↑(u i) ^ j * (↑(u i) ^ d - 1)
+⊢ ‖↑(u i) ^ d - 1‖ < ε
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u i ^ j * u i ^ d
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑(u i ^ j * u i ^ d)
+[exit 1]

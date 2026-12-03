@@ -1,0 +1,26 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Metric.finite_approx_of_totallyBounded.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} (hs : TotallyBounded s)
+  (ε : ℝ) : ε > 0 → ∃ t ⊆ s, t.Finite ∧ s ⊆ ⋃ y ∈ t, Metric.ball y ε
+Metric.totallyBounded_iff.{u} {α : Type u} [PseudoMetricSpace α] {s : Set α} :
+  TotallyBounded s ↔ ∀ ε > 0, ∃ t, t.Finite ∧ s ⊆ ⋃ y ∈ t, Metric.ball y ε
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown identifier `Metric.totallyBounded_iff_subset`
+TotallyBounded.subset.{u} {α : Type u} [uniformSpace : UniformSpace α] {s₁ s₂ : Set α} (hs : s₁ ⊆ s₂)
+  (h : TotallyBounded s₂) : TotallyBounded s₁
+isCompact_univ.{u} {X : Type u} [TopologicalSpace X] [h : CompactSpace X] : IsCompact Set.univ
+IsCompact.totallyBounded.{u} {α : Type u} [uniformSpace : UniformSpace α] {s : Set α} (h : IsCompact s) :
+  TotallyBounded s
+Finset.exists_le.{u} {α : Type u} [Nonempty α] [Preorder α] [IsDirectedOrder α] (s : Finset α) : ∃ M, ∀ i ∈ s, i ≤ M
+Finset.le_sup.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {b : β} (hb : b ∈ s) : f b ≤ s.sup f
+Circle : Type
+Circle.coe_pow (z : Circle) (n : ℕ) : ↑(z ^ n) = ↑z ^ n
+dist_pi_lt_iff.{u_2, u_3} {β : Type u_2} {X : β → Type u_3} [Fintype β] [(b : β) → PseudoMetricSpace (X b)]
+  {f g : (b : β) → X b} {r : ℝ} (hr : 0 < r) : dist f g < r ↔ ∀ (b : β), dist (f b) (g b) < r
+Complex.dist_eq (z w : ℂ) : dist z w = ‖z - w‖
+Complex.abs_re_le_norm (z : ℂ) : |z.re| ≤ ‖z‖
+[exit 1]

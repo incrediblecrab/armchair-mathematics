@@ -1,0 +1,39 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:59:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+differentiableAt_riemannZeta {s : ℂ} (hs' : s ≠ 1) : DifferentiableAt ℂ riemannZeta s
+DifferentiableOn.analyticOnNhd.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {s : Set ℂ}
+  {f : ℂ → E} (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : AnalyticOnNhd ℂ f s
+AnalyticAt.eventually_eq_zero_or_eventually_ne_zero.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {z₀ : 𝕜} (hf : AnalyticAt 𝕜 f z₀) :
+  (∀ᶠ (z : 𝕜) in 𝓝 z₀, f z = 0) ∨ ∀ᶠ (z : 𝕜) in 𝓝[≠] z₀, f z ≠ 0
+AnalyticAt.frequently_zero_iff_eventually_zero.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → E} {w : 𝕜} (hf : AnalyticAt 𝕜 f w) :
+  (∃ᶠ (z : 𝕜) in 𝓝[≠] w, f z = 0) ↔ ∀ᶠ (z : 𝕜) in 𝓝 w, f z = 0
+AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {f g : E → F} {U : Set E} (hf : AnalyticOnNhd 𝕜 f U) (hg : AnalyticOnNhd 𝕜 g U) (hU : IsPreconnected U) {z₀ : E}
+  (h₀ : z₀ ∈ U) (hfg : f =ᶠ[𝓝 z₀] g) : EqOn f g U
+Submitted.lean:69:7: error(lean.unknownIdentifier): Unknown constant `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq`
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Complex.convex_halfSpace_re_lt`
+Complex.reCLM : ℂ →L[ℝ] ℝ
+convex_halfSpace_lt.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} {β : Type u_4} [Semiring 𝕜] [PartialOrder 𝕜]
+  [AddCommMonoid E] [Module 𝕜 E] [AddCommMonoid β] [PartialOrder β] [IsOrderedCancelAddMonoid β] [Module 𝕜 β]
+  [PosSMulStrictMono 𝕜 β] {f : E → β} (h : IsLinearMap 𝕜 f) (r : β) : Convex 𝕜 {w | f w < r}
+Complex.norm_le_abs_re_add_abs_im (z : ℂ) : ‖z‖ ≤ |z.re| + |z.im|
+Metric.mem_nhds_iff.{u} {α : Type u} [PseudoMetricSpace α] {x : α} {s : Set α} : s ∈ 𝓝 x ↔ ∃ ε > 0, Metric.ball x ε ⊆ s
+eventually_nhdsWithin_iff.{u_1} {α : Type u_1} [TopologicalSpace α] {a : α} {s : Set α} {p : α → Prop} :
+  (∀ᶠ (x : α) in 𝓝[s] a, p x) ↔ ∀ᶠ (x : α) in 𝓝 a, x ∈ s → p x
+exists_rat_btwn.{u_4} {K : Type u_4} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {x y : K}
+  (h : x < y) : ∃ q, x < ↑q ∧ ↑q < y
+[exit 1]

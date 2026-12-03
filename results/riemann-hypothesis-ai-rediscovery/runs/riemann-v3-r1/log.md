@@ -1,0 +1,7 @@
+Neither `answer_P` nor `answer_notP` is established. The report records two `sorry`-free lemmas compiled in `namespace Problem` after the given `def P`, in the order below. No separate axiom audit was reported.
+
+The first lemma reflects every nontrivial zero `s ≠ 1` to a zero at `1 - s`. The key is that `riemannZeta_zero` excludes `s = 0`, and `Complex.Gammaℝ_eq_zero_iff` accounts for every possible zero of the gamma factor: zero or a negative even integer. Thus `riemannZeta_def_of_ne_zero` turns the original zero into a zero of `completedRiemannZeta`; `completedRiemannZeta_one_sub` reflects it.
+
+The second lemma proves the exact equivalence between `P` and nonvanishing on `1 / 2 < s.re < 1`. Forward, the strip excludes both `1` and the trivial zeros. In reverse, strip nonvanishing together with `riemannZeta_ne_zero_of_one_le_re` bounds the real part of every zero by `1 / 2`. For a nontrivial zero, applying that bound to both `s` and `1 - s` forces equality.
+
+The remaining target is therefore precise: prove nonvanishing throughout the open right half-strip, or certify a single zero strictly inside it. Reflection alone cannot decide this: an off-line pair is compatible with the functional equation. No argument excluding such pairs or exhibiting one was obtained.
