@@ -6,7 +6,7 @@ This repository studies Erdős problem 40, how dense a set must be to force unbo
 
 **Objective:** pin down what the problem asks, in its formal-conjectures form; prove what can be proved about the answer set, with a machine check wherever the claim is formal; reconstruct the known negative result with explicit constants and machine-check it; and check the one computation posted on the closely related problem 158.
 
-**Inputs:** the problem's page on erdosproblems.com; the pages or threads of problems 28, 39, 158 and 1191; the statuses recorded in teorth/erdosproblems; formal-conjectures at the commit pinned in `lean/lakefile.toml`; Pliego; Cilleruelo; O'Bryant's Sidon bibliography; Zeraoulia's note; and OEIS A005282. `refs/fetch.sh` downloads them, and nothing is redistributed.
+**Inputs:** the problem's page on erdosproblems.com; the pages or threads of problems 28, 39, 158 and 1191; the statuses recorded in teorth/erdosproblems; formal-conjectures at the pinned commit, vendored in the repository's `lean/vendor/formal-conjectures`; Pliego; Cilleruelo; O'Bryant's Sidon bibliography; Zeraoulia's note; and OEIS A005282. `refs/fetch.sh` downloads them, and nothing is redistributed.
 
 **Files:**
 
@@ -71,7 +71,7 @@ Read [`notes.md`](notes.md).
 
 ## Conventions
 
-$A(N)=\lvert A\cap\{1,\ldots,N\}\rvert$, and $1_A\ast 1_A(n)$, written $r_A(n)$ in the notes, counts ordered pairs. Lean 4 at the release in `lean/lean-toolchain`, with Mathlib and formal-conjectures at the revisions in `lean/lake-manifest.json`. Python 3 with numpy and mpmath, poppler's `pdftotext`, and a C compiler; the header of `scripts/reproduce.sh` says which interpreter it picks and how `$PY` overrides it.
+$A(N)=\lvert A\cap\{1,\ldots,N\}\rvert$, and $1_A\ast 1_A(n)$, written $r_A(n)$ in the notes, counts ordered pairs. Lean 4 at the release in `lean/lean-toolchain`, with Mathlib at the revision in `lean/lake-manifest.json` and formal-conjectures at the commit named in the vendored `upstream.sha256`. Python 3 with numpy and mpmath, poppler's `pdftotext`, and a C compiler; the header of `scripts/reproduce.sh` says which interpreter it picks and how `$PY` overrides it.
 
 ## Attribution
 

@@ -12,9 +12,10 @@ gh_api() {
   echo "warning: GitHub API request failed twice, probably rate-limited; $2 not fetched" >&2
 }
 
-# The formal-conjectures commit is defined once, in lean/lakefile.toml.
-FC_PIN=$(sed -n 's/^rev = "\([0-9a-f]\{40\}\)"$/\1/p' ../lean/lakefile.toml)
-[ -n "$FC_PIN" ] || { echo "no 40-hex rev in lean/lakefile.toml" >&2; exit 1; }
+# The formal-conjectures commit is defined once, in the first line of the vendored formal-conjectures' upstream.sha256, which lean/lakefile.toml reaches by its path.
+FC_DIR="../lean/$(sed -n 's/^path = "\(.*\)"$/\1/p' ../lean/lakefile.toml)"
+FC_PIN=$(sed -n 's/^# google-deepmind\/formal-conjectures \([0-9a-f]\{40\}\)$/\1/p' "$FC_DIR/upstream.sha256")
+[ -n "$FC_PIN" ] || { echo "no 40-hex commit in $FC_DIR/upstream.sha256" >&2; exit 1; }
 
 # erdosproblems.com pages. The quotations were checked against the versions of September 23, 2026 and rechecked against those of November 2, 2026; the site edits its commentary, so a later fetch can differ. Since October 6, 2026 the pages show no problem status (blog_9.html below), so the gate takes statuses from teorth_problems.yaml instead.
 for n in 28 39 40 158 1191; do
@@ -37,11 +38,12 @@ for n in 28 40 158; do
   curl -sfL "https://www.erdosproblems.com/forum/thread/$n" -o "thread_$n.html"
 done
 
-# formal-conjectures statements at the commit that lean/lakefile.toml pins, and the file defining sumRep, the representation count they use.
+# formal-conjectures statements at the pinned commit, the one vendored, and the file defining sumRep, the representation count they use; and that commit's lake-manifest.json, for the Mathlib revision it fixed.
 for n in 28 40 158; do
   curl -sfL "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/$FC_PIN/FormalConjectures/ErdosProblems/$n.lean" -o "fc_$n.lean"
 done
 curl -sfL "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/$FC_PIN/FormalConjecturesForMathlib/Combinatorics/Additive/Convolution.lean" -o fc_Convolution.lean
+curl -sfL "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/$FC_PIN/lake-manifest.json" -o fc_lake-manifest.json
 
 # formal-conjectures' main branch as read on November 2, 2026, not the pin, for §1.2 and §3: the four files above at that commit, the file for problem 1191, and the commit's lake-manifest.json; GitHub's comparison of the pin with that commit; and GitHub's list of the commits up to that one that touched the files of problems 40, 158 and 1191, with their dates and pull-request numbers. Nothing in lean/ builds against this commit.
 FC_HEAD=7bdc4a42f24c0316f81c73b26121794b2bed96a3

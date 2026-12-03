@@ -6,7 +6,7 @@
 #   fetch   refs/fetch.sh downloads the sources; nothing is redistributed. Not fatal: offline, src/final_check.py reports the checks that need refs/ as skipped, and a skip is not a pass.
 #   thmb    src/theorem_b_check.py, then its two planted defects, each of which must exit 1
 #   greedy  src/greedy_check.py, then its three planted defects, each of which must exit 1
-#   lean    lean/verify.sh under /usr/bin/time, logged to results/lean_verify.log with the date, the Lean release, the platform and the hashes of the files it checked
+#   lean    lean/verify.sh under /usr/bin/time, logged to results/lean_verify.log with the date, the Lean release, the platform, the GitHub Actions run when there is one, and the hashes of the files it checked, the vendored formal-conjectures' upstream.sha256 among them
 #   plants  lean/plants.py: verify.sh on an unmodified copy and on fourteen planted defects
 #   final   src/final_check.py --write regenerates the tables in the documentation from results/; src/final_check.py then checks everything, logging to results/final_check.log; last, a planted wrong number must make it exit 1. It runs with --strict when the fetch stage succeeded in the same invocation, or when STRICT=--strict is set because refs/ was populated earlier.
 #
@@ -88,6 +88,9 @@ for stage in $STAGES; do
       echo "# date: $(date '+%Y-%m-%dT%H:%M:%S%z')"
       echo "# $(cd lean && lean --version)"
       echo "# platform: $(uname -sm)"
+      if [ "${GITHUB_ACTIONS:-}" = true ] && [ -n "${GITHUB_RUN_ID:-}" ]; then
+        echo "# run: ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+      fi
     } >"$tmp"
     set +e
     ${TIMER[@]+"${TIMER[@]}"} bash lean/verify.sh >>"$tmp" 2>&1
@@ -95,7 +98,7 @@ for stage in $STAGES; do
     set -e
     echo "# verify.sh exit $rc" >>"$tmp"
     echo "# sha256 of the files it checked:" >>"$tmp"
-    (cd lean && for f in *.lean Erdos40/*.lean verify.sh lakefile.toml lake-manifest.json lean-toolchain; do
+    (cd lean && for f in *.lean Erdos40/*.lean verify.sh lakefile.toml lake-manifest.json lean-toolchain "$(sed -n 's/^path = "\(.*\)"$/\1/p' lakefile.toml)/upstream.sha256"; do
       "$PY" -c 'import hashlib, sys; print("#", hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest(), sys.argv[1])' "$f"
     done) >>"$tmp"
     sed "s|$HOME|~|g" "$tmp" >results/lean_verify.log
