@@ -1,0 +1,85 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:61:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:61:54: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:90:26: error: ring failed, ring expressions not equal
+k : ℕ
+inst✝ : NeZero k
+hk : 0 < k
+hc : ↑k ≠ 0
+n : ℕ
+ih : ∑ j ∈ Finset.range n, ((↑k)⁻¹ - if (j + 1) % k = 0 then 1 else 0) = ↑(n % k) / ↑k
+hlt : n % k < k
+hh : (n + 1) % k = 0
+h : n % k + 1 = k
+hcast : ↑(n % k) + 1 = ↑k
+⊢ (↑k - ↑k * if True then 1 else 0) = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:91:4: error: unsolved goals
+case neg
+k : ℕ
+inst✝ : NeZero k
+hk : 0 < k
+hc : ↑k ≠ 0
+n : ℕ
+ih : ∑ j ∈ Finset.range n, ((↑k)⁻¹ - if (j + 1) % k = 0 then 1 else 0) = ↑(n % k) / ↑k
+hlt : n % k < k
+hh : (n + 1) % k = n % k + 1
+h : ¬n % k + 1 = k
+hne : (n + 1) % k ≠ 0
+⊢ (1 + ↑(n % k) - ↑k * if 1 + n % k = 0 then 1 else 0) = 1 + ↑(n % k)
+Submitted.lean:89:17: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hh, if_pos rfl, Nat.cast_zero, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:89:42: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.succ_eq_add_one, hh, Nat.cast_zero, zero_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:93:17: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_neg hne, sub_zero, hh, Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:93:38: warning: This simp argument is unused:
+  if_neg hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.succ_eq_add_one, sub_zero, hh, Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:93:50: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.succ_eq_add_one, if_neg hne, hh, Nat.cast_add, Nat.cast_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HurwitzZeta.expZeta_zero : HurwitzZeta.expZeta 0 = riemannZeta
+ZMod.natCast_eq_zero_iff (a b : ℕ) : ↑a = 0 ↔ b ∣ a
+Finset.sum_Ico_eq_sum_range.{u_3} {M : Type u_3} [AddCommMonoid M] (f : ℕ → M) (m n : ℕ) :
+  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range (n - m), f (m + k)
+Finset.Ico_add_one_right_eq_Icc.{u_2} {α : Type u_2} [LinearOrder α] [One α] [LocallyFiniteOrder α] [Add α]
+  [SuccAddOrder α] [NoMaxOrder α] (a b : α) : Finset.Ico a (b + 1) = Finset.Icc a b
+[exit 1]

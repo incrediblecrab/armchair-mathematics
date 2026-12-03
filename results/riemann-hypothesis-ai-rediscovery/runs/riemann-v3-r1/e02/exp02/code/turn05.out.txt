@@ -1,0 +1,64 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+riemannZeta_eq_mul_completedRiemannZeta₀: ∀ (s : ℂ),
+  riemannZeta s =
+    (s * completedRiemannZeta₀ s - 1 - s / (1 - s)) / (2 * ↑Real.pi ^ (-s / 2) * Complex.Gamma (s / 2 + 1))
+zeta_eq_tsum_one_div_nat_add_one_cpow: ∀ {s : ℂ}, 1 < s.re → riemannZeta s = ∑' (n : ℕ), 1 / (↑n + 1) ^ s
+riemannZeta_neg_nat_eq_bernoulli: ∀ (k : ℕ), riemannZeta (-↑k) = (-1) ^ k * ↑(bernoulli (k + 1)) / (↑k + 1)
+riemannZeta_eq_inv_sub_add: ∀ {s : ℂ}, s ≠ 1 → riemannZeta s = (s - 1)⁻¹ + riemannZeta₀ s
+riemannZeta_four: riemannZeta 4 = ↑Real.pi ^ 4 / 90
+riemannZeta_def_of_ne_zero: ∀ {s : ℂ}, s ≠ 0 → riemannZeta s = completedRiemannZeta s / s.Gammaℝ
+riemannZeta_two_mul_nat: ∀ {k : ℕ},
+  k ≠ 0 →
+    riemannZeta (2 * ↑k) =
+      (-1) ^ (k + 1) * 2 ^ (2 * k - 1) * ↑Real.pi ^ (2 * k) * ↑(bernoulli (2 * k)) / ↑(2 * k).factorial
+zeta_nat_eq_tsum_of_gt_one: ∀ {k : ℕ}, 1 < k → riemannZeta ↑k = ∑' (n : ℕ), 1 / ↑n ^ k
+Submitted.lean:54:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+riemannZeta_eulerProduct_exp_log: ∀ {s : ℂ},
+  1 < s.re → Complex.exp (∑' (p : Nat.Primes), -Complex.log (1 - ↑↑p ^ (-s))) = riemannZeta s
+riemannZeta_eulerProduct_tprod: ∀ {s : ℂ}, 1 < s.re → ∏' (p : Nat.Primes), (1 - ↑↑p ^ (-s))⁻¹ = riemannZeta s
+ArithmeticFunction.LSeries_zeta_eq_riemannZeta: ∀ {s : ℂ},
+  1 < s.re → LSeries (fun n => ↑(ArithmeticFunction.zeta n)) s = riemannZeta s
+riemannZeta_eq_exp_LSeries: ∀ {s : ℂ},
+  1 < s.re → Complex.exp (LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n) / ↑(Real.log ↑n)) s) = riemannZeta s
+LSeries_one_eq_riemannZeta: ∀ {s : ℂ}, 1 < s.re → LSeries 1 s = riemannZeta s
+tsum_riemannZetaSummand: ∀ {s : ℂ} (hs : 1 < s.re), ∑' (n : ℕ), (riemannZetaSummandHom ⋯) n = riemannZeta s
+Submitted.lean:55:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+riemannZeta_eulerProduct: ∀ {s : ℂ},
+  1 < s.re → Filter.Tendsto (fun n => ∏ p ∈ n.primesBelow, (1 - ↑p ^ (-s))⁻¹) Filter.atTop (nhds (riemannZeta s))
+Submitted.lean:58:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+DirichletCharacter.LFunctionTrivChar_eq_mul_riemannZeta: ∀ {N : ℕ} [inst : NeZero N] {s : ℂ},
+  s ≠ 1 → DirichletCharacter.LFunctionTrivChar N s = (∏ p ∈ N.primeFactors, (1 - ↑p ^ (-s))) * riemannZeta s
+ZMod.LFunction_modOne_eq: ∀ (Φ : ZMod 1 → ℂ) (s : ℂ), ZMod.LFunction Φ s = Φ 0 * riemannZeta s
+riemannZeta_one_sub: ∀ {s : ℂ},
+  (∀ (n : ℕ), s ≠ -↑n) →
+    s ≠ 1 →
+      riemannZeta (1 - s) = 2 * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s * Complex.cos (↑Real.pi * s / 2) * riemannZeta s
+Submitted.lean:59:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+LSeries (f : ℕ → ℂ) (s : ℂ) : ℂ
+LSeriesHasSum (f : ℕ → ℂ) (s a : ℂ) : Prop
+HurwitzZeta.hurwitzZeta (a : UnitAddCircle) (s : ℂ) : ℂ
+ZMod.LFunction {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) (s : ℂ) : ℂ
+Complex.cpow_neg (x y : ℂ) : x ^ (-y) = (x ^ y)⁻¹
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown constant `Complex.hasDerivAt_ofReal_cpow_const`
+[exit 1]

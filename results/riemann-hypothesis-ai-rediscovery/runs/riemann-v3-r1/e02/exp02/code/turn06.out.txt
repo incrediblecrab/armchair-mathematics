@@ -1,0 +1,131 @@
+Submitted.lean:38:6: warning: Try `simp at htop` instead of `simpa using htop`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:34:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ZMod.LFunction.eq_1: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) (s : ℂ),
+  ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s
+ZMod.LFunction_def_odd: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Odd Φ →
+    ∀ (s : ℂ), ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZetaOdd (ZMod.toAddCircle j) s
+ZMod.LFunction.congr_simp: ∀ {N : ℕ} [inst : NeZero N] (Φ Φ_1 : ZMod N → ℂ),
+  Φ = Φ_1 → ∀ (s s_1 : ℂ), s = s_1 → ZMod.LFunction Φ s = ZMod.LFunction Φ_1 s_1
+ZMod.LFunction_one_sub: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) {s : ℂ},
+  (∀ (n : ℕ), s ≠ -↑n) →
+    Φ 0 = 0 ∨ s ≠ 1 →
+      ZMod.LFunction Φ (1 - s) =
+        ↑N ^ (s - 1) * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s *
+          (Complex.exp (↑Real.pi * Complex.I * s / 2) * ZMod.LFunction (ZMod.dft Φ) s +
+            Complex.exp (-↑Real.pi * Complex.I * s / 2) * ZMod.LFunction (ZMod.dft fun x => Φ (-x)) s)
+ZMod.LFunction_modOne_eq: ∀ (Φ : ZMod 1 → ℂ) (s : ℂ), ZMod.LFunction Φ s = Φ 0 * riemannZeta s
+ZMod.LFunction_apply_zero_of_even: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ → ZMod.LFunction Φ 0 = -Φ 0 / 2
+ZMod.LFunction_neg_two_mul_nat_sub_one: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Odd Φ → ∀ (n : ℕ), ZMod.LFunction Φ (-(2 * ↑n) - 1) = 0
+ZMod.LFunction_def_even: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ →
+    ∀ (s : ℂ), ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZetaEven (ZMod.toAddCircle j) s
+ZMod.LFunction_neg_two_mul_nat_add_one: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ → ∀ (n : ℕ), ZMod.LFunction Φ (-(2 * (↑n + 1))) = 0
+ZMod.LFunction_eq_LSeries: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) {s : ℂ},
+  1 < s.re → ZMod.LFunction Φ s = LSeries (fun x => Φ ↑x) s
+ZMod.LFunction_eq_completed_div_gammaFactor_even: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ → ∀ (s : ℂ), s ≠ 0 ∨ Φ 0 = 0 → ZMod.LFunction Φ s = ZMod.completedLFunction Φ s / s.Gammaℝ
+ZMod.LFunction_stdAddChar_eq_expZeta: ∀ {N : ℕ} [inst : NeZero N] (j : ZMod N) (s : ℂ),
+  j ≠ 0 ∨ s ≠ 1 → ZMod.LFunction (fun k => ZMod.stdAddChar (j * k)) s = HurwitzZeta.expZeta (ZMod.toAddCircle j) s
+ZMod.LFunction_eq_completed_div_gammaFactor_odd: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Odd Φ → ∀ (s : ℂ), ZMod.LFunction Φ s = ZMod.completedLFunction Φ s / (s + 1).Gammaℝ
+ZMod.LFunction_dft: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) {s : ℂ},
+  Φ 0 = 0 ∨ s ≠ 1 → ZMod.LFunction (ZMod.dft Φ) s = ∑ j, Φ j * HurwitzZeta.expZeta (ZMod.toAddCircle (-j)) s
+ArithmeticFunction.LSeries_mul: ∀ {f g : ArithmeticFunction ℂ} {s : ℂ},
+  (LSeries.abscissaOfAbsConv fun n => f n) < ↑s.re →
+    (LSeries.abscissaOfAbsConv fun n => g n) < ↑s.re →
+      LSeries (fun n => (f * g) n) s = LSeries (fun n => f n) s * LSeries (fun n => g n) s
+LSeries_eq_mul_integral: ∀ (f : ℕ → ℂ) {r : ℝ},
+  0 ≤ r →
+    ∀ {s : ℂ},
+      r < s.re →
+        LSeriesSummable f s →
+          ((fun n => ∑ k ∈ Finset.Icc 1 n, f k) =O[Filter.atTop] fun n => ↑n ^ r) →
+            LSeries f s = s * ∫ (t : ℝ) in Set.Ioi 1, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, f k) * ↑t ^ (-(s + 1))
+ArithmeticFunction.vonMangoldt.LSeries_residueClass_eq: ∀ {q : ℕ} {a : ZMod q} [inst : NeZero q],
+  IsUnit a →
+    ∀ {s : ℂ},
+      1 < s.re →
+        LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt.residueClass a n)) s =
+          -(↑q.totient)⁻¹ * ∑ χ, χ a⁻¹ * (deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s)
+LSeries_convolution: ∀ {f g : ℕ → ℂ} {s : ℂ},
+  LSeries.abscissaOfAbsConv f < ↑s.re →
+    LSeries.abscissaOfAbsConv g < ↑s.re → LSeries (LSeries.convolution f g) s = LSeries f s * LSeries g s
+ArithmeticFunction.LSeries_mul': ∀ {f g : ArithmeticFunction ℂ} {s : ℂ},
+  LSeriesSummable (fun n => f n) s →
+    LSeriesSummable (fun n => g n) s →
+      LSeries (fun n => (f * g) n) s = LSeries (fun n => f n) s * LSeries (fun n => g n) s
+LSeries_eq_mul_integral_of_nonneg: ∀ (f : ℕ → ℝ) {r : ℝ},
+  0 ≤ r →
+    ∀ {s : ℂ},
+      r < s.re →
+        ((fun n => ∑ k ∈ Finset.Icc 1 n, f k) =O[Filter.atTop] fun n => ↑n ^ r) →
+          (∀ (n : ℕ), 0 ≤ f n) →
+            LSeries (fun n => ↑(f n)) s =
+              s * ∫ (t : ℝ) in Set.Ioi 1, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, ↑(f k)) * ↑t ^ (-(s + 1))
+LSeries_smul: ∀ (f : ℕ → ℂ) (c s : ℂ), LSeries (c • f) s = c * LSeries f s
+LSeries_eq_mul_integral': ∀ (f : ℕ → ℂ) {r : ℝ},
+  0 ≤ r →
+    ∀ {s : ℂ},
+      r < s.re →
+        ((fun n => ∑ k ∈ Finset.Icc 1 n, ‖f k‖) =O[Filter.atTop] fun n => ↑n ^ r) →
+          LSeries f s = s * ∫ (t : ℝ) in Set.Ioi 1, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, f k) * ↑t ^ (-(s + 1))
+LSeries_convolution': ∀ {f g : ℕ → ℂ} {s : ℂ},
+  LSeriesSummable f s → LSeriesSummable g s → LSeries (LSeries.convolution f g) s = LSeries f s * LSeries g s
+DirichletCharacter.LSeries_changeLevel: ∀ {M N : ℕ} [NeZero N] (hMN : M ∣ N) (χ : DirichletCharacter ℂ M) {s : ℂ},
+  1 < s.re →
+    LSeries (fun n => ((DirichletCharacter.changeLevel hMN) χ) ↑n) s =
+      LSeries (fun n => χ ↑n) s * ∏ p ∈ N.primeFactors, (1 - χ ↑p * ↑p ^ (-s))
+Submitted.lean:65:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ZMod.LFunction.eq_1: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) (s : ℂ),
+  ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s
+ZMod.LFunction_def_odd: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Odd Φ →
+    ∀ (s : ℂ), ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZetaOdd (ZMod.toAddCircle j) s
+ZMod.LFunction.congr_simp: ∀ {N : ℕ} [inst : NeZero N] (Φ Φ_1 : ZMod N → ℂ),
+  Φ = Φ_1 → ∀ (s s_1 : ℂ), s = s_1 → ZMod.LFunction Φ s = ZMod.LFunction Φ_1 s_1
+ZMod.LFunction_one_sub: ∀ {N : ℕ} [inst : NeZero N] (Φ : ZMod N → ℂ) {s : ℂ},
+  (∀ (n : ℕ), s ≠ -↑n) →
+    Φ 0 = 0 ∨ s ≠ 1 →
+      ZMod.LFunction Φ (1 - s) =
+        ↑N ^ (s - 1) * (2 * ↑Real.pi) ^ (-s) * Complex.Gamma s *
+          (Complex.exp (↑Real.pi * Complex.I * s / 2) * ZMod.LFunction (ZMod.dft Φ) s +
+            Complex.exp (-↑Real.pi * Complex.I * s / 2) * ZMod.LFunction (ZMod.dft fun x => Φ (-x)) s)
+ZMod.LFunction_modOne_eq: ∀ (Φ : ZMod 1 → ℂ) (s : ℂ), ZMod.LFunction Φ s = Φ 0 * riemannZeta s
+ZMod.LFunction_apply_zero_of_even: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ → ZMod.LFunction Φ 0 = -Φ 0 / 2
+ZMod.LFunction_neg_two_mul_nat_sub_one: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Odd Φ → ∀ (n : ℕ), ZMod.LFunction Φ (-(2 * ↑n) - 1) = 0
+ZMod.LFunction_def_even: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ →
+    ∀ (s : ℂ), ZMod.LFunction Φ s = ↑N ^ (-s) * ∑ j, Φ j * HurwitzZeta.hurwitzZetaEven (ZMod.toAddCircle j) s
+ZMod.LFunction_neg_two_mul_nat_add_one: ∀ {N : ℕ} [inst : NeZero N] {Φ : ZMod N → ℂ},
+  Function.Even Φ → ∀ (n : ℕ), ZMod.LFunction Φ (-(2 * (↑n + 1))) = 0
+Submitted.lean:66:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `ZMod.LFunction_def`
+LSeries_eq_mul_integral (f : ℕ → ℂ) {r : ℝ} (hr : 0 ≤ r) {s : ℂ} (hs : r < s.re) (hS : LSeriesSummable f s)
+  (hO : (fun n => ∑ k ∈ Finset.Icc 1 n, f k) =O[Filter.atTop] fun n => ↑n ^ r) :
+  LSeries f s = s * ∫ (t : ℝ) in Set.Ioi 1, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, f k) * ↑t ^ (-(s + 1))
+LSeries_eq_mul_integral' (f : ℕ → ℂ) {r : ℝ} (hr : 0 ≤ r) {s : ℂ} (hs : r < s.re)
+  (hO : (fun n => ∑ k ∈ Finset.Icc 1 n, ‖f k‖) =O[Filter.atTop] fun n => ↑n ^ r) :
+  LSeries f s = s * ∫ (t : ℝ) in Set.Ioi 1, (∑ k ∈ Finset.Icc 1 ⌊t⌋₊, f k) * ↑t ^ (-(s + 1))
+ZMod.LFunction_eq_LSeries {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) {s : ℂ} (hs : 1 < s.re) :
+  ZMod.LFunction Φ s = LSeries (fun x => Φ ↑x) s
+Submitted.lean:71:7: error(lean.unknownIdentifier): Unknown constant `ZMod.LFunction_eq_LSeries_of_sum_zero`
+HurwitzZeta.hurwitzZeta_zero : HurwitzZeta.hurwitzZeta 0 = riemannZeta
+[exit 1]
