@@ -1,4 +1,6 @@
-# The Hirsch bound for normal complexes with flag deficiency 1
+# Partly known: a normal complex with flag deficiency 1 that violates the Hirsch bound
+
+**Partly known.** The witness below is Figure 4 of Brent Holmes, *Lower bounds for the diameter of the dual graph of a normal complex*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), up to relabelling (A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6), already published there as a normal complex beyond the Hirsch bound. Holmes does not compute the flag deficiency; what is new here is only that this complex has fd = 1, which answers Benedetti and Menara's Question 9.3 as printed. We found Holmes's paper on December 3, 2026, after this folder was merged, while checking an extension.
 
 **Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance 5 > 4 = n − d in the dual graph.
 
