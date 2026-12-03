@@ -341,6 +341,7 @@ theorem coeff_target_step1 :
           (Polynomial.X ^ S.card)) := by
   rw [g_expand, alt_sum]
 
+set_option maxRecDepth 100000 in
 theorem coeff_target_step2 :
     (∑ S ∈ pairs.powerset,
         alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
@@ -350,6 +351,34 @@ theorem coeff_target_step2 :
           (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) :=
   coeff_sum _ _ _
 
+theorem coeff_target_step2b :
+    (∑ S ∈ pairs.powerset,
+        alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) := by
+  rw [coeff_sum]
+
+theorem coeff_target_step2c :
+    (∑ S ∈ pairs.powerset,
+        alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) := by
+  simp only [coeff_sum]
+
+theorem coeff_target_step2d :
+    (∑ S ∈ pairs.powerset,
+        alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) =
+      ∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0) :=
+  map_sum (coeffAddMonoidHom (Finsupp.equivFunOnFinite.symm m0)) _ _
+
+set_option maxRecDepth 100000 in
 theorem coeff_target_step3 :
     (∑ S ∈ pairs.powerset,
         (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
@@ -358,6 +387,33 @@ theorem coeff_target_step3 :
         ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
           (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 :=
   Polynomial.finsetSum_coeff _ _ _
+
+theorem coeff_target_step3b :
+    (∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 := by
+  rw [Polynomial.finsetSum_coeff]
+
+theorem coeff_target_step3c :
+    (∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 := by
+  simp only [Polynomial.finsetSum_coeff]
+
+theorem coeff_target_step3d :
+    (∑ S ∈ pairs.powerset,
+        (alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 =
+      ∑ S ∈ pairs.powerset,
+        ((alt (monomial (Finsupp.equivFunOnFinite.symm (fun i => lam0 i + score S i))
+          (Polynomial.X ^ S.card))).coeff (Finsupp.equivFunOnFinite.symm m0)).coeff 11 :=
+  map_sum (Polynomial.lcoeff ℤ 11) _ _
 
 theorem coeff_target_step4 :
     ∑ S ∈ pairs.powerset,
