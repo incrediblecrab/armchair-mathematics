@@ -294,5 +294,100 @@ check("planted: deleting one interior coefficient of M adds a violation the chec
 check("planted: with the middle value raised to 95343 (> sqrt(189189*48048) = 95342.3...) the slice would be log-concave",
       95343 ** 2 >= 189189 * 48048 > 95342 ** 2 and 93522 ** 2 < 189189 * 48048)
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# Witness 2: M2 = p36 * p18^19, not log-concave and not unimodal; seed dependence
+# ---------------------------------------------------------------------------------------------------------------
+print("Witness 2: p36 * p18^19 in the seed (a, b, c, z, d, e, f) = (p02, p24, p04, p05, p57, p79, p59)")
+
+
+def mode_exists(seq):
+    """Definition 3.7 for one slice (finite list, zeros outside): some q0 with nondecreasing before, nonincreasing from."""
+    s = [0] + list(seq) + [0]
+    return any(all(s[q] <= s[q + 1] for q in range(q0)) and all(s[q] >= s[q + 1] for q in range(q0, len(s) - 1))
+               for q0 in range(len(s)))
+
+
+check("planted: the unimodality test rejects (2, 1, 2) and (1, 0, 1) and accepts (1, 3, 3, 2) and (5)",
+      not mode_exists([2, 1, 2]) and not mode_exists([1, 0, 1]) and mode_exists([1, 3, 3, 2]) and mode_exists([5]))
+T2 = [(0, 2), (2, 4), (0, 4), (0, 5), (5, 7), (7, 9), (5, 9)]
+P2 = ptolemy_polys(T2)
+check("witness 2: all 35 diagonals reached from the seed with exact Ptolemy divisions",
+      len(P2) == 35 and all(v is not None for v in P2.values()))
+check("witness 2: the seed's diagonals do not cross, and 18 and 36 do not cross",
+      not any(crosses(d, e) for d in T2 for e in T2) and not crosses((1, 8), (3, 6)))
+f18, f36 = P2[(1, 8)], P2[(3, 6)]
+M2 = {ZERO: 1}
+for _ in range(19):
+    M2 = mul(M2, f18)
+M2 = mul(M2, f36)
+slice2 = [M2.get((-11, 8, -9, q, 4, -19, 3), 0) for q in range(-10, -5)]
+C = 5370856920
+print("   M2 has %d terms; slice at z^-10..z^-6: %s" % (len(M2), slice2))
+check("witness 2: M2 has 1050198 terms", len(M2) == 1050198)
+check("witness 2: the slice is 0, 27C, 26C, 27C, 0 with C = 5370856920",
+      slice2 == [0, 27 * C, 26 * C, 27 * C, 0])
+check("witness 2: the slice is neither log-concave ((26C)^2 < (27C)^2) nor unimodal (no mode)",
+      slice2[2] ** 2 < slice2[1] * slice2[3] and not mode_exists(slice2[1:4]))
+nonuni = []
+for j in range(n):
+    slices = {}
+    for a, c in M2.items():
+        key = a[:j] + a[j + 1:]
+        slices.setdefault(key, {})[a[j]] = c
+    for key, d in slices.items():
+        lo_, hi_ = min(d), max(d)
+        if not mode_exists([d.get(q, 0) for q in range(lo_, hi_ + 1)]):
+            nonuni.append((j, key))
+print("   non-unimodal slices: %d, directions %s" % (len(nonuni), sorted({j for j, _ in nonuni})))
+check("witness 2: exactly 3 coordinate slices of M2 are not unimodal, all in direction z",
+      len(nonuni) == 3 and {j for j, _ in nonuni} == {3})
+
+
+def quiver(Tl):
+    idx = {d: i for i, d in enumerate(Tl)}
+    Bq = [[0] * n for _ in range(n)]
+    E = set(Tl) | sides()
+    for u in range(N):
+        for v in range(u + 1, N):
+            for w in range(v + 1, N):
+                tri = [(u, v), (v, w), (u, w)]
+                if all(t in E for t in tri) and not any(crosses(t, e) for t in tri for e in Tl):
+                    for s1, s2 in [(tri[0], tri[1]), (tri[1], tri[2]), (tri[2], tri[0])]:
+                        if s1 in idx and s2 in idx:
+                            Bq[idx[s1]][idx[s2]] += 1
+                            Bq[idx[s2]][idx[s1]] -= 1
+    return Bq
+
+
+lU = [0, 1, 2, 0, 5, 4, 6, 3, 5, 2]
+Bf = quiver(T2)
+xs, Bm = [var(i) for i in range(n)], Bf
+for k in lU:
+    xs, _ = mutX(xs, Bm, k)
+    Bm = mutB(Bm, k)
+Tcomp = [(3, 5), (1, 3), (3, 6), (1, 8), (6, 8), (1, 6), (0, 8)]
+check("route B: mutating the failing seed at 0, 1, 2, 0, 5, 4, 6, 3, 5, 2 gives the comparison seed "
+      "(35, 13, 36, 18, 68, 16, 08), with x2 = p36 and x3 = p18 as in route A",
+      all(xs[i] == P2[d] for i, d in enumerate(Tcomp)) and Bm == quiver(Tcomp))
+PC = ptolemy_polys(Tcomp)
+xs2, Bm2 = [var(i) for i in range(n)], quiver(Tcomp)
+for k in reversed(lU):
+    xs2, _ = mutX(xs2, Bm2, k)
+    Bm2 = mutB(Bm2, k)
+check("seed dependence: from the comparison seed the reversed sequence reaches the failing seed of the same "
+      "algebra (same matrix, cluster = the failing diagonals)",
+      Bm2 == Bf and all(xs2[i] == PC[d] for i, d in enumerate(T2)))
+mono2 = mul(mul(PC[(3, 6)], PC[(1, 8)]), {ZERO: 1})
+for _ in range(18):
+    mono2 = mul(mono2, PC[(1, 8)])
+check("seed dependence: in the comparison seed M2 is the single monomial x2 x3^19 (log-concave and unimodal)",
+      mono2 == {(0, 0, 1, 19, 0, 0, 0): 1})
+terms = sorted(f18.items())
+slice2B = [sum(c * coeff_pow(tuple(t[i] - b[i] for i in range(n)), 19) for b, c in f36.items())
+           for t in [(-11, 8, -9, q, 4, -19, 3) for q in (-9, -8, -7)]]
+check("route B: the three slice coefficients by multinomial enumeration over the terms of p18",
+      slice2B == [27 * C, 26 * C, 27 * C])
+
 print("%d of %d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)
