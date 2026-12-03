@@ -465,3 +465,783 @@ theorem notP_of_boundary_gap {U : Set ℂ} (hU : Bornology.IsBounded U)
   obtain ⟨z, hz, hzeta⟩ := zeta_zero_of_boundary_gap hU hpole hz₀ hc hb
   obtain ⟨hl, hu⟩ := hstrip z (subset_closure hz)
   exact fun hP => P_iff_right_half_strip.mp hP z hl hu hzeta
+
+-- from e03/library/l00
+noncomputable def cayleyFilledXi (s : ℂ) : ℂ :=
+  1 + s * (s - 1) * completedRiemannZeta₀ s
+
+theorem cayleyFilledXi_endpoints :
+    cayleyFilledXi 0 = 1 ∧ cayleyFilledXi 1 = 1 := by simp [cayleyFilledXi]
+
+theorem cayleyFilledXi_entire : Differentiable ℂ cayleyFilledXi := by
+  have hd : Differentiable ℂ completedRiemannZeta₀ := differentiable_completedZeta₀
+  unfold cayleyFilledXi
+  fun_prop
+
+theorem cayleyFilledXi_eq {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
+    cayleyFilledXi s = s * (s - 1) * completedRiemannZeta s := by
+  rw [cayleyFilledXi, completedRiemannZeta_eq]
+  field_simp [h0, sub_ne_zero.mpr h1.symm] <;> ring
+
+theorem cayleyFilledXi_symmetric (s : ℂ) : cayleyFilledXi (1 - s) = cayleyFilledXi s := by
+  simp only [cayleyFilledXi, completedRiemannZeta₀_one_sub]
+  ring
+
+set_option maxRecDepth 8192 in
+theorem cayley_bernoulli_six : bernoulli 6 = 1 / 42 := by decide +kernel
+
+theorem cayleyFilledXi_six : cayleyFilledXi 6 = 4 * (Real.pi : ℂ) ^ 3 / 63 := by
+  have hZ := riemannZeta_two_mul_nat (k := 3) (by decide)
+  norm_num [cayley_bernoulli_six, Nat.factorial] at hZ
+  have hp : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have hG : Complex.Gammaℝ 6 = ((Real.pi : ℂ) ^ 3)⁻¹ * 2 := by
+    rw [Complex.Gammaℝ_def, show -(6 : ℂ) / 2 = ((-3 : ℤ) : ℂ) by norm_num,
+      Complex.cpow_intCast, show (6 : ℂ) / 2 = 3 by norm_num]
+    simp
+  rw [cayleyFilledXi_eq (by norm_num) (by norm_num)]
+  rw [riemannZeta_def_of_ne_zero (by norm_num : (6 : ℂ) ≠ 0), hG] at hZ
+  field_simp [hp] at hZ ⊢
+  linear_combination hZ / 16
+
+theorem cayleyFilledXi_eq_zero_iff {s : ℂ} (hl : 1 / 2 < s.re) (h1 : s ≠ 1) :
+    cayleyFilledXi s = 0 ↔ riemannZeta s = 0 := by
+  have h0 : s ≠ 0 := by rintro rfl; norm_num at hl
+  have hG : s.Gammaℝ ≠ 0 := by
+    intro he
+    obtain ⟨n, hn⟩ := Complex.Gammaℝ_eq_zero_iff.mp he
+    subst s
+    norm_num [Complex.mul_re] at hl <;> linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [cayleyFilledXi_eq h0 h1, riemannZeta_def_of_ne_zero h0]
+  simp [h0, sub_ne_zero.mpr h1, hG]
+
+-- from e03/library/l01
+open Filter
+open scoped Topology
+
+noncomputable def liXiPull (w : ℂ) : ℂ :=
+  let s := (1 - w)⁻¹
+  1 + s * (s - 1) * completedRiemannZeta₀ s
+
+theorem P_of_liXiPull_log (g : ℂ → ℂ)
+    (hg : AnalyticOnNhd ℂ g (Metric.ball 0 1))
+    (hlocal : liXiPull =ᶠ[𝓝 0] (fun w => Complex.exp (g w))) : P := by
+  let U := Metric.ball (0 : ℂ) 1
+  have hU : IsOpen U := Metric.isOpen_ball
+  have hcv : Convex ℝ U := convex_ball _ _
+  have hzero : (0 : ℂ) ∈ U := Metric.mem_ball_self (by norm_num)
+  have hd : Differentiable ℂ completedRiemannZeta₀ := by exact?
+  have hX : DifferentiableOn ℂ liXiPull U := by
+    intro w hw
+    have hn : (1 : ℂ) - w ≠ 0 := by
+      intro he
+      have hw1 := sub_eq_zero.mp he
+      rw [← hw1] at hw
+      norm_num [U, Metric.mem_ball] at hw
+    have hS : DifferentiableAt ℂ (fun z : ℂ => (1 - z)⁻¹) w := by
+      fun_prop (disch := assumption)
+    have hF : DifferentiableAt ℂ
+        (fun s : ℂ => 1 + s * (s - 1) * completedRiemannZeta₀ s) ((1 - w)⁻¹) := by
+      fun_prop
+    exact (hF.comp w hS).differentiableWithinAt
+  have hE : DifferentiableOn ℂ (fun w => Complex.exp (g w)) U := by
+    intro w hw
+    exact (Complex.differentiableAt_exp.comp w (hg w hw).differentiableAt).differentiableWithinAt
+  have heq := (hX.analyticOnNhd hU).eqOn_of_preconnected_of_eventuallyEq
+    (hE.analyticOnNhd hU) hcv.isPreconnected hzero hlocal
+  apply P_iff_right_half_strip.mpr
+  intro s hhalf htop hz
+  have hs : s ≠ 0 := by rintro rfl; norm_num at hhalf
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at htop
+  let w := 1 - s⁻¹
+  have hw : w ∈ U := by
+    change dist w 0 < 1
+    rw [dist_zero_right, show w = (s - 1) / s by dsimp [w]; field_simp [hs],
+      norm_div, div_lt_one (norm_pos_iff.mpr hs)]
+    by_contra! hle
+    have hsq := pow_le_pow_left₀ (norm_nonneg s) hle 2
+    rw [Complex.sq_norm, Complex.sq_norm] at hsq
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.one_re,
+      Complex.one_im, sub_zero] at hsq
+    nlinarith
+  have hgamm : s.Gammaℝ ≠ 0 := by
+    intro h
+    obtain ⟨n, hn⟩ := Complex.Gammaℝ_eq_zero_iff.mp h
+    have hreal := congrArg Complex.re hn
+    norm_num [Complex.mul_re] at hreal
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  rw [riemannZeta_def_of_ne_zero hs] at hz
+  have hcomp := (div_eq_zero_iff.mp hz).resolve_right hgamm
+  have hid : 1 + s * (s - 1) * completedRiemannZeta₀ s =
+      s * (s - 1) * completedRiemannZeta s := by
+    rw [completedRiemannZeta_eq]
+    field_simp [hs, sub_ne_zero.mpr (Ne.symm h1)] <;> ring
+  have hcoord : (1 - w)⁻¹ = s := by simp [w]
+  have hval : liXiPull w = 0 := by simp only [liXiPull, hcoord, hid, hcomp, mul_zero]
+  exact Complex.exp_ne_zero (g w) ((heq hw).symm.trans hval)
+
+-- from e03/library/l02
+theorem cayley_tail_bound (c : ℕ → ℝ) (hc : ∀ j, 0 ≤ c j)
+    {r R : ℝ} (hR : 0 < R) (hrR : r ≤ R) {w : ℂ} (hw : ‖w‖ ≤ r)
+    (hs : Summable (fun j : ℕ => c j * R ^ j)) (k : ℕ) :
+    ‖(∑' j : ℕ, (c j : ℂ) * w ^ j) -
+      ∑ j ∈ Finset.range k, (c j : ℂ) * w ^ j‖ ≤
+      (r / R) ^ k * ((∑' j : ℕ, c j * R ^ j) -
+        ∑ j ∈ Finset.range k, c j * R ^ j) := by
+  let f (j : ℕ) : ℂ := (c j : ℂ) * w ^ j
+  let g (j : ℕ) : ℝ := c j * R ^ j
+  change Summable g at hs
+  change ‖(∑' j, f j) - ∑ j ∈ Finset.range k, f j‖ ≤
+    (r / R) ^ k * ((∑' j, g j) - ∑ j ∈ Finset.range k, g j)
+  have ht (n d : ℕ) : ‖f (n + d)‖ ≤ (r / R) ^ d * g (n + d) := by
+    calc
+      ‖f (n + d)‖ = c (n + d) * (‖w‖ ^ n * ‖w‖ ^ d) := by
+        simp [f, norm_pow, pow_add, Real.norm_eq_abs, abs_of_nonneg (hc _)]
+      _ ≤ c (n + d) * (R ^ n * r ^ d) := by
+        apply mul_le_mul_of_nonneg_left _ (hc _)
+        exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (hw.trans hrR) n)
+          (pow_le_pow_left₀ (norm_nonneg _) hw d) (by positivity) (by positivity)
+      _ = (r / R) ^ d * g (n + d) := by
+        dsimp only [g]
+        rw [div_pow, pow_add]
+        field_simp [hR.ne']
+  have hf : Summable f := hs.of_norm_bounded (fun n => by simpa using ht n 0)
+  have hgk : Summable (fun n : ℕ => g (n + k)) := (summable_nat_add_iff k).mpr hs
+  have hb := hgk.mul_left ((r / R) ^ k)
+  have hn : Summable (fun n : ℕ => ‖f (n + k)‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => ht n k) hb
+  rw [← hf.sum_add_tsum_nat_add k, ← hs.sum_add_tsum_nat_add k]
+  simp only [add_sub_cancel_left]
+  calc
+    ‖∑' n : ℕ, f (n + k)‖ ≤ ∑' n : ℕ, ‖f (n + k)‖ := norm_tsum_le_tsum_norm hn
+    _ ≤ ∑' n : ℕ, (r / R) ^ k * g (n + k) := hn.tsum_le_tsum (fun n => ht n k) hb
+    _ = _ := tsum_mul_left
+
+theorem cayley_nonzero_of_real_sum_lt_two (c : ℕ → ℝ) (hc : ∀ j, 0 ≤ c j)
+    (hc0 : c 0 = 1) {R : ℝ} (hR : 0 < R)
+    (hs : Summable (fun j : ℕ => c j * R ^ j))
+    (hsmall : (∑' j : ℕ, c j * R ^ j) < 2)
+    {w : ℂ} (hw : ‖w‖ ≤ R) :
+    (∑' j : ℕ, (c j : ℂ) * w ^ j) ≠ 0 := by
+  intro hz
+  have h := cayley_tail_bound c hc hR le_rfl hw hs 1
+  have h' : (1 : ℝ) ≤ (∑' j : ℕ, c j * R ^ j) - 1 := by
+    simpa [hz, hc0, hR.ne'] using h
+  linarith
+
+-- from e03/library/l03
+open scoped ComplexConjugate BigOperators
+open InnerProductSpace
+
+abbrev MellinNode := {z : ℂ // 0 < z.re}
+
+def mellinDen (x y : MellinNode) : ℂ := (x : ℂ) + conj (y : ℂ)
+
+noncomputable def mellinFactor (t x : MellinNode) : ℂ :=
+  ((x : ℂ) - (t : ℂ)) / mellinDen x t
+
+theorem mellinDen_ne (x y : MellinNode) : mellinDen x y ≠ 0 := by
+  intro h
+  have hh := congrArg Complex.re h
+  simp only [mellinDen, Complex.add_re, Complex.conj_re, Complex.zero_re] at hh
+  linarith [x.property, y.property]
+
+theorem mellinFactor_ne {t x : MellinNode} (h : x ≠ t) : mellinFactor t x ≠ 0 :=
+  div_ne_zero (sub_ne_zero.mpr (fun e => h (Subtype.ext e))) (mellinDen_ne x t)
+
+theorem mellin_cauchy_update (x y t : MellinNode) (u v w : ℂ) (hw : w ≠ 0) :
+    u * conj v / mellinDen x y -
+      ((w * conj v / mellinDen t y) / (w * conj w / mellinDen t t)) *
+        (u * conj w / mellinDen x t) =
+    (mellinFactor t x * u) * conj (mellinFactor t y * v) / mellinDen x y := by
+  have hcw : conj w ≠ 0 := by
+    intro h
+    exact hw (by simpa using congrArg (fun a : ℂ => conj a) h)
+  have hd (a b : MellinNode) : (a : ℂ) + conj (b : ℂ) ≠ 0 := mellinDen_ne a b
+  have hflip : conj (y : ℂ) + (t : ℂ) ≠ 0 := by
+    simpa only [add_comm] using hd t y
+  simp only [mellinFactor, mellinDen, map_mul, map_div₀, map_sub, map_add, Complex.conj_conj]
+  field_simp [hd, hflip, hw, hcw] <;> ring
+
+theorem mellin_project_gram {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (k : MellinNode → E) (hk : ∀ x y, inner ℂ (k x) (k y) = 1 / mellinDen x y)
+    (T : Finset MellinNode) :
+    ∃ r : MellinNode → E,
+      (∀ x y, inner ℂ (r x) (r y) =
+        (∏ t ∈ T, mellinFactor t x) * conj (∏ t ∈ T, mellinFactor t y) / mellinDen x y) ∧
+      ∀ f : E, (∀ t ∈ T, inner ℂ (k t) f = 0) →
+        ∀ x, inner ℂ (r x) f = inner ℂ (k x) f := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => exact ⟨k, by simpa using hk, by simp⟩
+  | @insert t T ht ih =>
+    obtain ⟨r, hr, hkeep⟩ := ih
+    let A (x : MellinNode) := ∏ q ∈ T, mellinFactor q x
+    have hu : A t ≠ 0 := by
+      apply Finset.prod_ne_zero_iff.mpr
+      intro q hq
+      apply mellinFactor_ne
+      rintro rfl
+      exact ht hq
+    have hcu : conj (A t) ≠ 0 := by
+      intro h
+      exact hu (by simpa using congrArg (fun a : ℂ => conj a) h)
+    have hself : inner ℂ (r t) (r t) ≠ 0 := by
+      rw [hr t t]
+      exact div_ne_zero (mul_ne_zero hu hcu) (mellinDen_ne t t)
+    let c (x : MellinNode) := inner ℂ (r t) (r x) / inner ℂ (r t) (r t)
+    have hz (y : MellinNode) : inner ℂ (r t) (r y - c y • r t) = 0 := by
+      rw [inner_sub_right, inner_smul_right]
+      dsimp only [c]
+      field_simp [hself] <;> ring
+    refine ⟨fun x => r x - c x • r t, ?_, ?_⟩
+    · intro x y
+      rw [inner_sub_left, inner_smul_left, hz, mul_zero, sub_zero, inner_sub_right,
+        inner_smul_right]
+      dsimp only [c]
+      rw [hr x y, hr t y, hr t t, hr x t]
+      simp only [Finset.prod_insert ht]
+      exact mellin_cauchy_update x y t (A x) (A y) (A t) hu
+    · intro f hf x
+      have h := hkeep f (fun w hw => hf w (Finset.mem_insert_of_mem hw))
+      rw [inner_sub_left, inner_smul_left, h t, hf t (Finset.mem_insert_self _ _),
+        mul_zero, sub_zero, h x]
+
+theorem mellin_fit_deficit {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (k : MellinNode → E) (hk : ∀ x y, inner ℂ (k x) (k y) = 1 / mellinDen x y)
+    (T : Finset MellinNode) (f : E) (hf : ∀ t ∈ T, inner ℂ (k t) f = 0)
+    (x : MellinNode) :
+    ‖k x‖ ^ 2 * (1 - ‖∏ t ∈ T, mellinFactor t x‖ ^ 2) ≤ ‖k x - f‖ ^ 2 := by
+  classical
+  obtain ⟨r, hr, hkeep⟩ := mellin_project_gram k hk T
+  let A : ℂ := ∏ t ∈ T, mellinFactor t x
+  have hg : inner ℂ (r x) (r x) = (A * conj A) * inner ℂ (k x) (k x) := by
+    simp only [A, hr, hk, div_eq_mul_inv, one_mul]
+  have hnorm (e : E) : ‖inner ℂ e e‖ = ‖e‖ ^ 2 := by
+    rw [inner_self_eq_norm_sq_to_K]
+    simp [norm_pow, Real.norm_eq_abs]
+  have hrnorm : ‖r x‖ ^ 2 = ‖A‖ ^ 2 * ‖k x‖ ^ 2 := by
+    calc
+      _ = ‖inner ℂ (r x) (r x)‖ := (hnorm _).symm
+      _ = _ := by simp only [hg, norm_mul, Complex.norm_conj, hnorm, pow_two]
+  have hin : (inner ℂ (k x) f).re ≤ ‖r x‖ * ‖f‖ := by
+    rw [← hkeep f hf x]
+    exact (Complex.re_le_norm _).trans (norm_inner_le_norm _ _)
+  change ‖k x‖ ^ 2 * (1 - ‖A‖ ^ 2) ≤ _
+  calc
+    _ = ‖k x‖ ^ 2 - ‖r x‖ ^ 2 := by rw [hrnorm]; ring
+    _ ≤ ‖k x - f‖ ^ 2 := by
+      rw [norm_sub_sq (𝕜 := ℂ)]
+      change ‖k x‖ ^ 2 - ‖r x‖ ^ 2 ≤
+        ‖k x‖ ^ 2 - 2 * (inner ℂ (k x) f).re + ‖f‖ ^ 2
+      nlinarith only [sq_nonneg (‖r x‖ - ‖f‖), hin]
+
+theorem height14_box_deficit {σ γ : ℝ} (hl : 3 / 5 ≤ σ) (hu : σ ≤ 1)
+    (ht : |γ - 14| ≤ 1 / 2) :
+    20 / 61 ≤ (2 * σ - 1) / (σ ^ 2 + (γ - 14) ^ 2) := by
+  have hs : 0 < σ := by linarith
+  apply (le_div_iff₀ (show 0 < σ ^ 2 + (γ - 14) ^ 2 by positivity)).2
+  obtain ⟨hlag, huag⟩ := abs_le.mp ht
+  have hgap := mul_nonneg (sub_nonneg.mpr hlag) (sub_nonneg.mpr huag)
+  have hshape := mul_nonneg (show 0 ≤ 5 * σ - 3 by linarith)
+    (show 0 ≤ 22 - 4 * σ by linarith)
+  nlinarith only [hgap, hshape]
+
+-- from e03/library/l04
+theorem unique_zero_of_disk_estimates (f : ℂ → ℂ) (c : ℂ)
+    (hf : ∀ z ∈ Metric.closedBall c (1 / 100), DifferentiableAt ℂ f z)
+    (hd : ∀ z ∈ Metric.closedBall c (1 / 100), DifferentiableAt ℂ (deriv f) z)
+    (hval : ‖f c‖ < 1 / 1000) (hslope : 1 / 2 < ‖deriv f c‖)
+    (hcurv : ∀ z ∈ Metric.closedBall c (1 / 100), ‖deriv (deriv f) z‖ ≤ 20) :
+    ∃! z : ℂ, z ∈ Metric.closedBall c (1 / 100) ∧ f z = 0 := by
+  let D := Metric.closedBall c (1 / 100)
+  have hc : c ∈ D := Metric.mem_closedBall_self (by norm_num)
+  have hconv : Convex ℝ D := convex_closedBall _ _
+  have hpos : 0 < ‖deriv f c‖ := by linarith
+  have hne := norm_pos_iff.mp hpos
+  let T := fun z => z - f z / deriv f c
+  have hT (z : ℂ) (hz : z ∈ D) :
+      HasDerivAt T (1 - deriv f z / deriv f c) z :=
+    (hasDerivAt_id z).sub ((hf z hz).hasDerivAt.div_const _)
+  have hbound (z : ℂ) (hz : z ∈ D) : ‖1 - deriv f z / deriv f c‖ ≤ 2 / 5 := by
+    have hg := hconv.norm_image_sub_le_of_norm_deriv_le hd hcurv hc hz
+    have hr := Metric.mem_closedBall.mp hz
+    rw [dist_eq_norm] at hr
+    rw [show 1 - deriv f z / deriv f c = (deriv f c - deriv f z) / deriv f c by
+      field_simp [hne], norm_div, norm_sub_rev, div_le_iff₀ hpos]
+    linarith
+  have hlip (x : ℂ) (hx : x ∈ D) (y : ℂ) (hy : y ∈ D) :
+      dist (T x) (T y) ≤ (2 / 5) * dist x y := by
+    simp only [dist_eq_norm]
+    exact hconv.norm_image_sub_le_of_norm_hasDerivWithin_le
+      (fun z hz => (hT z hz).hasDerivWithinAt) hbound hy hx
+  have hmove : dist (T c) c ≤ 1 / 500 := by
+    rw [dist_eq_norm, show T c - c = -(f c / deriv f c) by dsimp [T]; ring,
+      norm_neg, norm_div, div_le_iff₀ hpos]
+    linarith
+  have hmap (x : ℂ) (hx : x ∈ D) : T x ∈ D := by
+    apply Metric.mem_closedBall.mpr
+    have hh := dist_triangle (T x) (T c) c
+    have hl := hlip x hx c hc
+    have hr := Metric.mem_closedBall.mp hx
+    linarith
+  let S : D → D := fun x => ⟨T x, hmap x x.property⟩
+  letI : Nonempty D := ⟨⟨c, hc⟩⟩
+  letI : CompleteSpace D := Metric.isClosed_closedBall.completeSpace_coe
+  have hS : ContractingWith (2 / 5 : NNReal) S := by
+    refine ⟨by norm_num, lipschitzWith_iff_dist_le_mul.mpr ?_⟩
+    intro x y
+    change dist (T x) (T y) ≤ ((2 / 5 : NNReal) : ℝ) * dist (x : ℂ) (y : ℂ)
+    simpa using hlip x x.property y y.property
+  let p := ContractingWith.fixedPoint S hS
+  have zero_iff (z : ℂ) : T z = z ↔ f z = 0 := by
+    constructor
+    · intro h
+      change z - f z / deriv f c = z at h
+      have hh : f z / deriv f c = 0 := by linear_combination -h
+      exact (div_eq_zero_iff.mp hh).resolve_right hne
+    · intro h
+      simp [T, h]
+  have hfix : S p = p := hS.fixedPoint_isFixedPt
+  refine ⟨p, ⟨p.property, (zero_iff p).mp (congrArg (Subtype.val : D → ℂ) hfix)⟩, ?_⟩
+  rintro w ⟨hw, hwz⟩
+  let v : D := ⟨w, hw⟩
+  have hv : S v = v := Subtype.ext ((zero_iff w).mpr hwz)
+  exact congrArg (Subtype.val : D → ℂ) (hS.fixedPoint_unique hv)
+
+theorem critical_line_of_disk_uniqueness {c : ℂ} (hc : c.re = 1 / 2)
+    (hu : ∃! z : ℂ, z ∈ Metric.closedBall c (1 / 100) ∧ riemannZeta z = 0) :
+    ∃ z ∈ Metric.closedBall c (1 / 100), riemannZeta z = 0 ∧ z.re = 1 / 2 ∧
+      ∀ w ∈ Metric.closedBall c (1 / 100), riemannZeta w = 0 → w = z := by
+  obtain ⟨z, ⟨hz, hzeta⟩, huniq⟩ := hu
+  have hr := Metric.mem_closedBall.mp hz
+  rw [dist_eq_norm] at hr
+  have hx := abs_le.mp ((Complex.abs_re_le_norm (z - c)).trans hr)
+  rw [Complex.sub_re, hc] at hx
+  have hnt : ¬ ∃ n : ℕ, z = -2 * ((n : ℂ) + 1) := by
+    rintro ⟨n, rfl⟩
+    norm_num [Complex.mul_re, Complex.add_re] at hx
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  have h1 : z ≠ 1 := by
+    rintro rfl
+    norm_num at hx
+  have href := reflect_nontrivial_zero hzeta hnt h1
+  have href' : riemannZeta ((starRingEnd ℂ) (1 - z)) = 0 := by
+    rw [riemannZeta_conj, href, map_zero]
+  rw [map_sub, map_one] at href'
+  have hcenter : 1 - (starRingEnd ℂ) c = c := by
+    apply Complex.ext
+    · simp [Complex.sub_re, hc] <;> norm_num
+    · simp [Complex.sub_im]
+  have hdist : dist (1 - (starRingEnd ℂ) z) c = dist z c := calc
+    _ = dist (1 - (starRingEnd ℂ) z) (1 - (starRingEnd ℂ) c) := by rw [hcenter]
+    _ = dist ((starRingEnd ℂ) z) ((starRingEnd ℂ) c) := by
+      simp only [dist_eq_norm]
+      rw [show 1 - (starRingEnd ℂ) z - (1 - (starRingEnd ℂ) c) =
+        -((starRingEnd ℂ) z - (starRingEnd ℂ) c) by ring, norm_neg]
+    _ = _ := Complex.dist_conj_conj _ _
+  have hm : 1 - (starRingEnd ℂ) z ∈ Metric.closedBall c (1 / 100) :=
+    Metric.mem_closedBall.mpr (hdist.trans_le (Metric.mem_closedBall.mp hz))
+  have he := congrArg Complex.re (huniq _ ⟨hm, href'⟩)
+  simp only [Complex.sub_re, Complex.one_re, Complex.conj_re] at he
+  exact ⟨z, hz, hzeta, by linarith, fun w hw hew => huniq w ⟨hw, hew⟩⟩
+
+-- from e03/library/l05
+open Metric
+
+theorem unit_disk_quadratic_error {f : ℂ → ℂ} {c : ℂ}
+    (hf : DiffContOnCl ℂ f (ball c 1))
+    (hM : ∀ w ∈ sphere c 1, ‖f w‖ ≤ 70)
+    {z : ℂ} {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (hz : ‖z - c‖ ≤ r) :
+    ‖f z - (f c + deriv f c * (z - c) + deriv (deriv f) c / 2 * (z - c)^2)‖
+      ≤ 70 * r^3 / (1 - r) := by
+  let A (n : ℕ) : ℂ := (n.factorial : ℂ)⁻¹ * iteratedDeriv n f c
+  have hA (n : ℕ) : ‖A n‖ ≤ 70 := by
+    have H := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le n
+      (show (0 : ℝ) < 1 by norm_num) hf hM
+    have hpos : 0 < (n.factorial : ℝ) := by positivity
+    rw [show A n = iteratedDeriv n f c / (n.factorial : ℂ) by dsimp [A]; ring,
+      norm_div, Complex.norm_natCast, div_le_iff₀ hpos]
+    simpa [mul_comm] using H
+  let u (n : ℕ) := A n * (z - c)^n
+  have hu (n : ℕ) : ‖u n‖ ≤ 70 * r^n := by
+    dsimp only [u]
+    rw [norm_mul, norm_pow]
+    exact mul_le_mul (hA n) (pow_le_pow_left₀ (norm_nonneg _) hz n)
+      (by positivity) (by norm_num)
+  have hg := hasSum_geometric_of_lt_one hr hr1
+  have hs : Summable (fun n => ‖u n‖) :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hu (hg.mul_left 70).summable
+  have hb : z ∈ ball c 1 := by simpa [mem_ball, dist_eq_norm] using hz.trans_lt hr1
+  have hall : ∑' n, u n = f z := Complex.taylorSeries_eq_on_ball' hb hf.differentiableOn
+  have hpoly : ∑ i ∈ Finset.range 3, u i =
+      f c + deriv f c * (z - c) + deriv (deriv f) c / 2 * (z - c)^2 := by
+    norm_num [Finset.sum_range_succ, u, A, iteratedDeriv_succ, Nat.factorial_succ] <;>
+      ring <;> simp
+  have he := hs.of_norm.sum_add_tsum_nat_add 3
+  rw [hpoly, hall] at he
+  rw [show f z - (f c + deriv f c * (z - c) + deriv (deriv f) c / 2 * (z - c)^2)
+      = ∑' n : ℕ, u (n + 3) by linear_combination -he]
+  have hshift (n : ℕ) : ‖u (n + 3)‖ ≤ (70 * r^3) * r^n :=
+    (hu (n + 3)).trans_eq (by rw [pow_add]; ring)
+  have hgeom := hg.mul_left (70 * r^3)
+  have hsn := Summable.of_nonneg_of_le (fun n => norm_nonneg (u (n + 3))) hshift hgeom.summable
+  calc
+    _ ≤ ∑' n : ℕ, ‖u (n + 3)‖ := norm_tsum_le_tsum_norm hsn
+    _ ≤ ∑' n : ℕ, (70 * r^3) * r^n := hsn.tsum_le_tsum hshift hgeom.summable
+    _ = _ := by rw [hgeom.tsum_eq, div_eq_mul_inv]
+
+theorem disk_samples_control_derivatives {f : ℂ → ℂ} {c : ℂ}
+    (hf : DiffContOnCl ℂ f (ball c 1))
+    (hM : ∀ w ∈ sphere c 1, ‖f w‖ ≤ 70)
+    (hodd : 7 / 160 ≤ ‖f (c + 1/32) - f (c - 1/32)‖)
+    (heven : ‖f (c + 1/32) + f (c - 1/32) - 2 * f c‖ ≤ 2 / 1024) :
+    1 / 2 < ‖deriv f c‖ ∧ ‖deriv (deriv f) c‖ ≤ 7 := by
+  let R (w : ℂ) := f w -
+    (f c + deriv f c * (w - c) + deriv (deriv f) c / 2 * (w - c)^2)
+  have herr (w : ℂ) (hw : ‖w - c‖ ≤ 1 / 32) :
+      ‖R w‖ ≤ 70 * (1/32 : ℝ)^3 / (1 - 1/32) :=
+    unit_disk_quadratic_error hf hM (by norm_num) (by norm_num) hw
+  have hp := herr (c + 1/32) (by simp [norm_div])
+  have hm := herr (c - 1/32) (by
+    rw [show c - 1/32 - c = -(1/32 : ℂ) by ring]; simp [norm_div])
+  let ep := R (c + 1/32)
+  let em := R (c - 1/32)
+  change ‖ep‖ ≤ _ at hp
+  change ‖em‖ ≤ _ at hm
+  have ho : deriv f c / 16 + (ep - em) = f (c + 1/32) - f (c - 1/32) := by
+    dsimp only [ep, em, R]; ring
+  have he : deriv (deriv f) c / 1024 + (ep + em) =
+      f (c + 1/32) + f (c - 1/32) - 2 * f c := by
+    dsimp only [ep, em, R]; ring
+  rw [← ho] at hodd
+  rw [← he] at heven
+  have ht := norm_add_le (deriv f c / 16) (ep - em)
+  have hd := norm_sub_le ep em
+  have hu := norm_sub_le (deriv (deriv f) c / 1024 + (ep + em)) (ep + em)
+  rw [add_sub_cancel_right] at hu
+  have hs := norm_add_le ep em
+  norm_num [norm_div] at ht hu
+  constructor <;> linarith
+
+theorem disk_curvature_from_center {f : ℂ → ℂ} {c : ℂ}
+    (hf : ∀ w ∈ ball c 1, AnalyticAt ℂ f w)
+    (hM : ∀ w ∈ closedBall c 1, ‖f w‖ ≤ 70)
+    (hcenter : ‖deriv (deriv f) c‖ ≤ 7) :
+    ∀ z ∈ closedBall c (1/100), ‖deriv (deriv f) z‖ ≤ 20 := by
+  have inside (z : ℂ) (hz : z ∈ closedBall c (1/100))
+      (w : ℂ) (hw : w ∈ closedBall z (3/4)) : w ∈ ball c 1 := by
+    apply mem_ball.mpr
+    linarith [dist_triangle w z c, mem_closedBall.mp hz, mem_closedBall.mp hw]
+  have h3 (z : ℂ) (hz : z ∈ closedBall c (1/100)) :
+      ‖deriv (deriv (deriv f)) z‖ ≤ 1000 := by
+    have ha (w : ℂ) (hw : w ∈ closedBall z (3/4)) :=
+      (hf w (inside z hz w hw)).differentiableAt
+    have hd : DiffContOnCl ℂ f (ball z (3/4)) := by
+      refine ⟨fun w hw => (ha w (ball_subset_closedBall hw)).differentiableWithinAt, ?_⟩
+      intro w hw
+      exact (ha w ((closure_minimal ball_subset_closedBall isClosed_closedBall) hw)).continuousAt.continuousWithinAt
+    have est := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le 3
+      (show (0 : ℝ) < 3/4 by norm_num) hd
+      (fun w hw => hM w (ball_subset_closedBall (inside z hz w
+        (mem_closedBall.mpr (mem_sphere.mp hw).le))))
+    have heq : iteratedDeriv 3 f = deriv (deriv (deriv f)) := calc
+      _ = deriv (iteratedDeriv 2 f) := iteratedDeriv_succ
+      _ = _ := by rw [show iteratedDeriv 2 f = deriv (iteratedDeriv 1 f) from iteratedDeriv_succ,
+        iteratedDeriv_one]
+    rw [← heq]
+    exact est.trans (by norm_num [Nat.factorial])
+  have hd (w : ℂ) (hw : w ∈ closedBall c (1/100)) :
+      DifferentiableAt ℂ (deriv (deriv f)) w :=
+    (hf w (mem_ball.mpr ((mem_closedBall.mp hw).trans_lt (by norm_num)))).deriv.deriv.differentiableAt
+  intro z hz
+  have hv := (convex_closedBall c (1/100)).norm_image_sub_le_of_norm_deriv_le hd h3
+    (mem_closedBall_self (by norm_num)) hz
+  have ht := norm_add_le (deriv (deriv f) z - deriv (deriv f) c) (deriv (deriv f) c)
+  rw [sub_add_cancel] at ht
+  have hr := mem_closedBall.mp hz
+  rw [dist_eq_norm] at hr
+  linarith
+
+-- from e03/library/l06
+open scoped ComplexConjugate
+
+theorem cayley_reciprocal_tail {ρ w : ℂ} (hρ : ρ ≠ 2)
+    (hw : ‖(-(1 + ρ) / (2 - ρ)) * w‖ < 1) :
+    HasSum (fun k : ℕ => (-3 * w / (2 - ρ)^2) * ((-(1 + ρ) / (2 - ρ)) * w)^k)
+      ((1 - w) / ((2 - ρ) + (1 + ρ) * w) - 1 / (2 - ρ)) := by
+  let q : ℂ := -(1 + ρ) / (2 - ρ)
+  have hz : 2 - ρ ≠ 0 := sub_ne_zero.mpr hρ.symm
+  have hw' : ‖q * w‖ < 1 := hw
+  have hn : 1 - q * w ≠ 0 := by
+    intro h
+    rw [← sub_eq_zero.mp h, norm_one] at hw'
+    exact lt_irrefl _ hw'
+  have hq : q * (2 - ρ) = -(1 + ρ) := by
+    dsimp [q]
+    field_simp [hz]
+  have hd : (2 - ρ) + (1 + ρ) * w = (2 - ρ) * (1 - q * w) := by
+    linear_combination w * hq
+  have he : -3 * w / (2 - ρ)^2 = w * (q - 1) / (2 - ρ) := by
+    dsimp [q]
+    field_simp [hz] <;> ring
+  change HasSum (fun k : ℕ => (-3 * w / (2 - ρ)^2) * (q * w)^k) _
+  have hid : (1 - w) / ((2 - ρ) + (1 + ρ) * w) - 1 / (2 - ρ) =
+      (-3 * w / (2 - ρ)^2) * (1 - q * w)⁻¹ := calc
+    _ = (w * (q - 1)) / ((2 - ρ) * (1 - q * w)) := by
+      rw [hd]
+      apply (eq_div_iff (mul_ne_zero hz hn)).mpr
+      rw [sub_mul, div_mul_cancel₀ _ (mul_ne_zero hz hn), ← mul_assoc, div_mul_cancel₀ _ hz]
+      ring
+    _ = _ := by rw [he, ← div_eq_mul_inv, div_div]
+  rw [hid]
+  exact (hasSum_geometric_of_norm_lt_one hw').mul_left _
+
+theorem cayley_factor_coeff_norm {ρ : ℂ} (hρ : ρ.re = 1 / 2) (k : ℕ) :
+    ‖(-3 : ℂ) * (-(1 + ρ) / (2 - ρ))^k / (2 - ρ)^2‖ =
+      2 * ((2 - ρ)⁻¹).re := by
+  have hre : ((2 : ℂ) - ρ).re = 3 / 2 := by norm_num [Complex.sub_re, hρ]
+  have hz : 2 - ρ ≠ 0 := by
+    intro h
+    rw [h] at hre
+    norm_num at hre
+  have hc : 1 + ρ = conj (2 - ρ) := by
+    apply Complex.ext <;> norm_num [Complex.add_re, Complex.sub_re, Complex.add_im,
+      Complex.sub_im, hρ]
+  have hq : ‖-(1 + ρ) / (2 - ρ)‖ = 1 := by
+    rw [norm_div, norm_neg, hc, Complex.norm_conj, div_self (ne_of_gt (norm_pos_iff.mpr hz))]
+  rw [norm_div, norm_mul, norm_pow, hq, one_pow, mul_one, norm_pow, Complex.inv_re, hre,
+    ← Complex.sq_norm]
+  norm_num <;> ring
+
+theorem cayley_line_coeff_bound {ι : Type*} (ρ : ι → ℂ)
+    (hρ : ∀ i, (ρ i).re = 1 / 2)
+    (hs : Summable (fun i => ((2 - ρ i)⁻¹).re)) (k : ℕ) :
+    ‖∑' i, (-3 : ℂ) * (-(1 + ρ i) / (2 - ρ i))^k / (2 - ρ i)^2‖ ≤
+      2 * ∑' i, ((2 - ρ i)⁻¹).re := by
+  let f : ι → ℂ := fun i => (-3 : ℂ) * (-(1 + ρ i) / (2 - ρ i))^k / (2 - ρ i)^2
+  have hn (i : ι) : ‖f i‖ = 2 * ((2 - ρ i)⁻¹).re := cayley_factor_coeff_norm (hρ i) k
+  have hsum : Summable (fun i => ‖f i‖) := by
+    simpa only [hn] using hs.mul_left 2
+  change ‖∑' i, f i‖ ≤ _
+  calc
+    ‖∑' i, f i‖ ≤ ∑' i, ‖f i‖ := norm_tsum_le_tsum_norm hsum
+    _ = _ := by simp_rw [hn]; rw [tsum_mul_left]
+
+open scoped BigOperators ComplexConjugate
+
+theorem cayley_factor_is_moment {ρ : ℂ} (hρ : ρ.re = 1 / 2) (n : ℕ) :
+    (-3 : ℂ) * (-(1 + ρ) / (2 - ρ))^n / (2 - ρ)^2 =
+      (↑(2 * ((2 - ρ)⁻¹).re) : ℂ) * (-(1 + ρ) / (2 - ρ))^(n+1) := by
+  let z : ℂ := 2 - ρ
+  let q : ℂ := -(1 + ρ) / z
+  have hre : z.re = 3 / 2 := by norm_num [z, Complex.sub_re, hρ]
+  have hz : z ≠ 0 := by
+    intro h
+    rw [h] at hre
+    norm_num at hre
+  have hc : 1 + ρ = conj z := by
+    apply Complex.ext <;> norm_num [z, Complex.add_re, Complex.sub_re, Complex.add_im,
+      Complex.sub_im, hρ]
+  have hcz : conj z ≠ 0 := by simpa using hz
+  have hsum : z + conj z = 3 := by
+    apply Complex.ext <;> norm_num [Complex.add_re, Complex.add_im, hre]
+  have hm : (↑(2 * (z⁻¹).re) : ℂ) = z⁻¹ + conj (z⁻¹) := by
+    apply Complex.ext <;> simp <;> ring
+  have hb : (↑(2 * (z⁻¹).re) : ℂ) * q = -3 / z^2 := by
+    dsimp only [q]
+    rw [hc, hm, map_inv₀, ← hsum]
+    field_simp [hz, hcz] <;> ring
+  change -3 * q^n / z^2 = (↑(2 * (z⁻¹).re) : ℂ) * q^(n+1)
+  calc
+    _ = (-3 / z^2) * q^n := by ring
+    _ = _ := by rw [← hb, pow_succ]; ring
+
+theorem cayley_unit_kernel (u : ℂ) (hu : ‖u‖ = 1) (j k : ℕ) :
+    (u^j * conj (u^k)).re = (u^(if k ≤ j then j-k else k-j)).re := by
+  have hunit (n : ℕ) : u^n * conj (u^n) = 1 := by
+    rw [Complex.mul_conj, ← Complex.sq_norm, norm_pow, hu]
+    simp
+  by_cases h : k ≤ j
+  · have hp : u^j = u^(j-k) * u^k := by rw [← pow_add, Nat.sub_add_cancel h]
+    rw [if_pos h, hp, mul_assoc, hunit, mul_one]
+  · have hp : u^k = u^j * u^(k-j) := by rw [← pow_add]; congr 1 <;> omega
+    rw [if_neg h, hp, map_mul, ← mul_assoc, hunit, one_mul, Complex.conj_re]
+
+theorem cayley_single_phase_form {κ : Type*} [Fintype κ] (u : ℂ) (hu : ‖u‖ = 1)
+    (a : κ → ℝ) (e : κ → ℕ) :
+    0 ≤ ∑ j, ∑ k, a j * a k * (u^(if e k ≤ e j then e j-e k else e k-e j)).re := by
+  classical
+  let A (j : κ) : ℂ := (a j : ℂ) * u^(e j)
+  have ht (j k : κ) : a j * a k * (u^(if e k ≤ e j then e j-e k else e k-e j)).re =
+      (A j * conj (A k)).re := by
+    rw [← cayley_unit_kernel u hu]
+    dsimp only [A]
+    rw [map_mul, Complex.conj_ofReal]
+    have h : (a j : ℂ) * u^e j * ((a k : ℂ) * conj (u^e k)) =
+        (↑(a j * a k) : ℂ) * (u^e j * conj (u^e k)) := by push_cast; ring
+    rw [h]
+    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+  have hid : (∑ j, A j) * conj (∑ k, A k) = ∑ j, ∑ k, A j * conj (A k) := by
+    rw [map_sum, Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  simp_rw [ht]
+  have hx := congrArg Complex.re hid
+  simp only [Complex.mul_conj, Complex.ofReal_re, Complex.re_sum] at hx
+  rw [← hx]
+  exact Complex.normSq_nonneg _
+
+theorem cayley_toeplitz_moment_form {ι κ : Type*} [Fintype κ]
+    (u : ι → ℂ) (hu : ∀ i, ‖u i‖ = 1) (m : ι → ℝ) (hm : ∀ i, 0 ≤ m i)
+    (hs : Summable m) (a : κ → ℝ) (e : κ → ℕ) :
+    0 ≤ ∑ j, ∑ k, a j * a k *
+      ∑' i, m i * ((u i)^(if e k ≤ e j then e j-e k else e k-e j)).re := by
+  classical
+  let f (n : ℕ) (i : ι) : ℝ := m i * ((u i)^n).re
+  let d (j k : κ) := if e k ≤ e j then e j-e k else e k-e j
+  let g (j k : κ) (i : ι) := a j * a k * f (d j k) i
+  have hf (n : ℕ) : Summable (f n) := by
+    apply Summable.of_norm_bounded hs
+    intro i
+    dsimp only [f]
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hm i)]
+    have h : |((u i)^n).re| ≤ 1 := by
+      simpa only [norm_pow, hu, one_pow] using Complex.abs_re_le_norm ((u i)^n)
+    simpa using mul_le_mul_of_nonneg_left h (hm i)
+  have hg (j k : κ) : HasSum (g j k) (a j * a k * ∑' i, f (d j k) i) :=
+    (hf (d j k)).hasSum.mul_left _
+  have H : HasSum (fun i => ∑ j, ∑ k, g j k i)
+      (∑ j, ∑ k, a j * a k * ∑' i, f (d j k) i) :=
+    hasSum_sum (fun j _ => hasSum_sum (fun k _ => hg j k))
+  change 0 ≤ ∑ j, ∑ k, a j * a k * ∑' i, f (d j k) i
+  rw [← H.tsum_eq]
+  apply tsum_nonneg
+  intro i
+  have h := mul_nonneg (hm i) (cayley_single_phase_form (u i) (hu i) a e)
+  convert h using 1
+  simp only [Finset.mul_sum, g, f, d]
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+-- from e03/library/l07
+theorem folded_inverse_on_line {s : ℂ} (h : s.re = 1 / 2) :
+    (-(s - 1 / 2) ^ 2)⁻¹ = (((s.im ^ 2)⁻¹ : ℝ) : ℂ) := by
+  have he : s - 1 / 2 = (s.im : ℂ) * Complex.I := by
+    apply Complex.ext <;>
+      norm_num [Complex.sub_re, Complex.sub_im, Complex.div_re, Complex.div_im,
+        Complex.normSq_apply, Complex.mul_re, Complex.mul_im, h]
+  rw [he, mul_pow, Complex.I_sq]
+  simp
+
+theorem hankel_quadratic_of_power_sums {ι : Type*} (x : ι → ℝ)
+    (hx : ∀ a, 0 ≤ x a) (m : ℕ → ℝ)
+    (hs : ∀ n : ℕ, HasSum (fun a => x a ^ (n + 1)) (m n))
+    (N : ℕ) (v : ℕ → ℝ) :
+    0 ≤ ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * v j * m (i + j) := by
+  classical
+  have exch (S : Finset ℕ) (f : ℕ → ι → ℝ) (g : ℕ → ℝ)
+      (hf : ∀ i, HasSum (f i) (g i)) :
+      HasSum (fun a => ∑ i ∈ S, f i a) (∑ i ∈ S, g i) := by
+    induction S using Finset.induction_on with
+    | empty => simpa using (hasSum_zero : HasSum (fun _ : ι => (0 : ℝ)) 0)
+    | @insert i S hi ih =>
+      simpa only [Finset.sum_insert hi] using (hf i).add ih
+  have ht : HasSum
+      (fun a => ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N,
+        v i * v j * x a ^ (i + j + 1))
+      (∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * v j * m (i + j)) := by
+    apply exch
+    intro i
+    apply exch
+    intro j
+    exact (hs (i + j)).mul_left (v i * v j)
+  rw [← ht.tsum_eq]
+  apply tsum_nonneg
+  intro a
+  calc
+    0 ≤ (∑ i ∈ Finset.range N, v i * x a ^ i) ^ 2 * x a :=
+      mul_nonneg (sq_nonneg _) (hx a)
+    _ = _ := by
+      rw [pow_two]
+      simp only [Finset.sum_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [pow_succ (x a) (i + j), pow_add]
+      ring
+
+theorem zeta_folded_hankel_of_P {ι : Type*} (hP : P) (ρ : ι → ℂ)
+    (hz : ∀ a, riemannZeta (ρ a) = 0)
+    (hnt : ∀ a, ¬ ∃ n : ℕ, ρ a = -2 * ((n : ℂ) + 1))
+    (h1 : ∀ a, ρ a ≠ 1) (m : ℕ → ℝ)
+    (hs : ∀ n : ℕ, HasSum
+      (fun a => (((-(ρ a - 1 / 2) ^ 2)⁻¹) ^ (n + 1)).re) (m n))
+    (N : ℕ) (v : ℕ → ℝ) :
+    0 ≤ ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * v j * m (i + j) := by
+  apply hankel_quadratic_of_power_sums (fun a => ((ρ a).im ^ 2)⁻¹)
+    (fun a => inv_nonneg.mpr (sq_nonneg _)) m _ N v
+  intro n
+  have he (a : ι) := folded_inverse_on_line (hP (ρ a) (hz a) (hnt a) (h1 a))
+  simpa only [he, ← Complex.ofReal_pow, Complex.ofReal_re] using hs n
+
+theorem li_toeplitz_of_cosine_sums {ι : Type*} (θ : ι → ℝ) (L : ℤ → ℝ)
+    (hL : ∀ n : ℤ, HasSum (fun a => 1 - Real.cos ((n : ℝ) * θ a)) (L n))
+    (N : ℕ) (v : ℕ → ℝ) :
+    0 ≤ ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * v j *
+      (L ((i : ℤ) - (j : ℤ) + 1) - 2 * L ((i : ℤ) - (j : ℤ)) +
+       L ((i : ℤ) - (j : ℤ) - 1)) := by
+  classical
+  let c (a : ι) (i : ℕ) := Real.cos ((i : ℝ) * θ a)
+  let d (a : ι) (i : ℕ) := Real.sin ((i : ℝ) * θ a)
+  let k (a : ι) := 2 * (1 - Real.cos (θ a))
+  have hb (i j : ℕ) : HasSum
+      (fun a => k a * (c a i * c a j + d a i * d a j))
+      (L ((i : ℤ) - (j : ℤ) + 1) - 2 * L ((i : ℤ) - (j : ℤ)) +
+        L ((i : ℤ) - (j : ℤ) - 1)) := by
+    let n : ℤ := (i : ℤ) - (j : ℤ)
+    have he (a : ι) :
+        1 - Real.cos (((n + 1 : ℤ) : ℝ) * θ a) -
+        2 * (1 - Real.cos ((n : ℝ) * θ a)) +
+        (1 - Real.cos (((n - 1 : ℤ) : ℝ) * θ a)) =
+        k a * (c a i * c a j + d a i * d a j) := by
+      dsimp only [n, k, c, d]
+      push_cast
+      simp only [add_mul, sub_mul, one_mul, Real.cos_add, Real.cos_sub, Real.sin_sub]
+      ring
+    simpa only [Pi.add_apply, Pi.sub_apply, he] using
+      (((hL (n + 1)).sub ((hL n).mul_left 2)).add (hL (n - 1)))
+  have exch (S : Finset ℕ) (f : ℕ → ι → ℝ) (g : ℕ → ℝ)
+      (hf : ∀ i, HasSum (f i) (g i)) :
+      HasSum (fun a => ∑ i ∈ S, f i a) (∑ i ∈ S, g i) := by
+    induction S using Finset.induction_on with
+    | empty => simpa using (hasSum_zero : HasSum (fun _ : ι => (0 : ℝ)) 0)
+    | @insert i S hi ih => simpa only [Finset.sum_insert hi] using (hf i).add ih
+  have ht : HasSum
+      (fun a => ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N,
+        v i * v j * (k a * (c a i * c a j + d a i * d a j)))
+      (∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, v i * v j *
+        (L ((i : ℤ) - (j : ℤ) + 1) - 2 * L ((i : ℤ) - (j : ℤ)) +
+         L ((i : ℤ) - (j : ℤ) - 1))) := by
+    apply exch
+    intro i
+    apply exch
+    intro j
+    exact (hb i j).mul_left (v i * v j)
+  rw [← ht.tsum_eq]
+  apply tsum_nonneg
+  intro a
+  calc
+    0 ≤ k a * ((∑ i ∈ Finset.range N, v i * c a i) ^ 2 +
+        (∑ i ∈ Finset.range N, v i * d a i) ^ 2) :=
+      mul_nonneg (by dsimp [k]; linarith [Real.cos_le_one (θ a)])
+        (add_nonneg (sq_nonneg _) (sq_nonneg _))
+    _ = _ := by
+      simp only [pow_two, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
