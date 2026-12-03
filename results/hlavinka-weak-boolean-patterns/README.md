@@ -136,6 +136,25 @@ Checked again for the family (December 3, 2026):
 - The hand check reports that Bridget Tenner's [arXiv:1106.2839](https://arxiv.org/abs/1106.2839) and [arXiv:2002.10503](https://arxiv.org/abs/2002.10503) study repeated letters in reduced words one letter at a time, not a cap on all letters at once.
 - The hand check also reports that OpenAlex lists no works citing arXiv:2611.12751, and that a GitHub issue search for "weak k-boolean", "weak 4-boolean" and "Hlavinka Conjecture 5.5" found nothing but this folder.
 
+Checked again December 3, 2026 (citers and the literature on repeated letters):
+
+- **The published Gao and Hänni, read in full.**
+  - Definition 4.1 is the strong notion: "A permutation w ∈ Sn is k-boolean if for any reduced word of w, there is no simple transposition si that appears strictly more than k times."
+  - Remark 4.3 gives the non-pattern example 436512 in 4357612 for that strong notion. It points to an algorithm "of finding reduced words where a certain s_i appears minimally".
+  - Question 4.5 is quoted above.
+  - Nothing in it concerns the "some reduced word" notion.
+- **Gaetz, Gao, Jiradilok, Nenashev and Postnikov.** Their *Repeatable patterns and the maximum multiplicity of a generator in a reduced word* ([arXiv:2204.03033](https://arxiv.org/abs/2204.03033)) is the reference of that remark. Its Proposition 5.1 computes the least number of copies of one generator s_i over all reduced words of w. It concerns one letter at a time, not all letters at once, and says nothing about patterns.
+- **Citers.**
+  - Gao and Hänni: 8 citing works (Semantic Scholar lists 6, OpenAlex 8, and the union is 8). Every one we could obtain was grepped in full text; they use ordinary (1-)boolean elements or the strong notion only.
+  - Hlavinka (arXiv:2611.12751): Semantic Scholar and OpenAlex list no citers, and arXiv still lists only v1.
+- **Jin and Zhao.** Yindong Jin and Qian Zhao, *Completing the reduced word criterion in finite Weyl types* (Bulletin of the Australian Mathematical Society, 2026, [doi:10.1017/S0004972726102093](https://doi.org/10.1017/S0004972726102093)), cites Gao and Hänni. We read only its abstract and reference list: the full text could not be downloaded and there is no arXiv version. It concerns the reduced-word criterion for Levi-spherical Schubert varieties in types B and C.
+- **Daly.** Daniel Daly's thesis (*Permutation Patterns, Reduced Decompositions with Few Repetitions and the Bruhat Order*, University of Denver, 2009) and his preprint *Fibonacci numbers, reduced decompositions and 321/3412 pattern classes* were grepped in full. Both treat reduced words with one or two repeated letters in total, not a bound on every letter. His 2013 paper in Graphs and Combinatorics is behind a paywall and was not read.
+- **Tenner and Tenner–Vatter.**
+  - Tenner's *The range of repetition in reduced decompositions* ([arXiv:2002.10503](https://arxiv.org/abs/2002.10503)) was re-read: its Theorem 2.2 again treats one letter at a time.
+  - Tenner and Vatter's *Cyclomatic numbers and permutations* ([arXiv:2607.06198](https://arxiv.org/abs/2607.06198)) counts the total number of repeated letters, which is the same in every reduced word.
+  - Tenner's *Reduced word manipulation* ([arXiv:1503.05205](https://arxiv.org/abs/1503.05205)) and about twenty works citing Tenner's or Daly's papers were grepped in full for "boolean", "at most k times", "each letter" and "multiplicity", with no relevant hit.
+- **Gaps.** Google Scholar refused automated access. Most of the roughly 115 works citing Tenner's papers were screened by title only.
+
 ## Credit
 
 Definition 5.2 and Conjecture 5.5 are Josephine Hlavinka's. The strong notion and its non-pattern example are due to Yibo Gao and Kaarel Hänni. The witness was found by an automated search. The family for every k ≥ 3 was proposed by a later automated run and checked by hand. Its Lean proof was drafted with GPT-6.2 Astra (OpenAI) and Claude Opus 5.5 (Anthropic).

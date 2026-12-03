@@ -1,6 +1,6 @@
 # Partly known: a normal complex with flag deficiency 1 that violates the Hirsch bound, in dimensions 2 and 3
 
-**Partly known.** The witness below is Figure 4 of Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings with Serre (S₂) property and Hirsch type bounds on abstractions of polytopes*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), up to relabelling (A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6), already published there as a normal complex beyond the Hirsch bound. Holmes does not compute the flag deficiency; what is new here is only that this complex has fd = 1, which answers Benedetti and Menara's Question 9.3 as printed. We found Holmes's paper on December 3, 2026, after this folder was merged, while checking an extension. The 3-dimensional witness of the section "Dimension 3" answers the question in the dimension the paper's next sentence discusses; we found no earlier example there with fd = 1, and the 3-dimensional complexes of Holmes that we rebuilt all have fd = 2.
+**Partly known.** The witness below is Figure 4 of Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings with Serre (S₂) property and Hirsch type bounds on abstractions of polytopes*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), up to relabelling (A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6), already published there as a normal complex beyond the Hirsch bound. Holmes does not compute the flag deficiency; what is new here is only that this complex has fd = 1, which answers Benedetti and Menara's Question 9.3 as printed. We found Holmes's paper on December 3, 2026, after this folder was merged, while checking an extension. The 3-dimensional witness of the section "Dimension 3" answers the question in the dimension the paper's next sentence discusses. Normal 3-dimensional complexes beyond the Hirsch bound are old (Klee and Walkup, 1967; Holmes, with larger diameters than ours), so only fd = 1 is new there. We found no earlier example with fd = 1: by our argument, every 3-dimensional complex in Holmes's families and the Klee–Walkup complex has fd ≥ 2.
 
 **Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance at least 5 > 4 = n − d in the dual graph (Lean proves ≥ 5, which is all the refutation needs; the distance is exactly 5 by computation). In dimension 3, Δ₃ = {0127, 0257, 1237, 0258, 1367, 0568, 1368, 0368, 1568, 0348, 1569, 0349, 1459, 3459} on 10 vertices: pure of dimension 3, normal, fd(Δ₃) = 1, and the facets 0127 and 3459 are at distance 7 > 6 = n − d in the dual graph.
 
@@ -70,7 +70,9 @@ A = 0127, B = 0257, C = 1237, D = 0258, E = 1367, F = 0568, G = 1368, H = 0368, 
 
 It is normal, has fd(Δ₃) = 1, and the facets A = 0127 and N = 3459 are at distance 7 > 6 = n − d in the dual graph.
 
-The sentence after Question 9.3 (page 21) is about this dimension: "the maximum of diam(∆) over normal 3-dimensional complexes with fd = 1 on n vertices lies between n − 7 (for n ≥ 14) and 2(n − 4)." The 2-dimensional witness ∆ does not lift to it. A cone, suspension or join of ∆ with anything nonempty has a nonempty face (the apex, or a facet of the other factor) whose link is ∆ itself, which is not flag, so its fd is at least 2. Δ₃ answers Question 9.3 negatively for 3-dimensional complexes.
+The sentence after Question 9.3 (page 21) is about this dimension: "the maximum of diam(∆) over normal 3-dimensional complexes with fd = 1 on n vertices lies between n − 7 (for n ≥ 14) and 2(n − 4)." The 2-dimensional witness ∆ does not lift to it by the standard operations. A cone, suspension or join of ∆ with anything nonempty has a nonempty face (the apex, or a facet of the other factor) whose link is ∆ itself, which is not flag, so its fd is at least 2. The same holds for the one-point suspension (wedge) of ∆ at a vertex v, with new vertices a and b in place of v: the link of a is a copy of ∆, with b in the role of v. This is our argument, not a cited lemma. Δ₃ answers Question 9.3 negatively for 3-dimensional complexes.
+
+Δ₃ is nonetheless built over ∆: every facet of Δ₃ is a facet of ∆ together with one of the vertices 7, 8 and 9, so Δ₃ is a subcomplex of the join ∆ ∗ {7, 8, 9}. Deleting 7, 8 and 9 from the 14 facets leaves exactly the ten facets of ∆, which is Holmes's Figure 4 up to relabelling. Vertex 7 extends 012, 025, 123 and 136; vertex 8 extends 025, 034, 036, 056, 136 and 156; vertex 9 extends 034, 145, 156 and 345. We found no such lift in Holmes's paper or in the survey by Francisco Santos.
 
 **Certificate.**
 
@@ -101,14 +103,26 @@ NormalHirsch.question93Dim3_of_question93 depends on: [propext, Classical.choice
 NormalHirsch.not_question93_dim3 depends on: [propext, Classical.choice, Quot.sound]
 ```
 
-**Prior work: Holmes's 3-dimensional complexes.** Holmes ([arXiv:1611.07354](https://arxiv.org/abs/1611.07354)v3, published in the Electronic Journal of Combinatorics in 2018) already has normal 3-dimensional complexes beyond the Hirsch bound, by larger margins than Δ₃. We rebuilt them from the rendered figures and proofs and recomputed them on the runner (December 3, 2026):
+**Prior work: normal 3-dimensional complexes beyond the Hirsch bound are old.** Only fd = 1 is new in Δ₃.
 
-- Figure 8 (page 15): 18 facets on n = 8 vertices, diameter 6 = n − d + 2, normal, fd = 2. The link of vertex H has the missing triangle ABF, with all three edges present.
-- Proposition A.12 (Figure 8 with the facet EFGI added): n = 9, diameter 7, fd = 2.
-- Proposition A.13 (appending EFGx₁, FGx₁x₂, …), for j = 1 to 4 appended facets: diameter n − d + 2, fd = 2.
-- Theorem 5.1 (k copies glued facet to facet, EFGH of one copy to ABCD of the next), for k = 2 and 3: n = 4k + 4, diameter 6k, fd = 2.
+- **Klee and Walkup (1967).** Their unbounded 4-polyhedron with 8 facets has diameter 5 (Theorem 4.6 of the survey by Francisco Santos, [arXiv:1307.5900](https://arxiv.org/abs/1307.5900)). Edward Kim and Francisco Santos ([arXiv:0912.4235](https://arxiv.org/abs/0912.4235), §3.3 and Figure 9) give it as a simplicial complex: the 15 tetrahedra abcd, acde, adeh, cdeh, bceh, begh, efgh, afgh, adfg, cdfg, bcfg, bcdf, adgh, cdgh, bcgh on the 8 vertices a, …, h, a 3-ball and so normal. In our hand check from that list, abcd and efgh are at distance 5 > 4 = n − d in the dual graph, and its fd is at least 2: in the link of a, the edges df (from adfg), fh (from afgh) and dh (from adeh) are present, but adfh is not a face, so dfh is a missing triangle in a vertex link.
+- **Holmes (2018).** Holmes ([arXiv:1611.07354](https://arxiv.org/abs/1611.07354)v3, published in the Electronic Journal of Combinatorics in 2018) determines the largest diameter µ(4, n) of a normal 3-dimensional complex on n vertices for small n: µ(4, 8) = 6, µ(4, 9) = 7 and µ(4, n) ≥ n − 2 for n ≥ 10 (Table 1, Propositions A.11 to A.13). At n = 10 his bound gives a normal 3-dimensional complex of diameter at least 8, more than the 7 of Δ₃. His Theorem 5.1 reaches diameter (3/2)(n − d).
 
-All are normal and none has fd = 1. Holmes does not compute flag deficiency. What Δ₃ adds is fd = 1, which makes it an answer to Question 9.3 in dimension 3. These flag deficiencies are recomputations on the runner, not Lean proofs, and cover only the members listed.
+**Every 3-dimensional complex in Holmes's families has fd ≥ 2 (our argument).** Holmes does not compute flag deficiency.
+
+- **Figure 8 (page 15).** HAB, HAF and HBF are faces, lying in the facets ABGH, ACFH and BEFH. The only facet containing A, B and F is ABEF, so ABFH is not a face. Hence ABF is a missing triangle in the link of the vertex H, and fd ≥ 2.
+- **Appending facets.** Proposition A.12 adds the facet EFGI, Proposition A.13 adds EFGx₁, FGx₁x₂, … for every j, and Corollary 5.2 appends up to three facets. Each appended facet brings one new vertex.
+- **Gluing.** Theorem 5.1, for every k, glues copies of Figure 8 along one facet (EFGH of one copy to ABCD of the next), and all other vertices of each new copy are new.
+- **Why the missing triangle survives.** In every case, each new face contains a new vertex or lies inside the shared facet. So the first copy of Figure 8 stays an induced subcomplex: HAB, HAF and HBF remain faces and ABFH is never added. Every member therefore has fd ≥ 2, for all j and k.
+- **Holmes's thesis.** His thesis (*Serre's Condition and Depth of Stanley-Reisner Rings*, University of Kansas, 2018) repeats the same 3-dimensional constructions in Chapter 3. His higher-dimensional examples are cones, adding the same new vertices to every facet, which raises fd further.
+
+Separately, we rebuilt Figure 8, Proposition A.12, Proposition A.13 for j = 1 to 4 and Theorem 5.1 for k = 2 and 3 on the runner (December 3, 2026). All are normal and have fd exactly 2. These recomputations are not Lean proofs; the argument above covers the whole families.
+
+**Flag deficiency, and banner complexes.** Flag deficiency is Benedetti and Menara's own definition (pages 2–3). Adiprasito and Benedetti's paper ([arXiv:1303.3598](https://arxiv.org/abs/1303.3598)) has neither the term nor "locally flag", so no earlier paper can use the name, and we searched for older notions instead.
+
+- **The banner route.** Benedetti and Menara note (page 3) that fd ≤ β − 2, where β is the banner number of Steven Klee and Isabella Novik ([arXiv:1210.1297](https://arxiv.org/abs/1210.1297)). So a normal complex with β = 3 beyond the Hirsch bound would already have fd ≤ 1.
+- **What the banner literature has.** Labbé, Manneville and Santos ([arXiv:1510.07678](https://arxiv.org/abs/1510.07678), Theorem 3.9, credited to Novik) bound monotone conservative paths in normal k-banner complexes by 2^(k−2) · n, which is 2n for k = 3. They give no banner complex beyond the Hirsch bound. Klee and Novik do not discuss diameters.
+- **Citers.** Among Klee and Novik's citers on Semantic Scholar and OpenAlex, the full texts we grepped (a paper on independence numbers of spheres, one on determinantal facet ideals, and Benedetti and Menara themselves) have none. A survey of higher-order networks was checked by keyword counts only.
 
 ## Beyond 1.05n
 
@@ -153,11 +167,31 @@ The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 
 
 Checked December 3, 2026, for the section "Dimension 3":
 
-- Holmes's 3-dimensional complexes, rebuilt as listed in that section, have fd = 2. OpenAlex lists six works citing Holmes's paper, all in commutative algebra; we read only their titles, not their constructions.
+- Holmes's 3-dimensional complexes all have fd ≥ 2, by our argument in the section "Dimension 3"; the members we rebuilt on the runner have fd = 2. At first we read only the titles of the works citing Holmes; they were read later the same day (below).
 - OpenAlex lists no works citing Benedetti and Menara's paper. lefttosolve.com's page for it lists only the abstract.
 - The survey by Francisco Santos says nothing about flag deficiency.
 - Among repositories of AI-found results, s66lem/conjectures has a folder on the paper's Conjecture 7.1 (r = 2), and trureturing has a refutation of normality being preserved under flag completion (the paper's Question 9.1). Neither concerns Question 9.3.
 - GitHub issue searches for the question and for "locally flag normal complex Hirsch" found nothing.
+
+Checked again December 3, 2026 (citers, banner complexes, older normal complexes):
+
+- **Works citing Holmes.** We found seven distinct works across three indexes, and read or grepped each in full. Semantic Scholar lists five for the journal version and three entries for the arXiv version, two of them the same paper. OpenAlex reports seven but lists six; the seventh is presumably Lyle and Mantero, which Semantic Scholar lists. OpenCitations lists one. The seven are:
+  - Conca and Varbaro, *Square-free Gröbner degenerations* ([arXiv:1805.11923](https://arxiv.org/abs/1805.11923));
+  - Di Marca and Varbaro, *On the diameter of an ideal* ([arXiv:1705.03210](https://arxiv.org/abs/1705.03210));
+  - Holmes, *A generalized Serre's condition* ([arXiv:1710.02631](https://arxiv.org/abs/1710.02631));
+  - Holmes's thesis;
+  - Mantero and Nguyen, *The structure of symbolic powers of matroids* ([arXiv:2406.13759](https://arxiv.org/abs/2406.13759));
+  - Lyle and Mantero, *Ordinary and symbolic powers of matroids via polarization* ([arXiv:2505.17398](https://arxiv.org/abs/2505.17398));
+  - Problem 7 of Oberwolfach Report 58/2023, by Benedetti and Varbaro.
+
+  None constructs complexes. They cite Holmes for the notion "locally connected", for his Corollary A.4 (codimension 3), or as evidence for Benedetti and Varbaro's conjecture that quadratic Cohen–Macaulay ideals are Hirsch.
+- **Works citing Benedetti and Menara.** Semantic Scholar, OpenAlex and OpenCitations list none.
+- **Works citing Adiprasito and Benedetti.** We grepped 14 full texts for "deficien", "locally flag", "flag link", "banner" and "Hirsch"; every hit was a citation of the theorem. About ten more (newsletter items, a handbook chapter, a book chapter) were screened by title only.
+- **Gaps.** Google Scholar refused automated access, and zbMATH was not tried.
+- **Normality of the pseudomanifold constructions.** The constructions of Criado and Santos ([arXiv:1603.06238](https://arxiv.org/abs/1603.06238)), Criado and Newman ([arXiv:1905.13524](https://arxiv.org/abs/1905.13524)) and Bohman and Newman ([arXiv:2204.11932](https://arxiv.org/abs/2204.11932)) have diameters growing like n^(d−1). That exceeds the Larman–Barnette bound, which holds for all normal complexes, so these families cannot be normal once n is large (our argument). This settles what the bullet of December 2 left open.
+- **Spheres.** The smallest non-Hirsch spheres on record are 8-dimensional, with 18 vertices (Criado and Santos, [arXiv:1807.03030](https://arxiv.org/abs/1807.03030)). No non-Hirsch 3-sphere is on record there.
+- **arXiv.** arXiv still lists only v1 of 2611.08071, and its listings show no later paper on Hirsch bounds for flag or normal complexes.
+- **GitHub.** A code search for the arXiv id found two more repositories, andyst-dev/conjecture-hunting (Conjecture 7.1) and rainwangphy/aftd-platform (Lean formalizations of the paper's Sections 1 to 3). Neither concerns Question 9.3.
 
 ## Credit
 
