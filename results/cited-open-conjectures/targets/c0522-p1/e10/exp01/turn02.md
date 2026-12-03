@@ -1,0 +1,8 @@
+REPORT:
+The \(3+9\) root is excluded at \((k,\nu)=(6,24)\) for every \(e=|E(H[B])|\). The edge \(ax\) is always dispensable. No counterexample was found; the \(5+7\) root and the full conjecture remain unresolved.
+
+For \(e=0\), the joint outsider-witness test left only contact counts \(j=5,7,9\). The twelve outsiders would therefore need at least 60 incidences with \(B\), exceeding its capacity of 55.
+
+For arbitrary \(e\), I tested all \(\binom{22}{10}=646{,}646\) halves \(S\) containing \(a,x\), grouped into 119 symmetry types. On each representative I added each admissible matching of the other ten vertices to the edges guaranteed by the root. Across 85,050 representative tests, the minimum of \(p(S)-p(S\setminus\{a,x\})\) was **1**: every test had a perfect matching avoiding \(ax\).
+
+There is also a short certificate for why the count never vanishes. Let \(xy\) be the root’s sole crossing \(G\)-edge, with \(y\in B\). The root matching supplies four edges \(P\) pairing \(B\setminus\{y\}\). For any perfect matching of any half that uses \(ax\), remove \(ax\) and call the remaining five edges \(M\). Since \(|M|>|P|\), \(M\triangle P\) contains an alternating path beginning and ending with \(M\)-edges. The whole path lies in the half, and its endpoints lie outside \(B\setminus\{y\}\). Among possible endpoints, \(a\) sees all except \(y\); \(x\) sees \(y\) and misses at most one outsider, since it already has eight \(H\)-neighbors in \(B\). Thus the two endpoints can be assigned distinctly to \(a,x\). Flipping the path and attaching those endpoints gives a perfect matching avoiding \(ax\). Deleting \(ax\) therefore preserves every residual matching needed for 6-extendability, contradicting minimality.

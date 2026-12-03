@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No explicit counterexample emerged. At N=70, the progression 1+120i has exactly 13 square roots in [1,91] satisfying r² ≡ 1 mod 120; the benchmark has exactly 13 in [1,40] satisfying r² ≡ 1 mod 24. This is a tie, not a violation. The evidence favors equality but does not prove it for all N ≥ 6.","hypothesis":null}

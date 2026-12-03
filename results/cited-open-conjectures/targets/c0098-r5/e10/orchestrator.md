@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A polynomial bound rules out all eight reported rejection rows uniformly in the prime. For example, three parallel fibers of size 3 force at least 7 non-axis directions, exceeding the cap of 6. This gives a stronger sieve to test at p=41 without enumerating height placements.",
+  "hypothesis": {
+    "idea": "A planar slice of n≤p points on r≥2 occupied parallel fibers, at least one repeated, determines at least n−r+1 non-axis directions. Thus a ray with axis size m, off-axis population a and s off-axis fibers costs at least m+a−s: excess points on different fibers add rather than compete for the same charge.",
+    "why": "Write H(X,Y)=∏(X+tY−h) over the slice points (t,h). Let Q be the quotient of X^p−X by H in X, and F=HQ. Then F has total degree at most p and F(X,y)=X^p−X at every missing finite slope y. Take the degree-p homogeneous part of F and set Y=1 to obtain a monic polynomial G(X) divisible by ∏(X+t)^{w_t}, where w_t are the fiber sizes. Since G has at least two distinct roots, G′ is nonzero; it is divisible by ∏(X+t)^{w_t−1}. Thus G has a nonzero coefficient of X^j for some n−r+1≤j<p. Since j≥2, the coefficient of X^j in F vanishes at every missing finite slope, yet it is a nonzero polynomial in Y of degree p−j. At most p−j slopes are missing.",
+    "compute": "Add m+a−s to the maximum defining each ray's lower bound before generating cap assignments. Independently rerun p=37 as a control, then test p=41. If quotient positions are enumerated, apply the same bound to every quotient line containing at least two occupied fibers: its cost is at least 1+Σ(w_t−1). Take maxima over parallel quotient lines and sum only over distinct quotient slopes. Treat a survivor as a counterexample only after exhibiting p points, a nonzero frame determinant and at most p normalized differences."
+  }
+}

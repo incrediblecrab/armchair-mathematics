@@ -1,0 +1,9 @@
+REPORT:
+
+**The circular-interval hypothesis is ruled out.** At \(k=3,n=14\), every expanding matrix in the specified family with an admissible diagonal has **at least 13 removable arcs**. Ten profiles attain 13; none attains zero. This excludes the family, not a counterexample elsewhere, and leaves the general \(k\ge3\) question unresolved.
+
+With one doubled start anchored at 0 and equal-start rows unordered, the exhaustive search covered **1,575,288** start/length profiles. Of these, 25,288 had the required column degrees, 6,418 also passed expansion, and 802 also admitted a diagonal avoiding degree-4-row to degree-4-column cells. For removable-arc counts \(13,14,15,16,17,18,19,20\), the respective profile counts were \(10,22,128,190,214,138,92,8\).
+
+The score counts removable arcs exactly. All 5-to-5 cells are off-diagonal, and every other off-diagonal cell is critical by degree. For a 5-to-5 deletion to violate expansion, a row set must lose that column, so it excludes the four other rows covering it and has size at most ten. If it originally covered all 14 columns, the remaining 13 still suffice. Otherwise its original union must have slack exactly three. Such a union is one interval: two components would each contribute slack at least three. Thus the tight-interval test misses no critical arc.
+
+**Rebuildable minimizer:** On columns \(0,\ldots,13\) cyclically, double starts 0 and 4, omit 1 and 6, and use every other start once. Put one length-5 row at each of \(0,4,5,7,8,9,13\); all other rows have length 4. Number rows from 0 by increasing start, shorter first. Match them in order to columns \((0,2,4,3,5,6,8,7,9,10,12,11,13,1)\). Draw \(i\to j\) for \(i\ne j\) when row \(i\) covers row \(j\)’s matched column. Direct reachability confirmed strong connectivity after all **106** deletions of at most two vertices. Of its 49 arcs, 36 are critical and 13 are removable, including \(1\to0\).

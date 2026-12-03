@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Force an entire family of reflections to miss maximality in affine A₃. Take J={s₁,s₂} and the affine windows xₐ=[a+1,a,a−1,10−3a], for −2≤a≤6. Look for a positive witness obtained by swapping positions 2 and 4+4k periodically.",
+    "why": "Every xₐ is maximal. Each proposed swap changes its second entry while fixing the first and third. Since a is the only integer strictly between a+1 and a−1, every such image loses a required descent. A positive image on this string would therefore give an explicit witness that cannot itself be a detector. This obstruction does not depend on the top being periodic or on the swap being a cover.",
+    "compute": "Enumerate all J-maximal tops of length ≤26 by affine-window BFS. Build every downward reflection edge by deleting one letter from a reduced word for its upper endpoint, retaining nonreduced deletions too. For each xₐ≤w compute full degrees in I_w, then test all upward images for maximality. For a right swap r the left label is xₐ r xₐ⁻¹.",
+    "progress_signal": "Count zero bottoms with a positive image on the blocked string. Among those, minimize the number of positive maximal neighbors off the string. Zero gives a certificate: report a,k,w, the bottom and witness degrees, and the complete eligible neighbor list with degrees."
+  },
+  {
+    "idea": "Exhaust the E₇ quotient of ordered A₂ root pairs, looking for a top whose positive neighbors in the quotient are reached only at nonmaximal representatives.",
+    "why": "Number the chain 1–2–3–4–5–6 with 7 attached to 3. For highest root θ, the ordered pair (θ,−α₁) has stabilizer W_J with J={3,4,5,6,7} of type A₅. Its orbit has only 4,032 flags. Tracking two nonorthogonal roots makes it feasible to test arbitrary E₇ tops rather than transferring a commuting cut or a single-center insertion from E₆.",
+    "compute": "Precompute the 63 reflection actions on flags, the maximal lift of each flag, and quotient lower ideals as bitsets. For each top, the full degree at a lift is 15 plus the number of reflections moving its flag to a different flag in the ideal: the 15 internal reflections always count. Propagate positive witnesses down quotient covers. For detection, apply each reflection to the actual maximal lift x and require tx>x and J⊆D_R(tx); do not maximize tx.",
+    "progress_signal": "Tabulate the number of eligible positive neighbors only for zero bottoms with a propagated witness. An empty list of positive detectors triggers a direct 63-reflection degree certificate. If every such bottom has a detector, the run rules out the entire 4,032-flag quotient, not just selected tops."
+  },
+  {
+    "idea": "Test whether lengthening one braid removes the last detector in a hyperbolic triangle group. Fix m_ab=6, m_ac=2 and J={a,b}; change m_bc from 3 (affine G₂ control) to 4 or 6.",
+    "why": "The finite parabolic and its six-letter longest element stay unchanged, but the short braid involving the omitted generator c no longer holds. This tests whether a replacement detector seen in the affine geometry depends on that braid. Unlike the glued-factor search, both modified groups are hyperbolic triangles with all rank-two standard parabolics finite.",
+    "compute": "For each diagram enumerate elements through length 20 using integral simple-root matrices. Build reflection edges by reduced-word deletion and lower ideals by covers. For every J-maximal top, compute defects before filtering, propagate positive marks down covers, and test every upward reflection image of each marked zero bottom. Recompute lengths and order separately in each diagram; identical words need not define identical intervals.",
+    "progress_signal": "Compare the detector-count histograms for marked zero bottoms across the three braid lengths. A drop to one identifies a specific replacement reflection worth tracing; a drop to zero counts only with reduced words for x,z,w, exact degrees at x and z, and degrees at every eligible upward image, including noncovers."
+  }
+]
