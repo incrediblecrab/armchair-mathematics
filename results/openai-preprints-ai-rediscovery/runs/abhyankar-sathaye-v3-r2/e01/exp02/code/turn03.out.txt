@@ -1,0 +1,27 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:18:30: error: unsolved goals
+case inl
+a b c d e f : ℂ
+H : ∀ (u v : ℂ), a * u + b * v + c ≠ 0 ∨ d * u + e * v + f ≠ 0
+hn : ¬a * e - d * b = 0
+h : a * ((b * f - e * c) / (a * e - d * b)) + b * ((d * c - a * f) / (a * e - d * b)) + c ≠ 0
+⊢ -(a * e * c * (a * e - b * d)⁻¹) + b * c * d * (a * e - b * d)⁻¹ + c = 0
+
+case inr
+a b c d e f : ℂ
+H : ∀ (u v : ℂ), a * u + b * v + c ≠ 0 ∨ d * u + e * v + f ≠ 0
+hn : ¬a * e - d * b = 0
+h : d * ((b * f - e * c) / (a * e - d * b)) + e * ((d * c - a * f) / (a * e - d * b)) + f ≠ 0
+⊢ d * b * f * (-(d * b) + e * a)⁻¹ + f - f * e * a * (-(d * b) + e * a)⁻¹ = 0
+[exit 1]

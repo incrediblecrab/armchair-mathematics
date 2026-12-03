@@ -1,0 +1,55 @@
+Submitted.lean:115:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:136:8: warning: Try `simp at ht` instead of `simpa using ht`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:132:12: error: unsolved goals
+case refine_1.false
+I : Type
+inst✝ : Fintype I
+x : I → Bool
+Q : Finset (I → Bool)
+f : (I → Bool) → Bool
+A : Finset I
+hA : A.card ≤ Q.card
+sep : ∀ u ∈ insert x Q, ∀ v ∈ insert x Q, (∀ i ∈ A, u i = v i) → u = v
+proj : (I → Bool) → ↥A → Bool := fun z i => z ↑i
+g : (↥A → Bool) → Bool := fun w => decide (∃ v ∈ insert x Q, proj v = w ∧ f v = true)
+u : I → Bool
+hu : u ∈ insert x Q
+hf : f u = false
+hn : ¬∃ v ∈ insert x Q, proj v = proj u ∧ f v = true
+⊢ (proj x = proj u → f x = false) ∧ ∀ x ∈ Q, proj x = proj u → f x = false
+Submitted.lean:138:11: error: unsolved goals
+case refine_1.true
+I : Type
+inst✝ : Fintype I
+x : I → Bool
+Q : Finset (I → Bool)
+f : (I → Bool) → Bool
+A : Finset I
+hA : A.card ≤ Q.card
+sep : ∀ u ∈ insert x Q, ∀ v ∈ insert x Q, (∀ i ∈ A, u i = v i) → u = v
+proj : (I → Bool) → ↥A → Bool := fun z i => z ↑i
+g : (↥A → Bool) → Bool := fun w => decide (∃ v ∈ insert x Q, proj v = w ∧ f v = true)
+u : I → Bool
+hu : u ∈ insert x Q
+hf : f u = true
+yes : ∃ v ∈ insert x Q, proj v = proj u ∧ f v = true
+⊢ proj x = proj u ∧ f x = true ∨ ∃ a ∈ Q, proj a = proj u ∧ f a = true
+Submitted.lean:137:15: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:141:15: warning: This simp argument is unused:
+  yes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

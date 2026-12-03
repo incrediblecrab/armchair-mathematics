@@ -1,0 +1,110 @@
+Submitted.lean:37:59: error: Application type mismatch: The argument
+  o
+has type
+  Nonempty ↑S
+of sort `Prop` but is expected to have type
+  ↑S
+of sort `Type` in the application
+  dist x o
+Submitted.lean:39:76: error: Application type mismatch: The argument
+  o
+has type
+  Nonempty ↑S
+of sort `Prop` but is expected to have type
+  ↑S
+of sort `Type` in the application
+  dist x o
+Submitted.lean:38:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:49:38: error(lean.invalidField): Invalid field `val`: The environment does not contain `Nonempty.val`, so it is not possible to project the field `val` from an expression
+  o
+of type `Nonempty ↑S`
+Submitted.lean:56:16: error(lean.invalidField): Invalid field `property`: The environment does not contain `Nonempty.property`, so it is not possible to project the field `property` from an expression
+  o
+of type `Nonempty ↑S`
+Submitted.lean:60:37: error(lean.invalidField): Invalid field `val`: The environment does not contain `Nonempty.val`, so it is not possible to project the field `val` from an expression
+  o
+of type `Nonempty ↑S`
+Submitted.lean:63:39: error: Application type mismatch: The argument
+  o
+has type
+  Nonempty ↑S
+of sort `Prop` but is expected to have type
+  ↑S
+of sort `Type` in the application
+  dist x o
+Submitted.lean:68:51: error: Application type mismatch: The argument
+  o
+has type
+  Nonempty ↑S
+of sort `Prop` but is expected to have type
+  ↑S
+of sort `Type` in the application
+  dist x o
+Try this:
+  [apply] abel_nf
+Try this:
+  [apply] abel_nf
+Submitted.lean:79:81: error: unsolved goals
+case e_a
+S : Set ↥RealL2
+k : ℕ
+D : ℝ
+hD : 0 ≤ D
+hfin : ∀ (F : Set ↥RealL2), F.Finite → F ⊆ S → AdmitsAt F k D
+o : Nonempty ↑S
+E : Type := EuclideanSpace ℝ (Fin k)
+B : ↑S → Set E := fun x => Metric.closedBall 0 (D * dist x sorry)
+this : ∀ (x : ↑S), CompactSpace ↑(B x) :=
+  fun x => isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (D * dist x sorry))
+C : ↑S × ↑S → Set ((x : ↑S) → ↑(B x)) :=
+  fun p => {z | dist p.1 p.2 ≤ dist ↑(z p.1) ↑(z p.2) ∧ dist ↑(z p.1) ↑(z p.2) ≤ D * dist p.1 p.2}
+hC : ∀ (p : ↑S × ↑S), IsClosed (C p)
+t : Finset (↑S × ↑S)
+A : Finset ↥RealL2 := insert sorry (Finset.image (fun p => ↑p.1) t ∪ Finset.image (fun p => ↑p.2) t)
+hsub : ↑A ⊆ S
+f : ↑↑A → EuclideanSpace ℝ (Fin k)
+hf : ∀ (x y : ↑↑A), dist x y ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ D * dist x y
+o' : ↑↑A := ⟨sorry, ⋯⟩
+g : ↑S → E := fun x => if hx : ↑x ∈ A then f ⟨↑x, hx⟩ - f o' else 0
+hg : ∀ (x : ↑S), g x ∈ B x
+p : ↑S × ↑S
+hp : p ∈ t
+h₁ : ↑p.1 ∈ A
+h₂ : ↑p.2 ∈ A
+⊢ f ⟨↑p.1, h₁⟩ + -1 • f o' = f ⟨↑p.1, h₁⟩
+
+case e_a
+S : Set ↥RealL2
+k : ℕ
+D : ℝ
+hD : 0 ≤ D
+hfin : ∀ (F : Set ↥RealL2), F.Finite → F ⊆ S → AdmitsAt F k D
+o : Nonempty ↑S
+E : Type := EuclideanSpace ℝ (Fin k)
+B : ↑S → Set E := fun x => Metric.closedBall 0 (D * dist x sorry)
+this : ∀ (x : ↑S), CompactSpace ↑(B x) :=
+  fun x => isCompact_iff_compactSpace.mp (isCompact_closedBall 0 (D * dist x sorry))
+C : ↑S × ↑S → Set ((x : ↑S) → ↑(B x)) :=
+  fun p => {z | dist p.1 p.2 ≤ dist ↑(z p.1) ↑(z p.2) ∧ dist ↑(z p.1) ↑(z p.2) ≤ D * dist p.1 p.2}
+hC : ∀ (p : ↑S × ↑S), IsClosed (C p)
+t : Finset (↑S × ↑S)
+A : Finset ↥RealL2 := insert sorry (Finset.image (fun p => ↑p.1) t ∪ Finset.image (fun p => ↑p.2) t)
+hsub : ↑A ⊆ S
+f : ↑↑A → EuclideanSpace ℝ (Fin k)
+hf : ∀ (x y : ↑↑A), dist x y ≤ dist (f x) (f y) ∧ dist (f x) (f y) ≤ D * dist x y
+o' : ↑↑A := ⟨sorry, ⋯⟩
+g : ↑S → E := fun x => if hx : ↑x ∈ A then f ⟨↑x, hx⟩ - f o' else 0
+hg : ∀ (x : ↑S), g x ∈ B x
+p : ↑S × ↑S
+hp : p ∈ t
+h₁ : ↑p.1 ∈ A
+h₂ : ↑p.2 ∈ A
+⊢ f ⟨↑p.2, h₂⟩ + -1 • f o' = f ⟨↑p.2, h₂⟩
+[exit 1]

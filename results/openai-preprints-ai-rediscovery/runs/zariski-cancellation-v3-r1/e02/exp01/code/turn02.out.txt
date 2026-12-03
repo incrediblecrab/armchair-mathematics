@@ -1,0 +1,101 @@
+MvPolynomial.totalDegree_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (s : σ →₀ ℕ) {c : R}
+  (hc : c ≠ 0) : ((monomial s) c).totalDegree = s.sum fun x e => e
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+MvPolynomial.totalDegree_finset_sum.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3}
+  (s : Finset ι) (f : ι → MvPolynomial σ R) : (s.sum f).totalDegree ≤ s.sup fun i => (f i).totalDegree
+Submitted.lean:34:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_sum`
+MvPolynomial.totalDegree_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a + b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] [Nontrivial R] (s : σ) :
+  (X s).totalDegree = 1
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+MvPolynomial.totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : ℕ
+MvPolynomial.degreeOf.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (p : MvPolynomial σ R) : ℕ
+MvPolynomial.restrictTotalDegree.{u, v} (σ : Type u) (R : Type v) [CommSemiring R] (m : ℕ) :
+  Submodule R (MvPolynomial σ R)
+MvPolynomial.mem_restrictTotalDegree.{u, v} (σ : Type u) {R : Type v} [CommSemiring R] (m : ℕ) (p : MvPolynomial σ R) :
+  p ∈ restrictTotalDegree σ R m ↔ p.totalDegree ≤ m
+Submitted.lean:42:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.mem_restrictTotalDegree_iff`
+Submitted.lean:43:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.sum_sub_single`
+Finsupp.sum_add_index'.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [AddZeroClass M] [AddCommMonoid N]
+  {f g : α →₀ M} {h : α → M → N} (h_zero : ∀ (a : α), h a 0 = 0)
+  (h_add : ∀ (a : α) (b₁ b₂ : M), h a (b₁ + b₂) = h a b₁ + h a b₂) : (f + g).sum h = f.sum h + g.sum h
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.prod_X_pow_eq_monomial`
+MvPolynomial.X_pow_eq_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {e : ℕ} {n : σ} [CommSemiring R] :
+  X n ^ e = (monomial fun₀ | n => e) 1
+Submitted.lean:47:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_add`
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_single_one`
+MvPolynomial.totalDegree_eq_zero_iff.{u_1, u_3} (σ : Type u_1) {R : Type u_3} [CommSemiring R] (p : MvPolynomial σ R) :
+  p.totalDegree = 0 ↔ ∀ m ∈ p.support, ∀ (x : σ), m x = 0
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_C_of_totalDegree_zero`
+MvPolynomial.homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) :
+  MvPolynomial σ R →ₗ[R] MvPolynomial σ R
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (pderiv i) (X j) = Pi.single i 1 j
+MvPolynomial.mkDerivation_X.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A)
+  (i : σ) : (mkDerivation R f) (X i) = f i
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `Derivation.compAlgHom`
+Derivation.compAlgebraMap.{u_1, u_2, u_3, u_4} {R : Type u_1} (A : Type u_2) {B : Type u_3} {M : Type u_4}
+  [CommSemiring R] [CommSemiring A] [CommSemiring B] [AddCommMonoid M] [Algebra R A] [Algebra R B] [Module A M]
+  [Module B M] [Module R M] [Algebra A B] [IsScalarTower R A B] [IsScalarTower A B M] (d : Derivation R B M) :
+  Derivation R A M
+Derivation.restrictScalars.{u_1, u_2, u_4, u_5} (R : Type u_1) {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] {S : Type u_5} [CommSemiring S]
+  [Algebra S A] [Module S M] [LinearMap.CompatibleSMul A M R S] (d : Derivation S A M) : Derivation R A M
+Derivation.map_algebraMap.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (r : R) : D ((algebraMap R A) r) = 0
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `AlgEquiv.conjDerivation`
+Submitted.lean:59:7: error(lean.unknownIdentifier): Unknown constant `Derivation.congr`
+Submitted.lean:60:7: error(lean.unknownIdentifier): Unknown constant `Derivation.lieEquivMap`
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [IsAddTorsionFree R]
+  (h : Polynomial.derivative p = 0) : p = Polynomial.C (p.coeff 0)
+Polynomial.derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [IsAddTorsionFree R] :
+  Polynomial.derivative p = 0 ↔ p.natDegree = 0
+Polynomial.derivative_sub.{u} {R : Type u} [Ring R] {f g : Polynomial R} :
+  Polynomial.derivative (f - g) = Polynomial.derivative f - Polynomial.derivative g
+Polynomial.algEquivAevalXAddC.{u_3} {R : Type u_3} [CommRing R] (t : R) : Polynomial R ≃ₐ[R] Polynomial R
+Polynomial.algEquivAevalXAddC_apply.{u_3} {R : Type u_3} [CommRing R] (t : R) (a : Polynomial R) :
+  (Polynomial.algEquivAevalXAddC t) a = (Polynomial.aeval (Polynomial.X + Polynomial.C t)) a
+Polynomial.algEquivAevalXAddC_symm.{u_3} {R : Type u_3} [CommRing R] (t : R) :
+  (Polynomial.algEquivAevalXAddC t).symm = Polynomial.algEquivAevalXAddC (-t)
+Submitted.lean:67:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.evalAlgHom`
+Polynomial.CAlgHom.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] Polynomial A
+Polynomial.algHom_ext'.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] {f g : Polynomial A →ₐ[R] B} (hC : f.comp Polynomial.CAlgHom = g.comp Polynomial.CAlgHom)
+  (hX : f Polynomial.X = g Polynomial.X) : f = g
+Submitted.lean:70:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.algHom_ext_of_eq_on_X`
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+MvPolynomial.eval₂Hom_X.{u, v} {S : Type v} [CommRing S] {R : Type u} (c : ℤ →+* S) (f : MvPolynomial R ℤ →+* S)
+  (x : MvPolynomial R ℤ) : eval₂ c (⇑f ∘ X) x = f x
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.eval_eq'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [Fintype σ] (X : σ → R)
+  (f : MvPolynomial σ R) : (eval X) f = ∑ d ∈ f.support, coeff d f * ∏ i, X i ^ d i
+Submodule.exists_le_ker_of_notMem.{u_3, u_4} {K : Type u_3} {V : Type u_4} [DivisionRing K] [AddCommGroup V]
+  [Module K V] {p : Submodule K V} {v : V} (hv : v ∉ p) : ∃ f, f v ≠ 0 ∧ p ≤ f.ker
+LinearMap.pi.{u, w, x, i} {R : Type u} {M₂ : Type w} {ι : Type x} [Semiring R] [AddCommMonoid M₂] [Module R M₂]
+  {φ : ι → Type i} [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)] (f : (i : ι) → M₂ →ₗ[R] φ i) :
+  M₂ →ₗ[R] (i : ι) → φ i
+LinearMap.proj.{u, x, i} {R : Type u} {ι : Type x} [Semiring R] {φ : ι → Type i} [(i : ι) → AddCommMonoid (φ i)]
+  [(i : ι) → Module R (φ i)] (i : ι) : ((i : ι) → φ i) →ₗ[R] φ i
+LinearMap.lsum.{u, v, x, i, u_1} (R : Type u) {M : Type v} {ι : Type x} [Semiring R] (φ : ι → Type i)
+  [(i : ι) → AddCommMonoid (φ i)] [(i : ι) → Module R (φ i)] [DecidableEq ι] (S : Type u_1) [AddCommMonoid M]
+  [Module R M] [Fintype ι] [Semiring S] [Module S M] [SMulCommClass R S M] :
+  ((i : ι) → φ i →ₗ[R] M) ≃ₗ[S] ((i : ι) → φ i) →ₗ[R] M
+Pi.basisFun.{u_2, u_4} (R : Type u_2) (η : Type u_4) [Semiring R] [Finite η] : Module.Basis η R (η → R)
+Pi.single.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → Zero (M i)] [DecidableEq ι] (i : ι) (x : M i)
+  (j : ι) : M j
+Finset.univ_sum_single.{u_7, u_8} {I : Type u_7} [DecidableEq I] {M : I → Type u_8} [(i : I) → AddCommMonoid (M i)]
+  [Fintype I] (f : (i : I) → M i) : ∑ i, Pi.single i (f i) = f
+Finset.sum_pi_single.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [DecidableEq ι] [(a : ι) → AddCommMonoid (M a)]
+  (a : ι) (f : (a : ι) → M a) (s : Finset ι) : ∑ a' ∈ s, Pi.single a' (f a') a = if a ∈ s then f a else 0
+Finset.sum_ite_eq'.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+[exit 1]

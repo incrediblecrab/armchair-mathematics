@@ -1,0 +1,64 @@
+MvPolynomial.induction_on.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {motive : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (C : ∀ (a : R), motive (C a))
+  (add : ∀ (p q : MvPolynomial σ R), motive p → motive q → motive (p + q))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * X n)) : motive p
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+Submitted.lean:33:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_mul_X`
+Submitted.lean:34:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_mul_X_eq`
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : (C a).totalDegree = 0
+Submitted.lean:36:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_C_of_totalDegree_eq_zero`
+MvPolynomial.totalDegree_eq_zero_iff_eq_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} :
+  p.totalDegree = 0 ↔ p = C (coeff 0 p)
+MvPolynomial.pderiv_C.{u, v} {R : Type u} {σ : Type v} {a : R} [CommSemiring R] {i : σ} : (pderiv i) (C a) = 0
+MvPolynomial.algebraMap_eq.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] : algebraMap R (MvPolynomial σ R) = C
+Polynomial.algebraMap_apply.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) :
+  (algebraMap R (Polynomial A)) r = Polynomial.C ((algebraMap R A) r)
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+AlgEquiv.restrictScalars.{u, v, w, u₁} (R : Type u) {S : Type v} {A : Type w} {B : Type u₁} [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
+  [IsScalarTower R S A] [IsScalarTower R S B] (f : A ≃ₐ[S] B) : A ≃ₐ[R] B
+Finsupp.single_le_iff.{u_1, u_3} {ι : Type u_1} {α : Type u_3} [AddCommMonoid α] [PartialOrder α]
+  [CanonicallyOrderedAdd α] {i : ι} {x : α} {f : ι →₀ α} : (fun₀ | i => x) ≤ f ↔ x ≤ f i
+Submitted.lean:45:7: error(lean.unknownIdentifier): Unknown constant `Fin.succAboveCases_self`
+Submitted.lean:46:7: error(lean.unknownIdentifier): Unknown constant `Fin.succAboveCases_succAbove`
+Polynomial.derivative_X.{u} {R : Type u} [Semiring R] : Polynomial.derivative Polynomial.X = 1
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+Submitted.lean:61:17: error: unsolved goals
+case mul_X
+ι : Type
+inst✝² : Fintype ι
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+F : MvPolynomial ι ℂ →ₐ[ℂ] R
+D : MvPolynomial ι ℂ → R
+hC : ∀ (c : ℂ), D (C c) = 0
+hadd : ∀ (p q : MvPolynomial ι ℂ), D (p + q) = D p + D q
+hmul : ∀ (p q : MvPolynomial ι ℂ), D (p * q) = D p * F q + F p * D q
+p : MvPolynomial ι ℂ
+j : ι
+hp : D p = ∑ i, D (X i) * F ((pderiv i) p)
+⊢ ∑ x, D (X x) * (F (X j) * F ((pderiv x) p)) + D (X j) * F p =
+    D (X j) * F p + ∑ x, D (X x) * (F (X j) * F ((pderiv x) p))
+Submitted.lean:65:27: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc, apply_ite F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:65:68: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.single_apply, Finset.mul_sum, mul_comm, mul_left_comm, apply_ite F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

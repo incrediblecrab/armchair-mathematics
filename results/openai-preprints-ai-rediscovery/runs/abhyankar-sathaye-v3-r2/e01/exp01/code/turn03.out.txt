@@ -1,0 +1,18 @@
+Polynomial.coeff_iterate_derivative.{u} {R : Type u} [Semiring R] {k : ℕ} (p : R[X]) (m : ℕ) :
+  ((⇑derivative)^[k] p).coeff m = (m + k).descFactorial k • p.coeff (m + k)
+Polynomial.coeff_derivative.{u} {R : Type u} [Semiring R] (p : R[X]) (n : ℕ) :
+  (derivative p).coeff n = p.coeff (n + 1) * (↑n + 1)
+Submitted.lean:61:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_lt_iff_coeff_eq_zero`
+Polynomial.as_sum_range_C_mul_X_pow.{u} {R : Type u} [Semiring R] (p : R[X]) :
+  p = ∑ i ∈ Finset.range (p.natDegree + 1), C (p.coeff i) * X ^ i
+Function.iterate_succ_apply.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f^[n] (f x)
+Function.iterate_succ_apply'.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f (f^[n] x)
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+Derivation.map_one_eq_zero.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) : D 1 = 0
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+Submitted.lean:68:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_mul_le`
+[exit 1]

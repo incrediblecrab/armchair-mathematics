@@ -1,0 +1,67 @@
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:323:4: warning: Try `simp at he` instead of `simpa using he`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:343:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:363:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:395:2: error: ring failed, ring expressions not equal
+q : Polynomial ℂ
+m : ℕ
+hm : 0 < m
+hn : q.natDegree ≤ m
+hq : ∀ (u : ℂ), 0 < u.im → Polynomial.eval u q ≠ 0
+z w : ℂ
+hz : 0 < z.im
+hw : 0 < w.im
+n : ℕ
+a : Fin n → ℂ
+hn' : n = q.natDegree
+ha : ∀ (i : Fin n), (a i).im ≤ 0
+hd : ∀ (z : ℂ), 0 < z.im → Polynomial.eval z (Polynomial.derivative q) = Polynomial.eval z q * ∑ i, (z - a i)⁻¹
+hcard : ↑(Fintype.card (Fin n)) ≤ ↑m
+hs : ↑m + (w - z) * ∑ i, (z - a i)⁻¹ ≠ 0
+hm' : ↑m ≠ 0
+h : Polynomial.eval z q * (↑m + (w - z) * ∑ x, 1 / (z - a x)) = ↑m * 0
+⊢ Polynomial.eval z q * w * ∑ i, (z - a i)⁻¹ - Polynomial.eval z q * w * ∑ x, 1 / (z - a x) -
+        Polynomial.eval z q * z * ∑ i, (z - a i)⁻¹ +
+      Polynomial.eval z q * z * ∑ x, 1 / (z - a x) =
+    0
+Submitted.lean:419:18: warning: Possibly looping simp theorem: `← Polynomial.C_pow`
+
+Note: Possibly caused by: `map_pow`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+Submitted.lean:419:8: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:420:15: error: unsolved goals
+ι : Type
+inst✝ : DecidableEq ι
+i : ι
+v : ι → ℂ
+p : MvPolynomial ι ℝ
+s : ι →₀ ℕ
+hs : s ∈ p.support
+⊢ (if s i = 0 then 0 else s i) ≤ s i
+Finsupp.degree_mapDomain.{u_1, u_2, u_5} {σ : Type u_1} {M : Type u_2} {τ : Type u_5} (f : σ → τ) [AddCommMonoid M]
+  (x : σ →₀ M) : Finsupp.degree (Finsupp.mapDomain f x) = Finsupp.degree x
+Finsupp.single_le_iff.{u_1, u_3} {ι : Type u_1} {α : Type u_3} [AddCommMonoid α] [PartialOrder α]
+  [CanonicallyOrderedAdd α] {i : ι} {x : α} {f : ι →₀ α} : (fun₀ | i => x) ≤ f ↔ x ≤ f i
+Submitted.lean:425:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.degree_eq`
+Submitted.lean:426:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff_degree`
+Submitted.lean:427:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eq_C`
+Submitted.lean:428:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.rename`
+MvPolynomial.IsHomogeneous.eval₂.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} {S : Type u_4}
+  [CommSemiring R] [CommSemiring S] {φ : MvPolynomial σ R} {m n : ℕ} (hφ : φ.IsHomogeneous m)
+  (f : R →+* MvPolynomial τ S) (g : σ → MvPolynomial τ S) (hf : ∀ (r : R), (f r).IsHomogeneous 0)
+  (hg : ∀ (i : σ), (g i).IsHomogeneous n) : (MvPolynomial.eval₂ f g φ).IsHomogeneous (n * m)
+Submitted.lean:430:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_rename`
+Submitted.lean:431:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.rename_isHomogeneous`
+[exit 1]

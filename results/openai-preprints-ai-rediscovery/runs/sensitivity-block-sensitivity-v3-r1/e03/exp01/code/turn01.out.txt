@@ -1,0 +1,57 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:151:40: error: Application type mismatch: The argument
+  h
+has type
+  (fun j => ⟨↑((Fintype.equivFin { j // i ∈ A j }) j), ⋯⟩) j =
+    (fun j => ⟨↑((Fintype.equivFin { j // i ∈ A j }) j), ⋯⟩) l
+but is expected to have type
+  (Fintype.equivFin { j // i ∈ A j }) j = (Fintype.equivFin { j // i ∈ A j }) l
+in the application
+  congrArg Fin.val h
+Submitted.lean:166:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:167:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:186:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:186:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:188:6: error: unsolved goals
+case neg
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+f : (I → Bool) → Bool
+g : (K → Bool) → Bool
+y : K → Bool
+b m : ℕ
+A : Fin b → Finset I
+B : Fin m → Finset K
+cap : ∀ (i : I), Fintype.card { j // i ∈ A j } ≤ m
+hitA : ∀ (j : Fin b), f (flip (fun x => g y) (A j)) ≠ f fun x => g y
+hitB : ∀ (r : Fin m), g (flip y (B r)) ≠ g y
+sepB : ∀ (r t : Fin m), r ≠ t → Disjoint (B r) (B t)
+slot : (i : I) → { j // i ∈ A j } ↪ Fin m :=
+  fun i => { toFun := fun j => ⟨↑((Fintype.equivFin { j // i ∈ A j }) j), ⋯⟩, inj' := ⋯ }
+R : Fin b → I → Finset K := fun j i => if h : i ∈ A j then B ((slot i) ⟨j, h⟩) else ∅
+C : Fin b → Finset (I × K) := fun j => {p | p.2 ∈ R j p.1}
+memC : ∀ (j : Fin b) (i : I) (k : K), (i, k) ∈ C j ↔ k ∈ R j i
+j : Fin b
+row : ∀ (i : I), (fun k => flip (fun p => y p.2) (C j) (i, k)) = flip y (R j i)
+i : I
+ha : i ∉ A j
+⊢ g (flip y ∅) = g y
+[exit 1]

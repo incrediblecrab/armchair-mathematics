@@ -1,0 +1,67 @@
+Submitted.lean:161:85: error: unsolved goals
+case inr.inr
+ι : Type
+inst✝ : Fintype ι
+G : Matrix ι ι ℝ
+hG : G.PosSemidef
+u : ι → ℝ
+f : Unit ⊕ ι ≃ Fin (Fintype.card (Unit ⊕ ι)) := Fintype.equivFin (Unit ⊕ ι)
+C : ι → Matrix (Unit ⊕ ι) (Unit ⊕ ι) ℝ :=
+  fun k => fromBlocks (of fun x x_1 => u k) (of fun x j => G j k) (of fun j x => G j k) (u k • G)
+A : ι → Matrix (Fin (Fintype.card (Unit ⊕ ι))) (Fin (Fintype.card (Unit ⊕ ι))) ℝ :=
+  fun k => (C k).submatrix ⇑f.symm ⇑f.symm
+hs : ∀ (i j : ι), G j i = G i j
+x : ι → ℝ
+i j : Fin (Fintype.card (Unit ⊕ ι))
+val✝¹ val✝ : ι
+⊢ ∑ x_1, G val✝¹ val✝ * (u x_1 * x x_1) = G val✝¹ val✝ * ∑ x_1, u x_1 * x x_1
+Submitted.lean:168:32: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+Submitted.lean:170:4: error: Type mismatch: After simplification, term
+  PosSemidef.submatrix h ⇑f
+ has type
+  @PosSemidef (Unit ⊕ ι) ℝ Real.instRing Real.partialOrder instStarRingReal
+    ((quadBlock G (x ⬝ᵥ u) x).submatrix (fun x => x) fun x => x)
+but is expected to have type
+  @PosSemidef (Unit ⊕ ι) ℝ Real.instRing Real.partialOrder instStarRingReal (quadBlock G (x ⬝ᵥ u) x)
+Submitted.lean:165:74: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, quadBlock, Matrix.fromBlocks, Matrix.mulVec, dotProduct, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:166:35: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, quadBlock, Matrix.fromBlocks, Matrix.mulVec, dotProduct, Finset.sum_mul, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:181:2: warning: Try `simp at hz` instead of `simpa using hz`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Finsupp.weight_apply.{u_1, u_2, u_3} {σ : Type u_1} {M : Type u_2} {R : Type u_3} [Semiring R] (w : σ → M)
+  [AddCommMonoid M] [Module R M] (f : σ →₀ R) : (Finsupp.weight w) f = f.sum fun i c => c • w i
+Finsupp.degree_apply.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] (d : σ →₀ R) :
+  Finsupp.degree d = ∑ i ∈ d.support, d i
+Submitted.lean:219:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.toMultiset_eq`
+Multiset.toFinsupp_symm_apply.{u_1} {α : Type u_1} [DecidableEq α] (f : α →₀ ℕ) :
+  Multiset.toFinsupp.symm f = Finsupp.toMultiset f
+Matrix.single.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {α : Type u_7} [DecidableEq m] [DecidableEq n] [Zero α]
+  (i : m) (j : n) (a : α) : Matrix m n α
+Matrix.single_mulVec.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {α : Type u_7} [DecidableEq m] [DecidableEq n]
+  [NonUnitalNonAssocSemiring α] [Fintype m] (i : n) (j : m) (c : α) (x : m → α) :
+  single i j c *ᵥ x = Function.update 0 i (c * x j)
+Matrix.vecMulVec_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α] [Fintype n]
+  (u : m → α) (v w : n → α) : vecMulVec u v *ᵥ w = MulOpposite.op (v ⬝ᵥ w) • u
+Matrix.mulVec_single.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} [Fintype n] [DecidableEq n]
+  [NonUnitalNonAssocSemiring R] (M : Matrix m n R) (j : n) (x : R) : M *ᵥ Pi.single j x = MulOpposite.op x • M.col j
+Matrix.add_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (A B : Matrix m n α) (x : n → α) : (A + B) *ᵥ x = A *ᵥ x + B *ᵥ x
+Matrix.smul_mulVec.{v, u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {R : Type u_7} {α : Type v}
+  [NonUnitalNonAssocSemiring α] [Fintype n] [DistribSMul R α] [IsScalarTower R α α] (b : R) (M : Matrix m n α)
+  (v : n → α) : (b • M) *ᵥ v = b • M *ᵥ v
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval₂Hom_apply`
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+[exit 1]

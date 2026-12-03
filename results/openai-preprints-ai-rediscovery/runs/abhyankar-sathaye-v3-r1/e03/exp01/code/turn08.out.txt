@@ -1,0 +1,23 @@
+Submitted.lean:17:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isTranscendenceBasis_X`
+MvPolynomial.algebraicIndependent_X.{u_3, u_4} (σ : Type u_3) (R : Type u_4) [CommRing R] : AlgebraicIndependent R X
+Submitted.lean:19:7: error(lean.unknownIdentifier): Unknown constant `IsTranscendenceBasis.trdeg_eq`
+Submitted.lean:20:7: error(lean.unknownIdentifier): Unknown constant `IsTranscendenceBasis.mk_eq_trdeg`
+IsTranscendenceBasis.cardinalMk_eq_trdeg.{w, u_1} {R : Type u_1} {A : Type w} [CommRing R] [CommRing A] [Algebra R A]
+  [Nontrivial R] [NoZeroDivisors A] {ι : Type w} {x : ι → A} (hx : IsTranscendenceBasis R x) :
+  Cardinal.mk ι = Algebra.trdeg R A
+Submitted.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Cardinal.natCast_inj`
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+Submitted.lean:25:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.mk_injective`
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+Submitted.lean:27:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.nontrivial`
+Ideal.IsPrime.ne_top.{u} {α : Type u} [Semiring α] {I : Ideal α} (hI : I.IsPrime) : I ≠ ⊤
+Ideal.span_singleton_eq_top.{u} {α : Type u} [CommSemiring α] {x : α} : Ideal.span {x} = ⊤ ↔ IsUnit x
+Try this:
+  [apply] exact IsTranscendenceBasis.mvPolynomial (Fin m) ℂ
+Try this:
+  [apply] exact IsTranscendenceBasis.cardinalMk_eq_trdeg h
+[exit 1]

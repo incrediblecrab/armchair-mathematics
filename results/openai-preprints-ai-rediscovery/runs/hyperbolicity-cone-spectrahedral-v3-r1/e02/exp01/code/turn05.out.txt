@@ -1,0 +1,47 @@
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:298:24: warning: This simp argument is unused:
+  Polynomial.derivative_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, hp, hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:305:52: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitSlice, MvPolynomial.pderiv_X, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:307:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:317:83: error: unsolved goals
+ι : Type
+inst✝ : DecidableEq ι
+i : ι
+m : ℕ
+p : MvPolynomial ι ℝ
+⊢ (MvPolynomial.rename fun x => x) p = p
+Submitted.lean:341:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (MvPolynomial.coeff v p)
+MvPolynomial.degreeOf_le_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {n : σ} {f : MvPolynomial σ R}
+  {d : ℕ} : MvPolynomial.degreeOf n f ≤ d ↔ ∀ m ∈ f.support, m n ≤ d
+MvPolynomial.le_degreeOf_of_mem_support.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R}
+  (i : σ) {s : σ →₀ ℕ} : s ∈ p.support → s i ≤ MvPolynomial.degreeOf i p
+MvPolynomial.eval₂_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) (g : σ → S₁) :
+  MvPolynomial.eval₂ f g ((MvPolynomial.monomial s) a) = f a * s.prod fun n e => g n ^ e
+Submitted.lean:347:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.prod_erase_mul`
+Polynomial.natDegree_sum_le_of_forall_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] {n : ℕ}
+  (f : ι → Polynomial S) (h : ∀ i ∈ s, (f i).natDegree ≤ n) : (∑ i ∈ s, f i).natDegree ≤ n
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_finset_sum_le`
+MvPolynomial.IsHomogeneous.pderiv.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] {φ : MvPolynomial σ R}
+  {n : ℕ} {i : σ} (h : φ.IsHomogeneous n) : ((MvPolynomial.pderiv i) φ).IsHomogeneous (n - 1)
+Submitted.lean:351:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.rename`
+[exit 1]

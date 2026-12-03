@@ -1,0 +1,44 @@
+Submitted.lean:469:68: error: unsolved goals
+V : Type
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+r : V → V → Prop
+hr : IsOriented r
+bad : ∀ (v : V), (secondNeighbors r v).card < (firstNeighbors r v).card
+cover : ∀ (x : V), ∃ p, r p x ∧ (firstNeighbors r p).card = (secondNeighbors r p).card + 1
+budget :
+  ∀ (D : Finset V),
+    D.Nonempty →
+      (∃ z, z ∉ D) →
+        ∃ v ∉ D,
+          (firstNeighbors r v).card + (secondNeighbors r v ∩ D).card ≤
+            (secondNeighbors r v).card + (firstNeighbors r v ∩ D).card
+x p : V
+hpx : r p x
+hgap : (firstNeighbors r p).card = (secondNeighbors r p).card + 1
+D : Finset V := {p, x}
+hne : p ≠ x
+two : D.card = 2
+nf : ∀ (a b : V), b ∈ firstNeighbors r a ↔ r a b
+hbx : (secondNeighbors r x).card < (firstNeighbors r x).card
+q : V
+hq : q ∈ firstNeighbors r x
+hxq : r x q
+hqd : q ∉ D
+y : V
+hyd : y ∉ D
+S : Finset V := firstNeighbors r y ∩ D
+T : Finset V := secondNeighbors r y ∩ D
+hy : (firstNeighbors r y).card + T.card ≤ (secondNeighbors r y).card + S.card
+hby : (secondNeighbors r y).card < (firstNeighbors r y).card
+sub : S ⊆ D
+cap : S.card ≤ D.card
+low : (firstNeighbors r y).card ≤ (secondNeighbors r y).card + 2
+hyx : r y x
+hyp : y ≠ p
+J : Finset V := firstNeighbors (fun i j => r j i) x ∩ gapAtMostTwo r
+a : V
+⊢ r a x →
+    (a ∈ {v | (Finset.filter (r v) Finset.univ).card ≤ (secondNeighbors r v).card + 2} ↔
+      (Finset.filter (r a) Finset.univ).card ≤ (secondNeighbors r a).card + 2)
+[exit 1]

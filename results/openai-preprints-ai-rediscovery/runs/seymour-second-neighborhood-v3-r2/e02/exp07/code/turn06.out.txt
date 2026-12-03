@@ -1,0 +1,40 @@
+Submitted.lean:379:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, if i ∈ D then y i else 0
+in the target expression
+  ((∑ i, if (fun i => i ∈ D) i then y i else 0) ≤ ∑ i, if (fun i => i ∉ D ∧ ∃ j ∈ D, r i j) i then y i else 0) ↔
+    2 * ∑ i ∈ D, y i ≤ ∑ i with ∃ j ∈ D, i = j ∨ r i j, y i
+
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+y : V → ℕ
+D : Finset V
+hd : (∑ i, if i ∈ D then y i else 0) = ∑ i ∈ D, y i
+split : ∑ i with ∃ j ∈ D, i = j ∨ r i j, y i = ∑ i ∈ D, y i + ∑ i, if i ∉ D ∧ ∃ j ∈ D, r i j then y i else 0
+⊢ ((∑ i, if (fun i => i ∈ D) i then y i else 0) ≤ ∑ i, if (fun i => i ∉ D ∧ ∃ j ∈ D, r i j) i then y i else 0) ↔
+    2 * ∑ i ∈ D, y i ≤ ∑ i with ∃ j ∈ D, i = j ∨ r i j, y i
+Submitted.lean:406:45: error: Application type mismatch: The argument
+  sub
+has type
+  {i | ∃ j ∈ T, i = j ∨ r i j} ⊆ {i | ∃ j ∈ D, i = j ∨ r i j}
+but is expected to have type
+  {i | ∃ j ∈ T, i = j ∨ r i j} ⊆ {j | ∃ i ∈ D, j = i ∨ r j i}
+in the application
+  Finset.sum_le_sum_of_subset_of_nonneg sub
+Submitted.lean:413:4: error: Tactic `assumption` failed
+
+case mpr
+V : Type
+inst✝ : Fintype V
+r : V → V → Prop
+B : Finset V
+y : V → ℕ
+m : V → ℕ := fun i => if i ∈ B then 2 * y i else 0
+mass : ∀ (D : Finset V), ∑ i ∈ D, m i = 2 * ∑ i ∈ D with i ∈ B, y i
+h : ∀ (D : Finset V), ∑ i ∈ D, m i ≤ ∑ j with ∃ i ∈ D, j = i ∨ r j i, y j
+D : Finset V
+hD : D ⊆ B
+hd : {i ∈ D | i ∈ B} = D
+hc : 2 * ∑ i ∈ D, y i ≤ ∑ j with ∃ i ∈ D, j = i ∨ r j i, y j
+⊢ 2 * ∑ i ∈ D, y i ≤ ∑ i with ∃ j ∈ D, i = j ∨ r i j, y i
+[exit 1]

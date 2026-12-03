@@ -1,0 +1,29 @@
+Submitted.lean:57:27: error: No goals to be solved
+Submitted.lean:64:68: error: unsolved goals
+D : Derivation ℂ A A
+a : A
+p : ℂ[X]
+⊢ (∀ (n : ℕ), eval 0 ((⇑derivative)^[n] p) = origin ((⇑D)^[n] a)) ↔
+    ∀ (n : ℕ), ↑n.factorial * p.coeff n = origin ((⇑D)^[n] a)
+Submitted.lean:65:16: warning: This simp argument is unused:
+  coeff_iterate_derivative
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Traces, nsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:65:42: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Traces, coeff_iterate_derivative]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:74:13: error(lean.unknownIdentifier): Unknown identifier `finset_sum_coeff`
+Submitted.lean:72:70: error: unsolved goals
+D : Derivation ℂ A A
+a : A
+s n : ℕ
+⊢ ∑ c ∈ Finset.range s, (fun₀ | c => origin ((⇑D)^[c] a) / ↑c.factorial) n =
+    if n < s then origin ((⇑D)^[n] a) / ↑n.factorial else 0
+[exit 1]

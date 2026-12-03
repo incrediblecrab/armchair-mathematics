@@ -1,0 +1,32 @@
+Submitted.lean:330:60: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ firstNeighbors (restrictTo r M) a
+but is expected to have type
+  e y ∈ firstNeighbors r ↑a
+in the application
+  memFirst.mp hy
+Submitted.lean:333:67: error: Application type mismatch: The argument
+  hy
+has type
+  z ∈ firstNeighbors r ↑a
+but is expected to have type
+  ⟨z, hm⟩ ∈ firstNeighbors (restrictTo r M) a
+in the application
+  memFirst.mp hy
+Submitted.lean:402:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:413:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+[exit 1]

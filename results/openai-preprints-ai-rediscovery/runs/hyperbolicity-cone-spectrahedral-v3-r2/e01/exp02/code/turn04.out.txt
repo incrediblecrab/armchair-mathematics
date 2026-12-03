@@ -1,0 +1,46 @@
+Submitted.lean:166:10: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, quadBlock, Matrix.fromBlocks, Matrix.mulVec, dotProduct, Finset.mul_sum, mul_comm, mul_left_comm,
+    mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:166:51: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, quadBlock, Matrix.fromBlocks, Matrix.mulVec, dotProduct, Finset.mul_sum, Finset.sum_mul, mul_comm,
+    mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:183:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Complex.mul_im, hp.ne'] at hz
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:235:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `M ?a✝ ?a✝¹` is a value of type
+  ℝ
+Submitted.lean:275:11: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff`
+Submitted.lean:249:44: error: unsolved goals
+ι : Type
+inst✝ : Fintype ι
+p : MvPolynomial ι ℝ
+hp : p.IsHomogeneous 2
+S : AddSubmonoid (MvPolynomial ι ℝ) := { carrier := {q | quadRep q}, add_mem' := ⋯, zero_mem' := ⋯ }
+m : ι →₀ ℕ
+hm : m ∈ p.support
+i j : ι
+hij : m = (fun₀ | i => 1) + fun₀ | j => 1
+⊢ (MvPolynomial.monomial m) (p.coeff m) ∈ S
+Submitted.lean:290:21: error: invalid `▸` notation, expected result type of cast is 
+  a ≠ 0
+however, the equality 
+  hval e
+of type 
+  (MvPolynomial.eval e) p = e ⬝ᵥ B *ᵥ e
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:302:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `G ?a✝ ?a✝¹` is a value of type
+  ℝ
+[exit 1]

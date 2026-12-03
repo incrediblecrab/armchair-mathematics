@@ -1,0 +1,70 @@
+Finsupp.sum_fintype.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [AddCommMonoid N]
+  [Fintype α] (f : α →₀ M) (g : α → M → N) (h : ∀ (i : α), g i 0 = 0) : f.sum g = ∑ i, g i (f i)
+Finsupp.sum_single_index.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [AddCommMonoid N]
+  {a : α} {b : M} {h : α → M → N} (h_zero : h a 0 = 0) : (fun₀ | a => b).sum h = h a b
+Finsupp.single_eq_same.{u_1, u_5} {α : Type u_1} {M : Type u_5} [Zero M] {a : α} {b : M} : (fun₀ | a => b) a = b
+Submitted.lean:34:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_eq_one_iff`
+Finset.sum_eq_zero_iff_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [PartialOrder N] {f : ι → N}
+  {s : Finset ι} [AddLeftMono N] : (∀ i ∈ s, 0 ≤ f i) → (∑ i ∈ s, f i = 0 ↔ ∀ i ∈ s, f i = 0)
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Submitted.lean:37:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.sum_eq_zero_iff`
+MvPolynomial.monomial_zero'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : ⇑(monomial 0) = ⇑C
+MvPolynomial.monomial_eq.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  (monomial s) a = C a * s.prod fun n e => X n ^ e
+MvPolynomial.C_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a a' : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  C a * (monomial s) a' = (monomial s) (a * a')
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (monomial s) a * (monomial s') b = (monomial (s + s')) (a * b)
+MvPolynomial.funext.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] {σ : Type u_2}
+  {p q : MvPolynomial σ R} (h : ∀ (x : σ → R), (eval x) p = (eval x) q) : p = q
+MvPolynomial.funext_iff.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] {σ : Type u_2}
+  {p q : MvPolynomial σ R} : p = q ↔ ∀ (x : σ → R), (eval x) p = (eval x) q
+MvPolynomial.eval_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {f : σ → R} (n : σ) : (eval f) (X n) = f n
+MvPolynomial.eval_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {f : σ → R} (a : R) : (eval f) (C a) = a
+Polynomial.constantCoeff.{u} {R : Type u} [Semiring R] : Polynomial R →+* R
+Polynomial.evalRingHom.{u} {R : Type u} [CommSemiring R] : R → Polynomial R →+* R
+Polynomial.eval₂AlgHom_apply.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b)
+  (p : Polynomial A) : (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+Polynomial.eval₂_X.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x Polynomial.X = x
+Polynomial.eval₂_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) (x : S) :
+  Polynomial.eval₂ f x (Polynomial.C a) = f a
+Polynomial.X_dvd_sub_C.{u} {R : Type u} [Ring R] {p : Polynomial R} : Polynomial.X ∣ p - Polynomial.C (p.coeff 0)
+Polynomial.X_dvd_iff.{u} {R : Type u} [Semiring R] {f : Polynomial R} : Polynomial.X ∣ f ↔ f.coeff 0 = 0
+LinearMap.sum_apply.{u_1, u_3, u_5, u_7, u_9} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7}
+  {ι : Type u_9} [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂]
+  {σ₁₂ : R →+* R₂} (t : Finset ι) (f : ι → M →ₛₗ[σ₁₂] M₂) (b : M) : (∑ d ∈ t, f d) b = ∑ d ∈ t, (f d) b
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+Fin.succAbove_ne {n : ℕ} (p : Fin (n + 1)) (i : Fin n) : p.succAbove i ≠ p
+Fin.succAboveCases.{u} {n : ℕ} {α : Fin (n + 1) → Sort u} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) (j : Fin (n + 1)) : α j
+Submitted.lean:57:7: error(lean.unknownIdentifier): Unknown constant `Fin.succAboveCases_same`
+Submitted.lean:58:7: error(lean.unknownIdentifier): Unknown constant `Fin.succAboveCases_of_ne`
+Submitted.lean:98:10: warning: `MvPolynomial.totalDegree_finset_sum` has been deprecated: Use `MvPolynomial.totalDegree_finsetSum` instead
+Submitted.lean:109:65: error: Type mismatch
+  rfl
+has type
+  ?m.208 = ?m.208
+but is expected to have type
+  ?m.198 x✝² (x✝¹ + x✝) = ?m.198 x✝² x✝¹ + ?m.198 x✝² x✝
+Submitted.lean:110:33: error: Tactic `rfl` failed: The left-hand side
+  ?m.198 ?m.196 0
+is not definitionally equal to the right-hand side
+  0
+
+ι : Type
+p : MvPolynomial ι ℂ
+i : ι
+hp : p.totalDegree ≤ 2
+d : ι →₀ ℕ
+hd : d ∈ p.support
+hi : ¬d i = 0
+hc : coeff d p * ↑(d i) ≠ 0
+he : ((d - fun₀ | i => 1) + fun₀ | i => 1) = d
+hs : (((d - fun₀ | i => 1) + fun₀ | i => 1).sum fun x k => k) = d.sum fun x k => k
+⊢ ?m.198 ?m.196 0 = 0
+Submitted.lean:109:2: error: `simp` made no progress
+[exit 1]

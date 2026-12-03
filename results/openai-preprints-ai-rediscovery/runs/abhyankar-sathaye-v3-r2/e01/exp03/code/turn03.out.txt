@@ -1,0 +1,10 @@
+MvPolynomial.induction_on.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {motive : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (C : ∀ (a : R), motive (MvPolynomial.C a))
+  (add : ∀ (p q : MvPolynomial σ R), motive p → motive q → motive (p + q))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * MvPolynomial.X n)) : motive p
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (MvPolynomial.X 0) = Polynomial.X
+Polynomial.divX_mul_X_add.{u} {R : Type u} [Semiring R] (p : Polynomial R) :
+  p.divX * Polynomial.X + Polynomial.C (p.coeff 0) = p
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_divX`
+[exit 1]

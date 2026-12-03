@@ -1,0 +1,41 @@
+Submitted.lean:328:2: error: Type mismatch: After simplification, term
+  hs
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE (∑ x ∈ X, ∑ x_1 ∈ Y, f x x_1 + ∑ y ∈ Y, ∑ x ∈ X, f y x + (X ∩ Y).card)
+    (↑X.card * ↑Y.card)
+but is expected to have type
+  @LE.le ℕ instLENat (ballSixArcs r X Y + ballSixArcs r Y X + (X ∩ Y).card) (X.card * Y.card)
+Submitted.lean:449:19: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  o ≥ 0
+  n ≥ 0
+  n - o ≤ -1
+  m ≥ 4
+  l ≥ 2
+  l + m - n ≤ 0
+  0 ≤ k ≤ 4
+  k ≥ 4
+  h ≥ 0
+  g ≥ 0
+  g + h ≤ 2
+  0 ≤ f ≤ 6
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c + d + e ≤ 24
+  0 ≤ a ≤ 15
+  a + c ≥ 36
+where
+ a := ↑(ballSixArcs r A A)
+ c := ↑(ballSixArcs r A B)
+ d := ↑(ballSixArcs r B A)
+ e := ↑(A ∩ B).card
+ f := ↑(ballSixArcs r B B)
+ g := ↑(N b ∩ A).card
+ h := ↑(N b ∩ B).card
+ k := ↑(N i ∩ B).card
+ l := ↑X.card
+ m := ↑Y.card
+ n := ↑(secondNeighbors r i).card
+ o := ↑(firstNeighbors r i).card
+[exit 1]

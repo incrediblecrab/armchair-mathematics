@@ -1,0 +1,64 @@
+Submitted.lean:129:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:136:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:164:4: error: Tactic `rfl` failed: The left-hand side
+  ∑ x_1,
+    if f (flip (wRows g x) {i}) ≠ f (wRows g x) ∧ g (flip (fun b => x (i, b)) {x_1}) ≠ wRows g x i then w (x (i, x_1))
+    else 0
+is not definitionally equal to the right-hand side
+  if f (flip (wRows g x) {i}) ≠ f (wRows g x) then
+    ∑ x_1, if g (flip (fun b => x (i, b)) {x_1}) ≠ g fun b => x (i, b) then w (x (i, x_1)) else 0
+  else 0
+
+case pos
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+w : Bool → ℝ
+f : (I → Bool) → Bool
+g : (J → Bool) → Bool
+x : I × J → Bool
+he :
+  ∀ (i : I) (j : J),
+    wComp f g (flip x {(i, j)}) ≠ wComp f g x ↔
+      f (flip (wRows g x) {i}) ≠ f (wRows g x) ∧ g (flip (fun b => x (i, b)) {j}) ≠ wRows g x i
+i : I
+x✝ : i ∈ Finset.univ
+h : f (flip (wRows g x) {i}) ≠ f (wRows g x)
+⊢ (∑ x_1,
+      if f (flip (wRows g x) {i}) ≠ f (wRows g x) ∧ g (flip (fun b => x (i, b)) {x_1}) ≠ wRows g x i then w (x (i, x_1))
+      else 0) =
+    if f (flip (wRows g x) {i}) ≠ f (wRows g x) then
+      ∑ x_1, if g (flip (fun b => x (i, b)) {x_1}) ≠ g fun b => x (i, b) then w (x (i, x_1)) else 0
+    else 0
+Submitted.lean:163:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, true_and, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:163:22: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, h, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:163:32: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, h, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:181:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

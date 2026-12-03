@@ -1,0 +1,67 @@
+Submitted.lean:129:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:136:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:163:32: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:163:2: error: unsolved goals
+case pos
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+w : Bool → ℝ
+f : (I → Bool) → Bool
+g : (J → Bool) → Bool
+x : I × J → Bool
+he :
+  ∀ (i : I) (j : J),
+    wComp f g (flip x {(i, j)}) ≠ wComp f g x ↔
+      f (flip (wRows g x) {i}) ≠ f (wRows g x) ∧ g (flip (fun b => x (i, b)) {j}) ≠ wRows g x i
+i : I
+x✝ : i ∈ Finset.univ
+h : f (flip (wRows g x) {i}) ≠ f (wRows g x)
+⊢ (∑ x_1,
+      if f (flip (wRows g x) {i}) ≠ f (wRows g x) ∧ g (flip (fun b => x (i, b)) {x_1}) ≠ g fun b => x (i, b) then
+        w (x (i, x_1))
+      else 0) =
+    if f (flip (wRows g x) {i}) ≠ f (wRows g x) then
+      ∑ x_1, if g (flip (fun b => x (i, b)) {x_1}) ≠ g fun b => x (i, b) then w (x (i, x_1)) else 0
+    else 0
+Submitted.lean:163:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, true_and, if_true, wRows]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:163:22: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, h, if_true, wRows]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:163:32: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he, h, true_and, wRows]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:180:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:180:8: error: Type mismatch: After simplification, term
+  hg fun j => x (i, j)
+ has type
+  @LE.le ℝ Real.instLE (edgeLoad w g fun j => x (i, j)) (K * u (g fun j => x (i, j)))
+but is expected to have type
+  @LE.le ℝ Real.instPreorder.toLE (edgeLoad w g fun j => x (i, j)) (K * u (z i))
+[exit 1]

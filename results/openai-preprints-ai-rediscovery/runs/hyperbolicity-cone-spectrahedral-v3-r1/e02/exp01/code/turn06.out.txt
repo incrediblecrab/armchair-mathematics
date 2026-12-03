@@ -1,0 +1,88 @@
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Polynomial.natDegree_prod_le.{u, w} {R : Type u} {ι : Type w} (s : Finset ι) [CommSemiring R] (f : ι → Polynomial R) :
+  (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, (f i).natDegree
+Polynomial.natDegree_pow_le.{u} {R : Type u} [Semiring R] {p : Polynomial R} {n : ℕ} :
+  (p ^ n).natDegree ≤ n * p.natDegree
+MvPolynomial.rename_monomial.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ)
+  (d : σ →₀ ℕ) (r : R) :
+  (MvPolynomial.rename f) ((MvPolynomial.monomial d) r) = (MvPolynomial.monomial (Finsupp.mapDomain f d)) r
+MvPolynomial.rename_id_apply.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [CommSemiring R] (p : MvPolynomial σ R) :
+  (MvPolynomial.rename id) p = p
+MvPolynomial.pderiv_monomial.{u, v} {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {i : σ} :
+  (MvPolynomial.pderiv i) ((MvPolynomial.monomial s) a) = (MvPolynomial.monomial (s - fun₀ | i => 1)) (a * ↑(s i))
+Submitted.lean:279:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.X_mul_monomial`
+Submitted.lean:280:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_mul_X`
+MvPolynomial.C_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a a' : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  MvPolynomial.C a * (MvPolynomial.monomial s) a' = (MvPolynomial.monomial s) (a * a')
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (MvPolynomial.monomial s) a * (MvPolynomial.monomial s') b = (MvPolynomial.monomial (s + s')) (a * b)
+Submitted.lean:283:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_add`
+MvPolynomial.monomial_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s : σ →₀ ℕ} :
+  (MvPolynomial.monomial s) 0 = 0
+MvPolynomial.support_monomial_subset.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  ((MvPolynomial.monomial s) a).support ⊆ {s}
+Submitted.lean:286:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degreeOf_monomial_le`
+MvPolynomial.degreeOf_add_le.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (f g : MvPolynomial σ R) :
+  MvPolynomial.degreeOf n (f + g) ≤ max (MvPolynomial.degreeOf n f) (MvPolynomial.degreeOf n g)
+MvPolynomial.degreeOf_sum_le.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3} (i : σ)
+  (s : Finset ι) (f : ι → MvPolynomial σ R) :
+  MvPolynomial.degreeOf i (∑ j ∈ s, f j) ≤ s.sup fun j => MvPolynomial.degreeOf i (f j)
+Submitted.lean:289:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff`
+MvPolynomial.isHomogeneous_monomial.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {d : σ →₀ ℕ} (r : R)
+  {n : ℕ} (hn : Finsupp.degree d = n) : ((MvPolynomial.monomial d) r).IsHomogeneous n
+MvPolynomial.IsHomogeneous.sum.{u_1, u_3, u_5} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {ι : Type u_5}
+  (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : ℕ) (h : ∀ i ∈ s, (φ i).IsHomogeneous n) :
+  (∑ i ∈ s, φ i).IsHomogeneous n
+MvPolynomial.IsHomogeneous.add.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ ψ : MvPolynomial σ R}
+  {n : ℕ} (hφ : φ.IsHomogeneous n) (hψ : ψ.IsHomogeneous n) : (φ + ψ).IsHomogeneous n
+MvPolynomial.IsHomogeneous.mul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ ψ : MvPolynomial σ R}
+  {m n : ℕ} (hφ : φ.IsHomogeneous m) (hψ : ψ.IsHomogeneous n) : (φ * ψ).IsHomogeneous (m + n)
+MvPolynomial.isHomogeneous_X.{u_1, u_3} {σ : Type u_1} (R : Type u_3) [CommSemiring R] (i : σ) :
+  (MvPolynomial.X i).IsHomogeneous 1
+Finsupp.mapDomain_apply.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] {f : α → β}
+  (hf : Function.Injective f) (x : α →₀ M) (a : α) : (Finsupp.mapDomain f x) (f a) = x a
+Submitted.lean:296:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.mapDomain_apply_of_injective`
+Finsupp.mapDomain_notin_range.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] {f : α → β}
+  (x : α →₀ M) (a : β) (h : a ∉ Set.range f) : (Finsupp.mapDomain f x) a = 0
+Finsupp.mapDomain_sub.{u_12, u_13, u_14} {α : Type u_12} {β : Type u_13} {M : Type u_14} [AddCommGroup M]
+  {v₁ v₂ : α →₀ M} {f : α → β} : Finsupp.mapDomain f (v₁ - v₂) = Finsupp.mapDomain f v₁ - Finsupp.mapDomain f v₂
+Finsupp.mapDomain_single.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] {f : α → β}
+  {a : α} {b : M} : (Finsupp.mapDomain f fun₀ | a => b) = fun₀ | f a => b
+Finsupp.mapDomain_add.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] {v₁ v₂ : α →₀ M}
+  {f : α → β} : Finsupp.mapDomain f (v₁ + v₂) = Finsupp.mapDomain f v₁ + Finsupp.mapDomain f v₂
+Finsupp.embDomain_apply.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {M : Type u_4} [Zero M] (f : α ↪ β) (v : α →₀ M)
+  (b : β) : (Finsupp.embDomain f v) b = if h : ∃ a, f a = b then v h.choose else 0
+Finsupp.embDomain_notin_range.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} {M : Type u_4} [Zero M] (f : α ↪ β)
+  (v : α →₀ M) (a : β) (h : a ∉ Set.range ⇑f) : (Finsupp.embDomain f v) a = 0
+Finsupp.embDomain_eq_mapDomain.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M]
+  (f : α ↪ β) (v : α →₀ M) : Finsupp.embDomain f v = Finsupp.mapDomain (⇑f) v
+Finsupp.sub_apply.{u_1, u_6} {ι : Type u_1} {G : Type u_6} [SubNegZeroMonoid G] (g₁ g₂ : ι →₀ G) (a : ι) :
+  (g₁ - g₂) a = g₁ a - g₂ a
+Finsupp.sum_mapDomain_index.{u_1, u_2, u_5, u_6} {α : Type u_1} {β : Type u_2} {M : Type u_5} {N : Type u_6}
+  [AddCommMonoid M] [AddCommMonoid N] {f : α → β} {s : α →₀ M} {h : β → M → N} (h_zero : ∀ (b : β), h b 0 = 0)
+  (h_add : ∀ (b : β) (m₁ m₂ : M), h b (m₁ + m₂) = h b m₁ + h b m₂) :
+  (Finsupp.mapDomain f s).sum h = s.sum fun a m => h (f a) m
+Finsupp.sum_embDomain.{u_1, u_7, u_8, u_10} {α : Type u_1} {β : Type u_7} {M : Type u_8} {N : Type u_10} [Zero M]
+  [AddCommMonoid N] {v : α →₀ M} {f : α ↪ β} {g : β → M → N} :
+  (Finsupp.embDomain f v).sum g = v.sum fun a b => g (f a) b
+Fintype.sum_option.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Fintype α] [AddCommMonoid M] (f : Option α → M) :
+  ∑ i, f i = f none + ∑ i, f (some i)
+Finset.sum_lt_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M] [IsOrderedCancelAddMonoid M]
+  {f g : ι → M} {s : Finset ι} [AddLeftStrictMono M] (hle : ∀ i ∈ s, f i ≤ g i) (hlt : ∃ i ∈ s, f i < g i) :
+  ∑ i ∈ s, f i < ∑ i ∈ s, g i
+MvPolynomial.rename_id.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [CommSemiring R] :
+  MvPolynomial.rename id = AlgHom.id R (MvPolynomial σ R)
+Submitted.lean:322:9: error(lean.invalidField): Invalid field notation: Type of
+  MvPolynomial.eval₂ ?m.56 ?m.57 ?m.58
+is not known; cannot resolve field `natDegree`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Polynomial.natDegree`
+  • `Polynomial.MonicDegreeEq.natDegree`
+Submitted.lean:338:63: error: unsolved goals
+l : List ℂ
+z : ℂ
+⊢ ∑ i, ((fun b => (z - b)⁻¹) ∘ l.get) i = ∑ i, (z - l.get i)⁻¹
+[exit 1]

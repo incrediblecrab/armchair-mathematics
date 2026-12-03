@@ -1,0 +1,66 @@
+Submitted.lean:42:50: warning: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Matrix.PosSemidef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) :
+  Prop
+Matrix.posSemidef_iff_dotProduct_mulVec.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [Fintype n] {M : Matrix n n R} : M.PosSemidef ↔ M.IsHermitian ∧ ∀ (x : n → R), 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosSemidef.dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM : M.PosSemidef) (x : n → R) : 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosSemidef.of_dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM1 : M.IsHermitian) (hM2 : ∀ (x : n → R), 0 ≤ star x ⬝ᵥ M.mulVec x) :
+  M.PosSemidef
+Matrix.fromBlocks.{u_1, u_2, u_3, u_4, u_12} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type u_12}
+  (A : Matrix n l α) (B : Matrix n m α) (C : Matrix o l α) (D : Matrix o m α) : Matrix (n ⊕ o) (l ⊕ m) α
+Matrix.fromBlocks_mulVec.{u_1, u_2, u_3, u_4, u_12} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4}
+  {α : Type u_12} [Fintype l] [Fintype m] [NonUnitalNonAssocSemiring α] (A : Matrix n l α) (B : Matrix n m α)
+  (C : Matrix o l α) (D : Matrix o m α) (x : l ⊕ m → α) :
+  (Matrix.fromBlocks A B C D).mulVec x =
+    Sum.elim (A.mulVec (x ∘ Sum.inl) + B.mulVec (x ∘ Sum.inr)) (C.mulVec (x ∘ Sum.inl) + D.mulVec (x ∘ Sum.inr))
+Matrix.fromBlocks_transpose.{u_1, u_2, u_3, u_4, u_12} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4}
+  {α : Type u_12} (A : Matrix n l α) (B : Matrix n m α) (C : Matrix o l α) (D : Matrix o m α) :
+  (Matrix.fromBlocks A B C D).transpose = Matrix.fromBlocks A.transpose C.transpose B.transpose D.transpose
+Submitted.lean:60:7: error(lean.unknownIdentifier): Unknown constant `Matrix.IsSymm.isHermitian`
+Submitted.lean:61:7: error(lean.unknownIdentifier): Unknown constant `Matrix.IsHermitian.isSymm`
+Matrix.PosSemidef.submatrix.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] {M : Matrix n n R} (hM : M.PosSemidef) (e : m → n) : (M.submatrix e e).PosSemidef
+Submitted.lean:63:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.reindex`
+dotProduct.{v, u_2} {m : Type u_2} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) : α
+Submitted.lean:65:7: error(lean.unknownIdentifier): Unknown identifier `dotProduct_mulVec`
+dotProduct_sum.{v, u_2, u_10} {m : Type u_2} {α : Type v} [Fintype m] [NonUnitalNonAssocSemiring α] {ι : Type u_10}
+  (u : m → α) (s : Finset ι) (v : ι → m → α) : u ⬝ᵥ ∑ i ∈ s, v i = ∑ i ∈ s, u ⬝ᵥ v i
+dotProduct_smul.{v, u_2, u_7} {m : Type u_2} {R : Type u_7} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α]
+  [DistribSMul R α] [SMulCommClass R α α] (x : R) (v w : m → α) : v ⬝ᵥ x • w = x • (v ⬝ᵥ w)
+smul_dotProduct.{v, u_2, u_7} {m : Type u_2} {R : Type u_7} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α]
+  [DistribSMul R α] [IsScalarTower R α α] (x : R) (v w : m → α) : x • v ⬝ᵥ w = x • (v ⬝ᵥ w)
+Sum.elim.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Sort u_3} (f : α → γ) (g : β → γ) : α ⊕ β → γ
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Fintype.equivFin.{u_4} (α : Type u_4) [Fintype α] : α ≃ Fin (Fintype.card α)
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+Submitted.lean:73:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.induction_on`
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (MvPolynomial.coeff v p)
+MvPolynomial.sum_monomial_eq.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [AddCommMonoid A]
+  {u : σ →₀ ℕ} {r : R} {b : (σ →₀ ℕ) → R → A} (w : b u 0 = 0) : ((MvPolynomial.monomial u) r).coeff.sum b = b u r
+MvPolynomial.eval₂_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) (g : σ → S₁) :
+  MvPolynomial.eval₂ f g ((MvPolynomial.monomial s) a) = f a * s.prod fun n e => g n ^ e
+Submitted.lean:77:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_add`
+Finsupp.toMultiset.{u_1} {α : Type u_1} : (α →₀ ℕ) →+ Multiset α
+Finsupp.card_toMultiset.{u_1} {α : Type u_1} (f : α →₀ ℕ) : (Finsupp.toMultiset f).card = f.sum fun x => id
+Multiset.card_eq_two.{u_1} {α : Type u_1} {s : Multiset α} : s.card = 2 ↔ ∃ x y, s = {x, y}
+Submitted.lean:81:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.toMultiset_injective`
+Submitted.lean:82:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degree_eq_weight`
+Submitted.lean:83:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degree_monomial`
+MvPolynomial.totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : ℕ
+QuadraticForm.toMatrix.{w, u_3, u_5} {R : Type u_3} {N : Type u_5} {n : Type w} [Fintype n] [DecidableEq n] [CommRing R]
+  [Invertible 2] [AddCommGroup N] [Module R N] (b : Module.Basis n R N) (Q : QuadraticForm R N) : Matrix n n R
+LinearMap.BilinForm.toMatrix.{u_1, u_2, u_5} {R₁ : Type u_1} {M₁ : Type u_2} [CommSemiring R₁] [AddCommMonoid M₁]
+  [Module R₁ M₁] {n : Type u_5} [Fintype n] [DecidableEq n] (b : Module.Basis n R₁ M₁) :
+  LinearMap.BilinForm R₁ M₁ ≃ₗ[R₁] Matrix n n R₁
+[exit 1]

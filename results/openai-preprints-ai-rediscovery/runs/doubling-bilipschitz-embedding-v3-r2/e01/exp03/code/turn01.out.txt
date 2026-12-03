@@ -1,0 +1,21 @@
+Submitted.lean:25:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+Submitted.lean:108:13: error: unsolved goals
+X : Type u_1
+E : Type u_2
+inst✝² : MetricSpace X
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+ρ : X → ℝ
+hρ : ∀ (x y : X), |ρ x - ρ y| ≤ dist x y
+t D : ℝ
+ht : 0 < t
+hD : 0 ≤ D
+g : X → E
+hb : ∀ (x : X), ‖g x‖ ≤ 16 * t * D
+hg : ∀ (x y : X), 1 / 2 < ρ x / t ∧ ρ x / t < 8 → 1 / 2 < ρ y / t ∧ ρ y / t < 8 → ‖g x - g y‖ ≤ D * dist x y
+x y : X
+hd : |ρ x / t - ρ y / t| ≤ dist x y / t
+hw : |annWeight (ρ x / t) - annWeight (ρ y / t)| ≤ 2 * (dist x y / t)
+hm : 0 ≤ 16 * t * D
+⊢ dist x y * D * (2 * 16 + 1) = dist x y * D * 33
+[exit 1]

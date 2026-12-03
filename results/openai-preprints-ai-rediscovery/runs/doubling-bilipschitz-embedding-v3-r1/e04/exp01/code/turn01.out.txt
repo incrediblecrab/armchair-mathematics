@@ -1,0 +1,53 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:486:75: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+u v n : E
+hn : ‖n‖ = 1
+t s : ℝ
+hm : |min t (1 - t) - min s (1 - s)| ≤ |t - s|
+he :
+  netGraphPoint u v n t - netGraphPoint u v n s =
+    (t - s) • (v - u) + (dist v u / 2 * (min t (1 - t) - min s (1 - s))) • n
+hd : 0 ≤ dist v u / 2
+⊢ |t - s| * ‖v - u‖ + |‖v - u‖ / 2| * |min t (1 - t) - min s (1 - s)| =
+    |t - s| * ‖v - u‖ + ‖v - u‖ / 2 * |min t (1 - t) - min s (1 - s)|
+Submitted.lean:487:68: warning: This simp argument is unused:
+  abs_of_nonneg hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_smul, Real.norm_eq_abs, abs_mul, hn, mul_one, dist_eq_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:498:18: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_add_left, inner_sub_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

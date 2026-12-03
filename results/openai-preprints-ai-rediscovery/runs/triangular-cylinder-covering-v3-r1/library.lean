@@ -639,3 +639,22 @@ theorem twoBand_diamond_price (a b p q : ℝ) (hc : |a| + |b| = 1)
     nlinarith only [hside,he]
   have hr : 0 < p^2+q^2+1/2 := by positivity
   exact ⟨hr.trans_le h,one_div_le_one_div_of_le (Real.sqrt_pos.mpr hr) (Real.sqrt_le_sqrt h)⟩
+
+-- from e08/library/l00
+theorem corner_aggregate_weighted_stability
+    (D E R a b p q r : ℝ) (hD : D ≤ 1/42)
+    (hE : E ≤ 3*D) (hround : 4*(a+b) ≤ D+2*E)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hq : 0 ≤ q) (hr : 0 ≤ r)
+    (hpq : q ≤ p) (hpr : r ≤ p) (hs : p+q+r = 1+a-b)
+    (hcoll : (2/3 : ℝ)*p*(q+r) ≤ a)
+    (hR : R ≤ E+2*((1-p)+q+r)) :
+    3/4 ≤ p ∧ 2*R ≤ 27*D := by
+  have ha' : a ≤ 1/24 := by linarith
+  have hb' : b ≤ 1/8 := by linarith
+  have hp₀ : 7/24 ≤ p := by linarith
+  have hl₀ := mul_nonneg (sub_nonneg.mpr hp₀) (add_nonneg hq hr)
+  have hp₁ : 1/2 ≤ p := by linarith
+  have hl₁ := mul_nonneg (sub_nonneg.mpr hp₁) (add_nonneg hq hr)
+  have hp₂ : 3/4 ≤ p := by linarith
+  have hl₂ := mul_nonneg (sub_nonneg.mpr hp₂) (add_nonneg hq hr)
+  exact ⟨hp₂, by linarith⟩

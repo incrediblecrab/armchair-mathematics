@@ -1,0 +1,80 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:301:4: warning: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+Submitted.lean:340:73: error: unsolved goals
+ι : Type
+inst✝ : DecidableEq ι
+i : ι
+d : ι → ℕ
+p : MvPolynomial ι ℝ
+hd : ∀ (j : ι), degreeOf j p ≤ d j
+hi : 0 < d i
+j : Option ι
+s : ι →₀ ℕ
+hs : s ∈ p.support
+h : ∀ (k : ι), s k ≤ d k
+he : s i = d i
+hne : ↑(d i) ≠ 0
+⊢ p.coeff s * (1 - 1) = 0
+Submitted.lean:346:20: warning: `Finsupp.mapDomain_notin_range` has been deprecated: Use `Finsupp.mapDomain_of_notMem_range` instead
+
+Hint: Replace the deprecated name:
+  F̵i̵n̵s̵u̵p̵p̵.̵m̵a̵p̵D̵o̵m̵a̵i̵n̵_̵n̵o̵t̵i̵n̵_̵r̵a̵n̵g̵e̵F̲i̲n̲s̲u̲p̲p̲.̲m̲a̲p̲D̲o̲m̲a̲i̲n̲_̲o̲f̲_̲n̲o̲t̲M̲e̲m̲_̲r̲a̲n̲g̲e̲
+Submitted.lean:348:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Finsupp.mapDomain ?m.202 ?x) ?b
+in the target expression
+  (Finsupp.mapDomain some s) (some k) ≤ splitBudget i d (some k)
+
+case neg.some
+ι : Type
+inst✝ : DecidableEq ι
+i : ι
+d : ι → ℕ
+p : MvPolynomial ι ℝ
+hd : ∀ (j : ι), degreeOf j p ≤ d j
+hi : 0 < d i
+s : ι →₀ ℕ
+hs : s ∈ p.support
+h : ∀ (k : ι), s k ≤ d k
+he : ¬s i = d i
+k : ι
+⊢ (Finsupp.mapDomain some s) (some k) ≤ splitBudget i d (some k)
+Submitted.lean:348:36: error: Application type mismatch: The argument
+  Option.some_injective
+has type
+  ∀ (α : Type ?u.88), Function.Injective some
+of sort `Prop` but is expected to have type
+  ?m.197 → ?m.198
+of sort `Type (max ?u.86 ?u.87)` in the application
+  Finsupp.mapDomain_apply Option.some_injective
+Submitted.lean:375:42: error: Type mismatch: After simplification, term
+  hp (mem_support_iff.mp hs)
+ has type
+  (Finsupp.weight 1) s = D
+but is expected to have type
+  Finsupp.degree s = D
+Submitted.lean:393:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:393:36: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:393:40: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

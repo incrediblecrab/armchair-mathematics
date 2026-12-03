@@ -1,0 +1,34 @@
+Submitted.lean:50:4: warning: Try `simp at he` instead of `simpa using he`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:68:18: warning: This simp argument is unused:
+  Pi.single_eq_of_ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Fin.insertNth.{u_1} {n : ℕ} {α : Fin (n + 1) → Sort u_1} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) (j : Fin (n + 1)) : α j
+Fin.insertNth_apply_same.{u_1} {n : ℕ} {α : Fin (n + 1) → Sort u_1} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) : i.insertNth x p i = x
+Fin.insertNth_apply_succAbove.{u_1} {n : ℕ} {α : Fin (n + 1) → Sort u_1} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) (j : Fin n) : i.insertNth x p (i.succAbove j) = p j
+Fin.succAboveCases.{u} {n : ℕ} {α : Fin (n + 1) → Sort u} (i : Fin (n + 1)) (x : α i)
+  (p : (j : Fin n) → α (i.succAbove j)) (j : Fin (n + 1)) : α j
+AlgHom.restrictScalars.{u, v, w, u₁} (R : Type u) {S : Type v} {A : Type w} {B : Type u₁} [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Semiring B] [Algebra R S] [Algebra S A] [Algebra S B] [Algebra R A] [Algebra R B]
+  [IsScalarTower R S A] [IsScalarTower R S B] (f : A →ₐ[S] B) : A →ₐ[R] B
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+Polynomial.eval₂AlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) : Polynomial A →ₐ[R] B
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+Submitted.lean:82:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.aeval_restrictScalars`
+AlgHom.congr_fun.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] {φ₁ φ₂ : A →ₐ[R] B} (H : φ₁ = φ₂) (x : A) : φ₁ x = φ₂ x
+Polynomial.coeff_C_zero.{u} {R : Type u} {a : R} [Semiring R] : (Polynomial.C a).coeff 0 = a
+Polynomial.coeff_zero_eq_eval_zero.{u} {R : Type u} [Semiring R] (p : Polynomial R) : p.coeff 0 = Polynomial.eval 0 p
+Submitted.lean:86:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_zero_eq_constantCoeff`
+[exit 1]

@@ -1,0 +1,24 @@
+Submitted.lean:71:15: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff`
+Submitted.lean:72:21: error: Type mismatch
+  IsUnit.ne_zero (isUnit_iff.mp (Units.isUnit w)).left
+has type
+  (↑w).coeff 0 ≠ 0
+but is expected to have type
+  c ≠ 0
+Submitted.lean:77:4: error: unsolved goals
+case pos
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+F : MvPolynomial (Fin n) ℂ
+h₁ : X i - (rename j) p ∣ F
+h₂ : F ∣ X i - (rename j) p
+w : (MvPolynomial (Fin n) ℂ)ˣ
+hw : (X i - (rename j) p) * ↑w = F
+c : ℂ := sorry
+hc : c ≠ 0
+⊢ (↑w).coeff 0 = sorry ()
+[exit 1]

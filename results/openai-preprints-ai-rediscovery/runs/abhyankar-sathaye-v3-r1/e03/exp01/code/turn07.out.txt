@@ -1,0 +1,16 @@
+Algebra.trdeg.{v, u_2} (R : Type u_2) (A : Type v) [CommRing R] [CommRing A] [Algebra R A] : Cardinal.{v}
+Submitted.lean:18:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.trdeg`
+Submitted.lean:19:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.trdeg_eq`
+AlgEquiv.trdeg_eq.{v, u_2} {R : Type u_2} {A : Type v} [CommRing R] [CommRing A] [Algebra R A] {A' : Type v}
+  [CommRing A'] [Algebra R A'] (e : A ≃ₐ[R] A') : Algebra.trdeg R A = Algebra.trdeg R A'
+AlgEquiv.lift_trdeg_eq.{v, v', u_2} {R : Type u_2} {A : Type v} {A' : Type v'} [CommRing R] [CommRing A] [CommRing A']
+  [Algebra R A] [Algebra R A'] (e : A ≃ₐ[R] A') :
+  Cardinal.lift.{v', v} (Algebra.trdeg R A) = Cardinal.lift.{v, v'} (Algebra.trdeg R A')
+Submitted.lean:22:7: error(lean.unknownIdentifier): Unknown constant `Ideal.quotientBotAlgEquiv`
+Submitted.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.botAlgEquiv`
+Ideal.span_singleton_zero.{u} {α : Type u} [Semiring α] : Ideal.span {0} = ⊥
+Cardinal.mk_fin (n : ℕ) : Cardinal.mk (Fin n) = ↑n
+Submitted.lean:29:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Try this:
+  [apply] exact AlgEquiv.trdeg_eq e
+[exit 1]

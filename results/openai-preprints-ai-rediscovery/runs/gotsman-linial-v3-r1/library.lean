@@ -124,3 +124,160 @@ theorem block_two_cluster_variance {α : Type*} [Fintype α]
   rw [block_weighted_variance p v μ hp rfl] at bound
   change μ^2 + (c/4) * (hi-lo)^2 ≤ _
   linarith only [bound]
+
+-- from e02/library/l03
+theorem block_convolution_gain {α : Type*} [Fintype α]
+    (p e : α → ℝ) (hp : ∑ i, p i = 1) (hp0 : ∀ i, 0 ≤ p i)
+    (F : ℕ → ℝ → ℝ) (c l h : ℝ) (hc : 0 ≤ c)
+    (hbase : ∀ t, (F 0 t)^2 ≤ 1)
+    (hF : ∀ n t, F (n+1) t = ∑ i, p i * F n (t + e i))
+    (hstep : ∀ n t, (F (n+1) t)^2 + c * (F n (t+h) - F n (t+l))^2 ≤
+      ∑ i, p i * (F n (t + e i))^2) :
+    ∀ (n : ℕ) (t : ℝ), (F (n+1) t)^2 +
+      ((n : ℝ)+1)*c*(F n (t+h) - F n (t+l))^2 ≤ 1 := by
+  have jensen (v : α → ℝ) : (∑ i, p i * v i)^2 ≤ ∑ i, p i * (v i)^2 := by
+    let μ := ∑ i, p i * v i
+    have hz : 0 ≤ ∑ i, p i * (v i - μ)^2 :=
+      Finset.sum_nonneg fun i _ => mul_nonneg (hp0 i) (sq_nonneg _)
+    have he : (∑ i, p i * (v i - μ)^2) = (∑ i, p i * (v i)^2) - μ^2 := by
+      calc
+        _ = ∑ i, (p i * (v i)^2 - (p i * v i) * (2*μ) + p i * μ^2) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+        _ = _ := by
+          simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul, hp]
+          change _ - μ * (2*μ) + 1 * μ^2 = _
+          ring
+    rw [he] at hz
+    exact sub_nonneg.mp hz
+  intro n
+  induction n with
+  | zero =>
+    intro t
+    simp only [Nat.cast_zero, zero_add, one_mul]
+    apply (hstep 0 t).trans
+    calc
+      _ ≤ ∑ i, p i * 1 := Finset.sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (hbase _) (hp0 i)
+      _ = 1 := by simpa using hp
+  | succ n ih =>
+    intro t
+    let K := ((n : ℝ)+1)*c
+    let v := fun i => F n ((t + e i)+h) - F n ((t + e i)+l)
+    have hgap : F (n+1) (t+h) - F (n+1) (t+l) = ∑ i, p i * v i := by
+      rw [hF n (t+h), hF n (t+l), ← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      dsimp only [v]
+      rw [mul_sub, add_right_comm t h (e i), add_right_comm t l (e i)]
+    have hi : (∑ i, p i * (F (n+1) (t + e i))^2) +
+        K * (∑ i, p i * (v i)^2) ≤ 1 := by
+      calc
+        _ = ∑ i, p i * ((F (n+1) (t + e i))^2 + K * (v i)^2) := by
+          rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro i _
+          ring
+        _ ≤ ∑ i, p i * 1 := Finset.sum_le_sum fun i _ =>
+          mul_le_mul_of_nonneg_left (ih (t + e i)) (hp0 i)
+        _ = 1 := by simpa using hp
+    have hcost := mul_le_mul_of_nonneg_left (jensen v) (show 0 ≤ K by
+      dsimp only [K]
+      positivity)
+    rw [← hgap] at hcost
+    dsimp only [K] at hcost hi
+    simp only [Nat.cast_succ]
+    linarith only [hstep (n+1) t, hcost, hi]
+
+-- from e02/library/l04
+def blockSplitCube (n : ℕ) : (Bool × Cube n) ≃ Cube (n+1) where
+  toFun p := Fin.cons p.1 p.2
+  invFun x := (x 0, fun i => x i.succ)
+  left_inv := by
+    rintro ⟨s,x⟩
+    simp
+  right_inv := by
+    intro x
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> simp
+
+noncomputable def blockMoment (n j : ℕ) (u : ℝ) : ℝ :=
+  (∑ x : Cube n, (u + ∑ i : Fin n, cubeCoord x i)^j) / (2 : ℝ)^n
+
+theorem blockMoment_step (n j : ℕ) (u : ℝ) :
+    blockMoment (n+1) j u =
+      (blockMoment n j (u-1) + blockMoment n j (u+1))/2 := by
+  classical
+  have shift (s : Bool) (x : Cube n) :
+      u + (∑ i : Fin (n+1), cubeCoord (Fin.cons s x) i) =
+        (if s then u+1 else u-1) + ∑ i : Fin n, cubeCoord x i := by
+    rw [Fin.sum_univ_succ]
+    cases s <;> simp [cubeCoord] <;> ring
+  unfold blockMoment
+  rw [← (blockSplitCube n).sum_comp
+    (fun x : Cube (n+1) => (u + ∑ i : Fin (n+1), cubeCoord x i)^j)]
+  rw [Fintype.sum_prod_type]
+  change (∑ s : Bool, ∑ x : Cube n,
+    (u + ∑ i : Fin (n+1), cubeCoord (Fin.cons s x) i)^j) / _ = _
+  simp_rw [shift]
+  rw [Fintype.sum_bool]
+  simp only [Bool.false_eq_true, if_false, if_true, pow_succ]
+  field_simp <;> ring
+
+theorem block_even_moments (n : ℕ) :
+    (∀ u, blockMoment n 2 u = u^2 + n) ∧
+    (∀ u, blockMoment n 4 u = u^4 + 6*n*u^2 + 3*(n:ℝ)^2 - 2*n) ∧
+    (∀ u, blockMoment n 6 u = u^6 + 15*n*u^4 + 15*(3*(n:ℝ)^2-2*n)*u^2
+      + 15*(n:ℝ)^3 - 30*(n:ℝ)^2 + 16*n) := by
+  induction n with
+  | zero => simp [blockMoment]
+  | succ n ih =>
+    obtain ⟨h₂,h₄,h₆⟩ := ih
+    refine ⟨?_, ?_, ?_⟩ <;> intro u <;>
+      simp only [blockMoment_step, h₂, h₄, h₆, Nat.cast_succ] <;> ring
+
+-- from e02/library/l05
+theorem block_energy_clusters {α : Type*} [Fintype α]
+    (p Y : α → ℝ) (hp : ∑ i, p i = 1) (hp0 : ∀ i, 0 ≤ p i)
+    (hY : ∀ i, 0 ≤ Y i) (h1 : ∑ i, p i * Y i = 1)
+    (h2 : 2 ≤ ∑ i, p i * (Y i)^2) (h3 : ∑ i, p i * (Y i)^3 ≤ 15) :
+    (1/5 : ℝ) ≤ (∑ i, if Y i ≤ 5/4 then p i else 0) ∧
+    (1/14400 : ℝ) ≤ (∑ i, if 3/2 ≤ Y i then p i else 0) := by
+  classical
+  have low : 5 * (∑ i, p i) ≤ 5 * (∑ i, if Y i ≤ 5/4 then p i else 0) +
+      4 * (∑ i, p i * Y i) := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    by_cases h : Y i ≤ 5/4
+    · rw [if_pos h]
+      linarith only [mul_nonneg (hp0 i) (hY i)]
+    · rw [if_neg h]
+      have ht : 0 ≤ Y i - 5/4 := by linarith
+      linarith only [mul_nonneg (hp0 i) ht]
+  have majorant (x : ℝ) (hx : 0 ≤ x) :
+      x^2 ≤ (3/2)*x + (1/60)*x^3 + (if 3/2 ≤ x then 3600 else 0) := by
+    split_ifs with h
+    · by_cases hk : x ≤ 60
+      · have ha : 0 ≤ 60+x := by linarith
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hk) ha, pow_nonneg hx 3, hx]
+      · have ha : 0 ≤ x-60 := by linarith
+        nlinarith only [mul_nonneg (sq_nonneg x) ha, hx]
+    · have ha : 0 ≤ 3/2-x := by linarith
+      nlinarith only [mul_nonneg hx ha, pow_nonneg hx 3]
+  have high : (∑ i, p i * (Y i)^2) ≤ (3/2) * (∑ i, p i * Y i) +
+      (1/60) * (∑ i, p i * (Y i)^3) +
+      3600 * (∑ i, if 3/2 ≤ Y i then p i else 0) := by
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro i _
+    have hi := mul_le_mul_of_nonneg_left (majorant (Y i) (hY i)) (hp0 i)
+    by_cases h : 3/2 ≤ Y i
+    · rw [if_pos h] at hi ⊢
+      linarith only [hi]
+    · rw [if_neg h] at hi ⊢
+      linarith only [hi]
+  constructor
+  · linarith only [low, hp, h1]
+  · linarith only [high, h1, h2, h3]

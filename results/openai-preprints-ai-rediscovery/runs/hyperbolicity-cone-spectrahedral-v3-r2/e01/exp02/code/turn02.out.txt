@@ -1,0 +1,65 @@
+Submitted.lean:97:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fromBlocks ?A ?B ?C ?D *ᵥ ?x
+in the target expression
+  z ⬝ᵥ fromBlocks (fun x x_1 => b) (fun x_1 i => (G *ᵥ x) i) (fun i x_1 => (G *ᵥ x) i) (b • G) *ᵥ z =
+    b * z (Sum.inl ()) ^ 2 + 2 * z (Sum.inl ()) * z ∘ Sum.inr ⬝ᵥ G *ᵥ x + b * z ∘ Sum.inr ⬝ᵥ G *ᵥ z ∘ Sum.inr
+
+ι : Type
+inst✝ : Fintype ι
+G : Matrix ι ι ℝ
+b : ℝ
+x : ι → ℝ
+z : Unit ⊕ ι → ℝ
+y : ι → ℝ := z ∘ Sum.inr
+s : ℝ := z (Sum.inl ())
+sp : ∀ (u : Unit → ℝ) (v : ι → ℝ), z ⬝ᵥ (u ⊕ᵥ v) = s * u () + y ⬝ᵥ v
+hc : (fun i x_1 => (G *ᵥ x) i) *ᵥ z ∘ Sum.inl = s • G *ᵥ x
+hd : (b • G) *ᵥ y = b • G *ᵥ y
+⊢ z ⬝ᵥ fromBlocks (fun x x_1 => b) (fun x_1 i => (G *ᵥ x) i) (fun i x_1 => (G *ᵥ x) i) (b • G) *ᵥ z =
+    b * z (Sum.inl ()) ^ 2 + 2 * z (Sum.inl ()) * z ∘ Sum.inr ⬝ᵥ G *ᵥ x + b * z ∘ Sum.inr ⬝ᵥ G *ᵥ z ∘ Sum.inr
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x x_1 => b
+  has type
+    Unit → Unit → ℝ
+  but is expected to have type
+    Matrix Unit Unit ℝ
+  in the application
+    fromBlocks fun x x_1 => b
+Submitted.lean:93:50: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mulVec, dotProduct, s, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.IsWeightedHomogeneous.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] (w : σ → M) (φ : MvPolynomial σ R) (m : M) : Prop
+Submitted.lean:144:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.weight_apply`
+Submitted.lean:145:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff`
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ MvPolynomial.coeff m p ≠ 0
+Finsupp.toMultiset_single.{u_1} {α : Type u_1} (a : α) (n : ℕ) : (Finsupp.toMultiset fun₀ | a => n) = n • {a}
+Multiset.toFinsupp.{u_1} {α : Type u_1} [DecidableEq α] : Multiset α ≃+ (α →₀ ℕ)
+Finsupp.toMultiset_apply.{u_1} {α : Type u_1} (f : α →₀ ℕ) : Finsupp.toMultiset f = f.sum fun a n => n • {a}
+Submitted.lean:150:7: error(lean.unknownIdentifier): Unknown constant `Multiset.count_toMultiset`
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (MvPolynomial.monomial s) a * (MvPolynomial.monomial s') b = (MvPolynomial.monomial (s + s')) (a * b)
+MvPolynomial.C_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a a' : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  MvPolynomial.C a * (MvPolynomial.monomial s) a' = (MvPolynomial.monomial s) (a * a')
+MvPolynomial.X_pow_eq_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {e : ℕ} {n : σ} [CommSemiring R] :
+  MvPolynomial.X n ^ e = (MvPolynomial.monomial fun₀ | n => e) 1
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+Matrix.sum_apply.{u_2, u_3, u_11, u_12} {m : Type u_2} {n : Type u_3} {α : Type u_11} {β : Type u_12} [AddCommMonoid α]
+  (i : m) (j : n) (s : Finset β) (g : β → Matrix m n α) : (∑ c ∈ s, g c) i j = ∑ c ∈ s, g c i j
+Matrix.submatrix_submatrix.{v, u_1, u_2, u_3, u_4, u_10, u_11} {l : Type u_1} {m : Type u_2} {n : Type u_3}
+  {o : Type u_4} {α : Type v} {l₂ : Type u_10} {o₂ : Type u_11} (A : Matrix m n α) (r₁ : l → m) (c₁ : o → n)
+  (r₂ : l₂ → l) (c₂ : o₂ → o) : (A.submatrix r₁ c₁).submatrix r₂ c₂ = A.submatrix (r₁ ∘ r₂) (c₁ ∘ c₂)
+Pi.single.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [(i : ι) → Zero (M i)] [DecidableEq ι] (i : ι) (x : M i)
+  (j : ι) : M j
+Finset.sum_pi_single.{u_1, u_6} {ι : Type u_1} {M : ι → Type u_6} [DecidableEq ι] [(a : ι) → AddCommMonoid (M a)]
+  (a : ι) (f : (a : ι) → M a) (s : Finset ι) : ∑ a' ∈ s, Pi.single a' (f a') a = if a ∈ s then f a else 0
+[exit 1]

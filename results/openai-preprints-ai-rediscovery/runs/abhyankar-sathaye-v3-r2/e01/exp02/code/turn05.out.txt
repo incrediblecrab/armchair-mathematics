@@ -1,0 +1,149 @@
+Submitted.lean:25:74: error: unsolved goals
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+l : Fin n
+⊢ (aeval fun l => if l = i then C c * X i + H else X l) (X l) = if l = i then C c * X i + H else X l
+Submitted.lean:27:78: error: unsolved goals
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+hf : ∀ (l : Fin n), f (X l) = if l = i then C c * X i + H else X l
+l : Fin n
+⊢ (aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l) (X l) = if l = i then C c⁻¹ * (X i - H) else X l
+Submitted.lean:33:6: error: Type mismatch: After simplification, term
+  he (j l) (hj l)
+ has type
+  e (X (j l)) = X (j l)
+but is expected to have type
+  e ((rename j) (X l)) = (rename j) (X l)
+Submitted.lean:45:4: error: unsolved goals
+case pos
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+hf : ∀ (l : Fin n), f (X l) = if l = i then C c * X i + H else X l
+hg : ∀ (l : Fin n), g (X l) = if l = i then C c⁻¹ * (X i - H) else X l
+fixH : ∀ (e : A →ₐ[ℂ] A), (∀ (l : Fin n), l ≠ i → e (X l) = X l) → e H = H
+hfH : f H = H
+hgH : g H = H
+hfC : ∀ (r : ℂ), f (C r) = C r
+hgC : ∀ (r : ℂ), g (C r) = C r
+hc₁ : C c⁻¹ * C c = 1
+hc₂ : C c * C c⁻¹ = 1
+⊢ X i = (AlgHom.id ℂ A) (X i)
+Submitted.lean:47:4: error: unsolved goals
+case neg
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+hf : ∀ (l : Fin n), f (X l) = if l = i then C c * X i + H else X l
+hg : ∀ (l : Fin n), g (X l) = if l = i then C c⁻¹ * (X i - H) else X l
+fixH : ∀ (e : A →ₐ[ℂ] A), (∀ (l : Fin n), l ≠ i → e (X l) = X l) → e H = H
+hfH : f H = H
+hgH : g H = H
+hfC : ∀ (r : ℂ), f (C r) = C r
+hgC : ∀ (r : ℂ), g (C r) = C r
+hc₁ : C c⁻¹ * C c = 1
+hc₂ : C c * C c⁻¹ = 1
+l : Fin n
+hl : ¬l = i
+⊢ X l = (AlgHom.id ℂ A) (X l)
+Submitted.lean:52:4: error: unsolved goals
+case pos
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+hf : ∀ (l : Fin n), f (X l) = if l = i then C c * X i + H else X l
+hg : ∀ (l : Fin n), g (X l) = if l = i then C c⁻¹ * (X i - H) else X l
+fixH : ∀ (e : A →ₐ[ℂ] A), (∀ (l : Fin n), l ≠ i → e (X l) = X l) → e H = H
+hfH : f H = H
+hgH : g H = H
+hfC : ∀ (r : ℂ), f (C r) = C r
+hgC : ∀ (r : ℂ), g (C r) = C r
+hc₁ : C c⁻¹ * C c = 1
+hc₂ : C c * C c⁻¹ = 1
+hfg : f.comp g = AlgHom.id ℂ A
+⊢ X i = (AlgHom.id ℂ A) (X i)
+Submitted.lean:54:4: error: unsolved goals
+case neg
+n : ℕ
+σ : Type u_1
+i : Fin n
+j : σ → Fin n
+hj : ∀ (l : σ), j l ≠ i
+p : MvPolynomial σ ℂ
+c : ℂ
+hc : c ≠ 0
+A : Type := MvPolynomial (Fin n) ℂ
+H : A := (rename j) p
+f : A →ₐ[ℂ] A := aeval fun l => if l = i then C c * X i + H else X l
+g : A →ₐ[ℂ] A := aeval fun l => if l = i then C c⁻¹ * (X i - H) else X l
+hf : ∀ (l : Fin n), f (X l) = if l = i then C c * X i + H else X l
+hg : ∀ (l : Fin n), g (X l) = if l = i then C c⁻¹ * (X i - H) else X l
+fixH : ∀ (e : A →ₐ[ℂ] A), (∀ (l : Fin n), l ≠ i → e (X l) = X l) → e H = H
+hfH : f H = H
+hgH : g H = H
+hfC : ∀ (r : ℂ), f (C r) = C r
+hgC : ∀ (r : ℂ), g (C r) = C r
+hc₁ : C c⁻¹ * C c = 1
+hc₂ : C c * C c⁻¹ = 1
+hfg : f.comp g = AlgHom.id ℂ A
+l : Fin n
+hl : ¬l = i
+⊢ X l = (AlgHom.id ℂ A) (X l)
+associated_of_dvd_dvd.{u_1} {M : Type u_1} [MonoidWithZero M] [IsLeftCancelMulZero M] {a b : M} (hab : a ∣ b)
+  (hba : b ∣ a) : Associated a b
+MvPolynomial.isUnit_iff.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} :
+  IsUnit P ↔ IsUnit (MvPolynomial.coeff 0 P) ∧ ∀ (i : σ →₀ ℕ), i ≠ 0 → IsNilpotent (MvPolynomial.coeff i P)
+MvPolynomial.isUnit_iff_totalDegree_of_isReduced.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R]
+  {P : MvPolynomial σ R} [IsReduced R] : IsUnit P ↔ IsUnit (MvPolynomial.coeff 0 P) ∧ P.totalDegree = 0
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = MvPolynomial.aeval (⇑φ ∘ MvPolynomial.X)
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+[exit 1]
