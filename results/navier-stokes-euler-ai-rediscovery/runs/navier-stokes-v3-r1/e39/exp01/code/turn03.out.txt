@@ -1,0 +1,112 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:254:5: error: typeclass instance problem is stuck
+  IsLocallyFiniteMeasure ?m.553
+
+Note: Lean will not try to resolve this typeclass instance problem because the fourth type argument to `IsLocallyFiniteMeasure` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:251:15: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, ha, abs_of_nonneg] at L
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:15: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, hb, abs_of_nonneg] at R
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MeasureTheory.setIntegral_mono_on.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E] {μ : Measure X}
+  {f g : X → E} {s : Set X} [ClosedIciTopology E] (hf : IntegrableOn f s μ) (hg : IntegrableOn g s μ)
+  (hs : MeasurableSet s) (h : ∀ x ∈ s, f x ≤ g x) : ∫ (x : X) in s, f x ∂μ ≤ ∫ (x : X) in s, g x ∂μ
+MeasureTheory.setIntegral_const.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {s : Set X} {μ : Measure X} [CompleteSpace E] (c : E) : ∫ (x : X) in s, c ∂μ = μ.real s • c
+MeasureTheory.Integrable.integral_prod_left.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν]
+  [NormedSpace ℝ E] ⦃f : α × β → E⦄ (hf : Integrable f (μ.prod ν)) : Integrable (fun x => ∫ (y : β), f (x, y) ∂ν) μ
+MeasureTheory.Integrable.integral_prod_right.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν]
+  [NormedSpace ℝ E] [SFinite μ] ⦃f : α × β → E⦄ (hf : Integrable f (μ.prod ν)) :
+  Integrable (fun y => ∫ (x : α), f (x, y) ∂μ) ν
+MeasureTheory.Integrable.prod_right_ae.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [NormedAddCommGroup E] [SFinite ν] [SFinite μ] ⦃f : α × β → E⦄
+  (hf : Integrable f (μ.prod ν)) : ∀ᵐ (x : α) ∂μ, Integrable (fun y => f (x, y)) ν
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+Real.HolderConjugate (p q : ℝ) : Prop
+Submitted.lean:267:7: error(lean.unknownIdentifier): Unknown constant `Real.holderConjugate_two`
+[exit 1]
