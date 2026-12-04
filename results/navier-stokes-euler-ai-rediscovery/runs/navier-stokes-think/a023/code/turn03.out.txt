@@ -1,0 +1,165 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:313:6: error: Type mismatch: After simplification, term
+  HasDerivAt.neg (HasDerivAt.const_mul K (hasDerivAt_id r))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (-fun y => K * y) (-K)
+    r
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => -(K * y)) (-K) r
+Submitted.lean:372:6: error: Type mismatch
+  HasDerivAt.sub (HasDerivAt.sub_const W (htime j q)) (HasDerivAt.mul_const (hA' j) (Φ q.1))
+has type
+  HasDerivAt ((fun x => G (x, q) - W) - fun y => A y * Φ q.1) (Gt (j, q) - A' j * Φ q.1) j
+but is expected to have type
+  j ∈ Icc 0 s → D (j, q) ≤ D (s, q)
+Submitted.lean:373:6: error: `HasDerivAt (fun j => D (j, q)) (Gt (y, q) - A' y * Φ q.1)
+  y` is not a `fun_prop` goal! Consider marking `HasDerivAt` with `@[fun_prop]`.
+Submitted.lean:374:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case hc
+ν M u : ℝ
+hν : 0 < ν
+hM : 0 ≤ M
+jet :
+  ∀ {g g₁ g₂ : ℝ → ℝ} {L U s : ℝ},
+    s ∈ Ioo L U →
+      (∀ (y : ℝ), HasDerivAt g (g₁ y) y) →
+        (∀ (y : ℝ), HasDerivAt g₁ (g₂ y) y) → Continuous g₂ → (∀ y ∈ Icc L U, g y ≤ g s) → g₁ s = 0 ∧ g₂ s ≤ 0
+leftJet :
+  ∀ {g g₁ : ℝ → ℝ} {s : ℝ},
+    0 < s → (∀ (y : ℝ), HasDerivAt g (g₁ y) y) → Continuous g₁ → (∀ y ∈ Icc 0 s, g y ≤ g s) → 0 ≤ g₁ s
+K : ℝ := ⋯
+hK : 0 < K
+hνK : ν * K = M + 1
+E : ℝ → ℝ := ⋯
+Φ : ℝ → ℝ := ⋯
+hEpos : ∀ (r : ℝ), 0 < E r
+hE₁ : ∀ (r : ℝ), HasDerivAt E (-K * E r) r
+hΦ₁ : ∀ (r : ℝ), HasDerivAt Φ (K * E r) r
+hΦ₂ : ∀ (r : ℝ), HasDerivAt (fun y => K * E y) (-(K * K * E r)) r
+hEC : Continuous E
+hΦC : Continuous Φ
+hΦ : ∀ (r : ℝ), 0 ≤ r → 1 ≤ Φ r ∧ Φ r ≤ 2
+hrΦ : ∀ (r : ℝ), 0 ≤ r → r * (K * E r) ≤ Φ r
+μ : ℝ := ⋯
+hμ : 0 < μ
+hμ4 : 4 * μ = K * E u
+l d e T W : ℝ
+hl : 0 ≤ l
+G Gt Gr Gz Grr Gzz b c : ℝ × ℝ × ℝ → ℝ
+A A' β F : ℝ → ℝ
+hG : Continuous G
+hGt : Continuous Gt
+hGrr : Continuous Grr
+hGzz : Continuous Gzz
+hA'C : Continuous A'
+hA' : ∀ (t : ℝ), HasDerivAt A (A' t) t
+htime : ∀ (t : ℝ) (q : ℝ × ℝ), HasDerivAt (fun j => G (j, q)) (Gt (t, q)) t
+hr₁ : ∀ (t r z : ℝ), HasDerivAt (fun y => G (t, y, z)) (Gr (t, r, z)) r
+hr₂ : ∀ (t r z : ℝ), HasDerivAt (fun y => Gr (t, y, z)) (Grr (t, r, z)) r
+hz₁ : ∀ (t r z : ℝ), HasDerivAt (fun y => G (t, r, y)) (Gz (t, r, z)) z
+hz₂ : ∀ (t r z : ℝ), HasDerivAt (fun y => Gz (t, r, y)) (Gzz (t, r, z)) z
+hdata : ∀ t ∈ Icc 0 T, 0 < A t ∧ 0 ≤ β t ∧ 0 ≤ F t ∧ F t ≤ A' t + (μ - β t) * A t
+hbalance :
+  ∀ t ∈ Ioc 0 T,
+    ∀ q ∈ Ioo l u ×ˢ Ioo d e,
+      -M - β t * q.1 ≤ b (t, q) ∧
+        Gt (t, q) + b (t, q) * Gr (t, q) + c (t, q) * Gz (t, q) - ν * (Grr (t, q) + Gzz (t, q)) ≤ F t
+hinit : ∀ q ∈ Icc l u ×ˢ Icc d e, G (0, q) ≤ W + A 0
+hwall : ∀ t ∈ Icc 0 T, ∀ q ∈ Icc l u ×ˢ Icc d e, q ∉ Ioo l u ×ˢ Ioo d e → G (t, q) ≤ W
+t : ℝ
+ht : t ∈ Icc 0 T
+y : ℝ × ℝ
+hy : y ∈ Icc l u ×ˢ Icc d e
+R : Set (ℝ × ℝ) := ⋯
+D : ℝ × ℝ × ℝ → ℝ := ⋯
+hAC : Continuous A
+hDC : Continuous D
+hfail : W + 2 * A t < G (t, y)
+hpos₀ : 0 < D (t, y)
+hcomp : IsCompact (Icc 0 T ×ˢ R)
+hne : (Icc 0 T ×ˢ R).Nonempty
+s : ℝ
+q : ℝ × ℝ
+hsq : (s, q) ∈ Icc 0 T ×ˢ R
+hm : IsMaxOn D (Icc 0 T ×ˢ R) (s, q)
+hmax : ∀ j ∈ Icc 0 T, ∀ p ∈ R, D (j, p) ≤ D (s, q)
+hpos : 0 < D (s, q)
+hP : 1 ≤ Φ q.1 ∧ Φ q.1 ≤ 2
+hs₀ : 0 < s
+hD : 0 < A s ∧ 0 ≤ β s ∧ 0 ≤ F s ∧ F s ≤ A' s + (μ - β s) * A s
+hq : q ∈ Ioo l u ×ˢ Ioo d e
+⊢ Continuous fun j => Gt (j, q) - A' j * Φ q.1
+[exit 1]
