@@ -1,0 +1,164 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:246:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:254:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:271:12: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.118
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:277:2: error: unsolved goals
+case inl
+a b : ℝ
+H :
+  ∀ (h : ℝ),
+    volume (Prod.mk (a, b) ⁻¹' stripeBox h) ≤ ENNReal.ofReal (max 0 (min h (1 - a - b) - max 0 (1 - a - b - h)))
+h : 1 - a - b ≤ 0
+⊢ 2⁻¹ ≤ 1 + max 0 (1 - a - b - 2⁻¹) ∨ 1 ≤ 1 + max 0 (1 - a - b - 2⁻¹) + b + a
+Submitted.lean:285:10: error: linarith failed to find a contradiction
+case inr.inl
+a b : ℝ
+H :
+  ∀ (h : ℝ),
+    volume (Prod.mk (a, b) ⁻¹' stripeBox h) ≤ ENNReal.ofReal (max 0 (min h (1 - a - b) - max 0 (1 - a - b - h)))
+h : 0 ≤ 1 - a - b
+k : 1 - a - b ≤ 1 / 2
+a✝ : 1 < 1 - a - b + max 0 (min 2⁻¹ (1 - a - b) - max 0 (1 - a - b - 2⁻¹))
+⊢ False
+failed
+Submitted.lean:291:12: error: linarith failed to find a contradiction
+case inr.inr.inl
+a b : ℝ
+H :
+  ∀ (h : ℝ),
+    volume (Prod.mk (a, b) ⁻¹' stripeBox h) ≤ ENNReal.ofReal (max 0 (min h (1 - a - b) - max 0 (1 - a - b - h)))
+h : 0 ≤ 1 - a - b
+k : 1 / 2 ≤ 1 - a - b
+j : 1 - a - b ≤ 1
+a✝ : 1 < 1 - a - b + max 0 (min 2⁻¹ (1 - a - b) - max 0 (1 - a - b - 2⁻¹))
+⊢ False
+failed
+Submitted.lean:296:12: error: linarith failed to find a contradiction
+case inr.inr.inr
+a b : ℝ
+H :
+  ∀ (h : ℝ),
+    volume (Prod.mk (a, b) ⁻¹' stripeBox h) ≤ ENNReal.ofReal (max 0 (min h (1 - a - b) - max 0 (1 - a - b - h)))
+h : 0 ≤ 1 - a - b
+k : 1 / 2 ≤ 1 - a - b
+j : 1 ≤ 1 - a - b
+a✝ : 1 < max 0 (1 - (1 - a - b - 1)) + max 0 (min 2⁻¹ (1 - a - b) - max 0 (1 - a - b - 2⁻¹))
+⊢ False
+failed
+Submitted.lean:278:6: warning: This simp argument is unused:
+  min_eq_right (show 1 - a - b ≤ 1 / 2 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right (show 1 - a - b ≤ 1 by linarith), max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith),
+    max_eq_left (show 1 - a - b - 1 / 2 ≤ 0 by linarith), max_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:280:6: warning: This simp argument is unused:
+  max_eq_left (show 1 - a - b - 1 / 2 ≤ 0 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right (show 1 - a - b ≤ 1 by linarith), min_eq_right (show 1 - a - b ≤ 1 / 2 by linarith),
+    max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith), max_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:282:55: warning: This simp argument is unused:
+  min_eq_right k
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right (show 1 - a - b ≤ 1 by linarith), max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith),
+    max_eq_left (show 1 - a - b - 1 / 2 ≤ 0 by linarith), max_eq_right h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:8: warning: This simp argument is unused:
+  max_eq_left (show 1 - a - b - 1 / 2 ≤ 0 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right (show 1 - a - b ≤ 1 by linarith), min_eq_right k,
+    max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith), max_eq_right h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:30: warning: This simp argument is unused:
+  min_eq_left k
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right j, max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith),
+    max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith), max_eq_right h,
+    max_eq_right (show 0 ≤ 1 / 2 - (1 - a - b - 1 / 2) by linarith)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:289:10: warning: This simp argument is unused:
+  max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right j, min_eq_left k, max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith), max_eq_right h,
+    max_eq_right (show 0 ≤ 1 / 2 - (1 - a - b - 1 / 2) by linarith)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:10: warning: This simp argument is unused:
+  max_eq_right (show 0 ≤ 1 / 2 - (1 - a - b - 1 / 2) by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_right j, min_eq_left k, max_eq_left (show 1 - a - b - 1 ≤ 0 by linarith),
+    max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith), max_eq_right h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:292:29: warning: This simp argument is unused:
+  min_eq_left k
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_left j, max_eq_right (show 0 ≤ 1 - a - b - 1 by linarith),
+    max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith),
+    max_eq_left (show 1 / 2 - (1 - a - b - 1 / 2) ≤ 0 by linarith), max_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:294:10: warning: This simp argument is unused:
+  max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_left j, min_eq_left k, max_eq_right (show 0 ≤ 1 - a - b - 1 by linarith),
+    max_eq_left (show 1 / 2 - (1 - a - b - 1 / 2) ≤ 0 by linarith), max_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:295:10: warning: This simp argument is unused:
+  max_eq_left (show 1 / 2 - (1 - a - b - 1 / 2) ≤ 0 by linarith)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_left j, min_eq_left k, max_eq_right (show 0 ≤ 1 - a - b - 1 by linarith),
+    max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith), max_le_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:295:62: warning: This simp argument is unused:
+  max_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [min_eq_left j, min_eq_left k, max_eq_right (show 0 ≤ 1 - a - b - 1 by linarith),
+    max_eq_right (show 0 ≤ 1 - a - b - 1 / 2 by linarith),
+    max_eq_left (show 1 / 2 - (1 - a - b - 1 / 2) ≤ 0 by linarith)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:306:40: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:306:51: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

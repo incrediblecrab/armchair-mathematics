@@ -1,0 +1,33 @@
+```lean
+#check MeasurePreserving.prod
+#check MeasurePreserving.prod_of_right
+#check MeasurePreserving.prod_of_left
+#check MeasureTheory.measurePreserving_prod
+#check MeasureTheory.measurePreserving_prodAssoc
+#check MeasureTheory.measurePreserving_swap
+#check MeasureTheory.Measure.measurePreserving_prod
+#check MeasureTheory.Measure.measurePreserving_prodAssoc
+#check MeasureTheory.Measure.measurePreserving_swap
+#check MeasureTheory.Measure.measurePreserving_prod_swap
+#check MeasureTheory.MeasurePreserving.prodMk_left
+#check MeasureTheory.MeasurePreserving.skew_product
+#check MeasureTheory.MeasurePreserving.comp
+#check Measure.restrict_apply
+#check MeasureTheory.Measure.prod_apply
+#check ENNReal.ofReal_add
+#check MeasureTheory.setLIntegral_congr_fun
+#check MeasureTheory.setLIntegral_const
+#check Set.indicator_le_self
+#check MeasureTheory.lintegral_indicator_le
+#check MeasureTheory.measure_union_add_inter
+#check MeasurableSet.ite
+#check MeasurableSet.inter
+#check LinearMap.det_toMatrix
+#check Matrix.det_toLin'
+#check LinearEquiv.det_conj
+#check MeasureTheory.MeasurePreserving.map_eq
+#check MeasureTheory.measurePreserving_add_prod
+#check MeasureTheory.measurePreserving_prod_add
+#check MeasureTheory.measurePreserving_add_prod_left
+#check MeasureTheory.measurePreserving_prod_add_right
+```

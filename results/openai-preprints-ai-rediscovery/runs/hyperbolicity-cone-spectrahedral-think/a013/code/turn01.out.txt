@@ -1,0 +1,72 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:869:81: error: unsolved goals
+case e'_8
+n : Type u_1
+inst✝ : Fintype n
+H A Z : Matrix n n ℝ
+hH : H.IsSymm
+hA : A.IsSymm
+hZ : Z.IsSymm
+a b c d lo hi : ℝ
+M : ℝ → Matrix n n ℝ
+hM : ∀ (r : ℝ), M r = (a + b * r) • (H + r • A) - (c + d * r) • Z
+hp : ∀ r ∈ Ioo lo hi, (M r).PosSemidef
+s : ℝ
+hs : s ∈ Ioo lo hi
+v w : n → ℝ
+hv : (M s).mulVec v = 0
+B : Matrix n n ℝ → (n → ℝ) → (n → ℝ) → ℝ := fun D u y => ∑ i, ∑ j, u i * D i j * y j
+dotB : ∀ (D : Matrix n n ℝ) (u y : n → ℝ), u ⬝ᵥ D.mulVec y = B D u y
+symB : ∀ (D : Matrix n n ℝ), D.IsSymm → ∀ (u y : n → ℝ), B D u y = B D y u
+polar : ∀ (D : Matrix n n ℝ), D.IsSymm → ∀ (u y : n → ℝ), B D (u + y) (u + y) = B D u u + B D y y + 2 * B D u y
+smulB : ∀ (k : ℝ) (D : Matrix n n ℝ) (u y : n → ℝ), B (k • D) u y = k * B D u y
+addB : ∀ (D E : Matrix n n ℝ) (u y : n → ℝ), B (D + E) u y = B D u y + B E u y
+subB : ∀ (D E : Matrix n n ℝ) (u y : n → ℝ), B (D - E) u y = B D u y - B E u y
+expand : ∀ (r : ℝ) (u y : n → ℝ), B (M r) u y = (a + b * r) * (B H u y + r * B A u y) - (c + d * r) * B Z u y
+kerB : ∀ (r : ℝ) (u y : n → ℝ), (M r).mulVec y = 0 → B (M r) u y = 0
+es : (a + b * s) * (B H v w + s * B A v w) - (c + d * s) * B Z v w = 0
+ht : s ∈ Ioo lo hi
+hw : (M s).mulVec w = 0
+et : (a + b * s) * (B H v w + s * B A v w) - (c + d * s) * B Z v w = 0
+y : n → ℝ
+hy : (M s).mulVec y = 0
+F : ℝ → ℝ := fun r => (a + b * r) * (B H y y + r * B A y y) - (c + d * r) * B Z y y
+hz : F s = 0
+hmin : IsLocalMin F s
+⊢ (fun r => a * r * B A y y + a * B H y y + b * r * B H y y + b * r ^ 2 * B A y y - r * d * B Z y y - c * B Z y y) =
+    (((((fun x => a) * fun x => B H y y) + (fun x => a) * fun y_1 => B A y y * y_1) +
+          (fun y => b * y) * fun x => B H y y) +
+        (fun y => b * y) * fun y_1 => B A y y * y_1) -
+      fun y_1 => c * B Z y y + d * B Z y y * y_1
+[exit 1]

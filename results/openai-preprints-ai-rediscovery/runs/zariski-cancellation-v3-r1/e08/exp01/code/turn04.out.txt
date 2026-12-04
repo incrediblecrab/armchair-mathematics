@@ -1,0 +1,55 @@
+ContractibleSpace.{u_1} (X : Type u_1) [TopologicalSpace X] : Prop
+Submitted.lean:575:7: error(lean.unknownIdentifier): Unknown constant `ContractibleSpace.of_homotopy`
+Submitted.lean:576:7: error(lean.unknownIdentifier): Unknown identifier `contractibleSpace_iff`
+ContinuousMap.Homotopy.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y)) :
+  Type (max u v)
+ContinuousMap.Homotopic.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f₀ f₁ : C(X, Y)) :
+  Prop
+Submitted.lean:579:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopy.contractibleSpace`
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = aeval (⇑φ ∘ X)
+Submitted.lean:583:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.aeval_algHom`
+MvPolynomial.continuous_eval.{u_1, u_2} {X : Type u_1} {σ : Type u_2} [TopologicalSpace X] [CommSemiring X]
+  [IsTopologicalSemiring X] (p : MvPolynomial σ X) : Continuous fun x => (eval x) p
+Submitted.lean:585:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.continuous_eval₂`
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+MvPolynomial.eval₂Hom_X.{u, v} {S : Type v} [CommRing S] {R : Type u} (c : ℤ →+* S) (f : MvPolynomial R ℤ →+* S)
+  (x : MvPolynomial R ℤ) : eval₂ c (⇑f ∘ X) x = f x
+MvPolynomial.aeval_def.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (p : MvPolynomial σ R) : (aeval f) p = eval₂ (algebraMap R S₁) f p
+Polynomial.eval₂AlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b) : Polynomial A →ₐ[R] B
+Polynomial.eval₂AlgHom_apply.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (b : B) (hf : ∀ (a : A), Commute (f a) b)
+  (p : Polynomial A) : (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+Polynomial.aeval_algHom_apply.{u, z, u_2, u_3} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] {F : Type u_3} [FunLike F A B] [AlgHomClass F R A B] (f : F) (x : A)
+  (p : Polynomial R) : (Polynomial.aeval (f x)) p = f ((Polynomial.aeval x) p)
+Polynomial.CAlgHom.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] : A →ₐ[R] Polynomial A
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+Polynomial.algHom_ext'.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] {f g : Polynomial A →ₐ[R] B} (hC : f.comp Polynomial.CAlgHom = g.comp Polynomial.CAlgHom)
+  (hX : f Polynomial.X = g Polynomial.X) : f = g
+unitInterval : Set ℝ
+Submitted.lean:597:20: error(lean.invalidField): Invalid field `coe_zero`: The environment does not contain `Set.coe_zero`, so it is not possible to project the field `coe_zero` from an expression
+  unitInterval
+of type `Set ℝ`
+Submitted.lean:598:20: error(lean.invalidField): Invalid field `coe_one`: The environment does not contain `Set.coe_one`, so it is not possible to project the field `coe_one` from an expression
+  unitInterval
+of type `Set ℝ`
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+ContinuousMap.Homotopy.refl.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)) :
+  f.Homotopy f
+ContinuousMap.id.{u_1} (α : Type u_1) [TopologicalSpace α] : C(α, α)
+ContinuousMap.const.{u_1, u_2} (α : Type u_1) {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] (b : β) : C(α, β)
+Submitted.lean:603:7: error(lean.unknownIdentifier): Unknown identifier `isRetract_iff`
+[exit 1]

@@ -1,0 +1,32 @@
+```lean
+#check ContractibleSpace
+#check ContractibleSpace.of_homotopy
+#check contractibleSpace_iff
+#check ContinuousMap.Homotopy
+#check ContinuousMap.Homotopic
+#check ContinuousMap.Homotopy.contractibleSpace
+#check MvPolynomial.aeval_X
+#check MvPolynomial.aeval_C
+#check MvPolynomial.aeval_unique
+#check MvPolynomial.aeval_algHom
+#check MvPolynomial.continuous_eval
+#check MvPolynomial.continuous_eval₂
+#check MvPolynomial.eval₂Hom
+#check MvPolynomial.eval₂Hom_X
+#check MvPolynomial.aeval_def
+#check Polynomial.eval₂AlgHom
+#check Polynomial.eval₂AlgHom_apply
+#check Polynomial.aeval_algHom_apply
+#check Polynomial.CAlgHom
+#check Polynomial.aeval_X
+#check Polynomial.aeval_C
+#check Polynomial.algHom_ext'
+#check unitInterval
+#check unitInterval.coe_zero
+#check unitInterval.coe_one
+#check Continuous.subtype_mk
+#check ContinuousMap.Homotopy.refl
+#check ContinuousMap.id
+#check ContinuousMap.const
+#check isRetract_iff
+```

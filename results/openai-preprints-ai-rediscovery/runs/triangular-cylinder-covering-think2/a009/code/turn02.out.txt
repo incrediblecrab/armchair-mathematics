@@ -1,0 +1,114 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:846:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ν (Prod.mk x ⁻¹' S)
+in the target expression
+  ENNReal.ofReal t ≤ (fun a => ν (Prod.mk a ⁻¹' S)) x
+
+case pos
+E : Type u_1
+inst✝¹ : MeasurableSpace E
+ν : Measure E
+inst✝ : SFinite ν
+r : E → ℝ
+hr : Measurable r
+hdisk : Measure.map r ν = volume.restrict (Ici 0)
+K : Set Space
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+L : E × E → Space
+hK : ∀ (p : E × E), r p.1 + r p.2 ≤ 1 → L p ∈ K
+U : Fin m → E × E → E × E
+hU : ∀ (i : Fin m), MeasurePreserving (U i) (ν.prod ν) (ν.prod ν)
+hrad : ∀ (i : Fin m) (p : E × E), r (U i p).1 + r (U i p).2 = r p.1 + r p.2
+g : Fin m → E → Space
+hg : ∀ (i : Fin m), Measurable (g i)
+hproj : ∀ (i : Fin m) (p : E × E), r p.1 + r p.2 ≤ 1 → projection (c i).axis (L p) = g i (U i p).1
+A : ℝ
+hA : 0 < A
+hprice : ∀ (i : Fin m), ν (g i ⁻¹' (c i).base) ≤ ENNReal.ofReal (area (c i).base / A)
+interval_le : ∀ (a b : ℝ), ν (r ⁻¹' Ioc a b) ≤ ENNReal.ofReal (b - a)
+interval_eq : ∀ (a b : ℝ), 0 ≤ a → ν (r ⁻¹' Ioc a b) = ENNReal.ofReal (b - a)
+C : ℝ := totalArea c / A
+hC : 0 ≤ C
+hsmall : totalArea c < A
+hC₁ : C < 1
+t : ℝ := (1 - C) / 2
+ht : 0 < t
+hgap : C < 1 - t
+R : E × E → ℝ := fun p => r p.1 + r p.2
+hR : Measurable R
+S : Set (E × E) := R ⁻¹' Ioc (1 - t) 1
+hS : MeasurableSet S
+D : Set E := r ⁻¹' Ioc 0 (1 - t)
+hD : MeasurableSet D
+hνD : ν D = ENNReal.ofReal (1 - t)
+section_eq : ∀ (x : E), Prod.mk x ⁻¹' S = r ⁻¹' Ioc (1 - t - r x) (1 - r x)
+section_cap : ∀ (x : E), ν (Prod.mk x ⁻¹' S) ≤ ENNReal.ofReal t
+section_full : ∀ x ∈ D, ν (Prod.mk x ⁻¹' S) = ENNReal.ofReal t
+x : E
+hx : x ∈ D
+⊢ ENNReal.ofReal t ≤ (fun a => ν (Prod.mk a ⁻¹' S)) x
+[exit 1]

@@ -1,0 +1,51 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.lintegral_lintegral_swap.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] [SFinite μ] ⦃f : α → β → ENNReal⦄
+  (hf : AEMeasurable (Function.uncurry f) (μ.prod ν)) :
+  ∫⁻ (x : α), ∫⁻ (y : β), f x y ∂ν ∂μ = ∫⁻ (y : β), ∫⁻ (x : α), f x y ∂μ ∂ν
+MeasureTheory.lintegral_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [SFinite ν] (f : α × β → ENNReal) (hf : AEMeasurable f (μ.prod ν)) :
+  ∫⁻ (z : α × β), f z ∂μ.prod ν = ∫⁻ (x : α), ∫⁻ (y : β), f (x, y) ∂ν ∂μ
+MeasureTheory.lintegral_add_left.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hf : Measurable f) (g : α → ENNReal) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_add_right.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (f : α → ENNReal)
+  {g : α → ENNReal} (hg : Measurable g) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_add_measure.{u_1} {α : Type u_1} {m : MeasurableSpace α} (f : α → ENNReal) (μ ν : Measure α) :
+  ∫⁻ (a : α), f a ∂(μ + ν) = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), f a ∂ν
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ENNReal) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.MeasurePreserving.lintegral_comp.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν) {f : β → ENNReal}
+  (hf : Measurable f) : ∫⁻ (a : α), f (g a) ∂μ = ∫⁻ (b : β), f b ∂ν
+MeasureTheory.measurePreserving_add_left.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) : MeasurePreserving (fun x => g + x) μ μ
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_sub_left`
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_neg`
+Submitted.lean:234:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.Measurable.lintegral_prod_right'`
+Measurable.lintegral_prod_right'.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {ν : Measure β} [SFinite ν] {f : α × β → ENNReal} : Measurable f → Measurable fun x => ∫⁻ (y : β), f (x, y) ∂ν
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+MeasureTheory.setLIntegral_one.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (s : Set α) :
+  ∫⁻ (x : α) in s, 1 ∂μ = μ s
+Submitted.lean:238:7: error(lean.unknownIdentifier): Unknown constant `ENNReal.ofReal_integral_eq_lintegral_ofReal`
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+Submitted.lean:242:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_eq_prod`
+MeasureTheory.lintegral_const_mul.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ENNReal)
+  {f : α → ENNReal} (hf : Measurable f) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_add_left'.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ENNReal}
+  (hf : AEMeasurable f μ) (g : α → ENNReal) : ∫⁻ (a : α), f a + g a ∂μ = ∫⁻ (a : α), f a ∂μ + ∫⁻ (a : α), g a ∂μ
+MeasureTheory.lintegral_congr_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f g : α → ENNReal}
+  (h : f =ᵐ[μ] g) : ∫⁻ (a : α), f a ∂μ = ∫⁻ (a : α), g a ∂μ
+[exit 1]

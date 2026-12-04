@@ -1,0 +1,62 @@
+Submitted.lean:590:37: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.5[X]
+  
+  MvPolynomial.X : ?m.6 → MvPolynomial ?m.6 ?m.5
+Submitted.lean:590:45: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C c : R[X]
+  
+  MvPolynomial.C c : MvPolynomial ?m.9 R
+Submitted.lean:590:60: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C c : R[X]
+  
+  MvPolynomial.C c : MvPolynomial ?m.20 R
+Submitted.lean:594:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (?m.42 p c → MvPolynomial (?m.42 p c) (?m.43 p c)) R[X] ?m.68
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:597:22: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+p : R[X]
+c : R
+v : R[X]
+hv : Polynomial.X = (p - sorry) * v
+huv : sorry ()
+hu : p - sorry = sorry * 0
+⊢ False
+Submitted.lean:598:22: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+p : R[X]
+c : R
+u : ?m.42 p c → MvPolynomial (?m.42 p c) (?m.43 p c)
+hu : p - sorry = sorry * u
+huv : sorry ()
+hu0 : u ≠ 0
+hv : Polynomial.X = (p - sorry) * 0
+⊢ False
+Submitted.lean:591:54: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+p : R[X]
+c : R
+u : ?m.42 p c → MvPolynomial (?m.42 p c) (?m.43 p c)
+hu : p - sorry = sorry * u
+v : R[X]
+hv : Polynomial.X = (p - sorry) * v
+huv : sorry
+hu0 : u ≠ 0
+hv0 : v ≠ 0
+⊢ ∃ D, D Polynomial.X = p
+Submitted.lean:656:20: error(lean.unknownIdentifier): Unknown identifier `affineCoordinate`
+Submitted.lean:656:9: error: Tactic `rcases` failed: `x✝ : ?m.198` is not an inductive datatype
+[exit 1]

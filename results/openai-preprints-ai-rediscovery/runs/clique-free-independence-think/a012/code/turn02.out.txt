@@ -1,0 +1,83 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:327:10: error: Function expected at
+  Finset.prod_le_prod fun v x => ?m.1334
+but this term has type
+  ∏ i ∈ ?m.1330, ?m.1328 i ≤ ∏ i ∈ ?m.1330, ?m.1329 i
+
+Note: Expected a function because this term is being applied to the argument
+  (fun v _ => by simpa only [add_comm] using Real.add_one_le_exp (w v))
+Submitted.lean:327:45: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝ : DecidableEq V
+G : SimpleGraph V
+W H : Finset V
+hHW : H ⊆ W
+w : V → ℝ
+hw : ∀ (v : V), 0 ≤ w v
+hcap : ∀ A ⊆ H, ∃ J ∈ overlapConfigs G A, 4 * ∑ v ∈ A, w v ≤ ↑J.card
+mem : ∀ {S A : Finset V}, S ∈ overlapConfigs G A ↔ S ⊆ A ∧ ∀ u ∈ S, ∀ v ∈ S, ¬G.Adj u v
+A : Finset V → Finset V := fun R => {v ∈ H | ∀ u ∈ R, ¬G.Adj u v}
+assemble : ∀ (S : Finset V), S \ H ∪ S ∩ H = S
+splitWeight :
+  ∀ (f : Finset V → ℝ),
+    ∑ S ∈ overlapConfigs G W, f (S ∩ H) = ∑ R ∈ overlapConfigs G (W \ H), ∑ T ∈ overlapConfigs G (A R), f T
+z : Finset V → ℝ := fun R => ∑ T ∈ overlapConfigs G (A R), ∏ v ∈ T, w v
+hlog : 1 / 2 ≤ Real.log 2
+R J : Finset V
+hJ : J ∈ overlapConfigs G (A R)
+hsize : 4 * ∑ v ∈ A R, w v ≤ ↑J.card
+hsub : J ⊆ A R
+hInd : ∀ u ∈ J, ∀ v ∈ J, ¬G.Adj u v
+hjp : J.powerset ⊆ overlapConfigs G (A R)
+hc : 2 ^ J.card ≤ (overlapConfigs G (A R)).card
+v : V
+x✝ : v ∈ ?m.1330
+⊢ False
+failed
+Submitted.lean:242:33: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

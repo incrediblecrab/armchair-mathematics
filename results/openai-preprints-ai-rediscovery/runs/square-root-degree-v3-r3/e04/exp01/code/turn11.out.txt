@@ -1,0 +1,213 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:257:31: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average, nsmul_eq_mul, hn]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:257:44: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average, nsmul_eq_mul, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:317:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:321:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:317:71: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:317:75: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:321:72: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:472:46: error: invalid `▸` notation, expected result type of cast is 
+  i ∈ r
+however, the equality 
+  h
+of type 
+  ?m.117 = ?m.118
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:481:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:496:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:502:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:502:6: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:514:26: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+w : Finset ι → ℤ
+i j : ι
+hij : i ≠ j
+ε : ℤ
+v : Finset ι → ℤ := fun s => if s.card = 1 then 1 else 0
+g : Finset ι → ℤ
+⊢ ∑ x ∈ Finset.powersetCard 1 Finset.univ, g x = ∑ x, if x.card = 1 then g x else 0
+Submitted.lean:524:49: error: Type mismatch: After simplification, term
+  ⟨hi, hj⟩
+ has type
+  i ∈ s ∧ j ∈ s
+but is expected to have type
+  {i, j} ⊆ s
+Submitted.lean:534:32: error: Tactic `assumption` failed
+
+ι : Type u_1
+inst✝ : Fintype ι
+w : Finset ι → ℤ
+i j : ι
+hij : i ≠ j
+ε : ℤ
+v : Finset ι → ℤ := fun s => if s.card = 1 then 1 else 0
+hsum : ∀ (g : Finset ι → ℤ), ∑ t with t.card = 1, g t = ∑ t, g t * v t
+hw : w {i} = ∑ s, if s = {i} then w s else 0
+s : Finset ι
+a✝ : s ∈ Finset.univ
+hi : i ∈ s
+hj : j ∉ s
+h : s.card = 1
+k : ι
+hk : s = {k}
+⊢ k = i
+Submitted.lean:533:6: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+w : Finset ι → ℤ
+i j : ι
+hij : i ≠ j
+ε : ℤ
+v : Finset ι → ℤ := fun s => if s.card = 1 then 1 else 0
+hsum : ∀ (g : Finset ι → ℤ), ∑ t with t.card = 1, g t = ∑ t, g t * v t
+hw : w {i} = ∑ s, if s = {i} then w s else 0
+s : Finset ι
+a✝ : s ∈ Finset.univ
+hi : i ∈ s
+hj : j ∉ s
+h : s.card = 1
+k : ι
+hk : s = {k}
+hs : s = {i}
+⊢ (if i ∈ s then ε else 1) * w s * v (qfFoldSet i j s) =
+    (w s * v s + (ε - 1) * if s = {i} then w s else 0) + ε * if i ∈ s ∧ j ∈ s ∧ s.card = 3 then w s else 0
+Submitted.lean:532:4: error: unsolved goals
+case neg
+ι : Type u_1
+inst✝ : Fintype ι
+w : Finset ι → ℤ
+i j : ι
+hij : i ≠ j
+ε : ℤ
+v : Finset ι → ℤ := fun s => if s.card = 1 then 1 else 0
+hsum : ∀ (g : Finset ι → ℤ), ∑ t with t.card = 1, g t = ∑ t, g t * v t
+hw : w {i} = ∑ s, if s = {i} then w s else 0
+s : Finset ι
+a✝ : s ∈ Finset.univ
+hi : i ∈ s
+hj : j ∉ s
+h : ¬s.card = 1
+⊢ (if i ∈ s then ε else 1) * w s * v (qfFoldSet i j s) =
+    (w s * v s + (ε - 1) * if s = {i} then w s else 0) + ε * if i ∈ s ∧ j ∈ s ∧ s.card = 3 then w s else 0
+Submitted.lean:510:92: error: unsolved goals
+case neg
+ι : Type u_1
+inst✝ : Fintype ι
+w : Finset ι → ℤ
+i j : ι
+hij : i ≠ j
+ε : ℤ
+v : Finset ι → ℤ := fun s => if s.card = 1 then 1 else 0
+hsum : ∀ (g : Finset ι → ℤ), ∑ t with t.card = 1, g t = ∑ t, g t * v t
+hw : w {i} = ∑ s, if s = {i} then w s else 0
+s : Finset ι
+a✝ : s ∈ Finset.univ
+hi : i ∉ s
+⊢ (if i ∈ s then ε else 1) * w s * v (qfFoldSet i j s) =
+    (w s * v s + (ε - 1) * if s = {i} then w s else 0) + ε * if i ∈ s ∧ j ∈ s ∧ s.card = 3 then w s else 0
+Submitted.lean:514:38: warning: This simp argument is unused:
+  Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:534:43: error: unexpected token 'at'; expected command
+Submitted.lean:556:38: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:556:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:556:38: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:556:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:556:38: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:556:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:556:38: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:556:47: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:565:50: error: Type mismatch: After simplification, term
+  h
+ has type
+  i ∈ s ∧ j ∈ s
+but is expected to have type
+  {i, j} ⊆ s
+[exit 1]

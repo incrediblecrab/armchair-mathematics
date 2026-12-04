@@ -1,0 +1,76 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.prod_of_right`
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.prod_of_left`
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_prod`
+MeasureTheory.measurePreserving_prodAssoc.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] (μa : Measure α) (μb : Measure β) (μc : Measure γ)
+  [SFinite μb] [SFinite μc] :
+  MeasurePreserving (⇑MeasurableEquiv.prodAssoc) ((μa.prod μb).prod μc) (μa.prod (μb.prod μc))
+Submitted.lean:229:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_swap`
+Submitted.lean:230:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurePreserving_prod`
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurePreserving_prodAssoc`
+MeasureTheory.Measure.measurePreserving_swap.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} [hν : SFinite ν] [SFinite μ] :
+  MeasurePreserving Prod.swap (μ.prod ν) (ν.prod μ)
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.measurePreserving_prod_swap`
+Submitted.lean:234:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.prodMk_left`
+MeasureTheory.MeasurePreserving.skew_product.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β}
+  (hf : MeasurePreserving f μa μb) {g : α → γ → δ} (hgm : Measurable (Function.uncurry g))
+  (hg : ∀ᵐ (a : α) ∂μa, Measure.map (g a) μc = μd) :
+  MeasurePreserving (fun p => (f p.1, g p.1 p.2)) (μa.prod μc) (μb.prod μd)
+MeasureTheory.MeasurePreserving.comp.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] [MeasurableSpace γ] {μa : Measure α} {μb : Measure β} {μc : Measure γ} {g : β → γ} {f : α → β}
+  (hg : MeasurePreserving g μb μc) (hf : MeasurePreserving f μa μb) : MeasurePreserving (g ∘ f) μa μc
+MeasureTheory.Measure.restrict_apply.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α}
+  (ht : MeasurableSet t) : (μ.restrict s) t = μ (t ∩ s)
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+ENNReal.ofReal_add {p q : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) : ENNReal.ofReal (p + q) = ENNReal.ofReal p + ENNReal.ofReal q
+MeasureTheory.setLIntegral_congr_fun.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f g : α → ENNReal}
+  {s : Set α} (hs : MeasurableSet s) (hfg : EqOn f g s) : ∫⁻ (x : α) in s, f x ∂μ = ∫⁻ (x : α) in s, g x ∂μ
+MeasureTheory.setLIntegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (s : Set α)
+  (c : ENNReal) : ∫⁻ (x : α) in s, c ∂μ = c * μ s
+Set.indicator_le_self.{u_2, u_3} {α : Type u_2} {M : Type u_3} [Zero M] [Preorder M] [IsBotZeroClass M] (s : Set α)
+  (f : α → M) : s.indicator f ≤ f
+MeasureTheory.lintegral_indicator_le.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (f : α → ENNReal)
+  (s : Set α) : ∫⁻ (a : α), s.indicator f a ∂μ ≤ ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.measure_union_add_inter.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {t : Set α}
+  (s : Set α) (ht : MeasurableSet t) : μ (s ∪ t) + μ (s ∩ t) = μ s + μ t
+MeasurableSet.ite.{u_1} {α : Type u_1} {m : MeasurableSpace α} {t s₁ s₂ : Set α} (ht : MeasurableSet t)
+  (h₁ : MeasurableSet s₁) (h₂ : MeasurableSet s₂) : MeasurableSet (t.ite s₁ s₂)
+MeasurableSet.inter.{u_1} {α : Type u_1} {m : MeasurableSpace α} {s₁ s₂ : Set α} (h₁ : MeasurableSet s₁)
+  (h₂ : MeasurableSet s₂) : MeasurableSet (s₁ ∩ s₂)
+LinearMap.det_toMatrix.{u_2, u_4, u_5} {M : Type u_2} [AddCommGroup M] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  {A : Type u_5} [CommRing A] [Module A M] (b : Module.Basis ι A M) (f : M →ₗ[A] M) :
+  ((LinearMap.toMatrix b b) f).det = LinearMap.det f
+Submitted.lean:248:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_toLin'`
+LinearEquiv.det_conj.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  {M' : Type u_3} [AddCommGroup M'] [Module R M'] (f : M ≃ₗ[R] M) (e : M ≃ₗ[R] M') :
+  LinearEquiv.det (e.symm ≪≫ₗ f ≪≫ₗ e) = LinearEquiv.det f
+MeasureTheory.MeasurePreserving.map_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {f : α → β} {μa : autoParam (Measure α) MeasurePreserving._auto_1}
+  {μb : autoParam (Measure β) MeasurePreserving._auto_3} (self : MeasurePreserving f μa μb) : Measure.map f μa = μb
+MeasureTheory.measurePreserving_add_prod.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [μ.IsAddRightInvariant] :
+  MeasurePreserving (fun z => (z.1 + z.2, z.2)) (μ.prod ν) (μ.prod ν)
+MeasureTheory.measurePreserving_prod_add.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [ν.IsAddLeftInvariant] :
+  MeasurePreserving (fun z => (z.1, z.1 + z.2)) (μ.prod ν) (μ.prod ν)
+Submitted.lean:253:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_add_prod_left`
+MeasureTheory.measurePreserving_prod_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [ν.IsAddRightInvariant] :
+  MeasurePreserving (fun z => (z.1, z.2 + z.1)) (μ.prod ν) (μ.prod ν)
+[exit 1]

@@ -1,0 +1,115 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:799:14: error: typeclass instance problem is stuck
+  LT ?m.366
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LT` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:804:12: warning: `MeasureTheory.measure_diff` has been deprecated: Use `MeasureTheory.measure_sdiff` instead
+
+Hint: Replace the deprecated name:
+  measure_s̲diff
+Submitted.lean:811:27: error: Application type mismatch: The argument
+  hl.left
+has type
+  0 ≤ 1 - h - a
+of sort `Prop` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  @ENNReal.ofReal_sub hl.left
+Submitted.lean:843:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Prod.mk ?x ⁻¹' S
+in the target expression
+  (D (1 - h)).indicator (fun x => ENNReal.ofReal h) x ≤ (fun a => ν (Prod.mk a ⁻¹' S)) x
+
+X : Type u_1
+inst✝¹ : MeasurableSpace X
+ν : Measure X
+inst✝ : SFinite ν
+q : X → ℝ
+hq : Measurable q
+hq₀ : ∀ (x : X), 0 ≤ q x
+hdisc : ∀ t ∈ Icc 0 1, ν {x | q x ≤ t} = ENNReal.ofReal t
+h : ℝ
+hh₀ : 0 ≤ h
+hh₁ : h ≤ 1
+S : Set (X × X) := {p | 1 - h < q p.1 + q p.2 ∧ q p.1 + q p.2 ≤ 1}
+D : ℝ → Set X := fun t => {x | q x ≤ t}
+F : ℝ → Set X := fun a => {y | 1 - h - a < q y ∧ q y ≤ 1 - a}
+hD : ∀ (t : ℝ), MeasurableSet (D t)
+hd : ∀ t ∈ Icc 0 1, ν (D t) = ENNReal.ofReal t
+hinner : ∀ a ∈ Icc 0 (1 - h), ν (F a) = ENNReal.ofReal h
+hupper : ∀ (a : ℝ), 0 ≤ a → ν (F a) ≤ ENNReal.ofReal h
+hQ : Measurable fun p => q p.1 + q p.2
+hS : MeasurableSet S
+hfiber : ∀ (x : X), Prod.mk x ⁻¹' S = F (q x)
+hI : ∀ (B : Set X), MeasurableSet B → ∫⁻ (x : X), B.indicator (fun x => ENNReal.ofReal h) x ∂ν = ν B * ENNReal.ofReal h
+x : X
+⊢ (D (1 - h)).indicator (fun x => ENNReal.ofReal h) x ≤ (fun a => ν (Prod.mk a ⁻¹' S)) x
+Submitted.lean:854:61: error: Invalid projection: Projection operates on types of the form `C ...` where C is a constant. The expression
+  hy
+has type `?m.952.1 y` which does not have the necessary form.
+Submitted.lean:905:13: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_right'`
+[exit 1]

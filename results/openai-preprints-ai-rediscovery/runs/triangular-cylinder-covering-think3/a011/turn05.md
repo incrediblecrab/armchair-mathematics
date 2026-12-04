@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean verified `rationalSquare_strict_intercept_cover`: for a compact set in an intercept chart, any finite measurable cover strictly below a budget with continuous nonnegative slope weights can be replaced by one with arbitrarily close rational slopes and bases that are finite unions of open rational squares. The replacement covers an open neighborhood of the original set and stays strictly below the same budget.
+
+The rational outer-polytope lemma did not compile. The reported errors suggest adding `sub_zero` to the collar simplification and using `refine searchHull_box_mem … ?_ y ?_` to put the corner and coordinate-bound goals in the intended order. These fixes were not verified.
+
+The missing witness is a convex body and **one actual cover** whose cost is strictly below half its minimum shadow. The next test is to enumerate rational square menus on a rational polytope, check coverage on every incidence cell including boundaries, and compare the weighted areas of the base **unions** against a certified minimum-shadow bound.

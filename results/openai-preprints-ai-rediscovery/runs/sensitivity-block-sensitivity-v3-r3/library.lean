@@ -55,3 +55,36 @@ theorem sat_three : ∃ t : BitVec 64,
   decide
 
 end Problem.CubeSAT
+
+-- from e03/library/l00
+namespace Problem.SaturatedBase
+
+open scoped BigOperators
+
+noncomputable def countOn {I : Type} (D : Finset I) (r : Finset I → Prop) : ℕ := by
+  classical
+  exact (D.powerset.filter r).card
+
+theorem sheet_budget {I J : Type} (D : Finset I) (E : Finset J)
+    (p q : J → Finset I → Prop)
+    (mass : ∀ k ∈ E, 2^D.card ≤ 2 * (countOn D (p k) + countOn D (q k)))
+    (budget : ∀ A ⊆ D,
+      (E.filter fun k => p k A).card + (E.filter fun k => q k A).card ≤ 10) :
+    E.card ≤ 20 := by
+  classical
+  have exchange (r : J → Finset I → Prop) :
+      (∑ k ∈ E, countOn D (r k)) =
+        ∑ A ∈ D.powerset, (E.filter fun k => r k A).card := by
+    simp only [countOn, Finset.card_eq_sum_ones, Finset.sum_filter]
+    exact Finset.sum_comm
+  have lb := Finset.sum_le_sum mass
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, exchange p, exchange q,
+    ← Finset.sum_add_distrib] at lb
+  have ub := Finset.sum_le_sum (s := D.powerset)
+    (fun A hA => budget A (Finset.mem_powerset.mp hA))
+  simp only [Finset.sum_const, smul_eq_mul, Finset.card_powerset] at lb ub
+  by_contra! h
+  have bad := Nat.mul_lt_mul_of_pos_right h (show 0 < 2 ^ D.card by positivity)
+  omega
+
+end Problem.SaturatedBase

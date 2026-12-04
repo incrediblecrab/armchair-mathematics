@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `marked_glue_real_roots` compiled without `sorry`: if \(a,c\) and every \(f-sa,g-sc\) have only real roots for real \(s\), if \(\deg f=\deg a+1\) and \(\deg g=\deg c+1\), and if both leading-coefficient ratios are positive, then \(fc+ag-zac\) has only real roots for every real \(z\).
+
+The attempt to remove the separate real-root assumptions on the nonzero slopes \(a,c\) had one compiler error. The norm bound `marked_eval_norm_bound` elaborated; the final inequality in `marked_family_slope_real_roots` needs `add_le_add (le_refl ‖F.eval v‖) (bound s)` instead of `add_le_add_left (bound s) _`. This repair was not rerun.
+
+The next step is to verify the degree and sign hypotheses for the marked line polynomials. For \(F(y,s)=b(y)+s\,a(y)\) homogeneous of degree \(d\ge1\), the line through the marked unit vector gives \(t^{d-1}(tF(e,1)-a(e))\). Feasibility forces its root \(a(e)/F(e,1)\) to be nonnegative; proving \(a(e)\ne0\) would make it positive. Even a completed gluing theorem would supply pencils only for glued inputs: no decomposition covering arbitrary hyperbolic cones was established.
