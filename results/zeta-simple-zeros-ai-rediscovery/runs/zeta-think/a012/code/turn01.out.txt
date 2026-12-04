@@ -1,0 +1,87 @@
+Submitted.lean:181:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:175:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:175:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:194:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:208:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:194:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:208:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:307:46: error: unsolved goals
+H a : ℝ → ℝ
+t : ℝ
+hH : DifferentiableAt ℝ H t
+ha : ContinuousAt a t
+ha₀ : a t ≠ 0
+L : ℝ → ℂ := fun x => { re := 1 / 2, im := x }
+hmod : ∀ᶠ (x : ℝ) in 𝓝 t, |H x| = a x * ‖riemannZeta (L x)‖
+hL : ContinuousAt L t
+hne : L t ≠ 1
+hζ : AnalyticAt ℂ riemannZeta (L t)
+hzero : H t = 0 ↔ riemannZeta (L t) = 0
+h₀ : H t = 0
+hz : riemannZeta (L t) = 0
+hn : IsNontrivialZero (L t)
+g : ℂ → ℂ
+hg : AnalyticAt ℂ g (L t)
+hg₀ : g (L t) ≠ 0
+k : ℕ
+ho : analyticOrderAt riemannZeta (L t) = ↑(k + 1)
+hfac : ∀ᶠ (z : ℂ) in 𝓝 (L t), riemannZeta z = (z - L t) ^ (k + 1) • g z
+hdlim : Tendsto (fun x => ‖slope H t x‖) (𝓝[≠] t) (𝓝 ‖deriv H t‖)
+hgL : ContinuousAt (fun x => g (L x)) t
+hc : ContinuousAt (fun x => |x - t| ^ k * (a x * ‖g (L x)‖)) t
+hxt : ∀ᶠ (x : ℝ) in 𝓝[≠] t, x ≠ t
+x : ℝ
+hx : |H x| = a x * ‖riemannZeta (L x)‖
+hxg : riemannZeta (L x) = (L x - L t) ^ (k + 1) • g (L x)
+hnx : x ≠ t
+hdiff : L x - L t = ↑(x - t) * I
+⊢ ‖↑x - ↑t‖ = |x - t|
+Submitted.lean:309:16: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

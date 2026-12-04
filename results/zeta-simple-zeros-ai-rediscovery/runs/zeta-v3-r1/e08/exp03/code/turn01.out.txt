@@ -1,0 +1,117 @@
+Submitted.lean:180:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:193:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:206:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:193:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:374:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:389:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'tsum', which is 'noncomputable'
+Submitted.lean:402:4: error: Tactic `apply` failed: could not unify the conclusion of `(inv_le_comm₀ hex ?m.67).mpr`
+  (Real.exp x)⁻¹ ≤ 2
+with the goal
+  (Real.exp x)⁻¹ ≤ 1 / 2
+
+Note: The full type of `(inv_le_comm₀ hex ?m.67).mpr` is
+  2⁻¹ ≤ Real.exp x → (Real.exp x)⁻¹ ≤ 2
+
+x : ℝ
+hx : 1 ≤ x
+q : ℝ := Real.exp (-x)
+hq : 0 ≤ q
+he : x + 1 ≤ Real.exp x
+hex : 0 < Real.exp x
+⊢ (Real.exp x)⁻¹ ≤ 1 / 2
+Submitted.lean:431:29: error(lean.unknownIdentifier): Unknown constant `Complex.ofNat_re`
+Submitted.lean:432:18: error: linarith failed to find a contradiction
+case left
+s : ℂ
+R : ℕ
+hs : ‖s - 2‖ ≤ 2 * ↑R
+h : |(s - 2).re| ≤ 2 * ↑R
+hp : -(2 * ↑R) ≤ s.re - re 2 ∧ s.re - re 2 ≤ 2 * ↑R
+a✝ : ↑R < s.re / 2 - 1
+⊢ False
+failed
+Submitted.lean:432:18: error: linarith failed to find a contradiction
+case right
+s : ℂ
+R : ℕ
+hs : ‖s - 2‖ ≤ 2 * ↑R
+h : |(s - 2).re| ≤ 2 * ↑R
+hp : -(2 * ↑R) ≤ s.re - re 2 ∧ s.re - re 2 ≤ 2 * ↑R
+a✝ : ↑R < (1 - s.re) / 2 - 1
+⊢ False
+failed
+Complex.norm_cpow_eq_rpow_re_of_pos {x : ℝ} (hx : 0 < x) (y : ℂ) : ‖↑x ^ y‖ = x ^ y.re
+Real.Gamma_eq_integral {s : ℝ} (hs : 0 < s) : Real.Gamma s = ∫ (x : ℝ) in Ioi 0, Real.exp (-x) * x ^ (s - 1)
+Real.Gamma_nat_eq_factorial (n : ℕ) : Real.Gamma (↑n + 1) = ↑n.factorial
+Submitted.lean:439:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_mono_set`
+MeasureTheory.norm_integral_le_of_norm_le.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {f : α → G} {g : α → ℝ} (hg : Integrable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ g x) : ‖∫ (x : α), f x ∂μ‖ ≤ ∫ (x : α), g x ∂μ
+completedRiemannZeta (s : ℂ) : ℂ
+completedRiemannZeta₀ (s : ℂ) : ℂ
+Submitted.lean:443:7: error(lean.unknownIdentifier): Unknown identifier `completedHurwitzZetaEven₀`
+completedRiemannZeta_eq (s : ℂ) : completedRiemannZeta s = completedRiemannZeta₀ s - 1 / s - 1 / (1 - s)
+riemannZeta_def_of_ne_zero {s : ℂ} (hs : s ≠ 0) : riemannZeta s = completedRiemannZeta s / s.Gammaℝ
+AnalyticOnNhd.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → ℂ} (h₁f : AnalyticOnNhd ℂ f (Metric.closedBall c |R|))
+  (h₂f : f c ≠ 0) :
+  Real.circleAverage (fun x => Real.log ‖f x‖) c R =
+    ∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor f (Metric.closedBall c |R|)) u) * Real.log (R * ‖c - u‖⁻¹) + Real.log ‖f c‖
+MeromorphicOn.circleAverage_log_norm {c : ℂ} {R : ℝ} {f : ℂ → ℂ} (hR : R ≠ 0)
+  (h₁f : MeromorphicOn f (Metric.closedBall c |R|)) :
+  Real.circleAverage (fun x => Real.log ‖f x‖) c R =
+    ∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor f (Metric.closedBall c |R|)) u) * Real.log (R * ‖c - u‖⁻¹) +
+        ↑((MeromorphicOn.divisor f (Metric.closedBall c |R|)) c) * Real.log R +
+      Real.log ‖meromorphicTrailingCoeffAt f c‖
+[exit 1]

@@ -77,3 +77,113 @@ theorem tenth_density_of_ordinate_energy (E : ℝ → ℝ)
   filter_upwards [hcollision, henergy] with T hc he
   have hN : 0 ≤ (zeroCount T : ℝ) := Nat.cast_nonneg _
   nlinarith [mul_nonneg hε.le hN]
+
+-- from e07/library/l00
+noncomputable section
+
+namespace ContourMoment
+
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] {s c : ℕ}
+
+def residueForm (A : V →ₗ[ℝ] (Fin s → ℝ))
+    (B I : V →ₗ[ℝ] (Fin c → ℝ)) (x : V) : ℝ :=
+  (∑ i, (A x i) ^ 2) + 2 * ((∑ j, (B x j) ^ 2) - ∑ j, (I x j) ^ 2)
+
+theorem positive_dimension_le (A : V →ₗ[ℝ] (Fin s → ℝ))
+    (B I : V →ₗ[ℝ] (Fin c → ℝ))
+    (hpos : ∀ x : V, x ≠ 0 → 0 < residueForm A B I x) :
+    Module.finrank ℝ V ≤ s + c := by
+  let L := A.prod B
+  have hinj : Function.Injective L := by
+    intro x y heq
+    by_contra hne
+    have hz : L (x - y) = 0 := by rw [map_sub, heq, sub_self]
+    have ha : A (x - y) = 0 := congrArg Prod.fst hz
+    have hb : B (x - y) = 0 := congrArg Prod.snd hz
+    have hn : 0 ≤ ∑ j, (I (x - y) j) ^ 2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    have hp := hpos (x - y) (sub_ne_zero.mpr hne)
+    simp [residueForm, ha, hb] at hp
+    simp only [map_sub, Pi.sub_apply] at hn
+    linarith
+  simpa using LinearMap.finrank_le_finrank_of_injective hinj
+
+theorem simple_count_bound (A : V →ₗ[ℝ] (Fin s → ℝ))
+    (B I : V →ₗ[ℝ] (Fin c → ℝ))
+    (hpos : ∀ x : V, x ≠ 0 → 0 < residueForm A B I x)
+    {N M : ℕ} (hcount : s + 2 * c + M ≤ N) :
+    2 * Module.finrank ℝ V + M ≤ N + s := by
+  have hd := positive_dimension_le A B I hpos
+  omega
+
+theorem density_of_positive_dimensions (d : ℝ → ℕ) (δ : ℝ)
+    (hcount : ∀ᶠ T in Filter.atTop,
+      2 * d T ≤ zeroCount T + simpleCriticalZeroCount T)
+    (hdim : ∀ η > 0, ∀ᶠ T in Filter.atTop,
+      (1 / 2 + δ - η) * (zeroCount T : ℝ) ≤ d T) :
+    SimpleCriticalLowerDensityAtLeast (2 * δ) := by
+  intro ε hε
+  filter_upwards [hcount, hdim (ε / 2) (half_pos hε)] with T hc hd
+  have hc' : 2 * (d T : ℝ) ≤ (zeroCount T : ℝ) + (simpleCriticalZeroCount T : ℝ) := by
+    exact_mod_cast hc
+  linarith only [hc', hd]
+
+end ContourMoment
+
+end
+
+-- from e07/library/l01
+namespace ContourLocal
+
+open Filter Topology
+
+theorem scaled_integrand_eq (m : ℕ) (u : ℂ) {r z b : ℂ} {g : ℂ → ℂ}
+    (hg : HasDerivAt g b z) (hz : z ≠ r) :
+    (z - r) * (u ^ 2 * (deriv (fun w : ℂ => (w - r) ^ (m + 1) * g w) z) ^ 3 /
+      ((z - r) ^ (m + 1) * g z)) =
+    (z - r) ^ (2 * m) * u ^ 2 * (((m : ℂ) + 1) * g z + (z - r) * b) ^ 3 / g z := by
+  have ht : HasDerivAt (fun w : ℂ => w - r) 1 z := by
+    simpa using (hasDerivAt_id z).sub_const r
+  have hd : deriv (fun w : ℂ => (w - r) ^ (m + 1) * g w) z =
+      (z - r) ^ m * (((m : ℂ) + 1) * g z + (z - r) * b) := by
+    calc
+      _ = _ := ((ht.pow (m + 1)).mul hg).deriv
+      _ = _ := by simp [pow_succ] <;> ring
+  rw [hd, two_mul, pow_add (z - r) m m, pow_succ (z - r) m]
+  by_cases hu : g z = 0
+  · simp [hu]
+  · have ht0 := sub_ne_zero.mpr hz
+    have hm0 := pow_ne_zero m ht0
+    field_simp [hu, ht0, hm0] <;> ring
+
+theorem analytic_scaled_germ (m : ℕ) (r : ℂ) {p g : ℂ → ℂ}
+    (hp : AnalyticAt ℂ p r) (hg : AnalyticAt ℂ g r) (hu : g r ≠ 0) :
+    ∃ H : ℂ → ℂ, AnalyticAt ℂ H r ∧
+      H r = (if m = 0 then (p r * g r) ^ 2 else 0) ∧
+      ∀ᶠ z in 𝓝[≠] r,
+        (z - r) * (p z ^ 2 * (deriv (fun w : ℂ => (w - r) ^ (m + 1) * g w) z) ^ 3 /
+          ((z - r) ^ (m + 1) * g z)) = H z := by
+  let H := fun z : ℂ => (z - r) ^ (2 * m) * p z ^ 2 *
+    (((m : ℂ) + 1) * g z + (z - r) * deriv g z) ^ 3 / g z
+  refine ⟨H, ?_, ?_, ?_⟩
+  · have ht : AnalyticAt ℂ (fun z : ℂ => z - r) r := by
+      first | exact analyticAt_id.sub analyticAt_const | fun_prop
+    have hc : AnalyticAt ℂ (fun _ : ℂ => (m : ℂ) + 1) r := analyticAt_const
+    have hb : AnalyticAt ℂ (fun z => ((m : ℂ) + 1) * g z + (z - r) * deriv g z) r :=
+      (hc.mul hg).add (ht.mul hg.deriv)
+    exact ((((ht.pow (2 * m)).mul (hp.pow 2)).mul (hb.pow 3)).div hg hu)
+  · by_cases hm : m = 0
+    · subst m
+      simp [H] <;> field_simp [hu] <;> ring
+    · have h2 : 2 * m ≠ 0 := by omega
+      simp [H, hm, h2]
+  · have ha : ∀ᶠ z in 𝓝 r, AnalyticAt ℂ g z := by
+      first
+      | exact hg.eventually_analyticAt
+      | exact isOpen_analyticAt.mem_nhds hg
+      | exact isOpen_setOf_analyticAt.mem_nhds hg
+    have hz : ∀ᶠ z in 𝓝[≠] r, z ≠ r := self_mem_nhdsWithin
+    filter_upwards [hz, ha.filter_mono nhdsWithin_le_nhds] with z hzr hzg
+    exact scaled_integrand_eq m (p z) hzg.differentiableAt.hasDerivAt hzr
+
+end ContourLocal
