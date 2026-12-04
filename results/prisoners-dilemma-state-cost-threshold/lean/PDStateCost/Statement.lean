@@ -138,6 +138,14 @@ noncomputable def lamAlt (G : Game) : ℝ := min ((G.T - G.R) / 2) ((G.T + G.S) 
 noncomputable def lam4 (G : Game) : ℝ :=
   sSup {c : ℝ | 0 ≤ c ∧ ∃ M₁ M₂ : Machine, IsNE G c M₁ M₂ ∧ profile G M₁ M₂ ≠ (G.P, G.P)}
 
+/-- `λ₂ = sup{λ ≥ 0 : an NE yields (R, R)}` (page 3), the paper's own definition. -/
+noncomputable def lam2sup (G : Game) : ℝ :=
+  sSup {c : ℝ | 0 ≤ c ∧ ∃ M₁ M₂ : Machine, IsNE G c M₁ M₂ ∧ profile G M₁ M₂ = (G.R, G.R)}
+
+/-- The second conjecture of Section 5 (page 7), `λ₄ = max{λ₂, λ_alt}`, in the regular regime,
+with `λ₂` and `λ₄` the suprema defined on page 3. -/
+def Conjecture : Prop := ∀ G : Game, G.Regular → lam4 G = max (lam2sup G) (lamAlt G)
+
 /-- The upper half of the second conjecture of Section 5 (page 7): in the regular regime, above
 `max{λ₂, λ_alt}` every Nash equilibrium yields `(P, P)`. -/
 def UpperBound : Prop :=

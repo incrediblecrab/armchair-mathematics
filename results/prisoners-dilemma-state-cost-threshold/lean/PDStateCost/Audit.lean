@@ -1,4 +1,4 @@
-import PDStateCost.Main
+import PDStateCost.Conjecture
 
 /-!
 # Axiom audit
@@ -6,9 +6,9 @@ import PDStateCost.Main
 `#assert_standard_axioms foo` walks the transitive dependencies of `foo` with
 `Lean.collectAxioms` and fails the build if any axiom other than `propext`, `Classical.choice`
 and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the
-theorems below use only Lean's three standard axioms. The statements are
+theorems below use only Lean's three standard axioms. The statements are `PDStateCost.Conjecture`,
 `PDStateCost.UpperBound` and `PDStateCost.Lam4Bound` in `PDStateCost/Statement.lean`; their proofs
-are `PDStateCost.upper_bound` and `PDStateCost.lam4_bound`.
+are `PDStateCost.conjecture`, `PDStateCost.upper_bound` and `PDStateCost.lam4_bound`.
 -/
 
 section AxiomAudit
@@ -40,3 +40,9 @@ end AxiomAudit
 #assert_standard_axioms PDStateCost.upper_bound_aux
 #assert_standard_axioms PDStateCost.upper_bound
 #assert_standard_axioms PDStateCost.lam4_bound
+#assert_standard_axioms PDStateCost.potential_bound
+#assert_standard_axioms PDStateCost.alt_NE
+#assert_standard_axioms PDStateCost.pw_NE
+#assert_standard_axioms PDStateCost.no_RR
+#assert_standard_axioms PDStateCost.prop4
+#assert_standard_axioms PDStateCost.conjecture
