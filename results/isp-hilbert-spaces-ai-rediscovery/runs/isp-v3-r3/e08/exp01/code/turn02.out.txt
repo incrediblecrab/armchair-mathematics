@@ -1,0 +1,132 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ContinuousLinearMap.compL.{u_1, u_6, u_11, u_15} (𝕜 : Type u_1) (E' : Type u_6) (Fₗ' : Type u_11) (Gₗ' : Type u_15)
+  [NontriviallyNormedField 𝕜] [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup Fₗ'] [Module 𝕜 Fₗ']
+  [TopologicalSpace Fₗ'] [IsNormableSpace 𝕜 Fₗ'] [AddCommGroup Gₗ'] [Module 𝕜 Gₗ'] [TopologicalSpace Gₗ']
+  [IsNormableSpace 𝕜 Gₗ'] [IsNormableSpace 𝕜 E'] [IsTopologicalAddGroup Gₗ'] [IsTopologicalAddGroup Fₗ'] :
+  (Fₗ' →L[𝕜] Gₗ') →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜] E' →L[𝕜] Gₗ'
+ContinuousLinearMap.opNorm_comp_le.{u_1, u_2, u_3, u_4, u_5, u_7} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3}
+  {E : Type u_4} {F : Type u_5} {G : Type u_7} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+  [SeminormedAddCommGroup G] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}
+  [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomIsometric σ₁₂] [RingHomIsometric σ₂₃] (h : F →SL[σ₂₃] G) (f : E →SL[σ₁₂] F) :
+  ‖h ∘SL f‖ ≤ ‖h‖ * ‖f‖
+ContinuousLinearMap.map_tsum.{u_4, u_6, u_7, u_8, u_9} {ι : Type u_4} {R : Type u_6} {R₂ : Type u_7} {M : Type u_8}
+  {M₂ : Type u_9} [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂]
+  [TopologicalSpace M] [TopologicalSpace M₂] {σ : R →+* R₂} {L : SummationFilter ι} [T2Space M₂] [L.NeBot] {f : ι → M}
+  (φ : M →SL[σ] M₂) (hf : Summable f L) : φ (∑'[L] (z : ι), f z) = ∑'[L] (z : ι), φ (f z)
+() : Unit
+Submitted.lean:935:19: warning: Unused tactic linter: `exact @Summable.tsum_fiberwise` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Summable.tsum_prod : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommGroup α] [inst_1 : UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {f : β × γ → α},
+  Summable f → ∑' (p : β × γ), f p = ∑' (b : β) (c : γ), f (b, c)
+Submitted.lean:936:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:936:47: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+() : Unit
+Submitted.lean:937:19: warning: Unused tactic linter: `exact @Summable.prod_mul` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@summable_prod_of_nonneg : ∀ {α : Type u_1} {β : Type u_2} {f : α × β → ℝ},
+  0 ≤ f → (Summable f ↔ (∀ (x : α), Summable fun y => f (x, y)) ∧ Summable fun x => ∑' (y : β), f (x, y))
+Submitted.lean:938:52: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:938:52: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@summable_mul_of_summable_norm : ∀ {R : Type u_1} {ι : Type u_2} {ι' : Type u_3} [inst : NormedRing R] [CompleteSpace R]
+  {f : ι → R} {g : ι' → R}, (Summable fun x => ‖f x‖) → (Summable fun x => ‖g x‖) → Summable fun x => f x.1 * g x.2
+Submitted.lean:939:58: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:939:58: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ContractingWith.exists_fixedPoint : ∀ {α : Type u_1} [inst : EMetricSpace α] {K : NNReal} {f : α → α}
+  [CompleteSpace α],
+  ContractingWith K f →
+    ∀ (x : α),
+      edist x (f x) ≠ ⊤ →
+        ∃ y,
+          Function.IsFixedPt f y ∧
+            Tendsto (fun n => f^[n] x) atTop (𝓝 y) ∧ ∀ (n : ℕ), edist (f^[n] x) y ≤ edist x (f x) * ↑K ^ n / (1 - ↑K)
+Submitted.lean:940:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:940:62: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ContractingWith.fixedPoint_isFixedPt : ∀ {α : Type u_1} [inst : MetricSpace α] {K : NNReal} {f : α → α}
+  (hf : ContractingWith K f) [inst_1 : Nonempty α] [inst_2 : CompleteSpace α],
+  Function.IsFixedPt f (ContractingWith.fixedPoint f hf)
+Submitted.lean:941:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:941:65: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ContractingWith.exists_fixedPoint' : ∀ {α : Type u_1} [inst : EMetricSpace α] {K : NNReal} {f : α → α} {s : Set α},
+  IsComplete s →
+    ∀ (hsf : Set.MapsTo f s s),
+      ContractingWith K (Set.MapsTo.restrict f s s hsf) →
+        ∀ {x : α},
+          x ∈ s →
+            edist x (f x) ≠ ⊤ →
+              ∃ y ∈ s,
+                Function.IsFixedPt f y ∧
+                  Tendsto (fun n => f^[n] x) atTop (𝓝 y) ∧
+                    ∀ (n : ℕ), edist (f^[n] x) y ≤ edist x (f x) * ↑K ^ n / (1 - ↑K)
+Submitted.lean:942:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:942:63: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@LipschitzWith.of_dist_le_mul : ∀ {α : Type u_1} {β : Type u_2} [inst : PseudoMetricSpace α]
+  [inst_1 : PseudoMetricSpace β] {K : NNReal} {f : α → β},
+  (∀ (x y : α), dist (f x) (f y) ≤ ↑K * dist x y) → LipschitzWith K f
+Submitted.lean:943:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:943:57: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 0]

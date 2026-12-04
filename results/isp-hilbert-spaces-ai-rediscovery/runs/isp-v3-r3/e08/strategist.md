@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Prove P by correcting a rank-one invariance defect. The almost-invariant half-space theorem gives a splitting H = M ⊕ N into closed infinite-dimensional summands in which T has blocks [A E; C D] with rank C ≤ 1. Seek an invariant graph over M rather than an invariant subspace inside M.",
+    "why": "The graph of X : M → N is invariant exactly when L(X) = C − XEX, where L(X) = XA − DX. Any bounded solution gives a closed, nonzero, proper subspace. This turns the choice of a noncyclic vector into a choice of splitting and a correction equation.",
+    "compute": "Formalize the graph criterion and a quantitative correction lemma: if L has a bounded right inverse R and 4‖R‖²‖E‖‖C‖ < 1, then X ↦ R(C − XEX) is a contraction on the closed ball of radius 2‖R‖‖C‖. For overlapping block spectra, test the weaker recursion L(X₁) = C and L(Xₙ) = −∑ᵢ₌₁ⁿ⁻¹ XᵢEXₙ₋ᵢ; summable solution norms suffice without a global right inverse.",
+    "progress_signal": "A Lean lemma producing the required submodule from a summable correction sequence, with the contraction bound as a checkable sufficient condition. The unresolved universal step is choosing a splitting for which corrections converge; small ‖C‖ alone does not imply it."
+  },
+  {
+    "idea": "Construct a candidate for not-P on ℓ²: T = D + uv*, where D lists the midpoints of the mₖ × mₖ grids of the complex unit square, mₖ = 2^(k²+2), k ≥ 1. On grid k set (uₙ,vₙ) = (aₖ,aₖ/mₖ²), aₖ = 1/(k mₖ), swapping the entries on odd grids.",
+    "why": "The alternating weights are designed to exclude eigenvectors of both T and T* throughout the square while keeping the rank-one resolvent denominator nonzero outside. More importantly, this model gives an exact test for every nonzero vector to be cyclic, not just the coordinate vectors.",
+    "compute": "First count grid points in dyadic annuli: on a grid carrying the larger weight, ∑ₙ aₖ²/|z−dₙ|² is bounded below by a constant times log(mₖ)/k² for z in the square off the grid sites. At a site use distinctness of the diagonal entries and uₙvₙ ≠ 0. Outside the square, |∑ₙ uₙvₙ/(z−dₙ)| ≤ ∑ₖ 2/(k²mₖ) < 1. Then write Fₐᵦ(z) = ∑ₙ aₙ conj(bₙ)/(z−dₙ) and test whether (1−Fᵤᵥ)Fₓᵧ + FₓᵥFᵤᵧ can vanish identically near infinity for nonzero x,y.",
+    "progress_signal": "The grid bounds would certify empty point spectrum on both sides. The scalar identity is the decisive next test: one nonzero pair satisfying it rejects the candidate; proving none exists gives not-P. A cheap first rejection test is x = u, since its T-orbit span equals its D-orbit span."
+  },
+  {
+    "idea": "Transfer a Banach-space counterexample to Hilbert space by searching for a Hilbert norm on which one polynomial in the operator still detects vectors. Start with a separable complex Banach-space operator S for which every nonzero vector is cyclic, and choose p with p(S) ≠ 0.",
+    "why": "Seek a positive form G satisfying ‖p(S)x‖² ≤ G(x,x) ≤ C²‖x‖² and G(Sx,Sx) ≤ L²G(x,x). In the G-completion, p(S) extends to a map back to the Banach space. Quotient by its kernel. The resulting Hilbert operator T has intertwiners J into Hilbert space and B back, with J injective and dense-range, B injective, and JB = p(T). For h ≠ 0, Bh is cyclic for S, so JBh is cyclic for T. Since JBh = p(T)h, h itself is cyclic.",
+    "compute": "Prove the intertwiner implication in Lean first. Separately, fix p,C,L and test the three inequalities as finite positive-semidefinite Gram constraints on an increasing rational S-stable core, including Sx in each test that uses x. Use a non-Schur Banach example: on ℓ¹ the proposed factorization would make p(S) compact, which already rules it out.",
+    "progress_signal": "The transfer lemma isolates exactly what protects cyclicity for new vectors introduced by completion. A finite infeasibility certificate rejects specific p,C,L; feasibility for every finite subsystem with the same constants yields a global form by compactness. A few feasible truncations alone do not give a counterexample."
+  }
+]

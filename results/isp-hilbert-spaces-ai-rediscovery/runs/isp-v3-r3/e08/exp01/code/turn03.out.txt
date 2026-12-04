@@ -1,0 +1,158 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:896:66: error: failed to prove positivity/nonnegativity/nonzeroness
+Submitted.lean:896:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:858:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+@Equiv.sigmaFiberEquiv : {α : Type u_1} → {β : Type u_2} → (f : α → β) → (y : β) × { x // f x = y } ≃ α
+Submitted.lean:935:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:935:50: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Equiv.summable_iff : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid α]
+  [inst_1 : TopologicalSpace α] {f : β → α} (e : γ ≃ β), Summable (f ∘ ⇑e) ↔ Summable f
+Submitted.lean:936:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:936:47: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Equiv.tsum_eq : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : AddCommMonoid α] [inst_1 : TopologicalSpace α]
+  (e : γ ≃ β) (f : β → α), ∑' (c : γ), f (e c) = ∑' (b : β), f b
+Submitted.lean:937:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:937:42: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Summable.tsum_sigma : ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommGroup α] [inst_1 : UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {γ : β → Type u_3} {f : (b : β) × γ b → α},
+  Summable f → ∑' (p : (b : β) × γ b), f p = ∑' (b : β) (c : γ b), f ⟨b, c⟩
+Submitted.lean:938:48: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:938:48: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@HasSum.sigma : ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommMonoid α] [inst_1 : TopologicalSpace α] [ContinuousAdd α]
+  [RegularSpace α] {γ : β → Type u_3} {f : (b : β) × γ b → α} {g : β → α} {a : α},
+  HasSum f a → (∀ (b : β), HasSum (fun c => f ⟨b, c⟩) (g b)) → HasSum g a
+Submitted.lean:939:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:939:41: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@tsum_fiberwise : ∀ {α : Type u_1} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+  [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {ι' : Type u_2} [ContinuousAdd α] [T3Space α] {ι'' : Type u_3}
+  (f : ι' → α) (g : ι' → ι''), ∑' (x : ι'') (b : ↑(g ⁻¹' {x})), f ↑b = ∑' (i : ι'), f i
+Submitted.lean:940:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:940:43: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+() : Unit
+Submitted.lean:941:19: warning: Unused tactic linter: `exact @Finset.Nat.sigmaAntidiagonalEquivProd` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:941:66: warning: Unused tactic linter: `exact @Nat.sigmaAntidiagonalEquivProd` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+() : Unit
+Submitted.lean:942:19: warning: Unused tactic linter: `exact @Finset.Nat.mem_antidiagonal` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Finset.tsum_subtype : ∀ {α : Type u_1} {β : Type u_2} [inst : AddCommMonoid α] [inst_1 : TopologicalSpace α]
+  (s : Finset β) (f : β → α) (L : optParam (SummationFilter ↥s) (SummationFilter.unconditional ↥s)) [L.LeAtTop],
+  ∑'[L] (x : ↥s), f ↑x = ∑ x ∈ s, f x
+Submitted.lean:943:48: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:943:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:943:48: warning: Unused tactic linter: `exact @Finset.sum_attach` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:943:75: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Summable.of_norm : ∀ {ι : Type u_1} {E : Type u_2} [inst : SeminormedAddCommGroup E] [CompleteSpace E] {f : ι → E},
+  (Summable fun a => ‖f a‖) → Summable f
+Submitted.lean:944:45: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:944:45: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ContinuousLinearMap.summable : ∀ {ι : Type u_1} {R : Type u_2} {R₂ : Type u_3} {M : Type u_4} {M₂ : Type u_5}
+  [inst : Semiring R] [inst_1 : Semiring R₂] [inst_2 : AddCommMonoid M] [inst_3 : Module R M]
+  [inst_4 : AddCommMonoid M₂] [inst_5 : Module R₂ M₂] [inst_6 : TopologicalSpace M] [inst_7 : TopologicalSpace M₂]
+  {σ : R →+* R₂} {L : SummationFilter ι} {f : ι → M} (φ : M →SL[σ] M₂), Summable f L → Summable (fun b => φ (f b)) L
+Submitted.lean:945:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:945:57: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Summable.mapL : ∀ {ι : Type u_1} {R : Type u_2} {R₂ : Type u_3} {M : Type u_4} {M₂ : Type u_5} [inst : Semiring R]
+  [inst_1 : Semiring R₂] [inst_2 : AddCommMonoid M] [inst_3 : Module R M] [inst_4 : AddCommMonoid M₂]
+  [inst_5 : Module R₂ M₂] [inst_6 : TopologicalSpace M] [inst_7 : TopologicalSpace M₂] {σ : R →+* R₂}
+  {L : SummationFilter ι} {f : ι → M} (φ : M →SL[σ] M₂), Summable f L → Summable (fun b => φ (f b)) L
+Submitted.lean:946:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:946:42: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@Summable.tsum_eq_zero_add : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : TopologicalSpace G]
+  [IsTopologicalAddGroup G] [T2Space G] {f : ℕ → G}, Summable f → ∑' (b : ℕ), f b = f 0 + ∑' (b : ℕ), f (b + 1)
+Submitted.lean:947:54: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:947:54: warning: Unused tactic linter: `exact ()` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

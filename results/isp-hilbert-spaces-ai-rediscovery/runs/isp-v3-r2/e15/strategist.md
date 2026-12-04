@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Prove P by factoring the characteristic function of a strict contraction, rather than by finding polynomial gaps. Scale T to a strict contraction C and form Θ(z) = −C + z D_{C*}(I−zC*)⁻¹D_C, where D_C = (I−C*C)^(1/2). Seek two nonconstant operator-valued inner factors Θ = ΦΨ.",
+    "why": "The Sz.-Nagy–Foiaș model identifies C with the compressed shift on K_Θ = H² ⊖ ΘH². A factorization gives K_Θ = K_Φ ⊕ ΦK_Ψ, with ΦK_Ψ a nonzero proper invariant subspace. This route applies to every T after scaling; it does not require an eigenvalue or a scalar zero of Θ.",
+    "compute": "Search for Ψ with unitary boundary values by imposing Σ_{j≥0} Θ_j Ψ_{j+k}* = 0 for each k ≥ 1. These are exactly the negative Fourier coefficients of ΘΨ*, whose vanishing makes Φ = ΘΨ* analytic. First verify the full identities for C = rM_ζ on L² of the circle, 0 < r < 1: take Ψ equal to Θ on one semicircle of the spectral variable ζ and to I on the other. Then test a nonnormal upper-triangular coupling of two copies, where the factors cannot simply be read off from the same reducing projection.",
+    "progress_signal": "Certify both factors are nonconstant and all negative coefficients vanish, using an identity rather than a Fourier cutoff. The semicircle case is an exact eigenvalue-free benchmark; the open step for P is producing a divisor for arbitrary C."
+  },
+  {
+    "idea": "Aim for not-P with a new explicit operator on ℓ²: a forward shift with factorial blocks and a single feedback row. Put N_j = j(j+1)/2 and a_(N_j+k) = 1/(N_j! k!) for 0 ≤ k < N_(j+1)−N_j. Set F e_n = (a_(n+1)/a_n)e_(n+1), b(e_n) = −1/((n+1)! a_n), and T = F + e₀ b.",
+    "why": "The coefficients give independently checkable safeguards: |b(e_n)| ≤ 1/(n+1), ‖F^m‖ ≤ 2^m/m!, and 1−z b(I−zF)⁻¹e₀ = exp(z). Thus T is bounded and quasinilpotent. It is injective, and the adjoint kernel recurrence at n = N_j−1 forces y_(N_j) = y₀ for every j ≥ 1, so its range is dense. No power is compact: arbitrarily late block starts retain ‖F^m e_(N_j)‖ = 1/m!, and T^m−F^m has finite rank.",
+    "compute": "After verifying those identities, set R(z) = (I−zF)⁻¹. For a vector x and continuous linear functional ℓ, the exact orbit-annihilation test is exp(z) ℓ(R(z)x) + z ℓ(R(z)e₀) b(R(z)x) ≡ 0. Start with the genuinely infinite-support vector x = Σ_j e_(N_j)/(j+1); use the factorial block formulas to derive coefficient equations for ℓ. Finite-support x are not a useful test: they are already cyclic because e₀ is cyclic and every nonzero polynomial in T has dense range.",
+    "progress_signal": "A nonzero bounded ℓ satisfying the entire identity for one nonzero x rules out this candidate. Proving uniqueness ℓ = 0 for restart-supported x would clear a new infinite-support case; only uniqueness for every nonzero x would prove not-P."
+  },
+  {
+    "idea": "Test the logged ternary W for an invariant graph by seeking a bounded cube root of its tail operator. In the first-digit decomposition write W(x₀,x₁,x₂) = (Vx₂,a₀x₀,−a₀x₁). Seek R with R³ = −a₀²V.",
+    "why": "There is an exact payoff: L v = (R²v,a₀Rv,−a₀²v) satisfies WL = LR. Its last coordinate makes its range closed, nonzero and proper. A root would therefore disqualify W without estimating the boundary-series residual or controlling a polynomial decoder.",
+    "compute": "First eliminate weighted-composition roots: their underlying measurable map σ would satisfy σ³ = translation by one on ℤ₃, up to the sign convention for V. Commutation with that ergodic translation forces σ(a)−a to be constant almost everywhere, whereas 3b = ±1 has no solution in ℤ₃. Then test non-composition roots on 3^h cyclic matrices with a small nonzero wrap. Their simple spectra allow explicit enumeration of cube-root branches at the first levels.",
+    "progress_signal": "The graph implication and the measurable-root obstruction are immediate proof targets. For a positive root certificate, require uniformly bounded branches that are strongly Cauchy on every fixed cylinder vector and whose cubes converge there to −a₀²V. Weak convergence of the roots alone does not pass the cubic identity."
+  }
+]

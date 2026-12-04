@@ -1,0 +1,103 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:864:34: error: Application type mismatch: The argument
+  n
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.185
+of sort `Prop` in the application
+  Finset.antidiagonal n
+Submitted.lean:864:40: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `1`
+Submitted.lean:864:61: error: Invalid projection: Type of
+  p
+is not known; cannot resolve projection `2`
+Submitted.lean:872:45: error: Application type mismatch: The argument
+  n
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.534
+of sort `Prop` in the application
+  Finset.antidiagonal n
+Submitted.lean:866:51: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:961:8: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_right (LT.lt.le hsmall) (mul_nonneg (norm_nonneg R) (norm_nonneg C))) ?m.963
+has type
+  4 * ‖R‖ ^ 2 * ‖E‖ * ‖C‖ * (‖R‖ * ‖C‖) + ?m.963 ≤ 1 * (‖R‖ * ‖C‖) + ?m.963
+but is expected to have type
+  ‖R‖ * ‖C‖ + 4 * ‖R‖ ^ 2 * ‖E‖ * ‖C‖ * (‖R‖ * ‖C‖) ≤ ‖R‖ * ‖C‖ + 1 * (‖R‖ * ‖C‖)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:988:39: error: unsolved goals
+M N : Type
+inst✝⁴ : NormedAddCommGroup M
+inst✝³ : NormedSpace ℂ M
+inst✝² : NormedAddCommGroup N
+inst✝¹ : NormedSpace ℂ N
+inst✝ : CompleteSpace N
+A : M →L[ℂ] M
+E : N →L[ℂ] M
+C : M →L[ℂ] N
+D : N →L[ℂ] N
+R : (M →L[ℂ] N) →L[ℂ] M →L[ℂ] N
+hR : ∀ (Z : M →L[ℂ] N), R Z ∘SL A - D ∘SL R Z = Z
+hsmall : 4 * ‖R‖ ^ 2 * ‖E‖ * ‖C‖ < 1
+ρ : ℝ := 2 * ‖R‖ * ‖C‖
+K : NNReal := ⟨4 * ‖R‖ ^ 2 * ‖E‖ * ‖C‖, ⋯⟩
+Q : (M →L[ℂ] N) → (M →L[ℂ] N) → M →L[ℂ] N := fun X Y => X ∘SL E ∘SL Y
+F : (M →L[ℂ] N) → M →L[ℂ] N := fun X => R (C - Q X X)
+s : Set (M →L[ℂ] N) := Metric.closedBall 0 ρ
+hρ : 0 ≤ ρ
+mem : ∀ (X : M →L[ℂ] N), X ∈ s ↔ ‖X‖ ≤ ρ
+hQ : ∀ (X Y : M →L[ℂ] N), ‖Q X Y‖ ≤ ‖X‖ * (‖E‖ * ‖Y‖)
+hd : ∀ (X Y : M →L[ℂ] N), Q X X - Q Y Y = Q (X - Y) X + Q Y (X - Y)
+hball : Set.MapsTo F s s
+x y : ↑s
+hx : ‖↑x‖ ≤ ρ
+hy : ‖↑y‖ ≤ ρ
+heq : F ↑x - F ↑y = -R (Q ↑x ↑x - Q ↑y ↑y)
+⊢ ‖R‖ ^ 2 * ‖↑x - ↑y‖ * ‖E‖ * ‖C‖ * 4 = ‖↑x - ↑y‖ * ↑⟨‖R‖ ^ 2 * ‖E‖ * ‖C‖ * 4, ⋯⟩
+[exit 1]
