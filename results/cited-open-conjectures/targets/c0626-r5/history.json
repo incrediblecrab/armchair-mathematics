@@ -54,5 +54,19 @@
   "reason": "Test tier (10,7) at scale 16 before enumerating lifts modulo 8. Its multiplicity ceilings total 644, only nine above 635. Since every ceiling is 15 modulo 16, all 1,800 placements have exactly the same 16-term packet capacities: seven 3s, three 2s and two 1s.",
   "confirmed": false,
   "sandbox_runs": 85
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The remaining 675 placements in tier (10,8) can reuse the (10,7) screen. At scale 16, lowering any one of the eight high capacities from 3 to 2 gives a previously tested (10,7) box. An avoiding assignment must survive all eight demotions, with the same active light labels.",
+  "confirmed": false,
+  "sandbox_runs": 95
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "The suggested C\u2083\u2078 target cannot fail: D(C\u2083\u2078\u2295C\u2089)=25, so lifting each term to (g,1) finds a zero-sum of length 9 or 18 among any 25 terms. If it finds 9, remove those terms from the original 34 and repeat on the remaining 25. Either outcome gives 18. Instead test C\u2083\u2077, where D=15 and a 29-term sequence avoiding length 15 would refute the conjecture at k=5.",
+  "confirmed": false,
+  "sandbox_runs": 100
  }
 ]

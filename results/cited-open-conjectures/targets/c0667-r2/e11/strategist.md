@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At n=26, test every tree with a perfect matching and maximum degree at least four.",
+    "why": "Two distant fans can support nearly equal leading eigenvalues without any vertex having two leaf neighbors. Contracting the matching exposes both fans and makes this entire class searchable, rather than sampling pairs of rooted ends. The subcubic census does not settle it.",
+    "compute": "Take each of the 1,301 unlabelled trees on 13 vertices and orient its 12 edges. Replace vertex i by a matched pair b_i,w_i and each arrow i→j by edge b_i,w_j. This covers the class: a tree's perfect matching is unique, and its bipartition recovers the arrows. There are at most 5,328,896 orientations before symmetry reduction. For arrow matrix N, the positive adjacency eigenvalues are the singular values of I+N. Reject quickly when exact inertia of (I+N)(I+N)^T counts one eigenvalue above both t² and (t+1/16384)² for a positive dyadic t, with neither endpoint a root. Isolate both leading eigenvalues for the survivors.",
+    "progress_signal": "A winning orientation gives an explicit 26-vertex tree; certify its gap upper bound below the gap lower bounds for all k=0,…,12. Otherwise the run excludes the entire perfect-matching class at the first open order."
+  },
+  {
+    "idea": "Look for nonisomorphic terminal caps with different root responses but exactly the same bound-state energy on a semi-infinite handle.",
+    "why": "Equality of the isolated finite-cap radii is not the relevant resonance for a long connector. Two caps can instead match exactly after adding the infinite handle, yet have different port masses. This tests an algebraic mechanism missed by ranking finite joins by approximate detuning.",
+    "compute": "Enumerate rooted caps (H,u) of orders 4–11 with root degree at least two, so shifting the port along a bare handle cannot manufacture a match. Put x=q+1/q and factor q^|H|[χ_H(x)−qχ_{H−u}(x)] once per cap. Index by irreducible factor and isolated real root 0<q<1. Pair caps sharing that root only if x exceeds both cap radii and their normalized responses χ_H/χ_{H−u} have different derivatives at x. Join their ports by each path length L≥1 giving 26≤|H₁|+|H₂|+L−1≤46. Use the path recurrence and exact inertia on the finite join, not the limiting energy, to compare gaps.",
+    "progress_signal": "An empty factor bucket search excludes this exact-resonance mechanism through cap order 11. For a populated bucket, the decisive output is two rooted cap codes, L, and a finite-tree gap interval strictly below every same-order comet interval; a shared algebraic energy alone is not a counterexample."
+  },
+  {
+    "idea": "At n=170–174, target minimizers with λ₂>4 and total defect E=4, the first defect not covered by Theorem 6.7.",
+    "why": "The existing evidence favors the conjecture. The specific loophole worth testing is whether four defect vertices can raise the decay rate enough to pay for a shorter handle. The aggregate bound allows the squared radius to approach the top of a floor bin, but at least one selected component has E_i≤2 and constrains where in that bin the radius can actually lie.",
+    "compute": "Let U be a dyadic upper bound for g(C(22,n−44)). On the side with E_i≤2, the single-component degree-locking argument in Theorem 6.7 gives N=floor(r_i²)=deg(w_i); it does not require the other side to be thin. There are then at most three distance-two vertices and the residual squared norm is below Φ(2)<5. Lemma 4.4 gives r_i²<N+3/(N−5). Thus any challenger must have N≤R²<N+3/(N−5)+28U, since R≤√173<14. Test (6.7) only on these narrow intervals, using β≥R−U, E=4, and splitting at crossings of floor((R−U)²) for the other side. Dyadic interval arithmetic suffices.",
+    "progress_signal": "If every interval gives g>U, the entire λ₂>4, E=4 slice is excluded at those orders, including asymmetric defect allocations and unused center branches. A surviving interval identifies a specific hub degree and defect budget for reconstruction; it is not itself a witness."
+  }
+]

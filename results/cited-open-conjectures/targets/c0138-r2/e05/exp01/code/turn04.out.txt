@@ -1,0 +1,19 @@
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /tmp/tmpy9rj4991/small.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h: In instantiation of ‘void std::generate(_FIter, _FIter, _Generator) [with _FIter = int; _Generator = int]’:
+/tmp/tmpy9rj4991/small.cpp:94:26:   required from here
+   94 |         if(u==1) generate(r,0,1);
+      |                  ~~~~~~~~^~~~~~~
+/usr/include/c++/15/bits/stl_algo.h:4400:9: error: invalid type argument of unary ‘*’ (have ‘int’)
+ 4400 |         *__first = __gen();
+      |         ^~~~~~~~
+/usr/include/c++/15/bits/stl_algo.h:4400:25: error: ‘__gen’ cannot be used as a function
+ 4400 |         *__first = __gen();
+      |                    ~~~~~^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 115, in <module>
+    run(["g++","-std=c++17","-O3",str(path/"small.cpp"),"-o",str(path/"small")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O3', '/tmp/tmpy9rj4991/small.cpp', '-o', '/tmp/tmpy9rj4991/small']' returned non-zero exit status 1.
+[exit 1]

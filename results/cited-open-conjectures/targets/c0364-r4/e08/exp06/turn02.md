@@ -1,0 +1,6 @@
+REPORT:
+**Both transposed Pieri families have \(H(2)=6\) for every pair of nonnegative integer generator multiplicities.** The proposed seventh hive does not exist, even for unequal multiplicities. At multiplicities \((1,1)\), exhaustive LR-tableau counts gave \(H(1)=3\) for both supports.
+
+The rank-14 search imposed only the rhombi tight at the sum of the two repeated-generator hives: 243 of 273 rhombi for \(\{342,665\}\), and 251 for \(\{353,665\}\). Using exactly verified rational dual bounds and exhaustive integer branching, each search found the same six offsets \(X\) of boundary \(RB\). Their coordinate pairs \((X(2,4)-24,X(2,8)-32)\) distinguish them: \((0,0),(0,1),(0,2),(1,1),(1,2),(2,2)\).
+
+All six offsets already satisfy every rhombus inequality before translation. Thus adding \(aW_1+bW_2\), where \(W_i\) is the repeated-generator hive, gives six doubled hives for any \(a,b\ge0\). Conversely, subtracting that sum from any doubled hive preserves every common tight-rhombus inequality, so it must return one of the six enumerated offsets. This rules out the proposed obstruction without a parameter cutoff. The result agrees with the triangular law at \(M=2\); it does not decide later scales.

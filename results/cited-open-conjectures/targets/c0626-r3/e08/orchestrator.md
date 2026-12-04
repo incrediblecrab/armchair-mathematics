@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The reported six-pair code obstruction reduces an unrestricted search in the neighboring group C₄²⊕C₂⁵ to just three parity profiles: (6,6,6,6), (7,7,7,3), and (7,7,5,5).",
+  "hypothesis": {
+    "idea": "Test whether G=C₄²⊕C₂⁵ admits a 23-term sequence missing length 12. Here D(G)=12 and k₀=3, so such a sequence is a counterexample at the first required multiplier.",
+    "why": "Append the negative total. The resulting 24 terms still miss 12 and, by the same D(G⊕C₄)=15 extraction and complementation argument, miss 4 and 20. The four fibre sizes modulo H=G[2] have the same parity. Translate a largest fibre to H. If the sizes are even and the largest is at least 8, form eight same-fibre pairs covering everything outside H. If odd and the largest is at least 9, group one term from each other fibre into a triple, then form six pairs covering the remaining terms outside H. In both cases the 16 block sums lie in H=C₂⁷. Checking their sum and expanded length parity gives a kernel of dimension at least eight containing all-ones, contradicting the six-pair obstruction. Only the three stated profiles remain.",
+    "compute": "For (6,6,6,6) use nine pairs and six singles; for each odd profile use one triple, seven pairs and seven singles. Each folding has 15 blocks, so its kernel has dimension at least seven and the six-pair bound makes it exactly seven. Enumerate these kernels: the rank-four polar bound gives a four-dimensional seed through all-ones with weights divisible by eight, requiring only 2⁷ Walsh sign patterns before assigning blocks and testing three-dimensional quotient extensions. For each survivor, impose its dependencies on the original 24 labels and separate assignments by actual 4- or 12-sum witnesses. If an assignment survives, delete one term and report the 23 labels and the exact indexed count F(12,0)=0."
+  }
+}
