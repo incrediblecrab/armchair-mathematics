@@ -1,0 +1,133 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:232:53: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:233:53: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:244:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:244:4: error: Type mismatch: After simplification, term
+  hc p
+ has type
+  @Eq Bool (if True then !z p else z p) (decide (p.1 = c))
+but is expected to have type
+  @Eq Bool (!z p) (decide (p.1 = c))
+Submitted.lean:246:16: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:444:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:393:26: warning: This simp argument is unused:
+  Prod.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [loc, h, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:482:4: error: 'change' tactic failed, pattern
+  X.f (dec ?m.125) = false
+is not definitionally equal to target
+  (G fun x => false) = false
+Submitted.lean:512:8: error: Type mismatch: After simplification, term
+  Fintype.card_le_of_injective H inj
+ has type
+  @Fintype.card { a // k ∈ blocks a }
+      (@Subtype.fintype (X.A × Y.A) (fun a => k ∈ blocks a)
+        (fun a => @Finset.decidableMem (Sigma J) (fun a b => a.instDecidableEqSigma b) k (blocks a))
+        (instFintypeProd X.A Y.A)) ≤
+    Fintype.card { a // k.fst ∈ X.B a } * Fintype.card { b // k.snd ∈ Y.B b }
+but is expected to have type
+  @Fintype.card { a // k ∈ blocks a }
+      (@Subtype.fintype (X.A × Y.A) (fun a => k ∈ blocks a)
+        (fun a => @Finset.decidableMem (Sigma J) (fun a b => Classical.propDecidable (a = b)) k (blocks a))
+        inferInstance) ≤
+    Fintype.card { a // k.fst ∈ X.B a } * Fintype.card { b // k.snd ∈ Y.B b }
+Submitted.lean:588:20: error: Application type mismatch: The argument
+  Finset.mem_univ z
+has type
+  z ∈
+    @Finset.univ (Fin (Fintype.card I) → Bool)
+      (@Pi.instFintype (Fin (Fintype.card I)) (fun x => Bool) (instDecidableEqFin (Fintype.card I))
+        (Fin.fintype (Fintype.card I)) fun a => Bool.fintype)
+but is expected to have type
+  z ∈
+    @Finset.univ (Fin (Fintype.card I) → Bool)
+      (@Pi.instFintype (Fin (Fintype.card I)) (fun a => Bool) (fun a b => Classical.propDecidable (a = b))
+        (Fin.fintype (Fintype.card I)) fun a => Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ z)
+Submitted.lean:624:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:634:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:635:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:647:27: error: Application type mismatch: The argument
+  Equiv.injective b.symm he
+has type
+  ⟨↑(a x), ⋯⟩ = ⟨↑(a y), ⋯⟩
+but is expected to have type
+  a x = a y
+in the application
+  congrArg Fin.val (Equiv.injective b.symm he)
+Submitted.lean:661:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a ≤ blockSensitivity g'
+Error: Application type mismatch: The argument
+  Y
+has type
+  WeightedTable (s ^ (k + 1)) (m ^ (k + 1))
+but is expected to have type
+  WeightedTable (s ^ (k + 1)) _a
+in the application
+  Y.I
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+s m : ℕ
+X : WeightedTable s m
+k : ℕ
+Y : WeightedTable (s ^ (k + 1)) (m ^ (k + 1))
+this✝ : Fintype Y.I := Y.idx
+this : Fintype Y.A := Y.labels
+slot : (i : Y.I) → { a // i ∈ Y.B a } ↪ Fin (Y.w i) × Fin (Y.w i)
+hit : ∀ (a : Y.A), Y.f (flip (fun x => false) (Y.B a)) ≠ Y.f fun x => false
+g : ((i : Y.I) × Fin (Y.w i) × Fin (Y.w i) × Bool → Bool) → Bool
+hs : sensitivity g ≤ 2 * s ^ (k + 1)
+hb : Fintype.card Y.A ≤ blockSensitivityAt g fun x => false
+g' : (Fin (Fintype.card ((i : Y.I) × Fin (Y.w i) × Fin (Y.w i) × Bool)) → Bool) → Bool
+h₁ : sensitivity g' ≤ sensitivity g
+h₂ : (blockSensitivityAt g fun x => false) ≤ blockSensitivity g'
+⊢ m ^ (k + 1) ≤ blockSensitivity g'
+[exit 1]

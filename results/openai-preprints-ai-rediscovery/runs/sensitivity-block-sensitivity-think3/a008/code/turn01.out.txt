@@ -1,0 +1,108 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:234:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:252:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.AffineStarEnvelope.undo`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:257:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.AffineStarEnvelope.swap`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:263:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.AffineStarEnvelope.add_bit`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:297:6: error: Type mismatch: After simplification, term
+  ⟨rfl, hp⟩
+ has type
+  ¬f (flip x {p}) = f x
+but is expected to have type
+  f (flip x ∅) = f x ∧ ¬f (flip (flip x ∅) {p}) = f (flip x ∅)
+Submitted.lean:332:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.AffineStarEnvelope.two_prices`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:396:14: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:396:28: warning: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nsmul_eq_mul, Nat.mul_left_comm, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:400:33: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:400:47: warning: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two, nsmul_eq_mul, Nat.mul_left_comm, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:453:18: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+J : Type
+inst✝ : Fintype J
+f : (I → Bool) → Bool
+x : I → Bool
+B : J → Finset I
+w : I → ℕ
+s : ℕ
+K : Finset (Finset I)
+inside : ∀ (y : I → Bool), mask f y ∈ K
+closed : Closed K
+budget : ∀ a ∈ K, ∑ i ∈ a, w i ≤ s
+load : ∀ (i : I), {j | i ∈ B j}.card ≤ w i ^ 2
+sens : ∀ (j : J), f (flip x (B j)) ≠ f x
+heavy : ¬∃ p ∈ mask f x, s < 2 * w p
+j : J
+A : Finset I
+hAB : A ⊆ B j
+hf : f (flip x A) ≠ f x
+ends : A ⊆ mask f (flip x A)
+none : ¬∃ i ∈ A, 2 * w i ≤ s
+big : ∀ i ∈ A, s < 2 * w i
+e : A = ∅
+⊢ f (flip x ∅) = f x
+Submitted.lean:453:30: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

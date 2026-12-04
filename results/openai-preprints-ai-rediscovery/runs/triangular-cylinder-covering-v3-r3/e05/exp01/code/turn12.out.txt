@@ -1,0 +1,48 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact EuclideanSpace.euclideanHausdorffMeasure_eq_volume (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))
+MeasurableEquiv.finTwoArrow.{u_1} {α : Type u_1} [MeasurableSpace α] : (Fin 2 → α) ≃ᵐ α × α
+MeasurableEquiv.finTwoArrow_apply.{u_1} {α : Type u_1} [MeasurableSpace α] :
+  ⇑MeasurableEquiv.finTwoArrow = fun f => (f 0, f 1)
+MeasureTheory.volume_preserving_finTwoArrow.{u} (α : Type u) [MeasureSpace α] [SigmaFinite volume] :
+  MeasurePreserving (⇑MeasurableEquiv.finTwoArrow) volume volume
+MeasureTheory.measurePreserving_finTwoArrow.{u} {α : Type u} {m : MeasurableSpace α} (μ : Measure α) [SigmaFinite μ] :
+  MeasurePreserving (⇑MeasurableEquiv.finTwoArrow) (Measure.pi fun x => μ) (μ.prod μ)
+MeasureTheory.MeasurePreserving.symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  (e : α ≃ᵐ β) {μa : Measure α} {μb : Measure β} (h : MeasurePreserving (⇑e) μa μb) : MeasurePreserving (⇑e.symm) μb μa
+MeasureTheory.MeasurePreserving.measure_preimage_emb.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb)
+  (hfe : MeasurableEmbedding f) (s : Set β) : μa (f ⁻¹' s) = μb s
+MeasurableEquiv.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {x✝ : MeasurableSpace α} [MeasurableSpace β]
+  {μ : Measure α} (f : α ≃ᵐ β) (s : Set β) : (Measure.map (⇑f) μ) s = μ (⇑f ⁻¹' s)
+MeasureTheory.MeasurableEquiv.measurePreserving_symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] (μ : Measure α) (e : α ≃ᵐ β) : MeasurePreserving (⇑e.symm) (Measure.map (⇑e) μ) μ
+PiLp.volume_preserving_ofLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving WithLp.ofLp volume volume
+Submitted.lean:239:7: error(lean.unknownIdentifier): Unknown constant `PiLp.measurableEquiv`
+Submitted.lean:240:7: error(lean.unknownIdentifier): Unknown constant `MeasurableEquiv.volume_preserving_finTwoArrow`
+Submitted.lean:241:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.finTwoArrow`
+EuclideanSpace.norm_sq_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ ^ 2 = ∑ i, ‖x.ofLp i‖ ^ 2
+EuclideanSpace.real_norm_sq_eq.{u_7} {n : Type u_7} [Fintype n] (x : EuclideanSpace ℝ n) : ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+real_inner_self_eq_norm_sq.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x : F) :
+  inner ℝ x x = ‖x‖ ^ 2
+real_inner_comm.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) :
+  inner ℝ y x = inner ℝ x y
+norm_sub_rev.{u_4} {E : Type u_4} [SeminormedAddGroup E] (a b : E) : ‖a - b‖ = ‖b - a‖
+dist_eq_norm.{u_4} {E : Type u_4} [SeminormedAddCommGroup E] (a b : E) : dist a b = ‖a - b‖
+PiLp.sub_apply.{u_2, u_4} {p : ENNReal} {ι : Type u_2} (β : ι → Type u_4) [(i : ι) → SeminormedAddCommGroup (β i)]
+  (x y : PiLp p β) (i : ι) : (x - y).ofLp i = x.ofLp i - y.ofLp i
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+finrank_euclideanSpace.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι] :
+  Module.finrank 𝕜 (EuclideanSpace 𝕜 ι) = Fintype.card ι
+WithLp.ofLp_toLp.{u_4} (p : ENNReal) {V : Type u_4} (x : V) : (WithLp.toLp p x).ofLp = x
+WithLp.toLp_ofLp.{u_4} (p : ENNReal) {V : Type u_4} (x : WithLp p V) : WithLp.toLp p x.ofLp = x
+Real.sqrt_sq_eq_abs (x : ℝ) : √(x ^ 2) = |x|
+ENNReal.toReal_le_toReal {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a.toReal ≤ b.toReal ↔ a ≤ b
+[exit 1]

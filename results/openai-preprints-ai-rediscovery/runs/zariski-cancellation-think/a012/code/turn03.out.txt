@@ -1,0 +1,35 @@
+Submitted.lean:619:7: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+x : Fin (n + 1) → ℂ
+h : ∀ (a : A), ∃ b, ∑ i, C ((eval x) ((pderiv i) (e (Polynomial.C a)))) * X i = e (Polynomial.C b)
+S : Type := MvPolynomial (Fin (n + 1)) ℂ
+s : S := e Polynomial.X
+D : S → MvPolynomial (Fin (n + 1)) ℂ := fun p => e (Polynomial.derivative (e.symm p))
+hc : ∀ (c : ℂ), D (C c) = 0
+q : S
+p r : MvPolynomial (Fin (n + 1)) ℂ
+⊢ p * e (Polynomial.derivative (e.symm r)) + r * e (Polynomial.derivative (e.symm p)) =
+    e (Polynomial.derivative (e.symm p)) * (AlgHom.id ℂ S) r + e (Polynomial.derivative (e.symm r)) * (AlgHom.id ℂ S) p
+Submitted.lean:639:6: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:601:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:632:51: warning: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, pderiv_X, Pi.single_apply, apply_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

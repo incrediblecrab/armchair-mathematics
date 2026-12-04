@@ -1,0 +1,71 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:286:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:286:64: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:287:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑((W d).card - 1)
+Submitted.lean:321:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  V d
+in the target expression
+  A ⊆ put W l i d
+
+case refine_1
+I K : Type
+inst✝² : Fintype K
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq K
+f : (I → Bool) → Bool
+x : I → Bool
+W : K → Finset I
+pack : Fits f x W
+minimal : Floor K f (∑ k, (W k).card)
+d l : K
+hl : l ≠ d
+i : I
+hi : i ∈ W d
+neutral : f (flip x {i}) = f x
+survive : ∀ (k : K), k ≠ d → k ≠ l → ∃ A ⊆ W k, f (flip (flip x {i}) A) ≠ f (flip x {i})
+V : K → Finset I := put W l i
+y : I → Bool := flip x {i}
+outside : ∀ (k : K), k ≠ d → i ∉ W k
+owns : ∀ (k : K), i ∈ V k ↔ k = l
+other : ∀ (k : K) (z : I), z ≠ i → (z ∈ V k ↔ z ∈ W k)
+dset : V d = (W d).erase i
+lset : V l = insert i (W l)
+same : ∀ (k : K), k ≠ d → k ≠ l → V k = W k
+dis : Pairwise fun j k => Disjoint (V j) (V k)
+delta : ∀ (k : K), ((V k).card + if k = d then 1 else 0) = (W k).card + if k = l then 1 else 0
+total : ∑ k, (V k).card = ∑ k, (W k).card
+de : flip y (V d) = flip x (W d)
+le' : flip y (V l) = flip x (W l)
+fy : f y = f x
+alive : ∀ (k : K), ∃ A ⊆ V k, f (flip y A) ≠ f y
+tight : ∀ (j : K), ∀ A ⊆ V j, f (flip y A) ≠ f y ↔ A = V j
+old : ∀ (j : K), ∀ A ⊆ W j, f (flip x A) ≠ f x ↔ A = W j
+A : Finset I
+h : A ⊆ put W l i d
+⊢ f (flip x A) = f x
+Submitted.lean:286:52: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dset, Finset.card_erase_of_mem hi, if_neg hl.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -166,3 +166,35 @@ theorem thinning_large_core {V : Type*} [DecidableEq V]
   obtain ⟨v, hv⟩ := hn C hCF
   exact Finset.mem_filter.mpr ⟨hCF, fun _ hx => (Finset.mem_sdiff.mp (hsub hx)).1,
     fun h => (Finset.mem_sdiff.mp (hsub hv)).2 (h hv)⟩
+
+-- from e05/library/l00
+namespace Problem.IncidenceAxes
+
+abbrev Layer (A F : Type*) := A × F × F
+
+variable {A F : Type*} [Field F]
+
+def Step (f : A → F) (i : F) (x y : Layer A F) : Prop :=
+  y.2.1 - x.2.1 = i * (f y.1 - f x.1) ∧
+  y.2.2 - x.2.2 = i^2 * (f y.1 - f x.1)
+
+private theorem first_ne (f : A → F) (hf : Function.Injective f) {i : F}
+    {x y : Layer A F} (h : Step f i x y) (hne : x ≠ y) :
+    f y.1 - f x.1 ≠ 0 := by
+  intro hzero
+  have ha : y.1 = x.1 := hf (sub_eq_zero.mp hzero)
+  have hb : y.2.1 = x.2.1 := sub_eq_zero.mp (by simpa only [hzero, mul_zero] using h.1)
+  have hc : y.2.2 = x.2.2 := sub_eq_zero.mp (by simpa only [hzero, mul_zero] using h.2)
+  exact hne (Prod.ext ha.symm (Prod.ext hb.symm hc.symm))
+
+variable {f : A → F}
+
+theorem triangle_axes (hf : Function.Injective f) {i j k : F} {x y z : Layer A F}
+    (h : Step f i x y) (u : Step f j x z) (v : Step f k y z) (hne : x ≠ y) :
+    i = j ∨ i = k := by
+  have he : (i-j) * (i-k) * (f y.1 - f x.1) = 0 := by
+    linear_combination -h.2 + (j+k)*h.1 + u.2 - (j+k)*u.1 - v.2 + (j+k)*v.1
+  have he' := (mul_eq_zero.mp he).resolve_right (first_ne f hf h hne)
+  exact (mul_eq_zero.mp he').imp sub_eq_zero.mp sub_eq_zero.mp
+
+end Problem.IncidenceAxes

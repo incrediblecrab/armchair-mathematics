@@ -1,0 +1,57 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_finrank`
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measureHausdorffMeasure_image`
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Submitted.lean:230:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_image`
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_image`
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquiv`
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquivWithLp`
+PiLp.volume_preserving_toLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:235:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.measure_image`
+Submitted.lean:236:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MeasurePreserving.measure_image_emb`
+Submitted.lean:237:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.measurePreserving`
+LinearIsometryEquiv.measurePreserving.{u_2, u_3} {E : Type u_2} {F : Type u_3} [NormedAddCommGroup F]
+  [InnerProductSpace ℝ F] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (f : E ≃ₗᵢ[ℝ] F) :
+  MeasurePreserving (⇑f) volume volume
+Submitted.lean:239:7: error(lean.unknownIdentifier): Unknown constant `OrthonormalBasis.equivFun`
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+OrthonormalBasis.mk.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] {v : ι → E} (hon : Orthonormal 𝕜 v) (hsp : ⊤ ≤ Submodule.span 𝕜 (range v)) :
+  OrthonormalBasis ι 𝕜 E
+Submitted.lean:242:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.linearIsometry`
+Submitted.lean:243:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.linearIsometryEquiv`
+Submitted.lean:244:7: error(lean.unknownIdentifier): Unknown identifier `Basis.toOrthonormalBasis`
+Submitted.lean:245:7: error(lean.unknownIdentifier): Unknown constant `Submodule.exists_orthonormalBasis`
+Submitted.lean:246:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.finTwoArrow`
+EuclideanSpace.proj.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] (i : ι) : StrongDual 𝕜 (EuclideanSpace 𝕜 ι)
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+EuclideanSpace.inner_single_left.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] [Fintype ι] (i : ι)
+  (a : 𝕜) (v : EuclideanSpace 𝕜 ι) : inner 𝕜 (EuclideanSpace.single i a) v = (starRingEnd 𝕜) a * v.ofLp i
+EuclideanSpace.inner_single_right.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] [Fintype ι]
+  (i : ι) (a : 𝕜) (v : EuclideanSpace 𝕜 ι) :
+  inner 𝕜 v (EuclideanSpace.single i a) = a * (starRingEnd ((fun x => 𝕜) i)) (v.ofLp i)
+Submitted.lean:251:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.of_isOrtho`
+Matrix.toEuclideanLin.{u_3, u_7, u_8} {𝕜 : Type u_3} [RCLike 𝕜] {m : Type u_7} {n : Type u_8} [Fintype n]
+  [DecidableEq n] : Matrix m n 𝕜 ≃ₗ[𝕜] EuclideanSpace 𝕜 n →ₗ[𝕜] EuclideanSpace 𝕜 m
+Matrix.toLpLin.{u_1, u_2, u_4} {m : Type u_1} {n : Type u_2} {R : Type u_4} [Fintype n] [DecidableEq n] [CommRing R]
+  (p q : ENNReal) : Matrix m n R ≃ₗ[R] WithLp p (n → R) →ₗ[R] WithLp q (m → R)
+MeasureTheory.Measure.addHaar_image_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E →ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f '' s) = ENNReal.ofReal |LinearMap.det f| * μ s
+[exit 1]

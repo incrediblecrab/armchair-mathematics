@@ -1,0 +1,21 @@
+Submitted.lean:390:76: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+hf : Degree 4 f
+ha : ∀ (i : I), Active f i
+hcap : ∀ (x : I → Bool), sensitivityAt f x ≤ 4
+hdeg : ∀ (i : I), (nbr f i).card * Fintype.card (I → Bool) ≤ 48 * mass (D i f)
+hface :
+  ∀ (i j k l : I) (e : I → ℕ),
+    (∀ (t : I), Fintype.card (I → Bool) + e t = 8 * mass (D t f)) →
+      [i, j, k, l].Nodup →
+        (∀ (x : I → Bool), mix [i, j, k, l] f x = true) →
+          (near (nbr f) {i, j, k, l})ᶜ.card * Fintype.card (I → Bool) ≤ 2 * ∑ t ∈ {i, j, k, l}, e t
+M : ℕ := Fintype.card (I → Bool)
+e : I → ℕ := fun i => 8 * mass (D i f) - M
+he : ∀ (i : I), M + e i = 8 * mass (D i f)
+x : I → Bool
+hbit : ∀ (b : Bool), b.toNat = if b = true then 1 else 0
+⊢ ↑{x_1 | f (flip x {x_1}) ≠ f x}.card = {x_1 | f (flip x {x_1}) ≠ f x}.card
+[exit 1]

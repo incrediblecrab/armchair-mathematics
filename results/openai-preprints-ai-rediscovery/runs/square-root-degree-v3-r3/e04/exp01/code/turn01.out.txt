@@ -1,0 +1,98 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:257:31: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average, nsmul_eq_mul, hn]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:257:44: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [average, nsmul_eq_mul, ← mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:317:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:321:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:317:71: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:317:75: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:321:72: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:459:4: error: Type mismatch: After simplification, term
+  Finset.sum_le_sum fun i x => hlow i
+ has type
+  ↑n * A ≤ A + ↑n * 34
+but is expected to have type
+  ↑n * (A - 34) ≤ A
+Submitted.lean:465:33: error: linarith failed to find a contradiction
+n : ℕ
+hn : 14 ≤ n
+a b : Fin n → ℤ
+c : Fin n → Fin n → ℤ
+hsym : ∀ (i j : Fin n), c i j = c j i
+hrow : ∀ (i : Fin n), ∑ j ∈ Finset.univ.erase i, c i j = 2 * b i
+hmod : ∀ (i : Fin n), 4 ∣ 2 * a i + b i
+htriple : 3 ∣ ∑ i, b i
+hsz : ∀ (i : Fin n), (Finset.univ.erase i).card = n - 1
+hn' : 14 ≤ ↑n
+hlarge : 34 < ∑ i, a i
+heven : 2 ∣ ∑ i, a i
+hfold : ∀ (i j : Fin n), i ≠ j → ∑ i, a i + c i j ≤ 34 ∧ ∑ i, a i - 2 * a i - c i j ≤ 34
+hlow : ∀ (i : Fin n), ∑ i, a i - 34 ≤ a i
+hmass : ↑n * (∑ i, a i - 34) ≤ ∑ i, a i
+h14 : 14 * (∑ i, a i - 34) ≤ ↑n * (∑ i, a i - 34)
+hA : ∑ i, a i = 36
+a✝ : 18 < ↑n
+⊢ False
+failed
+Submitted.lean:473:27: error(lean.unknownIdentifier): Unknown identifier `hsum`
+Submitted.lean:473:6: error: Type mismatch: After simplification, term
+  Finset.sum_le_sum fun i x => h3 i
+ has type
+  ↑n * 3 ≤ ∑ i, a i
+but is expected to have type
+  ↑n * 3 ≤ 36
+Submitted.lean:509:8: error(lean.unknownIdentifier): Unknown identifier `hsum`
+Submitted.lean:485:14: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hsz, Nat.cast_sub (show 1 ≤ n by omega)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1717,3 +1717,698 @@ theorem infinityFamily_coordinate (m : ℕ) (r h : ℂ[X]) (hr : r.eval 0 ≠ 0)
   exact coordinate_of_inverse_mod k hk _ d hl hr'
 
 end Problem
+
+-- from e08/library/l00
+namespace Problem
+
+open scoped Polynomial
+
+theorem chart_reflect_of_residue_kernel
+    {k A R : Type*} [CommRing k] [CommRing A] [CommRing R] [Algebra k A] [Algebra k R]
+    (b : A →ₐ[k] R) (u : R) (d f : A)
+    (hker : RingHom.ker ((Ideal.Quotient.mkₐ k (Ideal.span {b d})).comp
+      (Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _))) ≤
+      Ideal.span ({Polynomial.C d, Polynomial.X - Polynomial.C f} : Set A[X])) :
+    ∀ a : A, b d ∣ b a → d ∣ a := by
+  let I : Ideal A := Ideal.span {d}
+  have hle : Ideal.span ({Polynomial.C d, Polynomial.X - Polynomial.C f} : Set A[X]) ≤
+      Ideal.comap (Polynomial.evalRingHom f) I := by
+    apply Ideal.span_le.mpr
+    intro g hg
+    change g.eval f ∈ I
+    rcases Set.mem_insert_iff.mp hg with h | h
+    · subst g
+      rw [Polynomial.eval_C]
+      exact Ideal.subset_span (Set.mem_singleton d)
+    · obtain rfl := Set.mem_singleton_iff.mp h
+      simp
+  intro a ha
+  have hm : Polynomial.C a ∈ RingHom.ker ((Ideal.Quotient.mkₐ k (Ideal.span {b d})).comp
+      (Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _))) := by
+    change Ideal.Quotient.mk _ (Polynomial.eval₂ b.toRingHom u (Polynomial.C a)) = 0
+    rw [Polynomial.eval₂_C]
+    exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr ha)
+  have he := hle (hker hm)
+  change (Polynomial.C a).eval f ∈ I at he
+  rw [Polynomial.eval_C] at he
+  exact Ideal.mem_span_singleton.mp he
+
+theorem chart_repair_graph
+    {k A R : Type*} [CommRing k] [CommRing A] [CommRing R] [IsDomain R]
+    [Algebra k A] [Algebra k R]
+    (b : A →ₐ[k] R) (d f : A) (u y : R)
+    (hn : b d ≠ 0) (hu : u - b f = b d * y)
+    (hres : ∀ s : A, b d ∣ b s → d ∣ s) (r : R)
+    (hr : b d * r ∈ (Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _)).range) :
+    r ∈ (Polynomial.eval₂AlgHom b y (fun _ => Commute.all _ _)).range := by
+  let E (v : R) := Polynomial.eval₂AlgHom b v (fun _ => Commute.all _ _)
+  let S := (E y).range
+  have eC (v : R) (a : A) : E v (Polynomial.C a) = b a := by
+    simp [E, Polynomial.eval₂AlgHom_apply]
+  have eX (v : R) : E v Polynomial.X = v := by
+    simp [E, Polynomial.eval₂AlgHom_apply]
+  have hc (a : A) : b a ∈ S := ⟨Polynomial.C a, eC y a⟩
+  have hy : y ∈ S := ⟨Polynomial.X, eX y⟩
+  have hU : u ∈ S := by
+    rw [show u = b f + b d * y by linear_combination hu]
+    exact S.add_mem (hc f) (S.mul_mem (hc d) hy)
+  have old (p : A[X]) : E u p ∈ S := by
+    induction p using Polynomial.induction_on' with
+    | add p q hp hq => rw [map_add]; exact S.add_mem hp hq
+    | monomial n a =>
+      rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, eC, eX]
+      exact S.mul_mem (hc a) (S.pow_mem hU n)
+  obtain ⟨s, q, h⟩ := (Problem.chart_graph_division b d f u y hn hu hres r).mp hr
+  rw [h]
+  exact S.add_mem (hc s) (S.mul_mem hy (old q))
+
+theorem chart_repair_from_exact_kernel
+    {k A R : Type*} [CommRing k] [CommRing A] [CommRing R] [IsDomain R]
+    [Algebra k A] [Algebra k R]
+    (b : A →ₐ[k] R) (u : R) (d f : A) (hn : b d ≠ 0)
+    (hker : RingHom.ker ((Ideal.Quotient.mkₐ k (Ideal.span {b d})).comp
+      (Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _))) =
+      Ideal.span ({Polynomial.C d, Polynomial.X - Polynomial.C f} : Set A[X])) :
+    ∃ y : R, u - b f = b d * y ∧
+      ∀ r : R, b d * r ∈ (Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _)).range →
+        r ∈ (Polynomial.eval₂AlgHom b y (fun _ => Commute.all _ _)).range := by
+  let E := Polynomial.eval₂AlgHom b u (fun _ => Commute.all _ _)
+  have hm : Polynomial.X - Polynomial.C f ∈
+      RingHom.ker ((Ideal.Quotient.mkₐ k (Ideal.span {b d})).comp E) :=
+    hker ▸ Ideal.subset_span (by simp)
+  change Ideal.Quotient.mk (Ideal.span {b d}) (E (Polynomial.X - Polynomial.C f)) = 0 at hm
+  have he : E (Polynomial.X - Polynomial.C f) = u - b f := by
+    simp [E, Polynomial.eval₂AlgHom_apply]
+  rw [he] at hm
+  obtain ⟨y, hy⟩ := Ideal.mem_span_singleton.mp (Ideal.Quotient.eq_zero_iff_mem.mp hm)
+  exact ⟨y, hy, chart_repair_graph b d f u y hn hy
+    (chart_reflect_of_residue_kernel b u d f hker.le)⟩
+
+theorem triangular_repair_kernel {A : Type*} [CommRing A] (d f : A) :
+    RingHom.ker ((Ideal.Quotient.mkₐ A (Ideal.span {Polynomial.C d})).comp
+      (Polynomial.aeval (Polynomial.C f + Polynomial.C d * Polynomial.X : A[X]))) =
+      Ideal.span ({Polynomial.C d, Polynomial.X - Polynomial.C f} : Set A[X]) := by
+  let v : A[X] := Polynomial.C f + Polynomial.C d * Polynomial.X
+  let S : A[X] →ₐ[A] A[X] := Polynomial.aeval v
+  let Q := Ideal.Quotient.mkₐ A (Ideal.span {Polynomial.C d})
+  let I := Ideal.span ({Polynomial.C d, Polynomial.X - Polynomial.C f} : Set A[X])
+  have sC (a : A) : S (Polynomial.C a) = Polynomial.C a := S.commutes a
+  have sX : S Polynomial.X = v := Polynomial.aeval_X _
+  have diviff (p : A[X]) : p ∈ RingHom.ker (Q.comp S) ↔ Polynomial.C d ∣ S p :=
+    Ideal.Quotient.eq_zero_iff_mem.trans Ideal.mem_span_singleton
+  have hin : I ≤ RingHom.ker (Q.comp S) := by
+    apply Ideal.span_le.mpr
+    intro g hg
+    apply (diviff g).mpr
+    rcases Set.mem_insert_iff.mp hg with h | h
+    · subst g
+      rw [sC]
+    · obtain rfl := Set.mem_singleton_iff.mp h
+      rw [map_sub, sX, sC]
+      exact ⟨Polynomial.X, by dsimp [v]; ring⟩
+  refine le_antisymm ?_ hin
+  intro p hp
+  obtain ⟨q, hq⟩ : Polynomial.X - Polynomial.C f ∣ p - Polynomial.C (p.eval f) := by
+    apply Polynomial.dvd_iff_isRoot.mpr
+    change (p - Polynomial.C (p.eval f)).eval f = 0
+    simp
+  have hL : Polynomial.X - Polynomial.C f ∈ I := Ideal.subset_span (by simp)
+  have hc : Polynomial.C d ∈ I := Ideal.subset_span (by simp)
+  have hrem : p - Polynomial.C (p.eval f) ∈ I := by
+    rw [hq]
+    exact I.mul_mem_right q hL
+  have hconst : Polynomial.C (p.eval f) ∈ RingHom.ker (Q.comp S) := by
+    simpa only [sub_sub_cancel] using (RingHom.ker (Q.comp S)).sub_mem hp (hin hrem)
+  obtain ⟨w, hw⟩ := (diviff _).mp hconst
+  rw [sC] at hw
+  have hd := congrArg (Polynomial.eval (0 : A)) hw
+  simp only [Polynomial.eval_C, Polynomial.eval_mul] at hd
+  have hmem : Polynomial.C (p.eval f) ∈ I := by
+    rw [hd, map_mul]
+    exact I.mul_mem_right _ hc
+  simpa only [sub_add_cancel] using I.add_mem hrem hmem
+
+end Problem
+
+-- from e08/library/l01
+namespace Problem
+
+open MvPolynomial
+
+abbrev RepairPlane := MvPolynomial (Fin 2) ℂ
+
+theorem scalar_repair_chart {R : Type*} [CommRing R] [Algebra ℂ R]
+    (b : RepairPlane →ₐ[ℂ] R) (σ : RepairPlane ≃ₐ[ℂ] RepairPlane)
+    (F d y : R) (hd : Ideal.Quotient.mk (Ideal.span {F}) d = 1)
+    (hy : b (σ (X 1)) = d * y) :
+    ∃ b' : RepairPlane →ₐ[ℂ] R,
+      b' (σ (X 0)) = b (σ (X 0)) ∧ b' (σ (X 1)) = y ∧
+      ∀ p : RepairPlane, F ∣ b' p - b p := by
+  let t : RepairPlane →ₐ[ℂ] R := aeval ![b (σ (X 0)), y]
+  let b' := t.comp σ.symm.toAlgHom
+  have ht (p : RepairPlane) : b' (σ p) = t p := by
+    change t (σ.symm (σ p)) = t p
+    rw [AlgEquiv.symm_apply_apply]
+  have h0 : b' (σ (X 0)) = b (σ (X 0)) :=
+    (ht _).trans (show t (X 0) = _ from aeval_X _ _)
+  have h1 : b' (σ (X 1)) = y :=
+    (ht _).trans (show t (X 1) = _ from aeval_X _ _)
+  let q := Ideal.Quotient.mkₐ ℂ (Ideal.span {F})
+  have he : (q.comp b').comp σ.toAlgHom = (q.comp b).comp σ.toAlgHom := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    change q (b' (σ (X i))) = q (b (σ (X i)))
+    fin_cases i
+    · exact congrArg q h0
+    · change q (b' (σ (X 1))) = q (b (σ (X 1)))
+      rw [h1, hy, map_mul, show q d = 1 from hd, one_mul]
+  refine ⟨b', h0, h1, fun p => Ideal.mem_span_singleton.mp (Ideal.Quotient.eq.mp ?_)⟩
+  change q (b' p) = q (b p)
+  have h := DFunLike.congr_fun he (σ.symm p)
+  change q (b' (σ (σ.symm p))) = q (b (σ (σ.symm p))) at h
+  rwa [AlgEquiv.apply_symm_apply] at h
+
+theorem repair_plane_chain {R : Type*} [CommRing R] [Algebra ℂ R]
+    (D : Derivation ℂ R R) (b : RepairPlane →ₐ[ℂ] R) (p : RepairPlane) :
+    D (b p) = b (pderiv 0 p) * D (b (X 0)) + b (pderiv 1 p) * D (b (X 1)) := by
+  induction p using MvPolynomial.induction_on with
+  | C a => simp
+  | add p q hp hq =>
+    simp only [map_add, hp, hq]
+    ring
+  | mul_X p i hp =>
+    fin_cases i <;>
+      simp [map_mul, Derivation.leibniz, smul_eq_mul, hp, MvPolynomial.pderiv_X] <;> ring
+
+noncomputable def repairMinor (p q : RepairPlane) : RepairPlane :=
+  pderiv 0 p * pderiv 1 q - pderiv 1 p * pderiv 0 q
+
+theorem repair_minor_change {R : Type*} [CommRing R] [Algebra ℂ R]
+    (D E : Derivation ℂ R R) (b : RepairPlane →ₐ[ℂ] R) (p q : RepairPlane) :
+    D (b p) * E (b q) - E (b p) * D (b q) =
+      b (repairMinor p q) *
+        (D (b (X 0)) * E (b (X 1)) - E (b (X 0)) * D (b (X 1))) := by
+  rw [repair_plane_chain D b p, repair_plane_chain E b q,
+    repair_plane_chain E b p, repair_plane_chain D b q]
+  simp only [repairMinor, map_sub, map_mul]
+  ring
+
+theorem repair_automorphism_minor (σ : RepairPlane ≃ₐ[ℂ] RepairPlane) :
+    ∃ a : ℂ, a ≠ 0 ∧ repairMinor (σ (X 0)) (σ (X 1)) = C a := by
+  have h := repair_minor_change (pderiv 0) (pderiv 1) σ.toAlgHom
+    (σ.symm (X 0)) (σ.symm (X 1))
+  change pderiv 0 (σ (σ.symm (X 0))) * pderiv 1 (σ (σ.symm (X 1))) -
+    pderiv 1 (σ (σ.symm (X 0))) * pderiv 0 (σ (σ.symm (X 1))) =
+    σ (repairMinor (σ.symm (X 0)) (σ.symm (X 1))) *
+      repairMinor (σ (X 0)) (σ (X 1)) at h
+  simp only [AlgEquiv.apply_symm_apply] at h
+  have hone : (pderiv 0 (X 0) * pderiv 1 (X 1) -
+      pderiv 1 (X 0) * pderiv 0 (X 1) : RepairPlane) = 1 := by
+    simp [MvPolynomial.pderiv_X]
+  rw [hone] at h
+  have hu := isUnit_of_mul_isUnit_right (h ▸ isUnit_one)
+  obtain ⟨ha, hd⟩ := isUnit_iff_totalDegree_of_isReduced.mp hu
+  exact ⟨_, isUnit_iff_ne_zero.mp ha, totalDegree_eq_zero_iff_eq_C.mp hd⟩
+
+def repairJac {R : Type*} [CommRing R] [Algebra ℂ R]
+    (D E G : Derivation ℂ R R) (F u v : R) : R :=
+  D F * (E u * G v - G u * E v) +
+  E F * (G u * D v - D u * G v) +
+  G F * (D u * E v - E u * D v)
+
+theorem repairJac_change {R : Type*} [CommRing R] [Algebra ℂ R]
+    (D E G : Derivation ℂ R R) (F : R) (b : RepairPlane →ₐ[ℂ] R) (p q : RepairPlane) :
+    repairJac D E G F (b p) (b q) =
+      b (repairMinor p q) * repairJac D E G F (b (X 0)) (b (X 1)) := by
+  unfold repairJac
+  rw [repair_minor_change E G b p q, repair_minor_change G D b p q,
+    repair_minor_change D E b p q]
+  ring
+
+theorem repairJac_scale {R : Type*} [CommRing R] [Algebra ℂ R]
+    (D E G : Derivation ℂ R R) (F u v : R) (s : ℂ) :
+    repairJac D E G F u ((1 - algebraMap ℂ R s * F) * v) =
+      (1 - algebraMap ℂ R s * F) * repairJac D E G F u v := by
+  simp [repairJac, Derivation.leibniz, smul_eq_mul] <;> ring
+
+theorem scalar_repair_jacobian {R : Type*} [CommRing R] [IsDomain R] [Algebra ℂ R]
+    (D E G : Derivation ℂ R R) (F : R) (s : ℂ)
+    (b b' : RepairPlane →ₐ[ℂ] R) (σ : RepairPlane ≃ₐ[ℂ] RepairPlane)
+    (h0 : b' (σ (X 0)) = b (σ (X 0)))
+    (h1 : b (σ (X 1)) = (1 - algebraMap ℂ R s * F) * b' (σ (X 1))) :
+    (1 - algebraMap ℂ R s * F) * repairJac D E G F (b' (X 0)) (b' (X 1)) =
+      repairJac D E G F (b (X 0)) (b (X 1)) := by
+  obtain ⟨a, ha, hm⟩ := repair_automorphism_minor σ
+  have ch (t : RepairPlane →ₐ[ℂ] R) :
+      repairJac D E G F (t (σ (X 0))) (t (σ (X 1))) =
+        algebraMap ℂ R a * repairJac D E G F (t (X 0)) (t (X 1)) := by
+    rw [repairJac_change, hm]
+    exact congrArg (fun z : R => z * repairJac D E G F (t (X 0)) (t (X 1))) (t.commutes a)
+  have hn := ((isUnit_iff_ne_zero.mpr ha).map (algebraMap ℂ R)).ne_zero
+  apply mul_left_cancel₀ hn
+  calc
+    _ = (1 - algebraMap ℂ R s * F) * repairJac D E G F (b' (σ (X 0))) (b' (σ (X 1))) := by
+      rw [ch b']
+      ring
+    _ = repairJac D E G F (b (σ (X 0))) (b (σ (X 1))) := by rw [h0, h1, repairJac_scale]
+    _ = _ := ch b
+
+theorem repair_factor_degree {ι : Type*} (F : MvPolynomial ι ℂ)
+    (hF : 0 < F.totalDegree) {s : ℂ} (hs : s ≠ 0) :
+    (1 - C s * F).totalDegree = F.totalDegree := by
+  have hn : F ≠ 0 := by intro h; simp [h] at hF
+  have hc : (C s : MvPolynomial ι ℂ) ≠ 0 := by simpa using hs
+  have hm : (C s * F).totalDegree = F.totalDegree := by
+    rw [totalDegree_mul_of_isDomain hc hn, totalDegree_C, zero_add]
+  have upper := totalDegree_sub (1 : MvPolynomial ι ℂ) (C s * F)
+  have lower := totalDegree_sub (1 : MvPolynomial ι ℂ) (1 - C s * F)
+  rw [sub_sub_cancel] at lower
+  have h1 : (1 : MvPolynomial ι ℂ).totalDegree = 0 := by simp
+  exact Nat.le_antisymm (by simpa only [hm, h1, Nat.zero_max] using upper)
+    (by simpa only [hm, h1, Nat.zero_max] using lower)
+
+theorem scalar_repair_degree_budget {ι : Type*} (F : MvPolynomial ι ℂ)
+    (hF : 0 < F.totalDegree) (J : ℕ → MvPolynomial ι ℂ) (s : ℕ → ℂ) (N : ℕ)
+    (hJ : J 0 ≠ 0)
+    (step : ∀ i < N, s i ≠ 0 ∧ J i = (1 - C (s i) * F) * J (i + 1)) :
+    N * F.totalDegree + (J N).totalDegree = (J 0).totalDegree := by
+  have aux : ∀ i ≤ N, J i ≠ 0 ∧
+      i * F.totalDegree + (J i).totalDegree = (J 0).totalDegree := by
+    intro i
+    induction i with
+    | zero => intro _; exact ⟨hJ, by simp⟩
+    | succ i ih =>
+      intro hi
+      obtain ⟨hn, he⟩ := ih (by omega)
+      obtain ⟨hs, hstep⟩ := step i (by omega)
+      have hd : 1 - C (s i) * F ≠ 0 := fun h => hn (by rw [hstep, h, zero_mul])
+      have hn' : J (i + 1) ≠ 0 := fun h => hn (by rw [hstep, h, mul_zero])
+      have hdeg := congrArg MvPolynomial.totalDegree hstep
+      rw [totalDegree_mul_of_isDomain hd hn', repair_factor_degree F hF hs] at hdeg
+      refine ⟨hn', ?_⟩
+      rw [Nat.succ_mul]
+      omega
+  exact (aux N le_rfl).2
+
+end Problem
+
+-- from e08/library/l02
+namespace Problem
+
+open scoped Polynomial
+
+noncomputable abbrev exchangeGraphRelation {R : Type*} [CommRing R] (p q : R[X]) :
+    (R[X])[X] :=
+  Polynomial.C (Polynomial.X : R[X]) -
+    Polynomial.aeval (Polynomial.X + Polynomial.C q : (R[X])[X]) p
+
+theorem exchange_graph_parameter {R : Type*} [CommRing R] (p q : R[X]) :
+    ∃ e : (((R[X])[X]) ⧸ Ideal.span {exchangeGraphRelation p q}) ≃ₐ[R] R[X],
+      e (Ideal.Quotient.mk _ Polynomial.X) = Polynomial.X - Polynomial.aeval p q := by
+  let S := (R[X])[X]
+  let t : S := Polynomial.X + Polynomial.C q
+  let g : R[X] := Polynomial.X - Polynomial.aeval p q
+  let m : S →ₐ[R] R[X] :=
+    Polynomial.eval₂AlgHom (Polynomial.aeval p) g (fun _ => Commute.all _ _)
+  have mC (v : R[X]) : m (Polynomial.C v) = Polynomial.aeval p v := by
+    first
+    | change Polynomial.eval₂ (Polynomial.aeval p : R[X] →ₐ[R] R[X]).toRingHom
+        g (Polynomial.C v) = _
+      rw [Polynomial.eval₂_C] <;> rfl
+    | simpa [S, m, Polynomial.eval₂AlgHom_apply]
+  have mX : m Polynomial.X = g := by
+    first
+    | change Polynomial.eval₂ (Polynomial.aeval p : R[X] →ₐ[R] R[X]).toRingHom
+        g Polynomial.X = g
+      rw [Polynomial.eval₂_X]
+    | simpa [S, m, Polynomial.eval₂AlgHom_apply]
+  have mt : m t = Polynomial.X := by
+    change m (Polynomial.X + Polynomial.C q) = _
+    rw [map_add, mX, mC]
+    exact sub_add_cancel _ _
+  have mid : m.comp (Polynomial.aeval t) = AlgHom.id R (R[X]) := by
+    apply Polynomial.algHom_ext
+    change m (Polynomial.aeval t Polynomial.X) = Polynomial.X
+    rw [Polynomial.aeval_X, mt]
+  have mh : m (exchangeGraphRelation p q) = 0 := by
+    change m (Polynomial.C Polynomial.X - Polynomial.aeval t p) = 0
+    rw [map_sub, mC, Polynomial.aeval_X,
+      show m (Polynomial.aeval t p) = p from DFunLike.congr_fun mid p, sub_self]
+  let I : Ideal S := Ideal.span {exchangeGraphRelation p q}
+  let π := Ideal.Quotient.mkₐ R I
+  have kills (v : S) (hv : v ∈ I) : m v = 0 := by
+    obtain ⟨d, hd⟩ := Ideal.mem_span_singleton.mp hv
+    rw [hd, map_mul, mh, zero_mul]
+  let l := Ideal.Quotient.liftₐ I m kills
+  have hl (v : S) : l (π v) = m v :=
+    DFunLike.congr_fun (Ideal.Quotient.liftₐ_comp I m kills) v
+  let b : R[X] →ₐ[R] S ⧸ I := Polynomial.aeval (π t)
+  have bX : b Polynomial.X = π t := Polynomial.aeval_X _
+  have bn : b = π.comp (Polynomial.aeval t) := by
+    apply Polynomial.algHom_ext
+    change b Polynomial.X = π (Polynomial.aeval t Polynomial.X)
+    rw [bX, Polynomial.aeval_X]
+  have rel : π (Polynomial.C (Polynomial.X : R[X])) = π (Polynomial.aeval t p) :=
+    Ideal.Quotient.eq.mpr (Ideal.subset_span (Set.mem_singleton (exchangeGraphRelation p q)))
+  have bc : b.comp (Polynomial.aeval p) =
+      π.comp (Polynomial.CAlgHom : R[X] →ₐ[R] S) := by
+    apply Polynomial.algHom_ext
+    change b (Polynomial.aeval p Polynomial.X) = π (Polynomial.C Polynomial.X)
+    rw [Polynomial.aeval_X]
+    exact (DFunLike.congr_fun bn p).trans rel.symm
+  have bC (v : R[X]) : b (Polynomial.aeval p v) = π (Polynomial.C v) :=
+    DFunLike.congr_fun bc v
+  have bg : b g = π Polynomial.X := by
+    change b (Polynomial.X - Polynomial.aeval p q) = _
+    rw [map_sub, bX, bC]
+    change π (Polynomial.X + Polynomial.C q) - π (Polynomial.C q) = _
+    rw [map_add, add_sub_cancel_right]
+  have bm (v : S) : b (m v) = π v := by
+    induction v using Polynomial.induction_on' with
+    | add f h hf hh => simp only [map_add, hf, hh]
+    | monomial n a =>
+      rw [← Polynomial.C_mul_X_pow_eq_monomial]
+      simp only [map_mul, map_pow, mC, mX, bg, bC]
+  have lb : l.comp b = AlgHom.id R _ := by
+    apply Polynomial.algHom_ext
+    change l (b Polynomial.X) = Polynomial.X
+    rw [bX, hl, mt]
+  have bl : b.comp l = AlgHom.id R _ := by
+    apply AlgHom.ext
+    intro v
+    obtain ⟨f, rfl⟩ := Ideal.Quotient.mkₐ_surjective R I v
+    change b (l (π f)) = π f
+    rw [hl, bm]
+  exact ⟨AlgEquiv.ofAlgHom l b lb bl, (hl Polynomial.X).trans mX⟩
+
+end Problem
+
+-- from e08/library/l03
+namespace Problem
+
+open MvPolynomial
+open scoped Polynomial
+
+theorem coordinate_has_polynomial_motion {n : ℕ} [Nontrivial (Fin n)]
+    {F : MvPolynomial (Fin n) ℂ} (h : IsCoordinate n F) :
+    ∃ D : MvPolynomial (Fin n) ℂ →ₐ[ℂ] Polynomial (MvPolynomial (Fin n) ℂ),
+      (∀ p, Polynomial.aeval (0 : MvPolynomial (Fin n) ℂ) (D p) = p) ∧
+      D F = Polynomial.C F ∧ D ≠ Polynomial.CAlgHom := by
+  classical
+  obtain ⟨φ, i, rfl⟩ := h
+  obtain ⟨k, hk⟩ := exists_ne i
+  let R := MvPolynomial (Fin n) ℂ
+  let U : R →ₐ[ℂ] R[X] := aeval (fun j =>
+    Polynomial.C (φ (MvPolynomial.X j)) + if j = k then Polynomial.X else 0)
+  have hU (j : Fin n) : U (MvPolynomial.X j) =
+      Polynomial.C (φ (MvPolynomial.X j)) + if j = k then Polynomial.X else 0 :=
+    MvPolynomial.aeval_X _ _
+  let V := (Polynomial.aeval (0 : R) : R[X] →ₐ[R] R).restrictScalars ℂ
+  have hVC (r : R) : V (Polynomial.C r) = r := (Polynomial.aeval (0 : R)).commutes r
+  have hVX : V Polynomial.X = 0 := Polynomial.aeval_X _
+  have hVU : V.comp U = φ.toAlgHom := by
+    apply MvPolynomial.algHom_ext
+    intro j
+    change V (U (MvPolynomial.X j)) = φ (MvPolynomial.X j)
+    rw [hU, map_add, hVC]
+    split <;> simp [hVX]
+  refine ⟨U.comp φ.symm.toAlgHom, ?_, ?_, ?_⟩
+  · intro p
+    exact (DFunLike.congr_fun hVU (φ.symm p)).trans (φ.apply_symm_apply p)
+  · change U (φ.symm (φ (MvPolynomial.X i))) = _
+    rw [AlgEquiv.symm_apply_apply, hU, if_neg (Ne.symm hk), add_zero]
+  · intro he
+    have hh := DFunLike.congr_fun he (φ (MvPolynomial.X k))
+    change U (φ.symm (φ (MvPolynomial.X k))) = Polynomial.C (φ (MvPolynomial.X k)) at hh
+    rw [AlgEquiv.symm_apply_apply, hU, if_pos rfl] at hh
+    exact (Polynomial.X_ne_zero (R := R)) (by simpa using hh)
+
+theorem exposed_control_noncoordinate :
+    ¬ IsCoordinate 3
+      (X 0 + X 1 + (X 0)^2 * X 1 * X 2 : MvPolynomial (Fin 3) ℂ) := by
+  classical
+  let R := MvPolynomial (Fin 3) ℂ
+  let x : R := X 0
+  let y : R := X 1
+  let z : R := X 2
+  let F := x + y + x^2 * y * z
+  intro hc
+  obtain ⟨D, h0, hF, hmove⟩ := coordinate_has_polynomial_motion (F := F) hc
+  have hn (r : R) (hr : r ≠ 0) : D r ≠ 0 := by
+    intro he
+    exact hr (by rw [← h0 r, he, map_zero])
+  have hx : D x ≠ 0 := hn x (MvPolynomial.X_ne_zero 0)
+  have hy : D y ≠ 0 := hn y (MvPolynomial.X_ne_zero 1)
+  have hz : D z ≠ 0 := hn z (MvPolynomial.X_ne_zero 2)
+  have he : D x ^ 2 * D y * D z = Polynomial.C F - (D x + D y) := by
+    change D (x + y + x^2 * y * z) = Polynomial.C F at hF
+    rw [map_add, map_add, map_mul, map_mul, map_pow] at hF
+    linear_combination hF
+  have hd := Polynomial.natDegree_sub_le (Polynomial.C F) (D x + D y)
+  rw [← he, Polynomial.natDegree_mul (mul_ne_zero (pow_ne_zero 2 hx) hy) hz,
+    Polynomial.natDegree_mul (pow_ne_zero 2 hx) hy, Polynomial.natDegree_pow,
+    Polynomial.natDegree_C, Nat.zero_max] at hd
+  have hab := Polynomial.natDegree_add_le (D x) (D y)
+  have fixed (r : R) (hr : (D r).natDegree = 0) : D r = Polynomial.C r := by
+    obtain ⟨a, ha⟩ : ∃ a : R, D r = Polynomial.C a :=
+      ⟨_, Polynomial.eq_C_of_natDegree_eq_zero hr⟩
+    have h := h0 r
+    rw [ha] at h
+    have har : a = r := (show Polynomial.aeval (0 : R) (Polynomial.C a) = a from
+      (Polynomial.aeval (0 : R)).commutes a).symm.trans h
+    exact ha.trans (congrArg Polynomial.C har)
+  have ex := fixed x (by omega)
+  have ez := fixed z (by omega)
+  have hprod :
+      (D y - Polynomial.C y) * Polynomial.C (1 + x^2*z) = 0 := by
+    rw [ex, ez] at he
+    dsimp only [F] at he
+    simp only [map_add, map_mul, map_pow, map_one] at he ⊢
+    linear_combination he
+  have hnfac : (1 + x^2*z : R) ≠ 0 := by
+    intro h
+    have hh := congrArg (MvPolynomial.eval (fun _ : Fin 3 => (0 : ℂ))) h
+    simpa [x, z] using hh
+  have ey := sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_right
+    (Polynomial.C_ne_zero.mpr hnfac))
+  apply hmove
+  apply MvPolynomial.algHom_ext
+  intro i
+  fin_cases i
+  · exact ex
+  · exact ey
+  · exact ez
+
+theorem motion_trivial_of_full_support_divisor {n : ℕ}
+    (D : MvPolynomial (Fin n) ℂ →ₐ[ℂ] Polynomial (MvPolynomial (Fin n) ℂ))
+    (h0 : ∀ p, Polynomial.aeval (0 : MvPolynomial (Fin n) ℂ) (D p) = p)
+    {M : MvPolynomial (Fin n) ℂ} (hM : M ≠ 0)
+    (hdiv : ∀ i, X i ∣ M) (hfix : D M = Polynomial.C M) :
+    D = Polynomial.CAlgHom := by
+  apply MvPolynomial.algHom_ext
+  intro i
+  have hd : D (X i) ∣ Polynomial.C M := hfix ▸ map_dvd D (hdiv i)
+  have hc : (Polynomial.C M : Polynomial (MvPolynomial (Fin n) ℂ)) ≠ 0 :=
+    Polynomial.C_ne_zero.mpr hM
+  have hz : (D (X i)).natDegree = 0 := by
+    simpa using Polynomial.natDegree_le_of_dvd hd hc
+  obtain ⟨a, ha⟩ : ∃ a, D (X i) = Polynomial.C a :=
+    ⟨_, Polynomial.eq_C_of_natDegree_eq_zero hz⟩
+  have he := h0 (X i)
+  rw [ha] at he
+  have hca : Polynomial.aeval (0 : MvPolynomial (Fin n) ℂ) (Polynomial.C a) = a :=
+    (Polynomial.aeval (0 : MvPolynomial (Fin n) ℂ)).commutes a
+  exact ha.trans (congrArg Polynomial.C (hca.symm.trans he))
+
+theorem exposed_control_not_polynomial_quotient :
+    ¬ QuotientIsPolynomialRing 3
+      (X 0 + X 1 + (X 0)^2 * X 1 * X 2 : MvPolynomial (Fin 3) ℂ) := by
+  classical
+  let R := MvPolynomial (Fin 3) ℂ
+  let x : R := X 0
+  let y : R := X 1
+  let z : R := X 2
+  let F := x + y + x^2 * y * z
+  let p := 1 + x^2 * z
+  let s := 1 + x * y * z
+  change ¬ QuotientIsPolynomialRing 3 F
+  rintro ⟨e⟩
+  let q := Ideal.Quotient.mkₐ ℂ (Ideal.span {F})
+  let ψ := e.toAlgHom.comp q
+  have hqF : q F = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr
+    (Ideal.subset_span (Set.mem_singleton F))
+  have hF : ψ F = 0 := by
+    change e (q F) = 0
+    rw [hqF, map_zero]
+  have hid : p * s = 1 + x*z*F := by dsimp [p,s,F]; ring
+  have hps : ψ p * ψ s = 1 := by rw [← map_mul, hid, map_add, map_mul, hF]; simp
+  have hu : IsUnit (ψ p) := isUnit_of_mul_isUnit_left (hps.symm ▸ isUnit_one)
+  have hc := totalDegree_eq_zero_iff_eq_C.mp
+    (isUnit_iff_totalDegree_of_isReduced.mp hu).2
+  let a := (ψ p).coeff 0
+  have he : q p = q (C a) := e.injective (hc.trans (ψ.commutes a).symm)
+  obtain ⟨g, hg⟩ := Ideal.mem_span_singleton.mp (Ideal.Quotient.eq.mp he)
+  have point (u v w : ℂ) (h : u + v + u^2*v*w = 0) : 1 + u^2*w = a := by
+    let ev := MvPolynomial.eval (![u,v,w] : Fin 3 → ℂ)
+    have hx : ev x = u := MvPolynomial.eval_X 0
+    have hy : ev y = v := MvPolynomial.eval_X 1
+    have hz : ev z = w := MvPolynomial.eval_X 2
+    have h₁ : ev F = 0 := by simpa only [F,map_add,map_mul,map_pow,hx,hy,hz] using h
+    have h₂ := congrArg ev hg
+    change ev (p - C a) = ev (F*g) at h₂
+    rw [map_sub,map_mul,h₁,zero_mul,sub_eq_zero] at h₂
+    simpa only [p,map_add,map_one,map_mul,map_pow,hx,hz,ev,MvPolynomial.eval_C] using h₂
+  have h₀ := point 0 0 0 (by norm_num)
+  have h₁ := point 1 1 (-2) (by norm_num)
+  norm_num at h₀ h₁
+  exact (by norm_num : (1 : ℂ) ≠ -1) (h₀.trans h₁.symm)
+
+end Problem
+
+-- from e08/library/l04
+namespace Problem
+
+open MvPolynomial
+
+private inductive FaceTail {ι K : Type*} [CommSemiring K]
+    (w : (ι →₀ ℕ) →+ ℤ) (u : ι →₀ ℕ) : MvPolynomial ι K → Prop
+  | zero : FaceTail w u 0
+  | term (d : ι →₀ ℕ) (a : K) (hd : w d < w u) : FaceTail w u (monomial d a)
+  | add {f g} : FaceTail w u f → FaceTail w u g → FaceTail w u (f + g)
+
+private theorem faceTail_coeff {ι K : Type*} [CommSemiring K]
+    {w : (ι →₀ ℕ) →+ ℤ} {u : ι →₀ ℕ} {f : MvPolynomial ι K}
+    (h : FaceTail w u f) : f.coeff u = 0 := by
+  classical
+  induction h with
+  | zero => simp
+  | term d a hd =>
+    have hn : d ≠ u := fun he => (ne_of_lt hd) (congrArg w he)
+    simp [MvPolynomial.coeff_monomial, hn, Ne.symm hn]
+  | add ha hb ia ib => simp [ia, ib]
+
+private theorem faceTail_mul_mono {ι K : Type*} [CommSemiring K]
+    {w : (ι →₀ ℕ) →+ ℤ} {u v d : ι →₀ ℕ} {f : MvPolynomial ι K}
+    (hf : FaceTail w u f) (a : K) (hd : w d ≤ w v) :
+    FaceTail w (u + v) (f * monomial d a) := by
+  induction hf with
+  | zero => rw [zero_mul]; exact .zero
+  | term e b he =>
+    rw [MvPolynomial.monomial_mul]
+    exact .term _ _ (by simpa only [map_add] using add_lt_add_of_lt_of_le he hd)
+  | add ha hb ia ib =>
+    rw [add_mul]
+    exact .add ia ib
+
+private theorem faceTail_mul_tail {ι K : Type*} [CommSemiring K]
+    {w : (ι →₀ ℕ) →+ ℤ} {u v : ι →₀ ℕ} {f g : MvPolynomial ι K}
+    (hf : FaceTail w u f) (hg : FaceTail w v g) : FaceTail w (u + v) (f * g) := by
+  induction hg with
+  | zero => rw [mul_zero]; exact .zero
+  | term e b he => exact faceTail_mul_mono hf b he.le
+  | add ha hb ia ib => rw [mul_add]; exact .add ia ib
+
+theorem exposed_power_coeff {ι K : Type*} [CommSemiring K]
+    (F : MvPolynomial ι K) (w : (ι →₀ ℕ) →+ ℤ) (m : ι →₀ ℕ)
+    (hm : m ∈ F.support) (hexp : ∀ d ∈ F.support, d ≠ m → w d < w m) (k : ℕ) :
+    (F^k).coeff (k • m) = (F.coeff m)^k := by
+  classical
+  let T := ∑ d ∈ F.support.erase m, monomial d (F.coeff d)
+  have build (s : Finset (ι →₀ ℕ)) (hs : ∀ d ∈ s, w d < w m) :
+      FaceTail w m (∑ d ∈ s, monomial d (F.coeff d)) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty]; exact .zero
+    | @insert d s hd ih =>
+      rw [Finset.sum_insert hd]
+      exact .add (.term _ _ (hs d (Finset.mem_insert_self _ _)))
+        (ih fun e he => hs e (Finset.mem_insert_of_mem he))
+  have hT : FaceTail w m T := build _ fun d hd =>
+    hexp d (Finset.mem_erase.mp hd).2 (Finset.mem_erase.mp hd).1
+  let M := monomial m (F.coeff m)
+  have hsplit : F = M + T := F.as_sum.trans
+    (Finset.add_sum_erase F.support (fun d => monomial d (F.coeff d)) hm).symm
+  have data (s : ℕ) : ∃ L : MvPolynomial ι K, FaceTail w (s • m) L ∧
+      F^s = monomial (s • m) ((F.coeff m)^s) + L := by
+    induction s with
+    | zero => exact ⟨0, .zero, by simp⟩
+    | succ s ih =>
+      obtain ⟨L, hL, hE⟩ := ih
+      let N := monomial (s • m) ((F.coeff m)^s)
+      have h₁ : FaceTail w (s • m + m) (L*M) :=
+        faceTail_mul_mono hL _ le_rfl
+      have h₂ : FaceTail w (s • m + m) (T*N) := by
+        simpa only [add_comm m (s • m)] using
+          (faceTail_mul_mono (d := s • m) (v := s • m) hT ((F.coeff m)^s) le_rfl)
+      refine ⟨L*M + T*N + L*T, ?_, ?_⟩
+      · rw [succ_nsmul]
+        exact .add (.add h₁ h₂) (faceTail_mul_tail hL hT)
+      · have hprod : N*M = monomial ((s+1) • m) ((F.coeff m)^(s+1)) := by
+          simp only [N, M, MvPolynomial.monomial_mul, succ_nsmul, pow_succ]
+        rw [pow_succ F, ← hprod]
+        calc
+          F^s * F = (N+L)*(M+T) := congrArg₂ (· * ·) hE hsplit
+          _ = _ := by ring
+  obtain ⟨L, hL, hE⟩ := data k
+  rw [hE, MvPolynomial.coeff_add, faceTail_coeff hL, add_zero]
+  simp [MvPolynomial.coeff_monomial]
+
+theorem exposed_coeff_not_divergence {ι K : Type*} [Fintype ι] [Field K]
+    (k : ℕ) [CharP K (k + 1)] (F : MvPolynomial ι K) (m u : ι →₀ ℕ)
+    (hu : ∀ i, u i + 1 = m i) (hc : (F^k).coeff (k • m) ≠ 0) :
+    ¬ ∃ G : ι → MvPolynomial ι K,
+      monomial u 1 * F^k = ∑ i, pderiv i (G i) := by
+  classical
+  let v := u + k • m
+  have hv (i : ι) : v i + 1 = (k + 1) * m i := by
+    simp only [v, Finsupp.add_apply, Finsupp.smul_apply, nsmul_eq_mul]
+    calc
+      u i + k * m i + 1 = k * m i + (u i + 1) := by omega
+      _ = (k + 1) * m i := by rw [hu i, Nat.add_mul, Nat.one_mul]
+  have hz (i : ι) : (v i : K) + 1 = 0 := calc
+    (v i : K) + 1 = ((v i + 1 : ℕ) : K) := by simp
+    _ = (((k + 1) * m i : ℕ) : K) := by rw [hv i]
+    _ = 0 := by rw [Nat.cast_mul, CharP.cast_eq_zero K (k + 1), zero_mul]
+  rintro ⟨G, hG⟩
+  have he := congrArg (fun f : MvPolynomial ι K => f.coeff v) hG
+  change (monomial u 1 * F^k).coeff (u + k • m) =
+    (∑ i, pderiv i (G i)).coeff v at he
+  rw [MvPolynomial.coeff_monomial_mul, one_mul, MvPolynomial.coeff_sum] at he
+  apply hc
+  exact he.trans (Finset.sum_eq_zero fun i _ => by
+    rw [MvPolynomial.coeff_pderiv, hz i, mul_zero])
+
+theorem exposed_coeff_no_rational_primitive {ι K : Type*} [Fintype ι] [Field K]
+    (r l : ℕ) [CharP K (r + l + 1)] (F : MvPolynomial ι K) (m u : ι →₀ ℕ)
+    (hu : ∀ i, u i + 1 = m i)
+    (hc : (F^(r+l)).coeff ((r+l) • m) ≠ 0) :
+    ¬ ∃ G : ι → MvPolynomial ι K, monomial u 1 * F^r =
+      ∑ i, (F * pderiv i (G i) - (r : MvPolynomial ι K) * G i * pderiv i F) := by
+  classical
+  let R := MvPolynomial ι K
+  have hneg : ((l + 1 : ℕ) : R) = -(r : R) := by
+    have h : (r : R) + ((l + 1 : ℕ) : R) = 0 := by
+      rw [← Nat.cast_add, ← Nat.add_assoc]
+      exact CharP.cast_eq_zero R (r + l + 1)
+    linear_combination h
+  have hp (i : ι) (d : ℕ) : pderiv i (F^(d+1)) =
+      ((d+1 : ℕ) : R) * F^d * pderiv i F := by
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      rw [pow_succ F (d+1), Derivation.leibniz, ih]
+      simp only [smul_eq_mul, Nat.cast_succ, pow_succ]
+      ring
+  rintro ⟨G, hG⟩
+  apply exposed_coeff_not_divergence (r+l) F m u hu hc
+  refine ⟨fun i => G i * F^(l+1), ?_⟩
+  calc
+    monomial u 1 * F^(r+l) = (monomial u 1 * F^r) * F^l := by rw [pow_add, mul_assoc]
+    _ = _ := by
+      rw [hG, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [Derivation.leibniz, hp i l, hneg]
+      simp only [smul_eq_mul, pow_succ]
+      ring
+
+end Problem

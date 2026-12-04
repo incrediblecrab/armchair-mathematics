@@ -1,0 +1,164 @@
+```lean
+namespace SaturatedBase
+
+-- For a false base with two sensitive singleton directions, take a maximal
+-- free subcube on which BOTH singleton sheets remain true. The base sheet
+-- stays false by saturation. Each fixed exterior direction costs at least
+-- half a sheet of true-to-false incidences. This is the density lemma needed
+-- for that last step; it does not assume any symmetry of the function.
+noncomputable def toggle {I : Type} (A : Finset I) (i : I) : Finset I :=
+  if i ∈ A then A.erase i else insert i A
+
+theorem toggle_insert_other {I : Type} (A : Finset I) {q i : I}
+    (hne : i ≠ q) :
+    toggle (insert q A) i = insert q (toggle A i) := by
+  classical
+  by_cases h : i ∈ A
+  · simp [toggle, h, hne, Finset.erase_insert_of_ne hne.symm]
+  · simp [toggle, h, hne, Finset.insert_comm]
+
+theorem closed_full {I : Type} (D : Finset I) (p : Finset I → Prop)
+    (seed : ∃ A ⊆ D, p A)
+    (step : ∀ A ⊆ D, p A → ∀ i ∈ D, p (toggle A i)) :
+    ∀ A ⊆ D, p A := by
+  classical
+  have conn (A : Finset I) : A ⊆ D → (p A ↔ p ∅) := by
+    induction A using Finset.induction_on with
+    | empty => simp
+    | @insert i A hi ih =>
+      intro h
+      have ha : A ⊆ D := fun j hj => h (Finset.mem_insert_of_mem hj)
+      have hd : i ∈ D := h (Finset.mem_insert_self _ _)
+      refine Iff.trans ⟨?_, ?_⟩ (ih ha)
+      · intro hp
+        simpa [toggle, hi] using step _ h hp i hd
+      · intro hp
+        simpa [toggle, hi] using step _ ha hp i hd
+  obtain ⟨B,hB,hp⟩ := seed
+  exact fun A hA => (conn A hA).mpr ((conn B hB).mp hp)
+
+noncomputable def countOn {I : Type} (D : Finset I) (p : Finset I → Prop) : ℕ :=
+  (D.powerset.filter p).card
+
+theorem countOn_insert {I : Type} {q : I} (D : Finset I) (hq : q ∉ D)
+    (p : Finset I → Prop) :
+    countOn (insert q D) p = countOn D p + countOn D (fun A => p (insert q A)) := by
+  classical
+  let L := D.powerset.filter p
+  let H := D.powerset.filter fun A => p (insert q A)
+  have noQ {A : Finset I} (ha : A ∈ D.powerset) : q ∉ A :=
+    fun h => hq (Finset.mem_powerset.mp ha h)
+  have he : (insert q D).powerset.filter p = L ∪ H.image (insert q) := by
+    ext A
+    constructor
+    · intro h
+      obtain ⟨hA,hp⟩ := Finset.mem_filter.mp h
+      have hsub := Finset.mem_powerset.mp hA
+      by_cases ha : q ∈ A
+      · apply Finset.mem_union_right
+        apply Finset.mem_image.mpr
+        refine ⟨A.erase q, Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr ?_, ?_⟩,
+          Finset.insert_erase ha⟩
+        · intro i hi
+          exact (Finset.mem_insert.mp (hsub (Finset.mem_erase.mp hi).2)).resolve_left
+            (Finset.mem_erase.mp hi).1
+        · simpa only [Finset.insert_erase ha] using hp
+      · apply Finset.mem_union_left
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_powerset.mpr ?_,hp⟩
+        intro i hi
+        exact (Finset.mem_insert.mp (hsub hi)).resolve_left (fun e => ha (e ▸ hi))
+    · intro h
+      rcases Finset.mem_union.mp h with hl | hh
+      · obtain ⟨hA,hp⟩ := Finset.mem_filter.mp hl
+        exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr
+          (fun i hi => Finset.mem_insert_of_mem (Finset.mem_powerset.mp hA hi)),hp⟩
+      · obtain ⟨B,hB,rfl⟩ := Finset.mem_image.mp hh
+        obtain ⟨hB,hp⟩ := Finset.mem_filter.mp hB
+        exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr
+          (Finset.insert_subset_insert _ (Finset.mem_powerset.mp hB)),hp⟩
+  have dis : Disjoint L (H.image (insert q)) := by
+    refine Finset.disjoint_left.mpr fun A hA hh => ?_
+    obtain ⟨B,_,rfl⟩ := Finset.mem_image.mp hh
+    exact noQ (Finset.mem_filter.mp hA).1 (Finset.mem_insert_self _ _)
+  have inj : Set.InjOn (insert q) (H : Set (Finset I)) := by
+    intro A hA B hB e
+    have a := noQ (Finset.mem_filter.mp hA).1
+    have b := noQ (Finset.mem_filter.mp hB).1
+    simpa [a,b] using congrArg (fun S : Finset I => S.erase q) e
+  unfold countOn
+  rw [he, Finset.card_union_of_disjoint dis, Finset.card_image_of_injOn inj]
+
+theorem half_density {I : Type} (D : Finset I) (p : Finset I → Prop)
+    (seed : ∃ A ⊆ D, p A)
+    (cap : ∀ A ⊆ D, p A → ∀ i ∈ D, ∀ j ∈ D,
+      ¬p (toggle A i) → ¬p (toggle A j) → i = j) :
+    2 ^ D.card ≤ 2 * countOn D p := by
+  classical
+  induction D using Finset.induction_on generalizing p with
+  | empty =>
+    have hp : p ∅ := by simpa using seed
+    simp [countOn,hp]
+  | @insert q D hq ih =>
+    let high := fun A : Finset I => p (insert q A)
+    have sub (A : Finset I) (hA : A ⊆ D) : A ⊆ insert q D :=
+      fun i hi => Finset.mem_insert_of_mem (hA hi)
+    have ne (i : I) (hi : i ∈ D) : i ≠ q := fun e => hq (e ▸ hi)
+    have c0 (A : Finset I) (hA : A ⊆ D) (hp : p A) :=
+      fun i (hi : i ∈ D) j (hj : j ∈ D) =>
+        cap A (sub A hA) hp i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj)
+    have c1 (A : Finset I) (hA : A ⊆ D) (hp : high A) (i : I) (hi : i ∈ D)
+        (j : I) (hj : j ∈ D) (a : ¬high (toggle A i)) (b : ¬high (toggle A j)) : i = j := by
+      apply cap (insert q A) (Finset.insert_subset_insert _ hA) hp i
+        (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj)
+      · simpa only [toggle_insert_other A (ne i hi)] using a
+      · simpa only [toggle_insert_other A (ne j hj)] using b
+    have seeds : (∃ A ⊆ D, p A) ∨ (∃ A ⊆ D, high A) := by
+      obtain ⟨B,hB,hp⟩ := seed
+      by_cases hb : q ∈ B
+      · right
+        refine ⟨B.erase q, ?_, by simpa [high,Finset.insert_erase hb] using hp⟩
+        intro i hi
+        exact (Finset.mem_insert.mp (hB (Finset.mem_erase.mp hi).2)).resolve_left
+          (Finset.mem_erase.mp hi).1
+      · left
+        refine ⟨B,?_,hp⟩
+        intro i hi
+        exact (Finset.mem_insert.mp (hB hi)).resolve_left (fun e => hb (e ▸ hi))
+    have fullCount (r : Finset I → Prop) (h : ∀ A ⊆ D, r A) : countOn D r = 2^D.card := by
+      unfold countOn
+      rw [Finset.filter_true_of_mem (fun A hA => h A (Finset.mem_powerset.mp hA)),
+        Finset.card_powerset]
+    rw [Finset.card_insert_of_notMem hq, pow_succ, countOn_insert D hq]
+    change 2 ^ D.card * 2 ≤ 2 * (countOn D p + countOn D high)
+    by_cases h0 : ∃ A ⊆ D, p A
+    · by_cases h1 : ∃ A ⊆ D, high A
+      · have a := ih p h0 c0
+        have b := ih high h1 c1
+        omega
+      · have full := closed_full D p h0 (by
+          intro A hA hp i hi
+          by_contra hb
+          have nq : q ∉ A := fun h => hq (hA h)
+          have miss : ¬p (toggle A q) := by
+            simpa [toggle,nq,high] using (show ¬high A from fun h => h1 ⟨A,hA,h⟩)
+          exact ne i hi (cap A (sub A hA) hp i (Finset.mem_insert_of_mem hi) q
+            (Finset.mem_insert_self _ _) hb miss))
+        rw [fullCount _ full]
+        omega
+    · have h1 := seeds.resolve_left h0
+      have full := closed_full D high h1 (by
+        intro A hA hp i hi
+        by_contra hb
+        have nq : q ∉ A := fun h => hq (hA h)
+        have miss : ¬p (toggle (insert q A) q) := by
+          simpa [toggle,nq] using (show ¬p A from fun h => h0 ⟨A,hA,h⟩)
+        apply ne i hi
+        apply cap (insert q A) (Finset.insert_subset_insert _ hA) hp i
+          (Finset.mem_insert_of_mem hi) q (Finset.mem_insert_self _ _) _ miss
+        simpa only [toggle_insert_other A (ne i hi)] using hb)
+      rw [fullCount _ full]
+      omega
+
+end SaturatedBase
+```

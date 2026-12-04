@@ -1,0 +1,60 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:220:83: error: unsolved goals
+I : Type
+inst✝ : DecidableEq I
+k : ℕ
+seed : Finset I → Bool
+T : Finset I
+m : ℕ
+e : T.card = m + 1
+i : ↥T
+hi : (T.erase ↑i).card = m
+⊢ stage k seed m (T.erase ↑i) ≠ true ↔ i ∈ {i | stage k seed (T.erase ↑i).card (T.erase ↑i) ≠ true}
+Submitted.lean:224:79: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [predBad, Finset.mem_filter, Finset.mem_univ, true_and, build]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:229:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:234:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:296:53: error: Application type mismatch: The argument
+  h
+has type
+  (fun b => ⟨↑b, ⋯⟩) x✝¹ = (fun b => ⟨↑b, ⋯⟩) x✝
+but is expected to have type
+  x✝¹ = x✝
+in the application
+  congrArg Subtype.val h
+Submitted.lean:326:52: error: Application type mismatch: The argument
+  Finset.mem_univ y
+has type
+  y ∈
+    @Finset.univ (↥U → Bool)
+      (@Pi.instFintype (↥U) (fun a => Bool) (fun a b => a.instDecidableEq b) (Finset.Subtype.fintype U) fun a =>
+        Bool.fintype)
+but is expected to have type
+  y ∈
+    @Finset.univ (↥U → Bool)
+      (@Pi.instFintype (↥U) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (Finset.Subtype.fintype U)
+        fun a => Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ y)
+Submitted.lean:352:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:351:2: error: Alternative `ind` has not been provided
+[exit 1]
