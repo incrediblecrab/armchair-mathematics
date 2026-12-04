@@ -4,6 +4,12 @@ import QuantumRACSharing.Bloch
 import QuantumRACSharing.Reduction
 import QuantumRACSharing.Assembly
 import QuantumRACSharing.Smoothing
+import QuantumRACSharing.Vertex
+import QuantumRACSharing.Cert
+import QuantumRACSharing.CertQ
+import QuantumRACSharing.CertSound
+import QuantumRACSharing.CertTable
+import QuantumRACSharing.Final
 import QuantumRACSharing.Audit
 
 /-!
@@ -16,13 +22,15 @@ two-outcome measurements, Eq. (61)) and states `SharingBound`: for every `n ≥ 
 `QuantumRACSharing/Sharp.lean` checks the conventions: the majority-and-copy strategy at `n = 4`
 is admissible and both receivers score exactly `11/16`.
 
-`QuantumRACSharing/Bloch.lean` and `QuantumRACSharing/Reduction.lean` reduce the quantum statement
-to a vector inequality: anticommuting observables on the Choi matrix give the channel constraint
-`‖T₁a‖² + ‖T₂b‖² ≤ 1` for orthonormal `a, b`, and the score is at most `1/2 + E‖Σ s_y v_y‖/(2n)`.
-`QuantumRACSharing/Assembly.lean` puts the vectors in one ellipsoid, proves `1/2 + β_n/(2n) =
-S_C(n, 2)` and the odd sizes by deleting a coordinate, and proves
-`sharingBound_of_ellipsoidBound : (∀ n ≥ 4, Even n → EllipsoidBound n) → SharingBound`.
-`QuantumRACSharing/Smoothing.lean` has the smoothed absolute value used for the vector inequality.
+* `Bloch`, `Reduction`, `Assembly`: the reduction to a vector inequality in a common ellipsoid,
+  `1/2 + β_n/(2n) = S_C(n, 2)`, the odd sizes by deleting a coordinate, and
+  `sharingBound_of_ellipsoidBound : (∀ n ≥ 4, Even n → EllipsoidBound n) → SharingBound`.
+* `Smoothing`, `Vertex`, `Cert`: the smoothed absolute value, the vertex bound for sign averages of
+  convex functions, and `ellipsoidBound_of_smoothCert`.
+* `CertQ`, `CertSound`, `CertTable`: exact rational endpoint certificates, their soundness, and
+  `EllipsoidBound n` for even `10 ≤ n ≤ 98`.
+* `Final`: `sharingBound_10_99`, the bound for every `10 ≤ n ≤ 99`.
 
-Not yet proved: `EllipsoidBound n` for even `n ≥ 4`; the folder README lists what remains.
+Not yet proved: `EllipsoidBound n` for `n = 4, 6, 8` and for even `n ≥ 100`, hence `SharingBound`
+itself; the folder README lists what remains.
 -/
