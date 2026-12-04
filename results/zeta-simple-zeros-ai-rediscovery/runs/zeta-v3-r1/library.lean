@@ -1336,3 +1336,16 @@ theorem sum_displacement {ι : Type*} {p q : ι → ℝ} {P c : ℝ}
 
 end
 end TwoSampleCount
+
+-- from e13/library/l00
+namespace LocalDiagonal
+
+noncomputable def residual (X Y Z : ℂ) : ℂ :=
+  (1 - X - Y + Z) * (1 - Z) / ((1 - X) * (1 - Y))
+
+theorem residual_sub_one {X Y Z : ℂ} (hX : 1 - X ≠ 0) (hY : 1 - Y ≠ 0) :
+    residual X Y Z - 1 = -((Z - X) * (Z - Y)) / ((1 - X) * (1 - Y)) := by
+  unfold residual
+  field_simp [hX, hY] <;> ring
+
+end LocalDiagonal
