@@ -848,3 +848,73 @@ theorem paired_partial_bound {s : ℂ} (hs : 0 < s.re) (N : ℕ) :
     nlinarith only [ih, hterm, hm]
 
 end EtaCrossings
+
+-- from e11/library/l00
+namespace DerivativePencil
+
+open Polynomial
+
+private theorem not_both_zero {U V : ℝ[X]} (h : IsCoprime U V) (r : ℝ) :
+    ¬ (U.eval r = 0 ∧ V.eval r = 0) := by
+  rintro ⟨hU, hV⟩
+  obtain ⟨A, B, hAB⟩ := h
+  have he := congrArg (Polynomial.eval r) hAB
+  simp [hU, hV] at he
+
+theorem reduced_pencil_ne_zero {U V : ℝ[X]} (h : IsCoprime U V)
+    {c : ℝ} (hc : 0 < c) (r : ℝ) :
+    Complex.ofReal (U.eval r) -
+      Complex.ofReal c * Complex.I * Complex.ofReal (V.eval r) ≠ 0 := by
+  intro hz
+  have hU : U.eval r = 0 := by
+    simpa [Complex.mul_re, Complex.mul_im] using congrArg Complex.re hz
+  have hV : c * V.eval r = 0 := by
+    simpa [Complex.mul_re, Complex.mul_im] using congrArg Complex.im hz
+  exact not_both_zero h r ⟨hU, (mul_eq_zero.mp hV).resolve_left hc.ne'⟩
+
+private theorem residual_at_root {A U V : ℝ[X]} {r : ℝ} (m : ℕ)
+    (hA : A.eval r ≠ 0) (hcop : IsCoprime U V)
+    (h : (C ((m : ℝ) + 1) * A + (X - C r) * A.derivative) * U =
+      (X - C r) * A * V) :
+    U.eval r = 0 ∧ V.eval r = ((m : ℝ) + 1) * U.derivative.eval r ∧
+      U.derivative.eval r ≠ 0 := by
+  let B : ℝ[X] := C ((m : ℝ) + 1) * A + (X - C r) * A.derivative
+  change B * U = (X - C r) * A * V at h
+  have hB : B.eval r = ((m : ℝ) + 1) * A.eval r := by simp [B]
+  have hB₀ : B.eval r ≠ 0 := by
+    rw [hB]
+    exact mul_ne_zero (by positivity) hA
+  have he : B.eval r * U.eval r = 0 := by
+    simpa using congrArg (Polynomial.eval r) h
+  have hU := (mul_eq_zero.mp he).resolve_left hB₀
+  have hd := congrArg (fun p : ℝ[X] => p.derivative.eval r) h
+  have he' : A.eval r * (((m : ℝ) + 1) * U.derivative.eval r) =
+      A.eval r * V.eval r := by
+    simpa [derivative_mul, hU, hB, mul_assoc, mul_left_comm, mul_comm] using hd
+  have hV := (mul_left_cancel₀ hA he').symm
+  refine ⟨hU, hV, ?_⟩
+  intro hz
+  exact not_both_zero hcop r ⟨hU, by simpa [hz] using hV⟩
+
+theorem reduced_values {P A D U V : ℝ[X]} {r : ℝ} (m : ℕ)
+    (hfac : P = (X - C r) ^ (m + 1) * A) (hA : A.eval r ≠ 0)
+    (hU : P = D * U) (hV : P.derivative = D * V) (hcop : IsCoprime U V) :
+    U.eval r = 0 ∧ V.eval r = ((m : ℝ) + 1) * U.derivative.eval r ∧
+      U.derivative.eval r ≠ 0 := by
+  have hd : P.derivative = (X - C r) ^ m *
+      (C ((m : ℝ) + 1) * A + (X - C r) * A.derivative) := by
+    rw [hfac, derivative_mul, derivative_pow]
+    simp [pow_succ] <;> ring
+  have hcross : P.derivative * U = P * V := by
+    calc
+      P.derivative * U = (D * V) * U := congrArg (· * U) hV
+      _ = (D * U) * V := by ring
+      _ = P * V := congrArg (· * V) hU.symm
+  apply residual_at_root m hA hcop
+  apply mul_left_cancel₀ (pow_ne_zero m (Polynomial.X_sub_C_ne_zero r))
+  calc
+    _ = P.derivative * U := by rw [hd]; ring
+    _ = P * V := hcross
+    _ = _ := by rw [hfac, pow_succ]; ring
+
+end DerivativePencil
