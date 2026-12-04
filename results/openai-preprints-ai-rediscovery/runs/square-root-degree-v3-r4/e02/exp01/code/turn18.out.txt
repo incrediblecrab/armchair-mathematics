@@ -1,0 +1,69 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:272:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:364:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:387:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:387:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:408:10: warning: This simp argument is unused:
+  Finset.inter_subset_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.subset_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finset.sum_product'.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] (s : Finset γ)
+  (t : Finset α) (f : γ → α → β) : ∑ x ∈ s ×ˢ t, f x.1 x.2 = ∑ x ∈ s, ∑ y ∈ t, f x y
+Finset.sum_bij'.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (j : (a : κ) → a ∈ t → ι)
+  (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t) (hj : ∀ (a : κ) (ha : a ∈ t), j a ha ∈ s)
+  (left_neg : ∀ (a : ι) (ha : a ∈ s), j (i a ha) ⋯ = a) (right_neg : ∀ (a : κ) (ha : a ∈ t), i (j a ha) ⋯ = a)
+  (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) : ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Finset.sum_ite_eq.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if a = x then b x else 0) = if a ∈ s then b a else 0
+Finset.card_union_of_disjoint.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] :
+  Disjoint s t → (s ∪ t).card = s.card + t.card
+Finset.card_compl.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] (s : Finset α) : sᶜ.card = Fintype.card α - s.card
+List.sum_toFinset.{u_1, u_5} {ι : Type u_1} {M : Type u_5} [DecidableEq ι] [AddCommMonoid M] (f : ι → M) {l : List ι}
+  (_hl : l.Nodup) : l.toFinset.sum f = (List.map f l).sum
+Submitted.lean:437:7: error(lean.unknownIdentifier): Unknown constant `List.sum_map_eq_sum_count`
+Finset.sum_range.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : ℕ → M) : ∑ i ∈ Finset.range n, f i = ∑ i, f ↑i
+List.sum_ofFn.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} {f : Fin n → M} : (List.ofFn f).sum = ∑ i, f i
+Finset.sum_list_map_count.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [DecidableEq ι] (l : List ι)
+  (f : ι → M) : (List.map f l).sum = ∑ m ∈ l.toFinset, List.count m l • f m
+Finset.prod_ite_mem.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [CommMonoid M] [DecidableEq ι] (s t : Finset ι)
+  (f : ι → M) : (∏ i ∈ s, if i ∈ t then f i else 1) = ∏ i ∈ s ∩ t, f i
+Nat.choose_eq_zero_of_lt {n k : ℕ} : n < k → n.choose k = 0
+[exit 1]

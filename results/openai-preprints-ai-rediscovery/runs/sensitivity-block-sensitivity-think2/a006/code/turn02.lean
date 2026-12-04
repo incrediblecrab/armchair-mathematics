@@ -1,0 +1,353 @@
+import Mathlib
+
+open scoped Classical
+
+namespace Problem
+
+noncomputable def flip {I : Type} (x : I → Bool) (B : Finset I) : I → Bool :=
+  fun i => if i ∈ B then !(x i) else x i
+
+noncomputable def sensitivityAt {I : Type} [Fintype I]
+    (f : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  (Finset.univ.filter fun i => f (flip x {i}) ≠ f x).card
+
+noncomputable def sensitivity {I : Type} [Fintype I] (f : (I → Bool) → Bool) : ℕ :=
+  Finset.univ.sup (sensitivityAt f)
+
+noncomputable def blockSensitivityAt {I : Type} [Fintype I]
+    (f : (I → Bool) → Bool) (x : I → Bool) : ℕ :=
+  Finset.univ.sup fun blocks : Finset (Finset I) =>
+    if (∀ A ∈ blocks, ∀ B ∈ blocks, A ≠ B → Disjoint A B) ∧
+        (∀ B ∈ blocks, B.Nonempty ∧ f (flip x B) ≠ f x)
+    then blocks.card else 0
+
+noncomputable def blockSensitivity {I : Type} [Fintype I] (f : (I → Bool) → Bool) : ℕ :=
+  Finset.univ.sup (blockSensitivityAt f)
+
+def P : Prop :=
+  ∃ C : ℝ, ∀ n : ℕ, ∀ f : (Fin n → Bool) → Bool,
+    (blockSensitivity f : ℝ) ≤ C * (sensitivity f : ℝ) ^ 2
+
+-- library carried over from sensitivity-block-sensitivity-v3-r1
+
+-- from e01/library/l00
+abbrev S2Star := ℕ × ℕ × ℕ × ℕ
+
+def s2Edge (v w : ℕ) : Bool :=
+  [1, 2, 4, 8, 16, 32].contains (v ^^^ w)
+
+def s2Star (p : S2Star) : Bool :=
+  let (v,a,b,c) := p
+  decide (v < 64) && s2Edge v a && s2Edge v b && s2Edge v c &&
+    (a != b) && (a != c) && (b != c)
+
+def s2Agree (f : ℕ → Bool) (p : S2Star) : Bool :=
+  let (v,a,b,c) := p
+  (f v == f a) || (f v == f b) || (f v == f c)
+
+private def s2Core : List S2Star := [
+  (3,2,1,7), (3,2,1,11), (3,2,1,19), (3,2,1,35),
+  (6,7,14,38), (6,4,2,22), (10,11,14,42), (10,8,2,26),
+  (12,13,8,4), (12,14,8,4), (12,8,4,28), (12,8,4,44),
+  (14,10,6,30), (14,10,6,46), (16,18,20,48), (17,16,21,1),
+  (17,19,25,49), (18,19,22,50), (18,19,26,50), (18,16,22,2),
+  (20,21,28,52), (20,22,16,4), (20,22,28,52), (21,23,29,53),
+  (23,19,31,7), (24,26,16,8), (25,27,29,57), (27,31,19,11),
+  (28,29,24,20), (30,31,26,22), (36,37,44,52), (36,38,32,4),
+  (37,39,33,45), (39,35,47,7), (45,44,47,13), (46,47,42,38),
+  (48,49,32,16), (48,50,32,16), (48,52,32,16), (49,53,57,33)
+]
+
+theorem s2_noThreePairs (f : ℕ → Bool)
+    (hs : ∀ p : S2Star, s2Star p = true → s2Agree f p = true)
+    (hp : f 3 = true ∧ f 12 = true ∧ f 48 = true ∧
+          f 1 = false ∧ f 2 = false ∧ f 4 = false ∧
+          f 8 = false ∧ f 16 = false ∧ f 32 = false) : False := by
+  have valid : s2Core.all s2Star = true := by decide
+  have cover : s2Core.all (s2Agree f) = true := by
+    exact List.all_eq_true.mpr fun p hp' => hs p (List.all_eq_true.mp valid p hp')
+  clear hs valid
+  simp only [s2Core, List.all_cons, List.all_nil, s2Agree] at cover
+  bv_decide
+
+-- from e02/library/l00
+namespace Problem
+
+noncomputable def orbitQueryCell {I : Type} [Fintype I]
+    (x : I → Bool) (T : Finset I) (c : Bool) :
+    Finset ((I → Bool) → Bool) := by
+  classical
+  exact Finset.univ.filter fun g =>
+    g x = c ∧ ∀ i ∈ T, g (flip x {i}) ≠ g x
+
+theorem orbitQuery_cutoff {I : Type} [Fintype I]
+    (s : ℕ) (w : ((I → Bool) → Bool) → ℝ)
+    (hw : ∀ g, 0 ≤ w g)
+    (budget : ∀ (x : I → Bool) (T : Finset I), T.card = s → ∀ c : Bool,
+      (∑ g ∈ orbitQueryCell x T c,
+        w g * ((sensitivityAt g x : ℝ) - (s : ℝ))) ≤ 0) :
+    ∀ f, 0 < w f → sensitivity f ≤ s := by
+  classical
+  intro f hf
+  unfold sensitivity
+  apply Finset.sup_le
+  intro x _
+  by_contra! hbad
+  let U : Finset I := Finset.univ.filter fun i => f (flip x {i}) ≠ f x
+  have hsize : s ≤ U.card := by
+    change s ≤ sensitivityAt f x
+    exact hbad.le
+  obtain ⟨T, hTU, hcard⟩ := Finset.exists_subset_card_eq hsize
+  have mem_cell (g : (I → Bool) → Bool) :
+      g ∈ orbitQueryCell x T (f x) ↔
+        g x = f x ∧ ∀ i ∈ T, g (flip x {i}) ≠ g x := by
+    simp only [orbitQueryCell, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hfc : f ∈ orbitQueryCell x T (f x) := by
+    refine (mem_cell f).mpr ⟨rfl, ?_⟩
+    intro i hi
+    have hu : i ∈ U := hTU hi
+    exact (Finset.mem_filter.mp hu).2
+  have hmin (g : (I → Bool) → Bool) (hg : g ∈ orbitQueryCell x T (f x)) :
+      s ≤ sensitivityAt g x := by
+    rw [← hcard]
+    unfold sensitivityAt
+    apply Finset.card_le_card
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ((mem_cell g).mp hg).2 i hi⟩
+  have hnon (g : (I → Bool) → Bool) (hg : g ∈ orbitQueryCell x T (f x)) :
+      0 ≤ w g * ((sensitivityAt g x : ℝ) - (s : ℝ)) := by
+    apply mul_nonneg (hw g) (sub_nonneg.mpr ?_)
+    exact_mod_cast hmin g hg
+  have hpos : 0 < w f * ((sensitivityAt f x : ℝ) - (s : ℝ)) := by
+    apply mul_pos hf (sub_pos.mpr ?_)
+    exact_mod_cast hbad
+  exact (not_lt_of_ge (budget x T hcard (f x)))
+    (lt_of_lt_of_le hpos (Finset.single_le_sum hnon hfc))
+
+end Problem
+
+-- from e04/library/l00
+namespace Problem
+
+theorem seven_cycle_budget_contra (p q u v : ℝ)
+    (hs : 18 * p ≤ 2) (hp : 18 * (1 - q) ≤ 2)
+    (hss : 4 * (q - p) + 15 * (u - p) ≤ 4 * (1 - p))
+    (hps : 2 * (q - p) + 15 * (q - v) ≤ 4 * q)
+    (hsss : 6 * (v - u) ≤ 4 * (1 - u)) : False := by
+  linarith only [hs, hp, hss, hps, hsss]
+
+end Problem
+
+-- from e05/library/l00
+namespace DoubleSlice
+
+def d₀ (f : BitVec 8) : BitVec 8 :=
+  f ^^^ (((f &&& 0x55) <<< 1) ||| ((f >>> 1) &&& 0x55))
+
+def d₁ (f : BitVec 8) : BitVec 8 :=
+  f ^^^ (((f &&& 0x33) <<< 2) ||| ((f >>> 2) &&& 0x33))
+
+def d₂ (f : BitVec 8) : BitVec 8 :=
+  f ^^^ (((f &&& 0x0f) <<< 4) ||| ((f >>> 4) &&& 0x0f))
+
+def fits (f h : BitVec 8) : Prop :=
+  let a := d₀ f
+  let b := d₁ f
+  let c := d₂ f
+  let two := (a &&& b) ||| (a &&& c) ||| (b &&& c)
+  let e := f ^^^ h
+  ((~~~f) &&& (two ||| (e &&& (a ||| b ||| c)))) = 0 ∧
+    (f &&& ((a &&& b &&& c) ||| (e &&& two))) = 0
+
+def literal (f : BitVec 8) : Prop :=
+  f = 0xaa ∨ f = 0x55 ∨ f = 0xcc ∨ f = 0x33 ∨ f = 0xf0 ∨ f = 0x0f
+
+theorem frozen_or_empty_boundary (f h : BitVec 8)
+    (hf : fits f h) (hh : fits h f) :
+    f = h ∨ (f = 0 ∧ (h = 0xff ∨ literal h)) ∨
+      (h = 0 ∧ (f = 0xff ∨ literal f)) := by
+  unfold fits d₀ d₁ d₂ at hf hh
+  unfold literal
+  bv_decide
+
+theorem fixed_slice_misses_direction (f : BitVec 8) (hf : fits f f) :
+    d₀ f = 0 ∨ d₁ f = 0 ∨ d₂ f = 0 := by
+  unfold fits d₀ d₁ d₂ at hf
+  unfold d₀ d₁ d₂
+  bv_decide
+
+theorem three_regions_contra (a b c e A B C : ℝ)
+    (ha : 1/4 ≤ a) (hb : 1/4 ≤ b) (hc : 1/4 ≤ c)
+    (he : 0 ≤ e) (hvol : a+b+c+e ≤ 1)
+    (hA : 2*a*(1-a) ≤ A) (hB : 2*b*(1-b) ≤ B) (hC : 2*c*(1-c) ≤ C)
+    (hbd : A+B+C ≤ 4*e) : False := by
+  have lower (x : ℝ) (hl : 1/4 ≤ x) (hu : x ≤ 1/2) :
+      3/8 ≤ 2*x*(1-x) := by
+    have p := mul_nonneg (sub_nonneg.mpr hl) (show 0 ≤ 3/4-x by linarith)
+    nlinarith only [p]
+  have la := lower a ha (by linarith)
+  have lb := lower b hb (by linarith)
+  have lc := lower c hc (by linarith)
+  linarith only [ha,hb,hc,hvol,hA,hB,hC,hbd,la,lb,lc]
+
+end DoubleSlice
+
+namespace RadialSearch
+
+def falls {I : Type} [DecidableEq I] (g : Finset I → Bool)
+    (X : Finset I) : Finset I :=
+  X.filter fun i => g (X.erase i) ≠ g X
+
+structure MarkedStar {I : Type} [DecidableEq I] (g : Finset I → Bool)
+    (X D U : Finset I) (c : Bool) : Prop where
+  center : g X = c
+  down_mem : D ⊆ X
+  up_out : ∀ i ∈ U, i ∉ X
+  down_val : ∀ i ∈ D, g (X.erase i) = !c
+  up_val : ∀ i ∈ U, g (insert i X) = !c
+
+private theorem stays {I : Type} [DecidableEq I] (g : Finset I → Bool)
+    {X : Finset I} {j : I} (hj : j ∈ X) (hn : j ∉ falls g X) :
+    g (X.erase j) = g X := by
+  by_contra h
+  exact hn (Finset.mem_filter.mpr ⟨hj, h⟩)
+
+set_option maxHeartbeats 1500000 in
+theorem localize_mixed_star {I : Type} [DecidableEq I]
+    (cap : Bool → ℕ) (g : Finset I → Bool)
+    (budget : ∀ X, (falls g X).card ≤ cap (g X))
+    (X D U : Finset I) (c : Bool) (star : MarkedStar g X D U c) :
+    ∃ Y ⊆ X,
+      Y.card ≤ cap c + D.card * cap (!c) + U.card * (cap (!c) - 1) ∧
+      MarkedStar g Y D U c := by
+  classical
+  let K := cap c + D.card * cap (!c) + U.card * (cap (!c) - 1)
+  suffices aux : ∀ n : ℕ, ∀ Z : Finset I, Z.card = n → MarkedStar g Z D U c →
+      ∃ Y ⊆ Z, Y.card ≤ K ∧ MarkedStar g Y D U c from
+    aux _ X rfl star
+  intro n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    intro Z hn s
+    by_cases small : Z.card ≤ K
+    · exact ⟨Z, fun _ ht => ht, small, s⟩
+    let A := falls g Z
+    let B := D.biUnion fun i => falls g (Z.erase i)
+    let E := U.biUnion fun i => (falls g (insert i Z)).erase i
+    have ha : A.card ≤ cap c := by simpa only [s.center] using budget Z
+    have hb : B.card ≤ D.card * cap (!c) := by
+      calc
+        B.card ≤ ∑ i ∈ D, (falls g (Z.erase i)).card := by
+          apply Finset.card_biUnion_le
+        _ ≤ ∑ _i ∈ D, cap (!c) := by
+          apply Finset.sum_le_sum
+          intro i hi
+          simpa only [s.down_val i hi] using budget (Z.erase i)
+        _ = _ := by simp
+    have he : E.card ≤ U.card * (cap (!c) - 1) := by
+      calc
+        E.card ≤ ∑ i ∈ U, ((falls g (insert i Z)).erase i).card := by
+          apply Finset.card_biUnion_le
+        _ ≤ ∑ _i ∈ U, (cap (!c) - 1) := by
+          apply Finset.sum_le_sum
+          intro i hi
+          have hm : i ∈ falls g (insert i Z) := by
+            apply Finset.mem_filter.mpr
+            refine ⟨Finset.mem_insert_self _ _, ?_⟩
+            rw [Finset.erase_insert (s.up_out i hi), s.center, s.up_val i hi]
+            cases c <;> decide
+          rw [Finset.card_erase_of_mem hm]
+          exact Nat.sub_le_sub_right
+            (by simpa only [s.up_val i hi] using budget (insert i Z)) 1
+        _ = _ := by simp
+    obtain ⟨j, hj, hjfree⟩ : ∃ j ∈ Z, j ∉ (A ∪ B) ∪ E := by
+      by_contra! hall
+      have hsub : Z ⊆ (A ∪ B) ∪ E := hall
+      have h₁ := Finset.card_le_card hsub
+      have h₂ := Finset.card_union_le (A ∪ B) E
+      have h₃ := Finset.card_union_le A B
+      dsimp only [K] at small
+      omega
+    simp only [Finset.mem_union, not_or] at hjfree
+    have hstay : g (Z.erase j) = g Z := stays g hj hjfree.1.1
+    have dij {i : I} (hi : i ∈ D) : i ≠ j := by
+      intro eq
+      have bad := s.down_val i hi
+      rw [eq, hstay, s.center] at bad
+      cases c <;> contradiction
+    have shifted : MarkedStar g (Z.erase j) D U c := by
+      refine ⟨hstay.trans s.center,
+        fun i hi => Finset.mem_erase.mpr ⟨dij hi, s.down_mem hi⟩,
+        fun i hi hm => s.up_out i hi (Finset.mem_of_mem_erase hm), ?_, ?_⟩
+      · intro i hi
+        have hnf : j ∉ falls g (Z.erase i) :=
+          fun hf => hjfree.1.2 (Finset.mem_biUnion.mpr ⟨i, hi, hf⟩)
+        have hji : j ∈ Z.erase i := Finset.mem_erase.mpr ⟨(dij hi).symm, hj⟩
+        have swap : (Z.erase j).erase i = (Z.erase i).erase j := by
+          ext t
+          simp [and_left_comm]
+        rw [swap, stays g hji hnf, s.down_val i hi]
+      · intro i hi
+        have hji : j ≠ i := fun eq => s.up_out i hi (eq ▸ hj)
+        have hnf : j ∉ falls g (insert i Z) :=
+          fun hf => hjfree.2 (Finset.mem_biUnion.mpr
+            ⟨i, hi, Finset.mem_erase.mpr ⟨hji, hf⟩⟩)
+        have hmem : j ∈ insert i Z := Finset.mem_insert_of_mem hj
+        have swap : insert i (Z.erase j) = (insert i Z).erase j := by
+          ext t
+          simp only [Finset.mem_insert, Finset.mem_erase]
+          grind
+        rw [swap, stays g hmem hnf, s.up_val i hi]
+    have lt : (Z.erase j).card < n := by
+      rw [Finset.card_erase_of_mem hj, ← hn]
+      have hp := Finset.card_pos.mpr ⟨j, hj⟩
+      omega
+    obtain ⟨Y, hY, hsize, hstar⟩ := ih _ lt (Z.erase j) rfl shifted
+    exact ⟨Y, fun _ ht => Finset.mem_of_mem_erase (hY ht), hsize, hstar⟩
+
+def delCap (c : Bool) : ℕ := if c then 3 else 2
+def costCap (c : Bool) : ℕ := if c then 9 else 6
+
+/-- At `(L,q) = (3,3/2)`, once deletion budgets hold globally, every
+mixed-budget violation has a witness centered within radius ten. The
+upward leaves of such a witness are therefore within radius eleven. -/
+theorem radius_ten_test {I : Type} [DecidableEq I] (g : Finset I → Bool)
+    (budget : ∀ X, (falls g X).card ≤ delCap (g X))
+    (near : ∀ (X D U : Finset I) (c : Bool), X.card ≤ 10 →
+      MarkedStar g X D U c → 3 * D.card + 2 * U.card ≤ costCap c) :
+    ∀ (X D U : Finset I) (c : Bool), MarkedStar g X D U c →
+      3 * D.card + 2 * U.card ≤ costCap c := by
+  classical
+  intro X D U c s
+  by_contra! bad
+  have sub : D ⊆ falls g X := by
+    intro i hi
+    apply Finset.mem_filter.mpr
+    refine ⟨s.down_mem hi, ?_⟩
+    rw [s.down_val i hi, s.center]
+    cases c <;> decide
+  have hd : D.card ≤ delCap c :=
+    (Finset.card_le_card sub).trans (by simpa only [s.center] using budget X)
+  have hlim : 3 * D.card ≤ costCap c := by
+    cases c <;> simp [delCap, costCap] at hd ⊢ <;> omega
+  let p := (costCap c - 3 * D.card) / 2 + 1
+  have hp : p ≤ U.card := by dsimp only [p]; omega
+  obtain ⟨V, hVU, hv⟩ := Finset.exists_subset_card_eq hp
+  have sv : MarkedStar g X D V c :=
+    ⟨s.center, s.down_mem, fun i hi => s.up_out i (hVU hi),
+      s.down_val, fun i hi => s.up_val i (hVU hi)⟩
+  obtain ⟨Y, _, hY, sy⟩ := localize_mixed_star delCap g budget X D V c sv
+  have ten : delCap c + D.card * delCap (!c) + V.card * (delCap (!c) - 1) ≤ 10 := by
+    rw [hv]
+    dsimp only [p]
+    cases c <;> simp [delCap, costCap] at hd ⊢ <;> omega
+  have cost := near Y D V c (hY.trans ten) sy
+  rw [hv] at cost
+  dsimp only [p] at cost
+  omega
+
+end RadialSearch
+
+
+
+end Problem

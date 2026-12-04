@@ -1,0 +1,164 @@
+Polynomial.instIsJacobsonRing: ∀ {R : Type ?u.2} [inst : CommRing R] [IsJacobsonRing R], IsJacobsonRing (Polynomial R)
+Polynomial.isJacobsonRing_polynomial_of_isJacobsonRing: ∀ {R : Type ?u.5} [inst : CommRing R],
+  IsJacobsonRing R → IsJacobsonRing (Polynomial R)
+IsJacobsonRing.mk: ∀ {R : Type ?u.8} [inst : CommRing R],
+  (∀ (I : Ideal R), I.IsRadical → I.jacobson = I) → IsJacobsonRing R
+instIsJacobsonRingOfKrullDimLEOfNatNat: ∀ {R : Type ?u.11} [inst : CommRing R] [Ring.KrullDimLE 0 R], IsJacobsonRing R
+MvPolynomial.isJacobsonRing: ∀ {R : Type ?u.15} [inst : CommRing R] {ι : Type ?u.14} [Finite ι] [IsJacobsonRing R],
+  IsJacobsonRing (MvPolynomial ι R)
+isJacobsonRing_of_isIntegral: ∀ {R : Type ?u.19} {S : Type ?u.18} [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S] [Algebra.IsIntegral R S] [IsJacobsonRing R], IsJacobsonRing S
+MvPolynomial.isJacobsonRing_MvPolynomial_fin: ∀ {R : Type ?u.22} [inst : CommRing R] [H : IsJacobsonRing R] (n : ℕ),
+  IsJacobsonRing (MvPolynomial (Fin n) R)
+instIsJacobsonRingOfIsArtinianRing: ∀ {R : Type ?u.25} [inst : CommRing R] [IsArtinianRing R], IsJacobsonRing R
+isJacobsonRing_quotient: ∀ {R : Type ?u.28} [inst : CommRing R] {I : Ideal R} [IsJacobsonRing R], IsJacobsonRing (R ⧸ I)
+isJacobsonRing_of_surjective: ∀ {R : Type ?u.32} {S : Type ?u.31} [inst : CommRing R] [inst_1 : CommRing S]
+  [H : IsJacobsonRing R], (∃ f, Function.Surjective ⇑f) → IsJacobsonRing S
+isJacobsonRing_localization: ∀ {R : Type ?u.36} {S : Type ?u.35} [inst : CommRing R] [inst_1 : CommRing S] (y : R)
+  [inst_2 : Algebra R S] [IsLocalization.Away y S] [H : IsJacobsonRing R], IsJacobsonRing S
+isJacobsonRing_of_finiteType: ∀ {A : Type ?u.40} {B : Type ?u.39} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [IsJacobsonRing A] [Algebra.FiniteType A B], IsJacobsonRing B
+isJacobsonRing_of_isIntegral': ∀ {R : Type ?u.44} {S : Type ?u.43} [inst : CommRing R] [inst_1 : CommRing S]
+  (f : R →+* S), f.IsIntegral → ∀ [IsJacobsonRing R], IsJacobsonRing S
+RingHom.FiniteType.isJacobsonRing: ∀ {A : Type ?u.48} {B : Type ?u.47} [inst : CommRing A] [inst_1 : CommRing B]
+  {f : A →+* B} [IsJacobsonRing A], f.FiniteType → IsJacobsonRing B
+IsJacobsonRing.mk.{u_3} {R : Type u_3} [CommRing R] (out' : ∀ (I : Ideal R), I.IsRadical → I.jacobson = I) :
+  IsJacobsonRing R
+Polynomial.isJacobsonRing_polynomial_iff_isJacobsonRing: ∀ {R : Type ?u.19160} [inst : CommRing R],
+  IsJacobsonRing (Polynomial R) ↔ IsJacobsonRing R
+isJacobsonRing_iff_sInf_maximal: ∀ {R : Type ?u.47544} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ {I : Ideal R}, I.IsPrime → ∃ M, (∀ J ∈ M, J.IsMaximal ∨ J = ⊤) ∧ I = sInf M
+isJacobsonRing_iff_prime_eq: ∀ {R : Type ?u.70839} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ (P : Ideal R), P.IsPrime → P.jacobson = P
+PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace: ∀ {R : Type ?u.73075} [inst : CommRing R],
+  IsJacobsonRing R ↔ JacobsonSpace (PrimeSpectrum R)
+isJacobsonRing_iff: ∀ {R : Type ?u.76014} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ (I : Ideal R), I.IsRadical → I.jacobson = I
+isJacobsonRing_iso: ∀ {R : Type ?u.109118} {S : Type ?u.109117} [inst : CommRing R] [inst_1 : CommRing S] (e : R ≃+* S),
+  IsJacobsonRing R ↔ IsJacobsonRing S
+isJacobsonRing_iff_sInf_maximal': ∀ {R : Type ?u.155128} [inst : CommRing R],
+  IsJacobsonRing R ↔ ∀ {I : Ideal R}, I.IsPrime → ∃ M, (∀ J ∈ M, ∀ (K : Ideal R), J < K → K = ⊤) ∧ I = sInf M
+Polynomial.isJacobsonRing_polynomial_iff_isJacobsonRing: ∀ {R : Type ?u.19160} [inst : CommRing R],
+  IsJacobsonRing (Polynomial R) ↔ IsJacobsonRing R
+isJacobsonRing_iso: ∀ {R : Type ?u.109118} {S : Type ?u.109117} [inst : CommRing R] [inst_1 : CommRing S] (e : R ≃+* S),
+  IsJacobsonRing R ↔ IsJacobsonRing S
+Submitted.lean:581:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Ideal.mem_jacobson_bot: ∀ {R : Type ?u.41637} [inst : CommRing R] {x : R},
+  x ∈ ⊥.jacobson ↔ ∀ (y : R), IsUnit (x * y + 1)
+Ideal.mem_jacobson_iff: ∀ {R : Type ?u.68279} [inst : Ring R] {I : Ideal R} {x : R},
+  x ∈ I.jacobson ↔ ∀ (y : R), ∃ z, z * y * x + z - 1 ∈ I
+DualNumber.isMaximal_span_singleton_eps: ∀ {K : Type ?u.18} [inst : DivisionRing K],
+  (Ideal.span {DualNumber.eps}).IsMaximal
+AdjoinRoot.span_maximal_of_irreducible: ∀ {K : Type ?u.92} [inst : Field K] {f : Polynomial K} [Fact (Irreducible f)],
+  (Ideal.span {f}).IsMaximal
+Prime.isMaximal_span_singleton: ∀ {R : Type ?u.186} [inst : CommSemiring R] [NoZeroDivisors R] [Ring.KrullDimLE 1 R]
+  {a : R}, Prime a → (Ideal.span {a}).IsMaximal
+Int.ideal_span_isMaximal_of_prime: ∀ (p : ℕ) [Fact (Nat.Prime p)], (Ideal.span {↑p}).IsMaximal
+PrincipalIdealRing.isMaximal_of_irreducible: ∀ {R : Type ?u.347} [inst : CommSemiring R] [IsPrincipalIdealRing R]
+  {p : R}, Irreducible p → Ideal.IsMaximal (R ∙ p)
+Ring.HasFiniteQuotients.maximalOfPrime: ∀ {R : Type ?u.74} [inst : CommRing R] [Ring.HasFiniteQuotients R] {P : Ideal R}
+  [P.IsPrime], P ≠ ⊥ → P.IsMaximal
+Ring.DimensionLEOne.maximalOfPrime: ∀ {R : Type ?u.269} {inst : CommRing R} [self : Ring.DimensionLEOne R]
+  {p : Ideal R}, p ≠ ⊥ → p.IsPrime → p.IsMaximal
+Ideal.IsPrime.isMaximal: ∀ {R : Type ?u.312} [inst : CommRing R] [Ring.DimensionLEOne R] {p : Ideal R},
+  p.IsPrime → p ≠ ⊥ → p.IsMaximal
+Ideal.IsPrime.isMaximal_of_ne_bot: ∀ {R : Type ?u.375} [inst : CommSemiring R] [NoZeroDivisors R] [Ring.KrullDimLE 1 R]
+  {I : Ideal R}, I.IsPrime → I ≠ ⊥ → I.IsMaximal
+Ideal.isMaximal_of_isPrime_of_ne_bot: ∀ {R : Type ?u.385} [inst : CommSemiring R] [NoZeroDivisors R]
+  [Ring.KrullDimLE 1 R] (I : Ideal R) [I.IsPrime], I ≠ ⊥ → I.IsMaximal
+IsPrime.to_maximal_ideal: ∀ {R : Type ?u.405} [inst : CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {S : Ideal R}
+  [hpi : S.IsPrime], S ≠ ⊥ → S.IsMaximal
+Ring.DimensionLEOne.maximalOfPrime.{u_1} {R : Type u_1} {inst✝ : CommRing R} [self : Ring.DimensionLEOne R]
+  {p : Ideal R} : p ≠ ⊥ → p.IsPrime → p.IsMaximal
+Int.isUnit_iff {u : ℤ} : IsUnit u ↔ u = 1 ∨ u = -1
+Submitted.lean:587:7: error(lean.unknownIdentifier): Unknown constant `Ideal.IsMaximal.jacobson_eq`
+Ideal.jacobson_bot.{u} {R : Type u} [Ring R] : ⊥.jacobson = Ring.jacobson R
+Submitted.lean:589:7: error(lean.unknownIdentifier): Unknown constant `Ideal.jacobson_le`
+Ideal.mem_jacobson_bot.{u} {R : Type u} [CommRing R] {x : R} : x ∈ ⊥.jacobson ↔ ∀ (y : R), IsUnit (x * y + 1)
+Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Submitted.lean:596:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:599:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:600:26: error: Type mismatch
+  CharP.charP_to_charZero
+has type
+  ∀ (R : Type ?u.27) [inst : AddGroupWithOne R] [CharP R 0], CharZero R
+but is expected to have type
+  CharZero K
+Submitted.lean:600:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:609:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:610:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:611:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:594:16: warning: The instance assumption `[IsJacobsonRing ℤ]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : IsJacobsonRing ℤ := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+Submitted.lean:619:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:622:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:615:16: warning: The instance assumption `[IsJacobsonRing ℤ]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : IsJacobsonRing ℤ := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+[exit 1]

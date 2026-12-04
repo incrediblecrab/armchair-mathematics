@@ -1,0 +1,64 @@
+Submitted.lean:577:7: error(lean.unknownIdentifier): Unknown constant `Derivation.iterate_leibniz`
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+Derivation.leibniz_pow.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a : A) (n : ℕ) :
+  D (a ^ n) = n • a ^ (n - 1) • D a
+Function.iterate_succ_apply'.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f (f^[n] x)
+Function.iterate_succ_apply.{u} {α : Type u} (f : α → α) (n : ℕ) (x : α) : f^[n.succ] x = f^[n] (f x)
+Polynomial.coeff_mul_add_eq_of_natDegree_le.{u} {R : Type u} [Semiring R] {df dg : ℕ} {f g : R[X]}
+  (hdf : f.natDegree ≤ df) (hdg : g.natDegree ≤ dg) : (f * g).coeff (df + dg) = f.coeff df * g.coeff dg
+Polynomial.coeff_mul_degree_add_degree.{u} {R : Type u} [Semiring R] (p q : R[X]) :
+  (p * q).coeff (p.natDegree + q.natDegree) = p.leadingCoeff * q.leadingCoeff
+Polynomial.coeff_mul_X_pow.{u} {R : Type u} [Semiring R] (p : R[X]) (n d : ℕ) :
+  (p * Polynomial.X ^ n).coeff (d + n) = p.coeff d
+Polynomial.coeff_C_mul.{u} {R : Type u} {a : R} {n : ℕ} [Semiring R] (p : R[X]) :
+  (Polynomial.C a * p).coeff n = a * p.coeff n
+Polynomial.natDegree_le_iff_coeff_eq_zero.{u} {R : Type u} {n : ℕ} [Semiring R] {p : R[X]} :
+  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
+Polynomial.natDegree_le_iff_degree_le.{u} {R : Type u} [Semiring R] {p : R[X]} {n : ℕ} : p.natDegree ≤ n ↔ p.degree ≤ ↑n
+Polynomial.natDegree_le_pred.{u} {R : Type u} {n : ℕ} [Semiring R] {p : R[X]} (hf : p.natDegree ≤ n)
+  (hn : p.coeff n = 0) : p.natDegree ≤ n - 1
+Polynomial.eraseLead_add_monomial_natDegree_leadingCoeff.{u_1} {R : Type u_1} [Semiring R] (f : R[X]) :
+  f.eraseLead + (Polynomial.monomial f.natDegree) f.leadingCoeff = f
+Polynomial.induction_with_natDegree_le.{u_1} {R : Type u_1} [Semiring R] (motive : R[X] → Prop) (N : ℕ)
+  (zero : motive 0) (C_mul_pow : ∀ (n : ℕ) (r : R), r ≠ 0 → n ≤ N → motive (Polynomial.C r * Polynomial.X ^ n))
+  (add : ∀ (f g : R[X]), f.natDegree < g.natDegree → g.natDegree ≤ N → motive f → motive g → motive (f + g)) (f : R[X])
+  (df : f.natDegree ≤ N) : motive f
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : R[X] → Prop} (p : R[X])
+  (add : ∀ (p q : R[X]), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+Polynomial.sum_monomial_eq.{u} {R : Type u} [Semiring R] (p : R[X]) : (p.sum fun n a => (Polynomial.monomial n) a) = p
+Algebra.FiniteType.out.{uR, uA} {R : Type uR} {A : Type uA} {inst✝ : CommSemiring R} {inst✝¹ : Semiring A}
+  {inst✝² : Algebra R A} [self : Algebra.FiniteType R A] : ⊤.FG
+Algebra.adjoin_induction.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A}
+  {p : (x : A) → x ∈ Algebra.adjoin R s → Prop} (mem : ∀ (x : A) (hx : x ∈ s), p x ⋯)
+  (algebraMap : ∀ (r : R), p ((algebraMap R A) r) ⋯)
+  (add : ∀ (x y : A) (hx : x ∈ Algebra.adjoin R s) (hy : y ∈ Algebra.adjoin R s), p x hx → p y hy → p (x + y) ⋯)
+  (mul : ∀ (x y : A) (hx : x ∈ Algebra.adjoin R s) (hy : y ∈ Algebra.adjoin R s), p x hx → p y hy → p (x * y) ⋯) {x : A}
+  (hx : x ∈ Algebra.adjoin R s) : p x hx
+Derivation.mk'.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] {A : Type u_2} [CommSemiring A] [Algebra R A]
+  {M : Type u_3} [AddCancelCommMonoid M] [Module R M] [Module A M] (D : A →ₗ[R] M)
+  (h : ∀ (a b : A), D (a * b) = a • D b + b • D a) : Derivation R A M
+Submitted.lean:596:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapCoeffs`
+Submitted.lean:597:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.derivationToAlg`
+Polynomial.mkDerivation.{u_1, u_2} (R : Type u_1) {A : Type u_2} [CommSemiring R] [AddCommMonoid A] [Module R A]
+  [Module R[X] A] [IsScalarTower R R[X] A] : A →ₗ[R] Derivation R R[X] A
+Polynomial.coeff_derivative.{u} {R : Type u} [Semiring R] (p : R[X]) (n : ℕ) :
+  (derivative p).coeff n = p.coeff (n + 1) * (↑n + 1)
+Submitted.lean:600:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_eq_zero`
+Submitted.lean:601:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_C_of_pderiv_eq_zero`
+MvPolynomial.pderiv_monomial.{u, v} {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {i : σ} :
+  (pderiv i) ((MvPolynomial.monomial s) a) = (MvPolynomial.monomial (s - fun₀ | i => 1)) (a * ↑(s i))
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : R[X]} [HasUniqueDiv R] (h : derivative p = 0) :
+  p = Polynomial.C (p.coeff 0)
+Fin.sum_univ_two.{u_2} {M : Type u_2} [AddCommMonoid M] (f : Fin 2 → M) : ∑ i, f i = f 0 + f 1
+Nat.findGreatest_spec {m : ℕ} {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hmb : m ≤ n) (hm : P m) :
+  P (Nat.findGreatest P n)
+Nat.findGreatest_is_greatest {k : ℕ} {P : ℕ → Prop} [DecidablePred P] {n : ℕ} (hk : Nat.findGreatest P n < k)
+  (hkb : k ≤ n) : ¬P k
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Nat.choose_pos {n k : ℕ} : k ≤ n → 0 < n.choose k
+[exit 1]

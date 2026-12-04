@@ -1,0 +1,76 @@
+Submitted.lean:136:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x_1 : Bool),
+    decide ((x_1 ^^ g (flip x {i})) ≠ (f x ^^ g x)) = (decide (x_1 ≠ f x) ^^ decide (g (flip x {i}) ≠ g x))
+
+I : Type
+f g : (I → Bool) → Bool
+i : I
+x : I → Bool
+⊢ decide ((f (flip x {i}) ^^ g (flip x {i})) ≠ (f x ^^ g x)) =
+    (decide (f (flip x {i}) ≠ f x) ^^ decide (g (flip x {i}) ≠ g x))
+Submitted.lean:155:33: warning: This simp argument is unused:
+  Finset.forall_mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bdMon, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:248:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f ?x
+in the target expression
+  (fun x => f x ^^ g x) x = (bdEval p x ^^ bdEval q x)
+
+case refine_2
+I : Type
+d : ℕ
+f g : (I → Bool) → Bool
+p : List (Finset I)
+hp : ∀ A ∈ p, A.card ≤ d
+he : ∀ (x : I → Bool), f x = bdEval p x
+q : List (Finset I)
+hq : ∀ A ∈ q, A.card ≤ d
+hh : ∀ (x : I → Bool), g x = bdEval q x
+x : I → Bool
+⊢ (fun x => f x ^^ g x) x = (bdEval p x ^^ bdEval q x)
+Submitted.lean:260:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f ?x
+in the target expression
+  (fun x => x i && f x) x = (x i && bdEval p x)
+
+case refine_2
+I : Type
+d : ℕ
+f : (I → Bool) → Bool
+i : I
+p : List (Finset I)
+hp : ∀ A ∈ p, A.card ≤ d
+he : ∀ (x : I → Bool), f x = bdEval p x
+x : I → Bool
+⊢ (fun x => x i && f x) x = (x i && bdEval p x)
+Submitted.lean:277:14: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:285:15: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.true_and, bdDeriv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:6: error: Type mismatch: After simplification, term
+  bd_anf_const (d + 1) (f fun x => false)
+ has type
+  @bdHasANF I (d + 1) fun x => f fun x => false
+but is expected to have type
+  @bdHasANF I (d + 1) fun x => f (bdMask ∅ x)
+Submitted.lean:311:4: error: Type mismatch: After simplification, term
+  bd_anf_on_mask d f h Finset.univ
+ has type
+  bdHasANF d fun x => f (bdMask Finset.univ x)
+but is expected to have type
+  bdHasANF d f
+[exit 1]

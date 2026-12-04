@@ -1,0 +1,36 @@
+Submitted.lean:606:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+QuadraticAlgebra.{u} (R : Type u) (a b : R) : Type u
+QuadraticAlgebra.mk.{u} {R : Type u} {a b : R} (re im : R) : QuadraticAlgebra R a b
+QuadraticAlgebra.omega.{u_2} {R : Type u_2} {a b : R} [Zero R] [One R] : QuadraticAlgebra R a b
+QuadraticAlgebra.lift.{u_2, u_3} {R : Type u_2} {a b : R} [CommSemiring R] {A : Type u_3} [Ring A] [Algebra R A] :
+  { u // u * u = a • 1 + b • u } ≃ (QuadraticAlgebra R a b →ₐ[R] A)
+Submitted.lean:612:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.liftEquiv`
+QuadraticAlgebra.ext.{u} {R : Type u} {a b : R} {x y : QuadraticAlgebra R a b} (re : x.re = y.re) (im : x.im = y.im) :
+  x = y
+QuadraticAlgebra.algebraMap_eq.{u_1} {R : Type u_1} {a b : R} [CommSemiring R] (r : R) :
+  (algebraMap R (QuadraticAlgebra R a b)) r = QuadraticAlgebra.C r
+Submitted.lean:615:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.mul_re`
+Submitted.lean:616:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.mul_im`
+QuadraticAlgebra.star_mk.{u_2} {R : Type u_2} {a b : R} [CommRing R] (x y : R) :
+  star { re := x, im := y } = { re := x + b * y, im := -y }
+Submitted.lean:618:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.irreducible_X`
+Submitted.lean:619:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.X_dvd_iff`
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+Polynomial.expand.{u} (R : Type u) [CommSemiring R] (p : ℕ) : Polynomial R →ₐ[R] Polynomial R
+Polynomial.coeff_expand.{u} {R : Type u} [CommSemiring R] {p : ℕ} (hp : 0 < p) (f : Polynomial R) (n : ℕ) :
+  ((Polynomial.expand R p) f).coeff n = if p ∣ n then f.coeff (n / p) else 0
+Polynomial.expand_injective.{u} {R : Type u} [CommSemiring R] {n : ℕ} (hn : 0 < n) :
+  Function.Injective ⇑(Polynomial.expand R n)
+Submitted.lean:624:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.coeff_comp_neg_X`
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+AdjoinRoot.modByMonicHom.{u_1} {R : Type u_1} [CommRing R] {g : Polynomial R} (hg : g.Monic) :
+  AdjoinRoot g →ₗ[R] Polynomial R
+AdjoinRoot.equiv.{u_6, u_7} (L : Type u_6) (F : Type u_7) [Field F] [CommRing L] [IsDomain L] [Algebra F L]
+  (f : Polynomial F) (hf : f ≠ 0) : (AdjoinRoot f →ₐ[F] L) ≃ { x // x ∈ f.aroots L }
+Polynomial.Monic.not_dvd_of_natDegree_lt.{u} {R : Type u} [Semiring R] {p q : Polynomial R} (hp : p.Monic) (h0 : q ≠ 0)
+  (hl : q.natDegree < p.natDegree) : ¬p ∣ q
+[exit 1]

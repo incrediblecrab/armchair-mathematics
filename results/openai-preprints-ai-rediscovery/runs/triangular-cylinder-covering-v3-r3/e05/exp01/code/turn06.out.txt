@@ -1,0 +1,31 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.measure_preimage_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G) (A : Set G) : μ ((fun h => h + g) ⁻¹' A) = μ A
+MeasureTheory.measure_preimage_add.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) (A : Set G) : μ ((fun h => g + h) ⁻¹' A) = μ A
+Submitted.lean:239:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_preimage_add_left`
+MeasureTheory.MeasurePreserving.measure_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μa : Measure α} {μb : Measure β} {f : α → β} (hf : MeasurePreserving f μa μb) {s : Set β}
+  (hs : NullMeasurableSet s μb) : μa (f ⁻¹' s) = μb s
+MeasureTheory.measurePreserving_add_right.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddRightInvariant] (g : G) : MeasurePreserving (fun x => x + g) μ μ
+MeasureTheory.measurePreserving_add_left.{u_1} {G : Type u_1} [MeasurableSpace G] [Add G] [MeasurableAdd G]
+  (μ : Measure G) [μ.IsAddLeftInvariant] (g : G) : MeasurePreserving (fun x => g + x) μ μ
+Submitted.lean:243:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_Icc_pi`
+MeasureTheory.Measure.prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν) (s ×ˢ t) = μ s * ν t
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+MeasureTheory.measure_union.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s₁ s₂ : Set α}
+  (hd : Disjoint s₁ s₂) (h : MeasurableSet s₂) : μ (s₁ ∪ s₂) = μ s₁ + μ s₂
+MeasureTheory.measure_mono.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal] [OuterMeasureClass F α]
+  {μ : F} {s t : Set α} (h : s ⊆ t) : μ s ≤ μ t
+ENNReal.ofReal_inv_of_pos {x : ℝ} (hx : 0 < x) : ENNReal.ofReal x⁻¹ = (ENNReal.ofReal x)⁻¹
+ENNReal.ofReal_le_ofReal {p q : ℝ} (h : p ≤ q) : ENNReal.ofReal p ≤ ENNReal.ofReal q
+[exit 1]
