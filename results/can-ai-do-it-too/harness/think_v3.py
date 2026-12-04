@@ -72,6 +72,10 @@ def main(argv):
         unfinished = last is not None and not ((last / "transcript.json").exists() and json.loads((last / "transcript.json").read_text() or "[]")[-1:] and json.loads((last / "transcript.json").read_text())[-1].get("final"))
         a = last if unfinished else d / f"a{len(done) + 1:03d}"
         floor = " For this target, a bound counts only with an explicit κ > 0." if t.kind == "bound" else ""
+        if t.kind == "decide":  # attempts alternate direction, offset between sibling loops, so both sides are always being worked on
+            m = re.search(r"-think(\d*)$", d.name)
+            side = (len(sorted(d.glob("a[0-9][0-9][0-9]"))) + int(m.group(1) or 1)) % 2
+            floor += (" In this attempt, work on proving not-P: construct the explicit object that refutes P and prove in Lean that it does." if side else " In this attempt, work on proving P.")
         base = (t.goal() + "\n\n" + prove.SANDBOX + "\n\nYou are a single deep-thinking researcher. Below is the complete record of everything the research team has produced on this question so far. "
                 "Study all of it, find what the team has missed or failed to combine, and think as long as you need. Then, in your first turn, reply with EXACTLY ONE ```lean block: "
                 "preferably a complete proof of `answer_P` or `answer_notP` (or `answer`), and otherwise the single most valuable next lemma, stated and proved in full. "
