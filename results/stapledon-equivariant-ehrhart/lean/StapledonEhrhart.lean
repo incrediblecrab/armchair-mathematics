@@ -12,6 +12,8 @@ import StapledonEhrhart.Statement124
 import StapledonEhrhart.FreeSum
 import StapledonEhrhart.FreeSumCount
 import StapledonEhrhart.Main124
+import StapledonEhrhart.Statement15
+import StapledonEhrhart.Main15
 import StapledonEhrhart.Audit
 
 /-!
@@ -31,6 +33,12 @@ proves `not_conjecture124Fixed` with G = C₂ acting on a 17-dimensional free su
 (Stapledon's Example 7.6) and a simplex: `FreeSum.lean` checks the hypotheses and describes the
 lattice points of every dilate, `FreeSumCount.lean` counts them for all m, and `Main124.lean`
 reads off φ₁₀ = 14 · sign, whose trivial multiplicity is 0 while h*₁₀ = 14.
+
+`StapledonEhrhart/Statement15.lean` states Clarke and Kölbl's Conjecture 1.5 (arXiv:2412.06524v2),
+which assumes H*[t] an effective polynomial, in the same fixed-interior-point case
+(`Conjecture15Fixed`). `StapledonEhrhart/Main15.lean` proves `not_conjecture15Fixed` with the same
+free sum for the weights (1⁸, 4³, 6³, 10, 13), of dimension 19: every H*_m is a non-negative
+combination of the trivial and sign characters, and H*₁₀ = 44 · sign while h*₁₀ = 44.
 
 `StapledonEhrhart/Audit.lean` fails the build if a main theorem depends on `sorryAx` or on an
 axiom other than `propext`, `Classical.choice` and `Quot.sound`.
