@@ -1,0 +1,111 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:332:4: error: Type mismatch: After simplification, term
+  cutPay_atom hzero
+ has type
+  S ⊆ ?m.74 → CutPool ?m.75 ?m.74 → CutPool (?m.75 + 1) (insert 0 ?m.74)
+but is expected to have type
+  CutPay S 1 0
+Submitted.lean:387:10: error: Type mismatch
+  cutPay_mul (fun {T} {n} => cutPay_mul (fun {T} {n} => cutPay_atom hc) fun {T} {n} => cutPay_atom (hat i).left)
+    fun {T} {n} => cutPay_atom (hat i).right
+has type
+  cutTensorPast x t ⊆ ?m.449 →
+    CutPool ?m.450 ?m.449 → CutPool (?m.450 + (1 + 1 + 1 + 1 + 1)) (insert (C (c i) * a i * b i) ?m.449)
+but is expected to have type
+  CutPay (cutTensorPast x t) 5 (C (c i) * a i * b i)
+Submitted.lean:390:8: error: Type mismatch: After simplification, term
+  cutPay_sum Finset.univ (fun i => C (c i) * a i * b i) fun i x {T} {n} => hterm i
+ has type
+  cutTensorPast x t ⊆ ?m.482 →
+    CutPool ?m.483 ?m.482 → CutPool (?m.483 + (1 + (w + 1) * (w + 1) * 6)) (insert (∑ i, C (c i) * a i * b i) ?m.482)
+but is expected to have type
+  CutPay (cutTensorPast x t) (1 + (w + 1) * (w + 1) * 6) (∑ i, C (c i) * a i * b i)
+Submitted.lean:431:13: error: unsolved goals
+F M N Z ι κ : Type
+inst✝⁸ : Field F
+inst✝⁷ : AddCommGroup M
+inst✝⁶ : Module F M
+inst✝⁵ : AddCommGroup N
+inst✝⁴ : Module F N
+inst✝³ : AddCommGroup Z
+inst✝² : Module F Z
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+D : Module.Basis ι F M
+E : Module.Basis κ F N
+B : M →ₗ[F] N →ₗ[F] Z
+t : Z →ₗ[F] F
+x : M
+y : N
+⊢ ∑ x_1, ∑ x_2, (E.repr y) x_1 * ((D.repr x) x_2 * t ((B (D x_2)) (E x_1))) =
+    ∑ i, ∑ j, (D.repr x) i * ((E.repr y) j * t ((B (D i)) (E j)))
+Submitted.lean:433:38: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum, smul_eq_mul,
+    RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:433:54: warning: This simp argument is unused:
+  RingHom.id_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum, smul_eq_mul,
+    Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

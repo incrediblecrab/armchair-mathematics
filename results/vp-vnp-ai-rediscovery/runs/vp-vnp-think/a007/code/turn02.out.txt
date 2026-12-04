@@ -1,0 +1,125 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:227:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (I → Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:232:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (I → Bool)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:246:34: error: unsolved goals
+case re
+F V I : Type
+inst✝¹ : Field F
+inst✝ : Fintype I
+p : (I → Bool) → MvPolynomial V F
+s : ℕ
+h :
+  Computes
+    (∑ e ∈ sorry,
+      (rename fun v => Sum.inl (Sum.inl v)) (p e) *
+        ∏ i,
+          (if e i = true then X (Sum.inl (Sum.inr i)) else 1 - X (Sum.inl (Sum.inr i))) *
+            if e i = true then X (Sum.inr i) else 1 - X (Sum.inr i))
+    s
+A : Type := MvPolynomial V F
+W : Type := (V ⊕ I) ⊕ I
+Q : Type := QuadraticAlgebra A (-1) 1
+t : Q := { re := 0, im := 1 }
+ι : A →+* Q := algebraMap A Q
+σ : W → Q := Sum.elim (Sum.elim (fun v => ι (X v)) fun x => t) fun x => 1 - t
+H : MvPolynomial W F →+* Q := eval₂Hom (ι.comp C) σ
+HX : ∀ (w : W), H (X w) = σ w
+HC : ∀ (c : F), H (C c) = ι (C c)
+⊢ -(1 - { re := 0, im := 1 }).im = QuadraticAlgebra.re 1
+
+case im
+F V I : Type
+inst✝¹ : Field F
+inst✝ : Fintype I
+p : (I → Bool) → MvPolynomial V F
+s : ℕ
+h :
+  Computes
+    (∑ e ∈ sorry,
+      (rename fun v => Sum.inl (Sum.inl v)) (p e) *
+        ∏ i,
+          (if e i = true then X (Sum.inl (Sum.inr i)) else 1 - X (Sum.inl (Sum.inr i))) *
+            if e i = true then X (Sum.inr i) else 1 - X (Sum.inr i))
+    s
+A : Type := MvPolynomial V F
+W : Type := (V ⊕ I) ⊕ I
+Q : Type := QuadraticAlgebra A (-1) 1
+t : Q := { re := 0, im := 1 }
+ι : A →+* Q := algebraMap A Q
+σ : W → Q := Sum.elim (Sum.elim (fun v => ι (X v)) fun x => t) fun x => 1 - t
+H : MvPolynomial W F →+* Q := eval₂Hom (ι.comp C) σ
+HX : ∀ (w : W), H (X w) = σ w
+HC : ∀ (c : F), H (C c) = ι (C c)
+⊢ (1 - { re := 0, im := 1 }).re + (1 - { re := 0, im := 1 }).im = QuadraticAlgebra.im 1
+[exit 1]

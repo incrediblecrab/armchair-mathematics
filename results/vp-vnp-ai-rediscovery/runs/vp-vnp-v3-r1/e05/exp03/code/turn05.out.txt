@@ -1,0 +1,110 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:279:34: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, Polynomial.coeff_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:279:38: warning: This simp argument is unused:
+  Polynomial.coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:315:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:384:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑v * (2 ^ b) ^ ↑i
+in the target expression
+  Polynomial.C (if ↑v + 1 = 2 ^ b then 2 else 1) * Polynomial.X ^ (↑v * 2 ^ (b * ↑i)) =
+    (if ↑v + 1 = 2 ^ b then 2 else 1) * (Polynomial.X ^ 2 ^ (b * ↑i)) ^ ↑v
+
+A : Type
+inst✝ : CommSemiring A
+b r : ℕ
+i : Fin r
+a✝¹ : i ∈ Finset.univ
+v : Fin (2 ^ b)
+a✝ : v ∈ Finset.univ
+⊢ Polynomial.C (if ↑v + 1 = 2 ^ b then 2 else 1) * Polynomial.X ^ (↑v * 2 ^ (b * ↑i)) =
+    (if ↑v + 1 = 2 ^ b then 2 else 1) * (Polynomial.X ^ 2 ^ (b * ↑i)) ^ ↑v
+Submitted.lean:468:10: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_monomial_le.trans`
+Submitted.lean:469:4: error: No goals to be solved
+Submitted.lean:475:10: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_monomial_le.trans`
+Submitted.lean:476:4: error: No goals to be solved
+Submitted.lean:502:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 0
+  b ≥ 1
+  2*b - c ≤ 0
+  2*b - d ≥ 1
+  a ≥ 0
+  a - 2*b ≤ -2
+where
+ a := ↑p.natDegree
+ b := ↑2 ^ k
+ c := ↑(n.succ + 1) * ↑(2 ^ k)
+ d := ↑(n + 1 + 1) * ↑(2 ^ k)
+[exit 1]
