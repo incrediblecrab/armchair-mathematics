@@ -1,6 +1,6 @@
 # Cross-field conjectures
 
-**In plain words:** Our counterexample pipeline has so far read only mathematics papers. Physics, chemistry, economics and biology papers also state conjectures and open questions, some of them purely mathematical: a claim about every quantum state of a certain kind, every finite game, every reaction network. This folder measures how many such statements, from papers outside mathematics, meet the same standards as our mathematical work: one explicit finite object would refute it, the check is exact arithmetic, a Lean kernel could confirm it, a person can check it by hand, and nobody has settled it already. Phase A, recorded here, only harvests and triages. It runs no counterexample search.
+**In plain words:** Our counterexample pipeline has so far read only mathematics papers. Physics, chemistry, economics and biology papers also state conjectures and open questions, some of them purely mathematical: a claim about every quantum state of a certain kind, every finite game, every reaction network. This folder measures how many such statements, from papers outside mathematics, meet the same standards as our mathematical work: one explicit finite object would refute it, the check is exact arithmetic, a Lean kernel could confirm it, a person can check it by hand, and nobody has settled it already. Phase A, recorded here, only harvests and triages. Phase B, a pilot of eleven counterexample runs, is preregistered in [prereg.md](prereg.md) and has not started.
 
 ## Why
 
@@ -38,9 +38,26 @@ python3 -I funnel.py
 
 Every stage caches its answers, so a rerun only does what is missing. No generated code runs in phase A. Any later computation runs on this repository's Actions workflows, never locally.
 
+## Phase B: counterexample pilot
+
+Preregistered on December 4, 2026; no run has started. [selection.md](selection.md) chooses 11 of the 20 survivors as targets `x001` to `x011`: six statements from physics papers and five from economics and game theory papers, chosen for small exact witnesses and Lean checks that look feasible, with one heavier check (x005) kept for the economics spread. It gives the reasons for each target and for each statement not chosen, and the check of each statement against the rendered page. [prereg.md](prereg.md) fixes the targets, one replicate each, the frozen pipeline, the verifier and audit, the steps a claim must pass before it counts as a result, what is reported, and a load cap of six replicates at once.
+
+- `targets/x0NN/`: `target.json` (arXiv version and label), the pipeline reader's `statement.md`, the recall probe `probe.md` and, for eight targets, `statement-corrected.md`, our reading added below the extracted statement. `targets/x0NN-r1/` is the replicate a run uses. Paper texts are fetched, never committed.
+- `drive.py`: the cited sweep's driver, copied so that its targets, queue and state are this folder's. It imports `../can-ai-do-it-too/harness/auto.py` read-only and unchanged, and logs every model call's tokens to `run-calls.jsonl`.
+- `audit.py`: the cited sweep's automatic audit of a verifier-confirmed claim, copied before any run.
+- `statement-review/`: one GPT-6.2 Astra comparison per corrected statement with its paper, made before the corrections it led to.
+- `queue.txt`: the eleven replicates, in order.
+
+To run, after the preregistration is published, from this folder with the model command-line tool named in `ARMCHAIR_MODEL_CLI`:
+
+```sh
+python3 -I drive.py schedule queue.txt 6     # at most six replicates at once; resumable
+python3 -I audit.py all                      # after a verifier-confirmed claim
+```
+
 ## Status
 
-Phase A finished on December 4, 2026; the funnel, the survivors and the notes on each field are in [funnel.md](funnel.md). Nothing here is a result, and no counterexample search has run.
+Phase A finished on December 4, 2026; the funnel, the survivors and the notes on each field are in [funnel.md](funnel.md). Phase B is preregistered and has not started. Nothing here is a result, and no counterexample search has run.
 
 - **Harvest:** 7,537 papers listed in the eight categories, of which 7,454 were not in the earlier sweeps. 670 papers had a title-or-abstract cue and were all extracted. A seeded pool of 499 other papers added 127 more with a cue only in the body.
 - **Triage:** GPT-6.2 Astra extracted 3,506 statements. Its triage judged 2,495 mathematical, 314 universal, 78 exact, defined and unhedged, and 63 Lean-feasible.
