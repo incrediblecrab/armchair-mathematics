@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. The reported all-stretch checks found only the two predicted laws, and the explicit rank-eight fractional hive has base coefficient 5, not 3. No triple with base coefficient 3 has a certified violation. Higher ranks and untested vertex denominators remain open, so this is not a proof.","hypothesis":null}

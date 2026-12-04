@@ -1,0 +1,39 @@
+/tmp/tmpzsgd4ds2/test.cpp: In function ‘int dfs(Seed&, G, Dom, int)’:
+/tmp/tmpzsgd4ds2/test.cpp:227:19: error: reference to ‘ws’ is ambiguous
+  227 |     if(x<0){wit=g;ws=topo(d);return 1;}
+      |                   ^~
+In file included from /usr/include/c++/15/istream:1111,
+                 from /usr/include/c++/15/iostream:44,
+                 from /tmp/tmpzsgd4ds2/test.cpp:6:
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/tmp/tmpzsgd4ds2/test.cpp:195:65: note:                 ‘std::vector<int> ws’
+  195 | double deadline;long long nodes=0,nodebound=0;G wit;vector<int> ws;
+      |                                                                 ^~
+/tmp/tmpzsgd4ds2/test.cpp: In function ‘int main()’:
+/tmp/tmpzsgd4ds2/test.cpp:290:40: error: reference to ‘ws’ is ambiguous
+  290 |                 cout<<"BLUE";for(int u:ws){U mask=0;for(int j=0;j<40;j++)if(wit.b[u]&bit(ws[j]))mask|=bit(j);cout<<" "<<mask;}
+      |                                        ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/tmp/tmpzsgd4ds2/test.cpp:195:65: note:                 ‘std::vector<int> ws’
+  195 | double deadline;long long nodes=0,nodebound=0;G wit;vector<int> ws;
+      |                                                                 ^~
+/tmp/tmpzsgd4ds2/test.cpp:290:90: error: reference to ‘ws’ is ambiguous
+  290 |                 cout<<"BLUE";for(int u:ws){U mask=0;for(int j=0;j<40;j++)if(wit.b[u]&bit(ws[j]))mask|=bit(j);cout<<" "<<mask;}
+      |                                                                                          ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/tmp/tmpzsgd4ds2/test.cpp:195:65: note:                 ‘std::vector<int> ws’
+  195 | double deadline;long long nodes=0,nodebound=0;G wit;vector<int> ws;
+      |                                                                 ^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 314, in <module>
+    subprocess.run(["g++","-std=c++17","-O3","-mpopcnt",str(p),"-o",str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O3', '-mpopcnt', '/tmp/tmpzsgd4ds2/test.cpp', '-o', '/tmp/tmpzsgd4ds2/test']' returned non-zero exit status 1.
+[exit 1]

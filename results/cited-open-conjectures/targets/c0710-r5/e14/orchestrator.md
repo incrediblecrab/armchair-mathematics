@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No in-range counterexample was found. The progression 49+120i beats the benchmark at N=5, but at N=6 both have four squares. At N=57, the reported exclusions force any winner to have at least eleven distinct prime factors in its normalized step. The evidence favors the conjecture but does not prove it.","hypothesis":null}
