@@ -1,10 +1,10 @@
-# Partly known: a normal complex with flag deficiency 1 that violates the Hirsch bound, in dimensions 2 and 3
+# Partly known: a normal complex with flag deficiency 1 that violates the Hirsch bound, in dimensions 2 to 6
 
-**Partly known.** The witness below is Figure 4 of Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings with Serre (S₂) property and Hirsch type bounds on abstractions of polytopes*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), up to relabelling (A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6), already published there as a normal complex beyond the Hirsch bound. It is also M₇ of Alper Ferudun, *A Negative Answer to a Question of Santos on the Dual Diameter of Surfaces with Boundary*, Zenodo, October 1, 2026, [doi:10.5281/zenodo.23072343](https://doi.org/10.5281/zenodo.23072343), unrefereed, who identifies it as a triangulated projective plane with two holes, notes that it is normal and not flag, and glues copies of it into the chain of the section "Beyond 1.05n": that chain and its bound are his. Neither Holmes nor Ferudun computes the flag deficiency; what is new here is only that this complex has fd = 1, which answers Benedetti and Menara's Question 9.3 as printed. Given Ferudun's observations it is a short step: every vertex link is a path or a 4-cycle, so every link of a nonempty face is flag. We found Holmes's paper on December 3, 2026, after this folder was merged, while checking an extension, and Ferudun's note later the same day. The 3-dimensional witness of the section "Dimension 3" answers the question in the dimension the paper's next sentence discusses. Normal 3-dimensional complexes beyond the Hirsch bound are old (Klee and Walkup, 1967; Holmes, with larger diameters than ours), so only fd = 1 is new there. We found no earlier example with fd = 1: by our argument, every 3-dimensional complex in Holmes's families and the Klee–Walkup complex has fd ≥ 2.
+**Partly known.** The witness below is Figure 4 of Brent Holmes, *On the diameter of dual graphs of Stanley-Reisner rings with Serre (S₂) property and Hirsch type bounds on abstractions of polytopes*, Electronic Journal of Combinatorics 25(1) P1.60 (2018), [arXiv:1611.07354](https://arxiv.org/abs/1611.07354), up to relabelling (A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6), already published there as a normal complex beyond the Hirsch bound. It is also M₇ of Alper Ferudun, *A Negative Answer to a Question of Santos on the Dual Diameter of Surfaces with Boundary*, Zenodo, October 1, 2026, [doi:10.5281/zenodo.23072343](https://doi.org/10.5281/zenodo.23072343), unrefereed, who identifies it as a triangulated projective plane with two holes, notes that it is normal and not flag, and glues copies of it into the chain of the section "Beyond 1.05n": that chain and its bound are his. Neither Holmes nor Ferudun computes the flag deficiency; what is new here is only that this complex has fd = 1, which answers Benedetti and Menara's Question 9.3 as printed. Given Ferudun's observations it is a short step: every vertex link is a path or a 4-cycle, so every link of a nonempty face is flag. We found Holmes's paper on December 3, 2026, after this folder was merged, while checking an extension, and Ferudun's note later the same day. The 3-dimensional witness of the section "Dimension 3" answers the question in the dimension the paper's next sentence discusses. Normal 3-dimensional complexes beyond the Hirsch bound are old (Klee and Walkup, 1967; Holmes, with larger diameters than ours), so only fd = 1 is new there. We found no earlier example with fd = 1: by our argument, every 3-dimensional complex in Holmes's families and the Klee–Walkup complex has fd ≥ 2. The section "Dimensions 4 to 6" answers the question in dimensions 4, 5 and 6, with complexes built from Δ₃ by a lifting rule that we observed but have not proved to work in every dimension.
 
-**Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance at least 5 > 4 = n − d in the dual graph (Lean proves ≥ 5, which is all the refutation needs; the distance is exactly 5 by computation). In dimension 3, Δ₃ = {0127, 0257, 1237, 0258, 1367, 0568, 1368, 0368, 1568, 0348, 1569, 0349, 1459, 3459} on 10 vertices: pure of dimension 3, normal, fd(Δ₃) = 1, and the facets 0127 and 3459 are at distance 7 > 6 = n − d in the dual graph.
+**Witness:** Δ = {012, 123, 034, 025, 145, 345, 036, 136, 056, 156} on 7 vertices: normal, fd(Δ) = 1, and the facets 012 and 345 are at distance at least 5 > 4 = n − d in the dual graph (Lean proves ≥ 5, which is all the refutation needs; the distance is exactly 5 by computation). In dimension 3, Δ₃ = {0127, 0257, 1237, 0258, 1367, 0568, 1368, 0368, 1568, 0348, 1569, 0349, 1459, 3459} on 10 vertices: pure of dimension 3, normal, fd(Δ₃) = 1, and the facets 0127 and 3459 are at distance 7 > 6 = n − d in the dual graph. In dimensions 4, 5 and 6 (d = 5, 6, 7), the complexes of the section "Dimensions 4 to 6" on 13, 16 and 19 vertices, with 18, 22 and 26 facets, are normal with fd = 1, and have two facets at distance 9, 11 and 13 in the dual graph, one more than n − d.
 
-**In plain words:** Glue triangles together along their edges, and count how many edge-crossings it takes to walk from one triangle to another. The diameter is the largest, over all pairs of triangles, of the fewest crossings needed to walk from one to the other. An old guess, the Hirsch bound, says the diameter is at most (number of corners) minus 3. It is false in general, but Karim Adiprasito and Bruno Benedetti proved it for well-connected shapes of a special kind called flag. A recent paper asks whether it still holds for well-connected shapes one step away from flag. We found a well-connected shape of ten triangles on seven corners, one step away from flag, where two triangles are five crossings apart: every walk between them needs at least five crossings, one more than the bound allows. So the answer to the question, as printed, is no. The same happens one dimension up: fourteen tetrahedra on ten corners, glued along triangles, where two tetrahedra are seven crossings apart and the bound allows six.
+**In plain words:** Glue triangles together along their edges, and count how many edge-crossings it takes to walk from one triangle to another. The diameter is the largest, over all pairs of triangles, of the fewest crossings needed to walk from one to the other. An old guess, the Hirsch bound, says the diameter is at most (number of corners) minus 3. It is false in general, but Karim Adiprasito and Bruno Benedetti proved it for well-connected shapes of a special kind called flag. A recent paper asks whether it still holds for well-connected shapes one step away from flag. We found a well-connected shape of ten triangles on seven corners, one step away from flag, where two triangles are five crossings apart: every walk between them needs at least five crossings, one more than the bound allows. So the answer to the question, as printed, is no. The same happens one dimension up: fourteen tetrahedra on ten corners, glued along triangles, where two tetrahedra are seven crossings apart and the bound allows six. It happens again in dimensions 4, 5 and 6, each time one crossing over the bound.
 
 ## The statement
 
@@ -46,7 +46,7 @@ The witness is a triangulated surface with boundary. Every vertex link is a path
 
 Gate output on GitHub Actions (December 2, 2026): 16 of 16 checks passed.
 
-The gate checks ∆ only. Δ₃ of the section "Dimension 3" is checked in Lean, and was recomputed on the runner during the hand check.
+The gate checks ∆ only. Δ₃ of the section "Dimension 3" and the complexes of the section "Dimensions 4 to 6" are checked in Lean, and were recomputed on the runner.
 
 ## Lean
 
@@ -124,6 +124,97 @@ Separately, we rebuilt Figure 8, Proposition A.12, Proposition A.13 for j = 1 to
 - **What the banner literature has.** Labbé, Manneville and Santos ([arXiv:1510.07678](https://arxiv.org/abs/1510.07678), Theorem 3.9, credited to Novik) bound monotone conservative paths in normal k-banner complexes by 2^(k−2) · n, which is 2n for k = 3. They give no banner complex beyond the Hirsch bound. Klee and Novik do not discuss diameters.
 - **Citers.** Among Klee and Novik's citers on Semantic Scholar and OpenAlex, the full texts we grepped (a paper on independence numbers of spheres, one on determinantal facet ideals, and Benedetti and Menara themselves) have none. A survey of higher-order networks was checked by keyword counts only.
 
+## Dimensions 4 to 6
+
+**Witnesses.** Vertices are 0 to 9 and a = 10, b = 11, c = 12, d = 13, e = 14, f = 15, g = 16, h = 17, i = 18. Bars separate the breadth-first layers from the first facet.
+
+- **Dimension 4 (d = 5), n = 13, 18 facets:** 0127a | 0257a 1237a | 0258a 1367a | 0258b 1367b | 0568b 1368b | 0368b 1568b | 0348b 1569b | 0348c 1569c | 0349c 1459c | 3459c. The facets 0127a and 3459c are at distance 9 > 8 = n − d.
+- **Dimension 5 (d = 6), n = 16, 22 facets:** 0127ad | 0257ad 1237ad | 0258ad 1367ad | 0258ae 1367bd | 0258be 1367be | 0568be 1368be | 0368be 1568be | 0368bf 1569be | 0348bf 1569ce | 0348cf 1459ce | 0349cf 1459cf | 3459cf. The facets 0127ad and 3459cf are at distance 11 > 10 = n − d.
+- **Dimension 6 (d = 7), n = 19, 26 facets:** 0127adg | 0257adg 1237adg | 0258adg 1367adg | 0258aeg 1367bdg | 0258aeh 1367bdh | 0258beh 1367beh | 0568beh 1368beh | 0368beh 1568beh | 0368bfh 1569beh | 0348bfh 1569ceh | 0348bfi 1569cei | 0348cfi 1459cei | 0349cfi 1459cfi | 3459cfi. The facets 0127adg and 3459cfi are at distance 13 > 12 = n − d.
+
+Each is pure, normal (the empty face included), has fd = 1, and violates the Hirsch bound by exactly 1. These are negative answers to Question 9.3 in dimensions 4, 5 and 6. Main Theorem B gives diam ≤ 2(n − d), that is 16, 20 and 24, so there is no conflict with the paper.
+
+**Where they come from.** The dimension-4 witness was found by GPT-6.2 Astra (OpenAI) in run f017-r1 of our sweep of cited open conjectures, as an answer to Question 9.3 in dimension 4. Hand check E14 of the sweep recomputed it, found the lifting rule below, and found the dimension-5 witness by searching over cuts. It also found nine dimension-6 witnesses on 19 vertices but listed none of their facets. We regenerated the one with cuts (3, 8)/(3, 8) and recomputed all three witnesses with fresh code.
+
+**The lifting rule.** Each witness comes from the one a dimension lower by the same rule. Take the breadth-first layers L₀, …, L_D from a start facet of a witness. A facet is on the 1-side if it contains vertex 1 but not 0, and on the 0-side otherwise. Choose two cut layers i ≤ j for the 0-side and two, i′ ≤ j′, for the 1-side. Then replace each facet F by up to three facets, using three new vertices x, y, z:
+
+- F ∪ {x} if F's layer is at most its side's first cut;
+- F ∪ {y} if the layer lies between its side's two cuts, inclusive;
+- F ∪ {z} if the layer is at least its side's second cut.
+
+A facet in a cut layer gets two of these. The lift has one more dimension, three more vertices and four more facets, and in every case so far the diameter grew by 2. Hence the excess over n − d stays exactly 1.
+
+- The 2-dimensional witness ∆, from 012, lifts to Δ₃ with cuts (1, 4) on the 0-side and (2, 3) on the 1-side (new vertices 7, 8, 9).
+- Δ₃, from 0127, lifts to the dimension-4 witness with cuts (2, 5) on both sides (new vertices a, b, c).
+- That witness, from 0127a, lifts to the dimension-5 witness with cuts (2, 5) on the 0-side and (3, 8) on the 1-side (new vertices d, e, f).
+- That one, from 0127ad, lifts to the dimension-6 witness with cuts (3, 8) on both sides (new vertices g, h, i).
+
+Most cuts fail. E14 found that from the dimension-4 witness, all 45 choices with equal cuts on both sides give a complex that is not normal or has fd ≥ 2; 16 of the 45² side-dependent choices work. For dimension 6, a search over 900 choices, cut off by its time budget, found 9 that work. The successful cuts so far satisfy i + i′ = d₀ and j + j′ = 3d₀ − 2, where d₀ is the facet size of the complex being lifted. This rule is a pattern we observed, not a theorem. We have not proved that some choice of cuts works in every dimension, so the answer is established in dimensions 2 to 6 only.
+
+**Certificate** (recomputed on the runner, December 4, 2026, with code written independently of the run's; not in Lean where so marked).
+
+- **Pure.** The facets are distinct and pairwise incomparable, and every vertex occurs. The face counts by size are:
+  - (1, 13, 63, 101, 70, 18) for dimension 4;
+  - (1, 16, 96, 204, 211, 108, 22) for dimension 5;
+  - (1, 19, 136, 360, 495, 379, 154, 26) for dimension 6.
+
+  These counts are computation only, not Lean.
+- **Normal.** For every face, the empty one included, the facets containing it induce a connected subgraph of the dual graph.
+- **fd = 1.** As in Δ₃, 013 is a minimal nonface: 01, 03 and 13 are edges, but 013 lies in no facet. So the complex is not flag. A brute-force search for minimal nonfaces with three or more elements finds none in the link of any nonempty face.
+- **Diameter.** All-pairs breadth-first search gives diameters exactly 9, 11 and 13, attained between the first and last facets listed (computation). Lean proves the lower bounds.
+
+**Lean.** `NormalHirsch/HighDim.lean` defines `Question93At d`, which is `Question93` with the facet size fixed to d. `Question93Dim3` is `Question93At 4` by definition, and `NormalHirsch.question93At_of_question93` checks that `Question93` contains each `Question93At d` with d ≥ 2. The definitions of `NormalHirsch/Question93.lean` are used unchanged.
+
+`NormalHirsch.not_question93At_of_checks` refutes `Question93At d` from finite checks on a list of facets, each run by `decide +kernel`:
+
+- **Purity, vertices, 013.** The facets form an antichain of d-sets covering `Fin N`, and 013 is a minimal nonface.
+- **fd = 1 (`link_flag_of_triples`).** This is a flagness check that works in every dimension, replacing the dimension-specific `link_flag_dim3`. It runs over all triples of facets F, G, H whose common part S = F ∩ G ∩ H is nonempty. For every a ∈ (F ∩ G) \ H, b ∈ (F ∩ H) \ G and c ∈ (G ∩ H) \ F, some facet must contain S ∪ {a, b, c}.
+  - *Why it suffices.* Suppose M is a minimal nonface of the link of a nonempty face σ, and take three of its elements a, b, c. Facets F, G, H contain σ together with M \ {c}, M \ {b} and M \ {a}. Then c ∉ F, b ∉ G and a ∉ H, or M would be a face of the link. The facet the check provides contains M ∪ σ, which is a contradiction.
+  - *Exactness.* The check is also necessary: if it fails, {a, b, c} is a minimal nonface of the link of S. This direction is not used.
+  - *Cost.* The condition is symmetric in F, G, H and holds trivially when two of them are equal, so only triples at increasing positions in the list are checked (`triples_of_sorted`): 816, 1,540 and 2,600 of them. In dimension 6 they are split over three declarations. A first version checked all 26³ ordered triples in dimension 6 and did not finish within the sandbox's 30-minute limit.
+- **Normal (`normal_of_walks`).** For every ordered pair of facets F_i, F_j, a walk from F_i to F_j through facets that all contain F_i ∩ F_j. For a face σ, every facet containing σ is then joined, inside the facets containing σ, to one fixed facet containing σ.
+  - The walks are data: shortest ones, found by breadth-first search on the runner and written into the file. Lean checks every step: adjacency, containment and the endpoint.
+  - A first version ran a breadth-first search inside the star of every face of every facet. The kernel reported "deep recursion" in dimensions 4 and 5. In dimension 6 the run, which also used the first version of the triple check, was killed after five minutes.
+- **Distance (`level_le_dist`, from `Dim3.lean`).** The breadth-first layers above serve as a level function that rises by at most 1 along each edge of the dual graph. The first and last facets are at levels 0 and 9, 11 or 13, which exceeds n − d.
+
+The theorems are `NormalHirsch.not_question93_dim4 : ¬ Question93At 5`, `NormalHirsch.not_question93_dim5 : ¬ Question93At 6` and `NormalHirsch.not_question93_dim6 : ¬ Question93At 7`. `NormalHirsch.witness4_spec`, `witness5_spec` and `witness6_spec` collect the properties of each witness: a complex, pure, normal, fd = 1, the vertex count, and the lower bounds on the distance and the diameter.
+
+In a separate file (not in the package), the following planted defects were each rejected:
+
+- the triple check on the cone over ∆ (fd = 2);
+- the walk check on the dimension-4 witness with the facet 0568b removed (by computation on the runner it is not normal: for 68 ordered pairs of facets no walk stays inside the facets containing their intersection, and the walks offered for those pairs were shortest walks in the whole dual graph);
+- three corrupted walks: one leaving the star, one non-adjacent jump, one wrong endpoint;
+- a level table with 3459c raised to 10;
+- the gap claim with n = 14;
+- a `sorry`, caught by the axiom audit.
+
+`NormalHirsch/Audit.lean` checks the new theorems as it checks the others. Output of a single-file build with the same content as the eight modules, compiled on the repository's Lean sandbox on GitHub Actions (Lean and Mathlib v4.36.0, run 47299343227, December 4, 2026); the planted defects were rejected in run 47299366869:
+
+```text
+NormalHirsch.not_question93 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.chain5_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.exists_two_complex_beyond_105 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.beyond105 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.witness3_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.question93Dim3_of_question93 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.not_question93_dim3 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.question93At_of_question93 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.witness4_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.not_question93_dim4 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.witness5_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.not_question93_dim5 depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.witness6_spec depends on: [propext, Classical.choice, Quot.sound]
+NormalHirsch.not_question93_dim6 depends on: [propext, Classical.choice, Quot.sound]
+```
+
+
+**Prior work** (from hand check E14, December 4, 2026).
+
+- Holmes's higher-dimensional normal complexes beyond the Hirsch bound are cones: Remark 5.6 of [arXiv:1611.07354](https://arxiv.org/abs/1611.07354) adds new vertices to every facet. A cone has a nonempty face whose link is the whole base complex, so its fd is at least 2. His 3-dimensional examples already have fd = 2.
+- Benedetti and Menara's own family M_{n,d} with fd = 1 stays within the Hirsch bound (§8.2).
+- The survey by Francisco Santos does not treat flag deficiency.
+- Searches found nothing on Question 9.3, or on lifting non-Hirsch normal complexes while keeping links flag. We searched Zenodo ("flag deficiency" has no records; the Benedetti–Menara hits concern Conjecture 7.1), arXiv, GitHub issues, and the repositories of AI-found results, which have only Conjecture 7.1 and Question 9.1 entries.
+
 ## Beyond 1.05n
 
 **Witness:** five copies of ∆ in a chain, boundary edge 35 of each copy glued to boundary edge 01 of the next. It is a pure normal 2-complex on n = 27 vertices with fd = 1, and diam ≥ 29 > 28.35 = 1.05n.
@@ -155,7 +246,7 @@ NormalHirsch.beyond105 depends on: [propext, Classical.choice, Quot.sound]
 
 ## What is not claimed
 
-This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example, and in dimension 3, the dimension the sentence after the question discusses, with Δ₃. Dimensions 4 and higher are not addressed. Δ₃ exceeds the Hirsch bound by 1, at n = 10 only. It says nothing about the paper's lower bound n − 7 for n ≥ 14 or its upper bound 2(n − 4) as n grows. We have not checked whether copies of Δ₃ glued in a chain exceed the bound by more.
+This answers Question 9.3 as printed, which does not restrict the dimension, with a 2-dimensional example, and in dimension 3, the dimension the sentence after the question discusses, with Δ₃, and in dimensions 4, 5 and 6 with the complexes of the section "Dimensions 4 to 6". Dimensions 7 and higher are not addressed: the lifting rule behind those complexes is an observed pattern, checked by computation through dimension 6 only, not a proved family. Each of them exceeds the Hirsch bound by exactly 1 (by all-pairs breadth-first search on the runner; Lean proves only the lower bound). Δ₃ exceeds the Hirsch bound by 1, at n = 10 only. It says nothing about the paper's lower bound n − 7 for n ≥ 14 or its upper bound 2(n − 4) as n grows. We have not checked whether copies of Δ₃ glued in a chain exceed the bound by more.
 
 The paper also has 2-dimensional (d = 3) examples. Remark 4.3 (page 10) gives a 2-dimensional complex on 7 vertices with fd = 1 and diameter 9, and the authors note that it is not normal. In §8.2 the normal complexes M_{n,d} with fd = 1 are defined for every d ≥ 3, and for d = 3 their diameter is 3 (n = 8) or 4 (n ≥ 9), within the Hirsch bound. The witness itself was on record before the paper. Under A, B, C, D, E, F, G ↦ 0, 2, 1, 5, 3, 4, 6 it is the complex of Figure 4 in Holmes ([arXiv:1611.07354](https://arxiv.org/abs/1611.07354), Proposition A.5), a normal 2-complex on 7 vertices with diameter 5, which Holmes uses to show that 5 is the largest such diameter for 7 vertices. It is also M₇ of Ferudun's note (October 1, 2026), which identifies it as a surface and notes that it is normal and not flag. Neither Holmes nor Ferudun computes flag deficiency. That ∆ has fd = 1, and so answers Question 9.3 as printed, is what this folder adds. An earlier version of this section said we had found no normal 2-dimensional complex beyond the Hirsch bound on record: we had not searched the literature on Stanley–Reisner rings with Serre's condition (S₂), where normal complexes appear as "locally connected" dual graphs.
 
@@ -200,6 +291,6 @@ Checked again December 3, 2026 (citers, banner complexes, older normal complexes
 
 ## Credit
 
-Question 9.3 and the flag deficiency are due to Bruno Benedetti and Giuliamaria Menara. The witness was found by an automated search. The chain of the section "Beyond 1.05n" and its bound are due to Alper Ferudun (Zenodo, October 1, 2026). Our copy of the chain was proposed by GPT-6.2 Astra (OpenAI) and checked by recomputation, and we found Ferudun's note afterwards. The chain's Lean proof was written by Claude Opus 5.5 (Anthropic), with the general lemmas drafted with GPT-6.2 Astra. The 3-dimensional witness Δ₃ was found by an automated search (follow-up target f005 of our sweep of cited open conjectures) and checked by hand; its Lean proof was written by Claude Opus 5.5 (Anthropic).
+Question 9.3 and the flag deficiency are due to Bruno Benedetti and Giuliamaria Menara. The witness was found by an automated search. The chain of the section "Beyond 1.05n" and its bound are due to Alper Ferudun (Zenodo, October 1, 2026). Our copy of the chain was proposed by GPT-6.2 Astra (OpenAI) and checked by recomputation, and we found Ferudun's note afterwards. The chain's Lean proof was written by Claude Opus 5.5 (Anthropic), with the general lemmas drafted with GPT-6.2 Astra. The 3-dimensional witness Δ₃ was found by an automated search (follow-up target f005 of our sweep of cited open conjectures) and checked by hand; its Lean proof was written by Claude Opus 5.5 (Anthropic). The dimension-4 witness was found by GPT-6.2 Astra (OpenAI) in run f017-r1 of the same sweep. Hand check E14 of the sweep found the lifting rule and the dimension-5 witness, and named the cuts of the dimension-6 witness, which we regenerated from the rule. The Lean proofs for dimensions 4 to 6, including the general flagness and normality certificates, were written by Claude Opus 5.5 (Anthropic).
 
 Found by the arXiv sweep (../arxiv-sweeps/) and checked by hand; not refereed.
