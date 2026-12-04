@@ -1,0 +1,103 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+exists_hilbertBasis.{u_2, u_3} (𝕜 : Type u_2) [RCLike 𝕜] (E : Type u_3) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [CompleteSpace E] : ∃ w b, ⇑b = Subtype.val
+Submitted.lean:854:7: error(lean.unknownIdentifier): Unknown constant `HilbertBasis.exists_hilbertBasis`
+Orthonormal.exists_hilbertBasis_extension: ∀ {𝕜 : Type ?u.10045} [inst : RCLike 𝕜] {E : Type ?u.10044}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] [CompleteSpace E] {s : Set E},
+  Orthonormal 𝕜 Subtype.val → ∃ w b, s ⊆ w ∧ ⇑b = Subtype.val
+exists_hilbertBasis: ∀ (𝕜 : Type ?u.35948) [inst : RCLike 𝕜] (E : Type ?u.35947) [inst_1 : NormedAddCommGroup E]
+  [inst_2 : InnerProductSpace 𝕜 E] [CompleteSpace E], ∃ w b, ⇑b = Subtype.val
+Submitted.lean:855:21: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:857:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.countable`
+Submitted.lean:858:7: error(lean.unknownIdentifier): Unknown constant `Orthonormal.isDiscrete_range`
+HilbertBasis.dense_span.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (b : HilbertBasis ι 𝕜 E) : (Submodule.span 𝕜 (Set.range ⇑b)).topologicalClosure = ⊤
+HilbertBasis.orthonormal.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (b : HilbertBasis ι 𝕜 E) : Orthonormal 𝕜 ⇑b
+HilbertBasis.toOrthonormalBasis.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] (b : HilbertBasis ι 𝕜 E) : OrthonormalBasis ι 𝕜 E
+HilbertBasis.ofRepr.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (repr : E ≃ₗᵢ[𝕜] ↥(lp (fun x => 𝕜) 2)) : HilbertBasis ι 𝕜 E
+Submitted.lean:863:7: error(lean.unknownIdentifier): Unknown constant `Equiv.ofCountable`
+nonempty_equiv_of_countable.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Countable α] [Infinite α] [Countable β]
+  [Infinite β] : Nonempty (α ≃ β)
+Submitted.lean:865:7: error(lean.unknownIdentifier): Unknown constant `Countable.toEncodable`
+Denumerable.ofEncodableOfInfinite.{u_3} (α : Type u_3) [Encodable α] [Infinite α] : Denumerable α
+Submitted.lean:867:7: error(lean.unknownIdentifier): Unknown constant `lp.domCongr`
+Submitted.lean:868:7: error(lean.unknownIdentifier): Unknown constant `lp.domCongrₗᵢ`
+lp.single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) : ↥(lp E p)
+lp.hasSum_single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  [DecidableEq α] [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : ↥(lp E p)) : HasSum (fun i => lp.single p i (↑f i)) f
+Submitted.lean:871:7: error(lean.unknownIdentifier): Unknown constant `lp.tsum_single`
+lp.evalCLM.{u_1, u_3, u_4} (𝕜 : Type u_1) {α : Type u_3} (E : α → Type u_4) [(i : α) → NormedAddCommGroup (E i)]
+  [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)] (p : ENNReal) [Fact (1 ≤ p)] (i : α) :
+  ↥(lp E p) →L[𝕜] E i
+Submitted.lean:874:12: error: Type mismatch
+  Submodule.span ?m.4 (Set.range ?m.11)
+has type
+  Submodule ?m.4 ?m.9
+but is expected to have type
+  Set ?m.1
+UnitAddTorus.span_mFourier_closure_eq_top: ∀ {d : Type ?u.9202} [inst : Fintype d],
+  (Submodule.span ℂ (Set.range UnitAddTorus.mFourier)).topologicalClosure = ⊤
+RKHS.kerFun_dense: ∀ {𝕜 : Type ?u.652022} [inst : RCLike 𝕜] {X : Type ?u.652021} {V : Type ?u.652020}
+  [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace 𝕜 V] (H : Type ?u.652019) [inst_3 : NormedAddCommGroup H]
+  [inst_4 : InnerProductSpace 𝕜 H] [inst_5 : RKHS 𝕜 H X V] [inst_6 : CompleteSpace H] [inst_7 : CompleteSpace V],
+  (Submodule.span 𝕜 {x | ∃ x_1 v, (RKHS.kerFun H x_1) v = x}).topologicalClosure = ⊤
+HilbertBasis.dense_span: ∀ {ι : Type ?u.924492} {𝕜 : Type ?u.924491} [inst : RCLike 𝕜] {E : Type ?u.924490}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : InnerProductSpace 𝕜 E] (b : HilbertBasis ι 𝕜 E),
+  (Submodule.span 𝕜 (Set.range ⇑b)).topologicalClosure = ⊤
+Submitted.lean:875:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+TopologicalSpace.SeparableSpace.of_denseRange.{u, u_2} {α : Type u} [t : TopologicalSpace α] {ι : Type u_2}
+  [Countable ι] (u : ι → α) (hu : DenseRange u) : TopologicalSpace.SeparableSpace α
+TopologicalSpace.IsSeparable.closure.{u} {α : Type u} [t : TopologicalSpace α] {s : Set α} :
+  TopologicalSpace.IsSeparable s → TopologicalSpace.IsSeparable (closure s)
+Set.Countable.isSeparable.{u} {α : Type u} [t : TopologicalSpace α] {s : Set α} (hs : s.Countable) :
+  TopologicalSpace.IsSeparable s
+Submitted.lean:880:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.exists_eigenvalue`
+Module.End.exists_eigenvalue.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [AddCommGroup V] [Module K V]
+  [IsAlgClosed K] [FiniteDimensional K V] [Nontrivial V] (f : Module.End K V) : ∃ c, f.HasEigenvalue c
+[exit 1]

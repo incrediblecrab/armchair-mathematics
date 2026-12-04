@@ -1,0 +1,110 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:863:24: error: typeclass instance problem is stuck
+  InnerProductSpace ?m.85 H
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `InnerProductSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:867:43: error(lean.unknownIdentifier): Unknown identifier `denseSeq`
+Submitted.lean:868:49: error(lean.unknownIdentifier): Unknown identifier `denseRange_denseSeq`
+Submitted.lean:880:24: error(lean.unknownIdentifier): Unknown constant `Countable.of_injective`
+Submitted.lean:880:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:882:10: error(lean.unknownIdentifier): Unknown identifier `infinite_of_not_finite`
+Submitted.lean:883:10: error: No goals to be solved
+Submitted.lean:881:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:893:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q (q.symm ?x)
+in the target expression
+  (fun n => b (q n)) (q.symm i) = b i
+
+H : Type
+inst✝³ : NormedAddCommGroup H
+inst✝² : InnerProductSpace ℂ H
+inst✝¹ : CompleteSpace H
+inst✝ : TopologicalSpace.SeparableSpace H
+hdim : ¬FiniteDimensional ℂ H
+w : Set H
+b : HilbertBasis ↑w ℂ H
+h✝ : ⇑b = Subtype.val
+far : ∀ {i j : ↑w}, i ≠ j → 1 ≤ dist (b i) (b j)
+k : ↑w → ℕ
+hk : ∀ (i : ↑w), dist (b i) sorry < 1 / 3
+kinj : Function.Injective k
+this✝ : Countable ↑w := sorry
+this : Infinite ↑w
+q : ℕ ≃ ↑w := Classical.choice ⋯
+i : ↑w
+⊢ (fun n => b (q n)) (q.symm i) = b i
+lp.singleContinuousLinearMap.{u_1, u_3, u_4} (𝕜 : Type u_1) {α : Type u_3} (E : α → Type u_4) (p : ENNReal)
+  [(i : α) → NormedAddCommGroup (E i)] [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)]
+  [DecidableEq α] [Fact (1 ≤ p)] (i : α) : E i →L[𝕜] ↥(lp E p)
+Submitted.lean:902:7: error(lean.unknownIdentifier): Unknown constant `lp.singleCLM`
+lp.norm_single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  [DecidableEq α] (hp : 0 < p) (i : α) (x : E i) : ‖lp.single p i x‖ = ‖x‖
+TopologicalSpace.isSeparable_univ_iff.{u} {α : Type u} [t : TopologicalSpace α] :
+  TopologicalSpace.IsSeparable Set.univ ↔ TopologicalSpace.SeparableSpace α
+Submitted.lean:905:7: error(lean.unknownIdentifier): Unknown constant `TopologicalSpace.IsSeparable.range`
+TopologicalSpace.IsSeparable.image.{u, u_2} {α : Type u} [t : TopologicalSpace α] {β : Type u_2} [TopologicalSpace β]
+  {s : Set α} (hs : TopologicalSpace.IsSeparable s) {f : α → β} (hf : Continuous f) :
+  TopologicalSpace.IsSeparable (f '' s)
+TopologicalSpace.isSeparable_iUnion.{u, u_2} {α : Type u} [t : TopologicalSpace α] {ι : Sort u_2} [Countable ι]
+  {s : ι → Set α} : TopologicalSpace.IsSeparable (⋃ i, s i) ↔ ∀ (i : ι), TopologicalSpace.IsSeparable (s i)
+mem_closure_of_tendsto.{u, u_1} {X : Type u} [TopologicalSpace X] {α : Type u_1} {x : X} {s : Set X} {f : α → X}
+  {b : Filter α} [b.NeBot] (hf : Tendsto f b (𝓝 x)) (h : ∀ᶠ (x : α) in b, f x ∈ s) : x ∈ closure s
+Submitted.lean:909:7: error(lean.unknownIdentifier): Unknown constant `Submodule.closedEmbedding_subtype`
+Submitted.lean:910:7: error(lean.unknownIdentifier): Unknown constant `Submodule.isClosedMap_subtype`
+Submodule.nontrivial_iff_ne_bot.{u_1, u_3} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M]
+  {p : Submodule R M} : Nontrivial ↥p ↔ p ≠ ⊥
+Submodule.map_subtype_le.{u_1, u_5} {R : Type u_1} {M : Type u_5} [Semiring R] [AddCommMonoid M] [Module R M]
+  (p : Submodule R M) (p' : Submodule R ↥p) : Submodule.map p.subtype p' ≤ p
+Module.End.HasEigenvalue.exists_hasEigenvector.{v, w} {R : Type v} {M : Type w} [CommRing R] [AddCommGroup M]
+  [Module R M] {f : Module.End R M} {μ : R} (hμ : f.HasEigenvalue μ) : ∃ v, f.HasEigenvector μ v
+Submitted.lean:914:7: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_span_singleton`
+[exit 1]

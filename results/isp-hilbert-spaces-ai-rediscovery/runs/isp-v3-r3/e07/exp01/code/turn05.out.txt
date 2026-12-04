@@ -1,0 +1,60 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:912:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:912:43: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:967:2: error: unsolved goals
+case refine_1
+H E : Type
+inst✝³ : NormedAddCommGroup H
+inst✝² : NormedSpace ℂ H
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℂ E
+e : H ≃ₗᵢ[ℂ] E
+S : H →L[ℂ] H
+hS : ‖S‖ ≤ 1 / 2
+L : H →ₗ[ℂ] ShiftSeq E := { toFun := fun x => ⟨fun n => e ((S ^ n) x), ⋯⟩, map_add' := ⋯, map_smul' := ⋯ }
+energy : ∀ (x : H), ‖L x‖ ^ 2 = ∑' (n : ℕ), ‖(S ^ n) x‖ ^ 2
+bounds : ∀ (x : H), ‖x‖ ^ 2 ≤ ‖L x‖ ^ 2 ∧ ‖L x‖ ^ 2 ≤ 4 / 3 * ‖x‖ ^ 2
+J : H →L[ℂ] ShiftSeq E := L.mkContinuous 2 ⋯
+R : ↥(lp (fun x => E) 2) →L[ℂ] H := e.symm.toLinearIsometry.toContinuousLinearMap ∘SL lp.evalCLM ℂ (fun x => E) 2 0
+left : ∀ (x : H), R (J x) = x
+x : H
+n : ℕ
+⊢ e ((S ^ n * S) x) = e ((S ^ n) (S x))
+[exit 1]
