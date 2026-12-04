@@ -1,0 +1,103 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:239:30: error: Application type mismatch: The argument
+  hasFDerivAt_const y s
+has type
+  HasFDerivAt (fun (x : ℝ) => y) 0 s
+but is expected to have type
+  HasFDerivAt (fun (z : RadE) => s) 0 y
+in the application
+  HasFDerivAt.prodMk (hasFDerivAt_id y) (hasFDerivAt_const y s)
+Submitted.lean:285:6: error: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const 0 x) (HasDerivAt.smul_const (hasDerivAt_id 0) h)
+ has type
+  HasDerivAt ((fun x_1 => x) + fun y => y • h) h 0
+but is expected to have type
+  HasDerivAt (fun x => x • h) h 0
+Submitted.lean:288:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup (CauSeq.Completion.Cauchy _root_.abs)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:289:8: error: Application type mismatch: The argument
+  DifferentiableAt.prodMk differentiableAt_id (differentiableAt_const s)
+has type
+  DifferentiableAt ?m.464 (fun x => (id x, s)) ?m.474
+but is expected to have type
+  DifferentiableAt ℝ
+    (fun y =>
+      ((y, s).1.1 ((fun i => i) ⟨0, ⋯⟩)).cauchy * ((R ((y, s).2 • (y, s).1)).1 ((fun i => i) ⟨0, ⋯⟩)).cauchy +
+        (((y, s).1.1 ((fun i => i) ⟨1, ⋯⟩)).cauchy * ((R ((y, s).2 • (y, s).1)).1 ((fun i => i) ⟨1, ⋯⟩)).cauchy +
+          (((y, s).1.1 ((fun i => i) ⟨2, ⋯⟩)).cauchy * ((R ((y, s).2 • (y, s).1)).1 ((fun i => i) ⟨2, ⋯⟩)).cauchy + 0)))
+    x
+in the application
+  DifferentiableAt.comp x ?m.442 (DifferentiableAt.prodMk differentiableAt_id (differentiableAt_const s))
+[exit 1]
