@@ -1,0 +1,19 @@
+```lean
+#check integral_integral_swap
+#check intervalIntegral.integral_integral_swap
+#check intervalIntegral.integral_congr
+#check integrableOn_Icc_iff_integrableOn_Ioc
+#check ContinuousOn.integrableOn_compact
+#check Measure.restrict_prod_eq_prod_restrict
+#check Measure.prod_restrict
+#check Continuous.intervalIntegral
+#check intervalIntegral.continuous_parametric_intervalIntegral_of_continuous
+#check intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+#check hasDerivAt_integral_of_dominated_loc_of_deriv_le
+#check intervalIntegral.integral_eq_sub_of_hasDerivAt
+#check intervalIntegral.integral_add
+#check ContinuousOn.intervalIntegrable
+#check MeasureTheory.Integrable.integral_prod_left
+#check MeasureTheory.Integrable.integral_prod_right
+#check MeasureTheory.Integrable.swap
+```

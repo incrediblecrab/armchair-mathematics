@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` is proved. No admissible initial velocity and force were found for which every global smooth solution is excluded.
+
+Lean reported no error in `necessary_terminal_rate_of_concentrating_energy`. Under its energy balance and regularity hypotheses, if \(E(T)=0\) and \(E(t)D(t)\to L\) as \(t\uparrow T\), then \(E(t)^2/(T-t)\to4\nu L\). For a shrinking profile with \(E=Mr\) and \(D=K/r\), this forces \(r(t)^2/(T-t)\to4\nu K/M\). It does not show that collapse occurs. The full file still fails at supplied library line 127, where `eLpNorm_mono_ae` needs `hfmeas` before `hmajor`.
+
+The frozen-drift lemma remains unverified: line 248 needs the uncurried force application in `h` explicitly changed to `f x (τ n)` before simplification. The next mathematical step is to derive the pressure-free momentum balances for a concrete shrinking profile and test whether one translation vector satisfies them all. Even a profile passing that test would still need an admissible force realizing its evolution and a proof that no global smooth solution exists for the same data.
