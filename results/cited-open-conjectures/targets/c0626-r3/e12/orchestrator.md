@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "In C₉⁵, eleven is the minimum number of blocks of at most eight copies that can hold 85 terms. The ten-full-block exclusion leaves exactly two such profiles: (8⁹,7,6) and (8⁸,7³). Both can be tested for arbitrary labels by extending the reported ten-coordinate kernel search.",
+  "hypothesis": {
+    "idea": "Test whether either profile admits a labeling with no 45-sum. Search for a free systematic kernel K=[I₅|A] over ℤ/9 containing no word whose least residues respect the eleven capacities and sum to 45. Keep the two capacity profiles marked when permuting coordinates.",
+    "why": "This kernel test is exact. For any labeling, the tagged map x↦(Σxᵢ,Σxᵢgᵢ) has a free rank-five direct summand in its kernel by Smith form. Conversely, any systematic K whose rows sum to zero modulo nine is realized as the entire tagged kernel: assign its last six coordinates the labels 0,e₁,…,e₅ and set each pivot label to the negative A-weighted sum of those labels.",
+    "compute": "Write W=K mod 3. Since every capacity is at least six, a word of W with ternary digit sum 15 triples to a legal 45-sum. Shortening W at a pivot therefore gives one of the reported 45,858 surviving four-row presentations. Extend each by a fifth systematic row: its six nonpivot entries have prescribed sum, giving only 243 choices. For each surviving extension write A=A₀+3H. For every nonzero low message y, enumerate the 243 high messages z: whether (y+3z)[I₅|A] gives a legal 45-sum depends on H only through yH. Intersect the allowed values for y and −y, then solve the resulting constraints on the five rows of H together with the row-sum conditions. For any solution, reconstruct the eleven labels and verify the indexed count F(45,0)=0 at length 85; since D=41 and k=5, that would certify a counterexample."
+  }
+}

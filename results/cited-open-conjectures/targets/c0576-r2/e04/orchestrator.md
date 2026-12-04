@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Rank five has an untested threshold: a rank-three height of 3 contributes to Euler characteristic for the first time. At gap two, that contribution gives an exact packing target. For binary matroids, a negative score is possible only for h ≤ 8, so the search need not guess a height cutoff.",
+  "hypothesis": {
+    "idea": "Take a rank-five matroid with all rank-two heights zero, rank-three heights c_R ≤ 3, and a heaviest hyperplane T of height h = a−2. For each rank-three flat R in T, set δ_R = 1 if some other hyperplane through R has height c_R+2, and 0 otherwise. Test whether a big nef class can satisfy Σ_{R⊂T} binom(c_R+δ_R,3) > binom(h,3).",
+    "why": "The predicted exact score is Q = binom(h,3) − Σ_{R⊂T} binom(c_R+δ_R,3). Indeed, [R,E] bounds the sum of exterior increments e_H = b_H−c_R by 2. At c_R=3 the line-center Euler correction is Σe_H−1. After subtracting the exterior hyperplane terms, the net cost is 1 for two unit increments but 4 for one double increment. Flats meeting T in rank at most two have height at most 2 and contribute nothing. Thus the incidence to target is several simultaneously feasible double increments, not merely several heavy hyperplanes.",
+    "compute": "First verify the score by independent K-ring or blowup calculation. Then test PG(4,2) and its restrictions up to three deletions modulo symmetry, allowing asymmetric heights. A binary T has at most 15 rank-three flats, each costing at most 4; binom(9,3)=84 already exceeds the maximum cost of 60. Search h≤8 with exact interval-mass constraints, prioritizing c_R=3, δ_R=1. For every strict overload compute the quartic degree; retain it only with positive degree, rational witnesses on every interval, and an independently matching negative Euler score."
+  }
+}

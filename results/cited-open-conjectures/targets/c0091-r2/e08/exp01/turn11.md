@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample exists in the tested family, at any triangle-composition depth. Every graph obtained by matching two generated shores either has a proper 2-homogeneous colouring with at most four colours or has none at any palette. This rules out the hypothesis, not a counterexample to Question 4.1 outside this family.
+
+Vertex deletion from all 45,982 connected simple cubic parents through order 18 gave **710,458 connected shores** up to the parent’s vertex orbits. Recording the three ordered `(port colour, exterior colour)` pairs gave 457 distinct pairs of four-colour and unrestricted relations, up to port permutation. All 857 shores with empty four-colour relation were also unrestrictedly infeasible. Among the remaining shores, 5,852 direct joins had disjoint four-colour relations; all 5,852 also had disjoint unrestricted relations.
+
+Triangle composition added **exactly one** relation pair, first realized at shore order 19. It admitted 51 boundary states at four colours and 62 unrestrictedly. All 11 extra states used five or six distinct boundary colours. Composition enforced simultaneous consistency by enumerating equality partitions of all twelve edge ends, not by testing the three seams independently. A second round covered all \(1{,}893^3=6{,}783{,}468{,}957\) ordered triples of nonempty oriented relation pairs and added nothing. Since the output relations depend only on the three input relations, this fixed point covers every finite depth.
+
+The final join test checked **627,918** unordered nonempty relation-pair choices with port bijections, reversing each matched pair of edge ends. Exactly **26** had no common four-colour state; **none** had a common unrestricted state either. Thus the boundary palette gap is real, but no shore in this family can force it in a closed graph.

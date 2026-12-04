@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The two-coprime-cubic branch at (4,4,20) has a new reduction: every viable length-43 residual must contain a completely split cubic after Artinian reduction. This gives one finite profile test covering reduced and nonreduced residuals alike.",
+  "hypothesis": {
+    "idea": "A length-43 Artinian quotient containing a regular sequence of degrees (3,3,4,4) cannot have h(6)+h(7)≥8 with h(i)=0 for i≥8. Test this by splitting the forced cubic into three linear factors.",
+    "why": "The required tail gives H(5)≤35. Strict Macaulay growth from basepoint-free quartics forces h(5)≥6: otherwise h(6)≤4 and h(7)≤3. It also forces h(4)≥6. If h(2)≥9, then h(1)=4 and h(3)≤35−1−4−9−6−6=9. Thus the cubic kernel meets the dimension-9 locus of completely split cubics in P¹⁹. If h(2)≤8, take two independent quadrics in the kernel. A shared factor gives a split quadric, hence a split cubic. If they are coprime, link by (2,2,4,4): the complement Z has length 21, but reflection gives h_Z(1)+h_Z(2)=12−h(6)−h(7)≤4. Embedding dimension at most two caps its length at 16 by the quartics; embedding dimension at least three gives h_Z(2)≤1, hence at most one in each later degree through socle degree eight. Both contradict length 21.",
+    "compute": "Write the forced cubic as L₁L₂L₃. Choose a kernel cubic G avoiding all three factors; this is possible because the kernel already contains two coprime cubics. Enumerate shared colon and trace profiles for all six factor orders, allowing repeated factors. For each labelled subproduct v of degree j, impose the (j,3,4,4) reflection using v and G, the split identities, and Macaulay growth on both sides. Test feasibility at length 43 with h(6)+h(7)≥8. Infeasibility excludes the entire two-coprime-cubic branch; a feasible profile is not itself a counterexample."
+  }
+}

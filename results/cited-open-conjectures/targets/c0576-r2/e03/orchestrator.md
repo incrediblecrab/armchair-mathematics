@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "The gap-two reduction gives a new exact test on a six-point heavy plane. Run it alongside two searches that escape the reduction: one changes the gap while preserving a known equality ray, and one changes the rank.",
+  "hypothesis": {
+    "idea": "1. Use a six-point hyperoval T in PG(3,4) as the heavy plane, retaining selected affine points. 2. Search gap-three perturbations of the F₇* equality family with V=12t+36. 3. Test asymmetric divisors on the rank-five matroid (V₈+e)*, where V₈+e is the free extension of Vámos.",
+    "why": "On the hyperoval, each of the 15 omitted plane points defines a distinct perfect matching of the six retained points by its three secants. Any pairwise edge-intersecting family of distinct perfect matchings on six vertices shares one edge. Thus the gap-two pair condition forces all active exterior lines meeting the plane at omitted points to share a seen central line when there are at least two. This controls active labels without assuming a load bound on unused ones. The F₇* family instead starts at exact equality with unbounded positive volume; the rank-five test retains a Vámos minor without inheriting the cubic score formula.",
+    "compute": "1. Apply the common-edge constraint in the reduced surface score; test restrictions with multiple active omitted-point labels using exact interval feasibility. 2. Enumerate bounded integral offsets raising the gap from two to three, retain a nef base point, and compute Q(t) and V(t) symbolically along the certified nef increment so a late sign change is not missed. 3. Compute rank-five Euler scores from the matroid K-ring, breaking symmetry between the new element and the Vámos legs. Report a counterexample only at an explicit integral parameter with rational witnesses on every interval, positive Chow degree, and an independently checked negative signed Euler value."
+  }
+}
