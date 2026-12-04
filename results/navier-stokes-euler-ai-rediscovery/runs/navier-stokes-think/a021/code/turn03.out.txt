@@ -1,0 +1,187 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:225:77: error: unexpected token 'set_option'; expected 'lemma'
+Submitted.lean:303:53: error: Application type mismatch: The argument
+  Continuous.const_smul (continuous g.property.left) ?m.1195
+has type
+  Continuous (?m.1195 • ↑g)
+but is expected to have type
+  Continuous fun s => r n • ↑g s
+in the application
+  Continuous.add continuous_const (Continuous.const_smul (continuous g.property.left) ?m.1195)
+Submitted.lean:328:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (Q ?n) ?s
+in the target expression
+  (fun x => ⟪ν • Δ U (↑g x) - (D (↑g x)) (U (↑g x)), deriv (↑g) x⟫) s =
+    (fun x => J (k n, b n) g x + deriv (Q n) x - G n x) s
+
+f : V₃ → ℝ → V₃
+hf : AdmissibleForce f
+U : V₃ → V₃
+hU : ContDiff ℝ 1 U
+ν : ℝ
+r k t : ℕ → ℝ
+b c : ℕ → V₃
+q : ℕ → V₃ → ℝ
+hr : ∀ (n : ℕ), 0 ≤ r n
+hlim : Tendsto r atTop (𝓝 0)
+ht : ∀ (n : ℕ), 0 ≤ t n
+hq : ∀ (n : ℕ), ContDiff ℝ 1 (q n)
+hbal :
+  ∀ (n : ℕ) (y : V₃),
+    k n • U y + (fderiv ℝ U y) (k n • y + U y + b n) = ν • Δ U y - gradient (q n) y + r n ^ 3 • f (c n + r n • y) (t n)
+C : ℝ
+hC : ∀ (x : V₃), ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 0
+hbound : ∀ (x : V₃) (s : ℝ), 0 ≤ s → ‖f x s‖ ≤ C
+hslice : ∀ (s : ℝ), 0 ≤ s → Continuous fun x => f x s
+Loop : Type := { γ // ContDiff ℝ 1 γ ∧ γ 1 = γ 0 }
+D : V₃ → V₃ →L[ℝ] V₃ := fun y => fderiv ℝ U y
+B : ℝ × V₃ → V₃ → V₃ := fun a y => a.1 • U y + (D y) (a.1 • y + a.2)
+hD : Continuous D
+hB : ∀ (a : ℝ × V₃), Continuous (B a)
+hBa : ∀ (a b' : ℝ × V₃) (y : V₃), B (a + b') y = B a y + B b' y
+hBs : ∀ (z : ℝ) (a : ℝ × V₃) (y : V₃), B (z • a) y = z • B a y
+J : ℝ × V₃ → Loop → ℝ → ℝ := fun a g s => ⟪B a (↑g s), deriv (↑g) s⟫
+hdg : ∀ (g : Loop), Continuous (deriv ↑g)
+hJ : ∀ (a : ℝ × V₃) (g : Loop), Continuous (J a g)
+L : ℝ × V₃ →ₗ[ℝ] Loop → ℝ := { toFun := fun a g => ∫ (s : ℝ) in 0..1, J a g s, map_add' := ⋯, map_smul' := ⋯ }
+T : Loop → ℝ := fun g => ∫ (s : ℝ) in 0..1, ⟪ν • Δ U (↑g s) - (D (↑g s)) (U (↑g s)), deriv (↑g) s⟫
+g : Loop
+G : ℕ → ℝ → ℝ := fun n s => ⟪r n ^ 3 • f (c n + r n • ↑g s) (t n), deriv (↑g) s⟫
+hG : ∀ (n : ℕ), Continuous (G n)
+Q : ℕ → ℝ → ℝ := fun n => q n ∘ ↑g
+hQ : ∀ (n : ℕ), ContDiff ℝ 1 (Q n)
+hdQ : ∀ (n : ℕ), Continuous (deriv (Q n))
+hgrad : ∀ (n : ℕ) (s : ℝ), deriv (Q n) s = ⟪gradient (q n) (↑g s), deriv (↑g) s⟫
+hQzero : ∀ (n : ℕ), ∫ (s : ℝ) in 0..1, deriv (Q n) s = 0
+n : ℕ
+s : ℝ
+a✝ : s ∈ [[0, 1]]
+⊢ (fun x => ⟪ν • Δ U (↑g x) - (D (↑g x)) (U (↑g x)), deriv (↑g) x⟫) s =
+    (fun x => J (k n, b n) g x + deriv (Q n) x - G n x) s
+Submitted.lean:332:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..1, (J ?m.1599 g + deriv (Q n)) x - G n x ∂?m.1619
+in the target expression
+  T g = ∫ (s : ℝ) in 0..1, J (k n, b n) g s + deriv (Q n) s - G n s
+
+f : V₃ → ℝ → V₃
+hf : AdmissibleForce f
+U : V₃ → V₃
+hU : ContDiff ℝ 1 U
+ν : ℝ
+r k t : ℕ → ℝ
+b c : ℕ → V₃
+q : ℕ → V₃ → ℝ
+hr : ∀ (n : ℕ), 0 ≤ r n
+hlim : Tendsto r atTop (𝓝 0)
+ht : ∀ (n : ℕ), 0 ≤ t n
+hq : ∀ (n : ℕ), ContDiff ℝ 1 (q n)
+hbal :
+  ∀ (n : ℕ) (y : V₃),
+    k n • U y + (fderiv ℝ U y) (k n • y + U y + b n) = ν • Δ U y - gradient (q n) y + r n ^ 3 • f (c n + r n • y) (t n)
+C : ℝ
+hC : ∀ (x : V₃), ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 0
+hbound : ∀ (x : V₃) (s : ℝ), 0 ≤ s → ‖f x s‖ ≤ C
+hslice : ∀ (s : ℝ), 0 ≤ s → Continuous fun x => f x s
+Loop : Type := { γ // ContDiff ℝ 1 γ ∧ γ 1 = γ 0 }
+D : V₃ → V₃ →L[ℝ] V₃ := fun y => fderiv ℝ U y
+B : ℝ × V₃ → V₃ → V₃ := fun a y => a.1 • U y + (D y) (a.1 • y + a.2)
+hD : Continuous D
+hB : ∀ (a : ℝ × V₃), Continuous (B a)
+hBa : ∀ (a b' : ℝ × V₃) (y : V₃), B (a + b') y = B a y + B b' y
+hBs : ∀ (z : ℝ) (a : ℝ × V₃) (y : V₃), B (z • a) y = z • B a y
+J : ℝ × V₃ → Loop → ℝ → ℝ := fun a g s => ⟪B a (↑g s), deriv (↑g) s⟫
+hdg : ∀ (g : Loop), Continuous (deriv ↑g)
+hJ : ∀ (a : ℝ × V₃) (g : Loop), Continuous (J a g)
+L : ℝ × V₃ →ₗ[ℝ] Loop → ℝ := { toFun := fun a g => ∫ (s : ℝ) in 0..1, J a g s, map_add' := ⋯, map_smul' := ⋯ }
+T : Loop → ℝ := fun g => ∫ (s : ℝ) in 0..1, ⟪ν • Δ U (↑g s) - (D (↑g s)) (U (↑g s)), deriv (↑g) s⟫
+g : Loop
+G : ℕ → ℝ → ℝ := fun n s => ⟪r n ^ 3 • f (c n + r n • ↑g s) (t n), deriv (↑g) s⟫
+hG : ∀ (n : ℕ), Continuous (G n)
+Q : ℕ → ℝ → ℝ := fun n => q n ∘ ↑g
+hQ : ∀ (n : ℕ), ContDiff ℝ 1 (Q n)
+hdQ : ∀ (n : ℕ), Continuous (deriv (Q n))
+hgrad : ∀ (n : ℕ) (s : ℝ), deriv (Q n) s = ⟪gradient (q n) (↑g s), deriv (↑g) s⟫
+hQzero : ∀ (n : ℕ), ∫ (s : ℝ) in 0..1, deriv (Q n) s = 0
+n : ℕ
+hp : T g = ∫ (s : ℝ) in 0..1, J (k n, b n) g s + deriv (Q n) s - G n s
+⊢ L (k n, b n) g = T g + ∫ (s : ℝ) in 0..1, G n s
+Submitted.lean:366:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:370:37: warning: `Submodule.closed_of_finiteDimensional` has been deprecated: Use `Submodule.isClosed_of_finiteDimensional` instead
+[exit 1]
