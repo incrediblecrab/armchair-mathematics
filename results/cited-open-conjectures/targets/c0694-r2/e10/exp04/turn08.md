@@ -1,0 +1,13 @@
+REPORT:
+
+**No counterexample.** The \(n=25\) affine seed extends to a common transversal on **847 whole \(H\)-double cosets**, giving **252,400 even centers and 75,720,000 distinct transposition products**. A tiling requires \(23!\) even centers. The construction works locally, but the phase rule cannot retain even one midpoint-reflection symmetry globally.
+
+The largest packing used the seed \(t h_t y\), where \(h_t(x)=d^{-2}(x+m)\), and extended it in order over the \(H\)-conjugacy orbits of \((0,1,2)\), \((0,1,5)\), and \((19,20)(22,24)\). Here label \(i+5j\) denotes \(i+jz\). Including the identity row, **901 rows were covered uniquely in each orientation**. The collision certificate is exact: within each affine phase, distinct sparse center representatives had Hamming distance at least 5, so their quotient was neither a 3-cycle nor a double transposition. Across phases, a collision would express a nonidentity affine permutation, moving at least 24 points, as a product of two permutations moving at most 8 points each. Turn 6 gives the reconstruction with `PCG64(250305)`.
+
+**The obstruction appears only when rows are coupled.** All 42,550 distance-two rows passed the individual translation/reflection-equivariant matching test. But fix a midpoint \(c\). Its reflection fixes 12 antipodal edges and all \(\binom{12}{3}=220\) products of three such swaps. A fixed phase cannot take a triple containing its own seed edge, and two triples in that phase cannot share a pair of edges: either would cause a double-transposition collision. Its triples therefore pack pairs on 11 labels. Eighteen triples would leave just one of the 55 pairs uncovered, impossible because every uncovered degree is even. Each fixed phase takes at most 17 triples, so **at least \(220-12\cdot17=16\) triples per midpoint must break reflection symmetry**.
+
+That bound is sharp on the tested core. To rebuild it, index edges by \(e_{c,j}=\{c\pm(2+z)^j\}\), \(j\in\mathbb Z/12\). For each base triple below (hexadecimal digits), assign its translate \(B+j\) at \(c\) phase \(e_{c,j}\):
+`134 169 17b 18a 235 267 289 2ab 368 37a 39b 46b 478 49a 56a 579 58b`.
+For the remaining bases `012` and `048`, use phases \(e_{c+1,j}\) for \(0\le j<12\) and \(e_{c+2,j}\) for \(0\le j<4\), respectively. Together with the seed this gave **5,800 centers**, attaining exactly 16 exceptions at each of all 25 midpoints. A separate extension retaining this core covered all 66 two-antipodal-swap rows at midpoint zero in both orientations, with **43,768 centers and 13,130,400 distinct products**.
+
+The asymmetric common-transversal search remains viable locally. Neither packing certifies coverage of the remaining odd rows, so neither refutes the conjecture.

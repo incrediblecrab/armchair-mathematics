@@ -1,0 +1,18 @@
+**I know of no counterexample from the literature, and none of the three proposed families by itself decides the conjecture.** The strongest reduction I see is for the inversive plane: once the plane heights are fixed, the volume-maximizing binary line heights are forced, if a nef assignment exists.
+
+1. **Rank four: use the classical elliptic-quadric model.** The Miquelian inversive plane of order \(4\) is the ovoid \(Q^-(3,4)\); its circles are the nontangent plane sections. Dembowski’s *Finite Geometries* is a classical source for this construction. For a pair \(L\), the five sets \(H\setminus L\) over planes \(H\supset L\) partition \(E\setminus L\). A nef interval witness on \([L,E]\) has total mass \(a-c_L\) and must put at least \(b_H-c_L\) on each part. Since these are the only intermediate flats, the **exact** interval test is
+   \[
+   B_L\le a+4c_L.
+   \]
+   Thus \(B_L>a+4\) discards a plane profile, and \(B_L>a\) forces \(c_L=1\). If \(B_L\le a\), switching \(c_L\) from one to zero preserves nefness: the displayed test still passes, \([\varnothing,L]\) admits zero masses in the singleton-zero normalization, and every inequality with \(L\) strictly intermediate only relaxes. The switch leaves \(Q\) unchanged and increases \(V\) by \(8+3(a-B_L)\), using the stated cubic. **So one can eliminate all 136 binary line variables** and test the remaining intervals with \(c_L=\mathbf1[B_L>a]\). Only overloads of three or four give a positive cubic gain.
+
+2. **Rank five: use the ternary Golay code as an independent incidence certificate.** The matrix with columns \(\omega^i\) is a parity-check matrix of the cyclic ternary \([11,6,5]\) Golay code. Its weight-five words, paired up to sign, give precisely the 66 pentads of \(S(4,5,11)\). This is classical coding theory; see MacWilliams and Sloane, *The Theory of Error-Correcting Codes*. It gives a second way to generate the flats without relying on the rank-enumeration routine being tested. Under \(11{:}5\), the pentad orbits have sizes **11 and 55**, not equal weights: the small orbit consists of translates of a quadratic-residue difference set, up to relabeling. For nefness, average each interval witness over the **stabilizer of its endpoints**. Averaging over the full group is justified on \([\varnothing,E]\), but not on an arbitrary fixed interval.
+
+3. **Rank six: use the pencil in \(K\)-theory, not just its Chow square.** In the binary realization, the resolved projection defined by \(L\) maps to \(\mathbf P^1\), and \(U_L\) pulls back \(\mathcal O(1)\). Hence \(u=1-[L_{U_L}^{-1}]\) satisfies \(u^2=0\) already in \(K(M)\). The identity \([L_{-(B+tU_L)}]=[L_{-B}](1-tu)\) certifies the Euler slope for **every** integer \(t\ge0\); evaluations at zero and one are exact, not an interpolation assumption. A characteristic-zero shortcut is unavailable for this matroid: deleting \(i_1,i_2\) from \(N\) and contracting \(p_0\) gives the Fano matroid, so \(M\) has a dual-Fano minor.
+
+**Independent numerical check.** For a surviving profile, use the LLPP exceptional isomorphism together with the simplicial generators of Backman–Eur–Simpson. Write \(D=\sum_{F}n_F h_F\) in the integral simplicial basis, with \(h_E=\alpha\). Then the ordinary, unaugmented Euler calculation is
+\[
+(-1)^d\chi_M([L_D^{-1}])
+=(-1)^d\deg_M\!\left[\frac{\prod_F(1-h_F)^{n_F}}{1-\alpha}\right]_d .
+\]
+Negative exponents are expanded only through degree \(d\). The simplicial degree rule evaluates each top monomial by rank-of-union tests, so this check need not reuse either the search’s Euler polynomial or its flat-monomial reduction. I do not have a profile with certified positive volume and negative signed Euler value.
