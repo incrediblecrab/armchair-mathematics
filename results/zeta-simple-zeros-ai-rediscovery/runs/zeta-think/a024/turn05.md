@@ -1,0 +1,7 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest unconditional Lean instance of `answer` in the record remains \(\kappa=0\).
+
+`MollifierOffDiagonal.smoothed_product_offDiagonal` compiled without `sorry`. For \(q\ne r\) with \(qr\le P\), suppose each weight \(w_{qr}\) and its first derivative vanish at both endpoints, and \(\int_U^V |w''_{qr}(t)|\,dt\le H|A_q||B_r|\). The sum of the absolute oscillatory integrals at frequencies \(\log q-\log r\) is then at most \(\frac{17}{8}HP(\sum A_q^2+\sum B_r^2)\). The weights need not be the same for different pairs.
+
+`MellinTruncation.right_line_tail` did **not** compile, so its proposed \(4C/T\) tail bound is not certified. Two proof steps failed: factoring the sum over `R.product R`, and reassociating a product containing `T^4000`. The immediate repairs are to use an explicit finite-product sum identity and prove the reassociation with the large power treated as an abstract factor.
+
+The next analytic step is to verify the tail and curvature hypotheses for **both** weights of the shifted zeta approximate functional equation, uniformly on the shift bidisc. Even then, the diagonal must be evaluated and the resulting moment bound converted into an eventual lower bound for **simple** critical-line zeros. The verified numerical margin \(1-\log c(499/1000)>1/3\) concerns the proposed main term; it does not by itself prove a density bound.
