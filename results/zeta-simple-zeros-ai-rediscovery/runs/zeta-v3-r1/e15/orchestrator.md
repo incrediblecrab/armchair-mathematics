@@ -1,0 +1,10 @@
+{
+  "action": "team",
+  "direction": "bound",
+  "reason": "κ = 0 remains the only verified unconditional bound. The numerical margin for 1/3 is already certified; the missing steps concern the actual zeta function. Split this round between the simplicity count, the analytic weights needed by the off-diagonal estimate, and an independent route to the ceiling κ ≤ 1.",
+  "hypothesis": {
+    "idea": "For the counting branch, use the completed auxiliary function η = (19/40)ξ + (21/(20L))ξ′, with L = log T fixed on the height block. On the critical line Re η = (19/40)ξ exactly. Writing ξ = Hζ, division by H gives the derivative coefficient 21/(20L) required by the certified affine moment.",
+    "why": "This separates exact zero accounting from the approximation H′/H ≈ L/2. At a line zero of order m ≥ 2, η has order exactly m−1, and m ≤ 2(m−1). The key issue is to prove that the contour count charges that boundary multiplicity in full, rather than silently counting half of it.",
+    "compute": "1. Prove the finite-rectangle argument-variation inequality with explicit boundary and endpoint terms, first for a reflection-symmetric holomorphic function; keep H′/H exact. 2. Independently derive bounds for the actual smoothed shifted approximate-functional-equation weights on t ∈ [T,2T]: target ∫|W″| ≪ T⁻¹ polylog(T) uniformly for mn ≤ T^1.001, and an o(T) total discarded tail after summing h,k ≤ T^.499. Use a Mellin line Re u = 1/log T for the derivative bound and a far-right line for the tail. 3. For the ceiling, avoid numerical zero isolation: prove that a zero-free even entire F with log max_{|z|=R}|F(z)| = o(R²) is constant, using an analytic logarithm, Borel–Carathéodory and Cauchy estimates. Apply this to centered ξ after dividing out any finitely many zeros with multiplicity. The theta integral should give O(R log R) log-growth, whereas ξ on the positive real axis grows faster than a polynomial. This would force infinitely many zeros; explicitly discharge the strip and positive-ordinate conditions before using them to bound κ."
+  }
+}

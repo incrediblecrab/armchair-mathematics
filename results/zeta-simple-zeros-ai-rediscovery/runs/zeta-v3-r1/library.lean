@@ -1349,3 +1349,82 @@ theorem residual_sub_one {X Y Z : ℂ} (hX : 1 - X ≠ 0) (hY : 1 - Y ≠ 0) :
   field_simp [hX, hY] <;> ring
 
 end LocalDiagonal
+
+-- from e14/library/l00
+namespace PhaseProbe
+
+open Set
+
+private theorem odd_count_bound {T : ℝ} (hN : 0 < zeroCount T) (J : Finset ℂ)
+    (hmem : ∀ z ∈ J, z ∈ nontrivialZerosUpTo T ∧ z.re = 1/2)
+    (hodd : ∀ z ∈ J, ∃ m : ℕ, Odd m ∧ analyticOrderAt riemannZeta z = (m : ℕ∞)) :
+    3 * J.card ≤ zeroCount T + 2 * simpleCriticalZeroCount T := by
+  classical
+  let f : ℂ → ℕ := (nontrivialZerosUpTo T).indicator zetaZeroOrder
+  have hc : zeroCount T = ∑ᶠ z, f z := by simp only [zeroCount, finsum_mem_def, f]
+  have hf : (Function.support f).Finite := by
+    by_contra hi
+    exact (ne_of_gt hN) (hc.trans (finsum_of_not_hasFiniteSupport hi))
+  let S : Set ℂ := {z : ℂ | IsNontrivialZero z ∧ z.re = 1/2 ∧
+    0 < z.im ∧ z.im ≤ T ∧ analyticOrderAt riemannZeta z = 1}
+  have hS : S.Finite := hf.subset (by
+    rintro z ⟨hz, _, hp, ht, ho⟩
+    have hzt : z ∈ nontrivialZerosUpTo T := ⟨hz, hp, ht⟩
+    change (nontrivialZerosUpTo T).indicator zetaZeroOrder z ≠ 0
+    rw [Set.indicator_of_mem hzt]
+    simp [zetaZeroOrder, ho])
+  have hpoint (z : ℂ) (hj : z ∈ J) : 3 ≤ f z + (if z ∈ S then 2 else 0) := by
+    obtain ⟨hz, hre⟩ := hmem z hj
+    obtain ⟨m, ⟨k, hk⟩, he⟩ := hodd z hj
+    have hfz : f z = m := by
+      change (nontrivialZerosUpTo T).indicator zetaZeroOrder z = m
+      rw [Set.indicator_of_mem hz, zetaZeroOrder, he, ENat.toNat_natCast]
+    rw [hfz]
+    by_cases h : m = 1
+    · have hs : z ∈ S := ⟨hz.1, hre, hz.2.1, hz.2.2, by simpa [h] using he⟩
+      norm_num [hs, h]
+    · have h3 : 3 ≤ m := by omega
+      split_ifs <;> omega
+  have hw : (∑ z ∈ J, f z) ≤ zeroCount T := by
+    rw [hc, finsum_eq_sum_of_support_subset f (s := J ∪ hf.toFinset) (by
+      intro z hz
+      exact Finset.mem_union.mpr (Or.inr (hf.mem_toFinset.mpr hz)))]
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · intro z hz
+      exact Finset.mem_union.mpr (Or.inl hz)
+    · intro z _ _
+      exact Nat.zero_le _
+  have hs : (J.filter (fun z => z ∈ S)).card ≤ simpleCriticalZeroCount T := by
+    change _ ≤ S.ncard
+    rw [ncard_eq_toFinset_card S hS]
+    apply Finset.card_le_card
+    intro z hz
+    exact hS.mem_toFinset.mpr (Finset.mem_filter.mp hz).2
+  have hb : (∑ z ∈ J, if z ∈ S then (2 : ℕ) else 0) =
+      2 * (J.filter (fun z => z ∈ S)).card := by
+    calc
+      _ = ∑ z ∈ J.filter (fun z => z ∈ S), (2 : ℕ) := by rw [Finset.sum_filter]
+      _ = _ := by simp [nsmul_eq_mul, Nat.mul_comm]
+  calc
+    3 * J.card = ∑ z ∈ J, (3 : ℕ) := by simp [nsmul_eq_mul, Nat.mul_comm]
+    _ ≤ ∑ z ∈ J, (f z + (if z ∈ S then 2 else 0)) := Finset.sum_le_sum hpoint
+    _ = (∑ z ∈ J, f z) + 2 * (J.filter (fun z => z ∈ S)).card := by
+      rw [Finset.sum_add_distrib, hb]
+    _ ≤ _ := add_le_add hw (Nat.mul_le_mul_left 2 hs)
+
+theorem finite_height_bound {T I : ℝ} (hN : 0 < zeroCount T)
+    (J : Finset ℕ) (ρ : ℕ → ℂ) (hinj : Function.Injective ρ)
+    (hi : |I| ≤ 2 * (J.card : ℝ))
+    (hmem : ∀ j ∈ J, ρ j ∈ nontrivialZerosUpTo T ∧ (ρ j).re = 1/2)
+    (hodd : ∀ j ∈ J, ∃ m : ℕ, Odd m ∧ analyticOrderAt riemannZeta (ρ j) = (m : ℕ∞)) :
+    3 * |I| - 2 * (zeroCount T : ℝ) ≤ 4 * (simpleCriticalZeroCount T : ℝ) := by
+  classical
+  have hc := odd_count_bound hN (J.image ρ)
+    (by intro z hz; obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hz; exact hmem j hj)
+    (by intro z hz; obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hz; exact hodd j hj)
+  rw [Finset.card_image_of_injective _ hinj] at hc
+  have hr : 3 * (J.card : ℝ) ≤ (zeroCount T : ℝ) + 2 * (simpleCriticalZeroCount T : ℝ) := by
+    exact_mod_cast hc
+  linarith
+
+end PhaseProbe
