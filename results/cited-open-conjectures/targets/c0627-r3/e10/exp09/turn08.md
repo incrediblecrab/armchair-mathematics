@@ -1,0 +1,11 @@
+REPORT:
+
+No counterexample was found at \((q,r,k)=(4,7,7)\). The proposed 49-term construction is ruled out whenever **at least 17 seed terms lie on one affine graph** \(x\mapsto Ax+b\), or **at least 13 of the 16 fibres have matching vertical parities**. The remaining seeds were not exhausted, so this is evidence against the construction, not a proof that \(s_{28}(C_4^7)=49\).
+
+**Exact threshold control.** Take \(B=\{0,1\}^5\times\{0\}\subset C_4^6\), once per point. Its 20-sum layer has 3,072 holes. Among all 40 zero-total multiplicity profiles for 17 outsiders \(d_i\in\{e_6,2e_6,3e_6\}\), the minimum unrestricted count was **\(N_{28}=342{,}950{,}062\)**. It is attained with three copies of \(2e_6\) and fourteen of \(3e_6\), appending \((-d_i,1)\) to the marked seed \((B,0)\). The indexed counts with \(0,4,8,12,16\) outsiders were respectively \(0,\ 29{,}929{,}900,\ 213{,}525{,}312,\ 99{,}494{,}850,\ 0\). A separate subset-count DP on all 49 terms gave the same total.
+
+**Why whole families fail.** The exclusion certificate is a subgroup \(K\subseteq\Sigma_8(B)\cap\Sigma_{12}(B)\cap\Sigma_{16}(B)\) with \(D((C_4^6/K)\oplus C_4)\le17\). Marking the 17 outsiders in this quotient forces \(j=4,8,12\), or \(16\) of them to sum into \(K\). For \(j=16\), the omitted \(d_i\) would lie in \(K\subseteq-\Sigma_{12}(B)=\Sigma_{20}(B)\), contrary to the hole condition. For each other \(j\), delete \(4+j\) seed terms summing to the negative of the selected \(d_i\)-sum. The remaining seed terms and the selected outsiders give a zero 28.
+
+At the 17-term affine-graph boundary, all **4,969,152** labelled core multiplicity profiles passed this certificate. A separate switch test certified **1,061,130,234 of \(4^{15}=1,073,741,824\)** parity-difference tables compatible with total sum zero, uniformly over their lifts. When all fibre differences lie in one primitive cyclic line, all **2,097,152** normalized quotient profiles passed whenever at least six differences generate that line.
+
+Of 1,536 seed trials, 1,019 had no holes, 58 had holes admitting no zero-total 17-term multiset, and the remaining 459 had a subgroup exclusion. The search therefore looks unpromising: even when the hole condition eliminates both endpoint layers, it need not make the three middle layers sparse.

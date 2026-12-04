@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample.** The rank-eight screen found **7,478,552** profiles with \(H(1)=3\), and every one was resolved for **all** \(M\ge1\): **701,352** follow \(2M+1\), and **6,777,200** follow \(\binom{M+2}{2}\). The sparse-interaction hypothesis is exhausted in the tested range. This favors KTT but does not prove it in general.
+
+The screen covered 255,601,760 symmetry-reduced profiles with \(\mu=(u^p,v^q,0,\ldots)\), \(3\le u\le8\), \(1\le v<u\), \(p,q\ge1\), and \(p+q\le7\). The premise was tested on the **full signed Kostka sum**, with each term counted by horizontal-strip DP. Of the 9,727 base-three profiles off the proper Horn walls, 34 were linear and 9,693 triangular.
+
+The all-scale conclusion does not rely on doubling alone. On a tight coefficient-one Horn wall, the coefficient factors at every scale; exactly one factor has base count three, and the base-one factors stay one. After recursive splitting, exact nonnegative dependences among hive rhombus inequalities forced enough equalities to bound every terminal fiber’s dimension by two; the required ranks were verified modulo 1009. Thus \(H\) has degree at most two, and the exact values \(H(0)=1,\ H(1)=3,\ H(2)\in\{5,6\}\) determine which law holds.
+
+The **positive five-strip alternative cannot meet the premise at any width**. A strip longer than \(L\) gives zero. Otherwise the most dominant admissible content is \((L,L-1,1,1,1)\). From \((b,b,0,0)\), its first strip forces \((L,b,b,0)\); its second leaves exactly \((L,L-1,b,b)\) or \((L,L,b,b-1)\). The three unit strips complete these to \((L,L,b+1,b+1)\) in respectively **3** and **2** orders, for a minimum count of **5**. This uses only \(a,b\ge1\) and \(a+b=L-1\). Every other admissible content has at least this count by dominance monotonicity of Kostka numbers and Schur positivity of the skew shape.
