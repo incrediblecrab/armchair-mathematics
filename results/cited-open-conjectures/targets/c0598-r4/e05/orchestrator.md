@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=6, a robber who beats three cops must survive a specific position on an induced C6: cops on 1,2,3 and robber on 5 in cyclic order 0,…,5. This gives a stronger starting point than an arbitrary hole and does not require the cycle to dominate.",
+  "hypothesis": {
+    "idea": "Test whether three cops always win from this forced cycle position in a finite connected P6-free graph, even when some vertices have no neighbor on the cycle.",
+    "why": "Start three cops at v0. Twice advance the unstationed cops one step along a shortest path to the robber, leaving a guard behind. After each safe reply, the old path suffix and the robber's move still connect the new lead cop to the robber outside the earlier guards' closed neighborhoods. Shortening that suffix gives an induced path. With cops now at v0,v1,v2, safety and P6-freeness force the path to be exactly v0,v1,v2,v3,r. Shift all three cops to v1,v2,v3. A safe reply r' must leave r and see v0; otherwise v0,v1,v2,v3,r,r' induces P6. These six vertices give the claimed position.",
+    "compute": "Initialize the exterior-mask game at that single position, retaining the zero mask. Test the pincer move to 0,2,4 and both train shifts. After the pincer, if a safe reply x can next reach a zero-mask vertex z, then x must see all of 1,3,5: it sees 5, and missing either other odd vertex leaves four consecutive cycle vertices that extend z,x to an induced P6. Use this constraint when naming exterior replies; allow cops to follow them or switch to a new witnessed cycle. Seek a finite capture certificate. If abstract states survive, require a single explicit graph realizing the replies and verify the unrestricted three-cop fixed point for every initial placement before claiming a counterexample."
+  }
+}

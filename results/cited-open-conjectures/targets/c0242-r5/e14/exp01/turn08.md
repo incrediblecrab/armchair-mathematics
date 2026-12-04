@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample exists at \(n=8224\): the exact computation gives \(\Delta(8224)\le 3\).** Both restrictions must be palindromic for any Boolean profile of degree at most \(8220\). This supports the conjecture but does not prove it for every \(n\).
+
+Starting from the degree assumption alone, the computation verified that, up to complement, \(F=0\) on \([0,26]\), \([4099,4125]\), and \([8198,8224]\). For either restriction, the folded \(B,H\) equations modulo \(4093\) admitted only the zero assignment among all \(3^{11}=177147\) assignments on the eleven new indices. Further prime tests forced every reflection difference \(a_i\) outside \([78,4072]\) to vanish. Using the exact constraint \(\sum_i a_i=0\) and testing the first nonzero index reduced **3995 possible indices to 262, then to 76**.
+
+The decisive step was testing the two restrictions **as parts of the same Boolean profile**. Taking the earlier of their first deviations, the four shifted difference equations of order \(8221\) reduced the 76 branches to 58, then 43, then **zero**. For example, on first indices \(2445\)–\(2448\), the test modulo \(5749\) gave 1238 ordered assignments on the tested bit pairs; 564 remained after reflection normalization and first-index filtering, and none extended modulo \(5743\). Bits outside each test’s support remained unrestricted. Thus the exclusion applies to actual profiles without claiming that either restriction’s two folded equations alone force palindromicity.
+
+With no first deviation, the two reflection identities give \(F(i)=F(8223-i)=F(i+2)\) for \(0\le i\le8222\). Since \(F(0)=F(1)=0\) after normalization, \(F\) is constant. Hence no nonconstant profile at this size has four vanishing integer moments.

@@ -68,5 +68,19 @@
   "reason": "Peeling the rim gives a reduction that does not require planar witness cliques. In a chordless disk with nonempty interior, choose an interior neighbor of each rim vertex i and call its color a_i. It suffices to color i\u22121 and i+1 distinctly, both avoiding a_i. These pairs form step-two cycles. Each vertex has a list of at least two colors after excluding its incident edge labels. A cycle with such lists is colorable unless it is odd and all lists are the same two-element set. That exception is impossible: the edge labels would have to alternate between the other two colors around an odd cycle. Thus any fixed interior coloring can meet every rim demand. In a smallest chordless counterexample, the peeled core must therefore contain a vertex of core degree at most two.",
   "confirmed": false,
   "sandbox_runs": 117
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The first case beyond the outerplane-core result is a peeled core with exactly one vertex off its outer face. A bare wheel is not the critical test: its vertices already have core degree at least three. Outerplane attachments to the wheel introduce degree-two ears, and several ears can depend on the same rim vertex.",
+  "confirmed": false,
+  "sandbox_runs": 122
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The one-hub result already handles two adjacent hidden hubs in a bare irreducible disk. Contract their edge; its two facial opposite vertices are its only common neighbors. Give the merged hub color 3 and prescribe 0 and 1 at those two neighbors, using any third neighbor for 2. On splitting, both hubs see 0, 1 and 3. Every other vertex sees the same color set as before, and the two common neighbors still had degree at least three after contraction. This leaves nonadjacent hubs as the next case.",
+  "confirmed": false,
+  "sandbox_runs": 134
  }
 ]

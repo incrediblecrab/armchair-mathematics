@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The eight-dimensional C₁₂ link test can use more than character bounds: a missing invariant imposes a necessary condition on every maximal cone. This gives a finite search in grades 3 and 4; excluding both would extend the C₁₂ result to ordinary h*-degree eight.",
+  "hypothesis": {
+    "idea": "Every complete rational simplicial eight-dimensional C₁₂-fan has invariants in grades 3 and 4. Test this by partitioning the rays of a maximal cone as F=A⊔B with |A| equal to the target grade.",
+    "why": "Write x_A for the product of the ray classes in A. Pair the invariant ∑_g x_{gA} with x_B. The identity term has strictly positive degree. Every other term is zero or has positive squarefree degree unless gA intersects B and gA∪B spans a cone. Thus a missing invariant requires such an overlapping translate for every partition of every facet. In particular, if the ray-orbit counts in even one facet have a subset summing to the target grade, an invariant is certified.",
+    "compute": "First eliminate generator-fixed directions by stable-cone restriction: if no carrier is short enough to lift the target grade, only six-cycle carriers remain, and two cannot share an eight-cone. In the faithful case the fixed slice is then a line and the generator trace polynomial is (1+t⁶)(1+t²). For each fixed-free type W and k=3,4 retain only c=[tᵏ]det(1−tg|W)<0. Apply the order-six pooling bound H₂+2H₆≥0 to the fan character: a zero total requires h_k≤−4c. The simplicial sphere g-theorem gives f₀−8=h₁≤h_k, so enumerate ray-orbit multisets with f₀≤8−4c whose permutation module surjects onto W. Prune facets by the subset-sum test, then impose the overlapping-translate condition, two facets per ridge, and fixed-slice trace constraints. Distinguish an unresolved incidence pattern from a realized fan, and a realized fan from a polytope counterexample."
+  }
+}

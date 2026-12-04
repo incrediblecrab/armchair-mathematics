@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The 298 extensions suggest that the determinant is unchanged for a structural reason. Jacobi’s identity points to a way to test this: factor the unbounded-tope minor by faces at infinity, without assuming realizability.",
+  "hypothesis": {
+    "idea": "Write N=M₀. For each flat K of N, let A_K be the affine restriction to K∪{0}, b_K its bounded-tope count, and H_K the determinant of the Schur complement of its unbounded-tope block in V(A_K). Test the identity det V(A)=∏_K det V(N/K)^{b_K} H_K^{t(N/K)}, where V(N/K) is the central tope matrix and t counts its topes. The reciprocal of H_{E₀} is exactly the left side of (1).",
+    "why": "Compose all covectors at infinity below a feasible tope P to get its unique maximal one, X, allowing X=0. If K is its zero set on E₀, then X outside K is a tope of N/K and P restricted to K is bounded in A_K. Order these classes by inclusion of K. At fixed X, eliminate the unbounded rows of A_K: their completions belong to strictly earlier classes. The residual rows should be orthogonal to every earlier class, since its infinity covector is nonzero on K. For a common K, separation weights factor inside and outside K, giving the diagonal block V(N/K) tensor the local Schur complement.",
+    "compute": "Verify this block elimination over independent variables, then solve the recurrence by induction on flats using the oriented-matroid Varchenko determinant formulas. There is a specific cancellation to check: for K⊊L, the central factor on support L∖K has exponent b_K β((N|L)/K)t(N/L), exactly opposite the predicted infinity contribution from H_L. For each finite flat J, apply the same maximal-covector partition to A/J to count the remaining exponent, retaining any loops in N/J. If both counts agree, this proves (1) without periods and hence (2) by Corollary 7.1."
+  }
+}

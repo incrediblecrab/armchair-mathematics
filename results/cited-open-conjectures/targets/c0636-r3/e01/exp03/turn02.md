@@ -1,0 +1,6 @@
+REPORT:
+No counterexample was found. All **43,298 coefficients** in the tested central bands were strictly positive. The computation covered every integer \(D/2-\lfloor\sigma\rfloor\le k\le D/2\) for \(n\in\{1,2,4,8,16,32,60,61,64,80\}\).
+
+I computed \(g\) from the defining Gaussian product and summed the positive and negative parts of \(\Delta^2g(k-ia-jb)\) separately over all \(i,j\ge0\). Writing those masses as \(A_k\) and \(B_k\ge0\), the exact coefficient is \(A_k-B_k\). For every tested \(n\ge2\), the cancellation ratio \(B_k/A_k\) was largest at the center. For \(n=61\), its maximum over \(223378\le k\le231802\) lay in \([0.175221,0.175222)\); for \(n=80\), it lay in \([0.175299,0.175300)\). Both are close to the predicted limit \(1-\sqrt e/2\approx0.175639\), far below the threshold \(1\) needed for a negative coefficient. The small case \(n=1\) peaked one degree off center, at \(k=51\); its center coefficient was exactly \(32-5=27\).
+
+**Central curvature looks unpromising as a route to a counterexample.** The negative second differences are real, but even at the most adverse degree they consumed less than \(17.53\%\) of the positive mass for every tested \(n\ge2\). This supports the conjecture in the tested bands, not a proof for all \(n,k\).

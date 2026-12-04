@@ -12,5 +12,26 @@
   "reason": "At q=3 and r=4, an unrestricted search at just k=4,5 can settle the conjecture for every k\u22654 at this (q,r). Every 17 terms contain a 9-term zero sum: lifting g to (g,1) in C_3^4 \u00d7 C_9 gives Davenport constant 17, and 9 is the only positive multiple of 9 below 18. Thus k=3 holds, and for k\u22656 deleting nine zero-sum terms reduces k to k\u22123 at exactly its threshold.",
   "confirmed": false,
   "sandbox_runs": 50
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At q=4, r=k=5, a counterexample must avoid both 4- and 20-term zero sums. Deleting a zero-sum quadruple leaves 31 terms; lifting those to (g,1) in C\u2084\u2075 \u2295 C\u2081\u2086 gives Davenport constant 31, so they contain a 16-term zero sum. This makes quadruples useful constraints even though k\u22121<r.",
+  "confirmed": false,
+  "sandbox_runs": 61
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Assuming the reported 35-term base, C\u2084\u2075 needs no further search: every 39 terms contain a 4- or 8-term zero sum. In F\u2082\u2075, any eight distinct points contain four with XOR zero: otherwise their 56 triples sum to 24 outside points, with at most two disjoint triples per point. Under 4- and 8-term avoidance, maximal same-parity pairing therefore gives at most seven pairs: their divided sums must be distinct and contain no four with XOR zero. This leaves at least 25 distinct parities. Some nonzero difference occurs in at least \u2308300/31\u2309=10 disjoint pairs. Their sums have common parity; subtract a common lift and divide by two. Among ten resulting labels, four must XOR to zero: otherwise the support has size at most seven, with at most one repeated label and multiplicity at most three. Those eight original terms sum to zero. Deleting four or eight now gives induction from k=4,5.",
+  "confirmed": false,
+  "sandbox_runs": 64
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test the unrestricted case (q,r,k)=(3,5,5). A 25-term counterexample would force one of its 121 hyperplane directions to have a sharply negative Fourier contribution. This gives an exact filter before searching any point configurations and reduces the surviving searches to three parallel copies of C\u2083\u2074.",
+  "confirmed": false,
+  "sandbox_runs": 70
  }
 ]
