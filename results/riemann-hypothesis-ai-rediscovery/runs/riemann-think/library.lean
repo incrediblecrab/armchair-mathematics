@@ -1313,3 +1313,339 @@ theorem P_of_hardy_polynomial_fits (Q : ℕ → Polynomial ℂ) (c : ℕ → ℕ
   have hE : 0 ≤ E n := by simpa using henergy n 0
   have h := hardy_fit_zero_gap (c n) ha (henergy n) hc
   exact (not_lt_of_ge (h.trans (mul_le_of_le_one_right hE (by linarith only [hpos])))) hn
+
+-- from e05/library/l00
+open Set Filter
+open scoped Topology
+
+theorem dyadic_cpow_step (s : ℂ) (hs : -1 ≤ s.re)
+    {X x : ℝ} (hX : 0 < X) (hx : X ≤ x) :
+    ‖(x : ℂ) ^ (-s) - ((x : ℂ) + 1) ^ (-s)‖ ≤
+      ‖s‖ * X ^ (-s.re - 1) := by
+  let f (t : ℝ) := (t : ℂ) ^ (-s)
+  let g (t : ℝ) := (-s) * (t : ℂ) ^ (-s - 1)
+  have hd (t : ℝ) (ht : t ∈ Set.Ici X) :
+      HasDerivWithinAt f (g t) (Set.Ici X) t := by
+    have ht0 : 0 < t := hX.trans_le ht
+    have hsl : (t : ℂ) ∈ Complex.slitPlane := Or.inl ht0
+    have hc : HasDerivAt (fun z : ℂ => z ^ (-s)) (g t) (t : ℂ) := by
+      simpa only [g, id_eq, mul_one] using
+        ((hasDerivAt_id (t : ℂ)).cpow_const (c := -s) hsl)
+    exact hc.comp_ofReal.hasDerivWithinAt
+  have hb (t : ℝ) (ht : t ∈ Set.Ici X) : ‖g t‖ ≤ ‖s‖ * X ^ (-s.re - 1) := by
+    have ht0 : 0 < t := hX.trans_le ht
+    simp only [g, norm_mul, norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos ht0,
+      Complex.sub_re, Complex.neg_re, Complex.one_re]
+    exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hX ht (by linarith))
+      (norm_nonneg _)
+  have hconv : Convex ℝ (Set.Ici X) := convex_Ici ..
+  have h := hconv.norm_image_sub_le_of_norm_hasDerivWithin_le hd hb
+    (show x + 1 ∈ Set.Ici X from by change X ≤ x + 1; linarith)
+    (show x ∈ Set.Ici X from hx)
+  rw [show x - (x + 1) = -(1 : ℝ) by ring, norm_neg, norm_one, mul_one] at h
+  simpa only [f, Complex.ofReal_add, Complex.ofReal_one] using h
+
+theorem dyadic_cpow_block (m : ℕ → ℝ) (s : ℂ) (hs : -1 ≤ s.re)
+    (X : ℕ) (hX : 0 < X) :
+    (∑ n ∈ Finset.Ico X (2 * X),
+      ‖(m n : ℂ) * ((n : ℂ) ^ (-s) - ((n : ℂ) + 1) ^ (-s))‖) ≤
+      ‖s‖ * (X : ℝ) ^ (-s.re - 1) *
+        Real.sqrt ((X : ℝ) * ∑ n ∈ Finset.Ico X (2 * X), m n ^ 2) := by
+  let S := Finset.Ico X (2 * X)
+  let A := ‖s‖ * (X : ℝ) ^ (-s.re - 1)
+  have hX' : 0 < (X : ℝ) := by exact_mod_cast hX
+  have hA : 0 ≤ A := mul_nonneg (norm_nonneg _) (Real.rpow_nonneg hX'.le _)
+  have hcard : S.card = X := by
+    change (Finset.Ico X (2 * X)).card = X
+    rw [Nat.card_Ico]
+    omega
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq S (fun _ => (1 : ℝ)) (fun n => |m n|)
+  have hsq : (∑ n ∈ S, |m n|) ^ 2 ≤ (X : ℝ) * ∑ n ∈ S, m n ^ 2 := by
+    simpa [hcard, sq_abs] using hcs
+  change (∑ n ∈ S, _) ≤ A * Real.sqrt ((X : ℝ) * ∑ n ∈ S, m n ^ 2)
+  calc
+    _ ≤ ∑ n ∈ S, A * |m n| := by
+      apply Finset.sum_le_sum
+      intro n hn
+      have hxn : X ≤ n := (Finset.mem_Ico.mp hn).1
+      have hstep := dyadic_cpow_step s hs hX' (show (X : ℝ) ≤ n by exact_mod_cast hxn)
+      calc
+        _ = |m n| * ‖(n : ℂ) ^ (-s) - ((n : ℂ) + 1) ^ (-s)‖ := by
+          simp [Real.norm_eq_abs]
+        _ ≤ |m n| * A := mul_le_mul_of_nonneg_left hstep (abs_nonneg _)
+        _ = _ := mul_comm _ _
+    _ = A * ∑ n ∈ S, |m n| := by rw [Finset.mul_sum]
+    _ ≤ _ := mul_le_mul_of_nonneg_left (Real.le_sqrt_of_sq_le hsq) hA
+
+theorem dyadic_rpow_two (j : ℕ) (v : ℝ) :
+    ((2 : ℝ) ^ j) ^ v = ((2 : ℝ) ^ v) ^ j := by
+  rw [← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 2),
+    ← Real.rpow_natCast ((2 : ℝ) ^ v) j,
+    ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2), mul_comm (j : ℝ)]
+
+theorem dyadic_geometric_majorant {B C δ σ R t : ℝ} (j : ℕ)
+    (hC : 0 ≤ C) (hσ : 1 / 2 + δ ≤ σ) (ht : 0 ≤ t) (htR : t ≤ R)
+    (hB : B ≤ C ^ 2 * ((2 : ℝ) ^ j) ^ (2 + δ)) :
+    t * ((2 : ℝ) ^ j) ^ (-σ - 1) * Real.sqrt ((2 : ℝ) ^ j * B) ≤
+      R * C * ((2 : ℝ) ^ (-δ / 2)) ^ j := by
+  let X : ℝ := 2 ^ j
+  have hX : 0 < X := by positivity
+  have hX1 : 1 ≤ X := one_le_pow₀ (by norm_num)
+  change B ≤ C ^ 2 * X ^ (2 + δ) at hB
+  have hsqrt : Real.sqrt (X * B) ≤ C * X ^ ((3 + δ) / 2) := by
+    apply Real.sqrt_le_iff.mpr
+    refine ⟨mul_nonneg hC (Real.rpow_nonneg hX.le _), ?_⟩
+    have hp : X ^ (1 : ℝ) * X ^ (2 + δ) = (X ^ ((3 + δ) / 2)) ^ 2 := by
+      rw [pow_two, ← Real.rpow_add hX, ← Real.rpow_add hX]
+      congr 1 <;> ring
+    calc
+      X * B ≤ X * (C ^ 2 * X ^ (2 + δ)) := mul_le_mul_of_nonneg_left hB hX.le
+      _ = C ^ 2 * (X ^ (1 : ℝ) * X ^ (2 + δ)) := by rw [Real.rpow_one]; ring
+      _ = _ := by rw [hp, mul_pow]
+  have he : X ^ ((-σ - 1) + (3 + δ) / 2) ≤ X ^ (-δ / 2) :=
+    Real.rpow_le_rpow_of_exponent_le hX1 (by linarith)
+  change t * X ^ (-σ - 1) * _ ≤ _
+  calc
+    _ ≤ t * X ^ (-σ - 1) * (C * X ^ ((3 + δ) / 2)) :=
+      mul_le_mul_of_nonneg_left hsqrt (mul_nonneg ht (Real.rpow_nonneg hX.le _))
+    _ = (t * C) * X ^ ((-σ - 1) + (3 + δ) / 2) := by rw [Real.rpow_add hX]; ring
+    _ ≤ (R * C) * X ^ (-δ / 2) := mul_le_mul (mul_le_mul_of_nonneg_right htR hC)
+      he (Real.rpow_nonneg hX.le _) (mul_nonneg (ht.trans htR) hC)
+    _ = _ := congrArg (fun y : ℝ => R * C * y) (dyadic_rpow_two j _)
+
+def DyadicMeanSquare (m : ℕ → ℝ) : Prop :=
+  ∀ δ : ℝ, 0 < δ → ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ,
+    (∑ n ∈ Finset.Ico (2 ^ j) (2 * 2 ^ j), m n ^ 2) ≤
+      C ^ 2 * ((2 : ℝ) ^ j) ^ (2 + δ)
+
+noncomputable def dyadicAbelBlock (m : ℕ → ℝ) (j : ℕ) (s : ℂ) : ℂ :=
+  ∑ n ∈ Finset.Ico (2 ^ j) (2 * 2 ^ j),
+    (m n : ℂ) * ((n : ℂ) ^ (-s) - ((n : ℂ) + 1) ^ (-s))
+
+noncomputable def dyadicAbel (m : ℕ → ℝ) (s : ℂ) : ℂ :=
+  ∑' j, dyadicAbelBlock m j s
+
+theorem dyadicAbelBlock_diff (m : ℕ → ℝ) (j : ℕ) :
+    Differentiable ℂ (dyadicAbelBlock m j) := by
+  let S : Finset ℕ := Finset.Ico (2 ^ j) (2 * 2 ^ j)
+  have he : dyadicAbelBlock m j = fun z : ℂ => ∑ n ∈ S,
+      (m n : ℂ) * (Complex.exp (Complex.log (n : ℂ) * (-z)) -
+        Complex.exp (Complex.log ((n : ℂ) + 1) * (-z))) := by
+    funext z
+    unfold dyadicAbelBlock
+    apply Finset.sum_congr rfl
+    intro n hn
+    have hp : 0 < n := lt_of_lt_of_le (pow_pos (by decide : 0 < (2 : ℕ)) j)
+      (Finset.mem_Ico.mp hn).1
+    have hn₁ : (n : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
+    have hn₂ : (n : ℂ) + 1 ≠ 0 := by exact_mod_cast (show n + 1 ≠ 0 by omega)
+    rw [Complex.cpow_def_of_ne_zero hn₁, Complex.cpow_def_of_ne_zero hn₂]
+  rw [he]
+  fun_prop
+
+theorem dyadic_local_majorant {m : ℕ → ℝ} (h : DyadicMeanSquare m)
+    {s : ℂ} (hs : 1 / 2 < s.re) :
+    ∃ U : Set ℂ, IsOpen U ∧ s ∈ U ∧ ∃ u : ℕ → ℝ,
+      Summable u ∧ ∀ j, ∀ z ∈ U, ‖dyadicAbelBlock m j z‖ ≤ u j := by
+  let δ := (s.re - 1 / 2) / 2
+  have hδ : 0 < δ := by dsimp [δ]; linarith
+  obtain ⟨C, hC, hB⟩ := h δ hδ
+  let R := ‖s‖ + 1
+  let U := {z : ℂ | 1 / 2 + δ < z.re} ∩ Metric.ball 0 R
+  have ho : IsOpen U := (isOpen_lt continuous_const Complex.continuous_re).inter Metric.isOpen_ball
+  have hsu : s ∈ U := by
+    constructor
+    · change 1 / 2 + δ < s.re
+      dsimp [δ]; linarith
+    · simp [Metric.mem_ball, R]
+  let q := (2 : ℝ) ^ (-δ / 2)
+  have hq0 : 0 ≤ q := Real.rpow_nonneg (by norm_num) _
+  have hq1 : q < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+  refine ⟨U, ho, hsu, fun j => R * C * q ^ j,
+    (summable_geometric_of_lt_one hq0 hq1).mul_left _, ?_⟩
+  intro j z hz
+  have hzσ : 1 / 2 + δ < z.re := hz.1
+  have hzR : ‖z‖ ≤ R := by simpa only [dist_zero_right] using (Metric.mem_ball.mp hz.2).le
+  have hb := dyadic_cpow_block m z (by linarith : -1 ≤ z.re)
+    ((2 : ℕ) ^ j) (by positivity)
+  have hg := dyadic_geometric_majorant j hC hzσ.le (norm_nonneg z) hzR (hB j)
+  apply le_trans (norm_sum_le _ _)
+  exact (by simpa only [Nat.cast_pow, Nat.cast_ofNat] using hb :
+    (∑ n ∈ Finset.Ico (2 ^ j) (2 * 2 ^ j), ‖(m n : ℂ) *
+      ((n : ℂ) ^ (-z) - ((n : ℂ) + 1) ^ (-z))‖) ≤ _).trans hg
+
+theorem dyadicAbel_diff {m : ℕ → ℝ} (h : DyadicMeanSquare m) :
+    DifferentiableOn ℂ (dyadicAbel m) {s : ℂ | 1 / 2 < s.re} := by
+  intro s hs
+  obtain ⟨U, ho, hsu, u, hu, hb⟩ := dyadic_local_majorant h hs
+  have hd : DifferentiableOn ℂ (dyadicAbel m) U :=
+    Complex.differentiableOn_tsum_of_summable_norm hu
+      (fun j => (dyadicAbelBlock_diff m j).differentiableOn) ho hb
+  exact ((hd s hsu).differentiableAt (ho.mem_nhds hsu)).differentiableWithinAt
+
+theorem dyadic_boundary_decay {m : ℕ → ℝ} (hm : DyadicMeanSquare m)
+    {s : ℂ} (hs : 3 < s.re) :
+    Tendsto (fun j : ℕ => (m (2 ^ j) : ℂ) * (((2 ^ j : ℕ) : ℂ) ^ (-s)))
+      atTop (𝓝 0) := by
+  obtain ⟨C, hC, hB⟩ := hm 2 (by norm_num)
+  let q := (2 : ℝ) ^ (2 - s.re)
+  have hq0 : 0 ≤ q := Real.rpow_nonneg (by norm_num) _
+  have hq1 : q < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+  have bound (j : ℕ) :
+      ‖(m (2 ^ j) : ℂ) * (((2 ^ j : ℕ) : ℂ) ^ (-s))‖ ≤ C * q ^ j := by
+    have hp : 0 < (2 : ℕ) ^ j := by positivity
+    have hmem : (2 : ℕ)^j ∈ Finset.Ico (2^j) (2 * 2^j) :=
+      Finset.mem_Ico.mpr ⟨le_rfl, by omega⟩
+    have hsingle := Finset.single_le_sum
+      (fun n (_ : n ∈ Finset.Ico ((2 : ℕ)^j) (2 * 2^j)) => sq_nonneg (m n)) hmem
+    have h4 : ((2 : ℝ)^j)^((2 : ℝ)+2) = ((2 : ℝ)^j)^(4 : ℕ) := by norm_num
+    have hh := hB j
+    rw [h4] at hh
+    have hmag : |m (2^j)| ≤ C * ((2 : ℝ)^j)^2 := by
+      rw [← Real.sqrt_sq_eq_abs]
+      apply Real.sqrt_le_iff.mpr
+      exact ⟨by positivity, (hsingle.trans hh).trans_eq (by ring)⟩
+    have hnorm : ‖((2 ^ j : ℕ) : ℂ) ^ (-s)‖ = ((2 : ℝ)^j)^(-s.re) := by
+      simpa using Complex.norm_cpow_eq_rpow_re_of_pos (show 0 < (2 : ℝ)^j by positivity) (-s)
+    rw [norm_mul, hnorm]
+    calc
+      _ = |m (2^j)| * ((2 : ℝ)^j)^(-s.re) := by simp [Real.norm_eq_abs]
+      _ ≤ (C * ((2 : ℝ)^j)^2) * ((2 : ℝ)^j)^(-s.re) :=
+        mul_le_mul_of_nonneg_right hmag (Real.rpow_nonneg (by positivity) _)
+      _ = C * q^j := by
+        dsimp only [q]
+        rw [← dyadic_rpow_two, sub_eq_add_neg, Real.rpow_add (by positivity : 0 < (2 : ℝ)^j)]
+        norm_num <;> ring
+  exact squeeze_zero_norm bound (by
+    simpa using (tendsto_const_nhds (x := C)).mul (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1))
+
+-- from e05/library/l01
+open Filter
+open scoped Topology
+
+theorem hurwitz_half_seed_factor {s : ℂ} (hs : s ≠ 1) :
+    HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)) s =
+      (Complex.exp (Complex.log 2 * s) - 1) * riemannZeta s := by
+  let Z := fun j : ZMod 2 => HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j) s
+  have hfull : (2 : ℂ) ^ (-s) * (∑ j, Z j) = riemannZeta s := by
+    simpa [Z, ZMod.LFunction, HurwitzZeta.expZeta_zero] using
+      (ZMod.LFunction_stdAddChar_eq_expZeta (0 : ZMod 2) (s := s) (Or.inr hs))
+  have hsum : (∑ j, Z j) = Z 0 + Z 1 := Fin.sum_univ_two _
+  have hzero : Z 0 = riemannZeta s := by simp [Z, HurwitzZeta.hurwitzZeta_zero]
+  rw [hsum, hzero] at hfull
+  have hinv : Complex.exp (Complex.log 2 * s) * (2 : ℂ) ^ (-s) = 1 := by
+    rw [Complex.cpow_def_of_ne_zero (by norm_num : (2 : ℂ) ≠ 0), ← Complex.exp_add]
+    simp
+  change Z 1 = _
+  linear_combination Complex.exp (Complex.log 2 * s) * hfull -
+    (riemannZeta s + Z 1) * hinv
+
+theorem hurwitz_half_simple_seed {s : ℂ} (hre : s.re = 0)
+    (hphase : Complex.exp (Complex.log 2 * s) = 1) :
+    HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)) s = 0 ∧
+    HasDerivAt (HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)))
+      (Complex.log 2 * riemannZeta s) s ∧
+    Complex.log 2 * riemannZeta s ≠ 0 := by
+  have h1 : s ≠ 1 := by rintro rfl; norm_num at hre
+  have hnt : ¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1) := by
+    rintro ⟨n, rfl⟩
+    norm_num [Complex.mul_re, Complex.add_re] at hre
+    linarith [Nat.cast_nonneg (α := ℝ) n]
+  have hz : riemannZeta s ≠ 0 := by
+    intro h
+    exact riemannZeta_ne_zero_of_one_le_re
+      (show 1 ≤ (1 - s).re by simp [Complex.sub_re, hre])
+      (reflect_nontrivial_zero h hnt h1)
+  have hlog : Complex.log 2 ≠ 0 := by
+    intro he
+    have h := Complex.exp_log (by norm_num : (2 : ℂ) ≠ 0)
+    rw [he, Complex.exp_zero] at h
+    norm_num at h
+  refine ⟨by rw [hurwitz_half_seed_factor h1, hphase, sub_self, zero_mul],
+    ?_, mul_ne_zero hlog hz⟩
+  have hd : HasDerivAt (fun z : ℂ => Complex.exp (Complex.log 2 * z) - 1)
+      (Complex.log 2) s := by
+    convert (((Complex.hasDerivAt_exp _).comp s
+      ((hasDerivAt_id s).const_mul (Complex.log 2))).sub_const 1) using 1 <;> simp [hphase]
+  have hp := hd.mul (differentiableAt_riemannZeta h1).hasDerivAt
+  simp only [hphase, sub_self, zero_mul, add_zero] at hp
+  have heq : HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)) =ᶠ[𝓝 s]
+      (fun z => (Complex.exp (Complex.log 2 * z) - 1) * riemannZeta z) := by
+    filter_upwards [eventually_ne_nhds h1] with z hz1
+    exact hurwitz_half_seed_factor hz1
+  exact hp.congr_of_eventuallyEq heq
+
+noncomputable def hurwitzHalfSeed (k : ℤ) : ℂ :=
+  ((2 * Real.pi * (k : ℝ) / Real.log 2 : ℝ) : ℂ) * Complex.I
+
+theorem hurwitz_half_integer_simple_seed (k : ℤ) :
+    HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)) (hurwitzHalfSeed k) = 0 ∧
+    HasDerivAt (HurwitzZeta.hurwitzZeta (ZMod.toAddCircle (1 : ZMod 2)))
+      (Complex.log 2 * riemannZeta (hurwitzHalfSeed k)) (hurwitzHalfSeed k) ∧
+    Complex.log 2 * riemannZeta (hurwitzHalfSeed k) ≠ 0 := by
+  apply hurwitz_half_simple_seed
+  · simp only [hurwitzHalfSeed, Complex.mul_re, Complex.I_re, Complex.ofReal_im,
+      mul_zero, zero_mul, sub_zero]
+  · have hl : ((Real.log 2 : ℝ) : ℂ) = Complex.log 2 := by
+      simpa using Complex.ofReal_log (show (0 : ℝ) ≤ 2 by norm_num)
+    have hcancel : Real.log 2 * (2 * Real.pi * (k : ℝ) / Real.log 2) =
+        2 * Real.pi * (k : ℝ) := by
+      field_simp [(Real.log_pos (show (1 : ℝ) < 2 by norm_num)).ne']
+    rw [Complex.exp_eq_one_iff]
+    refine ⟨k, ?_⟩
+    rw [hurwitzHalfSeed, ← hl, ← mul_assoc, ← Complex.ofReal_mul, hcancel]
+    push_cast
+    ring
+
+-- from e05/library/l02
+theorem robin_envelope_le_endpoints {C t K l x u : ℝ}
+    (hC : 0 ≤ C) (hK : 0 ≤ K) (hl : 0 < l) (hlx : l ≤ x) (hxu : x ≤ u) :
+    C * Real.exp (t * x) - K * Real.log x ≤
+      max (C * Real.exp (t * l) - K * Real.log l)
+          (C * Real.exp (t * u) - K * Real.log u) := by
+  have hx : 0 < x := hl.trans_le hlx
+  let m := C * Real.exp (t * x) * t - K / x
+  have tangent (y : ℝ) (hy : 0 < y) :
+      C * Real.exp (t * x) - K * Real.log x + m * (y - x) ≤
+        C * Real.exp (t * y) - K * Real.log y := by
+    have he := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (t * (y - x)))
+      (mul_nonneg hC (Real.exp_pos (t * x)).le)
+    have hex : C * Real.exp (t * x) * Real.exp (t * (y - x)) =
+        C * Real.exp (t * y) := by
+      rw [mul_assoc, ← Real.exp_add, show t * x + t * (y - x) = t * y by ring]
+    rw [hex] at he
+    have hg := Real.log_le_sub_one_of_pos (div_pos hy hx)
+    rw [Real.log_div hy.ne' hx.ne'] at hg
+    have hk := mul_le_mul_of_nonneg_left hg hK
+    rw [show K * (y / x - 1) = K / x * (y - x) by
+      field_simp [hx.ne'] <;> ring] at hk
+    dsimp only [m]
+    linarith only [he, hk]
+  by_cases hm : 0 ≤ m
+  · apply le_trans _ (le_max_right _ _)
+    linarith only [tangent u (hx.trans_le hxu), mul_nonneg hm (sub_nonneg.mpr hxu)]
+  · apply le_trans _ (le_max_left _ _)
+    linarith only [tangent l hl,
+      mul_nonneg_of_nonpos_of_nonpos (le_of_not_ge hm) (sub_nonpos.mpr hlx)]
+
+theorem robin_gap_between_maximizers (r : ℕ → ℝ) {a n b : ℕ} {t C K : ℝ}
+    (ha : 1 < a) (han : a ≤ n) (hnb : n ≤ b) (hC : 0 ≤ C) (hK : 0 ≤ K)
+    (hA : r a / (a : ℝ) ^ t = C) (hB : r b / (b : ℝ) ^ t = C)
+    (hN : r n / (n : ℝ) ^ t ≤ C) :
+    r n - K * Real.log (Real.log (n : ℝ)) ≤
+      max (r a - K * Real.log (Real.log (a : ℝ)))
+          (r b - K * Real.log (Real.log (b : ℝ))) := by
+  have ha' : 1 < (a : ℝ) := by exact_mod_cast ha
+  have han' : (a : ℝ) ≤ n := by exact_mod_cast han
+  have hnb' : (n : ℝ) ≤ b := by exact_mod_cast hnb
+  have hp (k : ℕ) (hk : 0 < k) :
+      (k : ℝ) ^ t = Real.exp (t * Real.log (k : ℝ)) := by
+    rw [Real.rpow_def_of_pos (show 0 < (k : ℝ) by exact_mod_cast hk), mul_comm]
+  rw [hp a (by omega)] at hA
+  rw [hp b (by omega)] at hB
+  rw [hp n (by omega)] at hN
+  have H := robin_envelope_le_endpoints (t := t) hC hK (Real.log_pos ha')
+    (Real.log_le_log (by linarith) han') (Real.log_le_log (by linarith) hnb')
+  rw [← (div_eq_iff (Real.exp_ne_zero _)).mp hA,
+    ← (div_eq_iff (Real.exp_ne_zero _)).mp hB] at H
+  exact (sub_le_sub_right ((div_le_iff₀ (Real.exp_pos _)).mp hN) _).trans H
