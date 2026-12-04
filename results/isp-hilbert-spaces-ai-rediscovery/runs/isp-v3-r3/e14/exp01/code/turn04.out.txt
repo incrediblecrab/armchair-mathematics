@@ -1,0 +1,105 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1079:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1080:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1188:2: error: unsolved goals
+case refine_2
+E : Type
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+n : ℕ
+a : Fin n → E
+L : ℝ
+c : Fin n → ℂ
+hc : c ∈ {c | ∑ i, ‖c i‖ ≤ L}
+d : Fin n → ℂ
+hd : d ∈ {c | ∑ i, ‖c i‖ ≤ L}
+s t : ℝ
+hs : 0 ≤ s
+ht : 0 ≤ t
+hst : s + t = 1
+⊢ ∑ x, (↑s * c x) • a x + ∑ x, (↑t * d x) • a x = ∑ x, s • c x • a x + ∑ x, t • d x • a x
+Submitted.lean:1188:37: warning: This simp argument is unused:
+  smul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [momentSynthesis, add_smul, Finset.smul_sum, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+norm_eq_iInf_iff_real_inner_le_zero.{u_3} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {K : Set F}
+  (h : Convex ℝ K) {u v : F} (hv : v ∈ K) : ‖u - v‖ = ⨅ w, ‖u - ↑w‖ ↔ ∀ w ∈ K, inner ℝ (u - v) (w - v) ≤ 0
+Submitted.lean:1191:7: error(lean.unknownIdentifier): Unknown identifier `norm_eq_iInf_iff_inner_le_zero`
+RCLike.re_to_complex {x : ℂ} : RCLike.re x = x.re
+real_inner_eq_re_inner.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x y : E) : inner ℝ x y = RCLike.re (inner 𝕜 x y)
+Submitted.lean:1194:7: error(lean.unknownIdentifier): Unknown constant `Complex.inner_smul_left`
+real_inner_smul_right.{u_3} {F : Type u_3} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F] (x y : F) (r : ℝ) :
+  inner ℝ x (r • y) = r * inner ℝ x y
+Submitted.lean:1196:7: error(lean.unknownIdentifier): Unknown constant `IsMinOn.le`
+Complex.normSq_eq_norm_sq (z : ℂ) : Complex.normSq z = ‖z‖ ^ 2
+Complex.norm_conj (z : ℂ) : ‖(starRingEnd ℂ) z‖ = ‖z‖
+Finset.sum_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+[exit 1]

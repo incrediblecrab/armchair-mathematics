@@ -1,0 +1,133 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1079:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1080:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1162:8: error: Type mismatch: After simplification, term
+  Tendsto.add ha hb
+ has type
+  Tendsto (fun x => (f x) a + (f x) b) atTop (𝓝 0)
+but is expected to have type
+  a + b ∈ {v | Tendsto (fun n => (f n) v) atTop (𝓝 0)}
+Submitted.lean:1166:8: error: Type mismatch: After simplification, term
+  Tendsto.smul tendsto_const_nhds ha
+ has type
+  Tendsto (fun x => c • (f x) a) atTop (𝓝 0)
+but is expected to have type
+  c • a ∈ {v | Tendsto (fun n => (f n) v) atTop (𝓝 0)}
+Submitted.lean:1168:36: error: unsolved goals
+case calc.step
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+T : H →L[ℂ] H
+z : ℕ → H
+x u : H
+hx : x ≠ 0
+hz : Tendsto z atTop (𝓝 x)
+f : ℕ → H →L[ℂ] ℂ
+hf : ∀ (n : ℕ) (v : H), ‖(f n) v‖ ≤ ‖v‖
+δ : ℝ
+hδ : 0 < δ
+hu : ∀ (n : ℕ), δ ≤ ‖(f n) u‖
+hm : ∀ (k : ℕ), Tendsto (fun n => (f n) ((⇑T)^[k] (z n))) atTop (𝓝 0)
+D : Submodule ℂ H :=
+  { carrier := {v | Tendsto (fun n => (f n) v) atTop (𝓝 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+k : ℕ
+A : H → H := (⇑T)^[k]
+hAz : Tendsto (fun n => A (z n)) atTop (𝓝 (A x))
+herr : Tendsto (fun n => ‖A x - A (z n)‖) atTop (𝓝 0)
+n : ℕ
+⊢ ‖(f n) (A x - A (z n))‖ + ‖A (z n)‖ ≤ ‖A x - A (z n)‖ + ‖(f n) (A (z n))‖
+Submitted.lean:1187:65: error: unsolved goals
+case calc.step
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+T : H →L[ℂ] H
+z : ℕ → H
+x u : H
+hx : x ≠ 0
+hz : Tendsto z atTop (𝓝 x)
+f : ℕ → H →L[ℂ] ℂ
+hf : ∀ (n : ℕ) (v : H), ‖(f n) v‖ ≤ ‖v‖
+δ : ℝ
+hδ : 0 < δ
+hu : ∀ (n : ℕ), δ ≤ ‖(f n) u‖
+hm : ∀ (k : ℕ), Tendsto (fun n => (f n) ((⇑T)^[k] (z n))) atTop (𝓝 0)
+D : Submodule ℂ H :=
+  { carrier := {v | Tendsto (fun n => (f n) v) atTop (𝓝 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+hspan : orbitSpan T x ≤ D
+v : H
+hv : v ∈ ↑(orbitSpan T x)
+hfv : Tendsto (fun n => (f n) v) atTop (𝓝 0)
+hl : Tendsto (fun n => ‖u - v‖ + ‖(f n) v‖) atTop (𝓝 ‖u - v‖)
+n : ℕ
+⊢ ‖(f n) (u - v)‖ + ‖v‖ ≤ ‖u - v‖ + ‖(f n) v‖
+IsCompact.tendsto_subseq.{u_1} {X : Type u_1} [TopologicalSpace X] [FirstCountableTopology X] {s : Set X} {x : ℕ → X}
+  (hs : IsCompact s) (hx : ∀ (n : ℕ), x n ∈ s) : ∃ a ∈ s, ∃ φ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 a)
+tendsto_atTop.mp : Tendsto ?m.4 ?m.5 atTop → ∀ (b : ?m.2), ∀ᶠ (a : ?m.1) in ?m.5, b ≤ ?m.4 a
+tendsto_one_div_add_atTop_nhds_zero_nat.{u_4} {𝕜 : Type u_4} [DivisionSemiring 𝕜] [CharZero 𝕜] [TopologicalSpace 𝕜]
+  [ContinuousSMul ℚ≥0 𝕜] : Tendsto (fun n => 1 / (↑n + 1)) atTop (𝓝 0)
+[exit 1]

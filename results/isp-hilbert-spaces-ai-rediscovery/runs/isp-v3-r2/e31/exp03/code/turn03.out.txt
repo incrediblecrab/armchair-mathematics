@@ -1,0 +1,116 @@
+Submitted.lean:57:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:63:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:134:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:151:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:285:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:288:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hve
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:289:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hxa
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:310:21: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+Submitted.lean:396:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:395:2: error: Alternative `ind` has not been provided
+Submitted.lean:458:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz, hw0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:451:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, hm, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:451:48: warning: This simp argument is unused:
+  Ne.symm hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, Pi.single_apply, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:526:26: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] exact ContinuousLinearMap.adjoint_inner_left A w r
+Submitted.lean:601:8: error: `simp` made no progress
+Submitted.lean:594:50: warning: This simp argument is unused:
+  Nat.cast_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_zero, mul_one, integral_pow, one_pow, zero_pow (Nat.succ_ne_zero _), sub_zero, Nat.add_zero,
+    Nat.factorial_zero, mul_one, Nat.factorial_succ m, Nat.cast_mul, Nat.cast_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:660:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Polynomial.coeff_shiftedLegendre: ∀ (n k : ℕ),
+  (shiftedLegendre n).coeff k = (-1) ^ k * ↑(n.choose k) * ↑((n + k).choose n)
+Submitted.lean:661:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Polynomial.neg_one_pow_mul_shiftedLegendre_comp_one_sub_X_eq: ∀ (n : ℕ),
+  (-1) ^ n * (shiftedLegendre n).comp (1 - X) = shiftedLegendre n
+Submitted.lean:662:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Polynomial.shiftedLegendre.eq_1: ∀ (n : ℕ),
+  shiftedLegendre n = ∑ k ∈ Finset.range (n + 1), C ((-1) ^ k * ↑(n.choose k) * ↑((n + k).choose n)) * X ^ k
+Submitted.lean:663:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:664:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eq_prod_roots_of_splits`
+Submitted.lean:665:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eq_prod_roots_of_monic_of_splits`
+Polynomial.Splits.exists_eval_eq_zero.{u_1} {R : Type u_1} [CommRing R] {f : R[X]} (hf : f.Splits)
+  (hf0 : f.degree ≠ 0) : ∃ a, eval a f = 0
+IsAlgClosed.splits.{u} {k : Type u} {inst✝ : Field k} [self : IsAlgClosed k] (p : k[X]) : p.Splits
+Submitted.lean:668:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_card_roots`
+Polynomial.derivative.{u} {R : Type u} [Semiring R] : R[X] →ₗ[R] R[X]
+Polynomial.hasDerivAt.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (p : 𝕜[X]) (x : 𝕜) :
+  HasDerivAt (fun x => eval x p) (eval x (derivative p)) x
+[exit 1]

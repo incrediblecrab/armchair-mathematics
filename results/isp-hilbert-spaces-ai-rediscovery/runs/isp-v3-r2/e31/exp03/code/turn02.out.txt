@@ -1,0 +1,98 @@
+Submitted.lean:57:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:63:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:134:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:151:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:285:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:288:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hve
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:289:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hxa
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:310:21: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+Submitted.lean:396:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:395:2: error: Alternative `ind` has not been provided
+Submitted.lean:458:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz, hw0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:451:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, hm, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:451:48: warning: This simp argument is unused:
+  Ne.symm hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, Pi.single_apply, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:526:26: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] exact ContinuousLinearMap.adjoint_inner_left A w r
+Polynomial.map_ne_zero_iff.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : R[X]} [Semiring S] {f : R →+* S}
+  (hf : Function.Injective ⇑f) : Polynomial.map f p ≠ 0 ↔ p ≠ 0
+MeasureTheory.integral_eq_zero_iff_of_nonneg_ae.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f : α → ℝ}
+  (hf : 0 ≤ᵐ[μ] f) (hfi : Integrable f μ) : ∫ (x : α), f x ∂μ = 0 ↔ f =ᵐ[μ] 0
+MeasureTheory.ae_restrict_iff'.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α} {p : α → Prop}
+  (hs : MeasurableSet s) : (∀ᵐ (x : α) ∂μ.restrict s, p x) ↔ ∀ᵐ (x : α) ∂μ, x ∈ s → p x
+IsOpen.measure_pos.{u_1} {X : Type u_1} [TopologicalSpace X] {m : MeasurableSpace X} (μ : Measure X)
+  [μ.IsOpenPosMeasure] {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : 0 < μ U
+Submitted.lean:668:7: error(lean.unknownIdentifier): Unknown constant `Complex.betaIntegral_eq_integral`
+Complex.betaIntegral_eval_nat_add_one_right {u : ℂ} (hu : 0 < u.re) (n : ℕ) :
+  u.betaIntegral (↑n + 1) = ↑n.factorial / ∏ j ∈ Finset.range (n + 1), (u + ↑j)
+Submitted.lean:670:7: error(lean.unknownIdentifier): Unknown constant `Complex.betaIntegral_recurrence_right`
+Submitted.lean:671:7: error(lean.unknownIdentifier): Unknown constant `Complex.betaIntegral_ofReal`
+intervalIntegral.integral_mul_deriv_eq_deriv_mul.{u_1} {a b : ℝ} {A : Type u_1} [NormedRing A] [NormedAlgebra ℝ A]
+  [CompleteSpace A] {u v u' v' : ℝ → A} (hu : ∀ x ∈ Set.uIcc a b, HasDerivAt u (u' x) x)
+  (hv : ∀ x ∈ Set.uIcc a b, HasDerivAt v (v' x) x) (hu' : IntervalIntegrable u' volume a b)
+  (hv' : IntervalIntegrable v' volume a b) :
+  ∫ (x : ℝ) in a..b, u x * v' x = u b * v b - u a * v a - ∫ (x : ℝ) in a..b, u' x * v x
+integral_pow {a b : ℝ} (n : ℕ) : ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1)
+Nat.choose_mul_factorial_mul_factorial {n k : ℕ} : k ≤ n → n.choose k * k.factorial * (n - k).factorial = n.factorial
+Polynomial.shiftedLegendre (n : ℕ) : ℤ[X]
+Submitted.lean:676:31: error: A placeholder `_` cannot be used where a function is expected
+Submitted.lean:676:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+[exit 1]

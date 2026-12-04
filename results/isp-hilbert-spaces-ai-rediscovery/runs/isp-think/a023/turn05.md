@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. Two conditional lemmas compiled without `sorry`; their axiom dependencies were not separately audited.
+
+`notP_of_uniform_orbit_pin` proves `¬ P` if an operator has no nonzero finite-dimensional invariant subspace and there are fixed \(u,\delta>0\) (with \(u\) a vector and \(\delta\) a real bound) such that every nonzero vector’s closed orbit span contains a unit-ball vector \(y\) with \(|\langle u,y\rangle|\ge\delta\). The counterexample is the restriction to a minimal nonzero closed invariant subspace. No explicit operator was shown to satisfy this bound.
+
+`adjacent_invariants_of_missing_split_radius` proves that if no closed invariant subspace has the orthogonal projection of \(u\) of norm \(s\), for some \(0<s<\|u\|\), then there are closed invariant subspaces \(L<K\) with none strictly between them. The induced operator on \(K/L\) therefore has no nontrivial closed invariant subspace. The remaining requirement is that \(K/L\) be infinite-dimensional.
+
+For the ternary candidate \(W\), the reported identity \(K_W((W-cI)x)=K_W(x)\), if formalized, would exclude eigenvectors on \(K/L\) and thus ensure infinite dimension. The concrete next test is the missing radius: for the constant vector \(u=1\) and \(s=1/\sqrt2\), rule out a unit \(h\perp u\) satisfying \(\langle u+h,W^n(u-h)\rangle=0\) for every \(n\ge1\). This is the exact condition, by setting \(x=(u-h)/2\); it remains unproved.
