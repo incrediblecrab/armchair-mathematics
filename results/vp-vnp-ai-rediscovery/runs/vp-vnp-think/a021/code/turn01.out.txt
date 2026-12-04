@@ -1,0 +1,179 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:241:20: error: unsolved goals
+case add
+V : Type
+r q s k : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : Computes p s
+σ : Fin r → Fin r
+hperiod : ∀ (i : Fin r), σ^[2 ^ k] i = i
+hsym : (rename (Sum.map id σ)) p = p
+ρ : Fin r → Fin q
+honto : Surjective ρ
+horbit : ∀ (i j : Fin r), ρ i = ρ j ↔ ∃ m, σ^[m] i = j
+t : ℕ
+a : Fin r → Fin t
+b : Fin t → Bool
+f g : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hf :
+  (aeval (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) f) =
+    (aeval (Sum.elim X fun i => if (b ∘ a) i = true then 1 else 0)) f
+hg :
+  (aeval (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) g) =
+    (aeval (Sum.elim X fun i => if (b ∘ a) i = true then 1 else 0)) g
+⊢ (bind₁ (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) f) +
+      (bind₁ (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) g) =
+    (bind₁ (Sum.elim X fun i => if b (a i) = true then 1 else 0)) f +
+      (bind₁ (Sum.elim X fun i => if b (a i) = true then 1 else 0)) g
+Submitted.lean:242:19: error: unsolved goals
+case mul_X.inl
+V : Type
+r q s k : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : Computes p s
+σ : Fin r → Fin r
+hperiod : ∀ (i : Fin r), σ^[2 ^ k] i = i
+hsym : (rename (Sum.map id σ)) p = p
+ρ : Fin r → Fin q
+honto : Surjective ρ
+horbit : ∀ (i j : Fin r), ρ i = ρ j ↔ ∃ m, σ^[m] i = j
+t : ℕ
+a : Fin r → Fin t
+b : Fin t → Bool
+f : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hf :
+  (aeval (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) f) =
+    (aeval (Sum.elim X fun i => if (b ∘ a) i = true then 1 else 0)) f
+val✝ : V
+⊢ (bind₁ (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.elim Sum.inl fun x => Sum.inr (a x))) f) =
+    (bind₁ (Sum.elim X fun i => if b (a i) = true then 1 else 0)) f
+
+case mul_X.inr
+V : Type
+r q s k : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : Computes p s
+σ : Fin r → Fin r
+hperiod : ∀ (i : Fin r), σ^[2 ^ k] i = i
+hsym : (rename (Sum.map id σ)) p = p
+ρ : Fin r → Fin q
+honto : Surjective ρ
+horbit : ∀ (i j : Fin r), ρ i = ρ j ↔ ∃ m, σ^[m] i = j
+t : ℕ
+a : Fin r → Fin t
+b : Fin t → Bool
+f : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hf :
+  (aeval (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.map id a)) f) =
+    (aeval (Sum.elim X fun i => if (b ∘ a) i = true then 1 else 0)) f
+val✝ : Fin r
+⊢ (if b (a val✝) = true then
+      (bind₁ (Sum.elim X fun i => if b i = true then 1 else 0)) ((rename (Sum.elim Sum.inl fun x => Sum.inr (a x))) f)
+    else 0) =
+    if b (a val✝) = true then (bind₁ (Sum.elim X fun i => if b (a i) = true then 1 else 0)) f else 0
+Submitted.lean:282:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:282:43: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:286:55: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:288:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:293:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:293:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:241:29: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:241:33: warning: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:242:40: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Sum.map, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:20: warning: This simp argument is unused:
+  Ne.symm hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
