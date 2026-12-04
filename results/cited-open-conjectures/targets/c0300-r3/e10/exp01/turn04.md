@@ -1,0 +1,7 @@
+REPORT: The two-claw hypothesis is ruled out. Across all **84 connected and 44 disconnected** tight 32-vertex residuals in the supplied census, **none** has a cofacial set of at most six spare-degree sites meeting every maximum independent set. Consequently, every legal two-claw completion has \(\alpha(G)\ge16\), not 15.
+
+I tested a site set \(S\) for hitting by the exact condition \(\alpha(R-S)<12\), and for cofaciality by testing planarity after adding one vertex adjacent to all of \(S\). Among the connected residuals, only three had a hitting set of size at most six; each had exactly one inclusion-minimal such set, of size six, and none was cofacial. Among the disconnected residuals, 34 of 44 had a hitting set within the size limit, but none had a cofacial one. Here it suffices to check components: if each component has a maximum set avoiding its part of \(S\), their union is a maximum set avoiding \(S\).
+
+The **16-set** follows directly. In any planar completion, contracting one claw shows that its residual attachment sites are cofacial. Some residual 12-set therefore avoids them all. Add the three leaves of that claw and the opposite center: triangle-freeness makes the leaves independent, and disjoint closed neighborhoods keep them nonadjacent to the opposite center.
+
+No completion survives to the fractional marginal test. This excludes the proposed counterexample family, not a fractional counterexample of another form; the conjecture remains unrefuted.

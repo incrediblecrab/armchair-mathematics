@@ -54,5 +54,26 @@
   "reason": "Target the first unresolved case, (n,p,q)=(14,2,2). A 2,047-set witness must escape all six product splits. Left shifting reduces each escape condition to at most 11 explicit sets, without restricting the search to a construction.",
   "confirmed": false,
   "sandbox_runs": 64
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The slack-10 rank gates are parameter-independent, and a sharper cutoff leaves only 31,329 pairs with 2\u2264p\u2264q to consider. One shared search can test them all without assuming a particular construction.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 10,
+  "action": "team",
+  "reason": "Split the slack-11 search by anchor count. The zero-anchor branch admits one gate per rank. A single anchor has a simpler structure: conflicts occur only on its top layer. That gives both an upper bound and a way to search for counterexamples at larger odd slacks.",
+  "confirmed": false,
+  "sandbox_runs": 71
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "The single-anchor branch may close at every odd slack, not just slack 11. Its only conflicting layer appears to have an exact maximum attained by one of two stars. Proving this would leave only anchor-free families to search.",
+  "confirmed": false,
+  "sandbox_runs": 72
  }
 ]

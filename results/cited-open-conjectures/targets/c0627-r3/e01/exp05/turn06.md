@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample was found.** The \(3\times4\) half-shift construction is ruled out for every dyadic \(q\ge4\) when each cell has multiplicity \(m_{ij}<q\). The marked construction is also ruled out at \(q=4\) for the binary-cube bulk supports tested. These exclusions support, but do not prove, Conjecture 1.1.
+
+**Half-shift certificate.** At \(q=4\), all 12 labelled multiplicity tables of length 35 admitted a 20-term zero sum for every shift assignment. For \(q\ge8\), put \(d=q/4\) and \(h_{ij}=\lfloor m_{ij}/d\rfloor\). Exact enumeration found **1,296** tables \(z\in\{0,1,2,3\}^{3\times4}\) of total 20 with every row and column sum divisible by 4. Among all \(4^{12}\) capacity tables \(h\), the largest \(\sum h_{ij}\) dominating no such \(z\) was **28**. But length \(10q-5\) forces \(\sum h_{ij}\ge28+\lceil7/d\rceil\ge29\). Selecting \(dz_{ij}\) copies per cell therefore works: the margins give zero quotient and unshifted kernel sums, and the even counts kill every half-shift. Thus \(N_{5q}>0\).
+
+**Marked search.** At \(q=4\), I tested all \(\binom{24}{10}=1,961,256\) ways to choose ten distinct bulk types from the three fibers over the binary kernel cube, with three copies per type. The bulk alone had \(N_{20}>0\) for **1,956,744** supports. For each of the remaining **4,512**, *every one* of the 192 possible single marks gave \(N_{20}>0\). Thus no choice of five marks, repetitions included, yields a counterexample. The bulk-only witnesses also scale to higher dyadic exponents whenever the bulk kernels retain those residues modulo 4.
+
+The half-shift search did not settle multiplicities \(m_{ij}\ge q\). The attempted extension to arbitrary marked bulk lifts stopped before testing them: the copied orbit weight for \((1,170,234)\) was 288 instead of 144. No conclusion about those lifts follows from that run.

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test sparse paving matroid polytopes at exponent 4. Unlike the previous orbit-hull searches, deleting compatible orbits of bases changes each fixed-point count additively. This lets one optimize the actual irreducible multiplicity over a whole family rather than guess which polytope is most likely to fail.",
+  "hypothesis": {
+    "idea": "Take X=F₂ʰ×F₂ with h=2, then h=3, and G acting by gₐᵦ𝒸(x,y)=(x+a,y+b·x+c). This group has order 2^(2h+1) and exponent N=4. Start with the rank-r hypersimplex on X, first for r=3,4. Delete a G-invariant collection of r-subsets C such that distinct deleted subsets intersect in at most r−2 elements. Take P to be the hull of the remaining indicator vectors in the integer affine lattice with coordinate sum r.",
+    "why": "Each deletion cuts off the corner C by the inequality x(C)≤r−1. The intersection condition makes the strictly removed regions disjoint, including after dilation. Thus a g-fixed point can be lost only at a g-stable deleted corner. Different corner orbits can therefore reduce a chosen character multiplicity by different, exactly computable amounts.",
+    "compute": "For a g-stable deleted C, let p_B(s)=[z^s]∏_γ(1−z^|γ|)^(−1), over g-cycles in B. Its loss from F_g(m) is Σ_{0≤s<m}p_C(s)p_{X\\C}(s): the inside deficits and outside coordinates both sum to s. Compute the uncut count by bounding each cycle coordinate between 0 and m and requiring weighted sum mr. Multiply by ∏_γ(1−q^(4|γ|)) on X and take exact character inner products. For each degree and irreducible, maximize the removed multiplicity over compatible corner orbits; skip optimization if even the sum of all positive orbit weights cannot exceed the uncut multiplicity. For any strict excess, reconstruct the selected polytope and independently verify the negative multiplicity directly from its fixed-point inequalities."
+  }
+}

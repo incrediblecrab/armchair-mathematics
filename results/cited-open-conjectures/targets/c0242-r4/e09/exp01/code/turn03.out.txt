@@ -1,0 +1,25 @@
+native LLL options: {'fplll': None, 'flint': None, 'pari': None, 'ntl': None, 'gmp': 'libgmp.so.10'} compilers: {'g++': '/usr/bin/g++', 'gcc': '/usr/bin/gcc'} numba: False
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 83, in <module>
+    B = B.lll(delta=Fraction(3,4))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 502, in lll
+    basis = dM.lll(delta=delta)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/domainmatrix.py", line 3930, in lll
+    return DomainMatrix.from_rep(A.rep.lll(delta=delta))
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/sdm.py", line 1391, in lll
+    return A.to_dfm_or_ddm().lll(delta=delta).to_sdm()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/ddm.py", line 1169, in lll
+    return ddm_lll(A, delta=delta)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/lll.py", line 90, in ddm_lll
+    return _ddm_lll(x, delta=delta, return_transform=False)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/polys/matrices/lll.py", line 85, in _ddm_lll
+    assert all(mu_small(i, j) for i in range(m) for j in range(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]
