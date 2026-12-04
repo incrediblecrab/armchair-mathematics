@@ -1,0 +1,165 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:259:31: error: Tactic `apply` failed: could not unify the conclusion of `@strataRelUnion`
+  ∀ {s t : Set ?X}, strataRel ?x ?Z s → strataRel ?x ?Z t → strataRel ?x ?Z (s ∪ t)
+with the goal
+  SupClosed {t | strataRel x Z t}
+
+Note: The full type of `@strataRelUnion` is
+  ∀ {X : Type} [inst : TopologicalSpace X] {x : X} {Z s t : Set X},
+    strataRel x Z s → strataRel x Z t → strataRel x Z (s ∪ t)
+
+X : Type
+inst✝ : TopologicalSpace X
+x : X
+Z s : Set X
+hx : IsGenericPoint x Z
+hs : IsConstructible s
+⊢ SupClosed {t | strataRel x Z t}
+Submitted.lean:260:31: error: Tactic `apply` failed: could not unify the conclusion of `@strataRelInter`
+  ∀ {s t : Set ?X}, strataRel ?x ?Z s → strataRel ?x ?Z t → strataRel ?x ?Z (s ∩ t)
+with the goal
+  InfClosed {t | strataRel x Z t}
+
+Note: The full type of `@strataRelInter` is
+  ∀ {X : Type} [inst : TopologicalSpace X] {x : X} {Z s t : Set X},
+    strataRel x Z s → strataRel x Z t → strataRel x Z (s ∩ t)
+
+X : Type
+inst✝ : TopologicalSpace X
+x : X
+Z s : Set X
+hx : IsGenericPoint x Z
+hs : IsConstructible s
+⊢ InfClosed {t | strataRel x Z t}
+MvPolynomial.vanishingIdeal_empty.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Field K] [Algebra k K]
+  {σ : Type u_3} : vanishingIdeal k ∅ = ⊤
+MvPolynomial.mem_zeroLocus_iff.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Field K] [Algebra k K]
+  {σ : Type u_3} {I : Ideal (MvPolynomial σ k)} {x : σ → K} : x ∈ zeroLocus K I ↔ ∀ p ∈ I, (aeval x) p = 0
+Ideal.radical_eq_top.{u} {R : Type u} [CommSemiring R] {I : Ideal R} : I.radical = ⊤ ↔ I = ⊤
+Ideal.ResidueField.map.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommRing R] [CommRing S] (I : Ideal R) [I.IsPrime]
+  (J : Ideal S) [J.IsPrime] (f : R →+* S) (hf : I = Ideal.comap f J) : I.ResidueField →+* J.ResidueField
+Ideal.ResidueField.map: {R : Type ?u.2520} →
+  {S : Type ?u.2519} →
+    [inst : CommRing R] →
+      [inst_1 : CommRing S] →
+        (I : Ideal R) →
+          [inst_2 : I.IsPrime] →
+            (J : Ideal S) →
+              [inst_3 : J.IsPrime] → (f : R →+* S) → I = Ideal.comap f J → I.ResidueField →+* J.ResidueField
+Ideal.ResidueField.mapₐ: {R : Type ?u.3072} →
+  {A : Type ?u.3071} →
+    {B : Type ?u.3070} →
+      [inst : CommRing R] →
+        [inst_1 : CommRing A] →
+          [inst_2 : CommRing B] →
+            [inst_3 : Algebra R A] →
+              [inst_4 : Algebra R B] →
+                (I : Ideal A) →
+                  [inst_5 : I.IsPrime] →
+                    (J : Ideal B) →
+                      [inst_6 : J.IsPrime] →
+                        (f : A →ₐ[R] B) → I = Ideal.comap f.toRingHom J → I.ResidueField →ₐ[R] J.ResidueField
+IsFractionRing.lift.{u_4, u_5, u_7} {A : Type u_4} [CommRing A] {K : Type u_5} [Field K] {L : Type u_7} [Field L]
+  [Algebra A K] [IsFractionRing A K] {g : A →+* L} (hg : Function.Injective ⇑g) : K →+* L
+Ideal.Quotient.lift.{u, v} {R : Type u} [Ring R] (I : Ideal R) {S : Type v} [I.IsTwoSided] [Semiring S] (f : R →+* S)
+  (H : ∀ a ∈ I, f a = 0) : R ⧸ I →+* S
+MvPolynomial.aeval_map_algebraMap.{u_1, u_2, u_3, u_4} {R : Type u_1} (A : Type u_2) {B : Type u_3} {σ : Type u_4}
+  [CommSemiring R] [CommSemiring A] [CommSemiring B] [Algebra R A] [Algebra A B] [Algebra R B] [IsScalarTower R A B]
+  (x : σ → B) (p : MvPolynomial σ R) : (aeval x) ((map (algebraMap R A)) p) = (aeval x) p
+Submitted.lean:311:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eval₂Hom_map`
+MvPolynomial.eval₂_map.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] [CommSemiring S₂] (f : R →+* S₁) (g : σ → S₂) (φ : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  eval₂ φ g ((map f) p) = eval₂ (φ.comp f) g p
+Submitted.lean:313:7: error(lean.unknownIdentifier): Unknown constant `PrimeSpectrum.asIdeal_comap`
+RingHom.ker_comp_of_injective.{u, v, w} {R : Type u} {S : Type v} {T : Type w} [Ring R] [Semiring S] [Semiring T]
+  (g : T →+* R) {f : R →+* S} (hf : Function.Injective ⇑f) : RingHom.ker (f.comp g) = RingHom.ker g
+Submitted.lean:315:7: error(lean.unknownIdentifier): Unknown identifier `NoetherianSpace.induction_on_closed`
+Submitted.lean:316:7: error(lean.unknownIdentifier): Unknown identifier `NoetherianSpace.induction_on_irreducible_closed`
+Submitted.lean:317:38: error: Ambiguous term
+  ⋃₀ _
+Possible interpretations:
+  ⋃₀ ?m.6 : PSet.{?u.7}
+  
+  ⋃₀ ?m.7 : Set ?m.6
+QuasiSober.sober: ∀ {α : Type ?u.5488} {inst : TopologicalSpace α} [self : QuasiSober α] {S : Set α},
+  IsIrreducible S → IsClosed S → ∃ x, IsGenericPoint x S
+PrimeSpectrum.primesOverOrderIsoFiber: (R : Type ?u.1160) →
+  (S : Type ?u.1159) →
+    [inst : CommRing R] →
+      [inst_1 : CommRing S] →
+        [inst_2 : Algebra R S] → (p : Ideal R) → [inst_3 : p.IsPrime] → ↑(p.primesOver S) ≃o PrimeSpectrum (p.Fiber S)
+PrimeSpectrum.preimageOrderIsoFiber: (R : Type ?u.3304) →
+  (S : Type ?u.3303) →
+    [inst : CommRing R] →
+      [inst_1 : CommRing S] →
+        [inst_2 : Algebra R S] →
+          (p : PrimeSpectrum R) → ↑(PrimeSpectrum.comap (algebraMap R S) ⁻¹' {p}) ≃o PrimeSpectrum (p.asIdeal.Fiber S)
+PrimeSpectrum.preimageHomeomorphFiber: (R : Type ?u.2773) →
+  (S : Type ?u.2772) →
+    [inst : CommRing R] →
+      [inst_1 : CommRing S] →
+        [inst_2 : Algebra R S] →
+          (p : PrimeSpectrum R) → ↑(PrimeSpectrum.comap (algebraMap R S) ⁻¹' {p}) ≃ₜ PrimeSpectrum (p.asIdeal.Fiber S)
+PrimeSpectrum.nontrivial_iff_mem_rangeComap: ∀ {R : Type ?u.30311} [inst : CommRing R] {S : Type ?u.30310}
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] (p : PrimeSpectrum R),
+  Nontrivial (p.asIdeal.ResidueField ⊗[R] S) ↔ p ∈ range (PrimeSpectrum.comap (algebraMap R S))
+Module.FaithfullyFlat.nontrivial_tensorProduct_iff_right: ∀ (R : Type ?u.154789) (M : Type ?u.154788)
+  [inst : CommRing R] [inst_1 : AddCommGroup M] [inst_2 : Module R M] {N : Type ?u.154787} [inst_3 : AddCommGroup N]
+  [inst_4 : Module R N] [Module.FaithfullyFlat R M], Nontrivial (M ⊗[R] N) ↔ Nontrivial N
+Module.FaithfullyFlat.nontrivial_tensorProduct_iff_left: ∀ (R : Type ?u.281043) (M : Type ?u.281042) [inst : CommRing R]
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] {N : Type ?u.281041} [inst_3 : AddCommGroup N] [inst_4 : Module R N]
+  [Module.FaithfullyFlat R N], Nontrivial (M ⊗[R] N) ↔ Nontrivial M
+[exit 1]

@@ -1,0 +1,125 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:257:29: error: Application type mismatch: The argument
+  Function.Embedding.injective g
+    (have this := hi;
+    this)
+has type
+  Eq.{1} (some i) none
+but is expected to have type
+  Eq.{?u.34 + 2} ?m.41 ?m.43
+in the application
+  Option.noConfusion ⋯
+Submitted.lean:269:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype { j // j ∉ Set.range ⇑f }
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:299:15: error: unsolved goals
+I J R : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : CommSemiring R
+A : I → J → R
+b : J → R
+g : (Option I ↪ J) → R := fun u => ∏ o, aiInsert A b o (u o)
+f : I ↪ J
+a✝¹ : f ∈ Finset.univ
+j : { j // j ∉ Set.range ⇑f }
+a✝ : j ∈ Finset.univ
+⊢ b
+        ({
+            toFun := fun x =>
+              match x with
+              | none => ↑j
+              | some i => f i,
+            inj' := ⋯ }
+          none) *
+      ∏ x,
+        A x
+          ({
+              toFun := fun x =>
+                match x with
+                | none => ↑j
+                | some i => f i,
+              inj' := ⋯ }
+            (some x)) =
+    b ↑j * ∏ i, A i (f i)
+Submitted.lean:323:56: error: unsolved goals
+I J R : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : CommSemiring R
+A : I → J → R
+b : J → R
+hfresh : aiMinor (aiInsert A b) = ∑ f, ∑ j, (∏ i, A i (f i)) * b ↑j
+hused : ∀ (i : I), aiMinor (aiMerge A b i) = ∑ f, (∏ k, A k (f k)) * b (f i)
+f : I ↪ J
+a✝ : f ∈ Finset.univ
+⊢ ∑ i ∈ sorry, (∏ i, A i (f i)) * b ↑i + ∑ i, (∏ i, A i (f i)) * b (f i) =
+    ∑ j, (∏ i, A i (f i)) * b ↑j + ∑ i, (∏ k, A k (f k)) * b (f i)
+Submitted.lean:305:38: warning: declaration uses `sorry`
+Submitted.lean:385:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:405:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:437:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

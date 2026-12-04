@@ -1,0 +1,100 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Algebra.IsAlgebraic.trdeg_le_cardinalMk: ∀ (R : Type ?u.101833) {A : Type ?u.101834} [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : Algebra R A] (s : Set A) [NoZeroDivisors A]
+  [alg : Algebra.IsAlgebraic (↥(Algebra.adjoin R s)) A], Algebra.trdeg R A ≤ Cardinal.mk ↑s
+Submitted.lean:302:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+IntermediateField.algebraicIndependent_adjoin_iff: ∀ {ι : Type ?u.35465} {F : Type ?u.35464} {E : Type ?u.35463}
+  {S : Type ?u.35462} {s : Set E} [inst : Field F] [inst_1 : Field E] [inst_2 : Algebra F E] [inst_3 : CommRing S]
+  [inst_4 : Algebra E S] {x : ι → S},
+  AlgebraicIndependent (↥(IntermediateField.adjoin F s)) x ↔ AlgebraicIndependent (↥(Algebra.adjoin F s)) x
+Algebra.IsIntegral.algebraicIndependent_iff: ∀ {ι : Type ?u.38082} (R : Type ?u.38081) {A : Type ?u.38080} {x : ι → A}
+  (S : Type ?u.38079) [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing A] [inst_3 : Algebra R S]
+  [inst_4 : Algebra R A] [inst_5 : Algebra S A] [IsScalarTower R S A] [NoZeroDivisors S] [FaithfulSMul R S]
+  [Algebra.IsIntegral R S], AlgebraicIndependent R x ↔ AlgebraicIndependent S x
+algebraicIndependent_subtype_range: ∀ {R : Type ?u.63601} {A : Type ?u.63600} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {ι : Type ?u.63599} {f : ι → A},
+  Function.Injective f → (AlgebraicIndependent R Subtype.val ↔ AlgebraicIndependent R f)
+algebraicIndependent_equiv: ∀ {ι : Type ?u.96700} {ι' : Type ?u.96699} {R : Type ?u.96698} {A : Type ?u.96697}
+  [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] (e : ι ≃ ι') {f : ι' → A},
+  AlgebraicIndependent R (f ∘ ⇑e) ↔ AlgebraicIndependent R f
+AlgHom.algebraicIndependent_iff: ∀ {ι : Type ?u.101143} {R : Type ?u.101140} {A : Type ?u.101142} {A' : Type ?u.101141}
+  {x : ι → A} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : CommRing A'] [inst_3 : Algebra R A]
+  [inst_4 : Algebra R A'] (f : A →ₐ[R] A'),
+  Function.Injective ⇑f → (AlgebraicIndependent R (⇑f ∘ x) ↔ AlgebraicIndependent R x)
+algebraicIndependent_ringHom_iff_of_comp_eq: ∀ {ι : Type ?u.132282} {R : Type ?u.132280} {A : Type ?u.132281}
+  {x : ι → A} [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] {S : Type ?u.132279} {B : Type ?u.132278}
+  {FRS : Type ?u.132277} {FAB : Type ?u.132276} [inst_3 : CommRing S] [inst_4 : CommRing B] [inst_5 : Algebra S B]
+  [inst_6 : EquivLike FRS R S] [inst_7 : RingEquivClass FRS R S] [inst_8 : FunLike FAB A B]
+  [inst_9 : RingHomClass FAB A B] (f : FRS) (g : FAB),
+  Function.Injective ⇑g →
+    (algebraMap S B).comp ↑f = (↑g).comp (algebraMap R A) → (AlgebraicIndependent S (⇑g ∘ x) ↔ AlgebraicIndependent R x)
+AlgebraicIndepOn.univ: ∀ {ι : Type ?u.286508} {R : Type ?u.286507} {A : Type ?u.286506} {x : ι → A} [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : Algebra R A], AlgebraicIndepOn R x Set.univ ↔ AlgebraicIndependent R x
+algebraicIndependent_image: ∀ {R : Type ?u.310386} {A : Type ?u.310385} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {ι : Type ?u.310384} {s : Set ι} {f : ι → A},
+  Set.InjOn f s → ((AlgebraicIndependent R fun x => f ↑x) ↔ AlgebraicIndependent R fun x => ↑x)
+algebraicIndependent_equiv': ∀ {ι : Type ?u.353449} {ι' : Type ?u.353448} {R : Type ?u.353447} {A : Type ?u.353446}
+  [inst : CommRing R] [inst_1 : CommRing A] [inst_2 : Algebra R A] (e : ι ≃ ι') {f : ι' → A} {g : ι → A},
+  f ∘ ⇑e = g → (AlgebraicIndependent R g ↔ AlgebraicIndependent R f)
+Algebra.IsAlgebraic.algebraicIndependent_iff: ∀ {ι : Type ?u.494377} (R : Type ?u.494376) {A : Type ?u.494375}
+  {x : ι → A} (S : Type ?u.494374) [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing A]
+  [inst_3 : Algebra R S] [inst_4 : Algebra R A] [inst_5 : Algebra S A] [IsScalarTower R S A] [NoZeroDivisors S]
+  [FaithfulSMul R S] [Algebra.IsAlgebraic R S], AlgebraicIndependent R x ↔ AlgebraicIndependent S x
+[exit 1]

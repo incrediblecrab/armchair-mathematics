@@ -1,0 +1,21 @@
+REPORT:
+
+Neither `answer_P` nor `answer_notP` is proved. The two-option matching polynomial has a circuit with **at most \(\max(1,4m-1)\) gates** over any commutative semiring, for \(m\) colors with variable or constant option weights. This handles exponentially many matchings without enumerating them. The limitation is that conditioning a tagged instance down to two-option residuals can itself require exponentially many branches.
+
+**Matching factorization.** On the row axis, make each color an edge whose two endpoint occurrences are its two options. A valid choice selects exactly one occurrence at every row. Each connected component must therefore have as many edges as vertices: count its selections once by edges and once by vertices. Such a component is unicyclic. At a leaf the incident edge is forced to select that leaf; deleting both leaves the same problem on the remaining vertices. On the cycle, a vertex with occurrences \((i,b),(j,c)\) requires exactly one of \(x_i=b\) and \(x_j=c\), equivalently
+\[
+x_i\mathbin{\mathrm{xor}}x_j=1\mathbin{\mathrm{xor}}b\mathbin{\mathrm{xor}}c.
+\]
+This includes parallel edges and loops: a loop has occurrences \((i,0),(i,1)\), so its equation is a tautology, not a pin.
+
+Repeat for columns and combine both sets of equations on the **same** option bits. Propagating from a root in each equation component either finds a contradiction, fixes every bit from a pin, or leaves exactly two complementary assignments. In the inconsistent case the output is the one-gate constant zero. Otherwise multiply the pinned weights and, for each free component, the sum of its two assignment-weight products. Expansion chooses one assignment per component, bijectively enumerating valid matchings. If different matchings give the same monomial, their contributions add with the correct multiplicity.
+
+For \(m>0\), if \(u\) colors belong to free components, this formula has \(L=m+u\) weight leaves and \(L-1\) binary operations, hence \(2(m+u)-1\le 4m-1\) gates including inputs. For \(m=0\) the empty matching contributes the one-gate constant one. Turn 1 checked the **exact sets of option assignments**, not just their counts, on every labelled instance through \(m=3\), including all \(531{,}441\) instances at \(m=3\).
+
+**Conditioning obstruction.** If the higher-choice colors have arities \(d_i\), direct conditioning gives \(\prod_i d_i\) branches and an \(O((m+1)\prod_i d_i)\) gate bound without sharing. For a solution-preserving, squarefree monomial tagging of \(t\) disjoint positive three-literal clauses, at least \(2^t\) consistent binary residuals are needed under the following argument:
+
+1. In one residual, a tag exponent has the form \(d+\sum_j w_j(x_j)\), with nonnegative exponents and independently selectable component bits. Choose each bit to maximize its summand. If the exponent is always at most one, at most one component can contribute positively. Tag presence is therefore constant, one bit, or its complement.
+2. If three such tag reads satisfy a clause for every free-bit assignment, one read is constant true or two reads are opposite literals of the same bit. Otherwise all three can be made false simultaneously. Among `100`, `010`, `001`, `111`, a constant-true coordinate admits only two patterns, and an opposite pair also admits only two.
+3. All \(4^t\) tuples of those patterns satisfy the disjoint clauses and must be covered. One residual covers at most \(2^t\) tuples, even when bits are shared across clauses. Thus at least \(2^t\) residuals are necessary. This bounds **branch enumeration**, not circuits that share computations or use cancellation.
+
+**Lean status.** Turn 6 contains the full proof text through `two_matching_linear`, concluding `Computes (tmSum a b c d on off) (max 1 (4*Fintype.card I-1))`; Turn 7 contains `br_squarefree_tag`, `br_local_bound`, and `br_branch_lower`. Neither turn reported an error in those additions. Neither was a clean whole-file build: the supplied prefix failed at `coeff d p` in l09 and then in l11. No axiom audit is claimed. The factorization gives a linear bound for the binary case, but the branch obstruction prevents extending it to a general polynomial bound by unshared conditioning alone; it gives no unrestricted circuit lower bound either.

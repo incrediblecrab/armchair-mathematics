@@ -1,0 +1,111 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:296:6: error: `sup_mem'` is not a field of structure `BooleanSubalgebra`
+Submitted.lean:297:6: error: `inf_mem'` is not a field of structure `BooleanSubalgebra`
+Submitted.lean:295:4: error: Fields missing: `supClosed'`, `infClosed'`
+
+Hint: Add missing fields:
+  
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲s̲u̲p̲C̲l̲o̲s̲e̲d̲'̲ ̲:̲=̲ ̲_̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲i̲n̲f̲C̲l̲o̲s̲e̲d̲'̲ ̲:̲=̲ ̲_̲
+PrimeSpectrum.ext.{u_1} {R : Type u_1} {inst✝ : CommSemiring R} {x y : PrimeSpectrum R}
+  (asIdeal : x.asIdeal = y.asIdeal) : x = y
+MvPolynomial.zeroLocus.{u_1, u_2, u_3} {k : Type u_1} (K : Type u_2) [Field k] [Field K] [Algebra k K] {σ : Type u_3}
+  (I : Ideal (MvPolynomial σ k)) : Set (σ → K)
+MvPolynomial.vanishingIdeal_zeroLocus_eq_radical.{u_1, u_2, u_3} {k : Type u_1} {K : Type u_2} [Field k] [Field K]
+  [Algebra k K] {σ : Type u_3} [IsAlgClosed K] [Finite σ] (I : Ideal (MvPolynomial σ k)) :
+  vanishingIdeal k (zeroLocus K I) = I.radical
+Ideal.Quotient.eq_zero_iff_mem.{u} {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) a = 0 ↔ a ∈ I
+ModN.instModuleFinite: ∀ {G : Type ?u.939} [inst : AddCommGroup G] {n : ℕ} [NeZero n] [Module.Finite ℤ G],
+  Module.Finite (ZMod n) (ModN G n)
+module_finite_of_liesOver: ∀ {A : Type ?u.949} {B : Type ?u.948} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (P : Ideal B) (p : Ideal A) [inst_3 : P.LiesOver p] [Module.Finite A B],
+  Module.Finite (A ⧸ p) (B ⧸ P)
+Ideal.Quotient.finite_of_isInvariant: ∀ {A : Type ?u.1200} {B : Type ?u.1199} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (G : Type ?u.1198) [Finite G] [inst_4 : Group G] [inst_5 : MulSemiringAction G B]
+  [Algebra.IsInvariant A B G] (P : Ideal A) (Q : Ideal B) [inst_7 : Q.LiesOver P] [P.IsMaximal] [Q.IsMaximal]
+  [SMulCommClass G A B] [Algebra.IsSeparable (A ⧸ P) (B ⧸ Q)], Module.Finite (A ⧸ P) (B ⧸ Q)
+Submodule.instFiniteQuotientIdealHSMulTop: ∀ {R : Type ?u.1319} [inst : CommRing R] (M : Type ?u.1318)
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] [Module.Finite R M] (I : Ideal R), Module.Finite (R ⧸ I) (M ⧸ I • ⊤)
+Polynomial.Monic.finite_quotient: ∀ {R : Type ?u.1358} [inst : CommRing R] {g : Polynomial R},
+  g.Monic → Module.Finite R (Polynomial R ⧸ Ideal.span {g})
+Module.Finite.quotient: ∀ (R : Type ?u.1525) {A : Type ?u.1524} {M : Type ?u.1523} [inst : Semiring R]
+  [inst_1 : AddCommGroup M] [inst_2 : Ring A] [inst_3 : Module A M] [inst_4 : Module R M] [inst_5 : SMul R A]
+  [inst_6 : IsScalarTower R A M] [Module.Finite R M] (N : Submodule A M), Module.Finite R (M ⧸ N)
+Module.Grassmannian.finite_quotient: ∀ {R : Type ?u.1813} [inst : CommRing R] {M : Type ?u.1812}
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] {k : ℕ} (self : Module.Grassmannian R M k),
+  Module.Finite R (M ⧸ self.toSubmodule)
+instIsIntegralQuotientIdeal: ∀ {R : Type ?u.6} {A : Type ?u.5} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A], Algebra.IsIntegral R (A ⧸ I)
+Algebra.IsIntegral.quotient: ∀ {R : Type ?u.132} {A : Type ?u.131} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A],
+  Algebra.IsIntegral (R ⧸ Ideal.comap (algebraMap R A) I) (A ⧸ I)
+Ideal.Quotient.algebra_isIntegral_of_liesOver: ∀ {A : Type ?u.182} [inst : CommRing A] {B : Type ?u.181}
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) (p : Ideal A)
+  [inst_4 : P.LiesOver p], Algebra.IsIntegral (A ⧸ p) (B ⧸ P)
+Algebra.IsIntegral.comap_surjective: ∀ (R : Type ?u.749) (S : Type ?u.748) [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S] [Algebra.IsIntegral R S] [FaithfulSMul R S],
+  Function.Surjective (PrimeSpectrum.comap (algebraMap R S))
+MvPolynomial.comap_C_surjective: ∀ {R : Type ?u.2009} [inst : CommRing R] {σ : Type ?u.2010},
+  Function.Surjective (PrimeSpectrum.comap C)
+Polynomial.comap_C_surjective: ∀ {R : Type ?u.2901} [inst : CommRing R],
+  Function.Surjective (PrimeSpectrum.comap Polynomial.C)
+RingHom.IsIntegral.comap_surjective: ∀ {R : Type ?u.4180} {S : Type ?u.4179} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : R →+* S}, f.IsIntegral → Function.Injective ⇑f → Function.Surjective (PrimeSpectrum.comap f)
+PrimeSpectrum.comap_surjective_of_faithfullyFlat: ∀ {A : Type ?u.6137} {B : Type ?u.6136} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [Module.FaithfullyFlat A B],
+  Function.Surjective (PrimeSpectrum.comap (algebraMap A B))
+[exit 1]

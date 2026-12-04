@@ -1,0 +1,132 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:225:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Compl Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:236:41: error: unsolved goals
+L H V : Type
+S T : Set V
+l : L ≃ ↑S
+r : H ≃ sorry
+h : Function.Bijective (Sum.elim (fun a => ↑(l a)) fun b => sorry)
+x : V
+hs : x ∈ S
+ht : x ∉ T
+a : L := l.symm ⟨x, hs⟩
+b : H := r.symm sorry
+⊢ x = sorry ()
+Submitted.lean:257:38: error: unsolved goals
+L H V : Type
+S : Set V
+l : L ≃ ↑S
+r : H ≃ sorry
+x : V
+hx : x ∉ S
+⊢ sorry () = x
+Submitted.lean:236:53: warning: This simp argument is unused:
+  b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:270:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Compl Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:277:49: error: unsolved goals
+case r
+V : Type
+inst✝ : Fintype V
+k : ℕ
+s t : e3MinorSet V k
+⊢ Fin (Fintype.card V - k) ≃ sorry
+Submitted.lean:290:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (A → H → K) (H → A → K) ?m.32
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:293:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (A → H → K) (H → A → K) ?m.45
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:295:14: error: Invalid argument: Variable `he` is not a proposition or let-declaration
+Submitted.lean:310:6: error: failed to infer `let` declaration type
+Submitted.lean:307:54: error: unsolved goals
+V K H : Type
+inst✝² : Fintype V
+inst✝¹ : Field K
+inst✝ : Fintype H
+k : ℕ
+U : (Fin k → V) → (Fin k → V) → H → K
+W : H → (Fin (Fintype.card V - k) → V) → (Fin (Fintype.card V - k) → V) → K
+h : ∀ (p q : Fin k → V) (u v : Fin (Fintype.card V - k) → V), ∑ j, U p q j * W j u v = e3Entry p q u v
+M : Type := e3MinorSet V k
+lo : M → Fin k → V := fun s a => ↑((e3MinorLo s) a)
+⊢ (Fintype.card V).choose k ^ 2 ≤ Fintype.card H
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Matrix.rank_le_card_width.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card n
+Matrix.rank_le_card_height.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card m
+Matrix.rank_one.{un, uR} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] [DecidableEq n]
+  [StrongRankCondition R] : Matrix.rank 1 = Fintype.card n
+Fintype.card_compl_set.{u_1} {α : Type u_1} [Fintype α] (s : Set α) [Fintype ↑s] [Fintype ↑sᶜ] :
+  Fintype.card ↑sᶜ = Fintype.card α - Fintype.card ↑s
+Finset.coe_compl.{u_1} {α : Type u_1} [Fintype α] [DecidableEq α] (s : Finset α) : ↑sᶜ = (↑s)ᶜ
+[exit 1]

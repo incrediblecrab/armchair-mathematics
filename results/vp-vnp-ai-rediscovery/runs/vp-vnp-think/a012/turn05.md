@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `computes_over_algClosed_of_computes_over_extension` produced no local Lean errors: if a polynomial over \(F\) has an \(s\)-gate circuit over an extension \(E\), it has an \(s\)-gate circuit over every algebraically closed extension \(K/F\). The proof specializes the finitely many circuit constants through a maximal-ideal quotient without adding gates.
+
+This gives a sufficient target for `P`: for each prime field \(k\), find **one** family \(f\in\mathrm{VNP}(k)\) such that, for every exponent \(a\), some \(f_n\) requires more than \(n^a+a\) gates even over \(\overline{k}\). The universal template in the team record is a candidate; no such lower bound was obtained.
+
+The family-level reduction `P_of_hard_prime_fields` still lacks a clean build. Its degree helper failed at `Finset.le_sup`; the next repair is to use `MvPolynomial.le_totalDegree (hs hd)` for the supported monomial. Supplied lemma l09 also needs `p.coeff d` in place of `coeff d p`, with l11 failing downstream. No axiom audit was completed.
