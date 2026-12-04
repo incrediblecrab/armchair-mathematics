@@ -1,0 +1,76 @@
+HasCompactSupport.iteratedFDeriv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  (hf : HasCompactSupport f) (n : ℕ) : HasCompactSupport (iteratedFDeriv 𝕜 n f)
+ContDiff.continuous_iteratedFDeriv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω}
+  {m : ℕ} (hm : ↑m ≤ n) (hf : ContDiff 𝕜 n f) : Continuous fun x => iteratedFDeriv 𝕜 m f x
+Submitted.lean:48:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.contDiff_fderiv`
+ContDiff.contDiff_fderiv_apply.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {m n : ℕ∞ω} {f : E → F}
+  (hf : ContDiff 𝕜 n f) (hmn : m + 1 ≤ n) : ContDiff 𝕜 m fun p => (fderiv 𝕜 f p.1) p.2
+Submitted.lean:50:7: error(lean.unknownIdentifier): Unknown constant `ContDiff.isSymmSndFDerivAt`
+ContDiffAt.isSymmSndFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 2 ≤ n) : IsSymmSndFDerivAt 𝕜 f x
+IsSymmSndFDerivAt.{u_1, u_2, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (x : E) : Prop
+HasCompactSupport.fderiv.{u_1, u_2, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  (hf : HasCompactSupport f) : HasCompactSupport (fderiv 𝕜 f)
+Submitted.lean:54:7: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.clm_apply`
+HasCompactSupport.smul_left.{u_2, u_7, u_8} {α : Type u_2} {M : Type u_7} {R : Type u_8} [TopologicalSpace α] [Zero M]
+  [SMulZeroClass R M] {f : α → R} {f' : α → M} (hf : HasCompactSupport f') : HasCompactSupport (f • f')
+HasCompactSupport.smul_right.{u_2, u_7, u_8} {α : Type u_2} {M : Type u_7} {R : Type u_8} [TopologicalSpace α] [Zero R]
+  [Zero M] [SMulWithZero R M] {f : α → R} {f' : α → M} (hf : HasCompactSupport f) : HasCompactSupport (f • f')
+IsCompact.bddAbove_image.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] [Nonempty α] {f : β → α} {K : Set β} (hK : IsCompact K)
+  (hf : ContinuousOn f K) : BddAbove (f '' K)
+EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :
+  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+LinearMap.trace_smulRight.{u_1, u_2} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  [Module.Free R M] [Module.Finite R M] (f : M →ₗ[R] R) (x : M) : (LinearMap.trace R M) (f.smulRight x) = f x
+Submitted.lean:61:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.trace_add`
+Submitted.lean:62:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.trace_sub`
+LinearMap.trace_eq_matrix_trace.{u, v, w} (R : Type u) [CommSemiring R] {M : Type v} [AddCommMonoid M] [Module R M]
+  {ι : Type w} [DecidableEq ι] [Fintype ι] (b : Module.Basis ι R M) (f : M →ₗ[R] M) :
+  (LinearMap.trace R M) f = ((LinearMap.toMatrix b b) f).trace
+HasFDerivAt.smul_const.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : E}
+  {𝕜' : Type u_4} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
+  {c : E → 𝕜'} {c' : E →L[𝕜] 𝕜'} (hc : HasFDerivAt c c' x) (f : F) : HasFDerivAt (fun y => c y • f) (c'.smulRight f) x
+HasFDerivAt.clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E}
+  {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {u : E → G}
+  {u' : E →L[𝕜] G} (hc : HasFDerivAt c c' x) (hu : HasFDerivAt u u' x) :
+  HasFDerivAt (fun y => (c y) (u y)) (c x ∘SL u' + c'.flip (u x)) x
+ContinuousLinearMap.apply.{u_1, u_6, u_11} (𝕜 : Type u_1) {E' : Type u_6} (Fₗ' : Type u_11) [NontriviallyNormedField 𝕜]
+  [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup Fₗ'] [Module 𝕜 Fₗ'] [TopologicalSpace Fₗ']
+  [IsNormableSpace 𝕜 Fₗ'] [IsNormableSpace 𝕜 E'] [IsTopologicalAddGroup Fₗ'] : E' →L[𝕜] (E' →L[𝕜] Fₗ') →L[𝕜] Fₗ'
+ContinuousLinearMap.comp_apply.{u_1, u_2, u_3, u_4, u_6, u_7} {R₁ : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3}
+  [Semiring R₁] [Semiring R₂] [Semiring R₃] {σ₁₂ : R₁ →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R₁ →+* R₃} {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_6} [TopologicalSpace M₂] [AddCommMonoid M₂] {M₃ : Type u_7}
+  [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R₁ M₁] [Module R₂ M₂] [Module R₃ M₃] [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
+  (g : M₂ →SL[σ₂₃] M₃) (f : M₁ →SL[σ₁₂] M₂) (x : M₁) : (g ∘SL f) x = g (f x)
+fderiv_fun_sub.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f g : E → F} {x : E}
+  (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :
+  fderiv 𝕜 (fun y => f y - g y) x = fderiv 𝕜 f x - fderiv 𝕜 g x
+fderiv_sub.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f g : E → F} {x : E}
+  (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) : fderiv 𝕜 (f - g) x = fderiv 𝕜 f x - fderiv 𝕜 g x
+iteratedFDeriv_zero_eq_comp.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} :
+  iteratedFDeriv 𝕜 0 f = ⇑(continuousMultilinearCurryFin0 𝕜 E F).symm ∘ f
+image_eq_zero_of_notMem_tsupport.{u_1, u_2} {X : Type u_1} {α : Type u_2} [Zero α] [TopologicalSpace X] {f : X → α}
+  {x : X} (hx : x ∉ tsupport f) : f x = 0
+Try this:
+  [apply] exact HasCompactSupport.iteratedFDeriv hc m
+Submitted.lean:96:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]

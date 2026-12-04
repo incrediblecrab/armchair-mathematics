@@ -1,0 +1,59 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:161:19: warning: Variable name `hθ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hθ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+intervalIntegral.integral_mono_ae {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : f ≤ᵐ[μ] g) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_mono_ae_restrict {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : f ≤ᵐ[μ.restrict (Icc a b)] g) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+MeasureTheory.ae_restrict_mem.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) : ∀ᵐ (x : α) ∂μ.restrict s, x ∈ s
+Submitted.lean:182:7: error(lean.unknownIdentifier): Unknown constant `Set.Ioo_ae_eq_Ioc`
+MeasureTheory.Ioo_ae_eq_Ioc.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α} [NullSingletonClass μ]
+  [PartialOrder α] {a b : α} : Ioo a b =ᵐ[μ] Ioc a b
+MeasureTheory.IntegrableOn.mono_set.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f : α → ε}
+  {s t : Set α} {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] (h : IntegrableOn f t μ) (hst : s ⊆ t) :
+  IntegrableOn f s μ
+Submitted.lean:185:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_Ioi_sub_Ioi`
+Submitted.lean:186:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.tendsto_integral_indicator_of_monotone`
+[exit 1]

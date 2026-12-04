@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No admissible datum was shown to exclude every `EulerGlobalSol`.
+
+Three lemmas compiled without `sorry`. `EulerGlobalSol.backward_chart_compression` proves volume domination on surviving labels for an injective chart satisfying the spatial variational equation and terminal identity. `EulerGlobalSol.backward_chart_action` then bounds the integrated path action by \(ET\) and gives almost every surviving path a finite action controlling all its time increments. Neither lemma constructs the chart. `EulerGlobalSol.material_loop_circulation` proves that a closed material loop satisfying the stated regularity hypotheses preserves its circulation from time zero, without assuming pressure decay.
+
+The explicit candidate was \(u_0(x)=\chi(\|x\|^2)(-x_2,x_1,0)\), with a smooth compactly supported cutoff equal to one on the unit circle. There the velocity equals the unit tangent, giving circulation \(2\pi\) analytically. The Lean proofs of `launch_circulation` and `datum_admissible` did not compile.
+
+The decisive gap is dynamical, not the cutoff proof. One sufficient next target is to show that **every** putative global solution from this datum carries that circle through loops whose lengths tend to zero in a fixed ball before a finite time \(T\). Smoothness bounds velocity on the ball through \(T\), so the absolute circulation would be at most that bound times the loop length, contradicting \(2\pi\). Neither volume domination nor the action estimate forces such shortening.

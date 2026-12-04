@@ -1,0 +1,221 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:293:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (a • b) x
+in the target expression
+  (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => a y • b y) x) =
+    (fderiv ℝ a x) (b x) + a x * (LinearMap.trace ℝ V₃) ↑(fderiv ℝ b x)
+
+ν : ℝ
+u₀ : V₃ → V₃
+f v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+hs : NSGlobalSol ν u₀ f v p
+w : V₃ → ℝ → V₃
+q : V₃ → ℝ → ℝ
+hw : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Ici 0)
+hq : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Ici 0)
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+hwdiv : divR (fun x => w x t) x = 0
+d : V₃ → ℝ → V₃ := fun y s => v y s - w y s
+k : V₃ → ℝ → ℝ := fun y s => ⟪d y s, d y s⟫
+R : V₃ :=
+  derivWithin (w x) (Ici 0) t + (fderiv ℝ (fun x => w x t) x) (w x t) -
+    (ν • Δ (fun x => w x t) x - gradient (fun x => q x t) x + f x t)
+space_slice :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] (g : V₃ → ℝ → F),
+    ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableAt ℝ (fun x => g x t) x
+time_slice : ∀ (g : V₃ → ℝ → V₃), ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableWithinAt ℝ (g x) (Ici 0) t
+hvx : DifferentiableAt ℝ (fun x => v x t) x
+hwx : DifferentiableAt ℝ (fun x => w x t) x
+hpx : DifferentiableAt ℝ (fun x => p x t) x
+hqx : DifferentiableAt ℝ (fun x => q x t) x
+T : V₃ := derivWithin (v x) (Ici 0) t - derivWithin (w x) (Ici 0) t
+B : V₃ →L[ℝ] V₃ := fderiv ℝ (fun x => v x t) x - fderiv ℝ (fun x => w x t) x
+hT : HasDerivWithinAt (d x) T (Ici 0) t
+hB : HasFDerivAt (fun x => d x t) B x
+hud : UniqueDiffWithinAt ℝ (Ici 0) t
+hkt : derivWithin (k x) (Ici 0) t = 2 * ⟪T, d x t⟫
+hkx : DifferentiableAt ℝ (fun x => k x t) x
+hk_apply : (fderiv ℝ (fun x => k x t) x) (v x t) = 2 * ⟪B (v x t), d x t⟫
+a : V₃ → ℝ
+b : V₃ → V₃
+ha : DifferentiableAt ℝ a x
+hb : DifferentiableAt ℝ b x
+htr : (LinearMap.trace ℝ V₃) ((↑(fderiv ℝ a x)).smulRight (b x)) = (fderiv ℝ a x) (b x)
+⊢ (LinearMap.trace ℝ V₃) ↑(fderiv ℝ (fun y => a y • b y) x) =
+    (fderiv ℝ a x) (b x) + a x * (LinearMap.trace ℝ V₃) ↑(fderiv ℝ b x)
+Submitted.lean:319:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun x => p x t) - fun x => q x t) x
+in the target expression
+  (fderiv ℝ (fun y => p y t - q y t) x) (d x t) = ⟪gradient (fun x => p x t) x - gradient (fun x => q x t) x, d x t⟫
+
+ν : ℝ
+u₀ : V₃ → V₃
+f v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+hs : NSGlobalSol ν u₀ f v p
+w : V₃ → ℝ → V₃
+q : V₃ → ℝ → ℝ
+hw : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Ici 0)
+hq : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Ici 0)
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+hwdiv : divR (fun x => w x t) x = 0
+d : V₃ → ℝ → V₃ := fun y s => v y s - w y s
+k : V₃ → ℝ → ℝ := fun y s => ⟪d y s, d y s⟫
+R : V₃ :=
+  derivWithin (w x) (Ici 0) t + (fderiv ℝ (fun x => w x t) x) (w x t) -
+    (ν • Δ (fun x => w x t) x - gradient (fun x => q x t) x + f x t)
+space_slice :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] (g : V₃ → ℝ → F),
+    ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableAt ℝ (fun x => g x t) x
+time_slice : ∀ (g : V₃ → ℝ → V₃), ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableWithinAt ℝ (g x) (Ici 0) t
+hvx : DifferentiableAt ℝ (fun x => v x t) x
+hwx : DifferentiableAt ℝ (fun x => w x t) x
+hpx : DifferentiableAt ℝ (fun x => p x t) x
+hqx : DifferentiableAt ℝ (fun x => q x t) x
+T : V₃ := derivWithin (v x) (Ici 0) t - derivWithin (w x) (Ici 0) t
+B : V₃ →L[ℝ] V₃ := fderiv ℝ (fun x => v x t) x - fderiv ℝ (fun x => w x t) x
+hT : HasDerivWithinAt (d x) T (Ici 0) t
+hB : HasFDerivAt (fun x => d x t) B x
+hud : UniqueDiffWithinAt ℝ (Ici 0) t
+hkt : derivWithin (k x) (Ici 0) t = 2 * ⟪T, d x t⟫
+hkx : DifferentiableAt ℝ (fun x => k x t) x
+hk_apply : (fderiv ℝ (fun x => k x t) x) (v x t) = 2 * ⟪B (v x t), d x t⟫
+product_div :
+  ∀ (a : V₃ → ℝ) (b : V₃ → V₃),
+    DifferentiableAt ℝ a x →
+      DifferentiableAt ℝ b x → divR (fun y => a y • b y) x = (fderiv ℝ a x) (b x) + a x * divR b x
+hdivd : divR (fun x => d x t) x = 0
+hflux : divR (fun y => k y t • v y t) x = 2 * ⟪B (v x t), d x t⟫
+grad_apply : ∀ (a : V₃ → ℝ), DifferentiableAt ℝ a x → ∀ (z : V₃), (fderiv ℝ a x) z = ⟪gradient a x, z⟫
+⊢ (fderiv ℝ (fun y => p y t - q y t) x) (d x t) = ⟪gradient (fun x => p x t) x - gradient (fun x => q x t) x, d x t⟫
+Submitted.lean:324:27: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:327:34: error(lean.unknownIdentifier): Unknown identifier `add_inner`
+Submitted.lean:238:48: error: unsolved goals
+ν : ℝ
+u₀ : V₃ → V₃
+f v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+hs : NSGlobalSol ν u₀ f v p
+w : V₃ → ℝ → V₃
+q : V₃ → ℝ → ℝ
+hw : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Ici 0)
+hq : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Ici 0)
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+hwdiv : divR (fun x => w x t) x = 0
+d : V₃ → ℝ → V₃ := fun y s => v y s - w y s
+k : V₃ → ℝ → ℝ := fun y s => ⟪d y s, d y s⟫
+R : V₃ :=
+  derivWithin (w x) (Ici 0) t + (fderiv ℝ (fun x => w x t) x) (w x t) -
+    (ν • Δ (fun x => w x t) x - gradient (fun x => q x t) x + f x t)
+space_slice :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] (g : V₃ → ℝ → F),
+    ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableAt ℝ (fun x => g x t) x
+time_slice : ∀ (g : V₃ → ℝ → V₃), ContDiffOn ℝ ∞ (↿g) (univ ×ˢ Ici 0) → DifferentiableWithinAt ℝ (g x) (Ici 0) t
+hvx : DifferentiableAt ℝ (fun x => v x t) x
+hwx : DifferentiableAt ℝ (fun x => w x t) x
+hpx : DifferentiableAt ℝ (fun x => p x t) x
+hqx : DifferentiableAt ℝ (fun x => q x t) x
+T : V₃ := derivWithin (v x) (Ici 0) t - derivWithin (w x) (Ici 0) t
+B : V₃ →L[ℝ] V₃ := fderiv ℝ (fun x => v x t) x - fderiv ℝ (fun x => w x t) x
+hT : HasDerivWithinAt (d x) T (Ici 0) t
+hB : HasFDerivAt (fun x => d x t) B x
+hud : UniqueDiffWithinAt ℝ (Ici 0) t
+hkt : derivWithin (k x) (Ici 0) t = 2 * ⟪T, d x t⟫
+hkx : DifferentiableAt ℝ (fun x => k x t) x
+hk_apply : (fderiv ℝ (fun x => k x t) x) (v x t) = 2 * ⟪B (v x t), d x t⟫
+product_div :
+  ∀ (a : V₃ → ℝ) (b : V₃ → V₃),
+    DifferentiableAt ℝ a x →
+      DifferentiableAt ℝ b x → divR (fun y => a y • b y) x = (fderiv ℝ a x) (b x) + a x * divR b x
+hdivd : divR (fun x => d x t) x = 0
+hflux : divR (fun y => k y t • v y t) x = 2 * ⟪B (v x t), d x t⟫
+grad_apply : ∀ (a : V₃ → ℝ), DifferentiableAt ℝ a x → ∀ (z : V₃), (fderiv ℝ a x) z = ⟪gradient a x, z⟫
+hpflux : divR (fun y => (p y t - q y t) • d y t) x = ⟪gradient (fun x => p x t) x - gradient (fun x => q x t) x, d x t⟫
+hvec :
+  T + B (v x t) + (gradient (fun x => p x t) x - gradient (fun x => q x t) x) =
+    ν • (Δ (fun x => v x t) x - Δ (fun x => w x t) x) - R - (fderiv ℝ (fun x => w x t) x) (d x t)
+⊢ 2 * ⟪T, d x t⟫ + 2 * ⟪B (v x t), d x t⟫ + 2 * ⟪gradient (fun x => p x t) x - gradient (fun x => q x t) x, d x t⟫ =
+    2 * ⟪T + B (v x t) + (gradient (fun x => p x t) x - gradient (fun x => q x t) x), d x t⟫
+[exit 1]

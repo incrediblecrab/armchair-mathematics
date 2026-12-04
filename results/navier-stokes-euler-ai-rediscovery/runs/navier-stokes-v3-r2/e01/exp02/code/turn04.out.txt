@@ -1,0 +1,16 @@
+Submitted.lean:104:37: error: unsolved goals
+F : V → ℝ
+a b : V
+hF : ContDiff ℝ ∞ F
+hc : HasCompactSupport F
+hD : ContDiff ℝ ∞ (fderiv ℝ F)
+hp : ∀ (q : V), ContDiff ℝ ∞ fun x => (fderiv ℝ F x) q
+hU : ContDiff ℝ ∞ (curlAtom F a b)
+hcU : HasCompactSupport (curlAtom F a b)
+x : EuclideanSpace ℝ (Fin 3)
+D : V →L[ℝ] V →L[ℝ] ℝ := fderiv ℝ (fderiv ℝ F) x
+L : V → V →L[ℝ] ℝ := fun q => (ContinuousLinearMap.apply ℝ ℝ) q ∘SL D
+hL : ∀ (q : V), HasFDerivAt (fun y => (fderiv ℝ F y) q) (L q) x
+h : HasFDerivAt (curlAtom F a b) ((L a).smulRight b - (L b).smulRight a) x
+⊢ IsRCLikeNormedField ℝ
+[exit 1]
