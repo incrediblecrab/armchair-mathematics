@@ -1,0 +1,120 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1080:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1081:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1192:33: error: unsolved goals
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+A : H →L[ℂ] H
+hA : ∀ (ε : ℝ), 0 < ε → ∃ v, ‖v‖ = 1 ∧ ‖(ContinuousLinearMap.adjoint A) v‖ < ε
+B : ℕ → ℝ
+hB : ∀ (n : ℕ), 0 ≤ B n
+d : ℕ → ℝ := fun n => 1 / (↑n + 1)
+hd : ∀ (n : ℕ), 0 < d n
+U : ℕ → Set H :=
+  fun N =>
+    {u | ∃ n ≥ N, ∃ v, ‖v‖ = 1 ∧ ‖(ContinuousLinearMap.adjoint A) v‖ * (B n * ↑n) ≤ d n ∧ 2 * d n < ‖inner ℂ v u‖}
+hopen : ∀ (N : ℕ), IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] (U N)
+N : ℕ
+u : H
+r : ℝ
+hr : r > 0
+k : ℕ
+hk : 8 / r < ↑k
+n : ℕ := max N k
+hN : N ≤ n
+hkn : k ≤ n
+hkr : ↑k ≤ ↑n
+hnpos : 0 < ↑n + 1
+hsize : 5 * d n < r
+hprod : 0 ≤ B n * ↑n
+hp : 0 < B n * ↑n + 1
+v : H
+hv : ‖v‖ = 1
+hAv : ‖(ContinuousLinearMap.adjoint A) v‖ < d n / (B n * ↑n + 1)
+hb : ‖(ContinuousLinearMap.adjoint A) v‖ * (B n * ↑n) ≤ d n
+hu : ¬2 * d n < ‖inner ℂ v u‖
+t : ℂ := ↑(5 * d n)
+y : H := u + t • v
+⊢ 0 ≤ d n
+Try this:
+  [apply] exact BaireSpace.baire_property U hopen hden
+Submitted.lean:1193:35: warning: This simp argument is unused:
+  abs_of_nonneg (show 0 ≤ 5 * d n by linarith [hd n])
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [t, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1195:14: warning: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_self_eq_norm_sq_to_K, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
