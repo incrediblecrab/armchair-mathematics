@@ -1648,3 +1648,66 @@ theorem robin_gap_between_maximizers (r : ℕ → ℝ) {a n b : ℕ} {t C K : �
   rw [← (div_eq_iff (Real.exp_ne_zero _)).mp hA,
     ← (div_eq_iff (Real.exp_ne_zero _)).mp hB] at H
   exact (sub_le_sub_right ((div_le_iff₀ (Real.exp_pos _)).mp hN) _).trans H
+
+-- from e06/library/l00
+open scoped BigOperators ComplexConjugate
+open Complex
+
+theorem cluster_three_discriminant (x y z : ℂ) (S : ℕ → ℂ)
+    (hS : ∀ k, S k = x^k + y^k + z^k) :
+    S 0 * (S 2 * S 4 - S 3 ^ 2) - S 1 * (S 1 * S 4 - S 2 * S 3) +
+      S 2 * (S 1 * S 3 - S 2 ^ 2) = ((x-y) * (x-z) * (y-z)) ^ 2 := by
+  simp only [hS]
+  ring
+
+theorem cluster_three_conjugate_discriminant (x : ℝ) (z : ℂ) :
+    ((((x : ℂ)-z) * ((x : ℂ)-conj z) * (z-conj z)) ^ 2).re =
+      -4 * (Complex.normSq ((x : ℂ)-z)) ^ 2 * z.im ^ 2 := by
+  simp [Complex.normSq_apply, pow_two, Complex.mul_re, Complex.mul_im,
+    Complex.sub_re, Complex.sub_im] <;> ring
+
+-- from e06/library/l01
+noncomputable def foldedFilterMoment (m : ℕ → ℝ) (a b : ℝ) (j : ℕ) : ℝ :=
+  m j + 2*a*m (j+1) + (a^2+2*b)*m (j+2) + 2*a*b*m (j+3) + b^2*m (j+4)
+
+theorem filtered_folded_det_of_hankel (m : ℕ → ℝ) (a b : ℝ)
+    (h : ∀ v : ℕ → ℝ, 0 ≤ ∑ i ∈ Finset.range 4, ∑ j ∈ Finset.range 4,
+      v i * v j * m (i+j)) :
+    0 ≤ foldedFilterMoment m a b 0 * foldedFilterMoment m a b 2 -
+      (foldedFilterMoment m a b 1)^2 := by
+  let A := foldedFilterMoment m a b 0
+  let B := foldedFilterMoment m a b 1
+  let C := foldedFilterMoment m a b 2
+  change 0 ≤ A*C - B^2
+  have hQ (u w : ℝ) : 0 ≤ u^2*A + 2*u*w*B + w^2*C := by
+    let v : ℕ → ℝ
+      | 0 => u
+      | 1 => a*u+w
+      | 2 => b*u+a*w
+      | 3 => b*w
+      | _ => 0
+    have H := h v
+    norm_num [Finset.sum_range_succ, v] at H
+    dsimp only [A, B, C, foldedFilterMoment]
+    norm_num <;> linarith only [H]
+  have hA : 0 ≤ A := by simpa using hQ 1 0
+  by_cases h0 : A = 0
+  · have H := hQ (-(C+1)) (2*B)
+    rw [h0] at H ⊢
+    linarith only [H]
+  · have hpos : 0 < A := lt_of_le_of_ne hA (Ne.symm h0)
+    have H : 0 ≤ A*(A*C-B^2) := by linarith only [hQ (-B) A]
+    by_contra! hneg
+    exact (not_lt_of_ge H) (mul_neg_of_pos_of_neg hpos hneg)
+
+theorem zeta_filtered_folded_det_of_P {ι : Type*} (hP : P) (ρ : ι → ℂ)
+    (hz : ∀ i, riemannZeta (ρ i) = 0)
+    (hnt : ∀ i, ¬ ∃ n : ℕ, ρ i = -2 * ((n : ℂ) + 1))
+    (h1 : ∀ i, ρ i ≠ 1) (m : ℕ → ℝ)
+    (hs : ∀ n : ℕ, HasSum
+      (fun i => (((-(ρ i - 1 / 2)^2)⁻¹)^(n+1)).re) (m n))
+    (a b : ℝ) :
+    0 ≤ foldedFilterMoment m a b 0 * foldedFilterMoment m a b 2 -
+      (foldedFilterMoment m a b 1)^2 := by
+  exact filtered_folded_det_of_hankel m a b
+    (zeta_folded_hankel_of_P hP ρ hz hnt h1 m hs 4)
