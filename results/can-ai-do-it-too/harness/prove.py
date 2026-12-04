@@ -124,6 +124,26 @@ def claude_cli():
     raise SystemExit("set ARMCHAIR_CLAUDE_CLI to the Claude command-line tool")
 
 
+LUNA, SOL = "gpt-6-luna", "gpt-6.1-sol"
+
+
+def minor(prompt, out, model):
+    """A routine call that produces no mathematics (naming the area, listing generic techniques, merging proposals) goes to a faster
+    OpenAI model with the same isolation (one prompt, no tools, web or files); the research itself stays on GPT-6.2 Astra (December 4, 2026)."""
+    if out.exists() and out.stat().st_size > 0:
+        return out.read_text()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out.parent / "prompt-hashes.jsonl", "a") as log:
+        log.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "answer": out.name, "model": model, "sha256": sha(prompt), "chars": len(prompt)}) + "\n")
+    for attempt in range(4):
+        r = subprocess.run([model_cli(), "ask", "--model", model, "--effort", "high", "--timeout", "1800", "--text", "-"], input=prompt, capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            out.write_text(r.stdout)
+            return r.stdout
+        time.sleep(20 * (attempt + 1))
+    return ask(prompt, out, "high")  # fall back to Astra rather than lose the step
+
+
 def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
@@ -364,14 +384,14 @@ You are the strategist. Propose exactly three lines of attack, each genuinely di
         return self.analyse(self.experiments(hyps[:3], d, 6, scout), d)
 
     def swarm(self, d, n=24):
-        area = ask("In a few words, name the mathematical area and the kind of objects this statement is about. Output only the phrase.\n\n" + self.statement[:4000], d / "area.md", "high") or "mathematics"
-        lenses = first_json(ask(f"List 12 standard techniques, families of objects and constructions in this area: {area.strip()}. Cover a broad range, as in textbooks and surveys. Output only JSON: a list of 12 short strings.", d / "lenses.md", "high"), "[") or ["any"]
+        area = minor("In a few words, name the mathematical area and the kind of objects this statement is about. Output only the phrase.\n\n" + self.statement[:4000], d / "area.md", LUNA) or "mathematics"
+        lenses = first_json(minor(f"List 12 standard techniques, families of objects and constructions in this area: {area.strip()}. Cover a broad range, as in textbooks and surveys. Output only JSON: a list of 12 short strings.", d / "lenses.md", LUNA), "[") or ["any"]
         with cf.ThreadPoolExecutor(min(n, 16)) as pool:
             props = list(pool.map(lambda i: first_json(ask(self.goal() + f"\n\nYou are one of many independent proposers. Through this lens only: {lenses[i % len(lenses)]}, propose ONE specific line of attack outside what the log has excluded, with an exact plan for the first checkable step. Output only JSON: {{\"idea\": \"...\", \"why\": \"...\", \"compute\": \"...\", \"progress_signal\": \"...\"}}\n\n===== RESEARCH LOG =====\n{self.log()}", d / "proposers" / f"p{i:02d}.md"), "{"), range(n)))
         return self.analyse(self.experiments(self.aggregate([p for p in props if isinstance(p, dict)], d, 12), d), d)
 
     def aggregate(self, props, d, k):
-        fams = first_json(ask(self.goal() + f"\n\nMerge these proposals: drop duplicates and anything the log has excluded or that has no checkable first step, and rank the rest by promise and cost. Output at most {k}. Output only JSON: [{{\"idea\": \"...\", \"why\": \"...\", \"compute\": \"...\", \"progress_signal\": \"...\"}}, ...]\n\n===== RESEARCH LOG =====\n{self.log()}\n\n===== PROPOSALS =====\n" + "\n\n".join(json.dumps(p) for p in props), d / "aggregator.md", "high"), "[") or []
+        fams = first_json(minor(self.goal() + f"\n\nMerge these proposals: drop duplicates and anything the log has excluded or that has no checkable first step, and rank the rest by promise and cost. Output at most {k}. Output only JSON: [{{\"idea\": \"...\", \"why\": \"...\", \"compute\": \"...\", \"progress_signal\": \"...\"}}, ...]\n\n===== RESEARCH LOG =====\n{self.log()}\n\n===== PROPOSALS =====\n" + "\n\n".join(json.dumps(p) for p in props), d / "aggregator.md", SOL), "[") or []
         return fams[:k]
 
     def synth(self, d, n=8):
