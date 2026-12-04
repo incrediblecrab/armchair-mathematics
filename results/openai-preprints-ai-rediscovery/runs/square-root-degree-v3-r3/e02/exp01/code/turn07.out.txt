@@ -1,0 +1,38 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:187:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, f x * ∏ i, (sign (x i) * z + 1)
+in the target expression
+  (↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * ∏ i, (sign (x i) * z + 1)) x =
+    ∑ s, fourierCoeff f s * z ^ s.card
+
+n : ℕ
+f : Cube (Fin n) → ℝ
+z : ℝ
+hl :
+  ∑ x, f x * ∏ i, (sign (x i) * z + 1) = ∑ t ∈ Finset.range (n + 1), hlLayerRaw f t * ((1 - z) ^ t * (1 + z) ^ (n - t))
+hr : ∑ s, fourierCoeff f s * z ^ s.card = ∑ t ∈ Finset.range (n + 1), hlLevel f t * z ^ t
+h :
+  (↑(Fintype.card (Cube (Fin n))))⁻¹ * ∑ x, (fun x => f x * ∏ i, (sign (x i) * z + 1)) x =
+    ∑ s, fourierCoeff f s * z ^ s.card
+⊢ ∑ t ∈ Finset.range (n + 1), hlLayerRaw f t * ((1 - z) ^ t * (1 + z) ^ (n - t)) =
+    2 ^ n * ∑ t ∈ Finset.range (n + 1), hlLevel f t * z ^ t
+[exit 1]

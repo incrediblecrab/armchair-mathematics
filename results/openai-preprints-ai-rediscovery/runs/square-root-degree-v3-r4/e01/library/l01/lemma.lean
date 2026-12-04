@@ -1,0 +1,140 @@
+import Mathlib
+
+open scoped BigOperators
+
+namespace Problem
+
+abbrev Cube (ι : Type*) := ι → Bool
+
+def sign (b : Bool) : ℝ := if b then -1 else 1
+
+noncomputable def average {α : Type*} [Fintype α] (f : α → ℝ) : ℝ :=
+  (Fintype.card α : ℝ)⁻¹ * ∑ x, f x
+
+noncomputable def character {ι : Type*} (s : Finset ι) (x : Cube ι) : ℝ :=
+  ∏ i ∈ s, sign (x i)
+
+noncomputable def fourierCoeff {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (s : Finset ι) : ℝ := by
+  classical
+  exact average (fun x => f x * character s x)
+
+noncomputable def fourierDegree {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun s : Finset ι => fourierCoeff f s ≠ 0)).sup Finset.card
+
+def IsBoolean {α : Type*} (f : α → ℝ) : Prop :=
+  ∀ x, f x = -1 ∨ f x = 1
+
+noncomputable def singletonSum {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  ∑ i, fourierCoeff f {i}
+
+def P : Prop :=
+  ∃ C : ℝ, ∀ n : ℕ, ∀ f : Cube (Fin n) → ℝ, IsBoolean f →
+    singletonSum f ≤ C * Real.sqrt (fourierDegree f)
+
+
+-- from e01/library/l00
+private def weight7 (x : Cube (Fin 7)) : ℕ :=
+  (Finset.univ.filter fun i => x i = true).card
+
+private def dualCoeff7 (s : Finset (Fin 7)) : ℤ :=
+  if s.card ≤ 3 then 0 else if s.card ≤ 5 then 1 else 3
+
+private def intChar7 (s : Finset (Fin 7)) (x : Cube (Fin 7)) : ℤ :=
+  ∏ i ∈ s, if x i then (-1 : ℤ) else 1
+
+private def separator7 (x : Cube (Fin 7)) : ℤ :=
+  ∑ s : Finset (Fin 7), dualCoeff7 s * intChar7 s x
+
+private def margin7 (x : Cube (Fin 7)) : ℤ :=
+  if weight7 x = 0 then separator7 x else
+    if weight7 x = 1 then -separator7 x else -|separator7 x|
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+private theorem margin7_sum : ∑ x : Cube (Fin 7), margin7 x = 48 := by
+  decide +kernel
+
+private theorem intChar7_cast (s : Finset (Fin 7)) (x : Cube (Fin 7)) :
+    (intChar7 s x : ℝ) = character s x := by
+  simp only [intChar7, character, Int.cast_prod]
+  apply Finset.prod_congr rfl
+  intro i _
+  cases h : x i <;> simp [sign]
+
+private theorem raw_zero_of_average {α : Type*} [Nonempty α] {j : Fintype α}
+    {g : α → ℝ} (h : @average α j g = 0) (i : Fintype α) :
+    (@Finset.univ α i).sum g = 0 := by
+  have he : i = j := Subsingleton.elim _ _
+  subst i
+  letI : Fintype α := j
+  unfold average at h
+  exact (mul_eq_zero.mp h).resolve_left (by positivity)
+
+private theorem raw_vanish_above_degree {ι : Type*} [Fintype ι]
+    (j : Fintype (Cube ι)) (f : Cube ι → ℝ) (s : Finset ι)
+    (hs : fourierDegree f < s.card) :
+    (@Finset.univ (Cube ι) j).sum (fun x => f x * character s x) = 0 := by
+  classical
+  have hz : fourierCoeff f s = 0 := by
+    by_contra hn
+    have hm : s ∈ (Finset.univ.filter fun t : Finset ι => fourierCoeff f t ≠ 0) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hn⟩
+    have hl : s.card ≤ fourierDegree f := Finset.le_sup (f := Finset.card) hm
+    exact (Nat.not_le_of_lt hs) hl
+  unfold fourierCoeff at hz
+  exact raw_zero_of_average hz j
+
+set_option maxHeartbeats 1500000 in
+theorem seven_sensitive_not_cubic (f : Cube (Fin 7) → ℝ) (hf : IsBoolean f)
+    (h0 : ∀ x, weight7 x = 0 → f x = 1)
+    (h1 : ∀ x, weight7 x = 1 → f x = -1) :
+    ¬ fourierDegree f ≤ 3 := by
+  intro hd
+  have vanish (s : Finset (Fin 7)) (hs : 3 < s.card) :
+      ∑ x, f x * character s x = 0 :=
+    raw_vanish_above_degree inferInstance f s (lt_of_le_of_lt hd hs)
+  have expand (x : Cube (Fin 7)) :
+      (separator7 x : ℝ) = ∑ s, (dualCoeff7 s : ℝ) * character s x := by
+    simp only [separator7, Int.cast_sum, Int.cast_mul, intChar7_cast]
+  have orth : ∑ x, f x * (separator7 x : ℝ) = 0 := by
+    calc
+      _ = ∑ s : Finset (Fin 7), (dualCoeff7 s : ℝ) * ∑ x, f x * character s x := by
+        simp_rw [expand, Finset.mul_sum]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro s _
+        apply Finset.sum_congr rfl
+        intro x _
+        ring
+      _ = 0 := by
+        apply Finset.sum_eq_zero
+        intro s _
+        by_cases hs : s.card ≤ 3
+        · simp [dualCoeff7, hs]
+        · simp [vanish s (Nat.lt_of_not_ge hs)]
+  have lower (x : Cube (Fin 7)) : (margin7 x : ℝ) ≤ f x * (separator7 x : ℝ) := by
+    by_cases h : weight7 x = 0
+    · simp [margin7, h, h0 x h]
+    by_cases k : weight7 x = 1
+    · simp [margin7, h, k, h1 x k]
+    simp only [margin7, h, k, if_false, Int.cast_neg, Int.cast_abs]
+    rcases hf x with hx | hx
+    · rw [hx, neg_one_mul]
+      exact neg_le_neg (le_abs_self _)
+    · rw [hx, one_mul]
+      exact neg_abs_le _
+  have bad := Finset.sum_le_sum (s := Finset.univ) (fun x _ => lower x)
+  rw [← Int.cast_sum, margin7_sum, orth] at bad
+  norm_num at bad
+
+theorem restriction_shell_elim (p q r t b₀ b₁ b₂ b₃ e₀ e₂ e₄ : ℝ)
+    (h₀ : p - b₀ = e₀ + e₂ + e₄)
+    (h₁ : q + p - b₁ = 11 * e₀ + 7 * e₂ + 3 * e₄)
+    (h₂ : r + q - b₂ = 55 * e₀ + 19 * e₂ - e₄)
+    (h₃ : t + r - b₃ = 165 * e₀ + 21 * e₂ - 11 * e₄) :
+    -50 * p + 20 * q - 6 * r + t = -77 * b₀ + 27 * b₁ - 7 * b₂ + b₃ := by
+  linear_combination -77 * h₀ + 27 * h₁ - 7 * h₂ + h₃
+
+
+end Problem

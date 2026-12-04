@@ -1,0 +1,27 @@
+Submitted.lean:305:13: error: Function expected at
+  Polynomial.natDegree_mul_le
+but this term has type
+  (?m.71 * ?m.72).natDegree ≤ Polynomial.natDegree ?m.71 + Polynomial.natDegree ?m.72
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+Polynomial.induction_on'.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial : ∀ (n : ℕ) (a : R), motive ((Polynomial.monomial n) a)) : motive p
+Polynomial.induction_on.{u} {R : Type u} [Semiring R] {motive : Polynomial R → Prop} (p : Polynomial R)
+  (C : ∀ (a : R), motive (Polynomial.C a)) (add : ∀ (p q : Polynomial R), motive p → motive q → motive (p + q))
+  (monomial :
+    ∀ (n : ℕ) (a : R), motive (Polynomial.C a * Polynomial.X ^ n) → motive (Polynomial.C a * Polynomial.X ^ (n + 1))) :
+  motive p
+Polynomial.derivative_mul.{u} {R : Type u} [Semiring R] {f g : Polynomial R} :
+  Polynomial.derivative (f * g) = Polynomial.derivative f * g + f * Polynomial.derivative g
+Polynomial.natDegree_derivative.{u} {R : Type u} [Semiring R] [HasUniqueDiv R] (p : Polynomial R) :
+  (Polynomial.derivative p).natDegree = p.natDegree - 1
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (pderiv i) (X j) = Pi.single i 1 j
+Submitted.lean:367:7: error(lean.unknownIdentifier): Unknown identifier `rfForm`
+[exit 1]

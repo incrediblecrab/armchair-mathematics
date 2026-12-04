@@ -1,0 +1,34 @@
+Submitted.lean:210:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:312:47: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:429:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:526:2: error: unsolved goals
+case pos.calc.step
+J : Fin 4 → Type
+inst✝ : (i : Fin 4) → Fintype (J i)
+g : (Fin 4 → Bool) → Bool
+f : (i : Fin 4) → (J i → Bool) → Bool
+honto : ∀ (i : Fin 4), Function.Surjective (f i)
+hc : ∀ (i : Fin 4), tsProduct (f i)
+x : Sigma J → Bool
+u : Fin 4 → Bool := fun i => f i (tsRow x i)
+c : Fin 4 → ℕ := fun i => blockSensitivityAt (f i) (tsRow x i)
+hn : ∃ z, g z ≠ g u
+r : Fin 4 → Bool
+hne : (tsStar g r).Nonempty
+hcov : ∀ i ∈ tsStar g r, ∀ (z : Fin 4 → Bool), g z ≠ g u → ∃ j, (j ∈ tsStar g r ∨ j ∈ tsStar g (flip r {i})) ∧ z j ≠ u j
+D : Finset (Fin 4) := tsStar g r
+i : Fin 4
+hi : i ∈ D
+E : Finset (Fin 4) := (tsStar g (flip r {i})).erase i
+hC : ∀ (z : Fin 4 → Bool), g z ≠ tsComp g f x → ∃ j ∈ D ∪ E, z j ≠ f j (tsRow x j)
+⊢ ∑ j ∈ D, c j + ∑ j ∈ E, c j ≤ ∑ j ∈ D, c j + ∑ j ∈ (tsStar g (flip r {i})).erase i, c j
+[exit 1]

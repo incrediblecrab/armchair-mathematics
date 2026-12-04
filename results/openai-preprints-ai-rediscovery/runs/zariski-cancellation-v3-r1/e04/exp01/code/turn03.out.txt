@@ -1,0 +1,30 @@
+Submitted.lean:337:30: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rfLin, map_sum, Derivation.leibniz, smul_eq_mul, pderiv_X, Pi.single_apply, mul_ite]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.as_sum_range_C_mul_X_pow.{u} {R : Type u} [Semiring R] (p : Polynomial R) :
+  p = ∑ i ∈ Finset.range (p.natDegree + 1), Polynomial.C (p.coeff i) * Polynomial.X ^ i
+Polynomial.as_sum_support_C_mul_X_pow.{u} {R : Type u} [Semiring R] (p : Polynomial R) :
+  p = ∑ i ∈ p.support, Polynomial.C (p.coeff i) * Polynomial.X ^ i
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+Polynomial.eval₂_eq_eval_map.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (f : R →+* S)
+  {x : S} : Polynomial.eval₂ f x p = Polynomial.eval x (Polynomial.map f p)
+Polynomial.aeval_algHom_apply.{u, z, u_2, u_3} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] {F : Type u_3} [FunLike F A B] [AlgHomClass F R A B] (f : F) (x : A)
+  (p : Polynomial R) : (Polynomial.aeval (f x)) p = f ((Polynomial.aeval x) p)
+Polynomial.aeval_C.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) (r : R) :
+  (Polynomial.aeval x) (Polynomial.C r) = (algebraMap R A) r
+Polynomial.aeval_X.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A) :
+  (Polynomial.aeval x) Polynomial.X = x
+MvPolynomial.totalDegree_finsetSum.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3}
+  (s : Finset ι) (f : ι → MvPolynomial σ R) : (s.sum f).totalDegree ≤ s.sup fun i => (f i).totalDegree
+MvPolynomial.totalDegree_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : MvPolynomial σ R) (n : ℕ) :
+  (a ^ n).totalDegree ≤ n * a.totalDegree
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : (C a).totalDegree = 0
+MvPolynomial.totalDegree_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] [Nontrivial R] (s : σ) :
+  (X s).totalDegree = 1
+[exit 0]

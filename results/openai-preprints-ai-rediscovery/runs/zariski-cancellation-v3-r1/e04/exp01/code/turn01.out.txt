@@ -1,0 +1,23 @@
+IsAlgClosed.exists_root.{u} {k : Type u} [Field k] [IsAlgClosed k] (p : Polynomial k) (hp : p.degree ≠ 0) :
+  ∃ x, p.IsRoot x
+Polynomial.natDegree_C_mul.{u} {R : Type u} [Semiring R] {p : Polynomial R} {a : R} [NoZeroDivisors R] (a0 : a ≠ 0) :
+  (Polynomial.C a * p).natDegree = p.natDegree
+Polynomial.natDegree_add_eq_left_of_natDegree_lt.{u} {R : Type u} [Semiring R] {p q : Polynomial R}
+  (h : q.natDegree < p.natDegree) : (p + q).natDegree = p.natDegree
+Polynomial.natDegree_sub_le.{u} {R : Type u} [Ring R] (p q : Polynomial R) :
+  (p - q).natDegree ≤ max p.natDegree q.natDegree
+Submodule.mem_sup.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {x : M}
+  {p p' : Submodule R M} : x ∈ p ⊔ p' ↔ ∃ y ∈ p, ∃ z ∈ p', y + z = x
+Submodule.mem_span_singleton.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  {x y : M} : x ∈ R ∙ y ↔ ∃ a, a • y = x
+MvPolynomial.pderiv_comm.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i j : σ) (p : MvPolynomial σ R) :
+  (pderiv i) ((pderiv j) p) = (pderiv j) ((pderiv i) p)
+Problem.qc_direction {ι : Type} [Fintype ι] (p : MvPolynomial ι ℂ) (a : ι → MvPolynomial ι ℂ)
+  (ha : ∑ i, a i * (pderiv i) p = 1)
+  (hlin : ∀ (i : ι), ∃ L, ∀ (x : ι → ℂ), (eval x) ((pderiv i) p) = (eval 0) ((pderiv i) p) + L x) :
+  ∃ v, ∑ i, C (v i) * (pderiv i) p = 1
+Problem.qc_rectify {n : ℕ} (p : MvPolynomial (Fin (n + 1)) ℂ) (v : Fin (n + 1) → ℂ)
+  (hv : ∑ i, C (v i) * (pderiv i) p = 1) : ∃ E, E p = Polynomial.X
+Problem.qc_descend {A B : Type} [CommRing A] [Algebra ℂ A] [CommRing B] [Algebra ℂ B]
+  (e : Polynomial A ≃ₐ[ℂ] Polynomial B) (h : e Polynomial.X = Polynomial.X) : Nonempty (A ≃ₐ[ℂ] B)
+[exit 0]

@@ -1,0 +1,113 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:567:28: error: expected no space before
+Submitted.lean:516:36: error(lean.unknownIdentifier): Unknown identifier `f`
+Submitted.lean:567:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:519:14: error: unsolved goals
+case revtri
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+n : ℕ
+ih :
+  ∀ (V : X → Finset ℝ) (L : ℝ),
+    0 ≤ L →
+      (∀ (x : X), (V x).Nonempty) →
+        (∀ (x : X), (V x).card ≤ n + 1) →
+          (∀ (x y : X), ∀ t ∈ V x, ∃ s ∈ V y, |t - s| ≤ L * dist x y) →
+            ∃ U,
+              U.card ≤ 2 ^ n ∧
+                (∀ f ∈ U, ∀ (x y : X), |f x - f y| ≤ 3 ^ n * L * dist x y) ∧ ∀ (x : X), ∀ t ∈ V x, ∃ f ∈ U, f x = t
+V : X → Finset ℝ
+L : ℝ
+hL : 0 ≤ L
+hne : ∀ (x : X), (V x).Nonempty
+hcard : ∀ (x : X), (V x).card ≤ n + 1 + 1
+hmove : ∀ (x y : X), ∀ t ∈ V x, ∃ s ∈ V y, |t - s| ≤ L * dist x y
+a : X → ℝ := fun x => (V x).min' ⋯
+b : X → ℝ := fun x => (V x).max' ⋯
+ha : ∀ (x : X), a x ∈ V x
+hb : ∀ (x : X), b x ∈ V x
+lo : ∀ (x : X), ∀ t ∈ V x, a x ≤ t
+hi : ∀ (x : X), ∀ t ∈ V x, t ≤ b x
+c : X → ℝ := fun x => (a x + b x) / 2
+cSide : ∀ (x y : X), c x - c y ≤ L * dist x y
+cLip : ∀ (x y : X), |c x - c y| ≤ L * dist x y
+φ : X → ℝ → ℝ := fun x t => |t - c x|
+W : X → Finset ℝ := fun x => Finset.image (φ x) (V x)
+whne : ∀ (x : X), (W x).Nonempty
+wcard : ∀ (x : X), (W x).card ≤ n + 1
+u v : ℝ
+⊢ sorry
+
+case succ
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+n : ℕ
+ih :
+  ∀ (V : X → Finset ℝ) (L : ℝ),
+    0 ≤ L →
+      (∀ (x : X), (V x).Nonempty) →
+        (∀ (x : X), (V x).card ≤ n + 1) →
+          (∀ (x y : X), ∀ t ∈ V x, ∃ s ∈ V y, |t - s| ≤ L * dist x y) →
+            ∃ U,
+              U.card ≤ 2 ^ n ∧
+                (∀ f ∈ U, ∀ (x y : X), |f x - f y| ≤ 3 ^ n * L * dist x y) ∧ ∀ (x : X), ∀ t ∈ V x, ∃ f ∈ U, f x = t
+V : X → Finset ℝ
+L : ℝ
+hL : 0 ≤ L
+hne : ∀ (x : X), (V x).Nonempty
+hcard : ∀ (x : X), (V x).card ≤ n + 1 + 1
+hmove : ∀ (x y : X), ∀ t ∈ V x, ∃ s ∈ V y, |t - s| ≤ L * dist x y
+a : X → ℝ := fun x => (V x).min' ⋯
+b : X → ℝ := fun x => (V x).max' ⋯
+ha : ∀ (x : X), a x ∈ V x
+hb : ∀ (x : X), b x ∈ V x
+lo : ∀ (x : X), ∀ t ∈ V x, a x ≤ t
+hi : ∀ (x : X), ∀ t ∈ V x, t ≤ b x
+c : X → ℝ := fun x => (a x + b x) / 2
+cSide : ∀ (x y : X), c x - c y ≤ L * dist x y
+cLip : ∀ (x y : X), |c x - c y| ≤ L * dist x y
+φ : X → ℝ → ℝ := fun x t => |t - c x|
+W : X → Finset ℝ := fun x => Finset.image (φ x) (V x)
+whne : ∀ (x : X), (W x).Nonempty
+wcard : ∀ (x : X), (W x).card ≤ n + 1
+revtri : ∀ (u v : ℝ), sorry
+⊢ ∃ U,
+    U.card ≤ 2 ^ (n + 1) ∧
+      (∀ f ∈ U, ∀ (x y : X), |f x - f y| ≤ 3 ^ (n + 1) * L * dist x y) ∧ ∀ (x : X), ∀ t ∈ V x, ∃ f ∈ U, f x = t
+[exit 1]

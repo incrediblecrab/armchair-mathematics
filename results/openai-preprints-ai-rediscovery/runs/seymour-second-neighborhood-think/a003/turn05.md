@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean accepted `three_layer_blowups`: for three independent translation layers over a finite abelian group satisfying the stated Cauchy–Davenport bound, if every ordered pair of distinct layers has a nonempty shift set, every surjective blow-up has a vertex with \(|N_1^+| \le |N_2^+|\). Shift-set sizes and positive clone multiplicities are unrestricted.
+
+Lean also accepted `projected_budget`, a weighted counting bound, and `degree_nine_local_barrier`, a 22-vertex example of minimum outdegree nine. Its root and every child have one fewer second neighbor than first neighbor, yet each satisfies every proper-subset cut tested. Those local conditions alone therefore cannot force a good root or child.
+
+Only `prime_growth` failed in the final submission. The immediate next step is to derive `min p (s.card + t.card - 1) ≤ (s + t).card` for nonempty `s t : Finset (ZMod p)` and prime `p` from Cauchy–Davenport. That would certify the prime-cyclic specialization; it would not settle `P`, since no reduction from arbitrary oriented graphs to these three-layer graphs was established.

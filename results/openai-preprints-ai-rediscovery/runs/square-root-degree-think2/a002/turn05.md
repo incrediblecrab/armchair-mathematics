@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` is proved. Lean accepted `CornerLattice.low_degree_level_one`: every Boolean \(f\) of degree at most four satisfies \(\sum_i|\widehat f(\{i\})|\le\sqrt{\deg(f)}\), in every dimension. The proved upper bounds are \(1\) for degree at most two, \(3/2\) for degree at most three, and \(7/4\) for degree at most four.
+
+For degree at most five, Lean accepted the face integrality and deletion identities. In particular, if \(M\) is a face mean and \(L\) its signed singleton sum, then \(8(|M|+|L|)\in\mathbb Z\). Thus any violation of \(17/8\) reaches at least \(9/4\).
+
+The reduction to faces with at most 18 free coordinates did **not** compile. Its sole reported goal was distribution of a scalar over two finite sums; the next proof step is `simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib]` on that goal. This repair was not rerun. The finite \(17/8\) base case remains to be certified, and even a completed quintic bound would leave arbitrary degree unresolved.

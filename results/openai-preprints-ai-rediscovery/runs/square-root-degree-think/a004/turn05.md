@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` is proved. Lean verified `AntichainDegree.sharp_of_active_card`: if \(m\) singleton coefficients are nonzero and \(d=\mathrm{fourierDegree}(f)\), then \(2m+1\le 3d\) implies \(\mathrm{singletonSum}(f)\le\sqrt d\).
+
+Lean also verified that a nonzero, nonnegative coordinate difference whose support is an antichain forces \(2n+1\le 3d\). This proves the sharp bound for positive threshold gates whose least-weight input is relevant (`sharp_cutoff`): changing any other input from false to true adds at least the least weight, so two distinct comparable inputs cannot both be pivotal.
+
+The remaining case is \(2m+1>3d\) without such a coordinate. A concrete next step is to bound the cost of disagreeing with majority on the active coordinates. Writing \(W\) for their sign sum, the exact identity is \(\mathrm{singletonSum}(f)=\mathbb E|W|-2\mathbb E[|W|\mathbf1_{\{fW<0\}}]\). It remains to show that vanishing Fourier coefficients above degree \(d\) force this disagreement cost to cover \(\mathbb E|W|-\sqrt d\), or exhibit a Boolean table where it does not.

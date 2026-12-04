@@ -1,0 +1,89 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:216:0: warning: automatically included section variable(s) unused in theorem `Problem.BookPalm.mem_free`:
+  [Fintype V]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:219:0: warning: automatically included section variable(s) unused in theorem `Problem.BookPalm.mem_sources`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:226:0: warning: automatically included section variable(s) unused in theorem `Problem.BookPalm.mem_singletons`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:268:37: error: unsolved goals
+V : Type
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+G : SimpleGraph V
+C : Finset V
+u x : V
+hx : x ∈ C
+hCu : ∀ y ∈ C, G.Adj y u
+hC : Ind G C
+S : Finset ((_ : Finset V) × Finset V) := (sources G C u x).sigma fun T => ((free G C T).erase x).powerset
+f : (_ : Finset V) × Finset V → Finset V := fun p => p.fst ∪ insert x p.snd
+g : Finset V → (_ : Finset V) × Finset V := fun J => ⟨J \ C, (J ∩ C).erase x⟩
+T K : Finset V
+hp : ⟨T, K⟩ ∈ S
+ht : ⟨T, K⟩.fst ∈ sources G C u x
+hk : ⟨T, K⟩.snd ∈ ((free G C ⟨T, K⟩.fst).erase x).powerset
+hks : ⟨T, K⟩.snd ⊆ (free G C ⟨T, K⟩.fst).erase x
+hkC : ∀ y ∈ K, y ∈ C
+hkx : x ∉ K
+htC : ∀ y ∈ T, y ∉ C
+h1 : (T ∪ insert x K) \ C = T
+h2 : ((T ∪ insert x K) ∩ C).erase x = K
+⊢ insert x (T ∪ K) \ C = T ∧ (insert x (T ∪ K) ∩ C).erase x = K
+Submitted.lean:285:16: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, f, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:285:20: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, f, h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

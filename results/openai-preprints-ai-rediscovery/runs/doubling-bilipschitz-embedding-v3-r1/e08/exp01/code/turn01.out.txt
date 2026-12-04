@@ -1,0 +1,78 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:542:83: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+x y : ι → ℝ
+⊢ dot (pos x) (pos y) - dot (neg x) (neg y) - mass x * mass y - dot x y ^ 2 * 2 =
+    -(mass x * mass y) + mass x * dot x y * 2 + mass y * dot x y * 2 - dot x y ^ 2 * 2
+Submitted.lean:543:16: warning: This simp argument is unused:
+  pos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [K, neg, dot_scale, dot_quad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:543:21: warning: This simp argument is unused:
+  neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [K, pos, dot_scale, dot_quad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:543:26: warning: This simp argument is unused:
+  dot_scale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [K, pos, neg, dot_quad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Matrix.rank_le_card_width.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card n
+Submitted.lean:566:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_add_le`
+Matrix.PosSemidef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) :
+  Prop
+Submitted.lean:568:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_sub_le`
+[exit 1]

@@ -1,0 +1,87 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:40: warning: This simp argument is unused:
+  Finsupp.sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [MvPolynomial.eval₂_eq, Finsupp.prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:53: warning: This simp argument is unused:
+  Finsupp.prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [MvPolynomial.eval₂_eq, Finsupp.sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:290:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:291:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:284:8: warning: Unused tactic linter: `exact Finsupp.mem_support_iff.mp hm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:285:33: warning: Unused tactic linter: `exact hm` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:287:6: warning: Unused tactic linter: `exact he` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:288:6: warning: Unused tactic linter: `simpa [Finsupp.degree_apply, Finsupp.sum] using he` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:6: warning: Unused tactic linter: `change (∑ i ∈ m.support, m i • (1 : ℕ)) = d at he` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:6: warning: Unused tactic linter: `simpa [nsmul_eq_mul] using he` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:67: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:71: warning: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:6: warning: Unused tactic linter: `rfl` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:391:6: error: Type mismatch: After simplification, term
+  Continuous.add hf hg
+ has type
+  @Continuous ℂ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) f) + fun v =>
+      MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) g)
+but is expected to have type
+  @Continuous ℂ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun v =>
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) f +
+      MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) g
+Submitted.lean:407:44: error(lean.invalidField): Invalid field `equalizer`: The environment does not contain `Function.equalizer`, so it is not possible to project the field `equalizer` from an expression
+  dense_compl_singleton 0
+of type `∀ (x : ℂ), x ∈ closure {0}ᶜ`
+Submitted.lean:408:6: error: No goals to be solved
+[exit 1]

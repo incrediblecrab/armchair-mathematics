@@ -1,0 +1,135 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:525:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min (g y) (q y c / h)
+in the target expression
+  (fun x => min (g x) (q x c / h)) x - (fun x => min (g x) (q x c / h)) y ≤ dist x y ^ 2 / h
+
+case pos
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+q : X → X → ℝ
+q0 : ∀ (x : X), q x x = 0
+qp : ∀ (x y : X), 0 ≤ q x y
+qd : ∀ (x y z : X), q x z - q y z ≤ dist x y ^ 2
+h : ℝ
+hh : 0 < h
+c : X
+B : Finset X
+hc : c ∉ B
+g : X → ℝ
+hb : ∀ (x : X), 0 ≤ g x ∧ g x ≤ h
+hd : ∀ (x y : X), g x - g y ≤ dist x y ^ 2 / h
+hz : ∀ z ∈ B, g z = 0
+hl : ∀ (x : X), ∀ t ≤ h, (∀ z ∈ B, t * h ≤ q x z) → t ≤ g x
+x y : X
+hy : g y ≤ q y c / h
+⊢ (fun x => min (g x) (q x c / h)) x - (fun x => min (g x) (q x c / h)) y ≤ dist x y ^ 2 / h
+Submitted.lean:527:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  min (g y) (q y c / h)
+in the target expression
+  (fun x => min (g x) (q x c / h)) x - (fun x => min (g x) (q x c / h)) y ≤ dist x y ^ 2 / h
+
+case neg
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+q : X → X → ℝ
+q0 : ∀ (x : X), q x x = 0
+qp : ∀ (x y : X), 0 ≤ q x y
+qd : ∀ (x y z : X), q x z - q y z ≤ dist x y ^ 2
+h : ℝ
+hh : 0 < h
+c : X
+B : Finset X
+hc : c ∉ B
+g : X → ℝ
+hb : ∀ (x : X), 0 ≤ g x ∧ g x ≤ h
+hd : ∀ (x y : X), g x - g y ≤ dist x y ^ 2 / h
+hz : ∀ z ∈ B, g z = 0
+hl : ∀ (x : X), ∀ t ≤ h, (∀ z ∈ B, t * h ≤ q x z) → t ≤ g x
+x y : X
+hy : ¬g y ≤ q y c / h
+⊢ (fun x => min (g x) (q x c / h)) x - (fun x => min (g x) (q x c / h)) y ≤ dist x y ^ 2 / h
+Submitted.lean:535:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q ?x ?x
+in the target expression
+  (fun x => min (g x) (q x c / h)) c = 0
+
+case insert.refine_3.inl
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+q : X → X → ℝ
+q0 : ∀ (x : X), q x x = 0
+qp : ∀ (x y : X), 0 ≤ q x y
+qd : ∀ (x y z : X), q x z - q y z ≤ dist x y ^ 2
+h : ℝ
+hh : 0 < h
+c : X
+B : Finset X
+hc : c ∉ B
+g : X → ℝ
+hb : ∀ (x : X), 0 ≤ g x ∧ g x ≤ h
+hd : ∀ (x y : X), g x - g y ≤ dist x y ^ 2 / h
+hz : ∀ z ∈ B, g z = 0
+hl : ∀ (x : X), ∀ t ≤ h, (∀ z ∈ B, t * h ≤ q x z) → t ≤ g x
+hzc : c ∈ insert c B
+⊢ (fun x => min (g x) (q x c / h)) c = 0
+Submitted.lean:536:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g z
+in the target expression
+  (fun x => min (g x) (q x c / h)) z = 0
+
+case insert.refine_3.inr
+X : Type u_1
+inst✝ : PseudoMetricSpace X
+q : X → X → ℝ
+q0 : ∀ (x : X), q x x = 0
+qp : ∀ (x y : X), 0 ≤ q x y
+qd : ∀ (x y z : X), q x z - q y z ≤ dist x y ^ 2
+h : ℝ
+hh : 0 < h
+c : X
+B : Finset X
+hc : c ∉ B
+g : X → ℝ
+hb : ∀ (x : X), 0 ≤ g x ∧ g x ≤ h
+hd : ∀ (x y : X), g x - g y ≤ dist x y ^ 2 / h
+hz : ∀ z ∈ B, g z = 0
+hl : ∀ (x : X), ∀ t ≤ h, (∀ z ∈ B, t * h ≤ q x z) → t ≤ g x
+z : X
+hzc : z ∈ insert c B
+hmem : z ∈ B
+⊢ (fun x => min (g x) (q x c / h)) z = 0
+[exit 1]

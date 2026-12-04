@@ -1,0 +1,51 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:204:56: error: Application type mismatch: The argument
+  ha
+has type
+  a ∈ insert b H
+but is expected to have type
+  a ∈ H
+in the application
+  hHT ha
+Submitted.lean:330:47: error: Invalid argument name `hU` for function `mass_pos`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `J`: h̵U̵J̲
+  • `U`: h̵U
+  • `R`: h̵U̵R̲
+  • `w`: h̵U̵w̲
+  • `hw`: hU̵w̲
+  • `j`: h̵U̵j̲
+  • `hj`: hU̵j̲
+  • `hr`: hU̵r̲
+Submitted.lean:319:49: error: unsolved goals
+I J : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+U : Finset J
+B C : J → Finset I
+w : J → ℝ
+hw : ∀ j ∈ U, 0 < w j
+hne : ∀ j ∈ U, (B j).Nonempty
+hBC : ∀ j ∈ U, B j ⊆ C j
+hcert : ∀ j ∈ U, ∀ (y : I → Bool), (∀ i ∈ C j, y i = flip x (B j) i) → f y ≠ f x
+refl : ∀ j ∈ U, clash B C j j
+H : Finset J
+hHU : H ⊆ U
+hfree : ∀ j ∈ H, ∀ h ∈ H, j ≠ h → ¬clash B C j h
+hthin : ∑ j ∈ U, w j / mass U (clash B C) w j ≤ ↑H.card
+z : I → Bool
+col : f z = f x
+hcard : H.card ≤ (forward f x z).card
+bound : ∑ j ∈ U, w j / mass U (clash B C) w j ≤ ↑(forward f x z).card
+⊢ ∃ z,
+    f z = f x ∧
+      ∑ j ∈ U, w j / mass U (clash B C) w j ≤ ↑(forward f x z).card ∧
+        (∑ j ∈ U, w j) ^ 2 ≤ ↑(forward f x z).card * ∑ j ∈ U, w j * mass U (clash B C) w j
+[exit 1]

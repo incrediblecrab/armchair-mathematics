@@ -1,0 +1,3 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `garding_binary_factorization` compiled without `sorry`: for every homogeneous \(p\) of degree \(d\) and complex vectors \(y,b\) with \(p(y)\ne0\), there is a multiset \(S\) of cardinality \(d\) such that \(p(zy+vb)=p(y)\prod_{a\in S}(z-va)\) for all complex \(z,v\), including \(v=0\).
+
+Dividing by \(p(y)\) supplies the monic factorization required by `garding_halfPlane_transport`. The next step is to combine the lemmas to prove change of hyperbolicity direction on the connected component of \(\{y:p(y)\ne0\}\) containing \(e\). That would advance the reduction to stable polynomials, but even for homogeneous multiaffine stable inputs, no general pencil or counterexample was established.

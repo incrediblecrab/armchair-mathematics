@@ -94,3 +94,15 @@ theorem orbitQuery_cutoff {I : Type} [Fintype I]
     (lt_of_lt_of_le hpos (Finset.single_le_sum hnon hfc))
 
 end Problem
+
+-- from e04/library/l00
+namespace Problem
+
+theorem seven_cycle_budget_contra (p q u v : ℝ)
+    (hs : 18 * p ≤ 2) (hp : 18 * (1 - q) ≤ 2)
+    (hss : 4 * (q - p) + 15 * (u - p) ≤ 4 * (1 - p))
+    (hps : 2 * (q - p) + 15 * (q - v) ≤ 4 * q)
+    (hsss : 6 * (v - u) ≤ 4 * (1 - u)) : False := by
+  linarith only [hs, hp, hss, hps, hsss]
+
+end Problem
