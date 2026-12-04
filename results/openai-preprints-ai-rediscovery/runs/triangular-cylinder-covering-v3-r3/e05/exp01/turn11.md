@@ -1,0 +1,33 @@
+```lean
+#check Measure.euclideanHausdorffMeasure
+#check Measure.euclideanHausdorffMeasure_eq_volume
+#check Measure.euclideanHausdorffMeasure_finrank
+#check Isometry.measureHausdorffMeasure_image
+#check Isometry.hausdorffMeasure_image
+#check Isometry.euclideanHausdorffMeasure_image
+#check Measure.euclideanHausdorffMeasure_image
+#check Measure.hausdorffMeasure_image
+#check EuclideanSpace.volume_preserving_measurableEquiv
+#check EuclideanSpace.volume_preserving_measurableEquivWithLp
+#check PiLp.volume_preserving_toLp
+#check MeasurePreserving.measure_image
+#check MeasurePreserving.measure_image_emb
+#check LinearIsometry.measurePreserving
+#check LinearIsometryEquiv.measurePreserving
+#check OrthonormalBasis.equivFun
+#check EuclideanSpace.basisFun
+#check OrthonormalBasis.mk
+#check Orthonormal.linearIsometry
+#check Orthonormal.linearIsometryEquiv
+#check Basis.toOrthonormalBasis
+#check Submodule.exists_orthonormalBasis
+#check EuclideanSpace.finTwoArrow
+#check EuclideanSpace.proj
+#check EuclideanSpace.single
+#check EuclideanSpace.inner_single_left
+#check EuclideanSpace.inner_single_right
+#check Orthonormal.of_isOrtho
+#check Matrix.toEuclideanLin
+#check Matrix.toLpLin
+#check MeasureTheory.Measure.addHaar_image_linearMap
+```

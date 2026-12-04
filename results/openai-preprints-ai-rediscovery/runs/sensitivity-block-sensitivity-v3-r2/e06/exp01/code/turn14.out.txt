@@ -1,0 +1,29 @@
+Submitted.lean:232:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.FCFace.reversed_cross`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:300:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  ↑(Fintype.card (I → Bool)) * 4 + 4 * ∑ i, p i ≤
+    8 * (∑ x, cross f i x + ∑ x, cross f j x + ∑ x, cross f k x + ∑ x, cross f l x)
+but is expected to have type
+  4 * Fintype.card (I → Bool) + 4 * ∑ x, p x ≤
+    8 * (∑ x, cross f i x + ∑ x, cross f j x + ∑ x, cross f k x + ∑ x, cross f l x)
+Submitted.lean:304:46: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+he : ∀ (i : I), cross f i x = if f (flip x {i}) ≠ f x then 1 else 0
+⊢ (∑ x_1, if f (flip x {x_1}) = f x then 0 else 1) = {x_1 | ¬f (flip x {x_1}) = f x}.card
+Submitted.lean:309:27: warning: This simp argument is unused:
+  Finset.sum_boole
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he, sensitivityAt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

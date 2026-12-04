@@ -1,0 +1,113 @@
+Submitted.lean:90:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:402:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:783:4: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.withDensity_apply`
+Submitted.lean:779:79: error: unsolved goals
+E : Type u_1
+inst✝¹ : MeasurableSpace E
+μ : Measure E
+inst✝ : SFinite μ
+u : Space
+chart : E × ℝ ≃ᵐ Space
+hc : MeasurePreserving (⇑chart) (μ.prod volume) volume
+plane : E → Space
+hp : Measurable plane
+hproj : ∀ (p : E) (t : ℝ), projection u (chart (p, t)) = plane p
+ρ : Space → ℝ≥0∞
+hρ : Measurable ρ
+hline : ∀ (p : E), ∫⁻ (t : ℝ), ρ (chart (p, t)) ≤ 1
+hm : Measurable (projection u)
+s : Set Space
+hs : MeasurableSet s
+⊢ (volume.withDensity ρ) (projection u ⁻¹' s) ≤ μ (plane ⁻¹' s)
+MeasureTheory.Measure.euclideanHausdorffMeasure_def.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] (d : ℕ) : μHE[d] = volume.addHaarScalarFactor μH[↑d] • μH[↑d]
+MeasureTheory.Measure.hausdorffMeasure.{u_2} {X : Type u_2} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℝ) : Measure X
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Submitted.lean:815:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_apply`
+Submitted.lean:816:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq`
+Submitted.lean:817:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquiv`
+Submitted.lean:818:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquivToLp`
+MeasureTheory.volume_preserving_piFinSuccAbove.{u} {n : ℕ} (α : Fin (n + 1) → Type u)
+  [(i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+MeasureTheory.measurePreserving_piFinSuccAbove.{u} {n : ℕ} {α : Fin (n + 1) → Type u}
+  {m : (i : Fin (n + 1)) → MeasurableSpace (α i)} (μ : (i : Fin (n + 1)) → Measure (α i))
+  [∀ (i : Fin (n + 1)), SigmaFinite (μ i)] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) (Measure.pi μ)
+    ((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))
+MeasurableEquiv.piFinSuccAbove.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8) [(i : Fin (n + 1)) → MeasurableSpace (α i)]
+  (i : Fin (n + 1)) : ((j : Fin (n + 1)) → α j) ≃ᵐ α i × ((j : Fin n) → α (i.succAbove j))
+Submodule.orthogonalProjectionOnto.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E →L[𝕜] ↥K
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+Try this:
+  [apply] exact Isometry.euclideanHausdorffMeasure_image hf s
+[exit 1]

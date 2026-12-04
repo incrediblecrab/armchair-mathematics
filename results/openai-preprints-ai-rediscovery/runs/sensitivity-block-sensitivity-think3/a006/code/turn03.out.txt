@@ -1,0 +1,115 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:231:18: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [loss]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:12: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:294:43: error: `simp` made no progress
+Submitted.lean:364:49: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+g : Finset I → Bool
+S V : Finset I
+hs : S.card = 3
+hz : g ∅ = false
+hl : ∀ a ∈ S, g {a} = true
+hw : Budget g
+hv : ∀ j ∈ V, j ∉ S
+hp : ∀ j ∈ V, 1 ≤ (loss g S j).card
+hn : 7 < V.card
+total : ∑ j ∈ V, (loss g S j).card ≤ 9
+low : V.card ≤ ∑ j ∈ V, (loss g S j).card
+pair : ∀ a ∈ S, ∀ b ∈ S, a ≠ b → g {a, b} = true
+top : g S = true
+sub : {j ∈ V | j ∈ up g S} ⊆ up g S
+hb : 2 * (up g S).card + 3 * (down g S).card ≤ 9
+⊢ (V ∩ up g S).card = {j ∈ V | j ∈ up g S}.card
+Submitted.lean:378:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  0 ≤ c ≤ 4
+  0 ≤ b ≤ 9
+  a ≥ 8
+  a - b ≤ 0
+  2*a - b - d ≤ 0
+where
+ a := ↑V.card
+ b := ↑(∑ j ∈ V, (loss g S j).card)
+ c := ↑(∑ j ∈ V, if j ∈ up g S then 1 else 0)
+ d := ↑(V ∩ up g S).card
+Submitted.lean:364:58: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:380:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.ThreeSingletonCut.representatives`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:503:60: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+g : Finset I → Bool
+S : Finset I
+hs : S.card = 3
+hz : g ∅ = false
+hS : ∀ (i : I), i ∈ S ↔ g {i} = true
+hw : ∀ (X : Finset I), 2 * (up g X).card + 3 * (down g X).card ≤ if g X = true then 9 else 6
+E : Finset (Finset I) := {B ∈ Finset.powersetCard 2 (Finset.univ \ S) | g B = true}
+V : Finset I := E.biUnion id
+spec : ∀ (B : Finset I), B ∈ E ↔ B ⊆ Finset.univ \ S ∧ B.card = 2 ∧ g B = true
+vspec : ∀ (i : I), i ∈ V ↔ ∃ B ∈ E, i ∈ B
+hv : ∀ i ∈ V, i ∉ S
+deg : ∀ i ∈ V, {B ∈ E | i ∈ B}.card ≤ (loss g S i).card
+hl : ∀ a ∈ S, g {a} = true
+hV : V.card ≤ 7
+two : ∀ B ∈ E, {i ∈ V | i ∈ B}.card = 2
+⊢ ∑ B ∈ E, {i ∈ V | i ∈ B}.card = ∑ x ∈ E, (V ∩ x).card
+Submitted.lean:504:14: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:506:24: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

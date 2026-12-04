@@ -1,0 +1,708 @@
+Submitted.lean:579:30: error: overloaded, errors 
+  579:33 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.24 R
+  
+  579:33 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.25 R
+Submitted.lean:580:33: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.29[X]
+  
+  MvPolynomial.X : ?m.30 → MvPolynomial ?m.30 ?m.29
+Submitted.lean:580:43: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C Polynomial.X : R[X][X]
+  
+  MvPolynomial.C Polynomial.X : MvPolynomial ?m.38 R[X]
+Submitted.lean:588:13: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:588:13: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.153 →ₐ[?m.152] ?m.154) (b : ?m.154) (hf : ∀ (a : ?m.153), Commute (f a) b)
+    (p : ?m.153[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.154 → ?m.153) (P : MvPolynomial ?m.154 ?m.152),
+    (MvPolynomial.eval₂AlgHom ?m.152 g) P = (eval₂Hom (algebraMap ?m.152 ?m.153) g) P
+Submitted.lean:589:35: error: overloaded, errors 
+  589:38 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.163 R
+  
+  589:38 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.164 R
+Submitted.lean:590:17: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:590:17: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.166 →ₐ[?m.165] ?m.167) (b : ?m.167) (hf : ∀ (a : ?m.166), Commute (f a) b)
+    (p : ?m.166[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.167 → ?m.166) (P : MvPolynomial ?m.167 ?m.165),
+    (MvPolynomial.eval₂AlgHom ?m.165 g) P = (eval₂Hom (algebraMap ?m.165 ?m.166) g) P
+Submitted.lean:589:46: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+c : R →ₐ[ℂ] R[X] := CAlgHom
+d : R[X] →ₐ[ℂ] R[X][X] := CAlgHom
+F : R[X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom (d.comp c) Polynomial.X ⋯
+w : R[X][X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom F (Polynomial.C Polynomial.X) ⋯
+wc : ∀ (p : R[X]), w (Polynomial.C p) = F p
+r : R
+⊢ Polynomial.C (Polynomial.C r) = sorry ()
+Submitted.lean:591:40: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.173[X]
+  
+  MvPolynomial.X : ?m.174 → MvPolynomial ?m.174 ?m.173
+Submitted.lean:592:17: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:592:17: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.182 →ₐ[?m.181] ?m.183) (b : ?m.183) (hf : ∀ (a : ?m.182), Commute (f a) b)
+    (p : ?m.182[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.183 → ?m.182) (P : MvPolynomial ?m.183 ?m.181),
+    (MvPolynomial.eval₂AlgHom ?m.181 g) P = (eval₂Hom (algebraMap ?m.181 ?m.182) g) P
+Submitted.lean:591:45: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+c : R →ₐ[ℂ] R[X] := CAlgHom
+d : R[X] →ₐ[ℂ] R[X][X] := CAlgHom
+F : R[X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom (d.comp c) Polynomial.X ⋯
+w : R[X][X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom F (Polynomial.C Polynomial.X) ⋯
+wc : ∀ (p : R[X]), w (Polynomial.C p) = F p
+wcc : ∀ (r : R), w (Polynomial.C (Polynomial.C r)) = sorry
+⊢ Polynomial.X = sorry ()
+Submitted.lean:593:18: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C Polynomial.X : R[X][X]
+  
+  MvPolynomial.C Polynomial.X : MvPolynomial ?m.186 R[X]
+Submitted.lean:594:13: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:594:13: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.198 →ₐ[?m.197] ?m.199) (b : ?m.199) (hf : ∀ (a : ?m.198), Commute (f a) b)
+    (p : ?m.198[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.199 → ?m.198) (P : MvPolynomial ?m.199 ?m.197),
+    (MvPolynomial.eval₂AlgHom ?m.197 g) P = (eval₂Hom (algebraMap ?m.197 ?m.198) g) P
+Submitted.lean:593:42: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+c : R →ₐ[ℂ] R[X] := CAlgHom
+d : R[X] →ₐ[ℂ] R[X][X] := CAlgHom
+F : R[X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom (d.comp c) Polynomial.X ⋯
+w : R[X][X] →ₐ[ℂ] R[X][X] := Polynomial.eval₂AlgHom F (Polynomial.C Polynomial.X) ⋯
+wc : ∀ (p : R[X]), w (Polynomial.C p) = F p
+wcc : ∀ (r : R), w (Polynomial.C (Polynomial.C r)) = sorry
+wcx : w (Polynomial.C Polynomial.X) = sorry
+⊢ Polynomial.C Polynomial.X = sorry ()
+Submitted.lean:600:33: error: overloaded, errors 
+  600:36 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.266 R
+  
+  600:36 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C r : R[X]
+    
+    MvPolynomial.C r : MvPolynomial ?m.267 R
+Submitted.lean:602:46: error: overloaded, errors 
+  602:48 Ambiguous term
+    X
+  Possible interpretations:
+    Polynomial.X : ?m.275[X]
+    
+    MvPolynomial.X : ?m.276 → MvPolynomial ?m.276 ?m.275
+  
+  602:48 Ambiguous term
+    X
+  Possible interpretations:
+    Polynomial.X : ?m.276[X]
+    
+    MvPolynomial.X : ?m.277 → MvPolynomial ?m.277 ?m.276
+Submitted.lean:604:23: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.278[X]
+  
+  MvPolynomial.X : ?m.279 → MvPolynomial ?m.279 ?m.278
+Submitted.lean:611:26: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (T b) : B[X]
+  
+  MvPolynomial.C (T b) : MvPolynomial ?m.21 B
+Submitted.lean:611:43: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.30[X]
+  
+  MvPolynomial.X : ?m.31 → MvPolynomial ?m.31 ?m.30
+Submitted.lean:615:51: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (u b) : B[X]
+  
+  MvPolynomial.C (u b) : MvPolynomial ?m.97 B
+Submitted.lean:616:16: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:616:16: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.108 →ₐ[?m.107] ?m.109) (b : ?m.109) (hf : ∀ (a : ?m.108), Commute (f a) b)
+    (p : ?m.108[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.109 → ?m.108) (P : MvPolynomial ?m.109 ?m.107),
+    (MvPolynomial.eval₂AlgHom ?m.107 g) P = (eval₂Hom (algebraMap ?m.107 ?m.108) g) P
+Submitted.lean:615:62: error: unsolved goals
+B : Type
+inst✝¹ : CommRing B
+inst✝ : Algebra ℂ B
+T : B ≃ₐ[ℂ] B
+lift : (B →ₐ[ℂ] B) → B[X] →ₐ[ℂ] B[X] := fun u => Polynomial.eval₂AlgHom (CAlgHom.comp u) Polynomial.X ⋯
+u : B →ₐ[ℂ] B
+b : B
+⊢ Polynomial.C (u b) = sorry ()
+Submitted.lean:617:39: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.116[X]
+  
+  MvPolynomial.X : ?m.117 → MvPolynomial ?m.117 ?m.116
+Submitted.lean:618:16: warning: `MvPolynomial.eval₂AlgHom_apply` has been deprecated: Use `MvPolynomial.aeval_def` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (f : σ → S₁) (p : MvPolynomial σ R), (MvPolynomial.aeval f) p = MvPolynomial.eval₂ (algebraMap R S₁) f p
+instead of
+  ∀ {R : Type u} {S₁ : Type v} {σ : Type u_1} [inst : CommSemiring R] [inst_1 : CommSemiring S₁] [inst_2 : Algebra R S₁]
+    (g : σ → S₁) (P : MvPolynomial σ R), (MvPolynomial.eval₂AlgHom R g) P = (eval₂Hom (algebraMap R S₁) g) P
+Submitted.lean:618:16: error: Ambiguous term
+  eval₂AlgHom_apply
+Possible interpretations:
+  Polynomial.eval₂AlgHom_apply : ∀ (f : ?m.126 →ₐ[?m.125] ?m.127) (b : ?m.127) (hf : ∀ (a : ?m.126), Commute (f a) b)
+    (p : ?m.126[X]), (Polynomial.eval₂AlgHom f b hf) p = Polynomial.eval₂ (↑f) b p
+  
+  MvPolynomial.eval₂AlgHom_apply : ∀ (g : ?m.127 → ?m.126) (P : MvPolynomial ?m.127 ?m.125),
+    (MvPolynomial.eval₂AlgHom ?m.125 g) P = (eval₂Hom (algebraMap ?m.125 ?m.126) g) P
+Submitted.lean:617:44: error: unsolved goals
+B : Type
+inst✝¹ : CommRing B
+inst✝ : Algebra ℂ B
+T : B ≃ₐ[ℂ] B
+lift : (B →ₐ[ℂ] B) → B[X] →ₐ[ℂ] B[X] := fun u => Polynomial.eval₂AlgHom (CAlgHom.comp u) Polynomial.X ⋯
+lc : ∀ (u : B →ₐ[ℂ] B) (b : B), (lift u) (Polynomial.C b) = sorry
+u : B →ₐ[ℂ] B
+⊢ Polynomial.X = sorry ()
+Submitted.lean:624:60: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C b : B[X]
+  
+  MvPolynomial.C b : MvPolynomial ?m.230 B
+Submitted.lean:626:56: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.263[X]
+  
+  MvPolynomial.X : ?m.264 → MvPolynomial ?m.264 ?m.263
+Submitted.lean:635:20: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a' : R[X]
+  
+  MvPolynomial.C a' : MvPolynomial ?m.16 R
+Submitted.lean:636:20: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C f' : R[X]
+  
+  MvPolynomial.C f' : MvPolynomial ?m.26 R
+Submitted.lean:636:27: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.30[X]
+  
+  MvPolynomial.X : ?m.31 → MvPolynomial ?m.31 ?m.30
+Submitted.lean:636:31: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a' : R[X]
+  
+  MvPolynomial.C a' : MvPolynomial ?m.35 R
+Submitted.lean:638:9: error: overloaded, errors 
+  638:12 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.67 R
+  
+  638:12 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.68 R
+Submitted.lean:638:47: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.63[X]
+  
+  MvPolynomial.X : ?m.64 → MvPolynomial ?m.64 ?m.63
+Submitted.lean:642:49: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C q : R[X][X]
+  
+  MvPolynomial.C q : MvPolynomial ?m.142 R[X]
+Submitted.lean:644:43: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.163[X]
+  
+  MvPolynomial.X : ?m.164 → MvPolynomial ?m.164 ?m.163
+Submitted.lean:644:47: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C p : R[X][X]
+  
+  MvPolynomial.C p : MvPolynomial ?m.168 R[X]
+Submitted.lean:645:36: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.186[X]
+  
+  MvPolynomial.X : ?m.187 → MvPolynomial ?m.187 ?m.186
+Submitted.lean:645:40: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C p : R[X][X]
+  
+  MvPolynomial.C p : MvPolynomial ?m.191 R[X]
+Submitted.lean:646:34: error: Ambiguous term
+  aeval_X
+Possible interpretations:
+  Polynomial.aeval_X : ∀ (x : ?m.207), (Polynomial.aeval x) Polynomial.X = x
+  
+  MvPolynomial.aeval_X : ∀ (f : ?m.208 → ?m.207) (s : ?m.208), (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+Submitted.lean:647:18: error: overloaded, errors 
+  647:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.218 R
+  
+  647:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.219 R
+Submitted.lean:648:6: error: overloaded, errors 
+  648:9 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.218 R
+  
+  648:9 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.219 R
+Submitted.lean:648:16: error: overloaded, errors 
+  648:19 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a : R[X]
+    
+    MvPolynomial.C a : MvPolynomial ?m.219 R
+  
+  648:19 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a : R[X]
+    
+    MvPolynomial.C a : MvPolynomial ?m.220 R
+Submitted.lean:648:26: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.216[X]
+  
+  MvPolynomial.X : ?m.217 → MvPolynomial ?m.217 ?m.216
+Submitted.lean:650:26: error: overloaded, errors 
+  650:29 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.238 R
+  
+  650:29 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.239 R
+Submitted.lean:650:36: error: overloaded, errors 
+  650:39 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a : R[X]
+    
+    MvPolynomial.C a : MvPolynomial ?m.239 R
+  
+  650:39 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a : R[X]
+    
+    MvPolynomial.C a : MvPolynomial ?m.240 R
+Submitted.lean:650:46: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.236[X]
+  
+  MvPolynomial.X : ?m.237 → MvPolynomial ?m.237 ?m.236
+Submitted.lean:651:7: error: overloaded, errors 
+  651:10 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.252 R
+  
+  651:10 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.253 R
+Submitted.lean:651:18: error: overloaded, errors 
+  651:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a' : R[X]
+    
+    MvPolynomial.C a' : MvPolynomial ?m.253 R
+  
+  651:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a' : R[X]
+    
+    MvPolynomial.C a' : MvPolynomial ?m.254 R
+Submitted.lean:651:29: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.250[X]
+  
+  MvPolynomial.X : ?m.251 → MvPolynomial ?m.251 ?m.250
+Submitted.lean:651:34: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C Polynomial.X : R[X][X]
+  
+  MvPolynomial.C Polynomial.X : MvPolynomial ?m.255 R[X]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:651:58: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+a f a' f' : R
+h : R[X]
+T : R[X] ≃ₐ[ℂ] R[X]
+ha : T (Polynomial.C a) = sorry
+hf : T (Polynomial.C f) = sorry + sorry + sorry * h
+W : R[X][X] ≃ₐ[ℂ] R[X][X]
+wcc : ∀ (r : R), W (Polynomial.C (Polynomial.C r)) = sorry
+wcx : W (Polynomial.C Polynomial.X) = sorry
+wx : W Polynomial.X = sorry
+M : R[X][X] ≃ₐ[ℂ] R[X][X]
+mc : ∀ (b : R[X]), M (Polynomial.C b) = sorry
+mx : M Polynomial.X = sorry
+shift : R[X] → R[X][X] ≃ₐ[ℂ] R[X][X] := fun p => AlgEquiv.restrictScalars ℂ (algEquivAevalXAddC p)
+sc : ∀ (p q : R[X]), (shift p) (Polynomial.C q) = sorry
+sx : ∀ (p : R[X]), (shift p) Polynomial.X = sorry + sorry
+front : W sorry = sorry - sorry * sorry
+⊢ (shift h) (M sorry) - (shift h) (M sorry) ^ 2 = sorry * 2 - sorry ^ 2
+Submitted.lean:654:18: error: overloaded, errors 
+  654:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.285 R
+  
+  654:21 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.286 R
+Submitted.lean:654:29: error: overloaded, errors 
+  654:32 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a' : R[X]
+    
+    MvPolynomial.C a' : MvPolynomial ?m.286 R
+  
+  654:32 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C a' : R[X]
+    
+    MvPolynomial.C a' : MvPolynomial ?m.287 R
+Submitted.lean:654:40: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.283[X]
+  
+  MvPolynomial.X : ?m.284 → MvPolynomial ?m.284 ?m.283
+Submitted.lean:654:45: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C Polynomial.X : R[X][X]
+  
+  MvPolynomial.C Polynomial.X : MvPolynomial ?m.288 R[X]
+Submitted.lean:655:6: error: overloaded, errors 
+  655:9 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.311 R
+  
+  655:9 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f' : R[X]
+    
+    MvPolynomial.C f' : MvPolynomial ?m.312 R
+Submitted.lean:655:45: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.308[X]
+  
+  MvPolynomial.X : ?m.309 → MvPolynomial ?m.309 ?m.308
+Submitted.lean:655:50: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+a f a' f' : R
+h : R[X]
+T : R[X] ≃ₐ[ℂ] R[X]
+ha : T (Polynomial.C a) = sorry
+hf : T (Polynomial.C f) = sorry + sorry + sorry * h
+W : R[X][X] ≃ₐ[ℂ] R[X][X]
+wcc : ∀ (r : R), W (Polynomial.C (Polynomial.C r)) = sorry
+wcx : W (Polynomial.C Polynomial.X) = sorry
+wx : W Polynomial.X = sorry
+M : R[X][X] ≃ₐ[ℂ] R[X][X]
+mc : ∀ (b : R[X]), M (Polynomial.C b) = sorry
+mx : M Polynomial.X = sorry
+shift : R[X] → R[X][X] ≃ₐ[ℂ] R[X][X] := fun p => AlgEquiv.restrictScalars ℂ (algEquivAevalXAddC p)
+sc : ∀ (p q : R[X]), (shift p) (Polynomial.C q) = sorry
+sx : ∀ (p : R[X]), (shift p) Polynomial.X = sorry + sorry
+front : W sorry = sorry - sorry * sorry
+move : (shift h) (M (sorry - sorry * sorry)) = sorry - sorry * sorry + sorry
+⊢ W sorry - W sorry * W sorry + W sorry = sorry + sorry
+Submitted.lean:657:26: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C f' : R[X]
+  
+  MvPolynomial.C f' : MvPolynomial ?m.323 R
+Submitted.lean:657:33: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a' : R[X]
+  
+  MvPolynomial.C a' : MvPolynomial ?m.328 R
+Submitted.lean:657:40: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.332[X]
+  
+  MvPolynomial.X : ?m.333 → MvPolynomial ?m.333 ?m.332
+Submitted.lean:659:39: error: overloaded, errors 
+  659:42 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.406 R
+  
+  659:42 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C f : R[X]
+    
+    MvPolynomial.C f : MvPolynomial ?m.407 R
+Submitted.lean:659:81: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.402[X]
+  
+  MvPolynomial.X : ?m.403 → MvPolynomial ?m.403 ?m.402
+Submitted.lean:661:21: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C s : R[X][X]
+  
+  MvPolynomial.C s : MvPolynomial ?m.415 R[X]
+Submitted.lean:661:27: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.419[X]
+  
+  MvPolynomial.X : ?m.420 → MvPolynomial ?m.420 ?m.419
+Submitted.lean:661:32: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.427[X]
+  
+  MvPolynomial.X : ?m.428 → MvPolynomial ?m.428 ?m.427
+Submitted.lean:652:33: warning: This simp argument is unused:
+  mc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mx, hf, ha, map_add, sc, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:37: warning: This simp argument is unused:
+  mx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, hf, ha, map_add, sc, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:41: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, mx, ha, map_add, sc, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:45: warning: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, mx, hf, map_add, sc, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:49: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, mx, hf, ha, sc, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:58: warning: This simp argument is unused:
+  sc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, mx, hf, ha, map_add, sx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:652:62: warning: This simp argument is unused:
+  sx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, mc, mx, hf, ha, map_add, sc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:656:42: warning: This simp argument is unused:
+  wcc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_sub, map_mul, wcx, wx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:656:47: warning: This simp argument is unused:
+  wcx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_sub, map_mul, wcc, wx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:656:52: warning: This simp argument is unused:
+  wx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, map_sub, map_mul, wcc, wcx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

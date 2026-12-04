@@ -1,0 +1,153 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:230:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:230:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if e = p then ?m.117 else ?m.118
+in the target expression
+  (fun e => if e = p then !z e else z e) e = decide (e.1 = c)
+
+C : Type
+z : C × Bool → Bool
+p q : C × Bool
+c : C
+hc : ∀ (e : C × Bool), (fun e => if e = p then !z e else z e) e = decide (e.1 = c)
+d : C
+hd : ∀ (e : C × Bool), (fun e => if e = q then !z e else z e) e = decide (e.1 = d)
+hb : (!p.2) ≠ p.2
+j : C
+hj : j ≠ q.1
+e : C × Bool := (j, !p.2)
+ep : e ≠ p
+eq' : e ≠ q
+h₁ : (fun e => if e = p then !z e else z e) e = decide (e.1 = c)
+h₂ : (fun e => if e = q then !z e else z e) e = decide (e.1 = d)
+⊢ decide (j = c) = decide (j = d)
+Submitted.lean:243:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:243:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.183 = ?m.183 then ?m.185 else ?m.186
+in the target expression
+  (fun e => if e = p then !z e else z e) p = decide (p.1 = c)
+
+C : Type
+z : C × Bool → Bool
+p q : C × Bool
+c : C
+hc : ∀ (e : C × Bool), (fun e => if e = p then !z e else z e) e = decide (e.1 = c)
+hb : (!p.2) ≠ p.2
+hd : ∀ (e : C × Bool), (fun e => if e = q then !z e else z e) e = decide (e.1 = c)
+agree : ∀ (j : C), j ≠ q.1 → decide (j = c) = decide (j = c)
+hpq : ¬p = q
+h₁ : (fun e => if e = p then !z e else z e) p = decide (p.1 = c)
+h₂ : (fun e => if e = q then !z e else z e) p = decide (p.1 = c)
+⊢ False
+Submitted.lean:267:8: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  Fintype.decidableExistsFintype
+inferred
+  Classical.propDecidable (∃ r, Code fun e => flip x {↑k} (r, e))
+Submitted.lean:271:39: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  Fintype.decidableExistsFintype
+inferred
+  Classical.propDecidable (∃ r, Code fun e => x (r, e))
+Submitted.lean:281:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun k => (↑k).1) b
+in the target expression
+  Code fun e => if e = (↑b).2 then !x ((↑b).1, e) else x ((↑b).1, e)
+
+R C : Type
+inst✝¹ : Fintype R
+inst✝ : Fintype C
+x : R × C × Bool → Bool
+T : Finset (R × C × Bool) := exits readGrid x
+keep : ∀ (k : R × C × Bool) (r : R), r ≠ k.1 → (fun e => flip x {k} (r, e)) = fun e => x (r, e)
+cross : ∀ (k : ↥T), readGrid (flip x {↑k}) ≠ readGrid x
+hx : readGrid x = false
+repair : ∀ (k : ↥T), Code fun e => if e = (↑k).2 then !x ((↑k).1, e) else x ((↑k).1, e)
+a b : ↥T
+hab : (fun k => (↑k).1) a = (fun k => (↑k).1) b
+hb : Code fun e => if e = (↑b).2 then !x ((↑b).1, e) else x ((↑b).1, e)
+⊢ (↑a).2 = (↑b).2
+Submitted.lean:285:57: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  Fintype.decidableExistsFintype
+inferred
+  Classical.propDecidable (∃ r, Code fun e => x (r, e))
+Submitted.lean:291:52: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  Fintype.decidableExistsFintype
+inferred
+  Classical.propDecidable (∃ r, Code fun e => flip x {↑k} (r, e))
+Submitted.lean:381:10: error: Tactic `apply` failed: failed to assign synthesized instance
+
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+f : (I → Bool) → Bool
+B : A → Finset I
+hit : ∀ (a : A), f (flip (fun x => false) (B a)) ≠ f fun x => false
+u v : I → ℕ
+slot : (i : I) → { a // i ∈ B a } ↪ Fin (u i) × Fin (v i)
+s : ℕ
+budget : ∀ (x : I → Bool), ∑ i ∈ exits f x, max (u i) (2 * v i) ≤ s
+J : I → Type := fun i => Fin (u i) × Fin (v i) × Bool
+row : (Sigma J → Bool) → (i : I) → J i → Bool := fun z i p => z ⟨i, p⟩
+decode : (Sigma J → Bool) → I → Bool := fun z i => readGrid (row z i)
+g : (Sigma J → Bool) → Bool := fun z => f (decode z)
+loc : (i : I) → A → Option (Fin (u i) × Fin (v i)) := fun i a => if h : i ∈ B a then some ((slot i) ⟨a, h⟩) else none
+W : A → Finset (Sigma J) := fun a => {k | loc k.fst a = some (k.snd.1, k.snd.2.1)}
+zero : Sigma J → Bool := fun x => false
+base : decode zero = fun x => false
+mark : ∀ (a : A) (i : I) (p : J i), row (flip zero (W a)) i p = decide (loc i a = some (p.1, p.2.1))
+a : A
+i : I
+h : i ∈ B a
+⊢ readGrid (row (flip zero (W a)) i) = true
+Submitted.lean:397:40: error: unsolved goals
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+f : (I → Bool) → Bool
+B : A → Finset I
+hit : ∀ (a : A), f (flip (fun x => false) (B a)) ≠ f fun x => false
+u v : I → ℕ
+slot : (i : I) → { a // i ∈ B a } ↪ Fin (u i) × Fin (v i)
+s : ℕ
+budget : ∀ (x : I → Bool), ∑ i ∈ exits f x, max (u i) (2 * v i) ≤ s
+J : I → Type := fun i => Fin (u i) × Fin (v i) × Bool
+row : (Sigma J → Bool) → (i : I) → J i → Bool := fun z i p => z ⟨i, p⟩
+decode : (Sigma J → Bool) → I → Bool := fun z i => readGrid (row z i)
+g : (Sigma J → Bool) → Bool := fun z => f (decode z)
+loc : (i : I) → A → Option (Fin (u i) × Fin (v i)) := fun i a => if h : i ∈ B a then some ((slot i) ⟨a, h⟩) else none
+W : A → Finset (Sigma J) := fun a => {k | loc k.fst a = some (k.snd.1, k.snd.2.1)}
+zero : Sigma J → Bool := fun x => false
+base : decode zero = fun x => false
+mark : ∀ (a : A) (i : I) (p : J i), row (flip zero (W a)) i p = decide (loc i a = some (p.1, p.2.1))
+active : ∀ (a : A), decode (flip zero (W a)) = flip (fun x => false) (B a)
+hits : ∀ (a : A), g (flip zero (W a)) ≠ g zero
+a : A
+hh : ¬(W a).Nonempty
+he : W a = ∅
+hn : ¬g (flip zero ∅) = g zero
+⊢ False
+Submitted.lean:433:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:401:16: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he] at hn
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

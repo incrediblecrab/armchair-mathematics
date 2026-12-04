@@ -1,0 +1,15 @@
+MvPolynomial.coeff_pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ} (p : MvPolynomial σ R)
+  (m : σ →₀ ℕ) : ((pderiv i) p).coeff m = p.coeff (m + fun₀ | i => 1) * (↑(m i) + 1)
+MvPolynomial.pderiv_monomial.{u, v} {R : Type u} {σ : Type v} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {i : σ} :
+  (pderiv i) ((monomial s) a) = (monomial (s - fun₀ | i => 1)) (a * ↑(s i))
+MvPolynomial.coeff_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
+  (C a).coeff m = if 0 = m then a else 0
+Derivation.mk'.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] {A : Type u_2} [CommSemiring A] [Algebra R A]
+  {M : Type u_3} [AddCancelCommMonoid M] [Module R M] [Module A M] (D : A →ₗ[R] M)
+  (h : ∀ (a b : A), D (a * b) = a • D b + b • D a) : Derivation R A M
+Submitted.lean:600:7: error(lean.unknownIdentifier): Unknown constant `Derivation.IsLocallyNilpotent`
+MvPolynomial.mkDerivation.{u_1, u_2, u_3} {σ : Type u_1} (R : Type u_2) {A : Type u_3} [CommSemiring R]
+  [AddCommMonoid A] [Module R A] [Module (MvPolynomial σ R) A] [IsScalarTower R (MvPolynomial σ R) A] (f : σ → A) :
+  Derivation R (MvPolynomial σ R) A
+Submitted.lean:602:7: error(lean.unknownIdentifier): Unknown constant `Derivation.iterate_leibniz`
+[exit 1]

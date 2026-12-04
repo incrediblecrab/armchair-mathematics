@@ -1,0 +1,78 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:233:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:235:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:245:44: error: Type mismatch: After simplification, term
+  hc p
+ has type
+  z p = !decide (p.1 = c)
+but is expected to have type
+  ¬z p = decide (p.1 = c)
+Submitted.lean:247:22: error: Application type mismatch: The argument
+  Eq.symm h₂
+has type
+  decide (p.1 = c) = z p
+but is expected to have type
+  true = ?m.240
+in the application
+  Eq.trans h₁ (Eq.symm h₂)
+Submitted.lean:223:68: error: unsolved goals
+C : Type
+z : C × Bool → Bool
+p q : C × Bool
+c : C
+hc : ∀ (e : C × Bool), (fun e => if e = p then !z e else z e) e = decide (e.1 = c)
+hb : (!p.2) ≠ p.2
+hd : ∀ (e : C × Bool), (fun e => if e = q then !z e else z e) e = decide (e.1 = c)
+agree : ∀ (j : C), j ≠ q.1 → decide (j = c) = decide (j = c)
+hpq : ¬p = q
+h₁ : (!decide (z p = decide (p.1 = c))) = true
+h₂ : z p = decide (p.1 = c)
+⊢ False
+Submitted.lean:384:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  row (flip zero (W ?a)) ?i ?p
+in the target expression
+  (fun e => row (flip zero (W a)) i (((slot i) ⟨a, h⟩).1, e)) e = decide (e.1 = ((slot i) ⟨a, h⟩).2)
+
+I A : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype A
+f : (I → Bool) → Bool
+B : A → Finset I
+hit : ∀ (a : A), f (flip (fun x => false) (B a)) ≠ f fun x => false
+u v : I → ℕ
+slot : (i : I) → { a // i ∈ B a } ↪ Fin (u i) × Fin (v i)
+s : ℕ
+budget : ∀ (x : I → Bool), (∑ i ∈ exits f x, if x i = true then 2 * v i else u i) ≤ s
+J : I → Type := fun i => Fin (u i) × Fin (v i) × Bool
+row : (Sigma J → Bool) → (i : I) → J i → Bool := fun z i p => z ⟨i, p⟩
+decode : (Sigma J → Bool) → I → Bool := fun z i => readGrid (row z i)
+g : (Sigma J → Bool) → Bool := fun z => f (decode z)
+loc : (i : I) → A → Option (Fin (u i) × Fin (v i)) := fun i a => if h : i ∈ B a then some ((slot i) ⟨a, h⟩) else none
+W : A → Finset (Sigma J) := fun a => {k | loc k.fst a = some (k.snd.1, k.snd.2.1)}
+zero : Sigma J → Bool := fun x => false
+base : decode zero = fun x => false
+mark : ∀ (a : A) (i : I) (p : J i), row (flip zero (W a)) i p = decide (loc i a = some (p.1, p.2.1))
+a : A
+i : I
+h : i ∈ B a
+e : Fin (v i) × Bool
+⊢ (fun e => row (flip zero (W a)) i (((slot i) ⟨a, h⟩).1, e)) e = decide (e.1 = ((slot i) ⟨a, h⟩).2)
+Submitted.lean:435:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

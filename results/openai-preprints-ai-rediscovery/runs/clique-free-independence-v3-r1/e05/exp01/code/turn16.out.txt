@@ -1,0 +1,55 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:212:8: error: Function expected at
+  Sym2.eq_swap
+but this term has type
+  s(?m.66, ?m.67) = s(?m.67, ?m.66)
+
+Note: Expected a function because this term is being applied to the argument
+  q.2
+Submitted.lean:209:11: error: unsolved goals
+V A F : Type
+inst✝ : Field F
+f : A → F
+m : Sym2 V → F
+G : SimpleGraph V
+p q : Layer A F × V
+h : G.Adj p.2 q.2
+e : key f (m s(p.2, q.2)) p.1 = key f (m s(p.2, q.2)) q.1
+⊢ key f (m s(q.2, p.2)) q.1 = key f (m s(q.2, p.2)) p.1
+SimpleGraph.sum_degrees_eq_twice_card_edges.{u} {V : Type u} (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj] :
+  ∑ v, G.degree v = 2 * G.edgeFinset.card
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+SimpleGraph.CliqueFree.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) : Prop
+SimpleGraph.IsNClique.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) (s : Finset α) : Prop
+[exit 1]

@@ -1,0 +1,192 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:635:2: error: unsolved goals
+case mul_X
+ι : Type
+e y : ι → ℝ
+s : ℝ
+t : ℂ
+f : MvPolynomial ι ℝ
+i : ι
+hf :
+  (Polynomial.aeval t)
+      (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C ((y - s • e) i)) f) =
+    (Polynomial.aeval (t + ↑s))
+      (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (y i)) f)
+⊢ True ∨
+    (Polynomial.aeval (t + ↑s))
+        (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (y i)) f) =
+      0
+Submitted.lean:647:45: error: Function expected at
+  isOpen_ne
+but this term has type
+  IsOpen[?m.70] {y | y ≠ ?m.72}
+
+Note: Expected a function because this term is being applied to the argument
+  Q.continuous
+Submitted.lean:664:4: error: Type mismatch: After simplification, term
+  have this :=
+    lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf t.re rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => t.re ^ Nat.rawCast 1 * Nat.rawCast 1 = t.re ^ Nat.rawCast 1 * _a)
+                          (Eq.symm rfl)))
+                      (Eq.refl (t.re ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.sub_pf Mathlib.Tactic.Ring.Common.neg_zero
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_zero (t.re ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.atom_pf s rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => s ^ Nat.rawCast 1 * Nat.rawCast 1 = s ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (s ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.add_congr
+                    (Mathlib.Tactic.Ring.Common.atom_pf t.re rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => t.re ^ Nat.rawCast 1 * Nat.rawCast 1 = t.re ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (t.re ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.atom_pf s rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => s ^ Nat.rawCast 1 * Nat.rawCast 1 = s ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (s ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_lt (t.re ^ Nat.rawCast 1 * Nat.rawCast 1)
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add (s ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul t.re (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      (Mathlib.Tactic.Ring.Common.neg_add
+                        (Mathlib.Tactic.Ring.Common.neg_mul s (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1)))))
+                        Mathlib.Tactic.Ring.Common.neg_zero))
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_gt (t.re ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast)
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero s (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero t.re (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt hneg)
+            (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)));
+  this
+ has type
+  t.re < 0
+but is expected to have type
+  ‖↑t.re + ↑s‖ < s
+Submitted.lean:708:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hh
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:717:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [glueQ] at hv
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Try this:
+  [apply] abel_nf
+Submitted.lean:733:40: error: unsolved goals
+ι : Type
+n : ℕ
+p : MvPolynomial ι ℝ
+e x m : ι → ℝ
+L : (ι → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ
+hrep : ∀ (y : ι → ℝ), y ∈ hyperbolicityCone p e ↔ (L y).PosSemidef
+he : ∀ (w : Fin n → ℝ), w ≠ 0 → 0 < glueQ (L e) w
+hm : (L m).PosSemidef
+hm0 : L m ≠ 0
+s₀ : ℝ
+hsym : (L (x + s₀ • m)).IsSymm
+hbase : ∀ (w : Fin n → ℝ), w ≠ 0 → 0 < glueQ (L (x + s₀ • m)) w
+a b : ℝ
+ha : a ≠ 0
+hgraph : ∀ (s : ℝ), (Polynomial.aeval 0) (linePolynomial p e (x + s • m)) = ↑(b + s * a)
+A : Matrix (Fin n) (Fin n) ℝ := L m
+B : Matrix (Fin n) (Fin n) ℝ := L (x + s₀ • m)
+S : Set (Fin n → ℝ) := Metric.sphere 0 1
+R : (Fin n → ℝ) → ℝ := fun w => glueQ A w / glueQ B w
+hB : ∀ (w : Fin n → ℝ), w ≠ 0 → 0 < glueQ B w
+hscale : ∀ (M : Matrix (Fin n) (Fin n) ℝ) (c : ℝ) (w : Fin n → ℝ), glueQ M (c • w) = c ^ 2 * glueQ M w
+hunit : ∀ (w : Fin n → ℝ), w ≠ 0 → ‖w‖⁻¹ • w ∈ S
+hne : ∀ w ∈ S, w ≠ 0
+hc : ∀ (M : Matrix (Fin n) (Fin n) ℝ), Continuous (glueQ M)
+hRc : ContinuousOn R S
+v : Fin n → ℝ
+hv : 0 < glueQ (L m) v
+hv0 : v ≠ 0
+u : Fin n → ℝ
+hu : u ∈ Metric.sphere 0 1
+hmax : IsMaxOn R (Metric.sphere 0 1) u
+hu0 : u ≠ 0
+hle : ∀ (w : Fin n → ℝ), w ≠ 0 → R w ≤ R u
+hru : 0 < R u
+hAu : glueQ A u = R u * glueQ B u
+s : ℝ := s₀ - (R u)⁻¹
+y : ι → ℝ := x + s • m
+⊢ L x + L (s₀ • m + -1 • (R u)⁻¹ • m) = L x + (s₀ • L m + -1 • (R u)⁻¹ • L m)
+Submitted.lean:774:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]

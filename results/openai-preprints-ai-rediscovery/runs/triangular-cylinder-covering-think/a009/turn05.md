@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. No convex body and covering family with a verified strict deficit was found.
+
+Lean verified `integer_wall_menu_exact_cover`: for a bounded polytope and a cylinder menu described on it by finite unions of strict integer linear inequality systems, coverage is equivalent to coverage of finitely many rational probes. The probes are intersections of three independent walls at integer levels within the supplied bounds; the wall list must include the coordinate forms.
+
+Lean also verified `finite_cross_price_test` and `notP_of_cross_checked_panels`. For spanning panel normals \(n_i\), the bound \(A^2\|v\|^2\le(\sum_i|n_i\cdot v|)^2\) holds for every \(v\) if it holds at every \(n_i\times n_j\). For mutually strictly exposed compact panels in \(K\), if each front-facing panel projects to area at least \(n_i\cdot u\) and the unit shadows are finite, this certifies \(A_{\min}(K)\ge A/2\). An actual cover costing strictly less than \(A/4\) would therefore refute `P`.
+
+The projected-triangle area block did not compile: the planar slice description and its measurability and fiber proofs failed. It also assumed the orthonormal chart area law. The main gap is the witness, not that formalization. The next step is to fix a rational polytope and a menu on spanning axes, compute a panel lower bound \(A\), and search for a subfamily hitting **every** rational probe at cost below \(A/4\).

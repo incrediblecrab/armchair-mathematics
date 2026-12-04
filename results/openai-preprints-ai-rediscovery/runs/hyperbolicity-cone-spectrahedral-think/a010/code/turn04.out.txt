@@ -1,0 +1,79 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:707:4: error: Type mismatch: After simplification, term
+  Continuous.add hp hq
+ has type
+  @Continuous ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun s => (markedValue e (y s) (w s)) p) + fun s => (markedValue e (y s) (w s)) q)
+but is expected to have type
+  @Continuous ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun s =>
+    (markedValue e (y s) (w s)) p + (markedValue e (y s) (w s)) q
+Submitted.lean:713:4: error: Type mismatch: After simplification, term
+  Continuous.mul hp hx
+ has type
+  @Continuous ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun s => (markedValue e (y s) (w s)) p) * fun s => (markedValue e (y s) (w s)) (MvPolynomial.X i))
+but is expected to have type
+  @Continuous ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun s =>
+    (markedValue e (y s) (w s)) p * (markedValue e (y s) (w s)) (MvPolynomial.X i)
+Submitted.lean:718:18: error: unsolved goals
+case add
+t : ℂ
+p q : Polynomial ℝ
+hp : (Polynomial.aeval (star t)) p = star ((Polynomial.aeval t) p)
+hq : (Polynomial.aeval (star t)) q = star ((Polynomial.aeval t) q)
+⊢ (Polynomial.aeval ((starRingEnd ℂ) t)) p + (Polynomial.aeval ((starRingEnd ℂ) t)) q =
+    (starRingEnd ℂ) ((Polynomial.aeval t) p) + (starRingEnd ℂ) ((Polynomial.aeval t) q)
+Submitted.lean:721:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:718:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:718:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:752:28: error: Type mismatch: After simplification, term
+  hseed
+ has type
+  @LT.lt ℝ Real.instLT 0 ((markedRatio a b e 0 Complex.I).im * (markedRatio c d e 0 Complex.I).im)
+but is expected to have type
+  @LT.lt ℝ Real.instLT 0 ((markedRatio a b e (fun i => 0) Complex.I).im * (markedRatio c d e (fun i => 0) Complex.I).im)
+[exit 1]

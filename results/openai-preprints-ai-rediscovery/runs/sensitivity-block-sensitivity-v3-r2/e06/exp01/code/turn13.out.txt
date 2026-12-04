@@ -1,0 +1,104 @@
+Submitted.lean:202:2: error: unsolved goals
+case pos
+I : Type
+i : I
+x : I → Bool
+j t : I
+ha : t = i
+hb : t = j
+⊢ (if i = j then !x i else x i) = !if i = j then x i else !x i
+
+case neg
+I : Type
+i : I
+x : I → Bool
+j t : I
+ha : t = i
+hb : ¬t = j
+⊢ (if i = j then !x i else x i) = !if i = j then x i else !x i
+
+case pos
+I : Type
+i : I
+x : I → Bool
+j t : I
+ha : ¬t = i
+hb : t = j
+⊢ (if j = i then x j else !x j) = !if j = i then !x j else x j
+Submitted.lean:231:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.FCFace.reversed_cross`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:247:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  walk i j k l (!false) b c d x
+in the target expression
+  (f (walk i j k l false b c d x) != f (walk i j k l true b c d x)).toNat = cross f i (W false b c d x)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+i j k l : I
+L : (I → Bool) → Face := label f i j k l
+W : Bool → Bool → Bool → Bool → (I → Bool) → I → Bool := walk i j k l
+x : I → Bool
+b c d : Bool
+⊢ (f (walk i j k l false b c d x) != f (walk i j k l true b c d x)).toNat = cross f i (W false b c d x)
+Submitted.lean:252:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  walk i j k l a (!false) c d x
+in the target expression
+  (f (walk i j k l a false c d x) != f (walk i j k l a true c d x)).toNat = cross f j (W a false c d x)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+i j k l : I
+L : (I → Bool) → Face := label f i j k l
+W : Bool → Bool → Bool → Bool → (I → Bool) → I → Bool := walk i j k l
+ea : ∀ (x : I → Bool) (b c d : Bool), (L x false b c d != L x true b c d).toNat = cross f i (W false b c d x)
+x : I → Bool
+a c d : Bool
+⊢ (f (walk i j k l a false c d x) != f (walk i j k l a true c d x)).toNat = cross f j (W a false c d x)
+Submitted.lean:257:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  walk i j k l a b (!false) d x
+in the target expression
+  (f (walk i j k l a b false d x) != f (walk i j k l a b true d x)).toNat = cross f k (W a b false d x)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+i j k l : I
+L : (I → Bool) → Face := label f i j k l
+W : Bool → Bool → Bool → Bool → (I → Bool) → I → Bool := walk i j k l
+ea : ∀ (x : I → Bool) (b c d : Bool), (L x false b c d != L x true b c d).toNat = cross f i (W false b c d x)
+eb : ∀ (x : I → Bool) (a c d : Bool), (L x a false c d != L x a true c d).toNat = cross f j (W a false c d x)
+x : I → Bool
+a b d : Bool
+⊢ (f (walk i j k l a b false d x) != f (walk i j k l a b true d x)).toNat = cross f k (W a b false d x)
+Submitted.lean:262:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  walk i j k l a b c (!false) x
+in the target expression
+  (f (walk i j k l a b c false x) != f (walk i j k l a b c true x)).toNat = cross f l (W a b c false x)
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+i j k l : I
+L : (I → Bool) → Face := label f i j k l
+W : Bool → Bool → Bool → Bool → (I → Bool) → I → Bool := walk i j k l
+ea : ∀ (x : I → Bool) (b c d : Bool), (L x false b c d != L x true b c d).toNat = cross f i (W false b c d x)
+eb : ∀ (x : I → Bool) (a c d : Bool), (L x a false c d != L x a true c d).toNat = cross f j (W a false c d x)
+ec : ∀ (x : I → Bool) (a b d : Bool), (L x a b false d != L x a b true d).toNat = cross f k (W a b false d x)
+x : I → Bool
+a b c : Bool
+⊢ (f (walk i j k l a b c false x) != f (walk i j k l a b c true x)).toNat = cross f l (W a b c false x)
+Submitted.lean:293:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  2 ^ Fintype.card I * 4 + 4 * ∑ i, p i ≤
+    8 * (∑ x, cross f i x + ∑ x, cross f j x + ∑ x, cross f k x + ∑ x, cross f l x)
+but is expected to have type
+  4 * 2 ^ Fintype.card I + 4 * ∑ x, p x ≤
+    8 * (∑ x, cross f i x + ∑ x, cross f j x + ∑ x, cross f k x + ∑ x, cross f l x)
+[exit 1]

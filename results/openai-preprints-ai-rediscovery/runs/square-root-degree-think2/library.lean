@@ -1,1146 +1,1173 @@
--- library carried over from square-root-degree-v3-r1
-
--- from e01/library/l00
-structure FourierSupportMix {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (f : Cube ι → ℝ) where
-  p : Finset ι → ℝ
-  q : ι → ℝ
-  t : ι → ℝ
-  nonneg : ∀ s, 0 ≤ p s
-  mass : (∑ s, p s) = 1
-  supported : ∀ s, p s ≠ 0 → fourierCoeff f s ≠ 0
-  inclusion : ∀ i, q i = ∑ s : Finset ι, if i ∈ s then p s else 0
-  singleton_eq : ∀ i, fourierCoeff f {i} = q i * t i
-  energy : (∑ i, q i * t i ^ 2) ≤ 1
-
-theorem supportMix_weighted_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {f : Cube ι → ℝ} (C : FourierSupportMix f) (r : ι → ℝ) (D : ℝ)
-    (hcost : ∀ s, fourierCoeff f s ≠ 0 → (∑ i ∈ s, r i ^ 2) ≤ D) :
-    (∑ i, fourierCoeff f {i} * r i) ^ 2 ≤ D := by
-  classical
-  have hq (i : ι) : 0 ≤ C.q i := by
-    rw [C.inclusion i]
-    apply Finset.sum_nonneg
-    intro s _
-    split_ifs
-    · exact C.nonneg s
-    · exact le_rfl
-  have hD : (∑ i, C.q i * r i ^ 2) ≤ D := by
-    calc
-      _ = ∑ i : ι, ∑ s : Finset ι, (if i ∈ s then C.p s else 0) * r i ^ 2 := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [C.inclusion i, Finset.sum_mul]
-      _ = ∑ s : Finset ι, ∑ i : ι, (if i ∈ s then C.p s else 0) * r i ^ 2 :=
-        Finset.sum_comm
-      _ = ∑ s : Finset ι, C.p s * (∑ i ∈ s, r i ^ 2) := by
-        apply Finset.sum_congr rfl
-        intro s _
-        calc
-          _ = ∑ i ∈ s, (if i ∈ s then C.p s else 0) * r i ^ 2 := by
-            symm
-            apply Finset.sum_subset (Finset.subset_univ s)
-            intro i _ hi
-            simp [hi]
-          _ = _ := by
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro i hi
-            simp [hi]
-      _ ≤ ∑ s : Finset ι, C.p s * D := by
-        apply Finset.sum_le_sum
-        intro s _
-        by_cases hz : C.p s = 0
-        · simp [hz]
-        · exact mul_le_mul_of_nonneg_left (hcost s (C.supported s hz)) (C.nonneg s)
-      _ = D := by rw [← Finset.sum_mul, C.mass, one_mul]
-  let z := ∑ i, fourierCoeff f {i} * r i
-  have he : 0 ≤ (∑ i, C.q i * r i ^ 2) - (2 * z) * z +
-      z ^ 2 * (∑ i, C.q i * C.t i ^ 2) := by
-    calc
-      0 ≤ ∑ i, C.q i * (r i - z * C.t i) ^ 2 :=
-        Finset.sum_nonneg fun i _ => mul_nonneg (hq i) (sq_nonneg _)
-      _ = ∑ i, ((C.q i * r i ^ 2 - (2 * z) * (fourierCoeff f {i} * r i)) +
-          z ^ 2 * (C.q i * C.t i ^ 2)) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [C.singleton_eq i]
-        ring
-      _ = _ := by
-        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-          ← Finset.mul_sum, ← Finset.mul_sum]
-  change z ^ 2 ≤ D
-  nlinarith only [he, hD, mul_nonneg (sq_nonneg z) (sub_nonneg.mpr C.energy)]
-
-theorem supportMix_singletonSum_le_sqrt_degree {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {f : Cube ι → ℝ} (C : FourierSupportMix f) :
-    singletonSum f ≤ Real.sqrt (fourierDegree f) := by
-  classical
-  have hh : (singletonSum f) ^ 2 ≤ (fourierDegree f : ℝ) := by
-    have H := supportMix_weighted_bound C (fun _ => 1) (fourierDegree f) (by
-      intro s hs
-      have hm : s.card ≤ fourierDegree f := by
-        unfold fourierDegree
-        apply Finset.le_sup
-        exact Finset.mem_filter.mpr ⟨Finset.mem_univ s, hs⟩
-      simpa using (show (s.card : ℝ) ≤ (fourierDegree f : ℝ) by exact_mod_cast hm))
-    simpa [singletonSum] using H
-  calc
-    singletonSum f ≤ |singletonSum f| := le_abs_self _
-    _ = Real.sqrt ((singletonSum f) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
-    _ ≤ _ := Real.sqrt_le_sqrt hh
-
--- from e01/library/l01
-namespace Gate8
-
-abbrev Cell := Fin 9 × Fin 9
-
-structure Cert where
-  m : ℤ
-  t : ℤ
-  a : ℕ
-  b : ℕ
-
-def cert (j : Fin 9) : Cert :=
-  match j.val with
-  | 0 => ⟨15, 0, 0, 0⟩
-  | 1 => ⟨9, 0, 0, 0⟩
-  | 2 => ⟨15, 0, 0, 0⟩
-  | 3 => ⟨15, 1167, 2, 3⟩
-  | 4 => ⟨16, 0, 0, 0⟩
-  | 5 => ⟨16, -972, 3, 2⟩
-  | 6 => ⟨12, -2187, 3, 2⟩
-  | 7 => ⟨15, 1251, 5, 0⟩
-  | _ => ⟨6, 699, 5, 0⟩
-
-def size (j : Fin 9) (c : Cell) : ℤ :=
-  (j.val.choose c.1.val : ℤ) * ((8-j.val).choose c.2.val : ℤ)
-
-def q (c : Cell) : ℤ := 3 * 3^(8-c.1.val-c.2.val)
-
-def l (j : Fin 9) (c : Cell) : ℤ :=
-  4 * (4 * ((c.1.val : ℤ) - c.2.val) - (2*(j.val : ℤ)-8)) *
-    3^(8-c.1.val-c.2.val)
-
-def high (j : Fin 9) (c : Cell) : ℤ :=
-  let p := cert j
-  if c.1.val ≤ p.a ∧ c.2.val ≤ p.b then
-    p.t * (-1 : ℤ)^(p.a+p.b-c.1.val-c.2.val) *
-      ((j.val-c.1.val).choose (p.a-c.1.val) : ℤ) *
-      ((8-j.val-c.2.val).choose (p.b-c.2.val) : ℤ)
-  else 0
-
-def residual (j : Fin 9) (c : Cell) : ℤ :=
-  3*l j c - (cert j).m*q c - high j c
-
-set_option maxRecDepth 32768 in
-set_option maxHeartbeats 0 in
-theorem caps : ∀ j : Fin 9, 0 ≤ (cert j).m ∧ (cert j).m ≤ 24 ∧
-    ∑ c : Cell, size j c * max 0 (residual j c) <
-      1179648 - (cert j).m * 49152 := by decide +kernel
-
-theorem no_hit (j : Fin 9) (x : Cell → ℝ)
-    (hx : ∀ c, 0 ≤ x c ∧ x c ≤ (size j c : ℝ))
-    (hh : ∑ c, (high j c : ℝ)*x c = 0)
-    (Q L : ℝ) (hQ : Q = ∑ c, (q c : ℝ)*x c)
-    (hL : L = ∑ c, (l j c : ℝ)*x c) :
-    ¬ (8*Q < L ∧ 8*(196608-Q) < 3*L) := by
-  rintro ⟨h₁, h₂⟩
-  let m : ℝ := (cert j).m
-  obtain ⟨hm₀, hm₂₄, hc⟩ := caps j
-  have hm₀' : 0 ≤ m := by dsimp only [m]; exact_mod_cast hm₀
-  have hm₂₄' : m ≤ 24 := by dsimp only [m]; exact_mod_cast hm₂₄
-  have hc' : ((∑ c : Cell, size j c * max 0 (residual j c) : ℤ) : ℝ) <
-      1179648 - m * 49152 := by dsimp only [m]; exact_mod_cast hc
-  have one (c : Cell) : (residual j c : ℝ)*x c ≤
-      ((size j c * max 0 (residual j c) : ℤ) : ℝ) := by
-    have hmax : (residual j c : ℝ) ≤ ((max 0 (residual j c) : ℤ) : ℝ) := by
-      exact_mod_cast le_max_right (0 : ℤ) (residual j c)
-    have hpos : (0 : ℝ) ≤ ((max 0 (residual j c) : ℤ) : ℝ) := by
-      exact_mod_cast le_max_left (0 : ℤ) (residual j c)
-    calc
-      _ ≤ ((max 0 (residual j c) : ℤ) : ℝ)*x c :=
-        mul_le_mul_of_nonneg_right hmax (hx c).1
-      _ ≤ ((max 0 (residual j c) : ℤ) : ℝ)*(size j c : ℝ) :=
-        mul_le_mul_of_nonneg_left (hx c).2 hpos
-      _ = _ := by rw [Int.cast_mul, mul_comm]
-  have hb : ∑ c, (residual j c : ℝ)*x c ≤
-      ∑ c, ((size j c * max 0 (residual j c) : ℤ) : ℝ) :=
-    Finset.sum_le_sum fun c _ => one c
-  have point (c : Cell) : (residual j c : ℝ)*x c =
-      (3*((l j c : ℝ)*x c) - m*((q c : ℝ)*x c)) - (high j c : ℝ)*x c := by
-    simp only [residual, m]
-    push_cast <;> ring
-  have he : ∑ c, (residual j c : ℝ)*x c = 3*L - m*Q := by
-    simp only [point, Finset.sum_sub_distrib, ← Finset.mul_sum, hh, sub_zero, ← hQ, ← hL]
-  rw [he, ← Int.cast_sum] at hb
-  have hcut := lt_of_le_of_lt hb hc'
-  by_cases h : Q ≤ 49152
-  · nlinarith only [h, h₂, hcut, mul_nonneg hm₀' (sub_nonneg.mpr h)]
-  · have hh' : 49152 ≤ Q := le_of_lt (lt_of_not_ge h)
-    nlinarith only [h₁, hcut, mul_nonneg (sub_nonneg.mpr hm₂₄') (sub_nonneg.mpr hh')]
-
-end Gate8
-
--- from e01/library/l02
-private theorem sixTriple_end_cases (e h : ℤ) (he : 0 ≤ e) (hh : 0 ≤ h)
-    (hs : e + h = 1) : e = 0 ∨ e = 1 := by omega
-
-private theorem sixTriple_end_residue (s k : ℤ) (lo : 0 ≤ s) (hi : s ≤ 1)
-    (res : 79*s - 4 = 3*k) : s = 1 := by
-  by_contra hn
-  have hz : s = 0 := by omega
-  rw [hz] at res
-  omega
-
-private theorem sixTriple_round (a : ℤ) (ha : 18*a ≤ 31) : a ≤ 1 := by omega
-
-private theorem sixTriple_step (d : ℤ) (hd : 2 < d) : 3 ≤ d := by omega
-
-set_option maxHeartbeats 2400000 in
-private theorem sixTriple_upper (e u v w z h : ℤ)
-    (ends : e + h = 1) (e0 : 0 ≤ e) (h0 : 0 ≤ h)
-    (mass : e + u + v + w + z + h = 4)
-    (l1 : 0 ≤ 13*e + u) (cap1 : (13*e + u) + (13*h + z) ≤ 18)
-    (l2 : 0 ≤ 78*e + 13*u + v)
-    (da : 3 ∣ 13*e + u) (db : 3 ∣ 13*h + z) (dc : 3 ∣ 78*e + 13*u + v)
-    (l6 : 0 ≤ 1716*e + 1287*u + 715*v + 286*w + 78*z + 13*h) :
-    -5*e - 3*u - v + w + 3*z + 5*h ≤ 12 := by
-  obtain ⟨a, ha⟩ := da
-  obtain ⟨b, hb⟩ := db
-  obtain ⟨c, hc⟩ := dc
-  let d := 10*a + (a+b) - c - 3 - 19*e
-  have moment : -5*e - 3*u - v + w + 3*z + 5*h = 6*d := by
-    dsimp [d]
-    linarith only [ends, mass, ha, hb, hc]
-  have layer : 0 ≤ -22 + 44*e + 51*(a+b) - 18*a - 99*d := by
-    dsimp [d]
-    linarith only [ends, mass, ha, hb, hc, l6]
-  have a0 : 0 ≤ a := by linarith only [l1, ha]
-  have c0 : 0 ≤ c := by linarith only [l2, hc]
-  have ab : a+b ≤ 6 := by linarith only [cap1, ha, hb]
-  have hd : d ≤ 2 := by
-    by_contra! bad
-    have d3 := sixTriple_step d bad
-    rcases sixTriple_end_cases e h e0 h0 ends with he | he
-    · linarith only [he, layer, ab, a0, d3]
-    · have small : 18*a ≤ 31 := by linarith only [he, layer, ab, d3]
-      have a1 := sixTriple_round a small
-      dsimp [d] at d3
-      linarith only [he, ab, a1, c0, d3]
-  linarith only [moment, hd]
-
-set_option maxHeartbeats 2400000 in
-theorem sixTriple_layer_certificate (e u v w z h : ℤ)
-    (e0 : 0 ≤ e) (h0 : 0 ≤ h) (cap0 : e+h ≤ 1)
-    (mass : e + u + v + w + z + h = 4)
-    (l1 : 0 ≤ 13*e + u) (r1 : 0 ≤ 13*h + z)
-    (cap1 : (13*e + u) + (13*h + z) ≤ 18)
-    (l2 : 0 ≤ 78*e + 13*u + v) (r2 : 0 ≤ 78*h + 13*z + w)
-    (da : 3 ∣ 13*e + u) (db : 3 ∣ 13*h + z)
-    (dc : 3 ∣ 78*e + 13*u + v) (dt : 3 ∣ 78*h + 13*z + w)
-    (l6 : 0 ≤ 1716*e + 1287*u + 715*v + 286*w + 78*z + 13*h)
-    (r6 : 0 ≤ 1716*h + 1287*z + 715*w + 286*v + 78*u + 13*e) :
-    -12 ≤ -5*e - 3*u - v + w + 3*z + 5*h ∧
-      -5*e - 3*u - v + w + 3*z + 5*h ≤ 12 := by
-  have ends : e+h = 1 := by
-    obtain ⟨a, ha⟩ := da
-    obtain ⟨b, hb⟩ := db
-    obtain ⟨c, hc⟩ := dc
-    obtain ⟨t, ht⟩ := dt
-    apply sixTriple_end_residue (e+h) (12*(a+b)-c-t) (add_nonneg e0 h0) cap0
-    linarith only [mass, ha, hb, hc, ht]
-  have upper := sixTriple_upper e u v w z h ends e0 h0 mass l1 cap1 l2 da db dc l6
-  have lower := sixTriple_upper h z w v u e (by linarith only [ends]) h0 e0
-    (by linarith only [mass]) r1 (by linarith only [cap1]) r2 db da dt r6
-  exact ⟨by linarith only [lower], upper⟩
+-- library carried over from square-root-degree-v3-r2
 
 -- from e03/library/l00
-namespace QuarticSV
+private def foldPoint {ι : Type*} [DecidableEq ι] (i j : ι) (b : Bool)
+    (x : Cube ι) : Cube ι := Function.update x j (if b then !(x i) else x i)
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+private def flipEquiv {ι : Type*} [DecidableEq ι] (j : ι) : Cube ι ≃ Cube ι := by
+  let g (x : Cube ι) := Function.update x j (!(x j))
+  have hg (x : Cube ι) : g (g x) = x := by
+    funext a
+    by_cases h : a = j
+    · subst a; simp [g]
+    · simp [g, Function.update_of_ne h]
+  exact ⟨g,g,hg,hg⟩
 
-def bitWeight (s : Finset ι) (i : ι) (b : Bool) : ℤ :=
-  if i ∈ s then (if b then -1 else 1) else 1
+private theorem coeffAvg {ι : Type*} [Fintype ι] (J : Fintype (Cube ι))
+    (f : Cube ι → ℝ) (S : Finset ι) :
+    fourierCoeff f S = @average _ J (fun x => f x * character S x) := by
+  have aux (I K : Fintype (Cube ι)) (g : Cube ι → ℝ) :
+      @average _ I g = @average _ K g := by rw [Subsingleton.elim I K]
+  unfold fourierCoeff
+  exact aux _ _ _
 
-def wal (s : Finset ι) (x : Cube ι) : ℤ :=
-  ∏ i, bitWeight s i (x i)
+private theorem average_fold {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (i j : ι) (hij : i ≠ j) (s : Bool) (f : Cube ι → ℝ) :
+    average (fun x => f (foldPoint i j s x)) =
+      average (fun x => (1 + sign s * sign (x i) * sign (x j)) * f x) := by
+  let e := flipEquiv j
+  have hei (x : Cube ι) : e x i = x i := Function.update_of_ne hij _ _
+  have hej (x : Cube ι) : e x j = !(x j) := Function.update_self _ _ _
+  let G (x : Cube ι) := (1 + sign s * sign (x i) * sign (x j)) * f x
+  have wt (u v w : Bool) : 1 + sign u * sign v * sign w =
+      if (if u then !v else v) = w then 2 else 0 := by
+    cases u <;> cases v <;> cases w <;> norm_num [sign]
+  have hp (x : Cube ι) : G x + G (e x) = 2 * f (foldPoint i j s x) := by
+    dsimp only [G]
+    rw [hei, hej, wt, wt]
+    by_cases h : (if s then !(x i) else x i) = x j
+    · simp [foldPoint,h]
+    · have diff (a b : Bool) (h : a ≠ b) : a = !b := by
+        cases a <;> cases b <;> simp_all
+      have ht := diff _ _ h
+      rw [if_neg h, if_pos ht]
+      unfold foldPoint
+      rw [ht]
+      change 0 * f x + 2 * f (e x) = 2 * f (e x)
+      ring
+  have H := Finset.sum_congr (s₁ := Finset.univ) rfl (fun x _ => hp x)
+  rw [Finset.sum_add_distrib, e.sum_comp G, ← Finset.mul_sum] at H
+  unfold average
+  apply congrArg ((Fintype.card (Cube ι) : ℝ)⁻¹ * ·)
+  change _ = ∑ x, G x
+  linarith only [H]
 
-def synth (a : Finset ι → ℤ) (x : Cube ι) : ℤ :=
-  ∑ s, a s * wal s x
+private theorem ch_update {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∉ S) (x : Cube ι) (b : Bool) :
+    character S (Function.update x j b) = character S x := by
+  unfold character
+  apply Finset.prod_congr rfl
+  intro a ha
+  rw [Function.update_of_ne (show a ≠ j by rintro rfl; exact hj ha)]
 
-theorem orthog (s t : Finset ι) :
-    ∑ x : Cube ι, wal s x * wal t x =
-      if s = t then (2 : ℤ) ^ Fintype.card ι else 0 := by
-  classical
-  have hc (i : ι) :
-      ∑ b : Bool, bitWeight s i b * bitWeight t i b =
-        if (i ∈ s ↔ i ∈ t) then 2 else 0 := by
-    by_cases h : i ∈ s <;> by_cases k : i ∈ t <;>
-      simp [Fintype.sum_bool, bitWeight, h, k]
+private theorem ch_ins {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∉ S) (x : Cube ι) :
+    character (insert j S) x = sign (x j) * character S x := by
+  simp [character,hj]
+
+private theorem ch_split {ι : Type*} [DecidableEq ι] {j : ι} {S : Finset ι}
+    (hj : j ∈ S) (x : Cube ι) :
+    character S x = sign (x j) * character (S.erase j) x := by
+  simpa only [Finset.insert_erase hj] using ch_ins (Finset.notMem_erase j S) x
+
+private theorem ch_toggle {ι : Type*} [DecidableEq ι] {i j : ι} (hij : i ≠ j)
+    {S : Finset ι} (hj : j ∉ S) (x : Cube ι) :
+    sign (x i) * sign (x j) * character S x =
+      character (insert j (if i ∈ S then S.erase i else insert i S)) x := by
+  by_cases hi : i ∈ S
+  · have hn : j ∉ S.erase i := fun h => hj (Finset.mem_of_mem_erase h)
+    rw [if_pos hi, ch_ins hn x, ch_split hi x]
+    cases hx : x i <;> cases hy : x j <;> simp [sign]
+  · have hn : j ∉ insert i S := by simp [Ne.symm hij,hj]
+    rw [if_neg hi, ch_ins hn x, ch_ins hi x]
+    ring
+
+private theorem fold_coeff_away {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool)
+    {S : Finset ι} (hj : j ∉ S) :
+    fourierCoeff (fun x => f (foldPoint i j b x)) S =
+      fourierCoeff f S + sign b *
+        fourierCoeff f (insert j (if i ∈ S then S.erase i else insert i S)) := by
+  have hp (x : Cube ι) : character S (foldPoint i j b x) = character S x :=
+    ch_update hj x _
   calc
-    _ = ∑ x : Cube ι, ∏ i, (bitWeight s i (x i) * bitWeight t i (x i)) := by
-      simp only [wal, Finset.prod_mul_distrib]
-    _ = ∏ i, ∑ b : Bool, bitWeight s i b * bitWeight t i b := by
-      rw [Fintype.prod_sum]
+    _ = average (fun x => f (foldPoint i j b x) * character S (foldPoint i j b x)) := by
+      simp only [coeffAvg (inferInstance : Fintype (Cube ι)), hp]
+    _ = average (fun x => (1 + sign b * sign (x i) * sign (x j)) *
+        (f x * character S x)) := average_fold i j hij b (fun x => f x * character S x)
     _ = _ := by
-      simp only [hc]
-      split_ifs with h
-      · subst t
-        simp
-      · obtain ⟨i, hi⟩ : ∃ i, ¬ (i ∈ s ↔ i ∈ t) := by
-          by_contra! hh
-          exact h (Finset.ext hh)
-        exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
-
-theorem coeff_dot (a : Finset ι → ℤ) (t : Finset ι) :
-    ∑ x, synth a x * wal t x = (2 : ℤ) ^ Fintype.card ι * a t := by
-  classical
-  simp only [synth, Finset.sum_mul, mul_assoc]
-  rw [Finset.sum_comm]
-  simp only [← Finset.mul_sum, orthog]
-  simp [mul_ite, mul_comm]
-
-theorem parseval (a : Finset ι → ℤ) :
-    ∑ x, (synth a x)^2 = (2 : ℤ)^Fintype.card ι * ∑ s, (a s)^2 := by
-  classical
-  calc
-    _ = ∑ x, ∑ s, a s * (synth a x * wal s x) := by
-      apply Finset.sum_congr rfl
-      intro x _
-      calc
-        _ = (∑ s, a s * wal s x) * synth a x := by rw [← synth, pow_two]
-        _ = _ := by
-          rw [Finset.sum_mul]
-          apply Finset.sum_congr rfl
-          intro s _
-          ring
-    _ = ∑ s, a s * ((2 : ℤ)^Fintype.card ι * a s) := by
-      rw [Finset.sum_comm]
-      simp only [← Finset.mul_sum, coeff_dot]
-    _ = _ := by
-      rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro s _
+      have hx (x : Cube ι) : (1 + sign b * sign (x i) * sign (x j)) *
+          (f x * character S x) = f x * character S x + sign b *
+          (f x * character (insert j (if i ∈ S then S.erase i else insert i S)) x) := by
+        rw [← ch_toggle hij hj x]
+        ring
+      simp only [coeffAvg (inferInstance : Fintype (Cube ι)),average]
+      simp_rw [hx, Finset.sum_add_distrib, ← Finset.mul_sum]
       ring
 
-theorem eight_iff (a : Finset ι → ℤ) :
-    (∀ x, synth a x = -8 ∨ synth a x = 8) ↔
-      (∀ x, (16 : ℤ) ∣ synth a x - 8) ∧ (∑ s, (a s)^2) ≤ 64 := by
+private theorem fold_coeff_hit {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool)
+    {S : Finset ι} (hj : j ∈ S) :
+    fourierCoeff (fun x => f (foldPoint i j b x)) S = 0 := by
+  let e := flipEquiv j
+  have hei (x : Cube ι) : e x i = x i := Function.update_of_ne hij _ _
+  have hej (x : Cube ι) : e x j = !(x j) := Function.update_self _ _ _
+  have hp (x : Cube ι) : foldPoint i j b (e x) = foldPoint i j b x := by
+    unfold foldPoint
+    rw [hei]
+    funext a
+    by_cases h : a = j
+    · subst a; simp
+    · simp only [Function.update_of_ne h]
+      exact Function.update_of_ne h _ _
+  let G (x : Cube ι) := f (foldPoint i j b x) * character S x
+  have hG (x : Cube ι) : G (e x) = -G x := by
+    dsimp only [G]
+    rw [hp, ch_split hj (e x), ch_split hj x, hej]
+    have ha : character (S.erase j) (e x) = character (S.erase j) x :=
+      ch_update (Finset.notMem_erase _ _) x _
+    rw [ha]
+    cases h : x j <;> simp [sign]
+  have hh := e.sum_comp G
+  simp_rw [hG, Finset.sum_neg_distrib] at hh
+  have hz : ∑ x, G x = 0 := by linarith only [hh]
+  rw [coeffAvg (inferInstance : Fintype (Cube ι))]
+  change (Fintype.card (Cube ι) : ℝ)⁻¹ * (∑ x, G x) = 0
+  rw [hz,mul_zero]
+
+private theorem fold_degree {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool) :
+    fourierDegree (fun x => f (foldPoint i j b x)) ≤ fourierDegree f := by
   classical
-  have card64 : (∑ _x : Cube ι, (64 : ℤ)) = (2 : ℤ)^Fintype.card ι * 64 := by
-    simp [Cube, Fintype.card_pi]
-  constructor
-  · intro hb
-    constructor
-    · intro x
-      rcases hb x with h | h <;> rw [h] <;> decide
-    · have he : (∑ x, (synth a x)^2) = ∑ _x : Cube ι, (64 : ℤ) := by
-        apply Finset.sum_congr rfl
-        intro x _
-        rcases hb x with h | h <;> rw [h] <;> decide
-      rw [parseval, card64] at he
-      by_contra! bad
-      exact (mul_lt_mul_of_pos_left bad (show 0 < (2 : ℤ)^Fintype.card ι by positivity)).ne
-        he.symm
-  · rintro ⟨hm, hn⟩
-    have low (x : Cube ι) : 64 ≤ (synth a x)^2 := by
-      obtain ⟨k, hk⟩ := hm x
-      rcases le_or_gt 0 k with h | h
-      · have : 8 ≤ synth a x := by omega
-        nlinarith only [this, sq_nonneg (synth a x - 8)]
-      · have : synth a x ≤ -8 := by omega
-        nlinarith only [this, sq_nonneg (synth a x + 8)]
-    have ht : (∑ x, (synth a x)^2) ≤ ∑ _x : Cube ι, (64 : ℤ) := by
-      rw [parseval, card64]
-      exact mul_le_mul_of_nonneg_left hn (by positivity)
-    intro x
-    have hx : (synth a x)^2 = 64 := by
-      by_contra bad
-      exact (not_lt_of_ge ht) (Finset.sum_lt_sum (fun y _ => low y)
-        ⟨x, Finset.mem_univ x, lt_of_le_of_ne (low x) (Ne.symm bad)⟩)
-    have hz : (synth a x + 8) * (synth a x - 8) = 0 := by nlinarith only [hx]
-    rcases mul_eq_zero.mp hz with h | h
-    · left; omega
-    · right; omega
+  have hd {S : Finset ι} (h : fourierCoeff f S ≠ 0) : S.card ≤ fourierDegree f :=
+    Finset.le_sup (f := Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+  apply Finset.sup_le
+  intro S hm
+  have hn := (Finset.mem_filter.mp hm).2
+  by_cases hj : j ∈ S
+  · exact False.elim (hn (fold_coeff_hit f hij b hj))
+  rw [fold_coeff_away f hij b hj] at hn
+  by_cases h : fourierCoeff f S = 0
+  · rw [h,zero_add] at hn
+    have hd' := hd (right_ne_zero_of_mul hn)
+    apply le_trans _ hd'
+    by_cases hi : i ∈ S
+    · have hj' : j ∉ S.erase i := fun h' => hj (Finset.mem_of_mem_erase h')
+      rw [if_pos hi, Finset.card_insert_of_notMem hj', Finset.card_erase_add_one hi]
+    · rw [if_neg hi]
+      exact Finset.card_le_card ((Finset.subset_insert i S).trans (Finset.subset_insert j _))
+  · exact hd h
 
-def point (u : Finset ι) : Cube ι := fun i => decide (i ∈ u)
+private theorem fold_singletonSum {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) {i j : ι} (hij : i ≠ j) (b : Bool) :
+    singletonSum (fun x => f (foldPoint i j b x)) =
+      singletonSum f + (sign b - 1) * fourierCoeff f {j} + sign b *
+        ∑ a ∈ (Finset.univ.erase j).erase i, fourierCoeff f (insert j (insert i {a})) := by
+  let V := (Finset.univ.erase j).erase i
+  let F (a : ι) := fourierCoeff (fun x => f (foldPoint i j b x)) {a}
+  let c (a : ι) := fourierCoeff f {a}
+  let q (a : ι) := fourierCoeff f (insert j (insert i {a}))
+  have spl (g : ι → ℝ) : ∑ a, g a = (∑ a ∈ V, g a) + g i + g j := by
+    have hi : i ∈ (Finset.univ : Finset ι).erase j := Finset.mem_erase.mpr ⟨hij,Finset.mem_univ _⟩
+    dsimp only [V]
+    rw [Finset.sum_erase_add _ _ hi, Finset.sum_erase_add _ _ (Finset.mem_univ j)]
+  have hj0 : F j = 0 := fold_coeff_hit f hij b (Finset.mem_singleton_self j)
+  have hi' : F i = c i + sign b * c j := by
+    have H := fold_coeff_away f hij b (S := {i}) (by simp [Ne.symm hij])
+    simpa [F,c] using H
+  have hfar : ∑ a ∈ V, F a = (∑ a ∈ V, c a) + sign b * ∑ a ∈ V, q a := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    have hai : a ≠ i := (Finset.mem_erase.mp ha).1
+    have haj : a ≠ j := (Finset.mem_erase.mp (Finset.mem_erase.mp ha).2).1
+    have H := fold_coeff_away f hij b (S := {a}) (by simp [Ne.symm haj])
+    simpa [F,c,q,Ne.symm hai] using H
+  change (∑ a, F a) = (∑ a, c a) + (sign b - 1) * c j + sign b * ∑ a ∈ V, q a
+  rw [spl F,spl c,hj0,hi',hfar]
+  ring
 
-def upperSum (a : Finset ι → ℤ) (t : Finset ι) : ℤ :=
-  ∑ s, if t ⊆ s then a s else 0
+private theorem fold_odd {ι : Type*} [DecidableEq ι] (f : Cube ι → ℝ)
+    (hf : ∀ x : Cube ι, f (fun a => !(x a)) = -f x) (i j : ι) (b : Bool)
+    (x : Cube ι) :
+    f (foldPoint i j b (fun a => !(x a))) = -f (foldPoint i j b x) := by
+  rw [← hf (foldPoint i j b x)]
+  congr 1
+  funext a
+  by_cases h : a = j
+  · subst a; cases b <;> simp [foldPoint]
+  · simp [foldPoint, Function.update_of_ne h]
 
-def defect (a : Finset ι → ℤ) (t : Finset ι) : ℤ :=
-  (-2 : ℤ)^t.card * upperSum a t - (if t = ∅ then 8 else 0)
-
-def residues (a : Finset ι → ℤ) : Prop :=
-  (16 : ℤ) ∣ (upperSum a ∅ - 8) ∧
-  ∀ t : Finset ι, 1 ≤ t.card → t.card ≤ 3 →
-    (2 : ℤ)^(4-t.card) ∣ upperSum a t
-
-theorem wal_point (s u : Finset ι) :
-    wal s (point u) =
-      ∑ t ∈ u.powerset, if t ⊆ s then (-2 : ℤ)^t.card else 0 := by
-  classical
-  calc
-    _ = ∏ i ∈ u, bitWeight s i (point u i) := by
-      symm
-      apply Finset.prod_subset (Finset.subset_univ u)
-      intro i _ hi
-      simp [bitWeight, point, hi]
-    _ = ∏ i ∈ u, (1 + (if i ∈ s then (-2 : ℤ) else 0)) := by
-      apply Finset.prod_congr rfl
-      intro i hi
-      by_cases h : i ∈ s <;> norm_num [bitWeight, point, h, hi]
-    _ = _ := by
-      rw [Finset.prod_one_add]
-      apply Finset.sum_congr rfl
-      intro t _
-      by_cases ht : t ⊆ s
-      · rw [if_pos ht]
-        calc
-          _ = ∏ _i ∈ t, (-2 : ℤ) := by
-            apply Finset.prod_congr rfl
-            intro i hi
-            exact if_pos (ht hi)
-          _ = _ := by simp
-      · rw [if_neg ht]
-        obtain ⟨i, hi, his⟩ : ∃ i ∈ t, i ∉ s := by
-          by_contra! hall
-          exact ht (by intro i hi; exact hall i hi)
-        exact Finset.prod_eq_zero hi (if_neg his)
-
-theorem synth_point (a : Finset ι → ℤ) (u : Finset ι) :
-    synth a (point u) = ∑ t ∈ u.powerset, (-2 : ℤ)^t.card * upperSum a t := by
-  classical
-  simp only [synth, wal_point, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro t _
-  rw [upperSum, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro s _
-  by_cases h : t ⊆ s <;> simp [h, mul_comm]
-
-theorem shifted (a : Finset ι → ℤ) (u : Finset ι) :
-    synth a (point u) - 8 = ∑ t ∈ u.powerset, defect a t := by
-  classical
-  simp [defect, Finset.sum_sub_distrib, synth_point]
-
-theorem cube_mod_iff_defect (a : Finset ι → ℤ) :
-    (∀ x, (16 : ℤ) ∣ synth a x - 8) ↔
-      ∀ t, (16 : ℤ) ∣ defect a t := by
-  classical
-  constructor
-  · intro h u
-    induction u using Finset.strongInductionOn
-    rename_i u ih
-    have hu : u ∈ u.powerset := Finset.mem_powerset.mpr (by rfl)
-    have he : (16 : ℤ) ∣ ∑ t ∈ u.powerset.erase u, defect a t := by
-      apply Finset.dvd_sum
-      intro t ht
-      obtain ⟨hne, hsub⟩ := Finset.mem_erase.mp ht
-      exact ih t (lt_of_le_of_ne (Finset.mem_powerset.mp hsub) hne)
-    have hh := h (point u)
-    rw [shifted, ← Finset.sum_erase_add u.powerset (defect a) hu] at hh
-    simpa using dvd_sub hh he
-  · intro h x
-    let u : Finset ι := Finset.univ.filter (fun i => x i = true)
-    have hx : point u = x := by
-      funext i
-      cases hi : x i <;> simp [point, u, hi]
-    rw [← hx, shifted]
-    exact Finset.dvd_sum fun t _ => h t
-
-theorem small_mask (a : Finset ι → ℤ) (t : Finset ι)
-    (lo : 1 ≤ t.card) (hi : t.card ≤ 3) :
-    (16 : ℤ) ∣ defect a t ↔ (2 : ℤ)^(4-t.card) ∣ upperSum a t := by
-  have ht : t ≠ ∅ := by
-    intro h
-    subst t
-    simp at lo
-  simp only [defect, if_neg ht, sub_zero]
-  have hc : t.card = 1 ∨ t.card = 2 ∨ t.card = 3 := by omega
-  rcases hc with h | h | h <;> norm_num [h] <;> omega
-
-theorem cube_mod_iff_residues (a : Finset ι → ℤ) :
-    (∀ x, (16 : ℤ) ∣ synth a x - 8) ↔ residues a := by
-  classical
-  rw [cube_mod_iff_defect]
-  constructor
-  · intro h
-    exact ⟨by simpa [defect] using h ∅,
-      fun t lo hi => (small_mask a t lo hi).mp (h t)⟩
-  · rintro ⟨h0, hs⟩ t
-    by_cases ht : t = ∅
-    · subst t
-      simpa [defect] using h0
-    have lo : 1 ≤ t.card := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr ht)
-    by_cases hi : t.card ≤ 3
-    · exact (small_mask a t lo hi).mpr (hs t lo hi)
-    have hp : (16 : ℤ) ∣ (-2 : ℤ)^t.card := by
-      refine ⟨(-2 : ℤ)^(t.card-4), ?_⟩
-      calc
-        _ = (-2 : ℤ)^(4+(t.card-4)) := by congr 1 <;> omega
-        _ = _ := by rw [pow_add]; norm_num
-    simpa only [defect, if_neg ht, sub_zero] using
-      (dvd_mul_of_dvd_left hp (upperSum a t))
-
-end QuarticSV
-
--- from e05/library/l00
-namespace Quintic14Triple
-
-def kw (n d k : ℕ) : ℤ :=
-  ∑ h ∈ Finset.range (min d k + 1),
-    (-1 : ℤ)^h * (d.choose h : ℤ) * ((n-d).choose (k-h) : ℤ)
-
-def rowOK (n k : ℕ) (s : ℤ) : Bool :=
-  let t := 16 * (n.choose k : ℤ)
-  decide (0 ≤ t-s ∧ t-s ≤ 2*t ∧ (32 : ℤ) ∣ t-s)
-
-def spins : List ℤ := [1, -1]
-
-def level2 (d k : ℕ) (x y g i j p : ℤ) : ℤ :=
-  (g-i-j+p) * kw 12 d k +
-  (x*(i-p) + y*(j-p)) * kw 12 (d-1) k +
-  x*y*p * kw 12 (d-2) k
-
-def pairOK (mixed : Bool) (b c : ℤ) : Bool :=
-  let a : ℤ := if mixed then 3 else 2
-  let v : ℤ := if mixed then -18 else -16
-  let u : ℤ := if mixed then 31 else 14
-  spins.all fun x => spins.all fun y => (List.range 13).all fun k =>
-    rowOK 12 k ((34-a) * kw 12 1 k + (2*x+a*y) * kw 12 0 k +
-      level2 3 k x y (-80) (-16) v b + level2 5 k x y 60 14 u c)
-
-abbrev Edge := ℤ × ℤ × ℤ
-
-def possiblePairs (mixed : Bool) : List Edge := do
-  let i ← List.range 33
-  let e ← ([0, 1] : List ℤ)
-  let t : ℤ := if mixed then 1 else 0
-  let b := (i : ℤ)-22
-  let c := 8*(t-e)-b
-  if pairOK mixed b c then pure (b,c,e) else []
-
-def edge (mixed choice : Bool) : Edge :=
-  if mixed then
-    if choice then (-2,2,1) else (-4,12,0)
-  else
-    if choice then (-2,2,0) else (-4,4,0)
-
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
-theorem pair_choices (mixed : Bool) :
-    possiblePairs mixed = [edge mixed false, edge mixed true] := by
-  cases mixed <;> decide +kernel
-
-def level3 (d k : ℕ) (x y z g i j l p q r s : ℤ) : ℤ :=
-  (g-i-j-l+p+q+r-s) * kw 11 d k +
-  (x*(i-p-q+s) + y*(j-p-r+s) + z*(l-q-r+s)) * kw 11 (d-1) k +
-  (x*y*(p-s) + x*z*(q-s) + y*z*(r-s)) * kw 11 (d-2) k +
-  x*y*z*s * kw 11 (d-3) k
-
-def tripleOK (p q r : Edge) (a : ℤ) (w : Bool) : Bool :=
-  let e : ℤ := if w then 1 else 0
-  let h := 4*(1-p.2.2-q.2.2-r.2.2+e)-a
-  spins.all fun x => spins.all fun y => spins.all fun z => (List.range 12).all fun k =>
-    rowOK 11 k (29 * kw 11 1 k + (2*x+2*y+3*z) * kw 11 0 k +
-      level3 3 k x y z (-80) (-16) (-16) (-18) p.1 q.1 r.1 a +
-      level3 5 k x y z 60 14 14 31 p.2.1 q.2.1 r.2.1 h)
-
-set_option maxRecDepth 65536 in
-set_option maxHeartbeats 0 in
-theorem triple_choices :
-    ∀ (u v s w : Bool) (j : Fin 10),
-      tripleOK (edge false u) (edge true v) (edge true s) ((j.val : ℤ)-5) w = false := by
-  decide +kernel
-
-private theorem pickEdge (mixed : Bool) (p : Edge) (hp : p ∈ possiblePairs mixed) :
-    ∃ b : Bool, p = edge mixed b := by
-  rcases (show p = edge mixed false ∨ p = edge mixed true by
-    simpa [pair_choices] using hp) with h | h
-  · exact ⟨false,h⟩
-  · exact ⟨true,h⟩
-
-theorem no_AAB (p q r : Edge) (a : ℤ) (w : Bool)
-    (hp : p ∈ possiblePairs false) (hq : q ∈ possiblePairs true)
-    (hr : r ∈ possiblePairs true) (ha : a*(a+1) ≤ 20) :
-    tripleOK p q r a w = false := by
-  obtain ⟨u, rfl⟩ := pickEdge _ _ hp
-  obtain ⟨v, rfl⟩ := pickEdge _ _ hq
-  obtain ⟨s, rfl⟩ := pickEdge _ _ hr
-  have hf : (a+5)*(a-4) ≤ 0 := by nlinarith only [ha]
-  have lo : -5 ≤ a := by
+-- from e03/library/l01
+private theorem descent_arith {n : ℕ} (hn : 14 ≤ n)
+    (w : Fin n → ℤ) (t : Fin n → Fin n → ℝ) (k : ℤ)
+    (hk : 17 < k) (hs : ∑ i, w i = 2*k)
+    (hd : ∀ i, t i i = 0) (sym : ∀ i j, t i j = t j i)
+    (hu : ∀ i j, i ≠ j → t i j ≤ -(2*(k : ℝ)-34))
+    (hl : ∀ i j, i ≠ j → 2*(k : ℝ)-34-2*w i ≤ t i j)
+    (hr : ∀ i, ∃ z : ℤ, 4*(w i : ℝ) + ∑ j, t i j = 8*z)
+    (hg : k = 18 → ∃ z : ℤ, ∑ i, ∑ j, t i j = 48*z) : False := by
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr (by omega)
+  have hw (i : Fin n) : 2*k-34 ≤ w i := by
+    obtain ⟨j,hj⟩ := exists_ne i
+    have h₁ := hl i j (Ne.symm hj)
+    have h₂ := hu i j (Ne.symm hj)
+    exact_mod_cast (show 2*(k:ℝ)-34 ≤ w i by linarith)
+  have hnw := Finset.sum_le_sum (s := Finset.univ) (fun i _ => hw i)
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hs] at hnw
+  have hna : (14 : ℤ) ≤ n := by exact_mod_cast hn
+  have h18 : k = 18 := by
+    by_contra h
+    have h19 : 19 ≤ k := by omega
+    nlinarith [mul_nonneg (show (0:ℤ) ≤ (n:ℤ)-14 by omega)
+      (show 0 ≤ 2*k-34 by omega)]
+  subst k
+  have hwr (i : Fin n) : 2 ≤ w i := by simpa using hw i
+  have hn18 : (n : ℤ) ≤ 18 := by norm_num at hnw; omega
+  obtain ⟨i,hi⟩ : ∃ i, w i = 2 := by
     by_contra! h
-    exact (not_lt_of_ge hf) (mul_pos_of_neg_of_neg (by omega) (by omega))
-  have hi : a ≤ 4 := by
+    have h3 (i : Fin n) : 3 ≤ w i := by have := hwr i; have := h i; omega
+    have hh := Finset.sum_le_sum (s := Finset.univ) (fun i _ => h3 i)
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hs] at hh
+    omega
+  let U (i j : Fin n) : ℝ := (if j = i then 2 else 0) - 2
+  have hU (i : Fin n) : ∑ j, U i j = 2 - 2*n := by
+    simp [U, Finset.sum_sub_distrib, nsmul_eq_mul, mul_comm]
+  have htop (i j : Fin n) : t i j ≤ U i j := by
+    by_cases h : i = j
+    · subst j; simp [U,hd]
+    · have hh := hu i j h
+      norm_num [U,Ne.symm h] at hh ⊢
+      exact hh
+  have htight (a b : Fin n) (ha : w a = 2) : t a b = U a b := by
+    apply le_antisymm (htop a b)
+    by_cases h : a = b
+    · subst b; simp [U,hd]
+    · have h' := hl a b h
+      rw [ha] at h'
+      norm_num [U,Ne.symm h] at h' ⊢
+      linarith
+  obtain ⟨v,hv⟩ := hr i
+  simp_rw [htight i _ hi] at hv
+  rw [hU, hi] at hv
+  have hv' : (4*(2:ℤ) + (2-2*(n:ℤ))) = 8*v := by exact_mod_cast hv
+  have hn17 : n = 17 := by omega
+  let d (i : Fin n) : ℝ := w i - 2
+  have d0 (i : Fin n) : 0 ≤ d i := by
+    dsimp [d]; exact sub_nonneg.mpr (by exact_mod_cast hwr i)
+  have hsum : ∑ i, d i = 2 := by
+    have hs' : ∑ i, (w i : ℝ) = 2*18 := by exact_mod_cast hs
+    norm_num [d, Finset.sum_sub_distrib, hs', hn17, nsmul_eq_mul]
+  have hbot (a b : Fin n) : U a b - 2*d a*d b ≤ t a b := by
+    by_cases he : a = b
+    · subst b
+      simp [U,hd] <;> nlinarith [sq_nonneg (d a)]
+    by_cases hb : w b = 2
+    · rw [sym a b, htight b a hb]
+      simp [d,U,he,Ne.symm he,hb]
+    have hb' : (3:ℤ) ≤ w b := by have := hwr b; omega
+    have hdb : 1 ≤ d b := by
+      have hb'' : (3:ℝ) ≤ w b := by exact_mod_cast hb'
+      dsimp [d]; linarith
+    have h' := hl a b he
+    norm_num at h'
+    have hp := mul_nonneg (d0 a) (sub_nonneg.mpr hdb)
+    simp [U,Ne.symm he]
+    dsimp [d] at hp ⊢
+    nlinarith only [h',hp]
+  have h₁ := Finset.sum_le_sum (s := Finset.univ) (fun a _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun b _ => hbot a b))
+  have h₂ := Finset.sum_le_sum (s := Finset.univ) (fun a _ =>
+    Finset.sum_le_sum (s := Finset.univ) (fun b _ => htop a b))
+  obtain ⟨z,hz⟩ := hg rfl
+  simp_rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hsum, hU] at h₁
+  simp_rw [hU] at h₂
+  rw [hz] at h₁ h₂
+  simp [hn17, nsmul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum, hsum] at h₁ h₂
+  have z₁ : (-11:ℤ) ≤ z := by
     by_contra! h
-    exact (not_lt_of_ge hf) (mul_pos (by omega) (by omega))
-  let j : Fin 10 := ⟨(a+5).toNat, by omega⟩
-  have hj : (j.val : ℤ)-5 = a := by dsimp [j]; omega
-  simpa only [hj] using triple_choices u v s w j
+    have h' : (z:ℝ) ≤ -12 := by exact_mod_cast (show z ≤ -12 by omega)
+    linarith
+  have z₂ : z ≤ -12 := by
+    by_contra! h
+    have h' : (-11:ℝ) ≤ z := by exact_mod_cast (show -11 ≤ z by omega)
+    linarith
+  omega
 
-end Quintic14Triple
+-- from e03/library/l02
+private def cutToggle {ι : Type*} [DecidableEq ι] (i : ι) : Cube ι ≃ Cube ι where
+  toFun x j := if i = j then !(x j) else x j
+  invFun x j := if i = j then !(x j) else x j
+  left_inv x := by funext j; by_cases h : i = j <;> simp [h]
+  right_inv x := by funext j; by_cases h : i = j <;> simp [h]
 
--- from e05/library/l01
-namespace MixedStationary
+private theorem cut_toggle_sign {ι : Type*} [DecidableEq ι] (i j : ι) (x : Cube ι) :
+    sign (cutToggle i x j) = (if i = j then (-1 : ℝ) else 1) * sign (x j) := by
+  by_cases h : i = j
+  · subst j
+    cases e : x i <;> simp [cutToggle, e, sign]
+  · simp [cutToggle, h]
 
-abbrev Counts := ℕ × ℕ
+private theorem cut_toggle_char {ι : Type*} [DecidableEq ι] (i : ι) (s : Finset ι)
+    (x : Cube ι) :
+    character s (cutToggle i x) = (if i ∈ s then (-1 : ℝ) else 1) * character s x := by
+  unfold character
+  simp only [cut_toggle_sign, Finset.prod_mul_distrib]
+  suffices h : (∏ j ∈ s, (if i = j then (-1 : ℝ) else 1)) =
+      (if i ∈ s then -1 else 1) by rw [h]
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert j s hj ih =>
+    by_cases hij : i = j
+    · subst j; simp [hj, ih]
+    · simp [hij, hj, ih]
 
-def Fits (M N : Finset Counts) (L t : ℝ) : Prop :=
-  (∀ p ∈ M, (p.1 : ℝ) + (p.2 : ℝ) * t < L) ∧
-  (∀ q ∈ N, (q.1 : ℝ) + (q.2 : ℝ) * t < L * t)
+private theorem cut_char_self {ι : Type*} (s : Finset ι) (x : Cube ι) :
+    character s x * character s x = 1 := by
+  unfold character
+  rw [← Finset.prod_mul_distrib]
+  exact Finset.prod_eq_one fun i _ => by cases e : x i <;> norm_num [sign]
 
-def Local (M : Finset Counts) (v A B : ℝ) : Prop :=
-  ∀ s t : ℝ, 0 ≤ s → 0 ≤ t → ∃ p ∈ M,
-    (A*s + B*t)^2 ≤ v * ((p.1 : ℝ)*s^2 + (4/3 : ℝ)*(p.2 : ℝ)*t^2)
+private theorem cut_orth {ι : Type*} [Fintype ι] [DecidableEq ι] (s t : Finset ι) :
+    average (fun x => character s x * character t x) = if s = t then 1 else 0 := by
+  by_cases hst : s = t
+  · subst t
+    have hc : (Fintype.card (Cube ι) : ℝ) ≠ 0 := by positivity
+    simp only [if_pos rfl, average, cut_char_self, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul, mul_one]
+    exact inv_mul_cancel₀ hc
+  · rw [if_neg hst]
+    have hex : ∃ i, ¬ (i ∈ s ↔ i ∈ t) := by
+      classical
+      by_contra h
+      apply hst
+      apply Finset.ext
+      intro i
+      by_contra hi
+      exact h ⟨i, hi⟩
+    obtain ⟨i, hi⟩ := hex
+    let F (x : Cube ι) := character s x * character t x
+    have hn (x : Cube ι) : F (cutToggle i x) = -F x := by
+      simp only [F, cut_toggle_char]
+      by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp_all
+    have e : -(∑ x, F x) = ∑ x, F x := by
+      simpa only [hn, Finset.sum_neg_distrib] using (cutToggle i).sum_comp F
+    have hz : ∑ x, F x = 0 := by linarith only [e]
+    change _ * (∑ x, F x) = 0
+    rw [hz, mul_zero]
 
-theorem feasible_iff (M N : Finset Counts) (hM : M.Nonempty) (hN : N.Nonempty)
-    (L : ℝ) :
-    (∃ t : ℝ, 0 < t ∧ Fits M N L t) ↔
-      (∀ p ∈ M, (p.1 : ℝ) < L) ∧
-      (∀ q ∈ N, (q.2 : ℝ) < L) ∧
-      ∀ p ∈ M, ∀ q ∈ N,
-        (p.2 : ℝ)*(q.1 : ℝ) < (L-(p.1 : ℝ))*(L-(q.2 : ℝ)) := by
-  constructor
-  · rintro ⟨t, ht, h₀, h₁⟩
-    have hd (q : Counts) (hq : q ∈ N) : 0 < L - (q.2 : ℝ) := by
-      by_contra! hn
-      nlinarith only [mul_nonpos_of_nonpos_of_nonneg hn ht.le,
-        h₁ q hq, (show 0 ≤ (q.1 : ℝ) by positivity)]
-    refine ⟨?_, fun q hq => sub_pos.mp (hd q hq), ?_⟩
-    · intro p hp
-      linarith only [h₀ p hp, mul_nonneg (show 0 ≤ (p.2 : ℝ) by positivity) ht.le]
-    · intro p hp q hq
-      have ha : (p.2 : ℝ)*t < L-(p.1 : ℝ) := by linarith only [h₀ p hp]
-      have hc : (q.1 : ℝ) ≤ (L-(q.2 : ℝ))*t := by nlinarith only [h₁ q hq]
-      calc
-        (p.2 : ℝ)*(q.1 : ℝ) ≤ (p.2 : ℝ)*((L-(q.2 : ℝ))*t) :=
-          mul_le_mul_of_nonneg_left hc (by positivity)
-        _ = ((p.2 : ℝ)*t)*(L-(q.2 : ℝ)) := by ring
-        _ < _ := mul_lt_mul_of_pos_right ha (hd q hq)
-  · rintro ⟨_, hd, hpair⟩
-    let l (q : Counts) : ℝ := (q.1 : ℝ)/(L-(q.2 : ℝ))
-    obtain ⟨q, hq, hmax⟩ := Finset.exists_max_image N l hN
-    have hz : 0 ≤ l q := div_nonneg (by positivity) (sub_pos.mpr (hd q hq)).le
-    have hi (p : Counts) (hp : p ∈ M) : (p.2 : ℝ)*l q < L-(p.1 : ℝ) := by
-      dsimp only [l]
-      rw [← mul_div_assoc]
-      exact (div_lt_iff₀ (sub_pos.mpr (hd q hq))).mpr (hpair p hp q hq)
-    let e (p : Counts) : ℝ := (L-(p.1 : ℝ)-(p.2 : ℝ)*l q)/((p.2 : ℝ)+1)
-    have he (p : Counts) (hp : p ∈ M) : 0 < e p :=
-      div_pos (sub_pos.mpr (hi p hp)) (by positivity)
-    obtain ⟨p, hp, hmin⟩ := Finset.exists_min_image M e hM
-    refine ⟨l q + e p, add_pos_of_nonneg_of_pos hz (he p hp), ?_, ?_⟩
-    · intro s hs
-      have bound : e p ≤ (L-(s.1 : ℝ)-(s.2 : ℝ)*l q)/((s.2 : ℝ)+1) := hmin s hs
-      have margin := (le_div_iff₀ (show 0 < (s.2 : ℝ)+1 by positivity)).mp bound
-      nlinarith only [margin, he p hp]
-    · intro s hs
-      have lo : (s.1 : ℝ)/(L-(s.2 : ℝ)) < l q + e p :=
-        lt_of_le_of_lt (hmax s hs) (lt_add_of_pos_right _ (he p hp))
-      have bound := (div_lt_iff₀ (sub_pos.mpr (hd s hs))).mp lo
-      nlinarith only [bound]
-
-theorem no_gap_of_local {M N : Finset Counts} {A B C D ρ : ℝ}
-    (hB : 0 ≤ B) (hC : 0 ≤ C) (hρ : 0 < ρ)
-    (eig : (ρ-A)*(ρ-D) = B*C)
-    (row₀ : Local M 1 A B) (row₁ : Local N (3/4) C D) :
-    ¬ ∃ t : ℝ, 0 < t ∧ Fits M N (ρ^2) t := by
-  rintro ⟨t, ht, h₀, h₁⟩
-  let z : ℝ := Real.sqrt (3*t/4)
-  have hz : 0 < z := by dsimp [z]; positivity
-  have hz2 : z^2 = 3*t/4 := Real.sq_sqrt (by positivity)
-  obtain ⟨p, hp, e₀⟩ := row₀ 1 z (by norm_num) hz.le
-  obtain ⟨q, hq, e₁⟩ := row₁ 1 z (by norm_num) hz.le
-  rw [hz2] at e₀ e₁
-  have b₀ : (A + B*z)^2 < ρ^2 := by nlinarith only [e₀, h₀ p hp]
-  have b₁ : (C + D*z)^2 < (ρ*z)^2 := by
-    rw [mul_pow, hz2]
-    nlinarith only [e₁, h₁ q hq]
-  have unsq {x y : ℝ} (hy : 0 < y) (hxy : x^2 < y^2) : x < y := by
-    by_contra! hn
-    nlinarith only [hxy, mul_nonneg (sub_nonneg.mpr hn)
-      (show 0 ≤ x+y by linarith only [hn, hy])]
-  have ha : B*z < ρ-A := by linarith only [unsq hρ b₀]
-  have hc : C < (ρ-D)*z := by nlinarith only [unsq (mul_pos hρ hz) b₁]
-  have hd : 0 < ρ-D := by
-    by_contra! hn
-    linarith only [hc, hC, mul_nonpos_of_nonpos_of_nonneg hn hz.le]
-  exact (lt_irrefl (B*C)) (calc
-    B*C ≤ B*((ρ-D)*z) := mul_le_mul_of_nonneg_left hc.le hB
-    _ = (B*z)*(ρ-D) := by ring
-    _ < (ρ-A)*(ρ-D) := mul_lt_mul_of_pos_right ha hd
-    _ = B*C := eig)
-
-end MixedStationary
-
--- from e05/library/l02
-namespace CylinderCharge
-
-variable {ι κ : Type*} [Fintype ι] [Fintype κ]
-
-noncomputable def density (b : ι → ℝ) (x : Cube ι) : ℝ :=
-  ∏ i, (1 + b i * sign (x i))
-
-private theorem prod_mask [DecidableEq ι] (s : Finset ι) (g : ι → ℝ) :
-    (∏ i, if i ∈ s then g i else 1) = ∏ i ∈ s, g i := by
-  calc
-    _ = ∏ i ∈ s, (if i ∈ s then g i else 1) := by
-      symm
-      apply Finset.prod_subset (Finset.subset_univ s)
-      intro i _ hi
-      exact if_neg hi
-    _ = _ := Finset.prod_congr rfl (fun i hi => if_pos hi)
-
-theorem density_character [DecidableEq ι] (b : ι → ℝ) (s : Finset ι) :
-    average (fun x => density b x * character s x) = ∏ i ∈ s, b i := by
-  classical
-  have bit (i : ι) :
-      (∑ a : Bool, (1 + b i * sign a) * (if i ∈ s then sign a else 1)) =
-        2 * (if i ∈ s then b i else 1) := by
-    by_cases h : i ∈ s <;> simp [sign, h] <;> ring
-  have hs : (∑ x : Cube ι, density b x * character s x) =
-      (2 : ℝ) ^ Fintype.card ι * ∏ i ∈ s, b i := by
-    calc
-      _ = ∑ x : Cube ι, ∏ i,
-            ((1 + b i * sign (x i)) * (if i ∈ s then sign (x i) else 1)) := by
-        simp only [density, character, Finset.prod_mul_distrib, prod_mask]
-      _ = ∏ i, ∑ a : Bool,
-            ((1 + b i * sign a) * (if i ∈ s then sign a else 1)) := by
-        rw [Fintype.prod_sum]
-      _ = _ := by simp only [bit, Finset.prod_mul_distrib, Finset.prod_const,
-                              Finset.card_univ, prod_mask]
-  have hc : (Fintype.card (Cube ι) : ℝ) = 2 ^ Fintype.card ι := by
-    simp [Cube, Fintype.card_pi]
-  rw [average, hs, hc, ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
-
-private theorem avg_mix {α : Type*} [Fintype α] (w : κ → ℝ) (g : κ → α → ℝ) :
-    average (fun x => ∑ k, w k * g k x) = ∑ k, w k * average (g k) := by
-  classical
+private theorem cut_avg_sum {α β : Type*} [Fintype α] (U : Finset β) (g : β → α → ℝ) :
+    average (fun x => ∑ s ∈ U, g s x) = ∑ s ∈ U, average (g s) := by
   unfold average
   rw [Finset.sum_comm, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
+
+private theorem cut_avg_scale {α : Type*} [Fintype α] (a : ℝ) (g : α → ℝ) :
+    average (fun x => a * g x) = a * average g := by
+  unfold average
   rw [← Finset.mul_sum]
   ring
 
-theorem cover_moment [DecidableEq ι] (w : κ → ℝ) (b : κ → ι → ℝ)
-    (cover : ∀ x, ∑ k, w k * density (b k) x = 1) (s : Finset ι) :
-    (∑ k, w k * ∏ i ∈ s, b k i) = ∏ _i ∈ s, (0 : ℝ) := by
-  classical
-  have point (x : Cube ι) : (∑ k, w k * (density (b k) x * character s x)) =
-      density (fun _ => 0) x * character s x := by
-    simp only [← mul_assoc, ← Finset.sum_mul, cover]
-    simp [density]
-  calc
-    _ = ∑ k, w k * average (fun x => density (b k) x * character s x) := by
-      simp only [density_character]
-    _ = average (fun x => ∑ k, w k * (density (b k) x * character s x)) :=
-      (avg_mix w (fun k x => density (b k) x * character s x)).symm
-    _ = average (fun x => density (fun _ => 0) x * character s x) := by
-      simp only [point]
-    _ = _ := density_character _ _
-
-private theorem mixed (w : κ → ℝ) (b : κ → ι → ℝ) (u : κ → ℝ) (r : ι → ℝ) :
-    (∑ k, w k * (u k * (∑ i, b k i * r i))) =
-      ∑ i, (∑ k, w k * (u k * b k i)) * r i := by
-  classical
-  calc
-    _ = ∑ k, ∑ i, (w k * (u k * b k i)) * r i := by
-      simp only [Finset.mul_sum, mul_assoc]
-    _ = ∑ i, ∑ k, (w k * (u k * b k i)) * r i := Finset.sum_comm
-    _ = _ := by simp only [Finset.sum_mul]
-
-theorem variance_charge [DecidableEq ι] (w u : κ → ℝ) (b : κ → ι → ℝ)
-    (r : ι → ℝ) (τ : ℝ) (hτ : 0 < τ) (hw : ∀ k, 0 ≤ w k)
-    (cover : ∀ x, ∑ k, w k * density (b k) x = 1)
-    (budget : (∑ k, w k * u k ^ 2) ≤ τ) :
-    (∑ i, (∑ k, w k * (u k * b k i)) * r i) ^ 2 ≤
-      τ * ∑ i, (∑ k, w k * b k i ^ 2) * r i ^ 2 := by
-  classical
-  let L (k : κ) := ∑ i, b k i * r i
-  let z := ∑ i, (∑ k, w k * (u k * b k i)) * r i
-  let H := ∑ i, (∑ k, w k * b k i ^ 2) * r i ^ 2
-  have orth (i j : ι) (hij : i ≠ j) : (∑ k, w k * (b k i * b k j)) = 0 := by
-    simpa [hij] using cover_moment w b cover {i,j}
-  have row (i : ι) : (∑ k, w k * (b k i * L k)) =
-      (∑ k, w k * b k i ^ 2) * r i := by
-    rw [show (∑ k, w k * (b k i * L k)) = _ from mixed w b (fun k => b k i) r,
-        Finset.sum_eq_single i]
-    · simp [pow_two]
-    · intro j _ hji
-      simp [orth i j hji.symm]
-    · simp
-  have l2 : (∑ k, w k * L k ^ 2) = H := by
-    calc
-      _ = ∑ i, (∑ k, w k * (L k * b k i)) * r i := by
-        simpa only [pow_two] using mixed w b L r
-      _ = ∑ i, (∑ k, w k * (b k i * L k)) * r i := by
-        simp only [mul_comm (L _) (b _ _)]
-      _ = H := by simp only [row, H, pow_two, mul_assoc]
-  have cross : (∑ k, w k * (u k * L k)) = z := mixed w b u r
-  have pos : 0 ≤ z^2 * (∑ k, w k * u k ^ 2) - (2*z*τ)*z + τ^2*H := by
-    calc
-      0 ≤ ∑ k, w k * (z*u k - τ*L k)^2 :=
-        Finset.sum_nonneg fun k _ => mul_nonneg (hw k) (sq_nonneg _)
-      _ = ∑ k, ((z^2*(w k*u k^2) - (2*z*τ)*(w k*(u k*L k))) +
-                τ^2*(w k*L k^2)) := by
-        apply Finset.sum_congr rfl
-        intro k _
-        ring
-      _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-                       ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, cross, l2]
-  change z^2 ≤ τ*H
-  apply le_of_mul_le_mul_left (a := τ) _ hτ
-  nlinarith only [pos, mul_nonneg (sq_nonneg z) (sub_nonneg.mpr budget)]
-
-end CylinderCharge
-
-namespace CylinderCharge
-
-noncomputable def supportMixOfCharge {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {f : Cube ι → ℝ} (p : Finset ι → ℝ) (q c h : ι → ℝ) (τ : ℝ)
-    (hp : ∀ s, 0 ≤ p s) (hm : (∑ s, p s) = 1)
-    (hs : ∀ s, p s ≠ 0 → fourierCoeff f s ≠ 0)
-    (hin : ∀ i, q i = ∑ s : Finset ι, if i ∈ s then p s else 0)
-    (keep : ∀ i, fourierCoeff f {i} ≠ 0 → c i = fourierCoeff f {i})
-    (charge : ∀ r : ι → ℝ, (∑ i, c i * r i)^2 ≤ τ * ∑ i, h i * r i^2)
-    (cap : ∀ i, fourierCoeff f {i} ≠ 0 → τ * h i ≤ q i) :
-    FourierSupportMix f := by
-  classical
-  let a (i : ι) := fourierCoeff f {i}
-  have hq (i : ι) : 0 ≤ q i := by
-    rw [hin]
-    apply Finset.sum_nonneg
-    intro s _
-    split_ifs
-    · exact hp s
-    · exact le_rfl
-  have bound (r : ι → ℝ) : (∑ i, a i * r i)^2 ≤ ∑ i, q i * r i^2 := by
-    let s (i : ι) := if a i = 0 then 0 else r i
-    have rew : (∑ i, c i * s i) = ∑ i, a i * r i := by
-      apply Finset.sum_congr rfl
-      intro i _
-      by_cases ha : a i = 0
-      · simp [s, ha]
-      · have hc : c i = a i := keep i ha
-        simp [s, ha, hc]
-    have H := charge s
-    rw [rew, Finset.mul_sum] at H
-    refine H.trans (Finset.sum_le_sum ?_)
-    intro i _
-    by_cases ha : a i = 0
-    · simpa [s, ha] using mul_nonneg (hq i) (sq_nonneg (r i))
-    · simpa only [s, if_neg ha, ← mul_assoc] using
-        mul_le_mul_of_nonneg_right (cap i ha) (sq_nonneg (r i))
-  let t (i : ι) := a i / q i
-  have fac (i : ι) : a i = q i * t i := by
-    by_cases hz : q i = 0
-    · have H : a i ^ 2 ≤ q i := by
-        simpa [pow_two, mul_ite, ite_mul] using
-          bound (fun j => if j = i then 1 else 0)
-      rw [hz] at H
-      have hz2 := le_antisymm H (sq_nonneg (a i))
-      rw [pow_two] at hz2
-      have ha : a i = 0 := (mul_eq_zero.mp hz2).elim id id
-      simp [ha, hz]
-    · dsimp only [t]
-      field_simp [hz] <;> ring
-  have term (i : ι) : a i * t i = q i * t i^2 := by
-    rw [fac i]
-    ring
-  have he := bound t
-  simp only [term] at he
-  refine { p := p, q := q, t := t, nonneg := hp, mass := hm,
-           supported := hs, inclusion := hin, singleton_eq := fac, energy := ?_ }
-  nlinarith only [he, sq_nonneg ((∑ i, q i * t i^2) - 1)]
-
-end CylinderCharge
-
--- from e06/library/l00
-namespace BlockWeight
-
-private theorem coeff_perm {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
-    (e : ι ≃ ι) (hf : ∀ x : Cube ι, f (fun i => x (e i)) = f x)
-    (s : Finset ι) :
-    fourierCoeff f (s.map e.toEmbedding) = fourierCoeff f s := by
-  classical
-  let E : Cube ι ≃ Cube ι :=
-    { toFun := fun x i => x (e i)
-      invFun := fun x i => x (e.symm i)
-      left_inv := fun x => by funext i; simp
-      right_inv := fun x => by funext i; simp }
-  unfold fourierCoeff average
-  congr 1
-  calc
-    _ = ∑ x : Cube ι, f (E x) * character s (E x) := by
-      apply Finset.sum_congr rfl
-      intro x _
-      rw [show f (E x) = f x from hf x]
-      simp [character, E]
-    _ = _ := E.sum_comp (fun x => f x * character s x)
-
-private theorem avg_sq {G : Type*} [Fintype G] [Nonempty G] (v : G → ℝ) :
-    (average v)^2 ≤ average (fun g => (v g)^2) := by
-  classical
-  let c : ℝ := Fintype.card G
-  let m := average v
-  have hc : 0 < c := by
-    dsimp [c]
-    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card G)
-  have he : c * m = ∑ g, v g := by
-    change c * (c⁻¹ * _) = _
-    rw [← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-  have hv : 0 ≤ ∑ g : G, ((v g)^2 - (2*m)*v g + m^2) := by
-    apply Finset.sum_nonneg
-    intro g _
-    nlinarith only [sq_nonneg (v g - m)]
-  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hv
-  change 0 ≤ (∑ g, (v g)^2) - (2*m)*(∑ g, v g) + c*m^2 at hv
-  rw [← he] at hv
-  change m^2 ≤ c⁻¹ * (∑ g, (v g)^2)
-  apply le_of_mul_le_mul_left (a := c) _ hc
-  rw [← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul]
-  nlinarith only [hv]
-
-private theorem avg_linear {ι G : Type*} [Fintype G]
-    (s : Finset ι) (w : ι → ℝ) (u : ι → G → ℝ) :
-    (∑ i ∈ s, w i * average (u i)) =
-      average (fun g => ∑ i ∈ s, w i * u i g) := by
-  classical
+private theorem cut_avg_combo {α : Type*} [Fintype α] [Nonempty α] (g h : α → ℝ) :
+    average (fun x => 1 - 2*g x + h x) = 1 - 2*average g + average h := by
+  have hc : (Fintype.card α : ℝ) ≠ 0 := by positivity
   unfold average
-  calc
-    _ = ∑ i ∈ s, (Fintype.card G : ℝ)⁻¹ * (∑ g, w i * u i g) := by
-      apply Finset.sum_congr rfl
-      intro i _
-      rw [← Finset.mul_sum]
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+  field_simp [hc] <;> ring
+
+private theorem cut_bessel {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (hf : IsBoolean f)
+    (U : Finset (Finset ι)) : ∑ s ∈ U, (fourierCoeff f s)^2 ≤ 1 := by
+  classical
+  let g (x : Cube ι) := ∑ t ∈ U, fourierCoeff f t * character t x
+  have expand (h : Cube ι → ℝ) :
+      average (fun x => g x * h x) =
+        ∑ t ∈ U, fourierCoeff f t * average (fun x => h x * character t x) := by
+    calc
+      _ = average (fun x => ∑ t ∈ U, fourierCoeff f t * (h x * character t x)) := by
+        apply congrArg average
+        funext x
+        dsimp only [g]
+        rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl fun t _ => by ring
+      _ = _ := by
+        rw [cut_avg_sum U (fun t x => fourierCoeff f t * (h x * character t x))]
+        exact Finset.sum_congr rfl fun t _ => cut_avg_scale _ _
+  have proj (s : Finset ι) (hs : s ∈ U) :
+      average (fun x => g x * character s x) = fourierCoeff f s := by
+    rw [expand (character s)]
+    simp [cut_orth, mul_ite, hs]
+  have hgf : average (fun x => g x * f x) = ∑ s ∈ U, (fourierCoeff f s)^2 := by
+    simpa only [fourierCoeff, pow_two] using expand f
+  have hgg : average (fun x => g x * g x) = ∑ s ∈ U, (fourierCoeff f s)^2 := by
+    rw [expand g]
+    exact Finset.sum_congr rfl fun s hs => by rw [proj s hs, pow_two]
+  have hnon : 0 ≤ average (fun x => (f x - g x)^2) := by unfold average; positivity
+  have he (x : Cube ι) : (f x - g x)^2 = 1 - 2*(g x*f x) + g x*g x := by
+    rcases hf x with hx | hx <;> rw [hx] <;> ring
+  simp_rw [he] at hnon
+  rw [cut_avg_combo (fun x => g x*f x) (fun x => g x*g x), hgf, hgg] at hnon
+  linarith
+
+-- from e03/library/l03
+private noncomputable def cutL (m s : ℝ) : ℝ :=
+  m + 1 + m*(m+1)*s / (2*(m-1)^2) +
+    m*(m+1)*(s-(m-1))^2 / (6*(m-1)*(m-2)^2)
+
+private theorem cutL_large (m s : ℝ) (hm : 12 ≤ m) (hs : 1 ≤ s) :
+    m^2 / (m-3) ≤ cutL m s := by
+  let a := m - 12
+  let b := s - 1
+  have ha : 0 ≤ a := by dsimp [a]; linarith
+  have hb : 0 ≤ b := by dsimp [b]; linarith
+  have e₁ : m = 12 + a := by dsimp [a]; ring
+  have e₂ : s = 1 + b := by dsimp [b]; ring
+  have p₁ : 0 < m-1 := by linarith
+  have p₂ : 0 < m-2 := by linarith
+  have p₃ : 0 < m-3 := by linarith
+  let D := 6*(m-1)^2*(m-2)^2*(m-3)
+  have pD : 0 < D := by dsimp [D]; positivity
+  have E : (cutL m s - m^2/(m-3))*D =
+      (m-3)*(6*(m+1)*(m-1)^2*(m-2)^2 + 3*m*(m+1)*s*(m-2)^2 +
+        m*(m+1)*(s-(m-1))^2*(m-1)) - 6*m^2*(m-1)^2*(m-2)^2 := by
+    dsimp [cutL, D]
+    field_simp [ne_of_gt p₁, ne_of_gt p₂, ne_of_gt p₃] <;> ring
+  apply sub_nonneg.mp
+  apply (mul_le_mul_iff_of_pos_right pD).mp
+  rw [zero_mul, E, e₁, e₂]
+  ring_nf <;> positivity
+
+private theorem cut_top_pair (d tk tl pk pl qk ql : ℝ)
+    (ht : tl < tk) (hl : 0 ≤ tl) (hp : pl ≠ 0)
+    (ek : (d-1)*(d-2)*qk = pk*(tk^2-3*d+2))
+    (el : (d-1)*(d-2)*ql = pl*(tl^2-3*d+2)) :
+    pk ≠ pl ∨ qk ≠ ql := by
+  by_cases e : pk = pl
+  · right
+    intro f
+    rw [e, f] at ek
+    have h : pl * (tk^2-tl^2) = 0 := by linear_combination el - ek
+    have h' := (mul_eq_zero.mp h).resolve_left hp
+    have pos := mul_pos (sub_pos.mpr ht) (show 0 < tk+tl by linarith)
+    nlinarith only [h', pos]
+  · exact Or.inl e
+
+private theorem cut_pair_cert (m J b₀ b₁ a₀ a₁ : ℝ)
+    (h₀ : (m*b₀)^2 ≤ J*(1-a₀^2)) (h₁ : (m*b₁)^2 ≤ J*(1-a₁^2)) :
+    (m*((b₀+b₁)/2))^2 ≤ J*(1-((a₀+a₁)/2)^2-((a₀-a₁)/2)^2) := by
+  nlinarith only [h₀, h₁, sq_nonneg (m*(b₀-b₁))]
+
+private theorem cut_cert_sound (J A z w v u t : ℝ) (pJ : 0 < J)
+    (hc : A^2 ≤ J*(1-z^2-w^2)) (hv : J*v^2+u^2+t^2 ≤ 1) :
+    A*v+z*u+w*t ≤ 1 := by
+  have h₁ : A^2+J*(z^2+w^2) ≤ J := by linarith only [hc]
+  have h₂ : 0 ≤ J*v^2+u^2+t^2 := by positivity
+  have h₃ := mul_le_mul h₁ hv h₂ pJ.le
+  have h₄ : J*(A*v+z*u+w*t)^2 ≤ J*1 := by
+    nlinarith only [h₃, sq_nonneg (A*u-J*z*v), sq_nonneg (A*t-J*w*v),
+      mul_nonneg pJ.le (sq_nonneg (z*t-w*u))]
+  have h₅ := (mul_le_mul_iff_of_pos_left pJ).mp h₄
+  nlinarith only [h₅, sq_nonneg (A*v+z*u+w*t-1)]
+
+private def penultNum (m j : ℕ) : ℤ :=
+  if j = 0 then 0 else
+    (-1 : ℤ)^(m-j) * ((m+1-2*j : ℕ) : ℤ) * ((m-1).choose (j-1) : ℤ)
+
+private def cutMeanNum (m j : ℕ) : ℤ :=
+  (2 : ℤ)^m - 2 * ∑ t ∈ Finset.range j, (m.choose t : ℤ)
+
+private def cutBitNum (m j : ℕ) : ℤ :=
+  if j = 0 then 0 else 2 * ((m-1).choose (j-1) : ℤ)
+
+private theorem cut_small_cert :
+    ∀ (i : Fin 5) (k l : Fin 6), k < l → l.val ≤ i.val+1 →
+      let m := 2*(i.val+1)
+      let J := if penultNum m k.val = penultNum m l.val then m-3 else m-1
+      let a := cutMeanNum m k.val
+      let c := cutMeanNum m l.val
+      0 < J ∧ ((m : ℤ)*(cutBitNum m k.val + cutBitNum m l.val))^2 ≤
+        (J : ℤ)*((2^(m+1) : ℤ)^2-(a+c)^2-(a-c)^2) := by
+  decide
+
+-- from e03/library/l04
+namespace TileResynthesis
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 8000000
+
+abbrev Tile := Bool × Bool × Bool × Bool
+
+def sgn (b : Bool) : ℤ := if b then -1 else 1
+
+def count (t : Tile) : ℕ :=
+  t.1.toNat + t.2.1.toNat + t.2.2.1.toNat + t.2.2.2.toNat
+
+def A (t : Tile) : ℤ :=
+  sgn t.1 + sgn t.2.1 - sgn t.2.2.1 - sgn t.2.2.2
+
+def B (t : Tile) : ℤ :=
+  sgn t.1 - sgn t.2.1 + sgn t.2.2.1 - sgn t.2.2.2
+
+def anti (t : Tile) : Tile := (!t.2.2.2, !t.2.2.1, !t.2.1, !t.1)
+
+def allowance (k : ℕ) : ℤ := if k = 0 ∨ k = 4 then 0 else 4
+
+theorem tileFacts : ∀ t : Tile,
+    |A t| + |B t| ≤ allowance (count t) ∧
+    ((count t = 0 ∨ count t = 4) → A t = 0 ∧ B t = 0) ∧
+    (count t = 1 → A t ≠ 0 ∧ B t ≠ 0) := by decide
+
+theorem antiFacts : ∀ t : Tile, A (anti t) = A t ∧ B (anti t) = B t := by decide
+
+def origBit (a b : Bool) (y : Fin 256) : Bool :=
+  let v := y.val.testBit
+  let hit :=
+    ((b != a && v 0 != a && v 1 != a) && (v 2 != v 3 || v 2 != v 4)) ||
+    ((v 2 != a && v 3 != a && v 4 != a) && (v 5 != v 6 || v 5 != v 7)) ||
+    ((v 5 != a && v 6 != a && v 7 != a) && (b != v 0 || b != v 1))
+  if hit then !a else a
+
+def orig (y : Fin 256) : Tile :=
+  (origBit false false y, origBit false true y,
+   origBit true false y, origBit true true y)
+
+theorem splitCounts :
+    (Finset.univ.filter (fun y : Fin 256 => count (orig y) = 0 ∨ count (orig y) = 4)).card = 92 ∧
+    (Finset.univ.filter (fun y : Fin 256 => count (orig y) = 1 ∨ count (orig y) = 3)).card = 80 ∧
+    (Finset.univ.filter (fun y : Fin 256 => count (orig y) = 2)).card = 84 := by decide
+
+theorem allowanceSum : (∑ y : Fin 256, allowance (count (orig y))) = 656 := by decide
+
+theorem peripheralNumerators : ∀ i : Fin 8,
+    (∑ y : Fin 256, (4 - 2 * (count (orig y) : ℤ)) * sgn (y.val.testBit i.val)) = 192 := by
+  decide
+
+def masks : Finset ℕ :=
+  {15, 29, 45, 77, 141, 63, 95, 159, 111, 175, 207, 125, 189, 221, 237, 255}
+
+def size (s : ℕ) : ℕ := ∑ i ∈ Finset.range 8, (s.testBit i).toNat
+
+def chi (s : ℕ) (y : Fin 256) : ℤ :=
+  ∏ i ∈ Finset.range 8, sgn (s.testBit i && y.val.testBit i)
+
+def dual (y : Fin 256) : ℤ := ∑ s ∈ masks, chi s y
+
+theorem masksLarge : ∀ s ∈ masks, 4 ≤ size s := by decide
+
+theorem dualCertificate :
+    dual 0 = 16 ∧ dual 255 = 16 ∧ count (orig 0) = 1 ∧
+    ∀ y : Fin 256, y = 0 ∨ y = 255 ∨
+      count (orig y) = 0 ∨ count (orig y) = 4 ∨ dual y = 0 := by decide
+
+def numer (c : Tile → ℤ) (t : Fin 256 → Tile) (s : ℕ) : ℤ :=
+  ∑ y, c (t y) * chi s y
+
+theorem forced (t : Fin 256 → Tile) (hm : ∀ y, count (t y) = count (orig y))
+    (c : Tile → ℤ) (hc : ∀ u, count u = 0 ∨ count u = 4 → c u = 0)
+    (h1 : ∀ u, count u = 1 → c u ≠ 0) (hend : c (t 255) = c (t 0)) :
+    ∃ s ∈ masks, numer c t s ≠ 0 := by
+  obtain ⟨h0, hf, hc0, hcert⟩ := dualCertificate
+  have hn := h1 (t 0) ((hm 0).trans hc0)
+  have hne : (0 : Fin 256) ≠ 255 := by decide
+  have hform (y : Fin 256) : c (t y) * dual y =
+      (if y = 0 then c (t 0) * 16 else 0) +
+      (if y = 255 then c (t 0) * 16 else 0) := by
+    by_cases hz : y = 0
+    · subst y
+      simp [h0, hne]
+    by_cases he : y = 255
+    · subst y
+      simp [hf, Ne.symm hne, hend]
+    rw [ite_eq_right hz, ite_eq_right he, zero_add]
+    rcases hcert y with h | h | h | h | h
+    · exact (hz h).elim
+    · exact (he h).elim
+    · simp [hc _ (Or.inl ((hm y).trans h))]
+    · simp [hc _ (Or.inr ((hm y).trans h))]
+    · simp [h]
+  have hsum : (∑ y, c (t y) * dual y) = c (t 0) * 16 + c (t 0) * 16 := by
+    simp_rw [hform]
+    simp [Finset.sum_add_distrib]
+  by_contra! hz
+  have hzero : (∑ y, c (t y) * dual y) = 0 := calc
+    _ = ∑ y : Fin 256, ∑ s ∈ masks, c (t y) * chi s y := by
+      simp only [dual, Finset.mul_sum]
+    _ = ∑ s ∈ masks, numer c t s := Finset.sum_comm
+    _ = 0 := Finset.sum_eq_zero hz
+  rw [hsum] at hzero
+  exact hn (by omega)
+
+def total (c : Tile → ℤ) (t : Fin 256 → Tile) : ℤ := ∑ y, c (t y)
+
+noncomputable def exceptional (c : Tile → ℤ) (t : Fin 256 → Tile) : ℝ :=
+  (total c t : ℝ) / 1024
+
+private theorem absSumLE {ι : Type*} (s : Finset ι) (g : ι → ℤ) :
+    |∑ i ∈ s, g i| ≤ ∑ i ∈ s, |g i| := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact (abs_add_le _ _).trans (add_le_add (le_refl _) ih)
+
+theorem mass (t : Fin 256 → Tile) (hm : ∀ y, count (t y) = count (orig y)) :
+    |exceptional A t| + |exceptional B t| ≤ 41 / 64 := by
+  have hi : |total A t| + |total B t| ≤ 656 := calc
+    _ ≤ (∑ y, |A (t y)|) + (∑ y, |B (t y)|) :=
+      add_le_add (absSumLE _ _) (absSumLE _ _)
+    _ = ∑ y, (|A (t y)| + |B (t y)|) := Finset.sum_add_distrib.symm
+    _ ≤ ∑ y : Fin 256, allowance (count (orig y)) := by
+      apply Finset.sum_le_sum
+      intro y _
+      rw [← hm y]
+      exact (tileFacts _).1
+    _ = 656 := allowanceSum
+  have hr : |(total A t : ℝ)| + |(total B t : ℝ)| ≤ 656 := by exact_mod_cast hi
+  simp only [exceptional, abs_div, abs_of_nonneg (show (0 : ℝ) ≤ 1024 by norm_num)]
+  linarith
+
+theorem strictBound {w d : ℝ} (hd : w ^ 2 + 4 ≤ d) :
+    3 / 2 + 41 / 64 * w < Real.sqrt d := by
+  have hd0 : 0 ≤ d := by nlinarith [sq_nonneg w]
+  by_contra! h
+  have hm := mul_self_le_mul_self (Real.sqrt_nonneg d) h
+  nlinarith [Real.sq_sqrt hd0, sq_nonneg (24 * w - 41), sq_nonneg w]
+
+theorem noWin (t : Fin 256 → Tile) (hm : ∀ y, count (t y) = count (orig y))
+    (ht : t 255 = anti (t 0)) (H K d : ℝ) (hH : 0 ≤ H) (hK : 0 ≤ K)
+    (capA : ∀ s ∈ masks, numer A t s ≠ 0 → H ^ 2 + (size s : ℝ) ≤ d)
+    (capB : ∀ s ∈ masks, numer B t s ≠ 0 → K ^ 2 + (size s : ℝ) ≤ d) :
+    3 / 2 + H * exceptional A t + K * exceptional B t < Real.sqrt d := by
+  obtain ⟨s, hs, hsa⟩ := forced t hm A (fun u h => ((tileFacts u).2.1 h).1)
+    (fun u h => ((tileFacts u).2.2 h).1) (by rw [ht, (antiFacts _).1])
+  obtain ⟨v, hv, hvb⟩ := forced t hm B (fun u h => ((tileFacts u).2.1 h).2)
+    (fun u h => ((tileFacts u).2.2 h).2) (by rw [ht, (antiFacts _).2])
+  have hs4 : (4 : ℝ) ≤ size s := by exact_mod_cast masksLarge s hs
+  have hv4 : (4 : ℝ) ≤ size v := by exact_mod_cast masksLarge v hv
+  have hd : (max H K) ^ 2 + 4 ≤ d := by
+    rcases le_total H K with h | h
+    · rw [max_eq_right h]
+      linarith [capB v hv hvb]
+    · rw [max_eq_left h]
+      linarith [capA s hs hsa]
+  have ha : H * exceptional A t ≤ max H K * |exceptional A t| :=
+    (mul_le_mul_of_nonneg_left (le_abs_self _) hH).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _))
+  have hb : K * exceptional B t ≤ max H K * |exceptional B t| :=
+    (mul_le_mul_of_nonneg_left (le_abs_self _) hK).trans
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _))
+  have he := mul_le_mul_of_nonneg_left (mass t hm) (hH.trans (le_max_left H K))
+  apply lt_of_le_of_lt _ (strictBound hd)
+  nlinarith only [ha, hb, he]
+
+end TileResynthesis
+
+-- from e03/library/l05
+abbrev RepairCell := Fin 5 × Fin 6
+
+def repairK (n k h : ℕ) : ℤ :=
+  ∑ i ∈ Finset.range (k+1), (-1 : ℤ)^i * (Nat.choose h i : ℤ) *
+    (Nat.choose (n-h) (k-i) : ℤ)
+
+def repairPhi (p c : RepairCell) : ℤ :=
+  repairK 4 p.1 c.1 * repairK 5 p.2 c.2
+
+def repairMass (c : RepairCell) : ℤ :=
+  (Nat.choose 4 c.1 : ℤ) * (Nat.choose 5 c.2 : ℤ)
+
+def repairL (c : RepairCell) : ℤ :=
+  13 - 4 * (c.1.val : ℤ) - 2 * (c.2.val : ℤ)
+
+def repairRows (d : ℕ) : Finset (RepairCell × ℤ) :=
+  if d = 0 then {((1,0),120), ((0,1),60)}
+  else if d ≤ 2 then {((0,3),-60), ((0,5),-60), ((1,0),120)}
+  else if d = 3 then {((0,5),60), ((1,0),120)}
+  else if d ≤ 5 then {((1,2),-30), ((2,1),-60), ((3,0),-120),
+                      ((3,2),-30), ((4,1),-60)}
+  else if d ≤ 7 then {((1,4),20), ((2,1),-60), ((3,0),-120),
+                      ((3,4),20), ((4,1),-60)}
+  else if d ≤ 10 then {((2,3),10), ((2,5),-40), ((3,0),-45),
+                       ((3,2),25), ((3,4),-25), ((4,1),40), ((4,5),-100)}
+  else if d ≤ 13 then {((3,2),18), ((3,4),-8), ((4,1),55),
+                       ((4,3),-5), ((4,5),-5)}
+  else ∅
+
+def repairResidual (d : ℕ) (c : RepairCell) : ℤ :=
+  60 * repairL c - ∑ q ∈ repairRows d, q.2 * repairPhi q.1 c
+
+def repairBound (d : ℕ) : ℤ :=
+  ∑ c : RepairCell, |repairMass c * repairResidual d c|
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 0 in
+theorem repair_check : ∀ d : Fin 22,
+    (∀ q ∈ repairRows d.val, d.val < 4*q.1.1.val + q.1.2.val) ∧
+    repairBound d.val ^ 2 ≤ (30720 : ℤ)^2 * (d.val : ℤ) := by
+  decide
+
+theorem repair_layer_bound (d : Fin 22) (g : RepairCell → ℝ)
+    (hg : ∀ c, |g c| ≤ 1)
+    (hz : ∀ p : RepairCell, d.val < 4*p.1.val + p.2.val →
+      ∑ c : RepairCell, g c * (repairMass c : ℝ) * (repairPhi p c : ℝ) = 0) :
+    (∑ c : RepairCell, g c * (repairMass c : ℝ) * (repairL c : ℝ)) ≤
+      512 * Real.sqrt (d.val : ℝ) := by
+  have hz' : (∑ c : RepairCell, ∑ q ∈ repairRows d.val,
+      (q.2 : ℝ) * (g c * (repairMass c : ℝ) * (repairPhi q.1 c : ℝ))) = 0 := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_eq_zero
+    intro q hq
+    rw [← Finset.mul_sum, hz q.1 ((repair_check d).1 q hq), mul_zero]
+  have heq : (∑ c : RepairCell, g c * (repairMass c : ℝ) *
+      (repairResidual d.val c : ℝ)) =
+      60 * ∑ c : RepairCell, g c * (repairMass c : ℝ) * (repairL c : ℝ) := by
+    calc
+      _ = ∑ c : RepairCell, ((60 : ℝ) * (g c * (repairMass c : ℝ) *
+            (repairL c : ℝ)) - ∑ q ∈ repairRows d.val, (q.2 : ℝ) *
+            (g c * (repairMass c : ℝ) * (repairPhi q.1 c : ℝ))) := by
+              apply Finset.sum_congr rfl
+              intro c _
+              simp [repairResidual, mul_sub, Finset.mul_sum, Finset.sum_mul,
+                mul_comm, mul_left_comm, mul_assoc]
+      _ = _ := by rw [Finset.sum_sub_distrib, hz', sub_zero, Finset.mul_sum]
+  have hu : (∑ c : RepairCell, g c * (repairMass c : ℝ) *
+      (repairResidual d.val c : ℝ)) ≤ (repairBound d.val : ℝ) := by
+    calc
+      _ ≤ ∑ c : RepairCell, |((repairMass c * repairResidual d.val c : ℤ) : ℝ)| := by
+        apply Finset.sum_le_sum
+        intro c _
+        rw [Int.cast_mul, mul_assoc]
+        exact (le_abs_self _).trans (by
+          rw [abs_mul]
+          simpa using mul_le_mul_of_nonneg_right (hg c)
+            (abs_nonneg ((repairMass c : ℝ) * (repairResidual d.val c : ℝ))))
+      _ = _ := by simp [repairBound]
+  have hsq : (repairBound d.val : ℝ)^2 ≤ (30720 : ℝ)^2 * (d.val : ℝ) := by
+    exact_mod_cast (repair_check d).2
+  have hb : (repairBound d.val : ℝ) ≤ 30720 * Real.sqrt (d.val : ℝ) := by
+    by_contra! h
+    have hlt := mul_self_lt_mul_self
+      (show 0 ≤ 30720 * Real.sqrt (d.val : ℝ) by positivity) h
+    nlinarith only [hsq, hlt, Real.sq_sqrt (Nat.cast_nonneg d.val : (0:ℝ) ≤ d.val)]
+  linarith only [heq, hu, hb]
+
+-- from e04/library/l00
+private theorem q4_char_laplacian {n : ℕ} (s : Finset (Fin n)) (x : Cube (Fin n)) :
+    ∑ i, (character s x - character s (cutToggle i x)) =
+      2 * (s.card : ℝ) * character s x := by
+  classical
+  have he (i : Fin n) : character s x - character s (cutToggle i x) =
+      if i ∈ s then 2 * character s x else 0 := by
+    rw [cut_toggle_char]
+    by_cases hi : i ∈ s <;> simp [hi] <;> ring
+  simp_rw [he]
+  simp [nsmul_eq_mul] <;> ring
+
+-- from e04/library/l01
+private noncomputable def delayIndex (n : ℕ) :
+    Cube (Fin (n+1)) ≃ Bool × Fin (2^n) := by
+  let e : Cube (Fin (n+1)) ≃ Bool × Cube (Fin n) :=
+    { toFun := fun x => (x 0, fun i => x i.succ)
+      invFun := fun z => Fin.cons z.1 z.2
+      left_inv := by
+        intro x
+        funext j
+        refine Fin.cases ?_ (fun i => ?_) j <;> rfl
+      right_inv := by intro z; cases z; rfl }
+  let t : Cube (Fin n) ≃ Fin (2^n) :=
+    Fintype.equivOfCardEq (by simp [Cube])
+  exact e.trans ((Equiv.refl Bool).prodCongr t)
+
+private theorem delayIndex_bit (n : ℕ) (x : Cube (Fin (n+1))) :
+    (delayIndex n x).1 = x 0 := rfl
+
+private theorem delay_count (m a : ℕ) :
+    (∑ j : Fin m, if j.val < a then (-1 : ℝ) else 1) =
+      (m : ℝ) - 2*(min m a : ℕ) := by
+  induction m generalizing a with
+  | zero => simp
+  | succ m ih =>
+    cases a with
+    | zero => simp
+    | succ a =>
+      have he : min m.succ a.succ = (min m a).succ := by omega
+      rw [Fin.sum_univ_succ]
+      simp only [Fin.val_zero, Nat.zero_lt_succ, ite_true, Fin.val_succ,
+        Nat.succ_lt_succ_iff, ih, he, Nat.cast_succ]
       ring
-    _ = _ := by
+
+private def delayVal (m a : ℕ) (z : Bool × Fin m) : ℝ :=
+  if z.2.val < (if z.1 then a else a-m) then -1 else 1
+
+private theorem delay_sums (m a : ℕ) (ha : a ≤ 2*m) :
+    (∑ z : Bool × Fin m, delayVal m a z) = 2*(m:ℝ) - 2*a ∧
+    (∑ z : Bool × Fin m, delayVal m a z * sign z.1) =
+      2*(min a (2*m-a) : ℕ) := by
+  have h (b : Bool) : (∑ j : Fin m, delayVal m a (b,j)) =
+      (m : ℝ) - 2*(min m (if b then a else a-m) : ℕ) := by
+    exact delay_count m (if b then a else a-m)
+  have hs (b : Bool) : (∑ j : Fin m, delayVal m a (b,j) * sign b) =
+      ((m : ℝ) - 2*(min m (if b then a else a-m) : ℕ)) * sign b := by
+    rw [← Finset.sum_mul, h]
+  simp only [Fintype.sum_prod_type, Fintype.sum_bool, h, hs]
+  by_cases ham : a ≤ m
+  · have hmin : min a (2*m-a) = a := min_eq_left (by omega)
+    constructor <;> simp [sign, hmin, min_eq_right ham, Nat.sub_eq_zero_of_le ham] <;> ring
+  · have hmin : min a (2*m-a) = 2*m-a := min_eq_right (by omega)
+    have hma : m ≤ a := by omega
+    have hrem : a-m ≤ m := by omega
+    constructor <;> simp [sign, hmin, min_eq_left hma, min_eq_right hrem,
+      Nat.cast_sub hma, Nat.cast_sub ha] <;> ring
+
+private theorem delay_seed_at {n m : ℕ} (hm : 0 < m) (a : ℕ) (ha : a ≤ 2*m)
+    (e : Cube (Fin (n+1)) ≃ Bool × Fin m) (he : ∀ x, (e x).1 = x 0) :
+    let f := fun x => delayVal m a (e x)
+    let q : ℝ := a / (2*(m:ℝ))
+    IsBoolean f ∧ average f = 1-2*q ∧ fourierCoeff f {0} = 2*min q (1-q) := by
+  let f := fun x => delayVal m a (e x)
+  change IsBoolean f ∧ average f = 1-2*((a:ℝ)/(2*(m:ℝ))) ∧
+    fourierCoeff f {0} = 2*min ((a:ℝ)/(2*(m:ℝ))) (1-(a:ℝ)/(2*(m:ℝ)))
+  have hcN : Fintype.card (Cube (Fin (n+1))) = 2*m := by
+    simpa only [Fintype.card_prod, Fintype.card_bool, Fintype.card_fin] using
+      Fintype.card_congr e
+  have hc : (Fintype.card (Cube (Fin (n+1))) : ℝ) = 2*(m:ℝ) := by
+    exact_mod_cast hcN
+  obtain ⟨h₀,h₁⟩ := delay_sums m a ha
+  have hsum : (∑ x, f x) = 2*(m:ℝ) - 2*a :=
+    (e.sum_comp (delayVal m a)).trans h₀
+  have hcorr : (∑ x, f x * character ({0} : Finset (Fin (n+1))) x) =
+      2*(min a (2*m-a) : ℕ) := by
+    simpa only [f, character, Finset.prod_singleton, he] using
+      ((e.sum_comp (fun z => delayVal m a z * sign z.1)).trans h₁)
+  have hmr : 0 < (m:ℝ) := by exact_mod_cast hm
+  have hd : 0 < 2*(m:ℝ) := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · intro x
+    by_cases hx : (e x).2.val < (if (e x).1 then a else a-m)
+    · exact Or.inl (if_pos hx)
+    · exact Or.inr (if_neg hx)
+  · rw [average, hc, hsum]
+    field_simp [hmr.ne'] <;> ring
+  · rw [coeffAvg (inferInstance : Fintype (Cube (Fin (n+1)))), average, hc, hcorr]
+    have hrem : ((2*m-a : ℕ):ℝ)/(2*(m:ℝ)) = 1-(a:ℝ)/(2*(m:ℝ)) := by
+      rw [Nat.cast_sub ha, Nat.cast_mul, Nat.cast_ofNat]
+      field_simp [hmr.ne'] <;> ring
+    rw [← hrem]
+    rcases le_total a (2*m-a) with h | h
+    · have h' : (a:ℝ) ≤ ((2*m-a : ℕ):ℝ) := by exact_mod_cast h
+      rw [min_eq_left h, min_eq_left (div_le_div_of_nonneg_right h' hd.le)]
+      ring
+    · have h' : ((2*m-a : ℕ):ℝ) ≤ (a:ℝ) := by exact_mod_cast h
+      rw [min_eq_right h, min_eq_right (div_le_div_of_nonneg_right h' hd.le)]
+      ring
+
+theorem delay_dyadic_seed (n a : ℕ) (ha : a ≤ 2 * 2^n) :
+    let q : ℝ := a / (2*((2^n : ℕ):ℝ))
+    ∃ f : Cube (Fin (n+1)) → ℝ, IsBoolean f ∧
+      average f = 1-2*q ∧ fourierCoeff f {0} = 2*min q (1-q) := by
+  exact ⟨_, delay_seed_at (by positivity : 0 < (2:ℕ)^n) a ha
+    (delayIndex n) (delayIndex_bit n)⟩
+
+-- from e04/library/l02
+private def delayReflect {ι : Type*} (mask : Cube ι) : Cube ι ≃ Cube ι := by
+  let g (x : Cube ι) (i : ι) := if mask i then !(x i) else x i
+  have inv (x : Cube ι) : g (g x) = x := by
+    funext i
+    cases h : mask i <;> simp [g, h]
+  exact ⟨g, g, inv, inv⟩
+
+private theorem delay_reflect_char {ι : Type*} (mask x : Cube ι) (s : Finset ι) :
+    character s x = character s mask * character s (delayReflect mask x) := by
+  unfold character
+  rw [← Finset.prod_mul_distrib]
+  apply Finset.prod_congr rfl
+  intro i _
+  cases h : mask i <;> cases b : x i <;> norm_num [delayReflect, sign, h, b]
+
+private theorem delay_reflect_laws {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (f : Cube ι → ℝ) (mask : Cube ι) :
+    average (fun x => f (delayReflect mask x)) = average f ∧
+    ∀ s : Finset ι, fourierCoeff (fun x => f (delayReflect mask x)) s =
+      character s mask * fourierCoeff f s := by
+  let e := delayReflect mask
+  constructor
+  · unfold average
+    rw [(delayReflect mask).sum_comp f]
+  · intro s
+    let G (x : Cube ι) := f x * character s x
+    have pt (x : Cube ι) :
+        f (e x) * character s x = character s mask * G (e x) :=
+      calc
+        _ = f (e x) * (character s mask * character s (e x)) :=
+          congrArg (f (e x) * ·) (delay_reflect_char mask x s)
+        _ = _ := by dsimp only [G]; ring
+    simp only [coeffAvg (inferInstance : Fintype (Cube ι)), average]
+    change _ * (∑ x, f (e x) * character s x) = character s mask * (_ * ∑ x, G x)
+    simp_rw [pt]
+    rw [← Finset.mul_sum, e.sum_comp G]
+    ring
+
+-- from e04/library/l03
+private theorem cap_lt_triple {t D : ℝ} (ht : 2 ≤ t)
+    (hwin : Real.sqrt D < t - 2 + 95/32) : D < 2*t^2+1 := by
+  by_contra! h
+  have hd : 0 ≤ D := (show 0 ≤ 2*t^2+1 by positivity).trans h
+  have hlt : Real.sqrt D < t+1 := by linarith only [hwin]
+  have hsq := mul_self_lt_mul_self (Real.sqrt_nonneg D) hlt
+  have ht0 : 0 ≤ t := by linarith only [ht]
+  nlinarith only [Real.sq_sqrt hd, hsq, h, mul_nonneg ht0 (sub_nonneg.mpr ht)]
+
+-- from e05/library/l00
+private def packLift {ι : Type*} [DecidableEq ι] (z : ι) (t : Finset ι) : Finset ι :=
+  if Even t.card then insert z t else t
+
+private theorem pack_sign_sq (b : Bool) : sign b * sign b = 1 := by
+  cases b <;> norm_num [sign]
+
+private theorem pack_sign_pow (b : Bool) (k : ℕ) :
+    sign b ^ k = if Even k then 1 else sign b := by
+  rcases Nat.even_or_odd k with ⟨j,h⟩ | ⟨j,h⟩
+  · rw [if_pos (show Even k from ⟨j,h⟩),h,pow_add]
+    simp only [← mul_pow, pack_sign_sq, one_pow]
+  · have hn : ¬ Even k := by rintro ⟨a,ha⟩; omega
+    rw [if_neg hn,h,pow_succ,pow_mul]
+    simp [pow_two, pack_sign_sq]
+
+private theorem pack_lift_char {ι : Type*} [DecidableEq ι] (z : ι)
+    (t : Finset ι) (hz : z ∉ t) (x : Cube ι) :
+    sign (x z) * (sign (x z) ^ t.card * character t x) =
+      character (packLift z t) x := by
+  rw [pack_sign_pow]
+  by_cases h : Even t.card
+  · simp [packLift,h,ch_ins hz]
+  · simp [packLift,h,← mul_assoc,pack_sign_sq]
+
+private def packHit {ι : Type*} (s : Finset ι) (mask : Cube ι) (z : ι)
+    (x : Cube ι) : Prop :=
+  ∀ i ∈ s, sign (mask i) * (sign (x z) * sign (x i)) = 1
+
+private noncomputable def packTerm {ι : Type*} (s : Finset ι) (mask : Cube ι)
+    (z : ι) (x : Cube ι) : ℝ := by
+  classical
+  exact if packHit s mask z x then sign (x z) else 0
+
+private theorem pack_expand {ι : Type*} [DecidableEq ι] (z : ι) (s : Finset ι)
+    (hz : z ∉ s) (mask x : Cube ι) :
+    packTerm s mask z x =
+      (2 : ℝ)⁻¹ ^ s.card * ∑ t ∈ s.powerset,
+        character t mask * character (packLift z t) x := by
+  classical
+  let L (i : ι) := sign (mask i) * (sign (x z) * sign (x i))
+  have hl (i : ι) : L i = 1 ∨ L i = -1 := by
+    cases a : mask i <;> cases b : x z <;> cases c : x i <;>
+      norm_num [L,sign,a,b,c]
+  have hprod : ∏ i ∈ s, (1 + L i) =
+      if packHit s mask z x then (2 : ℝ)^s.card else 0 := by
+    by_cases h : packHit s mask z x
+    · rw [if_pos h]
+      calc
+        _ = ∏ _i ∈ s, (2 : ℝ) := Finset.prod_congr rfl fun i hi => by
+          rw [show L i = 1 from h i hi]; norm_num
+        _ = _ := by simp
+    · rw [if_neg h]
+      unfold packHit at h
+      push_neg at h
+      obtain ⟨i,hi,hh⟩ := h
+      exact Finset.prod_eq_zero hi (by rw [(hl i).resolve_left hh]; norm_num)
+  have he (t : Finset ι) (ht : t ∈ s.powerset) :
+      sign (x z) * (∏ i ∈ t, L i) = character t mask * character (packLift z t) x := by
+    have hzt : z ∉ t := fun hm => hz (Finset.mem_powerset.mp ht hm)
+    rw [← pack_lift_char z t hzt x]
+    simp only [L,Finset.prod_mul_distrib,Finset.prod_const,character]
+    ring
+  have hex : ∏ i ∈ s, (1 + L i) = ∑ t ∈ s.powerset, ∏ i ∈ t, L i :=
+    Finset.prod_one_add s
+  rw [← Finset.sum_congr rfl he, ← Finset.mul_sum, ← hex, hprod]
+  by_cases h : packHit s mask z x
+  · rw [if_pos h,packTerm,if_pos h, mul_left_comm, inv_pow, inv_mul_cancel₀ (by positivity), mul_one]
+  · simp [packTerm,h]
+
+private theorem pack_coeff_scale {ι : Type*} [Fintype ι] (a : ℝ)
+    (f : Cube ι → ℝ) (S : Finset ι) :
+    fourierCoeff (fun x => a * f x) S = a * fourierCoeff f S := by
+  classical
+  simp only [coeffAvg (inferInstance : Fintype (Cube ι)), mul_assoc]
+  exact cut_avg_scale _ _
+
+private theorem pack_coeff_sum {ι κ : Type*} [Fintype ι] (U : Finset κ)
+    (f : κ → Cube ι → ℝ) (S : Finset ι) :
+    fourierCoeff (fun x => ∑ j ∈ U, f j x) S = ∑ j ∈ U, fourierCoeff (f j) S := by
+  classical
+  simp only [coeffAvg (inferInstance : Fintype (Cube ι)), Finset.sum_mul]
+  exact cut_avg_sum U (fun j x => f j x * character S x)
+
+private theorem pack_coeff_ch {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (s t : Finset ι) : fourierCoeff (character s) t = if s = t then 1 else 0 := by
+  rw [coeffAvg (inferInstance : Fintype (Cube ι))]
+  exact cut_orth s t
+
+private theorem pack_coeff_at {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι)
+    (s : Finset ι) (hz : z ∉ s) (mask : Cube ι) (S : Finset ι) :
+    fourierCoeff (packTerm s mask z) S =
+      if S.erase z ⊆ s ∧ packLift z (S.erase z) = S then
+        (2 : ℝ)⁻¹ ^ s.card * character (S.erase z) mask else 0 := by
+  classical
+  have hf := funext (pack_expand z s hz mask)
+  rw [hf, pack_coeff_scale, pack_coeff_sum]
+  simp only [pack_coeff_scale, pack_coeff_ch, mul_ite, mul_one, mul_zero]
+  have hu (u : Finset ι) (hs : u ∈ s.powerset) (h : packLift z u = S) : u = S.erase z := by
+    have hn : z ∉ u := fun hm => hz (Finset.mem_powerset.mp hs hm)
+    rw [← h]
+    by_cases he : Even u.card <;> simp [packLift,he,hn]
+  by_cases h : S.erase z ⊆ s ∧ packLift z (S.erase z) = S
+  · rw [if_pos h,Finset.sum_eq_single (S.erase z),if_pos h.2]
+    · intro u hs hn
+      exact if_neg (fun he => hn (hu u hs he))
+    · intro hn
+      exact (hn (Finset.mem_powerset.mpr h.1)).elim
+  · rw [if_neg h,Finset.sum_eq_zero,mul_zero]
+    intro u hs
+    apply if_neg
+    intro he
+    have ha := hu u hs he
+    exact h ⟨ha ▸ Finset.mem_powerset.mp hs, ha ▸ he⟩
+
+private theorem pack_term_singleton {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι)
+    (s : Finset ι) (hz : z ∉ s) (mask : Cube ι) (i : ι) :
+    fourierCoeff (packTerm s mask z) {i} =
+      (2 : ℝ)⁻¹ ^ s.card * (if i = z then 1 else if i ∈ s then sign (mask i) else 0) := by
+  rw [pack_coeff_at z s hz]
+  by_cases hi : i = z
+  · subst i
+    simp [packLift,character]
+  · have her : ({i} : Finset ι).erase z = {i} :=
+      Finset.erase_eq_of_notMem (by simpa using Ne.symm hi)
+    by_cases hs : i ∈ s <;> simp [packLift,character,her,hi,hs]
+
+private noncomputable def packGate {ι κ : Type*} [Fintype κ] (z : ι)
+    (s : κ → Finset ι) (m : κ → Cube ι) (x : Cube ι) : ℝ :=
+  sign (x z) - 2 * ∑ a, packTerm (s a) (m a) z x
+
+private theorem pack_gate_coeff {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    (z : ι) (s : κ → Finset ι) (m : κ → Cube ι) (S : Finset ι) :
+    fourierCoeff (packGate z s m) S =
+      (if ({z} : Finset ι) = S then 1 else 0) -
+        2 * ∑ a, fourierCoeff (packTerm (s a) (m a) z) S := by
+  classical
+  have sub (f g : Cube ι → ℝ) :
+      fourierCoeff (fun x => f x - g x) S = fourierCoeff f S - fourierCoeff g S := by
+    simp only [coeffAvg (inferInstance : Fintype (Cube ι)),average,sub_mul,
+      Finset.sum_sub_distrib,mul_sub]
+  have hid : (fun x : Cube ι => sign (x z)) = character {z} := by
+    funext x; simp [character]
+  unfold packGate
+  rw [sub, hid, pack_coeff_ch, pack_coeff_scale, pack_coeff_sum]
+
+private theorem pack_bit_unique (a b c d : Bool)
+    (h : sign a * (sign c * sign d) = 1) (k : sign b * (sign c * sign d) = 1) :
+    a = b := by
+  cases a <;> cases b <;> cases c <;> cases d <;> norm_num [sign] at *
+
+private theorem pack_gate_spec {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    (z : ι) (s : κ → Finset ι) (m : κ → Cube ι) (k : ℕ) (hk : Odd k)
+    (hz : ∀ a, z ∉ s a) (hw : ∀ a, (s a).card ≤ k)
+    (hd : ∀ a b, a ≠ b → ∃ i, i ∈ s a ∧ i ∈ s b ∧ m a i ≠ m b i) :
+    IsBoolean (packGate z s m) ∧ average (packGate z s m) = 0 ∧
+    fourierDegree (packGate z s m) ≤ k ∧
+    singletonSum (packGate z s m) =
+      1 - 2 * ∑ a, (2 : ℝ)⁻¹ ^ (s a).card * (1 + ∑ i ∈ s a, sign (m a i)) := by
+  classical
+  refine ⟨?_,?_,?_,?_⟩
+  · intro x
+    have unique {a b : κ} (ha : packHit (s a) (m a) z x)
+        (hb : packHit (s b) (m b) z x) : a = b := by
+      by_contra hn
+      obtain ⟨i,hia,hib,hm⟩ := hd a b hn
+      exact hm (pack_bit_unique _ _ _ _ (ha i hia) (hb i hib))
+    by_cases h : ∃ a, packHit (s a) (m a) z x
+    · obtain ⟨a,ha⟩ := h
+      have ht : (∑ j, packTerm (s j) (m j) z x) = sign (x z) := by
+        rw [Finset.sum_eq_single a]
+        · simp [packTerm,ha]
+        · intro b _ hba
+          have hn : ¬packHit (s b) (m b) z x := fun hb => hba (unique hb ha)
+          simp [packTerm,hn]
+        · simp
+      unfold packGate
+      rw [ht]
+      cases he : x z <;> norm_num [sign]
+    · have hn (a : κ) : ¬ packHit (s a) (m a) z x := fun ha => h ⟨a,ha⟩
+      cases he : x z <;> simp [packGate,packTerm,hn,he,sign]
+  · have hzero (a : κ) : fourierCoeff (packTerm (s a) (m a) z) ∅ = 0 := by
+      rw [pack_coeff_at z (s a) (hz a) (m a)]
+      simp [packLift]
+    have hc : fourierCoeff (packGate z s m) ∅ = 0 := by simp [pack_gate_coeff,hzero]
+    rw [coeffAvg (inferInstance : Fintype (Cube ι))] at hc
+    simpa [character] using hc
+  · apply Finset.sup_le
+    intro S hm
+    by_contra! hbig
+    obtain ⟨v,hv⟩ := hk
+    have hne : ({z} : Finset ι) ≠ S := by
+      rintro rfl
+      simp only [Finset.card_singleton] at hbig
+      omega
+    have hzero (a : κ) : fourierCoeff (packTerm (s a) (m a) z) S = 0 := by
+      rw [pack_coeff_at z (s a) (hz a) (m a)]
+      apply if_neg
+      rintro ⟨hsub,heq⟩
+      have hcard := (Finset.card_le_card hsub).trans (hw a)
+      by_cases he : Even (S.erase z).card
+      · rw [packLift,if_pos he] at heq
+        have hh := congrArg Finset.card heq
+        rw [Finset.card_insert_of_notMem (Finset.notMem_erase z S)] at hh
+        obtain ⟨u,hu⟩ := he
+        omega
+      · rw [packLift,if_neg he] at heq
+        have hh := congrArg Finset.card heq
+        omega
+    exact (Finset.mem_filter.mp hm).2 (by simp [pack_gate_coeff,hne,hzero])
+  · have selfsum (a : κ) : (∑ i : ι, fourierCoeff (packTerm (s a) (m a) z) {i}) =
+        (2 : ℝ)⁻¹ ^ (s a).card * (1 + ∑ i ∈ s a, sign (m a i)) := by
+      simp_rw [pack_term_singleton z (s a) (hz a) (m a)]
       rw [← Finset.mul_sum]
       congr 1
-      exact Finset.sum_comm
+      have split (i : ι) : (if i = z then 1 else if i ∈ s a then sign (m a i) else 0) =
+          (if i = z then 1 else 0) + (if i ∈ s a then sign (m a i) else 0) := by
+        by_cases h : i = z <;> simp [h,hz a]
+      simp_rw [split]
+      rw [Finset.sum_add_distrib]
+      have hfilter : Finset.univ.filter (fun i => i ∈ s a) = s a := by ext; simp
+      simp [← Finset.sum_filter,hfilter]
+    have hs : (∑ i : ι, ∑ a : κ, fourierCoeff (packTerm (s a) (m a) z) {i}) =
+        ∑ a : κ, ∑ i : ι, fourierCoeff (packTerm (s a) (m a) z) {i} := Finset.sum_comm
+    unfold singletonSum
+    simp_rw [pack_gate_coeff]
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hs]
+    simp_rw [selfsum]
+    simp
 
-theorem orbit_weight_reduction {ι G : Type*} [Fintype ι] [Group G] [Fintype G]
-    (f : Cube ι → ℝ) (e : G → (ι ≃ ι))
-    (comp : ∀ g h i, e (g*h) i = e g (e h i))
-    (hf : ∀ g (x : Cube ι), f (fun i => x (e g i)) = f x)
-    (r : ι → ℝ) (hr : ∀ i, 0 ≤ r i) (D : ℝ)
-    (cost : ∀ s, fourierCoeff f s ≠ 0 → (∑ i ∈ s, r i ^ 2) ≤ D) :
-    ∃ t : ι → ℝ, (∀ i, 0 ≤ t i) ∧ (∀ g i, t (e g i) = t i) ∧
-      (∑ i, |fourierCoeff f {i}| * t i) = (∑ i, |fourierCoeff f {i}| * r i) ∧
-      ∀ s, fourierCoeff f s ≠ 0 → (∑ i ∈ s, t i ^ 2) ≤ D := by
-  classical
-  let a (i : ι) := |fourierCoeff f {i}|
-  let t (i : ι) := average (fun g : G => r (e g i))
-  have hc : (Fintype.card G : ℝ) ≠ 0 := by
-    exact_mod_cast (Fintype.card_pos : 0 < Fintype.card G).ne'
-  have same (g : G) (i : ι) : a (e g i) = a i := by
-    simpa [a] using congrArg abs (coeff_perm f (e g) (hf g) {i})
-  refine ⟨t, ?_, ?_, ?_, ?_⟩
-  · intro i
-    dsimp only [t, average]
-    exact mul_nonneg (by positivity) (Finset.sum_nonneg fun g _ => hr _)
-  · intro h i
-    let R : G ≃ G :=
-      { toFun := fun g => g*h
-        invFun := fun g => g*h⁻¹
-        left_inv := fun g => by simp [mul_assoc]
-        right_inv := fun g => by simp [mul_assoc] }
-    dsimp only [t, average]
-    congr 1
-    calc
-      _ = ∑ g : G, r (e (R g) i) := by simp only [R, Equiv.coe_fn_mk, comp]
-      _ = _ := R.sum_comp (fun g : G => r (e g i))
-  · change (∑ i, a i * average (fun g : G => r (e g i))) = ∑ i, a i * r i
-    rw [avg_linear]
-    have hg (g : G) : (∑ i, a i * r (e g i)) = ∑ i, a i * r i := by
-      calc
-        _ = ∑ i, a (e g i) * r (e g i) := by simp only [same]
-        _ = _ := (e g).sum_comp (fun i => a i * r i)
-    simp only [hg, average, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
-      ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
-  · intro s hs
-    have each (g : G) : (∑ i ∈ s, (r (e g i))^2) ≤ D := by
-      have h := cost (s.map (e g).toEmbedding) (by rwa [coeff_perm f (e g) (hf g)])
-      simpa using h
-    calc
-      _ ≤ ∑ i ∈ s, average (fun g : G => (r (e g i))^2) :=
-        Finset.sum_le_sum fun i _ => avg_sq _
-      _ = average (fun g : G => ∑ i ∈ s, (r (e g i))^2) := by
-        simpa only [one_mul] using
-          avg_linear s (fun _ => 1) (fun i (g : G) => (r (e g i))^2)
-      _ ≤ (Fintype.card G : ℝ)⁻¹ * (∑ _g : G, D) :=
-        mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun g _ => each g) (by positivity)
-      _ = D := by simp [← mul_assoc, hc]
+private def packNineS (a : Fin 9) : Finset (Fin 10) :=
+  Finset.univ.filter fun i => i.val < 9 ∧ (i.val + 9 - a.val) % 9 ≤ 4
 
-end BlockWeight
+private def packNineM (a : Fin 9) (i : Fin 10) : Bool := decide (i.val ≠ a.val)
 
--- from e06/library/l01
-namespace BlockStride
-
-def Period {α : Type*} (f : ℕ → α) (n s : ℕ) : Prop :=
-  ∀ k, k + s < n → f (k + s) = f k
-
-private theorem period_sub {α : Type*} {f : ℕ → α} {n a b : ℕ}
-    (ha : Period f n a) (hb : Period f n b) (hab : a < b) (hn : a + b ≤ n) :
-    Period f n (b - a) := by
-  intro k hk
-  by_cases h : k + b < n
-  · have eq : k + (b - a) + a = k + b := by omega
-    exact (ha (k + (b - a)) (by omega)).symm.trans (eq ▸ hb k h)
-  · have h₁ := ha (k - a) (by omega)
-    have h₂ := hb (k - a) (by omega)
-    rw [show k - a + a = k by omega] at h₁
-    rw [show k - a + b = k + (b - a) by omega] at h₂
-    exact h₂.trans h₁.symm
-
-private theorem common_period {α : Type*} {f : ℕ → α} {n : ℕ}
-    (a b : ℕ) (ap : 0 < a) (bp : 0 < b) (hn : a + b ≤ n)
-    (pa : Period f n a) (pb : Period f n b) :
-    ∃ d : ℕ, 0 < d ∧ d ∣ a ∧ d ∣ b ∧ Period f n d := by
-  rcases lt_trichotomy a b with h | h | h
-  · obtain ⟨d, hd, da, ds, pd⟩ := common_period a (b - a) ap (by omega)
-      (by omega) pa (period_sub pa pb h hn)
-    have hh := dvd_add ds da
-    rw [show b - a + a = b by omega] at hh
-    exact ⟨d, hd, da, hh, pd⟩
-  · subst b
-    exact ⟨a, ap, dvd_rfl, dvd_rfl, pa⟩
-  · obtain ⟨d, hd, db, ds, pd⟩ := common_period b (a - b) bp (by omega)
-      (by omega) pb (period_sub pb pa h (by omega))
-    have hh := dvd_add ds db
-    rw [show a - b + b = a by omega] at hh
-    exact ⟨d, hd, hh, db, pd⟩
-termination_by a + b
-decreasing_by all_goals omega
-
-theorem unit_period {α : Type*} {f : ℕ → α} {n a b : ℕ}
-    (ap : 0 < a) (bp : 0 < b) (cop : a.Coprime b) (hn : a + b ≤ n)
-    (pa : Period f n a) (pb : Period f n b) : Period f n 1 := by
-  obtain ⟨d, _, ha, hb, hp⟩ := common_period a b ap bp hn pa pb
-  have hd := Nat.dvd_gcd ha hb
-  rw [show a.gcd b = 1 from cop] at hd
-  simpa [Nat.dvd_one.mp hd] using hp
-
-private theorem period_const {α : Type*} {f : ℕ → α} {n : ℕ}
-    (h : Period f n 1) (k : ℕ) (hk : k < n) : f k = f 0 := by
-  induction k with
-  | zero => rfl
-  | succ k ih => exact (h k hk).trans (ih (by omega))
-
-def Flat (u : ℕ → ℕ → ℤ) (n m s : ℕ) : Prop :=
-  ∀ x y, x + s < n → y + s < m →
-    u (x + s) (y + s) - u x (y + s) = u (x + s) y - u x y
-
-private theorem double_period {u : ℕ → ℕ → ℤ} {n m a b x y : ℕ}
-    (ap : 0 < a) (bp : 0 < b) (cop : a.Coprime b) (hm : a + b ≤ m)
-    (pa : Flat u n m a) (pb : Flat u n m b)
-    (hx : x + a + b < n) (hy : y + 1 < m) :
-    (u (x + a + b) (y + 1) - u (x + a + b) y) - (u (x + b) (y + 1) - u (x + b) y) =
-      (u (x + a) (y + 1) - u (x + a) y) - (u x (y + 1) - u x y) := by
-  let g (j : ℕ) := u (x + a + b) j - u (x + b) j - u (x + a) j + u x j
-  have ha : Period g m a := by
-    intro j hj
-    have h₁ := pa (x + b) j (by omega) hj
-    have h₂ := pa x j (by omega) hj
-    rw [show x + b + a = x + a + b by omega] at h₁
-    dsimp [g]
-    omega
-  have hb : Period g m b := by
-    intro j hj
-    have h₁ := pb (x + a) j hx hj
-    have h₂ := pb x j (by omega) hj
-    dsimp [g]
-    omega
-  have eq := unit_period ap bp cop hm ha hb y hy
-  dsimp [g] at eq
-  omega
-
-private theorem zero_slope {v : ℕ → ℤ} {n a : ℕ} (hn : 3 * a < n)
-    (bounded : ∀ k, k < n → -1 ≤ v k ∧ v k ≤ 1)
-    (slope : Period (fun k => v (k + a) - v k) (n - a) 1) :
-    Period v n a := by
-  have c (k : ℕ) (hk : k + a < n) : v (k + a) - v k = v a - v 0 := by
-    simpa using period_const slope k (by omega)
-  have h₁ := c a (by omega)
-  have h₂ := c (a + a) (by omega)
-  have b₀ := bounded 0 (by omega)
-  have b₃ := bounded (a + a + a) (by omega)
-  intro k hk
-  have h := c k hk
-  omega
-
-theorem three_stride {u : ℕ → ℕ → ℤ} {n m a b c : ℕ}
-    (bits : ∀ (x y : ℕ) (_ : x < n) (_ : y < m), u x y = 0 ∨ u x y = 1)
-    (ap : 0 < a) (bp : 0 < b) (cp : 0 < c)
-    (ab : a.Coprime b) (ac : a.Coprime c) (bc : b.Coprime c)
-    (hn : a + b + c ≤ n) (ha : 3 * a < n) (hb : 3 * b < n)
-    (mab : a + b ≤ m) (mac : a + c ≤ m) (mbc : b + c ≤ m)
-    (pa : Flat u n m a) (pb : Flat u n m b) (pc : Flat u n m c) :
-    Flat u n m 1 := by
-  intro x y hx hy
-  let v (k : ℕ) := u k (y + 1) - u k y
-  have bounded (k : ℕ) (hk : k < n) : -1 ≤ v k ∧ v k ≤ 1 := by
-    have h₁ := bits k (y + 1) hk hy
-    have h₂ := bits k y hk (by omega)
-    dsimp [v]
-    omega
-  have per {i j : ℕ} (ip : 0 < i) (jp : 0 < j) (cop : i.Coprime j)
-      (hm : i + j ≤ m) (pi : Flat u n m i) (pj : Flat u n m j) :
-      Period (fun k => v (k + i) - v k) (n - i) j := by
-    intro k hk
-    have h := double_period ip jp cop hm pi pj
-      (x := k) (y := y) (by omega) hy
-    dsimp [v]
-    rw [show k + j + i = k + i + j by omega]
-    exact h
-  have va := zero_slope ha bounded (unit_period bp cp bc (by omega)
-    (per ap bp ab mab pa pb) (per ap cp ac mac pa pc))
-  have vb := zero_slope hb bounded (unit_period ap cp ac (by omega)
-    (per bp ap ab.symm (by omega) pb pa) (per bp cp bc mbc pb pc))
-  have eq := unit_period ap bp ab (by omega) va vb x hx
-  dsimp [v] at eq
-  omega
-
-end BlockStride
-
--- from e07/library/l00
-namespace HashCutBarrier
-
-theorem minority_charge {α : Type*} [Fintype α] (p : α → ℤ)
-    (mass : ∑ i, p i = 1) (A B : Finset α) (sub : A ⊆ B)
-    (minor : ∑ i ∈ B, p i ≤ 0) :
-    2 * |∑ i ∈ A, p i| ≤ (∑ i, p i ^ 2) - 1 := by
-  classical
-  have sqBound (z : ℤ) : z ≤ z ^ 2 := by
-    have hz : 0 ≤ z * (z - 1) := by
-      rcases le_or_gt z 0 with h | h
-      · exact mul_nonneg_of_nonpos_of_nonpos h (by omega)
-      · exact mul_nonneg h.le (by omega)
-    nlinarith only [hz]
-  have parts (g : α → ℤ) {s t : Finset α} (hs : s ⊆ t) :
-      (∑ i ∈ t \ s, g i) + (∑ i ∈ s, g i) = ∑ i ∈ t, g i :=
-    Finset.sum_sdiff hs
-  have cut (s : Finset α) :
-      1 - 2 * (∑ i ∈ s, p i) ≤ ∑ i, p i ^ 2 := by
-    have hp : (∑ i ∈ Finset.univ \ s, p i) ≤ ∑ i ∈ Finset.univ \ s, p i ^ 2 :=
-      Finset.sum_le_sum fun i _ => sqBound (p i)
-    have hn : (∑ i ∈ s, -(p i)) ≤ ∑ i ∈ s, p i ^ 2 := by
-      apply Finset.sum_le_sum
-      intro i _
-      nlinarith only [sqBound (-(p i))]
-    rw [Finset.sum_neg_distrib] at hn
-    have hlin := parts p (Finset.subset_univ s)
-    rw [mass] at hlin
-    have hsq := parts (fun i => p i ^ 2) (Finset.subset_univ s)
-    linarith only [hp, hn, hlin, hsq]
-  by_cases h : 0 ≤ ∑ i ∈ A, p i
-  · rw [abs_of_nonneg h]
-    linarith only [cut (B \ A), parts p sub, minor]
-  · rw [abs_of_neg (lt_of_not_ge h)]
-    linarith only [cut A]
-
-end HashCutBarrier
+theorem packing_quintic_example :
+    ∃ f : Cube (Fin 10) → ℝ, IsBoolean f ∧ average f = 0 ∧
+      fourierDegree f ≤ 5 ∧ singletonSum f = 17 / 8 := by
+  have facts : ∀ a : Fin 9, (9 : Fin 10) ∉ packNineS a ∧ (packNineS a).card = 5 ∧
+      ((packNineS a).filter (fun i => packNineM a i = false)).card = 1 := by decide
+  have conflict : ∀ a b : Fin 9, a ≠ b → ∃ i, i ∈ packNineS a ∧ i ∈ packNineS b ∧
+      packNineM a i ≠ packNineM b i := by decide
+  have hc (a : Fin 9) := (facts a).2.1
+  have hsum (a : Fin 9) : (∑ i ∈ packNineS a, sign (packNineM a i)) = -3 := by
+    have pt (i : Fin 10) : sign (packNineM a i) =
+        (if packNineM a i = false then (2 : ℝ) else 0) - 1 := by
+      cases packNineM a i <;> norm_num [sign]
+    simp_rw [pt]
+    rw [Finset.sum_sub_distrib, ← Finset.sum_filter]
+    norm_num [hc,(facts a).2.2]
+  obtain ⟨hb,hm,hw,hA⟩ := pack_gate_spec (9 : Fin 10) packNineS packNineM 5
+    (by decide) (fun a => (facts a).1) (fun a => (hc a).le) conflict
+  refine ⟨_,hb,hm,hw,?_⟩
+  rw [hA]
+  norm_num [hc,hsum]

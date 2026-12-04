@@ -1,0 +1,38 @@
+Submitted.lean:172:43: error: Tactic `rfl` failed: The left-hand side
+  (true != false).toNat
+is not definitionally equal to the right-hand side
+  (true != false).toNat * false.toNat + (g (flip (flip x {j}) {j}) != true).toNat * true.toNat
+
+case false.true
+I : Type
+inst✝ : Fintype I
+g : (I → Bool) → Bool
+j : I
+x : I → Bool
+⊢ (true != false).toNat = (true != false).toNat * false.toNat + (g (flip (flip x {j}) {j}) != true).toNat * true.toNat
+Submitted.lean:172:43: error: Tactic `rfl` failed: The left-hand side
+  (true != true).toNat
+is not definitionally equal to the right-hand side
+  (true != true).toNat * true.toNat + (g (flip (flip x {j}) {j}) != true).toNat * true.toNat
+
+case true.true
+I : Type
+inst✝ : Fintype I
+g : (I → Bool) → Bool
+j : I
+x : I → Bool
+⊢ (true != true).toNat = (true != true).toNat * true.toNat + (g (flip (flip x {j}) {j}) != true).toNat * true.toNat
+Submitted.lean:171:21: warning: This simp argument is unused:
+  delta_own
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [both, delta]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:201:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hm
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[exit 1]

@@ -1,0 +1,35 @@
+Submitted.lean:625:4: error: unsolved goals
+case hC
+R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra ℂ R
+s : R
+e : Polynomial R ≃ₐ[ℂ] Polynomial R
+he : e (Polynomial.C s) = Polynomial.X
+I : Ideal R := Ideal.span {s}
+B : Type := R ⧸ I
+π : R →ₐ[ℂ] B :=
+  let __src := Ideal.Quotient.mk I;
+  { toRingHom := __src, commutes' := ⋯ }
+hπ : π s = 0
+hsurj : Function.Surjective ⇑π
+ε : Polynomial R →ₐ[ℂ] R :=
+  let __src := Polynomial.constantCoeff;
+  { toRingHom := __src, commutes' := ⋯ }
+H : Polynomial R →ₐ[ℂ] R := ε.comp ↑e
+H₀ : R →ₐ[ℂ] R := H.comp Polynomial.CAlgHom
+hs : H₀ s = 0
+hI : I ≤ RingHom.ker H₀.toRingHom
+J : B →ₐ[ℂ] R :=
+  let __src := Ideal.Quotient.lift I H₀.toRingHom ⋯;
+  { toRingHom := __src, commutes' := ⋯ }
+Jπ : ∀ (r : R), J (π r) = H₀ r
+Q : Polynomial R →ₐ[ℂ] Polynomial B := Polynomial.eval₂AlgHom (Polynomial.CAlgHom.comp π) Polynomial.X ⋯
+QC : ∀ (r : R), Q (Polynomial.C r) = Polynomial.C (π r)
+QX : Q Polynomial.X = Polynomial.X
+F : Polynomial B →ₐ[ℂ] R := Polynomial.eval₂AlgHom J (H Polynomial.X) ⋯
+FC : ∀ (b : B), F (Polynomial.C b) = J b
+FX : F Polynomial.X = H Polynomial.X
+r : R
+⊢ H₀ r = H (Polynomial.C r)
+[exit 1]
