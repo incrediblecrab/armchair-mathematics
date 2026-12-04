@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Three `sorry`-free lemmas compiled.
+
+Let \(X=\texttt{liXiPull}\), let \(c_j\ge0\) be normalized series coefficients with \(c_0=1\), and let \(b_j\) be their formal reciprocal coefficients. Write \(D_n(R)=\sum_{j<n}(|b_j|-\Re b_j)R^j\). `reciprocal_defect_finite_disk_obstruction` shows that a zero of the series in \(|z|\le R\) forces \(n\le H_R(1+C_RD_n(R))\) for every \(n\), where \(C_R=\sum_j c_jR^j\) and \(H_R=\sum_j j c_jR^j\) are assumed convergent.
+
+`P_of_finite_reciprocal_defect_samples` gives the sufficient condition for `P`: if the series represents \(X\) on the unit disk, then for every \(0\le t<1\) it suffices to find **one** \(t<R<1\) and \(n\ge1\) with \((t/R)^n C_R(1+C_RD_n(R))<1\). Separately, `notP_iff_rational_disk_gap` characterizes `¬ P` by arbitrarily small disks with rational center and radius inside the right strip, on which \(|\zeta|\) at the center is strictly below a rational lower bound for the entire boundary. No such disk was exhibited.
+
+The remaining gap is to verify the nonnegative series representation for the actual \(X\) and prove the finite inequality at radii approaching \(1\). A sufficient next target is to use the reciprocal recurrence to bound \(1+D_n(R)\) by \(\exp(o(n))\) along an unbounded sequence of orders for each of a sequence \(R\uparrow1\). Then \((t/R)^n\) supplies the required decay whenever \(t<R\), without assuming that \(1/X\) is analytic throughout the disk.
