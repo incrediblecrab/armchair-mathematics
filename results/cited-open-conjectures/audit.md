@@ -39,3 +39,5 @@ Made by `audit.py` (README, third amendment). The hand check decides; see [hand-
 | f008-r1 | REFUTES | clean |
 | f011-r1 | REFUTES | clean |
 | f013-r1 | REFUTES | clean |
+| f015-r1 | DOES-NOT-REFUTE | suspect |
+| f017-r1 | REFUTES | clean |

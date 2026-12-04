@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Keep the order-27 Heisenberg group at N=3, but change the affine lattice. In the previous family, averaging a vertex over the center gives a G-fixed point in the 1/3-lattice. Test the opposite extreme: every cyclic subgroup has such a point, but a G-fixed point requires denominator 9. This is not a counterexample by itself; it selects a regime the previous search missed.",
+  "hypothesis": {
+    "idea": "Let G act on X=F₃² by (x,y)↦(x+a,y+b+cx), with a,b,c∈F₃. In the affine lattice M′={(u,h)∈ℤ^X×ℤ : ∑u_x=1}, take P_w=conv({(e_x,0):x∈X} ∪ {(gw,1):g∈G}), where ∑w_x=1. Start with w=e_(0,0)+e_(0,1)−e_(0,2) and w=2e_(0,0)−e_(0,1), then test all coordinate placements of those two weight patterns up to the normalizer of G.",
+    "why": "Transitivity forces every G-fixed point to have all nine coordinates equal to 1/9. The bottom simplex also spans the full affine lattice, so this denominator is exact. The two starting vectors have top orbits of only nine vertices, keeping identity counts relatively small; changing the placement varies which order-three subgroups stabilize a top vertex. Unlike the known prism control w=e_(0,0), the two layers are different.",
+    "compute": "At height h=0,…,m, count g-fixed integer vectors in (m−h)conv{e_x}+h conv(Gw). For each conjugacy class, P_w^g is the orbit-average projection of P_w, so its Ehrhart quasipolynomial has period dividing ord(g); interpolate each residue through degree dim(P_w^g). Multiply the resulting series by (1−q³)∏_C(1−q^(3|C|)), over cycles C of g on X. Test the two linear-character numerators from the log at every degree 4–28: P_w has dimension nine and width one, so reciprocity rules out higher degrees. For any negative numerator, identify the character by its kernel line and independently recount the fixed points entering that coefficient."
+  }
+}

@@ -5,5 +5,19 @@
   "reason": "The k=1 case follows from Gr\u00f6tzsch\u2019s theorem. Start at odd girth 7, but test larger odd girths too: for a graph of odd girth g, the strongest applicable bound is at k=(g-3)/2.",
   "confirmed": false,
   "sandbox_runs": 10
+ },
+ {
+  "epoch": 2,
+  "action": "extremes",
+  "reason": "The previous subdivision search fixed both k and the subdivision lengths. On a fixed weighted seed, an integer program can instead test every k and every odd replacement length at once, with an exact independence certificate.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The earlier subdivision search used odd replacement lengths and an independence bound that can miss weighted obstructions. An exact coloring LP on the branch vertices tests mixed-parity subdivisions without adding a variable for each internal vertex.",
+  "confirmed": false,
+  "sandbox_runs": 14
  }
 ]

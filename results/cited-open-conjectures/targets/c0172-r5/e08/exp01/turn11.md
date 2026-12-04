@@ -1,0 +1,8 @@
+REPORT:
+No counterexample was found. The fan construction is ruled out for **every triangulated disk core on at most 10 vertices**, every boundary subpath with at least one edge, and every subset of bounded faces marked by inserting degree-three vertices. This exhausts **14,980 nonisomorphic cores, 309,547 path orbits, and 1,984,928,340 path–marking cases**. Of these, 102,463,344 cases had at least four path vertices and at least two consecutive boundary vertices off the path. None had zero solutions.
+
+The test used open neighborhoods, not proper colorings of the disk. With the fan color fixed to 3, only the path had to be proper and avoid 3. Each SAT witness certified every marking that selected only rainbow triangles and touched every off-path vertex whose original neighborhood was deficient. Giving a marked tip its triangle’s missing color makes all four vertices of that \(K_4\) see three colors, so the certificate accounts for the **post-marking degrees**. The witness sets covered every marking; each generating witness was also checked on an assembled graph.
+
+Two exclusions have **no size cutoff**. Every triangulated polygon admits, for each path, one coloring that works for all face markings. So does every ring of at least three of the research log’s all-equal and exactly-two sectors, mixed in either orientation. In the ring computation, all **343 closed minimal transfer states** accepted when the fan and hub colors differed; **92** rejected when those colors were forced equal. Those rejections were precoloring obstructions, not graph obstructions.
+
+The hypothesis looks unpromising on these families. The evidence supports Conjecture 1.4 there, but does not settle it for arbitrary disks.

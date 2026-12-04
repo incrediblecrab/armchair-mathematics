@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Conditioning on one coordinate makes the remaining conflicts bipartite. This permits an exact search over arbitrary subsets of two large pools, rather than another search restricted to whole types of the previous partition.",
+  "hypothesis": {
+    "idea": "Use a different product split in each slice of a pivot bit. On the other n−1 coordinates, take a (p,q−1)-product pool for pivot 0 and a (p−1,q)-product pool for pivot 1. Test whether deleting a minimum cover of the cross-slice conflicts leaves more than M sets.",
+    "why": "The pivot supplies a common zero to every pair in slice 0 and a common one to every pair in slice 1, so each pool is internally feasible. Across slices it supplies neither. The minimum cover therefore measures exactly how much of the two relaxed pools must be sacrificed; neither pool needs to come from a maximizing product on all n coordinates.",
+    "compute": "Start at (34,3,3), then (39,3,6). Enumerate all parity-compatible threshold-product splits in each slice, including nonmaximizing splits, and all overlap sizes of their intersection blocks. Skip pool pairs whose sizes sum to at most M. Group private coordinates into the four Venn cells of the two splits. Join opposite-slice count types when their minimum common ones is below p or their minimum common zeros is below q. Compute the minimum vertex cover weighted by type cardinalities via integer min-cut. This quotient is exact even for individual-set choices: averaging any cover over within-cell permutations gives a fractional type cover of the same cost, and bipartite cover integrality removes the fractions. If pool size minus cut exceeds M, return the retained types with pivot labels, their exact weight sum, both pairwise minima, and the independent split-by-split benchmark."
+  }
+}

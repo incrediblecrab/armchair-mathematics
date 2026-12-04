@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Keep the optimal 8-point intersection block at (36,2,6), but allow the union constraint to depend arbitrarily on its trace. Unlike the six-product search, this tests partial orbits. Harper’s theorem reduces the entire anchored problem to just 93 integer section sizes without losing any candidate.",
+  "hypothesis": {
+    "idea": "Index traces by the omitted set A⊆[8], |A|≤3. Enlarge some 28-point sections beyond the product size S(28,11), using common omissions to protect the union condition. A gain is possible only if those enlargements share enough losses in other sections.",
+    "why": "Intersection ≥2 is automatic, so each right section can be closed downward. For two downsets, maximum cross-union size equals maximum cross-Hamming distance: deleting common elements from one member realizes the union size as a distance. Harper’s vertex-isoperimetric theorem then allows every section to be replaced simultaneously by a simplicial initial segment of the same size: its neighborhood is initial, and bitwise complementation reverses the order.",
+    "compute": "Let s_A be the section size, I_s the 28-cube simplicial initial segment, and N_r its closed radius-r neighborhood. Maximize Σ_A s_A subject to s_B+|N_{5−|A∩B|}(I_{s_A})|≤2^28 for every A,B, including A=B. These are exact feasibility tests: the two right traces must have at least 6−|A∩B| common zeros. Compute neighborhood sizes by binomial recursion. Start with whole-layer and partial-layer lexicographic cutoffs; if that grid gives no gain, branch on integer size intervals using monotonicity to propagate upper bounds. At least one section must exceed 46,295,513, so pin such a trace up to permutation. A certificate is the 93 sizes, all pair inequalities checked exactly, and a sum strictly above 4,305,482,709. A grid-only failure is not an exclusion."
+  }
+}

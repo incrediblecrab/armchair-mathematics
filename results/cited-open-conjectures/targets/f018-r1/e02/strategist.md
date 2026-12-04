@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "A6: restore mixing between the two terms of p27 by adding an arc through the new ear. In the nonagon seed (04,13,14,46,06,07), test p27·p28^k·p35^m in the p14 direction.",
+    "why": "The three target diagonals are compatible. Write f=p07, e=p06, s=p02 and t=p26. Ptolemy gives p27=(s+ft)/e and p28=((1+e)s+ft)/(ef). At k=0, fixing the f exponent selects just one term of p27. At k>0, both terms can contribute to the same fixed-f row. This tests a mechanism absent from the failed triangle gluing, rather than merely increasing m.",
+    "compute": "Use k∈{1,2,4}, m∈{16,24,32}. For 1≤i≤k, the exact f^(i−k) slice is e^(−k−1)·s^(k+1−i)·t^i·p35^m times the coefficient of z^i in (1+z)(1+e+z)^k. Expand p35^m by multinomials: p35=1/p46+1/(p04·p14)+p13/p14+p06/(p04·p46). Group by every exponent except that of p14 and check centers two units apart from a positive endpoint by testing the intervening coefficient, including zero.",
+    "progress_signal": "First recover the supplied A5 triple at k=0, m=24, f=1 as a control. The decisive result is a negative minor at one fixed f exponent, without specialization. Retain k,m, the six Laurent exponents at the center, and the exact triple."
+  },
+  {
+    "idea": "A6: test a six-factor target around a central triangle. Use seed (03,36,06,02,35,68) and monomial (p24·p57·p18)^m·p25·p58²·p28³, varying the outer coordinates p02, p35 and p68.",
+    "why": "The six target arcs form a triangulation. Each pair (24,25), (57,58), (18,28) crosses the same two central sides, but only its first arc crosses an outer seed diagonal: respectively 35, 68, 02. A unit step in an outer Laurent coordinate changes two other outer tile heights in opposite directions. It therefore changes the restrictions on two different groups of copies, an interaction not tested by the four-factor p04 search.",
+    "compute": "Take m∈{3,6,9}. In tile-height variables, write each outer-crossing arc polynomial as A+wD, where w marks its unique outer tile. At outer height k its mth power contributes binom(m,k)·A^(m−k)·D^k. After fixing all three outer heights, only a three-variable polynomial remains. For center heights in {1,floor(m/2),m−1}³, expand that polynomial exactly and obtain the neighboring layers by the height shifts ±B⁻¹e_j. Scan all central heights with positive endpoint product, not just supported centers.",
+    "progress_signal": "Each layer comparison tests all its rows at once. Record the least exact M²/(LR) for each outer direction and its center. A value below one certifies failure after converting the center back to Laurent exponents; a nonnegative minimum minor excludes the entire tested layer."
+  },
+  {
+    "idea": "A4: test opposing height changes in the alternating-path seed (16,15,25,24), using p03^a·p04^b·p13^c·p46^d in the p16 direction.",
+    "why": "These four compatible arcs cross tile sets {16,15,25,24}, {16,15,25}, {25,24}, and {15,25}, respectively. A p16 step holds the heights at 16 and 25 fixed while raising one of the heights at 15 and 24 and lowering the other. Different assignments at the fixed tiles give different numbers of available choices at the two moving tiles. The resulting sum of binomial products need not inherit log-concavity merely because each summand has it.",
+    "compute": "Use (a,b,c,d)=(m,2m,m+1,2m−1) for m∈{4,8,12}, then interchange c and d. Choose complementary tile bits if necessary so that a bit at 15 or 24 requires all adjacent bits on its copy at 16 or 25. For each fixed pair of source totals, count assignments by binomials, grouping by the resulting eligible-copy counts U at 15 and V at 24. A group of weight W contributes W·binom(U,h15)·binom(V,h24). Test every anti-diagonal of this array. For each source total of capacity N, start at 1, floor(N/4), floor(N/2), floor(3N/4), and N−1.",
+    "progress_signal": "This gives exact minima for four-factor rows outside both the earlier small-secondary-power screen and the excluded cyclic-seed family. Save the source totals, moving heights, Laurent center and integer triple for the least minor; only M²<LR counts as a counterexample."
+  }
+]
