@@ -1,0 +1,78 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:621:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:665:8: error: (kernel) unknown constant 'Problem.OrbitReduction.gadget_data'
+Submitted.lean:672:22: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nsmul_eq_mul, hn, singletonSum]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:672:35: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nsmul_eq_mul, ← mul_assoc, singletonSum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:684:4: error: 'change' tactic failed, pattern
+  (!x (Sum.inr (some a)) ^^ decide ((!x (Sum.inr none)) = ?m.38)) = true
+is not definitionally equal to target
+  delta ((fun i => !x i) ∘ Sum.inr) a = delta (x ∘ Sum.inr) a
+Submitted.lean:687:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  delta ((fun i => !x i) ∘ Sum.inr)
+in the target expression
+  f (((fun i => !x i) ∘ Sum.inl) ∘ ⇑((fun u => shift (delta u)) ((fun i => !x i) ∘ Sum.inr))) =
+    -f ((x ∘ Sum.inl) ∘ ⇑((fun u => shift (delta u)) (x ∘ Sum.inr)))
+
+M : Type u_1
+f : Cube (Cube M) → ℝ
+hf : Antipodal f
+x : Cube (Cube M ⊕ Option M)
+he : delta ((fun i => !x i) ∘ Sum.inr) = delta (x ∘ Sum.inr)
+⊢ f (((fun i => !x i) ∘ Sum.inl) ∘ ⇑((fun u => shift (delta u)) ((fun i => !x i) ∘ Sum.inr))) =
+    -f ((x ∘ Sum.inl) ∘ ⇑((fun u => shift (delta u)) (x ∘ Sum.inr)))
+Submitted.lean:728:4: error: 'change' tactic failed, pattern
+  (i a ^^ decide ((i a ^^ j a) = j a)) = true
+is not definitionally equal to target
+  (shift b) i a = j a
+[exit 1]

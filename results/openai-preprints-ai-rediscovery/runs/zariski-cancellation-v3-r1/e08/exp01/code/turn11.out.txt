@@ -1,0 +1,46 @@
+Submitted.lean:719:88: error: unsolved goals
+hm : ModularLemma
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Tower Plane
+d : ℕ
+F : Polynomial Plane
+hs : e Polynomial.X = Polynomial.C F + Polynomial.C Polynomial.X ^ d * Polynomial.X
+E : Plane ≃ₐ[ℂ] Polynomial K
+hg : E (F.coeff 0) = Polynomial.X
+L : Polynomial Plane ≃ₐ[ℂ] Polynomial Base := (Polynomial.mapAlgEquiv E).trans (AlgEquiv.restrictScalars ℂ (swap K))
+Lx : L Polynomial.X = Polynomial.C Polynomial.X
+Lg : L (Polynomial.C (F.coeff 0)) = Polynomial.X
+r : Polynomial Plane
+hr : F - Polynomial.C (F.coeff 0) = Polynomial.X * r
+hmod : Polynomial.C Polynomial.X ∣ L F - Polynomial.X
+α : Tower Base ≃ₐ[Base] Tower Base
+hα : α (Polynomial.C Polynomial.X) = Polynomial.C (L F) + Polynomial.C (Polynomial.C Polynomial.X) ^ d * Polynomial.X
+e' : Polynomial A ≃ₐ[ℂ] Tower Base :=
+  (e.trans (Polynomial.mapAlgEquiv L)).trans (AlgEquiv.restrictScalars ℂ (α.symm.trans (swap Base)))
+⊢ (Polynomial.mapAlgEquiv L) (Polynomial.C F) +
+      (Polynomial.mapAlgEquiv L) (Polynomial.C Polynomial.X) ^ d * (Polynomial.mapAlgEquiv L) Polynomial.X =
+    Polynomial.C (L F) + Polynomial.C (Polynomial.C Polynomial.X) ^ d * Polynomial.X
+Submitted.lean:720:46: warning: This simp argument is unused:
+  mapE_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs, map_add, map_mul, map_pow, mapE_X, Lx, hα]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:720:54: warning: This simp argument is unused:
+  mapE_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs, map_add, map_mul, map_pow, mapE_C, Lx, hα]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:720:62: warning: This simp argument is unused:
+  Lx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hs, map_add, map_mul, map_pow, mapE_C, mapE_X, hα]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

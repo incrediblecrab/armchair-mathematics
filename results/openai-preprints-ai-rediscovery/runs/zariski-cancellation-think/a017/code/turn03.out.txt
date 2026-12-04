@@ -1,0 +1,54 @@
+Submitted.lean:594:49: error: Type mismatch
+  Fin.cons ?m.30 ?m.32 i.succ
+has type
+  ?m.29 i.succ
+but is expected to have type
+  ?m.41 i i.castSucc
+Submitted.lean:641:41: error: Type mismatch
+  this
+has type
+  ⊥ < K
+but is expected to have type
+  z < ?m.352
+Submitted.lean:695:4: error: unsolved goals
+case refine_2
+n : ℕ
+F : CurveSpace n →+* MvPolynomial (Fin n) ℂ
+t : Fin n → CurveSpace n
+ht : ∀ (j : Fin n), F (t j) = X j
+T : Type := MvPolynomial (Fin n) ℂ
+H : ℕ → T →ₐ[ℂ] T := fun k => aeval fun j => if ↑j < k then 0 else X j
+hX : ∀ (k : ℕ) (j : Fin n), (H k) (X j) = if ↑j < k then 0 else X j
+hcomp : ∀ (k : ℕ), (H (k + 1)).comp (H k) = H (k + 1)
+J : ℕ → Ideal (CurveSpace n) := fun k => RingHom.ker ((H k).comp F)
+i : Fin n
+he : J ↑i = J (↑i + 1)
+hm : t i ∈ J ↑i
+hz : X i = 0
+⊢ False
+Submitted.lean:705:35: error: unsolved goals
+n : ℕ
+F : CurveSpace n →+* MvPolynomial (Fin n) ℂ
+t : Fin n → CurveSpace n
+ht : ∀ (j : Fin n), F (t j) = X j
+T : Type := MvPolynomial (Fin n) ℂ
+H : ℕ → T →ₐ[ℂ] T := fun k => aeval fun j => if ↑j < k then 0 else X j
+hX : ∀ (k : ℕ) (j : Fin n), (H k) (X j) = if ↑j < k then 0 else X j
+hcomp : ∀ (k : ℕ), (H (k + 1)).comp (H k) = H (k + 1)
+J : ℕ → Ideal (CurveSpace n) := fun k => RingHom.ker ((H k).comp F)
+hJ : ∀ (i : Fin n), J ↑i < J (↑i + 1)
+flag : Fin (n + 1) → PrimeSpectrum (CurveSpace n) := fun i => { asIdeal := J ↑i, isPrime := ⋯ }
+f : CurveSpace n
+hf : f ∈ (flag 0).asIdeal
+hd : ∀ b ∈ (flag 0).asIdeal, f ∣ b
+j : Fin n
+⊢ X j = (AlgHom.id ℂ T) (X j)
+Submitted.lean:748:53: error: Application type mismatch: The argument
+  C_injective
+has type
+  ∀ (σ : Type ?u.54) (R : Type ?u.53) [inst : CommSemiring R], Function.Injective ⇑C
+but is expected to have type
+  Function.Injective ⇑↑(IsScalarTower.toAlgHom ℂ A (MvPolynomial (Fin n) A))
+in the application
+  Function.Injective.comp (AlgEquiv.injective e) C_injective
+[exit 1]

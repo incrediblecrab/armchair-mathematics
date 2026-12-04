@@ -1,0 +1,61 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measure_preimage`
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measure_image`
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Isometry.hausdorffMeasure_image.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℝ} (hf : Isometry f)
+  (hd : 0 ≤ d ∨ Function.Surjective f) (s : Set X) : μH[d] (f '' s) = μH[d] s
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_addHaar`
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_image_of_isometry`
+Submitted.lean:234:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_image_of_isometry`
+Submitted.lean:235:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_isometry`
+Submitted.lean:236:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_image_le`
+Submitted.lean:237:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.hausdorffMeasure_image_le_of_lipschitz`
+Submitted.lean:238:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_apply`
+Submitted.lean:239:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquiv`
+Submitted.lean:240:7: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.volume_preserving_measurableEquivToLp`
+PiLp.volume_preserving_toLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving (WithLp.toLp 2) volume volume
+Submitted.lean:242:7: error(lean.unknownIdentifier): Unknown identifier `volume_preserving_toLp`
+MeasureTheory.volume_preserving_piFinSuccAbove.{u} {n : ℕ} (α : Fin (n + 1) → Type u)
+  [(i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+MeasureTheory.volume_preserving_piFinTwo.{u} (α : Fin 2 → Type u) [(i : Fin 2) → MeasureSpace (α i)]
+  [∀ (i : Fin 2), SigmaFinite volume] : MeasurePreserving (⇑(MeasurableEquiv.piFinTwo α)) volume volume
+Submitted.lean:245:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_preserving_finTwo`
+EuclideanSpace.equiv.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] : EuclideanSpace 𝕜 ι ≃L[𝕜] ι → 𝕜
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+EuclideanSpace.real_norm_sq_eq.{u_7} {n : Type u_7} [Fintype n] (x : EuclideanSpace ℝ n) : ‖x‖ ^ 2 = ∑ i, x.ofLp i ^ 2
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+LinearMap.isometryOfInner.{u_1, u_2, u_4} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {E' : Type u_4} [SeminormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] (f : E →ₗ[𝕜] E')
+  (h : ∀ (x y : E), inner 𝕜 (f x) (f y) = inner 𝕜 x y) : E →ₗᵢ[𝕜] E'
+Submitted.lean:251:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.isometry_of_inner`
+EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :
+  EuclideanSpace 𝕜 ι
+Submitted.lean:253:7: error(lean.unknownIdentifier): Unknown constant `Isometry.measurableEmbedding`
+MeasurableEmbedding.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m0 : MeasurableSpace α} {m1 : MeasurableSpace β}
+  {f : α → β} (hf : MeasurableEmbedding f) (μ : Measure α) (s : Set β) : (Measure.map f μ) s = μ (f ⁻¹' s)
+ENNReal.toReal_sum.{u_1} {α : Type u_1} {s : Finset α} {f : α → ENNReal} (hf : ∀ a ∈ s, f a ≠ ⊤) :
+  (∑ a ∈ s, f a).toReal = ∑ a ∈ s, (f a).toReal
+MeasureTheory.measure_iUnion_fintype_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] [Fintype ι] (μ : F) (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑ i, μ (s i)
+MeasureTheory.measure_iUnion_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3} [FunLike F (Set α) ENNReal]
+  [OuterMeasureClass F α] {μ : F} [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' (i : ι), μ (s i)
+MeasureTheory.measure_biUnion_finset_le.{u_1, u_2, u_3} {α : Type u_1} {ι : Type u_2} {F : Type u_3}
+  [FunLike F (Set α) ENNReal] [OuterMeasureClass F α] {μ : F} (I : Finset ι) (s : ι → Set α) :
+  μ (⋃ i ∈ I, s i) ≤ ∑ i ∈ I, μ (s i)
+csInf_le.{u_1} {α : Type u_1} [ConditionallyCompleteLattice α] {s : Set α} {a : α} (h₁ : BddBelow s) (h₂ : a ∈ s) :
+  sInf s ≤ a
+[exit 1]

@@ -1,0 +1,43 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:247:45: warning: This simp argument is unused:
+  LinearMap.proj_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripeQuot, stripeCoord, stripePoint, smul_eq_mul, ← mul_assoc, h, div_eq_inv_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:248:6: warning: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripeQuot, stripeCoord, stripePoint, LinearMap.proj_apply, smul_eq_mul, h, div_eq_inv_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:288:6: error: Type mismatch: After simplification, term
+  signed (A 0) (A 1) (A 2) (A 3) (hm 0) (hm 1) (hm 2) (hm 3) hcover
+ has type
+  @LE.le ENNReal ENNReal.instLE 1 (volume (A 0) + (volume (A 1) + (volume (A 2) + volume (A 3))))
+but is expected to have type
+  @LE.le ENNReal ENNReal.instLE 1
+    (volume (A 0) + (volume (A 1) + (volume (A (Fin.succ 1)) + volume (A (Fin.succ 1).succ))))
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown constant `LipschitzWith.euclideanHausdorffMeasure_image_le`
+LipschitzWith.hausdorffMeasure_image_le.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y]
+  [MeasurableSpace X] [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] {K : NNReal} {f : X → Y} (h : LipschitzWith K f)
+  {d : ℝ} (hd : 0 ≤ d) (s : Set X) : μH[d] (f '' s) ≤ ↑K ^ d * μH[d] s
+Submitted.lean:304:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:305:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume_of_finrank`
+MeasurableEquiv.measurableEmbedding.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  (e : α ≃ᵐ β) : MeasurableEmbedding ⇑e
+Submitted.lean:308:7: error(lean.unknownIdentifier): Unknown constant `PiLp.measurableEquiv`
+Submitted.lean:309:7: error(lean.unknownIdentifier): Unknown constant `WithLp.measurableEquiv`
+Try this:
+  [apply] exact EuclideanSpace.euclideanHausdorffMeasure_eq_volume 2
+[exit 1]

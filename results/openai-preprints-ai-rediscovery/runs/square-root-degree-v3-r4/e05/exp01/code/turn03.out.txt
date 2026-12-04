@@ -1,0 +1,112 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:525:43: error: linarith failed to find a contradiction
+J : Type u_1
+inst✝ : Fintype J
+w : J → ℤ
+hw1 : ∀ (j : J), w j = 0 ∨ w j = 1
+hw : ∑ j, w j = 3
+D A : Fin 4 → ℤ
+Q R : J → Fin 4 → ℤ
+hQ : ∀ (j : J), Q j 1 = 0
+hR : ∀ (j : J), R j 1 = 0
+hb : ∀ (r : Fin 4) (s : J → Fin 4), |D r + row Q s| + |mag r * (A r + row R s)| + 4 * row (occ w) s ≤ 12
+hcong : ∀ (s : J → Fin 4), ∃ k, D 2 + row Q s + 4 * row (occ w) s = 8 * k + 4
+r : Fin 4
+H : |D r| + |mag r| * |A r| ≤ 0
+d : 0 ≤ |D r|
+a : 0 ≤ |mag r * A r|
+a✝ : 0 < |D r|
+⊢ False
+failed
+Submitted.lean:526:38: error: linarith failed to find a contradiction
+J : Type u_1
+inst✝ : Fintype J
+w : J → ℤ
+hw1 : ∀ (j : J), w j = 0 ∨ w j = 1
+hw : ∑ j, w j = 3
+D A : Fin 4 → ℤ
+Q R : J → Fin 4 → ℤ
+hQ : ∀ (j : J), Q j 1 = 0
+hR : ∀ (j : J), R j 1 = 0
+hb : ∀ (r : Fin 4) (s : J → Fin 4), |D r + row Q s| + |mag r * (A r + row R s)| + 4 * row (occ w) s ≤ 12
+hcong : ∀ (s : J → Fin 4), ∃ k, D 2 + row Q s + 4 * row (occ w) s = 8 * k + 4
+r : Fin 4
+H : |D r| + |mag r| * |A r| ≤ 0
+d : 0 ≤ |D r|
+a : 0 ≤ |mag r * A r|
+a✝ : 0 < |mag r * A r|
+⊢ False
+failed
+Submitted.lean:545:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:552:32: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≤ -1
+  d - 4*e ≥ 0
+  d + 4*e ≥ 0
+  a - 8*c ≥ -8
+  a + 8*c ≥ 8
+  a + b ≤ 0
+where
+ a := |Q j q|
+ b := |(if True then 4 else if 0 = 1 then 2 else 0) * R j q|
+ c := k
+ d := |4 * R j q|
+ e := R j q
+Submitted.lean:552:32: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≤ -1
+  d - 4*e ≥ 0
+  d + 4*e ≥ 0
+  a - 8*c ≥ -4
+  a + 8*c ≥ 4
+  a + b ≤ 4
+where
+ a := |Q j q|
+ b := |(if True then 4 else if 0 = 1 then 2 else 0) * R j q|
+ c := k
+ d := |4 * R j q|
+ e := R j q
+Submitted.lean:545:18: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mag, zero_add] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

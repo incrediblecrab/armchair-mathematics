@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean accepted `PeakSheets.equal_price_ratio_square` without `sorry`: for every positive integer \(L\), the endpoint price ratio \(q=L\) forces unit-load fractional packing mass \(W\le L^2\) at a rejecting origin. In particular, this excludes \(W>9\) at \((L,q)=(3,3)\), the case left by the earlier interval reductions.
+
+Lean also accepted `StablePrice.stable_coordinate_square`. A *guard* is an absent coordinate whose addition turns acceptance into rejection. If the guard set is unchanged along every accepting addition edge, coordinate prices \(p_i\ge0\), loads at most \(p_i^2\), and sensitive-star price at most \(s\) imply \(W\le s^2\). No separate axiom audit was run.
+
+The stronger `SheetProduct.stable_product` did not compile and is false as stated: for a constantly rejecting table and an empty packing, \(R=1,A=-1\) would require \(0\le-1\). Adding \(0\le A\) removes that obstruction; the other failed positivity goal has the existing witness `vn k` in its nonzero branch. This repair was not checked.
+
+The gap to `P` is **guard stability**, which ordinary sensitivity does not guarantee. The stable proof charges at least two guard incidences between minimal accepting blocks with different guard sets. A concrete next step is to bound the weighted deficit from pairs with fewer than two incidences by charging it to the rejecting vertices where those guards change.

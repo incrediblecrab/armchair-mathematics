@@ -1,0 +1,41 @@
+Submitted.lean:148:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:147:6: warning: Unused tactic linter: `change g { j, i } ≠ g { i }` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:46: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:4: warning: Unused tactic linter: `change g { i, j } ≠ g { j }` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:287:21: error: Application type mismatch: The argument
+  hw
+has type
+  ∀ i ∈ lows o,
+    ∀ j ∈ partners o i,
+      j ∈ lows o ∧
+        j ≠ i ∧
+          g
+              (@insert FiveTriangleBit (Finset FiveTriangleBit)
+                (@Finset.instInsert FiveTriangleBit fun a b => instDecidableEqSum a b) i {j}) =
+            true
+but is expected to have type
+  ∀ i ∈ lows o,
+    ∀ j ∈ partners o i,
+      j ∈ lows o ∧
+        j ≠ i ∧
+          g
+              (@insert FiveTriangleBit (Finset FiveTriangleBit)
+                (@Finset.instInsert FiveTriangleBit fun a b => Classical.propDecidable (a = b)) i {j}) =
+            true
+in the application
+  singleton_pair_incidence g (highs o) (lows o) hd (partners o) H T hw
+[exit 1]

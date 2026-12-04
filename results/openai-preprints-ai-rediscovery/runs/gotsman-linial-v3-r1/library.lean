@@ -527,3 +527,15 @@ theorem dyTreeBlockLoss (σ : ℕ → ℝ) (hs : ∀ i, σ i = 1 ∨ σ i = -1)
     _ ≤ _ := dyTreePrefixLoss σ hs b k
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.range_mono hk) (fun _ _ _ => by positivity)
+
+-- from e14/library/l00
+theorem fh_first_hit_scalar {ρ e o : ℝ} (hρ : 0 < ρ) (he : 0 ≤ e)
+    (ho : 0 ≤ o) (hs : e + o ≤ ρ) :
+    4 * (e + 2 * o) ≤ 9 * ρ * ((e + o) / (ρ + e)) := by
+  rw [← mul_div_assoc]
+  apply (le_div_iff₀ (show 0 < ρ + e by linarith)).2
+  by_cases h : 0 ≤ ρ - 8 * e
+  · have ha : 0 ≤ 5 * ρ - 4 * e := by linarith
+    nlinarith only [mul_nonneg he ha, mul_nonneg h ho]
+  · have ha : 0 ≤ 8 * e - ρ := by linarith
+    nlinarith only [sq_nonneg (ρ - 2 * e), mul_nonneg ha (sub_nonneg.mpr hs)]

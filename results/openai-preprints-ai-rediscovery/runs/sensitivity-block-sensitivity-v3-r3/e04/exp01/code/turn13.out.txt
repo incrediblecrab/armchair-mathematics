@@ -1,0 +1,120 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:138:66: error: unsolved goals
+I S : Type
+g : (I → Bool) → Bool
+p : ZeroPack g S
+s : S
+h : p.B s = ∅
+he : g (flip (fun x => false) ∅) = true
+⊢ False
+Submitted.lean:142:11: warning: This simp argument is unused:
+  flip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, p.base] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:17: warning: This simp argument is unused:
+  p.base
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, flip] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:152:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (g fun i => f fun j => flip (fun x => false) (p.B (s, t).1 ×ˢ q.B (s, t).2) (i, j)) =
+    g (flip (fun x => false) (p.B s))
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.36} {β : α → Sort ?u.35} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+I J S T : Type
+g : (I → Bool) → Bool
+f : (J → Bool) → Bool
+p : ZeroPack g S
+q : ZeroPack f T
+s : S
+t : T
+⊢ (g fun i => f fun j => flip (fun x => false) (p.B (s, t).1 ×ˢ q.B (s, t).2) (i, j)) =
+    g (flip (fun x => false) (p.B s))
+Submitted.lean:198:22: error: unsolved goals
+I S : Type
+g : (I → Bool) → Bool
+inst✝¹ : Fintype I
+inst✝ : Fintype S
+p : ZeroPack g S
+bs : Finset (Finset I) := Finset.image p.B Finset.univ
+mem : ∀ (A : Finset I), A ∈ bs ↔ ∃ t, p.B t = A
+inj : Function.Injective p.B
+hc : bs.card = Fintype.card S
+dis : ∀ A ∈ bs, ∀ B ∈ bs, A ≠ B → Disjoint A B
+sens : ∀ B ∈ bs, B.Nonempty ∧ g (flip (fun x => false) B) ≠ g fun x => false
+⊢ bs.card ≤
+    if
+        (∀ A ∈ bs, ∀ B ∈ bs, ¬A = B → Disjoint A B) ∧
+          ∀ B ∈ bs, B.Nonempty ∧ ¬g (flip (fun x => false) B) = g fun x => false then
+      bs.card
+    else 0
+Submitted.lean:198:31: warning: This simp argument is unused:
+  dis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sens]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:198:36: warning: This simp argument is unused:
+  sens
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:211:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  g (flip (fun x => false) (Finset.map e.toEmbedding (p.B t)) ∘ ⇑e) = g (flip (fun x => false) (p.B t))
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.35} {β : α → Sort ?u.34} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+I J S T : Type
+g : (I → Bool) → Bool
+f : (J → Bool) → Bool
+p : ZeroPack g S
+e : I ≃ J
+t : S
+⊢ g (flip (fun x => false) (Finset.map e.toEmbedding (p.B t)) ∘ ⇑e) = g (flip (fun x => false) (p.B t))
+Submitted.lean:215:10: error(lean.unknownIdentifier): Unknown constant `Finset.disjoint_map.mpr`
+Submitted.lean:226:10: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,73 @@
+Submitted.lean:617:12: warning: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+Submitted.lean:633:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [h] at hd
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:641:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:640:4: error: Alternative `ind` has not been provided
+Submitted.lean:661:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:660:4: error: Alternative `ind` has not been provided
+Submitted.lean:622:38: warning: This simp argument is unused:
+  Ne.symm hk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_C, hk, Polynomial.coeff_eq_zero_of_natDegree_lt hk']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:685:24: error: Application type mismatch: The argument
+  R
+has type
+  Type ?u.8 → (K : Type ?u.8) → [Fintype K] → [CommRing K] → Type ?u.8
+but is expected to have type
+  outParam (Type ?u.8)
+in the application
+  @HasQuotient.Quotient R
+Submitted.lean:685:28: error(lean.unknownIdentifier): Unknown identifier `I`
+Submitted.lean:685:46: error: Application type mismatch: The argument
+  R
+has type
+  Type ?u.10 → (K : Type ?u.10) → [Fintype K] → [CommRing K] → Type ?u.10
+but is expected to have type
+  Type ?u.10
+in the application
+  @ringKrullDim R
+Submitted.lean:687:20: error: Application type mismatch: The argument
+  R
+has type
+  Type ?u.7 → (K : Type ?u.7) → [Fintype K] → [CommRing K] → Type ?u.7
+but is expected to have type
+  outParam (Type ?u.7)
+in the application
+  @HasQuotient.Quotient R
+Submitted.lean:687:24: error(lean.unknownIdentifier): Unknown identifier `I`
+Submitted.lean:687:46: error: Application type mismatch: The argument
+  R
+has type
+  Type ?u.10 → (K : Type ?u.10) → [Fintype K] → [CommRing K] → Type ?u.10
+but is expected to have type
+  Type ?u.10
+in the application
+  @ringKrullDim R
+Submitted.lean:689:6: error(lean.unknownIdentifier): Unknown identifier `I.height`
+Submitted.lean:691:23: error: Application type mismatch: The argument
+  R
+has type
+  Type ?u.2 → (K : Type ?u.2) → [Fintype K] → [CommRing K] → Type ?u.2
+but is expected to have type
+  Type ?u.2
+in the application
+  @ringKrullDim R
+RingEquiv.ringKrullDim: ∀ {R : Type ?u.242625} {S : Type ?u.242624} [inst : CommSemiring R] [inst_1 : CommSemiring S]
+  (e : R ≃+* S), ringKrullDim R = ringKrullDim S
+ringKrullDim_eq_of_ringEquiv: ∀ {R : Type ?u.598544} {S : Type ?u.598543} [inst : CommSemiring R]
+  [inst_1 : CommSemiring S] (e : R ≃+* S), ringKrullDim R = ringKrullDim S
+[exit 1]
