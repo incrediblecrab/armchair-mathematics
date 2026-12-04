@@ -1,6 +1,9 @@
 import NormalHirsch.Question93
 import NormalHirsch.Beyond105
 import NormalHirsch.Dim3
+import NormalHirsch.Dim4
+import NormalHirsch.Dim5
+import NormalHirsch.Dim6
 
 /-!
 # Axiom audit
@@ -10,7 +13,8 @@ import NormalHirsch.Dim3
 and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding certifies that the
 theorems below use only Lean's three standard axioms. Whether the statements say what the paper
 says is checked by reading `NormalHirsch.Question93`, `NormalHirsch.Question93Dim3`,
-`NormalHirsch.Beyond105` and the definitions in `NormalHirsch/Question93.lean`.
+`NormalHirsch.Beyond105`, `NormalHirsch.Question93At` and the definitions in
+`NormalHirsch/Question93.lean`.
 -/
 
 section AxiomAudit
@@ -34,3 +38,10 @@ end AxiomAudit
 #assert_standard_axioms NormalHirsch.witness3_spec
 #assert_standard_axioms NormalHirsch.question93Dim3_of_question93
 #assert_standard_axioms NormalHirsch.not_question93_dim3
+#assert_standard_axioms NormalHirsch.question93At_of_question93
+#assert_standard_axioms NormalHirsch.witness4_spec
+#assert_standard_axioms NormalHirsch.not_question93_dim4
+#assert_standard_axioms NormalHirsch.witness5_spec
+#assert_standard_axioms NormalHirsch.not_question93_dim5
+#assert_standard_axioms NormalHirsch.witness6_spec
+#assert_standard_axioms NormalHirsch.not_question93_dim6
