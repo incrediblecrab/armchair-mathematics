@@ -1,0 +1,33 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.48550/arxiv.2611.19210","kind":"same or special case","why":"This is the source paper, whose quoted remarks establish existence but explicitly leave uniqueness of the minimizing density path open."},
+    {"id":"10.48550/arxiv.1707.01493","kind":"related","why":"The source identifies the real-line problem with nonnegative momentum as this martingale formulation, but the abstract discusses existence, duality and geodesic equations without asserting uniqueness."},
+    {"id":"10.48550/arxiv.1708.04869","kind":"related","why":"The uniqueness theorem selects a martingale that best mimics Brownian motion between marginals in convex order, and the abstract distinguishes that problem from the Huesmann–Trevisan formulation."},
+    {"id":"arXiv:2312.13284","kind":"related","why":"This studies diffusive transport on the circle, but its convergence and contractivity results concern the DLSS gradient flow rather than minimizing paths between prescribed endpoints."},
+    {"id":"10.48550/arxiv.2511.21287","kind":"related","why":"It connects a martingale relaxation of barycentric transport to a martingale Benamou–Brenier formula without asserting uniqueness for the signed diffusive action."},
+    {"id":"10.5446/58907","kind":"related","why":"The title identifies a probabilistic treatment of martingale Benamou–Brenier transport, but the record supplies no density-path uniqueness result."},
+    {"id":"10.14288/1.0377058","kind":"related","why":"This record likewise names martingale Benamou–Brenier transport but gives no theorem about the stated action or its minimizers."},
+    {"id":"10.48550/arxiv.1509.06142","kind":"related","why":"It finds nonunique minimizers for certain pairs of endpoint images in a discrete RGB transport model, not two minimizing density paths satisfying the source's conservation equations."},
+    {"id":"arXiv:1509.06142","kind":"related","why":"The counterexample in this arXiv record is for RGB interpolation, with no claim that its minimizers are distinct admissible density paths for signed diffusive transport."},
+    {"id":"10.5281/zenodo.24795839","kind":"related","why":"Reflection produces two distinct optimal Lipschitz gradient maps, whereas the question requires two distinct minimizing density paths for the same endpoints."},
+    {"id":"10.5281/zenodo.24795840","kind":"related","why":"This record also proves nonuniqueness of constrained transport maps, not of paths minimizing the diffusive action."},
+    {"id":"10.48550/arxiv.1909.04417","kind":"related","why":"Its unique minimizer is a static Monge–Kantorovich transport density, not a time-dependent density path between prescribed endpoints."},
+    {"id":"arXiv:1909.04417","kind":"related","why":"The uniqueness claims concern a transport-energy minimizer and its associated gradient flows, neither of which is the fixed-endpoint minimizer in the remark."},
+    {"id":"10.48550/arxiv.2607.22589","kind":"related","why":"Its uniqueness and nonuniqueness results concern optimal couplings for classical, quadratic-form or distorted transport costs rather than diffusive density paths."},
+    {"id":"arXiv:2607.22589","kind":"related","why":"The object tested for uniqueness is a diamond coupling, not a path constrained by the density conservation equation."},
+    {"id":"10.48550/arxiv.1802.10226","kind":"related","why":"It proves uniqueness of a Wasserstein optimal map on path and loop groups but asserts only existence of the corresponding geodesics."},
+    {"id":"arXiv:1802.10226","kind":"related","why":"The path and loop groups are the underlying spaces for a Wasserstein problem, and the stated uniqueness theorem is for a map rather than a diffusive density path."},
+    {"id":"10.48550/arxiv.1203.4463","kind":"related","why":"Its local uniqueness theorem concerns geodesic evolution for metrics descending to the Fisher information metric, not minimization of the signed diffusive action with both endpoints fixed."},
+    {"id":"arXiv:1507.02900","kind":"related","why":"It proves uniqueness for density-constrained evolution equations with a given velocity field, whereas the diffusivity in the source is chosen by minimizing the action."},
+    {"id":"10.48550/arxiv.1011.1104","kind":"related","why":"For incompressible-fluid minimizing geodesics with fixed endpoints, the quantity shown to be unique is the pressure gradient rather than the minimizing trajectory."},
+    {"id":"10.48550/arxiv.1304.5784","kind":"related","why":"It discretizes the classical Benamou–Brenier problem to compute Wasserstein geodesics but states no uniqueness theorem for signed diffusive geodesics."},
+    {"id":"10.48550/arxiv.2610.02007","kind":"related","why":"It proves convergence of geodesic discretizations for a metric derived from Sinkhorn divergence, not uniqueness of a minimizer for the stated action."},
+    {"id":"10.48550/arxiv.1402.3438","kind":"related","why":"It establishes existence of an interpolating probability curve between graph distributions under a different Benamou–Brenier equation."},
+    {"id":"10.48550/arxiv.2507.20959","kind":"related","why":"It proves existence of a Benamou–Brenier minimizer for sub-Riemannian transport, not uniqueness of a signed diffusive density path."},
+    {"id":"10.48550/arxiv.2407.16088","kind":"related","why":"Its existence and equivalence results concern transport governed by a control-affine system and a continuity equation rather than the source's diffusive conservation law."},
+    {"id":"10.48550/arxiv.2608.05666","kind":"related","why":"Its recovery theorem for classical p-Wasserstein transport assumes uniqueness rather than proving it for the diffusive problem."},
+    {"id":"arXiv:2606.02515","kind":"related","why":"Its unique global minimizer is a transport plan between mixture components for a different objective, not a minimizing density path."}
+  ],
+  "note": "No supplied hit proves uniqueness under the stated action and conservation equations or exhibits two distinct admissible density paths attaining the minimum for the same endpoints."
+}

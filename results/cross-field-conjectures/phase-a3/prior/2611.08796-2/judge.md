@@ -1,0 +1,30 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.48550/arxiv.2611.08796","kind":"same or special case","why":"This is the source of the expectation: it proves the semiclassical result, but its formulas for quantum Casimirs as ratios of Sklyanin minors do not by themselves show that those ratios are monomials in quantum cluster variables."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/191749","kind":"related","why":"The batch reports a successful Lean check for proofs/arxiv-2611.08796.lean but does not show which theorem the file proves."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/188651","kind":"related","why":"The checked-file list names the source paper's Lean file without identifying its statement as the quantum monomial expectation."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/144823","kind":"related","why":"The pull request names and links the paper but states neither a theorem nor a result about its Casimirs."},
+    {"id":"arXiv:2101.10323","kind":"related","why":"It proves that characteristic roots for an upper-triangular groupoid are monomials in cluster Casimirs, even after quantization, but does not identify those roots with the Casimirs of §4.2."},
+    {"id":"10.48550/arxiv.2101.10323","kind":"related","why":"This indexes the same upper-triangular result, whose monomial formulas are for characteristic roots rather than for the specified Sklyanin-minor ratios."},
+    {"id":"arXiv:2610.32521","kind":"related","why":"It proves pairwise commutativity of flag quasideterminants in a type A reflection equation algebra, not that the §4.2 Casimirs are monomials in the quantum cluster coordinates it discusses."},
+    {"id":"arXiv:2012.10982","kind":"related","why":"It constructs a planar-network realization of the quantum reflection equation under invertibility assumptions but gives no monomial formula for the Casimirs in question."},
+    {"id":"10.48550/arxiv.2012.10982","kind":"related","why":"This record describes the same network construction without identifying the cluster-variable expressions of the §4.2 Casimirs."},
+    {"id":"arXiv:2208.04775","kind":"related","why":"It proves identities for Sklyanin minors and gives quasideterminant formulas for Sklyanin determinants and quantum Pfaffians, not cluster-monomial formulas for the Casimir ratios."},
+    {"id":"10.48550/arxiv.2208.04775","kind":"related","why":"This record likewise gives identities among the relevant kinds of minors but no expression of the specified ratios in network variables."},
+    {"id":"arXiv:math/0405556","kind":"related","why":"It constructs central elements by a dynamical trace in a dynamical reflection equation algebra without asserting that they are quantum cluster monomials."},
+    {"id":"arXiv:1712.09143","kind":"related","why":"It identifies certain cluster monomials as restrictions of generalized minors, which does not establish the converse identification for the particular quantum minor ratios in §4.2."},
+    {"id":"10.48550/arxiv.1712.09143","kind":"related","why":"This indexes the same result about generalized minors on Coxeter double Bruhat cells, not Sklyanin-minor ratios in the quantum reflection equation."},
+    {"id":"10.48550/arxiv.math/0312057","kind":"related","why":"It computes commutation relations among quantum minors in the quantum matrix bialgebra rather than expressing reflection-equation Casimirs in cluster variables."},
+    {"id":"10.48550/arxiv.1006.4774","kind":"related","why":"Its Laurent monomials express noncommutative path weights in terms of quasideterminants, not the specified Casimirs in terms of network weights."},
+    {"id":"10.48550/arxiv.2409.06642","kind":"related","why":"It studies bounded Laurent monomials and ratios of Plücker coordinates on positive loci, not the quantum Sklyanin-minor ratios."},
+    {"id":"arXiv:2310.14493","kind":"related","why":"It uses quantum cluster transformations to construct operators solving a three-dimensional reflection equation, not to express central elements of the matrix reflection equation."},
+    {"id":"10.48550/arxiv.2310.14493","kind":"related","why":"This indexes the same three-dimensional reflection-equation construction and states no Casimir monomiality result."},
+    {"id":"arXiv:2512.22004","kind":"related","why":"Its quantum cluster construction produces an operator solution to the three-dimensional reflection equation rather than formulas for the §4.2 Casimirs."},
+    {"id":"10.48550/arxiv.2512.22004","kind":"related","why":"This record likewise concerns a three-dimensional reflection operator, not the cluster expressions of the minor ratios."},
+    {"id":"arXiv:math/0212210","kind":"related","why":"It gives explicit Casimir formulas for elliptic Poisson structures, not for the quantum reflection equation in network cluster variables."},
+    {"id":"arXiv:2611.24349","kind":"related","why":"It classifies the topology of Casimir leaves for Sklyanin and related Poisson algebras rather than giving quantum cluster formulas."},
+    {"id":"10.48550/arxiv.2611.24349","kind":"related","why":"This record concerns the same classical Casimir foliations and makes no assertion about quantum monomiality."}
+  ],
+  "note":"No supplied excerpt proves or refutes that each §4.2 quantum Casimir is a single monomial in possibly fractional powers of the network's quantum cluster variables."
+}

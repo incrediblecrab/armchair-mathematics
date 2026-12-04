@@ -1,0 +1,30 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.48550/arxiv.2611.29713","kind":"same or special case","why":"Section 10.2 states the exact proposal for N ≥ 3, but the presentation proved in the abstract is for SU(2), outside that range."},
+    {"id":"10.48550/arxiv.1105.2971","kind":"related","why":"The strong Macdonald results describe generators for L[z]/(z^m), L[z,s] with s odd, and parahoric variants, none of which the excerpt identifies with the algebra in (10.32)."},
+    {"id":"10.48550/arxiv.math/0411355","kind":"related","why":"The paper proves a free-generation theorem for Dolbeault cohomology of the loop Grassmannian, not generation of the local operator algebra by the listed traces."},
+    {"id":"10.48550/arxiv.math/0107072","kind":"related","why":"This earlier version of the strong Macdonald work announces a proof of the constant-term conjecture, not a generation result for ObsHT."},
+    {"id":"10.48550/arxiv.2401.00553","kind":"related","why":"Its theorem on current Lie algebra cohomology assumes a finite-dimensional coefficient algebra, whereas the source uses C[z,w]/(w²), which is infinite-dimensional in z."},
+    {"id":"10.48550/arxiv.math/0511260","kind":"related","why":"It describes second cohomology of current Lie algebras, not differential generators for the full relative cohomology algebra."},
+    {"id":"10.48550/arxiv.1410.0043","kind":"related","why":"It identifies representation homology with current Lie coalgebra homology and proposes a derived restriction map, but does not identify the trace classes in (10.32) as generators."},
+    {"id":"10.48550/arxiv.physics/9706006","kind":"related","why":"It constructs primitive type-A invariant tensors from ordinary Lie algebra cocycles, not generators of holomorphic-topological local operators."},
+    {"id":"arXiv:physics/9706006","kind":"related","why":"Its explicit cocycles for su(3) and su(4) do not establish that the proposed traces generate ObsHT even for N = 3 or N = 4."},
+    {"id":"arXiv:2004.01055","kind":"related","why":"It lists generators for ordinary cohomology of a simple Lie algebra and discusses supersymmetric gauge theory, but does not compute the relative current Lie algebra cohomology in question."},
+    {"id":"10.48550/arxiv.2004.02515","kind":"related","why":"The generators it constructs belong to the center of a Takiff enveloping algebra and the center of an affine vertex algebra, not to the proposed relative cohomology algebra."},
+    {"id":"arXiv:2004.02515","kind":"related","why":"The complete set of Segal–Sugawara vectors generates a critical-level center, which the excerpt does not identify with ObsHT."},
+    {"id":"10.48550/arxiv.1806.09661","kind":"related","why":"It gives a Jacobian formula for shifted invariants related to Takiff Lie algebras, not a generation theorem for their current algebra cohomology."},
+    {"id":"arXiv:1806.09661","kind":"related","why":"The generators in its Jacobian formulas are Weyl-group invariants and enveloping-algebra central elements, not the two families of operator classes."},
+    {"id":"10.48550/arxiv.1007.3118","kind":"related","why":"It relates invariant polynomials to central extensions and current algebra cocycles without claiming that those cocycles generate the operator algebra."},
+    {"id":"arXiv:1007.3118","kind":"related","why":"Its interpretation of higher-dimensional current algebra cocycles does not describe the full differential algebra in (10.32)."},
+    {"id":"10.48550/arxiv.1509.00112","kind":"related","why":"Its theorem for SL_n proves an equivalence for a K-theoretic Satake category rather than computing generators of the self-Ext algebra of the unit in coherent Satake."},
+    {"id":"arXiv:1509.00112","kind":"related","why":"The SL_n conjecture proved here concerns a convolution category, not the trace-generation proposal."},
+    {"id":"10.48550/arxiv.2101.10939","kind":"related","why":"Its Poisson vertex algebra cohomology comparison assumes that the underlying algebra is a differential polynomial algebra rather than proving differential generation for ObsHT."},
+    {"id":"arXiv:2101.10939","kind":"related","why":"Finite differential variables are a hypothesis of its comparison theorem, not a conclusion about the classes in (10.32)."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/87847","kind":"related","why":"The formal statement concerns concavity of centralizer dimensions under Takiff truncations, not cohomology generators."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/87875","kind":"related","why":"The reported Lean verification is for the Takiff centralizer concavity proposition."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/pull/148806","kind":"related","why":"The verified result cited here is Mathevet’s proposition on centralizer dimensions, not equation (10.32)."},
+    {"id":"https://github.com/lefttosolve2/open-math-agents/issues/186677","kind":"related","why":"The review distinguishes the proved centralizer concavity statement from a conjectured equality for reductive Lie algebras, neither of which concerns ObsHT."}
+  ],
+  "note":"No supplied hit shows that every class of ObsHT(sl_N) for N ≥ 3 is a differential polynomial in the proposed X and Y classes or exhibits a class outside the differential algebra they generate."
+}

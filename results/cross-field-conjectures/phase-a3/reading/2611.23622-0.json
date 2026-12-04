@@ -1,0 +1,252 @@
+{
+ "sid": "2611.23622#0",
+ "paper": "2611.23622v1",
+ "title": "Partial Homogenization and the Structure of Optimal Algebraic Algorithms",
+ "field": "Computer science (theory)",
+ "primary": "cs.SC",
+ "tier": 1,
+ "label": "§3, unnumbered conjecture on unbounded fan-in",
+ "extracted_statement": "Fix the scalar field F, the same for both circuit models. For every map φ whose coordinates are homogeneous quadratic polynomials in finitely many commuting variables over F, is C∞(φ) = C₂(φ)? Here a circuit must compute the coordinate polynomials exactly, without division. Constants, additions and scalar multiplications are free; products may be nested. C₂ is the minimum number of product gates when each multiplies two inputs, and C∞ is the minimum when each multiplies any finite number of inputs for unit cost. The conjectured answer is yes. The paper's first open examples are over ℝ.",
+ "statement_quote": "We conjecture more generally that unbounded fan-in never helps for quadratic maps, that is, 𝐶 ∞ = 𝐶 2 .",
+ "page_hint": "§3, Discussion and open problems, paragraph citing Lemma E.13",
+ "statement_pdf_page": 8,
+ "statement_match": "in order",
+ "definition_quotes": [
+  "We study such algorithms for polynomials of degree 2, that is, quadratic maps.",
+  "Let 𝐶 2 (𝜙) be the least number of product gates in a division-free circuit with product gates of fan-in two. This is the least number of products of linear forms in a quadratic algorithm for 𝜙 [Str73]. Let 𝐶 ∞ (𝜙) be the least number of product gates when the fan-in is unbounded.",
+  "Each internal gate is a sum gate, of arbitrary fan-in and with an element of R on each incoming edge, or a product gate of arbitrary fan-in at least 2.",
+  "The variables commute, so the inputs of a product gate are unordered. The cost of a circuit is its number of product gates, each counted once regardless of its fan-in."
+ ],
+ "definition_pdf_pages": [
+  2,
+  3,
+  8,
+  8
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "algebraic numbers",
+  "definitions": "quoted",
+  "witness_size": "One real 2 × 2 matrix-multiplication circuit: six product gates, eight input variables, four outputs.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "A circuit certifies an upper bound on C∞; it refutes equality only with a strictly larger binary lower bound over the same field.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Corollary E.14 proves equality under its output-span hypotheses when C₂ ≤ K+2, and Theorem E.19 proves it for a single real or complex quadratic form. The paper's approximate circuits do not separate the exact counts.",
+  "where_to_look": "Fix the field to ℝ and use a target with a known binary lower bound, such as 2 × 2 matrix multiplication; for a fixed circuit shape on this integer-coefficient target, any real solution of the coefficient equations implies a real algebraic one.",
+  "promise": 6
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.23622",
+    "kind": "same or special case",
+    "why": "The source poses the general conjecture and proves equality under an additional condition when C₂ ≤ K+2, where K is the number of independent outputs."
+   },
+   {
+    "id": "10.5281/zenodo.24657386",
+    "kind": "same or special case",
+    "why": "It reports C∞(ℂ^c) = 3c over ℝ for every c, matching the binary-product count for componentwise complex multiplication."
+   },
+   {
+    "id": "10.5281/zenodo.24604176",
+    "kind": "same or special case",
+    "why": "It reports the same exact 3c result for ℂ^c; its broader division-algebra theorem gives a lower bound, not equality for arbitrary quadratic maps."
+   },
+   {
+    "id": "10.5281/zenodo.24604175",
+    "kind": "same or special case",
+    "why": "It reports the same special case for products of complex numbers, including C∞(ℂ³) = 9."
+   },
+   {
+    "id": "10.5281/zenodo.24625929",
+    "kind": "same or special case",
+    "why": "For 2×2 matrix multiplication in characteristic other than two, its claimed unbounded-fan-in lower bound of seven matches Strassen’s seven binary products."
+   },
+   {
+    "id": "10.5281/zenodo.24657434",
+    "kind": "same or special case",
+    "why": "It reports the same seven-product equality for 2×2 matrix multiplication outside characteristic two; only the upper bound is stated in characteristic two."
+   },
+   {
+    "id": "10.5281/zenodo.24525504",
+    "kind": "related",
+    "why": "The six-versus-seven example separates general Boolean XOR–AND circuits from level-one circuits, not unbounded-arity products from binary products."
+   },
+   {
+    "id": "10.5281/zenodo.24525441",
+    "kind": "related",
+    "why": "Its seven-gate lower bound applies only to level-one circuits, so it is not a lower bound against all binary-product circuits."
+   },
+   {
+    "id": "10.5281/zenodo.24525440",
+    "kind": "related",
+    "why": "The reported six-versus-seven gap changes the allowed AND depth rather than the fan-in of a product gate."
+   },
+   {
+    "id": "10.5281/zenodo.24561932",
+    "kind": "related",
+    "why": "Its counterexample concerns level-one optimality for a quadratic Boolean map, not binary-product optimality in the stated arithmetic model."
+   },
+   {
+    "id": "10.5281/zenodo.24560526",
+    "kind": "related",
+    "why": "Its polynomial gap for bilinear maps over F₂ compares AND-depth two with level one, not two different product fan-ins."
+   },
+   {
+    "id": "10.5281/zenodo.24560513",
+    "kind": "related",
+    "why": "The claimed saving comes from allowing a second AND layer, without a comparison between binary and unbounded-arity gates."
+   },
+   {
+    "id": "10.5281/zenodo.24560511",
+    "kind": "related",
+    "why": "Its lower bound is for level-one circuits and therefore does not separate unrestricted-depth circuits by product fan-in."
+   },
+   {
+    "id": "10.5281/zenodo.24643621",
+    "kind": "related",
+    "why": "The quadratic Boolean example separates general XOR–AND circuits from circuits whose gates all have degree at most two, a degree restriction rather than an arity restriction."
+   },
+   {
+    "id": "10.5281/zenodo.24821649",
+    "kind": "related",
+    "why": "Its four-output example compares unrestricted intermediate degree with degree at most two, not unbounded fan-in with binary fan-in."
+   },
+   {
+    "id": "10.5281/zenodo.24643620",
+    "kind": "related",
+    "why": "The six-versus-seven comparison restricts intermediate degree, and the accompanying bilinear-rank results do not give an unbounded-fan-in comparison."
+   },
+   {
+    "id": "arXiv:2608.30238",
+    "kind": "related",
+    "why": "It proves that nine AND gates remain necessary under nonlinear reuse for four-term binary polynomial multiplication, but works modulo xᵢ² = xᵢ and does not vary product arity."
+   },
+   {
+    "id": "10.5281/zenodo.24809595",
+    "kind": "related",
+    "why": "Its matrix-multiplication lower bound explicitly assumes fan-in-two AND gates and gives no lower bound for unbounded fan-in."
+   },
+   {
+    "id": "10.5281/zenodo.24809619",
+    "kind": "related",
+    "why": "It bounds the number of binary AND gates for matrix multiplication over F₂ without comparing that minimum to an unbounded-arity minimum."
+   },
+   {
+    "id": "10.5281/zenodo.24809596",
+    "kind": "related",
+    "why": "The model allows arbitrary depth and degree but retains fan-in-two AND gates throughout."
+   },
+   {
+    "id": "10.5281/zenodo.24781430",
+    "kind": "related",
+    "why": "It reports exact AND counts over F₂, including seven for 2×2 matrix multiplication, without asserting a matching unbounded-product lower bound."
+   },
+   {
+    "id": "10.5281/zenodo.24783207",
+    "kind": "related",
+    "why": "Its exact multiplicative complexities and gap below bilinear rank do not compare binary and unbounded product arities."
+   },
+   {
+    "id": "10.5281/zenodo.24781452",
+    "kind": "related",
+    "why": "It reports AND counts for particular multiplication maps over F₂ but no comparison with unbounded-fan-in arithmetic circuits."
+   },
+   {
+    "id": "10.5281/zenodo.24781429",
+    "kind": "related",
+    "why": "Neither the reported seven-AND matrix result nor the comparison with bilinear rank establishes an unbounded-fan-in minimum."
+   },
+   {
+    "id": "arXiv:2611.15992",
+    "kind": "related",
+    "why": "It proves a six-AND minimum for a Boolean multiplier under nonlinear reuse, not an equality between product arities."
+   },
+   {
+    "id": "10.48550/arxiv.1912.06627",
+    "kind": "related",
+    "why": "It characterizes symmetric bilinear multiplication algorithms for finite-dimensional algebras but does not compare them with arbitrary-arity product circuits."
+   },
+   {
+    "id": "arXiv:1912.06627",
+    "kind": "related",
+    "why": "The quadratic-hull characterization concerns symmetric bilinear algorithms, not whether higher-arity products can use fewer gates."
+   },
+   {
+    "id": "10.48550/arxiv.2406.13412",
+    "kind": "related",
+    "why": "It searches for matrix-multiplication tensor decompositions such as Strassen’s, not lower bounds against unbounded-arity arithmetic circuits."
+   },
+   {
+    "id": "arXiv:2406.13412",
+    "kind": "related",
+    "why": "Finding a matrix-multiplication tensor decomposition supplies a bilinear algorithm but does not show that higher-arity products cannot improve it."
+   },
+   {
+    "id": "10.48550/arxiv.1804.03303",
+    "kind": "related",
+    "why": "It gives exact and approximate depth-three results involving quadratic polynomials, but its top fan-in is not the arity of each product gate."
+   },
+   {
+    "id": "arXiv:1804.03303",
+    "kind": "related",
+    "why": "The small top-fan-in construction is an approximation, while the exact lower bound concerns top fan-in at depth three rather than arbitrary-depth product-gate counts."
+   },
+   {
+    "id": "10.7282/t3kk9dn4",
+    "kind": "related",
+    "why": "It shows that restricting fan-in can preserve a complexity class’s expressive power, which need not preserve the exact minimum number of products."
+   },
+   {
+    "id": "10.7282/t3zc8531",
+    "kind": "related",
+    "why": "Its fan-in collapse results compare classes of circuit families, not exact gate minima for individual quadratic maps."
+   },
+   {
+    "id": "10.7282/t3v98c10",
+    "kind": "related",
+    "why": "Its bottom-fan-in hierarchy trades bottom fan-in against top fan-in in homogeneous depth-four circuits rather than comparing exact product counts for quadratic maps."
+   },
+   {
+    "id": "10.4230/lipics.ccc.2015.183",
+    "kind": "related",
+    "why": "It bounds homogeneous depth-five circuits with restricted bottom fan-in for iterated matrix multiplication, not arbitrary-depth circuits for a quadratic map."
+   },
+   {
+    "id": "10.5281/zenodo.21751406",
+    "kind": "related",
+    "why": "It gives size bounds for noncommutative circuits with unbounded product fan-in at specified product depths, without a matching binary-fan-in comparison for quadratic maps."
+   },
+   {
+    "id": "10.48550/arxiv.1910.02849",
+    "kind": "related",
+    "why": "It gives a quantum Toffoli-count upper bound for binary polynomial multiplication modulo an irreducible polynomial, not an exact arithmetic fan-in comparison."
+   },
+   {
+    "id": "arXiv:1910.02849",
+    "kind": "related",
+    "why": "Its resource bound counts Toffoli gates for finite-field multiplication rather than comparing the two arithmetic product-gate minima."
+   },
+   {
+    "id": "10.48550/arxiv.2501.16136",
+    "kind": "related",
+    "why": "It constructs quantum binary-field multipliers with subquadratic Toffoli counts but gives no unbounded-product lower bound."
+   },
+   {
+    "id": "arXiv:2501.16136",
+    "kind": "related",
+    "why": "Its binary-field multiplication algorithms trade quantum gate count, depth, and space rather than comparing product arities."
+   }
+  ],
+  "note": "No supplied hit proves C∞ = C₂ for every quadratic map or exhibits a quadratic map with C∞ < C₂ in the same exact arithmetic model."
+ },
+ "prior_hits_file": "prior/2611.23622-0/hits.json",
+ "pdf": "papers/pdf/2611.23622.pdf"
+}

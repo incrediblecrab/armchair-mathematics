@@ -1,0 +1,245 @@
+{
+ "sid": "2610.38429#0",
+ "paper": "2610.38429v1",
+ "title": "Polynomial-Time Constructions of Asymptotically Good Random Access Codes from Linear Codes",
+ "field": "Computer science (theory)",
+ "primary": "cs.IT",
+ "tier": 1,
+ "label": "Conjecture 20 of [10], as invoked in Corollary 5",
+ "extracted_statement": "For every integer n ≥ 2, the maximum worst-case success probability of a classical binary random access code sending n−1 bits for n input bits is 1−1/n. Precisely, let M = {0,1}^{n−1}. For each input b ∈ {0,1}^n, let e_b be any probability distribution on M. For each message m and requested coordinate i ∈ {1,…,n}, let d_{m,i} ∈ [0,1] be the decoder's probability of outputting 1. Put x_{b,i} = Σ_m e_b(m)d_{m,i}. Then min_{b,i} [b_i x_{b,i} + (1−b_i)(1−x_{b,i})] ≤ 1−1/n. Achievability is proved; the upper bound for unrestricted encoders and decoders is the optimality conclusion that this paper makes conditional on the cited conjecture. It does not reproduce that conjecture's wording.",
+ "statement_quote": "For k ≥ 2 and n ≥ 2, the OA encoder realizes both\nthe worst-case-optimal (2k − 1, k)2 -RAC and the con-\nditionally worst-case-optimal (n, n − 1)2 -RAC identified\nin [10], where the latter optimality is conditional on the\nConjecture 20 stated there.",
+ "page_hint": "p. 4, Corollary 5; the attained probability is given in (32).",
+ "statement_pdf_page": 4,
+ "statement_match": "in order",
+ "definition_quotes": [
+  "Throughout the paper, for a positive integer ℓ, we write\n[ℓ] := {0, 1, . . . , ℓ − 1}.",
+  "An RAC with input length ν, message length κ, and\nalphabet Fq is called an (ν, κ)q -RAC. The encoder is a\nconditional distribution PE (M | B) on messages m ∈ Fκq\ngiven an input string b ∈ Fνq . For a requested coordinate\ni ∈ [ν], the decoder is a conditional distribution PD (B̂i | M )\non the reconstructed symbol b̂i ∈ Fq given the message.",
+  "The\nworst-case decoding success probability is\n\n                                X\n     pwc (PE , PD ) := minν min     PD (B̂i = bi | M = m)\n                        b∈Fq i∈[ν]\n                                     m∈Fκ\n                                        q\n                               × PE (M = m | B = b).            (1)"
+ ],
+ "definition_pdf_pages": [
+  1,
+  2,
+  2
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "First search size: n=4, a 16×8 rational encoder table and an 8×4 rational decoder table. At n=2 a decoder segment cannot meet all four open quadrants about the square's center; n=3 belongs to Corollary 5's unconditional family.",
+  "lean": "small decide",
+  "hedges": [],
+  "origin": "R. Kondo, Y. Sato, H. Yano, Y. Maeda, K. Ito and N. Yamamoto, arXiv:2604.21274, Conjecture 20, as invoked for this optimality consequence.",
+  "status": "open",
+  "status_note": "The paper proves attainment of 1−1/n, but makes the unrestricted upper bound conditional and does not reproduce the wording of Conjecture 20.",
+  "famous": 1,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "The single-parity-check code attains equality. No deterministic decoder can beat it: choose an input absent from its output words; every message then makes at least one error, so some coordinate has error probability at least 1/n.",
+  "where_to_look": "Search fractional decoder tables and solve for encoder weights for each input; any strict improvement survives sufficiently close rational approximation within the probability simplices, after which all input-coordinate sums can be checked directly.",
+  "promise": 8
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2610.38429",
+    "kind": "same or special case",
+    "why": "This is the source of the quoted corollary: it identifies the OA encoder but explicitly conditions classical (n,n−1) worst-case optimality on Conjecture 20."
+   },
+   {
+    "id": "10.48550/arxiv.2604.21274",
+    "kind": "same or special case",
+    "why": "It states the same conditional (n,n−1) optimality, while its unconditional theorem concerns (2^k−1,k), not (2k−1,k) as written in the question."
+   },
+   {
+    "id": "arXiv:2604.21274",
+    "kind": "same or special case",
+    "why": "This duplicate distinguishes proved average-case optimality from conditional worst-case optimality for (n,n−1), and its unconditional family overlaps the printed first family only at k=2."
+   },
+   {
+    "id": "10.48550/arxiv.1607.02667",
+    "kind": "same or special case",
+    "why": "Its classical bound n<2^m for worst-case success above 1/2 rules out beating 1/2 for (2,1), matching the OA formula at n=d=2."
+   },
+   {
+    "id": "arXiv:1607.02667",
+    "kind": "same or special case",
+    "why": "This duplicate gives the matching upper bound at the n=2 endpoint, but its length bound does not determine optimal success for (n,n−1) when n≥3."
+   },
+   {
+    "id": "10.48550/arxiv.2607.10414",
+    "kind": "related",
+    "why": "It determines optimal average success for (n,n−1) quantum encodings, not optimal worst-case success for classical encodings."
+   },
+   {
+    "id": "arXiv:2607.10414",
+    "kind": "related",
+    "why": "The conjecture settled in this duplicate is an average-success bound for qubit messages, not Conjecture 20."
+   },
+   {
+    "id": "10.48550/arxiv.2612.05055",
+    "kind": "related",
+    "why": "It characterizes quantum strategies attaining the optimal (n,n−1) average bias, not classical strategies maximizing worst-case success."
+   },
+   {
+    "id": "arXiv:2612.05055",
+    "kind": "related",
+    "why": "This duplicate proves uniqueness up to unitary equivalence for an average-optimal quantum code, not optimality of the classical OA code."
+   },
+   {
+    "id": "10.48550/arxiv.2607.15617",
+    "kind": "related",
+    "why": "Its classical counterexamples violate a general square-root bound for QRACs, but none is stated to outperform the OA encoder at (n,n−1)."
+   },
+   {
+    "id": "arXiv:2106.00155",
+    "kind": "related",
+    "why": "Its exact (3,2) result overlaps the target parameters but establishes optimality for a quantum code with shared randomness."
+   },
+   {
+    "id": "10.48550/arxiv.2312.14142",
+    "kind": "related",
+    "why": "It bounds average quantum RAC success and distinguishes that objective from known classical average optima."
+   },
+   {
+    "id": "10.15480/882.14968",
+    "kind": "related",
+    "why": "This record gives bounds for average success with quantum messages, not the classical worst-case optimum."
+   },
+   {
+    "id": "10.15480/882.14842",
+    "kind": "related",
+    "why": "This record likewise addresses quantum average success and gives no matching classical worst-case bound."
+   },
+   {
+    "id": "10.15480/882.13826",
+    "kind": "related",
+    "why": "Its general bound concerns average success under quantum measurements rather than worst-case recovery by the OA encoder."
+   },
+   {
+    "id": "10.48550/arxiv.1510.03045",
+    "kind": "related",
+    "why": "It proves majority encoding optimal for a one-symbol message, without identifying that result with worst-case OA optimality."
+   },
+   {
+    "id": "arXiv:1510.03045",
+    "kind": "related",
+    "why": "This duplicate optimizes a one-symbol RAC and does not state the classical OA worst-case claim."
+   },
+   {
+    "id": "10.48550/arxiv.0810.2937",
+    "kind": "related",
+    "why": "Its optimal classical construction sends one bit and uses shared randomness, rather than establishing the stated OA optimum."
+   },
+   {
+    "id": "arXiv:0810.2937",
+    "kind": "related",
+    "why": "This duplicate gives exact success for a shared-randomness one-bit protocol, not the claimed (n,n−1) worst-case bound."
+   },
+   {
+    "id": "arXiv:2302.08494",
+    "kind": "related",
+    "why": "It optimizes success for specified distributions of messages and queries, rather than the minimum over all messages and queries."
+   },
+   {
+    "id": "10.48550/arxiv.1404.5153",
+    "kind": "related",
+    "why": "Its optimal bounds impose parity-obliviousness, a restriction absent from the stated classical RAC problem."
+   },
+   {
+    "id": "10.4230/lipics.tqc.2014.76",
+    "kind": "related",
+    "why": "It proves optimality for parity-oblivious quantum RACs, not for the classical OA encoder."
+   },
+   {
+    "id": "10.48550/arxiv.0906.0524",
+    "kind": "related",
+    "why": "It constructs and bounds entanglement-assisted RACs rather than optimizing the stated classical codes."
+   },
+   {
+    "id": "arXiv:0906.0524",
+    "kind": "related",
+    "why": "This duplicate studies how shared entanglement changes RAC performance, not whether the classical OA value is optimal."
+   },
+   {
+    "id": "10.48550/arxiv.1610.01268",
+    "kind": "related",
+    "why": "It determines nonlocal resources needed for an (n,1) RAC task rather than the best classical worst-case decoding probability."
+   },
+   {
+    "id": "arXiv:1610.01268",
+    "kind": "related",
+    "why": "This duplicate relates one-bit RACs to nonlocal boxes without giving a bound for the OA encoder."
+   },
+   {
+    "id": "10.48550/arxiv.2204.05537",
+    "kind": "related",
+    "why": "It relates one-bit quantum advantage with shared randomness to temporal inequalities, not to the classical (n,n−1) optimum."
+   },
+   {
+    "id": "arXiv:2204.05537",
+    "kind": "related",
+    "why": "This duplicate characterizes quantum advantage in a one-bit task rather than worst-case optimality for the classical OA family."
+   },
+   {
+    "id": "10.5281/zenodo.24702034",
+    "kind": "related",
+    "why": "It compares worst-case biases of unrestricted and stabilizer quantum preparations at input length 4^m−1, not classical OA performance."
+   },
+   {
+    "id": "10.5281/zenodo.24702035",
+    "kind": "related",
+    "why": "This duplicate compares quantum preparation classes under common or separately optimized decoders, not classical (n,n−1) codes."
+   },
+   {
+    "id": "10.48550/arxiv.2611.26705",
+    "kind": "related",
+    "why": "It bounds worst-case RAC bias for stabilizer preparations with Pauli measurements, a different optimization problem."
+   },
+   {
+    "id": "10.48550/arxiv.1911.04360",
+    "kind": "related",
+    "why": "It studies how incompatible measurements enable an average-success advantage over classical RACs, not the classical worst-case optimum."
+   },
+   {
+    "id": "10.48550/arxiv.2001.04885",
+    "kind": "related",
+    "why": "It tests sequential quantum decoders experimentally rather than bounding single-query worst-case success for classical codes."
+   },
+   {
+    "id": "10.48550/arxiv.2011.06535",
+    "kind": "related",
+    "why": "It generalizes RACs to recovering Boolean functions of selected bits without stating an optimality result for the OA encoder."
+   },
+   {
+    "id": "10.48550/arxiv.2103.01204",
+    "kind": "related",
+    "why": "It constructs a quantum RAC using Pauli observables and compares its performance with classical coding, without determining the classical OA optimum."
+   },
+   {
+    "id": "10.48550/arxiv.2411.07924",
+    "kind": "related",
+    "why": "It studies the noise tolerance of quantum RACs, including a two-bit example, rather than noiseless classical worst-case optimality."
+   },
+   {
+    "id": "arXiv:2506.01903",
+    "kind": "related",
+    "why": "It shows how to reconstruct a string approximately from a QRAC, not how well a classical (n,n−1) RAC can recover a requested bit."
+   },
+   {
+    "id": "arXiv:2601.07053",
+    "kind": "related",
+    "why": "Its n=k+1 parity-code optimality minimizes the expected number of sampled storage strands, not the worst-case error of an n-to-(n−1) encoder."
+   },
+   {
+    "id": "10.48550/arxiv.2608.20152",
+    "kind": "related",
+    "why": "Its random-access bounds count sampled generator-matrix columns needed for recovery rather than measuring decoding success from a compressed message."
+   }
+  ],
+  "note": "No supplied hit proves or refutes Conjecture 20; the quoted corollary gives the OA construction, but its general classical (n,n−1) worst-case optimality remains conditional in the supplied evidence."
+ },
+ "prior_hits_file": "prior/2610.38429-0/hits.json",
+ "pdf": "papers/pdf/2610.38429.pdf"
+}

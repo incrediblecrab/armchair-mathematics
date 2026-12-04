@@ -1,0 +1,110 @@
+{
+ "sid": "2611.30941#9",
+ "paper": "2611.30941v1",
+ "title": "Aggregation Rules Induced by KL-Regularised Preference Dynamics on Networks",
+ "field": "Computer science (AI and learning)",
+ "primary": "cs.AI",
+ "tier": 2,
+ "label": "§S4, open question after Corollary S4.6",
+ "extracted_statement": "With one shared nondegenerate kernel, is the anchored fixed point unique at every positive temperature even on a nonreversible graph? Let A=(a_vu) be a nonnegative row-stochastic matrix for which no positive weights ω_v satisfy ω_v a_vu=ω_u a_uv for all u,v. Let all agents use P(y,z)∈[0,1] with P(y,z)+P(z,y)=1 on finite Y. Nondegenerate means P cannot be written P(y,z)=1/2+c(y)−c(z) for real scores c. For arbitrary positive temperatures β_v and strictly positive anchors µ_v, must there be exactly one profile satisfying q_v(y) ∝ µ_v(y) exp(∑_{u,z}a_vu P(y,z)q_u(z)/β_v), normalized over y?",
+ "statement_quote": "whether the threshold is genuinely needed on\na non-reversible graph with a non-degenerate kernel remains open.",
+ "page_hint": "§S4, p. 78, after Corollary S4.6",
+ "statement_pdf_page": 78,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "A preference kernel on Y is a function P : Y×Y → [0, 1]\nwith P (y, y ′ ) + P (y ′ , y) = 1.",
+  "By (5) A is row-stochastic, A1 = 1.",
+  "A is reversible, that is ωv avu = ωu auv\n    for every pair u, v and some positive weights (ωv )v∈V",
+  "fixed scores decide comparisons, in that P (y, y ′ ) = 21 +c(y)−c(y ′ ) for some c : Y → R.",
+  "Initial beliefs and fixed\nreferences are taken to put positive mass on every response, so that every log-belief is finite.",
+  "The temperature βv > 0 is the exchange rate between the two terms.",
+  "Tv (q) = softmax(log µv + Rv (·; q̌v )/βv )",
+  "Write T for the map taking a profile to the\nright-hand side of (18), so that the fixed points are the solutions of T (q) = q."
+ ],
+ "definition_pdf_pages": [
+  7,
+  8,
+  21,
+  61,
+  10,
+  2,
+  72,
+  53
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "Three agents on a directed triangle, three responses, one shared cyclic kernel, uniform anchors, β=1/16.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "disproved",
+  "status_note": "The rational instance below has three disjoint invariant convex sets, so Brouwer gives three distinct fixed points without needing their coordinates.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Number agents and responses modulo 3, put A(v,v)=1/4 and A(v,v+1)=3/4, and let response i beat i+1 with probability 1, lose to i−1, and tie itself; the unreciprocated edges preclude detailed balance, and the strict cycle precludes a score-difference kernel. For each k, at the assignment y_v=v+k the minimum signal gap is 1/2; throughout the closed convex set q_v(y_v)≥15/16 it is at least 1/2−2/16=3/8, so the next off-target mass is at most 2 exp(−6)<1/16, certified by exp(6)≥1+6+18+36>32.",
+  "where_to_look": "Apply the strict-equilibrium argument of S4.3 to a directed three-cycle of agents as well as a three-cycle of responses; opposite agent kernels are unnecessary.",
+  "promise": 10
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "arXiv:2307.03507",
+    "kind": "related",
+    "why": "It proves stability at sufficiently high noise and, under additional assumptions, at every noise level, but does not show that those assumptions cover the graph and kernel in §S4."
+   },
+   {
+    "id": "10.48550/arxiv.2307.03507",
+    "kind": "related",
+    "why": "This is the DataCite record for the same logit-stability result, with no additional claim about non-reversible graphs."
+   },
+   {
+    "id": "arXiv:1912.02007",
+    "kind": "related",
+    "why": "It proves logit stability on directed routing networks built from parallel routes, but does not identify the routing graph with the graph carrying the kernel in §S4."
+   },
+   {
+    "id": "10.48550/arxiv.2101.03863",
+    "kind": "related",
+    "why": "It gives convergence conditions for best responses with non-reciprocal interactions, but does not identify those conditions with the threshold in Corollary S4.6."
+   },
+   {
+    "id": "arXiv:1910.02693",
+    "kind": "related",
+    "why": "It shows that a pure Nash equilibrium can fail to exist on a directed cycle without certain weight and bonus conditions, but does not show a failure below the §S4 threshold."
+   },
+   {
+    "id": "10.48550/arxiv.2309.00307",
+    "kind": "related",
+    "why": "Its oscillation example shows that a strong-monotonicity bound for best-response convergence is tight, but the excerpt does not place that example in the required graph and kernel class."
+   },
+   {
+    "id": "10.48550/arxiv.2404.00045",
+    "kind": "related",
+    "why": "It gives sufficient entropy regularization for uniqueness and convergence in linear-quadratic games, not a necessity result for the specified graph and kernel."
+   },
+   {
+    "id": "arXiv:1212.1884",
+    "kind": "related",
+    "why": "It bounds how logit-chain mixing time depends on noise, including in graphical coordination games, but a mixing-time bound does not establish that the corollary fails without its threshold."
+   },
+   {
+    "id": "arXiv:1412.8762",
+    "kind": "related",
+    "why": "It shows that non-reversible Markov chains can converge without detailed balance, which removes a reversibility assumption rather than the threshold in question."
+   },
+   {
+    "id": "arXiv:1502.03370",
+    "kind": "related",
+    "why": "It finds instability at arbitrarily small mutation rates for directed mutation patterns, but does not identify the mutation rate or dynamics with those of Corollary S4.6."
+   }
+  ],
+  "note": "The quotation does not define the threshold or state the corollary’s conclusion, and no supplied hit shows that this conclusion holds without the threshold or gives a counterexample on a non-reversible graph with a non-degenerate kernel."
+ },
+ "prior_hits_file": "prior/2611.30941-9/hits.json",
+ "pdf": "papers/pdf/2611.30941.pdf"
+}

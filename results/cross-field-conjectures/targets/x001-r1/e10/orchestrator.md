@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test whether several exactly saturated CHSH blocks admit one common sign distribution. Each block alone is local; the untested constraint is whether the same assignments reproduce the correlations between differently rotated blocks. Exact saturation removes all off-face assignments before the search.",
+  "hypothesis": {
+    "idea": "Fix W=diag(a,b), with a>b>0 and a²+b²=1. For each of k rotated orthonormal frames (p,q), set c=‖Wᵀp‖, d=‖Wᵀq‖, Alice’s rows to u±=cp±dq, and Bob’s rows to v₁=Wᵀp/c, v₂=Wᵀq/d. These are unit vectors, and the block’s projected CHSH score is exactly 2(c²+d²)=2. Search for a separation using all cross-block correlations Cᵢⱼ=uᵢᵀWvⱼ.",
+    "why": "Any local representation of C must saturate every block on every assignment in its support. This construction does not exclude any finite planar witness for invertible W: a prescribed Bob direction v is obtained with p proportional to W⁻ᵀv; for a prescribed Alice direction u, rotating p from u to perpendicular to u gives a root of (u·p)²=‖Wᵀp‖², and choosing the sign of q completes the block.",
+    "compute": "Start with k=3 through 7, varying b/a and rational frame directions, including unevenly spaced frames. Use an LP to separate C from the convex hull of jointly saturating assignments. For fixed Alice signs, each block fixes B₁=A₊ if A₊=A₋ and B₂=A₊ otherwise; the other Bob sign is free. Thus an exact face maximum γ for any rational separator D costs only 4ᵏ/2 Alice cases, optimizing free Bob signs independently. If ⟨D,C⟩>γ exactly, let Q be the sum of the k block CHSH matrices and take M=D+KQ with rational K>max(0,(Σᵢⱼ|Dᵢⱼ|−γ)/4). Missing one block loses at least 4 in Q, so β_C(M)=γ+2kK exactly. Compute ‖UᵀMV‖²_F from the algebraic rows and compare it directly with (γ+2kK)²."
+  }
+}

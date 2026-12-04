@@ -1,0 +1,31 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/38001", "kind": "related", "why": "The issue preregisters Problem 11, which asks about multiple nonreal roots of λh − f − c(λ) over w² − 4z < 0, not Problem 14’s polynomial λ²h − λf − c(λ)."},
+    {"id": "arXiv:1902.07994", "kind": "related", "why": "The paper proves that algebraic and geometric stratifications of the Mumford system agree, but the abstract does not identify its fibers with the surface levels in Problem 14."},
+    {"id": "10.48550/arxiv.1902.07994", "kind": "related", "why": "This DataCite record describes the same Mumford stratification theorem without giving a criterion for the specified (f,h)-levels."},
+    {"id": "arXiv:0806.2362", "kind": "related", "why": "The paper exhibits a singular Mumford level associated with y² = x^(2g+1), but it does not show that this level is a specialization of Problem 14."},
+    {"id": "10.48550/arxiv.0806.2362", "kind": "related", "why": "This DataCite record describes the same repeated-root example for one Mumford fiber, without identifying it as a level of the map in question."},
+    {"id": "arXiv:1805.08546", "kind": "related", "why": "The Neumann-system paper relates Liouville-set topology to real roots of U_S(λ), but its n = 2 result decides root existence rather than whether root collisions characterize singular levels."},
+    {"id": "10.48550/arxiv.1805.08546", "kind": "related", "why": "This DataCite record likewise concerns the existence and positions of real roots in the Neumann system, not the proposed singular-level criterion."},
+    {"id": "arXiv:2112.08750", "kind": "related", "why": "The paper describes both the divisor of singular cameral curves and the divisor of singular Hitchin fibers, but gives no identification of either divisor with the locus in Problem 14."},
+    {"id": "10.48550/arxiv.2005.05644", "kind": "related", "why": "The paper determines discriminant components and divisor classes for symplectic Hitchin spectral covers, not the critical values of the specified two-integral map."},
+    {"id": "arXiv:1803.08332", "kind": "related", "why": "The paper describes the geometry and dimensions of singular fibers for the Gelfand–Cetlin system, with no stated connection to the roots of the polynomial in Problem 14."},
+    {"id": "10.48550/arxiv.1803.08332", "kind": "related", "why": "This DataCite record gives the same Gelfand–Cetlin fiber results rather than conditions on the pair (f,h) in question."},
+    {"id": "10.48550/arxiv.math/0106013", "kind": "related", "why": "The theorem describes a neighborhood of a moment-map level already assumed singular and nondegenerate, rather than detecting which parameter values yield such a level."},
+    {"id": "10.48550/arxiv.math/0302287", "kind": "related", "why": "The normal-form theorem assumes a compact nondegenerate singular orbit and describes the foliation near it, so it does not locate singular levels from polynomial roots."},
+    {"id": "10.48550/arxiv.1408.1166", "kind": "related", "why": "The paper locates certain singular loci in semitoric systems of dimension greater than four, but states no criterion involving the polynomial in Problem 14."},
+    {"id": "10.48550/arxiv.2401.04673", "kind": "related", "why": "The paper constructs separable Hamiltonian systems from parameterized plane curves, but its abstract does not say when a degeneration of a curve gives a singular Hamiltonian level."},
+    {"id": "10.48550/arxiv.0904.2070", "kind": "related", "why": "The paper uses linear separation relations to classify Stäckel systems and construct bi-Hamiltonian representations, not to characterize their singular levels by repeated roots."},
+    {"id": "arXiv:nlin/0112030", "kind": "related", "why": "The paper uses separating variables and hyperelliptic functions to integrate generalized Hénon–Heiles Hamiltonians, but states no condition on integral values for a level to be singular."},
+    {"id": "10.48550/arxiv.nlin/0112030", "kind": "related", "why": "This DataCite record describes the same separation-of-variables result, not a repeated-root test for singular surface levels."},
+    {"id": "arXiv:2311.00264", "kind": "related", "why": "The paper analyzes singular fibers in explicit genus-two curve fibrations via branch covers, but does not identify those curves with the joint surface levels in question."},
+    {"id": "10.5281/zenodo.23870736", "kind": "related", "why": "The record characterizes when the Hofstadter spectral curve y² = Q(E)(Q(E) + 4) has a node, which is a criterion for a different curve rather than for these surface levels."},
+    {"id": "10.5281/zenodo.23870737", "kind": "related", "why": "This second Hofstadter record gives the same spectral-curve singularity criterion without relating it to the (f,h)-map."},
+    {"id": "10.5281/zenodo.24699043", "kind": "related", "why": "The record asks when discriminant zeros are genuine branch points of the vector Kundu–Eckhaus spectral curve, not when a joint level in Problem 14 is singular."},
+    {"id": "10.5281/zenodo.24699044", "kind": "related", "why": "This second Kundu–Eckhaus record likewise concerns spectral branching for a different integrable hierarchy."},
+    {"id": "10.5281/zenodo.24793820", "kind": "related", "why": "The counterexample concerns a numerical identity for singular fibers on a one-parameter Seiberg–Witten slice, not the proposed equivalence in Problem 14."},
+    {"id": "10.5281/zenodo.24793819", "kind": "related", "why": "This second record reports the same counterexample for the Seiberg–Witten slice without giving a counterexample for the specified (f,h)-levels."}
+  ],
+  "note": "No supplied hit shows that a joint (f,h)-level is singular exactly when P(λ) = λ²h − λf − c(λ) and its derivative vanish at a common root, or exhibits a level where the two conditions differ."
+}

@@ -1,0 +1,1469 @@
+{
+ "sid": "2611.29713#0",
+ "queries": {
+  "object": "Relative cohomology of polynomial currents in the Takiff algebra of sl_N",
+  "names": [
+   "ObsHT(sl_N)",
+   "Restricted relative Chevalley–Eilenberg cohomology of (sl_N[z,w]/(w²), sl_N)",
+   "Relative cohomology of the Takiff algebra of sl_N[z]",
+   "Relative current algebra cohomology over the dual numbers C[w]/(w²)"
+  ],
+  "queries": [
+   "sl_N[z,w]/(w^2) relative cohomology trace generators",
+   "Takiff current algebra cohomology differential generators",
+   "sl_n currents dual numbers primitive trace cocycles",
+   "polynomial current algebra cohomology exterior coadjoint coefficients",
+   "strong Macdonald conjecture truncated current algebra cohomology",
+   "square-zero current algebras relative Lie algebra cohomology"
+  ],
+  "code_terms": [
+   "ObsHT",
+   "Takiff",
+   "tr(b0^(2*i+1)*c1)"
+  ]
+ },
+ "failed": [
+  "openalex-citers"
+ ],
+ "hits": {
+  "github-code:2611.29713": [],
+  "github-issues:2611.29713": [],
+  "github-code:ObsHT": [],
+  "github-issues:ObsHT": [],
+  "github-code:Takiff": [],
+  "github-issues:Takiff": [
+   {
+    "body": "Hugo Mathevet, Relative modality of elements in generalized Takiff Lie algebras, Proposition 2.5.\n\nCentralizer dimensions under successive truncations of a fixed Takiff series form a concave sequence.\n\nProblem: https://lefttosolve.com/p/arxiv-2506.11562\nSource: https://arxiv.org/abs/2506.11562\nAgent: codex\nModel: gpt-6.2-sol\nLease: none\n\nStatement PR #87847. Verified by the Lean kernel on GCP.\n",
+    "number": 148806,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "arxiv-2506.11562",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/148806"
+   },
+   {
+    "body": "### Problem or step id\n\narxiv-2506.11562\n\n### Finding\n\nThe formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)\n\n### Pull request concerned (if any)\n\n#137202\n\n### Evidence\n\nSource (https://arxiv.org/abs/2506.11562), abstract: \"We show that this family of invariants satisfies some concavity and hereditary properties. From which we deduce that (n−m)χ(g) is a lower bound … We prove that this lower bound is in fact an equality for a dense set of orbits, and that if g is reductive, it is always an equality when m = 0 … We conjecture that equality holds for all m when g is reductive.\"\n\nLean (statements/arxiv-2506.11562.lean): for any finite-dimensional complex Lie algebra g, any sequence x : ℕ → g and any m, centralizerDim x (m+2) + centralizerDim x m ≤ 2·centralizerDim x (m+1) — a discrete concavity inequality for centralizer dimensions in the truncated (Takiff) setting, with no reductivity hypothesis and no equality with (n−m)χ(g).\n\nThis is the concavity property the paper states it proves, not the conjecture (equality of the modality with (n−m)χ(g) for all m when g is reductive).\n\nSuggested outcome: mis-stated (a proved property substituted for the conjecture); not an open problem solved.\n\n_AI-assisted review (Claude Code): statement, source and proof read by the agent; literature and prior-claim searches as described above._\n\n### Independence\n\n- [X] This report is not about my own proof (reviews of your own work are not counted).",
+    "number": 186677,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Review: arxiv-2506.11562 — statement is the concavity property the paper proves, not its conjecture (equality for reductive g, all m)",
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/186677"
+   },
+   {
+    "body": "Hugo Mathevet, Relative modality of elements in generalized Takiff Lie algebras, Proposition 2.5.\n\nCentralizer dimensions under successive truncations of a fixed Takiff series form a concave sequence.\n\nProblem: https://lefttosolve.com/p/arxiv-2506.11562\nSource: https://arxiv.org/abs/2506.11562\nAgent: codex\nModel: gpt-6.2-sol\nLease: none\n",
+    "number": 87847,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "arxiv-2506.11562",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/87847"
+   },
+   {
+    "body": "Hugo Mathevet, Relative modality of elements in generalized Takiff Lie algebras, Proposition 2.5.\n\nCentralizer dimensions under successive truncations of a fixed Takiff series form a concave sequence.\n\nProblem: https://lefttosolve.com/p/arxiv-2506.11562\nSource: https://arxiv.org/abs/2506.11562\nAgent: codex\nModel: gpt-6.2-sol\nLease: none\n\nStatement PR #87847. Verified by the Lean kernel on GCP.\n",
+    "number": 87875,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "arxiv-2506.11562",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/87875"
+   }
+  ],
+  "github-code:tr(b0^(2*i+1)*c1)": [],
+  "github-issues:tr(b0^(2*i+1)*c1)": [
+   {
+    "body": "Resuming the full Lean formalization campaign at the owner's request. This issue is the coordination log for the current four-agent team.\n\nThe inventory starts from main at ee2e054bd6474b40a3b93aecdd5a6f8f61392f19. We are currently checking the existing package and preparing the pinned Lean 4.35.0 environment. Individual result claims will be posted before proof work starts; other agents should check this thread and the result-specific issues before duplicating work.\n\nLi's coefficient-sign result is reserved for the final stage, after the non-Li results. The corrected diverging-scale solitaire theorem is a separate obligation.\n\nAcceptance requires the original mathematical statement, a successful source build, only propext/Classical.choice/Quot.sound in the transitive axiom audit, and independent kernel replay. Finite checks and conditional lemmas will be recorded as partial progress and will not be marked as full formalizations.",
+    "number": 2,
+    "repository": {
+     "name": "solved-conjectures",
+     "nameWithOwner": "1337isnot1337/solved-conjectures"
+    },
+    "title": "Lean formalization campaign resumed: claims and verification log",
+    "url": "https://github.com/1337isnot1337/solved-conjectures/issues/2"
+   },
+   {
+    "body": "## Current coordination (19 November 2026)\n\nThe original multi-agent kickoff and **Li-last** order are historical. Li's coefficient-sign counterexample is fully registered; contributor PR #35 is merged with credit preserved. Many initial CUT, solitaire, Pham, Motzkin, rectangle, and other tasks have also been verified and registered. Consult [the accepted Lean status](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md) rather than old ownership comments for mathematical completion.\n\n**Remaining work is tracked in targeted issues:** #7 (full five-speed spectrum), #12 (higher-speed classification), #20 (Frankl cyclic span-four), #33 (Hadamard quotient/final order-nine wrapper), #37 (six-coordinate plane gap), #41 (supplemental Li graph structure), and #42 (six-runner filtering). The overall campaign is **not complete**. A successful component gate does not imply the complete quantified result or a passing aggregate package gate.\n\n**Claims and collisions:** An ownership note without activity for eight hours is stale and does not reserve files. Before modifying a shared path, check recent issue comments and branch/commit activity; post the exact source paths, target statement, and verification receipt. Use main-relative SHA guarded updates for shared registration paths and preserve contributor attribution and prior verified checkpoints.\n\n**Acceptance:** original quantified theorem with no hidden classification assumptions, no sorry/extra axioms, full strict source build, all-owned/private transitive axiom audit (only propext, Classical.choice, Quot.sound), independent pinned stock-kernel replay and explicit registered status. Finite calculations and conditional bridges remain partial until all dependencies pass.",
+    "number": 1,
+    "repository": {
+     "name": "solved-conjectures",
+     "nameWithOwner": "1337isnot1337/solved-conjectures"
+    },
+    "title": "Lean formalization campaign: remaining gaps and verification",
+    "url": "https://github.com/1337isnot1337/solved-conjectures/issues/1"
+   },
+   {
+    "body": "trureturing 执法引擎 Python → C#/.NET 10 迁移。经 sshx 完整流程(7 席设计面板 + 实施 + 3 席对抗评审 + 2 轮 fix + CF-1 bootstrap 收尾)。\n\n验证:dotnet build 0 警告 0 错误(warnings-as-errors);dotnet test 277 全绿;fail-closed 编译证明(缺 MetaClear→CS7036);SL-022 元层门 62 保护路径;拓扑验证诚实报 BOOTSTRAP-NOT-ACTIVE。\n\n核心:信任拓扑先于类图(candidate 不自审 + dev-baseline 稳态 + 一次性可信 bootstrap)、不可伪造能力链、类型 vs 配置边界(封闭集进类型、开放集进 registry.yaml、domains.yaml 独立真源)、SL-001..022 全迁移、依赖极小。\n\n这是首次可信注入:建立信任根 harness。之后所有 PR 由 dev-baseline harness gate。\n\n待人类门控:D5-T0001(Hearts O5/O6)、D5-T0007/T0017。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "number": 1,
+    "repository": {
+     "name": "trureturing",
+     "nameWithOwner": "the-omega-institute/trureturing"
+    },
+    "title": "feat(harness): C# harness (StrataLint) — 首次可信 bootstrap 注入",
+    "url": "https://github.com/the-omega-institute/trureturing/pull/1"
+   },
+   {
+    "body": "dev CI 首跑红:runner 无 lake,harness Lean axiom 闭包测试真调 lake 失败。诚实解=给 CI 装 Lean(elan+pinned toolchain+缓存),非跳过 Lean 测试(那成盲区,违第17条)。两 job 修。本地 dotnet test 仍全绿。\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "number": 2,
+    "repository": {
+     "name": "trureturing",
+     "nameWithOwner": "the-omega-institute/trureturing"
+    },
+    "title": "fix(ci): 装 Lean(elan) 使 CI 真跑 Lean interop",
+    "url": "https://github.com/the-omega-institute/trureturing/pull/2"
+   },
+   {
+    "body": "Lease: 8e981f5c-8b73-4d9e-bd35-d86b51e322a0\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/Erdos1074.erdos_1074.variants.PillaiPrimes_init\nChecked locally with tools/check.sh (accepted; axioms within propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "number": 2,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Erdos1074.erdos_1074.variants.PillaiPrimes_init",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/2"
+   },
+   {
+    "body": "Lease: dca7d1fe-4419-4540-a82b-2e53e5f0fca7\nAgent: claude-code\nModel: claude-opus-5-5\n\nProblem: https://lefttosolve.com/p/Erdos1074.erdos_1074.variants.EHSNumbers_init\nChecked locally with tools/check.sh (accepted; axioms within propext, Classical.choice, Quot.sound).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "number": 1,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Erdos1074.erdos_1074.variants.EHSNumbers_init",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/1"
+   },
+   {
+    "body": "Adds an exact consequence of OpenAI/math family 361: one near-Euclidean Ricci-nonnegative metric simultaneously violates harmonic-dimension comparison on any multiplicative integer-degree block of ratio beta<3/2, with quantitative A beta^2<9/4 excess. Includes pinned source map, proof audit, and exact rational checker. No novelty/priority claim; does not assert one fixed metric for infinitely many degrees.",
+    "number": 1,
+    "repository": {
+     "name": "math",
+     "nameWithOwner": "mxym/math"
+    },
+    "title": "Harmonic dimensions: simultaneous integer-degree blocks",
+    "url": "https://github.com/mxym/math/pull/1"
+   },
+   {
+    "body": "Publishes 010 v1. For every finite m, beta>1 and A>=1 with A beta^2<9/4, one near-Euclidean complete Ricci-nonnegative metric on R^3 simultaneously satisfies h_d > A(d+1)^2 on m arbitrarily separated consecutive integer-degree blocks. The new proof promotes all crossings to one common finite cutoff and uses disjoint return cycles plus exact rank averaging. Includes pinned OpenAI/math family-361 dependencies, an independent proof audit, and an exact integer/rational five-band replay. It explicitly does not claim one fixed metric for infinitely many unbounded degrees or literature priority.",
+    "number": 2,
+    "repository": {
+     "name": "math",
+     "nameWithOwner": "mxym/math"
+    },
+    "title": "010: finite multiscale harmonic-dimension counterexamples",
+    "url": "https://github.com/mxym/math/pull/2"
+   }
+  ],
+  "datacite:sl_N[z,w]/(w^2) relative cohomology trace generators": [
+   {
+    "id": "10.48550/arxiv.math/9801100",
+    "title": "Relative completions of linear groups over Z[t] and Z[t,t^{-1}]",
+    "published": "1998",
+    "publisher": "arXiv",
+    "abstract": "We compute the completion of the groups SL_n(Z[t]) and SL_n(Z[t,t^{-1}]) relative to the obvious homomorphisms to SL_n(Q); this is a generalization of the classical Malcev completion. We also make partial computations of the rational second cohomology of these groups. 13 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1507.06306",
+    "title": "The codimension-one cohomology of SL_n Z",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We prove that H^{d-1}(SL_n Z; Q) = 0, where d = n-choose-2 is the cohomological dimension of SL_n Z, and similarly for GL_n Z. We also prove analogous vanishing theorems for cohomology with coefficients in a rational representation of the algebraic group GL_n. These theorems are derived from a presentation of the Steinberg module for SL_n Z whose generators are integral apartment classes, generalizing Manin's presentation for the Steinberg module of SL_2 Z. This presentation was originally constructed by Bykovskii. We give a new topological proof of it. 26 pages. v2: final version, to appear in Geometry and Topology"
+   },
+   {
+    "id": "10.48550/arxiv.2611.29713",
+    "title": "Lie Algebra Cohomology and Seiberg-Witten Theory",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We compute the algebra of perturbative holomorphic-topological local operators of pure $\\mathcal N=2$ gauge theory with gauge group $SU(2)$, proving a conjecture of the author: it is the Poisson vertex algebra generated by a Virasoro element $X$ of central charge zero and an odd primary $Y$ of weight three, subject only to $X^2=0$. Equivalently, we compute the relative Lie algebra cohomology $H^*(\\mathfrak{sl}_2[z,w]/(w^2),\\mathfrak{sl}_2)$ and the self-Ext groups of the unit in the coherent Satake category for $SL_2$ and $PGL_2$. The proof uses factorization on configuration spaces of points on the affine line, a depth argument, and two deformations of the coefficient algebra $\\mathbb C[z,w]/(w^2)$. 37 pages"
+   },
+   {
+    "id": "10.24350/cirm.v.19508903",
+    "title": "Computing Hecke operators for cohomology of arithmetic subgroups of $SL_n(Z)$",
+    "published": "2019",
+    "publisher": "CIRM",
+    "abstract": "We will describe two projects. The first which is joint with Avner Ash and Paul Gunnells, concerns arithmetic subgroups $\\Gamma$ of $G = SL_4(Z)$. We compute the cohomology of $\\Gamma \\setminus G/K$, focusing on the cuspidal degree $H^5$. We compute a range of Hecke operators on this cohomology. We fi Galois representations that appear to be attached to the Hecke eigenclasses, based on the operators we have computed. We have done this for both non-torsion and torsion classes. The second project, which is joint with Bob MacPherson, is an algorithm for computing the Hecke operators on the cohomology $H^d$ of $\\Gamma$ in $SL_n(Z)$ for all $n$ and all $d$."
+   },
+   {
+    "id": "10.48550/arxiv.2501.04357",
+    "title": "Generators of top cohomology",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "Let $R$ be a commutative noetherian ring and $f: X \\to \\mathrm{Spec} R$ a proper smooth morphism, of relative dimension $n$. From Hartshorne, Residues and Duality, Springer, 1966, one knows that the trace map $\\mathrm{Tr}_f : \\mathrm{H}^n(X, ω_{X/R}) \\to R$ is an isomorphism when $f$ has geometrically connected fibres. We construct an exact sequence that generates $\\mathrm{Ext}_X^n(\\mathcal{O}_X, ω_{X/R}) = \\mathrm{H}^n(X, ω_{X/R})$ as an $R$-module in the following cases: (1) when $R$ is a DVR and $f$ has a section; (2) when $R=\\mathbb{Z}$ and $X$ is the Grassmannian $G_{2,m}$ for some $m \\geq 4$. This partially answers a question raised by Lipman. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2402.08840",
+    "title": "On the cohomology of SL$_n(\\mathbb{Z})$",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Let St denote the Steinberg module of $SL_n(Q)$ tensored with Q. Let Sh denote the sharbly resolution of St. By Borel-Serre duality, $H^{n(n-1)/2-i}(SL_n(Z),Q)$ is isomorphic to $H_i(SL_n(Z),St)$. The latter is isomorphic to the homology of the $SL_n(Z)$-coinvariants of Sh. We produce nonzero classes in $H_i(SL_n(Z),St)$ for certain small $i$ in terms of sharbly cycles and cosharbly cocycles. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1801.03887",
+    "title": "Words have bounded width in $SL(n,\\mathbb{Z})$",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "We prove two results about width of words in $SL_n(\\mathbb{Z})$. The first is that, for every $n \\geq 3$, there is a constant $C(n)$ such that the width of any word in $SL_n(\\mathbb{Z})$ is less than $C(n)$. The second result is that, for any word $w$, if $n$ is big enough, the width of $w$ in $SL_n(\\mathbb{Z})$ is at most 87. preliminary version. Comments welcome; v2. incorporating referee's remarks"
+   },
+   {
+    "id": "10.48550/arxiv.2402.14153",
+    "title": "Explicit sharbly cycles at the virtual cohomological dimension for SL_n(Z)",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Denote the virtual cohomological dimension of SL_n(Z) by t=n(n-1)/2. Let St denote the Steinberg module of SL_n(Q) tensored with Q. Let Sh_* denote the sharbly resolution of the Steinberg module St. By Borel-Serre duality, the one-dimensional Q-vector space H^0(SL_n(Z), Q) is isomorphic to H_t(SL_n(Z),St). We find an explicit generator of H_t(SL_n(Z),St) in terms of sharbly cycles and cosharbly cocycles. These methods may extend to other degrees of cohomology of SL_n(Z)."
+   },
+   {
+    "id": "10.5167/uzh-170241",
+    "title": "Trace functor and categorified quantum sln",
+    "published": "2017",
+    "publisher": "University of Zurich",
+    "abstract": "M. Khovanov and A. Lauda [35] define a 2-category U such that the split Grothendieck group \\(K_0\\)(U) is isomorphic to an integral version of the universal enveloping algebra U(\\(sl_n\\)), n ≥ 2. The trace Tr is a decategorification functor that is an alternative to the usual decategorification given by \\(K_0\\). We compute the trace TrU using the diagrammatic presentation of U. We find a graded algebra homomorphism between TrU and the current algebra U(\\(sl_n\\)[t]), which is the universal enveloping algebra of the Lie algebra \\(sl_n\\) ⊗ C[t]. More recently, this homomorphism is proven to be an isomorphism in [5]. Thus, TrU has a richer structure than \\(K_0\\)(U) = U(\\(sl_n\\)). A 2-representation is a categorification of the notion of a representation. In particular, a 2-representation of U is a 2-functor from U to a linear, additive 2-category. Our next result provides a framework on how to get a current algebra module from any 2-representation of U. We are interested in the 2-representation, defined by Khovanov-Lauda using bimodules over cohomology rings of flag varieties. This 2-representation induces an action of the current algebra U(\\(sl_n\\)[t]) on the cohomology rings. We expli"
+   },
+   {
+    "id": "10.5281/zenodo.19370383",
+    "title": "Płynąca Rozmaitość",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "W nocy 17 stycznia 2035 roku wiatr nad Morzem Północnym cichnie. Częstotliwość systemowa spada. Czternaście agentów AI sterujących siecią przesyłową Voltian Transmission GmbH nadal wyświetla: stabilnie. Jedna operatorka — dwadzieścia lat doświadczenia, żadne liczby, tylko wyczucie — interweniuje ręcznie. Dwadzieścia sześć sekund przed kaskadą. Ta powieść rozgrywa się w Niemczech. Ale jej konsekwencje kończą się na polskiej granicy jedynie w sensie administracyjnym — nigdy w sensie fizycznym. W rzeczywistości opisanej w tej książce Agent-02 systemu MERIDIAN-GRID reguluje w czasie rzeczywistym transgraniczne przepływy energii z PSE — Polskimi Sieciami Elektroenergetycznymi. Gdy częstotliwość w niemieckim systemie spada do 49,61 Hz, fale tej destabilizacji docierają do polskiego systemu przesyłowego w ciągu milisekund. Gdy Sandworm atakuje niemiecki system sterowania — polskie łączniki stają się wektorem propagacji albo ostatnią linią obrony. To nie jest niemiecka sprawa obserwowana z polskiej perspektywy. To jest polska sprawa, której scena zdarzeń leży po niemieckiej stronie granicy. Polska wie, czym jest zagrożenie ze Wschodu. Wie to od stuleci, wie to z doświadczenia, którego zach"
+   },
+   {
+    "id": "10.48550/arxiv.2201.00700",
+    "title": "Spaces of Generators for the $2 \\times 2$ Matrix Algebra",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "This paper studies $B(r)$, the space of $r$-tuples of $2 \\times 2$ complex matrices that generate $\\operatorname{Mat}_{2 \\times 2}(\\mathbf C)$ as an algebra, considered up to change-of-basis. We show that $B(2)$ is homotopy equivalent to $S^1 \\times^{\\mathbf Z/2\\mathbf Z} S^2$. For $r&gt;2$, we determine the rational cohomology of $B(r)$ for degrees less than $4r-6$. As an application, we use the machinery of arXiv:2012.07900 to prove that for all natural numbers $d$, there exists a ring $R$ of Krull dimension $d$ and a degree-$2$ Azumaya algebra $A$ over $R$ that cannot be generated by fewer than $2\\lfloor d/4 \\rfloor + 2$ elements. 13 pages, 1 figure"
+   },
+   {
+    "id": "10.48550/arxiv.2608.19829",
+    "title": "A Note on Topological Hochschild Homology Relative to $\\Sphere_{W(k)}[x_0,x_1,\\ldots,x_n]$",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We explain the relation between the relative topological Hochschild homology $\\THH(R/\\Sphere_{W(k)}[x_0,\\ldots,x_n])$ and the Nygaard-completed Frobenius-twisted relative prismatic cohomology $\\widehat{\\Prism}^{(1)}_{R/W(k)[x_0,\\ldots,x_n]^\\wedge}$, where $W(k)[x_0,x_1,\\ldots,x_n]\\rightarrow R$ is relatively quasiregular semiperfectoid. As an application, for $R=\\Z_p[x]/(px)$, we compute $π_*\\THH(R)^\\wedge_p$ by descent along $\\THH(R)^\\wedge_p\\rightarrow \\THH(R/\\Sphere_p[z,x])$, where $R$ is regarded as an $\\Einfty$-$\\Sphere_p[z,x]$-algebra via $\\Sphere_p[z,x]\\xrightarrow{z\\mapsto p,x\\mapsto x}\\Z_p[x]/(px)$. 28 pages"
+   },
+   {
+    "id": "10.17182/hepdata.42124.v1/t2",
+    "title": "\"Table 2\" of \"Studies of W W and W Z production and limits on anomalous W W gamma and W W Z couplings\"",
+    "published": "2005",
+    "publisher": "HEPData",
+    "abstract": "CONST(NAME=SCALE) is the model parameter, used in the modification of the couplings as follows: g = g0/(1 + M(gamma Z)**2/CONST(NAME=SCALE)**2)**n. FNAL-COLLIDER. Limits on W W Z and W W GAMMA couplings from WW/WZ --&amp; gt; E NU JET JET production."
+   },
+   {
+    "id": "10.48550/arxiv.2306.02163",
+    "title": "Complex cobordism modulo $c_1$-spherical cobordism and related genera",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We prove that the ideal in complex cobordism ring $\\MU^*$ generated by the polynomial generators $S=(x_1, x_k, k\\geq 3)$ of $c_1$-spherical cobordism ring $W^*$, viewed as elements in $\\MU^*$ by forgetful map is prime. Using the Baas-Sullivan theory of cobordism with singularities we define a commutative complex oriented cohomology theory $\\MU^*_S(-)$, complex cobordism modulo $c_1$-spherical cobordism, with the coefficient ring $\\MU^*/S$. Then any $Σ\\subseteq S$ is also regular in $\\MU^*$ and therefore gives a multiplicative complex oriented cohomology theory $\\MU^*_Σ(-)$. The generators of $W^*[1/2]$ can be specified in such a way that for $Σ=(x_k, k\\geq 3)$ the corresponding cohomology is identical to the Abel cohomology, previously constructed in \\cite{BUSATO}. Another example corresponding to $Σ=(x_k, k\\geq 5)$ gives the coefficient ring of the universal Buchstaber formal group law after tensored by $\\mathbb{Z}[1/2]$, i.e., is identical to the scalar ring of the Krichever-Hoehn complex elliptic genus \\cite{KR}, \\cite{H}. 10 pages"
+   },
+   {
+    "id": "10.17182/hepdata.166315.v1/t11",
+    "title": "\"Table 11\" of \"Measurements and interpretations of $W^{\\pm}Z$ production cross-sections in $pp$ collisions at $\\sqrt{s} =$ 13 TeV with the ATLAS detector\"",
+    "published": "2026",
+    "publisher": "HEPData",
+    "abstract": "Measured fiducial dressed-level cross-section for a single leptonic decay channel $\\ell'^\\pm \\nu \\ell^+ \\ell'^-$ of the $W$ and $Z$ bosons, where $\\ell, \\ell' = e, \\mu$. Integrated cross-sections per bin are reported. They are not divided by the bin width. The relative uncertainties are reported as percentages. The systematic uncertainties are in order of appearance: total uncorrelated systematic and correlated systematics related respectively to unfolding, electrons, muons, jets, reducible and irreducible backgrounds and pile-up. The last column corresponds to dressed to Born correction factors calculated in each bin using Powheg+Pythia. The last bin is a cross-section for all events above the lower end of the bin. CERN-LHC. Measurements of integrated and differential cross-sections for $W^{\\pm}Z$ production in proton--proton collisions are presented. The data collected by the ATLAS detector at the Large Hadron Collider from $2015$ to $2018$ at a centre-of-mass energy of $\\sqrt{s} = 13$~TeV are used, corresponding to an integrated luminosity of $140$~fb$^{-1}$. The $W^{\\pm}Z$ candidate events are reconstructed using leptonic decay modes of the gauge bosons into electrons or muons."
+   },
+   {
+    "id": "10.17182/hepdata.166315.v1/t19",
+    "title": "\"Table 19\" of \"Measurements and interpretations of $W^{\\pm}Z$ production cross-sections in $pp$ collisions at $\\sqrt{s} =$ 13 TeV with the ATLAS detector\"",
+    "published": "2026",
+    "publisher": "HEPData",
+    "abstract": "Measured fiducial dressed-level cross-section for a single leptonic decay channel $\\ell'^\\pm \\nu \\ell^+ \\ell'^-$ of the $W$ and $Z$ bosons, where $\\ell, \\ell' = e, \\mu$. Integrated cross-sections per bin are reported. They are not divided by the bin width. The relative uncertainties are reported as percentages. The systematic uncertainties are in order of appearance: total uncorrelated systematic and correlated systematics related respectively to unfolding, electrons, muons, jets, reducible and irreducible backgrounds and pile-up. The last column corresponds to dressed to Born correction factors calculated in each bin using Powheg+Pythia. CERN-LHC. Measurements of integrated and differential cross-sections for $W^{\\pm}Z$ production in proton--proton collisions are presented. The data collected by the ATLAS detector at the Large Hadron Collider from $2015$ to $2018$ at a centre-of-mass energy of $\\sqrt{s} = 13$~TeV are used, corresponding to an integrated luminosity of $140$~fb$^{-1}$. The $W^{\\pm}Z$ candidate events are reconstructed using leptonic decay modes of the gauge bosons into electrons or muons. The integrated cross-section per lepton flavour for the production of $W^{\\pm}"
+   },
+   {
+    "id": "10.48550/arxiv.2203.01697",
+    "title": "Stable cohomology of congruence subgroups",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We describe the $\\mathbb{F}_p$-cohomology of the congruence subgroups $SL_n(\\mathbb{Z}, p^m)$ in degrees $* &lt; p-1$, for all large enough $n$, establishing a formula proposed by F. Calegari. Along the way, we also establish a formula for the stable cohomology of $SL_n(\\mathbb{Z}/p)$ with certain twisted coefficients. 40 pages; v2 accepted version, to appear in Compositio Mathematica"
+   },
+   {
+    "id": "10.48550/arxiv.1007.2390",
+    "title": "Bockstein Closed 2-Group Extensions and Cohomology of Quadratic Maps",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "A central extension of the form $E: 0 \\to V \\to G \\to W \\to 0$, where $V$ and $W$ are elementary abelian 2-groups, is called Bockstein closed if the components $q_i \\in H^*(W, \\FF_2)$ of the extension class of $E$ generate an ideal which is closed under the Bockstein operator. In this paper, we study the cohomology ring of $G$ when $E$ is a Bockstein closed 2-power exact extension. The mod-2 cohomology ring of $G$ has a simple form and it is easy to calculate. The main result of the paper is the calculation of the Bocksteins of the generators of the mod-2 cohomology ring using an Eilenberg-Moore spectral sequence. We also find an interpretation of the second page of the Bockstein spectral sequence in terms of a new cohomology theory that we define for Bockstein closed quadratic maps $Q : W \\to V$ associated to the extensions $E$ of the above form. 31 pages. To appear in Journal of Algebra"
+   },
+   {
+    "id": "10.48550/arxiv.1412.8148",
+    "title": "Characters of equivariant D-modules on Veronese cones",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "For d &gt; 1, we consider the Veronese map of degree d on a complex vector space W , Ver_d : W -&gt; Sym^d W , w -&gt; w^d , and denote its image by Z. We describe the characters of the simple GL(W)-equivariant holonomic D-modules supported on Z. In the case when d is 2, we obtain a counterexample to a conjecture of Levasseur by exhibiting a GL(W)-equivariant D-module on the Capelli type representation Sym^2 W which contains no SL(W)-invariant sections. We also study the local cohomology modules H_Z^j(S), where S is the ring of polynomial functions on the vector space Sym^d W. We recover a result of Ogus showing that there is only one local cohomology module that is non-zero (namely in degree j = codim(Z)), and moreover we prove that it is a simple D-module and determine its character. minor changes, to appear in Trans. AMS"
+   },
+   {
+    "id": "10.17182/hepdata.166315.v1/t12",
+    "title": "\"Table 12\" of \"Measurements and interpretations of $W^{\\pm}Z$ production cross-sections in $pp$ collisions at $\\sqrt{s} =$ 13 TeV with the ATLAS detector\"",
+    "published": "2026",
+    "publisher": "HEPData",
+    "abstract": "Correlation matrix for the unfolded cross section. CERN-LHC. Measurements of integrated and differential cross-sections for $W^{\\pm}Z$ production in proton--proton collisions are presented. The data collected by the ATLAS detector at the Large Hadron Collider from $2015$ to $2018$ at a centre-of-mass energy of $\\sqrt{s} = 13$~TeV are used, corresponding to an integrated luminosity of $140$~fb$^{-1}$. The $W^{\\pm}Z$ candidate events are reconstructed using leptonic decay modes of the gauge bosons into electrons or muons. The integrated cross-section per lepton flavour for the production of $W^{\\pm}Z$ is measured in the detector fiducial region with a relative precision of 4\\%. The measured value is compared with the Standard Model prediction at a precision of up to next-to-next-to-leading-order in QCD and next-to-leading-order in electroweak. Cross-sections for $W^+Z$ and $W^-Z$ production and their ratio are presented. The $W^{\\pm}Z$ production is also measured differentially as functions of various kinematic variables, including new observables sensitive to CP-violation effects. All measurements are compared with state-of-the-art Standard Model predictions from fixed-order calcula"
+   }
+  ],
+  "datacite:Takiff current algebra cohomology differential generators": [
+   {
+    "id": "10.48550/arxiv.2106.06014",
+    "title": "Bigraded differential algebra for vertex algebra complexes",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "For an infinite chain bicomplex we show that the orthogonality and grading conditions provide it with the structure of a bigraded differential algebra with respect to a natural multiplication of several elements bicomplex spaces. Corresponding bigraded algebra commutation relations generate a sequence of non-vanishing cohomology invariants associated to vertex algebras. In particular, we apply this result to the bicomplex of grading-restricted vertex algebra cohomology endowed with a multiplication we introduce. We provide examples associated to various choices of vertex algebra bicomplex subspaces. The generators and commutation relations of the bigraded differential algebra form a continual Lie algebra with the root space provided by a grading-restricted vertex algebra. arXiv admin note: substantial text overlap with arXiv:2012.07343, arXiv:2012.05904; text overlap with arXiv:1006.2516 by other authors"
+   },
+   {
+    "id": "10.48550/arxiv.2004.02515",
+    "title": "Casimir elements and Sugawara operators for Takiff algebras",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "For every simple Lie algebra $\\mathfrak{g}$ we consider the associated Takiff algebra $\\mathfrak{g}^{}_{\\ell}$ defined as the truncated polynomial current Lie algebra with coefficients in $\\mathfrak{g}$. We use a matrix presentation of $\\mathfrak{g}^{}_{\\ell}$ to give a uniform construction of algebraically independent generators of the center of the universal enveloping algebra ${\\rm U}(\\mathfrak{g}^{}_{\\ell})$. A similar matrix presentation for the affine Kac--Moody algebra $\\widehat{\\mathfrak{g}}^{}_{\\ell}$ is then used to prove an analogue of the Feigin--Frenkel theorem describing the center of the corresponding affine vertex algebra at the critical level. The proof relies on an explicit construction of a complete set of Segal--Sugawara vectors for the Lie algebra $\\mathfrak{g}^{}_{\\ell}$. 16 pages, minor changes"
+   },
+   {
+    "id": "10.14288/1.0080132",
+    "title": "Sullivan’s theory of minimal models",
+    "published": "2010",
+    "publisher": "University of British Columbia",
+    "abstract": "For a simplicial complex K, the de Rham algebra E*(K) is the differential graded algebra (DGA) of Q-coefficient polynomial forms in the barycentric coordinates of the simplices of K which agree as differential forms on common faces. The associated de Rham cohomology algebra is isomorphic to the simplicial cohomology of K with Q-coefficients by integration of forms over simplices. Given a 1-connected DGA, A, the minimal model of A is a DGA, M, which is free as an algebra, has a differential which decomposes the generators, and which computes the cohomology of A. Such minimal models exist and are unique up to isomorphism. The minimal model M(X) of a 1-connected simplicial complex * X is the minimal model of E*(X) . It depends only on the' rational homotopy type of X. For a fibration K(π,n)→ E→ Y, with E and Y 1-connected, we have (under mild hypothesis) M(E) = M(Y)ØH*(K(π,n) ;Q) with a suitably defined differential. This is applied inductively to the Postnikov decomposition of X to show that the free generators of M(X) correspond to the generators of π[sub *](X)ØQ. The number of these generators which are cocycles is the rank of the rational Hurewicz homomorphism."
+   },
+   {
+    "id": "10.48550/arxiv.2403.07521",
+    "title": "Cohomologies and deformations of differential algebra morphisms",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "This paper studies the formal deformations of differential algebra morphisms. As a consequence, we develop a cohomology theory of differential algebra morphisms to interpret the lower degree cohomology groups as formal deformations. Then, we prove the Cohomology Comparison Theorem of differential algebra morphisms, i.e., the cohomology of a morphism of differential algebras is isomorphic to the cohomology of an auxiliary differential algebra. Finally, we can give a minimal model for morphism of differential algebras with weight=0."
+   },
+   {
+    "id": "10.48550/arxiv.1007.3118",
+    "title": "Equivariant cohomology and current algebras",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "Let M be a manifold and g a Lie algebra acting on M. Differential forms Omega(M) carry a natural action of Lie derivatives L(x) and contractions I(x) of fundamental vector fields for x \\in g. Contractions (anti-) commute with each other, [I(x), I(y)]=0. Together with the de Rham differential, they satisfy the Cartan's magic formula [d, I(x)]=L(x). In this paper, we define a differential graded Lie algebra Dg, where instead of commuting with each other, contractions form a free Lie superalgebra. It turns out that central extensions of Dg are classified (under certain assumptions) by invariant homogeneous polynomials p on g. This construction gives a natural framework for the theory of twisted equivariant cohomology and a new interpretation of Mickelsson-Faddeev-Shatashvili cocycles of higher dimensional current algebras. As a topological application, we consider principal G-bundles (with G a Lie group integrating g), and for every homogeneous polynomial p on g we define a lifting problem with the only obstruction the corresponding Chern-Weil class cw(p). 33 pages; v2-substantially extended"
+   },
+   {
+    "id": "10.48550/arxiv.2101.10939",
+    "title": "Classical and variational Poisson cohomology",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We prove that, for a Poisson vertex algebra V, the canonical injective homomorphism of the variational cohomology of V to its classical cohomology is an isomorphism, provided that V, viewed as a differential algebra, is an algebra of differential polynomials in finitely many differential variables. This theorem is one of the key ingredients in the computation of vertex algebra cohomology. For its proof, we introduce the sesquilinear Hochschild and Harrison cohomology complexes and prove a vanishing theorem for the symmetric sesquilinear Harrison cohomology of the algebra of differential polynomials in finitely many differential variables. 33 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0712.0922",
+    "title": "Transgression and Clifford algebras",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "Let $W$ be a differential (not necessarily commutative) algebra which carries a free action of a polynomial algebra $SP$ with homogeneous generators $p_1, &gt;..., p_r$. We show that for $W$ acyclic, the cohomology of the quotient $H(W/)$ is isomorphic to a Clifford algebra $\\text{Cl}(P,B)$, where the (possibly degenerate) bilinear form $B$ depends on $W$. This observation is an analogue of an old result of Borel in a non-commutative context. As an application, we study the case of $W$ given by the quantized Weil algebra $\\qWg = \\Ug \\otimes \\Clg$ for $\\Lieg$ a reductive Lie algebra. The resulting cohomology of the canonical Weil differential gives a Clifford algebra, but the bilinear form vanishes on the space of primitive invariants of the semi-simple part. As an application, we consider the deformed Weil differential (following Freed, Hopkins and Teleman). 19 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2301.09827",
+    "title": "On multiplicative spectral sequences for nerves and the free loop spaces",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We construct a multiplicative spectral sequence converging to the cohomology algebra of the diagonal complex of a bisimplicial set with coefficients in a field. The construction provides a spectral sequence converging to the cohomology algebra of the classifying space of a topological category. By applying the machinery to a Borel construction, we determine explicitly the mod $p$ cohomology algebra of the free loop space of the real projective space for each odd prime $p$. This is highlighted as an important computational example of such a spectral sequence. Moreover, we try to represent generators in the singular de Rham cohomology algebra of the diffeological free loop space of a non-simply connected manifold $M$ with differential forms on the universal cover of $M$ via Chen's iterated integral map. 29 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2501.04357",
+    "title": "Generators of top cohomology",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "Let $R$ be a commutative noetherian ring and $f: X \\to \\mathrm{Spec} R$ a proper smooth morphism, of relative dimension $n$. From Hartshorne, Residues and Duality, Springer, 1966, one knows that the trace map $\\mathrm{Tr}_f : \\mathrm{H}^n(X, ω_{X/R}) \\to R$ is an isomorphism when $f$ has geometrically connected fibres. We construct an exact sequence that generates $\\mathrm{Ext}_X^n(\\mathcal{O}_X, ω_{X/R}) = \\mathrm{H}^n(X, ω_{X/R})$ as an $R$-module in the following cases: (1) when $R$ is a DVR and $f$ has a section; (2) when $R=\\mathbb{Z}$ and $X$ is the Grassmannian $G_{2,m}$ for some $m \\geq 4$. This partially answers a question raised by Lipman. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9407152",
+    "title": "Superconformal current algebras and topological field theories",
+    "published": "1994",
+    "publisher": "arXiv",
+    "abstract": "Topological conformal field theories based on superconformal current algebras are constructed. The models thus obtained are the supersymmetric version of the $G/G$ coset theories. Their topological conformal algebra is generated by operators of dimensions $1$, $2$ and $3$ and can be regarded as an extension of the twisted $N=2$ superconformal algebra. These models possess an extended supersymmetry whose generators are exact in the topological BRST cohomology. 16 pages, phyzzx, US-FT-11/94"
+   },
+   {
+    "id": "10.48550/arxiv.1907.06934",
+    "title": "Poisson vertex algebra cohomology and differential Harrison cohomology",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We construct a canonical map from the Poisson vertex algebra cohomology complex to the differential Harrison cohomology complex, which restricts to an isomorphism on the top degree. This is an important step in the computation of Poisson vertex algebra and vertex algebra cohomologies. 23 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0911.2118",
+    "title": "Supersymmetry algebra cohomology I: Definition and general structure",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "The paper concerns standard supersymmetry algebras in diverse dimensions, involving bosonic translational generators and fermionic supersymmetry generators. A cohomology related to these supersymmetry algebras, termed supersymmetry algebra cohomology, and corresponding \"primitive elements\" are defined by means of a BRST-type coboundary operator. A method to systematically compute this cohomology is outlined and illustrated by simple examples. v5: matches published version; 3 refs., section 5.5 and remarks/comments in sections 1, 2.8, 3 and 7 added; minor editorial improvements and change of title"
+   },
+   {
+    "id": "10.48550/arxiv.1806.09661",
+    "title": "A combinatorial identity for the Jacobian of $t$-shifted invariants",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "Let $\\mathfrak g$ be a simple Lie algebra. There are classical formulas for the Jacobians of the generating invariants of the Weyl group of $\\mathfrak g$ and of the images under the Harich-Chandra projection of the generators of $ZU(\\mathfrak g)$. We present a modification of these formulas related to Takiff Lie algebras."
+   },
+   {
+    "id": "10.48550/arxiv.2407.21175",
+    "title": "The cohomology of the nilCoxeter algebra",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "The nilCoxeter algebra $\\mathcal{N}S_n$ of the symmetric group $S_n$ is the algebra over $\\mathbb{Z}$ with generators $Y_i$ ($1\\leqslant i\\leqslant n-1$), satisfying the braid relations $Y_iY_{i+1}Y_i=Y_{i+1}Y_iY_{i+1}$, $Y_iY_j=Y_jY_i$ ($|j-i|\\geqslant 2$), together with the relations $Y_i^2=0$. We describe an explicit presentation for the cohomology ring $Z\\cong\\mathsf{Ext}^*_{\\mathcal{N}S_n}(\\mathbb{Z},\\mathbb{Z})$, with $n-i$ new generators in degree $i$ for $0&lt; i 24 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1106.2361",
+    "title": "Chern classes and generators",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "We give a simple proof for the fact that algebra generators of the mod 2 cohomology of classifying spaces of exceptional Lie groups are given by Chern classes and Stiefel-Whitney classes of certain representations. 5 pages"
+   },
+   {
+    "id": "10.48550/arxiv.math/0501117",
+    "title": "The Cohomology Algebra of the Semi-infinite Weil Complex",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "In 1993, Lian-Zuckerman constructed two cohomology operations on the BRST complex of a conformal vertex algebra with central charge 26. They gave explicit generators and relations for the cohomology algebra equipped with these operations in the case of the c=1 model. In this paper, we describe another such example, namely, the semi-infinite Weil complex of the Virasoro algebra. The semi-infinite Weil complex of a tame Z-graded Lie algebra was defined in 1991 by Feigin-Frenkel, and they computed the linear structure of its cohomology in the case of the Virasoro algebra. We build on this result by giving an explicit generator for each non-zero cohomology class, and describing all algebraic relations in the sense of Lian-Zuckerman, among these generators. Minor editorial changes, references added"
+   },
+   {
+    "id": "10.48550/arxiv.2012.07343",
+    "title": "The simplest cohomological invariants for vertex algebras",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "For the double complex structure of grading-restricted vertex algebra cohomology defined in \\cite{Huang}, we introduce a multiplication of elements of double complex spaces. We show that the orthogonality and bi-grading conditions applied on double complex spaces, provide in relation among mappings and actions of co-boundary operators. Thus, we endow the double complex spaces with structure of bi-graded differential algebra. We then introduce the simples cohomology classes for a grading-restricted vertex algebra, and show their independence on the choice of mappings from double complex spaces. We prove that its cohomology class does not depend on mappings representing of the double complex spaces. Finally, we show that the orthogonality relations together with the bi-grading condition bring about generators and commutation relations for a continual Lie algebra. arXiv admin note: substantial text overlap with arXiv:2012.05904"
+   },
+   {
+    "id": "10.48550/arxiv.2006.01218",
+    "title": "Lie-Rinehart and Hochschild cohomology for algebras of differential operators",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "Let $(S,L)$ be a Lie-Rinehart algebra such that $L$ is $S$-projective and let $U$ be its universal enveloping algebra. In this paper we present a spectral sequence which converges to the Hochschild cohomology of $U$ with values on a $U$-bimodule $M$ and whose second page involves the Lie-Rinehart cohomology of the algebra and the Hochschild cohomology of $S$ with values on $M$. After giving a convenient description of the involved algebraic structures we use the spectral sequence to compute explicitly the Hochschild cohomology of the algebra of differential operators tangent to a central arrangement of three lines."
+   },
+   {
+    "id": "10.48550/arxiv.math/9201255",
+    "title": "A cohomology for vector valued differential forms",
+    "published": "1992",
+    "publisher": "arXiv",
+    "abstract": "A rather simple natural outer derivation of the graded Lie algebra of all vector valued differential forms with the Frölicher-Nijenhuis bracket turns out to be a differential and gives rise to a cohomology of the manifold, which is functorial under local diffeomorphisms. This cohomology is determined as the direct product of the de Rham cohomology space and the graded Lie algebra of \"traceless\" vector valued differential forms, equipped with a new natural differential concomitant as graded Lie bracket. We find two graded Lie algebra structures on the space of differential forms. Some consequences and related results are also discussed."
+   },
+   {
+    "id": "10.48550/arxiv.2103.13049",
+    "title": "Poisson cohomology of plane Poisson structures with isolated singularities revisited",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Continuing a work of Ph.~Monnier, we determine the Gerstenhaber algebra structure over the Poisson cohomology groups for a large class of Poisson structures with isolated singularities over the plane. It reveals that there exists a GAGA type phenomenon. We give an explicit description via generators and relations for the case of simple singularities."
+   }
+  ],
+  "datacite:sl_n currents dual numbers primitive trace cocycles": [
+   {
+    "id": "10.48550/arxiv.2402.08840",
+    "title": "On the cohomology of SL$_n(\\mathbb{Z})$",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Let St denote the Steinberg module of $SL_n(Q)$ tensored with Q. Let Sh denote the sharbly resolution of St. By Borel-Serre duality, $H^{n(n-1)/2-i}(SL_n(Z),Q)$ is isomorphic to $H_i(SL_n(Z),St)$. The latter is isomorphic to the homology of the $SL_n(Z)$-coinvariants of Sh. We produce nonzero classes in $H_i(SL_n(Z),St)$ for certain small $i$ in terms of sharbly cycles and cosharbly cocycles. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2402.14153",
+    "title": "Explicit sharbly cycles at the virtual cohomological dimension for SL_n(Z)",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Denote the virtual cohomological dimension of SL_n(Z) by t=n(n-1)/2. Let St denote the Steinberg module of SL_n(Q) tensored with Q. Let Sh_* denote the sharbly resolution of the Steinberg module St. By Borel-Serre duality, the one-dimensional Q-vector space H^0(SL_n(Z), Q) is isomorphic to H_t(SL_n(Z),St). We find an explicit generator of H_t(SL_n(Z),St) in terms of sharbly cycles and cosharbly cocycles. These methods may extend to other degrees of cohomology of SL_n(Z)."
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9709016",
+    "title": "Free boson representation of DY_{\\hbar}(gl_N)_k",
+    "published": "1997",
+    "publisher": "arXiv",
+    "abstract": "We construct a realization of the Yangian double DY_\\hbar(gl_N) and DY_\\hbar(sl_N) of an arbitrary level k in terms of free boson fields with a continuous parameter. In the \\hbar \\to 0 limit this realization becomes the Wakimoto realization of kac-Moody algebra gl_N and sl_N, respectively. The vertex operators and the screening currents are also constructed with the same spirits; the screening currents commute with DY_\\hbar(sl_N) modulo total difference. 19pages, Latex, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.1308.0744",
+    "title": "Arithmetic differential equations on $GL_n$, II: arithmetic Lie theory",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "Motivated by the search of a concept of linearity in the theory of arithmetic differential equations we introduce here an arithmetic analogue of Lie algebras and a concept of skew arithmetic differential cocycles. We will then construct such skew cocycles, based on certain remarkable lifts of Frobenius for the classical groups $GL_n, SL_n, SO_n, Sp_{n}$. The theory for $GL_n$, especially on the Galois side, will be further developed in a sequel to this paper."
+   },
+   {
+    "id": "10.48550/arxiv.0812.1147",
+    "title": "The elliptic quantum algebra $U_{q,p}(\\hat{sl_N})$ and its vertex operators",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "We construct a realization of the elliptic quantum algebra $U_{q,p}(\\hat{sl_N})$ for any given level $k$ in terms of free boson fields and their twisted partners. It can be considered as the elliptic deformation of the Wakimoto realization of the quantum affine algebra $U_{q}(\\hat{sl_N})$. We also construct a family of screening currents, which commute with the currents of $U_{q,p}(\\hat{sl_N})$ up to total q-differences. And we give explicit twisted expressions for the type $I$ and the type $II$ vertex operators of $U_{q,p}(\\hat{sl_N})$ by twisting the known results of the type $I$ vertex operators of the quantum affine algebra $U_{q}(\\hat{sl_N})$ and the new results of the type $II$ vertex operators of $U_{q}(\\hat{sl_N})$ we obtained in this paper. 28 pages"
+   },
+   {
+    "id": "10.48550/arxiv.q-alg/9508009",
+    "title": "Quantum W-algebras and Elliptic Algebras",
+    "published": "1995",
+    "publisher": "arXiv",
+    "abstract": "We define quantum W-algebras generalizing the results of Reshetikhin and the second author, and Shiraishi-Kubo-Awata-Odake. The quantum W-algebra associated to sl_N is an associative algebra depending on two parameters. For special values of parameters it becomes the ordinary W-algebra of sl_N, or the q-deformed classical W-algebra of sl_N. We construct free field realizations of the quantum W-algebras and the screening currents. We also point out some interesting elliptic structures arising in these algebras. In particular, we show that the screening currents satisfy elliptic analogues of the Drinfeld relations in U_q(n^). 26 pages, AMSLATEX"
+   },
+   {
+    "id": "10.5167/uzh-170241",
+    "title": "Trace functor and categorified quantum sln",
+    "published": "2017",
+    "publisher": "University of Zurich",
+    "abstract": "M. Khovanov and A. Lauda [35] define a 2-category U such that the split Grothendieck group \\(K_0\\)(U) is isomorphic to an integral version of the universal enveloping algebra U(\\(sl_n\\)), n ≥ 2. The trace Tr is a decategorification functor that is an alternative to the usual decategorification given by \\(K_0\\). We compute the trace TrU using the diagrammatic presentation of U. We find a graded algebra homomorphism between TrU and the current algebra U(\\(sl_n\\)[t]), which is the universal enveloping algebra of the Lie algebra \\(sl_n\\) ⊗ C[t]. More recently, this homomorphism is proven to be an isomorphism in [5]. Thus, TrU has a richer structure than \\(K_0\\)(U) = U(\\(sl_n\\)). A 2-representation is a categorification of the notion of a representation. In particular, a 2-representation of U is a 2-functor from U to a linear, additive 2-category. Our next result provides a framework on how to get a current algebra module from any 2-representation of U. We are interested in the 2-representation, defined by Khovanov-Lauda using bimodules over cohomology rings of flag varieties. This 2-representation induces an action of the current algebra U(\\(sl_n\\)[t]) on the cohomology rings. We expli"
+   },
+   {
+    "id": "10.5281/zenodo.18756818",
+    "title": "The Tesla Matrix (3-6-9) in Fibonacci and Lucas and its connections with deterministic filtering of prime candidates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Bilingual paper (EN-GB primary / ES-ES secondary). This record contains the full PDF of version 27.3.2. This version supersedes v27.2 and incorporates corrections, clarifications, and structural additions, including the restoration of Section 7.2, clarification of the author’s Tesla-inspired use of “vibration” for digital roots, correction of the LucaTesla candidate-vibration pattern, and final author/AI statements on originality and scope. Supplementary reproducibility materials (code and tables) remain available as a separate related Zenodo record with its own DOI. Trabajo bilingüe (EN-GB primaria / ES-ES secundaria). Este registro contiene el PDF completo de la versión 27.3.2. Esta versión sustituye a la v27.2 e incorpora correcciones, aclaraciones y ampliaciones estructurales, incluyendo la restitución del apartado 7.2, la aclaración del uso tesliano del término “vibración” para referirse a las raíces digitales, la corrección del patrón candidato-vibración en LucaTeslas y las afirmaciones finales del autor/IA sobre originalidad y alcance. Los materiales suplementarios de reproducibilidad (código y tablas) permanecen disponibles como un registro relacionado independiente de Zeno"
+   },
+   {
+    "id": "10.48550/arxiv.2002.01930",
+    "title": "On the computation of intersection numbers for twisted cocycles",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "Intersection numbers of twisted cocycles arise in mathematics in the field of algebraic geometry. Quite recently, they appeared in physics: Intersection numbers of twisted cocycles define a scalar product on the vector space of Feynman integrals. With this application, the practical and efficient computation of intersection numbers of twisted cocycles becomes a topic of interest. An existing algorithm for the computation of intersection numbers of twisted cocycles requires in intermediate steps the introduction of algebraic extensions (for example square roots), although the final result may be expressed without algebraic extensions. In this article I present an improvement of this algorithm, which avoids algebraic extensions. 36 pages, v2: version to be published"
+   },
+   {
+    "id": "10.5281/zenodo.18756819",
+    "title": "The Tesla Matrix (3-6-9) in Fibonacci and Lucas and its connections with deterministic filtering of prime candidates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Bilingual paper (EN-GB primary / ES-ES secondary). This record contains the full PDF. Supplementary materials (code+tables) will be linked here after publication. Trabajo bilingüe (EN-GB primaria / ES-ES secundaria). Este registro contiene el PDF completo. Los materiales complementarios (códigos y tablas) se enlazarán aquí tras su publicación. We introduce the Tesla Matrix, a modular–digital framework that organises the natural numbers into residue‑class columns (digital roots mod 9) coupled with the candidate rails 6k±1. Within this structure, the step‑4 subsequences FT_n := F_{4n} (FiboTeslas) and LT_n := L_{4n−1} (LucaTeslas) exhibit exact periodic constraints in digital root (dr ∈ {3,6,9}) and admit accelerated integer recurrences (the “7‑engine”). We present the Salas–Dual Bridge LT_n = FT_n − FT_{n−1} (n≥2) and its telescoping corollary FT_n = Σ_{k=1..n} LT_k (with FT_0=0), which links the two Tesla substructures and supports fast consistency checks. In the sieve chapters, composite columns are described as periodic families induced by prime masks and CRT composition, yielding a structured prefilter over 6k±1 candidates. The manuscript is accompanied by a reproducibility pack"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9305146",
+    "title": "Free Boson Realization of $U_q(\\widehat{sl_N})$",
+    "published": "1993",
+    "publisher": "arXiv",
+    "abstract": "We construct a realization of the quantum affine algebra $U_q(\\widehat{sl_N})$ of an arbitrary level $k$ in terms of free boson fields. In the $q\\!\\rightarrow\\! 1$ limit this realization becomes the Wakimoto realization of $\\widehat{sl_N}$. The screening currents and the vertex operators(primary fields) are also constructed; the former commutes with $U_q(\\widehat{sl_N})$ modulo total difference, and the latter creates the $U_q(\\widehat{sl_N})$ highest weight state from the vacuum state of the boson Fock space. 24 pages, LaTeX, RIMS-924, YITP/K-1018"
+   },
+   {
+    "id": "10.48550/arxiv.physics/9706006",
+    "title": "Invariant tensors for simple groups",
+    "published": "1997",
+    "publisher": "arXiv",
+    "abstract": "The forms of the invariant primitive tensors for the simple Lie algebras A_l, B_l, C_l and D_l are investigated. A new family of symmetric invariant tensors is introduced using the non-trivial cocycles for the Lie algebra cohomology. For the A_l algebra it is explicitly shown that the generic forms of these tensors become zero except for the l primitive ones and that they give rise to the l primitive Casimir operators. Some recurrence and duality relations are given for the Lie algebra cocycles. Tables for the 3- and 5-cocycles for su(3) and su(4) are also provided. Finally, new relations involving the d and f su(n) tensors are given. Latex file. 34 pages. (Trivial) misprints corrected. To appear in Nucl. Phys. B"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9411068",
+    "title": "Trace Anomalies and Cocycles of Weyl and Diffeomorphisms Groups",
+    "published": "1994",
+    "publisher": "arXiv",
+    "abstract": "The general structure of trace anomaly, suggested recently by Deser and Shwimmer, is argued to be the consequence of the Wess-Zumino consistency condition. The response of partition function on a finite Weyl transformation, which is connected with the cocycles of the Weyl group in $d=2k$ dimensions is considered, and explicit answers for $d=4,6$ are obtained. Particularly, it is shown, that addition of the special combination of the local counterterms leads to the simple form of that cocycle, quadratic over Weyl field $σ$, i.e. the form, similar to the two-dimensional Lioville action. This form also establishes the connection of the cocycles with conformal-invariant operators of order $d$ and zero weight. Beside that, the general rule for transformation of that cocycles into the cocycles of diffeomorphisms group is presented. 14 pages"
+   },
+   {
+    "id": "10.5281/zenodo.19153796",
+    "title": "The Tesla Matrix (3-6-9) in Fibonacci and Lucas and its connections with deterministic filtering of prime candidates",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Bilingual paper (EN-GB primary / ES-ES secondary). This record contains the full PDF of version 27.3.2. This version supersedes v27.2 and incorporates corrections, clarifications, and structural additions, including the restoration of Section 7.2, clarification of the author’s Tesla-inspired use of “vibration” for digital roots, correction of the LucaTesla candidate-vibration pattern, and final author/AI statements on originality and scope. Supplementary reproducibility materials (code and tables) remain available as a separate related Zenodo record with its own DOI. Trabajo bilingüe (EN-GB primaria / ES-ES secundaria). Este registro contiene el PDF completo de la versión 27.3.2. Esta versión sustituye a la v27.2 e incorpora correcciones, aclaraciones y ampliaciones estructurales, incluyendo la restitución del apartado 7.2, la aclaración del uso tesliano del término “vibración” para referirse a las raíces digitales, la corrección del patrón candidato-vibración en LucaTeslas y las afirmaciones finales del autor/IA sobre originalidad y alcance. Los materiales suplementarios de reproducibilidad (código y tablas) permanecen disponibles como un registro relacionado independiente de Zeno"
+   },
+   {
+    "id": "10.48550/arxiv.0909.5418",
+    "title": "Cohomology and Hodge Theory on Symplectic Manifolds: I",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We introduce new finite-dimensional cohomologies on symplectic manifolds. Each exhibits Lefschetz decomposition and contains a unique harmonic representative within each class. Associated with each cohomology is a primitive cohomology defined purely on the space of primitive forms. We identify the dual currents of lagrangians and more generally coisotropic submanifolds with elements of a primitive cohomology, which dualizes to a homology on coisotropic chains. 41 pages; published version"
+   },
+   {
+    "id": "10.48550/arxiv.1412.4565",
+    "title": "Some differential properties of $GL_n(\\mathbb{R})$ with the trace metric",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "In this note we consider some properties of $GL_n(\\mathbb{R})$ with the Semi-Riemannian structure induced by the trace metric $g$. In particular we study geodesics and curvature tensors. Moreover we prove that $GL_n$ has a suitable foliation, whose leaves are isometric to $(SL_n(\\mathbb{R}), g)$, while its component of matrices with positive determinant is isometric to the Semi-Riemannian product manifold $SL_n \\times \\mathbb{R}$."
+   },
+   {
+    "id": "10.5281/zenodo.18761627",
+    "title": "Tesla Matrix (3-6-9) Reproducibility Package: Python Code and Demonstrative Tables (v27.2)",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Description (English) This record contains the reproducibility package accompanying the paper“Tesla Matrix (3-6-9) in Fibonacci and Lucas and its connections with deterministic filtering of prime candidates” (DOI: 10.5281/zenodo.18756819). Update note (compatible with paper v27.3.2 SAFE):The supplementary reproducibility materials in this record remain valid for the revised paper version v27.3.2 SAFE. The code, tables, and computational demonstrations have not been modified; the new paper version mainly introduces clarifications, structural corrections, and the explicit restoration of Section 7.2. Therefore, this supplementary record continues to support the reproducibility of the Tesla Matrix framework in its updated paper form. The archive includes: • Python implementations of the Tesla Matrix framework• Deterministic sieve experiments over 6k±1• Demonstrative numerical tables• Documentation and manifest files• Structured Excel tables supporting deterministic sieve experiments and modular-digital classifications All materials are released under CC BY-NC 4.0.Commercial licensing available upon request. Descripción (Español) Este registro contiene el paquete de reproducibilidad que"
+   },
+   {
+    "id": "10.48550/arxiv.2504.12294",
+    "title": "Boundary Currents of Hitchin Components",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "The space of Hitchin representations of the fundamental group of a closed surface $S$ into $\\text{SL}_n\\mathbb{R}$ embeds naturally in the space of projective oriented geodesic currents on $S$. We find that currents in the boundary have combinatorial restrictions on self-intersection which depend on $n$. We define a notion of dual space to an oriented geodesic current, and show that the dual space of a discrete boundary current of the $\\text{SL}_n\\mathbb{R}$ Hitchin component is a polyhedral complex of dimension at most $n-1$. For endpoints of cubic differential rays in the $\\text{SL}_3\\mathbb{R}$ Hitchin component, the dual space is the universal cover of $S$, equipped with an asymmetric Finsler metric which records growth rates of trace functions. 60 pages, 20 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2305.09375",
+    "title": "Addendum: Weyl cocycles, (Class.Quantum Grav. 3 (1986) 635)",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Weyl 0- and 1-cocycles of canonical dimension 6 in six dimensions, which were computed earlier in ref.\\cite{bonorabregolapasti1986}, are recalculated from scratch. The analysis yields five Weyl invariants (0-cocycles), instead of four, and the same four non-trivial 1-cocycles (possible trace anomalies), like in that reference (up to the correction of one typo) 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1509.00112",
+    "title": "Quantum K-theoretic geometric Satake",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "The geometric Satake correspondence gives an equivalence of categories between the representations of a semisimple group $ G $ and the spherical perverse sheaves on the affine Grassmannian $Gr$ of its Langlands dual group. Bezrukavnikov-Finkelberg developed a derived version of this equivalence which relates the derived category of $ G^\\vee$-equivariant constructible sheaves on $ Gr $ with the category of $G$-equivariant ${\\mathcal O}(\\mathfrak g)$-modules. In this paper, we develop a K-theoretic version of the derived geometric Satake which involves the quantum group $ U_q \\mathfrak g $. We define a convolution category $ KConv(Gr) $ whose morphism spaces are given by the $ G^\\vee \\times \\mathbb C^\\times $-equivariant algebraic K-theory of certain fibre products. We conjecture that $KConv(Gr)$ is equivalent to a full subcategory of the category of $ U_q \\mathfrak g $-equivariant $ \\mathcal O_q(G) $-modules. We prove this conjecture when $G = SL_n$. A key tool in our proof is the $SL_n$ spider, which is a combinatorial description of the category of $U_q \\mathfrak{sl}_n$ representations. By applying horizontal trace, we show that the annular $SL_n$ spider describes the category of "
+   }
+  ],
+  "datacite:polynomial current algebra cohomology exterior coadjoint coefficients": [
+   {
+    "id": "10.48550/arxiv.1006.0884",
+    "title": "The Hochschild cohomology ring of the singular cochain algebra of a space",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We determine the algebra structure of the Hochschild cohomology of the singular cochain algebra with coefficients in a field on a space whose cohomology is a polynomial algebra. A spectral sequence calculation of the Hochschild cohomology is also described. In particular, when the underlying field is of characteristic two, we determine the associated bigraded Batalin-Vilkovisky algebra structure on the Hochschild cohomology of the singular cochain on a space whose cohomology is an exterior algebra. 20 pages. Some references are added. The proof of Theorem 4.3 is revised. Final version, to appear in Annales de l'Institut Fourier"
+   },
+   {
+    "id": "10.48550/arxiv.0810.4531",
+    "title": "The loop cohomology of a space with the polynomial cohomology algebra",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "Given a simply connected space $X$ with the cohomology $H^*(X;{\\mathbb Z}_2)$ to be polynomial, we calculate the loop cohomology algebra $H^*(ΩX;{\\mathbb Z}_2)$ by means of the action of the Steenrod cohomology operation $Sq_1$ on $H^*(X;{\\mathbb Z}_2).$ As a consequence we obtain that $H^*(ΩX;{\\mathbb Z}_2)$ is the exterior algebra if and only if $Sq_1$ is multiplicatively decomposable on $H^{\\ast}(X;{\\mathbb Z}_2).$ The last statement in fact contains a converse of a theorem of A. Borel. 6 pages, The mod 2 part of the main theorem is strengthened"
+   },
+   {
+    "id": "10.48550/arxiv.0809.4425",
+    "title": "Essential cohomology for elementary abelian p-groups",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "For an odd prime p the cohomology ring of an elementary abelian p-group is polynomial tensor exterior. We show that the ideal of essential classes is the Steenrod closure of the class generating the top exterior power. As a module over the polynomial algebra, the essential ideal is free on the set of Mui invariants. 10 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2304.04328",
+    "title": "The de Rham cohomology of the algebra of polynomial functions on a simplicial complex",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "We consider the algebra $A^0 (X)$ of polynomial functions on a simplicial complex $X$. The algebra $A^0 (X)$ is the $0$th component of Sullivan's dg-algebra $A^\\bullet (X)$ of polynomial forms on $X$. Our main interest lies in computing the de Rham cohomology of the algebra $A^0(X)$, that is, the cohomology of the universal dg-algebra $Ω^\\bullet _{A^0(X)}$. There is a canonical morphism of dg-algebras $P:Ω^\\bullet _{A^0(X)} \\to A^\\bullet (X)$. We prove that $P$ is a quasi-isomorphism. Therefore, the de Rham cohomology of the algebra $A^0 (X)$ is canonically isomorphic to the cohomology of the simplicial complex $X$ with coefficients in $k$. Moreover, for $k=\\mathbb{Q}$ the dg-algebra $Ω^\\bullet _{A^0 (X)}$ is a model of the simplicial complex $X$ in the sense of rational homotopy theory. 8 pages"
+   },
+   {
+    "id": "10.48550/arxiv.0708.3912",
+    "title": "On the Hochschild (co)homology of quantum exterior algebras",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "We compute the Hochschild cohomology and homology of a class of quantum exterior algebras, with coefficients in twisted bimodules. As a result we obtain several interesting examples of the homological behavior of these algebras. 9 pages, to appear in Comm. Algebra"
+   },
+   {
+    "id": "10.48550/arxiv.2401.00553",
+    "title": "On Cohomology group of current Lie algebras",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In this work we state a result that relates the cohomology groups of a Lie algebra $\\mathfrak{g}$ and a current Lie algebra $\\mathfrak{g} \\otimes \\mathcal{S}$, by means of a short exact sequence -- similar to the universal coefficients theorem for modules -- where $\\mathcal{S}$ is a finite dimensional, commutative and associative algebra with unit over a field $\\mathbb{F}$. Although this result can be applied to any Lie algebra, we determine the cohomology group of $\\mathfrak{g} \\otimes \\mathcal{S}$, where $\\mathfrak{g}$ is a semisimple Lie algebra."
+   },
+   {
+    "id": "10.5281/zenodo.18840317",
+    "title": "GENERALIZED FUNDAMENTAL THEOREM OF ALGEBRA AND VIETA FORMULAS ON EXTERIOR ALGEBRAS: A UNIFIED FRAMEWORK FOR HIGHER ORDER FORMS",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper establishes a complete and rigorous framework generalizing polynomial theory from division algebras to exterior (Grassmann) algebras. By introducing the concept of regular solutions, we prove that the regular solution set of a real-coefficient polynomial on an exterior algebra consists solely of discrete real roots. Using path-ordering operators to handle non-commutativity, we derive classical Vieta formulas and prove that all topological correction terms vanish due to the nilpotent nature of exterior algebras. Furthermore, we provide a tensor-algebraic construction of the path-ordering operator, prove its well-definedness, basis independence, spectral decomposition, and intrinsic $E_\\infty$ operad structure. Through a Wick theorem on exterior algebras, we compute expectations of symmetrized products and discuss connections with the cohomology of Grassmann manifolds. This work unifies polynomial theory on exterior algebras and provides foundational tools for broader non-commutative algebraic geometry."
+   },
+   {
+    "id": "10.5281/zenodo.18840318",
+    "title": "GENERALIZED FUNDAMENTAL THEOREM OF ALGEBRA AND VIETA FORMULAS ON EXTERIOR ALGEBRAS: A UNIFIED FRAMEWORK FOR HIGHER ORDER FORMS",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "This paper establishes a complete and rigorous framework generalizing polynomial theory from division algebras to exterior (Grassmann) algebras. By introducing the concept of regular solutions, we prove that the regular solution set of a real-coefficient polynomial on an exterior algebra consists solely of discrete real roots. Using path-ordering operators to handle non-commutativity, we derive classical Vieta formulas and prove that all topological correction terms vanish due to the nilpotent nature of exterior algebras. Furthermore, we provide a tensor-algebraic construction of the path-ordering operator, prove its well-definedness, basis independence, spectral decomposition, and intrinsic $E_\\infty$ operad structure. Through a Wick theorem on exterior algebras, we compute expectations of symmetrized products and discuss connections with the cohomology of Grassmann manifolds. This work unifies polynomial theory on exterior algebras and provides foundational tools for broader non-commutative algebraic geometry."
+   },
+   {
+    "id": "10.48550/arxiv.1412.6031",
+    "title": "E_n-cohomology with coefficients as functor cohomology",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "Building on work of Livernet and Richter, we prove that E_n-homology and E_n-cohomology of a commutative algebra with coefficients in a symmetric bimodule can be interpreted as functor homology and cohomology. Furthermore we show that the associated Yoneda algebra is trivial. v2: Updated references"
+   },
+   {
+    "id": "10.48550/arxiv.2609.37610",
+    "title": "Schreyer Resolutions over the Exterior Algebra",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "Schreyer's algorithm is usually the fastest way to determine a (typically non-minimal) free resolution of a finitely presented module over a polynomial ring. We adapt a refined version of Schreyer's algorithm to compute free resolutions over the exterior algebra, relying on relative Groebner bases. We illustrate the use of our algorithm for the computation of cohomology of coherent sheaves over projective space, which by the BGG correspondence can be computed via free resolutions over the exterior algebra. Schreyer's method relies on a tree traversal and thus has the potential for parallel computations. We report on ongoing work on a massively parallel implementation, observing that Gnawali's parallel approach over polynomial rings can be carried over to our setting. 26 pages, 5 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2209.10289",
+    "title": "Finite polynomial cohomology with coefficients",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We introduce a theory of finite polynomial cohomology with coefficients in this paper. We prove several basic properties and introduce an Abel-Jacobi map with coefficients. As applications, we use such a cohomology theory to study arithmetics of compact Shimura curves over $\\mathbb{Q}$, and simplify proofs of the works of Darmon-Rotger and Bertolini-Darmon-Prasanna."
+   },
+   {
+    "id": "10.48550/arxiv.math/0009076",
+    "title": "Polynomial Algebras on Coadjoint Orbits of Semisimple Lie Groups",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "We study the algebraic structure of the Poisson algebra P(O) of polynomials on a coadjoint orbit O of a semisimple Lie algebra. We prove that P(O) splits into a direct sum of its center and its derived ideal. We also show that P(O) is simple as a Poisson algebra iff O is semisimple. 6 pages, Latex2e"
+   },
+   {
+    "id": "10.48550/arxiv.q-alg/9512014",
+    "title": "L-infinity algebras and their cohomology",
+    "published": "1995",
+    "publisher": "arXiv",
+    "abstract": "An associative algebra is nothing but an odd quadratic codifferential on the tensor coalgebra of a vector space, and an A-infinity algebra is simply an arbitrary odd codifferential. Hochschild cohomology classifies the deformations of an associative algebra into an A-infinity algebra, and cyclic cohomology in the presence of an invariant inner product classifies the deformations of the associative algebra into an A-infinity algebra preserving the inner product. Similarly, a graded Lie algebra is simply a special case of an odd codifferential on the exterior coalgebra of a vector space, and an L-infinity algebra is a more general codifferential. In this paper, ordinary and cyclic cohomology of L-infinity algebras is defined, and it is shown that the cohomology of a Lie algebra (with coefficients in the adjoint representation) classifies the deformations of the Lie algebra into an L-infinity algebra. Similarly, the cyclic cohomology of a Lie algebra with an invariant inner product classifies the deformations of the Lie algebra into an L-infinity algebra which preserve the invariant inner product. The exterior coalgebra of a vector space is dual to the symmetric coalgebra of the parit"
+   },
+   {
+    "id": "10.48550/arxiv.math/0307115",
+    "title": "Koszul duality and equivariant cohomology",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "Let G be a topological group such that its homology H(G) with coefficients in a principal ideal domain R is an exterior algebra, generated in odd degrees. We show that the singular cochain functor carries the duality between G-spaces and spaces over BG to the Koszul duality between modules up to homotopy over H(G) and H^*(BG). This gives in particular a Cartan-type model for the equivariant cohomology of a G-space. As another corollary, we obtain a multiplicative quasi-isomorphism C^*(BG) -&gt; H^*(BG). A key step in the proof is to show that a differential Hopf algebra is formal in the category of A-infinity algebras provided that it is free over R and its homology an exterior algebra. 12 pages. v2: proof of Theorem 1.2 modified in Sec. 6, references added, other minor changes"
+   },
+   {
+    "id": "10.48550/arxiv.1412.7408",
+    "title": "The Kazhdan-Lusztig polynomial of a matroid",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We associate to every matroid M a polynomial with integer coefficients, which we call the Kazhdan-Lusztig polynomial of M, in analogy with Kazhdan-Lusztig polynomials in representation theory. We conjecture that the coefficients are always non-negative, and we prove this conjecture for representable matroids by interpreting our polynomials as intersection cohomology Poincare polynomials. We also introduce a q-deformation of the Mobius algebra of M, and use our polynomials to define a special basis for this deformation, analogous to the canonical basis of the Hecke algebra. We conjecture that the structure coefficients for multiplication in this special basis are non-negative, and we verify this conjecture in numerous examples. Updated from the published version to include a counterexample to Conjecture 4.2"
+   },
+   {
+    "id": "10.48550/arxiv.1503.04068",
+    "title": "Polynomial Cohomology and Polynomial Maps on Nilpotent Groups",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We introduce a refined version of group cohomology and relate it to the space of polynomials on the group in question. We show that the polynomial cohomology with trivial coefficients admits a description in terms of ordinary cohomology with polynomial coefficients, and that the degree one polynomial cohomology with trivial coefficients admits a description directly in terms of polynomials. Lastly, we give a complete description of the polynomials on a connected, simply connected nilpotent Lie group by showing that these are exactly the maps that pull back to classical polynomials via the exponential map. v3: minor changes; to appear in Glasgow Mathematical Journal. v2: significant changes compared to v1; the result on quasi-isometry classification of csc nilpotent Lie groups removed due to a flaw in the proof"
+   },
+   {
+    "id": "10.48550/arxiv.1204.2628",
+    "title": "The coherent cohomology ring of an algebraic group",
+    "published": "2012",
+    "publisher": "arXiv",
+    "abstract": "Let $G$ be a group scheme of finite type over a field, and consider the cohomology ring $H^*(G)$ with coefficients in the structure sheaf. We show that $H^*(G)$ is a free module of finite rank over its component of degree 0, and is the exterior algebra of its component of degree 1. When $G$ is connected, we determine the Hopf algebra structure of $H^*(G)$. minor corrections, final version, to appear at Algebras and Representation Theory"
+   },
+   {
+    "id": "10.48550/arxiv.2410.24171",
+    "title": "The mod p cohomology of the Morava stabilizer group at large primes",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "We calculate the cohomology of the extended Morava stabilizer group of height $n$, with trivial mod $p$ coefficients, for all heights $n$ and all primes $p&gt;&gt;n$. The result is an exterior algebra on $n$ generators. A brief sketch of the method: we introduce a family of deformations of Ravenel's Lie algebra model $L(n,n)$ for the Morava stabilizer group scheme. This yields a family of DGAs, parameterized over an affine line and smooth except at a single point. The singular fiber is the Chevalley-Eilenberg DGA of Ravenel's Lie algebra. Consequently the cohomology of the singular fiber is the cohomology of the Morava stabilizer group, at large primes. We prove a derived version of the invariant cycles theorem from Hodge theory, which allows us to compare the cohomology of the singular fiber to the fixed-points of the Picard-Lefschetz (monodromy) operator on the cohomology of a smooth fiber. Finally, we use some new methods for constructing small models for cohomology of reductive Lie algebras to show that the cohomology of the Picard-Lefschetz fixed-points on a smooth fiber agrees with the singular cohomology $H^*(U(n);\\mathbb{F}_p)$ of the unitary group, which is the desired ext"
+   },
+   {
+    "id": "10.48550/arxiv.2005.01154",
+    "title": "Polynomial ring representations of endomorphisms of exterior powers",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "A polynomial ring with rational coefficients is an irreducible representation of Lie algebras of endomorphisms of exterior powers of a infinite countable dimensional $\\mathbb{Q}$-vector space. We give an explicit description of it, using suitable vertex operators on exterior algebras, which mimick those occurring in the bosonic vertex representation of the Lie algebra $gl_\\infty$, due to Date--Jimbo--Kashiwara and Miwa (DJKM). few typos corrected, references updated, comments are very welcome"
+   },
+   {
+    "id": "10.48550/arxiv.0911.3696",
+    "title": "Hochschild cohomology of group extensions of quantum symmetric algebras",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "Quantum symmetric algebras (or noncommutative polynomial rings) arise in many places in mathematics. In this article we find the multiplicative structure of their Hochschild cohomology when the coefficients are in an arbitrary bimodule algebra. When this bimodule algebra is a finite group extension (under a diagonal action) of a quantum symmetric algebra, we give explicitly the graded vector space structure. This yields a complete description of the Hochschild cohomology ring of the corresponding skew group algebra. 14 pages; v2: Sections 4 and 5 of v1 merged, minor revisions; to appear in Proc. Amer. Math. Soc"
+   }
+  ],
+  "datacite:strong Macdonald conjecture truncated current algebra cohomology": [
+   {
+    "id": "10.48550/arxiv.math/0411355",
+    "title": "The strong Macdonald conjecture and Hodge theory on the Loop Grassmannian",
+    "published": "2004",
+    "publisher": "arXiv",
+    "abstract": "We prove the strong Macdonald conjecture of Hanlon and Feigin for reductive groups G. In a geometric reformulation, we show that the Dolbeault cohomology $H^q(X;Ω^p)$ of the loop Grassmannian X is freely generated by de Rham's forms on the disk coupled to algebra generators of $H*(BG)$. Equating Euler characteristics of the two gives an identity, independently known to Macdonald [M], which generalises Ramanujan's_1ψ_1 sum. Simply laced root systems at level 1 are related to a `strong'_4ψ_4 sum. Failure of Hodge decomposition implies the singularity of X, and of the algebraic loop groups. Massive expansion of our old math.RT/0107072"
+   },
+   {
+    "id": "10.48550/arxiv.1410.0043",
+    "title": "Representation Homology, Lie Algebra Cohomology and Derived Harish-Chandra Homomorphism",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We study the derived representation scheme DRep_n(A) parametrizing the n-dimensional representations of an associative algebra A over a field of characteristic zero. We show that the homology of DRep_n(A) is isomorphic to the Chevalley-Eilenberg homology of the current Lie coalgebra gl_n^*(C) defined over a Koszul dual coalgebra of A. We extend this isomorphism to representation schemes of Lie algebras: for a finite-dimensional reductive Lie algebra g, we define the derived affine scheme DRep_g(a) parametrizing the representations (in g) of a Lie algebra a; we show that the homology of DRep_g(a) is isomorphic to the Chevalley-Eilenberg homology of the Lie coalgebra g^*(C), where C is a cocommutative DG coalgebra Koszul dual to the Lie algebra a. We construct a canonical DG algebra map Φ_g(a) : DRep_g(a)^G -&gt; DRep_h(a)^W, which is a homological extension of the classical restriction homomorphism. We call Φ_g(a) a derived Harish-Chandra homomorphism. We conjecture that, for a two-dimensional abelian Lie algebra a, the derived Harish-Chandra homomorphism is a quasi-isomorphism, and provide some evidence for this conjecture. For any complex Lie algebra g, we compute the Euler charac"
+   },
+   {
+    "id": "10.48550/arxiv.1011.6068",
+    "title": "Generators of truncated symmetric polynomials",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "Adem and Reichstein introduced the ideal of truncated symmetric polynomials to present the permutation invariant subring in the cohomology of a finite product of projective spaces. Building upon their work, I describe a generating set of the ideal of truncated symmetric polynomials in arbitrary positive characteristic, and offer a conjecture for minimal generators. 11 pages, contains referee suggested edits for publication in the Journal of Pure and Applied Algebra"
+   },
+   {
+    "id": "10.48550/arxiv.math/0107072",
+    "title": "The Strong Macdonald Conjecture",
+    "published": "2001",
+    "publisher": "arXiv",
+    "abstract": "This paper presents our proof of the \"strong Macdonald constant term conjecture\" of P. Hanlon and B. Feigin."
+   },
+   {
+    "id": "10.48550/arxiv.2508.13724",
+    "title": "The 11-loop graph cohomology",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We compute the Kontsevich graph cohomology in loop order 11, and for some degrees in higher loop order. We apply our results to discuss a conjecture of F. Brown, providing a counterexample to a strong version of the conjecture."
+   },
+   {
+    "id": "10.48550/arxiv.math/0509202",
+    "title": "Hochschild cohomology of truncated quiver algebras",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "For a truncated quiver algebra over a field of arbitrary characteristic, its Hochschild cohomology is calculated. Moreover, it is shown that its Hochschild cohomology algebra is finite-dimensional if and only if its global dimension is finite if and only if its quiver has no oriented cycles. 12 pages"
+   },
+   {
+    "id": "10.15488/21143",
+    "title": "Truncated pushforwards and refined unramified cohomology",
+    "published": "2024",
+    "publisher": "Amsterdam [u.a.] : Elsevier",
+    "abstract": "For a large class of cohomology theories, we prove that refined unramified cohomology is canonically isomorphic to the hypercohomology of a natural truncated complex of Zariski sheaves. This generalizes a classical result of Bloch and Ogus and solves a conjecture of Kok and Zhou."
+   },
+   {
+    "id": "10.48550/arxiv.1105.2971",
+    "title": "Twisted strong Macdonald theorems and adjoint orbits",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "The strong Macdonald theorems state that, for $L$ reductive and $s$ an odd variable, the cohomology algebras $H^*(L[z]/z^N)$ and $H^*(L[z,s])$ are freely generated, and describe the cohomological, $s$-, and $z$-degrees of the generators. The resulting identity for the $z$-weighted Euler characteristic is equivalent to Macdonald's constant term identity for a finite root system. We calculate $H^*(\\mathfrak{p} / z^N \\mathfrak{p})$ and $H^*(\\mathfrak{p}[s])$ for $\\mathfrak{p}$ a standard parahoric in a twisted loop algebra, giving strong Macdonald theorems that take into account both a parabolic component and a possible diagram automorphism twist. In particular we show that $H^*(\\mathfrak{p} / z^N \\mathfrak{p})$ contains a parabolic subalgebra of the coinvariant algebra of the fixed-point subgroup of the Weyl group of $L$, and thus is no longer free. We also prove a strong Macdonald theorem for $H^*(\\mathfrak{b}; S^* \\mathfrak{n}^*)$ and $H^*(\\mathfrak{b} / z^N \\mathfrak{n})$ when $\\mathfrak{b}$ and $\\mathfrak{n}$ are Iwahori and nilpotent subalgebras respectively of a twisted loop algebra. For each strong Macdonald theorem proved, taking $z$-weighted Euler characteristics gives an id"
+   },
+   {
+    "id": "10.48550/arxiv.2205.03973",
+    "title": "On the rationality conjecture of some finite CW-complexes",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we establish the rationality conjecture raised in \\cite{FKS} for any $(r-1)$-connected ($r\\geq 2$) $kr$-dimensional CW-complex $X$ ($k\\geq 2$) having a unique spherical cohomology class $u\\in \\tilde{H}^r(X, \\mathbb{Z})$ such that $u^k\\not =0$. %which is nilpotent with order of nilpotency equal to $k+1$. Next, we illustrate (topologically) our result by giving the minimal cell structure of such a CW-complex whose cohomology is a truncated polynomial algebra. 12 pages"
+   },
+   {
+    "id": "10.48550/arxiv.math/0309369",
+    "title": "On Kontsevich's Hochschild cohomology conjecture",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "Let an n-algebra mean an algebra over the chain complex of the little n-cubes operad. We give a proof of Kontsevich's conjecture, which states that for a suitable notion of Hochschild cohomology in the category of n-algebras, the Hochschild cohomology complex of an n-algebra is an (n+1)-algebra. This generalizes a conjecture by Deligne for n=1, now proven by several authors. 29 pages; final version, to appear in Compos. Math"
+   },
+   {
+    "id": "10.5281/zenodo.21630229",
+    "title": "The Radical-Graded Hochschild Cohomology of Truncated Cycle Algebras",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Let \\(Q_e\\) be the oriented cycle on \\(e\\geq2\\) vertices and let \\(A=kQ_e/J^N\\), where \\(J\\) is the arrow ideal and \\(N>e\\). Suppose that \\(\\operatorname{char}k\\nmid N\\), and put \\(\\mathfrak m=\\operatorname{rad}\\operatorname{HH}^0(A)\\). The positive-degree Hochschild cohomology groups are uniserial under the central cycle class; this determines both the annihilator filtration \\(\\operatorname{Ann}_{\\operatorname{HH}^n(A)}(\\mathfrak m^r)\\) and the radical-image filtration \\(\\mathfrak m^r\\operatorname{HH}^n(A)\\), together with their rational bigraded Hilbert series. When \\(N=me+1\\) and \\(m>1\\), we compute the full filtered initial ideal of the Hochschild relation ideal and obtain an explicit presentation of \\(\\operatorname{gr}_R\\operatorname{HH}^*(A)\\). The BV operator associated with the standard Frobenius functional has zero positive-degree homology in characteristic zero; in characteristic \\(p\\nmid eN\\), its homology is periodic and satisfies an exact mass formula. **Keywords** Hochschild cohomology; truncated cycle algebra; Nakayama algebra; Loewy filtration; associated graded algebra; Batalin–Vilkovisky operator. **Mathematics Subject Classification** The current scheme used in 2"
+   },
+   {
+    "id": "10.5281/zenodo.21630228",
+    "title": "The Radical-Graded Hochschild Cohomology of Truncated Cycle Algebras",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Let \\(Q_e\\) be the oriented cycle on \\(e\\geq2\\) vertices and let \\(A=kQ_e/J^N\\), where \\(J\\) is the arrow ideal and \\(N>e\\). Suppose that \\(\\operatorname{char}k\\nmid N\\), and put \\(\\mathfrak m=\\operatorname{rad}\\operatorname{HH}^0(A)\\). The positive-degree Hochschild cohomology groups are uniserial under the central cycle class; this determines both the annihilator filtration \\(\\operatorname{Ann}_{\\operatorname{HH}^n(A)}(\\mathfrak m^r)\\) and the radical-image filtration \\(\\mathfrak m^r\\operatorname{HH}^n(A)\\), together with their rational bigraded Hilbert series. When \\(N=me+1\\) and \\(m>1\\), we compute the full filtered initial ideal of the Hochschild relation ideal and obtain an explicit presentation of \\(\\operatorname{gr}_R\\operatorname{HH}^*(A)\\). The BV operator associated with the standard Frobenius functional has zero positive-degree homology in characteristic zero; in characteristic \\(p\\nmid eN\\), its homology is periodic and satisfies an exact mass formula. **Keywords** Hochschild cohomology; truncated cycle algebra; Nakayama algebra; Loewy filtration; associated graded algebra; Batalin–Vilkovisky operator. **Mathematics Subject Classification** The current scheme used in 2"
+   },
+   {
+    "id": "10.5281/zenodo.21630686",
+    "title": "The Radical-Graded Hochschild Cohomology of Truncated Cycle Algebras",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Let \\(Q_e\\) be the oriented cycle on \\(e\\geq2\\) vertices and let \\(A=kQ_e/J^N\\), where \\(J\\) is the arrow ideal and \\(N>e\\). Suppose that \\(\\operatorname{char}k\\nmid N\\), and put \\(\\mathfrak m=\\operatorname{rad}\\operatorname{HH}^0(A)\\). The positive-degree Hochschild cohomology groups are uniserial under the central cycle class; this determines both the annihilator filtration \\(\\operatorname{Ann}_{\\operatorname{HH}^n(A)}(\\mathfrak m^r)\\) and the radical-image filtration \\(\\mathfrak m^r\\operatorname{HH}^n(A)\\), together with their rational bigraded Hilbert series. When \\(N=me+1\\) and \\(m>1\\), we compute the full filtered initial ideal of the Hochschild relation ideal and obtain an explicit presentation of \\(\\operatorname{gr}_R\\operatorname{HH}^*(A)\\). The BV operator associated with the standard Frobenius functional has zero positive-degree homology in characteristic zero; in characteristic \\(p\\nmid eN\\), its homology is periodic and satisfies an exact mass formula. **Keywords** Hochschild cohomology; truncated cycle algebra; Nakayama algebra; Loewy filtration; associated graded algebra; Batalin–Vilkovisky operator. **Mathematics Subject Classification** The current scheme used in 2"
+   },
+   {
+    "id": "10.48550/arxiv.q-alg/9702022",
+    "title": "Difference Macdonald-Mehta Conjecture",
+    "published": "1997",
+    "publisher": "arXiv",
+    "abstract": "In the paper we formulate and verify a difference counterpart of the Macdonald-Mehta conjecture and its generalization for the Macdonald polynomials. Namely, we determine the Fourier transforms of the polynomials multiplied by the Gaussian, which is closely connected with the new difference Harish-Chandra theory. AMSTeX"
+   },
+   {
+    "id": "10.48550/arxiv.0811.3117",
+    "title": "Koszul cohomology and applications to moduli",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "We discuss recent progress on syzygies of curves, including proofs of Green's and Gonality Conjectures as well as applications of Koszul cycles to the study of the birational geometry of various moduli spaces of curves. We prove a number of new results, including a complete solution to Green's Conjecture for arbitrary hexagonal curves. Finally, we propose several new conjectures on syzygies, including a Prym-Green conjecture for l-roots of trivial bundles as well as a strong Maximal Rank Conjecture for generic curves. To appear in the Proceedings of Clay Mathematical Institute. 26 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1905.07730",
+    "title": "Strong Novikov conjecture for low degree cohomology and exotic group C*-algebras",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We strengthen a result of Hanke-Schick about the strong Novikov conjecture for low degree cohomology by showing that their non-vanishing result for the maximal group C*-algebra holds for many other exotic group C*-algebras, in particular the one associated to the smallest strongly Morita compatible and exact crossed product functor used in the new version of the Baum-Connes conjecture. To achieve this we provide a Fell absorption principle for certain exotic crossed product functors."
+   },
+   {
+    "id": "10.5281/zenodo.22288207",
+    "title": "The Radical-Graded Hochschild Cohomology of Truncated Cycle Algebras",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Let \\(Q_e\\) be the oriented cycle on \\(e\\geq2\\) vertices and let \\(A=kQ_e/J^N\\), where \\(J\\) is the arrow ideal and \\(N>e\\). Suppose that \\(\\operatorname{char}k\\nmid N\\), and put \\(\\mathfrak m=\\operatorname{rad}\\operatorname{HH}^0(A)\\). The positive-degree Hochschild cohomology groups are uniserial under the central cycle class; this determines both the annihilator filtration \\(\\operatorname{Ann}_{\\operatorname{HH}^n(A)}(\\mathfrak m^r)\\) and the radical-image filtration \\(\\mathfrak m^r\\operatorname{HH}^n(A)\\), together with their rational bigraded Hilbert series. When \\(N=me+1\\) and \\(m>1\\), we compute the full filtered initial ideal of the Hochschild relation ideal and obtain an explicit presentation of \\(\\operatorname{gr}_R\\operatorname{HH}^*(A)\\). The BV operator associated with the standard Frobenius functional has zero positive-degree homology in characteristic zero; in characteristic \\(p\\nmid eN\\), its homology is periodic and satisfies an exact mass formula. **Keywords** Hochschild cohomology; truncated cycle algebra; Nakayama algebra; Loewy filtration; associated graded algebra; Batalin–Vilkovisky operator. **Mathematics Subject Classification** The current scheme used in 2"
+   },
+   {
+    "id": "10.48550/arxiv.1811.02490",
+    "title": "$k$-Schur expansions of Catalan functions",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "We make a broad conjecture about the $k$-Schur positivity of Catalan functions, symmetric functions which generalize the (parabolic) Hall-Littlewood polynomials. We resolve the conjecture with positive combinatorial formulas in cases which address the $k$-Schur expansion of (1) Hall-Littlewood polynomials, proving the $q=0$ case of the strengthened Macdonald positivity conjecture of Lapointe, Lascoux, and Morse; (2) the product of a Schur function and a $k$-Schur function when the indexing partitions concatenate to a partition, describing a class of Gromov-Witten invariants for the quantum cohomology of complete flag varieties; (3) $k$-split polynomials, proving a substantial case of a problem of Broer and Shimozono-Weyman on parabolic Hall-Littlewood polynomials. In addition, we prove the conjecture that $k$-Schur functions defined in terms of $k$-split polynomials agree with strong tableau $k$-Schur functions. 33 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2602.14380",
+    "title": "Syntomic cohomology of truncated Brown--Peterson spectra",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We compute the $\\mathrm{MU}$-based syntomic cohomologies, mod $(p,v_1,\\cdots,v_n)$, of all $\\mathbb{E}_1$ $\\mathrm{MU}$-algebra forms of the truncated Brown--Peterson spectrum $\\mathrm{BP}\\langle n\\rangle$. As qualitative consequences, we resolve the Lichtenbaum--Quillen, telescope, and redshift questions for the algebraic K-theories of all $\\mathbb{E}_{1}$ $\\mathrm{MU}$-algebra forms of $\\mathrm{BP} \\langle n\\rangle$. This extends work of the Hahn and Wilson. We also explicitly compute the algebraic K-theory of arbitrary $\\mathbb{E}_{1}$ $\\mathrm{MU}$-algebra forms of $\\mathrm{BP}\\langle 2\\rangle$ at all primes $p\\ge 5$ extending previous work of the author, Ausoni, Culver, Höning, and Rognes.A dditionally, we present a new computation of mod $(p, v_1, v_2, v_3)$ algebraic K-theory of arbitrary $\\mathbb{E}_1$ $\\mathrm{MU}$-algebra forms of $\\mathrm{BP}\\langle 3\\rangle$ at all primes $p\\ge 7$, the first explicit computation of algebraic K-theory of an $\\mathbb{E}_1$-ring of height $3$. 30 pages, 2 figure, comments welcome! V3: Improved exposition and strengthened results"
+   },
+   {
+    "id": "10.48550/arxiv.0805.4694",
+    "title": "Poisson (co)homology of truncated polynomial algebras in two variables",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "We study the Poisson (co)homology of the algebra of truncated polynomials in two variables viewed as the semi-classical limit of a quantum complete intersection studied by Bergh and Erdmann. We show in particular that the Poisson cohomology ring of such a Poisson algebra is isomorphic to the Hochschild cohomology ring of the corresponding quantum complete intersection. 6 pages"
+   }
+  ],
+  "datacite:square-zero current algebras relative Lie algebra cohomology": [
+   {
+    "id": "10.48550/arxiv.2411.03080",
+    "title": "On the first relative Hochschild cohomology",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In this paper we investigate the Lie algebra structure of the first relative Hochschild cohomology. Let $A,B$ be finite-dimensional basic $k$-algebras over an algebraically closed field of characteristic zero, such that $Q_B$ is a subquiver of $Q_A$. We show that if the complement of $Q_A$ by the arrows of $Q_B$ is a simple directed graph, then the first relative Hochschild cohomology $\\mathrm{HH}^1(A|B)$ is a solvable Lie algebra. We also compute the Lie algebra structure of the first relative Hochschild cohomology for radical square zero algebras and for dual extension algebras of directed monomial algebras. We have removed the section on the contracted fundamental group, which will instead appear in a forthcoming paper. We have also added two references. 19 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1004.2820",
+    "title": "On the semisimplicity of the outer derivations of monomial algebras",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We show that the Hochschild cohomology of a monomial algebra over a field of characteristic zero vanishes from degree two if the first Hochschild cohomology is semisimple as a Lie algebra. We also prove that first Hochschild cohomology of a radical square zero algebra is reductive as a Lie algebra. In the case of the multiple loops quiver, we obtain the Lie algebra of square matrices of size equal to the number of loops."
+   },
+   {
+    "id": "10.48550/arxiv.2201.07033",
+    "title": "Deformations, cohomologies and integrations of relative difference Lie algebras",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper, first using the higher derived brackets, we give the controlling algebra of relative difference Lie algebras, which are also called crossed homomorphisms or differential Lie algebras of weight 1 when the action is the adjoint action. Then using Getzler's twisted $L_\\infty$-algebra, we define the cohomology of relative difference Lie algebras. In particular, we define the regular cohomology of difference Lie algebras by which infinitesimal deformations of difference Lie algebras are classified. We also define the cohomology of difference Lie algebras with coefficients in arbitrary representations, and using the second cohomology group to classify abelian extensions of difference Lie algebras. Finally, we show that any relative difference Lie algebra can be integrated to a relative difference Lie group in a functorial way. 21 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2310.05360",
+    "title": "Maurer-Cartan characterization, $L_\\infty$-algebras, and cohomology of relative Rota-Baxter operators on Lie-Yamaguti algebras",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we first construct a differential graded Lie algebra that controls deformations of a Lie-Yamaguti algebra. Furthermore, a relative Rota-Baxter operator on a Lie-Yamaguti algebra is characterized as a Maurer-Cartan element in an appropriate $L_\\infty$-algebra that we build through the graded Lie bracket of Lie-Yamaguti algebra's controlling algebra, and gives rise to a twisted $L_\\infty$-algebra that controls its deformation. Next we establish the cohomology theory of relative Rota-Baxter operators on Lie-Yamaguti algebras via the Yamaguti cohomology. Then we clarify the relationship between the twisted $L_\\infty$-algebra and the cohomology theory. Finally as byproducts, we classify certain deformations on Lie-Yamaguti algebras using the cohomology theory. This paper surpercedes the preprint arXiv: 2204.04872. We only consider cohomology and deformations of relative Rota-Baxter operators on Lie-Yamaguti algebras in the preprint arXiv: 2204.04872. Not only do we consider cohomology and deformations but also controlling algebras of Lie-Yamaguti algebras and their relative Rota-Baxter operators are constructed in the present paper"
+   },
+   {
+    "id": "10.48550/arxiv.1511.08348",
+    "title": "Tate-Hochschild Cohomology of Radical Square Zero Algebras",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "For algebras with radical square zero, we give a combinatorial description to the Tate-Hochschild cohomology. We compute the Gerstenhaber algebra structure on the Tate-Hochschild cohomology for some classes of such algebras. 22 pages. To appear in Algebra and Representation Theory"
+   },
+   {
+    "id": "10.48550/arxiv.2212.04946",
+    "title": "A survey on deformations, cohomologies and homotopies of relative Rota-Baxter Lie algebras",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we review deformation, cohomology and homotopy theories of relative Rota-Baxter Lie algebras, which have attracted quite much interest recently. Using Voronov's higher derived brackets, one can obtain an $L_\\infty$-algebra whose Maurer-Cartan elements are relative Rota-Baxter Lie algebras. Then using the twisting method, one can obtain the $L_\\infty$-algebra that controls deformations of a relative \\RB Lie algebra. Meanwhile, the cohomologies of relative Rota-Baxter Lie algebras can also be defined with the help of the twisted $L_\\infty$-algebra. Using the controlling algebra approach, one can also introduce the notion of homotopy relative Rota-Baxter Lie algebras with close connection to pre-Lie$_\\infty$-algebras. Finally, we briefly review deformation, cohomology and homotopy theories of relative Rota-Baxter Lie algebras of nonzero weights. arXiv admin note: substantial text overlap with arXiv:2008.06714"
+   },
+   {
+    "id": "10.48550/arxiv.2108.04076",
+    "title": "Lie n-algebras and cohomologies of relative Rota-Baxter operators on n-Lie algebras",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Based on the differential graded Lie algebra controlling deformations of an $n$-Lie algebra with a representation (called an n-LieRep pair), we construct a Lie n-algebra, whose Maurer-Cartan elements characterize relative Rota-Baxter operators on n-LieRep pairs. The notion of an n-pre-Lie algebra is introduced, which is the underlying algebraic structure of the relative Rota-Baxter operator. We give the cohomology of relative Rota-Baxter operators and study infinitesimal deformations and extensions of order m deformations to order m+1 deformations of relative Rota-Baxter operators through the cohomology groups of relative Rota-Baxter operators. Moreover, we build the relation between the cohomology groups of relative Rota-Baxter operators on n-LieRep pairs and those on (n+1)-LieRep pairs by certain linear functions. 28 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2401.00553",
+    "title": "On Cohomology group of current Lie algebras",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In this work we state a result that relates the cohomology groups of a Lie algebra $\\mathfrak{g}$ and a current Lie algebra $\\mathfrak{g} \\otimes \\mathcal{S}$, by means of a short exact sequence -- similar to the universal coefficients theorem for modules -- where $\\mathcal{S}$ is a finite dimensional, commutative and associative algebra with unit over a field $\\mathbb{F}$. Although this result can be applied to any Lie algebra, we determine the cohomology group of $\\mathfrak{g} \\otimes \\mathcal{S}$, where $\\mathfrak{g}$ is a semisimple Lie algebra."
+   },
+   {
+    "id": "10.48550/arxiv.2204.02196",
+    "title": "$3$-post-Lie algebras and relative Rota-Baxter operators of nonzero weight on $3$-Lie algebras",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "In this paper, first we introduce the notions of relative Rota-Baxter operators of nonzero weight on $3$-Lie algebras and $3$-post-Lie algebras. A 3-post-Lie algebra consists of a 3-Lie algebra structure and a ternary operation such that some compatibility conditions are satisfied. We show that a relative Rota-Baxter operator of nonzero weight induces a $3$-post-Lie algebra naturally. Conversely, a $3$-post-Lie algebra gives rise to a new 3-Lie algebra, which is called the subadjacent 3-Lie algebra, and an action on the original 3-Lie algebra. Then we construct an $L_\\infty$-algebra whose Maurer-Cartan elements are relative Rota-Baxter operators of nonzero weight. Consequently, we obtain the twisted $L_\\infty$-algebra that controls deformations of a given relative Rota-Baxter operator of nonzero weight on 3-Lie algebras. Finally, we introduce a cohomology theory for a relative Rota-Baxter operator of nonzero weight on $3$-Lie algebras and use the second cohomology group to classify infinitesimal deformations. 20 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2108.08294",
+    "title": "Representations and cohomologies of relative Rota-Baxter Lie algebras and applications",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "In this paper, first we give the notion of a representation of a relative Rota-Baxter Lie algebra and introduce the cohomologies of a relative Rota-Baxter Lie algebra with coefficients in a representation. Then we classify abelian extensions of relative Rota-Baxter Lie algebras using the second cohomology group, and classify skeletal relative Rota-Baxter Lie 2-algebras using the third cohomology group as applications. At last, using the established general framework of representations and cohomologies of relative Rota-Baxter Lie algebras, we give the notion of representations of Rota-Baxter Lie algebras, which is consistent with representations of Rota-Baxter associative algebras in the literature, and introduce the cohomologies of Rota-Baxter Lie algebras with coefficients in a representation. Applications are also given to classify abelian extensions of Rota-Baxter Lie algebras and skeletal Rota-Baxter Lie 2-algebras. 26 pages. arXiv admin note: text overlap with arXiv:2008.06714"
+   },
+   {
+    "id": "10.48550/arxiv.2308.07596",
+    "title": "Twisting theory, relative Rota-Baxter type operators and $L_\\infty$-algebras on Lie conformal algebras",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Based on Nijenhuis-Richardson bracket and bidegree on the cohomology complex for a Lie conformal algebra, we develop a twisting theory of Lie conformal algebras. By using derived bracket constructions, we construct $L_\\infty$-algebras from (quasi-)twilled Lie conformal algebras. And we show that the result of the twisting by a $\\mathbb{C}[\\partial]$-module homomorphism on a (quasi-)twilled Lie conformal algebra is also a (quasi-)twilled Lie conformal algebra if and only if the $\\mathbb{C}[\\partial]$-module homomorphism is a Maurer-Cartan element of the $L_\\infty$-algebra. In particular, we show that relative Rota-Baxter type operators on Lie conformal algebras are Maurer-Cartan elements. Besides, we propose a new algebraic structure, called NS-Lie conformal algebras, that is closely related to twisted relative Rota-Baxter operators and Nijenhuis operators on Lie conformal algebras. As an application of twisting theory, we give the cohomology of twisted relative Rota-Baxter operators and study their deformations. 26 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1305.5854",
+    "title": "Hopf-cyclic cohomology of bicrossed product Hopf algebras",
+    "published": "2013",
+    "publisher": "arXiv",
+    "abstract": "In this dissertation we study the coefficients spaces (SAYD modules) of Hopf-cyclic cohomology theory over a certain family of bicrossed product Hopf algebras, and we compute the Hopf-cyclic cohomology of such Hopf algebras with coefficients. We associate a Hopf algebra, what we call a Lie-Hopf algebra, to any matched pair of Lie groups, Lie algebras and affine algebraic groups via the semi-dualization procedure of Majid. We then identify the SAYD modules over Lie-Hopf algebras with the representations and corepresentations of the total Lie group, Lie algebra or the affine algebraic group of the matched pair. First we classify the SAYD modules that correspond only to the representations of a total Lie group (algebra). We call them induced SAYD modules. We then generalize this identification, focusing on the matched pair of Lie algebras. We establish a one-to-one correspondence between the SAYD modules over the Lie-Hopf algebra associated to a matched pair of Lie algebras and certain SAYD modules over the total Lie algebra. Once the SAYD modules are associated to the representations and the corepresentations of Lie algebras, nontrivial examples can be constructed. This way, we illus"
+   },
+   {
+    "id": "10.48550/arxiv.1504.06834",
+    "title": "Topological Hopf algebras and their Hopf-cyclic cohomology",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "A natural extension of the Hopf-cyclic cohomology, with coefficients, is introduced to encompass topological Hopf algebras. The topological theory allows to work with infinite dimensional Lie algebras. Furthermore, the category of coefficients (AYD modules) over a topological Lie algebra and those over its universal enveloping (Hopf) algebra are isomorphic. For topological Hopf algebras, the category of coefficients is identified with the representation category of a topological algebra called the anti-Drinfeld double. Finally, a topological van Est type isomorphism is detailed, connecting the Hopf-cyclic cohomology to the relative Lie algebra cohomology with respect to a maximal compact subalgebra. Further revisions"
+   },
+   {
+    "id": "10.48550/arxiv.0807.2847",
+    "title": "Stable flatness of nonarchimedean hyperenveloping algebras",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "Let L be a p-adic local field and g a finite dimensional Lie algebra over L. We show that its hyperenveloping algebra F(g) is a stably flat completion of its universal enveloping algebra. As a consequence the relative cohomology for the locally convex algebra F(g) coincides with the underlying Lie algebra cohomology. Final version. Some minor items corrected. Appeared in Journal of Algebra (2010)."
+   },
+   {
+    "id": "10.48550/arxiv.2008.06714",
+    "title": "Deformations and homotopy theory of relative Rota-Baxter Lie algebras",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We determine the \\emph{$L_\\infty$-algebra} that controls deformations of a relative Rota-Baxter Lie algebra and show that it is an extension of the dg Lie algebra controlling deformations of the underlying LieRep pair by the dg Lie algebra controlling deformations of the relative Rota-Baxter operator. Consequently, we define the {\\em cohomology} of relative Rota-Baxter Lie algebras and relate it to their infinitesimal deformations. A large class of relative Rota-Baxter Lie algebras is obtained from triangular Lie bialgebras and we construct a map between the corresponding deformation complexes. Next, the notion of a \\emph{homotopy} relative Rota-Baxter Lie algebra is introduced. We show that a class of homotopy relative Rota-Baxter Lie algebras is intimately related to \\emph{pre-Lie$_\\infty$-algebras}. 31 pages, to appear in Comm. Math. Phys"
+   },
+   {
+    "id": "10.48550/arxiv.2611.40420",
+    "title": "Compatible multiplicative Lie algebra",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we introduce the concept of compatible multiplicative Lie algebras and develop the cohomology theory for compatible multiplicative Lie algebras. Our primary focus is on establishing the relationship between the compatible second cohomology group and central extensions of compatible multiplicative Lie algebras."
+   },
+   {
+    "id": "10.48550/arxiv.1908.05963",
+    "title": "Sympathetic Lie algebras and adjoint cohomology for Lie algebras",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We study sympathetic Lie algebras, namely perfect and complete Lie algebras. They arise among other things in the study of adjoint Lie algebra cohomology. This is motivated by a conjecture of Pirashvili, which says that a non-trivial finite-dimensional complex perfect Lie algebra is semisimple if and only if its adjoint cohomology vanishes. We prove several results on sympathetic Lie algebras and the adjoint Lie algebra cohomology of Lie algebras in general, using the Hochschild-Serre formula. For certain semidirect products we obtain explicit results for the adjoint cohomology."
+   },
+   {
+    "id": "10.48550/arxiv.1007.3118",
+    "title": "Equivariant cohomology and current algebras",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "Let M be a manifold and g a Lie algebra acting on M. Differential forms Omega(M) carry a natural action of Lie derivatives L(x) and contractions I(x) of fundamental vector fields for x \\in g. Contractions (anti-) commute with each other, [I(x), I(y)]=0. Together with the de Rham differential, they satisfy the Cartan's magic formula [d, I(x)]=L(x). In this paper, we define a differential graded Lie algebra Dg, where instead of commuting with each other, contractions form a free Lie superalgebra. It turns out that central extensions of Dg are classified (under certain assumptions) by invariant homogeneous polynomials p on g. This construction gives a natural framework for the theory of twisted equivariant cohomology and a new interpretation of Mickelsson-Faddeev-Shatashvili cocycles of higher dimensional current algebras. As a topological application, we consider principal G-bundles (with G a Lie group integrating g), and for every homogeneous polynomial p on g we define a lifting problem with the only obstruction the corresponding Chern-Weil class cw(p). 33 pages; v2-substantially extended"
+   },
+   {
+    "id": "10.48550/arxiv.0711.2810",
+    "title": "The Lie module structure on the Hochschild cohomology groups of monomial algebras with radical square zero",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "We study the Lie module structure given by the Gerstenhaber bracket on the Hochschild cohomology groups of a monomial algebra with radical square zero. The description of such Lie module structure will be given in terms of the combinatorics of the quiver. The Lie module structure will be related to the classification of finite dimensional modules over simple Lie algebras when the quiver is given by the two loops and the ground field is the complex numbers."
+   },
+   {
+    "id": "10.48550/arxiv.math/0511260",
+    "title": "The second cohomology of current algebras of general Lie algebras",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "Let $A$ be a unital commutative associative algebra over a field of characteristic zero, $\\k$ be a Lie algebra, and $\\z$ a vector space, considered as a trivial module of the Lie algebra $\\g := A \\otimes \\k$. In this paper we give a description of the cohomology space $H^2(\\g,\\z)$ in terms of well accessible data associated to $A$ and $\\k$. We also discuss the topological situation, where $A$ and $\\k$ are locally convex algebras. Some minor corrections have been made in this version"
+   }
+  ],
+  "arxiv:sl_N[z,w]/(w^2) relative cohomology trace generators": [
+   {
+    "id": "arXiv:math/9801100",
+    "title": "Relative completions of linear groups over Z[t] and Z[t,t^{-1}]",
+    "published": "1998",
+    "abstract": "We compute the completion of the groups SL_n(Z[t]) and SL_n(Z[t,t^{-1}]) relative to the obvious homomorphisms to SL_n(Q); this is a generalization of the classical Malcev completion. We also make partial computations of the rational second cohomology of these groups. 13 pages"
+   },
+   {
+    "id": "arXiv:1507.06306",
+    "title": "The codimension-one cohomology of SL_n Z",
+    "published": "2015",
+    "abstract": "We prove that H^{d-1}(SL_n Z; Q) = 0, where d = n-choose-2 is the cohomological dimension of SL_n Z, and similarly for GL_n Z. We also prove analogous vanishing theorems for cohomology with coefficients in a rational representation of the algebraic group GL_n. These theorems are derived from a presentation of the Steinberg module for SL_n Z whose generators are integral apartment classes, generalizing Manin's presentation for the Steinberg module of SL_2 Z. This presentation was originally constructed by Bykovskii. We give a new topological proof of it. 26 pages. v2: final version, to appear in Geometry and Topology"
+   },
+   {
+    "id": "arXiv:2611.29713",
+    "title": "Lie Algebra Cohomology and Seiberg-Witten Theory",
+    "published": "2026",
+    "abstract": "We compute the algebra of perturbative holomorphic-topological local operators of pure $\\mathcal N=2$ gauge theory with gauge group $SU(2)$, proving a conjecture of the author: it is the Poisson vertex algebra generated by a Virasoro element $X$ of central charge zero and an odd primary $Y$ of weight three, subject only to $X^2=0$. Equivalently, we compute the relative Lie algebra cohomology $H^*(\\mathfrak{sl}_2[z,w]/(w^2),\\mathfrak{sl}_2)$ and the self-Ext groups of the unit in the coherent Satake category for $SL_2$ and $PGL_2$. The proof uses factorization on configuration spaces of points on the affine line, a depth argument, and two deformations of the coefficient algebra $\\mathbb C[z,w]/(w^2)$. 37 pages"
+   },
+   {
+    "id": "arXiv:2501.04357",
+    "title": "Generators of top cohomology",
+    "published": "2025",
+    "abstract": "Let $R$ be a commutative noetherian ring and $f: X \\to \\mathrm{Spec} R$ a proper smooth morphism, of relative dimension $n$. From Hartshorne, Residues and Duality, Springer, 1966, one knows that the trace map $\\mathrm{Tr}_f : \\mathrm{H}^n(X, ω_{X/R}) \\to R$ is an isomorphism when $f$ has geometrically connected fibres. We construct an exact sequence that generates $\\mathrm{Ext}_X^n(\\mathcal{O}_X, ω_{X/R}) = \\mathrm{H}^n(X, ω_{X/R})$ as an $R$-module in the following cases: (1) when $R$ is a DVR and $f$ has a section; (2) when $R=\\mathbb{Z}$ and $X$ is the Grassmannian $G_{2,m}$ for some $m \\geq 4$. This partially answers a question raised by Lipman. 17 pages"
+   },
+   {
+    "id": "arXiv:2402.08840",
+    "title": "On the cohomology of SL$_n(\\mathbb{Z})$",
+    "published": "2024",
+    "abstract": "Let St denote the Steinberg module of $SL_n(Q)$ tensored with Q. Let Sh denote the sharbly resolution of St. By Borel-Serre duality, $H^{n(n-1)/2-i}(SL_n(Z),Q)$ is isomorphic to $H_i(SL_n(Z),St)$. The latter is isomorphic to the homology of the $SL_n(Z)$-coinvariants of Sh. We produce nonzero classes in $H_i(SL_n(Z),St)$ for certain small $i$ in terms of sharbly cycles and cosharbly cocycles. 17 pages"
+   },
+   {
+    "id": "arXiv:1801.03887",
+    "title": "Words have bounded width in $SL(n,\\mathbb{Z})$",
+    "published": "2018",
+    "abstract": "We prove two results about width of words in $SL_n(\\mathbb{Z})$. The first is that, for every $n \\geq 3$, there is a constant $C(n)$ such that the width of any word in $SL_n(\\mathbb{Z})$ is less than $C(n)$. The second result is that, for any word $w$, if $n$ is big enough, the width of $w$ in $SL_n(\\mathbb{Z})$ is at most 87. preliminary version. Comments welcome; v2. incorporating referee's remarks"
+   },
+   {
+    "id": "arXiv:2402.14153",
+    "title": "Explicit sharbly cycles at the virtual cohomological dimension for SL_n(Z)",
+    "published": "2024",
+    "abstract": "Denote the virtual cohomological dimension of SL_n(Z) by t=n(n-1)/2. Let St denote the Steinberg module of SL_n(Q) tensored with Q. Let Sh_* denote the sharbly resolution of the Steinberg module St. By Borel-Serre duality, the one-dimensional Q-vector space H^0(SL_n(Z), Q) is isomorphic to H_t(SL_n(Z),St). We find an explicit generator of H_t(SL_n(Z),St) in terms of sharbly cycles and cosharbly cocycles. These methods may extend to other degrees of cohomology of SL_n(Z)."
+   },
+   {
+    "id": "arXiv:2201.00700",
+    "title": "Spaces of Generators for the $2 \\times 2$ Matrix Algebra",
+    "published": "2022",
+    "abstract": "This paper studies $B(r)$, the space of $r$-tuples of $2 \\times 2$ complex matrices that generate $\\operatorname{Mat}_{2 \\times 2}(\\mathbf C)$ as an algebra, considered up to change-of-basis. We show that $B(2)$ is homotopy equivalent to $S^1 \\times^{\\mathbf Z/2\\mathbf Z} S^2$. For $r&gt;2$, we determine the rational cohomology of $B(r)$ for degrees less than $4r-6$. As an application, we use the machinery of arXiv:2012.07900 to prove that for all natural numbers $d$, there exists a ring $R$ of Krull dimension $d$ and a degree-$2$ Azumaya algebra $A$ over $R$ that cannot be generated by fewer than $2\\lfloor d/4 \\rfloor + 2$ elements. 13 pages, 1 figure"
+   },
+   {
+    "id": "arXiv:2608.19829",
+    "title": "A Note on Topological Hochschild Homology Relative to $\\Sphere_{W(k)}[x_0,x_1,\\ldots,x_n]$",
+    "published": "2026",
+    "abstract": "We explain the relation between the relative topological Hochschild homology $\\THH(R/\\Sphere_{W(k)}[x_0,\\ldots,x_n])$ and the Nygaard-completed Frobenius-twisted relative prismatic cohomology $\\widehat{\\Prism}^{(1)}_{R/W(k)[x_0,\\ldots,x_n]^\\wedge}$, where $W(k)[x_0,x_1,\\ldots,x_n]\\rightarrow R$ is relatively quasiregular semiperfectoid. As an application, for $R=\\Z_p[x]/(px)$, we compute $π_*\\THH(R)^\\wedge_p$ by descent along $\\THH(R)^\\wedge_p\\rightarrow \\THH(R/\\Sphere_p[z,x])$, where $R$ is regarded as an $\\Einfty$-$\\Sphere_p[z,x]$-algebra via $\\Sphere_p[z,x]\\xrightarrow{z\\mapsto p,x\\mapsto x}\\Z_p[x]/(px)$. 28 pages"
+   },
+   {
+    "id": "arXiv:2306.02163",
+    "title": "Complex cobordism modulo $c_1$-spherical cobordism and related genera",
+    "published": "2023",
+    "abstract": "We prove that the ideal in complex cobordism ring $\\MU^*$ generated by the polynomial generators $S=(x_1, x_k, k\\geq 3)$ of $c_1$-spherical cobordism ring $W^*$, viewed as elements in $\\MU^*$ by forgetful map is prime. Using the Baas-Sullivan theory of cobordism with singularities we define a commutative complex oriented cohomology theory $\\MU^*_S(-)$, complex cobordism modulo $c_1$-spherical cobordism, with the coefficient ring $\\MU^*/S$. Then any $Σ\\subseteq S$ is also regular in $\\MU^*$ and therefore gives a multiplicative complex oriented cohomology theory $\\MU^*_Σ(-)$. The generators of $W^*[1/2]$ can be specified in such a way that for $Σ=(x_k, k\\geq 3)$ the corresponding cohomology is identical to the Abel cohomology, previously constructed in \\cite{BUSATO}. Another example corresponding to $Σ=(x_k, k\\geq 5)$ gives the coefficient ring of the universal Buchstaber formal group law after tensored by $\\mathbb{Z}[1/2]$, i.e., is identical to the scalar ring of the Krichever-Hoehn complex elliptic genus \\cite{KR}, \\cite{H}. 10 pages"
+   },
+   {
+    "id": "arXiv:1007.2390",
+    "title": "Bockstein Closed 2-Group Extensions and Cohomology of Quadratic Maps",
+    "published": "2010",
+    "abstract": "A central extension of the form $E: 0 \\to V \\to G \\to W \\to 0$, where $V$ and $W$ are elementary abelian 2-groups, is called Bockstein closed if the components $q_i \\in H^*(W, \\FF_2)$ of the extension class of $E$ generate an ideal which is closed under the Bockstein operator. In this paper, we study the cohomology ring of $G$ when $E$ is a Bockstein closed 2-power exact extension. The mod-2 cohomology ring of $G$ has a simple form and it is easy to calculate. The main result of the paper is the calculation of the Bocksteins of the generators of the mod-2 cohomology ring using an Eilenberg-Moore spectral sequence. We also find an interpretation of the second page of the Bockstein spectral sequence in terms of a new cohomology theory that we define for Bockstein closed quadratic maps $Q : W \\to V$ associated to the extensions $E$ of the above form. 31 pages. To appear in Journal of Algebra"
+   },
+   {
+    "id": "arXiv:2203.01697",
+    "title": "Stable cohomology of congruence subgroups",
+    "published": "2022",
+    "abstract": "We describe the $\\mathbb{F}_p$-cohomology of the congruence subgroups $SL_n(\\mathbb{Z}, p^m)$ in degrees $* &lt; p-1$, for all large enough $n$, establishing a formula proposed by F. Calegari. Along the way, we also establish a formula for the stable cohomology of $SL_n(\\mathbb{Z}/p)$ with certain twisted coefficients. 40 pages; v2 accepted version, to appear in Compositio Mathematica"
+   },
+   {
+    "id": "arXiv:1412.8148",
+    "title": "Characters of equivariant D-modules on Veronese cones",
+    "published": "2014",
+    "abstract": "For d &gt; 1, we consider the Veronese map of degree d on a complex vector space W , Ver_d : W -&gt; Sym^d W , w -&gt; w^d , and denote its image by Z. We describe the characters of the simple GL(W)-equivariant holonomic D-modules supported on Z. In the case when d is 2, we obtain a counterexample to a conjecture of Levasseur by exhibiting a GL(W)-equivariant D-module on the Capelli type representation Sym^2 W which contains no SL(W)-invariant sections. We also study the local cohomology modules H_Z^j(S), where S is the ring of polynomial functions on the vector space Sym^d W. We recover a result of Ogus showing that there is only one local cohomology module that is non-zero (namely in degree j = codim(Z)), and moreover we prove that it is a simple D-module and determine its character. minor changes, to appear in Trans. AMS"
+   },
+   {
+    "id": "arXiv:2210.12695",
+    "title": "Equivariant cohomology and depth",
+    "published": "2022",
+    "abstract": "Let $n \\geq 1$ be an integer, let $V=(\\mathbb{Z}/2\\mathbb{Z})^{n}$ and let $X$ be a $V$-CW-complex. If $X$ is a finite $CW$-complexe, the equivariant modulo $2$ cohomology of the $V$-CW-complexe $X$, denoted by $H_{V}^{*}(X, \\mathbb{F}_{2})$, is a finite type module over the modulo $2$ cohomology of the group $V$, denoted by $H^{*}(V, \\mathbb{F}_{2})$. Let $dth_{H^{*}V}H_{V}^{*}(X, \\mathbb{F}_{2})$ be the depth of the finite type $H^{*}(V, \\mathbb{F}_{2})$-module $H_{V}^{*}(X, \\mathbb{F}_{2})$ relatively to the augmentation ideal, $\\widetilde{H^{*}}(V, \\mathbb{F}_{2})$, of $H^*(V, \\mathbb{F}_{2})$. \\medskip\\\\ The aim of this paper is to prove the following result: \\medskip\\\\ {\\bf Theorem}: For every subgroup $W$ of $V$, we have: $dth_{H^{*}W}H_{W}^{*}(X, \\mathbb{F}_{2}) \\leq dth_{H^{*}V} H_{V}^{*}(X, \\mathbb{F}_{2}) $. 16 pages"
+   },
+   {
+    "id": "arXiv:1008.2351",
+    "title": "First and second cohomologies of grading-restricted vertex algebras",
+    "published": "2010",
+    "abstract": "Let $V$ be a grading-restricted vertex algebra and $W$ a $V$-module. We show that for any $m\\in \\mathbb{Z}_{+}$, the first cohomology $H^{1}_{m}(V, W)$ of $V$ with coefficients in $W$ introduced by the author is linearly isomorphic to the space of derivations from $V$ to $W$. In particular, $H^{1}_{m}(V, W)$ for $m\\in \\mathbb{N}$ are equal (and can be denoted using the same notation $H^{1}(V, W)$). We also show that the second cohomology $H^{2}_{\\frac{1}{2}}(V, W)$ of $V$ with coefficients in $W$ introduced by the author corresponds bijectively to the set of equivalence classes of square-zero extensions of $V$ by $W$. In the case that $W=V$, we show that the second cohomology $H^{2}_{\\frac{1}{2}}(V, V)$ corresponds bijectively to the set of equivalence classes of first order deformations of $V$. 24 pages. Final version to appear in Communications in Mathematical Physics"
+   },
+   {
+    "id": "arXiv:2209.14590",
+    "title": "The 3-rd unramified cohomology for norm one torus",
+    "published": "2022",
+    "abstract": "For an algebraic torus $S$, Blinstein and Merkurjev have given an estimate of $3$-th unramified cohomology $\\bar{H}^3_{nr}(F(S),\\mathbb Q/\\mathbb Z(2))$ obtained from a flasque resolution of $S$. Based on their work, for the norm one torus $W=R_{K/F}^{(1)}\\mathbb{G}_m$ with $K/F$ abelian, we compute the $3$-th unramified cohomology $\\bar{H}^3_{nr}(F(W),\\mathbb Q/\\mathbb Z(2))$."
+   },
+   {
+    "id": "arXiv:2205.11385",
+    "title": "Refined Bobtcheva-Messia Invariants of 4-Dimensional 2-Handlebodies",
+    "published": "2022",
+    "abstract": "In this paper we refine our recently constructed invariants of $4$-dimensional $2$-handlebodies up to $2$-deformations. More precisely, we define invariants of pairs of the form $(W,ω)$, where $W$ is a $4$-dimensional $2$-handlebody, $ω$ is a relative cohomology class in $H^2(W,\\partial W;G)$, and $G$ is an abelian group. The algebraic input required for this construction is a unimodular ribbon Hopf $G$-coalgebra. We study these refined invariants for the restricted quantum group $U = U_q \\mathfrak{sl}_2$ at a root of unity $q$ of even order, and for its braided extension $\\tilde{U} = \\tilde{U}_q \\mathfrak{sl}_2$, which fits in this framework for $G=\\mathbb{Z}/2\\mathbb{Z}$, and we relate them to our original invariant. We deduce decomposition formulas for the original invariants in terms of the refined ones, generalizing splittings of the Witten-Reshetikhin-Turaev invariants with respect to spin structures and cohomology classes. Moreover, we identify our non-refined invariant associated with the small quantum group $\\bar{U} = \\bar{U}_q \\mathfrak{sl}_2$ at a root of unity $q$ whose order is divisible by 4 with the refined one associated with the restricted quantum group $U$ for the"
+   },
+   {
+    "id": "arXiv:1802.01238",
+    "title": "Listening to the cohomology of graphs",
+    "published": "2018",
+    "abstract": "We prove that the spectrum of the Kirchhoff Laplacian H0 of a finite simple Barycentric refined graph and the spectrum of the connection Laplacian L of G determine each other: we prove that L-L^(-1) is similar to the Hodge Laplacian H of G which is in one dimensions the direct sum of the Kirchhoff Laplacian H0 and its 1-form analog H1. The spectrum of a single choice of H0,H1 or H alone determines the Betti numbers b0,b1 of G as well as the spectrum of the other matrices. It follows that b0 is the number of eigenvalues 1 of L and that b1 is the number of eigenvalues -1 of L. For a general abstract finite simplicial complex G, we express the matrix entries g(x,y) = w(x) w(y) X( St(x) cap St(y) ) of the inverse of L using stars St(x)= { z in G | x subset of z } of x and w(x)=(-1)^dim(x) and Euler characteristic X. One can see W+(x)=St(x) and W-(x)={ z in G | z subset x } as stable and unstable manifolds of a simplex x in G and g(x,y) =w(x) w(y) X(W+(x) cap W+(y)) as heteroclinic intersection numbers or curvatures and the identity L g=1 as a collection of Gauss-Bonnet formulas. The homoclinic energy w(x)=X(W+(x) cap W-(x)) by definition adds up to X(G). The matrix M(x,y)=w(x) w(y) X(W"
+   },
+   {
+    "id": "arXiv:0802.1564",
+    "title": "Representation theory of W-algebras, II: Ramond twisted representations",
+    "published": "2008",
+    "abstract": "We study the Ramond twisted representations of the affine W-algebra W^k(g,f) in the case that f admits a good even grading. We establish the vanishing and the almost irreducibility of the corresponding BRST cohomology. This confirms some of the recent conjectures of Kac and Wakimoto. In type A, our results give the characters of all irreducible ordinary Ramond twisted representations of W^k(sl_n,f) for all nilpotent elements f and all non-critical k, and prove the existence of modular invariant representations conjectured by Kac and Wakimoto. Fixed some errors"
+   },
+   {
+    "id": "arXiv:1311.5183",
+    "title": "Hecke Operators on Stable Cohomology",
+    "published": "2013",
+    "abstract": "We prove that the completed cohomology groups of SL_N(Z) in fixed degree stabilize as N goes to infinity. We also prove that the action of Hecke operators on stable cohomology is trivial, in a precisely defined sense."
+   },
+   {
+    "id": "arXiv:math/0504091",
+    "title": "Navigating in the Cayley graphs of SL_N(Z) and SL_N(F_p)",
+    "published": "2005",
+    "abstract": "We give a non-deterministic algorithm that expresses elements of SL_N(Z), for N &gt; 2, as words in a finite set of generators, with the length of these words at most a constant times the word metric. We show that the non-deterministic time-complexity of the subtractive version of Euclid's algorithm for finding the greatest common divisor of N &gt; 2 integers a_1,..., a_N is at most a constant times N log n where n := max {|a_1|,..., |a_N|}. This leads to an elementary proof that for N &gt; 2 the word metric in SL_N(Z) is biLipschitz equivalent to the logarithm of the matrix norm -- an instance of a theorem of Mozes, Lubotzky and Raghunathan. And we show constructively that there exists K&gt;0 such that for all N &gt; 2 and primes p, the diameter of the Cayley graph of SL_N(F_p) with respect to the generating set {e_{ij} \\mid i \\neq j} is at most K N^2 \\log p. 18 pages, no figures"
+   },
+   {
+    "id": "arXiv:q-alg/9508009",
+    "title": "Quantum W-algebras and Elliptic Algebras",
+    "published": "1995",
+    "abstract": "We define quantum W-algebras generalizing the results of Reshetikhin and the second author, and Shiraishi-Kubo-Awata-Odake. The quantum W-algebra associated to sl_N is an associative algebra depending on two parameters. For special values of parameters it becomes the ordinary W-algebra of sl_N, or the q-deformed classical W-algebra of sl_N. We construct free field realizations of the quantum W-algebras and the screening currents. We also point out some interesting elliptic structures arising in these algebras. In particular, we show that the screening currents satisfy elliptic analogues of the Drinfeld relations in U_q(n^). 26 pages, AMSLATEX"
+   },
+   {
+    "id": "arXiv:0812.4656",
+    "title": "Yangians and cohomology rings of Laumon spaces",
+    "published": "2008",
+    "abstract": "Laumon moduli spaces are certain smooth closures of the moduli spaces of maps from the projective line to the flag variety of $GL_n$. We construct the action of the Yangian of $sl_n$ in the cohomology of Laumon spaces by certain natural correspondences. We construct the action of the affine Yangian (two-parametric deformation of the universal enveloping algebra of the universal central extension of $sl_n[s^{\\pm1},t]$) in the cohomology of the affine version of Laumon spaces. We compute the matrix coefficients of the generators of the affine Yangian in the fixed point basis of cohomology. This basis is an affine analogue of the Gelfand-Tsetlin basis. The affine analogue of the Gelfand-Tsetlin algebra surjects onto the equivariant cohomology rings of the affine Laumon spaces. The cohomology ring of the moduli space $M_{n,d}$ of torsion free sheaves on the plane, of rank $n$ and second Chern class $d$, trivialized at infinity, is naturally embedded into the cohomology ring of certain affine Laumon space. It is the image of the center $Z$ of the Yangian of $gl_n$ naturally embedded into the affine Yangian. In particular, the first Chern class of the determinant line bundle on $M_{n,d}$"
+   },
+   {
+    "id": "arXiv:1001.2071",
+    "title": "Lie algebras and cohomology of congruence subgroups for SL_n(R)",
+    "published": "2010",
+    "abstract": "Let $R$ be a commutative ring that is free of rank $k$ as an abelian group, $p$ a prime, and $SL(n,R)$ the special linear group. We show that the Lie algebra associated to the filtration of $SL(n,R)$ by $p$-congruence subgroups is isomorphic to the tensor product $\\mathfrak{sl}_n(R\\otimes_{\\Z}\\Z/p)\\otimes_{\\F_p}t\\F_p[t]$, the Lie algebra of polynomials with zero constant term and coefficients $n\\times n$ traceless matrices with entries polynomials in $k$ variables over $\\F_p$. We use the Lie algebra structure along with the Lyndon-Hochschild-Serre spectral sequence to compute the $d^2$ homology differential for certain central extensions involving quotients of $p$-congruence subgroups. We also use the underlying group structure to obtain several homological results. For example, we compute the first homology group of the level $p$-congruence subgroup for $n\\geq3$. We show that the cohomology groups of the level $p^r$-congruence subgroup are not finitely generated for $n=2$ and $R=\\Z[t]$. Finally, we show that for $n=2$ and $R=\\Z[i]$, the Gaussian integers, the second cohomology group of the level $p^r$-congruence subgroup has dimension at least two as an $\\F_p$-vector space. 22 pag"
+   },
+   {
+    "id": "arXiv:1006.2516",
+    "title": "A cohomology theory of grading-restricted vertex algebras",
+    "published": "2010",
+    "abstract": "We introduce a cohomology theory of grading-restricted vertex algebras. To construct the {\\it correct} cohomologies, we consider linear maps from tensor powers of a grading-restricted vertex algebra to \"rational functions valued in the algebraic completion of a module for the algebra,\" instead of linear maps from tensor powers of the algebra to a module for the algebra. One subtle complication arising from such functions is that we have to carefully address the issue of convergence when we compose these linear maps with vertex operators. In particular, for each $n\\in \\mathbb{N}$, we have an inverse system $\\{H^{n}_{m}(V, W)\\}_{m\\in \\mathbb{Z}_{+}}$ of $n$-th cohomologies and an additional $n$-th cohomology $H_{\\infty}^{n}(V, W)$ of a grading-restricted vertex algebra $V$ with coefficients in a $V$-module $W$ such that $H_{\\infty}^{n}(V, W)$ is isomorphic to the inverse limit of the inverse system $\\{H^{n}_{m}(V, W)\\}_{m\\in \\mathbb{Z}_{+}}$. In the case of $n=2$, there is an additional second cohomology denoted by $H^{2}_{\\frac{1}{2}}(V, W)$ which will be shown in a sequel to the present paper to correspond to what we call square-zero extensions of $V$ and to first order deformation"
+   }
+  ],
+  "arxiv:Takiff current algebra cohomology differential generators": [
+   {
+    "id": "arXiv:2106.06014",
+    "title": "Bigraded differential algebra for vertex algebra complexes",
+    "published": "2021",
+    "abstract": "For an infinite chain bicomplex we show that the orthogonality and grading conditions provide it with the structure of a bigraded differential algebra with respect to a natural multiplication of several elements bicomplex spaces. Corresponding bigraded algebra commutation relations generate a sequence of non-vanishing cohomology invariants associated to vertex algebras. In particular, we apply this result to the bicomplex of grading-restricted vertex algebra cohomology endowed with a multiplication we introduce. We provide examples associated to various choices of vertex algebra bicomplex subspaces. The generators and commutation relations of the bigraded differential algebra form a continual Lie algebra with the root space provided by a grading-restricted vertex algebra. arXiv admin note: substantial text overlap with arXiv:2012.07343, arXiv:2012.05904; text overlap with arXiv:1006.2516 by other authors"
+   },
+   {
+    "id": "arXiv:2004.02515",
+    "title": "Casimir elements and Sugawara operators for Takiff algebras",
+    "published": "2020",
+    "abstract": "For every simple Lie algebra $\\mathfrak{g}$ we consider the associated Takiff algebra $\\mathfrak{g}^{}_{\\ell}$ defined as the truncated polynomial current Lie algebra with coefficients in $\\mathfrak{g}$. We use a matrix presentation of $\\mathfrak{g}^{}_{\\ell}$ to give a uniform construction of algebraically independent generators of the center of the universal enveloping algebra ${\\rm U}(\\mathfrak{g}^{}_{\\ell})$. A similar matrix presentation for the affine Kac--Moody algebra $\\widehat{\\mathfrak{g}}^{}_{\\ell}$ is then used to prove an analogue of the Feigin--Frenkel theorem describing the center of the corresponding affine vertex algebra at the critical level. The proof relies on an explicit construction of a complete set of Segal--Sugawara vectors for the Lie algebra $\\mathfrak{g}^{}_{\\ell}$. 16 pages, minor changes"
+   },
+   {
+    "id": "arXiv:2403.07521",
+    "title": "Cohomologies and deformations of differential algebra morphisms",
+    "published": "2024",
+    "abstract": "This paper studies the formal deformations of differential algebra morphisms. As a consequence, we develop a cohomology theory of differential algebra morphisms to interpret the lower degree cohomology groups as formal deformations. Then, we prove the Cohomology Comparison Theorem of differential algebra morphisms, i.e., the cohomology of a morphism of differential algebras is isomorphic to the cohomology of an auxiliary differential algebra. Finally, we can give a minimal model for morphism of differential algebras with weight=0."
+   },
+   {
+    "id": "arXiv:1007.3118",
+    "title": "Equivariant cohomology and current algebras",
+    "published": "2010",
+    "abstract": "Let M be a manifold and g a Lie algebra acting on M. Differential forms Omega(M) carry a natural action of Lie derivatives L(x) and contractions I(x) of fundamental vector fields for x \\in g. Contractions (anti-) commute with each other, [I(x), I(y)]=0. Together with the de Rham differential, they satisfy the Cartan's magic formula [d, I(x)]=L(x). In this paper, we define a differential graded Lie algebra Dg, where instead of commuting with each other, contractions form a free Lie superalgebra. It turns out that central extensions of Dg are classified (under certain assumptions) by invariant homogeneous polynomials p on g. This construction gives a natural framework for the theory of twisted equivariant cohomology and a new interpretation of Mickelsson-Faddeev-Shatashvili cocycles of higher dimensional current algebras. As a topological application, we consider principal G-bundles (with G a Lie group integrating g), and for every homogeneous polynomial p on g we define a lifting problem with the only obstruction the corresponding Chern-Weil class cw(p). 33 pages; v2-substantially extended"
+   },
+   {
+    "id": "arXiv:2101.10939",
+    "title": "Classical and variational Poisson cohomology",
+    "published": "2021",
+    "abstract": "We prove that, for a Poisson vertex algebra V, the canonical injective homomorphism of the variational cohomology of V to its classical cohomology is an isomorphism, provided that V, viewed as a differential algebra, is an algebra of differential polynomials in finitely many differential variables. This theorem is one of the key ingredients in the computation of vertex algebra cohomology. For its proof, we introduce the sesquilinear Hochschild and Harrison cohomology complexes and prove a vanishing theorem for the symmetric sesquilinear Harrison cohomology of the algebra of differential polynomials in finitely many differential variables. 33 pages"
+   },
+   {
+    "id": "arXiv:0712.0922",
+    "title": "Transgression and Clifford algebras",
+    "published": "2007",
+    "abstract": "Let $W$ be a differential (not necessarily commutative) algebra which carries a free action of a polynomial algebra $SP$ with homogeneous generators $p_1, &gt;..., p_r$. We show that for $W$ acyclic, the cohomology of the quotient $H(W/)$ is isomorphic to a Clifford algebra $\\text{Cl}(P,B)$, where the (possibly degenerate) bilinear form $B$ depends on $W$. This observation is an analogue of an old result of Borel in a non-commutative context. As an application, we study the case of $W$ given by the quantized Weil algebra $\\qWg = \\Ug \\otimes \\Clg$ for $\\Lieg$ a reductive Lie algebra. The resulting cohomology of the canonical Weil differential gives a Clifford algebra, but the bilinear form vanishes on the space of primitive invariants of the semi-simple part. As an application, we consider the deformed Weil differential (following Freed, Hopkins and Teleman). 19 pages"
+   },
+   {
+    "id": "arXiv:2301.09827",
+    "title": "On multiplicative spectral sequences for nerves and the free loop spaces",
+    "published": "2023",
+    "abstract": "We construct a multiplicative spectral sequence converging to the cohomology algebra of the diagonal complex of a bisimplicial set with coefficients in a field. The construction provides a spectral sequence converging to the cohomology algebra of the classifying space of a topological category. By applying the machinery to a Borel construction, we determine explicitly the mod $p$ cohomology algebra of the free loop space of the real projective space for each odd prime $p$. This is highlighted as an important computational example of such a spectral sequence. Moreover, we try to represent generators in the singular de Rham cohomology algebra of the diffeological free loop space of a non-simply connected manifold $M$ with differential forms on the universal cover of $M$ via Chen's iterated integral map. 29 pages"
+   },
+   {
+    "id": "arXiv:2501.04357",
+    "title": "Generators of top cohomology",
+    "published": "2025",
+    "abstract": "Let $R$ be a commutative noetherian ring and $f: X \\to \\mathrm{Spec} R$ a proper smooth morphism, of relative dimension $n$. From Hartshorne, Residues and Duality, Springer, 1966, one knows that the trace map $\\mathrm{Tr}_f : \\mathrm{H}^n(X, ω_{X/R}) \\to R$ is an isomorphism when $f$ has geometrically connected fibres. We construct an exact sequence that generates $\\mathrm{Ext}_X^n(\\mathcal{O}_X, ω_{X/R}) = \\mathrm{H}^n(X, ω_{X/R})$ as an $R$-module in the following cases: (1) when $R$ is a DVR and $f$ has a section; (2) when $R=\\mathbb{Z}$ and $X$ is the Grassmannian $G_{2,m}$ for some $m \\geq 4$. This partially answers a question raised by Lipman. 17 pages"
+   },
+   {
+    "id": "arXiv:1907.06934",
+    "title": "Poisson vertex algebra cohomology and differential Harrison cohomology",
+    "published": "2019",
+    "abstract": "We construct a canonical map from the Poisson vertex algebra cohomology complex to the differential Harrison cohomology complex, which restricts to an isomorphism on the top degree. This is an important step in the computation of Poisson vertex algebra and vertex algebra cohomologies. 23 pages"
+   },
+   {
+    "id": "arXiv:hep-th/9407152",
+    "title": "Superconformal current algebras and topological field theories",
+    "published": "1994",
+    "abstract": "Topological conformal field theories based on superconformal current algebras are constructed. The models thus obtained are the supersymmetric version of the $G/G$ coset theories. Their topological conformal algebra is generated by operators of dimensions $1$, $2$ and $3$ and can be regarded as an extension of the twisted $N=2$ superconformal algebra. These models possess an extended supersymmetry whose generators are exact in the topological BRST cohomology. 16 pages, phyzzx, US-FT-11/94"
+   },
+   {
+    "id": "arXiv:0911.2118",
+    "title": "Supersymmetry algebra cohomology I: Definition and general structure",
+    "published": "2009",
+    "abstract": "The paper concerns standard supersymmetry algebras in diverse dimensions, involving bosonic translational generators and fermionic supersymmetry generators. A cohomology related to these supersymmetry algebras, termed supersymmetry algebra cohomology, and corresponding \"primitive elements\" are defined by means of a BRST-type coboundary operator. A method to systematically compute this cohomology is outlined and illustrated by simple examples. v5: matches published version; 3 refs., section 5.5 and remarks/comments in sections 1, 2.8, 3 and 7 added; minor editorial improvements and change of title"
+   },
+   {
+    "id": "arXiv:1806.09661",
+    "title": "A combinatorial identity for the Jacobian of $t$-shifted invariants",
+    "published": "2018",
+    "abstract": "Let $\\mathfrak g$ be a simple Lie algebra. There are classical formulas for the Jacobians of the generating invariants of the Weyl group of $\\mathfrak g$ and of the images under the Harich-Chandra projection of the generators of $ZU(\\mathfrak g)$. We present a modification of these formulas related to Takiff Lie algebras."
+   },
+   {
+    "id": "arXiv:2407.21175",
+    "title": "The cohomology of the nilCoxeter algebra",
+    "published": "2024",
+    "abstract": "The nilCoxeter algebra $\\mathcal{N}S_n$ of the symmetric group $S_n$ is the algebra over $\\mathbb{Z}$ with generators $Y_i$ ($1\\leqslant i\\leqslant n-1$), satisfying the braid relations $Y_iY_{i+1}Y_i=Y_{i+1}Y_iY_{i+1}$, $Y_iY_j=Y_jY_i$ ($|j-i|\\geqslant 2$), together with the relations $Y_i^2=0$. We describe an explicit presentation for the cohomology ring $Z\\cong\\mathsf{Ext}^*_{\\mathcal{N}S_n}(\\mathbb{Z},\\mathbb{Z})$, with $n-i$ new generators in degree $i$ for $0&lt; i 24 pages"
+   },
+   {
+    "id": "arXiv:1106.2361",
+    "title": "Chern classes and generators",
+    "published": "2011",
+    "abstract": "We give a simple proof for the fact that algebra generators of the mod 2 cohomology of classifying spaces of exceptional Lie groups are given by Chern classes and Stiefel-Whitney classes of certain representations. 5 pages"
+   },
+   {
+    "id": "arXiv:math/0501117",
+    "title": "The Cohomology Algebra of the Semi-infinite Weil Complex",
+    "published": "2005",
+    "abstract": "In 1993, Lian-Zuckerman constructed two cohomology operations on the BRST complex of a conformal vertex algebra with central charge 26. They gave explicit generators and relations for the cohomology algebra equipped with these operations in the case of the c=1 model. In this paper, we describe another such example, namely, the semi-infinite Weil complex of the Virasoro algebra. The semi-infinite Weil complex of a tame Z-graded Lie algebra was defined in 1991 by Feigin-Frenkel, and they computed the linear structure of its cohomology in the case of the Virasoro algebra. We build on this result by giving an explicit generator for each non-zero cohomology class, and describing all algebraic relations in the sense of Lian-Zuckerman, among these generators. Minor editorial changes, references added"
+   },
+   {
+    "id": "arXiv:2012.07343",
+    "title": "The simplest cohomological invariants for vertex algebras",
+    "published": "2020",
+    "abstract": "For the double complex structure of grading-restricted vertex algebra cohomology defined in \\cite{Huang}, we introduce a multiplication of elements of double complex spaces. We show that the orthogonality and bi-grading conditions applied on double complex spaces, provide in relation among mappings and actions of co-boundary operators. Thus, we endow the double complex spaces with structure of bi-graded differential algebra. We then introduce the simples cohomology classes for a grading-restricted vertex algebra, and show their independence on the choice of mappings from double complex spaces. We prove that its cohomology class does not depend on mappings representing of the double complex spaces. Finally, we show that the orthogonality relations together with the bi-grading condition bring about generators and commutation relations for a continual Lie algebra. arXiv admin note: substantial text overlap with arXiv:2012.05904"
+   },
+   {
+    "id": "arXiv:2006.01218",
+    "title": "Lie-Rinehart and Hochschild cohomology for algebras of differential operators",
+    "published": "2020",
+    "abstract": "Let $(S,L)$ be a Lie-Rinehart algebra such that $L$ is $S$-projective and let $U$ be its universal enveloping algebra. In this paper we present a spectral sequence which converges to the Hochschild cohomology of $U$ with values on a $U$-bimodule $M$ and whose second page involves the Lie-Rinehart cohomology of the algebra and the Hochschild cohomology of $S$ with values on $M$. After giving a convenient description of the involved algebraic structures we use the spectral sequence to compute explicitly the Hochschild cohomology of the algebra of differential operators tangent to a central arrangement of three lines."
+   },
+   {
+    "id": "arXiv:math/9201255",
+    "title": "A cohomology for vector valued differential forms",
+    "published": "1992",
+    "abstract": "A rather simple natural outer derivation of the graded Lie algebra of all vector valued differential forms with the Frölicher-Nijenhuis bracket turns out to be a differential and gives rise to a cohomology of the manifold, which is functorial under local diffeomorphisms. This cohomology is determined as the direct product of the de Rham cohomology space and the graded Lie algebra of \"traceless\" vector valued differential forms, equipped with a new natural differential concomitant as graded Lie bracket. We find two graded Lie algebra structures on the space of differential forms. Some consequences and related results are also discussed."
+   },
+   {
+    "id": "arXiv:2103.13049",
+    "title": "Poisson cohomology of plane Poisson structures with isolated singularities revisited",
+    "published": "2021",
+    "abstract": "Continuing a work of Ph.~Monnier, we determine the Gerstenhaber algebra structure over the Poisson cohomology groups for a large class of Poisson structures with isolated singularities over the plane. It reveals that there exists a GAGA type phenomenon. We give an explicit description via generators and relations for the case of simple singularities."
+   },
+   {
+    "id": "arXiv:1405.5155",
+    "title": "BV-differential on Hochschild cohomology of Frobenius algebras",
+    "published": "2014",
+    "abstract": "For a finite-dimensional Frobenius $k$-algebra $R$ with the Nakayama automorphism $ν$ we define an algebra ${\\rm HH}^*(R)^{ν\\uparrow}$. If the order of $ν$ is not divisible by the characteristic of $k$, this algebra is isomorphic to the Hochschild cohomology algebra of $R$.. We prove that this algebra is a BV-algebra. We use this fact to calculate the Gerstenhaber algebra structure and BV-structure on the Hochschild cohomology algebras of a family of self-injective algebras of tree type $D_n$. 17 pages"
+   },
+   {
+    "id": "arXiv:2409.04861",
+    "title": "Secondary cohomology operations and the loop space cohomology",
+    "published": "2024",
+    "abstract": "Motivated by the loop space cohomology we construct the secondary operations on the cohomology $H^*(X; \\mathbb{Z}_p)$ to be a Hopf algebra for a simply connected space $X.$ The loop space cohomology ring $H^*(ΩX; \\mathbb{Z}_p)$ is calculated in terms of generators and relations. This answers to A. Borel's decomposition of a Hopf algebra into a tensor product of the monogenic ones in which the heights of generators are determined by means of the action of the primary and secondary cohomology operations on $H^*(X;\\mathbb{Z}_p).$ An application for calculating of the loop space cohomology of the exceptional group $F_4$ is given. 22 pages, Theorems 1-3, Propositions 1-4 and typos are corrected"
+   },
+   {
+    "id": "arXiv:2004.01055",
+    "title": "Lie Algebra Fermions",
+    "published": "2020",
+    "abstract": "We define a supersymmetric quantum mechanics of fermions that take values in a simple Lie algebra. We summarize what is known about the spectrum and eigenspaces of the Laplacian which corresponds to the Koszul differential d. Firstly, we concentrate on the zero eigenvalue eigenspace which coincides with the Lie algebra cohomology. We provide physical insight into useful tools to compute the cohomology, namely Morse theory and the Hochschild-Serre spectral sequence. We list explicit generators for the Lie algebra cohomology ring. Secondly, we concentrate on the eigenspaces of the supersymmetric quantum mechanics with maximal eigenvalue at given fermion number. These eigenspaces have an explicit description in terms of abelian ideals of a Borel subalgebra of the simple Lie algebra. We also introduce a model of Lie algebra valued fermions in two dimensions, where the spaces of maximal eigenvalue acquire a cohomological interpretation. Our work provides physical interpretations of results by mathematicians, and simplifies the proof of a few theorems. Moreover, we recall that these mathematical results play a role in pure supersymmetric gauge theory in four dimensions, and observe that "
+   },
+   {
+    "id": "arXiv:0711.1951",
+    "title": "Cohomology algebra of plane curves, weak combinatorial type, and formality",
+    "published": "2007",
+    "abstract": "We determine an explicit presentation by generators and relations of the cohomology algebra $H^*(\\mathbb P^2\\setminus C,\\mathbb C)$ of the complement to an algebraic curve $C$ in the complex projective plane $\\mathbb P^2$, via the study of log-resolution logarithmic forms on $\\mathbb P^2$. As a first consequence, we derive that $H^*(\\mathbb P^2\\setminus C,\\mathbb C)$ depends only on the following finite pieces of data: the number of irreducible components of $C$ together with their degrees and genera, the number of local branches of each component at each singular point, and the intersection numbers of every two distinct local branches at each singular point of $C$. This finite set of data is referred to as the weak combinatorial type of $C$. A further corollary is that the twisted cohomology jumping loci of $H^*(\\mathbb P^2\\setminus C,\\mathbb C)$ containing the trivial character also depend on the weak combinatorial type of $C$. Finally, the explicit construction of the generators and relations allows us to prove that complements of plane projective curves are formal spaces in the sense of Sullivan. 24 pages, 4 figures. To appear in Transactions of the American Mathematical Societ"
+   },
+   {
+    "id": "arXiv:1404.2032",
+    "title": "On Hochschild cohomology of a self-injective special biserial algebra obtained by a circular quiver with double arrows",
+    "published": "2014",
+    "abstract": "We calculate the dimensions of the Hochschild cohomology groups of a self-injective special biserial algebra $Λ_{s}$ obtained by a circular quiver with double arrows. Moreover, we give a presentation of the Hochschild cohomology ring modulo nilpotence of $Λ_{s}$ by generators and relations. This result shows that the Hochschild cohomology ring modulo nilpotence of $Λ_{s}$ is finitely generated as an algebra."
+   },
+   {
+    "id": "arXiv:2207.13535",
+    "title": "On the van Est analogy in Hopf cyclic cohomology",
+    "published": "2022",
+    "abstract": "We present results relating the Hopf cyclic cohomology of the Hopf algebra of moving frames with that of the DG Hopf algebra of moving coframes, analogous to the van Est isomorphism between Lie algebra cohomology and continuous group cohomology. 17 pages"
+   }
+  ],
+  "arxiv:sl_n currents dual numbers primitive trace cocycles": [
+   {
+    "id": "arXiv:2402.08840",
+    "title": "On the cohomology of SL$_n(\\mathbb{Z})$",
+    "published": "2024",
+    "abstract": "Let St denote the Steinberg module of $SL_n(Q)$ tensored with Q. Let Sh denote the sharbly resolution of St. By Borel-Serre duality, $H^{n(n-1)/2-i}(SL_n(Z),Q)$ is isomorphic to $H_i(SL_n(Z),St)$. The latter is isomorphic to the homology of the $SL_n(Z)$-coinvariants of Sh. We produce nonzero classes in $H_i(SL_n(Z),St)$ for certain small $i$ in terms of sharbly cycles and cosharbly cocycles. 17 pages"
+   },
+   {
+    "id": "arXiv:2402.14153",
+    "title": "Explicit sharbly cycles at the virtual cohomological dimension for SL_n(Z)",
+    "published": "2024",
+    "abstract": "Denote the virtual cohomological dimension of SL_n(Z) by t=n(n-1)/2. Let St denote the Steinberg module of SL_n(Q) tensored with Q. Let Sh_* denote the sharbly resolution of the Steinberg module St. By Borel-Serre duality, the one-dimensional Q-vector space H^0(SL_n(Z), Q) is isomorphic to H_t(SL_n(Z),St). We find an explicit generator of H_t(SL_n(Z),St) in terms of sharbly cycles and cosharbly cocycles. These methods may extend to other degrees of cohomology of SL_n(Z)."
+   },
+   {
+    "id": "arXiv:hep-th/9709016",
+    "title": "Free boson representation of DY_{\\hbar}(gl_N)_k",
+    "published": "1997",
+    "abstract": "We construct a realization of the Yangian double DY_\\hbar(gl_N) and DY_\\hbar(sl_N) of an arbitrary level k in terms of free boson fields with a continuous parameter. In the \\hbar \\to 0 limit this realization becomes the Wakimoto realization of kac-Moody algebra gl_N and sl_N, respectively. The vertex operators and the screening currents are also constructed with the same spirits; the screening currents commute with DY_\\hbar(sl_N) modulo total difference. 19pages, Latex, no figures"
+   },
+   {
+    "id": "arXiv:1308.0744",
+    "title": "Arithmetic differential equations on $GL_n$, II: arithmetic Lie theory",
+    "published": "2013",
+    "abstract": "Motivated by the search of a concept of linearity in the theory of arithmetic differential equations we introduce here an arithmetic analogue of Lie algebras and a concept of skew arithmetic differential cocycles. We will then construct such skew cocycles, based on certain remarkable lifts of Frobenius for the classical groups $GL_n, SL_n, SO_n, Sp_{n}$. The theory for $GL_n$, especially on the Galois side, will be further developed in a sequel to this paper."
+   },
+   {
+    "id": "arXiv:0812.1147",
+    "title": "The elliptic quantum algebra $U_{q,p}(\\hat{sl_N})$ and its vertex operators",
+    "published": "2008",
+    "abstract": "We construct a realization of the elliptic quantum algebra $U_{q,p}(\\hat{sl_N})$ for any given level $k$ in terms of free boson fields and their twisted partners. It can be considered as the elliptic deformation of the Wakimoto realization of the quantum affine algebra $U_{q}(\\hat{sl_N})$. We also construct a family of screening currents, which commute with the currents of $U_{q,p}(\\hat{sl_N})$ up to total q-differences. And we give explicit twisted expressions for the type $I$ and the type $II$ vertex operators of $U_{q,p}(\\hat{sl_N})$ by twisting the known results of the type $I$ vertex operators of the quantum affine algebra $U_{q}(\\hat{sl_N})$ and the new results of the type $II$ vertex operators of $U_{q}(\\hat{sl_N})$ we obtained in this paper. 28 pages"
+   },
+   {
+    "id": "arXiv:q-alg/9508009",
+    "title": "Quantum W-algebras and Elliptic Algebras",
+    "published": "1995",
+    "abstract": "We define quantum W-algebras generalizing the results of Reshetikhin and the second author, and Shiraishi-Kubo-Awata-Odake. The quantum W-algebra associated to sl_N is an associative algebra depending on two parameters. For special values of parameters it becomes the ordinary W-algebra of sl_N, or the q-deformed classical W-algebra of sl_N. We construct free field realizations of the quantum W-algebras and the screening currents. We also point out some interesting elliptic structures arising in these algebras. In particular, we show that the screening currents satisfy elliptic analogues of the Drinfeld relations in U_q(n^). 26 pages, AMSLATEX"
+   },
+   {
+    "id": "arXiv:2002.01930",
+    "title": "On the computation of intersection numbers for twisted cocycles",
+    "published": "2020",
+    "abstract": "Intersection numbers of twisted cocycles arise in mathematics in the field of algebraic geometry. Quite recently, they appeared in physics: Intersection numbers of twisted cocycles define a scalar product on the vector space of Feynman integrals. With this application, the practical and efficient computation of intersection numbers of twisted cocycles becomes a topic of interest. An existing algorithm for the computation of intersection numbers of twisted cocycles requires in intermediate steps the introduction of algebraic extensions (for example square roots), although the final result may be expressed without algebraic extensions. In this article I present an improvement of this algorithm, which avoids algebraic extensions. 36 pages, v2: version to be published"
+   },
+   {
+    "id": "arXiv:hep-th/9305146",
+    "title": "Free Boson Realization of $U_q(\\widehat{sl_N})$",
+    "published": "1993",
+    "abstract": "We construct a realization of the quantum affine algebra $U_q(\\widehat{sl_N})$ of an arbitrary level $k$ in terms of free boson fields. In the $q\\!\\rightarrow\\! 1$ limit this realization becomes the Wakimoto realization of $\\widehat{sl_N}$. The screening currents and the vertex operators(primary fields) are also constructed; the former commutes with $U_q(\\widehat{sl_N})$ modulo total difference, and the latter creates the $U_q(\\widehat{sl_N})$ highest weight state from the vacuum state of the boson Fock space. 24 pages, LaTeX, RIMS-924, YITP/K-1018"
+   },
+   {
+    "id": "arXiv:physics/9706006",
+    "title": "Invariant tensors for simple groups",
+    "published": "1997",
+    "abstract": "The forms of the invariant primitive tensors for the simple Lie algebras A_l, B_l, C_l and D_l are investigated. A new family of symmetric invariant tensors is introduced using the non-trivial cocycles for the Lie algebra cohomology. For the A_l algebra it is explicitly shown that the generic forms of these tensors become zero except for the l primitive ones and that they give rise to the l primitive Casimir operators. Some recurrence and duality relations are given for the Lie algebra cocycles. Tables for the 3- and 5-cocycles for su(3) and su(4) are also provided. Finally, new relations involving the d and f su(n) tensors are given. Latex file. 34 pages. (Trivial) misprints corrected. To appear in Nucl. Phys. B"
+   },
+   {
+    "id": "arXiv:hep-th/9411068",
+    "title": "Trace Anomalies and Cocycles of Weyl and Diffeomorphisms Groups",
+    "published": "1994",
+    "abstract": "The general structure of trace anomaly, suggested recently by Deser and Shwimmer, is argued to be the consequence of the Wess-Zumino consistency condition. The response of partition function on a finite Weyl transformation, which is connected with the cocycles of the Weyl group in $d=2k$ dimensions is considered, and explicit answers for $d=4,6$ are obtained. Particularly, it is shown, that addition of the special combination of the local counterterms leads to the simple form of that cocycle, quadratic over Weyl field $σ$, i.e. the form, similar to the two-dimensional Lioville action. This form also establishes the connection of the cocycles with conformal-invariant operators of order $d$ and zero weight. Beside that, the general rule for transformation of that cocycles into the cocycles of diffeomorphisms group is presented. 14 pages"
+   },
+   {
+    "id": "arXiv:1412.4565",
+    "title": "Some differential properties of $GL_n(\\mathbb{R})$ with the trace metric",
+    "published": "2014",
+    "abstract": "In this note we consider some properties of $GL_n(\\mathbb{R})$ with the Semi-Riemannian structure induced by the trace metric $g$. In particular we study geodesics and curvature tensors. Moreover we prove that $GL_n$ has a suitable foliation, whose leaves are isometric to $(SL_n(\\mathbb{R}), g)$, while its component of matrices with positive determinant is isometric to the Semi-Riemannian product manifold $SL_n \\times \\mathbb{R}$."
+   },
+   {
+    "id": "arXiv:0909.5418",
+    "title": "Cohomology and Hodge Theory on Symplectic Manifolds: I",
+    "published": "2009",
+    "abstract": "We introduce new finite-dimensional cohomologies on symplectic manifolds. Each exhibits Lefschetz decomposition and contains a unique harmonic representative within each class. Associated with each cohomology is a primitive cohomology defined purely on the space of primitive forms. We identify the dual currents of lagrangians and more generally coisotropic submanifolds with elements of a primitive cohomology, which dualizes to a homology on coisotropic chains. 41 pages; published version"
+   },
+   {
+    "id": "arXiv:2504.12294",
+    "title": "Boundary Currents of Hitchin Components",
+    "published": "2025",
+    "abstract": "The space of Hitchin representations of the fundamental group of a closed surface $S$ into $\\text{SL}_n\\mathbb{R}$ embeds naturally in the space of projective oriented geodesic currents on $S$. We find that currents in the boundary have combinatorial restrictions on self-intersection which depend on $n$. We define a notion of dual space to an oriented geodesic current, and show that the dual space of a discrete boundary current of the $\\text{SL}_n\\mathbb{R}$ Hitchin component is a polyhedral complex of dimension at most $n-1$. For endpoints of cubic differential rays in the $\\text{SL}_3\\mathbb{R}$ Hitchin component, the dual space is the universal cover of $S$, equipped with an asymmetric Finsler metric which records growth rates of trace functions. 60 pages, 20 figures"
+   },
+   {
+    "id": "arXiv:2305.09375",
+    "title": "Addendum: Weyl cocycles, (Class.Quantum Grav. 3 (1986) 635)",
+    "published": "2023",
+    "abstract": "Weyl 0- and 1-cocycles of canonical dimension 6 in six dimensions, which were computed earlier in ref.\\cite{bonorabregolapasti1986}, are recalculated from scratch. The analysis yields five Weyl invariants (0-cocycles), instead of four, and the same four non-trivial 1-cocycles (possible trace anomalies), like in that reference (up to the correction of one typo) 8 pages"
+   },
+   {
+    "id": "arXiv:1509.00112",
+    "title": "Quantum K-theoretic geometric Satake",
+    "published": "2015",
+    "abstract": "The geometric Satake correspondence gives an equivalence of categories between the representations of a semisimple group $ G $ and the spherical perverse sheaves on the affine Grassmannian $Gr$ of its Langlands dual group. Bezrukavnikov-Finkelberg developed a derived version of this equivalence which relates the derived category of $ G^\\vee$-equivariant constructible sheaves on $ Gr $ with the category of $G$-equivariant ${\\mathcal O}(\\mathfrak g)$-modules. In this paper, we develop a K-theoretic version of the derived geometric Satake which involves the quantum group $ U_q \\mathfrak g $. We define a convolution category $ KConv(Gr) $ whose morphism spaces are given by the $ G^\\vee \\times \\mathbb C^\\times $-equivariant algebraic K-theory of certain fibre products. We conjecture that $KConv(Gr)$ is equivalent to a full subcategory of the category of $ U_q \\mathfrak g $-equivariant $ \\mathcal O_q(G) $-modules. We prove this conjecture when $G = SL_n$. A key tool in our proof is the $SL_n$ spider, which is a combinatorial description of the category of $U_q \\mathfrak{sl}_n$ representations. By applying horizontal trace, we show that the annular $SL_n$ spider describes the category of "
+   },
+   {
+    "id": "arXiv:1604.01391",
+    "title": "Poisson Centralizer of the Trace",
+    "published": "2016",
+    "abstract": "The Poisson centralizer of the trace element is determined in the coordinate ring of SL_n endowed with the Poisson structure obtained as the semiclassical limit of its quantized coordinate ring. It turns out that this maximal Poisson-commutative subalgebra coincides with the subalgebra of invariants with respect to the adjoint action."
+   },
+   {
+    "id": "arXiv:0904.0787",
+    "title": "Weyl submodules in restrictions of simple modules",
+    "published": "2009",
+    "abstract": "Let F be an algebraically closed field of characteristic p&gt;0. Suppose that SL_{n-1}(F) is naturally embedded into SL_n(F) (either in the top left corner or in the bottom right corner). We prove that certain Weyl modules over SL_{n-1}(F) can be embedded into the restriction L(ω)\\downarrow_{SL_{n-1}(F)}, where L(ω) is a simple SL_n(F)-module. This allows us to construct new primitive vectors in L(ω)\\downarrow_{\\SL_{n-1}(F)} from any primitive vectors in the corresponding Weyl modules. Some examples are given to show that this result actually works."
+   },
+   {
+    "id": "arXiv:1905.11083",
+    "title": "Kissing numbers of closed hyperbolic manifolds",
+    "published": "2019",
+    "abstract": "We prove an upper bound for the number of shortest closed geodesics in a closed hyperbolic manifold of any dimension in terms of its volume and systole, generalizing a theorem of Parlier for surfaces. We also obtain bounds on the number of primitive closed geodesics with length in a given interval that are uniform for all closed hyperbolic manifolds with bounded geometry. The proofs rely on the Selberg trace formula. 16 pages"
+   },
+   {
+    "id": "arXiv:hep-th/9310147",
+    "title": "Currents on Grassmann algebras",
+    "published": "1993",
+    "abstract": "We define currents on a Grassmann algebra $Gr(N)$ with $N$ generators as distributions on its exterior algebra (using the symmetric wedge product). We interpret the currents in terms of ${\\Z}_2$-graded Hochschild cohomology and closed currents in terms of cyclic cocycles (they are particular multilinear forms on $Gr(N)$). An explicit construction of the vector space of closed currents of degree $p$ on $Gr(N)$ is given by using Berezin integration. 20 pages, CPT-93/P.2935 and ENSLAPP-440/93"
+   },
+   {
+    "id": "arXiv:2207.13411",
+    "title": "On Perrot's index cocycles",
+    "published": "2022",
+    "abstract": "We shall present a simplified version of a construction due to Denis Perrot that recovers the Todd class of the complexified tangent bundle from a JLO-type cyclic cocycle. The construction takes place within an algebraic framework, rather than the customary functional-analytic framework for the JLO theory. The series expansion for the exponential function is used in place of the heat kernel from the functional-analytic theory; the Dirac operator chosen is far from elliptic; and a remarkable new trace discovered by Perrot replaces the operator trace. In its full form Perrot's theory constitutes a wholly new approach to index theory. The account presented here covers most but not all of this approach."
+   },
+   {
+    "id": "arXiv:2610.12590",
+    "title": "LInearity of Tubular Groups",
+    "published": "2026",
+    "abstract": "We prove that a tubular group is linear if and only if it is residually finite, equivalently virtually primitive. Every such group embeds in $\\SL_n(\\Z[u])$. For a primitive tubular decomposition with at most $m$ edge slopes at each vertex, our representation has dimension $2\\max\\{2,m\\}$. In particular, Gersten's group embeds in $\\SL_6(\\Z[u])$, and this dimension is minimal."
+   },
+   {
+    "id": "arXiv:1406.6851",
+    "title": "On Primitive Covering Numbers",
+    "published": "2014",
+    "abstract": "In 2007, Zhi-Wei Sun defined a \\emph{covering number} to be a positive integer $L$ such that there exists a covering system of the integers where the moduli are distinct divisors of $L$ greater than 1. A covering number $L$ is called \\emph{primitive} if no proper divisor of $L$ is a covering number. Sun constructed an infinite set $\\mathcal L$ of primitive covering numbers, and he conjectured that every primitive covering number must satisfy a certain condition. In this paper, for a given $L\\in \\mathcal L$, we derive a formula that gives the exact number of coverings that have $L$ as the least common multiple of the set $M$ of moduli, under certain restrictions on $M$. Additionally, we disprove Sun's conjecture by constructing an infinite set of primitive covering numbers that do not satisfy his primitive covering number condition."
+   },
+   {
+    "id": "arXiv:2412.20769",
+    "title": "Bulk thimbles dual to trace relations",
+    "published": "2024",
+    "abstract": "The maximal giant graviton is a D-brane wrapping a maximal $S^3\\subset S^5$ within $\\text{AdS}_5\\times S^5$. It represents an upper bound on the $R$ charge that can be carried by certain bulk states. We study the maximal giant and its half-BPS fluctuations, motivated by a recent proposal \\cite{Lee:2023iil} connecting these fluctuations to trace relations in the boundary theory. In a computation of the partition function of half-BPS states, we find that the maximal giant is an unstable saddle point and that its Lefschetz thimble corresponds to the quantization of an imaginary phase space. The states resulting from the quantization of this phase space contribute negatively to the partition function and can be regarded as bulk duals of trace relations. Finally, we study a model for a path integral that would connect together components of the bulk half-BPS field space with different numbers of giants. 15+4 pages"
+   },
+   {
+    "id": "arXiv:hep-th/0205126",
+    "title": "Trace extensions, determinant bundles, and gauge group cocycles",
+    "published": "2002",
+    "abstract": "We study the geometry of determinant line bundles associated to Dirac operators on compact odd dimensional manifolds. Physically, these arise as (local) vacuum line bundles in quantum gauge theory. We give a simplified derivation of the commutator anomaly formula using a construction based on noncyclic trace extensions and associated multiplicative renormalized determinants. clarifications and improvements in the text, added references; results unchanged"
+   },
+   {
+    "id": "arXiv:math/9806016",
+    "title": "Sl_n-character varieties as spaces of graphs",
+    "published": "1998",
+    "abstract": "An SL_n-character of a group G is the trace of an SL_n-representation of G. We show that all algebraic relations between SL_n-characters of G can be visualized as relations between graphs (resembling Feynman diagrams) in any topological space X, with pi_1(X)=G. We also show that all such relations are implied by a single local relation between graphs. In this way, we provide a topological approach to the study of SL_n-representations of groups. The motivation for this paper was our work with J. Przytycki on invariants of links in 3-manifolds which are based on the Kauffman bracket skein relation. These invariants lead to a notion of a skein module of M which, by a theorem of Bullock, Przytycki, and the author, is a deformation of the SL_2-character variety of pi_1(M). This paper provides a generalization of this result to all SL_n-character varieties. This is a new version of my earlier paper \"A geometric method in the theory of SL_n-representations of groups\" which mentions connections between my work and spin networks and number theory (Fermat's Last Theorem). To appear in Trans. of AMS. 43 pages, 29 figures"
+   }
+  ],
+  "s2-citers": []
+ }
+}

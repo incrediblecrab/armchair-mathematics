@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "At m=12, look for a cycle in which agent 2 moves a guaranteed item down one slot and later moves it back up.",
+    "why": "Let x be agent 1's true last item. The first swap lifting x could change her pick only on turn 11, with exactly two items left, when choosing x would make her worse off. Thus x stays last and always belongs to agent 2. Deleting the turn when agent 2 takes x leaves an 11-item game with one of her turns removed. Moving x can change which turn disappears, while its utility cancels from every comparison she makes.",
+    "compute": "Fix agent 1's truth to 0,...,10,x. Sample 256 seeded permutations of the 11 other items for agent 2. For k=1,3,5, test both truthful placements of x in slots k and k+1. Explore all adjacent moves keeping x in those two slots, retaining an edge if the mover gains items in some true top-h count. Search for a reachable cyclic strongly connected component spanning both slots. For each candidate prefix and loop, solve one exact rational LP per agent: true utility gaps and chosen gains at least 1, chosen payoff weakly above every current cut, including cuts leaving the two slots. Replay any solution from truth.",
+    "progress_signal": "A feasible prefix that moves x down and later back up already disproves monotonicity of this guaranteed item's position. A repeated full bid pair with the same utilities throughout is the counterexample."
+  },
+  {
+    "idea": "Look for a cycle supported on two overlapping four-item windows, where an agent can reverse a triple by two different routes.",
+    "why": "For neighboring cuts s and t, the words sts and tst reverse the same triple through different intermediate reports. An agent can go out by one route and back by the other while the opponent changes bids. This mechanism is absent from constructions allowing only independent pair flips.",
+    "compute": "At m=12 and 14, sample 128 truthful relative orders per size and generate prefixes of length at most two using the true top-h filter. Select up to four entries per truth with a consecutive four-item window in each report sharing two or three labels. Freeze all other positions and tabulate RR bundles for all 24×24 report pairs. Search the directed top-h graph from the entry for cyclic components of any period. Test candidate paths with the joint prefix-and-loop utility constraints, comparing each chosen move against out-of-window cuts as well as in-window cuts.",
+    "progress_signal": "A reachable component permitting sts on the outward path and tst on the return identifies a concrete braid to rationalize. If the reachable graph is acyclic, that entry and window pair are excluded for every consistent additive utility profile, not just sampled utilities."
+  },
+  {
+    "idea": "Search for a three-lap cycle whose first lap ends at a simultaneous cyclic relabeling of three items.",
+    "why": "The permutation σ=(a b c) is even, so the parity obstruction does not rule it out. A path P from r to σr closes as P,σP,σ²P, but utilities must stay fixed. This gives a cheap necessary test: every move must change ownership of some item outside {a,b,c}. Otherwise its three rotated gains sum to zero and cannot all be positive.",
+    "compute": "At m=12, take 128 seeded truths and entries up to two top-h moves from each. Choose triples whose maximum minus minimum rank is 3 or 4 in both entry reports. Enumerate first laps using only swaps that reduce total Kendall distance to the fixed target σr. This gives first laps of 8, 10 or 12 moves, testing periods 24, 30 or 36. Prune an edge if no outside item changes hands or if any rotated copy fails the top-h test against the original truth. On survivors, solve the exact best-response LP for the prefix and all three laps, retaining ties, then replay every stay/swap payoff.",
+    "progress_signal": "A first lap passing all three rotated gain tests is a candidate for a long cycle obtained without enumerating paths of the full period. A return only up to relabeling does not count: the certificate must reach the original labeled bid pair after all three laps."
+  }
+]

@@ -1,0 +1,107 @@
+{
+ "sid": "2610.36784#0",
+ "paper": "2610.36784v1",
+ "title": "Existence of a third self-similar solution of the Yang--Mills equation in high odd dimensions",
+ "field": "Mathematical physics",
+ "primary": "math-ph",
+ "tier": 1,
+ "label": "§5, “Uniqueness” (remaining part of the BGW conjecture)",
+ "extracted_statement": "For every integer m ≥ 3, the polynomial P_m has exactly three distinct real roots in the open interval (0,1). The corresponding spatial dimension is d = 2m+5. To define P_m, let c be an indeterminate and set a_0(c) = c. For n = 0,…,m, form H_n(c) = [n²−(2m+1)n+2m+3]a_n(c) − (2m+3)Σ_{i+j+k=n} a_i(c)a_j(c)a_k(c), summing over ordered triples of nonnegative integers. For n < m, set a_{n+1}(c) = H_n(c)/[2(n+1)(m−n)]. Then P_m is the polynomial defined by H_m(c) = (−1)^m c(1−c²)P_m(c²). The paper proves the lower bound of three; the open claim is that there is no fourth distinct root.",
+ "statement_quote": "The remaining part of the BGW conjecture is to prove that Pm has exactly three\ndistinct roots in (0, 1) for every m ≥ 3.",
+ "page_hint": "§5, “Uniqueness,” p. 7; polynomial defined in §2, (2.3)–(2.5).",
+ "statement_pdf_page": 7,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "where c = u(1) and Pm is a recursively constructed polynomial of degree m = (d − 5)/2.",
+  "into (2.1) and setting the coefficient of each power of (x − 1) to zero gives the recurrence relation\n                                                                            X\n    2(n + 1)(n − m)an+1 + [n2 − (2m + 1)n + (2m + 3)]an − (2m + 3)                ai aj ak = 0.   (2.3)\n                                                                                         i,j,k≥0\n                                                                                        i+j+k=n",
+  "This recurrence determines the coefficients a1 (c), . . . , am (c) successively from a0 = c. At n = m the\ncoefficient of am+1 vanishes, leaving the compatibility condition Km (c) = 0, where\n                                                                         X\n             Km (c) = [−m(m + 1) + (2m + 3)]am (c) − (2m + 3)                   ai (c)aj (c)ak (c).  (2.4)\n                                                                     i+j+k=m",
+  "We define the resonance polynomial Pm\nby\n                                   Km (c) = (−1)m c(1 − c2 )Pm (c2 ).                          (2.5)"
+ ],
+ "definition_pdf_pages": [
+  1,
+  2,
+  3,
+  3
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "One integer m ≥ 49; the first untested case is m = 49 (d = 103), with a degree-49 polynomial. Four disjoint rational intervals certified to contain roots would suffice.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "P. Bizoń, I. Glogić and A. Wasserman, “Three self-similar solutions of Yang–Mills equations in high odd dimensions” [1].",
+  "status": "open",
+  "status_note": "The paper proves at least three distinct roots for every m ≥ 3 and reports exact counts of three for all odd d from 11 through 101.",
+  "famous": 1,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "The Pell-exceptional dimensions make the two explicit roots rational, not additional; the first such dimension, d = 29, is already in the verified range. A repeated root alone would not refute a count of distinct roots.",
+  "where_to_look": "Start at m = 49, construct Pm over Q by (2.3)–(2.5), and use a Sturm chain for its square-free part to count distinct roots between 0 and 1.",
+  "promise": 8
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/issues/29302",
+    "kind": "same or special case",
+    "why": "The issue preregisters the exact claim for every m ≥ 3, but the excerpt gives neither a proof nor a counterexample."
+   },
+   {
+    "id": "10.48550/arxiv.2610.36784",
+    "kind": "same or special case",
+    "why": "The source paper proves that P_m has a third root distinct from the two explicit roots for every m ≥ 3, but explicitly leaves open whether there can be a fourth."
+   },
+   {
+    "id": "10.48550/arxiv.2602.00345",
+    "kind": "same or special case",
+    "why": "BGW identify the profile count with the root count of P_m, and the source paper credits them with verifying exactly three in a range of odd dimensions."
+   },
+   {
+    "id": "arXiv:2602.00345",
+    "kind": "same or special case",
+    "why": "This is the same BGW paper: its theorem gives exactly N profiles where N is the root count, not N = 3 for every m."
+   },
+   {
+    "id": "10.48550/arxiv.2611.21767",
+    "kind": "related",
+    "why": "It proves existence of a third profile in even dimensions d ≥ 12, outside the odd-dimensional family d = 2m + 5."
+   },
+   {
+    "id": "arXiv:2611.21767",
+    "kind": "related",
+    "why": "This record of the even-dimensional paper distinguishes its nonlinear connection problem from the odd-dimensional polynomial root count."
+   },
+   {
+    "id": "2611.21767",
+    "kind": "related",
+    "why": "The citing-paper record reports the same even-dimensional existence theorem, not uniqueness in odd dimensions."
+   },
+   {
+    "id": "10.48550/arxiv.2108.13668",
+    "kind": "related",
+    "why": "It proves stability of a known self-similar Yang–Mills profile in odd dimensions without counting other profiles."
+   },
+   {
+    "id": "10.48550/arxiv.2305.10312",
+    "kind": "related",
+    "why": "It establishes stability under perturbations of an explicit Yang–Mills profile for d ≥ 5, not a bound on the number of profiles."
+   },
+   {
+    "id": "10.48550/arxiv.2409.14733",
+    "kind": "related",
+    "why": "It studies nonlinear stability of explicit self-similar solutions of the equivariant Yang–Mills equation rather than their total number."
+   },
+   {
+    "id": "10.25365/thesis.78502",
+    "kind": "related",
+    "why": "The thesis studies stability of explicit self-similar Yang–Mills solutions but gives no root count for P_m in the excerpt."
+   }
+  ],
+  "note": "The supplied hits establish at least three distinct roots in (0, 1) for every m ≥ 3, but none rules out a fourth for all m or exhibits one for any m."
+ },
+ "prior_hits_file": "prior/2610.36784-0/hits.json",
+ "pdf": "papers/pdf/2610.36784.pdf"
+}

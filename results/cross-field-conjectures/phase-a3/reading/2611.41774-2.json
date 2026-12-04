@@ -1,0 +1,251 @@
+{
+ "sid": "2611.41774#2",
+ "paper": "2611.41774v1",
+ "title": "Dropping Three Bodies: Moment of Inertia and Side Ordering",
+ "field": "Mathematical physics",
+ "primary": "math-ph",
+ "tier": 1,
+ "label": "§5.1, “The range α ≥ 2” (unnumbered question for α > 2)",
+ "extracted_statement": "For every real α > 2, must three equal unit masses released from rest at a noncollinear scalene triangle reach a collision-free collinearity before any collision? The planar positions satisfy q_i'' = Σ_{j≠i}(q_j−q_i)/|q_j−q_i|^(α+2). A collision means that two positions coincide; a collision-free collinearity means that all three lie on one line and are distinct. Collision exclusion is the unresolved part: strict side ordering before the first endpoint, and at that endpoint if it is collision-free, are already accounted for.",
+ "statement_quote": "For α > 2, the attraction r−α is more singular\nthan the centrifugal barrier of order r−2 , so the collision-exclusion argument requires further\ninvestigation.",
+ "page_hint": "p. 20, §5.1, “The range α ≥ 2”; the printed sentence identifies an unresolved argument rather than asserting collision exclusion.",
+ "statement_pdf_page": 20,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Under the normalization αG = 1, the equations of motion\n                                     X          qj − q i\n                               q̈i =      mj\n                                     j̸=i\n                                             |qj − qi |α+2\n\ndescribe attractive central forces for every     α ∈ R.",
+  "Let q = (q1 , . . . , qn ) ∈ Rnd be the configuration vector and write rij = |qj − qi | for the Euclidean\ndistance.",
+  "Dropping the three bodies from rest corresponds to the initial velocity\ncondition q̇i (0) = 0 for i ∈ {1, 2, 3}",
+  "In the equal-mass setting m1 = m2 = m3 = 1, the center-of-mass constraint reads q1 +q2 +q3 = 0.\nAs above let αG = 1.\nAssume as in the theorem, that we have initial side lengths satisfying a1 (0) > a2 (0) > a3 (0) > 0.",
+  "∆ij = {q ∈ Rnd | qi = qj },",
+  "A syzygy is a collinear configuration (see [MMV12] for these definitions).\nWe define T∗ as the endpoint of the initial noncollinear interval. If the solution reaches a\nregular syzygy at this endpoint, it is the time of the first syzygy after our start from rest.\nThroughout this paper, a regular syzygy means that the three positions are distinct."
+ ],
+ "definition_pdf_pages": [
+  20,
+  1,
+  2,
+  13,
+  2,
+  2
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "α = 4, three unit masses at (0,0), (1,0), (1,10), and a rational differential-inequality certificate.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "disproved",
+  "status_note": "For the universal reading in the question, this integer triangle gives a binary collision before regular collinearity by the comparison below; this is a deduction, not a result attributed to the paper or a claim of existing Lean verification.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 1,
+  "near_misses": "Shrinking separation alone would not exclude an earlier syzygy: put r=q₂−q₁, u=|r|, y=q₃−(q₁+q₂)/2 and K=det(r,r′). While u≤1, |y−y(0)|≤1 and t≤2, the distant separations exceed 8, so |y″|≤3/8⁵ and |r″+2r/u⁶|≤2/8⁵; hence |y−y(0)|<1/500, |K|<1/500 by the torque bound, and u″≤K²/u³−2/u⁵+2/8⁵≤−u⁻⁵, keeping u decreasing and forcing collision before t=2.",
+  "where_to_look": "To certify no earlier syzygy, integrate the radial inequality to get (u′)²≥(u⁻⁴−1)/2: the unit direction r/u has speed |K|/u² and travels at most 8/500 while u≥1/2 and another 1/500 thereafter since −u′≥1/(2u²), so det(r/u,y) stays positive because y has vertical component at least 9 and norm below 12.",
+  "promise": 8
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.41774",
+    "kind": "same or special case",
+    "why": "This is the source of the quoted question; its collision-free first-syzygy theorem covers 0 < α < 2, while its broader first-syzygy theorem does not assert that the syzygy is collision-free."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/issues/118786",
+    "kind": "related",
+    "why": "Montgomery’s questions concern Newtonian inverse-square force and side ordering strictly before first collinearity, not binary collision at first collinearity for a potential exponent α > 2."
+   },
+   {
+    "id": "arXiv:1405.0077",
+    "kind": "related",
+    "why": "The attractive r⁻³ term allows triple collision even with nonzero angular momentum, but the potential also contains an r⁻¹ term and the configurations are isosceles, not scalene."
+   },
+   {
+    "id": "10.48550/arxiv.math/0405014",
+    "kind": "related",
+    "why": "The density of collision solutions is proved for the r⁻² potential at α = 2, outside the strict range α > 2, and not specifically for releases from rest."
+   },
+   {
+    "id": "arXiv:1908.10911",
+    "kind": "related",
+    "why": "The binary-collision orbits have constant moment of inertia under an inverse-cube force, which corresponds to potential exponent α = 2, not α = 3."
+   },
+   {
+    "id": "10.5281/zenodo.24115326",
+    "kind": "related",
+    "why": "This record gives a mass condition for a collision-free periodic syzygy orbit at zero energy under the r⁻² potential, not collision exclusion for α > 2."
+   },
+   {
+    "id": "10.5281/zenodo.24115325",
+    "kind": "related",
+    "why": "This record describes the same α = 2 periodic-orbit result, whose exponent and initial conditions differ from those in the question."
+   },
+   {
+    "id": "10.5281/zenodo.24115513",
+    "kind": "related",
+    "why": "This record likewise treats binary-collision geometry and selected collision-free syzygy orbits only for the r⁻² potential."
+   },
+   {
+    "id": "10.48550/arxiv.2609.00793",
+    "kind": "related",
+    "why": "Its collision asymptotics and measure-zero theorem require 0 < α < 2, and a measure-zero conclusion would not itself exclude collisions for every scalene release from rest."
+   },
+   {
+    "id": "10.48550/arxiv.2001.05368",
+    "kind": "related",
+    "why": "The paper characterizes finite-time collision arcs for singular homogeneous potentials under the explicit restriction 0 < α < 2."
+   },
+   {
+    "id": "arXiv:1805.08364",
+    "kind": "related",
+    "why": "It finds total-collision orbits for a range of angular momenta in the spatial isosceles Manev problem, not binary collisions from scalene brake data."
+   },
+   {
+    "id": "10.48550/arxiv.0707.4325",
+    "kind": "related",
+    "why": "It discusses a potential overcoming the centrifugal barrier in a scattering model with an r⁻⁴ correction, not the evolution of a classical three-body brake orbit."
+   },
+   {
+    "id": "10.48550/arxiv.1109.1089",
+    "kind": "related",
+    "why": "It follows planar orbits from rest to first collinearity and discusses the Lagrange triple collision, but states no binary-collision exclusion for α > 2."
+   },
+   {
+    "id": "arXiv:1109.1089",
+    "kind": "related",
+    "why": "This arXiv record describes the same brake-to-syzygy map without a result for the supercritical potential."
+   },
+   {
+    "id": "10.48550/arxiv.0802.2465",
+    "kind": "related",
+    "why": "It tracks which body is in the middle at early free-fall syzygies, but does not establish that the first syzygy is collision-free for α > 2."
+   },
+   {
+    "id": "arXiv:0802.2465",
+    "kind": "related",
+    "why": "This record reports the same free-fall syzygy-sequence experiments rather than a collision-exclusion theorem."
+   },
+   {
+    "id": "10.48550/arxiv.2308.16159",
+    "kind": "related",
+    "why": "The numerical search finds selected collisionless equal-mass free-fall orbits but states no result about α > 2."
+   },
+   {
+    "id": "arXiv:2308.16159",
+    "kind": "related",
+    "why": "This is the same catalogue of periodic free-fall examples, not a proof or counterexample for the stated exponent range."
+   },
+   {
+    "id": "10.5281/zenodo.23830274",
+    "kind": "related",
+    "why": "The certificates concern selected equal-mass periodic brake orbits, with no supercritical exponent or first-syzygy collision claim stated."
+   },
+   {
+    "id": "10.5281/zenodo.23830273",
+    "kind": "related",
+    "why": "This record describes the same selected brake-orbit certificates without stating collision exclusion for α > 2."
+   },
+   {
+    "id": "arXiv:0909.4907",
+    "kind": "related",
+    "why": "Its theorem explicitly covers α > 2 but proves spectral instability of relative equilibria, which does not imply collision for a release from rest."
+   },
+   {
+    "id": "arXiv:1901.00115",
+    "kind": "related",
+    "why": "It studies the correct equal-mass power-law model over exponents including α > 2, but its results concern bifurcations of figure-eight choreographies."
+   },
+   {
+    "id": "arXiv:1710.04834",
+    "kind": "related",
+    "why": "Its Morse-index calculations include supercritical homogeneous potentials but address particular figure-eight orbits, not collisions from scalene brake data."
+   },
+   {
+    "id": "10.48550/arxiv.math/0601269",
+    "kind": "related",
+    "why": "It proves that Newtonian zero-angular-momentum solutions other than Lagrange’s encounter syzygies, not that a supercritical first syzygy is collision-free."
+   },
+   {
+    "id": "arXiv:math/0601269",
+    "kind": "related",
+    "why": "This is the same Newtonian syzygy-existence result, with neither the target exponent nor the collision-exclusion conclusion."
+   },
+   {
+    "id": "10.48550/arxiv.2407.09800",
+    "kind": "related",
+    "why": "Its Newtonian velocity-syzygy theorem assumes the solution is collision-free rather than proving collision exclusion."
+   },
+   {
+    "id": "arXiv:2407.09800",
+    "kind": "related",
+    "why": "This record likewise bounds syzygy times and studies velocity alignment without establishing collision avoidance for α > 2."
+   },
+   {
+    "id": "10.48550/arxiv.1412.2263",
+    "kind": "related",
+    "why": "It realizes syzygy sequences by Newtonian periodic solutions with nonzero angular momentum, not by the initially stationary solutions in question."
+   },
+   {
+    "id": "arXiv:1412.2263",
+    "kind": "related",
+    "why": "This duplicate record concerns the same Newtonian realization of syzygy sequences, not supercritical collision exclusion."
+   },
+   {
+    "id": "10.48550/arxiv.1202.0972",
+    "kind": "related",
+    "why": "It gives coordinates that regularize binary collisions in the planar three-body problem, which is distinct from proving that specified initial data cannot reach one."
+   },
+   {
+    "id": "10.5281/zenodo.24427628",
+    "kind": "related",
+    "why": "It certifies collision avoidance for selected Newton–Yukawa choreographies starting collinearly, and its α is a coupling constant rather than a singularity exponent."
+   },
+   {
+    "id": "10.5281/zenodo.24427627",
+    "kind": "related",
+    "why": "This record describes the same Newton–Yukawa certificate, whose potential behaves as r⁻¹ near collision rather than r⁻ᵅ with α > 2."
+   },
+   {
+    "id": "10.48550/arxiv.2611.40330",
+    "kind": "related",
+    "why": "Its collision orbits belong to the equal-mass circular restricted three-body problem, not the full three-body release from rest."
+   },
+   {
+    "id": "arXiv:2611.40330",
+    "kind": "related",
+    "why": "This is the same restricted-problem collision result and does not provide a counterexample under the stated initial conditions."
+   },
+   {
+    "id": "10.48550/arxiv.2506.01735",
+    "kind": "related",
+    "why": "It proves existence results for consecutive collision orbits at specified energies in the circular restricted problem, not at first syzygy in the supercritical brake problem."
+   },
+   {
+    "id": "arXiv:2506.01735",
+    "kind": "related",
+    "why": "This record reports the same restricted-problem theorem without an α > 2 brake-orbit result."
+   },
+   {
+    "id": "10.48550/arxiv.2603.08833",
+    "kind": "related",
+    "why": "Its tight binaries undergo a close approach to triple collision under an r⁻¹ potential with nonzero angular momentum, not a binary collision from rest under an r⁻ᵅ potential with α > 2."
+   },
+   {
+    "id": "10.5281/zenodo.23459494",
+    "kind": "related",
+    "why": "It measures disruption of periodic syzygy sequences using a positive close-approach cutoff, which does not establish an actual binary collision."
+   },
+   {
+    "id": "10.5281/zenodo.23459495",
+    "kind": "related",
+    "why": "This record uses the same positive-distance cutoff for perturbed periodic orbits rather than testing collision at the first syzygy of a brake orbit."
+   }
+  ],
+  "note": "For α > 2 the attraction dominates the centrifugal term near zero, but none of the supplied hits either excludes binary collision through first syzygy for equal masses released from rest in a scalene triangle or exhibits such a collision."
+ },
+ "prior_hits_file": "prior/2611.41774-2/hits.json",
+ "pdf": "papers/pdf/2611.41774.pdf"
+}

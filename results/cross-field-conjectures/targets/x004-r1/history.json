@@ -54,5 +54,47 @@
   "reason": "A profitable cycle must have nonzero circulation for at least one item. Testing that necessary condition needs only m\u00b7m! states per size, without enumerating truthful profiles or sampling utilities. It could also reveal an exact potential explaining the observed convergence.",
   "confirmed": false,
   "sandbox_runs": 30
+ },
+ {
+  "epoch": 9,
+  "action": "team",
+  "reason": "Nonzero circulation is not enough: the five-item witness fails because two moves by the same agent demand opposite utility comparisons. Test individual gain constraints while pursuing the smallest open size and shortest open cycle in parallel.",
+  "confirmed": false,
+  "sandbox_runs": 39
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target period eight at m=12. A smallest-residual argument narrows the search to at most seven moved items without deleting any unmoved item or assuming the cycle starts at truth.",
+  "confirmed": false,
+  "sandbox_runs": 44
+ },
+ {
+  "epoch": 11,
+  "action": "team",
+  "reason": "A ten-move loop must split 2+8 or 4+6. The first case admits a test that also detects longer loops; the second needs a separate search. In parallel, exactly two ascents give a tractable, untested family at the smallest open size.",
+  "confirmed": false,
+  "sandbox_runs": 55
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "Ten moves is the first unresolved period. Search directly for a loop at m=12: excluding one at arbitrary reports rules out every truthful prefix, while finding one gives a specific reachability target.",
+  "confirmed": false,
+  "sandbox_runs": 63
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "At m=12, disconnected cuts are the only remaining possibility for a ten-move cycle. All 80 sampled cases failed on unchanged allocations or opposite gains, before best-response comparisons were needed. An exhaustive test can exploit those cheap filters.",
+  "confirmed": false,
+  "sandbox_runs": 68
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "No counterexample is known. Ten moves is the shortest period still open, and the five-cut bound makes it possible to test that period for every m at once rather than sampling more thirteen-item instances.",
+  "confirmed": false,
+  "sandbox_runs": 69
  }
 ]

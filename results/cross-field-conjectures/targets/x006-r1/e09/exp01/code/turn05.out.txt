@@ -1,0 +1,61 @@
+s.cc: In function ‘int add(W, F)’:
+s.cc:79:13: error: reference to ‘ws’ is ambiguous
+   79 |     wi[w]=j;ws.push_back(move(w));fs.push_back(move(f));return j;
+      |             ^~
+In file included from /usr/include/c++/15/istream:1111,
+                 from /usr/include/c++/15/iostream:44,
+                 from s.cc:8:
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+s.cc:33:11: note:                 ‘std::vector<std::vector<unsigned char> > ws’
+   33 | vector<W> ws;
+      |           ^~
+s.cc: In function ‘int image(int, int)’:
+s.cc:98:19: error: reference to ‘ws’ is ambiguous
+   98 |     W w;for(int a:ws[j])w.push_back(pc[p][a]);
+      |                   ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+s.cc:33:11: note:                 ‘std::vector<std::vector<unsigned char> > ws’
+   33 | vector<W> ws;
+      |           ^~
+s.cc: In function ‘int main()’:
+s.cc:147:49: error: expected primary-expression before ‘int’
+  147 |             int j=gens[g];maxdepth=max(maxdepth,int(ws[j].size()));
+      |                                                 ^~~
+s.cc:151:43: error: reference to ‘ws’ is ambiguous
+  151 |                 auto f=nextf(fs[j],c);W w=ws[j];w.push_back(c);
+      |                                           ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+s.cc:33:11: note:                 ‘std::vector<std::vector<unsigned char> > ws’
+   33 | vector<W> ws;
+      |           ^~
+s.cc:169:28: error: reference to ‘ws’ is ambiguous
+  169 |         for(int j=0;j<(int)ws.size();j++){
+      |                            ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+s.cc:33:11: note:                 ‘std::vector<std::vector<unsigned char> > ws’
+   33 | vector<W> ws;
+      |           ^~
+s.cc:170:20: error: reference to ‘ws’ is ambiguous
+  170 |             auto&w=ws[j];hist[w.size()]++;ns+=fs[j].size();mx=max(mx,int(fs[j].size()));
+      |                    ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+s.cc:33:11: note:                 ‘std::vector<std::vector<unsigned char> > ws’
+   33 | vector<W> ws;
+      |           ^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 191, in <module>
+    subprocess.run([shutil.which("g++") or "clang++", "-O3", "-std=c++17",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', 's.cc', '-o', 's']' returned non-zero exit status 1.
+[exit 1]

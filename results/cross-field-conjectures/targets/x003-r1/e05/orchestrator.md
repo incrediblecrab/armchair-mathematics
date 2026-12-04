@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The evidence favors the conjecture. The index-38 lattice attains exactly 6·19/38 = 3, and the strongest reported near miss falls short by 207/15495407. No explicit lattice has a certified product above 3. The global exclusion certificate is unavailable for audit, so this is not a proof of the universal bound.","hypothesis":null}

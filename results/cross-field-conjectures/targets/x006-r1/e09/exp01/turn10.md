@@ -1,0 +1,11 @@
+REPORT: No counterexample was found. The exact dominance closure proves an all-length result for three agents: **if two rows have at most three distinct nonzero magnitudes each and the remaining row has at most two, one recipient map works for every choice of the tier gaps.** By the common-sign reduction, this includes items valued positively by some agents and negatively by others.
+
+| Tiers per row | Common-sign columns | Closure result |
+|---|---:|---|
+| \((3,2,2)\) | 71 | Closed: 2,684 labeled references; 98,832 generator transitions; 429,105 target-state witnesses. |
+| \((3,3,2)\) | 95 | Closed: 160,275 active labeled references; 4,579,209 nontrivial generator transitions; 22,377,948 target-state witnesses. The other 38 columns admit self-loops. |
+| \((3,3,3)\) | 127 | Not closed. Starting from the \((3,3,2)\) references, 5,087,682 nontrivial generator transitions were processed without an empty frontier before the resource limit. |
+
+The certificate uses the paper’s **single** repair. For a threshold projection, let \(D\) be total projected utility minus three times owned projected utility, and \(R\in\{0,1\}\) the largest eligible repair. The guard \(D\le3R\) is equivalent on actual histories to \(D\le3\): if \(R=0\), every item contributed nonpositively to \(D\). A largest eligible item simultaneously maximizes every nested projected repair. Thus passing every projected guard makes the actual shortfall \(Q_1+sQ_2+tQ_3\) nonpositive for all positive gaps, where \(Q_k=D_k-3R_k\). Each closed transition had a componentwise no-larger successor witness for every state of a nonempty target reference, so induction certifies every word length. The \((3,3,2)\) transition-and-retirement trace SHA-256 was `b377332275099cac1fa48ccf173e5693450f904bb040c121046ea220f91cc3a8`.
+
+The search also closed a genuinely three-tier **64-column** subalphabet: the 46 self-loop columns and both signs of all permutations of \((k,k,k)\) for \(k=1,2,3\), \((2,2,3)\), and \((1,1,2)\). The evidence favors existence in these restricted classes. A three-agent counterexample must therefore have **at least four magnitudes in some row, or at least three in every row**. No empty projected frontier triggered ratio synthesis; the full 127-column case and the unrestricted question remain unresolved.

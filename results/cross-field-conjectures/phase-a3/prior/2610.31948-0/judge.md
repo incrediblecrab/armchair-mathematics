@@ -1,0 +1,30 @@
+{
+  "verdict": "settled",
+  "flags": [
+    {"id": "10.5281/zenodo.24831251", "kind": "settles", "why": "The abstract explicitly says it proves the §7 and Appendix D.5 conjecture that equality in Theorem 3 requires a deterministic arm, without restricting M to two."},
+    {"id": "10.5281/zenodo.24831252", "kind": "settles", "why": "The abstract identifies the cascade with one zero arm as the only equality case up to permutation and scale, so every attaining configuration has a deterministic arm."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/28994", "kind": "same or special case", "why": "The issue names the exact conjecture and source location but explicitly describes itself as a preregistration filed before a Lean proof."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/Problems/viakhirev-borodin-mkrtchian-deterministic-arm.md", "kind": "same or special case", "why": "The problem filename identifies the same authors and deterministic-arm question, but the listing shows no result."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/D5/S3/Estimation/WinnersBiasDeterministicArm.lean", "kind": "related", "why": "The Lean filename matches the conjecture's topic, but no theorem declaration is shown from which to judge its hypotheses or conclusion."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/Blueprint/D5/S3/Estimation/WinnersBiasDeterministicArm.md", "kind": "related", "why": "The blueprint filename names the deterministic-arm topic, but no statement or argument is visible."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/Blueprint/D5/S3/Estimation/WinnersBiasDeterministicArm.scribe.cs", "kind": "related", "why": "The filename links this artifact to the deterministic-arm blueprint without showing what it establishes."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/Library/Estimation/viakhirevborodinmkrtchian2026winnersbias.md", "kind": "related", "why": "The library filename identifies the source work by authors, year and topic, but the listing gives no equality result."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/D5/S3/Estimation/WinnersBiasFiniteMarginals.lean", "kind": "related", "why": "The filename connects winner's bias with finite marginals but does not show a deterministic-arm theorem even for that setting."},
+    {"id": "arXiv:0906.2270", "kind": "related", "why": "It maximizes the expected maximum of independent variables by choosing how many copies of two fixed laws to use, not by characterizing equality in Theorem 3."},
+    {"id": "10.48550/arxiv.1302.7175", "kind": "related", "why": "It bounds the bias of estimators of the maximum expected value rather than characterizing which arm distributions attain the winner's-bias bound."},
+    {"id": "10.48550/arxiv.1806.05095", "kind": "related", "why": "It gives optimal moment bounds for order statistics of independent nonnegative variables in terms of the population mean, a different extremal problem."},
+    {"id": "10.48550/arxiv.2504.17885", "kind": "related", "why": "It studies bounds on the expected maximum absolute coordinate of a sample mean under marginal variance and envelope constraints, without giving the conjectured equality condition."},
+    {"id": "10.48550/arxiv.2607.00261", "kind": "related", "why": "Its worst-case bounds include an expected coordinate maximum under variance and tail constraints but are only up to universal constants and do not classify equality."},
+    {"id": "10.48550/arxiv.2611.39372", "kind": "related", "why": "It characterizes couplings that extremize a maximum for fixed marginals, whereas Theorem 3 asks which independent marginals attain its bound."},
+    {"id": "https://github.com/lefttosolve2/open-math-agents/pull/165207", "kind": "related", "why": "The PR reports expectation and tail bounds for maxima of independent unit-variance Gaussians, not an equality criterion for Theorem 3."},
+    {"id": "https://github.com/lefttosolve2/open-math-agents/pull/120761", "kind": "related", "why": "This PR describes the same Gaussian-maximum bounds and makes no deterministic-arm necessity claim."},
+    {"id": "10.48550/arxiv.2606.30411", "kind": "related", "why": "It gives equality examples for a lower bound on the expected maximum absolute Rademacher average, not for the winner's-bias upper bound."},
+    {"id": "arXiv:2606.30411", "kind": "related", "why": "The arXiv record likewise concerns attainment of a different bound for Rademacher averages."},
+    {"id": "10.48550/arxiv.2609.28452", "kind": "related", "why": "It characterizes equality for a Gaussian maximum by the covariances of unit-variance coordinates, not by a deterministic marginal in an independent configuration."},
+    {"id": "arXiv:2609.28452", "kind": "related", "why": "The arXiv record gives the same regular-simplex equality criterion for Gaussian maximum probabilities rather than for the expected-maximum bound."},
+    {"id": "10.5281/zenodo.24329875", "kind": "related", "why": "It identifies an extremal maximum law for an i.i.d. stopping problem constrained by the variance of the maximum, not an equality configuration for Theorem 3."},
+    {"id": "10.5281/zenodo.24387471", "kind": "related", "why": "The revised stopping result concerns the fraction of an i.i.d. expected maximum obtainable by a stopping rule and does not address deterministic-arm necessity."},
+    {"id": "10.5281/zenodo.24387472", "kind": "related", "why": "This record likewise characterizes an extremal law for the i.i.d. stopping ratio rather than attainment of the winner's-bias bound."}
+  ],
+  "note": "The two settling Zenodo records have identical abstracts reporting one proof for general M, not two independent confirmations, and the proof itself is not shown here."
+}

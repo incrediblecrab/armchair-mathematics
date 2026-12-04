@@ -1,0 +1,32 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.48550/arxiv.2611.20496","kind":"same or special case","why":"This is the source of the quoted question, and its abstract reports uniqueness at strong coupling with vanishing Coulomb pseudopotential."},
+    {"id":"10.5281/zenodo.24409772","kind":"related","why":"It certifies that a two-line spectrum can have a higher onset than the Einstein spectrum at the same coupling, moment, repulsion, and cutoff, not that either spectrum has two instability temperatures."},
+    {"id":"10.5281/zenodo.24409773","kind":"related","why":"This record reports counterexamples to Einstein optimality and regimes where optimality holds, both of which concern comparisons between spectra."},
+    {"id":"10.5281/zenodo.24416391","kind":"related","why":"It distinguishes a ceiling that survives Coulomb repulsion from an Einstein optimizer that does not, without claiming uniqueness of the instability temperature."},
+    {"id":"10.5281/zenodo.24416392","kind":"related","why":"The replay supplement supplies certificates for the Einstein-spectrum comparisons, not for the number of instability temperatures of a fixed spectrum."},
+    {"id":"10.5281/zenodo.24452522","kind":"related","why":"It reports that repulsion can reverse the ordinary spectral ordering and gives a corrected moment bound, but does not state a general replacement comparison principle."},
+    {"id":"10.5281/zenodo.24452523","kind":"related","why":"This record likewise reports a reversal of the ordinary ordering and a corrected bound, not a criterion for uniqueness of the instability temperature."},
+    {"id":"10.48550/arxiv.2611.21773","kind":"related","why":"At zero Coulomb pseudopotential it proves uniqueness of the superconducting minimizer when the normal state is unstable, not uniqueness of the temperature at which stability changes."},
+    {"id":"arXiv:2611.21773","kind":"related","why":"The arXiv record characterizes the minimizer at each temperature but does not show how many times the normal-state stability criterion changes sign."},
+    {"id":"10.5281/zenodo.24203038","kind":"related","why":"The archive reports a temperature bound for nonnegative pseudopotential and uniqueness of the equilibrium state at zero pseudopotential, which are distinct from uniqueness of the instability temperature."},
+    {"id":"10.5281/zenodo.24211615","kind":"related","why":"This archive version describes the same bound and equilibrium-state theorem and identifies its revision as bibliographic rather than mathematical."},
+    {"id":"10.5281/zenodo.24326098","kind":"related","why":"Its multiband and anisotropic uniqueness theorem concerns thermodynamic minimizers up to phase and explicitly excludes repulsive pairing."},
+    {"id":"10.5281/zenodo.24326100","kind":"related","why":"The supplement verifies parts of a zero-repulsion state-uniqueness argument and a three-band energy comparison, not a temperature-uniqueness argument."},
+    {"id":"10.5281/zenodo.24326101","kind":"related","why":"This supplement record concerns comparison of stationary-branch energies rather than comparison or uniqueness of instability temperatures."},
+    {"id":"10.48550/arxiv.1705.08871","kind":"related","why":"It reports existence of a critical temperature with Coulomb pseudopotential in a model with an external pair potential, without asserting uniqueness."},
+    {"id":"arXiv:1705.08871","kind":"related","why":"The arXiv record likewise claims existence, not uniqueness, in the external-pair-potential model."},
+    {"id":"10.48550/arxiv.1708.03301","kind":"related","why":"It uses the functional derivative of critical temperature with respect to the phonon spectrum to follow changes with pressure, without giving a general spectral ordering."},
+    {"id":"arXiv:1708.03301","kind":"related","why":"The pressure calculation starts from a known critical temperature and does not exclude other instability temperatures at fixed parameters."},
+    {"id":"10.48550/arxiv.cond-mat/0607832","kind":"related","why":"Its two strong-coupling bounds constrain the maximum transition temperature rather than the number of instability temperatures."},
+    {"id":"10.48550/arxiv.2407.03602","kind":"related","why":"It estimates a strong-coupling upper limit on the transition temperature without asserting uniqueness or spectral comparison."},
+    {"id":"10.48550/arxiv.0903.1395","kind":"related","why":"It predicts maximal temperatures from parameter maps in a vertex-corrected theory rather than counting instabilities at fixed parameters."},
+    {"id":"10.48550/arxiv.2104.00244","kind":"related","why":"Its very-strong-coupling antiadiabatic bounds restrict the size of the transition temperature, not its uniqueness."},
+    {"id":"10.5281/zenodo.22801772","kind":"related","why":"Its all-temperature monotonicity certificates apply to pairing-source curvature in finite Hermitian systems, not to the Eliashberg normal-state stability criterion."},
+    {"id":"10.5281/zenodo.22801773","kind":"related","why":"This record certifies monotonicity of a response observable without identifying it with the eigenvalue that determines Eliashberg instability."},
+    {"id":"10.48550/arxiv.1310.7649","kind":"related","why":"It proves strict temperature monotonicity of the BCS gap for a constant positive potential, a result for a different equation."},
+    {"id":"10.48550/arxiv.1006.0765","kind":"related","why":"Its uniqueness theorem is for the solution of the BCS gap equation at a given temperature, not for an Eliashberg instability temperature."}
+  ],
+  "note":"The reported reversals rule out particular comparisons between spectra, but no excerpt establishes or refutes uniqueness for one fixed spectrum in the stated generality or determines what general comparison principle survives."
+}

@@ -1,0 +1,265 @@
+{
+ "sid": "2610.33983#0",
+ "paper": "2610.33983v1",
+ "title": "The Golomb--Welch conjecture for lattice tilings",
+ "field": "Computer science (theory)",
+ "primary": "cs.IT",
+ "tier": 1,
+ "label": "Golomb–Welch conjecture (unnumbered, Introduction)",
+ "extracted_statement": "For every pair of integers n ≥ 3 and r ≥ 2, there is no set C ⊆ ℤⁿ such that every x ∈ ℤⁿ has exactly one c ∈ C satisfying ∑ᵢ₌₁ⁿ |xᵢ − cᵢ| ≤ r. Equivalently, writing Bₙ(r) = {b ∈ ℤⁿ : ∑ᵢ₌₁ⁿ |bᵢ| ≤ r}, the translates c + Bₙ(r) cannot partition ℤⁿ. No subgroup or periodicity assumption is imposed on C.",
+ "statement_quote": "They conjectured that these are the only possibilities: for\n                                         n ≥ 3 and r ≥ 2, there should be no tiling of Zn by translates of Bn (r), even with an arbitrary\n                                         set of centers.",
+ "page_hint": "§1, Introduction, p. 1, paragraph beginning “The Lee metric arose”.",
+ "statement_pdf_page": 1,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Pn\n                                         For x, y ∈ Zn , the Lee distance is dL (x, y) =       i=1 |xi − yi |.",
+  "Bn (r) = {x ∈ Zn : ∥x∥1 ≤ r}",
+  "A set C ⊆ Zn is a perfect r-error-correcting Lee code if every point of Zn lies at distance at most r\n                                         from exactly one element of C."
+ ],
+ "definition_pdf_pages": [
+  1,
+  1,
+  1
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "A full-rank integer period matrix and k center residues. At (n,r) = (6,2), the matrix is 6×6 and the period cell must have exactly 85k sites; one center is ruled out, and no viable k is known.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "S. W. Golomb and L. R. Welch, “Algebraic coding and the Lee metric” (1968) [3] and “Perfect codes in the Lee metric and the packing of polyominoes” (1970) [4].",
+  "status": "open",
+  "status_note": "Theorem 1.1 rules out lattice tilings, but it does not settle the conjecture for arbitrary center sets.",
+  "famous": 3,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "Golomb and Welch constructed tilings for n ≤ 2 and for r = 1, both outside the conjectured range. A finite patch alone does not certify a tiling, and the conjecture does not require a counterexample to be periodic.",
+  "where_to_look": "Search finite quotients Zⁿ/L for a center set D that is not a subgroup coset: if (d,b) ↦ d + b mod L maps D × Bₙ(r) bijectively onto the quotient, the inverse image of D tiles all of Zⁿ.",
+  "promise": 1
+ },
+ "prior_judge": {
+  "verdict": "settled",
+  "flags": [
+   {
+    "id": "arXiv:2610.34291",
+    "kind": "settles",
+    "why": "The abstract explicitly claims that no translates of B_n(r) tile Z^n for any n ≥ 3 and r ≥ 2, with no restriction on the centers."
+   },
+   {
+    "id": "10.48550/arxiv.2610.34291",
+    "kind": "settles",
+    "why": "This is the DataCite record for the same preprint claiming nonexistence for arbitrary centers throughout the stated range."
+   },
+   {
+    "id": "10.48550/arxiv.2610.33983",
+    "kind": "same or special case",
+    "why": "The source paper covers every stated dimension and radius, but its theorem assumes the centers form a lattice."
+   },
+   {
+    "id": "arXiv:2610.34805",
+    "kind": "same or special case",
+    "why": "It rules out a local covering necessary for any tiling when n ≥ 8 and r² + ⌊25r/34⌋ − 3 ≥ 2n."
+   },
+   {
+    "id": "10.48550/arxiv.2610.34805",
+    "kind": "same or special case",
+    "why": "Its local obstruction excludes tilings in a restricted parameter range, while its local covering at (3,2) is explicitly not sufficient for a tiling."
+   },
+   {
+    "id": "arXiv:1701.08412",
+    "kind": "same or special case",
+    "why": "It states the conjecture for perfect Lee codes and proves nonexistence at radius two for a particular class of dimensions."
+   },
+   {
+    "id": "10.48550/arxiv.1701.08412",
+    "kind": "same or special case",
+    "why": "The nonexistence theorem reported here is restricted to radius two and certain dimensions."
+   },
+   {
+    "id": "arXiv:1808.08520",
+    "kind": "same or special case",
+    "why": "At radius two it excludes lattice tilings for every n ≥ 3 and arbitrary-center tilings when 2n² + 2n + 1 is prime."
+   },
+   {
+    "id": "10.48550/arxiv.1808.08520",
+    "kind": "same or special case",
+    "why": "Its radius-two result covers unrestricted centers under the stated primality condition, not for every dimension and radius."
+   },
+   {
+    "id": "arXiv:2610.19775",
+    "kind": "same or special case",
+    "why": "It states the full conjecture and excludes lattice tilings for a positive-density set of dimensions at each radius from 3 through 50."
+   },
+   {
+    "id": "10.48550/arxiv.2610.19775",
+    "kind": "same or special case",
+    "why": "Its group-ring criterion applies to lattice tilings, and its nonexistence results cover restricted parameter sets."
+   },
+   {
+    "id": "10.5281/zenodo.23398805",
+    "kind": "same or special case",
+    "why": "It excludes radius-three lattice tilings in dimensions 35 and 805 and explicitly says nonlattice tilings are not covered."
+   },
+   {
+    "id": "arXiv:1205.4875",
+    "kind": "same or special case",
+    "why": "Within the conjectured range it excludes linear perfect Lee codes for r = 2 and 3 ≤ n ≤ 12."
+   },
+   {
+    "id": "10.48550/arxiv.1205.4875",
+    "kind": "same or special case",
+    "why": "Its nonexistence result assumes linearity, radius two, and dimension at most twelve."
+   },
+   {
+    "id": "arXiv:1802.04608",
+    "kind": "same or special case",
+    "why": "It states the unrestricted conjecture and proves nonexistence for linear codes of radii two and three in infinitely many dimensions."
+   },
+   {
+    "id": "10.48550/arxiv.1802.04608",
+    "kind": "same or special case",
+    "why": "Its theorems concern linear perfect Lee codes in specified dimension and radius ranges, not arbitrary centers."
+   },
+   {
+    "id": "arXiv:1706.03589",
+    "kind": "same or special case",
+    "why": "It surveys the Golomb–Welch conjecture and reports new results for large radii while describing the general problem as open."
+   },
+   {
+    "id": "10.48550/arxiv.1706.03589",
+    "kind": "same or special case",
+    "why": "The survey addresses this conjecture directly but limits its new results to perfect Lee codes of large radii."
+   },
+   {
+    "id": "arXiv:2210.03361",
+    "kind": "same or special case",
+    "why": "It states the conjecture and cites the linear radius-two theorem before studying packings of less than full density."
+   },
+   {
+    "id": "10.48550/arxiv.2210.03361",
+    "kind": "same or special case",
+    "why": "The abstract states the perfect-code conjecture, but the paper's own density bound concerns almost-perfect linear codes."
+   },
+   {
+    "id": "arXiv:2210.04550",
+    "kind": "same or special case",
+    "why": "It states the full conjecture and distinguishes the known linear radius-two case from its own almost-perfect-code result."
+   },
+   {
+    "id": "10.48550/arxiv.2210.04550",
+    "kind": "same or special case",
+    "why": "It repeats the conjecture, but its list of possible dimensions is for almost-perfect linear codes rather than tilings."
+   },
+   {
+    "id": "arXiv:1412.5797",
+    "kind": "same or special case",
+    "why": "It states the conjecture and mentions large-radius and low-dimensional cases, but constructs only quasi-perfect codes."
+   },
+   {
+    "id": "10.48550/arxiv.1412.5797",
+    "kind": "same or special case",
+    "why": "The conjecture appears with the stated dimension and radius thresholds, and the quasi-perfect constructions are not counterexamples."
+   },
+   {
+    "id": "arXiv:1608.06748",
+    "kind": "same or special case",
+    "why": "It states that perfect Lee codes are conjectured to exist only at radius one or in dimensions one and two, then constructs quasi-perfect codes."
+   },
+   {
+    "id": "10.48550/arxiv.1608.06748",
+    "kind": "same or special case",
+    "why": "It restates the conjecture, but the codes it constructs over finite fields are quasi-perfect rather than perfect."
+   },
+   {
+    "id": "arXiv:1103.3933",
+    "kind": "same or special case",
+    "why": "It gives the length-two or minimum-distance-three formulation of the conjecture and does not claim its product constructions violate it."
+   },
+   {
+    "id": "10.48550/arxiv.1103.3933",
+    "kind": "same or special case",
+    "why": "It states the conjecture for nontrivial perfect Lee and Manhattan codes without claiming a tiling in the excluded range."
+   },
+   {
+    "id": "arXiv:2212.12212",
+    "kind": "same or special case",
+    "why": "It states Golomb–Welch explicitly, but its counterexample refutes a different conjecture about diameter-perfect Lee codes."
+   },
+   {
+    "id": "10.48550/arxiv.2212.12212",
+    "kind": "same or special case",
+    "why": "The perfect-Lee-code statement appears in the abstract, whereas the diameter-six example addresses the Horak–AlBdaiwi conjecture."
+   },
+   {
+    "id": "arXiv:1210.5863",
+    "kind": "related",
+    "why": "It proposes an extension to perfect distance-dominating sets without identifying a Lee-ball case covered by its nonexistence results."
+   },
+   {
+    "id": "10.48550/arxiv.1210.5863",
+    "kind": "related",
+    "why": "Its extension of Golomb–Welch to a broader class of dominating sets is stated as a conjecture, not a proof."
+   },
+   {
+    "id": "arXiv:1109.3475",
+    "kind": "related",
+    "why": "It counts diameter-four perfect Lee codes, which it distinguishes from perfect error-correcting Lee codes."
+   },
+   {
+    "id": "10.48550/arxiv.1109.3475",
+    "kind": "related",
+    "why": "Its existence results concern diameter-perfect codes rather than tilings by the specified Lee balls."
+   },
+   {
+    "id": "arXiv:1107.5706",
+    "kind": "related",
+    "why": "It classifies tilings by scaled half-arm crosses, not by Lee balls of radius at least two."
+   },
+   {
+    "id": "10.48550/arxiv.1107.5706",
+    "kind": "related",
+    "why": "Radius-one Lee spheres motivate the work, but the tile in its theorem is a different cross."
+   },
+   {
+    "id": "10.48550/arxiv.2010.05407",
+    "kind": "related",
+    "why": "It proves a Ramanujan graph conjecture for graphs associated with quasi-perfect Lee codes and mentions Golomb–Welch only as motivation."
+   },
+   {
+    "id": "10.48550/arxiv.2601.12818",
+    "kind": "related",
+    "why": "It mentions Lee-metric nonexistence results without specifying a case in Z^n, and the record warns that all five corollaries of Theorem 2 are wrong."
+   },
+   {
+    "id": "arXiv:1004.0366",
+    "kind": "related",
+    "why": "Its dense Lee codes approach the packing bound, and its perfect-code constructions are diametric rather than tilings by the stated balls."
+   },
+   {
+    "id": "arXiv:2605.09617",
+    "kind": "related",
+    "why": "It uses Lee-code tilings to construct Sudoku grids, with examples in finite two-dimensional spaces outside the stated range."
+   },
+   {
+    "id": "10.48550/arxiv.1105.5557",
+    "kind": "related",
+    "why": "It studies Lee-sphere decoding for q-ary lattices rather than whether Lee balls tile the integer lattice."
+   },
+   {
+    "id": "10.48550/arxiv.2201.01558",
+    "kind": "related",
+    "why": "It constructs lattice tilings of the integer grid by burst-error balls, which are not the Lee balls in the conjecture."
+   },
+   {
+    "id": "10.48550/arxiv.2309.09504",
+    "kind": "related",
+    "why": "Its undecidability result concerns translational tiling with a general input tile in Z^d, not the existence of tilings by Lee balls."
+   }
+  ],
+  "note": "The two records for arXiv:2610.34291 describe one preprint whose abstract claims the exact unrestricted theorem; the supplied text does not independently verify its proof."
+ },
+ "prior_hits_file": "prior/2610.33983-0/hits.json",
+ "pdf": "papers/pdf/2610.33983.pdf"
+}

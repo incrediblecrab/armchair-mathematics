@@ -12,5 +12,54 @@
   "reason": "Four Alice settings admit a finite reduction that covers every number of Bob settings. Enumerating the candidate matrices first avoids solving a new LP for each choice of vectors and includes asymmetric matrices missed by the CHSH-face tests.",
   "confirmed": false,
   "sandbox_runs": 21
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Five Alice settings are the first case not covered by the reported exclusion. The 140-ray LP tests every number of Bob settings for each planar configuration, and a strict gap yields a witness with at most 16 Bob columns.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "Test increasing planar grids rather than sampling five angles and one tilt at a time. One two-dimensional polytope calculation tests every singular-value ratio on a grid. Any strict planar violation survives on sufficiently dense grids; a negative result also gives a quantitative bound between grid points.",
+  "confirmed": false,
+  "sandbox_runs": 36
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Six Alice settings are the first that permit an extreme rank-three Gram matrix. The earlier six-row tests used unspecified vectors at two fixed tilts; a symmetry reduction makes it practical to search a four-parameter family against arbitrary Bob settings.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test whether coupling several CHSH planes through a shared axis produces a rank-three violation. This goes beyond the six-row family while keeping exact classical optimization cheap: the eightfold-symmetric test needs only 4,096 Alice sign assignments after removing antipodal duplicates and fixing the pole sign.",
+  "confirmed": false,
+  "sandbox_runs": 51
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The six-row reduction can test arbitrary Bob settings, but the reported six-row search imposed reflection symmetry. Remove that restriction and look first for a matrix that beats every single CHSH pair. That gives a useful search signal even before the classical bound is crossed.",
+  "confirmed": false,
+  "sandbox_runs": 59
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Search the curvature of an entire classical equality face rather than perturbing one six-row matrix. Fixing only the slopes of the pinned settings gives an LP that optimizes the Bell matrix and allows arbitrarily many unpinned settings on both sides. It also exposes a cubic test when the quadratic term ties.",
+  "confirmed": false,
+  "sandbox_runs": 66
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "The split-clique tests used fixed coefficients. A weighted, signed version lets an LP choose the coefficients while retaining an exact classical bound, even with dozens of auxiliary settings. It can test finite tilts directly rather than extrapolating from rank-one curvature.",
+  "confirmed": false,
+  "sandbox_runs": 71
  }
 ]

@@ -1,0 +1,33 @@
+{
+  "verdict": "possibly settled",
+  "flags": [
+    {"id":"10.48550/arxiv.2610.17442","kind":"settles","why":"The source paper explicitly claims to solve Tunçel’s 1995 conjecture for every symmetric θ-barrier, but its abstract states the forward result for C²(f ∘ λ), where C = 8 max{1 + 3θ, 12}, rather than for f ∘ λ itself."},
+    {"id":"arXiv:2606.04348","kind":"same or special case","why":"The family includes the log-determinant case at η = 0, but its claimed threshold concerns differential self-concordance and does not exhibit a symmetric barrier whose spectral lift fails."},
+    {"id":"10.5281/zenodo.20936435","kind":"same or special case","why":"The deposit includes the log-determinant case at η = 0 and reports matrix self-concordance at q = 2 for the perturbed family, while leaving one coefficient conjectural in general."},
+    {"id":"10.5281/zenodo.20936434","kind":"same or special case","why":"This record describes the same log-determinant special case and parameter-specific certificates for the perturbed barrier, not a theorem for arbitrary symmetric barriers."},
+    {"id":"arXiv:1405.3263","kind":"same or special case","why":"It uses the log-determinant example identified in the source, without claiming that self-concordance transfers for other symmetric functions."},
+    {"id":"10.48550/arxiv.2103.04104","kind":"related","why":"It proves self-concordance for particular barriers on root-determinant and matrix-monotone-derivative cones, not an equivalence between a symmetric function and its spectral lift."},
+    {"id":"arXiv:2103.04104","kind":"related","why":"The barriers are constructed for two classes of cones defined using spectral functions; the abstract does not state that lifting an arbitrary symmetric barrier preserves self-concordance."},
+    {"id":"10.48550/arxiv.2606.25507","kind":"related","why":"It proves transfer in both directions between f and f ∘ λ for quasiconvexity and pseudoconvexity, not for self-concordance."},
+    {"id":"10.13016/m2o7zj-ufbe","kind":"related","why":"It studies the same eigenvalue construction and transfer principles for spectral sets, but the excerpt states no transfer principle for barriers."},
+    {"id":"10.13016/m2r20s06k","kind":"related","why":"It transfers connectedness from Q to its spectral inverse image under λ, a property of the domain rather than of a barrier on it."},
+    {"id":"10.48550/arxiv.2205.04581","kind":"related","why":"It proves optimal barrier results for epigraphs of functions of two positive definite matrices, not for the lift of a symmetric function of one eigenvalue vector."},
+    {"id":"arXiv:2205.04581","kind":"related","why":"Its self-concordance theorem concerns particular quantum relative entropy barriers rather than a scalar-to-spectral equivalence."},
+    {"id":"10.17863/cam.115011","kind":"related","why":"The published record establishes optimal parameters for quantum relative entropy barriers but states no theorem comparing f with f ∘ λ."},
+    {"id":"10.48550/arxiv.2502.05627","kind":"related","why":"Operator convexity along lines is a sufficient condition for self-concordance of an epigraph barrier, not an equivalence under the eigenvalue map."},
+    {"id":"arXiv:2502.05627","kind":"related","why":"It constructs barriers using an operator-convexity hypothesis rather than deducing matrix self-concordance from self-concordance of a symmetric function."},
+    {"id":"10.17863/cam.124536","kind":"related","why":"The published record gives the same sufficient condition for logarithmic epigraph barriers, with applications to Rényi entropies."},
+    {"id":"10.48550/arxiv.1909.01883","kind":"related","why":"Its barrier equivalence uses homogenization to relate projective and affine self-concordance, rather than lifting a function through λ."},
+    {"id":"arXiv:1909.01883","kind":"related","why":"The extension in its equivalence is to a homogenized cone, not from eigenvalue vectors to symmetric matrices."},
+    {"id":"10.48550/arxiv.2303.04771","kind":"related","why":"It proves a Riemannian self-concordance result for squared distance on positive definite matrices, not a transfer theorem for ordinary spectral barriers."},
+    {"id":"arXiv:2303.04771","kind":"related","why":"Its matrix example uses self-concordance on a Riemannian manifold and does not compare the function with its restriction to eigenvalues."},
+    {"id":"10.5281/zenodo.23440119","kind":"related","why":"It answers a different Tunçel problem, posed in 2017, about a negative-curvature barrier on a cone that is not a hyperbolicity cone."},
+    {"id":"10.5281/zenodo.23440118","kind":"related","why":"The claimed resolution concerns Tunçel’s 2017 cone-existence question, not his 1995 spectral barrier conjecture."},
+    {"id":"10.6084/m9.figshare.32329965.v1","kind":"related","why":"It studies third-order variations of singular-value functions but states no inequality establishing self-concordance."},
+    {"id":"10.6084/m9.figshare.32329965","kind":"related","why":"The record describes a cubic singular-value perturbation formula, not a barrier transfer theorem."},
+    {"id":"10.6084/m9.figshare.32329965.v2","kind":"related","why":"Its third-order results concern epi-differentiability of invariant matrix functions, not the bound of the third derivative by the Hessian required for self-concordance."},
+    {"id":"10.48550/arxiv.2412.09898","kind":"related","why":"It transfers second-order variational properties from an absolutely symmetric function to its singular-value lift, not self-concordance to an eigenvalue lift."},
+    {"id":"10.48550/arxiv.2302.05560","kind":"related","why":"It relates derivatives of a matrix norm-cone projection to derivatives of the underlying symmetric function, without establishing a barrier inequality."}
+  ],
+  "note":"Diagonal restriction gives the converse, so the source’s claimed result settles the equivalence if positive rescaling is allowed, but the excerpt does not establish the fixed-normalization inequality for f ∘ λ itself."
+}

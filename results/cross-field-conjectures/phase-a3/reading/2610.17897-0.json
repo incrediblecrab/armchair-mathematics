@@ -1,0 +1,381 @@
+{
+ "sid": "2610.17897#0",
+ "paper": "2610.17897v2",
+ "title": "The Maximum Nonlinearity of 8-variable Balanced Boolean Functions is 116",
+ "field": "Computer science (theory)",
+ "primary": "cs.IT",
+ "tier": 1,
+ "label": "Dobbertin’s conjecture (unnumbered, Introduction)",
+ "extracted_statement": "For each positive integer k, let B(k) be the maximum, over all functions f:{0,1}^k→{0,1} taking the value 1 on exactly 2^(k−1) inputs, of the minimum number of inputs on which f differs from an affine function. The affine functions are x↦(a·x+c) mod 2, where a is a k-bit vector, c is a bit, and a·x is the sum of the coordinatewise products. Dobbertin conjectured that B(2n)=2^(2n−1)−2^n+B(n) for every positive integer n. The remaining range is n≥5.",
+ "statement_quote": "Let N LBn be the maximum nonlinearity of n-variable balanced Boolean\nfunctions. It has been conjectured by Dobbertin [8] that\n\n                       N LB2n = 22n−1 − 2n + N LBn ,\n\nwhich is still unsettled for n ≥ 4 [17].",
+ "page_hint": "§1, Introduction, p. 2, unnumbered recursion",
+ "statement_pdf_page": 2,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let F2 denote the binary finite field, and let Fn2 be the n-dimensional vector\nspace over F2 . A Boolean function of n variables is a map from Fn2 to F2 .\nWe denote by Bn the set of all n-variable Boolean functions.",
+  "The algebraic degree of f , denoted by deg(f ), equals max{|S| : aS ̸= 0}.\nThe function f is affine, if deg(f ) ≤ 1. We use An to denote the set of all\nn-variable affine functions. That is, An = {g ∈ Bn : deg(g) ≤ 1}.",
+  "supp(f ) = {x ∈ Fn2 : f (x) = 1}.",
+  "The cardinality |supp(f )| is called the Hamming weight of f , and will be\ndenoted by wt(f ). The function f is balanced if wt(f ) = 2n−1 .",
+  "Let f, g ∈ Bn . The Hamming distance between f and g is d(f, g) =\nwt(f ⊕ g). The nonlinearity of f , denoted by nl(f ), is the minimum distance\nbetween f and the set of affine functions. That is, nl(f ) = ming∈An d(f, g).",
+  "Let N LBn be the maximum nonlinearity of n-variable balanced Boolean\nfunctions."
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  2
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "At n = 5, one 1,024-bit truth table with 512 ones and maximum absolute Walsh coefficient 36 would have nonlinearity 494, exceeding the predicted 492.",
+  "lean": "small decide",
+  "hedges": [],
+  "origin": "H. Dobbertin, “Construction of bent functions and balanced Boolean functions with high nonlinearity,” Fast Software Encryption, 1995 [8].",
+  "status": "open",
+  "status_note": "Theorem 1 settles n = 4; the recursion remains open in general for n ≥ 5.",
+  "famous": 2,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "The five-variable maximum is 12: Parseval and evenness give the upper bound, and x1x2 + x3x4 + x5 modulo two attains it. Thus a ten-variable table attaining 492 matches the recursion rather than refuting it.",
+  "where_to_look": "Start with balanced ten-variable tables and check all 1,024 integer Walsh coefficients; the five-variable upper bound means no ten-variable optimality proof is needed.",
+  "promise": 9
+ },
+ "prior_judge": {
+  "verdict": "possibly settled",
+  "flags": [
+   {
+    "id": "10.5281/zenodo.20653707",
+    "kind": "settles",
+    "why": "If its 16-variable “Best known” value of 32,638 is attained by a balanced function, it refutes the recursion, which predicts 2^15 − 2^8 + 116 = 32,628; the OIWR construction itself attains 32,628."
+   },
+   {
+    "id": "10.5281/zenodo.20653706",
+    "kind": "settles",
+    "why": "The same table also lists 2,012 as “Best known” at 12 variables, which would refute the prediction 2,048 − 64 + 26 = 2,010 if attained, but the reported OIWR value is 2,010."
+   },
+   {
+    "id": "10.48550/arxiv.2610.17897",
+    "kind": "same or special case",
+    "why": "The source paper states the conjecture and explicitly identifies its proof that the eight-variable maximum is 116 as the n = 4 instance."
+   },
+   {
+    "id": "10.5281/zenodo.22812652",
+    "kind": "same or special case",
+    "why": "The record reports a formal proof that the eight-variable balanced maximum is 116, establishing the n = 4 instance."
+   },
+   {
+    "id": "10.5281/zenodo.24546077",
+    "kind": "same or special case",
+    "why": "It reproves the eight- and ten-variable cases, but its theorem for all even dimensions is an upper bound rather than the conjectured equality."
+   },
+   {
+    "id": "10.5281/zenodo.24546078",
+    "kind": "same or special case",
+    "why": "It reports the special-case values 116 and 492 and gives a 16-variable ceiling of 32,636, which is above the conjectured 32,628."
+   },
+   {
+    "id": "https://doi.org/10.5281/zenodo.24546077",
+    "kind": "same or special case",
+    "why": "This citation points to the same even-dimensional upper-bound paper that reproves the eight- and ten-variable cases."
+   },
+   {
+    "id": "10.5281/zenodo.24447814",
+    "kind": "related",
+    "why": "The nine-variable maximum of 240 fixes the recursion's prediction of 130,800 at 18 variables but does not establish that maximum."
+   },
+   {
+    "id": "10.5281/zenodo.24772079",
+    "kind": "related",
+    "why": "It determines the nine-variable balanced maximum, not the corresponding 18-variable maximum."
+   },
+   {
+    "id": "10.5281/zenodo.24447815",
+    "kind": "related",
+    "why": "The listed balanced maxima at 3, 5, 7 and 9 variables supply inputs to the recursion, not proofs of the doubled-dimension values."
+   },
+   {
+    "id": "10.5281/zenodo.24448725",
+    "kind": "related",
+    "why": "Its exact nine-variable result supplies one side of the n = 9 instance."
+   },
+   {
+    "id": "10.5281/zenodo.24456946",
+    "kind": "related",
+    "why": "Its certificates concern the nine-variable maximum of 240 and give no comparison with 18 variables."
+   },
+   {
+    "id": "10.5281/zenodo.24621504",
+    "kind": "related",
+    "why": "The formalized result excludes nonlinearity above 240 in nine balanced variables, not above the predicted maximum in 18 variables."
+   },
+   {
+    "id": "10.5281/zenodo.24772680",
+    "kind": "related",
+    "why": "It sharpens upper bounds for balanced nonlinearity in odd dimensions without determining the doubled-dimension maxima."
+   },
+   {
+    "id": "10.5281/zenodo.24656329",
+    "kind": "related",
+    "why": "It excludes the balanced Parseval ceiling in infinitely many odd dimensions but does not connect their maxima to those in twice the dimension."
+   },
+   {
+    "id": "10.5281/zenodo.24656330",
+    "kind": "related",
+    "why": "Its odd-dimensional spectral exclusions bound possible inputs to the recursion rather than proving the equality."
+   },
+   {
+    "id": "10.5281/zenodo.24656965",
+    "kind": "related",
+    "why": "It identifies odd dimensions where the balanced Parseval ceiling can be lowered, without giving matching results in doubled dimensions."
+   },
+   {
+    "id": "10.5281/zenodo.24658042",
+    "kind": "related",
+    "why": "Its digit criterion determines where two odd-dimensional bounds improve, not where the conjectured recursion holds."
+   },
+   {
+    "id": "10.5281/zenodo.24217283",
+    "kind": "related",
+    "why": "The six-variable class data are grouped by nonlinearity and identify classes containing balanced functions, but the excerpt gives no 12-variable comparison."
+   },
+   {
+    "id": "10.5281/zenodo.24217284",
+    "kind": "related",
+    "why": "This record likewise provides small-dimensional classification data rather than a doubled-dimension theorem."
+   },
+   {
+    "id": "10.48550/arxiv.2202.08743",
+    "kind": "related",
+    "why": "It constructs highly nonlinear balanced functions across tested sizes without proving their optimality."
+   },
+   {
+    "id": "arXiv:2202.08743",
+    "kind": "related",
+    "why": "Its genetic-programming constructions give attainable nonlinearities, not a formula for the maxima."
+   },
+   {
+    "id": "10.5281/zenodo.17550196",
+    "kind": "related",
+    "why": "It searches for highly nonlinear eight-variable functions without claiming an upper bound or an exact maximum."
+   },
+   {
+    "id": "10.5281/zenodo.17550197",
+    "kind": "related",
+    "why": "The genetic algorithm targets eight-variable constructions rather than proving the eight-variable optimum."
+   },
+   {
+    "id": "10.48550/arxiv.1406.4567",
+    "kind": "related",
+    "why": "It gives two balanced functions of high nonlinearity without claiming either exceeds the conjectured value or is optimal."
+   },
+   {
+    "id": "arXiv:1406.4567",
+    "kind": "related",
+    "why": "The five-valued Walsh spectra establish nonlinearities of particular balanced functions, not maxima over all such functions."
+   },
+   {
+    "id": "10.48550/arxiv.math/0010220",
+    "kind": "related",
+    "why": "It gives class-specific bounds and highly nonlinear balanced constructions with additional avalanche properties."
+   },
+   {
+    "id": "arXiv:math/0010220",
+    "kind": "related",
+    "why": "Its constructions and bounds concern functions with specified avalanche characteristics, not the general balanced maximum."
+   },
+   {
+    "id": "10.48550/arxiv.2604.17342",
+    "kind": "related",
+    "why": "It searches experimentally for high nonlinearity under the extra restriction of monotonicity."
+   },
+   {
+    "id": "arXiv:2604.17342",
+    "kind": "related",
+    "why": "Its tested balanced monotone functions give examples rather than optima over all balanced functions."
+   },
+   {
+    "id": "10.48550/arxiv.2506.19521",
+    "kind": "related",
+    "why": "It constructs balanced functions with specified Walsh spectra and nonlinearities without asserting global optimality."
+   },
+   {
+    "id": "arXiv:2506.19521",
+    "kind": "related",
+    "why": "Matching the nonlinearity of semi-bent functions is a result about the constructed family, not the balanced maximum."
+   },
+   {
+    "id": "arXiv:1401.6604",
+    "kind": "related",
+    "why": "It proves a nonlinearity lower bound for a constructed class of balanced functions, not a matching upper bound."
+   },
+   {
+    "id": "arXiv:1304.2946",
+    "kind": "related",
+    "why": "It constructs highly nonlinear balanced functions in even dimensions, but the optimality claimed is for algebraic immunity and degree."
+   },
+   {
+    "id": "arXiv:2510.01720",
+    "kind": "related",
+    "why": "It studies constructions trading off nonlinearity, resiliency and algebraic immunity rather than determining the balanced maximum."
+   },
+   {
+    "id": "10.21227/r84k-th24",
+    "kind": "related",
+    "why": "The 21-variable 1-resilient truth table gives an attainable balanced nonlinearity, not an exact maximum or a 42-variable comparison."
+   },
+   {
+    "id": "10.21227/ecqc-xf24",
+    "kind": "related",
+    "why": "It records the same 21-variable example of nonlinearity 1,047,680 without an optimality claim."
+   },
+   {
+    "id": "10.48550/arxiv.1709.02959",
+    "kind": "related",
+    "why": "Its recursive bound concerns nonlinearity on fixed-weight slices rather than nonlinearity on the whole Boolean cube."
+   },
+   {
+    "id": "arXiv:1709.02959",
+    "kind": "related",
+    "why": "The weightwise nonlinearity profile is a different quantity from the ordinary nonlinearity in Dobbertin's recursion."
+   },
+   {
+    "id": "10.48550/arxiv.2202.08221",
+    "kind": "related",
+    "why": "It optimizes a weightwise nonlinearity profile under perfect balancedness, not the ordinary balanced maximum."
+   },
+   {
+    "id": "arXiv:2202.08221",
+    "kind": "related",
+    "why": "Its evolutionary constructions target restrictions to fixed-weight sets rather than the conjectured full-cube equality."
+   },
+   {
+    "id": "10.5281/zenodo.24129534",
+    "kind": "related",
+    "why": "It classifies balanced functions with exactly two Walsh zeros rather than determining the smallest possible Walsh peak."
+   },
+   {
+    "id": "10.5281/zenodo.24129533",
+    "kind": "related",
+    "why": "Its classification and search concern the number of Walsh zeros, not the extremal peak that determines nonlinearity."
+   },
+   {
+    "id": "10.5281/zenodo.24156861",
+    "kind": "related",
+    "why": "The reproduction package checks spectra under a two-zero restriction without claiming a maximum over all balanced functions."
+   },
+   {
+    "id": "10.48550/arxiv.2611.00890",
+    "kind": "related",
+    "why": "The nine-variable maximum of 242 is over all Boolean functions, whereas the balanced maximum is separately reported as 240."
+   },
+   {
+    "id": "arXiv:2611.00890",
+    "kind": "related",
+    "why": "Its covering radius is the unrestricted nine-variable maximum, not the balanced input to the recursion."
+   },
+   {
+    "id": "10.48550/arxiv.2610.17871",
+    "kind": "related",
+    "why": "It determines the unrestricted covering radius of RM(1,9), without requiring the maximizing function to be balanced."
+   },
+   {
+    "id": "10.5281/zenodo.23538442",
+    "kind": "related",
+    "why": "It reproduces the unrestricted RM(1,9) covering-radius computation, not a balanced extremum."
+   },
+   {
+    "id": "10.5281/zenodo.23538443",
+    "kind": "related",
+    "why": "Its reproduced value of 242 concerns unrestricted nine-variable functions and does not determine the balanced recursion."
+   },
+   {
+    "id": "10.5281/zenodo.24788631",
+    "kind": "related",
+    "why": "Its improved first-order covering-radius bounds also bound balanced nonlinearity from above, but supply no equality across dimensions."
+   },
+   {
+    "id": "10.5281/zenodo.24788632",
+    "kind": "related",
+    "why": "The Walsh rigidity result bounds unrestricted odd-dimensional nonlinearity rather than identifying balanced maxima in doubled dimensions."
+   },
+   {
+    "id": "10.48550/arxiv.1102.2122",
+    "kind": "related",
+    "why": "Its first-order Reed–Muller covering-radius bounds use different ambient classes from the balanced Boolean functions in the statement."
+   },
+   {
+    "id": "arXiv:0802.3437",
+    "kind": "related",
+    "why": "It addresses balanced functions in Reed–Muller cosets, including first-order cosets, but states no maximum-nonlinearity recursion."
+   },
+   {
+    "id": "10.48550/arxiv.1001.2942",
+    "kind": "related",
+    "why": "It determines nonlinearity for a degree-three rotation-symmetric class, not the maximum over balanced functions."
+   },
+   {
+    "id": "arXiv:1001.2942",
+    "kind": "related",
+    "why": "The proved conjecture concerns a restricted rotation-symmetric family rather than Dobbertin's equality."
+   },
+   {
+    "id": "10.48550/arxiv.1212.1611",
+    "kind": "related",
+    "why": "Its recursive formulas determine nonlinearities of particular quartic rotation-symmetric functions."
+   },
+   {
+    "id": "arXiv:1212.1611",
+    "kind": "related",
+    "why": "It proves that nonlinearity equals weight for a specified family, not a recursion for balanced maxima."
+   },
+   {
+    "id": "arXiv:1710.02034",
+    "kind": "related",
+    "why": "It proves a formula for the nonlinearity of majority, a particular balanced function in odd dimensions."
+   },
+   {
+    "id": "arXiv:2504.17666",
+    "kind": "related",
+    "why": "Its nine-variable example has nonlinearity 241 but is not claimed to be balanced."
+   },
+   {
+    "id": "arXiv:0705.1751",
+    "kind": "related",
+    "why": "It studies the nonlinearity of particular trace functions in odd dimensions without claiming a balanced maximum."
+   },
+   {
+    "id": "arXiv:2408.11583",
+    "kind": "related",
+    "why": "It gives nonlinearity trade-offs for efficiently implementable functions, not an optimum under balancedness alone."
+   },
+   {
+    "id": "arXiv:math/0306395",
+    "kind": "related",
+    "why": "It studies spectral amplitude and its unrestricted minimum rather than the minimum Walsh peak among balanced functions."
+   },
+   {
+    "id": "arXiv:1308.3112",
+    "kind": "related",
+    "why": "It describes typical nonlinearity of random functions, including first-order nonlinearity, rather than a balanced extremum."
+   },
+   {
+    "id": "arXiv:1305.0860",
+    "kind": "related",
+    "why": "It computes nonlinearity for an individual function given in algebraic normal form, without determining an extremal value."
+   },
+   {
+    "id": "arXiv:1404.2471",
+    "kind": "related",
+    "why": "Its algorithm can evaluate a candidate truth table's nonlinearity but gives no candidate or bound that decides the recursion."
+   }
+  ],
+  "note": "Neither larger “Best known” entry has an identified witness in the excerpts, and treating 32,638 as attained conflicts with the separately reported ceiling of 32,636, so the table suggests a possible refutation rather than a verified one."
+ },
+ "prior_hits_file": "prior/2610.17897-0/hits.json",
+ "pdf": "papers/pdf/2610.17897.pdf"
+}

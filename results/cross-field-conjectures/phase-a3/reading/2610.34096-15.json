@@ -1,0 +1,213 @@
+{
+ "sid": "2610.34096#15",
+ "paper": "2610.34096v1",
+ "title": "Computing functions through the orbits of dynamical systems: the case of cellular automata",
+ "field": "Nonlinear sciences",
+ "primary": "nlin.CG",
+ "tier": 1,
+ "label": "Unnumbered unresolved case, Example 3.5",
+ "extracted_statement": "Does the bare Rule-110 block a,b,c on the zero background ever produce a twenty-seventh distinct function? Here a,b,c are the three coordinate functions on {0,1}^3 placed at sites 0,1,2 of Z. Each site synchronously applies (y OR z) AND NOT(x AND y AND z) pointwise to its left-center-right triple. Equivalently, is every function appearing at any time already present somewhere in rows 0 through 16? The question is the exact orbit alphabet, not completeness: this seed is already known to be incomplete.",
+ "statement_quote": "For the block seed abc the\ncomputation produces only 26 functions up to time 3000, the last of them at time 16; we have no certificate\nthat no further function appears later.",
+ "page_hint": "Example 3.5, p. 12",
+ "statement_pdf_page": 12,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Within these families, a block seed has its projections in the prescribed order ek1 , . . . , ekk at consecutive sites;",
+  "When not differently specified, we will always assume that the constant background of a configuration in\nLink or in Lin⋆k consists of zeros.",
+  "0, 1 stand for the constant functions and a, b, c, . . . for ek1 , ek2 , ek3 , . . .;",
+  "We denote the two constant functions by 0, 1, and the projections by ekj (u) = uj (1 ≤ j ≤ k).",
+  "φ110 = y + z + yz + xyz over F2",
+  "For n = 3, ℓ3 = ρ3 = 1: the window of i is i − 1, i, i + 1 and the written cell is central,",
+  "φ(g1 , . . . , gn )(u) = φ(g1 (u), . . . , gn (u)),       u ∈ Bk ."
+ ],
+ "definition_pdf_pages": [
+  10,
+  10,
+  10,
+  8,
+  12,
+  8,
+  8
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Z",
+  "definitions": "quoted",
+  "witness_size": "One site (i,t) with t > 3000 on the reported data; compare its 8-bit table with the exact set from rows 0 through 16.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "A twenty-seventh table would refute permanence at 26, not the reported count through time 3000 or the already proved incompleteness.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "The zero-preserving obstruction gives an upper bound of 128, not 26. The spaced seeds attaining 128 are not the bare block.",
+  "where_to_look": "Compute the 26-table mask from the first 17 rows, then test later cells against it and retain the light cone of any hit outside the mask.",
+  "promise": 5
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2610.34096",
+    "kind": "same or special case",
+    "why": "This is the cited paper: Example 3.5 reports that the 26th function first appears at time 16 and that no new function was observed through time 3000."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Library/Automata/castronuovodennunziomargara2026orbits.md",
+    "kind": "related",
+    "why": "The filename identifies the source paper, but the hit shows no text about Example 3.5."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Problems/castronuovo-dennunzio-margara-2026-question-5-6.md",
+    "kind": "related",
+    "why": "The filename identifies Question 5.6 on unrestricted versus simple seeds, not the orbit of abc in Example 3.5."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Problems/castronuovo-dennunzio-margara-2026-question-5-9.md",
+    "kind": "related",
+    "why": "The filename identifies Question 5.9 on cyclic versus line seeds, not the function count for abc."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/Blueprint/D5/S3/StatisticalMechanics/CellularAutomata/CastronuovoSeeds.md",
+    "kind": "related",
+    "why": "The blueprint path names the seed topic, but no statement about abc is shown."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/blob/b581b8be5595390ccf94aa475d23fa0a80bce47a/D5/S3/StatisticalMechanics/CellularAutomata/CastronuovoSeeds.lean",
+    "kind": "related",
+    "why": "Only the Lean file path is shown, so no theorem or certificate for abc can be identified."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/issues/34950",
+    "kind": "related",
+    "why": "The preregistration asks whether allowing repeated input projections can change universality, not whether abc ever yields a 27th function."
+   },
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/issues/34949",
+    "kind": "related",
+    "why": "The preregistration compares existence of complete simple seeds on a cycle and a line rather than determining the functions produced by abc."
+   },
+   {
+    "id": "10.48550/arxiv.2107.14799",
+    "kind": "related",
+    "why": "It characterizes Boolean functions implementable by families of totalistic automata networks rather than by one prescribed seed."
+   },
+   {
+    "id": "arXiv:2107.14799",
+    "kind": "related",
+    "why": "This is the arXiv hit for the same network-level function-generation results, with no count for the abc orbit."
+   },
+   {
+    "id": "10.48550/arxiv.2501.09380",
+    "kind": "related",
+    "why": "It constructs nine-variable Boolean functions by iterating cellular automaton rules rather than enumerating the functions arising from abc."
+   },
+   {
+    "id": "10.48550/arxiv.2005.08300",
+    "kind": "related",
+    "why": "It constructs a Boolean function by taking the XOR of all output cells, whereas Example 3.5 counts functions appearing at individual cells."
+   },
+   {
+    "id": "arXiv:1802.08769",
+    "kind": "related",
+    "why": "It studies which rules can be generated by composing different elementary rules, not which functions occur under iteration of one rule from abc."
+   },
+   {
+    "id": "10.5281/zenodo.22736168",
+    "kind": "related",
+    "why": "Its orbit results concern Rule 30 supports and single-seed Rule 22 rows, not the set of Boolean functions produced by abc."
+   },
+   {
+    "id": "10.5281/zenodo.22747654",
+    "kind": "related",
+    "why": "Its exact Rule 22 formulas count active cells and describe diagonal supports rather than counting distinct functions in the abc orbit."
+   },
+   {
+    "id": "10.5281/zenodo.22736167",
+    "kind": "related",
+    "why": "This record likewise gives single-seed row and diagonal formulas without identifying the functions arising from abc."
+   },
+   {
+    "id": "10.5281/zenodo.22736170",
+    "kind": "related",
+    "why": "It gives a diagonal recurrence for arbitrary initial data, but its eventual-period result is at fixed depth and gives no 26-function bound for abc."
+   },
+   {
+    "id": "10.5281/zenodo.22736169",
+    "kind": "related",
+    "why": "It describes how to propagate diagonal supports, with no application showing that every cell reached from abc represents one of the observed functions."
+   },
+   {
+    "id": "10.5281/zenodo.22747739",
+    "kind": "related",
+    "why": "Its periodicity result concerns individual fixed-depth diagonals, not the collection of functions across the entire abc orbit."
+   },
+   {
+    "id": "10.5281/zenodo.22747716",
+    "kind": "related",
+    "why": "It studies diagonal periods for Rules 30, 86 and 135, and the stabilization it reports is for a separately initialized recurrence."
+   },
+   {
+    "id": "10.5281/zenodo.22736165",
+    "kind": "related",
+    "why": "This record also distinguishes stabilization of an auxiliary recurrence from the cellular automaton orbit and makes no claim about abc."
+   },
+   {
+    "id": "10.48550/arxiv.2203.05236",
+    "kind": "related",
+    "why": "Its singular functions are limits of normalized active-cell counts from a single-site seed, not Boolean functions appearing at cells of the abc orbit."
+   },
+   {
+    "id": "arXiv:2203.05236",
+    "kind": "related",
+    "why": "The arXiv hit likewise derives functions from aggregate pattern counts rather than enumerating cell functions from abc."
+   },
+   {
+    "id": "10.5281/zenodo.21045808",
+    "kind": "related",
+    "why": "It verifies which of 25 inputs a finite causal-cone output depends on, not which three-variable functions can appear at arbitrary times."
+   },
+   {
+    "id": "10.5281/zenodo.21045809",
+    "kind": "related",
+    "why": "This record gives the same finite-cone Boolean-function audit without a result for the seed abc."
+   },
+   {
+    "id": "10.5281/zenodo.21044801",
+    "kind": "related",
+    "why": "Its truth-table audit covers a 25-cell cone evolved for 12 steps rather than the unbounded orbit from abc."
+   },
+   {
+    "id": "10.5281/zenodo.21044802",
+    "kind": "related",
+    "why": "This record likewise analyzes the input support of a finite-step output rather than the set of all future cell functions."
+   },
+   {
+    "id": "10.48550/arxiv.1901.08246",
+    "kind": "related",
+    "why": "Its algorithm decides reachability between configurations of a non-uniform automaton, with no stated application to cell-function reachability from abc."
+   },
+   {
+    "id": "10.48550/arxiv.1908.06751",
+    "kind": "related",
+    "why": "It studies long-term reachability under freezing, bounded-change or convergence assumptions, none of which the supplied text establishes for this example."
+   },
+   {
+    "id": "10.48550/arxiv.1001.0253",
+    "kind": "related",
+    "why": "Its undecidability result concerns automata's limit sets rather than the functions reached from one specified seed."
+   },
+   {
+    "id": "10.4230/lipics.stacs.2010.2474",
+    "kind": "related",
+    "why": "The conference record of the same limit-set theorem does not decide the particular forward orbit from abc."
+   }
+  ],
+  "note": "No supplied hit shows either that every later cell from abc carries one of the observed 26 functions or that a 27th function appears after time 3000."
+ },
+ "prior_hits_file": "prior/2610.34096-15/hits.json",
+ "pdf": "papers/pdf/2610.34096.pdf"
+}

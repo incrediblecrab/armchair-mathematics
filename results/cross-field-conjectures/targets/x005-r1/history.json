@@ -19,5 +19,82 @@
   "reason": "The search through three uncolored vertices rules out small arenas, but not arenas with many switches between the same colored occurrences. Test those switches together: for a fixed sequence of winning-mask families, one explicit arena can be at least as hard for two states as every ordinary arena realizing that sequence.",
   "confirmed": false,
   "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The evidence favors the two-state bound. Rechecking the reported exhaustive result is more decisive than sampling more arenas: the remaining question is whether every legal arena is covered and every controller uses only the information allowed by Definition 2.5.",
+  "confirmed": false,
+  "sandbox_runs": 26
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The evidence favors the two-state bound: both enumerations agreed on every profile, and replay reportedly accepted all 111,869. The remaining gap is that the certificate streams are unavailable for independent checking.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 6,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the acyclic two-state bound for k = 4. The reported replay found a two-state controller for every one of the 111,869 projected profiles across all 105 color-occurrence orders, with no bound on the number of uncolored vertices. No explicit counterexample or specific coverage discrepancy emerged. The runner-local certificates have not been independently replayed here, so this is strong evidence rather than an independently verified proof.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 7,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the two-state bound for acyclic four-color games. The reported replay accepted a two-state controller for each of the 111,869 profiles across all 105 occurrence orders, without bounding the number of uncolored vertices. No explicit counterexample or coverage discrepancy emerged. The certificates have not been independently replayed here, so this is evidence for the bound, not a verified proof.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 8,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for every one of the 111,869 projected profiles across all 105 color orders. This favors the two-state bound for acyclic four-color games, but the certificate streams have not been independently replayed here, so it is evidence rather than a verified proof.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 9,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for each of the 111,869 projected profiles across all 105 color-occurrence orders. This favors the two-state bound for acyclic four-color games, but neither profile coverage nor certificate acceptance has been independently verified here.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 10,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for each of 111,869 projected profiles across all 105 color-occurrence orders. This favors the two-state bound for acyclic four-color games, but neither coverage of every legal arena nor acceptance of the certificates has been independently verified here.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 11,
+  "action": "stop-claim-verified",
+  "reason": "The evidence favors the two-state bound for acyclic four-color games. The reported replay accepted a two-state controller for each of 111,869 projected profiles across all 105 color-occurrence orders. No explicit in-scope counterexample emerged. This is not a verified proof: coverage of every legal arena and the lifting of each controller to a strategy with mask-independent edge updates have not been independently checked.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 12,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for each of 111,869 profiles across all 105 color-occurrence orders. This favors the two-state bound for acyclic four-color games, but is not a proof: it remains independently unchecked that every Adam-won arena maps to a tested profile and that its controller lifts to a winning strategy with a fixed update for each edge and input bit.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 13,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for all 111,869 tested profiles across all 105 color-occurrence orders. This favors the acyclic four-color bound, but does not prove it: coverage of every Adam-won arena and the lifting of each controller to fixed edge updates independent of the visited-color mask remain independently unverified.",
+  "confirmed": false,
+  "sandbox_runs": 32
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "No explicit counterexample emerged. The reported replay accepted a two-state controller for each of 111,869 profiles across all 105 color-occurrence orders. This favors the two-state bound for acyclic four-color games, but does not prove it: it remains independently unverified that every Adam-won arena has a tested profile and that its controller lifts to a winning strategy whose moves and edge updates do not depend on the actual visited-color mask.",
+  "confirmed": false,
+  "sandbox_runs": 32
  }
 ]

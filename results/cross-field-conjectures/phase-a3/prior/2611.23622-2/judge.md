@@ -1,0 +1,31 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "10.48550/arxiv.2611.23622", "kind": "same or special case", "why": "This is the source paper, whose quoted §3 poses the exclusion of a degree-three-or-higher gate as the remaining classification problem."},
+    {"id": "10.5281/zenodo.24657386", "kind": "related", "why": "Setting c = 2 in the reported formula gives the known minimum of six gates, but the record does not characterize circuits attaining it."},
+    {"id": "10.5281/zenodo.24604176", "kind": "related", "why": "The stated lower bound is additive and sharp for ℂ × ℂ, but no condition on gate degrees in the equality case is stated."},
+    {"id": "10.5281/zenodo.24604175", "kind": "related", "why": "The formula for powers of ℂ determines how many gates are needed, not whether an optimal gate can have degree at least three."},
+    {"id": "10.5281/zenodo.24625929", "kind": "related", "why": "The seven-gate result and six-orbit hyperplane classification concern 2 × 2 matrix multiplication, not multiplication in ℂ × ℂ."},
+    {"id": "10.5281/zenodo.24657434", "kind": "related", "why": "The classified objects are hyperplanes for the matrix multiplication problem, and the cited companion result for powers of ℂ is a gate count."},
+    {"id": "10.5281/zenodo.24625928", "kind": "related", "why": "This record answers a different §3 question about the unbounded-fan-in complexity of 2 × 2 matrix multiplication."},
+    {"id": "10.48550/arxiv.2503.17273", "kind": "related", "why": "Its real subrank theorem includes componentwise multiplication on ℂ², but measures how many independent real products can be recovered from that operation."},
+    {"id": "arXiv:2503.17273", "kind": "related", "why": "The n = 2 subrank result concerns what multiplication on ℂ² can compute, not the degrees of gates in a circuit computing it."},
+    {"id": "arXiv:2611.30275", "kind": "related", "why": "It uses the Gauss three-product identity from the known construction to study parallel communication, not to classify optimal circuits."},
+    {"id": "10.48550/arxiv.2307.06072", "kind": "related", "why": "It benchmarks the three-real-product method for complex matrices rather than proving that all optimal circuits have the same degree restriction."},
+    {"id": "arXiv:2307.06072", "kind": "related", "why": "The 3M method illustrates the known construction, but benchmarking it imposes no restriction on other circuits."},
+    {"id": "10.48550/arxiv.2609.05419", "kind": "related", "why": "Its two-product result counts real matrix multiplications for integer real and imaginary parts with additional processing, not product gates for arbitrary real inputs."},
+    {"id": "arXiv:2609.05419", "kind": "related", "why": "Reducing the number of real matrix multiplications in an integer-input algorithm does not give a six-gate counterexample for ℂ × ℂ."},
+    {"id": "10.48550/arxiv.2603.08732", "kind": "related", "why": "It describes an asymptotic replacement of complex multiplications by squarings in matrix products and convolutions, not the structure of exact six-gate circuits."},
+    {"id": "arXiv:2603.08732", "kind": "related", "why": "The three-squaring construction concerns a hardware cost reduction rather than a necessary property of optimal circuits for two complex products."},
+    {"id": "10.5281/zenodo.24525504", "kind": "related", "why": "Its six-AND-gate counterexample concerns a different quadratic map over 𝔽₂, not multiplication in ℂ × ℂ over ℝ."},
+    {"id": "10.5281/zenodo.24525441", "kind": "related", "why": "The six-versus-seven separation compares unrestricted and level-one XOR–AND circuits for a finite-field map, so it is not a counterexample in the stated setting."},
+    {"id": "10.5281/zenodo.24560526", "kind": "related", "why": "It compares depth-two and quadratic circuits for bilinear maps over 𝔽₂ rather than classifying optimal real circuits for ℂ × ℂ."},
+    {"id": "10.5281/zenodo.24560513", "kind": "related", "why": "The reported advantage of deeper AND circuits concerns bilinear maps over 𝔽₂ and supplies no circuit for the complex-product problem."},
+    {"id": "10.5281/zenodo.24560511", "kind": "related", "why": "The separation between multiplicative and quadratic-circuit complexity is stated for finite-field maps, not for the specified real algebra."},
+    {"id": "10.48550/arxiv.2610.26563", "kind": "related", "why": "It studies the cost of computing independent matrix products together using tensor contractions, not the gate degrees needed for two independent complex products."},
+    {"id": "arXiv:2610.26563", "kind": "related", "why": "Its simultaneous matrix-product constructions give multiplication-count and border-rank bounds rather than a classification of optimal ℂ × ℂ circuits."},
+    {"id": "10.48550/arxiv.2207.06636", "kind": "related", "why": "The six objects classified for the bicomplex algebra are involutions, not product gates or multiplication circuits."},
+    {"id": "arXiv:2207.06636", "kind": "related", "why": "Its count of six is a count of algebra involutions and says nothing about gate degrees."}
+  ],
+  "note": "No supplied hit rules out or exhibits a product gate of degree at least three in an optimal six-gate circuit for ℂ × ℂ whose six parts are linearly independent."
+}

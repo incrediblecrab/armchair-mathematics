@@ -1,0 +1,271 @@
+{
+ "sid": "2611.28252#0",
+ "paper": "2611.28252v1",
+ "title": "The minimax value of outcome feedback in budget-constrained adaptive sampling",
+ "field": "Statistics",
+ "primary": "math.ST",
+ "tier": 1,
+ "label": "Unnumbered question (Introduction; scope clarified in §8)",
+ "extracted_statement": "Does V_F = V_R hold for every experiment of the following kind, or can outcome feedback give V_F < V_R? There are H ≥ 1 channels with known costs c_h > 0 and a finite budget B ≥ 0. Nature fixes an unknown mean p ∈ [0,1] and response vector ρ in a known nonempty Borel set Γ ⊆ [0,1]^H. A contact to channel h generates independent indicators R ∼ Bernoulli(ρ_h) and Y ∼ Bernoulli(p), independently of the past given the parameters and chosen channel. R is observed; Y is observed only if R = 1. Every contact costs c_h, and total cost must be at most B on every path. A response-only policy chooses channels and stopping from past channel labels, response indicators and parameter-independent randomization. A full policy may also use observed Y values in those decisions. In either class the terminal estimate d ∈ [0,1] may use all observed data and the random seed. V_R and V_F are the respective infima, over policies and estimators, of sup_{p ∈ [0,1], ρ ∈ Γ} E[(d−p)²]. The question concerns the unrestricted model, without assuming that cost-preserving channel permutations act transitively on Γ.",
+ "statement_quote": "Whether outcome-dependent allocation adds anything beyond such process\ndata is a natural question, and for estimation of a common mean it has, to our knowledge,\nnot been answered in exact form.",
+ "page_hint": "§1, Introduction, p. 2; §8, Discussion, p. 13 clarifies the scope.",
+ "statement_pdf_page": 2,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Let H be a positive integer, let ch > 0 and 0 ≤ B < ∞ be known, and let Γ be a known\nnonempty Borel set. The parameter space is\n\n                      Θ = [0, 1] × Γ,      ρ = (ρ1 , . . . , ρH ) ∈ Γ ⊆ [0, 1]H .",
+  "Nature fixes (p, ρ) before independent policy randomization. A fresh contact to channel h\nproduces R ∼ Bernoulli(ρh ) and Y ∼ Bernoulli(p), independent conditional on the parameter\nand channel, and independent of past contacts given their selected channels. We observe R\nand, when R = 1, Y . Each contact costs ch , including R = 0. A policy chooses an affordable\nchannel or stops, and every realized path must have total cost at most B.",
+  "The final estimate d targets p with loss (d−p)2 . It may use the complete legal observation\nhistory and the realized independent random seed. Projection onto [0, 1] does not increase\nloss, so we restrict estimates to that interval.",
+  "Define Πresponse to allocate and stop using\nchannel labels, response indicators, remaining budget and randomization. Define Πfull to\nallow observed Y values in those decisions as well.",
+  "For C ∈ {static, response, full} put\n\n                                 VC = inf       sup Eπp,ρ (d − p)2 .                            (1)\n                                       (π,d)∈C (p,ρ)∈Θ",
+  "Randomization is averaged before the supremum. In particular,\n\n                                    Vfull ≤ Vresponse ≤ Vstatic .\n\nWe abbreviate these values by VF , VR , VS ."
+ ],
+ "definition_pdf_pages": [
+  3,
+  3,
+  3,
+  3,
+  4,
+  4
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "Plausible search size, not a known witness: two channels, two rational nuisance states and three to five contacts, with a certified full rule and a finite rational prior.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The paper leaves universal minimax equality unresolved; a strict gap in one experiment would refute it without requiring either minimax value exactly.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Proposition 7.1 has a strict Bayes gap for a correlated prior, but the minimax values coincide in that same experiment. The unequal-cost example in Theorem 6.1 also gives minimax equality.",
+  "where_to_look": "Outside the single-orbit case, seek a rational full rule whose risk polynomial in each nuisance state stays below a rational threshold on all of [0,1], then show that every response-only tree exceeds that threshold under one finite rational prior even with posterior-mean terminal estimates.",
+  "promise": 6
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.28252",
+    "kind": "same or special case",
+    "why": "The source paper proves that outcome feedback and contact indicators alone give exactly the same minimax risk for a common Bernoulli mean when cost-preserving channel permutations act transitively on the nuisance parameter space."
+   },
+   {
+    "id": "10.48550/arxiv.1809.08801",
+    "kind": "related",
+    "why": "It studies adaptive trial allocation across Bernoulli processes under a budget constraint in expectation, not the added value of outcomes over contact indicators under a budget enforced on every path."
+   },
+   {
+    "id": "arXiv:1809.08801",
+    "kind": "related",
+    "why": "This is the same Bernoulli allocation paper, whose comparison is with an oracle allocation under an average budget."
+   },
+   {
+    "id": "10.14288/1.0378479",
+    "kind": "related",
+    "why": "The talk describes outcome-dependent stopping rules for multiple Bernoulli processes under an average budget, without a contact-indicator-only comparison."
+   },
+   {
+    "id": "arXiv:2510.10374",
+    "kind": "related",
+    "why": "It studies adaptive and nonadaptive allocation of a finite budget to estimate each group's own mean rather than one mean shared across channels."
+   },
+   {
+    "id": "10.48550/arxiv.2306.04092",
+    "kind": "related",
+    "why": "It allocates follow-up resources after survey nonresponse to reduce estimation MSE, but does not compare the minimax risks of allocation with and without observed outcomes."
+   },
+   {
+    "id": "arXiv:2306.04092",
+    "kind": "related",
+    "why": "This is the same nonresponse follow-up study, which optimizes allocation under a quasi-randomisation model rather than comparing the two feedback policies."
+   },
+   {
+    "id": "10.13016/dspace/wglp-wsaz",
+    "kind": "related",
+    "why": "It studies stratified allocation for finite-population mean estimation with heteroscedasticity and nonresponse, without isolating the value of outcome feedback."
+   },
+   {
+    "id": "10.13016/uemn-z6ms",
+    "kind": "related",
+    "why": "It explicitly uses both accumulating paradata and survey responses to guide interventions, but evaluates prediction of collection parameters rather than the minimax risk of estimating a common mean."
+   },
+   {
+    "id": "10.18148/srm/2023.v17i3.7988",
+    "kind": "related",
+    "why": "It uses past survey data and paradata to prioritize households and evaluates response rates and nonresponse bias, not the exact gain over paradata alone."
+   },
+   {
+    "id": "10.18148/srm/2013.v7i1.5037",
+    "kind": "related",
+    "why": "It tests contact schedules updated from predicted contact probabilities, not whether using substantive survey answers further improves mean estimation."
+   },
+   {
+    "id": "10.7302/22257",
+    "kind": "related",
+    "why": "It uses incoming paradata to predict future call attempts and their cost in responsive survey design, without reporting the outcome-feedback risk comparison."
+   },
+   {
+    "id": "10.12758/mda.2020.05",
+    "kind": "related",
+    "why": "It combines expert priors with accumulating paradata to predict response propensity rather than measuring the additional value of observed outcomes."
+   },
+   {
+    "id": "10.48550/arxiv.1907.06560",
+    "kind": "related",
+    "why": "It compares sources of prior information for predicting daily survey response propensity, not allocation based on outcomes versus contact indicators."
+   },
+   {
+    "id": "10.5281/zenodo.21698588",
+    "kind": "related",
+    "why": "It shows that nonadaptive one-bit queries match the adaptive rate for mean estimation, which is not equality of exact minimax risks for channels that can fail to respond."
+   },
+   {
+    "id": "10.5281/zenodo.22061110",
+    "kind": "related",
+    "why": "This record gives the same rate comparison for one-bit mean estimation, not a comparison of outcome and contact feedback."
+   },
+   {
+    "id": "10.5281/zenodo.21698589",
+    "kind": "related",
+    "why": "This record likewise establishes order-optimality without interaction in the one-bit query model, not an exact risk equality in the contact model."
+   },
+   {
+    "id": "10.48550/arxiv.2009.11413",
+    "kind": "related",
+    "why": "It derives a minimax estimator for a Bernoulli proportion restricted to an interval, without comparing sampling policies."
+   },
+   {
+    "id": "arXiv:2009.11413",
+    "kind": "related",
+    "why": "This is the same restricted-proportion result about the estimator rather than about which observations should guide allocation."
+   },
+   {
+    "id": "10.5281/zenodo.24766694",
+    "kind": "related",
+    "why": "It establishes asymptotic minimaxity for beta-prior estimators from a fixed number of Bernoulli observations, with no allocation decision."
+   },
+   {
+    "id": "10.5281/zenodo.24766695",
+    "kind": "related",
+    "why": "This record gives the same fixed-sample Bernoulli estimation result and does not compare feedback policies."
+   },
+   {
+    "id": "arXiv:1302.3447",
+    "kind": "related",
+    "why": "It studies sequential sampling for a binomial proportion with prescribed error and coverage, not minimax estimation through channels with charged failures."
+   },
+   {
+    "id": "10.14457/tu.the.2020.477",
+    "kind": "related",
+    "why": "It uses Bernoulli successes to stop one sample but estimates a ratio of two proportions rather than a common mean."
+   },
+   {
+    "id": "10.13016/m26mcp-hxmv",
+    "kind": "related",
+    "why": "A variance test can trigger a second sample when estimating a common normal mean, but the excerpt gives no comparison with allocation based only on contact success."
+   },
+   {
+    "id": "10.5287/ora-x5jmqnkyz",
+    "kind": "related",
+    "why": "It studies outcome-dependent treatment allocation with fixed trial size and Bernoulli outcomes, but estimates a treatment difference rather than a common mean."
+   },
+   {
+    "id": "10.25384/sage.c.6172909.v1",
+    "kind": "related",
+    "why": "It uses outcomes already known in phase one to allocate phase-two measurements for estimating regression coefficients in clustered data."
+   },
+   {
+    "id": "10.25384/sage.c.6172909",
+    "kind": "related",
+    "why": "This is the same outcome-stratified subsampling study for regression, not a comparison of feedback policies for common-mean estimation."
+   },
+   {
+    "id": "arXiv:2212.09817",
+    "kind": "related",
+    "why": "It improves estimation by using more phase-one information in the analysis of an outcome-dependent sample, rather than comparing what information may guide allocation."
+   },
+   {
+    "id": "arXiv:2605.27330",
+    "kind": "related",
+    "why": "It compares outcome-informed phase-two sampling with simple random sampling for estimating associations involving expensive exposures, not with contact-indicator feedback for a common mean."
+   },
+   {
+    "id": "10.48550/arxiv.2412.17753",
+    "kind": "related",
+    "why": "It establishes asymptotic minimax simple regret for adaptive allocation to identify the better of two arms, a task that depends on differences between arm means."
+   },
+   {
+    "id": "arXiv:2412.17753",
+    "kind": "related",
+    "why": "This is the same fixed-budget best-arm result about simple regret rather than common-mean estimation risk."
+   },
+   {
+    "id": "10.48550/arxiv.2512.08513",
+    "kind": "related",
+    "why": "It uses observed outcome variability to allocate treatments and evaluates regret from the final treatment choice rather than error in estimating a shared mean."
+   },
+   {
+    "id": "arXiv:2512.08513",
+    "kind": "related",
+    "why": "This is the same outcome-adaptive treatment-choice study, whose objective is to select the better treatment."
+   },
+   {
+    "id": "arXiv:2506.24007",
+    "kind": "related",
+    "why": "Its pilot outcomes guide later allocation under a fixed budget, but the matching asymptotic bounds concern regret in recommending an arm."
+   },
+   {
+    "id": "10.48550/arxiv.2607.11635",
+    "kind": "related",
+    "why": "It compares adaptive sampling with a static oracle under a fixed budget for identifying the largest arm mean, not for estimating a shared mean."
+   },
+   {
+    "id": "10.48550/arxiv.2312.12137",
+    "kind": "related",
+    "why": "It analyzes static and adaptive fixed-budget sampling through the probability of recommending the wrong arm rather than the risk of a common-mean estimator."
+   },
+   {
+    "id": "10.48550/arxiv.2510.01734",
+    "kind": "related",
+    "why": "Its response-adaptive randomization uses treatment outcomes to favor effective treatments, whereas the source's response-only policy observes whether a contact succeeded."
+   },
+   {
+    "id": "10.48550/arxiv.2608.13822",
+    "kind": "related",
+    "why": "It optimizes design and estimation jointly for a finite-population average treatment effect, but does not compare the two feedback policies for a common mean."
+   },
+   {
+    "id": "arXiv:2608.13822",
+    "kind": "related",
+    "why": "This is the same minimax randomized-design study, where Bernoulli randomization describes treatment assignment rather than a shared outcome mean."
+   },
+   {
+    "id": "arXiv:2606.31184",
+    "kind": "related",
+    "why": "It uses outcome history to learn treatment allocations for efficient average treatment effect estimation, without a comparison against contact indicators alone."
+   },
+   {
+    "id": "10.48550/arxiv.2203.16810",
+    "kind": "related",
+    "why": "It studies adaptive subset selection with bandit feedback for estimating a Gaussian vector, not contact allocation for estimating a common Bernoulli mean."
+   },
+   {
+    "id": "arXiv:2203.16810",
+    "kind": "related",
+    "why": "This is the same partial-observation problem, whose sampling objective is to identify the subset giving the lowest MSE."
+   },
+   {
+    "id": "10.5281/zenodo.24633583",
+    "kind": "related",
+    "why": "It distinguishes passive and adaptive revisits when learning best-of-s means from winner-only logs, a different observation model and target."
+   }
+  ],
+  "note": "No supplied excerpt proves equality without the source paper's symmetry assumption or gives an instance where outcome feedback strictly lowers minimax risk when failed contacts count against the budget on every sample path."
+ },
+ "prior_hits_file": "prior/2611.28252-0/hits.json",
+ "pdf": "papers/pdf/2611.28252.pdf"
+}

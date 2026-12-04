@@ -1,0 +1,278 @@
+{
+ "sid": "2611.41774#5",
+ "paper": "2611.41774v1",
+ "title": "Dropping Three Bodies: Moment of Inertia and Side Ordering",
+ "field": "Mathematical physics",
+ "primary": "math-ph",
+ "tier": 1,
+ "label": "§5.2, “More bodies and higher dimensions” (unnumbered unequal-mass problem)",
+ "extracted_statement": "Does the three-body side-order conclusion hold without equal masses? Let m₁,m₂,m₃ > 0 be not all equal, let 0 < α < 2, and let planar positions satisfy q_i'' = Σ_{j≠i}m_j(q_j−q_i)/r_ij^(α+2), where r_ij = |q_j−q_i|. Starting from rest at any noncollinear triangle with three distinct distances, must there be a finite first collinearity at which the positions are distinct, with all distances positive and in their original strict order from release through that time? This is the direct extension at issue; the authors do not propose a replacement ordering weighted by mass.",
+ "statement_quote": "An analogue of Theorem 1.2 for more bodies, and the\ncase of unequal masses for three bodies, remain open.",
+ "page_hint": "p. 20, §5.2, final sentence, second clause.",
+ "statement_pdf_page": 20,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Under the normalization αG = 1, the equations of motion\n                                     X          qj − q i\n                               q̈i =      mj\n                                     j̸=i\n                                             |qj − qi |α+2\n\ndescribe attractive central forces for every     α ∈ R.",
+  "Let q = (q1 , . . . , qn ) ∈ Rnd be the configuration vector and write rij = |qj − qi | for the Euclidean\ndistance.",
+  "Dropping the three bodies from rest corresponds to the initial velocity\ncondition q̇i (0) = 0 for i ∈ {1, 2, 3}",
+  "A syzygy is a collinear configuration (see [MMV12] for these definitions).\nWe define T∗ as the endpoint of the initial noncollinear interval. If the solution reaches a\nregular syzygy at this endpoint, it is the time of the first syzygy after our start from rest.\nThroughout this paper, a regular syzygy means that the three positions are distinct.",
+  "For the α-potential equations (1.1a), suppose 0 < α < 2, the masses are equal,\nand the initial triangle is scalene.",
+  "so that a1 = r23 , a2 = r31 , and a3 = r12 .",
+  "In particular, every initial strict ordering of the three pairwise distances is preserved."
+ ],
+ "definition_pdf_pages": [
+  20,
+  1,
+  2,
+  2,
+  3,
+  5,
+  3
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "α=1, masses (1,1,2), vertices (0,0), (1,0), (0,1+1/100000), and test time 1/100.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "disproved",
+  "status_note": "The paper calls the unequal-mass case open, but the direct unweighted extension specified in the question is false: the displayed scalene release reverses its two shorter sides while the area is still positive.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "For the inadmissible isosceles reference triangle obtained by replacing 1+1/100000 by 1, D=r₁₃²−r₁₂² has D″(0)/2=−1+1/(2√2)<−1/2. Through time 1/100 each perturbed body stays within 1/1000 of its reference vertex: inside that tube every acceleration has norm below 4, so the distance from the reference vertex is at most 1/100000+2/100².",
+  "where_to_look": "On this noncollinear tube the pair map x↦x/|x|³ has derivative norm below 3, giving acceleration errors below 1/50 per body and speeds at most 4/100; thus D″/2 differs from its reference value by at most 2(8/100)²+2(2/1000)8+2(2/50)<1/8, and D(1/100)≤D(0)−3/(8·100²)<0, all by rational bounds.",
+  "promise": 9
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "10.48550/arxiv.2611.41774",
+    "kind": "same or special case",
+    "why": "The source proves strict side ordering through the first syzygy for three equal masses and 0 < α < 2; its arbitrary-mass theorem concerns syzygy existence and decreasing moment of inertia instead."
+   },
+   {
+    "id": "https://github.com/lefttosolve2/open-math-agents/issues/118786",
+    "kind": "same or special case",
+    "why": "Montgomery’s second question asks about side ordering before the first syzygy only for three equal Newtonian masses, while his general-mass question asks about moment of inertia."
+   },
+   {
+    "id": "arXiv:1109.1089",
+    "kind": "related",
+    "why": "The paper maps each release from rest to its first collinear configuration, but the excerpt gives no rule connecting the initial side ordering to that configuration."
+   },
+   {
+    "id": "arXiv:0802.2465",
+    "kind": "related",
+    "why": "The free-fall experiments record which body is in the middle at early syzygies, but do not say whether it was opposite the initially longest side or whether the sides changed order."
+   },
+   {
+    "id": "10.48550/arxiv.0802.2465",
+    "kind": "related",
+    "why": "This record describes the same free-fall syzygy sequences without reporting side ordering before the first crossing."
+   },
+   {
+    "id": "arXiv:math/0601269",
+    "kind": "related",
+    "why": "The theorem guarantees a syzygy for all mass ratios at zero angular momentum apart from Lagrange’s solution, but does not compare the three side lengths."
+   },
+   {
+    "id": "10.48550/arxiv.math/0601269",
+    "kind": "related",
+    "why": "This record states the all-mass syzygy-existence theorem, not an all-mass side-ordering theorem."
+   },
+   {
+    "id": "arXiv:2407.09800",
+    "kind": "related",
+    "why": "The results bound syzygy times and establish collinearity of velocities, neither of which determines the ordering of pairwise distances."
+   },
+   {
+    "id": "10.48550/arxiv.2407.09800",
+    "kind": "related",
+    "why": "This record likewise gives timing bounds and velocity syzygies rather than side-length inequalities."
+   },
+   {
+    "id": "arXiv:math-ph/0404056",
+    "kind": "related",
+    "why": "The paper derives identities involving mutual distances and proves that bounded zero-angular-momentum orbits under the stated potentials have syzygies or collisions, without determining side order."
+   },
+   {
+    "id": "10.48550/arxiv.math-ph/0404056",
+    "kind": "related",
+    "why": "The same syzygy-or-collision result does not say whether two initially unequal sides become equal before collinearity."
+   },
+   {
+    "id": "10.5281/zenodo.23670840",
+    "kind": "related",
+    "why": "The seven noncollinear brake orbits have pairwise-distinct masses, but the reported finding is linear stability, not preservation or reversal of side order."
+   },
+   {
+    "id": "10.5281/zenodo.23692513",
+    "kind": "related",
+    "why": "The revised record checks initial conditions and stability for the unequal-mass brake orbits without reporting their side ordering through the first syzygy."
+   },
+   {
+    "id": "arXiv:1805.07980",
+    "kind": "related",
+    "why": "The paper gives collisionless periodic free-fall orbits at several mass ratios, but collision avoidance does not exclude two positive side lengths becoming equal."
+   },
+   {
+    "id": "10.48550/arxiv.1805.07980",
+    "kind": "related",
+    "why": "This record reports the same free-fall orbit catalogue without identifying an orbit that preserves or violates the stated inequalities."
+   },
+   {
+    "id": "arXiv:1103.3662",
+    "kind": "related",
+    "why": "The paper discusses Newtonian falls from initial triangles, including collision and breakup examples, but identifies no side-order change from a scalene start before the first syzygy."
+   },
+   {
+    "id": "10.48550/arxiv.1103.3662",
+    "kind": "related",
+    "why": "This record describes the same free-fall examples without comparing their side lengths through first collinearity."
+   },
+   {
+    "id": "arXiv:2308.16159",
+    "kind": "related",
+    "why": "The numerical search catalogues collisionless periodic free-fall orbits only for equal masses and does not test the ordering claim."
+   },
+   {
+    "id": "10.48550/arxiv.2308.16159",
+    "kind": "related",
+    "why": "This record reports initial conditions for the same equal-mass free-fall catalogue, not a result about unequal-mass side ordering."
+   },
+   {
+    "id": "arXiv:2503.00432",
+    "kind": "related",
+    "why": "The numerical results concern periodicity and stability of centrally symmetric equal-mass free-fall orbits, not side ordering."
+   },
+   {
+    "id": "10.48550/arxiv.2503.00432",
+    "kind": "related",
+    "why": "This record describes the same equal-mass free-fall search without a comparison of side lengths at or before syzygy."
+   },
+   {
+    "id": "arXiv:1412.2263",
+    "kind": "related",
+    "why": "The paper realizes reduced syzygy sequences using periodic solutions with nonzero angular momentum, which cannot be releases from rest."
+   },
+   {
+    "id": "10.48550/arxiv.1412.2263",
+    "kind": "related",
+    "why": "The same realization theorem prescribes syzygy sequences on non-brake orbits rather than predicting the first syzygy from an initial triangle at rest."
+   },
+   {
+    "id": "10.5281/zenodo.23459494",
+    "kind": "related",
+    "why": "The order tracked under perturbation is the sequence of middle bodies at successive syzygies, not the order of the three distances before the first one."
+   },
+   {
+    "id": "10.5281/zenodo.23459495",
+    "kind": "related",
+    "why": "This record also measures disruption of a periodic orbit’s syzygy sequence rather than a change in side ordering during free fall."
+   },
+   {
+    "id": "10.5281/zenodo.24115326",
+    "kind": "related",
+    "why": "The mass criterion gives collision-free periodic solutions in a specified syzygy class for the strong-force potential, not side ordering for a scalene release from rest."
+   },
+   {
+    "id": "10.5281/zenodo.20764188",
+    "kind": "related",
+    "why": "The record identifies a rank drop in the equal-mass mutual-distance map at syzygy, which does not determine the order of distances along a trajectory."
+   },
+   {
+    "id": "10.5281/zenodo.22080702",
+    "kind": "related",
+    "why": "This record likewise describes the geometry of the distance map at syzygy rather than the evolution of side ordering."
+   },
+   {
+    "id": "10.5281/zenodo.23964310",
+    "kind": "related",
+    "why": "The free-fall simulations study statistical dependence of final outcomes on initial conditions, not which distance inequalities hold before first syzygy."
+   },
+   {
+    "id": "10.5281/zenodo.23964309",
+    "kind": "related",
+    "why": "This record also reports equal-mass free-fall statistics and unequal-mass ejection probabilities, not an ordering result or counterexample."
+   },
+   {
+    "id": "arXiv:2308.00338",
+    "kind": "related",
+    "why": "The paper studies a symmetric brake orbit in the spatial isosceles problem, where two sides are equal rather than strictly ordered at release."
+   },
+   {
+    "id": "10.48550/arxiv.2308.00338",
+    "kind": "related",
+    "why": "This record describes the same isosceles brake orbit and periodic-orbit results, not the scalene ordering problem."
+   },
+   {
+    "id": "arXiv:2204.05558",
+    "kind": "related",
+    "why": "The withdrawn preprint studies a brake orbit and periodic orbits in the spatial isosceles problem without treating a scalene initial triangle."
+   },
+   {
+    "id": "10.48550/arxiv.2204.05558",
+    "kind": "related",
+    "why": "This record likewise concerns an isosceles brake orbit, not preservation of three strict side inequalities."
+   },
+   {
+    "id": "arXiv:0909.4991",
+    "kind": "related",
+    "why": "The shape-preservation result assumes constant configurational measure, a condition not supplied by release from rest."
+   },
+   {
+    "id": "10.48550/arxiv.0909.4991",
+    "kind": "related",
+    "why": "The results extending to more bodies concern homographic motion under a constant-measure hypothesis, not side ordering from rest."
+   },
+   {
+    "id": "arXiv:1503.00407",
+    "kind": "related",
+    "why": "The general-mass theorem concludes that shape is preserved when configurational measure is constant, not when a scalene triangle starts from rest."
+   },
+   {
+    "id": "10.48550/arxiv.1503.00407",
+    "kind": "related",
+    "why": "This record states the same conditional rigidity theorem and does not establish its hypothesis for the brake orbits in question."
+   },
+   {
+    "id": "arXiv:2506.13570",
+    "kind": "related",
+    "why": "The theorem asks whether one mutual distance can stay constant for equal masses, not whether two varying distances can exchange order."
+   },
+   {
+    "id": "10.48550/arxiv.2506.13570",
+    "kind": "related",
+    "why": "This record likewise concerns constancy of distances rather than preservation of inequalities between them."
+   },
+   {
+    "id": "10.6084/m9.figshare.c.3696685_d2",
+    "kind": "related",
+    "why": "The equal-mass many-body simulation starts from rest, but the record supplies initial and final configurations without a claim about pairwise ordering between them."
+   },
+   {
+    "id": "10.6084/m9.figshare.c.3696685_d2.v1",
+    "kind": "related",
+    "why": "This version likewise lists endpoints of an equal-mass many-body release rather than an ordering result."
+   },
+   {
+    "id": "10.6084/m9.figshare.c.3696685_d4",
+    "kind": "related",
+    "why": "The unequal-mass many-body simulation starts with zero velocities, but its description reports no preservation or reversal of distance order."
+   },
+   {
+    "id": "10.6084/m9.figshare.c.3696685_d4.v1",
+    "kind": "related",
+    "why": "This version also supplies initial and final unequal-mass configurations without identifying a counterexample or proving an ordering law."
+   }
+  ],
+  "note": "No supplied excerpt gives a proof or counterexample for strict side ordering through the first syzygy of three unequal masses released from rest, or for the proposed analogue with more bodies."
+ },
+ "prior_hits_file": "prior/2611.41774-5/hits.json",
+ "pdf": "papers/pdf/2611.41774.pdf"
+}

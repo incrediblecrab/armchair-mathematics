@@ -60,10 +60,15 @@ def plain(q):
     return " ".join(re.sub(r"[^\w\s.\-]", " ", q).split())
 
 
+INCLUDE_PRS = False  # phase A ran with this off: `gh search issues` then returns issues only, never pull requests. Phase A2 (a2.py) turns it on, since lefttosolve2/open-math-agents files each problem as a pull request titled by arXiv id (checked December 4, 2026: "2611.19371" finds three such PRs only with --include-prs).
+
+
 def gh_search(kind, q):
     if kind != "code":
         q = plain(q)
     args = ["gh", "search", kind, q, "--limit", "20", "--json", "repository,path,url" if kind == "code" else "repository,title,url,number,body"]
+    if kind == "issues" and INCLUDE_PRS:
+        args.append("--include-prs")
     for r_ in REPOS:
         args += ["--repo", r_]
     for attempt in range(3):

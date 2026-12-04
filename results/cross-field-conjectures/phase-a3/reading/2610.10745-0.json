@@ -1,0 +1,317 @@
+{
+ "sid": "2610.10745#0",
+ "paper": "2610.10745v1",
+ "title": "Polynomial and Eigenspace Factorisations for the One-loop Dilatation Operator at Finite $N$",
+ "field": "High-energy physics",
+ "primary": "hep-th",
+ "tier": 1,
+ "label": "Conjecture 1 (SU(N) finite-N bases), Eqs. (4.15)–(4.16)",
+ "extracted_statement": "Let m,n≥0 be integers, L=m+n, and N≥1. Let S_L permute the L slots, and let A be the subspace of the complex group algebra C[S_L] fixed by conjugation by S_m×S_n, which permutes the first m and last n slots separately. Put Ω_N=Σ_{g∈S_L} N^{c(g)}g, where c(g) counts all cycles, including fixed points. The finite-rank subspace A_N=Ω_N A retains exactly the irreducible S_L blocks indexed by partitions of L with at most N rows. Put D_N=A_N∩span{g∈S_L : g has no fixed points}. Label the first m slots by Z and the last n by W. Define O(g) by reading the labels around each cycle of g, taking the matrix trace of that word, and multiplying the traces; extend O linearly. On pairs of traceless complex N×N matrices Z,W, the restriction of O to D_N is a bijection onto all polynomials homogeneous of degree m in Z and n in W that are invariant under simultaneous SU(N) conjugation. The open range is N<L; the paper proves the stable case N≥L.",
+ "statement_quote": "Conjecture 1 (SU (N ) finite-N bases). Define the intersection of two subspaces AN (m, n) and\n  D(m, n) of the PCA A(m, n) by\n\n                                     DN (m, n) = AN (m, n) ∩ D(m, n)                              (4.15)\n                                                                                                  ′(N )\n  and denote the restriction of the derangements-to-invariants map to this intersection by Ôm,n ≡\n    ′(N )\n  Om,n D (m,n) . We conjecture that this map gives an isomorphism\n          N\n\n\n                                                   ∼\n                              Ôm,n\n                                ′(N )                ′\n                                      : DN (m, n) → HN (m, n),        ∀N ∈ N.                     (4.16)",
+ "page_hint": "§4.2, Conjecture 1, Eqs. (4.15)–(4.16), p. 32",
+ "statement_pdf_page": 32,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "An operator containing m copies of Z\nand n copies of W has bidegree (m, n) and classical conformal dimension ∆0 = L, where L = m + n.",
+  "The\nsymmetric group algebra C[SL ] is the complex vector space whose basis is SL",
+  "The permutation centraliser algebras of interest are associated with subgroups Sm × Sn ⊂ Sm+n\nwhich permute the first m objects among themselves and the last n objects among themselves.",
+  "A(m, n) = {σ ∈ C[Sm+n ] | γσγ −1 = σ, ∀γ ∈ Sm × Sn }.",
+  "A basis for A(m, n) is called SEP if it simultaneously diagonalises\nthe left action of the centre.",
+  "The height of R is the number of non-zero entries\nof R denoted by ℓ(R).",
+  "AN (m, n) is the finite-N subspace of PCA\nspanned by any SEP basis with ℓ(R) ≤ N .",
+  "A permutation g ∈ Sm+n is called a derangement if it has no fixed\npoints.",
+  "D(m, n) = SpanC (Pm,n (gp ) | 1 ≤ p ≤ r) = A(m, n) ∩ C[Dm+n ] .",
+  "Here C[Dm+n ] denotes the vector subspace of C[Sm+n ] spanned by Dm+n",
+  "A permutation specifies how to contract the colour indices of Z and\nW , and each cycle gives a single-trace factor.",
+  "HN = {F(Z ′ , W ′ ) ∈ C[Z ′ , W ′ ] | F(U Z ′ U † , U W ′ U † ) = F(Z ′ , W ′ ) ∀U ∈ SU (N )}.",
+  "where I is the identity matrix and tr(Z ′ ) = tr(W ′ ) = 0.",
+  "Let g ∈ Dm+n and fix m, n ∈ Z≥0 and N ≥ 1,\nwith L = m + n. Define the multi-trace invariant\n                               Om,n\n                                ′(N )              ′\n                                      : D(m, n) → HN (m, n)\n                                                 N        m                     L\n                                                 X        Y                     Y                            (4.8)\n                               Om,n\n                                ′(N )\n                                      (g) ≡                       Zi′p ig(p)           Wi′q ig(q) .\n                                              i1 ,...,iL =1 p=1                q=m+1"
+ ],
+ "definition_pdf_pages": [
+  3,
+  8,
+  9,
+  9,
+  11,
+  10,
+  5,
+  31,
+  31,
+  31,
+  3,
+  22,
+  22,
+  31
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "One triple (m,n,N) with a certified rank discrepancy; (4,4,2) is a small example beyond the reported L ≤ 7 restricted-map checks, not a known discrepancy.",
+  "lean": "certificate",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The paper proves bijectivity for N ≥ L in Proposition 4.5 and presents N < L as conjectural; I do not know a separate published resolution.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 2,
+  "near_misses": "Through L ≤ 7 the authors report agreement of the intersection dimension, target dimension and image Gram rank. Equality of the first two alone would miss a singular restricted map.",
+  "where_to_look": "For a selected triple, compute an exact intersection basis by Appendix C.1 and compare its dimension and restricted Gram rank with the independent target dimension from (3.18).",
+  "promise": 4
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "https://github.com/the-omega-institute/trureturing/issues/14854",
+    "kind": "same or special case",
+    "why": "The issue names Conjecture 1 of arXiv:2610.10745 and reports checks of the Schur–Weyl and traceless-kernel steps, but explicitly says the full conjecture remains open."
+   },
+   {
+    "id": "arXiv:2410.13631",
+    "kind": "related",
+    "why": "It constructs finite-N bases using permutation centraliser algebras for U(N), without identifying the SU(N) invariant space with the derangement intersection."
+   },
+   {
+    "id": "10.48550/arxiv.2410.13631",
+    "kind": "related",
+    "why": "This record describes the same U(N) basis construction, not the restriction in Eq. (4.16)."
+   },
+   {
+    "id": "arXiv:math/0108106",
+    "kind": "related",
+    "why": "For n ≥ 2k it identifies the dimension of an adjoint-tensor centralizer with a derangement count, which does not establish bijectivity of the specified map."
+   },
+   {
+    "id": "10.48550/arxiv.math/0108106",
+    "kind": "related",
+    "why": "This record gives the same stable-range centralizer result without identifying the map on D_N(m,n)."
+   },
+   {
+    "id": "arXiv:hep-th/0703202",
+    "kind": "related",
+    "why": "It constructs finite-N SU(N) bases in the half-BPS sector, but does not identify those bases as images of the conjectured intersection."
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/0703202",
+    "kind": "related",
+    "why": "This record describes the same half-BPS dual and diagonal bases, not a specialization of Eq. (4.16)."
+   },
+   {
+    "id": "arXiv:2007.09395",
+    "kind": "related",
+    "why": "It identifies certain U(N) single-particle operators in the SU(N) subspace and constructs a finite-N half-BPS basis from their products, without using the stated derangement map."
+   },
+   {
+    "id": "arXiv:0711.0176",
+    "kind": "related",
+    "why": "Its complete finite-N multi-matrix basis is for U(N) and diagonalizes a two-point function rather than identifying the SU(N) derangement domain."
+   },
+   {
+    "id": "10.48550/arxiv.0711.0176",
+    "kind": "related",
+    "why": "This record describes the same U(N) diagonal basis without a traceless derangement restriction."
+   },
+   {
+    "id": "arXiv:0806.1911",
+    "kind": "related",
+    "why": "It constructs finite-N U(N) multi-matrix operators using symmetric-group representations, not the restricted SU(N) map."
+   },
+   {
+    "id": "10.48550/arxiv.0806.1911",
+    "kind": "related",
+    "why": "This record likewise places the finite-N basis construction in a theory with U(N) gauge group."
+   },
+   {
+    "id": "arXiv:0810.4217",
+    "kind": "related",
+    "why": "It studies finite-N counting for restricted Schur polynomials, which does not determine the kernel or image of the derangement map."
+   },
+   {
+    "id": "10.48550/arxiv.0810.4217",
+    "kind": "related",
+    "why": "This record reports the same restricted Schur counting problem rather than the intersection isomorphism."
+   },
+   {
+    "id": "arXiv:0910.2170",
+    "kind": "related",
+    "why": "It constructs an orthogonal basis of non-holomorphic multi-matrix invariants using a Brauer algebra rather than the derangement intersection."
+   },
+   {
+    "id": "10.48550/arxiv.0910.2170",
+    "kind": "related",
+    "why": "This record describes the same Brauer-algebra basis without identifying it with the image of D_N(m,n)."
+   },
+   {
+    "id": "arXiv:1206.4844",
+    "kind": "related",
+    "why": "It constructs a multi-matrix basis from Brauer-algebra elements and computes correlators with exact N-dependence, but does not state Eq. (4.16)."
+   },
+   {
+    "id": "arXiv:2503.20097",
+    "kind": "related",
+    "why": "It describes finite-N multi-matrix invariant rings through trace relations and primary and secondary invariants, not through the proposed derangement map."
+   },
+   {
+    "id": "10.48550/arxiv.2503.20097",
+    "kind": "related",
+    "why": "This record reports the same invariant-ring decomposition, which does not identify D_N(m,n) as a space of unique representatives."
+   },
+   {
+    "id": "arXiv:2507.01219",
+    "kind": "related",
+    "why": "It counts primary multi-matrix invariants and compares the count with a restricted Schur basis, without identifying the restricted map."
+   },
+   {
+    "id": "10.48550/arxiv.2507.01219",
+    "kind": "related",
+    "why": "This record describes the same counting comparison rather than a derangement-basis theorem."
+   },
+   {
+    "id": "arXiv:2508.11986",
+    "kind": "related",
+    "why": "It uses finite-N trace identities to explain when single-trace operators cease to generate new states, not to characterize the map on D_N(m,n)."
+   },
+   {
+    "id": "10.48550/arxiv.2508.11986",
+    "kind": "related",
+    "why": "This record likewise concerns truncation by finite-N trace identities rather than an isomorphism from the derangement intersection."
+   },
+   {
+    "id": "arXiv:2307.03235",
+    "kind": "related",
+    "why": "It studies finite-N correlators of commuting matrices and their connection to a restricted Schur basis, not the conjectured SU(N) basis."
+   },
+   {
+    "id": "10.48550/arxiv.2307.03235",
+    "kind": "related",
+    "why": "This record describes the same correlator construction without a statement about D_N(m,n)."
+   },
+   {
+    "id": "arXiv:2610.24594",
+    "kind": "related",
+    "why": "The SU(N) conjecture it proves concerns strong generation of a chiral algebra by Casimir multiplets, not bijectivity of a map from derangements."
+   },
+   {
+    "id": "10.48550/arxiv.2610.24594",
+    "kind": "related",
+    "why": "This record claims completeness of chiral-algebra generators, a different assertion from completeness and independence under Eq. (4.16)."
+   },
+   {
+    "id": "arXiv:2206.12001",
+    "kind": "related",
+    "why": "It gives permutation-indexed bases for centralizers on tensor space but does not identify a derangement-indexed restriction for traceless matrices."
+   },
+   {
+    "id": "10.48550/arxiv.2206.12001",
+    "kind": "related",
+    "why": "This record describes the same permutation-indexed Schur- and partition-algebra centralizer bases."
+   },
+   {
+    "id": "10.17863/cam.120408",
+    "kind": "related",
+    "why": "The publication record likewise concerns canonical bases in two tensor-space centralizers, not the SU(N) intersection."
+   },
+   {
+    "id": "arXiv:2310.07231",
+    "kind": "related",
+    "why": "It uses partial permutations to study structure coefficients of an m-centraliser algebra, not the restriction of a permutation-to-invariant map."
+   },
+   {
+    "id": "10.48550/arxiv.2002.12887",
+    "kind": "related",
+    "why": "It translates symmetric-group actions on tensors into matrix trace polynomials and identities, without asserting bijectivity on D_N(m,n)."
+   },
+   {
+    "id": "arXiv:1903.11384",
+    "kind": "related",
+    "why": "It decomposes type-A adjoint tensor powers in the range 2k ≤ n+1 but does not identify invariant vectors via the specified derangement map."
+   },
+   {
+    "id": "arXiv:1902.08065",
+    "kind": "related",
+    "why": "It studies decomposition of type-A₁ adjoint tensor powers, not the claimed map even at that rank."
+   },
+   {
+    "id": "arXiv:2212.13787",
+    "kind": "related",
+    "why": "It describes constituents of classical adjoint tensor powers rather than a basis obtained from D_N(m,n)."
+   },
+   {
+    "id": "10.48550/arxiv.2212.13787",
+    "kind": "related",
+    "why": "This record likewise reports adjoint tensor decompositions, not an identification of the restricted map."
+   },
+   {
+    "id": "arXiv:1710.00528",
+    "kind": "related",
+    "why": "It decomposes the symmetric cube of the traceless-matrix representation and finds highest-weight vectors without identifying the conjectured map in that degree."
+   },
+   {
+    "id": "10.48550/arxiv.1710.00528",
+    "kind": "related",
+    "why": "This record describes the same decomposition of the symmetric cube of the adjoint representation."
+   },
+   {
+    "id": "arXiv:1911.04346",
+    "kind": "related",
+    "why": "It computes weight multiplicities in SU(3) adjoint tensor powers, not a basis for the invariant space obtained by restricting the derangement map."
+   },
+   {
+    "id": "10.48550/arxiv.1911.04346",
+    "kind": "related",
+    "why": "This record likewise concerns SU(3) weight multiplicities rather than Eq. (4.16) at N=3."
+   },
+   {
+    "id": "10.48550/arxiv.math/0609262",
+    "kind": "related",
+    "why": "Its bigraded Poincaré series give dimension data for invariants of two generic matrices at sizes up to six, not injectivity or surjectivity of the specified map."
+   },
+   {
+    "id": "10.48550/arxiv.2208.06392",
+    "kind": "related",
+    "why": "It studies Poincaré series of generic matrix trace rings rather than representatives in the derangement intersection."
+   },
+   {
+    "id": "10.48550/arxiv.math/0501219",
+    "kind": "related",
+    "why": "It presents the mixed trace algebra of two generic 3×3 matrices, without identifying the proposed basis for scalar traceless-matrix invariants."
+   },
+   {
+    "id": "10.48550/arxiv.math/0503146",
+    "kind": "related",
+    "why": "It finds generators for invariants of two generic 4×4 matrices, which is not the claimed linear isomorphism at N=4."
+   },
+   {
+    "id": "10.48550/arxiv.0708.3583",
+    "kind": "related",
+    "why": "It determines low-degree relations among generators for invariants of two 4×4 matrices, not the kernel and image of the restricted map."
+   },
+   {
+    "id": "10.48550/arxiv.1104.0904",
+    "kind": "related",
+    "why": "It gives generators and relations for traces of words in three generic 3×3 matrices rather than a derangement-intersection basis."
+   },
+   {
+    "id": "10.48550/arxiv.0704.2410",
+    "kind": "related",
+    "why": "It identifies generators and systems of parameters for small matrix invariant rings, including parameters for pairs, without stating Eq. (4.16)."
+   },
+   {
+    "id": "10.48550/arxiv.math/0603049",
+    "kind": "related",
+    "why": "It uses traces of words to study simultaneous SL(2,C) conjugation, not to prove the conjectured basis map at N=2."
+   },
+   {
+    "id": "10.48550/arxiv.2501.15080",
+    "kind": "related",
+    "why": "It describes conjugation invariant rings for 2×2 matrices, including traceless subspaces over finite fields, without identifying a derangement basis."
+   }
+  ],
+  "note": "None of the supplied excerpts proves that the map on A_N(m,n) ∩ D(m,n) is both injective and surjective for every N, or gives parameters for which either property fails."
+ },
+ "prior_hits_file": "prior/2610.10745-0/hits.json",
+ "pdf": "papers/pdf/2610.10745.pdf"
+}

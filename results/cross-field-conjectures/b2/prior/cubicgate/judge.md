@@ -1,0 +1,31 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"10.5281/zenodo.24657386","kind":"related","why":"The formula C∞(ℂᶜ) = 3c gives six gates at c = 2, but it does not say what degrees those six gates can have."},
+    {"id":"10.5281/zenodo.24604176","kind":"related","why":"The stated direct-sum lower bound determines the minimum gate count, not the structure of circuits attaining equality."},
+    {"id":"10.5281/zenodo.24604175","kind":"related","why":"This record gives the same count of six for ℂ × ℂ without excluding higher-degree gates in an optimal circuit."},
+    {"id":"arXiv:2503.17273","kind":"related","why":"It treats the same componentwise complex multiplication map, but its real subrank measures how many independent real products can be extracted from the map, not how its optimal circuits compute it."},
+    {"id":"10.5281/zenodo.24625929","kind":"related","why":"It addresses another problem from the same section: the seven-product minimum for 2 × 2 matrix multiplication, with a classification of hyperplanes rather than of circuits for ℂ × ℂ."},
+    {"id":"10.5281/zenodo.24657434","kind":"related","why":"The seven-gate theorem and six-orbit hyperplane classification concern the matrix algebra M₂, not the two complex factors."},
+    {"id":"10.5281/zenodo.24625928","kind":"related","why":"The theorem concerns M₂, and the companion result it cites for complex factors is a gate-count formula."},
+    {"id":"10.5281/zenodo.10114238","kind":"related","why":"It discusses Alder–Strassen bilinear complexity and complex multiplication, but states no restriction on intermediate degrees in unbounded-fan-in circuits."},
+    {"id":"10.5281/zenodo.24525441","kind":"related","why":"Its six-AND counterexample concerns a different quadratic map from six bits to five bits over F₂, so it is not a counterexample for the four real outputs."},
+    {"id":"10.5281/zenodo.24560526","kind":"related","why":"It separates unrestricted and quadratic-circuit costs for bilinear maps over F₂, not for componentwise complex multiplication over ℝ."},
+    {"id":"10.5281/zenodo.24560513","kind":"related","why":"The reported gap applies to almost all bilinear maps in a Boolean XOR–AND model, not to this specific real map."},
+    {"id":"10.5281/zenodo.24560511","kind":"related","why":"Neither the asymptotic F₂ separation nor the cited six-versus-seven Boolean example gives a real six-product circuit for ℂ × ℂ."},
+    {"id":"10.5281/zenodo.24845362","kind":"related","why":"It computes the depth-one cost of two four-output quadratic maps over F₂ and explicitly makes no claim about unrestricted depth."},
+    {"id":"10.5281/zenodo.24845361","kind":"related","why":"Its 14-gate minimum is for depth-one Boolean circuits on 16 bits, not for unrestricted real circuits on eight variables."},
+    {"id":"10.5281/zenodo.24809595","kind":"related","why":"It distinguishes unrestricted-degree from quadratic circuits but proves an AND-count lower bound for large matrix multiplication over F₂."},
+    {"id":"10.5281/zenodo.24809619","kind":"related","why":"Its unrestricted-degree lower bound concerns binary AND gates for matrix multiplication over F₂, not the degrees of six optimal real product gates."},
+    {"id":"10.5281/zenodo.24809596","kind":"related","why":"It compares general and quadratic circuit bounds for matrices over F₂ without classifying circuits for ℂ × ℂ."},
+    {"id":"10.5281/zenodo.24666199","kind":"related","why":"Its six-product real circuits evaluate high-degree univariate polynomials rather than the four prescribed quadratic outputs, so they do not refute the assertion."},
+    {"id":"arXiv:2610.26563","kind":"related","why":"It aggregates independent matrix products and bounds their multiplication counts, but gives no gate-degree restriction for two independent complex scalar products."},
+    {"id":"10.48550/arxiv.2612.03901","kind":"related","why":"It studies one-step algorithms for products of several inputs, not whether a higher-degree intermediate can occur when the required outputs are quadratic."},
+    {"id":"arXiv:2612.03901","kind":"related","why":"Its optimality results concern selected one-step tensor multiplication schemes, not all six-gate real circuits for ℂ × ℂ."},
+    {"id":"10.48550/arxiv.2307.06072","kind":"related","why":"The three-real-product method for complex matrices gives a construction, not a classification of every optimal circuit for two complex products."},
+    {"id":"arXiv:2307.06072","kind":"related","why":"It benchmarks the 3M construction without asserting that all optimal real circuits must use quadratic gates."},
+    {"id":"arXiv:2609.05419","kind":"related","why":"Its two-real-matrix-product algorithm requires integer real and imaginary parts and additional processing, so it is not a circuit on eight independent real variables in the stated model."},
+    {"id":"arXiv:2603.08732","kind":"related","why":"It discusses replacing complex multiplications with squarings in matrix products and convolutions, not the possible gate degrees in every optimal exact circuit."}
+  ],
+  "note": "No supplied abstract or repository listing either rules out a gate of total degree at least three in a six-product circuit for ℂ × ℂ with linearly independent nonlinear parts or exhibits such a circuit."
+}

@@ -1,0 +1,192 @@
+{
+ "sid": "2611.14171#1",
+ "paper": "2611.14171v1",
+ "title": "BARS: Budget-Aware Sequential Sampling with Refusal for Majority Identification under Unknown Distributions",
+ "field": "Computer science (AI and learning)",
+ "primary": "cs.AI",
+ "tier": 1,
+ "label": "Unnumbered question discussed after Proposition 1 and in §5.2.4",
+ "extracted_statement": "Does the nonnegative benefit of trajectory-majority voting observed in the isolated fast branch extend to every sampling distribution? Let q be a distribution on finitely many colors with unique most probable color m. Fix the vote counts carried into the branch, a remaining budget N ≥ 1, and an integer run length 1 ≤ w ≤ N. Draw independently from q, starting the run counter afresh. Let T be the first time a color R appears w times consecutively, or ∞ if no such run occurs by N. On T ≤ N, let L mean that m strictly leads every other color in the carried-in counts plus the first T new draws; a tie counts against m, as in Appendix A.3. Is W = P(T ≤ N, R ≠ m, L) always at least V = P(T ≤ N, R = m, not L)? Equivalently, conditional on a run completing, is voting by trajectory counts never worse than returning R?",
+ "statement_quote": "The sign of 𝑊 − 𝑉 is not fixed by the identity: the trajectory majority is better exactly when 𝑊 > 𝑉 , and Section 5.2.4 reports that 𝑊 − 𝑉 was non-negative at every point of the tested grid, with the gap growing in the remaining budget 𝑁.",
+ "page_hint": "§4.2, end of Proposition 1, p. 8; §5.2.4, Figure 7 and accompanying text, pp. 14–15",
+ "statement_pdf_page": 8,
+ "statement_match": "in order",
+ "definition_quotes": [
+  "Let 𝑁 = 𝐸 ∗ − 𝜏 denote the remaining budget at the branch-entry time 𝜏.",
+  "the branch stops at the first time the last 𝑤 samples share a color and answers with the majority of the full trajectory.",
+  "where 𝑈 is the probability that the first 𝑤-run is completed by a non-majority color (run part); 𝑊 the probability of that event with the majority still leading at the stop, in which case the trajectory-majority answer is correct; 𝑉 the probability that the majority completes the first 𝑤-run but does not lead at the stop (count-gap part, which earlier analyses of run-based stopping omitted);",
+  "the payoff is “error = 𝑑 ≤ 0 at the kill”."
+ ],
+ "definition_pdf_pages": [
+  4,
+  7,
+  7,
+  20
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "Two colors with q=(2/3,1/3), carried counts (1,2) in the same order, and N=w=1.",
+  "lean": "small decide",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "disproved",
+  "status_note": "Drawing the true mode gives a 2–2 tie, contributing 2/3 to V; drawing the other color gives it a 3–1 lead, contributing nothing to W, so W−V=−2/3.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "This refutes the proposed universal extension, not Proposition 1’s identity or the paper’s observation on its tested grid.",
+  "where_to_look": "The same two-outcome enumeration with carried counts (1,3) gives W−V=−2/3 without relying on a tie.",
+  "promise": 10
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "arXiv:2611.16037",
+    "kind": "related",
+    "why": "Its first-repetition comparison shows that plurality maximizes a one-round probability margin for a fixed sample size h, not that W − V is nonnegative or grows with the remaining budget N."
+   },
+   {
+    "id": "arXiv:2611.11201",
+    "kind": "related",
+    "why": "It compares wrong-to-right and right-to-wrong flips when switching from greedy decoding to plurality voting, but does not identify that accuracy difference with W − V."
+   },
+   {
+    "id": "arXiv:2111.06390",
+    "kind": "related",
+    "why": "It derives accuracy and stopping-time formulas for voting until a lead reaches δ, without comparing the two decisions in the quoted identity."
+   },
+   {
+    "id": "10.48550/arxiv.2111.06390",
+    "kind": "related",
+    "why": "This record describes the same δ-margin voting analysis, whose accuracy formula is for one stopping rule rather than the gap W − V."
+   },
+   {
+    "id": "arXiv:2604.02863",
+    "kind": "related",
+    "why": "EMS stops once the remaining votes cannot overturn the leader, so it preserves an already determined result rather than measuring when trajectory majority is better."
+   },
+   {
+    "id": "10.48550/arxiv.2604.02863",
+    "kind": "related",
+    "why": "This record describes the same EMS rule, which saves votes without changing the forced winner and gives no comparison of W and V."
+   },
+   {
+    "id": "10.48550/arxiv.2609.21813",
+    "kind": "related",
+    "why": "It compares fixed-sample and finite-horizon voting rules for false declarations, accuracy, and sample cost, but gives no ordering for W − V."
+   },
+   {
+    "id": "arXiv:2605.26172",
+    "kind": "related",
+    "why": "ARBITER studies incorrect majorities among sampled reasoning trajectories and compares voting with evidence-based selection, not with the alternative in the quoted identity."
+   },
+   {
+    "id": "arXiv:2608.11403",
+    "kind": "related",
+    "why": "Its per-problem accuracy losses from self-consistency do not establish W < V under the source paper’s comparison."
+   },
+   {
+    "id": "arXiv:2604.03809",
+    "kind": "related",
+    "why": "It compares a diversity-aware committee protocol with self-consistency on accuracy and token cost, without evaluating W − V."
+   },
+   {
+    "id": "10.5281/zenodo.18649682",
+    "kind": "related",
+    "why": "It compares a trained hidden-state trajectory probe with a vote over final answers; the probe is not a trajectory-majority rule."
+   },
+   {
+    "id": "10.5281/zenodo.18649681",
+    "kind": "related",
+    "why": "This record reports the same probe-versus-vote benchmark, not a measurement of W − V as N varies."
+   },
+   {
+    "id": "10.5281/zenodo.24793841",
+    "kind": "related",
+    "why": "It shows that consecutive confirmation can raise or lower precision, but its N is a required streak length, not a remaining budget."
+   },
+   {
+    "id": "10.5281/zenodo.24793842",
+    "kind": "related",
+    "why": "This record reports the same precision comparison across streak lengths, so the observed decreases are not counterexamples for W − V."
+   },
+   {
+    "id": "10.48550/arxiv.1008.0116",
+    "kind": "related",
+    "why": "It relates a stopping time to the sum accumulated along the stopped sequence, without comparing the accuracy of decision rules on that sequence."
+   },
+   {
+    "id": "10.48550/arxiv.2206.13053",
+    "kind": "related",
+    "why": "It derives waiting-time and run-length distributions under run and frequency quotas, not the probability that trajectory majority improves the decision."
+   },
+   {
+    "id": "10.48550/arxiv.1503.08096",
+    "kind": "related",
+    "why": "It computes moments of the time until a letter first completes a run, not whether that letter agrees with the trajectory majority or which decision is better."
+   },
+   {
+    "id": "10.48550/arxiv.1707.08367",
+    "kind": "related",
+    "why": "It gives distributions for Bernoulli runs and their waiting times, without an accuracy comparison involving the trajectory majority."
+   },
+   {
+    "id": "10.48550/arxiv.1508.01264",
+    "kind": "related",
+    "why": "It derives the number of binary trials until a success or failure quota is reached, rather than comparing decisions made from those trials."
+   },
+   {
+    "id": "10.48550/arxiv.2506.20411",
+    "kind": "related",
+    "why": "It studies maximal counts and ties at an occupancy stopping time, not the accuracy of choosing the most frequent outcome."
+   },
+   {
+    "id": "10.13016/m20yle-muqe",
+    "kind": "related",
+    "why": "This repository record describes the same stopped-occupancy count distribution, with no result on W − V."
+   },
+   {
+    "id": "arXiv:2607.22774",
+    "kind": "related",
+    "why": "It analyzes finite-horizon classification, but its monotonicity theorem concerns acquisition cost, not the change in a majority advantage with remaining horizon."
+   },
+   {
+    "id": "10.48550/arxiv.2607.22774",
+    "kind": "related",
+    "why": "This record likewise establishes how value and continuation functions vary with cost, not how W − V varies with N."
+   },
+   {
+    "id": "arXiv:2610.10237",
+    "kind": "related",
+    "why": "Its monotonicity result and counterexample concern whether a stopping region is preserved under later transitions, not whether an accuracy gap grows with budget."
+   },
+   {
+    "id": "10.48550/arxiv.2610.10237",
+    "kind": "related",
+    "why": "This record describes the same stopping-region counterexample, which gives no parameter choice with W < V."
+   },
+   {
+    "id": "10.5281/zenodo.24756694",
+    "kind": "related",
+    "why": "It proves that a single optimal sample-minimum selection probability decreases with sample size in the square model, not that a difference between voting rules is monotone."
+   },
+   {
+    "id": "10.5281/zenodo.24758328",
+    "kind": "related",
+    "why": "It proves a sample-size trend for selecting a minimum in the triangular model, a different probability from the trajectory-majority gap."
+   },
+   {
+    "id": "10.5281/zenodo.24758329",
+    "kind": "related",
+    "why": "This record reports the same triangular best-choice theorem, not an inequality for W and V."
+   }
+  ],
+  "note": "The identity gives a criterion for strict improvement, while nonnegativity of W − V and growth with N are reported only on the tested grid; no supplied hit proves either pattern generally or gives a counterexample in the source model."
+ },
+ "prior_hits_file": "prior/2611.14171-1/hits.json",
+ "pdf": "papers/pdf/2611.14171.pdf"
+}

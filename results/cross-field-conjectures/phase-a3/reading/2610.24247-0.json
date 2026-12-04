@@ -1,0 +1,194 @@
+{
+ "sid": "2610.24247#0",
+ "paper": "2610.24247v1",
+ "title": "Analytic quantum invariants",
+ "field": "Mathematics (cross-listed)",
+ "primary": "math.GT",
+ "tier": 1,
+ "label": "Conjecture 1, (7.54)–(7.56)",
+ "extracted_statement": "For the orientation reversal of the Brieskorn sphere Σ(2,3,7), the following identity holds coefficientwise in q: A(q) = F₀(q) + (1−25E₂(q))B(q)/48 − (7/2)qB′(q). Here (a;b)_m = ∏_{i=0}^{m−1}(1−ab^i), with the empty product equal to 1 and subscript ∞ denoting the infinite product. Set c_k = ∑_{j=0}^{⌊k/2⌋} q^j/[(q²;q²)_j(q;q)_{k−2j}]. Then A(q) = 2/(q;q)_∞³ · ∑_{k≥0}(−1)^k q^k c_k ∑_{n∈ℤ, n≠−k}(−1)^n q^{n(n+1)/2}(k+n)/(1−q^{k+n}); F₀(q) = ∑_{n≥0}q^{n²}/(q^{n+1};q)_n; E₂(q) = 1−24∑_{j≥1}jq^j/(1−q^j); and B(q) = 2(q²;q⁷)_∞(q⁵;q⁷)_∞(q⁷;q⁷)_∞/(q;q)_∞⁴. The prime means differentiation with respect to q. In particular the claim concerns A, not the full resummation A+B/(−log q).",
+ "statement_quote": "Conjecture 1. The q-series AΣ(2,3,7) (q) is given by\n                                     AΣ(2,3,7) (q) = F0 (q) + ΣΣ(2,3,7) (q),                          (7.54)\nwhere\n                                                                   2\n                                                       X     qn\n                                            F0 (q) =        n+1 ; q)\n                                                                                                      (7.55)\n                                                     n≥0 (q         n\n\nis Ramanujan’s seventh-order mock theta function, and\n                                            \"                              #\n                                          1 − 25E2 (q) 7 d\n                          ΣΣ(2,3,7) (q) =             − q   BΣ(2,3,7) (q).                            (7.56)\n                                               48      2 dq",
+ "page_hint": "§7.2.2, Conjecture 1, p. 51, (7.54)–(7.56); the orientation is specified on p. 50.",
+ "statement_pdf_page": 51,
+ "statement_match": "exact",
+ "definition_quotes": [
+  "Our next example is the same manifold Σ(2, 3, 7), but with op-\nposite orientation.",
+  "2    X (−1)k q k Pk (q) X             k+n\n                   AΣ(2,3,7) (q) =                                γq (−n)\n                                         3\n                                   (q; q)∞ k≥0  (q; q)k       n∈Z         1 − q k+n\n                                                                       n̸=−k\n                                                                                                      (7.51)\n                                         2      X q k(k+1)/2 Pk (q)\n                   BΣ(2,3,7) (q) =                                     .\n                                      (q; q)3∞ k≥0      (q; q)k",
+  "⌊k/2⌋       \"   #\n                                                     k\n                                      Pk (q) =                   j\n                                                          (q; q 2 )j .\n                                                         X\n                                                   q                                            (7.24)\n                                               j=0   2j q",
+  "\"   #\n                          1    k           1\n                                   =                 ,             (q; q)2j = (q, q 2 ; q 2 )j ,               (B.91)\n                       (q; q)k 2j q (q; q)2j (q; q)ℓ",
+  "θq7 (q 5 )\n                                 BΣ(2,3,7) (q) = 2            .                                       (7.52)\n                                                   (q; q)4∞",
+  "γq (n) := (−1)n q n(n−1)/2 ,",
+  "n−1\n                                        (1 − aq i ),                    (a; q)−n = (aq −n ; q)−1\n                                  Y\n                     (a; q)n =                                                                n ,                  n ≥ 0.              (A.1)\n                                  i=0",
+  "γq (n)z n = (q, z, q/z; q)∞ .\n                                                        X\n                                  θq (z) :=                                                                                            (A.4)\n                                                    n∈Z",
+  "∞\n                       (n)                       q s(n+1)                          (0)\n                                          sℓ−1\n                                    X\n                     Eℓ (q) =                             ,     E2 (q) = 1 − 24E2 (q).                  (3.65)\n                                    s=1          1 − qs",
+  "2\n                                                       X     qn\n                                            F0 (q) =        n+1 ; q)\n                                                                                                      (7.55)\n                                                     n≥0 (q         n"
+ ],
+ "definition_pdf_pages": [
+  50,
+  51,
+  46,
+  65,
+  51,
+  2,
+  55,
+  55,
+  14,
+  51
+ ],
+ "triage": {
+  "kind": "mathematical",
+  "quantifier": "universal",
+  "domain": "Q",
+  "definitions": "quoted",
+  "witness_size": "One degree d with unequal coefficients; no first failing degree is known. A check needs only k ≤ d and n with n(n+1)/2 ≤ d−k.",
+  "lean": "small decide",
+  "hedges": [],
+  "origin": "this paper",
+  "status": "open",
+  "status_note": "The authors fit the correction to the first terms of the q-expansion and state the resulting all-coefficient identity as a conjecture.",
+  "famous": 0,
+  "one_object": true,
+  "decidable_check": 3,
+  "near_misses": "The fitted coefficients agree by construction. Comparing F₀ alone, or comparing against the full answer including B/h, tests a different identity.",
+  "where_to_look": "Compute 48 times the difference modulo q^(d+1), omitting n=−k and rewriting 1/(1−q^(−s)) as −q^s/(1−q^s) for s>0; all remaining arithmetic is integral.",
+  "promise": 9
+ },
+ "prior_judge": {
+  "verdict": "no hit settles it",
+  "flags": [
+   {
+    "id": "arXiv:1912.07997",
+    "kind": "related",
+    "why": "It reports computations for Σ(2,3,7) and a conjecture about mock modularity, but does not state that A − F₀ equals the differential expression in B."
+   },
+   {
+    "id": "10.48550/arxiv.1912.07997",
+    "kind": "related",
+    "why": "This is the same paper on Σ(2,3,7), and its abstract does not identify the computed invariant with the expression in (7.54)–(7.56)."
+   },
+   {
+    "id": "arXiv:1907.04803",
+    "kind": "related",
+    "why": "Its Hecke–Rogers identities cover all three seventh-order mock theta functions, including F₀, but do not relate F₀ to A or B."
+   },
+   {
+    "id": "10.48550/arxiv.1907.04803",
+    "kind": "related",
+    "why": "This record gives identities for the F₀ summand, not for the full sphere series A."
+   },
+   {
+    "id": "arXiv:0807.4834",
+    "kind": "related",
+    "why": "It gives a period-integral correction that completes F₀ to a real-analytic modular form, but does not identify that correction with (7.56)."
+   },
+   {
+    "id": "10.48550/arxiv.0807.4834",
+    "kind": "related",
+    "why": "This thesis record describes modular completions of the seventh-order functions, not a formula for A − F₀."
+   },
+   {
+    "id": "10.3929/ethz-b-000477696",
+    "kind": "related",
+    "why": "It gives coefficient recurrences for Ramanujan’s seventh-order mock theta functions, but no corresponding recurrence or coefficient comparison for A − Σ."
+   },
+   {
+    "id": "arXiv:2609.40276",
+    "kind": "related",
+    "why": "It characterizes an order-seven mock theta vector by transformation and growth conditions, but does not show that the sphere series after subtraction of (7.56) satisfies those conditions."
+   },
+   {
+    "id": "arXiv:1502.00387",
+    "kind": "related",
+    "why": "It connects Bailey pairs to Ramanujan’s seventh-order mock theta functions without identifying a resulting sum with A − Σ."
+   },
+   {
+    "id": "10.48550/arxiv.1502.00387",
+    "kind": "related",
+    "why": "The double-sum identities in this record concern mock theta functions, with no stated identification involving the sphere series A or B."
+   },
+   {
+    "id": "10.48550/arxiv.2508.10087",
+    "kind": "related",
+    "why": "It finds that two prescriptions for Z-hat on orientation-reversed Brieskorn spheres are incompatible in general, but gives no counterexample to the proposed identity for A."
+   },
+   {
+    "id": "10.48550/arxiv.2306.11298",
+    "kind": "related",
+    "why": "It determines the leading exponent of Z-hat for Brieskorn spheres, not the full series A or its difference from F₀."
+   },
+   {
+    "id": "10.48550/arxiv.2304.00699",
+    "kind": "related",
+    "why": "It gives formulas for Z-hat q-series of Seifert manifolds, but the excerpt does not identify those formulas with (7.54)–(7.56)."
+   },
+   {
+    "id": "arXiv:1208.1330",
+    "kind": "related",
+    "why": "It connects mock theta double sums with quantum invariants of Seifert manifolds, but the stated sums concern third-order functions rather than F₀."
+   },
+   {
+    "id": "10.48550/arxiv.1208.1330",
+    "kind": "related",
+    "why": "This record links third-order mock theta functions to Seifert-manifold invariants without stating the seventh-order identity for Σ(2,3,7)."
+   },
+   {
+    "id": "arXiv:2407.08437",
+    "kind": "related",
+    "why": "It expresses derivatives of theta functions using Eisenstein series including E₂, but its formulas are for U₂ₜ and V₂ₜ rather than the correction involving B."
+   },
+   {
+    "id": "10.48550/arxiv.2407.08437",
+    "kind": "related",
+    "why": "This record gives Eisenstein-series formulas for different theta derivatives, with no identification of B or A − F₀."
+   },
+   {
+    "id": "10.5281/zenodo.13312368",
+    "kind": "related",
+    "why": "It proves irrationality at specified rational points for bilateral seventh-order mock theta functions, not an equality at those points involving A and F₀."
+   },
+   {
+    "id": "10.5281/zenodo.18117362",
+    "kind": "related",
+    "why": "It studies irrational values of bilateral mock theta functions of orders including seven, without evaluating either side of the conjectured identity."
+   },
+   {
+    "id": "10.5281/zenodo.18117361",
+    "kind": "related",
+    "why": "This record likewise concerns irrationality of bilateral functions rather than a specialization of the sphere identity."
+   },
+   {
+    "id": "arXiv:math/0408358",
+    "kind": "related",
+    "why": "It uses quantum invariants to determine the prime periods of Σ(2,3,7), a property of the same manifold but not a formula for A."
+   },
+   {
+    "id": "10.48550/arxiv.math/0408358",
+    "kind": "related",
+    "why": "The result for Σ(2,3,7) in this record is about periodicity, not the proposed q-series decomposition."
+   },
+   {
+    "id": "10.48550/arxiv.1704.07739",
+    "kind": "related",
+    "why": "It gives a handlebody diagram for a rational homology ball bounded by Σ(2,3,7), but no identity for the sphere’s q-series."
+   },
+   {
+    "id": "10.48550/arxiv.1912.04654",
+    "kind": "related",
+    "why": "It cites Σ(2,3,7) as an example of a sphere bounding a rational homology ball, not as an example of the mock theta identity."
+   },
+   {
+    "id": "10.48550/arxiv.2601.01848",
+    "kind": "related",
+    "why": "The identities it settles concern second-order mock theta functions named A and B, not the A and B indexed by Σ(2,3,7)."
+   },
+   {
+    "id": "10.48550/arxiv.1604.05294",
+    "kind": "related",
+    "why": "The Mock Theta Conjectures proved there are ten fifth-order identities, not the seventh-order sphere identity quoted here."
+   }
+  ],
+  "note": "No supplied excerpt states, proves, or refutes A − F₀ = ((1 − 25E₂)/48)B − (7/2)qB′ for Σ(2,3,7), even at a specified value of q."
+ },
+ "prior_hits_file": "prior/2610.24247-0/hits.json",
+ "pdf": "papers/pdf/2610.24247.pdf"
+}
