@@ -40,5 +40,40 @@
   "reason": "At slack s=n\u2212p\u2212q=4, shifting reduces the unrestricted problem to 16 middle traces, independently of n. This can test the entire near-tie ray (p,q)=(2k,k), rather than another fixed partition at one parameter.",
   "confirmed": false,
   "sandbox_runs": 16
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The four-bit trace reduction can settle the entire slack-four case with only 276 finite parameter checks. The key is that any trace contributing a quadratic weight forces the whole family into a single product; only affine scores need searching.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Slack five can be tested for every parameter without enumerating all quadratic trace scores. A saturated row confines every possible conflict to one boundary layer; without such a row, only 45 parameter pairs need an exact search.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test slack six exhaustively. Convexity in q and scaling along three residue classes reduce the search from 3,081 parameter pairs to at most four per p for p \u2264 20, without restricting the families tested.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Target slack seven. The saturated boundary can be bounded by two neighboring products, leaving only 73 parameter checks for unsaturated families. This tests all shifted families at this slack, not just selected block constructions.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "At slack eight, every positive-order finite difference of an unsaturated table score is the size of a family at an already studied smaller slack. This gives a cheap exact upper bound before any eight-bit clique search and avoids assuming the slack-seven endpoint argument still works.",
+  "confirmed": false,
+  "sandbox_runs": 26
  }
 ]

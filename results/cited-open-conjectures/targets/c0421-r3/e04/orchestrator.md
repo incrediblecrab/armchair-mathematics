@@ -1,0 +1,1 @@
+{"action":"stop","reason":"Every odd prime through 100,000 has a verified surviving nonresidue. For every odd prime through 3,000, even counting repeated hits, there are fewer vanishing pairs than nonresidues. The evidence favors Conjecture 1.7; no counterexample was found, and the larger-prime case remains open.","hypothesis":null}

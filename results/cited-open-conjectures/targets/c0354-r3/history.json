@@ -54,5 +54,26 @@
   "reason": "The fixed-8-block exclusion at (36,2,6) tells us which constraint must change: different traces must be allowed to certify 2-intersection on different coordinates. Five shared bits give 32 traces, enough to vary both constraints while retaining the known optimum as an exact baseline.",
   "confirmed": false,
   "sandbox_runs": 26
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Test slack H=11 without assuming a product structure. A pinned boundary profile reduces the only difficult rank to an ordinary intersecting-family problem, giving an exact pruning bound before the clique search.",
+  "confirmed": false,
+  "sandbox_runs": 31
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "At (36,2,6), the rectangle search left one specific possibility open: within the same five-bit trace, a larger number of left omissions might permit more right inclusions. This can be tested exactly with only 5,184 cells before pruning.",
+  "confirmed": false,
+  "sandbox_runs": 34
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Search slack H=12 without assuming a product structure. The H=10 and H=8 results can prune this search directly: fixing one or two outer coordinates in a shifted profile gives a smaller-slack bound on an entire section, not just on individual profiles.",
+  "confirmed": false,
+  "sandbox_runs": 40
  }
 ]

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The octahedron search found one-hub caps that ruled out every C₁₁ map but still admitted an (11:5)-coloring. Test whether two caps can force incompatible fractional colorings of the same 13-cycle. Using both path parities at each spoke gives a lower and an upper bound on the same overlap.",
+  "hypothesis": {
+    "idea": "At k=5, put one hub on each side of a 13-cycle. For each hub independently, choose a cyclic sequence d on 26 positions with 1≤d_i≤12, d_i≡i mod 2, |d_{i+1}−d_i|=1 and d_{i+13}=13−d_i. Join the hub to rim vertex i mod 13 by a private path of length d_i for each of the 26 positions. Test whether some pair of sequences gives χ_f>11/5.",
+    "why": "The graph is planar, and the sequence conditions imply d_i+d_j≥dist_C₂₆(i,j) by applying the Lipschitz bound at i and j+13. Thus any passage through a hub can be replaced by a rim walk of the same parity and no greater length; no odd cycle is shorter than 13. At a rim vertex whose even spoke has length 2s, the other spoke has length 13−2s. Together they constrain its color overlap with the hub to [5−s,6−s] in palette mass 11.",
+    "compute": "Enumerate each sequence from its first 13 signs, which determine d₀=(13−Σsign)/2. First test for a single rotation-invariant fractional rim distribution extendible to every hub type; success excludes the whole family. Otherwise test pairs up to dihedral symmetry. Use nonnegative masses indexed by the 521 independent rim masks and the two hub bits, with total 11, every vertex marginal 5, and the stated overlap intervals. This rational LP tests scaled colorings, not just (11:5)-colorability. For any infeasible pair, output the two sequences, verify odd girth by parity-cover BFS, and recover integer vertex weights whose exact maximum independent-set weight A satisfies 5W>11A."
+  }
+}

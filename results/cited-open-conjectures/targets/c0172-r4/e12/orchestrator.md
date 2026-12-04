@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "A rim-proper witness is too strong even for an unmarked wheel: each degree-three rim vertex forces its two rim neighbors and the hub to have distinct colors. Requiring consecutive rim colors to differ as well makes the rim coloring 3-periodic, impossible when 3 does not divide the rim length. Test actual attachments rather than this proxy.",
+  "hypothesis": {
+    "idea": "For the minimum-degree-three deletion cores, a failure among independent polygon attachments exists if and only if one exists using just bare edges and unmarked triangular ears. This reduces the adversarial choices on a rim of length r from 5^r to 2^r.",
+    "why": "An ear forces its endpoints to differ. Its tip can always be recolored to avoid both endpoint colors: if it matches one endpoint, the other still sees that color across the rim edge. The matching endpoint already sees the opposite endpoint color, so one of the two remaining colors suffices unless it already sees three colors without the tip. Normalize ears one at a time. Each nonbare member of the five-profile basis can then supply the chosen tip color to both endpoints: color its common triangle neighbor with that color and its fourth vertex, if present, with the remaining color.",
+    "compute": "Verify this dominance against the 515 stored profiles at fixed endpoint colors. Then search the remaining order-16–18 deletions lacking universal proper witnesses, jointly over realizable untouched sets and subsets of rim edges bearing ears. For fixed core colors, each selected ear has two tip choices and each rim vertex depends on at most two tips, so extension is an exact 2-SAT test. If a marking and ear subset fail, construct that graph and certify zero colorings directly from its open neighborhoods."
+  }
+}

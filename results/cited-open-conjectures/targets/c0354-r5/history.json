@@ -5,5 +5,40 @@
   "reason": "The empty log favors independent searches rather than committing to one construction. Use the exact best product as the benchmark: a tie, or a gain over just one partition, is not a counterexample.",
   "confirmed": false,
   "sandbox_runs": 43
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The smallest reported trade adds m sets and deletes m+2. Several additions could share those deletions. An exact search over shifted families tests all such trades at once, without guessing the layers or block partition.",
+  "confirmed": false,
+  "sandbox_runs": 45
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "Slacks 6 and 7 are the first unresolved cases. Their shifted-type graphs are independent of p and q, so one maximal-clique enumeration per slack tests all parameters. The exact product comparison identifies where to look first.",
+  "confirmed": false,
+  "sandbox_runs": 46
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Slack 8 admits a finite exact search without enumerating all maximal cliques. Any clique containing a degree-four type is contained in a single product; only the degree-three residual graph can yield a counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 48
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "An odd-slack anchor leaves only one layer in which conflicts are possible. This gives an exact construction to test at every odd slack, independently of the anchor-free slack-9 search.",
+  "confirmed": false,
+  "sandbox_runs": 52
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "At slack 9, a clique contains at most two anchors. Two anchors admit a direct product bound; zero or one leaves a degree-three residual. This gives a route to an exhaustive search rather than another local trade.",
+  "confirmed": false,
+  "sandbox_runs": 56
  }
 ]

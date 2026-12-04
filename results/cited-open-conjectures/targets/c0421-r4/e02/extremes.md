@@ -1,0 +1,30 @@
+{
+  "reduction": "No counterexample is established; the supplied evidence favors the conjecture. Put m=(p−1)/2, F=X^m+1, d_r=⌊r/2⌋ and h_r=deg gcd(F,Q_r). Through rank R≤m, let I=Σh_r, C=deg gcd(F,∏_{r≤R}Q_r), A=⌊R²/4⌋−I and B=I−C. Thus A counts polynomial degrees that do not yield distinct nonresidue roots within a rank, and B counts repeated hits across ranks. The exact survivor count is S_R=m−⌊R²/4⌋+A+B. Failure requires S_m=0; S_R=0 at any earlier cutoff already certifies it. Two ranks cannot suffice: even the largest two degrees sum to m−1. Three is the first capacity-feasible number, and three consecutive ranks have disjoint nonresidue root sets: the Legendre recurrence precludes zeros one or two steps apart at c≠0 through rank m. The first capacity-feasible prefix has R=⌈2√m⌉. Neither minimum asserts attainability. At the first prime left open by the supplied log, p=2053, this gives R=65 and the exact prefix target A+B=30.",
+  "extreme_profiles": "At R∼a√m the degree budget is (a²/4)m+o(m). If the fraction of that budget yielding nonresidue roots tends to u and the fraction of those incidences that are distinct tends to v, full coverage requires a²uv=4. At a=2 both efficiencies must tend to one. There is a sharper obstruction on the √m scale. Let U_r be the product of the roots of Q_r, counting multiplicity. Vieta's formula gives U_r/U_{r−1}=1/(2r−1) for even r and r²/(2r−1) for odd r. If ranks r−1 and r both attain their degree bounds, then χ_p(2r−1)=(−1)^{r−1}, since all their roots are nonresidues. Consequently A≥M_R=#{1≤k≤R/2 : χ_p(4k−1)=+1}: each such k costs a degree in a disjoint pair of ranks. For R∼a√m, the Burgess bound on this shifted character sum gives M_R=R/4+o(R). Thus at R=2√m+s with s bounded, if A/√m→α and B/√m→β, then S_R/√m=α+β−s+o(1), with α≥1/2. Even a collision-free prefix needs s≥1/2−o(1). At the full cutoff, if I/m→i and B/m→b, the target instead is i−b=1. Equality of leading coefficients can still leave survivors; only the integer count decides.",
+  "families": [
+    {
+      "idea": "Critical square shells: take k=⌈√m⌉, h=k²−m and R=2k, so p=2k²−2h+1.",
+      "why": "The excess degree is exactly h. There is an elementary exclusion on the boundary h=0: for prime p=2k²+1>3, p≡1 mod 3, so χ_p(−3)=+1. But (2k−1)(2k+1)≡−3 mod p, whereas saturation at every rank would require the two factors to have opposite characters. Thus this prefix always leaves a survivor, without any search.",
+      "compute": "Compute M_R first. If M_R>h, discard the prefix. Otherwise start G=F and update G←G/gcd(G,Q_r) through R using the Legendre recurrence; deg G=A+B−h. Continue through m to decide the original conjecture.",
+      "progress_signal": "For h/k→λ the proven loss is at least (1/2−o(1))k. The closest feasible shells have λ≥1/2 and observed A+B−h close to zero, not merely large I."
+    },
+    {
+      "idea": "Primes realizing maximal distinct coverage in a prescribed rank window, constructed by Frobenius rather than guessed from congruences.",
+      "why": "Fix a window J, for example {j,j+1,j+2}. Let L be the splitting field of the nonzero roots of the P_r for r∈J. For g∈Gal(L/Q), let T(g) be half the number of distinct such roots x with g(x)=−x. Outside the finite set of bad-reduction primes, T(Frob_p) is exactly the number of covered nonresidues in that window: x² is rational modulo p and nonsquare precisely when Frobenius exchanges x and −x. Chebotarev therefore realizes the maximum of T infinitely often for each fixed J.",
+      "compute": "Form the squarefree product of the nonzero-root factors, exclude primes dividing its denominators, leading coefficient or discriminant, and maximize T on conjugacy classes. At a candidate prime read the same score directly as deg gcd(F,∏_{r∈J}Q_r). For J={2,3}, primes p≡19 mod 60 already attain the maximum two, at 1/3 and 3/5.",
+      "progress_signal": "Compare the attained maximum with Σ_{r∈J}d_r. The unresolved issue for growing windows is whether a maximizing prime occurs while m is still small enough for those hits to matter; fixed-window Chebotarev gives no such size bound."
+    },
+    {
+      "idea": "Test the smallest capacity-feasible cover at the top three ranks, on primes p≡5 mod 6 where the terminal rank has a forced hit.",
+      "why": "For x²=c and t=(x−1)/(x+1), Q_m(c)=0 is the supersingularity condition for the Legendre curve y²=z(z−1)(z−t): its Hasse invariant is, up to a nonzero factor, P_m(x). Its j-invariant is 64(c+3)³/(c−1)²∈F_p. Thus c=−3 is a nonresidue hit for these primes (j=0). But each rational j has at most three preimages, and Deuring's rational supersingular j count gives h_m=O(√p log p). The terminal rank cannot supply a positive fraction asymptotically.",
+      "compute": "Compute h_{m−2}, h_{m−1}, h_m by three gcds. By disjointness the trio covers everything exactly when h_m=2+(d_{m−2}−h_{m−2})+(d_{m−1}−h_{m−1}).",
+      "progress_signal": "Both preceding ranks would need to attain degree m/2+o(m) in nonresidue roots. Score their combined shortfall against h_m−2; a large terminal count by itself is not the relevant extreme."
+    },
+    {
+      "idea": "Balanced multiplicative-order sectors: take primes p=2ℓ−1 with ℓ an odd prime, without assuming infinitely many such pairs.",
+      "why": "The same parameter t runs through the norm-one group of order p+1, excluding ±1, with t and t⁻¹ representing one c. Here the only possible orders are ℓ and 2ℓ. Each sector contains exactly (ℓ−1)/2=m/2 nonresidues, so excess incidences in one cannot compensate for a deficit in the other.",
+      "compute": "Set H_r(T)=Σ_j binom(r,j)²T^j; P_r(x)=((x+1)/2)^r H_r(t). Start G_d=Φ_d modulo p for d=ℓ,2ℓ. At each rank divide G_d by gcd(G_d,H_r). The two survivor counts are exactly deg G_d/2, since inversion pairs are the irreducible quadratic factors. Both residuals equal to 1 after rank m are an exact counterexample certificate.",
+      "progress_signal": "Minimize the larger of the two residual degrees. Both must reach zero; even one residual quadratic certifies a survivor regardless of the total incidence count."
+    }
+  ]
+}

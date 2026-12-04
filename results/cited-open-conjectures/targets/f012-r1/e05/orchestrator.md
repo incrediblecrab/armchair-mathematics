@@ -1,0 +1,9 @@
+{
+  "action": "extremes",
+  "reason": "Target degree two in bipartite edge polytopes. Example 4.35 has the circuit structure of a six-cycle; adding edges gives a family where both the character obstruction and the invariant-triangulation test are exact. The tight regime can be identified before enumerating any triangulations.",
+  "hypothesis": {
+    "idea": "For a connected simple bipartite graph B, take P = conv{e_u+e_v : uv ∈ E(B)} in its induced affine lattice. Seek a graph action G with many four-cycles such that the number of four-cycle orbits equals dim(Sym² K)^G, but the total number of four-cycles is less than dim Sym² K. Here K is the kernel of the edge-vector map Q^E → span(P).",
+    "why": "The only degree-two collisions between unordered edge pairs are the two opposite-edge matchings of a four-cycle. Definition 2.10 therefore gives h*_2 = Sym² K minus the signed permutation representation on four-cycles. Each four-cycle is a square face, so an invariant triangulation must select a diagonal equivariantly. Once stabilizer flips are excluded, the signed representation is isomorphic to the ordinary permutation representation. The proposed equality and strict inequality then give exactly zero trivial multiplicity and positive identity trace.",
+    "compute": "Reject square-stabilizer flips first. Screen graph actions using χ_Sym²K(g) = (χ_K(g)² + χ_K(g²))/2, prioritizing groups with overlapping order-six subgroups. For equality hits, search for a G-stable collection of spanning-tree simplices meeting pairwise in common faces. Each has normalized volume one, so equality of their count with the independently computed normalized volume certifies coverage. For a survivor, list the trees and recompute every degree-two trace directly from the fixed lattice points at dilations 1 and 2."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "action": "synth",
+  "reason": "Target the smallest unresolved odd order, 21, starting with d=11. The d=10 census does not by itself settle d=11, but a binary rank certificate for either member of a complementary pair settles both.",
+  "hypothesis": {
+    "idea": "Use Z/21 = Z/3 × Z/7 to construct rank certificates from seven-coordinate flags. For E equal to D or its complement, write E_a for its three fibers and k_a=|E_a|. Seek an ordered binary matrix M on seven columns whose first k_a rows are nonsingular on every translate of E_a, simultaneously for all three fibers.",
+    "why": "At level j let s_j count the fibers with k_a≥j. Choose an s_j-by-3 binary matrix V_j with every s_j columns independent; this is possible for all s_j from 0 to 3. Assign (a,x) the column formed by stacking M[j,x]V_j[:,a] over j. There are exactly |E| rows. In a dependence on E+t, level j forces the jth moment to vanish in each remaining fiber, since their outer columns are independent. Fibers of size j then have all coefficients zero by the inner prefix condition. Induction proves full rank on every translate. A parity-check matrix for the row space gives full rank on every complementary translate. Thus distinct compatible holes have distinct syndromes under the matrix for D, proving the 2^d bound.",
+    "compute": "For each affine class at d=11, enumerate binary subspaces of F_2^7 only at the distinct fiber sizes. Filter by the required translate ranks and test whether the surviving spaces form a nested chain. Try both E=D and E=B; verify each resulting matrix directly on all 21 translates. Run the exact anchor-pool and conflict search on uncertified classes first, then move to the remaining sizes. A failed flag is not a counterexample: require explicit maximal holes, pairwise covering shifts, and a distinct-subhole count strictly above 2^d."
+  }
+}

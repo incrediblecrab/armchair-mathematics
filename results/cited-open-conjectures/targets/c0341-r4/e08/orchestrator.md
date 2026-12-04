@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The proposed three-vertex extension of H has a structural obstruction: each connected new component lies in one 13-face, and any two of its rim attachments are joined through it by a path of length at most four. Odd girth therefore puts all attachments on a single four-edge rim arc. The patch maps back to that arc: its attachment coordinates respect distance and parity, so they extend by the usual distance formula followed by folding. Instead, vary all path lengths of H jointly and test fractional coloring directly.",
+  "hypothesis": {
+    "idea": "A simultaneous redistribution of path lengths on the degree-two chains of H may obstruct fractional coloring even when every face remains shortest. Start with k=5 and the original chain parities, then test neighboring k.",
+    "why": "For fixed parities, both odd-girth feasibility and target fractional-coloring feasibility are polyhedral in the chain lengths. Testing vertices of the admissible integer hull can settle a whole family rather than sampling local edits.",
+    "compute": "Suppress degree-two chains to a plane multigraph. Write each length as 2s_e+p_e with its original parity p_e. Require positive lengths, facial sums 2k+3, and length at least 2k+3 on every parity-odd core cycle, including parallel-edge cycles. For each candidate, give core subsets S nonnegative rational masses totaling 2k+1, with marginal k at every vertex. Let z_e be the mass containing both endpoints. Impose k−z_e≤s_e on even chains and z_e≤s_e on odd chains. This LP is exact by clearing denominators and extending each private path independently. Feasible hull vertices certify their convex hull. For an infeasible integer candidate, expand it, check simplicity, planarity and parity-cover odd girth, and extract integer weights W with exact maximum independent-set weight A satisfying kW>(2k+1)A."
+  }
+}

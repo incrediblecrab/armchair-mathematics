@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At k=5 the old core is exhausted. The octahedron has no two-vertex separator, so its path constraints must be satisfied jointly rather than cap by cap. It has only 64 branch-vertex masks, making an exact search practical to formulate.",
+  "hypothesis": {
+    "idea": "Some subdivision of the octahedron has odd girth at least 13 but admits no fractional coloring of ratio 11/5. Search for the path lengths and a separating weight certificate simultaneously.",
+    "why": "For a branch mask S, let d(e,l,S)=1 if the endpoint bits differ by a parity other than l mod 2, and 0 otherwise. A target coloring is equivalent to a rational distribution of total mass 11 on the 64 masks, with marginal mass 5 at each branch vertex and defect mass at most l on each length-l chain. These are exactly the scaled path-overlap conditions; private chain interiors extend independently.",
+    "compute": "Choose one length l=1,...,11 per edge and require every odd-length core cycle to have length at least 13. Introduce 0<=u[e,l]<=1, forced to zero unless l is chosen, and free prices b_v,c. For every mask S impose c+sum_{v in S} b_v <= sum_{e,l} u[e,l] d(e,l,S). Maximize 11c+5 sum_v b_v-sum_{e,l} l u[e,l]. This is a linear mixed-integer search; a positive optimum is precisely a separation. For a witness, write u_e for the chosen multiplier. Weight each chain interior vertex by 2u_e and each branch vertex v by max(0,b_v+sum_{e incident to v} u_e). The bound follows because an independent set leaves at least d(e,l,S) chain edges with neither endpoint selected. Recover rational weights, clear denominators, compute the exact maximum independent-set weight A by conditioning on the 64 masks, and verify odd girth and 5W>11A. Report exclusion only with an exact upper bound of zero, not a solver tolerance or timeout."
+  }
+}

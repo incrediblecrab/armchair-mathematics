@@ -1,0 +1,23 @@
+/tmp/tmpxbbpel52/join.cpp: In function ‘int main(int, char**)’:
+/tmp/tmpxbbpel52/join.cpp:125:22: warning: ignoring return value of ‘_ForwardIterator std::search(_ForwardIterator, _ForwardIterator, const _Searcher&) [with _ForwardIterator = int; _Searcher = int]’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  125 |     word[0]=1; search(0,1,1);
+      |                ~~~~~~^~~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /tmp/tmpxbbpel52/join.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h:4229:5: note: declared here
+ 4229 |     search(_ForwardIterator __first, _ForwardIterator __last,
+      |     ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h: In instantiation of ‘_ForwardIterator std::search(_ForwardIterator, _ForwardIterator, const _Searcher&) [with _ForwardIterator = int; _Searcher = int]’:
+/tmp/tmpxbbpel52/join.cpp:125:22:   required from here
+  125 |     word[0]=1; search(0,1,1);
+      |                ~~~~~~^~~~~~~
+/usr/include/c++/15/bits/stl_algo.h:4231:24: error: expression cannot be used as a function
+ 4231 |     { return __searcher(__first, __last).first; }
+      |              ~~~~~~~~~~^~~~~~~~~~~~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 152, in <module>
+    subprocess.run(['g++','-std=c++17','-O3',str(f),'-o',str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O3', '/tmp/tmpxbbpel52/join.cpp', '-o', '/tmp/tmpxbbpel52/join']' returned non-zero exit status 1.
+[exit 1]

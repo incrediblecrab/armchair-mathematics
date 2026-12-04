@@ -1,0 +1,10 @@
+REPORT:
+**No counterexample exists in the specified 12-cycle seam family.** Its exact maximum is \(\chi_f=17/7\), below \(5/2\) by \(1/14\). Both sides forbid the alternating boundary law, but that does not make their fractional colorings incompatible.
+
+**Four explicit rim laws suffice at \(5/2\).** Use the hexadecimal words `e8a`, `f42`, `5d4`, `5d2`. Start rim vertex 0 at residue 0 modulo 5. On rim edge \(i\to i+1\), step \(-1\) if bit \(i\) is set and \(+1\) otherwise, with bit 0 least significant. Give residue \(x\) the color pair \(\{x,x+2\}\) modulo 5. The five color traces then have unit mass each and marginal 2 at every vertex. There were 58 individually legal extra path constraints and 71 placements after distinguishing sides. An exhaustive 17-node branching check found no admissible selection rejecting all four laws. Thus every graph in the family even admits a \((5:2)\)-coloring.
+
+**The sharper \(17/7\) bound is also exhaustive.** A cover of 69 verified integral rim assignments sufficed: no admissible path selection rejected them all. Each assignment uses 17 colors with marginal 7 and enforces endpoint intersection \(h=0,\ h\ge4,\ h\le3\) for path lengths 1, 2, 3 respectively. Hence all path interiors extend independently.
+
+**An extremizer can be rebuilt on 25 vertices.** Take the prescribed rim and seed. Inside, add length-3 paths \(0\!-\!7\) and \(7\!-\!11\). Outside, add length-3 paths \(2\!-\!9\) and \(2\!-\!10\), and a length-2 path \(3\!-\!8\), all with fresh interiors. No same-side paths cross, and the odd girth is exactly 7. Give unit weight to rim vertices \(\{0,2,3,7,8,9,10,11\}\) and the nine interiors of the five extra paths; give all other vertices weight zero. Exact independent-set enumeration on this support found 76 sets of size 7 and none larger. Thus \(W=17,\ A=7\). A matching \((17:7)\) rim assignment, in vertex order as decimal color bitmasks, is `[799, 56480, 8735, 72928, 58118, 68665, 13250, 114748, 4033, 126982, 1016, 130048]`.
+
+The extremizer has margin \(2W-5A=-1\), not a violation. This rules out the tested seam hypothesis, not the general conjecture.

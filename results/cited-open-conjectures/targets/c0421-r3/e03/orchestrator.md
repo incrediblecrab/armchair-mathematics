@@ -1,0 +1,1 @@
+{"action":"stop","reason":"Every odd prime through 100,000 had a surviving nonresidue. For every odd prime through 3,000, even counting repeated hits, there were too few vanishing pairs to cover the nonresidues. The evidence favors Conjecture 1.7; it does not rule out a larger counterexample.","hypothesis":null}

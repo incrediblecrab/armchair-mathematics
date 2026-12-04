@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Reduce the search to finitely many boundary triples per face and rank. The key distinction is exact: a base-three fiber of dimension at least three fails by degree; one of dimension two fails if and only if it contains a relative-interior lattice point.",
+  "hypothesis": {
+    "idea": "A smallest-rank counterexample can be found among minimal relative-interior generators, without imposing a cutoff on partition size. Search the faces defined by repeated parts first, excluding proper Horn factorization facets.",
+    "why": "Let B be the boundary cone, F a face, and C_F the hive cone over F. Every boundary in relint(F) has fiber dimension d=dim(C_F)−dim(F). For d≥3, subtract boundary semigroup elements until reaching a minimal relint(F) lattice point. Saturation lifts each subtracted element to an integral hive, so translation shows the reduced coefficient is at most three. It is still three: the known stretching laws for coefficients one and two exclude d≥3. For d=2 and H(1)=3, Ehrhart reciprocity and polynomiality give H(2)=6+I, where I counts relative-interior lattice points of the fiber. Thus I=0 forces the quadratic law at every scale. If I>0, minimize an interior integral hive instead, modulo integral hives in C_F; its boundary retains dimension two, coefficient three, and an interior witness.",
+    "compute": "Start at rank four, then rank five. Normalize determinant shifts and enumerate dominance-wall faces up to symmetry. For d≥3 compute minimal lattice generators of relint(F) modulo F's lattice semigroup; for d=2 do this for relint(C_F) modulo the hive semigroup instead. Count each candidate by the LR tableau rule, stopping the base count at four. For a base-three hit, report the partitions, the three tableaux, and an exact violating dilation count: M=2 suffices in the interior-point case; otherwise use H(2) to select any surviving law and test through M=d+1."
+  }
+}
