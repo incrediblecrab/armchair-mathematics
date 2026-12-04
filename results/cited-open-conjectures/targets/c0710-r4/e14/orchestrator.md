@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. At N=70 the best explicit candidate ties exactly: Q(70;120,1)=Q(70;24,1)=13, one hit short of a win. The evidence favors the conjecture: equality is established through N=52, though the reported extension through N=58 has not been independently verified. The all-N conjecture remains open.","hypothesis":null}
