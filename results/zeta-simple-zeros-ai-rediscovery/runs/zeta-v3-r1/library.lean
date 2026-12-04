@@ -2088,3 +2088,61 @@ private theorem gamma_regular {s : ℂ} (h : s.im ≠ 0) :
 
 end
 end GaussianHeight
+
+-- from e18/library/l00
+namespace LevelCharging
+
+noncomputable section
+
+def edge (y x z : ℝ) : ℕ :=
+  if (x < y ∧ y < z) ∨ (z < y ∧ y < x) then 1 else 0
+
+def mark (y x : ℝ) : ℕ := if 0 ≤ x ∧ x ≤ y then 1 else 0
+
+def crossings (a : ℕ → ℝ) (y : ℝ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => crossings a y n + edge y (a n) (a (n + 1))
+
+def interiorMarks (a : ℕ → ℝ) (y : ℝ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => interiorMarks a y n + mark y (a (n + 1))
+
+theorem crossings_succ (a : ℕ → ℝ) (y : ℝ) (n : ℕ) :
+    crossings a y (n + 1) = crossings a y n + edge y (a n) (a (n + 1)) := rfl
+
+theorem interiorMarks_succ (a : ℕ → ℝ) (y : ℝ) (n : ℕ) :
+    interiorMarks a y (n + 1) = interiorMarks a y n + mark y (a (n + 1)) := rfl
+
+theorem edge_charge {y : ℝ} (hy : 0 < y) (x z : ℝ) :
+    edge y x z ≤ edge 0 x z + mark y x + mark y z := by
+  by_cases h : (x < y ∧ y < z) ∨ (z < y ∧ y < x)
+  · have hh : ((x < 0 ∧ 0 < z) ∨ (z < 0 ∧ 0 < x)) ∨
+        (0 ≤ x ∧ x ≤ y) ∨ (0 ≤ z ∧ z ≤ y) := by
+      rcases h with ⟨hx, hz⟩ | ⟨hz, hx⟩
+      · rcases lt_or_ge x 0 with h0 | h0
+        · exact Or.inl (Or.inl ⟨h0, hy.trans hz⟩)
+        · exact Or.inr (Or.inl ⟨h0, hx.le⟩)
+      · rcases lt_or_ge z 0 with h0 | h0
+        · exact Or.inl (Or.inr ⟨h0, hy.trans hx⟩)
+        · exact Or.inr (Or.inr ⟨h0, hz.le⟩)
+    rw [show edge y x z = 1 from if_pos h]
+    rcases hh with h0 | hx | hz
+    · rw [show edge 0 x z = 1 from if_pos h0]; omega
+    · rw [show mark y x = 1 from if_pos hx]; omega
+    · rw [show mark y z = 1 from if_pos hz]; omega
+  · rw [show edge y x z = 0 from if_neg h]
+    exact Nat.zero_le _
+
+theorem charging_with_endpoints (a : ℕ → ℝ) {y : ℝ} (hy : 0 < y) (n : ℕ) :
+    crossings a y (n + 1) ≤ crossings a 0 (n + 1) + 2 * interiorMarks a y n +
+      mark y (a 0) + mark y (a (n + 1)) := by
+  induction n with
+  | zero =>
+    simpa [crossings, interiorMarks] using edge_charge hy (a 0) (a 1)
+  | succ n ih =>
+    rw [crossings_succ a y (n + 1), crossings_succ a 0 (n + 1), interiorMarks_succ]
+    have h := edge_charge hy (a (n + 1)) (a (n + 1 + 1))
+    omega
+
+end
+end LevelCharging
