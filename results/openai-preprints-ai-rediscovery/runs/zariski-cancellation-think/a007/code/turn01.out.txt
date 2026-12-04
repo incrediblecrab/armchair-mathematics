@@ -1,0 +1,77 @@
+Submitted.lean:601:4: error: Type mismatch: After simplification, term
+  Eq.symm (qc_chain (AlgHom.id ℂ R) D hC hadd hmul s)
+ has type
+  @Eq R (∑ i, D (X i) * (AlgHom.id ℂ R) ((pderiv i) s)) 1
+but is expected to have type
+  @Eq R (∑ j, D (X j) * (pderiv j) s) 1
+Submitted.lean:602:82: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+k : Fin (n + 1) → ℕ
+hk : ∀ (j : Fin (n + 1)), 0 < k j
+hstable : ∀ (t : ℂ) (a : A), ∃ b, (aeval fun j => C (t ^ k j) * X j) (e (Polynomial.C a)) = e (Polynomial.C b)
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+s : R := e Polynomial.X
+D : R → R := fun p => e (Polynomial.derivative (e.symm p))
+T : ℂ → R →ₐ[ℂ] R := fun t => aeval fun j => C (t ^ k j) * X j
+TX : ∀ (t : ℂ) (j : Fin (n + 1)), (T t) (X j) = C (t ^ k j) * X j
+hbase : ∀ (a : A), D (e (Polynomial.C a)) = 0
+hC : ∀ (c : ℂ), D (C c) = 0
+hadd : ∀ (p q : R), D (p + q) = D p + D q
+hmul : ∀ (p q : R), D (p * q) = D p * q + p * D q
+hDs : D s = 1
+hone : ∑ j, D (X j) * (pderiv j) s = 1
+h : ∀ (i : Fin (n + 1)), (eval 0) (D (X i)) = 0
+H : ∑ x, constantCoeff (D (X x)) * constantCoeff ((pderiv x) s) = 1
+⊢ False
+Submitted.lean:647:57: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+k : Fin (n + 1) → ℕ
+hk : ∀ (j : Fin (n + 1)), 0 < k j
+hstable : ∀ (t : ℂ) (a : A), ∃ b, (aeval fun j => C (t ^ k j) * X j) (e (Polynomial.C a)) = e (Polynomial.C b)
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+s : R := e Polynomial.X
+D : R → R := fun p => e (Polynomial.derivative (e.symm p))
+T : ℂ → R →ₐ[ℂ] R := fun t => aeval fun j => C (t ^ k j) * X j
+TX : ∀ (t : ℂ) (j : Fin (n + 1)), (T t) (X j) = C (t ^ k j) * X j
+hbase : ∀ (a : A), D (e (Polynomial.C a)) = 0
+hC : ∀ (c : ℂ), D (C c) = 0
+hadd : ∀ (p q : R), D (p + q) = D p + D q
+hmul : ∀ (p q : R), D (p * q) = D p * q + p * D q
+hDs : D s = 1
+hone : ∑ j, D (X j) * (pderiv j) s = 1
+i : Fin (n + 1)
+hi : (eval 0) (D (X i)) ≠ 0
+hchain : ∀ (t : ℂ) (p : R), D ((T t) p) = D ((T t) s) * (T t) (D p)
+v : R := D (X i)
+c : ℂ := (eval 0) v
+hc : c ≠ 0
+hscale : ∀ (t : ℂ), C (t ^ k i) * v = D ((T t) s) * (T t) v
+hTE : ∀ (x : Fin (n + 1) → ℂ) (t : ℂ) (p : R), (eval x) ((T t) p) = (eval fun j => t ^ k j * x j) p
+x : Fin (n + 1) → ℂ
+hx : (eval x) v ≠ 0
+path : R →ₐ[ℂ] Polynomial ℂ := aeval fun j => Polynomial.X ^ k j * Polynomial.C (x j)
+pathX : ∀ (j : Fin (n + 1)), path (X j) = Polynomial.X ^ k j * Polynomial.C (x j)
+g : Polynomial ℂ := path v
+t : ℂ
+j : Fin (n + 1)
+⊢ x j * t ^ k j = t ^ k j * x j
+Submitted.lean:697:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasUniqueDiv A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:605:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

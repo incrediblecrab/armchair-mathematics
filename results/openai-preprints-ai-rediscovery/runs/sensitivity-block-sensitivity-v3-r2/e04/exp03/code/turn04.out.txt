@@ -1,0 +1,67 @@
+Submitted.lean:139:30: error: invalid `▸` notation, expected result type of cast is 
+  i ∈ insert j S
+however, the equality 
+  he
+of type 
+  (fun r => insert r S) i = (fun r => insert r S) j
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:149:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun r => T.erase r) j
+in the target expression
+  i ∈ T.erase j
+
+R : Type
+T : Finset R
+i : R
+hi : i ∈ ↑T
+j : R
+a✝ : j ∈ ↑T
+he : (fun r => T.erase r) i = (fun r => T.erase r) j
+hn : ¬i = j
+hm : i ∈ T.erase j
+⊢ False
+Submitted.lean:162:38: error: Application type mismatch: The argument
+  sw_incidence.mp ht
+has type
+  S ∈ swDown T
+but is expected to have type
+  T.card = h + 1
+in the application
+  ⟨?m.67, sw_incidence.mp ht⟩
+Submitted.lean:162:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T.card
+in the target expression
+  S ∈ swDown T
+
+R M : Type
+inst✝¹ : Fintype R
+inst✝ : AddCommMonoid M
+h : ℕ
+v : Finset R → Finset R → M
+S T : Finset R
+hS : S.card = h
+ht : T ∈ swUp S
+⊢ S ∈ swDown T
+Submitted.lean:164:32: error: Application type mismatch: The argument
+  hs
+has type
+  T.card = h + 1
+but is expected to have type
+  ?m.90 ∈ swDown ?m.91
+in the application
+  sw_incidence.mpr hs
+Finset.sum_comm'.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : γ → Finset α} {t' : Finset α} {s' : α → Finset γ} (h : ∀ (x : γ) (y : α), x ∈ s ∧ y ∈ t x ↔ x ∈ s' y ∧ y ∈ t')
+  {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t x, f x y = ∑ y ∈ t', ∑ x ∈ s' y, f x y
+Finset.abs_sum_le_sum_abs.{u_1, u_8} {ι : Type u_1} {G : Type u_8} [AddCommGroup G] [LinearOrder G]
+  [IsOrderedAddMonoid G] (f : ι → G) (s : Finset ι) : |∑ i ∈ s, f i| ≤ ∑ i ∈ s, |f i|
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_ite.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] {s : Finset ι} {p : ι → Prop}
+  [DecidablePred p] (f g : ι → M) : (∑ x ∈ s, if p x then f x else g x) = ∑ x ∈ s with p x, f x + ∑ x ∈ s with ¬p x, g x
+Finset.card_powersetCard.{u_1} {α : Type u_1} (n : ℕ) (s : Finset α) : (Finset.powersetCard n s).card = s.card.choose n
+Finset.card_image_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α → β} [DecidableEq β] :
+  (Finset.image f s).card ≤ s.card
+[exit 1]

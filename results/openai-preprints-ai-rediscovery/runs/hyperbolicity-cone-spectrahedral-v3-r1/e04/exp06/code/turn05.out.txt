@@ -1,0 +1,106 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:280:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:281:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:281:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:280:4: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:281:4: warning: Unused tactic linter: `simp only [Matrix.det_apply]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:281:34: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:295:4: warning: `Polynomial.finite_setOf_isRoot` has been deprecated: Use `Polynomial.finite_setOfPred_isRoot` instead
+
+Hint: Replace the deprecated name:
+  Polynomial.finite_setOfP̲r̲e̲d̲_isRoot
+Submitted.lean:305:17: error: Application type mismatch: The argument
+  hn
+has type
+  y ∉ {t | p.IsRoot t}
+but is expected to have type
+  y ∈ Metric.ball x ε
+in the application
+  And.intro hn
+Submitted.lean:306:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?x ?y
+in the target expression
+  y ∈ {t | p.IsRoot t}ᶜ
+
+n k : Type
+inst✝³ : Fintype n
+inst✝² : Fintype k
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq k
+U : Matrix (n × k) k ℝ
+a : ℝ
+hon :
+  ∀ (L : Matrix n n ℝ),
+    L.IsSymm →
+      L.det ≠ 0 →
+        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) L 1 + a • (U * U.transpose)).det =
+          (L.det + a * L.adjugate.trace) ^ Fintype.card k
+L : Matrix n n ℝ
+hL : L.IsSymm
+T : ℝ → Matrix n n ℝ := fun t => (Matrix.scalar n) t + L
+p : Polynomial ℝ := (-L).charpoly
+hfin : {t | p.IsRoot t}.Finite
+x ε : ℝ
+hε : ε > 0
+hI : ¬Set.Ioo x (x + ε) ⊆ {t | p.IsRoot t}
+y : ℝ
+hy : y ∈ Set.Ioo x (x + ε)
+hn : y ∉ {t | p.IsRoot t}
+⊢ y ∈ {t | p.IsRoot t}ᶜ
+Submitted.lean:316:4: error: unsolved goals
+case pos
+n k : Type
+inst✝³ : Fintype n
+inst✝² : Fintype k
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq k
+U : Matrix (n × k) k ℝ
+a : ℝ
+hon :
+  ∀ (L : Matrix n n ℝ),
+    L.IsSymm →
+      L.det ≠ 0 →
+        (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) L 1 + a • (U * U.transpose)).det =
+          (L.det + a * L.adjugate.trace) ^ Fintype.card k
+L : Matrix n n ℝ
+hL : L.IsSymm
+T : ℝ → Matrix n n ℝ := fun t => (Matrix.scalar n) t + L
+p : Polynomial ℝ := (-L).charpoly
+hfin : {t | p.IsRoot t}.Finite
+hd : Dense {t | p.IsRoot t}ᶜ
+hT : ∀ (i j : n), Continuous fun t => T t i j
+i j c : n
+⊢ Continuous fun t => Function.update (T t) j (Pi.single i 1) j c
+Submitted.lean:310:36: warning: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, Matrix.scalar_apply, h, Matrix.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

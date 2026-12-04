@@ -1,0 +1,53 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:291:93: error: unsolved goals
+r k : Type
+inst✝³ : Fintype r
+inst✝² : Fintype k
+inst✝¹ : DecidableEq r
+inst✝ : DecidableEq k
+H S : Matrix r r ℝ
+B : Matrix k k ℝ
+K : Matrix r k ℝ
+Y : Matrix k r ℝ
+δ : ℝ
+⊢ (S.transpose * H * S).trace + δ * (S.transpose * S).trace + (S.transpose * K * Y).trace +
+          (Y.transpose * K.transpose * S).trace +
+        (Y.transpose * B * Y).trace +
+      (Y.transpose * δ • 1 * Y).trace =
+    (S.transpose * H * S).trace + δ * (S.transpose * S).trace + δ * (Y.transpose * Y).trace +
+          (S.transpose * K * Y).trace +
+        (Y.transpose * K.transpose * S).trace +
+      (Y.transpose * B * Y).trace
+Matrix.PosDef.det_pos.{u_2, u_4} {n : Type u_2} {R' : Type u_4} [CommRing R'] [PartialOrder R'] [StarRing R']
+  [Fintype n] [DecidableEq n] [Nontrivial R'] [IsOrderedRing R'] [PosMulReflectLT R'] {A : Matrix n n R'}
+  (hA : A.PosDef) : 0 < A.det
+Matrix.PosDef.smul.{u_2, u_3, u_5} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] {α : Type u_5}
+  [CommSemiring α] [PartialOrder α] [StarRing α] [StarOrderedRing α] [Algebra α R] [StarModule α R]
+  [PosSMulStrictMono α R] {x : Matrix n n R} (hx : x.PosDef) {a : α} (ha : 0 < a) : (a • x).PosDef
+Submitted.lean:324:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.add_posDef`
+Matrix.PosDef.add_posSemidef.{u_1, u_3} {m : Type u_1} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [AddLeftMono R] {A B : Matrix m m R} (hA : A.PosDef) (hB : B.PosSemidef) : (A + B).PosDef
+Matrix.mul_nonsing_inv.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A * A⁻¹ = 1
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+[exit 1]

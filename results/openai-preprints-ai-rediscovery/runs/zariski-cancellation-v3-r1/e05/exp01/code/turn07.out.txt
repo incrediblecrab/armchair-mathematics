@@ -1,0 +1,91 @@
+Submitted.lean:617:23: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+k : R
+hk : k ≠ 0
+p q : Polynomial R
+hpq : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) p)) q
+hqp : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) q)) p
+S : Type := MvPolynomial Bool R
+z : S := X false
+y : S := X true
+b : S := C k
+s : S := (Polynomial.aeval z) p + b * y
+t : S := (Polynomial.aeval z) q + b * y
+u v : S
+hu : z = (Polynomial.aeval s) q + b * u
+hv : z = (Polynomial.aeval t) p + b * v
+F : S →ₐ[R] S := aeval fun i => if i = false then s else u
+G : S →ₐ[R] S := aeval fun i => if i = false then t else v
+⊢ (aeval fun i => if i = false then s else u) (X false) = s
+Submitted.lean:618:23: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+k : R
+hk : k ≠ 0
+p q : Polynomial R
+hpq : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) p)) q
+hqp : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) q)) p
+S : Type := MvPolynomial Bool R
+z : S := X false
+y : S := X true
+b : S := C k
+s : S := (Polynomial.aeval z) p + b * y
+t : S := (Polynomial.aeval z) q + b * y
+u v : S
+hu : z = (Polynomial.aeval s) q + b * u
+hv : z = (Polynomial.aeval t) p + b * v
+F : S →ₐ[R] S := aeval fun i => if i = false then s else u
+G : S →ₐ[R] S := aeval fun i => if i = false then t else v
+fz : F z = s
+⊢ (aeval fun i => if i = false then s else u) (X true) = u
+Submitted.lean:619:23: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+k : R
+hk : k ≠ 0
+p q : Polynomial R
+hpq : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) p)) q
+hqp : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) q)) p
+S : Type := MvPolynomial Bool R
+z : S := X false
+y : S := X true
+b : S := C k
+s : S := (Polynomial.aeval z) p + b * y
+t : S := (Polynomial.aeval z) q + b * y
+u v : S
+hu : z = (Polynomial.aeval s) q + b * u
+hv : z = (Polynomial.aeval t) p + b * v
+F : S →ₐ[R] S := aeval fun i => if i = false then s else u
+G : S →ₐ[R] S := aeval fun i => if i = false then t else v
+fz : F z = s
+fy : F y = u
+⊢ (aeval fun i => if i = false then t else v) (X false) = t
+Submitted.lean:620:23: error: unsolved goals
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+k : R
+hk : k ≠ 0
+p q : Polynomial R
+hpq : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) p)) q
+hqp : C k ∣ X false - (Polynomial.aeval ((Polynomial.aeval (X false)) q)) p
+S : Type := MvPolynomial Bool R
+z : S := X false
+y : S := X true
+b : S := C k
+s : S := (Polynomial.aeval z) p + b * y
+t : S := (Polynomial.aeval z) q + b * y
+u v : S
+hu : z = (Polynomial.aeval s) q + b * u
+hv : z = (Polynomial.aeval t) p + b * v
+F : S →ₐ[R] S := aeval fun i => if i = false then s else u
+G : S →ₐ[R] S := aeval fun i => if i = false then t else v
+fz : F z = s
+fy : F y = u
+gz : G z = t
+⊢ (aeval fun i => if i = false then t else v) (X true) = v
+[exit 1]

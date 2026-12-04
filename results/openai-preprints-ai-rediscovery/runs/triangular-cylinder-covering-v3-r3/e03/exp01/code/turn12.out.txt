@@ -1,0 +1,63 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:209:51: error: unsolved goals
+case pos
+a b p q : Fin 4 → ℝ
+ha : ∀ (i : Fin 4), a i ∈ Icc 0 (1 / 2)
+hb : ∀ (i : Fin 4), b i ∈ Icc 0 (1 / 2)
+hsa : ∑ i, a i = 1
+hp : ∀ (i : Fin 4), 0 ≤ p i
+hq : ∀ (i : Fin 4), 0 ≤ q i
+hsp : ∑ i, p i = 1
+hsq : ∑ i, q i = 1
+hd : ∀ (i : Fin 4), p i * q i = 0
+c : ℝ
+w : Fin 4 → ℝ := fun k => b k - a k + c * (p k - q k)
+I : Finset (Fin 4) := {k | 0 < w k}
+r : ℝ := ∑ k ∈ I, p k
+s : ℝ := ∑ k ∈ I, q k
+unitSum : ∀ {g : Fin 4 → ℝ}, (∀ (i : Fin 4), 0 ≤ g i) → ∑ i, g i = 1 → ∑ k ∈ I, g k ∈ Icc 0 1
+i : Fin 4
+hi : 0 < p i
+e : ℝ
+he : e ≥ 0
+hei : (if i ∈ I then b i else a i) ≤ e
+hep : ∀ (k : Fin 4), p k * e ≤ (1 - ∑ k ∈ I, p k) * a k + (∑ k ∈ I, p k) * b k
+j : Fin 4
+hj : 0 < q j
+f : ℝ
+hf : f ≥ 0
+hfj : (if j ∈ I then b j else a j) ≤ f
+hfq : ∀ (k : Fin 4), q k * f ≤ (1 - ∑ k ∈ I, q k) * a k + (∑ k ∈ I, q k) * b k
+hij : i ≠ j
+H : ∑ k ∈ I, (b k - a k) ≤ (if i ∈ I then b i else a i) + if j ∈ I then b j else a j
+k : Fin 4
+a✝ : k ∈ Finset.univ
+h : 0 < w k
+⊢ 0 ≤ w k
+Submitted.lean:214:37: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [max_eq_left, max_eq_right, le_of_not_gt, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:214:40: warning: This simp argument is unused:
+  max_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, max_eq_right, le_of_not_gt, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:214:53: warning: This simp argument is unused:
+  max_eq_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, max_eq_left, le_of_not_gt, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

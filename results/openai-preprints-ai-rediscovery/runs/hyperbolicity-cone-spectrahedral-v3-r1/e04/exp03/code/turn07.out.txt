@@ -1,0 +1,97 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:455:30: warning: This simp argument is unused:
+  MvPolynomial.pderiv_X_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, MvPolynomial.pderiv_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:455:58: warning: This simp argument is unused:
+  MvPolynomial.pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, MvPolynomial.pderiv_X_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:457:30: warning: This simp argument is unused:
+  MvPolynomial.pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, MvPolynomial.pderiv_X, Pi.single_apply, hl, Ne.symm hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:458:6: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, MvPolynomial.pderiv_C, MvPolynomial.pderiv_X, hl, Ne.symm hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:458:27: warning: This simp argument is unused:
+  Ne.symm hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Derivation.leibniz, MvPolynomial.pderiv_C, MvPolynomial.pderiv_X, Pi.single_apply, hl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:491:4: error: 'change' tactic failed, pattern
+  ∑ i, MvPolynomial.X i * MvPolynomial.C (A i k j) = ∑ i, MvPolynomial.X i * MvPolynomial.C (A i j k)
+is not definitionally equal to target
+  ((graphBase A)ᵀ j k).coeff m✝ = (graphBase A j k).coeff m✝
+Submitted.lean:499:4: error: 'change' tactic failed, pattern
+  MvPolynomial.C (Z k j) = MvPolynomial.C (Z j k)
+is not definitionally equal to target
+  ((graphConst Z)ᵀ j k).coeff m✝ = (graphConst Z j k).coeff m✝
+Submitted.lean:484:91: error: unsolved goals
+I n : Type
+inst✝² : Fintype I
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+A : I → Matrix n n ℝ
+Z : Matrix n n ℝ
+a b : MvPolynomial I ℝ
+hA : ∀ (i : I), (A i).IsSymm
+hZ : Z.IsSymm
+hz : Z.PosSemidef
+s : I → Set ℝ
+hs : ∀ (i : I), (s i).Infinite
+ha : ∀ x ∈ Set.univ.pi s, (MvPolynomial.eval x) a ≠ 0
+hd : ∀ x ∈ Set.univ.pi s, (graphAt A x - ((MvPolynomial.eval x) b / (MvPolynomial.eval x) a) • Z).det = 0
+x₀ : I → ℝ
+c : ℝ
+hi : (graphAt A x₀ + c • Z).det ≠ 0
+v : n → MvPolynomial I ℝ
+hv : (a • graphBase A - b • graphConst Z) *ᵥ v = 0
+hn : graphConst Z *ᵥ v ≠ 0
+g : n → MvPolynomial I ℝ
+hg : g ⬝ᵥ g ≠ 0
+hw : g ⬝ᵥ g = v ⬝ᵥ MvPolynomial.C.mapMatrix Z *ᵥ v
+hB : (graphBase A).IsSymm
+hC : (graphConst Z).IsSymm
+hp :
+  ∀ (i : I),
+    (a * (MvPolynomial.pderiv i) b - b * (MvPolynomial.pderiv i) a) * g ⬝ᵥ g = a ^ 2 * v ⬝ᵥ graphConst (A i) *ᵥ v
+u : I → ℝ
+z : ℝ
+hQ : (graphAt A u + z • Z).PosSemidef
+T : Matrix n n (MvPolynomial I ℝ)
+hT : MvPolynomial.C.mapMatrix (graphAt A u + z • Z) = Tᵀ * T
+⊢ ∃ f,
+    (∑ i, MvPolynomial.C (u i) * (a * (MvPolynomial.pderiv i) b - b * (MvPolynomial.pderiv i) a) +
+          MvPolynomial.C z * a ^ 2) *
+        g ⬝ᵥ g =
+      f ⬝ᵥ f
+[exit 1]

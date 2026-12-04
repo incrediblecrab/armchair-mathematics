@@ -1,0 +1,80 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:62: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:296:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:355:20: error: linarith failed to find a contradiction
+case left
+V : Type u_1
+a b : ℝ → ℝ
+Q : ℝ → Polynomial ℝ
+h A E : V → ℝ
+L : sorry
+heval : ∀ (s r : ℝ), Polynomial.eval r (Q s) = b r + s * a r
+htail : ∀ (s : ℝ), ∃ M, ∀ u > M, 0 < Polynomial.eval u (Q s)
+hA : ∀ (v : V), 0 ≤ A v
+hAE : ∀ (v : V), A v ≤ sorry * E v
+hsection : ∀ (s r : ℝ), (∀ u > r, Polynomial.eval u (Q s) ≠ 0) ↔ ∀ (v : V), 0 ≤ h v + s * A v + r * E v
+v₀ : V
+ha₀ : 0 < A v₀
+he₀ : 0 < E v₀
+top : ℝ → ℝ
+hroot : ∀ (s : ℝ), Polynomial.eval (top s) (Q s) = 0
+habove : ∀ (s u : ℝ), u > top s → 0 < Polynomial.eval u (Q s)
+hcut : ∀ (s r : ℝ), top s ≤ r ↔ ∀ (v : V), 0 ≤ h v + s * A v + r * E v
+base : ∀ (s : ℝ) (v : V), 0 ≤ h v + s * A v + top s * E v
+hanti : Antitone top
+move : ∀ (s t : ℝ), top t ≤ top s + sorry * |s - t|
+s t : ℝ
+hm : top s ≤ top t + sorry * |s - t|
+a✝ : top s - top t < -(↑sorry * |s - t|)
+⊢ False
+failed
+Submitted.lean:355:20: error: linarith failed to find a contradiction
+case right
+V : Type u_1
+a b : ℝ → ℝ
+Q : ℝ → Polynomial ℝ
+h A E : V → ℝ
+L : sorry
+heval : ∀ (s r : ℝ), Polynomial.eval r (Q s) = b r + s * a r
+htail : ∀ (s : ℝ), ∃ M, ∀ u > M, 0 < Polynomial.eval u (Q s)
+hA : ∀ (v : V), 0 ≤ A v
+hAE : ∀ (v : V), A v ≤ sorry * E v
+hsection : ∀ (s r : ℝ), (∀ u > r, Polynomial.eval u (Q s) ≠ 0) ↔ ∀ (v : V), 0 ≤ h v + s * A v + r * E v
+v₀ : V
+ha₀ : 0 < A v₀
+he₀ : 0 < E v₀
+top : ℝ → ℝ
+hroot : ∀ (s : ℝ), Polynomial.eval (top s) (Q s) = 0
+habove : ∀ (s u : ℝ), u > top s → 0 < Polynomial.eval u (Q s)
+hcut : ∀ (s r : ℝ), top s ≤ r ↔ ∀ (v : V), 0 ≤ h v + s * A v + r * E v
+base : ∀ (s : ℝ) (v : V), 0 ≤ h v + s * A v + top s * E v
+hanti : Antitone top
+move : ∀ (s t : ℝ), top t ≤ top s + sorry * |s - t|
+s t : ℝ
+hm : top s ≤ top t + sorry * |s - t|
+a✝ : ↑sorry * |s - t| < top s - top t
+⊢ False
+failed
+[exit 1]

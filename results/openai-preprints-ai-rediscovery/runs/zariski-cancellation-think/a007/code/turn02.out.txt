@@ -1,0 +1,19 @@
+Submitted.lean:653:8: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:704:4: error: Type mismatch: After simplification, term
+  H
+ has type
+  ι (q.coeff (j + 1)) = 0 ∨ ↑j + 1 = 0
+but is expected to have type
+  (ι (q.coeff (j + 1)) * (↑j + 1)).coeff m✝ = 0
+Submitted.lean:709:10: warning: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+[exit 1]

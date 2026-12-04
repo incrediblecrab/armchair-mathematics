@@ -1,0 +1,126 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:517:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:517:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:520:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:520:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:525:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:525:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:513:44: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:529:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:529:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:585:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:585:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec, Finset.sum_range_succ, s']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:704:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  w (y - h)
+in the target expression
+  (fun y => w y / Z) (y - h) = (fun y => w y / Z) y
+
+G : Type u_1
+inst✝¹ : Fintype G
+inst✝ : AddCommGroup G
+l : G → ℝ
+hl : ∀ (x : G), 0 ≤ l x
+revTri : ∀ (y h : G), |l (y - h) - l y| ≤ l h
+u C : ℝ
+hu : 0 < u
+hC : 0 ≤ C
+A B : Finset G
+hne : A.Nonempty
+innerBall : ∀ y ∈ A, l y ≤ u / 2
+outerBall : ∀ (y : G), l y < 2 * u → y ∈ B
+volumeRatio : ↑B.card ≤ C * ↑A.card
+w : G → ℝ := fun y => max (u - l y) 0
+Z : ℝ := ∑ y, w y
+hw : ∀ (y : G), 0 ≤ w y
+van : ∀ (y : G), u ≤ l y → w y = 0
+mass : ↑A.card * (u / 2) ≤ Z
+hc : 0 < ↑A.card
+hZ : 0 < Z
+h : G
+hh : l h ≤ u
+supp : ∀ (y : G), w (y - h) ≠ w y → l y < 2 * u
+diff : ∀ (y : G), |w (y - h) - w y| ≤ l h
+tv : ∑ y, |w (y - h) - w y| ≤ ↑B.card * l h
+y : G
+hd : (fun y => w y / Z) (y - h) ≠ (fun y => w y / Z) y
+he : w (y - h) = w y
+⊢ (fun y => w y / Z) (y - h) = (fun y => w y / Z) y
+Submitted.lean:714:52: error: failed to prove positivity/nonnegativity/nonzeroness
+[exit 1]

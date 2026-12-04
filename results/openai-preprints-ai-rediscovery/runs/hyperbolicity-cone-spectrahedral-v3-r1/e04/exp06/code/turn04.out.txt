@@ -1,0 +1,59 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:13: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, Matrix.mul_adjugate, smul_smul, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:22: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:301:6: warning: Unused tactic linter: `rw [← Matrix.adjugate_transpose, hL]` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:312:18: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:312:22: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.eval_charpoly.{u_1, u_3} {R : Type u_1} [CommRing R] {m : Type u_3} [DecidableEq m] [Fintype m]
+  (M : Matrix m m R) (t : R) : Polynomial.eval t M.charpoly = ((Matrix.scalar m) t - M).det
+Matrix.charpoly_monic.{u, v} {R : Type u} [CommRing R] {n : Type v} [DecidableEq n] [Fintype n] (M : Matrix n n R) :
+  M.charpoly.Monic
+Polynomial.finite_setOf_isRoot.{u} {R : Type u} [CommRing R] [IsDomain R] {p : Polynomial R} (hp : p ≠ 0) :
+  {x | p.IsRoot x}.Finite
+Submitted.lean:317:7: error(lean.unknownIdentifier): Unknown constant `Set.Finite.dense_compl`
+Continuous.ext_on.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+  {s : Set Y} (hs : Dense s) {f g : Y → X} (hf : Continuous f) (hg : Continuous g) (h : Set.EqOn f g s) : f = g
+Set.EqOn.closure.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X]
+  {s : Set Y} {f g : Y → X} (h : Set.EqOn f g s) (hf : Continuous f) (hg : Continuous g) : Set.EqOn f g (closure s)
+Submitted.lean:320:7: error(lean.unknownIdentifier): Unknown constant `Matrix.continuous_det`
+Matrix.adjugate_apply.{v, w} {n : Type v} {α : Type w} [DecidableEq n] [Fintype n] [CommRing α] (A : Matrix n n α)
+  (i j : n) : A.adjugate i j = (A.updateRow j (Pi.single i 1)).det
+Matrix.adjugate_fin_three.{w} {α : Type w} [CommRing α] (A : Matrix (Fin 3) (Fin 3) α) :
+  A.adjugate =
+    !![A 1 1 * A 2 2 - A 1 2 * A 2 1, -(A 0 1 * A 2 2) + A 0 2 * A 2 1, A 0 1 * A 1 2 - A 0 2 * A 1 1;
+      -(A 1 0 * A 2 2) + A 1 2 * A 2 0, A 0 0 * A 2 2 - A 0 2 * A 2 0, -(A 0 0 * A 1 2) + A 0 2 * A 1 0;
+      A 1 0 * A 2 1 - A 1 1 * A 2 0, -(A 0 0 * A 2 1) + A 0 1 * A 2 0, A 0 0 * A 1 1 - A 0 1 * A 1 0]
+Matrix.adjugate_transpose.{v, w} {n : Type v} {α : Type w} [DecidableEq n] [Fintype n] [CommRing α] (A : Matrix n n α) :
+  A.adjugate.transpose = A.transpose.adjugate
+Matrix.scalar_apply.{u_3, u_8} {n : Type u_3} {α : Type u_8} [Semiring α] [DecidableEq n] [Fintype n] (a : α) :
+  (Matrix.scalar n) a = Matrix.diagonal fun x => a
+Matrix.smul_eq_diagonal_mul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α]
+  [Fintype m] [DecidableEq m] (M : Matrix m n α) (a : α) : a • M = (Matrix.diagonal fun x => a) * M
+[exit 1]

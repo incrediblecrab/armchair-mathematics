@@ -1,0 +1,6 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Two partial results compiled without `sorry`.
+
+1. `inverse_of_univariate_specialization_of_cylinder_slice`: If \(e:A[w]\simeq_R R[x,y]\) and a coefficient map \(R\to S\) sends \(e(w)\) to \(f(x)\), then \(f\) has a two-sided compositional inverse in \(S[x]\), even when \(S\) is nonreduced. For \(e(w)=ay+f(x)\), taking \(S=R/(a)\) supplies exactly the inverse required by the earlier cancellation criterion; no squarefree reduction is needed.
+2. `prime_on_fiber_of_prime_power_linear_slice`: If \(A,R\) are domains, \(R[Y]\) is a UFD, and a ring isomorphism \(e:A[w]\simeq R[Y]\) sends \(w\) to \(p^dY+f\) for a prime \(p\in R\), then the image of \(p\) on the zero fiber is a unit or a prime. Here \(e\) need not fix \(R\). For \(d>0\), this rules out a cylinder whenever \(R/(p,f)\) is nonzero and not a domain: quotienting the zero fiber by \(p\) gives \((R/(p,f))[Y]\).
+
+Neither result puts an arbitrary slice into the required form or exhibits a nonpolynomial cylinder base. For the open \(n=3\) case, the next target is to find two elements of \(e(A)\) that belong to a **single ambient coordinate system** of \(\mathbb C^{[4]}\). The recorded fixed-base cancellation theorem would then apply; algebraic independence alone does not suffice.

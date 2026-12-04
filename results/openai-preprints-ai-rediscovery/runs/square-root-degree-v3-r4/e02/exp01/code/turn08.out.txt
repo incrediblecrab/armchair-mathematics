@@ -1,0 +1,73 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:336:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:339:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, (h K + ↑(x i))
+in the target expression
+  lin n r (∑ i, ↑K) (∑ i, 3 * triples K r u) (∑ i, ↑r) < ↑n * ∑ i, lin n r (h K + ↑(x i)) (bmax n K - ↑(y i)) (e i)
+
+n K r : ℕ
+u : ℤ
+hn : 5 ≤ n
+hn' : n < 22
+hk : 36 ≤ K
+hk' : K < 44
+hr : r ≤ n
+hu : u = -1 ∨ u = 1
+hg : globalOK n K r u = true
+x y : Fin n → ℕ
+e : Fin n → ℤ
+hx : ∀ (i : Fin n), x i ≤ (excess n K).toNat
+hy : ∀ (i : Fin n), y i ≤ min ((n - 1) * x i) ((excess n K).toNat - x i)
+he : ∀ (i : Fin n), e i = 0 ∨ e i = 1
+hc : ∀ (i : Fin n), (bmax n K - ↑(y i) + 2 * (h K + ↑(x i))) % 4 = 0
+hl : ∀ (i : Fin n), checkLayers n K r u (h K + ↑(x i)) (bmax n K - ↑(y i)) (e i) 4 0 0 = true
+hs₁ : ∑ i, (h K + ↑(x i)) = ↑K
+hs₃ : ∑ i, (bmax n K - ↑(y i)) = 3 * triples K r u
+hsₑ : ∑ i, e i = ↑r
+hcase :
+  ∀ x ∈ List.range ((excess n K).toNat + 1),
+    ∀ x_1 ∈ List.range (min ((n - 1) * x) ((excess n K).toNat - x) + 1),
+      ∀ x_2 ∈ [0, 1],
+        (if
+              (decide ((bmax n K - ↑x_1 + 2 * (h K + ↑x)) % 4 = 0) &&
+                  checkLayers n K r u (h K + ↑x) (bmax n K - ↑x_1) x_2 4 0 0) =
+                true then
+            decide (↑n * lin n r (h K + ↑x) (bmax n K - ↑x_1) x_2 > lin n r (↑K) (3 * triples K r u) ↑r)
+          else true) =
+          true
+hp : ∀ (i : Fin n), lin n r (↑K) (3 * triples K r u) ↑r < ↑n * lin n r (h K + ↑(x i)) (bmax n K - ↑(y i)) (e i)
+this : Nonempty (Fin n) := Nonempty.intro ⟨0, Decidable.byContradiction fun a => no_profile._proof_1_8 hn hn' x y e a⟩
+hsum : lin n r (∑ i, ↑K) (∑ i, 3 * triples K r u) (∑ i, ↑r) < ↑n * ∑ i, lin n r (h K + ↑(x i)) (bmax n K - ↑(y i)) (e i)
+⊢ False
+[exit 1]

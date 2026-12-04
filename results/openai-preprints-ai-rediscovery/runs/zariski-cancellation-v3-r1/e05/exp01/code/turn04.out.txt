@@ -1,0 +1,44 @@
+Submitted.lean:591:72: error: unsolved goals
+K V : Type
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : DecidableEq K
+inst✝ : Fintype V
+d : ℕ
+hd : d ≠ 0
+F : K → V → K
+c : K
+hy : ∀ (x : K), x ≠ 0 → ∀ (z : V), (∑ y, if x ^ d * y + F x z = c then 1 else 0) = 1
+T : K → ℕ := fun x => ∑ z, ∑ y, if x ^ d * y + F x z = c then 1 else 0
+x : K
+hx : x ∈ Finset.univ.erase 0
+⊢ ∑ x_1, {x_2 | x ^ d * x_2 + F x x_1 = c}.card = Fintype.card V
+Submitted.lean:594:77: error: unsolved goals
+K V : Type
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : DecidableEq K
+inst✝ : Fintype V
+d : ℕ
+hd : d ≠ 0
+F : K → V → K
+c : K
+hy : ∀ (x : K), x ≠ 0 → ∀ (z : V), (∑ y, if x ^ d * y + F x z = c then 1 else 0) = 1
+T : K → ℕ := fun x => ∑ z, ∑ y, if x ^ d * y + F x z = c then 1 else 0
+haway : ∀ x ∈ Finset.univ.erase 0, T x = Fintype.card V
+⊢ (∑ x, ↑(Fintype.card K) * if F 0 x = c then 1 else 0) = ∑ i, Fintype.card K * if F 0 i = c then 1 else 0
+Submitted.lean:593:13: warning: This simp argument is unused:
+  hy x (Finset.mem_erase.mp hx).1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:600:34: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.card_erase_of_mem]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

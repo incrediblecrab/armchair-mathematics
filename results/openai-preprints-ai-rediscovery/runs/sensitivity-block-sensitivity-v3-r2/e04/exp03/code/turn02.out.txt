@@ -1,0 +1,88 @@
+Submitted.lean:108:2: error: unsolved goals
+case pos
+R I : Type
+x : I → Bool
+dir : R ↪ I
+S : Finset R
+r : R
+hr : r ∉ S
+hn : dir r ∉ Finset.map dir S
+⊢ r ∉ S
+Submitted.lean:109:35: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, Finset.map_insert]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:142:4: error: unsolved goals
+case pos
+R : Type
+w : ℕ
+D : Finset R
+pos : R → Equiv.Perm (Fin w)
+c : Fin w
+r : R
+j : Fin w
+hm : (r, j) ∈ Finset.map (sweepColumnDir D pos c) Finset.univ ↔ r ∈ D ∧ (pos r) j = c
+hr : r ∈ D
+hj : (pos r) j = c
+⊢ ∃ a, ∃ (b : a ∈ D), (sweepColumnDir D pos c) ⟨a, b⟩ = (r, j)
+Submitted.lean:143:4: error: unsolved goals
+case neg
+R : Type
+w : ℕ
+D : Finset R
+pos : R → Equiv.Perm (Fin w)
+c : Fin w
+r : R
+j : Fin w
+hm : (r, j) ∈ Finset.map (sweepColumnDir D pos c) Finset.univ ↔ r ∈ D ∧ (pos r) j = c
+hr : r ∈ D
+hj : ¬(pos r) j = c
+hne : ↑((pos r) j) ≠ ↑c
+hh : ↑((pos r) j) < ↑c + 1 ↔ ↑((pos r) j) < ↑c
+⊢ ∀ (x : R) (x_1 : x ∈ D), ¬(sweepColumnDir D pos c) ⟨x, x_1⟩ = (r, j)
+Submitted.lean:146:2: error: unsolved goals
+case neg
+R : Type
+w : ℕ
+D : Finset R
+pos : R → Equiv.Perm (Fin w)
+c : Fin w
+r : R
+j : Fin w
+hm : (r, j) ∈ Finset.map (sweepColumnDir D pos c) Finset.univ ↔ r ∈ D ∧ (pos r) j = c
+hr : r ∉ D
+⊢ ∀ (x : R) (x_1 : x ∈ D), ¬(sweepColumnDir D pos c) ⟨x, x_1⟩ = (r, j)
+Submitted.lean:142:18: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, sweepLevel, hr, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:145:18: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, sweepLevel, hr, hj, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:145:38: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, hm, sweepLevel, hr, hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:146:16: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, sweepLevel, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:199:8: error(lean.unknownIdentifier): Unknown identifier `sweep_mixed_interval`
+Submitted.lean:201:2: error: No goals to be solved
+[exit 1]

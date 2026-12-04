@@ -1,0 +1,55 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:4: error: unsolved goals
+case pos
+n k : Type
+inst✝³ : Fintype n
+inst✝² : Fintype k
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq k
+U : Matrix (n × k) k ℝ
+hc : ∀ (B : Matrix n n ℝ), B.IsSymm → U.transpose * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B 1 * U = B.trace • 1
+L : Matrix n n ℝ
+hL : L.IsSymm
+a : ℝ
+T : ℝ → Matrix n n ℝ := fun t => (Matrix.scalar n) t + L
+p : Polynomial ℝ := (-L).charpoly
+hfin : {t | p.IsRoot t}.Finite
+hd : Dense {t | p.IsRoot t}ᶜ
+hT : ∀ (i j : n), Continuous fun t => T t i j
+i j c : n
+⊢ Continuous fun t => Pi.single i 1 c
+Submitted.lean:444:41: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 1
+in the target expression
+  3 • (U * 1) * U.transpose = 3 • (U * U.transpose)
+
+U : Matrix (Fin 3 × Fin 4) (Fin 4) ℝ := cliffStack cliffQ
+hU : U.transpose * U = 3 • 1
+⊢ 3 • (U * 1) * U.transpose = 3 • (U * U.transpose)
+Submitted.lean:475:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:475:52: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:485:19: warning: This simp argument is unused:
+  Matrix.one_kronecker_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cliffK, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

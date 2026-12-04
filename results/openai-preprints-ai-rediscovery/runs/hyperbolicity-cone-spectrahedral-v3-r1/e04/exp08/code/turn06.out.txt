@@ -1,0 +1,54 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:351:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  v (p, u) ?j
+in the target expression
+  (p, u) ∈ {z | v z 0 ∈ C}
+
+case mp.refine_2
+X : Type u_1
+inst✝ : TopologicalSpace X
+d : ℕ
+Q : X → ℝ → ℝ
+B μ : X → ℝ
+hB : Continuous B
+hpos : ∀ (p : X), 0 < B p
+hQ : ∀ (t : ℝ), Continuous fun p => Q p t
+hr :
+  ∀ (p : X),
+    ∃ r,
+      r 0 = μ p ∧
+        (∀ (j : Fin (d + 1)), r 0 ≤ r j) ∧ (∀ (j : Fin (d + 1)), |r j| ≤ B p) ∧ ∀ (t : ℝ), Q p t = ∏ j, (t - r j)
+C : Set ℝ
+hC : IsClosed C
+U : Type := Fin (d + 1) → ℝ
+box : Set U := {u | ∀ (j : Fin (d + 1)), u j ∈ Icc (-1) 1}
+hbox : IsCompact box
+v : X × U → Fin (d + 1) → ℝ := fun z j => B z.1 * z.2 j
+hv : ∀ (j : Fin (d + 1)), Continuous fun z => v z j
+T : Set (X × U) :=
+  {z | v z 0 ∈ C} ∩ ({z | ∀ (j : Fin (d + 1)), v z 0 ≤ v z j} ∩ {z | ∀ (t : ℝ), Q z.1 t = ∏ j, (t - v z j)})
+hT : IsClosed T
+p : X
+r : Fin (d + 1) → ℝ
+hrμ : r 0 = μ p
+hmin : ∀ (j : Fin (d + 1)), r 0 ≤ r j
+hbound : ∀ (j : Fin (d + 1)), |r j| ≤ B p
+hfactor : ∀ (t : ℝ), Q p t = ∏ j, (t - r j)
+hp : p ∈ μ ⁻¹' C
+u : U := fun j => r j / B p
+hu : ∀ (j : Fin (d + 1)), v (p, u) j = r j
+⊢ (p, u) ∈ {z | v z 0 ∈ C}
+[exit 1]

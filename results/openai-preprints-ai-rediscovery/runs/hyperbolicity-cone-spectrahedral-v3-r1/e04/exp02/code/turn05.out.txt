@@ -1,0 +1,35 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:39: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+r : ι → ℝ
+a m b : ℝ
+ham : a < m
+hmb : m < b
+hr : ∀ (i : ι), b ≤ r i
+hba : 0 < b - a
+⊢ ((b - m) / (b - a)) ^ Fintype.card ι = (b - m) ^ Fintype.card ι / (b - a) ^ Fintype.card ι
+Submitted.lean:299:6: error: failed to synthesize
+  MulLeftMono ℝ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:334:6: error: Type mismatch: After simplification, term
+  Filter.Tendsto.div (he m) (he a) h0
+ has type
+  @Filter.Tendsto ℝ ℝ ((fun R => F (s R, m)) / fun R => F (s R, a)) Filter.atTop (nhds 0)
+but is expected to have type
+  @Filter.Tendsto ℝ ℝ (fun R => F (s R, m) / F (s R, a)) Filter.atTop (nhds 0)
+[exit 1]

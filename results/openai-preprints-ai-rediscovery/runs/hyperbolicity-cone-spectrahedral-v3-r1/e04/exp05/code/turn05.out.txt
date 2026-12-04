@@ -1,0 +1,53 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:10: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.fromBlocks, he, add_comm, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:356:53: error: typeclass instance problem is stuck
+  OfNat (Matrix n ?m.54 ℝ) 1
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `OfNat` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Matrix n ?m.54 ℝ
+due to the absence of the instance above
+Submitted.lean:375:45: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, G, double, Matrix.fromBlocks, h, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.blockDiagonal.{u_2, u_3, u_4, u_11} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type u_11} [DecidableEq o]
+  [Zero α] (M : o → Matrix m n α) : Matrix (m × o) (n × o) α
+Matrix.blockDiagonal_apply.{u_2, u_3, u_4, u_11} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type u_11}
+  [DecidableEq o] [Zero α] (M : o → Matrix m n α) (ik : m × o) (jk : n × o) :
+  Matrix.blockDiagonal M ik jk = if ik.2 = jk.2 then M ik.2 ik.1 jk.1 else 0
+Matrix.blockDiagonal_mul.{u_2, u_3, u_4, u_5, u_11} {m : Type u_2} {n : Type u_3} {o : Type u_4} {p : Type u_5}
+  {α : Type u_11} [DecidableEq o] [Fintype n] [Fintype o] [NonUnitalNonAssocSemiring α] (M : o → Matrix m n α)
+  (N : o → Matrix n p α) : (Matrix.blockDiagonal fun k => M k * N k) = Matrix.blockDiagonal M * Matrix.blockDiagonal N
+Matrix.det_blockDiagonal.{v, u_2, u_3} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  {o : Type u_3} [Fintype o] [DecidableEq o] (M : o → Matrix n n R) : (Matrix.blockDiagonal M).det = ∏ k, (M k).det
+Matrix.det_fin_one.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 1) (Fin 1) R) : A.det = A 0 0
+Matrix.mul_nonsing_inv.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A * A⁻¹ = 1
+Matrix.PosDef.submatrix.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] {M : Matrix n n R} (hM : M.PosDef) {e : m → n} (he : Function.Injective e) : (M.submatrix e e).PosDef
+[exit 1]

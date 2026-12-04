@@ -1,0 +1,67 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:355:30: error: typeclass instance problem is stuck
+  CommSemiring (?m.27 i)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `CommSemiring` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:358:60: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+u : I → ℝ
+i : I
+⊢ (sorry u) (MvPolynomial.X i) = MvPolynomial.C (u i)
+Submitted.lean:360:8: warning: declaration uses `sorry`
+Submitted.lean:360:18: warning: This simp argument is unused:
+  MvPolynomial.pderiv_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [graphDir, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:360:41: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [graphDir, MvPolynomial.pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:365:8: warning: declaration uses `sorry`
+Submitted.lean:362:8: warning: declaration uses `sorry`
+Submitted.lean:365:18: warning: This simp argument is unused:
+  MvPolynomial.pderiv_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [graphDir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:371:48: warning: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphBase, graphAt, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, map_sum, Derivation.leibniz,
+    graphDir_C, graphDir_X, zero_add, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:371:59: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [graphBase, graphAt, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, map_sum, Derivation.leibniz,
+    graphDir_C, graphDir_X, smul_zero, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

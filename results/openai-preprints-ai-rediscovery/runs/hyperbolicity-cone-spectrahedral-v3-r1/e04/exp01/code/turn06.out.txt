@@ -1,0 +1,81 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:317:13: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:317:13: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:346:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:346:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:33: error(lean.unknownIdentifier): Unknown constant `Complex.algebraMap_eq_ofReal`
+Submitted.lean:383:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∏ l ∈ S, ((h + if l = i then ↑u else 0) + if l = j then ↑v else 0)
+in the target expression
+  (algebraMap ℝ ℂ) (w S) *
+      ∏ x ∈ S,
+        (MvPolynomial.eval₂Hom (algebraMap ℝ ℂ) fun i_1 => (h + if i_1 = i then ↑u else 0) + if i_1 = j then ↑v else 0)
+          (MvPolynomial.X x) =
+    h ^ k * (↑(w S) * h ^ 2) +
+        (h ^ k * (↑(if i ∈ S then w S else 0) * ↑u * h) + h ^ k * (↑(if j ∈ S then w S else 0) * ↑v * h)) +
+      h ^ k * (↑(if i ∈ S ∧ j ∈ S then w S else 0) * ↑u * ↑v)
+
+ι : Type
+inst✝ : DecidableEq ι
+D : Finset (Finset ι)
+w : Finset ι → ℝ
+k : ℕ
+hk : ∀ S ∈ D, S.card = k + 2
+hw : ∑ S ∈ D, w S = 1
+i j : ι
+hij : i ≠ j
+t u v : ℝ
+s : ℂ
+h : ℂ := s - ↑t
+he : ∀ (l : ι), ↑1 * s - ↑(er_cut i j t u v l) = (h + if l = i then ↑u else 0) + if l = j then ↑v else 0
+hc : ∑ S ∈ D, ↑(w S) = 1
+S : Finset ι
+hS : S ∈ D
+⊢ (algebraMap ℝ ℂ) (w S) *
+      ∏ x ∈ S,
+        (MvPolynomial.eval₂Hom (algebraMap ℝ ℂ) fun i_1 => (h + if i_1 = i then ↑u else 0) + if i_1 = j then ↑v else 0)
+          (MvPolynomial.X x) =
+    h ^ k * (↑(w S) * h ^ 2) +
+        (h ^ k * (↑(if i ∈ S then w S else 0) * ↑u * h) + h ^ k * (↑(if j ∈ S then w S else 0) * ↑v * h)) +
+      h ^ k * (↑(if i ∈ S ∧ j ∈ S then w S else 0) * ↑u * ↑v)
+Submitted.lean:374:52: warning: This simp argument is unused:
+  MvPolynomial.eval₂Hom_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [er_family, map_sum, map_mul, map_prod, MvPolynomial.eval₂Hom_C, he, Complex.algebraMap_eq_ofReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finset.exists_max_image.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x
+Matrix.rank_diagonal.{um, uR} {m : Type um} {R : Type uR} [Field R] [Fintype m] [DecidableEq m] [DecidableEq R]
+  (w : m → R) : (diagonal w).rank = Fintype.card { i // w i ≠ 0 }
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (p.coeff v)
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+Submitted.lean:390:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff_totalDegree`
+MvPolynomial.monomial_eq.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  (MvPolynomial.monomial s) a = MvPolynomial.C a * s.prod fun n e => MvPolynomial.X n ^ e
+Submitted.lean:392:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.card_support_le_sum`
+[exit 1]

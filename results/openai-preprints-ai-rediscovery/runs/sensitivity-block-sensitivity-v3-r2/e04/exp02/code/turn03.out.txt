@@ -1,0 +1,21 @@
+Submitted.lean:132:10: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hdiag] at hk
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:160:68: error: Application type mismatch: The argument
+  Finset.mem_univ x
+has type
+  x ∈
+    @Finset.univ (I × Fin 3 → Bool)
+      (@Pi.instFintype (I × Fin 3) (fun a => Bool) (fun a b => instDecidableEqProd a b) (instFintypeProd I (Fin 3))
+        fun a => Bool.fintype)
+but is expected to have type
+  x ∈
+    @Finset.univ (I × Fin 3 → Bool)
+      (@Pi.instFintype (I × Fin 3) (fun a => Bool) (fun a b => Classical.propDecidable (a = b))
+        (instFintypeProd I (Fin 3)) fun a => Bool.fintype)
+in the application
+  Finset.le_sup (Finset.mem_univ x)
+[exit 1]

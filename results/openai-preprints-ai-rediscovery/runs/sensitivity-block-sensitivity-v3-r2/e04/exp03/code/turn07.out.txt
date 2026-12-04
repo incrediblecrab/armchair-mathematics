@@ -1,0 +1,30 @@
+Submitted.lean:110:44: error: Application type mismatch: The argument
+  fun g => c x ((e g) x)
+has type
+  G → ℝ
+but is expected to have type
+  Finset G
+in the application
+  Equiv.Perm.sum_comp (Classical.choose (ht x y)) fun g => c x ((e g) x)
+Submitted.lean:120:54: error: Application type mismatch: The argument
+  c x
+has type
+  X → ℝ
+but is expected to have type
+  Finset X
+in the application
+  Equiv.Perm.sum_comp (e g) (c x)
+Equiv.sumCompl.{u_9} {α : Type u_9} (p : α → Prop) [DecidablePred p] : { a // p a } ⊕ { a // ¬p a } ≃ α
+Equiv.sumCongr.{u_10, u_11, u_12, u_9} {α₁ : Type u_9} {α₂ : Type u_10} {β₁ : Type u_11} {β₂ : Type u_12} (ea : α₁ ≃ α₂)
+  (eb : β₁ ≃ β₂) : α₁ ⊕ β₁ ≃ α₂ ⊕ β₂
+Fintype.card_subtype_compl.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { x // p x }]
+  [Fintype { x // ¬p x }] : Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x }
+Finset.mem_map_equiv.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {f : α ≃ β} {b : β} :
+  b ∈ Finset.map f.toEmbedding s ↔ f.symm b ∈ s
+Finset.map_map.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} (f : α ↪ β) (g : β ↪ γ) (s : Finset α) :
+  Finset.map g (Finset.map f s) = Finset.map (f.trans g) s
+Equiv.Perm.mul_apply.{u_4} {α : Type u_4} (f g : Equiv.Perm α) (x : α) : (f * g) x = f (g x)
+Equiv.mulRight.{u_5} {G : Type u_5} [Group G] (a : G) : Equiv.Perm G
+Fintype.equivOfCardEq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α = Fintype.card β) : α ≃ β
+[exit 1]

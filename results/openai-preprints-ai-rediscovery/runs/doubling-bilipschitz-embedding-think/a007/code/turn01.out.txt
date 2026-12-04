@@ -1,0 +1,940 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:518:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:518:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:521:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:521:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:526:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:526:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:514:44: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:530:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:530:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:586:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:586:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:620:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:620:53: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec, Finset.sum_range_succ, s']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:844:6: error: linarith failed to find a contradiction
+case inr.inr.inl
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+tri : ∀ (a b c : ℝ), |a - c| ≤ |a - b| + |b - c|
+snap :
+  ∀ (p : X → ℝ) (r R : ℝ),
+    0 < r →
+      2 * R < r →
+        (∀ (x y : X), |p x - p y| < r → |p x - p y| ≤ R) →
+          ∃ s, (∀ (x : X), |p x - s x| ≤ R) ∧ ∀ (x y : X), |p x - p y| < r → s x = s y
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+ordered :
+  ∀ {α : Type u_5} (A : Finset α) (w : α → ℝ),
+    (∀ i ∈ A, ∀ j ∈ A, i ≠ j → 4 * |w i| ≤ |w j| ∨ 4 * |w j| ≤ |w i|) →
+      ∃ l,
+        List.Pairwise (fun a b => 4 * |b| ≤ |a|) l ∧
+          (∀ t ∈ l, ∃ i ∈ A, w i = t) ∧ l.sum = ∑ i ∈ A, w i ∧ (List.map (fun x => x ^ 2) l).sum = ∑ i ∈ A, w i ^ 2
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+j t : J
+hne : j ≠ t
+h : axis j = axis t ∨ color j = color t
+L : lo j / 8 ≤ |d j x - d j y|
+M : lo t / 8 ≤ |d t x - d t y|
+H : 128 * hi j ≤ lo t
+a✝ : |d t x - d t y| < 4 * |d j x - d j y|
+⊢ False
+failed
+Submitted.lean:847:6: error: linarith failed to find a contradiction
+case inr.inr.inr
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+tri : ∀ (a b c : ℝ), |a - c| ≤ |a - b| + |b - c|
+snap :
+  ∀ (p : X → ℝ) (r R : ℝ),
+    0 < r →
+      2 * R < r →
+        (∀ (x y : X), |p x - p y| < r → |p x - p y| ≤ R) →
+          ∃ s, (∀ (x : X), |p x - s x| ≤ R) ∧ ∀ (x y : X), |p x - p y| < r → s x = s y
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+ordered :
+  ∀ {α : Type u_5} (A : Finset α) (w : α → ℝ),
+    (∀ i ∈ A, ∀ j ∈ A, i ≠ j → 4 * |w i| ≤ |w j| ∨ 4 * |w j| ≤ |w i|) →
+      ∃ l,
+        List.Pairwise (fun a b => 4 * |b| ≤ |a|) l ∧
+          (∀ t ∈ l, ∃ i ∈ A, w i = t) ∧ l.sum = ∑ i ∈ A, w i ∧ (List.map (fun x => x ^ 2) l).sum = ∑ i ∈ A, w i ^ 2
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+j t : J
+hne : j ≠ t
+h : axis j = axis t ∨ color j = color t
+L : lo j / 8 ≤ |d j x - d j y|
+M : lo t / 8 ≤ |d t x - d t y|
+H : 128 * hi t ≤ lo j
+a✝ : |d j x - d j y| < 4 * |d t x - d t y|
+⊢ False
+failed
+Submitted.lean:866:29: error(lean.invalidField): Invalid field notation: Type of
+  (Finset.mem_filter.mp ?m.3081).right
+is not known; cannot resolve field `trans`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `_root_.trans`
+  • `AddCon.trans`
+  • `AddConstEquiv.trans`
+  • `AddEquiv.trans`
+  • `AffineEquiv.trans`
+  • `AffineIsometryEquiv.trans`
+  • `AlgEquiv.trans`
+  • `AntisymmRel.trans`
+  • `Associated.trans`
+  • `BEq.trans`
+  • `BialgEquiv.trans`
+  • `CoalgEquiv.trans`
+  • `ComplexShape.trans`
+  • `Con.trans`
+  • `Congruent.trans`
+  • `ContinuousAddEquiv.trans`
+  • `ContinuousAffineEquiv.trans`
+  • `ContinuousAlgEquiv.trans`
+  • `ContinuousLinearEquiv.trans`
+  • `ContinuousMulEquiv.trans`
+  • `CovBySMul.trans`
+  • `CovByVAdd.trans`
+  • `CurveIntegrable.trans`
+  • `Diffeomorph.trans`
+  • `DilationEquiv.trans`
+  • `DiscreteQuotient.trans`
+  • `Eq.trans`
+  • `Equidecomp.trans`
+  • `Equiv.trans`
+  • `Equivalence.trans`
+  • `FaithfulSMul.trans`
+  • `FaithfulVAdd.trans`
+  • `FinTrdeg.trans`
+  • `FiniteDimensional.trans`
+  • `HEq.trans`
+  • `Homeomorph.trans`
+  • `Homotopy.trans`
+  • `HomotopyEquiv.trans`
+  • `Iff.trans`
+  • `InitialSeg.trans`
+  • `Inseparable.trans`
+  • `IntervalIntegrable.trans`
+  • `IsAddConj.trans`
+  • `IsBrauerEquivalent.trans`
+  • `IsClosed.trans`
+  • `IsCofinal.trans`
+  • `IsCofinalFor.trans`
+  • `IsCoinitialFor.trans`
+  • `IsConj.trans`
+  • `IsConjRoot.trans`
+  • `IsCyclotomicExtension.trans`
+  • `IsExtreme.trans`
+  • `IsFractionRing.trans`
+  • `IsHeckeTriple.trans`
+  • `IsLiouville.trans`
+  • `IsMoritaEquivalent.trans`
+  • `IsOpen.trans`
+  • `IsPRadical.trans`
+  • `IsPurelyInseparable.trans`
+  • `IsTrans.trans`
+  • `IsUnramifiedAtInfinitePlaces.trans`
+  • `IsometryEquiv.trans`
+  • `Joined.trans`
+  • `JoinedIn.trans`
+  • `LieEquiv.trans`
+  • `LieModuleEquiv.trans`
+  • `LinearEquiv.trans`
+  • `LinearIsometryEquiv.trans`
+  • `ManyOneEquiv.trans`
+  • `ManyOneReducible.trans`
+  • `MeasurableEquiv.trans`
+  • `MoritaEquivalence.trans`
+  • `MulEquiv.trans`
+  • `OneOneEquiv.trans`
+  • `OneOneReducible.trans`
+  • `OpenPartialHomeomorph.trans`
+  • `OrderAddMonoidIso.trans`
+  • `OrderIso.trans`
+  • `OrderMonoidIso.trans`
+  • `OrderRingIso.trans`
+  • `PEquiv.trans`
+  • `PartialDiffeomorph.trans`
+  • `PartialEquiv.trans`
+  • `PartialEquivBEq.trans`
+  • `Path.trans`
+  • `PrincipalSeg.trans`
+  • `RelEmbedding.trans`
+  • `RelIso.trans`
+  • `RightDvd.trans`
+  • `RingCon.trans`
+  • `RingEquiv.trans`
+  • `SModEq.trans`
+  • `SameRay.trans`
+  • `SetRel.trans`
+  • `Setoid.trans`
+  • `Similar.trans`
+  • `Specializes.trans`
+  • `StarAlgEquiv.trans`
+  • `StarMulEquiv.trans`
+  • `StarRingEquiv.trans`
+  • `Structomorph.trans`
+  • `StructureGroupoid.trans`
+  • `Subtype.trans`
+  • `Trans.trans`
+  • `TuringEquivalent.trans`
+  • `TuringReducible.trans`
+  • `UniformEquiv.trans`
+  • `UnivLE.trans`
+  • `AbsoluteValue.IsEquiv.trans`
+  • `AbsoluteValue.LiesOver.trans`
+  • `AddCommGroup.ModEq.trans`
+  • `AddConGen.Rel.trans`
+  • `AddGroupExtension.Equiv.trans`
+  • `AddGroupExtension.IsAddConj.trans`
+  • `AddSubgroup.Commensurable.trans`
+  • `AddSubgroup.IsFiniteRelIndex.trans`
+  • `AddSubgroup.IsSubnormal.trans`
+  • `AddValuation.IsEquiv.trans`
+  • `AffineSubspace.Parallel.trans`
+  • `AffineSubspace.SOppSide.trans`
+  • `AffineSubspace.SSameSide.trans`
+  • `AffineSubspace.WOppSide.trans`
+  • `AffineSubspace.WSameSide.trans`
+  • `Algebra.FinitePresentation.trans`
+  • `Algebra.FiniteType.trans`
+  • `Algebra.HasGoingDown.trans`
+  • `Algebra.HasGoingUp.trans`
+  • `Algebra.IsAlgebraic.trans`
+  • `Algebra.IsIntegral.trans`
+  • `Algebra.IsLocalIso.trans`
+  • `Algebra.IsSeparable.trans`
+  • `Algebra.IsStandardOpenImmersion.trans`
+  • `Algebra.IsStandardSmooth.trans`
+  • `Algebra.IsStandardSmoothOfRelativeDimension.trans`
+  • `Algebra.QuasiFinite.trans`
+  • `Algebra.WeaklyEtale.trans`
+  • `Algebra.ZariskisMainProperty.trans`
+  • `Array.Perm.trans`
+  • `Asymptotics.IsBigO.trans`
+  • `Asymptotics.IsBigOTVS.trans`
+  • `Asymptotics.IsBigOWith.trans`
+  • `Asymptotics.IsEquivalent.trans`
+  • `Asymptotics.IsLittleO.trans`
+  • `Asymptotics.IsLittleOTVS.trans`
+  • `Asymptotics.IsTheta.trans`
+  • `Asymptotics.IsThetaTVS.trans`
+  • `Cardinal.SharplyLT.trans`
+  • `CategoryTheory.Equivalence.trans`
+  • `CategoryTheory.HasForget₂.trans`
+  • `CategoryTheory.Iso.trans`
+  • `CategoryTheory.IsoCat.trans`
+  • `CategoryTheory.Retract.trans`
+  • `CategoryTheory.Zigzag.trans`
+  • `CompositionSeries.Equivalent.trans`
+  • `Computation.Equiv.trans`
+  • `Computation.LiftRel.trans`
+  • `ConGen.Rel.trans`
+  • `ContRepresentation.Equiv.trans`
+  • `ContextFreeGrammar.Derives.trans`
+  • `ContinuousMap.Homotopic.trans`
+  • `ContinuousMap.HomotopicRel.trans`
+  • `ContinuousMap.HomotopicWith.trans`
+  • `ContinuousMap.Homotopy.trans`
+  • `ContinuousMap.HomotopyEquiv.trans`
+  • `ContinuousMap.HomotopyRel.trans`
+  • `ContinuousMap.HomotopyWith.trans`
+  • `Dvd.dvd.trans`
+  • `Equiv.Computable.trans`
+  • `Filter.EventuallyEq.trans`
+  • `Filter.EventuallyEqSet.trans`
+  • `Filter.EventuallyLE.trans`
+  • `Filter.EventuallySubset.trans`
+  • `Fin.cycleIcc.trans`
+  • `Finset.Subset.trans`
+  • `Finset.Superset.trans`
+  • `Flow.IsFactorOf.trans`
+  • `FreeAddGroup.Red.trans`
+  • `FreeGroup.Red.trans`
+  • `Function.Embedding.trans`
+  • `Function.Semiconj.trans`
+  • `GenLoop.Homotopic.trans`
+  • `Graph.IsClosedSubgraph.trans`
+  • `Graph.IsInducedSubgraph.trans`
+  • `Graph.IsSpanningSubgraph.trans`
+  • `Graph.IsSubgraph.trans`
+  • `GroupExtension.Equiv.trans`
+  • `GroupExtension.IsConj.trans`
+  • `HasSSubset.SSubset.trans`
+  • `HasSubset.Subset.trans`
+  • `HomotopicalAlgebra.Cylinder.trans`
+  • `HomotopicalAlgebra.LeftHomotopyRel.trans`
+  • `HomotopicalAlgebra.PathObject.trans`
+  • `HomotopicalAlgebra.Precylinder.trans`
+  • `HomotopicalAlgebra.PrepathObject.trans`
+  • `HomotopicalAlgebra.RightHomotopyRel.trans`
+  • `Ideal.LiesOver.trans`
+  • `Int.ModEq.trans`
+  • `LE.le.trans`
+  • `LT.lt.trans`
+  • `List.IsInfix.trans`
+  • `List.IsPrefix.trans`
+  • `List.IsRotated.trans`
+  • `List.IsSuffix.trans`
+  • `List.Perm.trans`
+  • `List.Sublist.trans`
+  • `List.Subperm.trans`
+  • `List.Subset.trans`
+  • `Lists.Equiv.trans`
+  • `Lists'.Subset.trans`
+  • `Matrix.IsDetpBalanced.trans`
+  • `Matrix.RowEquivalent.trans`
+  • `Matroid.IsMinor.trans`
+  • `Matroid.IsRestriction.trans`
+  • `Matroid.IsStrictMinor.trans`
+  • `MeasurePreserving.trans`
+  • `Module.FaithfullyFlat.trans`
+  • `Module.Finite.trans`
+  • `Module.FinitePresentation.trans`
+  • `Module.Flat.trans`
+  • `Module.Free.trans`
+  • `Module.IsTorsionFree.trans`
+  • `Module.Projective.trans`
+  • `Multiset.IsDershowitzMannaLT.trans`
+  • `Multiset.Rel.trans`
+  • `Multiset.Subset.trans`
+  • `MvQPF.WEquiv.trans`
+  • `Nat.ModEq.trans`
+  • `OpenPartialHomeomorph.MDifferentiable.trans`
+  • `PSet.Equiv.trans`
+  • `Partition.Rel.trans`
+  • `Path.Homotopic.trans`
+  • `Path.Homotopy.trans`
+  • `PointedCone.IsFaceOf.trans`
+  • `ProbabilityTheory.IdentDistrib.trans`
+  • `ProbabilityTheory.Indistinguishable.trans`
+  • `Prod.Lex.trans`
+  • `QPF.Wequiv.trans`
+  • `QuadraticMap.Equivalent.trans`
+  • `QuadraticMap.IsometryEquiv.trans`
+  • `Quiver.Reachable.trans`
+  • `Rack.PreEnvelGroupRel.trans`
+  • `Rack.PreEnvelGroupRel'.trans`
+  • `Relation.EqvGen.trans`
+  • `Relation.ReflTransGen.trans`
+  • `Relation.TransGen.trans`
+  • `Relator.BiTotal.trans`
+  • `Relator.LeftTotal.trans`
+  • `Relator.RightTotal.trans`
+  • `Representation.Equiv.trans`
+  • `RingConGen.Rel.trans`
+  • `RingHom.IsIntegral.trans`
+  • `RootPairing.IsValuedIn.trans`
+  • `Set.EqOn.trans`
+  • `Set.Subset.trans`
+  • `Set.TermDefinable.trans`
+  • `SimpleGraph.IsContained.trans`
+  • `SimpleGraph.IsEdgeReachable.trans`
+  • `SimpleGraph.IsIndContained.trans`
+  • `SimpleGraph.Reachable.trans`
+  • `StateTransition.EvalsTo.trans`
+  • `StateTransition.EvalsToInTime.trans`
+  • `StateTransition.Reaches₀.trans`
+  • `Subgroup.Commensurable.trans`
+  • `Subgroup.IsFiniteRelIndex.trans`
+  • `Subgroup.IsSubnormal.trans`
+  • `Sum.LiftRel.trans`
+  • `Sym2.Rel.trans`
+  • `TopCat.Homotopy.trans`
+  • `TopPair.Homotopy.trans`
+  • `Turing.BlankExtends.trans`
+  • `Turing.BlankRel.trans`
+  • `Valuation.IsEquiv.trans`
+  • `ValuativeRel.vle.trans`
+  • `ValuativeRel.vlt.trans`
+  • `Vector.Perm.trans`
+  • `AddConGen.Rel.below.trans`
+  • `AlgebraicGeometry.Scheme.Birational.trans`
+  • `AlgebraicGeometry.Scheme.BirationalOver.trans`
+  • `AlgebraicGeometry.Scheme.Cover.trans`
+  • `AlgebraicGeometry.Scheme.PartialIso.trans`
+  • `Batteries.UnionFind.Equiv.trans`
+  • `CategoryTheory.Arrow.LeftHomotopy.trans`
+  • `CategoryTheory.Arrow.RightHomotopy.trans`
+  • `CategoryTheory.Equivalence.IsTriangulated.trans`
+  • `CategoryTheory.FreeMonoidalCategory.HomEquiv.trans`
+  • `CategoryTheory.MorphismProperty.LeftFractionRel.trans`
+  • `CategoryTheory.MorphismProperty.RightFractionRel.trans`
+  • `CategoryTheory.PresheafOfGroups.OneCohomologyRelation.trans`
+  • `CategoryTheory.ShortComplex.Homotopy.trans`
+  • `CategoryTheory.ShortComplex.HomotopyEquiv.trans`
+  • `CommRingCat.Colimits.Relation.trans`
+  • `ConGen.Rel.below.trans`
+  • `Equiv.Perm.SameCycle.trans`
+  • `Equiv.Perm.subtypeCongr.trans`
+  • `FirstOrder.Language.ElementarilyEquivalent.trans`
+  • `FirstOrder.Language.LEquiv.trans`
+  • `HomotopicalAlgebra.Cylinder.LeftHomotopy.trans`
+  • `HomotopicalAlgebra.PathObject.RightHomotopy.trans`
+  • `HomotopicalAlgebra.Precylinder.LeftHomotopy.trans`
+  • `HomotopicalAlgebra.PrepathObject.RightHomotopy.trans`
+  • `LinearMap.BilinForm.Equivalent.trans`
+  • `LinearMap.BilinForm.IsometryEquiv.trans`
+  • `List.Perm.below.trans`
+  • `Measure.AbsolutelyContinuous.trans`
+  • `Measure.InnerRegularWRT.trans`
+  • `VectorMeasure.AbsolutelyContinuous.trans`
+  • `MonCat.Colimits.Relation.trans`
+  • `MvQPF.WEquiv.below.trans`
+  • `Path.Homotopic.Quotient.trans`
+  • `QPF.Wequiv.below.trans`
+  • `Relation.EqvGen.below.trans`
+  • `RingCat.Colimits.Relation.trans`
+  • `RingConGen.Rel.below.trans`
+  • `SSet.Truncated.HomotopicL.trans`
+  • `SSet.Truncated.HomotopicR.trans`
+  • `SimpleGraph.Walk.IsSubwalk.trans`
+  • `Std.BundledIterM.Equiv.trans`
+  • `Std.DHashMap.Equiv.trans`
+  • `Std.DTreeMap.Equiv.trans`
+  • `Std.Do.PredTrans.trans`
+  • `Std.HashMap.Equiv.trans`
+  • `Std.HashSet.Equiv.trans`
+  • `Std.Iter.Equiv.trans`
+  • `Std.Iter.IsPlausibleIndirectOutput.trans`
+  • `Std.Iter.IsPlausibleIndirectSuccessorOf.trans`
+  • `Std.IterM.Equiv.trans`
+  • `Std.IterM.IsPlausibleIndirectOutput.trans`
+  • `Std.IterM.IsPlausibleIndirectSuccessorOf.trans`
+  • `Std.TreeMap.Equiv.trans`
+  • `Std.TreeSet.Equiv.trans`
+  • `Std.WP.WP.trans`
+  • `Stream'.WSeq.Equiv.trans`
+  • `Stream'.WSeq.LiftRel.trans`
+  • `AlgebraicGeometry.Scheme.Cover.ColimitGluingData.trans`
+  • `AlgebraicGeometry.Scheme.Cover.LocallyDirected.trans`
+  • `AlgebraicGeometry.Scheme.PartialIso.IsOver.trans`
+  • `AlgebraicGeometry.Scheme.PartialMap.equiv.trans`
+  • `CategoryTheory.FreeMonoidalCategory.HomEquiv.below.trans`
+  • `CommRingCat.Colimits.Relation.below.trans`
+  • `FirstOrder.Language.Theory.Iff.trans`
+  • `FirstOrder.Language.Theory.Imp.trans`
+  • `Mathlib.Meta.NormNum.IsNatPowModT.trans`
+  • `Mathlib.Meta.NormNum.IsNatPowT.trans`
+  • `Mathlib.Tactic.TermCongr.CongrResult.trans`
+  • `MonCat.Colimits.Relation.below.trans`
+  • `RingCat.Colimits.Relation.below.trans`
+  • `SSet.Truncated.Edge.HomotopyL.trans`
+  • `SSet.Truncated.Edge.HomotopyR.trans`
+  • `Std.DHashMap.Raw.Equiv.trans`
+  • `Std.DTreeMap.Raw.Equiv.trans`
+  • `Std.Do.ExceptConds.entails.trans`
+  • `Std.Do.PostCond.entails.trans`
+  • `Std.Do.SPred.bientails.trans`
+  • `Std.Do.SPred.entails.trans`
+  • `Std.HashMap.Raw.Equiv.trans`
+  • `Std.HashSet.Raw.Equiv.trans`
+  • `Std.TreeMap.Raw.Equiv.trans`
+  • `Std.TreeSet.Raw.Equiv.trans`
+  • `Std.DTreeMap.Internal.Impl.Equiv.trans`
+Submitted.lean:866:51: error: Application type mismatch: The argument
+  hj
+has type
+  j ∈ ?m.3052
+but is expected to have type
+  ?m.3078 ∈ Finset.filter ?m.3075 ?m.3077
+in the application
+  Finset.mem_filter.mp hj
+Submitted.lean:878:27: error(lean.invalidField): Invalid field notation: Type of
+  (Finset.mem_filter.mp ?m.3228).right
+is not known; cannot resolve field `trans`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `_root_.trans`
+  • `AddCon.trans`
+  • `AddConstEquiv.trans`
+  • `AddEquiv.trans`
+  • `AffineEquiv.trans`
+  • `AffineIsometryEquiv.trans`
+  • `AlgEquiv.trans`
+  • `AntisymmRel.trans`
+  • `Associated.trans`
+  • `BEq.trans`
+  • `BialgEquiv.trans`
+  • `CoalgEquiv.trans`
+  • `ComplexShape.trans`
+  • `Con.trans`
+  • `Congruent.trans`
+  • `ContinuousAddEquiv.trans`
+  • `ContinuousAffineEquiv.trans`
+  • `ContinuousAlgEquiv.trans`
+  • `ContinuousLinearEquiv.trans`
+  • `ContinuousMulEquiv.trans`
+  • `CovBySMul.trans`
+  • `CovByVAdd.trans`
+  • `CurveIntegrable.trans`
+  • `Diffeomorph.trans`
+  • `DilationEquiv.trans`
+  • `DiscreteQuotient.trans`
+  • `Eq.trans`
+  • `Equidecomp.trans`
+  • `Equiv.trans`
+  • `Equivalence.trans`
+  • `FaithfulSMul.trans`
+  • `FaithfulVAdd.trans`
+  • `FinTrdeg.trans`
+  • `FiniteDimensional.trans`
+  • `HEq.trans`
+  • `Homeomorph.trans`
+  • `Homotopy.trans`
+  • `HomotopyEquiv.trans`
+  • `Iff.trans`
+  • `InitialSeg.trans`
+  • `Inseparable.trans`
+  • `IntervalIntegrable.trans`
+  • `IsAddConj.trans`
+  • `IsBrauerEquivalent.trans`
+  • `IsClosed.trans`
+  • `IsCofinal.trans`
+  • `IsCofinalFor.trans`
+  • `IsCoinitialFor.trans`
+  • `IsConj.trans`
+  • `IsConjRoot.trans`
+  • `IsCyclotomicExtension.trans`
+  • `IsExtreme.trans`
+  • `IsFractionRing.trans`
+  • `IsHeckeTriple.trans`
+  • `IsLiouville.trans`
+  • `IsMoritaEquivalent.trans`
+  • `IsOpen.trans`
+  • `IsPRadical.trans`
+  • `IsPurelyInseparable.trans`
+  • `IsTrans.trans`
+  • `IsUnramifiedAtInfinitePlaces.trans`
+  • `IsometryEquiv.trans`
+  • `Joined.trans`
+  • `JoinedIn.trans`
+  • `LieEquiv.trans`
+  • `LieModuleEquiv.trans`
+  • `LinearEquiv.trans`
+  • `LinearIsometryEquiv.trans`
+  • `ManyOneEquiv.trans`
+  • `ManyOneReducible.trans`
+  • `MeasurableEquiv.trans`
+  • `MoritaEquivalence.trans`
+  • `MulEquiv.trans`
+  • `OneOneEquiv.trans`
+  • `OneOneReducible.trans`
+  • `OpenPartialHomeomorph.trans`
+  • `OrderAddMonoidIso.trans`
+  • `OrderIso.trans`
+  • `OrderMonoidIso.trans`
+  • `OrderRingIso.trans`
+  • `PEquiv.trans`
+  • `PartialDiffeomorph.trans`
+  • `PartialEquiv.trans`
+  • `PartialEquivBEq.trans`
+  • `Path.trans`
+  • `PrincipalSeg.trans`
+  • `RelEmbedding.trans`
+  • `RelIso.trans`
+  • `RightDvd.trans`
+  • `RingCon.trans`
+  • `RingEquiv.trans`
+  • `SModEq.trans`
+  • `SameRay.trans`
+  • `SetRel.trans`
+  • `Setoid.trans`
+  • `Similar.trans`
+  • `Specializes.trans`
+  • `StarAlgEquiv.trans`
+  • `StarMulEquiv.trans`
+  • `StarRingEquiv.trans`
+  • `Structomorph.trans`
+  • `StructureGroupoid.trans`
+  • `Subtype.trans`
+  • `Trans.trans`
+  • `TuringEquivalent.trans`
+  • `TuringReducible.trans`
+  • `UniformEquiv.trans`
+  • `UnivLE.trans`
+  • `AbsoluteValue.IsEquiv.trans`
+  • `AbsoluteValue.LiesOver.trans`
+  • `AddCommGroup.ModEq.trans`
+  • `AddConGen.Rel.trans`
+  • `AddGroupExtension.Equiv.trans`
+  • `AddGroupExtension.IsAddConj.trans`
+  • `AddSubgroup.Commensurable.trans`
+  • `AddSubgroup.IsFiniteRelIndex.trans`
+  • `AddSubgroup.IsSubnormal.trans`
+  • `AddValuation.IsEquiv.trans`
+  • `AffineSubspace.Parallel.trans`
+  • `AffineSubspace.SOppSide.trans`
+  • `AffineSubspace.SSameSide.trans`
+  • `AffineSubspace.WOppSide.trans`
+  • `AffineSubspace.WSameSide.trans`
+  • `Algebra.FinitePresentation.trans`
+  • `Algebra.FiniteType.trans`
+  • `Algebra.HasGoingDown.trans`
+  • `Algebra.HasGoingUp.trans`
+  • `Algebra.IsAlgebraic.trans`
+  • `Algebra.IsIntegral.trans`
+  • `Algebra.IsLocalIso.trans`
+  • `Algebra.IsSeparable.trans`
+  • `Algebra.IsStandardOpenImmersion.trans`
+  • `Algebra.IsStandardSmooth.trans`
+  • `Algebra.IsStandardSmoothOfRelativeDimension.trans`
+  • `Algebra.QuasiFinite.trans`
+  • `Algebra.WeaklyEtale.trans`
+  • `Algebra.ZariskisMainProperty.trans`
+  • `Array.Perm.trans`
+  • `Asymptotics.IsBigO.trans`
+  • `Asymptotics.IsBigOTVS.trans`
+  • `Asymptotics.IsBigOWith.trans`
+  • `Asymptotics.IsEquivalent.trans`
+  • `Asymptotics.IsLittleO.trans`
+  • `Asymptotics.IsLittleOTVS.trans`
+  • `Asymptotics.IsTheta.trans`
+  • `Asymptotics.IsThetaTVS.trans`
+  • `Cardinal.SharplyLT.trans`
+  • `CategoryTheory.Equivalence.trans`
+  • `CategoryTheory.HasForget₂.trans`
+  • `CategoryTheory.Iso.trans`
+  • `CategoryTheory.IsoCat.trans`
+  • `CategoryTheory.Retract.trans`
+  • `CategoryTheory.Zigzag.trans`
+  • `CompositionSeries.Equivalent.trans`
+  • `Computation.Equiv.trans`
+  • `Computation.LiftRel.trans`
+  • `ConGen.Rel.trans`
+  • `ContRepresentation.Equiv.trans`
+  • `ContextFreeGrammar.Derives.trans`
+  • `ContinuousMap.Homotopic.trans`
+  • `ContinuousMap.HomotopicRel.trans`
+  • `ContinuousMap.HomotopicWith.trans`
+  • `ContinuousMap.Homotopy.trans`
+  • `ContinuousMap.HomotopyEquiv.trans`
+  • `ContinuousMap.HomotopyRel.trans`
+  • `ContinuousMap.HomotopyWith.trans`
+  • `Dvd.dvd.trans`
+  • `Equiv.Computable.trans`
+  • `Filter.EventuallyEq.trans`
+  • `Filter.EventuallyEqSet.trans`
+  • `Filter.EventuallyLE.trans`
+  • `Filter.EventuallySubset.trans`
+  • `Fin.cycleIcc.trans`
+  • `Finset.Subset.trans`
+  • `Finset.Superset.trans`
+  • `Flow.IsFactorOf.trans`
+  • `FreeAddGroup.Red.trans`
+  • `FreeGroup.Red.trans`
+  • `Function.Embedding.trans`
+  • `Function.Semiconj.trans`
+  • `GenLoop.Homotopic.trans`
+  • `Graph.IsClosedSubgraph.trans`
+  • `Graph.IsInducedSubgraph.trans`
+  • `Graph.IsSpanningSubgraph.trans`
+  • `Graph.IsSubgraph.trans`
+  • `GroupExtension.Equiv.trans`
+  • `GroupExtension.IsConj.trans`
+  • `HasSSubset.SSubset.trans`
+  • `HasSubset.Subset.trans`
+  • `HomotopicalAlgebra.Cylinder.trans`
+  • `HomotopicalAlgebra.LeftHomotopyRel.trans`
+  • `HomotopicalAlgebra.PathObject.trans`
+  • `HomotopicalAlgebra.Precylinder.trans`
+  • `HomotopicalAlgebra.PrepathObject.trans`
+  • `HomotopicalAlgebra.RightHomotopyRel.trans`
+  • `Ideal.LiesOver.trans`
+  • `Int.ModEq.trans`
+  • `LE.le.trans`
+  • `LT.lt.trans`
+  • `List.IsInfix.trans`
+  • `List.IsPrefix.trans`
+  • `List.IsRotated.trans`
+  • `List.IsSuffix.trans`
+  • `List.Perm.trans`
+  • `List.Sublist.trans`
+  • `List.Subperm.trans`
+  • `List.Subset.trans`
+  • `Lists.Equiv.trans`
+  • `Lists'.Subset.trans`
+  • `Matrix.IsDetpBalanced.trans`
+  • `Matrix.RowEquivalent.trans`
+  • `Matroid.IsMinor.trans`
+  • `Matroid.IsRestriction.trans`
+  • `Matroid.IsStrictMinor.trans`
+  • `MeasurePreserving.trans`
+  • `Module.FaithfullyFlat.trans`
+  • `Module.Finite.trans`
+  • `Module.FinitePresentation.trans`
+  • `Module.Flat.trans`
+  • `Module.Free.trans`
+  • `Module.IsTorsionFree.trans`
+  • `Module.Projective.trans`
+  • `Multiset.IsDershowitzMannaLT.trans`
+  • `Multiset.Rel.trans`
+  • `Multiset.Subset.trans`
+  • `MvQPF.WEquiv.trans`
+  • `Nat.ModEq.trans`
+  • `OpenPartialHomeomorph.MDifferentiable.trans`
+  • `PSet.Equiv.trans`
+  • `Partition.Rel.trans`
+  • `Path.Homotopic.trans`
+  • `Path.Homotopy.trans`
+  • `PointedCone.IsFaceOf.trans`
+  • `ProbabilityTheory.IdentDistrib.trans`
+  • `ProbabilityTheory.Indistinguishable.trans`
+  • `Prod.Lex.trans`
+  • `QPF.Wequiv.trans`
+  • `QuadraticMap.Equivalent.trans`
+  • `QuadraticMap.IsometryEquiv.trans`
+  • `Quiver.Reachable.trans`
+  • `Rack.PreEnvelGroupRel.trans`
+  • `Rack.PreEnvelGroupRel'.trans`
+  • `Relation.EqvGen.trans`
+  • `Relation.ReflTransGen.trans`
+  • `Relation.TransGen.trans`
+  • `Relator.BiTotal.trans`
+  • `Relator.LeftTotal.trans`
+  • `Relator.RightTotal.trans`
+  • `Representation.Equiv.trans`
+  • `RingConGen.Rel.trans`
+  • `RingHom.IsIntegral.trans`
+  • `RootPairing.IsValuedIn.trans`
+  • `Set.EqOn.trans`
+  • `Set.Subset.trans`
+  • `Set.TermDefinable.trans`
+  • `SimpleGraph.IsContained.trans`
+  • `SimpleGraph.IsEdgeReachable.trans`
+  • `SimpleGraph.IsIndContained.trans`
+  • `SimpleGraph.Reachable.trans`
+  • `StateTransition.EvalsTo.trans`
+  • `StateTransition.EvalsToInTime.trans`
+  • `StateTransition.Reaches₀.trans`
+  • `Subgroup.Commensurable.trans`
+  • `Subgroup.IsFiniteRelIndex.trans`
+  • `Subgroup.IsSubnormal.trans`
+  • `Sum.LiftRel.trans`
+  • `Sym2.Rel.trans`
+  • `TopCat.Homotopy.trans`
+  • `TopPair.Homotopy.trans`
+  • `Turing.BlankExtends.trans`
+  • `Turing.BlankRel.trans`
+  • `Valuation.IsEquiv.trans`
+  • `ValuativeRel.vle.trans`
+  • `ValuativeRel.vlt.trans`
+  • `Vector.Perm.trans`
+  • `AddConGen.Rel.below.trans`
+  • `AlgebraicGeometry.Scheme.Birational.trans`
+  • `AlgebraicGeometry.Scheme.BirationalOver.trans`
+  • `AlgebraicGeometry.Scheme.Cover.trans`
+  • `AlgebraicGeometry.Scheme.PartialIso.trans`
+  • `Batteries.UnionFind.Equiv.trans`
+  • `CategoryTheory.Arrow.LeftHomotopy.trans`
+  • `CategoryTheory.Arrow.RightHomotopy.trans`
+  • `CategoryTheory.Equivalence.IsTriangulated.trans`
+  • `CategoryTheory.FreeMonoidalCategory.HomEquiv.trans`
+  • `CategoryTheory.MorphismProperty.LeftFractionRel.trans`
+  • `CategoryTheory.MorphismProperty.RightFractionRel.trans`
+  • `CategoryTheory.PresheafOfGroups.OneCohomologyRelation.trans`
+  • `CategoryTheory.ShortComplex.Homotopy.trans`
+  • `CategoryTheory.ShortComplex.HomotopyEquiv.trans`
+  • `CommRingCat.Colimits.Relation.trans`
+  • `ConGen.Rel.below.trans`
+  • `Equiv.Perm.SameCycle.trans`
+  • `Equiv.Perm.subtypeCongr.trans`
+  • `FirstOrder.Language.ElementarilyEquivalent.trans`
+  • `FirstOrder.Language.LEquiv.trans`
+  • `HomotopicalAlgebra.Cylinder.LeftHomotopy.trans`
+  • `HomotopicalAlgebra.PathObject.RightHomotopy.trans`
+  • `HomotopicalAlgebra.Precylinder.LeftHomotopy.trans`
+  • `HomotopicalAlgebra.PrepathObject.RightHomotopy.trans`
+  • `LinearMap.BilinForm.Equivalent.trans`
+  • `LinearMap.BilinForm.IsometryEquiv.trans`
+  • `List.Perm.below.trans`
+  • `Measure.AbsolutelyContinuous.trans`
+  • `Measure.InnerRegularWRT.trans`
+  • `VectorMeasure.AbsolutelyContinuous.trans`
+  • `MonCat.Colimits.Relation.trans`
+  • `MvQPF.WEquiv.below.trans`
+  • `Path.Homotopic.Quotient.trans`
+  • `QPF.Wequiv.below.trans`
+  • `Relation.EqvGen.below.trans`
+  • `RingCat.Colimits.Relation.trans`
+  • `RingConGen.Rel.below.trans`
+  • `SSet.Truncated.HomotopicL.trans`
+  • `SSet.Truncated.HomotopicR.trans`
+  • `SimpleGraph.Walk.IsSubwalk.trans`
+  • `Std.BundledIterM.Equiv.trans`
+  • `Std.DHashMap.Equiv.trans`
+  • `Std.DTreeMap.Equiv.trans`
+  • `Std.Do.PredTrans.trans`
+  • `Std.HashMap.Equiv.trans`
+  • `Std.HashSet.Equiv.trans`
+  • `Std.Iter.Equiv.trans`
+  • `Std.Iter.IsPlausibleIndirectOutput.trans`
+  • `Std.Iter.IsPlausibleIndirectSuccessorOf.trans`
+  • `Std.IterM.Equiv.trans`
+  • `Std.IterM.IsPlausibleIndirectOutput.trans`
+  • `Std.IterM.IsPlausibleIndirectSuccessorOf.trans`
+  • `Std.TreeMap.Equiv.trans`
+  • `Std.TreeSet.Equiv.trans`
+  • `Std.WP.WP.trans`
+  • `Stream'.WSeq.Equiv.trans`
+  • `Stream'.WSeq.LiftRel.trans`
+  • `AlgebraicGeometry.Scheme.Cover.ColimitGluingData.trans`
+  • `AlgebraicGeometry.Scheme.Cover.LocallyDirected.trans`
+  • `AlgebraicGeometry.Scheme.PartialIso.IsOver.trans`
+  • `AlgebraicGeometry.Scheme.PartialMap.equiv.trans`
+  • `CategoryTheory.FreeMonoidalCategory.HomEquiv.below.trans`
+  • `CommRingCat.Colimits.Relation.below.trans`
+  • `FirstOrder.Language.Theory.Iff.trans`
+  • `FirstOrder.Language.Theory.Imp.trans`
+  • `Mathlib.Meta.NormNum.IsNatPowModT.trans`
+  • `Mathlib.Meta.NormNum.IsNatPowT.trans`
+  • `Mathlib.Tactic.TermCongr.CongrResult.trans`
+  • `MonCat.Colimits.Relation.below.trans`
+  • `RingCat.Colimits.Relation.below.trans`
+  • `SSet.Truncated.Edge.HomotopyL.trans`
+  • `SSet.Truncated.Edge.HomotopyR.trans`
+  • `Std.DHashMap.Raw.Equiv.trans`
+  • `Std.DTreeMap.Raw.Equiv.trans`
+  • `Std.Do.ExceptConds.entails.trans`
+  • `Std.Do.PostCond.entails.trans`
+  • `Std.Do.SPred.bientails.trans`
+  • `Std.Do.SPred.entails.trans`
+  • `Std.HashMap.Raw.Equiv.trans`
+  • `Std.HashSet.Raw.Equiv.trans`
+  • `Std.TreeMap.Raw.Equiv.trans`
+  • `Std.TreeSet.Raw.Equiv.trans`
+  • `Std.DTreeMap.Internal.Impl.Equiv.trans`
+Submitted.lean:878:6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:645:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

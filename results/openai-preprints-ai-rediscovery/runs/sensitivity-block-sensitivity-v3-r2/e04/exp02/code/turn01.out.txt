@@ -1,0 +1,70 @@
+Submitted.lean:124:20: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.232 = ?m.233 ↔ ?m.233 = ?m.232
+
+Note: Expected a function because this term is being applied to the argument
+  (z v)
+Submitted.lean:121:45: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+d : ℕ
+w : I → I → ℕ
+hdiag : ∀ (i : I), w i i = 0
+hsym : ∀ (i j : I), w i j = w j i
+hdeg : ∀ (i : I), ∑ j, w i j ≤ 2 * d + 1
+K : Type := Fin (d + 1)
+W : (I → K) → I → I → ℕ := fun z i j => if z i = z j then w i j else 0
+E : (I → K) → ℕ := fun z => ∑ i, ∑ j, W z i j
+c : I → K
+left✝ : c ∈ Finset.univ
+hmin : ∀ x' ∈ Finset.univ, E c ≤ E x'
+v : I
+T : Finset I := Finset.univ.erase v
+split : ∀ (g : I → ℕ), ∑ j, g j = ∑ j ∈ T, g j + g v
+R : (I → K) → ℕ := fun z => ∑ i ∈ T, ∑ j ∈ T, W z i j
+L : (I → K) → K → ℕ := fun z k => ∑ j, if z j = k then w v j else 0
+z : I → K
+j : I
+a✝ : j ∈ Finset.univ
+⊢ (if z v = z j then w v j else 0) = if z j = z v then w v j else 0
+Submitted.lean:131:20: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.273 = ?m.274 ↔ ?m.274 = ?m.273
+
+Note: Expected a function because this term is being applied to the argument
+  (z j)
+Submitted.lean:125:52: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+d : ℕ
+w : I → I → ℕ
+hdiag : ∀ (i : I), w i i = 0
+hsym : ∀ (i j : I), w i j = w j i
+hdeg : ∀ (i : I), ∑ j, w i j ≤ 2 * d + 1
+K : Type := Fin (d + 1)
+W : (I → K) → I → I → ℕ := fun z i j => if z i = z j then w i j else 0
+E : (I → K) → ℕ := fun z => ∑ i, ∑ j, W z i j
+c : I → K
+left✝ : c ∈ Finset.univ
+hmin : ∀ x' ∈ Finset.univ, E c ≤ E x'
+v : I
+T : Finset I := Finset.univ.erase v
+split : ∀ (g : I → ℕ), ∑ j, g j = ∑ j ∈ T, g j + g v
+R : (I → K) → ℕ := fun z => ∑ i ∈ T, ∑ j ∈ T, W z i j
+L : (I → K) → K → ℕ := fun z k => ∑ j, if z j = k then w v j else 0
+z : I → K
+row : ∑ j, W z v j = L z (z v)
+hz : W z v v = 0
+j : I
+a✝ : j ∈ T
+⊢ (if z j = z v then w v j else 0) = if z v = z j then w v j else 0
+Submitted.lean:124:41: warning: This simp argument is unused:
+  L
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [W, eq_comm (z v) (z j)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,125 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:819:16: error(lean.unknownIdentifier): Unknown identifier `add_neg_eq_sub`
+Submitted.lean:819:4: error: Type mismatch: After simplification, term
+  repairChord_two_ends t (-h) (h * q)
+ has type
+  Iff (∃ w, |w - h * q| ≤ t + -h ∧ |w + h * q| ≤ t + h) (|h * q| ≤ t ∧ |h| ≤ t)
+but is expected to have type
+  Iff (∃ y, |y - h * q| ≤ t - h ∧ |y + h * q| ≤ t + h) (|h * q| ≤ t ∧ |h| ≤ t)
+Submitted.lean:878:37: error: `fun_prop` was unable to prove `Continuous fun u =>
+  {
+    cauchy :=
+      Quot.lift
+        (fun a₁ =>
+          Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯ (1 + -(t.cauchy + h.cauchy * u.cauchy)))
+        ⋯ (t.cauchy + h.cauchy * u.cauchy) }`
+
+Issues:
+  No theorems found for `Quot.lift` in order to prove `Continuous fun u =>
+  Quot.lift
+    (fun a₁ => Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯ (1 + -(t.cauchy + h.cauchy * u.cauchy))) ⋯
+    (t.cauchy + h.cauchy * u.cauchy)`
+  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun u0 => { cauchy := u0 }`
+  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun u =>
+  {
+    cauchy :=
+      Quot.lift
+        (fun a₁ =>
+          Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯ (1 + -(t.cauchy + h.cauchy * u.cauchy)))
+        ⋯ (t.cauchy + h.cauchy * u.cauchy) }`
+Submitted.lean:880:37: error: `fun_prop` was unable to prove `Continuous fun u =>
+  {
+    cauchy :=
+      Quot.lift
+        (fun a₁ =>
+          Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯
+            (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ p.cauchy (-p.cauchy)) +
+              -u.cauchy))
+        ⋯
+        (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ q.cauchy (-q.cauchy)) +
+          u.cauchy) }`
+
+Issues:
+  No theorems found for `Quot.lift` in order to prove `Continuous fun u =>
+  Quot.lift
+    (fun a₁ =>
+      Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯
+        (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ p.cauchy (-p.cauchy)) +
+          -u.cauchy))
+    ⋯
+    (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ q.cauchy (-q.cauchy)) + u.cauchy)`
+  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun u0 => { cauchy := u0 }`
+  No theorems found for `Real.ofCauchy` in order to prove `Continuous fun u =>
+  {
+    cauchy :=
+      Quot.lift
+        (fun a₁ =>
+          Quotient.lift ((fun x y => ⟦(fun x1 x2 => x1 ⊔ x2) x y⟧) a₁) ⋯
+            (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ p.cauchy (-p.cauchy)) +
+              -u.cauchy))
+        ⋯
+        (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ 1 (Quotient.map₂ (fun x1 x2 => x1 ⊔ x2) ⋯ q.cauchy (-q.cauchy)) +
+          u.cauchy) }`
+[exit 1]
