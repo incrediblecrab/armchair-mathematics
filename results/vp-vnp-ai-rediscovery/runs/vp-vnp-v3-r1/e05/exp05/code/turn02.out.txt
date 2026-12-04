@@ -1,0 +1,182 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:252:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:252:15: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 4 were provided
+Submitted.lean:252:60: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:252:60: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.77 = ?m.77 then ?m.79 else ?m.80
+in the target expression
+  Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s s =
+    1
+
+case pos
+V I : Type
+inst✝³ : Fintype V
+inst✝² : DecidableEq V
+inst✝¹ : DecidableEq I
+K : Type
+inst✝ : Field K
+A : Finset V
+p : I → Equiv.Perm V
+hcycle : ∀ (t : I) (i j : V), (p t).SameCycle i j
+hinj : Function.Injective fun t => Finset.image (⇑(p t)) A
+s : I
+⊢ Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s s =
+    1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s
+Submitted.lean:261:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:261:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ∃ q, (∀ (i j : V), q.SameCycle i j) ∧ (∀ (i : ↥A), q ↑i = (p s) ↑i) ∧ ∀ (i : { i // i ∉ A }), q ↑i = (p t) ↑i then
+    ?m.165
+  else ?m.166
+in the target expression
+  Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s t =
+    if s = t then 1 else 0
+
+case neg
+V I : Type
+inst✝³ : Fintype V
+inst✝² : DecidableEq V
+inst✝¹ : DecidableEq I
+K : Type
+inst✝ : Field K
+A : Finset V
+p : I → Equiv.Perm V
+hcycle : ∀ (t : I) (i j : V), (p t).SameCycle i j
+hinj : Function.Injective fun t => Finset.image (⇑(p t)) A
+s t : I
+h : ¬s = t
+hn : ¬∃ q, (∀ (i j : V), q.SameCycle i j) ∧ (∀ (i : ↥A), q ↑i = (p s) ↑i) ∧ ∀ (i : { i // i ∉ A }), q ↑i = (p t) ↑i
+⊢ Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s t =
+    if s = t then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    Matrix.of
+      (fun i j =>
+        if
+            ∃ p_1,
+              (∀ (i j : V), p_1.SameCycle i j) ∧
+                (∀ (i_1 : ↥A), p_1 ↑i_1 = (p i) ↑i_1) ∧ ∀ (i : { i // i ∉ A }), p_1 ↑i = (p j) ↑i then
+          1
+        else 0)
+      s
+Matrix.rank_submatrix_le.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀}
+  {R : Type uR} [Fintype n] [CommSemiring R] [StrongRankCondition R] [Fintype n₀] (A : Matrix m n R) (r : m₀ → m)
+  (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank
+Matrix.rank_one.{un, uR} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] [DecidableEq n]
+  [StrongRankCondition R] : Matrix.rank 1 = Fintype.card n
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Submitted.lean:267:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_le_card_cols`
+Finset.card_powersetCard.{u_1} {α : Type u_1} (n : ℕ) (s : Finset α) : (Finset.powersetCard n s).card = s.card.choose n
+Equiv.Perm.IsCycleOn.{u_2} {α : Type u_2} (f : Equiv.Perm α) (s : Set α) : Prop
+[exit 1]

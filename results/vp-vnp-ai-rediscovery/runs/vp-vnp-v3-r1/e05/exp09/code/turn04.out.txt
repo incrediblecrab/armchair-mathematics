@@ -1,0 +1,79 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:259:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:259:43: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:11: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    A i k s
+Fintype.card_le_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (hf : Function.Injective f) : Fintype.card α ≤ Fintype.card β
+Submitted.lean:298:7: error(lean.unknownIdentifier): Unknown constant `Fintype.card_le_iff`
+Fintype.card_congr.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+Finset.card_attach.{u_1} {α : Type u_1} {s : Finset α} : s.attach.card = s.card
+Finset.orderIsoOfFin.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : s.card = k) : Fin k ≃o ↥s
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_zero_of_row_eq_zero`
+Fin.induction.{u_1} {n : ℕ} {motive : Fin (n + 1) → Sort u_1} (zero : motive 0)
+  (succ : (i : Fin n) → motive i.castSucc → motive i.succ) (i : Fin (n + 1)) : motive i
+Finset.card_le_card_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (f : α → β)
+  (hf : Set.MapsTo f ↑s ↑t) (f_inj : Set.InjOn f ↑s) : s.card ≤ t.card
+[exit 1]

@@ -1,0 +1,129 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:257:13: error: unsolved goals
+F M N Z : Type
+inst✝⁸ : Field F
+inst✝⁷ : AddCommGroup M
+inst✝⁶ : Module F M
+inst✝⁵ : AddCommGroup N
+inst✝⁴ : Module F N
+inst✝³ : AddCommGroup Z
+inst✝² : Module F Z
+ι κ : Type
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+D : Module.Basis ι F M
+E : Module.Basis κ F N
+B : M →ₗ[F] N →ₗ[F] Z
+t : Z →ₗ[F] F
+x : M
+y : N
+⊢ t ((B x) y) = ∑ i, ∑ j, (D.repr x) i * ((E.repr y) j * t ((B (D i)) (E j)))
+Submitted.lean:258:12: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.mul_sum, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:258:21: warning: This simp argument is unused:
+  map_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum, LinearMap.sum_apply, LinearMap.smul_apply, Finset.mul_sum, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:258:31: warning: This simp argument is unused:
+  LinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum, map_smul, LinearMap.smul_apply, Finset.mul_sum, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:258:52: warning: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum, map_smul, LinearMap.sum_apply, Finset.mul_sum, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:259:8: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:259:24: warning: This simp argument is unused:
+  Finset.smul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+LinearMap.exists_rightInverse_of_surjective.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] {P : Type u_2} [AddCommMonoid P]
+  [Module R P] {M : Type u_3} [AddCommMonoid M] [Module R M] [Module.Projective R P] (f : M →ₗ[R] P)
+  (hf_surj : f.range = ⊤) : ∃ g, f ∘ₗ g = LinearMap.id
+Submitted.lean:262:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.rangeRestrict_surjective`
+LinearMap.rangeRestrict.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}
+  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : M →ₛₗ[τ₁₂] ↥f.range
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M]
+  [StrongRankCondition R] [Module.Finite R M] : Module.Basis (Fin (Module.finrank R M)) R M
+Module.Basis.coord_apply.{u_7, u_8, u_9} {ι : Type u_7} {R : Type u_8} {M : Type u_9} [Semiring R] [AddCommMonoid M]
+  [Module R M] (b : Module.Basis ι R M) (i : ι) (x : M) : (b.coord i) x = (b.repr x) i
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+[exit 1]

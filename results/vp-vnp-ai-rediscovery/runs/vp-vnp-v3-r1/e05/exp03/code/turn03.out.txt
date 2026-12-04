@@ -1,0 +1,142 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:234:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:234:11: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:34: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, Polynomial.coeff_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:38: warning: This simp argument is unused:
+  Polynomial.coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:306:10: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:311:41: error: unsolved goals
+case pos
+A : Type
+inst✝ : CommSemiring A
+B r : ℕ
+d : Fin r → Fin B
+f : Fin r → Bool → A := fun i v => (if v = true then 1 else 0) ^ ↑(d i)
+i : Fin r
+a✝ : i ∈ Finset.univ
+hi : ↑(d i) < B
+hh : ↑(d i).rev + 1 = B ↔ ↑(d i) = 0
+h : ↑(d i) = 0
+⊢ ¬B - 1 + 1 = B → 2 = 1
+
+case neg
+A : Type
+inst✝ : CommSemiring A
+B r : ℕ
+d : Fin r → Fin B
+f : Fin r → Bool → A := fun i v => (if v = true then 1 else 0) ^ ↑(d i)
+i : Fin r
+a✝ : i ∈ Finset.univ
+hi : ↑(d i) < B
+hh : ↑(d i).rev + 1 = B ↔ ↑(d i) = 0
+h : ¬↑(d i) = 0
+⊢ B - (↑(d i) + 1) + 1 = B → 1 = 2
+Submitted.lean:323:42: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, hh, h, one_add_one_eq_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:323:60: warning: This simp argument is unused:
+  hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, Fintype.sum_bool, h, one_add_one_eq_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.natDegree_sum_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] (f : ι → Polynomial S) :
+  (∑ i ∈ s, f i).natDegree ≤ Finset.fold max 0 (Polynomial.natDegree ∘ f) s
+Polynomial.natDegree_mul_le.{u} {R : Type u} [Semiring R] {p q : Polynomial R} :
+  (p * q).natDegree ≤ p.natDegree + q.natDegree
+Polynomial.natDegree_monomial_le.{u} {R : Type u} [Semiring R] (a : R) {m : ℕ} :
+  ((Polynomial.monomial m) a).natDegree ≤ m
+MvPolynomial.eval₂_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R]
+  [CommSemiring S₁] (f : R →+* S₁) (g : σ → S₁) : eval₂ f g ((monomial s) a) = f a * s.prod fun n e => g n ^ e
+MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) :
+  eval₂ g X f = ∑ d ∈ f.support, g (f.coeff d) * ∏ i ∈ d.support, X i ^ d i
+Finsupp.prod_fintype.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [CommMonoid N] [Fintype α]
+  (f : α →₀ M) (g : α → M → N) (h : ∀ (i : α), g i 0 = 1) : f.prod g = ∏ i, g i (f i)
+Finset.sum_range_add.{u_4} {M : Type u_4} [AddCommMonoid M] (f : ℕ → M) (n m : ℕ) :
+  ∑ x ∈ Finset.range (n + m), f x = ∑ x ∈ Finset.range n, f x + ∑ x ∈ Finset.range m, f (n + x)
+Fin.sum_univ_eq_sum_range.{u_1} {α : Type u_1} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) :
+  ∑ i, f ↑i = ∑ i ∈ Finset.range n, f i
+Submitted.lean:362:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.monomial_eq_C_mul_X`
+Polynomial.divX.{u} {R : Type u} [Semiring R] (p : Polynomial R) : Polynomial R
+Polynomial.contract.{u} {R : Type u} [CommSemiring R] (p : ℕ) (f : Polynomial R) : Polynomial R
+[exit 1]

@@ -1,0 +1,252 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:251:2: error: unsolved goals
+case pos
+V I : Type
+inst✝³ : Fintype V
+inst✝² : DecidableEq V
+inst✝¹ : DecidableEq I
+K : Type
+inst✝ : Field K
+A : Finset V
+p : I → Equiv.Perm V
+hcycle : ∀ (t : I) (i j : V), (p t).SameCycle i j
+hinj : Function.Injective fun t => Finset.image (⇑(p t)) A
+s : I
+yes : ∃ q, (∀ (i j : V), q.SameCycle i j) ∧ (∀ (i : ↥A), q ↑i = (p s) ↑i) ∧ ∀ (i : { i // i ∉ A }), q ↑i = (p s) ↑i
+⊢ ∃ p_1, (∀ (i j : V), p_1.SameCycle i j) ∧ (∀ a ∈ A, p_1 a = (p s) a) ∧ ∀ a ∉ A, p_1 a = (p s) a
+Submitted.lean:256:2: error: unsolved goals
+case neg
+V I : Type
+inst✝³ : Fintype V
+inst✝² : DecidableEq V
+inst✝¹ : DecidableEq I
+K : Type
+inst✝ : Field K
+A : Finset V
+p : I → Equiv.Perm V
+hcycle : ∀ (t : I) (i j : V), (p t).SameCycle i j
+hinj : Function.Injective fun t => Finset.image (⇑(p t)) A
+s t : I
+h : ¬s = t
+no : ¬∃ q, (∀ (i j : V), q.SameCycle i j) ∧ (∀ (i : ↥A), q ↑i = (p s) ↑i) ∧ ∀ (i : { i // i ∉ A }), q ↑i = (p t) ↑i
+⊢ ∀ (x : Equiv.Perm V), (∀ (i j : V), x.SameCycle i j) → (∀ a ∈ A, x a = (p s) a) → ∃ x_1 ∉ A, ¬x x_1 = (p t) x_1
+Submitted.lean:255:10: warning: This simp argument is unused:
+  yes
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:264:10: warning: This simp argument is unused:
+  no
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] exact Matrix.rank_le_card_width L
+Equiv.Perm.sameCycle_apply_left: ∀ {α : Type ?u.23852} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle (f x) y ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_symm_apply_right: ∀ {α : Type ?u.27377} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle x ((Equiv.symm f) y) ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_zpow_right: ∀ {α : Type ?u.43659} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle x ((f ^ n) y) ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_inv: ∀ {α : Type ?u.47528} {f : Equiv.Perm α} {x y : α}, f⁻¹.SameCycle x y ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_subtypePerm: ∀ {α : Type ?u.71237} {f : Equiv.Perm α} {p : α → Prop} {h : ∀ (x : α), p (f x) ↔ p x}
+  {x y : { x // p x }}, (f.subtypePerm h).SameCycle x y ↔ f.SameCycle ↑x ↑y
+Equiv.Perm.sameCycle_apply_right: ∀ {α : Type ?u.74004} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle x (f y) ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_pow_left: ∀ {α : Type ?u.107234} {f : Equiv.Perm α} {x y : α} {n : ℕ},
+  f.SameCycle ((f ^ n) x) y ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_iff_cycleOf_eq_of_mem_support: ∀ {α : Type ?u.138213} [inst : DecidableEq α] [inst_1 : Fintype α]
+  {g : Equiv.Perm α} {x y : α}, x ∈ g.support → y ∈ g.support → (g.SameCycle x y ↔ g.cycleOf x = g.cycleOf y)
+Equiv.Perm.sameCycle_extendDomain: ∀ {α : Type ?u.146697} {β : Type ?u.146696} {g : Equiv.Perm α} {x y : α}
+  {p : β → Prop} [inst : DecidablePred p] {f : α ≃ Subtype p},
+  (g.extendDomain f).SameCycle ↑(f x) ↑(f y) ↔ g.SameCycle x y
+Equiv.Perm.sameCycle_one: ∀ {α : Type ?u.151011} {x y : α}, Equiv.Perm.SameCycle 1 x y ↔ x = y
+Equiv.Perm.sameCycle_pow_right: ∀ {α : Type ?u.154181} {f : Equiv.Perm α} {x y : α} {n : ℕ},
+  f.SameCycle x ((f ^ n) y) ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_conj: ∀ {α : Type ?u.166776} {f g : Equiv.Perm α} {x y : α},
+  (g * f * g⁻¹).SameCycle x y ↔ f.SameCycle (g⁻¹ x) (g⁻¹ y)
+Equiv.Perm.sameCycle_symm_apply_left: ∀ {α : Type ?u.181509} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle ((Equiv.symm f) x) y ↔ f.SameCycle x y
+Equiv.Perm.sameCycle_comm: ∀ {α : Type ?u.204496} {f : Equiv.Perm α} {x y : α}, f.SameCycle x y ↔ f.SameCycle y x
+Equiv.Perm.sameCycle_zpow_left: ∀ {α : Type ?u.264117} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle ((f ^ n) x) y ↔ f.SameCycle x y
+Equiv.Perm.SameCycle.apply_left: ∀ {α : Type ?u.4} {f : Equiv.Perm α} {x y : α}, f.SameCycle x y → f.SameCycle (f x) y
+Equiv.Perm.SameCycle.of_pow: ∀ {α : Type ?u.10} {f : Equiv.Perm α} {x y : α} {n : ℕ},
+  (f ^ n).SameCycle x y → f.SameCycle x y
+Equiv.Perm.SameCycle.subtypePerm: ∀ {α : Type ?u.16} {f : Equiv.Perm α} {p : α → Prop} {h : ∀ (x : α), p (f x) ↔ p x}
+  {x y : { x // p x }}, f.SameCycle ↑x ↑y → (f.subtypePerm h).SameCycle x y
+Equiv.Perm.SameCycle.zpow_right: ∀ {α : Type ?u.22} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle x y → f.SameCycle x ((f ^ n) y)
+Equiv.Perm.SameCycle.symm: ∀ {α : Type ?u.28} {f : Equiv.Perm α} {x y : α}, f.SameCycle x y → f.SameCycle y x
+Equiv.Perm.SameCycle.inv: ∀ {α : Type ?u.34} {f : Equiv.Perm α} {x y : α}, f.SameCycle x y → f⁻¹.SameCycle x y
+Equiv.Perm.SameCycle.of_pow_right: ∀ {α : Type ?u.40} {f : Equiv.Perm α} {x y : α} {n : ℕ},
+  f.SameCycle x ((f ^ n) y) → f.SameCycle x y
+Equiv.Perm.SameCycle.symm_apply_left: ∀ {α : Type ?u.46} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle x y → f.SameCycle ((Equiv.symm f) x) y
+Equiv.Perm.SameCycle.of_zpow: ∀ {α : Type ?u.52} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  (f ^ n).SameCycle x y → f.SameCycle x y
+Equiv.Perm.SameCycle.symm_apply_right: ∀ {α : Type ?u.58} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle x y → f.SameCycle x ((Equiv.symm f) y)
+Equiv.Perm.SameCycle.of_inv: ∀ {α : Type ?u.64} {f : Equiv.Perm α} {x y : α}, f⁻¹.SameCycle x y → f.SameCycle x y
+Equiv.Perm.SameCycle.pow_right: ∀ {α : Type ?u.70} {f : Equiv.Perm α} {x y : α} {n : ℕ},
+  f.SameCycle x y → f.SameCycle x ((f ^ n) y)
+Equiv.Perm.IsCycle.sameCycle: ∀ {α : Type ?u.76} {f : Equiv.Perm α} {x y : α},
+  f.IsCycle → f x ≠ x → f y ≠ y → f.SameCycle x y
+Equiv.Perm.SameCycle.of_zpow_right: ∀ {α : Type ?u.82} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle x ((f ^ n) y) → f.SameCycle x y
+Equiv.Perm.Basis.sameCycle: ∀ {α : Type ?u.88} [inst : DecidableEq α] [inst_1 : Fintype α] {g : Equiv.Perm α}
+  (a : g.Basis) {x : α} (hx : g.cycleOf x ∈ g.cycleFactorsFinset), g.SameCycle (a ⟨g.cycleOf x, hx⟩) x
+Equiv.Perm.SameCycle.of_apply_left: ∀ {α : Type ?u.94} {f : Equiv.Perm α} {x y : α},
+  f.SameCycle (f x) y → f.SameCycle x y
+Equiv.Perm.SameCycle.extendDomain: ∀ {α : Type ?u.101} {β : Type ?u.100} {g : Equiv.Perm α} {x y : α} {p : β → Prop}
+  [inst : DecidablePred p] {f : α ≃ Subtype p}, g.SameCycle x y → (g.extendDomain f).SameCycle ↑(f x) ↑(f y)
+Equiv.Perm.SameCycle.of_zpow_left: ∀ {α : Type ?u.107} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle ((f ^ n) x) y → f.SameCycle x y
+Eq.sameCycle: ∀ {α : Type ?u.113} {x y : α}, x = y → ∀ (f : Equiv.Perm α), f.SameCycle x y
+Equiv.Perm.SameCycle.zpow_left: ∀ {α : Type ?u.119} {f : Equiv.Perm α} {x y : α} {n : ℤ},
+  f.SameCycle x y → f.SameCycle ((f ^ n) x) y
+maximum number of search results reached
+List.Nodup.isCycleOn_formPerm: ∀ {α : Type ?u.29} [inst : DecidableEq α] {l : List α},
+  l.Nodup → l.formPerm.IsCycleOn {a | a ∈ l}
+PUnit.div_eq: ∀ (x y : PUnit.{?u.10563 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.12502} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.14497} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+List.formPerm_apply_getLast: ∀ {α : Type ?u.36769} [inst : DecidableEq α] (x : α) (xs : List α),
+  (x :: xs).formPerm ((x :: xs).getLast ⋯) = x
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.36837} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.37970 + 1}), max a b = PUnit.unit
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.55006} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.59102} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+CategoryTheory.CostructuredArrow.preEquivalence.functor_obj_right_as: ∀ {C : Type ?u.63119}
+  [inst : CategoryTheory.Category.{?u.63122, ?u.63119} C] {D : Type ?u.63118}
+  [inst_1 : CategoryTheory.Category.{?u.63121, ?u.63118} D] {E : Type ?u.63117}
+  [inst_2 : CategoryTheory.Category.{?u.63120, ?u.63117} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow (CategoryTheory.CostructuredArrow.pre F G e) f),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.functor F f).obj g).right.as = PUnit.unit
+CategoryTheory.Bicategory.RightLift.ofIdComp_right_as: ∀ {B : Type ?u.87276} [inst : CategoryTheory.Bicategory B]
+  {a b c : B} {f : b ⟶ a} {g : c ⟶ a}
+  (t :
+    CategoryTheory.Bicategory.RightLift f (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id c) g)),
+  t.ofIdComp.right.as = PUnit.unit
+Std.DTreeMap.Const.getD_unitOfList: ∀ {α : Type ?u.111237} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Const.getD (Std.DTreeMap.Const.unitOfList l cmp) k fallback = ()
+Std.ExtTreeMap.getElem_unitOfList: ∀ {α : Type ?u.111348} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp]
+  {l : List α} {k : α} {h : k ∈ Std.ExtTreeMap.unitOfList l cmp}, (Std.ExtTreeMap.unitOfList l cmp)[k] = ()
+Std.DTreeMap.Raw.Const.getD_unitOfList: ∀ {α : Type ?u.116351} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.unitOfList l cmp) k fallback = ()
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.125062}
+  [inst : CategoryTheory.Category.{?u.125064, ?u.125062} T] {D : Type ?u.125061}
+  [inst_1 : CategoryTheory.Category.{?u.125063, ?u.125061} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow Y ((CategoryTheory.Under.forget X).comp F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse F Y X).obj Y_1).left.as = PUnit.unit
+PUnit.neg_eq: ∀ (x : PUnit.{?u.125929 + 1}), -x = PUnit.unit
+PUnit.vadd_eq: ∀ {R : Type ?u.127004} (y : PUnit.{?u.127003 + 1}) (r : R), r +ᵥ y = PUnit.unit
+Equiv.equivPUnit_apply: ∀ (α : Sort ?u.128128) [inst : Unique α] (a : α), (Equiv.equivPUnit α) a = PUnit.unit
+Std.HashMap.Raw.getElem!_unitOfList: ∀ {α : Type ?u.144145} [inst : BEq α] [inst_1 : Hashable α] {l : List α} {k : α},
+  (Std.HashMap.Raw.unitOfList l)[k]! = ()
+CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.144716}
+  [inst : CategoryTheory.Category.{?u.144717, ?u.144716} T] (X : T × T)
+  (Y : CategoryTheory.StructuredArrow X.2 (CategoryTheory.Under.forget X.1)),
+  ((CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse X).obj Y).left.as = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_left_right_as: ∀ {C : Type ?u.149222}
+  [inst : CategoryTheory.Category.{?u.149225, ?u.149222} C] {D : Type ?u.149221}
+  [inst_1 : CategoryTheory.Category.{?u.149224, ?u.149221} D] {E : Type ?u.149220}
+  [inst_2 : CategoryTheory.Category.{?u.149223, ?u.149220} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).left.right.as = PUnit.unit
+maximum number of search results reached
+Equiv.Perm.IsCycleOn.extendDomain: ∀ {α : Type ?u.13} {β : Type ?u.12} {g : Equiv.Perm α} {s : Set α} {p : β → Prop}
+  [inst : DecidablePred p] (f : α ≃ Subtype p), g.IsCycleOn s → (g.extendDomain f).IsCycleOn (Subtype.val ∘ ⇑f '' s)
+Equiv.Perm.IsCycleOn.inv: ∀ {α : Type ?u.20} {f : Equiv.Perm α} {s : Set α}, f.IsCycleOn s → f⁻¹.IsCycleOn s
+Equiv.Perm.IsCycleOn.of_zpow: ∀ {α : Type ?u.27} {f : Equiv.Perm α} {s : Set α} {n : ℤ},
+  (f ^ n).IsCycleOn s → Set.BijOn (⇑f) s s → f.IsCycleOn s
+Equiv.Perm.IsCycleOn.of_pow: ∀ {α : Type ?u.48} {f : Equiv.Perm α} {s : Set α} {n : ℕ},
+  (f ^ n).IsCycleOn s → Set.BijOn (⇑f) s s → f.IsCycleOn s
+Equiv.Perm.IsCycleOn.conj: ∀ {α : Type ?u.69} {f g : Equiv.Perm α} {s : Set α},
+  f.IsCycleOn s → (g * f * g⁻¹).IsCycleOn (⇑g '' s)
+Equiv.Perm.IsCycleOn.of_inv: ∀ {α : Type ?u.76} {f : Equiv.Perm α} {s : Set α}, f⁻¹.IsCycleOn s → f.IsCycleOn s
+Equiv.Perm.IsCycleOn.subtypePerm: ∀ {α : Type ?u.97} {f : Equiv.Perm α} {s : Set α} (hf : f.IsCycleOn s),
+  (f.subtypePerm ⋯).IsCycleOn Set.univ
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.sameCycle_swap_mul`
+Submitted.lean:303:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.sameCycle_mul_swap`
+Submitted.lean:304:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.IsCycleOn.mul_swap`
+Submitted.lean:305:7: error(lean.unknownIdentifier): Unknown constant `Equiv.Perm.IsCycleOn.swap_mul`
+List.formPerm_apply_getElem.{u_1} {α : Type u_1} [DecidableEq α] (xs : List α) (w : xs.Nodup) (i : ℕ)
+  (h : i < xs.length) : xs.formPerm xs[i] = xs[(i + 1) % xs.length]
+Submitted.lean:307:7: error(lean.unknownIdentifier): Unknown constant `List.formPerm_apply_getElem_mod`
+Submitted.lean:308:7: error(lean.unknownIdentifier): Unknown constant `List.isCycleOn_formPerm`
+Finset.card_image_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} [DecidableEq β] (s : Finset α)
+  (H : Function.Injective f) : (Finset.image f s).card = s.card
+[exit 1]

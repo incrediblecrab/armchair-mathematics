@@ -1,0 +1,116 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:242:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ∑ v, f i v = if _a then 2 else 1
+Error: Application type mismatch: The argument
+  instDecidableEqNat (↑(d i).rev + 1) B
+has type
+  Decidable (↑(d i).rev + 1 = B)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite A _a (instDecidableEqNat (↑(d i).rev + 1) B)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+A : Type
+inst✝ : CommSemiring A
+B r : ℕ
+d : Fin r → Fin B
+f : Fin r → Bool → A := fun i v => (if v = true then 1 else 0) ^ ↑(d i)
+i : Fin r
+a✝ : i ∈ Finset.univ
+hh : ↑(d i).rev + 1 = B ↔ ↑(d i) = 0
+⊢ ∑ v, f i v = if ↑(d i).rev + 1 = B then 2 else 1
+Submitted.lean:283:8: error: Function expected at
+  Polynomial.C_mul_X_pow_eq_monomial
+but this term has type
+  Polynomial.C ?m.91 * Polynomial.X ^ ?m.93 = (Polynomial.monomial ?m.93) ?m.91
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:305:35: error: unsolved goals
+A : Type
+inst✝ : CommSemiring A
+z : A
+N k : ℕ
+hk : k ∈ Finset.range N
+hk' : k < N
+⊢ k = N → 2 * z ^ k = z ^ k
+Submitted.lean:309:10: warning: This simp argument is unused:
+  show k + 1 ≠ N + 1 by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.coeff_contract.{u} {R : Type u} [CommSemiring R] {p : ℕ} (hp : p ≠ 0) (f : Polynomial R) (n : ℕ) :
+  (Polynomial.contract p f).coeff n = f.coeff (n * p)
+Polynomial.coeff_divX.{u} {R : Type u} {n : ℕ} [Semiring R] {p : Polynomial R} : p.divX.coeff n = p.coeff (n + 1)
+Polynomial.natDegree_le_iff_coeff_eq_zero.{u} {R : Type u} {n : ℕ} [Semiring R] {p : Polynomial R} :
+  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+Polynomial.C_mul_X_pow_eq_monomial.{u} {R : Type u} {a : R} [Semiring R] {n : ℕ} :
+  Polynomial.C a * Polynomial.X ^ n = (Polynomial.monomial n) a
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+MvPolynomial.degreeOf_le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (f : MvPolynomial σ R)
+  (i : σ) : degreeOf i f ≤ f.totalDegree
+MvPolynomial.le_degreeOf_of_mem_support.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R}
+  (i : σ) {s : σ →₀ ℕ} : s ∈ p.support → s i ≤ degreeOf i p
+[exit 1]

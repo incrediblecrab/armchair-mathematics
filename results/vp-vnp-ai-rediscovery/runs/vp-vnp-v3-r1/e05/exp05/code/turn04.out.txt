@@ -1,0 +1,135 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:255:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:255:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:251:2: error: unsolved goals
+case pos
+V I : Type
+inst✝³ : Fintype V
+inst✝² : DecidableEq V
+inst✝¹ : DecidableEq I
+K : Type
+inst✝ : Field K
+A : Finset V
+p : I → Equiv.Perm V
+hcycle : ∀ (t : I) (i j : V), (p t).SameCycle i j
+hinj : Function.Injective fun t => Finset.image (⇑(p t)) A
+s : I
+yes : ∃ q, (∀ (i j : V), q.SameCycle i j) ∧ (∀ (i : ↥A), q ↑i = (p s) ↑i) ∧ ∀ (i : { i // i ∉ A }), q ↑i = (p s) ↑i
+⊢ 1 = if True then 1 else 0
+Submitted.lean:264:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:264:26: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:255:27: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [if_pos yes]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:320:6: error: Type mismatch
+  hpy
+has type
+  p.SameCycle i y
+but is expected to have type
+  p.SameCycle x y
+Try this:
+  [apply] exact Equiv.Perm.SameCycle.exists_nat_pow_eq hxy
+Submitted.lean:358:37: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Equiv.Perm.SameCycle.exists_nat_pow_eq: ∀ {α : Type ?u.5762} {f : Equiv.Perm α} {x y : α} [Finite α],
+  f.SameCycle x y → ∃ i, (f ^ i) x = y
+Equiv.Perm.SameCycle.exists_pow_eq'': ∀ {α : Type ?u.8024} {f : Equiv.Perm α} {x y : α} [Finite α],
+  f.SameCycle x y → ∃ i, 0 < i ∧ i ≤ orderOf f ∧ (f ^ i) x = y
+Equiv.Perm.SameCycle.exists_pow_eq: ∀ {α : Type ?u.9756} {x y : α} [inst : DecidableEq α] [inst_1 : Fintype α]
+  (f : Equiv.Perm α), f.SameCycle x y → ∃ i, 0 < i ∧ i ≤ (f.cycleOf x).support.card + 1 ∧ (f ^ i) x = y
+Equiv.Perm.SameCycle.exists_pow_eq': ∀ {α : Type ?u.22420} {f : Equiv.Perm α} {x y : α} [Finite α],
+  f.SameCycle x y → ∃ i < orderOf f, (f ^ i) x = y
+Equiv.Perm.SameCycle.exists_pow_eq_of_mem_support: ∀ {α : Type ?u.32373} {x y : α} {f : Equiv.Perm α}
+  [inst : DecidableEq α] [inst_1 : Fintype α],
+  f.SameCycle x y → x ∈ f.support → ∃ i < (f.cycleOf x).support.card, (f ^ i) x = y
+Submitted.lean:359:37: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Equiv.sumCompl.{u_9} {α : Type u_9} (p : α → Prop) [DecidablePred p] : { a // p a } ⊕ { a // ¬p a } ≃ α
+Equiv.sumCompl_symm_apply_of_pos.{u_9} {α : Type u_9} {p : α → Prop} [DecidablePred p] {a : α} (h : p a) :
+  (Equiv.sumCompl p).symm a = Sum.inl ⟨a, h⟩
+Equiv.sumCompl_symm_apply_of_neg.{u_9} {α : Type u_9} {p : α → Prop} [DecidablePred p] {a : α} (h : ¬p a) :
+  (Equiv.sumCompl p).symm a = Sum.inr ⟨a, h⟩
+Fintype.card_subtype_compl.{u_1} {α : Type u_1} [Fintype α] (p : α → Prop) [Fintype { x // p x }]
+  [Fintype { x // ¬p x }] : Fintype.card { x // ¬p x } = Fintype.card α - Fintype.card { x // p x }
+Finset.exists_max_image.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Finset.ssubset_iff_subset_ne.{u_1} {α : Type u_1} {s t : Finset α} : s ⊂ t ↔ s ⊆ t ∧ s ≠ t
+[exit 1]

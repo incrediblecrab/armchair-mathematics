@@ -1,0 +1,127 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:281:4: error: Type mismatch: After simplification, term
+  Eq.symm (hw fun x => 0).right
+ has type
+  b = (constantCoeff D).coeff 1
+but is expected to have type
+  b = 0
+Submitted.lean:302:50: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:339:12: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:337:13: error: unsolved goals
+F : Type
+inst✝ : Field F
+r m s d : ℕ
+z : Fin m → Fin r → Polynomial F
+D : MvPolynomial (Fin m) (Polynomial F)
+rule :
+  ∀ (q : MvPolynomial (Unit ⊕ Fin r) F),
+    Computes q (s + 2) →
+      q.totalDegree ≤ d + 1 →
+        (eval fun k => (aeval (Sum.elim (fun x => Polynomial.X) (z k))) q) D =
+          ∑ e, (aeval (Sum.elim (fun x => Polynomial.X) fun i => Polynomial.C (if e i = true then 1 else 0))) q
+mul0 : ∀ (u v : Polynomial F), (u * v).coeff 0 = u.coeff 0 * v.coeff 0
+tail0 : ∀ (u : Polynomial F), (u * Polynomial.X).coeff 0 = 0
+tail1 : ∀ (u : Polynomial F), (u * Polynomial.X).coeff 1 = u.coeff 0
+jet :
+  ∀ (Q : MvPolynomial (Fin m) (Polynomial F)),
+    ∃ a b w,
+      ∀ (v : Fin m → Polynomial F),
+        ((eval fun i => v i * Polynomial.X) Q).coeff 0 = a ∧
+          ((eval fun i => v i * Polynomial.X) Q).coeff 1 = b + ∑ i, w i * (v i).coeff 0
+a b : F
+w : Fin m → F
+hw :
+  ∀ (v : Fin m → Polynomial F),
+    ((eval fun i => v i * Polynomial.X) D).coeff 0 = a ∧
+      ((eval fun i => v i * Polynomial.X) D).coeff 1 = b + ∑ i, w i * (v i).coeff 0
+zeroCircuit : Computes 0 (s + 2)
+zeroDecode : (eval fun x => 0) D = 0
+hb : b = 0
+sub : (Fin r → Polynomial F) → Unit ⊕ Fin r → Polynomial F := fun v => Sum.elim (fun x => Polynomial.X) v
+renamed : ∀ (v : Fin r → Polynomial F) (p : MvPolynomial (Fin r) F), (aeval (sub v)) ((rename Sum.inr) p) = (aeval v) p
+scalar :
+  ∀ (v : Fin r → Polynomial F) (p : MvPolynomial (Fin r) F), ((aeval v) p).coeff 0 = (eval fun i => (v i).coeff 0) p
+p : MvPolynomial (Fin r) F
+hs : Computes p s
+hd : p.totalDegree ≤ d
+u : MvPolynomial (Unit ⊕ Fin r) F := (rename Sum.inr) p
+x : MvPolynomial (Unit ⊕ Fin r) F := X (Sum.inl ())
+q : MvPolynomial (Unit ⊕ Fin r) F := u * x
+hu : Computes u s
+hq : Computes q (s + 2)
+hdq : q.totalDegree ≤ d + 1
+scaled : ∀ (v : Fin r → Polynomial F), (aeval (sub v)) q = (aeval v) p * Polynomial.X
+bit : (Fin r → Bool) → Fin r → Polynomial F := fun e i => Polynomial.C (if e i = true then 1 else 0)
+H : (eval fun k => (aeval (z k)) p * Polynomial.X) D = ∑ x, (aeval (bit x)) p * Polynomial.X
+⊢ ∑ x, (eval fun i => (if x i = true then 1 else 0).coeff 0) p = ∑ e, (eval fun i => if e i = true then 1 else 0) p
+Submitted.lean:291:16: warning: This simp argument is unused:
+  mul0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Polynomial.algebraMap_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:305:42: warning: This simp argument is unused:
+  show s + 1 ≠ s by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [l', show ¬s + 1 < s by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

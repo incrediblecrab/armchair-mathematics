@@ -1,0 +1,119 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:251:47: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scaleX_mul, scaleX_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Polynomial.natDegree_le_iff_coeff_eq_zero.{u} {R : Type u} {n : ℕ} [Semiring R] {p : Polynomial R} :
+  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
+Polynomial.natDegree_sum_le.{w, u_1} {ι : Type w} (s : Finset ι) {S : Type u_1} [Semiring S] (f : ι → Polynomial S) :
+  (∑ i ∈ s, f i).natDegree ≤ Finset.fold max 0 (Polynomial.natDegree ∘ f) s
+Polynomial.natDegree_pow_le.{u} {R : Type u} [Semiring R] {p : Polynomial R} {n : ℕ} :
+  (p ^ n).natDegree ≤ n * p.natDegree
+Polynomial.natDegree_prod_le.{u, w} {R : Type u} {ι : Type w} (s : Finset ι) [CommSemiring R] (f : ι → Polynomial R) :
+  (∏ i ∈ s, f i).natDegree ≤ ∑ i ∈ s, (f i).natDegree
+Polynomial.eval_eq_sum_range.{u} {R : Type u} [Semiring R] {p : Polynomial R} (x : R) :
+  Polynomial.eval x p = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i * x ^ i
+Submitted.lean:265:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.sum_range_C_mul_X_pow_eq`
+Polynomial.coeff_mul.{u} {R : Type u} [Semiring R] (p q : Polynomial R) (n : ℕ) :
+  (p * q).coeff n = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, p.coeff x.1 * q.coeff x.2
+Polynomial.coeff_mul_X.{u} {R : Type u} [Semiring R] (p : Polynomial R) (n : ℕ) :
+  (p * Polynomial.X).coeff (n + 1) = p.coeff n
+Finset.Nat.sum_antidiagonal_eq_sum_range_succ.{u_2} {M : Type u_2} [AddCommMonoid M] (f : ℕ → ℕ → M) (n : ℕ) :
+  ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, f ij.1 ij.2 = ∑ k ∈ Finset.range n.succ, f k (n - k)
+MvPolynomial.aeval_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (aeval g) ((monomial d) r) = (algebraMap R S₁) r * d.prod fun i k => g i ^ k
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+MvPolynomial.sum_homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) :
+  ∑ i ∈ Finset.range (φ.totalDegree + 1), (homogeneousComponent i) φ = φ
+Submitted.lean:272:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_mul`
+MvPolynomial.homogeneousComponent_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R]
+  (φ : MvPolynomial σ R) : (homogeneousComponent 0) φ = C (φ.coeff 0)
+MvPolynomial.homogeneousComponent_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ)
+  (φ : MvPolynomial σ R) (h : φ.totalDegree < n) : (homogeneousComponent n) φ = 0
+Submitted.lean:275:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_map_le`
+MvPolynomial.coeff_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (a : R)
+  (p : MvPolynomial σ R) : (C a * p).coeff m = a * p.coeff m
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+LinearMap.exists_leftInverse_of_injective.{u_3, u_4, u_5} {K : Type u_3} {V : Type u_4} {V' : Type u_5} [DivisionRing K]
+  [AddCommGroup V] [AddCommGroup V'] [Module K V] [Module K V'] (f : V →ₗ[K] V') (hf_inj : f.ker = ⊥) :
+  ∃ g, g ∘ₗ f = LinearMap.id
+Submitted.lean:280:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.exists_leftInverse`
+LinearMap.exists_rightInverse_of_surjective.{u_1, u_2, u_3} {R : Type u_1} [Semiring R] {P : Type u_2} [AddCommMonoid P]
+  [Module R P] {M : Type u_3} [AddCommMonoid M] [Module R M] [Module.Projective R P] (f : M →ₗ[R] P)
+  (hf_surj : f.range = ⊤) : ∃ g, f ∘ₗ g = LinearMap.id
+Submitted.lean:282:7: error(lean.unknownIdentifier): Unknown constant `Module.Dual.exists_apply_eq_one`
+exists_dual_vector.{u, v} (𝕜 : Type v) [RCLike 𝕜] {E : Type u} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] (x : E)
+  (h : ‖x‖ ≠ 0) : ∃ g, ‖g‖ = 1 ∧ g x = ↑‖x‖
+Algebra.linearMap.{u, w} (R : Type u) (A : Type w) [CommSemiring R] [Semiring A] [Algebra R A] : R →ₗ[R] A
+FaithfulSMul.algebraMap_injective.{u_1, u_2} (R : Type u_1) (A : Type u_2) [CommSemiring R] [Semiring A] [Algebra R A]
+  [FaithfulSMul R A] : Function.Injective ⇑(algebraMap R A)
+Submitted.lean:292:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:308:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  φ (((map (algebraMap F E)) f).coeff d) = ∑ x ∈ I, φ (w x * ((map (algebraMap F E)) (q x)).coeff d)
+but is expected to have type
+  f.coeff d = ∑ c ∈ I, (q c * C (φ (w c))).coeff d
+Submitted.lean:313:7: error(lean.unknownIdentifier): Unknown identifier `LowSpan.Make`
+[exit 1]
