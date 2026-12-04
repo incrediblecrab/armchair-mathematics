@@ -1,0 +1,6 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Two lemmas compiled without `sorry`; no separate axiom audit was performed.
+
+- `hyperinvariant_of_compact_multiple_of_small_powers`: If \(B\) commutes with \(Q\), \(BQu\ne0\), \(BQ\) maps each closed ball centered at \(u\) into a set with compact closure, and \(\inf_n C^n\|Q^nu\|=0\) for every \(C>0\), then there is a nontrivial closed subspace invariant under **every** operator commuting with \(Q\).
+- `invariant_of_nonzero_spectral_value_in_compact_commutant`: If \(K\) is compact and commutes with \(T\), and \(c\in\sigma(K)\) satisfies \(c\ne0\) and \(K\ne cI\), then \(T\) has a nontrivial closed invariant subspace.
+
+The next formal step is to join the two cases for a nonzero compact \(K\) commuting with \(T\). When \(\sigma(K)=\{0\}\), the spectral radius formula gives \(C^n\|K^nu\|\to0\) for every \(C>0\); take \(Q=K\), \(B=I\), and \(Ku\ne0\) in the first lemma. This would settle the compact-commutant case, not `P`: an arbitrary \(T\) need not commute with a nonzero compact operator. The remaining gap is to produce a nonzero vector with proper closed orbit span for every such remaining \(T\), or one \(T\) for which every nonzero vector has dense linear orbit span.

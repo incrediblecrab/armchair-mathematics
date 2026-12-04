@@ -1,0 +1,91 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:886:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:886:43: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+HilbertBasis.repr.{u_1, u_2, u_3} {ι : Type u_1} {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (self : HilbertBasis ι 𝕜 E) : E ≃ₗᵢ[𝕜] ↥(lp (fun x => 𝕜) 2)
+memℓp_gen_iff: ∀ {α : Type ?u.39807} {E : α → Type ?u.39806} {p : ENNReal} [inst : (i : α) → NormedAddCommGroup (E i)],
+  0 < p.toReal → ∀ {f : (i : α) → E i}, Memℓp f p ↔ Summable fun i => ‖f i‖ ^ p.toReal
+lp.norm_rpow_eq_tsum: ∀ {α : Type ?u.242816} {E : α → Type ?u.242815} {p : ENNReal}
+  [inst : (i : α) → NormedAddCommGroup (E i)],
+  0 < p.toReal → ∀ (f : ↥(lp E p)), ‖f‖ ^ p.toReal = ∑' (i : α), ‖↑f i‖ ^ p.toReal
+Submitted.lean:908:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:909:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+HilbertBasis.mkOfOrthogonalEqBot: {ι : Type ?u.6} →
+  {𝕜 : Type ?u.5} →
+    [inst : RCLike 𝕜] →
+      {E : Type ?u.4} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : InnerProductSpace 𝕜 E] →
+            [CompleteSpace E] →
+              {v : ι → E} → Orthonormal 𝕜 v → (Submodule.span 𝕜 (Set.range v))ᗮ = ⊥ → HilbertBasis ι 𝕜 E
+HilbertBasis.ofRepr: {ι : Type ?u.15} →
+  {𝕜 : Type ?u.14} →
+    [inst : RCLike 𝕜] →
+      {E : Type ?u.13} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : InnerProductSpace 𝕜 E] → (E ≃ₗᵢ[𝕜] ↥(lp (fun x => 𝕜) 2)) → HilbertBasis ι 𝕜 E
+HilbertBasis.mk: {ι : Type ?u.24} →
+  {𝕜 : Type ?u.23} →
+    [inst : RCLike 𝕜] →
+      {E : Type ?u.22} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : InnerProductSpace 𝕜 E] →
+            [CompleteSpace E] →
+              {v : ι → E} →
+                Orthonormal 𝕜 v → ⊤ ≤ (Submodule.span 𝕜 (Set.range v)).topologicalClosure → HilbertBasis ι 𝕜 E
+fourierBasis: {T : ℝ} → [hT : Fact (0 < T)] → HilbertBasis ℤ ℂ ↥(MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle)
+OrthonormalBasis.toHilbertBasis: {ι : Type ?u.39} →
+  {𝕜 : Type ?u.38} →
+    [inst : RCLike 𝕜] →
+      {E : Type ?u.37} →
+        [inst_1 : NormedAddCommGroup E] →
+          [inst_2 : InnerProductSpace 𝕜 E] →
+            [CompleteSpace E] → [inst_4 : Fintype ι] → OrthonormalBasis ι 𝕜 E → HilbertBasis ι 𝕜 E
+UnitAddTorus.mFourierBasis: {d : Type ?u.46} →
+  [inst : Fintype d] → HilbertBasis (d → ℤ) ℂ ↥(MeasureTheory.Lp ℂ 2 MeasureTheory.volume)
+[exit 1]
