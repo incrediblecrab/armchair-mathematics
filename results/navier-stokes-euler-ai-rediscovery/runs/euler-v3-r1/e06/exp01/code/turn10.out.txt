@@ -1,0 +1,106 @@
+Submitted.lean:107:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:107:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:108:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:264:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:264:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:289:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:303:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:303:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:355:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:355:55: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:355:67: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:364:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:365:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:364:72: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:365:14: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:365:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:393:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..S, (f - g) x + h x ∂?m.550
+in the target expression
+  0 ≤ ∫ (q : ℝ) in 0..S, f q - g q + h q
+
+χ d : ℝ → ℝ
+S : ℝ
+hS : 0 < S
+hχ : ∀ q ∈ uIcc 0 S, HasDerivAt χ (d q) q
+cd : ContinuousOn d (uIcc 0 S)
+ha : χ 0 = 0
+hb : χ S = 0
+A : ℝ := ∫ (q : ℝ) in 0..S, χ q
+M : ℝ := S ^ 3 / 12
+m : ℝ → ℝ := fun q => S / 2 - q
+cm : ContinuousOn m (uIcc 0 S)
+hm : 0 < M
+hmd : ∫ (q : ℝ) in 0..S, m q * d q = A
+hmm : ∫ (q : ℝ) in 0..S, m q ^ 2 = M
+f : ℝ → ℝ := fun q => M ^ 2 * d q ^ 2
+g : ℝ → ℝ := fun q => 2 * M * A * (m q * d q)
+h : ℝ → ℝ := fun q => A ^ 2 * m q ^ 2
+cf : ContinuousOn f (uIcc 0 S)
+cg : ContinuousOn g (uIcc 0 S)
+ch : ContinuousOn h (uIcc 0 S)
+hn : 0 ≤ ∫ (q : ℝ) in 0..S, f q - g q + h q
+⊢ (∫ (q : ℝ) in 0..S, χ q) ^ 2 ≤ S ^ 3 / 12 * ∫ (q : ℝ) in 0..S, d q ^ 2
+[exit 1]
