@@ -301,3 +301,392 @@ theorem dyadic_deficit_budget (τ δ : ℕ → ℝ)
     nlinarith only [ih, hscale]
 
 end CirclePressure
+
+-- from e06/library/l00
+namespace VortexTube
+
+theorem log_strength_cost {z d : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hz : ∀ s ∈ uIcc a b, 0 < z s)
+    (hd : ContinuousOn d (uIcc a b))
+    (hline : ∀ s ∈ uIcc a b, HasDerivAt z (-(d s) * z s) s) :
+    (∫ s in a..b, d s) = Real.log (z a / z b) ∧
+      |Real.log (z a / z b)| ≤ ∫ s in a..b, |d s| := by
+  have hlog (s : ℝ) (hs : s ∈ uIcc a b) :
+      HasDerivAt (fun y => Real.log (z y)) (-(d s)) s := by
+    convert (hline s hs).log (hz s hs).ne' using 1 <;>
+      field_simp [(hz s hs).ne']
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt (a := a) (b := b)
+    (f := fun s => Real.log (z s)) (f' := fun s => -(d s))
+    hlog hd.neg.intervalIntegrable
+  rw [intervalIntegral.integral_neg] at he
+  have hid : (∫ s in a..b, d s) = Real.log (z a / z b) := by
+    rw [Real.log_div (hz a left_mem_uIcc).ne' (hz b right_mem_uIcc).ne']
+    linarith only [he]
+  refine ⟨hid, ?_⟩
+  rw [← hid, abs_le]
+  have h₁ : (∫ s in a..b, d s) ≤ ∫ s in a..b, |d s| :=
+    intervalIntegral.integral_mono_on hab hd.intervalIntegrable
+      hd.abs.intervalIntegrable (fun s _ => le_abs_self (d s))
+  have h₂ : (∫ s in a..b, -(d s)) ≤ ∫ s in a..b, |d s| :=
+    intervalIntegral.integral_mono_on hab hd.neg.intervalIntegrable
+      hd.abs.intervalIntegrable (fun s _ => neg_le_abs (d s))
+  rw [intervalIntegral.integral_neg] at h₂
+  exact ⟨by linarith only [h₂], h₁⟩
+
+theorem far_end_lower_bound {z d : ℝ → ℝ} {a b B M : ℝ} (hab : a ≤ b)
+    (hz : ∀ s ∈ uIcc a b, 0 < z s)
+    (hd : ContinuousOn d (uIcc a b))
+    (hline : ∀ s ∈ uIcc a b, HasDerivAt z (-(d s) * z s) s)
+    (hpeak : M ≤ z a) (hcost : (∫ s in a..b, |d s|) ≤ B) :
+    M / Real.exp B ≤ z b := by
+  have h := (le_abs_self (Real.log (z a / z b))).trans
+    ((log_strength_cost hab hz hd hline).2.trans hcost)
+  have he := Real.exp_le_exp.mpr h
+  rw [Real.exp_log (div_pos (hz a left_mem_uIcc) (hz b right_mem_uIcc))] at he
+  apply (div_le_iff₀ (Real.exp_pos B)).2
+  simpa only [mul_comm] using hpeak.trans ((div_le_iff₀ (hz b right_mem_uIcc)).1 he)
+
+theorem pulled_length_ratio {z₀ z₁ d : ℝ → ℝ} {L Ω B M : ℝ}
+    (hL : 0 ≤ L) (hΩ : 0 < Ω) (hM : 0 ≤ M)
+    (hc₀ : ContinuousOn z₀ (uIcc 0 L))
+    (hz₀ : ∀ q ∈ uIcc 0 L, 0 < z₀ q ∧ z₀ q ≤ Ω)
+    (hz₁ : ∀ q ∈ uIcc 0 L, 0 < z₁ q)
+    (hd : ContinuousOn d (uIcc 0 L))
+    (hline : ∀ q ∈ uIcc 0 L, HasDerivAt z₁ (-(d q) * z₁ q) q)
+    (hpeak : M ≤ z₁ 0)
+    (hcost : ∀ q ∈ Icc 0 L, (∫ s in 0..q, |d s|) ≤ B) :
+    M / (Ω * Real.exp B) * L ≤ ∫ q in 0..L, z₁ q / z₀ q := by
+  have hc₁ : ContinuousOn z₁ (uIcc 0 L) :=
+    fun q hq => (hline q hq).continuousAt.continuousWithinAt
+  have hc := hc₁.div hc₀ (fun q hq => (hz₀ q hq).1.ne')
+  have hp (q : ℝ) (hq : q ∈ Icc 0 L) : M / (Ω * Real.exp B) ≤ z₁ q / z₀ q := by
+    have hsub : uIcc 0 q ⊆ uIcc 0 L := by
+      rw [uIcc_of_le hq.1, uIcc_of_le hL]
+      exact Icc_subset_Icc le_rfl hq.2
+    have hq' := hsub right_mem_uIcc
+    have hend := far_end_lower_bound hq.1 (fun s hs => hz₁ s (hsub hs))
+      (hd.mono hsub) (fun s hs => hline s (hsub hs)) hpeak (hcost q hq)
+    apply (le_div_iff₀ (hz₀ q hq').1).2
+    calc
+      M / (Ω * Real.exp B) * z₀ q ≤ M / (Ω * Real.exp B) * Ω :=
+        mul_le_mul_of_nonneg_left (hz₀ q hq').2 (by positivity)
+      _ = M / Real.exp B := by field_simp
+      _ ≤ z₁ q := hend
+  have hi : (∫ _q in 0..L, M / (Ω * Real.exp B)) ≤ ∫ q in 0..L, z₁ q / z₀ q :=
+    intervalIntegral.integral_mono_on hL intervalIntegrable_const hc.intervalIntegrable hp
+  calc
+    M / (Ω * Real.exp B) * L = ∫ _q in 0..L, M / (Ω * Real.exp B) := by
+      simp [intervalIntegral.integral_const, smul_eq_mul] <;> ring
+    _ ≤ _ := hi
+
+abbrev X := EuclideanSpace ℝ (Fin 3)
+
+theorem line_integration_by_parts
+    {w ξ wq ξq : ℝ → X} {a b : ℝ}
+    (hw : ∀ q ∈ uIcc a b, HasDerivAt w (wq q) q)
+    (hξ : ∀ q ∈ uIcc a b, HasDerivAt ξ (ξq q) q)
+    (cw : ContinuousOn wq (uIcc a b))
+    (cξ : ContinuousOn ξq (uIcc a b)) :
+    (∫ q in a..b, Inner.inner ℝ (wq q) (ξ q)) =
+      Inner.inner ℝ (w b) (ξ b) - Inner.inner ℝ (w a) (ξ a) -
+        ∫ q in a..b, Inner.inner ℝ (w q) (ξq q) := by
+  have hwc : ContinuousOn w (uIcc a b) :=
+    fun q hq => (hw q hq).continuousAt.continuousWithinAt
+  have hξc : ContinuousOn ξ (uIcc a b) :=
+    fun q hq => (hξ q hq).continuousAt.continuousWithinAt
+  have hs : ContinuousOn (fun q => Inner.inner ℝ (wq q) (ξ q)) (uIcc a b) :=
+    cw.inner hξc
+  have hk : ContinuousOn (fun q => Inner.inner ℝ (w q) (ξq q)) (uIcc a b) :=
+    hwc.inner cξ
+  have hprod (q : ℝ) (hq : q ∈ uIcc a b) :
+      HasDerivAt (fun s => Inner.inner ℝ (w s) (ξ s))
+        (Inner.inner ℝ (wq q) (ξ q) + Inner.inner ℝ (w q) (ξq q)) q := by
+    simpa only [add_comm] using HasDerivAt.inner ℝ (hw q hq) (hξ q hq)
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (a := a) (b := b) hprod (hs.add hk).intervalIntegrable
+  rw [intervalIntegral.integral_add hs.intervalIntegrable hk.intervalIntegrable] at he
+  linarith only [he]
+
+theorem tangent_norm_rate {Y : ℝ → X} {w : X} {t : ℝ}
+    (hY : HasDerivAt Y w t) (hn : 0 < ‖Y t‖) :
+    HasDerivAt (fun s => ‖Y s‖) (Inner.inner ℝ (Y t) w / ‖Y t‖) t := by
+  have hd := hY.norm_sq.sqrt (pow_ne_zero 2 hn.ne')
+  simp only [Real.sqrt_sq, norm_nonneg] at hd
+  convert hd using 1
+  field_simp [hn.ne'] <;> ring
+
+theorem flux_length_balance {A : Type*} [MeasurableSpace A]
+    (ν : Measure A) [SFinite ν] {a b : ℝ} (hab : a ≤ b)
+    (L e k : A → ℝ → ℝ)
+    (ha : Integrable (fun y => L y a) ν)
+    (hb : Integrable (fun y => L y b) ν)
+    (hd : ∀ᵐ y ∂ν, ∀ t ∈ uIcc a b, HasDerivAt (L y) (e y t - k y t) t)
+    (hi : ∀ᵐ y ∂ν, IntervalIntegrable (fun t => e y t - k y t) volume a b)
+    (hp : Integrable (Function.uncurry (fun y t => e y t - k y t))
+      (ν.prod (volume.restrict (Ioc a b)))) :
+    (∫ y, L y b ∂ν) - (∫ y, L y a ∂ν) =
+      ∫ t in a..b, ∫ y, e y t - k y t ∂ν := by
+  rw [← integral_sub hb ha, intervalIntegral.integral_of_le hab]
+  calc
+    (∫ y, L y b - L y a ∂ν) =
+        ∫ y, (∫ t in Ioc a b, e y t - k y t) ∂ν := by
+      apply integral_congr_ae
+      filter_upwards [hd, hi] with y dy iy
+      rw [← intervalIntegral.integral_of_le hab]
+      exact (intervalIntegral.integral_eq_sub_of_hasDerivAt (dy) iy).symm
+    _ = _ := integral_integral_swap hp
+
+theorem doubling_time_budget {A : Type*} [MeasurableSpace A]
+    (ν : Measure A) [IsFiniteMeasure ν] {a b c ℓ Q : ℝ} (hab : a ≤ b)
+    (hc : 0 ≤ c) (hQ : 0 < Q) (L₀ L₁ : A → ℝ) (e k : A → ℝ → ℝ)
+    (h₀ : Integrable L₀ ν) (h₁ : Integrable L₁ ν)
+    (hbase : ∀ᵐ y ∂ν, ℓ ≤ L₀ y)
+    (hgain : ∀ᵐ y ∂ν, (1 + c) * L₀ y ≤ L₁ y)
+    (hbal : (∫ y, L₁ y ∂ν) - (∫ y, L₀ y ∂ν) =
+      ∫ t in a..b, ∫ y, e y t - k y t ∂ν)
+    (hi : IntervalIntegrable (fun t => ∫ y, e y t - k y t ∂ν) volume a b)
+    (hrate : ∀ t ∈ Icc a b, (∫ y, e y t - k y t ∂ν) ≤ Q) :
+    c * (ν.real univ * ℓ) / Q ≤ b - a := by
+  have hmass : ν.real univ * ℓ ≤ ∫ y, L₀ y ∂ν := by
+    simpa only [integral_const, smul_eq_mul] using
+      (integral_mono_ae (integrable_const ℓ) h₀ hbase)
+  have hg : (1 + c) * (∫ y, L₀ y ∂ν) ≤ ∫ y, L₁ y ∂ν := by
+    simpa only [integral_const_mul] using
+      (integral_mono_ae (h₀.const_mul (1 + c)) h₁ hgain)
+  have ht : (∫ t in a..b, ∫ y, e y t - k y t ∂ν) ≤ ∫ _t in a..b, Q :=
+    intervalIntegral.integral_mono_on hab hi intervalIntegrable_const hrate
+  rw [intervalIntegral.integral_const, smul_eq_mul] at ht
+  apply (div_le_iff₀ hQ).2
+  calc
+    c * (ν.real univ * ℓ) ≤ c * (∫ y, L₀ y ∂ν) :=
+      mul_le_mul_of_nonneg_left hmass hc
+    _ ≤ (∫ y, L₁ y ∂ν) - (∫ y, L₀ y ∂ν) := by linarith only [hg]
+    _ ≤ (b - a) * Q := hbal ▸ ht
+
+end VortexTube
+
+-- from e06/library/l01
+namespace VortexTube
+
+theorem centered_deriv (S q : ℝ) :
+    HasDerivAt (fun x : ℝ => S / 2 - x) (-1) q := by
+  convert (hasDerivAt_const q (S / 2)).sub (hasDerivAt_id q) using 1 <;>
+    first | rfl | norm_num [Pi.sub_def, id]
+
+theorem cutoff_moment {χ d : ℝ → ℝ} {S : ℝ}
+    (hχ : ∀ q ∈ uIcc 0 S, HasDerivAt χ (d q) q)
+    (cd : ContinuousOn d (uIcc 0 S)) (h₀ : χ 0 = 0) (hS : χ S = 0) :
+    (∫ q in 0..S, (S / 2 - q) * d q) = ∫ q in 0..S, χ q := by
+  have cχ : ContinuousOn χ (uIcc 0 S) :=
+    fun q hq => (hχ q hq).continuousAt.continuousWithinAt
+  have cm : ContinuousOn (fun q : ℝ => (S / 2 - q) * d q) (uIcc 0 S) :=
+    (continuousOn_const.sub continuousOn_id).mul cd
+  have hd (q : ℝ) (hq : q ∈ uIcc 0 S) :
+      HasDerivAt (fun x => (S / 2 - x) * χ x) ((S / 2 - q) * d q - χ q) q := by
+    convert (centered_deriv S q).mul (hχ q hq) using 1 <;> first | rfl | ring
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt hd (cm.sub cχ).intervalIntegrable
+  rw [intervalIntegral.integral_sub cm.intervalIntegrable cχ.intervalIntegrable] at he
+  simpa only [hS, h₀, mul_zero, sub_zero, sub_eq_zero] using he
+
+theorem centered_second_moment (S : ℝ) :
+    (∫ q in 0..S, (S / 2 - q) ^ 2) = S ^ 3 / 12 := by
+  have hd (q : ℝ) (_ : q ∈ uIcc 0 S) :
+      HasDerivAt (fun x : ℝ => (-1 / 3 : ℝ) * (S / 2 - x) ^ 3) ((S / 2 - q) ^ 2) q := by
+    convert ((centered_deriv S q).pow 3).const_mul (-1 / 3 : ℝ) using 1 <;>
+      first | rfl | (norm_num <;> ring)
+  have hc : Continuous (fun q : ℝ => (S / 2 - q) ^ 2) := by fun_prop
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable 0 S)]
+  ring
+
+theorem cutoff_efficiency {χ d : ℝ → ℝ} {S : ℝ} (hS : 0 < S)
+    (hχ : ∀ q ∈ uIcc 0 S, HasDerivAt χ (d q) q)
+    (cd : ContinuousOn d (uIcc 0 S)) (ha : χ 0 = 0) (hb : χ S = 0) :
+    (∫ q in 0..S, χ q) ^ 2 ≤ S ^ 3 / 12 * ∫ q in 0..S, (d q) ^ 2 := by
+  let A := ∫ q in 0..S, χ q
+  let M := S ^ 3 / 12
+  let m := fun q : ℝ => S / 2 - q
+  have cm : ContinuousOn m (uIcc 0 S) := continuousOn_const.sub continuousOn_id
+  have hm : 0 < M := by dsimp [M]; positivity
+  have hmd : (∫ q in 0..S, m q * d q) = A := cutoff_moment hχ cd ha hb
+  have hmm : (∫ q in 0..S, m q ^ 2) = M := centered_second_moment S
+  let f := fun q => M ^ 2 * d q ^ 2
+  let g := fun q => (2 * M * A) * (m q * d q)
+  let h := fun q => A ^ 2 * m q ^ 2
+  have cf : ContinuousOn f (uIcc 0 S) := continuousOn_const.mul (cd.pow 2)
+  have cg : ContinuousOn g (uIcc 0 S) := continuousOn_const.mul (cm.mul cd)
+  have ch : ContinuousOn h (uIcc 0 S) := continuousOn_const.mul (cm.pow 2)
+  have hn : 0 ≤ ∫ q in 0..S, (f q - g q) + h q := by
+    apply intervalIntegral.integral_nonneg hS.le
+    intro q _
+    dsimp [f, g, h]
+    nlinarith only [sq_nonneg (M * d q - A * m q)]
+  have iSub : IntervalIntegrable (fun q => f q - g q) volume 0 S :=
+    cf.intervalIntegrable.sub cg.intervalIntegrable
+  rw [intervalIntegral.integral_add iSub ch.intervalIntegrable,
+    intervalIntegral.integral_sub cf.intervalIntegrable cg.intervalIntegrable] at hn
+  dsimp only [f, g, h] at hn
+  simp only [intervalIntegral.integral_const_mul, hmd, hmm] at hn
+  change A ^ 2 ≤ M * ∫ q in 0..S, d q ^ 2
+  by_contra! hbad
+  nlinarith only [hn, mul_pos hm (sub_pos.mpr hbad)]
+
+end VortexTube
+
+-- from e06/library/l02
+namespace VortexTube
+
+theorem endpoint_displacement_cost {z d : ℝ → ℝ} {S h : ℝ}
+    (hS : 0 ≤ S) (hh : 0 ≤ h)
+    (hz : ∀ q ∈ uIcc 0 S, HasDerivAt z (d q) q)
+    (cd : ContinuousOn d (uIcc 0 S))
+    (hl : ∀ q ∈ Icc 0 S, h ≤ d q) :
+    h ^ 2 * S ^ 3 / 12 ≤ ∫ q in 0..S, z q ^ 2 := by
+  let m := fun q : ℝ => q - S / 2
+  let w := fun q : ℝ => q * (S - q)
+  let k := fun q : ℝ => z q - h * m q
+  let F := fun q => (h ^ 2 / 3) * m q ^ 3 - h * (w q * k q)
+  let g := fun q : ℝ =>
+    h ^ 2 * m q ^ 2 - h * ((S - 2 * q) * k q + w q * (d q - h))
+  have dm (q : ℝ) : HasDerivAt m 1 q := (hasDerivAt_id q).sub_const (S / 2)
+  have dw (q : ℝ) : HasDerivAt w (S - 2 * q) q := by
+    have dn : HasDerivAt (fun x : ℝ => S - x) (-1) q := by
+      convert (hasDerivAt_const q S).sub (hasDerivAt_id q) using 1 <;>
+        first | rfl | norm_num [Pi.sub_def, id]
+    convert (hasDerivAt_id q).mul dn using 1 <;>
+      first | rfl | (simp only [id_eq]; ring)
+  have hF (q : ℝ) (hq : q ∈ uIcc 0 S) : HasDerivAt F (g q) q := by
+    have dk : HasDerivAt k (d q - h) q := by
+      convert (hz q hq).sub ((dm q).const_mul h) using 1 <;> first | rfl | ring
+    convert (((dm q).pow 3).const_mul (h ^ 2 / 3)).sub
+      (((dw q).mul dk).const_mul h) using 1 <;>
+      first | rfl | (simp only [g, Nat.cast_ofNat, Nat.reduceSub]; ring)
+  have cz : ContinuousOn z (uIcc 0 S) :=
+    fun q hq => (hz q hq).continuousAt.continuousWithinAt
+  have cg : ContinuousOn g (uIcc 0 S) := by
+    dsimp [g, k, w, m]
+    fun_prop
+  have hi : (∫ q in 0..S, g q) ≤ ∫ q in 0..S, z q ^ 2 := by
+    apply intervalIntegral.integral_mono_on hS cg.intervalIntegrable
+      (cz.pow 2).intervalIntegrable
+    intro q hq
+    have hw := mul_nonneg (mul_nonneg hh (mul_nonneg hq.1 (sub_nonneg.mpr hq.2)))
+      (sub_nonneg.mpr (hl q hq))
+    dsimp [g, k, w, m]
+    nlinarith only [hw, sq_nonneg (z q - h * (q - S / 2))]
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hF cg.intervalIntegrable] at hi
+  calc
+    h ^ 2 * S ^ 3 / 12 = F S - F 0 := by dsimp [F, m, w, k]; ring
+    _ ≤ _ := hi
+
+theorem projected_time_action {w : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (cw : ContinuousOn w (uIcc a b)) :
+    (∫ t in a..b, w t) ^ 2 ≤ (b - a) * ∫ t in a..b, w t ^ 2 := by
+  let m := (∫ t in a..b, w t) / (b - a)
+  have cl : ContinuousOn (fun t => (2 * m) * w t) (uIcc a b) :=
+    continuousOn_const.mul cw
+  have cs : ContinuousOn (fun t => w t ^ 2) (uIcc a b) := cw.pow 2
+  have cr : ContinuousOn (fun t => w t ^ 2 + m ^ 2) (uIcc a b) :=
+    cs.add continuousOn_const
+  have hv : (∫ t in a..b, (2 * m) * w t) ≤ ∫ t in a..b, w t ^ 2 + m ^ 2 :=
+    intervalIntegral.integral_mono_on hab.le cl.intervalIntegrable cr.intervalIntegrable
+      (fun t _ => by nlinarith only [sq_nonneg (w t - m)])
+  rw [intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_add cs.intervalIntegrable intervalIntegrable_const,
+    intervalIntegral.integral_const, smul_eq_mul] at hv
+  have hm : (∫ t in a..b, w t) = (b - a) * m := by
+    dsimp [m]
+    field_simp [sub_ne_zero.mpr hab.ne'] <;> ring
+  rw [hm] at hv ⊢
+  nlinarith only [mul_le_mul_of_nonneg_left hv (sub_nonneg.mpr hab.le)]
+
+theorem tube_displacement_action {A : Type*} [MeasurableSpace A]
+    (μ : Measure A) [SFinite μ] (w : A → ℝ → ℝ) {a b E : ℝ} (hab : a < b)
+    (cw : ∀ᵐ y ∂μ, ContinuousOn (w y) (uIcc a b))
+    (iz : Integrable (fun y => (∫ t in a..b, w y t) ^ 2) μ)
+    (ia : Integrable (fun y => ∫ t in a..b, w y t ^ 2) μ)
+    (ip : Integrable (Function.uncurry (fun y t => w y t ^ 2))
+      (μ.prod (volume.restrict (Ioc a b))))
+    (it : IntervalIntegrable (fun t => ∫ y, w y t ^ 2 ∂μ) volume a b)
+    (hE : ∀ t ∈ Icc a b, (∫ y, w y t ^ 2 ∂μ) ≤ E) :
+    (∫ y, (∫ t in a..b, w y t) ^ 2 ∂μ) ≤ (b - a) ^ 2 * E := by
+  have hp : ∀ᵐ y ∂μ, (∫ t in a..b, w y t) ^ 2 ≤ (b - a) * ∫ t in a..b, w y t ^ 2 :=
+    cw.mono (fun y hy => projected_time_action hab hy)
+  have hi : (∫ y, (∫ t in a..b, w y t) ^ 2 ∂μ) ≤
+      (b - a) * ∫ y, (∫ t in a..b, w y t ^ 2) ∂μ := by
+    simpa only [integral_const_mul] using (integral_mono_ae iz (ia.const_mul (b - a)) hp)
+  have hs : (∫ y, (∫ t in a..b, w y t ^ 2) ∂μ) =
+      ∫ t in a..b, ∫ y, w y t ^ 2 ∂μ := by
+    simp only [intervalIntegral.integral_of_le hab.le]
+    exact integral_integral_swap ip
+  have he : (∫ t in a..b, ∫ y, w y t ^ 2 ∂μ) ≤ ∫ _t in a..b, E :=
+    intervalIntegral.integral_mono_on hab.le it intervalIntegrable_const hE
+  rw [intervalIntegral.integral_const, smul_eq_mul] at he
+  rw [hs] at hi
+  exact hi.trans (by nlinarith only [mul_le_mul_of_nonneg_left he (sub_nonneg.mpr hab.le)])
+
+theorem coherent_doubling_time {A : Type*} [MeasurableSpace A]
+    (ν : Measure A) (S Z : A → ℝ) {h E a b : ℝ} (hab : a ≤ b) (hE : 0 < E)
+    (iS : Integrable (fun y => S y ^ 3) ν) (iZ : Integrable Z ν)
+    (hline : ∀ᵐ y ∂ν, (h ^ 2 / 12) * S y ^ 3 ≤ Z y)
+    (haction : (∫ y, Z y ∂ν) ≤ (b - a) ^ 2 * E) :
+    Real.sqrt ((h ^ 2 / 12) * (∫ y, S y ^ 3 ∂ν) / E) ≤ b - a := by
+  have hi : (h ^ 2 / 12) * (∫ y, S y ^ 3 ∂ν) ≤ ∫ y, Z y ∂ν := by
+    simpa only [integral_const_mul] using
+      (integral_mono_ae (iS.const_mul (h ^ 2 / 12)) iZ hline)
+  calc
+    _ ≤ Real.sqrt ((b - a) ^ 2) := Real.sqrt_le_sqrt ((div_le_iff₀ hE).2 (hi.trans haction))
+    _ = _ := Real.sqrt_sq (sub_nonneg.mpr hab)
+
+theorem no_accumulation_of_unbounded_budget {τ g : ℕ → ℝ}
+    (hleg : ∀ n, g n ≤ τ (n + 1) - τ n)
+    (hbudget : ∀ B : ℝ, ∃ N, B < ∑ j ∈ Finset.range N, g j) :
+    ¬ ∃ T : ℝ, ∀ n, τ n ≤ T := by
+  have hs (N : ℕ) : (∑ j ∈ Finset.range N, g j) ≤ τ N - τ 0 := by
+    induction N with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_range_succ]
+      linarith only [ih, hleg n]
+  rintro ⟨T, hT⟩
+  obtain ⟨N, hN⟩ := hbudget (T - τ 0)
+  linarith only [hs N, hN, hT N]
+
+end VortexTube
+
+-- from e06/library/l03
+namespace VortexTube.AffineCore
+
+theorem material_acceleration {x y z ε : ℝ → ℝ} {c t : ℝ}
+    (he : 0 < ε t) (ht : HasDerivAt ε (-1) t)
+    (hx : HasDerivAt x ((-(x t / 2) - c * y t) / ε t) t)
+    (hy : HasDerivAt y ((c * x t - y t / 2) / ε t) t)
+    (hz : HasDerivAt z (z t / ε t) t) :
+    HasDerivAt (fun s => (-(x s / 2) - c * y s) / ε s)
+      (-((1 / 4 + c ^ 2) * x t) / ε t ^ 2) t ∧
+    HasDerivAt (fun s => (c * x s - y s / 2) / ε s)
+      (-((1 / 4 + c ^ 2) * y t) / ε t ^ 2) t ∧
+    HasDerivAt (fun s => z s / ε s) (2 * z t / ε t ^ 2) t := by
+  refine ⟨?_, ?_, ?_⟩
+  · convert (((hx.div_const 2).neg.sub (hy.const_mul c)).div ht he.ne') using 1 <;>
+      first | rfl | (simp only [Pi.sub_apply, Pi.neg_apply] <;> field_simp [he.ne'] <;> ring)
+  · convert (((hx.const_mul c).sub (hy.div_const 2)).div ht he.ne') using 1 <;>
+      first | rfl | (simp only [Pi.sub_apply] <;> field_simp [he.ne'] <;> ring)
+  · convert hz.div ht he.ne' using 1 <;> first | rfl | (field_simp [he.ne'] <;> ring)
+
+end VortexTube.AffineCore
+
+-- from e06/library/l04
+namespace VortexTube.CompactCore
+
+theorem fixed_flux_cap_budget (Φ : ℝ) {e : ℝ} (hΦ : 0 < Φ) (he : 0 < e) :
+    let Z := e * Real.sqrt e
+    Z / e ^ 2 = 1 / Real.sqrt e ∧
+    Φ * (Z / e - Z / (2 * e)) / (Φ * (Z / e ^ 2)) = e / 2 := by
+  dsimp only
+  constructor
+  · have hs := Real.sq_sqrt he.le
+    field_simp [he.ne', (Real.sqrt_pos.mpr he).ne'] <;>
+      nlinarith only [hs, congrArg (fun x : ℝ => e * x) hs]
+  · field_simp [hΦ.ne', he.ne', (Real.sqrt_pos.mpr he).ne'] <;> ring
+
+end VortexTube.CompactCore

@@ -1,0 +1,175 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:392:13: error: typeclass instance problem is stuck
+  Membership X ?m.595
+
+Note: Lean will not try to resolve this typeclass instance problem because the second type argument to `Membership` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:425:56: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:438:63: error: unsolved goals
+case e'_8
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+T r : ℝ
+hT : 0 < T
+hr : 0 < r
+q : X → ℝ → X
+y : ℝ → X
+cq : ∀ b ∈ Metric.closedBall 0 r, ContinuousOn (q b) (Icc 0 T)
+cy : ContinuousOn y (Icc 0 T)
+hq : ∀ b ∈ Metric.closedBall 0 r, ∀ t ∈ Ioo 0 T, HasDerivAt (q b) (v (q b t) t) t
+hy : ∀ t ∈ Ioo 0 T, HasDerivAt y (v (y t) t) t
+ballistic : ∀ b ∈ Metric.closedBall 0 r, q b 0 - y 0 + T • (u₀ (q b 0) - u₀ (y 0)) = b
+cend : ContinuousOn (fun b => q b T) (Metric.closedBall 0 r)
+hopen : IsOpen ((fun b => q b T) '' Metric.ball 0 r)
+avoid : ∀ b ∈ Metric.closedBall 0 r, q b T ≠ y T
+B : Set X := Metric.closedBall 0 r
+F : X → X := fun b => q b T
+D : X → X := fun b => F b - y T - b
+b : X
+hb : b ∈ B
+d : X := D b
+Z : ℝ → X := fun t => q b t - y t
+W : ℝ → X := fun t => v (q b t) t - v (y t) t
+G : ℝ → X := fun t => gradient (fun x => p x t) (q b t) - gradient (fun x => p x t) (y t)
+ell : X →L[ℝ] ℝ := (innerSL ℝ) d
+hbig : r ≤ 2 * ‖d‖
+hd : 0 < ‖d‖
+hb' : Z 0 + T • W 0 = b
+hvec : Z T - (Z 0 + T • W 0) = d
+hdisp : ell (Z T) - (ell (Z 0) + T * ell (W 0)) = ‖d‖ ^ 2
+A : ℝ := ‖d‖ ^ 2 / T ^ 2
+hA : A * T ^ 2 = ‖d‖ ^ 2
+f : ℝ → ℝ := fun t => ell (Z t) - ell (Z 0) - t * ell (W 0) - A * t ^ 2
+w : ℝ → ℝ := fun t => ell (W t) - ell (W 0) - 2 * A * t
+cf : ContinuousOn f (Icc 0 T)
+t : ℝ
+ht : t ∈ Ioo 0 T
+hz : HasDerivAt Z (W t) t
+hl : HasDerivAt (fun s => ell (Z s)) (ell (W t)) t
+⊢ (fun t => ell (Z t) - ell (Z 0) - t * ell (W 0) - t ^ 2 * A) =
+    ((fun x => -ell (Z 0) + ell (Z x)) - fun y => ell (W 0) * y) - fun y => A * y ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:460:65: error: unsolved goals
+case e'_8
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+T r : ℝ
+hT : 0 < T
+hr : 0 < r
+q : X → ℝ → X
+y : ℝ → X
+cq : ∀ b ∈ Metric.closedBall 0 r, ContinuousOn (q b) (Icc 0 T)
+cy : ContinuousOn y (Icc 0 T)
+hq : ∀ b ∈ Metric.closedBall 0 r, ∀ t ∈ Ioo 0 T, HasDerivAt (q b) (v (q b t) t) t
+hy : ∀ t ∈ Ioo 0 T, HasDerivAt y (v (y t) t) t
+ballistic : ∀ b ∈ Metric.closedBall 0 r, q b 0 - y 0 + T • (u₀ (q b 0) - u₀ (y 0)) = b
+cend : ContinuousOn (fun b => q b T) (Metric.closedBall 0 r)
+hopen : IsOpen ((fun b => q b T) '' Metric.ball 0 r)
+avoid : ∀ b ∈ Metric.closedBall 0 r, q b T ≠ y T
+B : Set X := Metric.closedBall 0 r
+F : X → X := fun b => q b T
+D : X → X := fun b => F b - y T - b
+b : X
+hb : b ∈ B
+d : X := D b
+Z : ℝ → X := fun t => q b t - y t
+W : ℝ → X := fun t => v (q b t) t - v (y t) t
+G : ℝ → X := fun t => gradient (fun x => p x t) (q b t) - gradient (fun x => p x t) (y t)
+ell : X →L[ℝ] ℝ := (innerSL ℝ) d
+hbig : r ≤ 2 * ‖d‖
+hd : 0 < ‖d‖
+hb' : Z 0 + T • W 0 = b
+hvec : Z T - (Z 0 + T • W 0) = d
+hdisp : ell (Z T) - (ell (Z 0) + T * ell (W 0)) = ‖d‖ ^ 2
+A : ℝ := ‖d‖ ^ 2 / T ^ 2
+hA : A * T ^ 2 = ‖d‖ ^ 2
+f : ℝ → ℝ := fun t => ell (Z t) - ell (Z 0) - t * ell (W 0) - A * t ^ 2
+w : ℝ → ℝ := fun t => ell (W t) - ell (W 0) - 2 * A * t
+cf : ContinuousOn f (Icc 0 T)
+df : ∀ t ∈ Ioo 0 T, HasDerivAt f (w t) t
+f0 : f 0 = 0
+fT : f T = 0
+s : ℝ
+hs' : s ∈ Ioo 0 T
+hsl : w s = (f T - f 0) / (T - 0)
+ws : w s = 0
+w0 : w 0 = 0
+cv : ∀ (z : ℝ → X), ContinuousOn z (Icc 0 T) → ContinuousOn (fun t => v (z t) t) (Icc 0 T)
+cw : ContinuousOn w (Icc 0 T)
+acc : ℝ → ℝ := fun t => ell (-G t) - 2 * A
+t : ℝ
+ht : t ∈ Ioo 0 s
+hi : t ∈ Ioo 0 T
+hw : HasDerivAt W (-G t) t
+hl : HasDerivAt (fun s => ell (W s)) (ell (-G t)) t
+⊢ (fun t => ell (W t) - ell (W 0) - A * t * 2) = (fun x => -ell (W 0) + ell (W x)) - fun y => A * y * 2
+[exit 1]

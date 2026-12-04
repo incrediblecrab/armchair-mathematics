@@ -673,3 +673,19 @@ theorem material_acceleration {x y z ε : ℝ → ℝ} {c t : ℝ}
   · convert hz.div ht he.ne' using 1 <;> first | rfl | (field_simp [he.ne'] <;> ring)
 
 end VortexTube.AffineCore
+
+-- from e06/library/l04
+namespace VortexTube.CompactCore
+
+theorem fixed_flux_cap_budget (Φ : ℝ) {e : ℝ} (hΦ : 0 < Φ) (he : 0 < e) :
+    let Z := e * Real.sqrt e
+    Z / e ^ 2 = 1 / Real.sqrt e ∧
+    Φ * (Z / e - Z / (2 * e)) / (Φ * (Z / e ^ 2)) = e / 2 := by
+  dsimp only
+  constructor
+  · have hs := Real.sq_sqrt he.le
+    field_simp [he.ne', (Real.sqrt_pos.mpr he).ne'] <;>
+      nlinarith only [hs, congrArg (fun x : ℝ => e * x) hs]
+  · field_simp [hΦ.ne', he.ne', (Real.sqrt_pos.mpr he).ne'] <;> ring
+
+end VortexTube.CompactCore
