@@ -1,0 +1,90 @@
+Submitted.lean:57:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:63:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:134:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:151:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:285:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:288:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hve
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:289:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hxa
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:310:21: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+Submitted.lean:396:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:395:2: error: Alternative `ind` has not been provided
+Submitted.lean:458:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz, hw0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:451:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, hm, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:451:48: warning: This simp argument is unused:
+  Ne.symm hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, Pi.single_apply, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:526:26: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] exact ContinuousLinearMap.adjoint_inner_left A w r
+Memℓp.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] (f : (i : α) → E i)
+  (p : ENNReal) : Prop
+memℓp_gen_iff.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) {f : (i : α) → E i} : Memℓp f p ↔ Summable fun i => ‖f i‖ ^ p.toReal
+lp.hasSum_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : HasSum (fun i => ‖↑f i‖ ^ p.toReal) (‖f‖ ^ p.toReal)
+lp.norm_apply_le_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : p ≠ 0) (f : ↥(lp E p)) (i : α) : ‖↑f i‖ ≤ ‖f‖
+lp.evalCLM.{u_1, u_3, u_4} (𝕜 : Type u_1) {α : Type u_3} (E : α → Type u_4) [(i : α) → NormedAddCommGroup (E i)]
+  [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)] (p : ENNReal) [Fact (1 ≤ p)] (i : α) :
+  ↥(lp E p) →L[𝕜] E i
+Summable.of_norm_bounded.{u_1, u_3} {ι : Type u_1} {E : Type u_3} [SeminormedAddCommGroup E] [CompleteSpace E]
+  {f : ι → E} {g : ι → ℝ} (hg : Summable g) (h : ∀ (i : ι), ‖f i‖ ≤ g i) : Summable f
+Summable.tsum_le_tsum_of_inj.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [AddCommMonoid α] [Preorder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [OrderClosedTopology α] {f : ι → α} {g : κ → α} (e : ι → κ)
+  (he : Function.Injective e) (hs : ∀ c ∉ Set.range e, 0 ≤ g c) (h : ∀ (i : ι), f i ≤ g (e i)) (hf : Summable f)
+  (hg : Summable g) : tsum f ≤ tsum g
+hasSum_geometric_of_lt_one {r : ℝ} (h₁ : 0 ≤ r) (h₂ : r < 1) : HasSum (fun n => r ^ n) (1 - r)⁻¹
+[exit 1]

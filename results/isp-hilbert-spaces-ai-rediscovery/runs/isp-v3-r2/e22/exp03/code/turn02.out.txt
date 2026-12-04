@@ -1,0 +1,111 @@
+Submitted.lean:57:35: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:63:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:134:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:151:33: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:285:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:288:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hve
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:289:59: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hxa
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:310:21: warning: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+Submitted.lean:396:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:395:2: error: Alternative `ind` has not been provided
+Submitted.lean:458:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz, hw0]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:451:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, hm, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:451:48: warning: This simp argument is unused:
+  Ne.symm hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lp.single_apply, Pi.single_apply, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:526:26: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] exact ContinuousLinearMap.adjoint_inner_left A w r
+Submitted.lean:592:0: warning: automatically included section variable(s) unused in theorem `Problem.PencilSeq.squares`:
+  [NormedSpace ℂ H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℂ H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:618:50: error: Application type mismatch: The argument
+  sq_nonneg ?m.147
+has type
+  @OfNat.ofNat ?m.141 0 (@Zero.toOfNat0 ?m.141 instMulZeroClassOfSemiring.toZero) ≤ ?m.147 ^ 2
+but is expected to have type
+  @OfNat.ofNat ?m.136 0 (@Zero.toOfNat0 ?m.136 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero) ≤ ?m.139
+in the application
+  abs_of_nonneg (sq_nonneg ?m.147)
+Submitted.lean:618:6: error: Type mismatch: After simplification, term
+  power_sq_bound T k (↑f (n + b))
+ has type
+  ‖(T ^ k) (↑f (n + b))‖ ^ 2 ≤ (‖T‖ ^ k) ^ 2 * ‖↑f (n + b)‖ ^ 2
+but is expected to have type
+  |‖(T ^ k) (↑f (n + b))‖ ^ 2| ≤ (‖T‖ ^ k) ^ 2 * ‖↑f (n + b)‖ ^ 2
+Submitted.lean:649:6: error(lean.unknownIdentifier): Unknown identifier `norm_tsum_le_of_le`
+ContinuousLinearMap.hasSum.{u_4, u_6, u_7, u_8, u_9} {ι : Type u_4} {R : Type u_6} {R₂ : Type u_7} {M : Type u_8}
+  {M₂ : Type u_9} [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂]
+  [TopologicalSpace M] [TopologicalSpace M₂] {σ : R →+* R₂} {L : SummationFilter ι} {f : ι → M} (φ : M →SL[σ] M₂)
+  {x : M} (hf : HasSum f x L) : HasSum (fun b => φ (f b)) (φ x) L
+ContinuousLinearMap.map_tsum.{u_4, u_6, u_7, u_8, u_9} {ι : Type u_4} {R : Type u_6} {R₂ : Type u_7} {M : Type u_8}
+  {M₂ : Type u_9} [Semiring R] [Semiring R₂] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R₂ M₂]
+  [TopologicalSpace M] [TopologicalSpace M₂] {σ : R →+* R₂} {L : SummationFilter ι} [T2Space M₂] [L.NeBot] {f : ι → M}
+  (φ : M →SL[σ] M₂) (hf : Summable f L) : φ (∑'[L] (z : ι), f z) = ∑'[L] (z : ι), φ (f z)
+Summable.tsum_eq_zero_add.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [T2Space G] {f : ℕ → G} (hf : Summable f) : ∑' (b : ℕ), f b = f 0 + ∑' (b : ℕ), f (b + 1)
+Summable.sum_add_tsum_nat_add.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [T2Space G] {f : ℕ → G} (k : ℕ) (h : Summable f) : ∑ i ∈ Finset.range k, f i + ∑' (i : ℕ), f (i + k) = ∑' (i : ℕ), f i
+lp.singleContinuousLinearMap.{u_1, u_3, u_4} (𝕜 : Type u_1) {α : Type u_3} (E : α → Type u_4) (p : ENNReal)
+  [(i : α) → NormedAddCommGroup (E i)] [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)]
+  [DecidableEq α] [Fact (1 ≤ p)] (i : α) : E i →L[𝕜] ↥(lp E p)
+LinearMap.mkContinuous.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_3} {F : Type u_4} [Ring 𝕜]
+  [Ring 𝕜₂] [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [Module 𝕜 E] [Module 𝕜₂ F] {σ : 𝕜 →+* 𝕜₂}
+  (f : E →ₛₗ[σ] F) (C : ℝ) (h : ∀ (x : E), ‖f x‖ ≤ C * ‖x‖) : E →SL[σ] F
+[exit 1]

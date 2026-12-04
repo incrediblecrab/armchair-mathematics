@@ -1,0 +1,136 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1079:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1080:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1093:7: error(lean.unknownIdentifier): Unknown constant `HasSum.prod_mul`
+Submitted.lean:1094:7: error(lean.unknownIdentifier): Unknown constant `HasSum.mul_prod`
+Summable.mul_of_nonneg.{u_2, u_3} {ι : Type u_2} {ι' : Type u_3} {f : ι → ℝ} {g : ι' → ℝ} (hf : Summable f)
+  (hg : Summable g) (hf' : 0 ≤ f) (hg' : 0 ≤ g) : Summable fun x => f x.1 * g x.2
+Submitted.lean:1096:7: error(lean.unknownIdentifier): Unknown constant `Summable.mul_prod`
+summable_prod_of_nonneg.{u_3, u_4} {α : Type u_3} {β : Type u_4} {f : α × β → ℝ} (hf : 0 ≤ f) :
+  Summable f ↔ (∀ (x : α), Summable fun y => f (x, y)) ∧ Summable fun x => ∑' (y : β), f (x, y)
+Summable.tsum_prod.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {f : β × γ → α} (h : Summable f) :
+  ∑' (p : β × γ), f p = ∑' (b : β) (c : γ), f (b, c)
+Summable.tsum_sigma.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} [AddCommGroup α] [UniformSpace α]
+  [IsUniformAddGroup α] [CompleteSpace α] [T0Space α] {γ : β → Type u_4} {f : (b : β) × γ b → α} (ha : Summable f) :
+  ∑' (p : (b : β) × γ b), f p = ∑' (b : β) (c : γ b), f ⟨b, c⟩
+hasSum_unique.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α] [Unique β] (f : β → α)
+  (L : SummationFilter β := SummationFilter.unconditional β) [L.LeAtTop] : HasSum f (f default) L
+hasSum_fintype.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α] [Fintype β] (f : β → α)
+  (L : SummationFilter β := SummationFilter.unconditional β) [L.LeAtTop] : HasSum f (∑ b, f b) L
+Submitted.lean:1102:7: error(lean.unknownIdentifier): Unknown identifier `tsum_unique`
+tsum_prod.{u_1, u_3, u_4} {ι : Type u_1} {α : Type u_3} [AddCommMonoid α] [CompleteLattice α] [CanonicallyOrderedAdd α]
+  [TopologicalSpace α] [SupConvergenceClass α] {ι' : Type u_4} [ContinuousAdd α] [T3Space α] {f : ι → ι' → α} :
+  ∑' (p : ι × ι'), f p.1 p.2 = ∑' (a : ι) (b : ι'), f a b
+Equiv.hasSum_iff.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α] [TopologicalSpace α]
+  {f : β → α} {a : α} (e : γ ≃ β) : HasSum (f ∘ ⇑e) a ↔ HasSum f a
+Function.Injective.summable_iff.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [AddCommMonoid α]
+  [TopologicalSpace α] {f : β → α} {g : γ → β} (hg : Function.Injective g) (hf : ∀ x ∉ Set.range g, f x = 0) :
+  Summable (f ∘ g) ↔ Summable f
+Summable.comp_injective.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [UniformSpace α] [AddCommGroup α]
+  [IsUniformAddGroup α] {f : β → α} [CompleteSpace α] {i : γ → β} (hf : Summable f) (hi : Function.Injective i) :
+  Summable (f ∘ i)
+Summable.tsum_le_tsum_of_inj.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {α : Type u_3} [AddCommMonoid α] [Preorder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [OrderClosedTopology α] {f : ι → α} {g : κ → α} (e : ι → κ)
+  (he : Function.Injective e) (hs : ∀ c ∉ Set.range e, 0 ≤ g c) (h : ∀ (i : ι), f i ≤ g (e i)) (hf : Summable f)
+  (hg : Summable g) : tsum f ≤ tsum g
+Submitted.lean:1108:7: error(lean.unknownIdentifier): Unknown identifier `tsum_le_tsum_of_inj`
+Submitted.lean:1109:7: error(lean.unknownIdentifier): Unknown constant `Summable.tsum_le_of_inj`
+HasSum.tsum_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α] {L : SummationFilter β}
+  {f : β → α} {a : α} [T2Space α] [L.NeBot] (ha : HasSum f a L) : ∑'[L] (b : β), f b = a
+hasSum_iff_tendsto_nat_of_nonneg {f : ℕ → ℝ} (hf : ∀ (i : ℕ), 0 ≤ f i) (r : ℝ) :
+  HasSum f r ↔ Tendsto (fun n => ∑ i ∈ Finset.range n, f i) atTop (𝓝 r)
+Submitted.lean:1112:7: error(lean.unknownIdentifier): Unknown constant `lp.norm_sq_eq_tsum`
+Submitted.lean:1113:7: error(lean.unknownIdentifier): Unknown constant `lp.norm_sq_eq_tsum'`
+lp.memℓp.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (f : ↥(lp E p)) : Memℓp (↑f) p
+lp.ext.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)] {f g : ↥(lp E p)}
+  (h : ↑f = ↑g) : f = g
+lp.coeFn_add.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (f g : ↥(lp E p)) : ↑(f + g) = ↑f + ↑g
+lp.coeFn_smul.{u_1, u_3, u_4} {𝕜 : Type u_1} {α : Type u_3} {E : α → Type u_4} {p : ENNReal}
+  [(i : α) → NormedAddCommGroup (E i)] [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)]
+  (c : 𝕜) (f : ↥(lp E p)) : ↑(c • f) = c • ↑f
+Submodule.orthogonalProjectionOnto.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E →L[𝕜] ↥K
+Submodule.starProjection.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] : E →L[𝕜] E
+Submodule.subtypeL.{u_1, u_2} {R : Type u_1} [Semiring R] {M : Type u_2} [TopologicalSpace M] [AddCommMonoid M]
+  [Module R M] (p : Submodule R M) : ↥p →L[R] M
+Submodule.topologicalClosure_minimal.{u, v} {R : Type u} {M : Type v} [Semiring R] [TopologicalSpace M]
+  [AddCommMonoid M] [Module R M] [ContinuousConstSMul R M] [ContinuousAdd M] (s : Submodule R M) {t : Submodule R M}
+  (h : s ≤ t) (ht : IsClosed ↑t) : s.topologicalClosure ≤ t
+ContinuousLinearMap.opNorm_le_bound.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F) {M : ℝ} (hMp : 0 ≤ M)
+  (hM : ∀ (x : E), ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M
+ContinuousLinearMap.opNorm_comp_le.{u_1, u_2, u_3, u_4, u_5, u_7} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3}
+  {E : Type u_4} {F : Type u_5} {G : Type u_7} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+  [SeminormedAddCommGroup G] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}
+  [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomIsometric σ₁₂] [RingHomIsometric σ₂₃] (h : F →SL[σ₂₃] G) (f : E →SL[σ₁₂] F) :
+  ‖h ∘SL f‖ ≤ ‖h‖ * ‖f‖
+[exit 1]

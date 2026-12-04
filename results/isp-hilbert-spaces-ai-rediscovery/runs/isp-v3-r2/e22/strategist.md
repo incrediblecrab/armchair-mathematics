@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Toward P: search for a rank-one limit of trace-class commutators. For nonscalar T, try to find fixed unit vectors u,v and finite-rank Bₙ such that Cₙ=[T,Bₙ] has trace norm at most 1, ‖(I−u⊗u*)Cₙ‖₁→0, and Re⟨u,Cₙv⟩≥δ>0.",
+    "why": "Every Cₙ annihilates polynomials in T under the trace pairing. A weak cluster point f of Cₙ*u is nonzero by the pin at v, and the trace-norm leakage bound gives ⟨f,p(T)u⟩=0 for every p. Thus the closed polynomial orbit of u is nontrivial and proper. Only one side of Cₙ needs to concentrate; no compactness of the Bₙ is required.",
+    "compute": "Formalize the certificate first. Calibrate it on T given by multiplication by t on L²[1,2]: take unit u supported on [7/4,2] and v on [1,5/4]. For B_N=Σ_{k<N} T^(−k−1)u ⊗ ((T*)^k v)*, the commutator telescopes to u⊗v* with trace-norm error at most (5/7)^N. Then test the fixed-u,v trace-norm feasibility problem on nonnormal finite sections, retaining the boundary terms of the full commutator.",
+    "progress_signal": "A Lean certificate and a geometric error bound give a positive result even for a connected-spectrum example without eigenvectors. The general step is finding pinned commutators for arbitrary nonscalar T; finite-section feasibility alone does not establish that."
+  },
+  {
+    "idea": "Toward not-P: construct a transitive subquotient of the ternary W rather than proving W itself transitive. It suffices to rule out one balanced split: a vector y with ⟨1,y⟩=‖y‖²=1/2 and ⟨1−y,W^k y⟩=0 for every k≥0.",
+    "why": "Such a y exists exactly when some closed invariant M has ‖P_M 1‖²=1/2: take y=P_M 1 in one direction and M=K_W(y) in the other. If no such M exists, a complete maximal invariant chain has adjacent members M<N straddling mass 1/2, by strong convergence of monotone projections. The induced operator on N/M has no nontrivial closed invariant subspace. It is infinite-dimensional: quasinilpotence excludes nonzero eigenvalues, and the normalized powers returning weakly to I descend to the quotient and exclude eigenvalue zero.",
+    "compute": "At head size d=3^m, compress W^k for 0≤k<2d to cylinder vectors. Check that the zero first tail moment and nonzero second tail moment isolate every signed matrix diagonal, with nonzero weights along it. Compute lower bounds for η_m = min_u max_{k<2d} |⟨1−u,W^k u⟩|/‖W^k‖, over head vectors with ⟨1,u⟩=1/2 and ‖u‖²≤1/2, starting at d=3,9.",
+    "progress_signal": "The extreme occupied diagonal of u and 1−u certifies η_m>0 at each fixed head. The decisive target is limsup η_m>0: the head projections of any balanced y converge in norm to y, so their normalized residuals would tend uniformly to zero. Fixed-head positivity alone is not a counterexample."
+  },
+  {
+    "idea": "Independent reduction: after scaling T to a strict contraction, replace invariant-subspace search by analytic factorization of the linear pencil zI−T. Seek two bounded analytic operator multipliers whose product is zI−T and whose multiplication operators on H²(H) are both bounded below and non-surjective.",
+    "why": "Evaluation E(f)=Σ Tⁿfₙ intertwines the shift with T and has kernel (zI−T)H²(H). A factorization gives a strictly intermediate closed shift-invariant range, hence a nontrivial invariant subspace in the quotient. Conversely, writing T in blocks [A B; 0 D] along an invariant subspace gives the explicit factors diag(I,zI−D) and [zI−A,−B; 0,I]. Thus this target is equivalent, not merely sufficient.",
+    "compute": "Prove the kernel identity directly on ℓ² sequences: for E(f)=0 the quotient coefficients are gₙ=Σ_{j≥0}Tʲfₙ₊₁₊ⱼ, with ‖g‖₂≤‖f‖₂/(1−‖T‖). Then formalize the intermediate-range correspondence and test the block factors on a scaled unilateral shift using its proper, nonreducing tail subspace.",
+    "progress_signal": "A Lean equivalence would isolate the missing theorem as existence of a proper analytic factorization for every strict contraction, without requiring Beurling–Lax theory or assuming a reducing subspace."
+  }
+]
