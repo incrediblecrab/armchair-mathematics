@@ -1,0 +1,147 @@
+Submitted.lean:181:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:175:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:175:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:194:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:208:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:194:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:208:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:375:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:434:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:434:10: error: Type mismatch: After simplification, term
+  AEStronglyMeasurable.const_smul (AEStronglyMeasurable.sub (hmj x hx) (hmj t ht)) (x - t)⁻¹
+ has type
+  @AEStronglyMeasurable ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.measurableSpace
+    measureSpace.toMeasurableSpace ((x - t)⁻¹ • (J j x - J j t)) volume
+but is expected to have type
+  @AEStronglyMeasurable ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.measurableSpace
+    measureSpace.toMeasurableSpace (fun v => (x - t)⁻¹ • (J j x v - J j t v)) volume
+Submitted.lean:436:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:463:6: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  hnh
+has type `(𝓝 t).sets.1 U` which does not have the necessary form.
+Submitted.lean:484:33: error: Tactic `assumption` failed
+
+case h_bound
+U : Set ℝ
+hU : IsOpen U
+k : ℕ
+J : ℕ → ℝ → ℝ → ℂ
+C : ℕ → ℝ
+hbase : ∀ t ∈ U, AEStronglyMeasurable (J 0 t) volume
+hder : ∀ j < k, ∀ t ∈ U, ∀ (v : ℝ), HasDerivAt (fun x => J j x v) (J (j + 1) t v) t
+hbound : ∀ j ≤ k, ∀ t ∈ U, ∀ (v : ℝ), ‖J j t v‖ ≤ C j * rexp (-v ^ 2)
+hm : ∀ j ≤ k, ∀ t ∈ U, AEStronglyMeasurable (J j t) volume
+W : ℕ → ℝ → ℝ := ⋯
+hg : Integrable (fun v => rexp (-v ^ 2)) volume
+hw : ∀ (j : ℕ), Integrable (W j) volume
+hi : ∀ j ≤ k, ∀ t ∈ U, Integrable (J j t) volume
+j : ℕ
+hj : j < k
+t : ℝ
+ht : t ∈ U
+hnh : U ∈ 𝓝 t
+r : ℝ
+hr : r > 0
+hball : Metric.ball t r ⊆ U
+hf : ∀ᶠ (x : ℝ) in 𝓝 t, AEStronglyMeasurable (J j x) volume
+hfi : Integrable (J j t) volume
+hfm : AEStronglyMeasurable (J (j + 1) t) volume
+hwi : Integrable (W (j + 1)) volume
+hb : ∀ᵐ (v : ℝ), ∀ x ∈ U, ‖J (j + 1) x v‖ ≤ W (j + 1) v
+hd : ∀ᵐ (v : ℝ), ∀ x ∈ U, HasDerivAt (fun u => J j u v) (J (j + 1) x v) x
+hbr : ∀ᵐ (v : ℝ), ∀ x ∈ Metric.ball t r, ‖J (j + 1) x v‖ ≤ W (j + 1) v
+hdr : ∀ᵐ (v : ℝ), ∀ x ∈ Metric.ball t r, HasDerivAt (fun u => J j u v) (J (j + 1) x v) x
+⊢ ∀ᵐ (a : ℝ), ∀ x ∈ {x | (fun x => AEStronglyMeasurable (J j x) volume) x}, ‖J (j + 1) x a‖ ≤ W (j + 1) a
+Submitted.lean:484:33: error: Tactic `assumption` failed
+
+case h_diff
+U : Set ℝ
+hU : IsOpen U
+k : ℕ
+J : ℕ → ℝ → ℝ → ℂ
+C : ℕ → ℝ
+hbase : ∀ t ∈ U, AEStronglyMeasurable (J 0 t) volume
+hder : ∀ j < k, ∀ t ∈ U, ∀ (v : ℝ), HasDerivAt (fun x => J j x v) (J (j + 1) t v) t
+hbound : ∀ j ≤ k, ∀ t ∈ U, ∀ (v : ℝ), ‖J j t v‖ ≤ C j * rexp (-v ^ 2)
+hm : ∀ j ≤ k, ∀ t ∈ U, AEStronglyMeasurable (J j t) volume
+W : ℕ → ℝ → ℝ := ⋯
+hg : Integrable (fun v => rexp (-v ^ 2)) volume
+hw : ∀ (j : ℕ), Integrable (W j) volume
+hi : ∀ j ≤ k, ∀ t ∈ U, Integrable (J j t) volume
+j : ℕ
+hj : j < k
+t : ℝ
+ht : t ∈ U
+hnh : U ∈ 𝓝 t
+r : ℝ
+hr : r > 0
+hball : Metric.ball t r ⊆ U
+hf : ∀ᶠ (x : ℝ) in 𝓝 t, AEStronglyMeasurable (J j x) volume
+hfi : Integrable (J j t) volume
+hfm : AEStronglyMeasurable (J (j + 1) t) volume
+hwi : Integrable (W (j + 1)) volume
+hb : ∀ᵐ (v : ℝ), ∀ x ∈ U, ‖J (j + 1) x v‖ ≤ W (j + 1) v
+hd : ∀ᵐ (v : ℝ), ∀ x ∈ U, HasDerivAt (fun u => J j u v) (J (j + 1) x v) x
+hbr : ∀ᵐ (v : ℝ), ∀ x ∈ Metric.ball t r, ‖J (j + 1) x v‖ ≤ W (j + 1) v
+hdr : ∀ᵐ (v : ℝ), ∀ x ∈ Metric.ball t r, HasDerivAt (fun u => J j u v) (J (j + 1) x v) x
+⊢ ∀ᵐ (a : ℝ),
+    ∀ x ∈ {x | (fun x => AEStronglyMeasurable (J j x) volume) x}, HasDerivAt (fun x => J j x a) (J (j + 1) x a) x
+Submitted.lean:494:8: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hU ht
+has type `(𝓝 t).sets.1 U` which does not have the necessary form.
+[exit 1]

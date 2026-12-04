@@ -1,0 +1,91 @@
+Submitted.lean:181:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:175:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:175:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:194:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:208:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:194:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:208:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:375:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:462:15: error: unsolved goals
+T ξ A B : ℝ
+hT : 0 < T
+hA : 0 ≤ A
+hgap : T ≤ (2 * |ξ|) ^ 4
+W P : ℕ → ℝ → ℂ
+hW : ∀ j ≤ 48, ∀ x ∈ Icc 1 2, HasDerivAt (W j) (W (j + 1) x) x
+hP : ∀ j ≤ 48, ∀ x ∈ Icc 1 2, HasDerivAt (P j) (P (j + 1) x) x
+hend : ∀ j < 48, W j 1 = 0 ∧ W j 2 = 0
+hWb : ∀ j ≤ 48, ∀ x ∈ Icc 1 2, ‖W j x‖ ≤ A
+hPb : ∀ j ≤ 48, ∀ x ∈ Icc 1 2, ‖P j x‖ ≤ B * T ^ 8
+a : ℂ := ↑ξ * I
+E : ℝ → ℂ := fun x => cexp (↑x * a)
+he : ∀ (x : ℝ), HasDerivAt E (E x * a) x
+he₁ : ∀ (x : ℝ), ‖E x‖ = 1
+ha : ‖a‖ = |ξ|
+f : ℕ → ℕ → ℝ → ℂ := fun i j x => W i x * P j x * E x
+L : ℕ → ℕ → ℂ := fun i j => ∫ (x : ℝ) in 1..2, f i j x
+h12 : 1 ≤ 2
+hint : ∀ (i j : ℕ), i ≤ 48 → j ≤ 48 → IntervalIntegrable (f i j) volume 1 2
+i j : ℕ
+hi : i ≤ 48
+hj : j ≤ 48
+hb : ∀ x ∈ Icc 1 2, ‖f i j x‖ ≤ A * (B * T ^ 8)
+⊢ ((2 - 1) * T ^ 8 = T ^ 8 ∨ B = 0) ∨ A = 0
+Submitted.lean:523:80: error: No goals to be solved
+Submitted.lean:437:37: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
