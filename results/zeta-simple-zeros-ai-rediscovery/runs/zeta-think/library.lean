@@ -379,3 +379,472 @@ theorem mesh_bound {M : ℕ} (K : Fin M → ℕ) :
     (Finset.sum_le_sum (s := Finset.univ) (fun (j : Fin M) _ => bin_bound (K j)))
 
 end GramModThree
+
+-- from e10/library/l00
+namespace OrderSelector
+
+open Filter Topology MeasureTheory
+open scoped ComplexConjugate
+
+noncomputable section
+
+def sharp (g : ℂ → ℂ) (z : ℂ) : ℂ := conj (g (conj z))
+
+def energy {ι : Type*} [Fintype ι] (f : ι → ℂ → ℂ) (z : ℂ) : ℂ :=
+  ∑ i, f i z * sharp (f i) z
+
+def A (F : ℂ → ℂ) (k : ℕ) : ℂ → ℂ :=
+  energy (fun j : Fin (k+1) => iteratedDeriv (j : ℕ) F)
+
+private theorem conj_tends (r : ℝ) :
+    Tendsto (starRingEnd ℂ) (𝓝 (r : ℂ)) (𝓝 (r : ℂ)) := by
+  simpa only [Complex.conj_ofReal] using Complex.continuous_conj.tendsto (r : ℂ)
+
+theorem analytic_sharp {g : ℂ → ℂ} {r : ℝ} (hg : AnalyticAt ℂ g (r : ℂ)) :
+    AnalyticAt ℂ (sharp g) (r : ℂ) := by
+  apply Complex.analyticAt_iff_eventually_differentiableAt.mpr
+  filter_upwards [(conj_tends r).eventually
+    (Complex.analyticAt_iff_eventually_differentiableAt.mp hg)] with z hz
+  change DifferentiableAt ℂ g (conj z) at hz
+  change DifferentiableAt ℂ (conj ∘ g ∘ conj) z
+  have H : DifferentiableAt ℂ (conj ∘ g ∘ conj) (conj (conj z)) := hz.conj_conj
+  rwa [show conj (conj z) = z by simp] at H
+
+private theorem analytic_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ → ℂ) {r : ℂ}
+    (hf : ∀ i, AnalyticAt ℂ (f i) r) :
+    AnalyticAt ℂ (fun z => ∑ i ∈ s, f i z) r := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp only [Finset.sum_empty]; exact analyticAt_const
+  | insert i s hi ih =>
+    simp only [Finset.sum_insert hi]
+    exact (hf i).add ih
+
+theorem energy_order {ι : Type*} [Fintype ι] {r : ℝ} {d : ℕ} (f b : ι → ℂ → ℂ)
+    (hb : ∀ i, AnalyticAt ℂ (b i) (r : ℂ))
+    (hfactor : ∀ i, f i =ᶠ[𝓝 (r : ℂ)] fun z => (z-r)^d * b i z)
+    (hnz : ∃ i, b i r ≠ 0) :
+    analyticOrderAt (energy f) (r : ℂ) = ((2*d : ℕ) : ℕ∞) := by
+  classical
+  have ha : AnalyticAt ℂ (energy b) (r : ℂ) :=
+    analytic_sum Finset.univ _ fun i => (hb i).mul (analytic_sharp (hb i))
+  obtain ⟨i₀, hi₀⟩ := hnz
+  have hp : 0 < ∑ i, ‖b i (r : ℂ)‖^2 :=
+    Finset.sum_pos' (fun i _ => sq_nonneg _) ⟨i₀, Finset.mem_univ _,
+      sq_pos_of_pos (norm_pos_iff.mpr hi₀)⟩
+  have hval : energy b (r : ℂ) = ((∑ i, ‖b i (r : ℂ)‖^2 : ℝ) : ℂ) := by
+    simp [energy, sharp, Complex.mul_conj, Complex.sq_norm]
+  have hu : energy b (r : ℂ) ≠ 0 := by rw [hval]; exact_mod_cast hp.ne'
+  have hall : ∀ᶠ z in 𝓝 (r : ℂ), ∀ i, f i z = (z-r)^d * b i z :=
+    Filter.eventually_all.mpr hfactor
+  have heq : energy f =ᶠ[𝓝 (r : ℂ)] fun z => (z-r)^(2*d) * energy b z := by
+    filter_upwards [hall, (conj_tends r).eventually hall] with z hz hw
+    unfold energy
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    unfold sharp
+    rw [hz i, hw i]
+    simp [two_mul, pow_add] <;> ring
+  have ht : AnalyticAt ℂ (fun z : ℂ => z-r) (r : ℂ) :=
+    analyticAt_id.sub analyticAt_const
+  have hf := (((ht.pow (2*d)).mul ha).congr heq.symm)
+  apply hf.analyticOrderAt_eq_natCast.mpr
+  refine ⟨energy b, ha, hu, ?_⟩
+  filter_upwards [heq] with z hz
+  exact hz
+
+theorem peel_one {r : ℂ} {g : ℂ → ℂ} (n : ℕ) (hg : AnalyticAt ℂ g r)
+    (hu : g r ≠ 0) :
+    ∃ b : ℂ → ℂ, AnalyticAt ℂ b r ∧ b r ≠ 0 ∧
+      deriv (fun z : ℂ => (z-r)^(n+1)*g z) =ᶠ[𝓝 r] fun z => (z-r)^n*b z := by
+  let b := fun z : ℂ => ((n : ℂ)+1)*g z + (z-r)*deriv g z
+  have ht : AnalyticAt ℂ (fun z : ℂ => z-r) r := analyticAt_id.sub analyticAt_const
+  have hc : AnalyticAt ℂ (fun _ : ℂ => (n : ℂ)+1) r := analyticAt_const
+  have hc0 : (n : ℂ)+1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+  refine ⟨b, (hc.mul hg).add (ht.mul hg.deriv), ?_, ?_⟩
+  · simpa [b] using mul_ne_zero hc0 hu
+  · filter_upwards [hg.eventually_analyticAt] with z hz
+    have hd : HasDerivAt (fun w : ℂ => w-r) 1 z := by
+      simpa using (hasDerivAt_id z).sub_const r
+    calc
+      _ = _ := ((hd.pow (n+1)).mul hz.differentiableAt.hasDerivAt).deriv
+      _ = _ := by simp [b, pow_succ]; ring
+
+private theorem jet_factor {F g : ℂ → ℂ} {r : ℂ} {m : ℕ}
+    (hg : AnalyticAt ℂ g r) (hu : g r ≠ 0)
+    (hF : F =ᶠ[𝓝 r] fun z => (z-r)^m*g z) (j : ℕ) (hj : j ≤ m) :
+    ∃ b : ℂ → ℂ, AnalyticAt ℂ b r ∧ b r ≠ 0 ∧
+      iteratedDeriv j F =ᶠ[𝓝 r] fun z => (z-r)^(m-j)*b z := by
+  induction j with
+  | zero => exact ⟨g, hg, hu, by simpa using hF⟩
+  | succ j ih =>
+    obtain ⟨b, hb, hb₀, he⟩ := ih (by omega)
+    rw [show m-j = (m-(j+1))+1 by omega] at he
+    obtain ⟨c, hc, hc₀, he'⟩ := peel_one (m-(j+1)) hb hb₀
+    exact ⟨c, hc, hc₀, by rw [iteratedDeriv_succ]; exact he.deriv.trans he'⟩
+
+private theorem jet_analytic {F : ℂ → ℂ} {r : ℂ} (hF : AnalyticAt ℂ F r) (j : ℕ) :
+    AnalyticAt ℂ (iteratedDeriv j F) r := by
+  induction j with
+  | zero => simpa using hF
+  | succ j ih => rw [iteratedDeriv_succ]; exact ih.deriv
+
+theorem order_A {F : ℂ → ℂ} {r : ℝ} {m : ℕ} (hF : AnalyticAt ℂ F (r : ℂ))
+    (hm : analyticOrderAt F (r : ℂ) = (m : ℕ∞)) (k : ℕ) :
+    analyticOrderAt (A F k) (r : ℂ) = ((2*(m-k) : ℕ) : ℕ∞) := by
+  classical
+  obtain ⟨g, hg, hu, hfg⟩ := hF.analyticOrderAt_eq_natCast.mp hm
+  simp only [smul_eq_mul] at hfg
+  have hw (i : Fin (k+1)) : ∃ b : ℂ → ℂ, AnalyticAt ℂ b (r : ℂ) ∧
+      (iteratedDeriv (i : ℕ) F =ᶠ[𝓝 (r : ℂ)] fun z => (z-r)^(m-k)*b z) ∧
+      ((i : ℕ) = min k m → b r ≠ 0) := by
+    let j : ℕ := i
+    have hjk : j ≤ k := Nat.le_of_lt_succ i.isLt
+    change ∃ b : ℂ → ℂ, AnalyticAt ℂ b (r : ℂ) ∧
+      (iteratedDeriv j F =ᶠ[𝓝 (r : ℂ)] fun z => (z-r)^(m-k)*b z) ∧
+      (j = min k m → b r ≠ 0)
+    by_cases hjm : j ≤ m
+    · obtain ⟨c, hc, hc₀, he⟩ := jet_factor hg hu hfg j hjm
+      have ht : AnalyticAt ℂ (fun z : ℂ => z-r) (r : ℂ) :=
+        analyticAt_id.sub analyticAt_const
+      refine ⟨fun z => (z-r)^(m-j-(m-k))*c z, (ht.pow _).mul hc, ?_, ?_⟩
+      · filter_upwards [he] with z hz
+        rw [hz, ← mul_assoc, ← pow_add, show m-k+(m-j-(m-k)) = m-j by omega]
+      · intro hj
+        have hzero : m-j-(m-k) = 0 := by omega
+        simpa [hzero] using hc₀
+    · refine ⟨iteratedDeriv j F, jet_analytic hF j, ?_, ?_⟩
+      · simp [show m-k = 0 by omega]
+      · intro hj; exfalso; omega
+  choose b hb he hu' using hw
+  let i₀ : Fin (k+1) := ⟨min k m, by omega⟩
+  exact energy_order _ b hb he ⟨i₀, hu' i₀ rfl⟩
+
+theorem selector {F : ℂ → ℂ} {r : ℝ} {m : ℕ} (hF : AnalyticAt ℂ F (r : ℂ))
+    (hm : analyticOrderAt F (r : ℂ) = (m : ℕ∞)) :
+    ((analyticOrderAt (A F 0) (r : ℂ)).toNat : ℤ) -
+      2*((analyticOrderAt (A F 1) (r : ℂ)).toNat : ℤ) +
+      ((analyticOrderAt (A F 2) (r : ℂ)).toNat : ℤ) =
+      if m = 1 then 2 else 0 := by
+  rw [order_A hF hm 0, order_A hF hm 1, order_A hF hm 2]
+  simp only [ENat.toNat_natCast]
+  split_ifs <;> omega
+
+end
+end OrderSelector
+
+-- from e10/library/l01
+namespace SelectorKernel
+
+open Filter Topology MeasureTheory
+
+noncomputable section
+
+def kernel (h x : ℝ) := Real.log (1 + h^2/x^2)
+
+def primitive (h x : ℝ) :=
+  x * Real.log (x^2+h^2) - 2*(x*Real.log x) + 2*h*Real.arctan (x/h)
+
+theorem log_split {h x : ℝ} (hh : 0 < h) (hx : x ≠ 0) :
+    kernel h x = Real.log (x^2+h^2) - 2*Real.log x := by
+  unfold kernel
+  rw [show 1+h^2/x^2 = (x^2+h^2)/x^2 by field_simp [hx]]
+  rw [Real.log_div (by positivity) (pow_ne_zero 2 hx), Real.log_pow]
+  norm_num
+
+theorem primitive_deriv {h x : ℝ} (hh : 0 < h) (hx : x ≠ 0) :
+    HasDerivAt (primitive h) (kernel h x) x := by
+  have hq : HasDerivAt (fun y : ℝ => y^2+h^2) (2*x) x := by
+    simpa using (hasDerivAt_pow 2 x).add_const (h^2)
+  have hq0 : x^2+h^2 ≠ 0 := by positivity
+  have ha := (Real.hasDerivAt_arctan (x/h)).comp x ((hasDerivAt_id x).div_const h)
+  have hd := (((hasDerivAt_id x).mul (hq.log hq0)).sub
+    (((hasDerivAt_id x).mul (Real.hasDerivAt_log hx)).const_mul 2)).add
+    (ha.const_mul (2*h))
+  rw [log_split hh hx]
+  convert hd using 1 <;> first | rfl | (dsimp; field_simp [hx, hh.ne', hq0] <;> ring)
+
+theorem kernel_bounds (h x : ℝ) : 0 ≤ kernel h x ∧ kernel h x ≤ h^2/x^2 := by
+  unfold kernel
+  have hq : 0 ≤ h^2/x^2 := div_nonneg (sq_nonneg _) (sq_nonneg _)
+  exact ⟨Real.log_nonneg (by linarith),
+    by simpa using Real.log_le_sub_one_of_pos (show 0 < 1+h^2/x^2 by linarith)⟩
+
+theorem continuous_primitive {h : ℝ} (hh : 0 < h) : Continuous (primitive h) := by
+  have hc : Continuous (fun x : ℝ => x^2+h^2) :=
+    (continuous_id.pow 2).add continuous_const
+  have hq : Continuous (fun x : ℝ => Real.log (x^2+h^2)) :=
+    hc.log (fun x => (add_pos_of_nonneg_of_pos (sq_nonneg x) (sq_pos_of_pos hh)).ne')
+  exact ((continuous_id.mul hq).sub (continuous_const.mul Real.continuous_mul_log)).add
+    (continuous_const.mul (Real.continuous_arctan.comp (continuous_id.div_const h)))
+
+theorem primitive_atTop {h : ℝ} (hh : 0 < h) :
+    Tendsto (primitive h) atTop (𝓝 (h*Real.pi)) := by
+  have hk : Tendsto (fun x : ℝ => x*kernel h x) atTop (𝓝 0) := by
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' (g := fun _ : ℝ => 0)
+      (h := fun x : ℝ => h^2/x) tendsto_const_nhds (tendsto_id.const_div_atTop _)
+    · filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+      exact mul_nonneg hx.le (kernel_bounds h x).1
+    · filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+      calc
+        _ ≤ x*(h^2/x^2) := mul_le_mul_of_nonneg_left (kernel_bounds h x).2 hx.le
+        _ = _ := by field_simp [hx.ne'] <;> ring
+  have ha : Tendsto (fun x : ℝ => Real.arctan (x/h)) atTop (𝓝 (Real.pi/2)) :=
+    (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp
+      (tendsto_id.atTop_div_const hh)
+  have he : primitive h =ᶠ[atTop] fun x : ℝ => x*kernel h x + 2*h*Real.arctan (x/h) := by
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+    rw [primitive, log_split hh hx.ne']
+    ring
+  have ht : Tendsto (fun x : ℝ => x*kernel h x + 2*h*Real.arctan (x/h)) atTop
+      (𝓝 (0+2*h*(Real.pi/2))) := hk.add (ha.const_mul (2*h))
+  rw [show 0+2*h*(Real.pi/2) = h*Real.pi by ring] at ht
+  exact ht.congr' he.symm
+
+theorem right_tail {h a : ℝ} (hh : 0 < h) (ha : 0 ≤ a) :
+    (∫ x in Ioi a, kernel h x) = h*Real.pi - primitive h a := by
+  apply integral_Ioi_of_hasDerivAt_of_nonneg (continuous_primitive hh).continuousWithinAt
+    (fun x hx => primitive_deriv hh ((ha.trans_lt hx).ne'))
+    (fun x _ => (kernel_bounds h x).1) (primitive_atTop hh)
+
+theorem reflected_tail (h a : ℝ) :
+    (∫ x in Iic (-a), kernel h x) = ∫ x in Ioi a, kernel h x := by
+  rw [integral_Iic_eq_integral_Iio, ← integral_indicator measurableSet_Iio,
+    ← integral_indicator measurableSet_Ioi]
+  calc
+    _ = ∫ x : ℝ, (Ioi a).indicator (kernel h) (-x) := by
+      apply integral_congr_ae
+      filter_upwards with x
+      by_cases hx : a < -x
+      · have hy : x < -a := by linarith
+        simp [Set.indicator, hx, hy, kernel]
+      · have hy : ¬ x < -a := by linarith
+        simp [Set.indicator, hx, hy]
+    _ = _ := integral_neg_eq_self _ _
+
+theorem half_integrals {h : ℝ} (hh : 0 < h) :
+    (∫ x in Ioi (0 : ℝ), kernel h x) = h*Real.pi ∧
+    (∫ x in Iic (0 : ℝ), kernel h x) = h*Real.pi := by
+  have hr : (∫ x in Ioi (0 : ℝ), kernel h x) = h*Real.pi := by
+    simpa [primitive] using right_tail hh (le_refl (0 : ℝ))
+  exact ⟨hr, by simpa using (reflected_tail h 0).trans hr⟩
+
+theorem integrable_kernel {h : ℝ} (hh : 0 < h) : Integrable (kernel h) := by
+  have hi {s : Set ℝ} (hs : (∫ x in s, kernel h x) = h*Real.pi) :
+      IntegrableOn (kernel h) s := by
+    by_contra hn
+    rw [integral_undef hn] at hs
+    exact (mul_pos hh Real.pi_pos).ne' hs.symm
+  obtain ⟨hr, hl⟩ := half_integrals hh
+  have H : IntegrableOn (kernel h) (Iic (0 : ℝ) ∪ (Iic (0 : ℝ))ᶜ) :=
+    (hi hl).union (by simpa only [compl_Iic] using hi hr)
+  simpa using H
+
+theorem scalar_integral {h : ℝ} (hh : 0 < h) :
+    (∫ x : ℝ, Real.log (1+h^2/x^2)) = 2*Real.pi*h := by
+  obtain ⟨hr, hl⟩ := half_integrals hh
+  have H := integral_add_compl (s := Iic (0 : ℝ)) measurableSet_Iic (integrable_kernel hh)
+  rw [compl_Iic, hr, hl] at H
+  change (∫ x : ℝ, kernel h x) = _
+  linarith
+
+theorem window_mass {a b h : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hh : 0 < h) :
+    (∫ x in Ioc (-b) a, kernel h x) = primitive h a + primitive h b := by
+  have H := integral_add_compl (s := Iic a) measurableSet_Iic (integrable_kernel hh)
+  rw [compl_Iic, right_tail hh ha] at H
+  have H' := H.trans (scalar_integral hh)
+  have hs : Ioc (-b) a = Iic a \ Iic (-b) := by
+    ext x
+    simp [and_comm]
+  have hba : Iic (-b) ⊆ Iic a := by
+    intro x hx
+    exact (show x ≤ -b from hx).trans (show -b ≤ a by linarith)
+  rw [hs, setIntegral_diff measurableSet_Iic (integrable_kernel hh).integrableOn hba,
+    reflected_tail h b, right_tail hh hb]
+  linarith only [H']
+
+end
+end SelectorKernel
+
+-- from e10/library/l02
+namespace EtaCrossings
+
+open Complex Set Filter Metric MeasureTheory
+open scoped Topology
+
+theorem divisor_nat_on_disk {f : ℂ → ℂ} {c z : ℂ} {R : ℝ}
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hcR : c ∈ closedBall c R)
+    (hc : f c ≠ 0) (hz : z ∈ closedBall c R) :
+    ∃ k : ℕ, MeromorphicOn.divisor f (closedBall c R) z = (k : ℤ) ∧
+      (f z = 0 → 1 ≤ k) := by
+  have hnt : analyticOrderAt f z ≠ ⊤ := by
+    intro ht
+    exact hc (hf.eqOn_zero_of_preconnected_of_eventuallyEq_zero
+      isPreconnected_closedBall hz (analyticOrderAt_eq_top.mp ht) hcR)
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, (k : ENat) = analyticOrderAt f z :=
+    WithTop.ne_top_iff_exists.mp hnt
+  refine ⟨k, ?_, ?_⟩
+  · rw [hf.meromorphicOn.divisor_apply hz, (hf z hz).meromorphicOrderAt_eq, ← hk]
+    rfl
+  · intro hzero
+    by_contra! hbad
+    have hk0 : k = 0 := by omega
+    have ha0 : analyticOrderAt f z = 0 := by simp [← hk, hk0]
+    exact (analyticOrderAt_eq_zero.mp ha0).elim (fun h => h (hf z hz)) (fun h => h hzero)
+
+theorem disk_crossing_bound {f : ℂ → ℂ} {c : ℂ} (t : ℝ)
+    (hf : AnalyticOnNhd ℂ f (closedBall c (7 / 4)))
+    (hcenter : 1 / 4 ≤ ‖f c‖)
+    (houter : ∀ z ∈ sphere c (7 / 4), ‖f z‖ ≤ 4 * (|t| + 4))
+    (S : Finset ℂ) (hS : ∀ z ∈ S, z ∈ closedBall c (3 / 2) ∧ f z = 0) :
+    (S.card : ℝ) * Real.log (7 / 6) ≤ Real.log (16 * (|t| + 4)) := by
+  classical
+  let R : ℝ := 7 / 4
+  let M : ℝ := 4 * (|t| + 4)
+  have hR : 0 ≤ R := by norm_num [R]
+  have ha := abs_of_nonneg hR
+  have hM : 1 ≤ M := by dsimp [M]; linarith [abs_nonneg t]
+  have hc : f c ≠ 0 := by
+    intro he
+    rw [he, norm_zero] at hcenter
+    norm_num at hcenter
+  have hcR : c ∈ closedBall c R := mem_closedBall_self hR
+  let D := MeromorphicOn.divisor f (closedBall c R)
+  let w := fun z : ℂ => (D z : ℝ) * Real.log (R * ‖c - z‖⁻¹)
+  have hfin := D.finiteSupport (isCompact_closedBall c R)
+  let F := hfin.toFinset
+  have hF (z : ℂ) : z ∈ F ↔ D z ≠ 0 := hfin.mem_toFinset
+  have hb (z : ℂ) (hz : z ∈ F) : z ∈ closedBall c R :=
+    D.supportWithinDomain ((hF z).mp hz)
+  have hd {z : ℂ} {a : ℝ} (hz : z ∈ closedBall c a) : ‖c - z‖ ≤ a := by
+    rw [← dist_eq_norm, dist_comm]
+    exact hz
+  have hratio {z : ℂ} (hz : z ≠ c) {L : ℝ} (h : L * ‖c-z‖ ≤ R) :
+      L ≤ R * ‖c-z‖⁻¹ := by
+    rw [← div_eq_mul_inv]
+    exact (le_div_iff₀ (norm_pos_iff.mpr (sub_ne_zero.mpr hz.symm))).mpr h
+  have hposz (z : ℂ) (hz : z ∈ S) : 1 ≤ D z := by
+    obtain ⟨hzi, hz0⟩ := hS z hz
+    have hzR : z ∈ closedBall c R :=
+      closedBall_subset_closedBall (by norm_num [R] : (3 / 2 : ℝ) ≤ R) hzi
+    obtain ⟨k, hk, hpos⟩ := divisor_nat_on_disk hf hcR hc hzR
+    change (1 : ℤ) ≤ MeromorphicOn.divisor f (closedBall c R) z
+    rw [hk]
+    exact_mod_cast hpos hz0
+  have hsub : S ⊆ F := by
+    intro z hz
+    exact (hF z).mpr (by have := hposz z hz; omega)
+  have hlow (z : ℂ) (hz : z ∈ S) : Real.log (7/6) ≤ w z := by
+    obtain ⟨hzi, hz0⟩ := hS z hz
+    have hne : z ≠ c := fun he => hc (he ▸ hz0)
+    have hr : 7/6 ≤ R * ‖c-z‖⁻¹ := hratio hne (by dsimp [R]; linarith [hd hzi])
+    have hl := Real.log_le_log (by norm_num : (0 : ℝ) < 7/6) hr
+    have h1 : (1 : ℝ) ≤ (D z : ℝ) := by exact_mod_cast hposz z hz
+    exact hl.trans (le_mul_of_one_le_left
+      ((Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 7/6)).trans hl) h1)
+  have hnon (z : ℂ) (hz : z ∈ F) : 0 ≤ w z := by
+    by_cases he : z = c
+    · simp [w, he]
+    obtain ⟨k, hk, _⟩ := divisor_nat_on_disk hf hcR hc (hb z hz)
+    have hD : 0 ≤ D z := by change 0 ≤ MeromorphicOn.divisor _ _ _; rw [hk]; positivity
+    exact mul_nonneg (by exact_mod_cast hD)
+      (Real.log_nonneg (hratio he (by simpa using hd (hb z hz))))
+  have hcount : (S.card : ℝ) * Real.log (7/6) ≤ ∑ᶠ z, w z := by
+    rw [finsum_eq_sum_of_support_subset w (s := F) (by
+      intro z hz
+      apply (hF z).mpr
+      intro he
+      exact hz (by simp [w, he]))]
+    calc
+      _ = ∑ z ∈ S, Real.log (7/6) := by simp [nsmul_eq_mul]
+      _ ≤ ∑ z ∈ S, w z := Finset.sum_le_sum hlow
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun z hz _ => hnon z hz)
+  have hf' : AnalyticOnNhd ℂ f (closedBall c |R|) := by rwa [ha]
+  have hj := hf'.circleAverage_log_norm (R := R) hc
+  rw [ha] at hj
+  change Real.circleAverage (fun z => Real.log ‖f z‖) c R =
+    (∑ᶠ z, w z) + Real.log ‖f c‖ at hj
+  have hi : CircleIntegrable (fun z => Real.log ‖f z‖) c R := by
+    apply MeromorphicOn.circleIntegrable_log_norm
+    rw [ha]
+    intro z hz
+    exact hf.meromorphicOn z (mem_sphere.mp hz).le
+  have hu : Real.circleAverage (fun z => Real.log ‖f z‖) c R ≤ Real.log M := by
+    rw [← Real.circleAverage_const (Real.log M) c R]
+    apply Real.circleAverage_mono hi (ContinuousOn.circleIntegrable hR continuousOn_const)
+    intro z hz
+    rw [ha] at hz
+    by_cases he : f z = 0
+    · simpa [he] using Real.log_nonneg hM
+    · exact Real.log_le_log (norm_pos_iff.mpr he) (houter z hz)
+  rw [hj] at hu
+  have hl := Real.log_le_log (by norm_num : (0 : ℝ) < 1 / 4) hcenter
+  calc
+    _ ≤ Real.log M - Real.log (1/4) := by linarith
+    _ = _ := by
+      rw [← Real.log_div (by linarith : M ≠ 0) (by norm_num)]
+      congr 1
+      dsimp [M]
+      ring
+
+theorem paired_term_bound {s : ℂ} (hs : 0 < s.re) {a b : ℝ}
+    (ha : 0 < a) (hab : a ≤ b) :
+    ‖(a : ℂ) ^ (-s) - (b : ℂ) ^ (-s)‖ ≤
+      ‖s‖ / s.re * (a ^ (-s.re) - b ^ (-s.re)) := by
+  have hxpos (x : ℝ) (hx : x ∈ uIcc a b) : 0 < x := by
+    rw [uIcc_of_le hab] at hx
+    exact ha.trans_le hx.1
+  have hns : -s ≠ 0 := by
+    intro h
+    have hh := congrArg Complex.re h
+    simp at hh
+    linarith
+  have hns' : -s - 1 ≠ 0 := by
+    intro h
+    have hh := congrArg Complex.re h
+    simp at hh
+    linarith
+  let g := fun x : ℝ => -s * (x : ℂ) ^ (-s - 1)
+  have hcont : ContinuousOn g (uIcc a b) := by
+    intro x hx
+    exact (continuousAt_const.mul
+      (hasDerivAt_ofReal_cpow_const (hxpos x hx).ne' hns').continuousAt).continuousWithinAt
+  have dC (x : ℝ) (hx : x ∈ uIcc a b) :
+      HasDerivAt (fun y : ℝ => (y : ℂ) ^ (-s)) (g x) x :=
+    hasDerivAt_ofReal_cpow_const (hxpos x hx).ne' hns
+  have dR (x : ℝ) (hx : x ∈ uIcc a b) :
+      HasDerivAt (fun y : ℝ => -(‖s‖ / s.re) * y ^ (-s.re)) ‖g x‖ x := by
+    have hn : ‖g x‖ = ‖s‖ * x ^ (-s.re - 1) := by
+      simp only [g, norm_mul, norm_neg, Complex.norm_cpow_eq_rpow_re_of_pos (hxpos x hx),
+        Complex.sub_re, Complex.neg_re, Complex.one_re]
+    rw [hn]
+    have hp : HasDerivAt (fun y : ℝ => y ^ (-s.re)) ((-s.re) * x ^ (-s.re - 1)) x :=
+      Real.hasDerivAt_rpow_const (Or.inl (hxpos x hx).ne')
+    convert hp.const_mul (-(‖s‖ / s.re)) using 1 <;> field_simp [hs.ne'] <;> ring
+  have hC := intervalIntegral.integral_eq_sub_of_hasDerivAt dC hcont.intervalIntegrable
+  have hR := intervalIntegral.integral_eq_sub_of_hasDerivAt dR hcont.norm.intervalIntegrable
+  calc
+    ‖(a : ℂ) ^ (-s) - (b : ℂ) ^ (-s)‖ = ‖(b : ℂ) ^ (-s) - (a : ℂ) ^ (-s)‖ :=
+      norm_sub_rev _ _
+    _ = ‖∫ x in a..b, g x‖ := by rw [hC]
+    _ ≤ ∫ x in a..b, ‖g x‖ := intervalIntegral.norm_integral_le_integral_norm hab
+    _ = _ := by rw [hR]; ring
+
+theorem paired_partial_bound {s : ℂ} (hs : 0 < s.re) (N : ℕ) :
+    (∑ j ∈ Finset.range N,
+      ‖((2 * (j : ℝ) + 1 : ℝ) : ℂ) ^ (-s) - ((2 * (j : ℝ) + 2 : ℝ) : ℂ) ^ (-s)‖) ≤
+      ‖s‖ / s.re * (1 - (2 * (N : ℝ) + 1) ^ (-s.re)) := by
+  induction N with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, Nat.cast_succ,
+      show 2 * ((n : ℝ) + 1) + 1 = 2 * (n : ℝ) + 3 by ring]
+    have hterm := paired_term_bound hs (a := 2 * (n : ℝ) + 1) (b := 2 * (n : ℝ) + 2)
+      (by positivity) (by linarith)
+    have htail : (2 * (n : ℝ) + 3) ^ (-s.re) ≤ (2 * (n : ℝ) + 2) ^ (-s.re) :=
+      Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (neg_nonpos.mpr hs.le)
+    have hm := mul_le_mul_of_nonneg_left htail (div_nonneg (norm_nonneg s) hs.le)
+    nlinarith only [ih, hterm, hm]
+
+end EtaCrossings
