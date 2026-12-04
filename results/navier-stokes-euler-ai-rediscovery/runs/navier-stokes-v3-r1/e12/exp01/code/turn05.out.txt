@@ -1,0 +1,111 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:260:8: warning: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
+    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],
+    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a
+instead of
+  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).
+exists_nat_pow_near.{u_3} {R : Type u_3} [Semiring R] [LinearOrder R] [IsStrictOrderedRing R] [Archimedean R]
+  [ExistsAddOfLE R] {x y : R} (hx : 1 ≤ x) (hy : 1 < y) : ∃ n, y ^ n ≤ x ∧ x < y ^ (n + 1)
+ENNReal.tsum_mul_left.{u_1} {α : Type u_1} {a : ℝ≥0∞} {f : α → ℝ≥0∞} : ∑' (i : α), a * f i = a * ∑' (i : α), f i
+MeasureTheory.ofReal_integral_eq_lintegral_ofReal.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α}
+  {f : α → ℝ} (hfi : Integrable f μ) (f_nn : 0 ≤ᵐ[μ] f) :
+  ENNReal.ofReal (∫ (x : α), f x ∂μ) = ∫⁻ (x : α), ENNReal.ofReal (f x) ∂μ
+MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {p q : ℝ}
+  (hpq : p.HolderConjugate q) {f g : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f) (hg_nonneg : 0 ≤ᵐ[μ] g)
+  (hf : MemLp f (ENNReal.ofReal p) μ) (hg : MemLp g (ENNReal.ofReal q) μ) :
+  ∫ (a : α), f a * g a ∂μ ≤ (∫ (a : α), f a ^ p ∂μ) ^ (1 / p) * (∫ (a : α), g a ^ q ∂μ) ^ (1 / q)
+MeasureTheory.MemLp.integrable_mul.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {p q : ℝ≥0∞} {f g : α → 𝕜} (hf : MemLp f p μ) (hg : MemLp g q μ) [p.HolderTriple q 1] :
+  Integrable (f * g) μ
+MeasureTheory.MemLp.mul.{u_1, u_2} {α : Type u_1} {x✝ : MeasurableSpace α} {𝕜 : Type u_2} [NormedRing 𝕜] {μ : Measure α}
+  {p q r : ℝ≥0∞} {f φ : α → 𝕜} (hφ : MemLp φ p μ) (hf : MemLp f q μ) [hpqr : p.HolderTriple q r] : MemLp (φ * f) r μ
+MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm.{u_1, u_2, u_3, u_4} {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  {G : Type u_4} {m : MeasurableSpace α} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+  {μ : Measure α} {f : α → E} {g : α → F} {p q r : ℝ≥0∞} (b : E → F → G) (c : NNReal)
+  (hb : Continuous (Function.uncurry b)) (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖b (f x) (g x)‖₊ ≤ c * ‖f x‖₊ * ‖g x‖₊) [hpqr : p.HolderTriple q r] :
+  eLpNorm (fun x => b (f x) (g x)) r μ ≤ ↑c * eLpNorm f p μ * eLpNorm g q μ
+Submitted.lean:278:7: error(lean.unknownIdentifier): Unknown identifier `eLpNorm_mul_le`
+Real.rpow_mul {x : ℝ} (hx : 0 ≤ x) (y z : ℝ) : x ^ (y * z) = (x ^ y) ^ z
+crossProduct.{u_1} {R : Type u_1} [CommRing R] : (Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R
+Matrix.det_fin_three.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R) :
+  A.det =
+    A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1 - A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +
+        A 0 2 * A 1 0 * A 2 1 -
+      A 0 2 * A 1 1 * A 2 0
+[exit 1]
