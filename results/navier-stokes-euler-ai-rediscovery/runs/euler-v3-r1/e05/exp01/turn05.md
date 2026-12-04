@@ -1,0 +1,30 @@
+```lean
+#check MeasureTheory.Measure.prod_restrict
+#check MeasureTheory.Measure.restrict_prod_eq_prod_restrict
+#check Continuous.integrableOn_compact
+#check ContinuousOn.integrableOn_compact
+#check ContinuousOn.integrableOn_Icc
+#check MeasureTheory.IntegrableOn.mono_set
+#check Set.Ioc_subset_Icc_self
+#check Set.prod_mono
+#check IsCompact.prod
+#check Continuous.intervalIntegral
+#check Continuous.integral_parametric_interval
+#check intervalIntegral.continuous_param
+#check intervalIntegral.continuous_primitive
+#check intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le
+#check hasDerivAt_integral_of_dominated_loc_of_deriv_le
+#check ContinuousMap.integral_apply
+#check integral_divergence_of_hasFDerivWithinAt_off_countable
+#check MeasureTheory.integral_divergence_of_hasFDerivWithinAt_off_countable
+#check MeasureTheory.integral_prod
+#check MeasureTheory.integral_sub
+#check MeasureTheory.setIntegral_mono_set
+#check intervalIntegral.integral_mono_interval
+#check intervalIntegral.integral_add_adjacent_intervals
+#check intervalIntegral.integral_neg
+#check ContinuousOn.comp
+#check ContinuousOn.fst
+#check ContinuousOn.snd
+#check Continuous.uncurry
+```

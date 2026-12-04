@@ -1,0 +1,166 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:406:23: error: `field_simp` made no progress on the goal
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:423:63: error: unsolved goals
+case e'_8
+u₀ : CircleCascade.X → CircleCascade.X
+v : CircleCascade.X → ℝ → CircleCascade.X
+p : CircleCascade.X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+x : ℝ → CircleCascade.X
+T : ℝ
+hT : 0 < T
+cx : ContinuousOn x (Icc 0 T)
+hx : ∀ t ∈ Ioo 0 T, HasDerivAt x (v (x t) t) t
+hp : ∀ t ∈ Ioo 0 T, CircleCascade.axial (x t) (-gradient (fun x => p x t) (x t)) = 0
+hg : CircleCascade.axial (x 0) (u₀ (x 0)) ≠ 0
+w : ℝ → CircleCascade.X := fun t => v (x t) t
+P' : ℝ → CircleCascade.X := fun t => gradient (fun x => p x t) (x t)
+G : ℝ := CircleCascade.axial (x 0) (u₀ (x 0))
+Q : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 ^ 2 + (x t).ofLp 1 ^ 2
+R : ℝ → ℝ := fun t => √(Q t)
+D : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 * (w t).ofLp 0 + (x t).ofLp 1 * (w t).ofLp 1
+U : ℝ → (fun x => ℝ) 0 := fun t => D t / R t
+hL : ∀ t ∈ Icc 0 T, CircleCascade.axial (x t) (w t) = G
+hQ : ∀ t ∈ Icc 0 T, 0 < Q t
+hR : ∀ t ∈ Icc 0 T, 0 < R t
+hR₂ : ∀ t ∈ Icc 0 T, R t ^ 2 = Q t
+cw : ContinuousOn w (Icc 0 T)
+cc :
+  ∀ {f : ℝ → CircleCascade.X}, ContinuousOn f (Icc 0 T) → ∀ (i : Fin 3), ContinuousOn (fun s => (f s).ofLp i) (Icc 0 T)
+cR : ContinuousOn R (Icc 0 T)
+cU : ContinuousOn U (Icc 0 T)
+coord :
+  ∀ {f : ℝ → CircleCascade.X} {b : CircleCascade.X} {t : ℝ},
+    HasDerivAt f b t → ∀ (i : Fin 3), HasDerivAt (fun s => (f s).ofLp i) (b.ofLp i) t
+dR : ∀ t ∈ Ioo 0 T, HasDerivAt R (U t) t
+B : ℝ → (fun x => ℝ) 0 :=
+  fun t => (w t).ofLp 0 ^ 2 + (w t).ofLp 1 ^ 2 - ((x t).ofLp 0 * (P' t).ofLp 0 + (x t).ofLp 1 * (P' t).ofLp 1)
+dD : ∀ t ∈ Ioo 0 T, HasDerivAt D (B t) t
+A : ℝ → (fun x => ℝ) 0 := fun t => (B t * R t - D t * U t) / R t ^ 2
+dU : ∀ t ∈ Ioo 0 T, HasDerivAt U (A t) t
+K : ℝ := (R T - R 0 - T * U 0) / T ^ 2
+hK : K * T ^ 2 = R T - R 0 - T * U 0
+F : ℝ → ℝ := fun t => R t - K * t ^ 2
+J : ℝ → (fun x => ℝ) 0 := fun t => U t - 2 * K * t
+cF : ContinuousOn F (Icc 0 T)
+t : ℝ
+ht : t ∈ Ioo 0 T
+⊢ (fun t => R t - K * t ^ 2) = R - fun y => K * y ^ 2
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:432:71: error: unsolved goals
+case e'_8
+u₀ : CircleCascade.X → CircleCascade.X
+v : CircleCascade.X → ℝ → CircleCascade.X
+p : CircleCascade.X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+x : ℝ → CircleCascade.X
+T : ℝ
+hT : 0 < T
+cx : ContinuousOn x (Icc 0 T)
+hx : ∀ t ∈ Ioo 0 T, HasDerivAt x (v (x t) t) t
+hp : ∀ t ∈ Ioo 0 T, CircleCascade.axial (x t) (-gradient (fun x => p x t) (x t)) = 0
+hg : CircleCascade.axial (x 0) (u₀ (x 0)) ≠ 0
+w : ℝ → CircleCascade.X := fun t => v (x t) t
+P' : ℝ → CircleCascade.X := fun t => gradient (fun x => p x t) (x t)
+G : ℝ := CircleCascade.axial (x 0) (u₀ (x 0))
+Q : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 ^ 2 + (x t).ofLp 1 ^ 2
+R : ℝ → ℝ := fun t => √(Q t)
+D : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 * (w t).ofLp 0 + (x t).ofLp 1 * (w t).ofLp 1
+U : ℝ → (fun x => ℝ) 0 := fun t => D t / R t
+hL : ∀ t ∈ Icc 0 T, CircleCascade.axial (x t) (w t) = G
+hQ : ∀ t ∈ Icc 0 T, 0 < Q t
+hR : ∀ t ∈ Icc 0 T, 0 < R t
+hR₂ : ∀ t ∈ Icc 0 T, R t ^ 2 = Q t
+cw : ContinuousOn w (Icc 0 T)
+cc :
+  ∀ {f : ℝ → CircleCascade.X}, ContinuousOn f (Icc 0 T) → ∀ (i : Fin 3), ContinuousOn (fun s => (f s).ofLp i) (Icc 0 T)
+cR : ContinuousOn R (Icc 0 T)
+cU : ContinuousOn U (Icc 0 T)
+coord :
+  ∀ {f : ℝ → CircleCascade.X} {b : CircleCascade.X} {t : ℝ},
+    HasDerivAt f b t → ∀ (i : Fin 3), HasDerivAt (fun s => (f s).ofLp i) (b.ofLp i) t
+dR : ∀ t ∈ Ioo 0 T, HasDerivAt R (U t) t
+B : ℝ → (fun x => ℝ) 0 :=
+  fun t => (w t).ofLp 0 ^ 2 + (w t).ofLp 1 ^ 2 - ((x t).ofLp 0 * (P' t).ofLp 0 + (x t).ofLp 1 * (P' t).ofLp 1)
+dD : ∀ t ∈ Ioo 0 T, HasDerivAt D (B t) t
+A : ℝ → (fun x => ℝ) 0 := fun t => (B t * R t - D t * U t) / R t ^ 2
+dU : ∀ t ∈ Ioo 0 T, HasDerivAt U (A t) t
+K : ℝ := (R T - R 0 - T * U 0) / T ^ 2
+hK : K * T ^ 2 = R T - R 0 - T * U 0
+F : ℝ → ℝ := fun t => R t - K * t ^ 2
+J : ℝ → (fun x => ℝ) 0 := fun t => U t - 2 * K * t
+cF : ContinuousOn F (Icc 0 T)
+dF : ∀ t ∈ Ioo 0 T, HasDerivAt F (J t) t
+s : ℝ
+hst : s ∈ Ioo 0 T
+hsl : J s = (F T - F 0) / (T - 0)
+he : J s = J 0
+cJ : ContinuousOn J (Icc 0 T)
+t : ℝ
+ht : t ∈ Ioo 0 s
+⊢ (fun t => U t - K * t * 2) = U - fun y => K * y * 2
+[exit 1]

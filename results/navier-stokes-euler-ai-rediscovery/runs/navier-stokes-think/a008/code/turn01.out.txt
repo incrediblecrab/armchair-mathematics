@@ -1,0 +1,129 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:241:4: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun y => χ y * (χ y * ⟪u y, w y⟫)`
+
+Issues:
+  No theorems found for `Inner.inner` in order to prove `ContDiff ℝ ∞ fun x3x4 => ⟪x3x4.1, x3x4.2⟫`
+  No theorems found for `Inner.inner` in order to prove `ContDiff ℝ ∞ fun x => ⟪u x, w x⟫`
+Submitted.lean:256:8: error: Type mismatch: After simplification, term
+  HasDerivAt.add (hasDerivAt_const 0 x) (HasDerivAt.smul_const (hasDerivAt_id 0) d)
+ has type
+  HasDerivAt ((fun x_1 => x) + fun y => y • d) d 0
+but is expected to have type
+  HasDerivAt (fun x => x • d) d 0
+Submitted.lean:276:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fderiv ℝ F x) d
+in the target expression
+  (fun a =>
+        χ a ^ 2 * ⟪u a, (fderiv ℝ (fun y => (fderiv ℝ u y) d) a) d⟫ + ‖(fderiv ℝ (fun y => χ y • u y) a) d‖ ^ 2 -
+          (fderiv ℝ χ a) d ^ 2 * ‖u a‖ ^ 2)
+      x =
+    (fun a => (fderiv ℝ F a) d) x
+
+u : V₃ → V₃
+χ : V₃ → ℝ
+d : V₃
+hu : ContDiff ℝ ∞ u
+hχ : ContDiff ℝ ∞ χ
+hk : HasCompactSupport χ
+w : V₃ → V₃ := fun y => (fderiv ℝ u y) d
+hDu : ContDiff ℝ ∞ (fderiv ℝ u)
+hw : ContDiff ℝ ∞ w
+F : V₃ → ℝ := fun y => χ y * (χ y * ⟪u y, w y⟫)
+hF : ContDiff ℝ ∞ F
+hK : HasCompactSupport F
+x : V₃
+hc : HasDerivAt (fun s => x + s • d) d 0
+line :
+  ∀ {W : Type} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] {g : V₃ → W},
+    DifferentiableAt ℝ g x → HasDerivAt (fun s => g (x + s • d)) ((fderiv ℝ g x) d) 0
+lu : HasDerivAt (fun s => u (x + s • d)) ((fderiv ℝ u x) d) 0
+lw : HasDerivAt (fun s => w (x + s • d)) ((fderiv ℝ w x) d) 0
+lχ : HasDerivAt (fun s => χ (x + s • d)) ((fderiv ℝ χ x) d) 0
+li : HasDerivAt (fun s => ⟪u (x + s • d), w (x + s • d)⟫) (⟪u x, (fderiv ℝ w x) d⟫ + ⟪w x, w x⟫) 0
+hχu : ContDiff ℝ ∞ fun y => χ y • u y
+eF :
+  (fderiv ℝ χ x) d * (χ x * ⟪u x, w x⟫) +
+      χ x * ((fderiv ℝ χ x) d * ⟪u x, w x⟫ + χ x * (⟪u x, (fderiv ℝ w x) d⟫ + ⟪w x, w x⟫)) =
+    (fderiv ℝ F x) d
+eu : χ x • (fderiv ℝ u x) d + (fderiv ℝ χ x) d • u x = (fderiv ℝ (fun y => χ y • u y) x) d
+⊢ (fun a =>
+        χ a ^ 2 * ⟪u a, (fderiv ℝ (fun y => (fderiv ℝ u y) d) a) d⟫ + ‖(fderiv ℝ (fun y => χ y • u y) a) d‖ ^ 2 -
+          (fderiv ℝ χ a) d ^ 2 * ‖u a‖ ^ 2)
+      x =
+    (fun a => (fderiv ℝ F a) d) x
+Submitted.lean:226:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]
