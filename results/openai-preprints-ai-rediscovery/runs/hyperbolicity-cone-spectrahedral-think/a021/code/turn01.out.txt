@@ -1,0 +1,93 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:865:40: error: unexpected identifier; expected ':=', 'where' or '|'
+Submitted.lean:875:30: error: unexpected identifier; expected ')', ',' or ':'
+Submitted.lean:924:42: error: unexpected identifier; expected ')', ',' or ':'
+Submitted.lean:924:12: error: Type mismatch
+  x m i * ⟪(B i) (v m), (B i) (v n)⟫
+has type
+  ℝ
+but is expected to have type
+  Prop
+Submitted.lean:924:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (Sort ?u.202)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:913:74: error: unsolved goals
+case contact
+ι : Type u_1
+inst✝⁵ : Fintype ι
+f : (ι → ℝ) → ℝ
+x d : ℕ → ι → ℝ
+hunique : ∀ (n : ℕ) (a : ι → ℝ), (∀ (y : ι → ℝ), f y ≤ ∑ i, y i * a i) → f (x n) = ∑ i, x n i * a i → a = d n
+hdist : Function.Injective fun n => f (x n)
+c : ℝ
+hc : c < 1
+hgap : ∀ (m n : ℕ), m < n → ∑ i, |x m i - x n i| * (√(d m i) * √(d n i)) ≤ c * |f (x m) - f (x n)|
+E : Type u_2
+F : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : ProperSpace E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : InnerProductSpace ℝ F
+B : ι → E →ₗ[ℝ] F
+hl : ∀ (y : ι → ℝ) (u : E), f y * ‖u‖ ^ 2 ≤ ∑ i, y i * ‖(B i) u‖ ^ 2
+v : ℕ → E
+hv : ∀ (n : ℕ), ‖v n‖ = 1
+he : ∀ (n : ℕ), f (x n) = ∑ i, x n i * ‖(B i) (v n)‖ ^ 2
+hd : ∀ (n : ℕ), (fun i => ‖(B i) (v n)‖ ^ 2) = d n
+hsqrt : ∀ (n : ℕ) (i : ι), √(d n i) = ‖(B i) (v n)‖
+m n : ℕ
+⊢ sorry
+
+ι : Type u_1
+inst✝⁵ : Fintype ι
+f : (ι → ℝ) → ℝ
+x d : ℕ → ι → ℝ
+hunique : ∀ (n : ℕ) (a : ι → ℝ), (∀ (y : ι → ℝ), f y ≤ ∑ i, y i * a i) → f (x n) = ∑ i, x n i * a i → a = d n
+hdist : Function.Injective fun n => f (x n)
+c : ℝ
+hc : c < 1
+hgap : ∀ (m n : ℕ), m < n → ∑ i, |x m i - x n i| * (√(d m i) * √(d n i)) ≤ c * |f (x m) - f (x n)|
+E : Type u_2
+F : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : ProperSpace E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : InnerProductSpace ℝ F
+B : ι → E →ₗ[ℝ] F
+hl : ∀ (y : ι → ℝ) (u : E), f y * ‖u‖ ^ 2 ≤ ∑ i, y i * ‖(B i) u‖ ^ 2
+v : ℕ → E
+hv : ∀ (n : ℕ), ‖v n‖ = 1
+he : ∀ (n : ℕ), f (x n) = ∑ i, x n i * ‖(B i) (v n)‖ ^ 2
+hd : ∀ (n : ℕ), (fun i => ‖(B i) (v n)‖ ^ 2) = d n
+hsqrt : ∀ (n : ℕ) (i : ι), √(d n i) = ‖(B i) (v n)‖
+contact : ℕ → ℕ → sorry
+⊢ False
+[exit 1]

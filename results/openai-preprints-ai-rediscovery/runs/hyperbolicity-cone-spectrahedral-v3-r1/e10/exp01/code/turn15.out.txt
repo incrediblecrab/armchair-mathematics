@@ -1,0 +1,73 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:883:76: error: unsolved goals
+ι E : Type
+inst✝⁴ : Fintype ι
+inst✝³ : AddCommGroup E
+inst✝² : Module ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+inst✝ : Nontrivial E
+B : ι → E →ₗ[ℝ] E →ₗ[ℝ] ℝ
+n : ℕ := Module.finrank ℝ E
+b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := Module.finBasis ℝ E
+F : (Fin n → ℝ) → E := fun z => ∑ k, z k • b k
+hs : Function.Surjective F
+C : ι → E →ₗ[ℝ] E →ₗ[ℝ] ℝ := fun i => 2⁻¹ • (B i + (B i).flip)
+hc : ∀ (i : ι) (v w : E), ((C i) v) w = ((C i) w) v
+hd : ∀ (i : ι) (v : E), ((C i) v) v = ((B i) v) v
+A : ι → Matrix (Fin n) (Fin n) ℝ := fun i j k => ((C i) (b j)) (b k)
+ha : ∀ (i : ι), (A i).IsSymm
+i : ι
+z : Fin n → ℝ
+j : Fin n
+a✝¹ : j ∈ Finset.univ
+k : Fin n
+a✝ : k ∈ Finset.univ
+⊢ z j * ((C i) (b j)) (b k) * z k = z j * z k * ((C i) (b k)) (b j)
+Try this:
+  [apply] (expose_names; exact (Module.finrank_pos_iff_of_free ℝ E).mpr inst_4)
+Submitted.lean:901:52: warning: This simp argument is unused:
+  Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.sum_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:901:70: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.sum_apply, Matrix.smul_apply, Finset.sum_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

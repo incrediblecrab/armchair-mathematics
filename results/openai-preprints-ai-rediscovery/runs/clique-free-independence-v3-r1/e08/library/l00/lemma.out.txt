@@ -1,0 +1,123 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:187:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:206:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:221:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:225:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.deletionSum`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:238:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:239:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:238:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:239:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:250:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:250:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:257:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:260:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample_derivative_identity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:272:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceHost.wedges`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:275:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceHost.closedWedges`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:285:47: error: unsolved goals
+E : Type u_1
+inst✝ : Fintype E
+G : SimpleGraph E
+d : ℕ
+hd : ∀ (x : E), (∑ y, if G.Adj x y then 1 else 0) = d
+z : E
+⊢ (∑ x, ∑ x_1, (if G.Adj z x then 1 else 0) * if G.Adj z x_1 then 1 else 0) = d * d
+Submitted.lean:287:15: warning: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.sum_mul, hd, pow_two]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:33: warning: This simp argument is unused:
+  ← Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.mul_sum, hd, pow_two]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:51: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Finset.mul_sum, ← Finset.sum_mul, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:289:8: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:278:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceHost.wedge_mass`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:291:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceHost.closedWedges_average`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+[exit 1]

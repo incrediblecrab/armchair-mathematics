@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `quantized_gap_band_chart` compiled without `sorry`. If no distance lies in \((r/8,r)\) or \((R,2R]\), it converts local scalar charts on closed \(R\)-balls into global coordinates with the same index set. Each coordinate takes values in \((r/8)\mathbb Z\), is constant on pairs at distance below \(r\), and has increment at most \(3D\min(R,d)\) on a pair at distance \(d\). For every \(r\le d\le R\), some coordinate has increment at least \(d/2\).
+
+`lacunary_band_coordinate_reuse` did not compile: `prefix` was used as an unquoted Lean keyword. Renaming it is the first repair; the rest of that proof remains unverified.
+
+The gap for `P` is geometric, not just syntactic. Even on a doubling line grid of mesh below \(r\), exact flatness below \(r\) forces a coordinate to be constant along the entire grid. The next target is a complementary chart for pairs joined by short-step chains: detect their endpoint distance using Hilbert secant directions while bounding the accumulated coordinate increments from coarser scales independently of the mesh.

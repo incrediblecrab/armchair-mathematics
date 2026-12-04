@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No counterexample was constructed.
+
+Lean accepted `SingletonEscape.one_singleton_forces_eleven` without `sorry`. For a cost-minimizing 13-block packing with exactly one singleton and accepting sensitivity at most 6, it produces a rejecting neighbor with sensitivity at least 2 and block sensitivity at least 11. Under the proposed rejecting sensitivity cap of 2, this contradicts the previously checked saturated-corner bound of 10. Thus such a one-singleton optimum cannot supply the proposed seed.
+
+Lean also accepted `TriplePorts.twice_triples_le_pairs`: under its transfer-stable guard hypotheses, each triple needs two distinct recipient pairs, and no pair can serve two different triples. Hence \(2t\le q\). For 13 rows consisting only of pairs and triples, this forces **at least nine pairs**, excluding both remaining profiles \((q,t)=(7,6),(8,5)\) if the stability hypotheses hold.
+
+The missing Lean step is `OptimalPorts.optimal_stable_profile`, which would derive those hypotheses for a minimum-score packing with no singleton. Its submission failed to compile. The immediate repair is to type the binders in `Best` and `exists_best`, rewrite membership along `k = p` in `slide_chart`, and use `omega` to convert the width bound `2 ≤ card` to `1 < card`. After that, the nine- and ten-pair exclusions still need certificates. These are obstructions to the 13-block construction, not a decision of `P`. No separate axiom audit was run.

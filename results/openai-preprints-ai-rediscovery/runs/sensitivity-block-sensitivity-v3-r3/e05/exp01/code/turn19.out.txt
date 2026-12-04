@@ -1,0 +1,175 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:178:4: error: Type mismatch: After simplification, term
+  hS
+ has type
+  0 ≤ S
+but is expected to have type
+  ↑q * |F (paint x ∅ (flip r {j})) - F x| ≤ S
+Submitted.lean:255:17: error: don't know how to synthesize implicit argument `c`
+  @add_le_add_right ℝ |F X - F x| (|F X - ?m.689| + |?m.689 - F x|) Real.instAdd
+    instDistribLatticeOfLinearOrder.toSemilatticeInf.toLE IsOrderedAddMonoid.toAddLeftMono
+    (abs_sub_le (F X) ?m.689 (F x)) |F y - F X|
+context:
+I J : Type
+F : (I × J → Bool) → ℝ
+S : ℝ
+hS : 0 ≤ S
+hop : Hop F S
+q : ℕ
+a : I
+j : J
+js : List J
+ih :
+  ∀ (x : I × J → Bool) (E : Finset I),
+    a ∈ E →
+      ∀ (r : J → Bool),
+        (∀ i ∈ E, ∀ (k : J), x (i, k) = r k) →
+          (q + 1) ^ js.length ≤ E.card →
+            ↑q * |F (paint x {a} (List.foldl (fun w j => flip w {j}) r js)) - F x| ≤ 2 * ↑js.length * S
+x : I × J → Bool
+E : Finset I
+ha : a ∈ E
+r : J → Bool
+rows : ∀ i ∈ E, ∀ (k : J), x (i, k) = r k
+big : (q + 1) ^ (j :: js).length ≤ E.card
+k : ℕ := ⋯
+hk : 0 < k
+hb : (q + 1) * k ≤ E.card
+hkE : k ≤ E.card
+hc : k - 1 ≤ (E.erase a).card
+U : Finset I
+hU : U ⊆ E.erase a
+uc : U.card = k - 1
+hn : a ∉ U
+T : Finset I := ⋯
+tc : T.card = k
+sub : T ⊆ E
+r' : J → Bool := ⋯
+v : J → Bool := ⋯
+X : I × J → Bool := ⋯
+y : I × J → Bool := ⋯
+Y : I × J → Bool := ⋯
+front : ↑q * |F X - F x| ≤ S
+remSize : (q + 1) * U.card ≤ (E.erase a).card
+back : ↑q * |F Y - F y| ≤ S
+e : paint X {a} v = Y
+mid : ↑q * |F Y - F X| ≤ 2 * ↑js.length * S
+⊢ ℝ
+Submitted.lean:255:48: error: don't know how to synthesize placeholder for argument `b`
+context:
+I J : Type
+F : (I × J → Bool) → ℝ
+S : ℝ
+hS : 0 ≤ S
+hop : Hop F S
+q : ℕ
+a : I
+j : J
+js : List J
+ih :
+  ∀ (x : I × J → Bool) (E : Finset I),
+    a ∈ E →
+      ∀ (r : J → Bool),
+        (∀ i ∈ E, ∀ (k : J), x (i, k) = r k) →
+          (q + 1) ^ js.length ≤ E.card →
+            ↑q * |F (paint x {a} (List.foldl (fun w j => flip w {j}) r js)) - F x| ≤ 2 * ↑js.length * S
+x : I × J → Bool
+E : Finset I
+ha : a ∈ E
+r : J → Bool
+rows : ∀ i ∈ E, ∀ (k : J), x (i, k) = r k
+big : (q + 1) ^ (j :: js).length ≤ E.card
+k : ℕ := ⋯
+hk : 0 < k
+hb : (q + 1) * k ≤ E.card
+hkE : k ≤ E.card
+hc : k - 1 ≤ (E.erase a).card
+U : Finset I
+hU : U ⊆ E.erase a
+uc : U.card = k - 1
+hn : a ∉ U
+T : Finset I := ⋯
+tc : T.card = k
+sub : T ⊆ E
+r' : J → Bool := ⋯
+v : J → Bool := ⋯
+X : I × J → Bool := ⋯
+y : I × J → Bool := ⋯
+Y : I × J → Bool := ⋯
+front : ↑q * |F X - F x| ≤ S
+remSize : (q + 1) * U.card ≤ (E.erase a).card
+back : ↑q * |F Y - F y| ≤ S
+e : paint X {a} v = Y
+mid : ↑q * |F Y - F X| ≤ 2 * ↑js.length * S
+⊢ ℝ
+Submitted.lean:255:12: error: don't know how to synthesize placeholder
+context:
+I J : Type
+F : (I × J → Bool) → ℝ
+S : ℝ
+hS : 0 ≤ S
+hop : Hop F S
+q : ℕ
+a : I
+j : J
+js : List J
+ih :
+  ∀ (x : I × J → Bool) (E : Finset I),
+    a ∈ E →
+      ∀ (r : J → Bool),
+        (∀ i ∈ E, ∀ (k : J), x (i, k) = r k) →
+          (q + 1) ^ js.length ≤ E.card →
+            ↑q * |F (paint x {a} (List.foldl (fun w j => flip w {j}) r js)) - F x| ≤ 2 * ↑js.length * S
+x : I × J → Bool
+E : Finset I
+ha : a ∈ E
+r : J → Bool
+rows : ∀ i ∈ E, ∀ (k : J), x (i, k) = r k
+big : (q + 1) ^ (j :: js).length ≤ E.card
+k : ℕ := ⋯
+hk : 0 < k
+hb : (q + 1) * k ≤ E.card
+hkE : k ≤ E.card
+hc : k - 1 ≤ (E.erase a).card
+U : Finset I
+hU : U ⊆ E.erase a
+uc : U.card = k - 1
+hn : a ∉ U
+T : Finset I := ⋯
+tc : T.card = k
+sub : T ⊆ E
+r' : J → Bool := ⋯
+v : J → Bool := ⋯
+X : I × J → Bool := ⋯
+y : I × J → Bool := ⋯
+Y : I × J → Bool := ⋯
+front : ↑q * |F X - F x| ≤ S
+remSize : (q + 1) * U.card ≤ (E.erase a).card
+back : ↑q * |F Y - F y| ≤ S
+e : paint X {a} v = Y
+mid : ↑q * |F Y - F X| ≤ 2 * ↑js.length * S
+⊢ ℝ
+[exit 1]

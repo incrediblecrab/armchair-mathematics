@@ -764,3 +764,131 @@ theorem mesh_refinement_of_open_convex_cover
   have hsum : (∑ i, shadowArea (G i) (d i).axis) ≤ ∑ i, area (d i).base :=
     Finset.sum_le_sum (s := Finset.univ) (fun i _ => hprice i)
   exact ⟨label,hG,hsum⟩
+
+-- from e14/library/l00
+section
+open scoped Classical
+
+private theorem motif_two_projection_injective (u v : Space)
+    (hn : ∀ t : ℝ, u ≠ t • v) :
+    Function.Injective (fun x : Space => (projection u x, projection v x)) := by
+  intro x y h
+  have diff (w : Space) (hw : projection w x = projection w y) :
+      x - y = (inner ℝ w x - inner ℝ w y) • w := by
+    calc
+      x - y = (projection w x - projection w y) + (inner ℝ w x - inner ℝ w y) • w := by
+        unfold projection
+        rw [sub_smul]
+        abel
+      _ = _ := by rw [hw, sub_self, zero_add]
+  have hu := diff u (congrArg Prod.fst h)
+  have hv := diff v (congrArg Prod.snd h)
+  by_cases hz : inner ℝ u x - inner ℝ u y = 0
+  · exact sub_eq_zero.mp (by simpa only [hz, zero_smul] using hu)
+  · exfalso
+    apply hn ((inner ℝ u x - inner ℝ u y)⁻¹ * (inner ℝ v x - inner ℝ v y))
+    simpa only [smul_smul, inv_mul_cancel₀ hz, one_smul] using
+      congrArg (fun z : Space => (inner ℝ u x - inner ℝ u y)⁻¹ • z) (hu.symm.trans hv)
+
+private theorem motif_collision_budget {m : ℕ} (f : Fin m → Space → Space)
+    (hf : ∀ i j, i ≠ j → Function.Injective (fun x => (f i x, f j x)))
+    (s : Finset Space) :
+    2 * (∑ i, (s.card - (s.image (f i)).card)) ≤ s.card * (s.card - 1) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    let B := Finset.univ.filter (fun i : Fin m => f i a ∈ s.image (f i))
+    have hB (i : Fin m) : i ∈ B ↔ f i a ∈ s.image (f i) := by simp [B]
+    have hex (i : Fin m) : ∃ y, i ∈ B → y ∈ s ∧ f i y = f i a := by
+      by_cases hi : i ∈ B
+      · obtain ⟨y, hy, he⟩ := Finset.mem_image.mp ((hB i).mp hi)
+        exact ⟨y, fun _ => ⟨hy, he⟩⟩
+      · exact ⟨a, fun h => (hi h).elim⟩
+    choose g hg using hex
+    have hinj : Set.InjOn g (↑B : Set (Fin m)) := by
+      intro i hi j hj hij
+      by_contra hn
+      have ei := (hg i hi).2
+      have ej := (hg j hj).2
+      rw [← hij] at ej
+      have he : g i = a := hf i j hn (Prod.ext ei ej)
+      exact ha (he ▸ (hg i hi).1)
+    have hcard : B.card ≤ s.card := by
+      calc
+        B.card = (B.image g).card := by
+          first | exact (Finset.card_image_of_injOn hinj).symm | exact (Finset.card_image_iff.mpr hinj).symm
+        _ ≤ _ := Finset.card_le_card (by
+          intro y hy
+          obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hy
+          exact (hg i hi).1)
+    have hstep (i : Fin m) :
+        (insert a s).card - ((insert a s).image (f i)).card =
+          (s.card - (s.image (f i)).card) + (if i ∈ B then 1 else 0) := by
+      have hle : (s.image (f i)).card ≤ s.card := Finset.card_image_le
+      rw [Finset.card_insert_of_notMem ha, Finset.image_insert]
+      by_cases hi : i ∈ B
+      · rw [if_pos hi, Finset.insert_eq_of_mem ((hB i).mp hi)] <;> omega
+      · have hm : f i a ∉ s.image (f i) := fun h => hi ((hB i).mpr h)
+        rw [if_neg hi, Finset.card_insert_of_notMem hm] <;> omega
+    have hones : (∑ i : Fin m, if i ∈ B then 1 else 0) = B.card := by
+      have he : Finset.univ.filter (fun i : Fin m => i ∈ B) = B := by ext i; simp
+      calc
+        _ = ∑ i ∈ Finset.univ.filter (fun i : Fin m => i ∈ B), (1 : ℕ) := by rw [Finset.sum_filter]
+        _ = _ := by simp [he]
+    calc
+      _ = 2 * (∑ i, (s.card - (s.image (f i)).card)) + 2 * B.card := by
+        simp_rw [hstep]
+        rw [Finset.sum_add_distrib, hones, Nat.mul_add]
+      _ ≤ s.card * (s.card - 1) + 2 * s.card := Nat.add_le_add ih (Nat.mul_le_mul_left 2 hcard)
+      _ = _ := by
+        rw [Finset.card_insert_of_notMem ha]
+        cases s.card <;> simp [Nat.succ_eq_add_one] <;> ring
+
+private theorem motif_fractional_charge {m : ℕ} (f : Fin m → Space → Space)
+    (g : Fin m → Space → ℝ) (s : Finset Space) (q : ℝ)
+    (hg : ∀ i p, g i p ≤ q) (hcov : ∀ x ∈ s, 1 ≤ ∑ i, g i (f i x)) :
+    (s.card : ℝ) ≤ (∑ i, ∑ p ∈ s.image (f i), g i p) +
+      (((∑ i, (s.card - (s.image (f i)).card)) : ℕ) : ℝ) * q := by
+  classical
+  have hsingle (i : Fin m) (t : Finset Space) :
+      (∑ x ∈ t, g i (f i x)) ≤ (∑ p ∈ t.image (f i), g i p) +
+        ((t.card : ℝ) - ((t.image (f i)).card : ℝ)) * q := by
+    induction t using Finset.induction_on with
+    | empty => simp
+    | @insert x t hx ih =>
+      rw [Finset.sum_insert hx, Finset.card_insert_of_notMem hx, Finset.image_insert]
+      by_cases hm : f i x ∈ t.image (f i)
+      · rw [Finset.insert_eq_of_mem hm]
+        push_cast
+        linarith only [ih, hg i (f i x)]
+      · rw [Finset.sum_insert hm, Finset.card_insert_of_notMem hm]
+        push_cast
+        linarith only [ih]
+  calc
+    (s.card : ℝ) = ∑ _x ∈ s, (1 : ℝ) := by simp
+    _ ≤ ∑ x ∈ s, ∑ i, g i (f i x) := Finset.sum_le_sum hcov
+    _ = ∑ i, ∑ x ∈ s, g i (f i x) := Finset.sum_comm
+    _ ≤ ∑ i, ((∑ p ∈ s.image (f i), g i p) + (((s.card - (s.image (f i)).card : ℕ) : ℝ) * q)) := by
+      apply Finset.sum_le_sum
+      intro i _
+      rw [Nat.cast_sub (Finset.card_image_le : (s.image (f i)).card ≤ s.card)]
+      exact hsingle i s
+    _ = _ := by rw [Finset.sum_add_distrib, Nat.cast_sum, Finset.sum_mul]
+
+theorem motif_seven_fractional_barrier {m : ℕ} (u : Fin m → Space)
+    (hn : ∀ i j, i ≠ j → ∀ t : ℝ, u i ≠ t • u j)
+    (s : Finset Space) (hs : s.card = 7) (g : Fin m → Space → ℝ)
+    (hg : ∀ i p, g i p ≤ 1/7)
+    (hcov : ∀ x ∈ s, 1 ≤ ∑ i, g i (projection (u i) x)) :
+    4 ≤ ∑ i, ∑ p ∈ s.image (projection (u i)), g i p := by
+  have hb := motif_collision_budget (fun i => projection (u i))
+    (fun i j h => motif_two_projection_injective _ _ (hn i j h)) s
+  have hc := motif_fractional_charge (fun i => projection (u i)) g s (1/7) hg hcov
+  rw [hs] at hb hc
+  have hL : (∑ i, (7 - (s.image (projection (u i))).card)) ≤ 21 := by omega
+  have hR : ((∑ i, (7 - (s.image (projection (u i))).card) : ℕ) : ℝ) ≤ 21 := by
+    exact_mod_cast hL
+  linarith only [hR, hc]
+
+end

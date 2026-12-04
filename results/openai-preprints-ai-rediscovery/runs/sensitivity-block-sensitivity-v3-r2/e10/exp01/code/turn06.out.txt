@@ -1,0 +1,29 @@
+Submitted.lean:166:36: error: Invalid argument name `occs` for function `sum_tr_nat`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `d`: o̵c̵c̵s̵d̲
+  • `t`: o̵c̵c̵s̵t̲
+  • `F`: o̵c̵c̵s̵F̲
+Submitted.lean:161:70: error: unsolved goals
+d : ℕ
+g : Cube d → Bool
+t : Cube d
+F : Cube d → ℕ := fun z => if g z = false ∧ g (tr z t) = true then 1 else 0
+hc : (rising g t).card = ∑ z, F z
+⊢ ∑ z, F z + ∑ z, F z = ∑ z, if g (tr z t) ≠ g z then 1 else 0
+Submitted.lean:165:21: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, rising]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:195:6: error: Type mismatch: After simplification, term
+  hs z
+ has type
+  {x ∈ T | ¬g (tr z (v x)) = g z}.card ≤ s
+but is expected to have type
+  (∑ x ∈ T, if g (tr z (v x)) = g z then 0 else 1) ≤ s
+[exit 1]
