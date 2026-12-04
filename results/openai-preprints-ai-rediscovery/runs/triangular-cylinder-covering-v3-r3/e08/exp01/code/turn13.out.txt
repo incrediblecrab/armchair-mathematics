@@ -1,0 +1,42 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:382:13: error: Type mismatch
+  add_le_add_left hsum ?m.775
+has type
+  ∑ x, volume (meshNeg l₀ t ∩ hits (t - 1) x) + ∑ x, volume (meshPos k₀ t ∩ hits t x) + ?m.775 ≤
+    ∑ i, volume (D i) + ?m.775
+but is expected to have type
+  meshFiber A (t - 1) + meshFiber A t + (meshFiber B (t - 1) + meshFiber B t) +
+      (∑ i, volume (meshNeg l₀ t ∩ hits (t - 1) i) + ∑ i, volume (meshPos k₀ t ∩ hits t i)) ≤
+    meshFiber A (t - 1) + meshFiber A t + (meshFiber B (t - 1) + meshFiber B t) + ∑ i, volume (D i)
+MeasureTheory.Measure.prod_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (x : α), ν (Prod.mk x ⁻¹' s) ∂μ
+measurable_measure_prodMk_left.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {ν : Measure β} [SFinite ν] {s : Set (α × β)} (hs : MeasurableSet s) : Measurable fun x => ν (Prod.mk x ⁻¹' s)
+MeasureTheory.MeasurePreserving.setLIntegral_comp_preimage.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν) {s : Set β}
+  (hs : MeasurableSet s) {f : β → ENNReal} (hf : Measurable f) :
+  ∫⁻ (a : α) in g ⁻¹' s, f (g a) ∂μ = ∫⁻ (b : β) in s, f b ∂ν
+MeasureTheory.MeasurePreserving.lintegral_comp_emb.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν)
+  (hge : MeasurableEmbedding g) (f : β → ENNReal) : ∫⁻ (a : α), f (g a) ∂μ = ∫⁻ (b : β), f b ∂ν
+MeasurableEmbedding.lintegral_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {g : α → β} (hg : MeasurableEmbedding g) (f : β → ENNReal) :
+  ∫⁻ (a : β), f a ∂Measure.map g μ = ∫⁻ (a : α), f (g a) ∂μ
+MeasureTheory.Measure.addHaarMeasure_unique.{u_1} {G : Type u_1} [AddGroup G] [TopologicalSpace G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] (μ : Measure G)
+  [SigmaFinite μ] [μ.IsAddLeftInvariant] (K₀ : TopologicalSpace.PositiveCompacts G) :
+  μ = μ ↑K₀ • Measure.addHaarMeasure K₀
+Submitted.lean:390:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.addHaarMeasure_unique'`
+MeasureTheory.Measure.isAddHaarMeasure_map.{u_1, u_3} {G : Type u_1} [MeasurableSpace G] [AddGroup G]
+  [TopologicalSpace G] (μ : Measure G) [μ.IsAddHaarMeasure] [BorelSpace G] [ContinuousAdd G] {H : Type u_3} [AddGroup H]
+  [TopologicalSpace H] [MeasurableSpace H] [BorelSpace H] [IsTopologicalAddGroup H] (f : G →+ H) (hf : Continuous ⇑f)
+  (h_surj : Function.Surjective ⇑f) (h_prop : Filter.Tendsto (⇑f) (Filter.cocompact G) (Filter.cocompact H)) :
+  (Measure.map (⇑f) μ).IsAddHaarMeasure
+Submitted.lean:392:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+[exit 1]

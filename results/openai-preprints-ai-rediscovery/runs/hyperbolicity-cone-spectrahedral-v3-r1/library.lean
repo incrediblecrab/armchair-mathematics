@@ -831,3 +831,130 @@ theorem onePair_multiplier_no_cut {ι : Type} (p₀ a h : MvPolynomial ι ℝ) (
     simpa [pairSection, Function.comp_def] using ht
   rw [hyperbolicityCone_rename]
   exact hdiag hp
+
+-- from e11/library/l00
+namespace Problem.QuarticCurve
+
+open scoped BigOperators
+noncomputable section
+
+def axialH (s w : ℝ) : ℝ := 3*s^4 + w^4 - 4*s^3*w
+
+def axialMatrix {m n : ℕ} (U V : Matrix (Fin m) (Fin n) ℝ) (x : Fin 3 → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
+  (6*(x 0)^2 + 2*(x 1)^2 + x 2) • (1 : Matrix (Fin n) (Fin n) ℝ) -
+    (x 0 • U + x 1 • V).transpose * (x 0 • U + x 1 • V)
+
+theorem curve_transfer (D : MvPolynomial (Fin 3) ℝ)
+    (h : ∀ x : Fin 3 → ℝ, 0 ≤ x 2 → (x 2)^2 = axialH (x 0) (x 1) → MvPolynomial.eval x D = 0) :
+    MvPolynomial.eval ![0, 1, -1] D = 0 := by
+  let K : MvPolynomial Unit ℝ := MvPolynomial.X ()
+  let g : Fin 3 → MvPolynomial Unit ℝ := ![2*K, 1-2*K-2*K^2, (4*K+2*K^2-1)*(1+2*K^2)]
+  let f : MvPolynomial (Fin 3) ℝ →+* MvPolynomial Unit ℝ := MvPolynomial.eval₂Hom MvPolynomial.C g
+  have he (u : Unit → ℝ) (p : MvPolynomial (Fin 3) ℝ) :
+      MvPolynomial.eval u (f p) = MvPolynomial.eval (fun i => MvPolynomial.eval u (g i)) p := by
+    induction p using MvPolynomial.induction_on
+    · simp [f]
+    · rename_i p q hp hq
+      simp only [map_add, hp, hq]
+    · rename_i p i hp
+      have hx : f (MvPolynomial.X i) = g i := by simp [f]
+      simp only [map_mul, hp, hx, MvPolynomial.eval_X]
+  have hz : f D = 0 := by
+    apply MvPolynomial.funext_set (fun _ : Unit => Set.Ioi (1 : ℝ)) (fun _ => Set.Ioi_infinite 1)
+    intro u hu
+    simp only [he, map_zero]
+    apply h
+    · have hk : 1 < u () := hu () (Set.mem_univ ())
+      have h₁ : 0 ≤ 4*u ()+2*u ()^2-1 := by nlinarith [sq_nonneg (u ())]
+      have h₂ : 0 ≤ 1+2*u ()^2 := by positivity
+      simpa [g, K] using mul_nonneg h₁ h₂
+    · simp [g, K, axialH] <;> ring
+  have hg : (fun i => MvPolynomial.eval (fun _ : Unit => (0 : ℝ)) (g i)) = (![0,1,-1] : Fin 3 → ℝ) := by
+    funext i
+    fin_cases i <;> norm_num [g, K]
+  have h0 := he (fun _ => 0) D
+  rw [hz, map_zero, hg] at h0
+  exact h0.symm
+
+theorem forced_axis_eigenvalue {m n : ℕ} (U V : Matrix (Fin m) (Fin n) ℝ)
+    (htop : ∀ x : Fin 3 → ℝ, 0 ≤ x 2 → (x 2)^2 = axialH (x 0) (x 1) → (axialMatrix U V x).det = 0) :
+    ((1 : Matrix (Fin n) (Fin n) ℝ) - V.transpose * V).det = 0 := by
+  let X (i : Fin 3) : MvPolynomial (Fin 3) ℝ := MvPolynomial.X i
+  let D : Matrix (Fin n) (Fin n) (MvPolynomial (Fin 3) ℝ) := fun i j =>
+    (6*(X 0)^2+2*(X 1)^2+X 2)*MvPolynomial.C ((1 : Matrix (Fin n) (Fin n) ℝ) i j) -
+      ∑ k : Fin m, (X 0*MvPolynomial.C (U k i)+X 1*MvPolynomial.C (V k i))*
+        (X 0*MvPolynomial.C (U k j)+X 1*MvPolynomial.C (V k j))
+  have he (y : Fin 3 → ℝ) : MvPolynomial.eval y D.det = (axialMatrix U V y).det := by
+    rw [RingHom.map_det]
+    apply congrArg Matrix.det
+    ext i j
+    change MvPolynomial.eval y (D i j) = axialMatrix U V y i j
+    simp [D, X, axialMatrix, Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul]
+  have hh := curve_transfer D.det (fun y hy hr => (he y).trans (htop y hy hr))
+  have hv : axialMatrix U V ![0,1,-1] = (1 : Matrix (Fin n) (Fin n) ℝ) - V.transpose * V := by
+    norm_num [axialMatrix]
+  rwa [he, hv] at hh
+
+def energy {n : ℕ} (v : Fin n → ℝ) : ℝ := dotProduct v v
+
+def signed {n : ℕ} (a b c d : Fin n → ℝ) (s t : ℝ) : Fin n → ℝ :=
+  fun i => s*a i + t*b i + s*t*c i + d i
+
+private theorem sign_sum {n : ℕ} (a b c d : Fin n → ℝ) :
+    energy (signed a b c d 1 1) + energy (signed a b c d 1 (-1)) +
+      energy (signed a b c d (-1) 1) + energy (signed a b c d (-1) (-1)) =
+      4 * (energy a + energy b + energy c + energy d) := by
+  simp only [energy, dotProduct, signed, ← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+private theorem energy_of_kernel {m n : ℕ} (V : Matrix (Fin m) (Fin n) ℝ) (v : Fin n → ℝ)
+    (hk : ((1 : Matrix (Fin n) (Fin n) ℝ) - V.transpose * V).mulVec v = 0) :
+    energy (V.mulVec v) = energy v := by
+  have hh : v = (V.transpose * V).mulVec v := by
+    simpa only [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero] using hk
+  have ht : V.transpose.mulVec (V.mulVec v) = v := by
+    simpa only [Matrix.mulVec_mulVec] using hh.symm
+  have adj (w : Fin m → ℝ) : dotProduct (V.mulVec v) w = dotProduct v (V.transpose.mulVec w) := by
+    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  change dotProduct (V.mulVec v) (V.mulVec v) = dotProduct v v
+  rw [adj, ht]
+
+theorem forced_sign_gap {m n : ℕ} (A B C V : Matrix (Fin m) (Fin n) ℝ)
+    (htop : ∀ x : Fin 3 → ℝ, 0 ≤ x 2 → (x 2)^2 = axialH (x 0) (x 1) →
+      (axialMatrix (A+B+C) V x).det = 0)
+    (hA : ∀ v, energy (A.mulVec v) ≤ 2*energy v)
+    (hB : ∀ v, energy (B.mulVec v) ≤ 2*energy v)
+    (hC : ∀ v, energy (C.mulVec v) ≤ 2*energy v) :
+    ∃ (v : Fin n → ℝ) (s t : ℝ), v ≠ 0 ∧ s^2 = 1 ∧ t^2 = 1 ∧
+      energy (signed (A.mulVec v) (B.mulVec v) (C.mulVec v) (V.mulVec v) s t) ≤
+        7 * energy v := by
+  have hz := forced_axis_eigenvalue (A+B+C) V htop
+  obtain ⟨v, hv, hk⟩ : ∃ v : Fin n → ℝ, v ≠ 0 ∧
+      ((1 : Matrix (Fin n) (Fin n) ℝ) - V.transpose * V).mulVec v = 0 := by
+    first | exact Matrix.exists_mulVec_eq_zero_iff.mpr hz | exact?
+  let g := fun s t => energy (signed (A.mulVec v) (B.mulVec v) (C.mulVec v) (V.mulVec v) s t)
+  have he : g 1 1 + g 1 (-1) + g (-1) 1 + g (-1) (-1) ≤ 28 * energy v := by
+    dsimp only [g]
+    rw [sign_sum, energy_of_kernel V v hk]
+    linarith only [hA v, hB v, hC v]
+  have h : g 1 1 ≤ 7 * energy v ∨ g 1 (-1) ≤ 7 * energy v ∨
+      g (-1) 1 ≤ 7 * energy v ∨ g (-1) (-1) ≤ 7 * energy v := by
+    by_contra! h
+    obtain ⟨h₁,h₂,h₃,h₄⟩ := h
+    linarith
+  rcases h with h | h | h | h
+  · exact ⟨v, 1, 1, hv, by norm_num, by norm_num, h⟩
+  · exact ⟨v, 1, -1, hv, by norm_num, by norm_num, h⟩
+  · exact ⟨v, -1, 1, hv, by norm_num, by norm_num, h⟩
+  · exact ⟨v, -1, -1, hv, by norm_num, by norm_num, h⟩
+
+end
+end Problem.QuarticCurve

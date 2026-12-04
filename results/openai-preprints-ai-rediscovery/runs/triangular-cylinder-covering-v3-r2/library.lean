@@ -1033,3 +1033,12 @@ theorem compression_exact (G : Axis I) (H : Axis J) (V : Axis K)
     · exact Or.inr (Or.inr (sc j k h ⟨hy,hz⟩))
 
 end ProductGrid
+
+-- from e09/library/l00
+theorem bipyramid_no_gap_of_chord_cap (saved residual U F S : ℝ)
+    (hstrip : saved - residual ≤ 5/24)
+    (hcover : residual ≤ U/(2*F) + 1/24)
+    (hcost : 1 - 2*saved ≤ S) :
+    (1/2 : ℝ) ≤ S + U/F := by
+  have he : U/(2*F) = (U/F)/2 := by ring
+  linarith only [hstrip, hcover, hcost, he]

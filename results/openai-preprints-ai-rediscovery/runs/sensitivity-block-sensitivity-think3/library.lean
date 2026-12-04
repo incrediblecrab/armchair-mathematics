@@ -579,3 +579,13 @@ theorem exterior_at_most_two (f m : W)
     bv_decide (config := { timeout := 600 })
 
 end CubicThreeAddress
+
+-- from e10/library/l00
+namespace FlatChart
+
+theorem repair_count_contra (e m r t : ℕ) (he : 8 ≤ e)
+    (multiple_budget : m + t ≤ 15) (both_shifts_multiple : 2*r ≤ m)
+    (unique_triples_hit_unshielded_pairs : 3*e ≤ t + 3*r) : False := by
+  omega
+
+end FlatChart

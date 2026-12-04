@@ -892,3 +892,14 @@ theorem motif_seven_fractional_barrier {m : ℕ} (u : Fin m → Space)
   linarith only [hR, hc]
 
 end
+
+-- from e15/library/l00
+theorem needle_symmetric_moment_bound (s e E J₁ J₂ L R : ℝ)
+    (hs : 0 < s)
+    (hleft : R^2*(1-4*s^2) - (1/24-2*s^4/3) ≤ R^2 - J₁ + R^2*e)
+    (hright : R^2*(1-4*s^2) - (1/24-2*s^4/3) ≤ R^2 - J₂ + R^2*e)
+    (h₁ : J₁ = 1/24+s*L+s^2*E) (h₂ : J₂ = 1/24-s*L+s^2*E) :
+    E ≤ 4*R^2-2*s^2/3+R^2*e/s^2 := by
+  have h : (E - (4*R^2-2*s^2/3))*s^2 ≤ R^2*e := by
+    nlinarith only [hleft, hright, h₁, h₂]
+  linarith only [(le_div_iff₀ (sq_pos_of_pos hs)).2 h]

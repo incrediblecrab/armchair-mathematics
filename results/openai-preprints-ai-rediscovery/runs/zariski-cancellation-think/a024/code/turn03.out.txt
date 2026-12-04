@@ -1,0 +1,84 @@
+Submitted.lean:665:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?p - ?q).coeff ?m
+in the target expression
+  (a - b).coeff t.natDegree = 0
+
+D T : Type
+inst✝⁴ : CommRing D
+inst✝³ : IsDomain D
+inst✝² : UniqueFactorizationMonoid D[X]
+inst✝¹ : CommRing T
+inst✝ : IsDomain T
+v : D[X] →+* T
+hC : ∀ (d : D), v (Polynomial.C d) = 0 → d = 0
+hn : ∃ t, t ≠ 0 ∧ v t = 0
+Q : ℕ → Prop := fun n => ∃ t, t ≠ 0 ∧ v t = 0 ∧ t.natDegree = n
+ex : ∃ n, Q n
+m : D[X]
+hm : m ≠ 0
+hvm : v m = 0
+hmdeg : m.natDegree = Nat.find ex
+f : D[X]
+hf : Prime f
+hvf : v f = 0
+hfm : f ∣ m
+hmin : ∀ (t : D[X]), t ≠ 0 → v t = 0 → f.natDegree ≤ t.natDegree
+hpos : 0 < f.natDegree
+n : ℕ
+ih : ∀ m < n, ∀ (t : D[X]), t.natDegree = m → v t = 0 → f ∣ t
+t : D[X]
+hd : t.natDegree = n
+hv : v t = 0
+ht : ¬t = 0
+le : f.natDegree ≤ t.natDegree
+lf : f.leadingCoeff ≠ 0
+lt' : t.leadingCoeff ≠ 0
+a : D[X] := Polynomial.C f.leadingCoeff * t
+b : D[X] := (Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff * f
+hm' : (Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff ≠ 0
+da : a.natDegree = t.natDegree
+db : b.natDegree = t.natDegree
+lc : a.leadingCoeff = b.leadingCoeff
+hz : ¬a - b = 0
+hle : (a - b).natDegree ≤ t.natDegree
+he : (a - b).natDegree = t.natDegree
+hac : a.coeff t.natDegree = a.leadingCoeff
+hbc : b.coeff t.natDegree = b.leadingCoeff
+⊢ (a - b).coeff t.natDegree = 0
+Submitted.lean:797:59: error: unsolved goals
+B : Type
+inst✝ : CommRing B
+R : Type := B[X][X]
+Y : B[X] →ₐ[B] R := Polynomial.aeval Polynomial.X
+F : R →ₐ[B] R := Polynomial.eval₂AlgHom Y (Polynomial.C Polynomial.X) ⋯
+p : B[X]
+⊢ (Polynomial.eval₂AlgHom Y (Polynomial.C Polynomial.X) ⋯) (Polynomial.C p) = Y p
+Submitted.lean:799:75: error: unsolved goals
+B : Type
+inst✝ : CommRing B
+R : Type := B[X][X]
+Y : B[X] →ₐ[B] R := Polynomial.aeval Polynomial.X
+F : R →ₐ[B] R := Polynomial.eval₂AlgHom Y (Polynomial.C Polynomial.X) ⋯
+FC : ∀ (p : B[X]), F (Polynomial.C p) = Y p
+⊢ (Polynomial.eval₂AlgHom Y (Polynomial.C Polynomial.X) ⋯) Polynomial.X = Polynomial.C Polynomial.X
+Submitted.lean:798:13: warning: This simp argument is unused:
+  Polynomial.eval₂AlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:800:13: warning: This simp argument is unused:
+  Polynomial.eval₂AlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:848:6: error: Type mismatch: After simplification, term
+  congrArg (fun u => u.coeff k) hpq
+ has type
+  @Eq B (ρ.toRingHom ((e.symm p).coeff k)) (ρ.toRingHom ((e.symm q).coeff k))
+but is expected to have type
+  @Eq B (ρ ((e.symm p).coeff k)) (ρ ((e.symm q).coeff k))
+[exit 1]

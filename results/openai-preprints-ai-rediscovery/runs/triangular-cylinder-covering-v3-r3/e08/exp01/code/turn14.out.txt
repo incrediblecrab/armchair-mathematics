@@ -1,0 +1,48 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:405:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:405:4: warning: Unused tactic linter: `rw [← lintegral_union hdis measurableSet_Ioc]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:439:16: error: Application type mismatch: The argument
+  add_le_add (add_le_add (mesh_fiber_pair_integral hA) (mesh_fiber_pair_integral hB)) le_rfl
+has type
+  ((∫⁻ (t : ℝ) in Ioc 0 1, meshFiber A (t - 1) + meshFiber A t) +
+        ∫⁻ (t : ℝ) in Ioc 0 1, meshFiber B (t - 1) + meshFiber B t) +
+      ?m.552 ≤
+    volume A + volume B + ?m.552
+but is expected to have type
+  ∫⁻ (t : ℝ) in Ioc 0 1, g A t + g B t + ∑ i, volume (D i) ≤ volume A + volume B + ∑ i, volume (D i)
+in the application
+  LE.le.trans H (add_le_add (add_le_add (mesh_fiber_pair_integral hA) (mesh_fiber_pair_integral hB)) le_rfl)
+Submitted.lean:437:13: warning: This simp argument is unused:
+  lintegral_add_left ((mg hA).add (mg hB))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lintegral_add_left (mg hA), lintegral_const, Measure.restrict_apply_univ, hvol, mul_one,
+    one_mul] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:437:54: warning: This simp argument is unused:
+  lintegral_add_left (mg hA)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lintegral_add_left ((mg hA).add (mg hB)), lintegral_const, Measure.restrict_apply_univ, hvol,
+    mul_one, one_mul] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:438:61: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lintegral_add_left ((mg hA).add (mg hB)), lintegral_add_left (mg hA), lintegral_const,
+    Measure.restrict_apply_univ, hvol, mul_one] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

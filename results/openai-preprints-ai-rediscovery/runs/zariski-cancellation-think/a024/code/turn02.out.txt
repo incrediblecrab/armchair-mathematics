@@ -1,0 +1,49 @@
+Submitted.lean:648:40: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((Polynomial.monomial ?m.431) ?m.432).natDegree
+in the target expression
+  ((Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff).natDegree + f.natDegree = t.natDegree
+
+D T : Type
+inst✝⁴ : CommRing D
+inst✝³ : IsDomain D
+inst✝² : UniqueFactorizationMonoid D[X]
+inst✝¹ : CommRing T
+inst✝ : IsDomain T
+v : D[X] →+* T
+hC : ∀ (d : D), v (Polynomial.C d) = 0 → d = 0
+hn : ∃ t, t ≠ 0 ∧ v t = 0
+Q : ℕ → Prop := fun n => ∃ t, t ≠ 0 ∧ v t = 0 ∧ t.natDegree = n
+ex : ∃ n, Q n
+m : D[X]
+hm : m ≠ 0
+hvm : v m = 0
+hmdeg : m.natDegree = Nat.find ex
+f : D[X]
+hf : Prime f
+hvf : v f = 0
+hfm : f ∣ m
+hmin : ∀ (t : D[X]), t ≠ 0 → v t = 0 → f.natDegree ≤ t.natDegree
+hpos : 0 < f.natDegree
+n : ℕ
+ih : ∀ m < n, ∀ (t : D[X]), t.natDegree = m → v t = 0 → f ∣ t
+t : D[X]
+hd : t.natDegree = n
+hv : v t = 0
+ht : ¬t = 0
+le : f.natDegree ≤ t.natDegree
+lf : f.leadingCoeff ≠ 0
+lt' : t.leadingCoeff ≠ 0
+a : D[X] := Polynomial.C f.leadingCoeff * t
+b : D[X] := (Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff * f
+hm' : (Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff ≠ 0
+da : a.natDegree = t.natDegree
+⊢ ((Polynomial.monomial (t.natDegree - f.natDegree)) t.leadingCoeff).natDegree + f.natDegree = t.natDegree
+Submitted.lean:648:61: error: Application type mismatch: The argument
+  lt'
+has type
+  t.leadingCoeff ≠ 0
+of sort `Prop` but is expected to have type
+  ?m.428
+of sort `Type ?u.200` in the application
+  natDegree_monomial ?m.431 lt'
+[exit 1]

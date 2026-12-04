@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit convex body and finite cylinder cover with `2 * totalArea c < minShadowArea K` was found.
+
+Lean verified `RationalCoverTest.coversCheck_iff`: for polygonal cylinders described by rational inequalities whose normals annihilate their axes, with finite-area bases, the Boolean test is equivalent to covering **every point** of the closure of the body’s strict rational inequalities. A missed interior point exists exactly when one can choose one violated inequality per cylinder and satisfy all of them together with the body inequalities. `feasible_iff` decides each such system by rational elimination; closedness of the finite union handles the boundary.
+
+Lean also verified `refute_of_finite_minor_table`. Suppose the rows \(a_i\) span \(\mathbb R^3\), \(H(u)=\sum_i|a_i\cdot u|\) is a proved lower bound on each unit-direction shadow, and \(B\) bounds the cover’s total base area. To refute `P`, it suffices to check \((2B)^2\|d\|^2<H(d)^2\) for each nonzero \(d=a_i\times a_j\). `rayTest_shadow_from_face_patches` supplies the shadow lower bound from individually priced facet patches under its separation and measurability hypotheses.
+
+The missing witness is a **single family passing both tests**. The next step is to search rational perturbations of the sharp two-rail tetrahedral cover with noncoplanar polygonal repairs: reject candidates with a feasible missed-point system, then price the surviving bases and test the strict inequalities on the facet-pair directions.

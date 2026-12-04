@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean accepted `HereditaryNoise.shadow_noise`, `witnessed_noise`, and `hereditary_noise` without `sorry`; no separate axiom audit was run.
+
+The checked result is a weighted bound for an entire family of blocks. Fix a base \(x\) and a color \(c\) with sensitivity at most \(s_c\) at every input of that color. Let \(H\) consist of all masks containing at least one designated block \(B\) with \(f(x^B)=c\). If the nonnegative mask weights satisfy \(w(A\cup\{i\})\le q\,w(A)\) for every fresh \(i\), then masks in \(H\) of color \(c\) retain at least \((1+q)^{-s_c}\) of the total weight of \(H\). There is no loss for overlapping blocks.
+
+`EdgeShadow.linked_edge_shadow` did **not** compile. The sole reported error was in `commute_bits`; splitting first on `i = j` should resolve the remaining conditionals, but was not tested.
+
+The substantive gap is width. Under independent sampling with probability \(p\), a minimal width-\(d\) block exposes each of its \(d\) directions when the other \(d-1\) coordinates are sampled. This gives \(d p^{d-1}\) expected visible directions per block. Taking \(p\asymp 1/s\) keeps the proposed edge bound’s loss constant and suffices for pairs, but not for wider blocks. A sufficient next step is to find a base where smaller submasks expose \(\Omega(m/s)\) distinct directions in expectation for an \(m\)-block packing, uniformly in its widths.

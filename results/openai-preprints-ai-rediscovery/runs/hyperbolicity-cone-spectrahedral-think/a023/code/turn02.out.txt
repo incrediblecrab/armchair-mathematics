@@ -1,0 +1,110 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:923:46: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [bil_addL, bil_addR M hs, hc, hz, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:947:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:965:44: error(lean.unknownIdentifier): Unknown constant `Submodule.mem_bot.mp`
+Submitted.lean:992:53: error: unsolved goals
+n : Type
+inst✝ : Fintype n
+H D : Matrix n n ℝ
+hH : H.PosSemidef
+hD : D.PosSemidef
+hcut : ∀ (t : ℝ), 0 < t → ¬(H + -t • D).PosSemidef
+hker : ∀ (v : n → ℝ), H.mulVec v = 0 → D.mulVec v = 0
+L : (n → ℝ) →ₗ[ℝ] n → ℝ := { toFun := H.mulVec, map_add' := ⋯, map_smul' := ⋯ }
+K : Submodule ℝ (n → ℝ) := L.ker
+C : Submodule ℝ (n → ℝ)
+hC : IsCompl K C
+Z : Type := ↑(Metric.sphere 0 1)
+this : CompactSpace Z := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+vec : Z → n → ℝ := fun z => ↑↑z
+hvec : Continuous vec
+hb : ∀ (M : Matrix n n ℝ), Continuous fun v => bil M v v
+F : ℝ × Z → ℝ := fun p => bil H (vec p.2) (vec p.2) - p.1 * bil D (vec p.2) (vec p.2)
+hF : Continuous F
+hp : ∀ (z : Z), 0 < F (0, z)
+ε : ℝ
+hε : ε > 0
+he : ∀ ⦃y : ℝ⦄, dist y 0 < ε → ∀ (z : Z), 0 < F (y, z)
+t : ℝ := ε / 2
+ht : 0 < t
+hpos : ∀ (z : Z), 0 < F (t, z)
+hsH : H.IsSymm
+hsD : D.IsSymm
+hbq : ∀ (M : Matrix n n ℝ) (u : n → ℝ), glueQ M u = bil M u u
+k : n → ℝ
+hk : k ∈ K
+c : n → ℝ
+hc : c ∈ C
+hvs : k + c ∈ K ⊔ C
+hkH : H.mulVec k = 0
+w : ↥C := ⟨c, hc⟩
+hw : ¬w = 0
+hnorm : ‖w‖ ≠ 0
+⊢ ‖↑w‖⁻¹ * ‖↑w‖ = 1
+Submitted.lean:993:12: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg w)), hnorm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:993:42: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Metric.mem_sphere, norm_smul, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg w)), hnorm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:994:8: warning: This simp argument is unused:
+  abs_of_nonneg (inv_nonneg.mpr (norm_nonneg w))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Metric.mem_sphere, norm_smul, Real.norm_eq_abs, hnorm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:994:56: warning: This simp argument is unused:
+  hnorm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Metric.mem_sphere, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg w))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
