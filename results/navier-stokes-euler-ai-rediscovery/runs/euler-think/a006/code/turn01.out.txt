@@ -1,0 +1,120 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:364:33: error: Application type mismatch: The argument
+  le_max_right ?m.301 ?m.302
+has type
+  ?m.302 ≤ max ?m.301 ?m.302
+but is expected to have type
+  ((fun z => (Φ z, max z.2 0)) z).2 ∈ Ici 0
+in the application
+  ⟨mem_univ ((fun z => (Φ z, max z.2 0)) z).1, le_max_right ?m.301 ?m.302⟩
+Submitted.lean:479:43: error: Function expected at
+  zero_le
+but this term has type
+  0 ≤ ?m.1948
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:484:38: error: unsolved goals
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+E : ℝ
+hE : ∀ t ≥ 0, ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖v x t‖ ^ 2 < E
+T : ℝ
+hT : 0 ≤ T
+Φ : X × ℝ → X
+hΦ : Continuous Φ
+σ : X → ℝ
+hσ : Measurable σ
+hstop : ∀ (x : X), σ x ∈ Icc 0 T
+hvol : ∀ t ∈ Ioc 0 T, Measure.map (fun x => Φ (x, t)) (volume.restrict {x | t ≤ σ x}) ≤ volume
+w : X × ℝ → ℝ := fun z => ‖v (Φ z) (max z.2 0)‖
+hw : Continuous w
+q : X × ℝ → ℝ≥0∞ := fun z => ENNReal.ofReal (w z ^ 2)
+alive : Set (X × ℝ) := {z | z.2 ≤ σ z.1}
+F : X × ℝ → ℝ≥0∞ := alive.indicator q
+halive : MeasurableSet alive
+hF : Measurable F
+row : ∀ (x : X), ∫⁻ (t : ℝ) in Ioc 0 T, F (x, t) = ∫⁻ (t : ℝ) in Ioc 0 (σ x), q (x, t)
+point :
+  ∀ (x : X),
+    ENNReal.ofReal ((∫ (t : ℝ) in 0..σ x, ‖v (Φ (x, t)) t‖) ^ 2) ≤ ENNReal.ofReal T * ∫⁻ (t : ℝ) in Ioc 0 T, F (x, t)
+col : ∀ t ∈ Ioc 0 T, ∫⁻ (x : X), F (x, t) ≤ ENNReal.ofReal E
+⊢ ENNReal.ofReal E * (ENNReal.ofReal T * ENNReal.ofReal T) = ENNReal.ofReal (E * (T * T))
+Submitted.lean:485:38: warning: This simp argument is unused:
+  ENNReal.ofReal_mul (mul_nonneg hT hT)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Ioc, pow_two, ENNReal.ofReal_mul hT, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:486:8: warning: This simp argument is unused:
+  ENNReal.ofReal_mul hT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Ioc, pow_two, ENNReal.ofReal_mul (mul_nonneg hT hT), mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:486:56: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.volume_Ioc, pow_two, ENNReal.ofReal_mul (mul_nonneg hT hT), ENNReal.ofReal_mul hT, mul_comm,
+    mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

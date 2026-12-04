@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Three `sorry`-free lemmas compiled. Together they show that, for a putative global solution and suitable cutoff flows, almost every initial position has trajectories reaching a fixed time \(T\) for arbitrarily large cutoff radii.
+
+- `stopped_material_data_of_unit_jacobian` constructs measurable exit times for a continuous flow that follows Euler velocity inside the ball. If each time slice is injective and has unit absolute Jacobian on surviving trajectories, the pushforward of surviving volume is dominated by Lebesgue measure.
+- `EulerGlobalSol.stopped_transport_length_budget` uses that domination and the uniform energy bound \(E\) to prove \(\int L(x)^2\,dx\le T^2E\), where \(L(x)\) is the integrated speed up to the stop.
+- `EulerGlobalSol.ae_frequently_full_stops_of_length_budget` shows that if trajectories start at \(x\) and an early stop at cutoff \(n\) requires reaching radius at least \(n\), then this uniform budget implies \(\sigma_n(x)=T\) for arbitrarily large \(n\), for almost every \(x\).
+
+The next step is to construct the flows of \(\chi_n v\) and prove the Jacobian hypothesis by Liouville’s formula: only trajectories remaining where \(\chi_n=1\) need unit Jacobian. Even then, almost-everywhere particle survival gives neither a vorticity bound for smooth continuation nor an admissible datum excluding every global solution.

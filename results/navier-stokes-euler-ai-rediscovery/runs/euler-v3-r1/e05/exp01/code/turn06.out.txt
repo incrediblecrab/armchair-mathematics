@@ -1,0 +1,87 @@
+Submitted.lean:107:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:107:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:108:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:264:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:264:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:289:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:303:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:303:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:370:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in Ioc a b, ?m.163 x ∂?m.164
+in the target expression
+  (fun x => ∫ (x_1 : ℝ) in Ioc a b, D (x_1, x)) z = (fun x => A (b, x) - A (a, x)) z
+
+a b h : ℝ
+hab : a ≤ b
+hh : 0 ≤ h
+A D : ℝ × ℝ → ℝ
+cD : ContinuousOn D (Icc a b ×ˢ Icc 0 h)
+dA : ∀ r ∈ Icc a b, ∀ z ∈ Icc 0 h, HasDerivAt (fun s => A (s, z)) (D (r, z)) r
+iD : Integrable D ((volume.restrict (Ioc a b)).prod (volume.restrict (Ioc 0 h)))
+z : ℝ
+hz : z ∈ Ioc 0 h
+hz' : z ∈ Icc 0 h
+⊢ (fun x => ∫ (x_1 : ℝ) in Ioc a b, D (x_1, x)) z = (fun x => A (b, x) - A (a, x)) z
+Submitted.lean:389:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in Ioc 0 h, ?m.147 x ∂?m.148
+in the target expression
+  (fun x => ∫ (y : ℝ) in Ioc 0 h, D (x, y) ∂volume) r = (fun x => B (x, h) - B (x, 0)) r
+
+a b h : ℝ
+hab : a ≤ b
+hh : 0 ≤ h
+B D : ℝ × ℝ → ℝ
+cD : ContinuousOn D (Icc a b ×ˢ Icc 0 h)
+dB : ∀ r ∈ Icc a b, ∀ z ∈ Icc 0 h, HasDerivAt (fun s => B (r, s)) (D (r, z)) z
+iD : Integrable D ((volume.restrict (Ioc a b)).prod (volume.restrict (Ioc 0 h)))
+r : ℝ
+hr : r ∈ Ioc a b
+hr' : r ∈ Icc a b
+⊢ (fun x => ∫ (y : ℝ) in Ioc 0 h, D (x, y) ∂volume) r = (fun x => B (x, h) - B (x, 0)) r
+[exit 1]

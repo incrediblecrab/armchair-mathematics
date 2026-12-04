@@ -1,0 +1,111 @@
+Submitted.lean:107:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:107:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:108:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:264:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:264:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:289:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:303:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:303:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:349:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (fun y => (-H) y * V₁ z) r
+in the target expression
+  -H r * V₁ z + r * deriv (fun s => -H s * V₁ z) r + r * deriv (fun s => D r * V s) z = 0 ∧
+    deriv (fun s => -H r * V₁ s) z - deriv (fun s => D s * V z) r = -H r * V₂ - Dr * V z
+
+H D V V₁ : ℝ → ℝ
+r z Hr Dr V₂ : ℝ
+hr : r ≠ 0
+hH : HasDerivAt H Hr r
+hD : HasDerivAt D Dr r
+hV : HasDerivAt V (V₁ z) z
+hV₁ : HasDerivAt V₁ V₂ z
+hstream : D r = Hr + H r / r
+⊢ -H r * V₁ z + r * deriv (fun s => -H s * V₁ z) r + r * deriv (fun s => D r * V s) z = 0 ∧
+    deriv (fun s => -H r * V₁ s) z - deriv (fun s => D s * V z) r = -H r * V₂ - Dr * V z
+Submitted.lean:375:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in 0..h, ((fun x => ?m.270) * V₂) x - ((fun x => ?m.292) * V) x ∂?m.304
+in the target expression
+  ∫ (z : ℝ) in 0..h, -H r * V₂ z - D₁ r * V z = H r - D₁ r * ∫ (z : ℝ) in 0..h, V z
+
+H D D₁ V V₁ V₂ : ℝ → ℝ
+a b h : ℝ
+cH : ContinuousOn H (uIcc a b)
+cD : ContinuousOn D₁ (uIcc a b)
+cV : ContinuousOn V (uIcc 0 h)
+cV₂ : ContinuousOn V₂ (uIcc 0 h)
+hd : ∀ r ∈ uIcc a b, HasDerivAt D (D₁ r) r
+hv : ∀ z ∈ uIcc 0 h, HasDerivAt V₁ (V₂ z) z
+endD : D b = D a
+bottom : V₁ 0 = 1
+top : V₁ h = 0
+iv : ∫ (z : ℝ) in 0..h, V₂ z = -1
+id' : ∫ (r : ℝ) in a..b, D₁ r = 0
+r : ℝ
+a✝ : r ∈ uIcc a b
+⊢ ∫ (z : ℝ) in 0..h, -H r * V₂ z - D₁ r * V z = H r - D₁ r * ∫ (z : ℝ) in 0..h, V z
+Submitted.lean:381:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in a..b, H x - (D₁ * fun x => ?m.338) x ∂?m.341
+in the target expression
+  ∫ (r : ℝ) in a..b, H r - D₁ r * ∫ (z : ℝ) in 0..h, V z = ∫ (r : ℝ) in a..b, H r
+
+H D D₁ V V₁ V₂ : ℝ → ℝ
+a b h : ℝ
+cH : ContinuousOn H (uIcc a b)
+cD : ContinuousOn D₁ (uIcc a b)
+cV : ContinuousOn V (uIcc 0 h)
+cV₂ : ContinuousOn V₂ (uIcc 0 h)
+hd : ∀ r ∈ uIcc a b, HasDerivAt D (D₁ r) r
+hv : ∀ z ∈ uIcc 0 h, HasDerivAt V₁ (V₂ z) z
+endD : D b = D a
+bottom : V₁ 0 = 1
+top : V₁ h = 0
+iv : ∫ (z : ℝ) in 0..h, V₂ z = -1
+id' : ∫ (r : ℝ) in a..b, D₁ r = 0
+⊢ ∫ (r : ℝ) in a..b, H r - D₁ r * ∫ (z : ℝ) in 0..h, V z = ∫ (r : ℝ) in a..b, H r
+[exit 1]
