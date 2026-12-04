@@ -1,0 +1,256 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:244:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:246:22: error: typeclass instance problem is stuck, it is often due to metavariables
+  Countable ((i : I) × (A i → ↑(T n)))
+Submitted.lean:318:42: error: Application type mismatch: The argument
+  b
+has type
+  Args (Sum.inl 3)
+but is expected to have type
+  Prop
+in the application
+  @ite ?m.82 b
+Submitted.lean:319:33: error: Tactic `assumption` failed
+
+case false
+F : Type
+inst✝ : Field F
+S : Set F
+hcount : S.Countable
+hzero : 0 ∈ S
+hclosed : ∀ (i : Op) (a : Args i → F), (∀ (j : Args i), a j ∈ S) → runOp i a ∈ S
+x y : F
+hx : x ∈ S
+hy : y ∈ S
+⊢ (if sorry then y else x) ∈ S
+Submitted.lean:319:33: error: Tactic `assumption` failed
+
+case true
+F : Type
+inst✝ : Field F
+S : Set F
+hcount : S.Countable
+hzero : 0 ∈ S
+hclosed : ∀ (i : Op) (a : Args i → F), (∀ (j : Args i), a j ∈ S) → runOp i a ∈ S
+x y : F
+hx : x ∈ S
+hy : y ∈ S
+⊢ (if sorry then y else x) ∈ S
+Submitted.lean:314:42: error: Application type mismatch: The argument
+  b
+has type
+  Args (Sum.inl 2)
+but is expected to have type
+  Prop
+in the application
+  @ite ?m.124 b
+Submitted.lean:315:33: error: Tactic `assumption` failed
+
+case false
+F : Type
+inst✝ : Field F
+S : Set F
+hcount : S.Countable
+hzero : 0 ∈ S
+hclosed : ∀ (i : Op) (a : Args i → F), (∀ (j : Args i), a j ∈ S) → runOp i a ∈ S
+x y : F
+hx : x ∈ S
+hy : y ∈ S
+⊢ (if sorry then y else x) ∈ S
+Submitted.lean:315:33: error: Tactic `assumption` failed
+
+case true
+F : Type
+inst✝ : Field F
+S : Set F
+hcount : S.Countable
+hzero : 0 ∈ S
+hclosed : ∀ (i : Op) (a : Args i → F), (∀ (j : Args i), a j ∈ S) → runOp i a ∈ S
+x y : F
+hx : x ∈ S
+hy : y ∈ S
+⊢ (if sorry then y else x) ∈ S
+Submitted.lean:337:84: error: unsolved goals
+F : Type
+inst✝ : Field F
+S : Set F
+hcount : S.Countable
+hzero : 0 ∈ S
+hclosed : ∀ (i : Op) (a : Args i → F), (∀ (j : Args i), a j ∈ S) → runOp i a ∈ S
+K : Subfield F :=
+  { carrier := S, mul_mem' := ⋯, one_mem' := ⋯, add_mem' := ⋯, zero_mem' := hzero, neg_mem' := ⋯, inv_mem' := ⋯ }
+m : ℕ
+p : MvPolynomial (Fin m) ↥K
+s j : ℕ
+d : Fin m →₀ ℕ
+a : ↥p.support → F := fun b => ↑(p.coeff ↑b)
+h : (chosenTrace (pack p.support a) s j).coeff d ∈ K
+⊢ ∑ b ∈ p.support, (monomial b) ↑(p.coeff b) = (map K.subtype) p
+Submitted.lean:344:72: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:360:6: error: Type mismatch: After simplification, term
+  congrArg (fun z => z.coeff d) hxy
+ has type
+  ((map K.subtype) x).coeff d = ((map K.subtype) y).coeff d
+but is expected to have type
+  x.coeff d = y.coeff d
+Submitted.lean:338:16: warning: This simp argument is unused:
+  MvPolynomial.map_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:396:66: error: unsolved goals
+F V : Type
+inst✝ : Field F
+K : Subfield F
+p : MvPolynomial V ↥K
+d : V →₀ ℕ
+⊢ ¬((map K.subtype) p).coeff d = 0 ↔ ¬p.coeff d = 0
+Submitted.lean:423:18: error: unsolved goals
+case add
+F V : Type
+inst✝ : Field F
+K : Subfield F
+r : ℕ
+e : Fin r → Bool
+p q : MvPolynomial (V ⊕ Fin r) ↥K
+hp :
+  (map K.subtype) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p)
+hq :
+  (map K.subtype) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) q)
+⊢ (map K.subtype) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) +
+      (map K.subtype) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p) +
+      (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) q)
+Submitted.lean:426:4: error: unsolved goals
+case mul_X.inl
+F V : Type
+inst✝ : Field F
+K : Subfield F
+r : ℕ
+e : Fin r → Bool
+p : MvPolynomial (V ⊕ Fin r) ↥K
+hp :
+  (map K.subtype) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p)
+v : V
+⊢ (map K.subtype) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p)
+Submitted.lean:427:4: error: unsolved goals
+case mul_X.inr.true
+F V : Type
+inst✝ : Field F
+K : Subfield F
+r : ℕ
+e : Fin r → Bool
+p : MvPolynomial (V ⊕ Fin r) ↥K
+hp :
+  (map K.subtype) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p)
+j : Fin r
+h : e j = true
+⊢ (map K.subtype) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map K.subtype) p)
+Submitted.lean:423:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:423:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:426:12: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:427:30: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:446:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]
