@@ -1,0 +1,43 @@
+Submitted.lean:153:8: error: unsolved goals
+case neg
+U K : Set ℂ
+f : ℂ → ℂ
+w : ℂ
+hU : IsPreconnected U
+hf : AnalyticOnNhd ℂ f U
+hw : w ∈ U
+hnw : f w ≠ 0
+hK : IsCompact K
+hKU : K ⊆ U
+V : ↑K → Set ℂ
+hopen : ∀ (p : ↑K), IsOpen (V p)
+hmem : ∀ (p : ↑K), ↑p ∈ V p
+hiso : ∀ (p : ↑K), ∀ z ∈ V p, f z = 0 → z = ↑p
+hcover : K ⊆ ⋃ p, V p
+I : Finset ↑K
+hI : K ⊆ ⋃ i ∈ I, V i
+D : Finset ℂ := {z ∈ Finset.image (fun p => ↑p) I | f z = 0}
+hD : ∀ (z : ℂ), z ∈ D ↔ z ∈ K ∧ f z = 0
+m : ℂ → ℕ := fun z => (analyticOrderAt f z).toNat
+z p : ℂ
+A : Finset ℂ
+hp : p ∉ A
+ih : Multiset.count z (∑ p ∈ A, Multiset.replicate (m p) p) = if z ∈ A then m z else 0
+he : ¬z = p
+⊢ z ∉ Multiset.replicate (m p) p
+Submitted.lean:168:33: error: Application type mismatch: The argument
+  add_le_add_left (min_le_left ?m.726 ?m.727) c
+has type
+  min ?m.726 ?m.727 + c ≤ ?m.726 + c
+but is expected to have type
+  c + min e ((p.re - c) / 2) ≤ c + e
+in the application
+  lt_of_le_of_lt (add_le_add_left (min_le_left ?m.726 ?m.727) c)
+Submitted.lean:153:47: warning: This simp argument is unused:
+  Ne.symm he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_insert, hp, ih, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

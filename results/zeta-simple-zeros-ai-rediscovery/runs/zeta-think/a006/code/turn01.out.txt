@@ -1,0 +1,63 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:152:62: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+ξ : ι → ℝ
+hξ : Function.Injective ξ
+a : ι → ℂ
+A B R : ℝ
+hR : ∀ (i : ι), ∑ j, |ξ i - ξ j|⁻¹ ≤ R
+E : ℝ → ℝ → ℂ := fun v t => cexp (↑t * (↑v * I))
+K : ℝ → ℂ := fun v => ∫ (t : ℝ) in A..B, E v t
+D : ℝ → ℂ := fun t => ∑ i, a i * E (ξ i) t
+p : ι → ι → ℂ := fun i j => a i * (starRingEnd ℂ) (a j)
+hEc : ∀ (v : ℝ), Continuous (E v)
+hEn : ∀ (v t : ℝ), ‖E v t‖ = 1
+hprod : ∀ (x y t : ℝ), E x t * (starRingEnd ℂ) (E y t) = E (x - y) t
+hK0 : K 0 = ↑(B - A)
+hK : ∀ (v : ℝ), v ≠ 0 → ‖K v‖ ≤ 2 / |v|
+t : ℝ
+i : ι
+x✝¹ : i ∈ Finset.univ
+j : ι
+x✝ : j ∈ Finset.univ
+⊢ a j * E (ξ j) t * (starRingEnd ℂ) (a i) * (starRingEnd ℂ) (E (ξ i) t) =
+    a i * (starRingEnd ℂ) (a j) * E (ξ i) t * (starRingEnd ℂ) (E (ξ j) t)
+Submitted.lean:179:27: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+ξ : ι → ℝ
+hξ : Function.Injective ξ
+a : ι → ℂ
+A B R : ℝ
+hR : ∀ (i : ι), ∑ j, |ξ i - ξ j|⁻¹ ≤ R
+E : ℝ → ℝ → ℂ := fun v t => cexp (↑t * (↑v * I))
+K : ℝ → ℂ := fun v => ∫ (t : ℝ) in A..B, E v t
+D : ℝ → ℂ := fun t => ∑ i, a i * E (ξ i) t
+p : ι → ι → ℂ := fun i j => a i * (starRingEnd ℂ) (a j)
+hEc : ∀ (v : ℝ), Continuous (E v)
+hEn : ∀ (v t : ℝ), ‖E v t‖ = 1
+hprod : ∀ (x y t : ℝ), E x t * (starRingEnd ℂ) (E y t) = E (x - y) t
+hK0 : K 0 = ↑(B - A)
+hK : ∀ (v : ℝ), v ≠ 0 → ‖K v‖ ≤ 2 / |v|
+hD : ∀ (t : ℝ), D t * (starRingEnd ℂ) (D t) = ∑ i, ∑ j, p i j * E (ξ i - ξ j) t
+hexpand : ∫ (t : ℝ) in A..B, D t * (starRingEnd ℂ) (D t) = ∑ i, ∑ j, p i j * K (ξ i - ξ j)
+q : ι → ι → ℂ := fun i j => p i j * (K (ξ i - ξ j) - if i = j then ↑(B - A) else 0)
+⊢ ∑ i, (↑B - ↑A) * p i i = ∑ x, p x x * ↑B - ∑ x, p x x * ↑A
+Submitted.lean:194:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:182:6: warning: This simp argument is unused:
+  mul_comm ((B - A : ℝ) : ℂ)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, mul_sub, mul_ite, Finset.sum_sub_distrib, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

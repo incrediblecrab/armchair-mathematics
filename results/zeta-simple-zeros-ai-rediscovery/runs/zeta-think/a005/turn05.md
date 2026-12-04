@@ -1,0 +1,5 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest compiled `answer` remains \(\kappa=0\).
+
+Two lemmas compiled without `sorry`. `finite_principal_part_remainder` shows that subtracting finitely many prescribed simple principal parts leaves a remainder that extends analytically across their poles. `compact_analytic_zero_list_and_gap` lists the zeros on a compact subset of a preconnected set where \(f\) is analytic and nonzero somewhere. The list records each zero with its analytic multiplicity. For any vertical line \(\Re z=c\), it also gives a shift \(\eta>0\) such that every listed zero strictly right of \(c\) remains strictly right of \(c+\eta\).
+
+The next step is to apply both lemmas to \(f=\xi\), \(G=f+uf'\), and \(G'/G-f'/f\) in the shifted rectangle comparison. Even after that identity, the quantitative gap remains: for some explicit \(\kappa>0\), prove \(2C_G-E/\pi\le(1-\kappa)N(T)+o(N(T))\) for all sufficiently large \(T\), where \(C_G\) counts zeros of \(G\) in the closed right-hand slab and \(E\) is the argument change of \(G/f\) along the bottom, right, and top edges. Neither compiled lemma bounds this quantity.
