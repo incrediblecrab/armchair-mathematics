@@ -1,0 +1,166 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:230:60: error: unsolved goals
+R : Type
+inst✝¹ : Ring R
+p : ℕ
+inst✝ : CharP R p
+n : ℕ
+⊢ -↑(n + 1) = 0 ↔ -(↑n + 1) = 0
+Submitted.lean:246:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Max (Finset (V →₀ ℕ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:250:4: error: Type mismatch: After simplification, term
+  congrArg (fun t => t.coeff d) h
+ has type
+  @Eq F (((map u) p).coeff d) (((map v) q).coeff d)
+but is expected to have type
+  @Eq F (u (p.coeff d)) (v (q.coeff d))
+Submitted.lean:257:6: error: `simp` made no progress
+Submitted.lean:270:6: error: Type mismatch: After simplification, term
+  hn
+ has type
+  Not (u (p.coeff d) = 0)
+but is expected to have type
+  Not (((map u) p).coeff d = 0)
+Submitted.lean:277:38: error: Type mismatch: After simplification, term
+  hne
+ has type
+  Not (((map u) p).coeff d = 0)
+but is expected to have type
+  Not (u (p.coeff d) = 0)
+Submitted.lean:296:18: error: unsolved goals
+case add
+V A F : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring F
+u : A →+* F
+r : ℕ
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p q : MvPolynomial (V ⊕ Fin r) A
+hp :
+  (map u) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p)
+hq :
+  (map u) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) q)
+⊢ (map u) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) +
+      (map u) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) q) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p) +
+      (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) q)
+Submitted.lean:299:12: error: unsolved goals
+case mul_X.inl
+V A F : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring F
+u : A →+* F
+r : ℕ
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) A
+hp :
+  (map u) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p)
+v : V
+⊢ (map u) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p)
+Submitted.lean:300:12: error: unsolved goals
+case mul_X.inr.true
+V A F : Type
+inst✝¹ : CommSemiring A
+inst✝ : CommSemiring F
+u : A →+* F
+r : ℕ
+e : Fin r → Bool
+a✝ : e ∈ Finset.univ
+p : MvPolynomial (V ⊕ Fin r) A
+hp :
+  (map u) ((aeval (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p)
+j : Fin r
+he : e j = true
+⊢ (map u) ((bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) p) =
+    (bind₁ (Sum.elim X fun i => if e i = true then 1 else 0)) ((map u) p)
+Submitted.lean:296:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:296:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:299:21: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:300:40: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

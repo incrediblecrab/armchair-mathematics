@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Four probe lower bounds elaborated without local errors. The strongest degree-sensitive result, `BorderCube.degree_r_border_probe_bound`, shows that an algebra-valued probe with linear readout needs dimension at least \(\binom r k\) on degree-\(r\) tests, even when only the readout values specialize correctly. For \(k\)-subsets \(S,T\), the Boolean sum of \(\prod_{i\in S}y_i\prod_{j\notin T}(1-y_j)\) is exactly \([S=T]\). The resulting identity matrix forces the dimension bound in every characteristic.
+
+The other three results give a \(2^r\) dimension bound for products of univariate quadratics with linear readout, the same bound for polynomial decoding exact under formal scaling, and a \(2^r\) query bound for the stated adaptive model with denominator nonzero at the origin.
+
+The gap is from **probe complexity to unrestricted gate complexity**. For example, the Boolean sum of \(\prod_i(a_i+b_i y_i+c_i y_i^2)\) is \(\prod_i(2a_i+b_i+c_i)\), computable with \(O(r)\) gates despite the probe bound. A next target is a fixed VNP family with overlapping witness variables and a lower-bound measure controlled under both addition and multiplication on shared circuits, rather than only under evaluation probes.
+
+No whole-file build or axiom audit passed: supplied lemma l09 uses `coeff d p` where the pinned API expects `p.coeff d`, and l11 fails downstream.
