@@ -1,0 +1,33 @@
+```lean
+#check Real.circleAverage
+#check circleAverage
+#check circleMap
+#check Complex.normSq_sub
+#check Complex.normSq_sub_one
+#check Complex.sq_norm
+#check Complex.norm_exp
+#check Complex.exp_conj
+#check Real.add_one_le_exp
+#check fourier
+#check fourierCoeff
+#check fourierCoeff_fourier
+#check fourierCoeff_const
+#check fourierCoeff_conj
+#check fourierCoeff_add
+#check fourierCoeff_sub
+#check fourierCoeff_smul
+#check fourierCoeff_toIntervalIntegral
+#check AddCircle.integral_fourier
+#check intervalIntegral.norm_integral_le_integral_norm
+#check intervalIntegral.integral_sub
+#check intervalIntegral.integral_congr
+#check intervalIntegral.integral_exp_mul_complex
+#check Complex.integral_exp_mul_complex
+#check Complex.circleIntegral_one_div_sub_center_pow_smul
+#check circleIntegral.integral_sub_inv_smul_of_differentiable_on_off_countable
+#check Complex.taylorSeries_eq_on_ball'
+#check HasSum.map
+#check ContinuousMap.integralCLM
+#check MeasureTheory.integral_conj
+#check Complex.integral_re
+```
