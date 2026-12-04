@@ -1,0 +1,134 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1045:23: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:1046:4: error: unsolved goals
+case neg
+X E : Type
+inst✝⁵ : NormedAddCommGroup X
+inst✝⁴ : NormedSpace ℂ X
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℂ E
+inst✝¹ : CompleteSpace E
+inst✝ : TopologicalSpace.SeparableSpace E
+hdim : ¬FiniteDimensional ℂ X
+S : X →L[ℂ] X
+U : X →L[ℂ] E
+V : E →L[ℂ] X
+hU : Function.Injective ⇑U
+hV : Function.Injective ⇑V
+hS :
+  ∀ (N : Submodule ℂ X),
+    IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑N → (∀ x ∈ N, S x ∈ N) → N = ⊥ ∨ N = ⊤
+d : ℕ
+c : Fin (d + 1) → ℂ
+hr : ∀ (x : X), (S ^ (d + 1)) x = V (U x) + ∑ i, c i • (S ^ ↑i) x
+Y : Type := Fin (d + 1) → E
+K : Type := PiLp 2 fun x => E
+e : K ≃L[ℂ] Y := PiLp.continuousLinearEquiv 2 ℂ fun x => E
+pr : Fin (d + 1) → Y →L[ℂ] E := fun i => ContinuousLinearMap.proj i
+j : X →L[ℂ] Y := ContinuousLinearMap.pi fun i => U ∘SL (S ^ ↑i)
+O : X →L[ℂ] K := ↑e.symm ∘SL j
+last : Y →L[ℂ] E := (U ∘SL V) ∘SL pr 0 + ∑ i, c i • pr i
+row : Fin (d + 1) → Y →L[ℂ] E := fun i => if h : ↑i + 1 < d + 1 then pr ⟨↑i + 1, h⟩ else last
+C : K →L[ℂ] K := ↑e.symm ∘SL ContinuousLinearMap.pi row ∘SL ↑e
+eO : ∀ (x : X), e (O x) = j x
+eC : ∀ (z : K), e (C z) = fun i => (row i) (e z)
+obs : ∀ (i : Fin (d + 1)) (x : X), (pr i) (e (O x)) = U ((S ^ ↑i) x)
+obs0 : ∀ (x : X), (pr 0) (e (O x)) = U x
+step : ∀ (i : ℕ) (x : X), (S ^ (i + 1)) x = (S ^ i) (S x)
+x : X
+i : Fin (d + 1)
+h : ¬↑i + 1 < d + 1
+hi : ↑i + 1 = d + 1
+⊢ (if h : ↑i < d then pr ⟨↑i + 1, ⋯⟩ else (U ∘SL V) ∘SL pr 0 + ∑ i, c i • pr i) (e (O x)) =
+    U (V (U x)) + ∑ x_1, c x_1 • U ((S ^ ↑x_1) x)
+Submitted.lean:1053:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1054:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1134:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1050:19: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [row, last, obs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1050:28: warning: This simp argument is unused:
+  obs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [row, h, last]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

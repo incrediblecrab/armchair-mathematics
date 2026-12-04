@@ -1,0 +1,107 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Problem.gram_finite_cube_obstruction {X Y : Type} [NormedAddCommGroup X] [NormedAddCommGroup Y] (A : X → Y) (q : X → ℝ)
+  (hzero : q 0 = 0) (hpar : ∀ (a b : X), q (a + b) + q (a - b) = 2 * q a + 2 * q b) (x : ℕ → X) (n : ℕ) (C : ℝ)
+  (hlower : ∀ i < n, ‖A (x i)‖ ^ 2 ≤ q (x i))
+  (hupper : ∀ (s : ℕ → Bool), q (∑ i ∈ Finset.range n, if s i = true then x i else -x i) ≤ C ^ 2) :
+  ∑ i ∈ Finset.range n, ‖A (x i)‖ ^ 2 ≤ C ^ 2
+InnerProductSpace.toDual.{u_1, u_2} (𝕜 : Type u_1) (E : Type u_2) [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E
+Submitted.lean:1002:7: error(lean.unknownIdentifier): Unknown identifier `parallelogram_law_with_norm_sq`
+ContinuousLinearMap.opNorm_comp_le.{u_1, u_2, u_3, u_4, u_5, u_7} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {𝕜₃ : Type u_3}
+  {E : Type u_4} {F : Type u_5} {G : Type u_7} [SeminormedAddCommGroup E] [SeminormedAddCommGroup F]
+  [SeminormedAddCommGroup G] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] {σ₁₂ : 𝕜 →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}
+  [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomIsometric σ₁₂] [RingHomIsometric σ₂₃] (h : F →SL[σ₂₃] G) (f : E →SL[σ₁₂] F) :
+  ‖h ∘SL f‖ ≤ ‖h‖ * ‖f‖
+ContinuousLinearMap.comp_sub.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} [Ring R] {R₂ : Type u_2} [Ring R₂]
+  {R₃ : Type u_3} [Ring R₃] {M : Type u_4} [TopologicalSpace M] [AddCommGroup M] {M₂ : Type u_5} [TopologicalSpace M₂]
+  [AddCommGroup M₂] {M₃ : Type u_6} [TopologicalSpace M₃] [AddCommGroup M₃] [Module R M] [Module R₂ M₂] [Module R₃ M₃]
+  {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃} [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [IsTopologicalAddGroup M₂]
+  [IsTopologicalAddGroup M₃] (g : M₂ →SL[σ₂₃] M₃) (f₁ f₂ : M →SL[σ₁₂] M₂) : g ∘SL (f₁ - f₂) = g ∘SL f₁ - g ∘SL f₂
+ContinuousLinearMap.sub_comp.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} [Ring R] {R₂ : Type u_2} [Ring R₂]
+  {R₃ : Type u_3} [Ring R₃] {M : Type u_4} [TopologicalSpace M] [AddCommGroup M] {M₂ : Type u_5} [TopologicalSpace M₂]
+  [AddCommGroup M₂] {M₃ : Type u_6} [TopologicalSpace M₃] [AddCommGroup M₃] [Module R M] [Module R₂ M₂] [Module R₃ M₃]
+  {σ₁₂ : R →+* R₂} {σ₂₃ : R₂ →+* R₃} {σ₁₃ : R →+* R₃} [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [IsTopologicalAddGroup M₃]
+  (g₁ g₂ : M₂ →SL[σ₂₃] M₃) (f : M →SL[σ₁₂] M₂) : (g₁ - g₂) ∘SL f = g₁ ∘SL f - g₂ ∘SL f
+Submitted.lean:1006:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.sum_comp`
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+ContinuousLinearMap.opNorm_le_bound.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} (f : E →SL[σ₁₂] F) {M : ℝ} (hMp : 0 ≤ M)
+  (hM : ∀ (x : E), ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M
+Finset.sum_apply.{u_1, u_7, u_8} {ι : Type u_1} {α : Type u_7} {M : α → Type u_8} [(a : α) → AddCommMonoid (M a)]
+  (a : α) (s : Finset ι) (g : ι → (a : α) → M a) : (∑ c ∈ s, g c) a = ∑ c ∈ s, g c a
+lp.{u_3, u_5} {α : Type u_3} (E : α → Type u_5) [(i : α) → NormedAddCommGroup (E i)] (p : ENNReal) :
+  AddSubgroup (PreLp E)
+lp.single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) : ↥(lp E p)
+lp.norm_single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  [DecidableEq α] (hp : 0 < p) (i : α) (x : E i) : ‖lp.single p i x‖ = ‖x‖
+lp.norm_eq_tsum_rpow.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : ‖f‖ = (∑' (i : α), ‖↑f i‖ ^ p.toReal) ^ (1 / p.toReal)
+Submitted.lean:1014:7: error(lean.unknownIdentifier): Unknown constant `lp.norm_eq_tsum`
+lp.coeFn_add.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (f g : ↥(lp E p)) : ↑(f + g) = ↑f + ↑g
+lp.coeFn_smul.{u_1, u_3, u_4} {𝕜 : Type u_1} {α : Type u_3} {E : α → Type u_4} {p : ENNReal}
+  [(i : α) → NormedAddCommGroup (E i)] [NormedRing 𝕜] [(i : α) → Module 𝕜 (E i)] [∀ (i : α), IsBoundedSMul 𝕜 (E i)]
+  (c : 𝕜) (f : ↥(lp E p)) : ↑(c • f) = c • ↑f
+lp.norm_apply_le_norm.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : p ≠ 0) (f : ↥(lp E p)) (i : α) : ‖↑f i‖ ≤ ‖f‖
+Real.rpow_one (x : ℝ) : x ^ 1 = x
+Submitted.lean:1022:0: error: failed to synthesize
+  InnerProductSpace ℂ (K →L[ℂ] ℂ)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]
