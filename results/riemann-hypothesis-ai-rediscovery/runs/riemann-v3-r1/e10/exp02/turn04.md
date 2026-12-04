@@ -1,0 +1,150 @@
+```lean
+open scoped BigOperators
+
+namespace ShiftGramContinuation
+
+noncomputable def factor (p : ℝ) (z : ℂ) : ℂ := (z - (p : ℂ)) / (z + (p : ℂ))
+
+noncomputable def basis (p : ℕ → ℝ) (n : ℕ) (z : ℂ) : ℂ :=
+  ((Real.sqrt (2 * p n) : ℂ) / (z + (p n : ℂ))) *
+    ∏ k ∈ Finset.range n, factor (p k) z
+
+theorem den_pos {p : ℝ} {z : ℂ} (hp : 0 < p) (hz : 0 < z.re) :
+    0 < ‖z + (p : ℂ)‖ :=
+  lt_of_lt_of_le (by simpa only [Complex.add_re, Complex.ofReal_re] using add_pos hz hp)
+    (Complex.re_le_norm _)
+
+theorem gap {p : ℝ} {z : ℂ} (hp : 0 < p) (hz : 0 < z.re) :
+    1 - ‖factor p z‖ ^ 2 = 4 * z.re * p / ‖z + (p : ℂ)‖ ^ 2 := by
+  rw [factor, norm_div, div_pow]
+  field_simp [(den_pos hp hz).ne'] <;>
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.sub_re,
+      Complex.add_im, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im] <;> ring
+
+theorem bessel (p : ℕ → ℝ) (hp : ∀ n, 0 < p n) {z : ℂ} (hz : 0 < z.re) (N : ℕ) :
+    (2 * z.re) * (∑ n ∈ Finset.range N, ‖basis p n z‖ ^ 2) +
+      ‖∏ k ∈ Finset.range N, factor (p k) z‖ ^ 2 = 1 := by
+  induction N with
+  | zero => simp
+  | succ n ih =>
+    have hb : ‖basis p n z‖ ^ 2 =
+        (2 * p n / ‖z + (p n : ℂ)‖ ^ 2) *
+          ‖∏ k ∈ Finset.range n, factor (p k) z‖ ^ 2 := by
+      rw [basis, norm_mul, mul_pow, norm_div, div_pow, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), Real.sq_sqrt (by positivity)]
+    rw [Finset.sum_range_succ, Finset.prod_range_succ, norm_mul, mul_pow, hb]
+    linear_combination ih -
+      (‖∏ k ∈ Finset.range n, factor (p k) z‖ ^ 2) * gap (hp n) hz
+
+theorem factor_le {p u : ℝ} {z : ℂ} (hp : 0 < p) (hu : 0 < u) (huz : u ≤ z.re)
+    (hgeo : u * ‖z‖ ^ 2 ≤ (z.re - u) * p ^ 2) :
+    ‖factor p z‖ ≤ ‖factor p (u : ℂ)‖ := by
+  have hz := hu.trans_le huz
+  have hreal : ‖(u : ℂ) + (p : ℂ)‖ = u + p := by
+    rw [← Complex.ofReal_add, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (add_pos hu hp)]
+  have hid : ‖z + (p : ℂ)‖ ^ 2 = ‖z‖ ^ 2 + 2 * z.re * p + p ^ 2 := by
+    simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+      Complex.ofReal_re, Complex.ofReal_im]
+    ring
+  have hscale : u * ‖z + (p : ℂ)‖ ^ 2 ≤ z.re * (u + p) ^ 2 := by
+    rw [hid]
+    nlinarith only [hgeo, mul_nonneg hz.le (sq_nonneg u)]
+  have hdiv : 4 * u * p / (u + p) ^ 2 ≤ 4 * z.re * p / ‖z + (p : ℂ)‖ ^ 2 := by
+    apply (div_le_div_iff₀ (pow_pos (add_pos hu hp) 2)
+      (pow_pos (den_pos hp hz) 2)).2
+    linarith only [mul_le_mul_of_nonneg_left hscale (show 0 ≤ 4 * p by positivity)]
+  have hgu := gap (z := (u : ℂ)) hp hu
+  rw [Complex.ofReal_re, hreal] at hgu
+  have hs : ‖factor p z‖ ^ 2 ≤ ‖factor p (u : ℂ)‖ ^ 2 := by
+    linarith only [gap hp hz, hgu, hdiv]
+  simpa only [Real.sqrt_sq (norm_nonneg _)] using Real.sqrt_le_sqrt hs
+
+theorem local_majorant (p : ℕ → ℝ) {m : ℝ} (hm : 0 < m) (hp : ∀ n, m ≤ p n)
+    {z : ℂ} (hz : 0 < z.re) :
+    ∃ U : Set ℂ, IsOpen U ∧ z ∈ U ∧ (∀ w ∈ U, 0 < w.re) ∧
+      ∃ u : ℝ, 0 < u ∧ ∀ n, ∀ w ∈ U, ‖basis p n w‖ ≤ ‖basis p n (u : ℂ)‖ := by
+  let δ := z.re / 2
+  let R := ‖z‖ + 1
+  let u := min (δ / 2) (δ / 2 * m ^ 2 / R ^ 2)
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  have hR : 0 < R := by dsimp [R]; positivity
+  have hu : 0 < u := lt_min (by positivity) (by positivity)
+  have hu₁ : u ≤ δ / 2 := min_le_left _ _
+  have hu₂ : u * R ^ 2 ≤ δ / 2 * m ^ 2 :=
+    (le_div_iff₀ (pow_pos hR 2)).mp (min_le_right _ _)
+  let U := {w : ℂ | δ < w.re} ∩ Metric.ball 0 R
+  refine ⟨U, (isOpen_lt continuous_const Complex.continuous_re).inter Metric.isOpen_ball,
+    ⟨show δ < z.re by dsimp [δ]; linarith, by simp [Metric.mem_ball, R]⟩,
+    fun w hw => hδ.trans hw.1, u, hu, ?_⟩
+  intro n w hw
+  have hw₁ : δ < w.re := hw.1
+  have hw₂ : ‖w‖ < R := by simpa only [Metric.mem_ball, dist_zero_right] using hw.2
+  have hpu (k : ℕ) : 0 < p k := hm.trans_le (hp k)
+  have huz : u ≤ w.re := by linarith
+  have hfac (k : ℕ) : ‖factor (p k) w‖ ≤ ‖factor (p k) (u : ℂ)‖ := by
+    apply factor_le (hpu k) hu huz
+    calc
+      _ ≤ u * R ^ 2 := mul_le_mul_of_nonneg_left
+        (pow_le_pow_left₀ (norm_nonneg _) hw₂.le 2) hu.le
+      _ ≤ δ / 2 * m ^ 2 := hu₂
+      _ ≤ _ := mul_le_mul (by linarith : δ / 2 ≤ w.re - u)
+        (pow_le_pow_left₀ hm.le (hp k) 2) (sq_nonneg _) (by linarith)
+  have hreal : ‖(u : ℂ) + (p n : ℂ)‖ = u + p n := by
+    rw [← Complex.ofReal_add, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (add_pos hu (hpu n))]
+  have hden : u + p n ≤ ‖w + (p n : ℂ)‖ :=
+    (add_le_add_right huz (p n)).trans (Complex.re_le_norm _)
+  simp only [basis, norm_mul, norm_div, norm_prod, hreal]
+  apply mul_le_mul (div_le_div_of_nonneg_left (norm_nonneg _) (add_pos hu (hpu n)) hden)
+    (Finset.prod_le_prod (fun k _ => norm_nonneg _) (fun k _ => hfac k))
+    (Finset.prod_nonneg (fun k _ => norm_nonneg _)) (by positivity)
+
+theorem synthesis (p : ℕ → ℝ) {m : ℝ} (hm : 0 < m) (hp : ∀ n, m ≤ p n)
+    (a : ℕ → ℂ) {B : ℝ}
+    (hB : ∀ N, (∑ n ∈ Finset.range N, ‖a n‖ ^ 2) ≤ B) :
+    DifferentiableOn ℂ (fun z : ℂ => ∑' n, a n * basis p n z) {z : ℂ | 0 < z.re} ∧
+    ∀ j : ℕ, (∑' n, a n * basis p n (p j : ℂ)) =
+      ∑ n ∈ Finset.range (j + 1), a n * basis p n (p j : ℂ) := by
+  have sum_sq (f : ℕ → ℝ) {C : ℝ} (hf : ∀ n, 0 ≤ f n)
+      (h : ∀ N, ∑ n ∈ Finset.range N, f n ≤ C) : Summable f := by
+    first
+    | exact summable_of_sum_range_le hf h
+    | exact summable_of_sum_range_le hf C h
+    | exact?
+  have ha := sum_sq (fun n => ‖a n‖ ^ 2) (fun n => sq_nonneg _) hB
+  have hp₀ (k : ℕ) := hm.trans_le (hp k)
+  constructor
+  · intro z hz
+    obtain ⟨U, hU, hzU, hpos, u, hu, hdom⟩ := local_majorant p hm hp hz
+    have hsum : Summable (fun n => ‖basis p n (u : ℂ)‖ ^ 2) := by
+      apply sum_sq _ (C := 1 / (2 * u)) (fun _ => sq_nonneg _)
+      intro N
+      apply (le_div_iff₀ (by positivity : 0 < 2 * u)).2
+      have h := bessel p hp₀ (z := (u : ℂ)) hu N
+      rw [Complex.ofReal_re] at h
+      linarith only [h, sq_nonneg ‖∏ k ∈ Finset.range N, factor (p k) (u : ℂ)‖]
+    have hdiff (n : ℕ) : DifferentiableOn ℂ (fun w => a n * basis p n w) U := by
+      intro w hw
+      have hn (k : ℕ) : w + (p k : ℂ) ≠ 0 := norm_pos_iff.mp (den_pos (hp₀ k) (hpos w hw))
+      unfold basis factor
+      fun_prop (disch := apply hn)
+    have hlim : DifferentiableOn ℂ (fun w : ℂ => ∑' n, a n * basis p n w) U := by
+      apply Complex.differentiableOn_tsum_of_summable_norm (ha.add hsum) hdiff hU
+      intro n w hw
+      change ‖a n * basis p n w‖ ≤ ‖a n‖ ^ 2 + ‖basis p n (u : ℂ)‖ ^ 2
+      rw [norm_mul]
+      refine (mul_le_mul_of_nonneg_left (hdom n w hw) (norm_nonneg _)).trans ?_
+      nlinarith only [sq_nonneg (‖a n‖ - ‖basis p n (u : ℂ)‖),
+        sq_nonneg ‖a n‖, sq_nonneg ‖basis p n (u : ℂ)‖]
+    exact ((hlim z hzU).differentiableAt (hU.mem_nhds hzU)).differentiableWithinAt
+  · intro j
+    apply tsum_eq_sum
+    intro n hn
+    have hj : j ∈ Finset.range n := Finset.mem_range.mpr (by
+      simp only [Finset.mem_range, not_lt] at hn
+      omega)
+    have hzero : (∏ k ∈ Finset.range n, factor (p k) (p j : ℂ)) = 0 :=
+      Finset.prod_eq_zero hj (by simp [factor])
+    simp [basis, hzero]
+
+end ShiftGramContinuation
+```
