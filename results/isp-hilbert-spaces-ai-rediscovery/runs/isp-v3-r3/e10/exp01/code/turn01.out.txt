@@ -1,0 +1,132 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1020:8: error: Type mismatch: After simplification, term
+  Tendsto.add hx hy
+ has type
+  Tendsto (fun x_1 => (Q x_1) x + (Q x_1) y) atTop (𝓝 0)
+but is expected to have type
+  x + y ∈ {z | Tendsto (fun n => (Q n) z) atTop (𝓝 0)}
+Submitted.lean:1024:8: error: Type mismatch: After simplification, term
+  Tendsto.smul tendsto_const_nhds hx
+ has type
+  Tendsto (fun x_1 => c • (Q x_1) x) atTop (𝓝 0)
+but is expected to have type
+  c • x ∈ {z | Tendsto (fun n => (Q n) z) atTop (𝓝 0)}
+Submitted.lean:1050:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f^[Nat.succ ?n] ?x
+in the target expression
+  (fun n => (⇑(ContinuousLinearMap.adjoint T))^[n] b) (k + 1) ∈ ↑D
+
+case succ
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : H →L[ℂ] H
+A Q : ℕ → H →L[ℂ] H
+a b : H
+hb : b ≠ 0
+C δ : ℝ
+hδ : 0 < δ
+hA : ∀ (z : H), Tendsto (fun n => (A n) z) atTop (𝓝 ((ContinuousLinearMap.adjoint T) z))
+hQ : ∀ (n : ℕ) (z : H), ‖(Q n) z‖ ≤ ‖z‖
+hstep : ∀ (n : ℕ) (z : H), ‖(Q n) ((A n) z)‖ ≤ C * ‖(Q n) z‖
+ha : ∀ (n : ℕ), δ ≤ ‖(Q n) a‖
+hsmall : Tendsto (fun n => (Q n) b) atTop (𝓝 0)
+D : Submodule ℂ H :=
+  { carrier := {z | Tendsto (fun n => (Q n) z) atTop (𝓝 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+hi : ∀ z ∈ D, (ContinuousLinearMap.adjoint T) z ∈ D
+k : ℕ
+ih : (fun n => (⇑(ContinuousLinearMap.adjoint T))^[n] b) k ∈ ↑D
+⊢ (fun n => (⇑(ContinuousLinearMap.adjoint T))^[n] b) (k + 1) ∈ ↑D
+Submitted.lean:1052:50: error: unsolved goals
+case calc.step
+H : Type
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+T : H →L[ℂ] H
+A Q : ℕ → H →L[ℂ] H
+a b : H
+hb : b ≠ 0
+C δ : ℝ
+hδ : 0 < δ
+hA : ∀ (z : H), Tendsto (fun n => (A n) z) atTop (𝓝 ((ContinuousLinearMap.adjoint T) z))
+hQ : ∀ (n : ℕ) (z : H), ‖(Q n) z‖ ≤ ‖z‖
+hstep : ∀ (n : ℕ) (z : H), ‖(Q n) ((A n) z)‖ ≤ C * ‖(Q n) z‖
+ha : ∀ (n : ℕ), δ ≤ ‖(Q n) a‖
+hsmall : Tendsto (fun n => (Q n) b) atTop (𝓝 0)
+D : Submodule ℂ H :=
+  { carrier := {z | Tendsto (fun n => (Q n) z) atTop (𝓝 0)}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+hi : ∀ z ∈ D, (ContinuousLinearMap.adjoint T) z ∈ D
+hspan : orbitSpan (ContinuousLinearMap.adjoint T) b ≤ D
+z : H
+hz : Tendsto (fun n => (Q n) z) atTop (𝓝 0)
+hl : Tendsto (fun n => ‖a - z‖ + ‖(Q n) z‖) atTop (𝓝 ‖a - z‖)
+n : ℕ
+⊢ ‖(Q n) (a - z)‖ + ‖z‖ ≤ ‖a - z‖ + ‖(Q n) z‖
+Submitted.lean:1075:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1076:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

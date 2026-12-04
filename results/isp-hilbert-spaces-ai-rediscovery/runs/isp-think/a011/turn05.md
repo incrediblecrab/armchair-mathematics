@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. Two lemmas compiled without `sorry`; their axiom dependencies were not separately audited.
+
+`hilbertian_control_of_norm_closure` shows that if \(A\) lies in the operator-norm closure of the polynomials in \(S\), then for any Hilbert-space observation map \(U\), there is a Hilbertian seminorm dominating \(\|Ux\|\) in which \(S\) is bounded and selected polynomials still converge to \(A\) in operator norm. `notP_of_bounded_local_hilbert_transfer` constructs a counterexample by compressing \(T\) to \((\ker B)^\perp\), given a Banach counterexample \(S\), intertwiners \(J,B\) in opposite directions with \(J\) dense-range and \(BJ\ne0\), and uniformly bounded local approximations to \(JB\) that preserve closed \(T\)-invariant subspaces.
+
+The source-only transfer lemma did **not** compile. Its sole reported error was `dist_nonneg (v i) (v j)`; the proposed replacement is `(show 0 ≤ dist (v i) (v j) from dist_nonneg)`, not rechecked.
+
+**Remaining gap:** no explicit Banach counterexample \(S\) and nonzero Hilbert-factorable \(A\) in its norm-closed polynomial algebra were found. A concrete next test on \(Z\oplus\ell^2\) is to find an operator-norm Cauchy sequence \(p_n(S)\) whose \(Z\to Z\) block tends to zero while one other block has a nonzero limiting matrix coefficient. Its limit would be nonzero and factor through Hilbert space, since each of the three remaining blocks factors through \(\ell^2\).
