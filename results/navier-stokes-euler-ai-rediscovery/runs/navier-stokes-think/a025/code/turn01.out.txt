@@ -1,0 +1,198 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:245:4: error: Type mismatch: After simplification, term
+  hK y (t n) (ht n)
+ has type
+  @LE.le ℝ Real.instLE ‖↿f (y, t n)‖ K
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖f y (t n)‖ K
+Submitted.lean:279:17: error(lean.unknownIdentifier): Unknown identifier `force_slice_continuous`
+Submitted.lean:309:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.1004..?m.1005, ((fun x => ?m.983) * D j) x + ∑ i ∈ J, c n i * D i x ∂?m.1001
+in the target expression
+  ∫ (s : ℝ) in 0..1, c n j * D j s + ∑ j ∈ J, c n j * D j s =
+    (c n j * ∫ (s : ℝ) in 0..1, D j s) + ∑ j ∈ J, c n j * ∫ (s : ℝ) in 0..1, D j s
+
+case insert
+k : ℕ
+X : V₃ → V₃
+B : Fin k → V₃ → V₃
+hX : Continuous X
+hB : ∀ (j : Fin k), Continuous (B j)
+f : V₃ → ℝ → V₃
+hf : AdmissibleForce f
+r t : ℕ → ℝ
+a : ℕ → V₃
+c : ℕ → Fin k → ℝ
+p : ℕ → V₃ → ℝ
+hr : Tendsto r atTop (𝓝 0)
+ht : ∀ (n : ℕ), 0 ≤ t n
+hp : ∀ (n : ℕ), Differentiable ℝ (p n)
+hbal :
+  ∀ (n : ℕ) (y d : V₃),
+    ⟪X y, d⟫_ℝ = ∑ j, c n j * ⟪B j y, d⟫_ℝ + (fderiv ℝ (p n) y) d + r n ^ 3 * ⟪f (a n + r n • y) (t n), d⟫_ℝ
+K : ℝ
+hK : ∀ (x : V₃), ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ K / (1 + ‖x‖ + t) ^ 0
+hforce : ∀ (y : V₃) (n : ℕ), ‖f y (t n)‖ ≤ K
+hK₀ : 0 ≤ K
+Loop : Type := { z // Continuous z.2 ∧ (∀ (s : ℝ), HasDerivAt z.1 (z.2 s) s) ∧ z.1 0 = z.1 1 }
+W : (V₃ → V₃) → Loop → ℝ := fun Y z => ∫ (s : ℝ) in 0..1, ⟪Y ((↑z).1 s), (↑z).2 s⟫_ℝ
+L : (Fin k → ℝ) →ₗ[ℝ] Loop → ℝ := { toFun := fun b z => ∑ j, b j * W (B j) z, map_add' := ⋯, map_smul' := ⋯ }
+z : Loop
+γ : ℝ → V₃ := (↑z).1
+w : ℝ → V₃ := (↑z).2
+hw : Continuous w
+hγd : ∀ (s : ℝ), HasDerivAt γ (w s) s
+hγ : Continuous γ
+hend : γ 0 = γ 1
+U : ℝ → ℝ := fun s => ⟪X (γ s), w s⟫_ℝ
+D : Fin k → ℝ → ℝ := fun j s => ⟪B j (γ s), w s⟫_ℝ
+F : ℕ → ℝ → ℝ := fun n s => ⟪f (a n + r n • γ s) (t n), w s⟫_ℝ
+hU : Continuous U
+hD : ∀ (j : Fin k), Continuous (D j)
+hF : ∀ (n : ℕ), Continuous (F n)
+S : ℕ → ℝ → ℝ := fun n s => ∑ j, c n j * D j s
+hS : ∀ (n : ℕ), Continuous (S n)
+G : ℕ → ℝ → ℝ := fun n s => U s - S n s - r n ^ 3 * F n s
+hG : ∀ (n : ℕ), Continuous (G n)
+hder : ∀ (n : ℕ) (s : ℝ), HasDerivAt (fun u => p n (γ u)) (G n s) s
+hzero : ∀ (n : ℕ), ∫ (s : ℝ) in 0..1, G n s = 0
+n : ℕ
+j : Fin k
+J : Finset (Fin k)
+hj : j ∉ J
+ih : ∫ (s : ℝ) in 0..1, ∑ j ∈ J, c n j * D j s = ∑ j ∈ J, c n j * ∫ (s : ℝ) in 0..1, D j s
+hcJ : Continuous fun s => ∑ i ∈ J, c n i * D i s
+⊢ ∫ (s : ℝ) in 0..1, c n j * D j s + ∑ j ∈ J, c n j * D j s =
+    (c n j * ∫ (s : ℝ) in 0..1, D j s) + ∑ j ∈ J, c n j * ∫ (s : ℝ) in 0..1, D j s
+Submitted.lean:317:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.1088..?m.1089, (U - S n) x - ((fun x => ?m.1074) * F n) x ∂?m.1085
+in the target expression
+  ∫ (s : ℝ) in 0..1, U s - S n s - r n ^ 3 * F n s = 0
+
+k : ℕ
+X : V₃ → V₃
+B : Fin k → V₃ → V₃
+hX : Continuous X
+hB : ∀ (j : Fin k), Continuous (B j)
+f : V₃ → ℝ → V₃
+hf : AdmissibleForce f
+r t : ℕ → ℝ
+a : ℕ → V₃
+c : ℕ → Fin k → ℝ
+p : ℕ → V₃ → ℝ
+hr : Tendsto r atTop (𝓝 0)
+ht : ∀ (n : ℕ), 0 ≤ t n
+hp : ∀ (n : ℕ), Differentiable ℝ (p n)
+hbal :
+  ∀ (n : ℕ) (y d : V₃),
+    ⟪X y, d⟫_ℝ = ∑ j, c n j * ⟪B j y, d⟫_ℝ + (fderiv ℝ (p n) y) d + r n ^ 3 * ⟪f (a n + r n • y) (t n), d⟫_ℝ
+K : ℝ
+hK : ∀ (x : V₃), ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ K / (1 + ‖x‖ + t) ^ 0
+hforce : ∀ (y : V₃) (n : ℕ), ‖f y (t n)‖ ≤ K
+hK₀ : 0 ≤ K
+Loop : Type := { z // Continuous z.2 ∧ (∀ (s : ℝ), HasDerivAt z.1 (z.2 s) s) ∧ z.1 0 = z.1 1 }
+W : (V₃ → V₃) → Loop → ℝ := fun Y z => ∫ (s : ℝ) in 0..1, ⟪Y ((↑z).1 s), (↑z).2 s⟫_ℝ
+L : (Fin k → ℝ) →ₗ[ℝ] Loop → ℝ := { toFun := fun b z => ∑ j, b j * W (B j) z, map_add' := ⋯, map_smul' := ⋯ }
+z : Loop
+γ : ℝ → V₃ := (↑z).1
+w : ℝ → V₃ := (↑z).2
+hw : Continuous w
+hγd : ∀ (s : ℝ), HasDerivAt γ (w s) s
+hγ : Continuous γ
+hend : γ 0 = γ 1
+U : ℝ → ℝ := fun s => ⟪X (γ s), w s⟫_ℝ
+D : Fin k → ℝ → ℝ := fun j s => ⟪B j (γ s), w s⟫_ℝ
+F : ℕ → ℝ → ℝ := fun n s => ⟪f (a n + r n • γ s) (t n), w s⟫_ℝ
+hU : Continuous U
+hD : ∀ (j : Fin k), Continuous (D j)
+hF : ∀ (n : ℕ), Continuous (F n)
+S : ℕ → ℝ → ℝ := fun n s => ∑ j, c n j * D j s
+hS : ∀ (n : ℕ), Continuous (S n)
+G : ℕ → ℝ → ℝ := fun n s => U s - S n s - r n ^ 3 * F n s
+hG : ∀ (n : ℕ), Continuous (G n)
+hder : ∀ (n : ℕ) (s : ℝ), HasDerivAt (fun u => p n (γ u)) (G n s) s
+hzero : ∀ (n : ℕ), ∫ (s : ℝ) in 0..1, G n s = 0
+hsum : ∀ (n : ℕ), ∫ (s : ℝ) in 0..1, S n s = ∑ j, c n j * W (B j) z
+n : ℕ
+hh : ∫ (s : ℝ) in 0..1, U s - S n s - r n ^ 3 * F n s = 0
+⊢ L (c n) z = W X z - r n ^ 3 * ∫ (s : ℝ) in 0..1, F n s
+Submitted.lean:333:69: error: Application type mismatch: The argument
+  hb
+has type
+  ∀ s ∈ uIcc 0 1, ‖F n s‖ ≤ K * M
+but is expected to have type
+  ∀ x ∈ uIoc ?m.1206 ?m.1207, ‖?m.1209 x‖ ≤ ?m.1208
+in the application
+  intervalIntegral.norm_integral_le_of_norm_le_const hb
+Submitted.lean:341:51: warning: `Submodule.closed_of_finiteDimensional` has been deprecated: Use `Submodule.isClosed_of_finiteDimensional` instead
+[exit 1]

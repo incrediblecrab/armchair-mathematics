@@ -1,0 +1,35 @@
+Submitted.lean:54:4: error: Type mismatch: After simplification, term
+  h x t ht
+ has type
+  @LE.le ℝ Real.instLE ‖↿f (x, t)‖ (C / (1 + ‖x‖ + t) ^ 4)
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖f x t‖ (C / (1 + ‖x‖ + t) ^ 4)
+MeasureTheory.Measure.integrable_pow_neg_integrablePower: ∀ {E : Type ?u.309} [inst : NormedAddCommGroup E]
+  [inst_1 : MeasurableSpace E] (μ : Measure E) [h : μ.HasTemperateGrowth],
+  Integrable (fun x => (1 + ‖x‖) ^ (-↑μ.integrablePower)) μ
+integrable_one_add_norm: ∀ {E : Type ?u.2709} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {r : ℝ},
+  ↑(Module.finrank ℝ E) < r → Integrable (fun x => (1 + ‖x‖) ^ (-r)) μ
+MeasureTheory.Measure.HasTemperateGrowth.{u_5} {E : Type u_5} [NormedAddCommGroup E] [MeasurableSpace E]
+  (μ : Measure E) : Prop
+Submitted.lean:71:7: error(lean.unknownIdentifier): Unknown identifier `integral_prod_left`
+MeasureTheory.StronglyMeasurable.integral_prod_left'.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α} [NormedAddCommGroup E] [NormedSpace ℝ E] [SFinite μ]
+  ⦃f : α × β → E⦄ (hf : StronglyMeasurable f) : StronglyMeasurable fun y => ∫ (x : α), f (x, y) ∂μ
+MeasureTheory.StronglyMeasurable.integral_prod_right'.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] {ν : Measure β} [NormedAddCommGroup E] [NormedSpace ℝ E] [SFinite ν]
+  ⦃f : α × β → E⦄ (hf : StronglyMeasurable f) : StronglyMeasurable fun x => ∫ (y : β), f (x, y) ∂ν
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+MeasureTheory.MemLp.of_le.{u_1, u_5, u_6} {α : Type u_1} {E : Type u_5} {F : Type u_6} {m0 : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup E] [NormedAddCommGroup F] {f : α → E} {g : α → F} (hg : MemLp g p μ)
+  (hf : AEStronglyMeasurable f μ) (hfg : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ ‖g x‖) : MemLp f p μ
+MeasureTheory.memLp_two_iff_integrable_sq_norm.{u_1, u_2} {α : Type u_1} {F : Type u_2} {m : MeasurableSpace α}
+  {μ : Measure α} [NormedAddCommGroup F] {f : α → F} (hf : AEStronglyMeasurable f μ) :
+  MemLp f 2 μ ↔ Integrable (fun x => ‖f x‖ ^ 2) μ
+integrableOn_Ioi_rpow_of_lt {a c : ℝ} (ha : a < -1) (hc : 0 < c) : IntegrableOn (fun t => t ^ a) (Ioi c) volume
+norm_iteratedFDerivWithin_zero.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {x : E} :
+  ‖iteratedFDerivWithin 𝕜 0 f s x‖ = ‖f x‖
+[exit 1]

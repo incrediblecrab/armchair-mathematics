@@ -1,0 +1,14 @@
+Submitted.lean:54:4: error: Type mismatch: After simplification, term
+  hC x t ht
+ has type
+  @LE.le ℝ Real.instLE ‖↿f (x, t)‖ C
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖f x t‖ C
+Metric.tendstoUniformlyOn_iff.{u, v, u_1} {α : Type u} {β : Type v} {ι : Type u_1} [PseudoMetricSpace α] {F : ι → β → α}
+  {f : β → α} {p : Filter ι} {s : Set β} :
+  TendstoUniformlyOn F f p s ↔ ∀ ε > 0, ∀ᶠ (n : ι) in p, ∀ x ∈ s, Dist.dist (f x) (F n x) < ε
+tendsto_order.{u, v} {α : Type u} {β : Type v} [ts : TopologicalSpace α] [Preorder α] [OrderTopology α] {f : β → α}
+  {a : α} {x : Filter β} :
+  Filter.Tendsto f x (nhds a) ↔ (∀ a' < a, ∀ᶠ (b : β) in x, a' < f b) ∧ ∀ a' > a, ∀ᶠ (b : β) in x, f b < a'
+self_mem_nhdsWithin.{u_1} {α : Type u_1} [TopologicalSpace α] {a : α} {s : Set α} : s ∈ nhdsWithin a s
+[exit 1]
