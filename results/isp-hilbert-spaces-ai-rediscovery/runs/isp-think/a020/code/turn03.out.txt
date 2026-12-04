@@ -1,0 +1,99 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1080:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1081:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1223:52: error: linarith failed to find a contradiction
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+hdim : ¬FiniteDimensional ℂ H
+T : H →L[ℂ] H
+x : H
+f : H →L[ℂ] ℂ
+d : ℕ
+C : ℝ
+hx : x ≠ 0
+hf : f ≠ 0
+hC : 0 ≤ C
+hbound : ∀ (N : ℕ), ∃ n ≥ N, signedOrbitEnergy T f n x ≤ C * (↑n + 1) ^ d
+hcyc : orbitClosure T x = ⊤
+E : ℕ → H → ℝ := signedOrbitEnergy T f
+baseE : ∀ (v : H), E 0 v = (f v).re ^ 2 + (f v).im ^ 2
+recE : ∀ (n : ℕ) (v : H), E (n + 1) v = (E n (v + T v) + E n (v - T v)) / 2
+step : ∀ (n : ℕ) (v : H), E (n + 1) v = E n v + E n (T v)
+posE : ∀ (n : ℕ) (v : H), 0 ≤ E n v
+monoE : ∀ (v : H), Monotone fun n => E n v
+block : ∀ (n s : ℕ) (v : H), ↑n * E s (T v) ≤ E (s + n) v
+grow : ∀ (k n t : ℕ) (v : H), ↑n ^ k * E t ((⇑T)^[k] v) ≤ E (t + k * n) v
+k : ℕ := d + 1
+y : H := (⇑T)^[k] x
+hzero : ∀ (t : ℕ), E t y = 0
+j : ℕ
+hz : (f ((⇑T)^[j] y)).re ^ 2 + (f ((⇑T)^[j] y)).im ^ 2 ≤ 0
+part : ∀ (a b : ℝ), a ^ 2 + b ^ 2 ≤ 0 → a = 0
+a✝ : 0 < (f ((⇑T)^[j] y)).im ^ 2 + ?m.1429 ^ 2
+⊢ False
+failed
+[exit 1]
