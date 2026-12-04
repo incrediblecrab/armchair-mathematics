@@ -1,0 +1,265 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:889:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:889:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:900:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:900:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1059:36: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:1062:43: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:1059:36: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1062:43: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1095:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1096:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1126:43: error: unsolved goals
+case none
+ι : Type
+inst✝ : Fintype ι
+K J M : Set (Option ι → ℝ)
+kpos : mgPoint 1 0 ∈ K
+kneg : mgPoint (-1) 0 ∉ K
+jpos : mgPoint 1 0 ∈ J
+jneg : mgPoint (-1) 0 ∉ J
+hM : ∀ (z : ℝ) (x : ι → ℝ), mgPoint z x ∈ M ↔ ∃ s, mgPoint s x ∈ K ∧ mgPoint (z - s) x ∈ J
+N : ℕ
+hN : 0 < N
+A : Option ι → Matrix (Fin N) (Fin N) ℝ
+hA : ∀ (i : Option ι), (A i).IsSymm
+heA : K = {x | (∑ i, x i • A i).PosSemidef}
+L : ℕ
+hL : 0 < L
+B : Option ι → Matrix (Fin L) (Fin L) ℝ
+hB : ∀ (i : Option ι), (B i).IsSymm
+heB : J = {x | (∑ i, x i • B i).PosSemidef}
+this✝ : Nonempty (Fin N) := Nonempty.intro ⟨0, hN⟩
+this : Nonempty (Fin L) := Nonempty.intro ⟨0, hL⟩
+pf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ K ↔ (∑ i, x i • A (some i) + s • A none).PosSemidef
+qf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ J ↔ (∑ i, x i • B (some i) + s • B none).PosSemidef
+hAp : (A none).PosSemidef
+hBp : (B none).PosSemidef
+hnA : A none ≠ 0
+hnB : B none ≠ 0
+U : Option ι → Matrix (Fin N × Fin L) (Fin N × Fin L) ℝ :=
+  fun x =>
+    match x with
+    | none => Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none)
+    | some i =>
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some i)) (B none) +
+        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some i))
+symA : ∀ (i : Option ι) (j k : Fin N), A i k j = A i j k
+symB : ∀ (i : Option ι) (j k : Fin L), B i k j = B i j k
+j k : Fin N × Fin L
+⊢ Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none) k j =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none) j k
+
+case some
+ι : Type
+inst✝ : Fintype ι
+K J M : Set (Option ι → ℝ)
+kpos : mgPoint 1 0 ∈ K
+kneg : mgPoint (-1) 0 ∉ K
+jpos : mgPoint 1 0 ∈ J
+jneg : mgPoint (-1) 0 ∉ J
+hM : ∀ (z : ℝ) (x : ι → ℝ), mgPoint z x ∈ M ↔ ∃ s, mgPoint s x ∈ K ∧ mgPoint (z - s) x ∈ J
+N : ℕ
+hN : 0 < N
+A : Option ι → Matrix (Fin N) (Fin N) ℝ
+hA : ∀ (i : Option ι), (A i).IsSymm
+heA : K = {x | (∑ i, x i • A i).PosSemidef}
+L : ℕ
+hL : 0 < L
+B : Option ι → Matrix (Fin L) (Fin L) ℝ
+hB : ∀ (i : Option ι), (B i).IsSymm
+heB : J = {x | (∑ i, x i • B i).PosSemidef}
+this✝ : Nonempty (Fin N) := Nonempty.intro ⟨0, hN⟩
+this : Nonempty (Fin L) := Nonempty.intro ⟨0, hL⟩
+pf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ K ↔ (∑ i, x i • A (some i) + s • A none).PosSemidef
+qf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ J ↔ (∑ i, x i • B (some i) + s • B none).PosSemidef
+hAp : (A none).PosSemidef
+hBp : (B none).PosSemidef
+hnA : A none ≠ 0
+hnB : B none ≠ 0
+U : Option ι → Matrix (Fin N × Fin L) (Fin N × Fin L) ℝ :=
+  fun x =>
+    match x with
+    | none => Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none)
+    | some i =>
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some i)) (B none) +
+        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some i))
+symA : ∀ (i : Option ι) (j k : Fin N), A i k j = A i j k
+symB : ∀ (i : Option ι) (j k : Fin L), B i k j = B i j k
+j k : Fin N × Fin L
+val✝ : ι
+⊢ Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some val✝)) (B none) k j +
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some val✝)) k j =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some val✝)) (B none) j k +
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some val✝)) j k
+Submitted.lean:1133:72: error: unsolved goals
+ι : Type
+inst✝ : Fintype ι
+K J M : Set (Option ι → ℝ)
+kpos : mgPoint 1 0 ∈ K
+kneg : mgPoint (-1) 0 ∉ K
+jpos : mgPoint 1 0 ∈ J
+jneg : mgPoint (-1) 0 ∉ J
+hM : ∀ (z : ℝ) (x : ι → ℝ), mgPoint z x ∈ M ↔ ∃ s, mgPoint s x ∈ K ∧ mgPoint (z - s) x ∈ J
+N : ℕ
+hN : 0 < N
+A : Option ι → Matrix (Fin N) (Fin N) ℝ
+hA : ∀ (i : Option ι), (A i).IsSymm
+heA : K = {x | (∑ i, x i • A i).PosSemidef}
+L : ℕ
+hL : 0 < L
+B : Option ι → Matrix (Fin L) (Fin L) ℝ
+hB : ∀ (i : Option ι), (B i).IsSymm
+heB : J = {x | (∑ i, x i • B i).PosSemidef}
+this✝ : Nonempty (Fin N) := Nonempty.intro ⟨0, hN⟩
+this : Nonempty (Fin L) := Nonempty.intro ⟨0, hL⟩
+pf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ K ↔ (∑ i, x i • A (some i) + s • A none).PosSemidef
+qf : ∀ (s : ℝ) (x : ι → ℝ), mgPoint s x ∈ J ↔ (∑ i, x i • B (some i) + s • B none).PosSemidef
+hAp : (A none).PosSemidef
+hBp : (B none).PosSemidef
+hnA : A none ≠ 0
+hnB : B none ≠ 0
+U : Option ι → Matrix (Fin N × Fin L) (Fin N × Fin L) ℝ :=
+  fun x =>
+    match x with
+    | none => Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none)
+    | some i =>
+      Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some i)) (B none) +
+        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some i))
+symA : ∀ (i : Option ι) (j k : Fin N), A i k j = A i j k
+symB : ∀ (i : Option ι) (j k : Fin L), B i k j = B i j k
+hU : ∀ (i : Option ι), (U i).IsSymm
+s : ℝ
+x : ι → ℝ
+j k : Fin N × Fin L
+⊢ ∑ x_1, x x_1 * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A (some x_1)) (B none) j k +
+        ∑ x_1, x x_1 * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B (some x_1)) j k +
+      s * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none) j k =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (∑ i, x i • A (some i)) (B none) j k +
+        Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (∑ i, x i • B (some i)) j k +
+      s * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A none) (B none) j k
+Submitted.lean:1130:48: warning: This simp argument is unused:
+  Matrix.kronecker_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, symA, symB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1130:72: warning: This simp argument is unused:
+  symA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.kronecker_apply, symB]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1130:78: warning: This simp argument is unused:
+  symB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.kronecker_apply, symA]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1137:6: warning: This simp argument is unused:
+  Matrix.kronecker_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, mul_add,
+    Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1138:6: warning: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.kronecker_apply, smul_eq_mul,
+    mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1138:22: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.kronecker_apply, smul_eq_mul,
+    mul_add, Finset.sum_add_distrib, Finset.sum_mul, mul_assoc, mul_left_comm, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1138:38: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.kronecker_apply, smul_eq_mul,
+    mul_add, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum, mul_left_comm, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1138:49: warning: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.kronecker_apply, smul_eq_mul,
+    mul_add, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1138:64: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [U, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply, Matrix.kronecker_apply, smul_eq_mul,
+    mul_add, Finset.sum_add_distrib, Finset.sum_mul, Finset.mul_sum, mul_assoc, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

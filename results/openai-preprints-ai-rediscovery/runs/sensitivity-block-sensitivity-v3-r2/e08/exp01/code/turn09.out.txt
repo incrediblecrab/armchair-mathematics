@@ -1,0 +1,36 @@
+Submitted.lean:223:2: error: unsolved goals
+case refine_2
+I : Type
+inst✝¹ : DecidableEq I
+inst✝ : Fintype I
+f : Finset I → Bool
+H : Cap f
+B : Finset I
+hB : f B = true
+i : I
+hi : i ∈ ups f B
+D : Finset I := (ups f B).erase i
+hiB : i ∉ B
+hcross : ¬f (insert i B) = f B
+hfall : f (insert i B) = false
+Z : Finset (Finset I) := {S | insert i B ⊆ S ∧ Disjoint S D ∧ f S = false}
+hbase : insert i B ∈ Z
+S : Finset I
+hSZ : S ∈ Z
+hmax : ∀ x' ∈ Z, x'.card ≤ S.card
+hBS : insert i B ⊆ S
+hSD : Disjoint S D
+hiS : i ∈ S
+hBer : B ⊆ S.erase i
+hgood : f (S.erase i) = true
+hdn : i ∈ dns f S
+hcap : (ups f S).card + 2 * (dns f S).card ≤ 3
+T : Finset I
+ht : PosCert f T
+hTS : T ⊆ S
+hS : True
+hg : ∀ (j : I), ¬j = i → j ∈ S → f (insert j B) = true
+hpos : (dns f S).Nonempty
+hdis : Disjoint T D ∧ Disjoint T (ups f S)
+⊢ False
+[exit 1]

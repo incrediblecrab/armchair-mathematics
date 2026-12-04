@@ -726,3 +726,40 @@ theorem triSep_opposite_caps_stability
     rwa [add_mul, div_mul_cancel₀ _ hd.ne']
   change 1/2 + Z/D ≤ x*y+p*q+H/D
   linarith only [hdiv]
+
+-- from e13/library/l00
+theorem mesh_refinement_of_open_convex_cover
+    {K : Set Space} (hK : IsCompact K) {k : ℕ} (d : Fin k → Cylinder)
+    (hd : Covers K d) (hreg : ∀ i, IsOpen (d i).carrier ∧ Convex ℝ (d i).carrier) :
+    ∃ ε : ℝ, 0 < ε ∧
+      ∀ (n : ℕ) (S : Fin n → Set Space), (∀ j, (K ∩ S j).Nonempty) →
+        (∀ j, ∀ x ∈ S j, ∀ y ∈ S j, dist x y < ε) →
+        ∃ label : Fin n → Fin k,
+          let G := fun i : Fin k =>
+            convexHull ℝ (⋃ j : {j : Fin n // label j = i}, S j.val)
+          (∀ i, G i ⊆ (d i).carrier) ∧ (∑ i, shadowArea (G i) (d i).axis) ≤ totalArea d := by
+  classical
+  have hcov : K ⊆ ⋃ i, (d i).carrier := fun x hx => Set.mem_iUnion.mpr (hd x hx)
+  obtain ⟨ε,hε,hball⟩ := lebesgue_number_lemma_of_metric hK (fun i => (hreg i).1) hcov
+  refine ⟨ε,hε,?_⟩
+  intro n S hmeet hsmall
+  have hassign (j : Fin n) : ∃ i, S j ⊆ (d i).carrier := by
+    obtain ⟨x, hxK, hxS⟩ := hmeet j
+    obtain ⟨i, hi⟩ := hball x hxK
+    exact ⟨i, fun y hy => hi (Metric.mem_ball.mpr (hsmall j y hy x hxS))⟩
+  choose label hl using hassign
+  let G (i : Fin k) := convexHull ℝ (⋃ j : {j : Fin n // label j = i}, S j.val)
+  have hG (i : Fin k) : G i ⊆ (d i).carrier := by
+    apply convexHull_min _ (hreg i).2
+    apply Set.iUnion_subset
+    intro j
+    simpa only [j.property] using hl j.val
+  have hprice (i : Fin k) : shadowArea (G i) (d i).axis ≤ area (d i).base := by
+    apply ENNReal.toReal_mono (d i).finite_area
+    apply measure_mono
+    rintro _ ⟨x,hx,rfl⟩
+    have H := hG i hx
+    rwa [quarterGrid_carrier_eq_preimage] at H
+  have hsum : (∑ i, shadowArea (G i) (d i).axis) ≤ ∑ i, area (d i).base :=
+    Finset.sum_le_sum (s := Finset.univ) (fun i _ => hprice i)
+  exact ⟨label,hG,hsum⟩

@@ -1,0 +1,73 @@
+Submitted.lean:588:34: error: unsolved goals
+A B : Type
+inst✝⁴ : CommRing A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial B)
+a u : B
+ha : a ≠ 0
+f : Polynomial B
+hs : e Polynomial.X = Polynomial.C (Polynomial.C a) * Polynomial.X + Polynomial.C f
+hcenter : Ideal.span {Polynomial.C a, f} = Ideal.span {Polynomial.C a, Polynomial.X - Polynomial.C u}
+t p : Polynomial B
+hp : p ∈ Ideal.span {Polynomial.C a, t}
+r : Polynomial B
+⊢ r = Polynomial.C a ∨ r = t ↔ r = t ∨ r = Polynomial.C a
+Submitted.lean:666:4: error: unsolved goals
+case hC
+A B : Type
+inst✝⁴ : CommRing A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial B)
+a u : B
+ha : a ≠ 0
+f : Polynomial B
+hs : e Polynomial.X = Polynomial.C (Polynomial.C a) * Polynomial.X + Polynomial.C f
+hcenter : Ideal.span {Polynomial.C a, f} = Ideal.span {Polynomial.C a, Polynomial.X - Polynomial.C u}
+repr₂ : ∀ (t p : Polynomial B), p ∈ Ideal.span {Polynomial.C a, t} → ∃ k l, p = Polynomial.C a * k + t * l
+g h : Polynomial B
+hf : f = Polynomial.C a * g + (Polynomial.X - Polynomial.C u) * h
+k l : Polynomial B
+hu : Polynomial.X - Polynomial.C u = Polynomial.C a * k + f * l
+z : Polynomial B := Polynomial.C u + Polynomial.C a * Polynomial.X
+J : Polynomial B →ₐ[ℂ] Polynomial B := Polynomial.eval₂AlgHom Polynomial.CAlgHom z ⋯
+JC : ∀ (t : B), J (Polynomial.C t) = Polynomial.C t
+JX : J Polynomial.X = z
+y : Polynomial B := -(J g + Polynomial.X * J h)
+hy : Polynomial.C a * y + J f = 0
+L : Polynomial (Polynomial B) →ₐ[ℂ] Polynomial B := Polynomial.eval₂AlgHom J y ⋯
+LC : ∀ (p : Polynomial B), L (Polynomial.C p) = J p
+LX : L Polynomial.X = y
+H : Polynomial A →ₐ[ℂ] Polynomial B := L.comp ↑e
+hH : H Polynomial.X = 0
+F : A →ₐ[ℂ] Polynomial B := H.comp Polynomial.CAlgHom
+π : Polynomial (Polynomial B) →ₐ[ℂ] A := (qc_cc A).comp ↑e.symm
+Fπ : ∀ (p : Polynomial (Polynomial B)), F (π p) = L p
+U : Polynomial B →ₐ[ℂ] A := π.comp Polynomial.CAlgHom
+b : B →ₐ[ℂ] A := U.comp Polynomial.CAlgHom
+j : A := π Polynomial.X
+FU : ∀ (p : Polynomial B), F (U p) = J p
+Fb : ∀ (t : B), F (b t) = Polynomial.C t
+rel : b a * j + U f = 0
+v : A := U k - j * U l
+coord : U Polynomial.X - b u = b a * v
+ca : Polynomial.C a ≠ 0
+Fv : F v = Polynomial.X
+G : Polynomial B →ₐ[ℂ] A := Polynomial.eval₂AlgHom b v ⋯
+GC : ∀ (t : B), G (Polynomial.C t) = b t
+GX : G Polynomial.X = v
+t : B
+⊢ b t = U (Polynomial.C t)
+Submitted.lean:656:41: warning: This simp argument is unused:
+  JC
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sub, map_mul, FU, Fb, JX, z] at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

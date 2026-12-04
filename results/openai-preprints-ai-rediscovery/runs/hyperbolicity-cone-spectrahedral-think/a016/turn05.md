@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `mg_glue_of_cover` compiled without `sorry`. For marked inputs \(F(s,x)=b(x)+sa(x)\) and \(G(t,x)=d(x)+tc(x)\), it proves that \(H(z,x)=bc+ad+zac\) is hyperbolic and has a spectrahedral cone at \((r_1+r_2,e)\), under the stated homogeneity, input hyperbolicity, direction-cover, root-branch, and input pencil hypotheses.
+
+The construction is exact: `mg_glue_cone_iff` proves that \((z,x)\) is feasible for \(H\) iff some split \(z=s+t\) is feasible for both inputs. Given input pencils \(P(x)+sA\) and \(Q(x)+tC\), `mg_fiber_sum_spectrahedral` eliminates the split variable with the product-size pencil \(P(x)\otimes C+A\otimes Q(x)+zA\otimes C\).
+
+The next step is to discharge the root-branch hypotheses using `marked_branch_of_cone_pencil` for a feasible mark outside the lineality space, and the direction-cover hypothesis by proving hyperbolicity persists under positive shifts along that mark. Even then, the general gap remains: no reduction of arbitrary hyperbolic polynomials to these gluings was established.

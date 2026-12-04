@@ -1,0 +1,61 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:878:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:881:49: error: `fun_prop` was unable to prove `Continuous fun q => ∑ i, ∑ j, ↑q.2 i * A i j * ↑q.2 j - q.1 * ∑ i, ∑ j, ↑q.2 i * 1 i j * ↑q.2 j`
+
+Issues:
+Submitted.lean:883:32: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_sphere]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:910:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_sphere, u, norm_smul, Real.norm_eq_abs, abs_of_pos hn, inv_mul_cancel₀ hn.ne']
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Finset.sum_mul_sq_le_sq_mul_sq.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [CommSemiring R] [LinearOrder R]
+  [IsStrictOrderedRing R] [ExistsAddOfLE R] (s : Finset ι) (f g : ι → R) :
+  (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * ∑ i ∈ s, g i ^ 2
+Matrix.vecMulVec_mul_vecMulVec.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v}
+  [NonUnitalSemiring α] [Fintype m] (u : l → α) (v w : m → α) (x : n → α) :
+  Matrix.vecMulVec u v * Matrix.vecMulVec w x = Matrix.vecMulVec u ((v ⬝ᵥ w) • x)
+Submitted.lean:921:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mulVec_vecMulVec`
+Matrix.vecMulVec_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α] [Fintype n]
+  (u : m → α) (v w : n → α) : (Matrix.vecMulVec u v).mulVec w = MulOpposite.op (v ⬝ᵥ w) • u
+Matrix.posSemidef_conjTranspose_mul_self.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R]
+  [PartialOrder R] [StarRing R] [Fintype m] [StarOrderedRing R] (A : Matrix m n R) : (A.conjTranspose * A).PosSemidef
+[exit 1]

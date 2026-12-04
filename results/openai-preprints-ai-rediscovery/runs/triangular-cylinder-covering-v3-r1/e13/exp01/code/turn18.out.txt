@@ -1,0 +1,141 @@
+Submitted.lean:90:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:402:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:803:66: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, real_inner_smul_right, smul_sub, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:824:49: error: `dsimp` made no progress
+Submitted.lean:913:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  e (e.symm ?x)
+in the target expression
+  x ∈ ((fun j => D (e j)) (e.symm t)).carrier
+
+case refine_1
+core :
+  ∀ (c : Cylinder) {A U : Set ↥(MeshPlaneOf c)},
+    IsCompact A →
+      IsOpen U →
+        A ⊆ U →
+          volume U ≠ ∞ →
+            ∀ {δ : ℝ},
+              0 < δ →
+                ∃ n W,
+                  A ⊆ ⋃ j, W j ∧
+                    (∀ (j : Fin n), IsOpen (W j) ∧ Convex ℝ (W j) ∧ volume (W j) ≠ ∞) ∧
+                      ∑ j, (volume (W j)).toReal < (volume U).toReal + δ
+K : Set Space
+hK : IsCompact K
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+r : ℝ
+hr : totalArea c < r
+q : ℝ := (r - totalArea c) / (2 * (↑m + 1))
+hq : 0 < q
+hbudget : totalArea c + ↑m * (2 * q) < r
+U : (i : Fin m) → Set ↥(MeshPlaneOf (c i))
+ho : ∀ (i : Fin m), IsOpen (U i)
+hsub : ∀ (i : Fin m), (c i).carrier ⊆ ⇑(meshProj (c i)) ⁻¹' U i
+hf : ∀ (i : Fin m), volume (U i) ≠ ∞
+hp : ∀ (i : Fin m), (volume (U i)).toReal < area (c i).base + q
+O : Fin m → Set Space := fun i => ⇑(meshProj (c i)) ⁻¹' U i
+hO : ∀ (i : Fin m), IsOpen (O i)
+hcov : K ⊆ ⋃ i, O i
+ε : ℝ
+hε : ε > 0
+hball : ∀ x ∈ K, ∃ i, Metric.ball x ε ⊆ O i
+S : Fin m → Set Space := fun i => K ∩ ⋂ y, {x | ε ≤ dist (↑y) x}
+hS : ∀ (i : Fin m), IsCompact (S i)
+hSU : ∀ (i : Fin m), S i ⊆ O i
+hSK : K ⊆ ⋃ i, S i
+n : Fin m → ℕ
+W : (i : Fin m) → Fin (n i) → Set ↥(MeshPlaneOf (c i))
+hSW : ∀ (i : Fin m), ⇑(meshProj (c i)) '' S i ⊆ ⋃ j, W i j
+hW : ∀ (i : Fin m) (j : Fin (n i)), IsOpen (W i j) ∧ Convex ℝ (W i j) ∧ volume (W i j) ≠ ∞
+hsum : ∀ (i : Fin m), ∑ j, (volume (W i j)).toReal < (volume (U i)).toReal + q
+d : (i : Fin m) → Fin (n i) → Cylinder
+hdax : ∀ (i : Fin m) (j : Fin (n i)), (d i j).axis = (c i).axis
+hdpre : ∀ (i : Fin m) (j : Fin (n i)), (d i j).carrier = ⇑(meshProj (c i)) ⁻¹' W i j
+hdprice : ∀ (i : Fin m) (j : Fin (n i)), area (d i j).base = (volume (W i j)).toReal
+T : Type := (i : Fin m) × Fin (n i)
+e : Fin (Fintype.card T) ≃ T := (Fintype.equivFin T).symm
+D : T → Cylinder := fun t => d t.fst t.snd
+x : Space
+hx : x ∈ K
+i : Fin m
+hi : x ∈ S i
+j : Fin (n i)
+hj : (meshProj (c i)) x ∈ W i j
+t : T := ⟨i, j⟩
+⊢ x ∈ ((fun j => D (e j)) (e.symm t)).carrier
+Submitted.lean:927:65: error: Type mismatch
+  Equiv.sum_comp e ?m.736
+has type
+  ∑ i, ?m.736 (e i) = ∑ i, ?m.736 i
+but is expected to have type
+  (totalArea fun j => D (e j)) = ∑ t, area (D t).base
+[exit 1]

@@ -1,0 +1,47 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:894:70: error: unexpected token 'set_option'; expected 'lemma'
+Submitted.lean:904:57: error: unsolved goals
+S : Type := MvPolynomial (Fin 7) ℝ
+Z : Fin 7 → Polynomial S := fun i => Polynomial.X + Polynomial.C (MvPolynomial.X i)
+lift : S →+* Polynomial S := MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C) Z
+back : Polynomial S →+* S := Polynomial.evalRingHom 0
+i : Fin 7
+⊢ (MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C) Z) (MvPolynomial.X i) = Z i
+Submitted.lean:908:4: error: unsolved goals
+case C
+S : Type := MvPolynomial (Fin 7) ℝ
+Z : Fin 7 → Polynomial S := fun i => Polynomial.X + Polynomial.C (MvPolynomial.X i)
+lift : S →+* Polynomial S := MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C) Z
+back : Polynomial S →+* S := Polynomial.evalRingHom 0
+hX : ∀ (i : Fin 7), lift (MvPolynomial.X i) = Z i
+a✝ : ℝ
+⊢ Polynomial.eval 0 ((MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C) Z) (MvPolynomial.C a✝)) =
+    MvPolynomial.C a✝
+Submitted.lean:922:8: error(lean.unknownIdentifier): Unknown identifier `graph_coprime_of_one_slice`
+Submitted.lean:923:2: error: No goals to be solved
+[exit 1]

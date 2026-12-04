@@ -1,0 +1,9 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. Lean verified `FreeTerminal.seed_from_ternary_router`, which constructs a balanced Boolean gate \(F(x,y)=v(x)+h(x)g(y)\) from an even ternary router \(h\) and a balanced Boolean gate \(g\). Lean also verified `ParityTerminal.optimal_terminal`: on \(n=d+2\) odd selector bits, the **exact maximum** of \(L(v)\) over terminals with \(\deg v\le d\) and \(v^2=1-h^2\) is
+\[
+\min_{t\in\mathbb R}\mathbb E[(1-h^2)|S-t\chi|],
+\]
+where \(S=\sum_i x_i\) and \(\chi=\prod_i x_i\). A median split of the parity-positive zeros of \(h\) attains it.
+
+A further bound, **not Lean-checked**, rules out degree-seven constructions with at most ten selectors, \(\deg h\le2\), and the known \(L(g)=17/8\) quintic. Pad to ten selectors and put \(D=|(1-\chi)S|\). Since \(\chi S\) lies on level nine, \(L(v)\le\mathbb E[D(1-h^2)]\). Set \(\psi=8\) on \(|S|=4\), \(\psi=-32/3\) on \(|S|=8\), and zero elsewhere. These layers have sizes \(240,20\), giving \(|\psi|\le D\), \(\mathbb ED=35/16\), \(\mathbb E\psi=5/3\), and \(\mathbb E[\psi(S^2-10)]=0\). By symmetry the last identity annihilates every pair coefficient, so \(\mathbb E[\psi h]=(5/3)\mathbb Eh\). Thus \(L(F)\le35/16+(11/24)\mathbb Eh\). Unless \(h\equiv1\), the nonzero quadratic \(1-h\) is supported on at least a quarter of the cube, giving \(L(F)\le81/32<\sqrt7\); the constant case gives \(17/8\).
+
+**No amplifiable router was found.** A concrete next search is an even ternary quartic \(h\) on eleven selectors with the same quintic \(g\). For degree nine, the strict target is \(\mathbb E[(1-h^2)|S-t\chi|]+(17/8)\mathbb Eh>3\) for all six possible median scores \(t\in\{-9,-5,-1,3,7,11\}\). These are linear inequalities in the indicators of \(h=1\) and \(h=-1\); shell averages can screen feasibility before searching individual assignments.

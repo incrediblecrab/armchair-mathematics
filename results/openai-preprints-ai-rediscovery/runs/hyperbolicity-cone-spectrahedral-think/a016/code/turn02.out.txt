@@ -1,0 +1,45 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:884:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:897:2: error: Tactic `rfl` failed: The left-hand side
+  (mgSample e x T) b + (mgSample (mgPoint r e) (mgPoint s x) T) (MvPolynomial.X none) * (mgSample e x T) a
+is not definitionally equal to the right-hand side
+  (mgSample e x T) b + (-T * r - s) * (mgSample e x T) a
+
+ι : Type
+a b : MvPolynomial ι ℝ
+r s : ℝ
+e x : ι → ℝ
+T : ℝ
+hr :
+  ∀ (q : MvPolynomial ι ℝ), (mgSample (mgPoint r e) (mgPoint s x) T) ((MvPolynomial.rename some) q) = (mgSample e x T) q
+⊢ (mgSample e x T) b + (mgSample (mgPoint r e) (mgPoint s x) T) (MvPolynomial.X none) * (mgSample e x T) a =
+    (mgSample e x T) b + (-T * r - s) * (mgSample e x T) a
+[exit 1]

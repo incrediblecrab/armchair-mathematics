@@ -1,0 +1,89 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:878:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:888:28: error: Type mismatch: After simplification, term
+  Continuous.add (hg i) ih
+ has type
+  @Continuous (ℝ × ↑Z) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (g i + fun q => ∑ j ∈ S, g j q)
+but is expected to have type
+  @Continuous (ℝ × ↑Z) ℝ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun q =>
+    g i q + ∑ j ∈ S, g j q
+Submitted.lean:890:6: error: Type mismatch
+  Continuous.mul (Continuous.mul (hk ?m.228) continuous_const) ?m.257
+has type
+  Continuous (((fun q => ↑q.2 ?m.228) * fun x => M ?m.241 ?m.242) * fun q => ↑q.2 ?m.255)
+but is expected to have type
+  Continuous (((fun q => ↑q.2 ?m.228) * fun x => M ?m.241 ?m.242) * fun q => ↑q.2 ?m.255)
+Submitted.lean:893:32: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_sphere]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:1036:66: error: Tactic `rfl` failed: The left-hand side
+  c ^ 2
+is not definitionally equal to the right-hand side
+  (√(∑ k, v k ^ 2) ^ 2)⁻¹
+
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : DecidableEq n
+inst✝¹ : Fintype m
+inst✝ : DecidableEq m
+T : Matrix n n ℝ →ₗ[ℝ] Matrix m m ℝ
+hT : ∀ (M : Matrix n n ℝ), M.PosSemidef → (T M).PosSemidef
+hI : T 1 = 1
+B : Matrix m m ℝ
+hiff : ∀ (H : Matrix n n ℝ), H.IsSymm → (H.PosSemidef ↔ (T H + B).PosSemidef)
+W : Submodule ℝ (m → ℝ)
+hW : ∀ (y : n → ℝ), ∑ k, y k ^ 2 = 1 → ∀ (w : m → ℝ), (T (1 - Matrix.vecMulVec y y)).mulVec w = 0 → w ∈ W
+heval :
+  ∀ (y : n → ℝ),
+    ∑ k, y k ^ 2 = 1 →
+      ∀ (w : m → ℝ),
+        (T (1 - Matrix.vecMulVec y y)).mulVec w = 0 →
+          ∀ (H : Matrix n n ℝ), H.IsSymm → glueQ (T H) w = (∑ k, w k ^ 2) * glueQ H y
+H : Matrix n n ℝ
+hH : H.IsSymm
+ht : ∀ w ∈ W, 0 ≤ glueQ (T H + B) w
+v : n → ℝ
+hv : ¬v = 0
+hp : 0 < ∑ k, v k ^ 2
+c : ℝ := (√(∑ k, v k ^ 2))⁻¹
+hc : 0 < c
+y : n → ℝ := c • v
+⊢ c ^ 2 = (√(∑ k, v k ^ 2) ^ 2)⁻¹
+[exit 1]
