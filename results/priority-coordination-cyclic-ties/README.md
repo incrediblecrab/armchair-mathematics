@@ -1,4 +1,4 @@
-# Theorem 2 of arXiv:2610.05832 does not extend to cyclic tie orientations
+# Theorem 2 of arXiv:2610.05832 does not extend to every cyclic tie orientation
 
 **A mathematical statement from a game theory paper.** Zhihao Lin, Jianglin Lan, Anh-Tu Nguyen and Yoshinobu Kawahara, *Priority Coordination Games: Hodge Decomposition and a Sharp Design Limit*, [arXiv:2610.05832v1](https://arxiv.org/abs/2610.05832v1) (October 5, 2026), Section VIII.
 
@@ -6,13 +6,13 @@
 
 **Equality case.** On the directed triangle 0 → 1 → 2 → 0 with N = K = 3, the non-affine f = (0, −1, −3) has ρ_pot = 2/3 = (N − 1)/N exactly [Lean].
 
-**In plain words.** In a priority game, each agent picks a priority level, agents are served from the highest level down, and ties between two agents are broken by a fixed rule: an arrow between them says who goes first. An agent's payoff depends only on how many of the others are served before it. The paper splits the incentives of such a game into a part that a common objective can capture (the potential part) and a part that no common objective captures (the harmonic part). Its Theorem 2 says that when ties are broken by a fixed ranking of the agents, no payoff rule makes the potential share larger than (N − 1)/N, and only affine payoff rules reach it. The paper leaves open whether this holds when the tie-breaking arrows contain a cycle, such as 1 beats 2, 2 beats 3, and 3 beats 1. It does not hold for every such cycle: with four agents, three levels and one cycle, the payoff above has a potential share slightly above 3/4. With three agents on a cycle, the equality half fails as well.
+**In plain words.** In a priority game, each agent picks a priority level, agents are served from the highest level down, and ties between two agents are broken by a fixed rule: an arrow between them says who goes first. An agent's payoff depends only on how many of the others are served before it. The paper splits the incentives of such a game into a part that a common objective can capture (the potential part) and a part that no common objective captures (the harmonic part). Its Theorem 2 says that when ties are broken by a fixed ranking of the agents, no payoff rule makes the potential share larger than (N − 1)/N, and only affine payoff rules reach it. The paper leaves open whether this holds when the tie-breaking arrows contain a cycle, such as 1 beats 2, 2 beats 3, and 3 beats 1. It does not hold for every such cycle: with four agents, three levels and one cycle, the payoff above has a potential share slightly above 3/4. With three agents and three levels on the directed triangle, the equality half fails as well.
 
 ## The statement
 
 **The question** (Section VIII, Conclusion, page 12): "At finite K the extremality of affine payoffs can fail off the complete graph and under randomised tie-breaking (Section VII-D); whether it holds on every regular graph for continuous priorities, for which N it fails at K = 2, and whether Theorem 2 extends to orientations with directed cycles remain open."
 
-**Theorem 2** (page 9): "For every K ≥ 3 and every N ≥ 2, Q_K ⪰ 0 with ker Q_K = span(1). Equivalently, among all nonconstant payoff-from-rank functions on K_N under a total-order protocol with K ≥ 3 priority levels, ρ_pot(f) ≤ (N − 1)/N with equality iff f is affine." The supplement agrees that cycles are not covered (Remark S35, page 31): "The proof above requires a total-order protocol; orientations with directed cycles and randomised tie-breaking are not covered."
+**Theorem 2** (page 9): "For every K ≥ 3 and every N ≥ 2, Q_K ⪰ 0 with ker Q_K = span(1). Equivalently, among all nonconstant payoff-from-rank functions on K_N under a total-order protocol with K ≥ 3 priority levels, ρ_pot(f) ≤ (N − 1)/N with equality iff f is affine." The supplement agrees that cycles are not covered (Remark S35, PDF page 31, which is printed supplementary page 16): "The proof above requires a total-order protocol; orientations with directed cycles and randomised tie-breaking are not covered."
 
 **The model**, from the rendered pages 3 and 4:
 
@@ -22,7 +22,7 @@
 - The game graph has "an edge e = (i, s → s′) for every agent i, profile s, and level s′_i > s_i (with s′_{−i} = s_{−i})". The flow is u(i, s → s′) = u_i(s′) − u_i(s), and the gradient is (δφ)(i, s → s′) = φ(s′) − φ(s) (Section II-C). Flows carry the counting inner product ⟨x, y⟩ = Σ_e x(e)y(e) (Section I-B).
 - u = δφ⋆ + h with δφ⋆ the projection of u onto im δ (Eq. (8)); ℰ_pot = ‖δφ⋆‖², ℰ_harm = ‖h‖² (Eq. (9)), and ρ_pot = ℰ_pot/(ℰ_pot + ℰ_harm).
 
-**Our reading.** The question does not say whether "extends" means to every orientation with a directed cycle or to some. The reading below, the universal one, is ours, not the paper's: for every N ≥ 3, every K ≥ 3 and every orientation of K_N that contains a directed cycle, every nonconstant f on {0, …, N − 1} has ρ_pot(f) ≤ (N − 1)/N, with equality iff f is affine. One orientation where this fails answers the universal reading in the negative. The existential reading, whether some cyclic orientation satisfies Theorem 2, is not answered here.
+**Our reading.** The question does not say whether "extends" means to every orientation with a directed cycle or to some. The reading below, the universal one, is ours, not the paper's: for every N ≥ 3, every K ≥ 3 and every orientation of K_N that contains a directed cycle, every nonconstant f on {0, …, N − 1} has ρ_pot(f) ≤ (N − 1)/N, with equality iff f is affine. One orientation where this fails answers the universal reading in the negative. The refutation does not depend on the arrow-direction convention: reversing every arrow, every level (s ↦ K − 1 − s) and f (r ↦ f(N − 1 − r)) leaves ρ_pot unchanged, and a reversed cyclic orientation is still cyclic. The existential reading, whether some cyclic orientation satisfies Theorem 2, is not answered here.
 
 The bound is not trivially false for cycles: by Proposition 2 (page 5) the linear payoff has the same energies for every orientation, so it has ρ_pot = (N − 1)/N under every protocol, cyclic or not.
 
@@ -110,7 +110,7 @@ PriorityCoordination.not_universalCyclicExtension_equality depends on: [propext,
 
 ```
 
-The package's own build in `lean.yml` has not run yet; it runs when this branch is pushed.
+The package's own build in `lean.yml` passed on GitHub Actions (run 47388509086, success, December 4, 2026), with every audit line on the three standard axioms.
 
 **Planted defects.** Four altered copies of the same file were compiled in the same sandbox, and all four failed (exit 1), as they should. A failing proof shows that the proof depends on the change; that the altered claims are false comes from the computations noted with each.
 
@@ -133,12 +133,13 @@ From hand check H1 of the cross-field experiment, which recomputed the claim wit
 - **Linear payoff.** f(r) = −r gives ρ_pot = 3/4 under both orientations, as Proposition 2 says.
 - **The quadratic forms.** Rebuilt from the flows in the increments F_j = f(j − 1) − f(j), the form Q = (3/4)M_tot − M_pot of Eq. (19) has eigenvalues 19, 24.48 and 0 for the total order, positive semidefinite with kernel span(1). For the cyclic orientation it has a negative eigenvalue (−0.924), and the largest ρ_pot over all nonconstant f is 0.753094…
 - **The triangle.** For N = K = 3 on the directed triangle, Q ≡ 0, so every nonconstant f gives ρ_pot = 2/3; checked directly for f = (0, −1, −3), (0, −5, −6) and (0, 1, −7). Lean proves the first. With K = 4 the triangle gives ρ_pot < 2/3 for these f.
+- **Why every nonconstant f gives 2/3 on the triangle** [computation], an argument from the hand-checked values (H1 and the review), not a Lean theorem. On the triangle (N = K = 3), ρ_pot depends only on the two increments of f, through a quadratic form in two variables. Its values at three pairwise non-proportional increment vectors are: f = (0, −1, −3) with ℰ_pot = 168 and ‖u‖² = 252; f = (0, 0, −1) with ℰ_pot = 24 and ‖u‖² = 36; and the linear payoff, 72 of 108 by Proposition 2. All three give 2/3. Since ℰ_pot − (2/3)‖u‖² is a quadratic form vanishing at three pairwise non-proportional vectors, it is identically zero. Lean proves the single case f = (0, −1, −3).
 
 ## What is not claimed
 
 - **The existential reading stays open.** Whether some orientation with a directed cycle satisfies Theorem 2 is not answered. The directed triangle with N = 3, K = 4 stayed below 2/3 for the three f tested [computation], which is not a proof.
 - **The reading is ours.** The paper asks "whether Theorem 2 extends to orientations with directed cycles" without a quantifier.
-- **The violation is small.** The largest ρ_pot for this orientation is about 0.7531 against 0.75 [computation]. Nothing is claimed about other N and K, or about how large the excess can be.
+- **The violation is small.** The excess at the witness is 4429/11515176 ≈ 0.0004, and about 0.003 at this orientation's optimum (largest ρ_pot about 0.7531 against 0.75, per H1 [computation]). It is exact and proved, so the risk is one of significance, not correctness. The authors' Section VII-D reports related small affine-payoff violations off K_N, so they may already suspect this. Nothing is claimed about other N and K, or about how large the excess can be.
 - **Not the Q_K form.** The paper's Q_K (Eq. (19)) is set up for the index protocol; the formal statement uses ρ_pot directly and does not formalize Q_K.
 - **Not refereed.** This was checked by a non-specialist and by Lean, and has not been seen by the authors.
 
@@ -147,7 +148,7 @@ From hand check H1 of the cross-field experiment, which recomputed the claim wit
 None found that answers the question. The searches are those of hand check H1; the arXiv version was rechecked for this folder.
 
 - arXiv:2610.05832 has one version (v1).
-- Semantic Scholar lists one citing work, *Foresight-dependent entropy production in stochastic two-agent dynamics* (2026), which is not about tie orientations. OpenAlex was over its daily budget and was not checked.
+- Semantic Scholar lists one citing work, *Foresight-dependent entropy production in stochastic two-agent dynamics* (2026), which is not about tie orientations. OpenAlex shows a cited-by count of 1, and the one citing work is the same paper Semantic Scholar lists (arXiv:2610.30189, two-agent linear–quadratic dynamics, unrelated).
 - Zenodo phrase searches ("priority coordination", "payoff-from-rank", "potential share", "harmonic share", the arXiv identifier) and DataCite found nothing relevant. The depositors "Zixuan He" and "Henry Chan Jung" have unrelated records.
 - GitHub issue searches, the trees of the AI-result repositories and lefttosolve (no page for this paper) turned up nothing.
 - The paper itself treats directed cycles only for the linear payoff (Proposition 2) and, in the supplement, for equilibria on a triangle with K = 2. Its reference [44] (Strang, Abbott and Thomas, a network Helmholtz–Hodge decomposition of tournaments) concerns cyclic competition in a different model.
