@@ -841,3 +841,150 @@ theorem finite_block_forces_residual_movement
       exact add_le_add le_rfl (A.le_opNorm _)
   apply (div_le_iff₀ (by positivity : 0 < ‖A‖ + 1)).mpr
   nlinarith [norm_nonneg (r - s)]
+
+-- from e08/library/l00
+theorem all_nonzero_cyclic_of_polynomial_transfer
+    {X H : Type} [NormedAddCommGroup X] [NormedSpace ℂ X]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (S : X →L[ℂ] X) (T : H →L[ℂ] H)
+    (J : X →L[ℂ] H) (B : H →L[ℂ] X) (p : Polynomial ℂ)
+    (hS : ∀ N : Submodule ℂ X, IsClosed (N : Set X) →
+      (∀ x ∈ N, S x ∈ N) → N = ⊥ ∨ N = ⊤)
+    (hJ : DenseRange J) (hB : Function.Injective B)
+    (hinter : ∀ x : X, J (S x) = T (J x))
+    (hpoly : ∀ h : H, J (B h) =
+      ∑ n ∈ p.support, p.coeff n • ((T : H → H)^[n]) h) :
+    ∀ h : H, h ≠ 0 → orbitClosure T h = ⊤ := by
+  intro h hh
+  let M := orbitClosure T h
+  let N := M.comap J.toLinearMap
+  have hc : IsClosed (M : Set H) := orbitClosure_closed T h
+  have hcN : IsClosed (N : Set X) := hc.preimage J.continuous
+  have hiN : ∀ x ∈ N, S x ∈ N := by
+    intro x hx
+    change J (S x) ∈ M
+    rw [hinter]
+    exact orbitClosure_invariant T h hx
+  have hBh : B h ∈ N := by
+    change J (B h) ∈ M
+    rw [hpoly]
+    exact M.sum_mem fun n _ => M.smul_mem _ (iterate_mem_orbitClosure T h n)
+  rcases hS N hcN hiN with hbot | htop
+  · rw [hbot] at hBh
+    have hz : B h = 0 := by simpa using hBh
+    exact (hh (hB (hz.trans (map_zero B).symm))).elim
+  · have hr : Set.range J ⊆ (M : Set H) := by
+      rintro _ ⟨x, rfl⟩
+      have hx : x ∈ N := by rw [htop]; trivial
+      exact hx
+    exact le_antisymm le_top (fun y _ => closure_minimal hr hc (hJ y))
+
+-- from e08/library/l01
+theorem gram_signed_sum_witness
+    {X : Type} [AddCommGroup X] (q : X → ℝ)
+    (hpar : ∀ a b, q (a + b) + q (a - b) = 2 * q a + 2 * q b)
+    (x : ℕ → X) (n : ℕ) :
+    ∃ s : ℕ → Bool, q 0 + ∑ i ∈ Finset.range n, q (x i) ≤
+      q (∑ i ∈ Finset.range n, if s i = true then x i else -x i) := by
+  classical
+  induction n with
+  | zero => exact ⟨fun _ => true, by simp⟩
+  | succ n ih =>
+    obtain ⟨s, hs⟩ := ih
+    let a := ∑ i ∈ Finset.range n, if s i = true then x i else -x i
+    change q 0 + ∑ i ∈ Finset.range n, q (x i) ≤ q a at hs
+    let t (b : Bool) (i : ℕ) := if i = n then b else s i
+    have extend (b : Bool) :
+        (∑ i ∈ Finset.range (n + 1), if t b i = true then x i else -x i) =
+          a + (if b = true then x n else -x n) := by
+      have hpre :
+          (∑ i ∈ Finset.range n, if t b i = true then x i else -x i) = a := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        simp [t, (Finset.mem_range.mp hi).ne]
+      rw [Finset.sum_range_succ, hpre]
+      simp [t]
+    by_cases h : q a + q (x n) ≤ q (a + x n)
+    · refine ⟨t true, ?_⟩
+      rw [extend, Finset.sum_range_succ]
+      simp only [if_true]
+      linarith
+    · refine ⟨t false, ?_⟩
+      rw [extend, Finset.sum_range_succ]
+      simp only [Bool.false_eq_true, if_false, ← sub_eq_add_neg]
+      linarith [hpar a (x n)]
+
+theorem gram_finite_cube_obstruction
+    {X Y : Type} [NormedAddCommGroup X] [NormedAddCommGroup Y]
+    (A : X → Y) (q : X → ℝ) (hzero : q 0 = 0)
+    (hpar : ∀ a b, q (a + b) + q (a - b) = 2 * q a + 2 * q b)
+    (x : ℕ → X) (n : ℕ) (C : ℝ)
+    (hlower : ∀ i < n, ‖A (x i)‖ ^ 2 ≤ q (x i))
+    (hupper : ∀ s : ℕ → Bool,
+      q (∑ i ∈ Finset.range n, if s i = true then x i else -x i) ≤ C ^ 2) :
+    ∑ i ∈ Finset.range n, ‖A (x i)‖ ^ 2 ≤ C ^ 2 := by
+  obtain ⟨s, hs⟩ := gram_signed_sum_witness q hpar x n
+  rw [hzero, zero_add] at hs
+  exact (Finset.sum_le_sum fun i hi => hlower i (Finset.mem_range.mp hi)).trans
+    (hs.trans (hupper s))
+
+-- from e08/library/l02
+def transferGramTest {K X : Type} [Add X] [SMul K X]
+    (e : K → ℂ) (S : X → X) (lower : X → ℝ) (L : ℝ)
+    (G : X × X → ℂ) (a : K) (x y z : X) : Prop :=
+  G (x, y) = star (G (y, x)) ∧
+  G (x, a • y + z) = e a * G (x, y) + G (x, z) ∧
+  lower x ≤ (G (x, x)).re ∧
+  (G (S x, S x)).re ≤ L ^ 2 * (G (x, x)).re
+
+theorem transferGram_finite_to_global
+    {K X : Type} [Add X] [SMul K X]
+    (e : K → ℂ) (S : X → X) (lower : X → ℝ) (L : ℝ)
+    (R : X × X → ℝ)
+    (hfin : ∀ d : Finset (K × X × X × X), ∃ G : X × X → ℂ,
+      (∀ i, ‖G i‖ ≤ R i) ∧ ∀ t ∈ d,
+        transferGramTest e S lower L G t.1 t.2.1 t.2.2.1 t.2.2.2) :
+    ∃ G : X × X → ℂ, (∀ i, ‖G i‖ ≤ R i) ∧
+      ∀ a x y z, transferGramTest e S lower L G a x y z := by
+  classical
+  let D (i : X × X) := Metric.closedBall (0 : ℂ) (R i)
+  letI (i : X × X) : CompactSpace ↥(D i) :=
+    isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  let V := (i : X × X) → ↥(D i)
+  let get (g : V) (i : X × X) : ℂ := (g i).val
+  have bound (g : V) (i : X × X) : ‖get g i‖ ≤ R i := by
+    have h : dist (get g i) (0 : ℂ) ≤ R i := (g i).property
+    simpa only [dist_zero_right] using h
+  have ev (i : X × X) : Continuous (fun g : V => get g i) :=
+    continuous_subtype_val.comp (continuous_apply i)
+  let F (t : K × X × X × X) : Set V :=
+    {g | transferGramTest e S lower L (get g) t.1 t.2.1 t.2.2.1 t.2.2.2}
+  have closedF (t : K × X × X × X) : IsClosed (F t) := by
+    rcases t with ⟨a, x, y, z⟩
+    change IsClosed
+      ({g : V | get g (x, y) = star (get g (y, x))} ∩
+       ({g : V | get g (x, a • y + z) = e a * get g (x, y) + get g (x, z)} ∩
+        ({g : V | lower x ≤ (get g (x, x)).re} ∩
+         {g : V | (get g (S x, S x)).re ≤ L ^ 2 * (get g (x, x)).re})))
+    exact (isClosed_eq (ev _) (ev _).star).inter
+      ((isClosed_eq (ev _) ((continuous_const.mul (ev _)).add (ev _))).inter
+        ((isClosed_le continuous_const (Complex.continuous_re.comp (ev _))).inter
+          (isClosed_le (Complex.continuous_re.comp (ev _))
+            (continuous_const.mul (Complex.continuous_re.comp (ev _))))))
+  by_contra hn
+  have cover : Set.univ ⊆ ⋃ t, (F t)ᶜ := by
+    intro g _
+    by_contra h
+    apply hn
+    refine ⟨get g, bound g, fun a x y z => ?_⟩
+    by_contra htest
+    exact h (Set.mem_iUnion.mpr ⟨(a, x, y, z), htest⟩)
+  obtain ⟨d, hd⟩ := (isCompact_univ : IsCompact (Set.univ : Set V)).elim_finite_subcover
+    (fun t => (F t)ᶜ) (fun t => (closedF t).isOpen_compl) cover
+  obtain ⟨G, hG, htests⟩ := hfin d
+  let g : V := fun i => ⟨G i, by
+    change dist (G i) (0 : ℂ) ≤ R i
+    simpa only [dist_zero_right] using hG i⟩
+  obtain ⟨t, ht⟩ := Set.mem_iUnion.mp (hd (Set.mem_univ g))
+  obtain ⟨htd, hfail⟩ := Set.mem_iUnion.mp ht
+  exact hfail (htests t htd)
