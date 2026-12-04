@@ -1,0 +1,88 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:167:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:203:6: error: Tactic `rfl` failed: The left-hand side
+  ((B (w 0)).product (A (Fin.tail w))).card
+is not definitionally equal to the right-hand side
+  (B (w 0)).card * ∏ i, (B (w i.succ)).card
+
+case succ.refine_6
+b : ℕ
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+B : Fin b → Finset I
+hz : f (bits ∅) = false
+hne : ∀ (i : Fin b), (B i).Nonempty
+hd : ∀ (i j : Fin b), i ≠ j → Disjoint (B i) (B j)
+hm : ∀ (i : Fin b), MinRow f (B i)
+rect :
+  ∀ {J : Type} [Fintype J] (g : (J → Bool) → Bool) (i : Fin b) (A : Finset J),
+    MinRow g A → g (bits ∅) = false → MinRow (comp f g) ((B i).product A)
+sens : ∀ {J : Type} [inst : Fintype J] (g : (J → Bool) → Bool), sensitivity (comp f g) ≤ sensitivity f * sensitivity g
+k : ℕ
+J : Type
+inst : Fintype J
+g : (J → Bool) → Bool
+A : (Fin (k + 1) → Fin b) → Finset J
+gz : g (bits ∅) = false
+gs : sensitivity g ≤ sensitivity f ^ (k + 1)
+an : ∀ (w : Fin (k + 1) → Fin b), (A w).Nonempty
+ad : ∀ (w v : Fin (k + 1) → Fin b), w ≠ v → Disjoint (A w) (A v)
+am : ∀ (w : Fin (k + 1) → Fin b), MinRow g (A w)
+ac : ∀ (w : Fin (k + 1) → Fin b), (A w).card = ∏ j, (B (w j)).card
+this : Fintype J := inst
+R : (Fin (k + 1 + 1) → Fin b) → Finset (I × J) := fun w => (B (w 0)).product (A (Fin.tail w))
+w : Fin (k + 1 + 1) → Fin b
+⊢ ((B (w 0)).product (A (Fin.tail w))).card = (B (w 0)).card * ∏ i, (B (w i.succ)).card
+Submitted.lean:164:12: warning: This simp argument is unused:
+  Fin.prod_univ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:201:20: warning: This simp argument is unused:
+  Finset.card_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, ac]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:201:41: warning: This simp argument is unused:
+  ac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [R, Finset.card_product]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,43 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:134:11: error(lean.unknownIdentifier): Unknown identifier `bits`
+Submitted.lean:133:31: error: unsolved goals
+I : Type
+inst✝¹ : Fintype I
+inst✝ : DecidableEq I
+m : ℕ
+g : (I → Bool) → Bool
+K r : ℝ
+hr : 0 < r
+hK : 2 ≤ K
+hm : 0 < m
+target : K ^ 2 ≤ ↑m
+base : (g fun x => false) = false
+B : Fin m → Finset I
+onB : ∀ (i : Fin m), g (flip (fun x => false) (B i)) = true
+dis : ∀ (i j : Fin m), i ≠ j → Disjoint (B i) (B j)
+seed : ∀ (y : I → Bool), (∑ i with g (flip y {i}) ≠ g y, if y i = true then r else 1) < K * if g y = true then r else 1
+⊢ 1 / (K - 1) < r ∧ r < K - 1
+[exit 1]

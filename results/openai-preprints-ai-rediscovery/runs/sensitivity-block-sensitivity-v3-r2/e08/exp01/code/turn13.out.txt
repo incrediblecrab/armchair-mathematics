@@ -1,0 +1,30 @@
+Submitted.lean:105:0: warning: automatically included section variable(s) unused in theorem `Problem.MenuCubic.transpose_filter`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:143:4: error: unsolved goals
+case pos
+I : Type
+inst✝¹ : DecidableEq I
+inst✝ : Fintype I
+N : I → Finset I
+Y : I → I → Finset I
+hN : ∀ (i : I), (N i).card = 3
+hs : ∀ (i j : I), i ∈ N j ↔ j ∈ N i
+hy : ∀ (i j : I), Y i j = Y j i
+hr : ∀ (i j : I), j ∉ N i → (Y i j).card ≤ 3
+hb : ∀ (i k : I), k ∈ N i → {j | k ∉ Y i j}.card ≤ 2
+common : I → I → Finset I := fun i j => {k ∈ N i | k ∈ N j}
+lost : I → I → Finset I := fun i j => {k ∈ N i | k ∉ Y i j}
+hc : ∀ (i : I), ∑ j, (common i j).card = 9
+hl : ∀ (i : I), ∑ j, (lost i j).card ≤ 6
+i j : I
+hj : j ∈ N i
+⊢ 3 ≤ 3 + (common i j).card + (lost i j).card + (lost j i).card
+Submitted.lean:160:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

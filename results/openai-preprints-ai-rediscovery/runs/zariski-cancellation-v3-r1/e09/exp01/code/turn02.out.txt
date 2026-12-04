@@ -1,0 +1,148 @@
+Polynomial.ringKrullDim_of_isNoetherianRing: ∀ {R : Type ?u.591971} [inst : CommRing R] [IsNoetherianRing R],
+  ringKrullDim (Polynomial R) = ringKrullDim R + 1
+Submitted.lean:604:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MvPolynomial.ringKrullDim_of_isNoetherianRing: ∀ {R : Type ?u.346964} [inst : CommRing R] [IsNoetherianRing R]
+  {ι : Type ?u.346963}, ringKrullDim (MvPolynomial ι R) = ringKrullDim R + ↑(ENat.card ι)
+ringKrullDim_mvPolynomial_of_infinite: ∀ {R : Type ?u.414876} [inst : CommRing R] [Nontrivial R] {σ : Type ?u.414875}
+  [Infinite σ], ringKrullDim (MvPolynomial σ R) = ⊤
+Submitted.lean:605:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Polynomial.ringKrullDim_le: ∀ {R : Type ?u.45273} [inst : CommRing R],
+  ringKrullDim (Polynomial R) ≤ 2 * ringKrullDim R + 1
+ringKrullDim_succ_le_ringKrullDim_polynomial: ∀ {R : Type ?u.53589} [inst : CommRing R],
+  ringKrullDim R + 1 ≤ ringKrullDim (Polynomial R)
+MvPolynomial.trdeg_of_isDomain: ∀ {ι : Type ?u.171803} {S : Type ?u.171802} [inst : CommRing S] [IsDomain S],
+  Algebra.trdeg S (MvPolynomial ι S) = Cardinal.lift.{?u.171802, ?u.171803} (Cardinal.mk ι)
+Submitted.lean:608:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Polynomial.trdeg_of_isDomain: ∀ {R : Type ?u.16377} [inst : CommRing R] [IsDomain R], Algebra.trdeg R (Polynomial R) = 1
+Submitted.lean:609:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+trdeg_le_of_surjective: ∀ {R : Type ?u.58061} {A : Type ?u.58062} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {A' : Type ?u.58062} [inst_3 : CommRing A'] [inst_4 : Algebra R A'] (f : A →ₐ[R] A'),
+  Function.Surjective ⇑f → Algebra.trdeg R A' ≤ Algebra.trdeg R A
+trdeg_le_of_injective: ∀ {R : Type ?u.165633} {A : Type ?u.165634} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {A' : Type ?u.165634} [inst_3 : CommRing A'] [inst_4 : Algebra R A'] (f : A →ₐ[R] A'),
+  Function.Injective ⇑f → Algebra.trdeg R A ≤ Algebra.trdeg R A'
+Ring.HasFiniteQuotients.instDimensionLEOne: ∀ {R : Type ?u.2} [inst : CommRing R] [Ring.HasFiniteQuotients R],
+  Ring.DimensionLEOne R
+Ring.DimensionLEOne.of_ringEquiv: ∀ {R : Type ?u.6} {A : Type ?u.5} [inst : CommRing R] [inst_1 : CommRing A]
+  [hA : Ring.DimensionLEOne A] (e : R ≃+* A), Ring.DimensionLEOne R
+Ring.DimensionLEOne.mk: ∀ {R : Type ?u.9} [inst : CommRing R],
+  (∀ {p : Ideal R}, p ≠ ⊥ → p.IsPrime → p.IsMaximal) → Ring.DimensionLEOne R
+Ring.DimensionLEOne.isIntegralClosure: ∀ (R : Type ?u.13) [inst : CommRing R] (B : Type ?u.12) [inst_1 : CommRing B]
+  [IsDomain B] [Nontrivial R] [inst_4 : Algebra R B] [Algebra.IsIntegral R B] [Ring.DimensionLEOne R],
+  Ring.DimensionLEOne B
+Ring.DimensionLEOne.of_isIntegral: ∀ (R : Type ?u.17) [inst : CommRing R] (B : Type ?u.16) [inst_1 : CommRing B]
+  [IsDomain B] [Nontrivial R] [inst_4 : Algebra R B] [Algebra.IsIntegral R B] [Ring.DimensionLEOne R],
+  Ring.DimensionLEOne B
+Ring.DimensionLEOne.principal_ideal_ring: ∀ (A : Type ?u.20) [inst : CommRing A] [IsDomain A] [IsPrincipalIdealRing A],
+  Ring.DimensionLEOne A
+Ring.DimensionLEOne.integralClosure: ∀ (R : Type ?u.24) (A : Type ?u.23) [inst : CommRing R] [inst_1 : CommRing A]
+  [Nontrivial R] [IsDomain A] [inst_4 : Algebra R A] [Ring.DimensionLEOne R], Ring.DimensionLEOne ↥(integralClosure R A)
+IsDedekindRing.toDimensionLEOne: ∀ {A : Type ?u.27} {inst : CommRing A} [self : IsDedekindRing A], Ring.DimensionLEOne A
+Ring.DimensionLEOne.localization: ∀ {R : Type ?u.31} (Rₘ : Type ?u.30) [inst : CommRing R] [IsDomain R]
+  [inst_2 : CommRing Rₘ] [inst_3 : Algebra R Rₘ] {M : Submonoid R} [IsLocalization M Rₘ],
+  M ≤ nonZeroDivisors R → ∀ [h : Ring.DimensionLEOne R], Ring.DimensionLEOne Rₘ
+instIsIntegralQuotientIdeal: ∀ {R : Type ?u.4} {A : Type ?u.3} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A], Algebra.IsIntegral R (A ⧸ I)
+Algebra.IsIntegral.of_surjective: ∀ {R : Type ?u.12} [inst : CommRing R] {A : Type ?u.11} {B : Type ?u.10}
+  [inst_1 : Ring A] [inst_2 : Ring B] [inst_3 : Algebra R A] [inst_4 : Algebra R B] [Algebra.IsIntegral R A]
+  (f : A →ₐ[R] B), Function.Surjective ⇑f → Algebra.IsIntegral R B
+Algebra.IsInvariant.isIntegral_of_profinite: ∀ {A : Type ?u.19} {B : Type ?u.18} [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] {G : Type ?u.20} [inst_3 : Group G] [inst_4 : MulSemiringAction G B]
+  [SMulCommClass G A B] [inst_6 : TopologicalSpace G] [CompactSpace G] [TotallyDisconnectedSpace G]
+  [IsTopologicalGroup G] [inst_10 : TopologicalSpace B] [DiscreteTopology B] [ContinuousSMul G B]
+  [Algebra.IsInvariant A B G], Algebra.IsIntegral A B
+Module.End.isIntegral: ∀ {R : Type ?u.27} [inst : CommRing R] {M : Type ?u.26} [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] [Module.Finite R M], Algebra.IsIntegral R (Module.End R M)
+NumberField.RingOfIntegers.instIsIntegralInt: ∀ {K : Type ?u.33} [inst : Field K],
+  Algebra.IsIntegral ℤ (NumberField.RingOfIntegers K)
+Algebra.IsIntegral.tower_top: ∀ (R : Type ?u.41) {S : Type ?u.40} {T : Type ?u.39} [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : CommRing T] [inst_3 : Algebra R S] [inst_4 : Algebra R T] [inst_5 : Algebra S T]
+  [IsScalarTower R S T] [h : Algebra.IsIntegral R T], Algebra.IsIntegral S T
+IsIntegralClosure.isIntegral_algebra: ∀ (R : Type ?u.49) {A : Type ?u.48} (B : Type ?u.47) [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : CommRing B] [inst_3 : Algebra R B] [inst_4 : Algebra A B] [IsIntegralClosure A R B]
+  [inst_6 : Algebra R A] [IsScalarTower R A B], Algebra.IsIntegral R A
+Algebra.IsIntegral.tower_bot: ∀ {R : Type ?u.57} {S : Type ?u.56} (T : Type ?u.55) [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : CommRing T] [IsDomain S] [inst_4 : Algebra R S] [inst_5 : Algebra R T]
+  [inst_6 : Algebra S T] [Module.IsTorsionFree S T] [Nontrivial T] [IsScalarTower R S T] [h : Algebra.IsIntegral R T],
+  Algebra.IsIntegral R S
+IsCyclotomicExtension.integral: ∀ (S : Set ℕ) (A : Type ?u.64) (B : Type ?u.63) [inst : CommRing A]
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [IsCyclotomicExtension S A B], Algebra.IsIntegral A B
+integralClosure.algebraIsIntegral: ∀ {R : Type ?u.71} {A : Type ?u.70} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A], Algebra.IsIntegral R ↥(integralClosure R A)
+instIsIntegralMonoidAlgebraOfIsPushout: ∀ (R : Type ?u.79) (S : Type ?u.78) [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S] [int : Algebra.IsIntegral R S] {M : Type ?u.77} [inst_3 : CommMonoid M]
+  [inst_4 : Algebra (MonoidAlgebra R M) (MonoidAlgebra S M)]
+  [inst_5 : IsScalarTower R (MonoidAlgebra R M) (MonoidAlgebra S M)]
+  [Algebra.IsPushout R S (MonoidAlgebra R M) (MonoidAlgebra S M)],
+  Algebra.IsIntegral (MonoidAlgebra R M) (MonoidAlgebra S M)
+instIsIntegralAddMonoidAlgebraOfIsPushout: ∀ (R : Type ?u.87) (S : Type ?u.86) [inst : CommRing R] [inst_1 : CommRing S]
+  [inst_2 : Algebra R S] [int : Algebra.IsIntegral R S] {M : Type ?u.85} [inst_3 : AddCommMonoid M]
+  [inst_4 : Algebra (AddMonoidAlgebra R M) (AddMonoidAlgebra S M)]
+  [inst_5 : IsScalarTower R (AddMonoidAlgebra R M) (AddMonoidAlgebra S M)]
+  [Algebra.IsPushout R S (AddMonoidAlgebra R M) (AddMonoidAlgebra S M)],
+  Algebra.IsIntegral (AddMonoidAlgebra R M) (AddMonoidAlgebra S M)
+Algebra.IsIntegral.quotient: ∀ {R : Type ?u.94} {A : Type ?u.93} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A],
+  Algebra.IsIntegral (R ⧸ Ideal.comap (algebraMap R A) I) (A ⧸ I)
+AdjoinRoot.isIntegral_of_monic: ∀ {R : Type ?u.100} [inst : CommRing R] {g : Polynomial R},
+  g.Monic → Algebra.IsIntegral R (AdjoinRoot g)
+NumberField.RingOfIntegers.extension_algebra_isIntegral: ∀ (K : Type ?u.107) (L : Type ?u.106) [inst : Field K]
+  [inst_1 : Field L] [inst_2 : Algebra K L],
+  Algebra.IsIntegral (NumberField.RingOfIntegers K) (NumberField.RingOfIntegers L)
+Algebra.IsIntegral.trans: ∀ {R : Type ?u.115} (A : Type ?u.114) {B : Type ?u.113} [inst : CommRing R]
+  [inst_1 : CommRing A] [inst_2 : Ring B] [inst_3 : Algebra A B] [inst_4 : Algebra R B] [inst_5 : Algebra R A]
+  [IsScalarTower R A B] [Algebra.IsIntegral R A] [Algebra.IsIntegral A B], Algebra.IsIntegral R B
+IsPurelyInseparable.isIntegral: ∀ {F : Type ?u.122} {E : Type ?u.121} {inst : CommRing F} {inst_1 : Ring E}
+  {inst_2 : Algebra F E} [self : IsPurelyInseparable F E], Algebra.IsIntegral F E
+Ideal.Quotient.algebra_isIntegral_of_liesOver: ∀ {A : Type ?u.129} [inst : CommRing A] {B : Type ?u.128}
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) (p : Ideal A)
+  [inst_4 : P.LiesOver p], Algebra.IsIntegral (A ⧸ p) (B ⧸ P)
+Algebra.IsIntegral.mk: ∀ {R : Type ?u.136} {A : Type ?u.135} [inst : CommRing R] [inst_1 : Ring A]
+  [inst_2 : Algebra R A], (∀ (x : A), IsIntegral R x) → Algebra.IsIntegral R A
+Algebra.IsIntegral.of_finite: ∀ (R : Type ?u.143) (B : Type ?u.142) [inst : CommRing R] [inst_1 : Ring B]
+  [inst_2 : Algebra R B] [Module.Finite R B], Algebra.IsIntegral R B
+maximum number of search results reached
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+Submitted.lean:615:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.finOneEquiv`
+Submitted.lean:616:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.eq_C_of_totalDegree_zero`
+MvPolynomial.totalDegree_eq_zero_iff_eq_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} :
+  p.totalDegree = 0 ↔ p = C (p.coeff 0)
+Submitted.lean:618:7: error(lean.unknownIdentifier): Unknown constant `IsAlgClosed.mem_range_of_isIntegral`
+Submitted.lean:619:7: error(lean.unknownIdentifier): Unknown constant `IsAlgClosed.exists_algebraMap_eq_of_isIntegral`
+Submitted.lean:620:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.aeval_range`
+Algebra.adjoin_singleton_eq_range_aeval.{u, z} (R : Type u) {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A]
+  (x : A) : R[x] = (Polynomial.aeval x).range
+transcendental_iff_injective.{u, v} {R : Type u} {A : Type v} [CommRing R] [Ring A] [Algebra R A] {x : A} :
+  Transcendental R x ↔ Function.Injective ⇑(Polynomial.aeval x)
+Submitted.lean:623:7: error(lean.unknownIdentifier): Unknown identifier `transcendental_iff_injective_aeval`
+AlgebraicIndependent.option_iff_transcendental.{v, u_1, u_3} {ι : Type u_1} {R : Type u_3} {A : Type v} {x : ι → A}
+  [CommRing R] [CommRing A] [Algebra R A] (hx : AlgebraicIndependent R x) (a : A) :
+  (AlgebraicIndependent R fun o => o.elim a x) ↔ Transcendental (↥(Algebra.adjoin R (Set.range x))) a
+Submitted.lean:625:7: error(lean.unknownIdentifier): Unknown constant `AlgebraicIndependent.finSucc_iff`
+Ideal.span_singleton_prime.{u} {α : Type u} [CommSemiring α] {p : α} (hp : p ≠ 0) : (Ideal.span {p}).IsPrime ↔ Prime p
+Ideal.Quotient.eq_zero_iff_mem.{u} {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) a = 0 ↔ a ∈ I
+Polynomial.isUnit_iff.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p : Polynomial R} :
+  IsUnit p ↔ ∃ r, IsUnit r ∧ Polynomial.C r = p
+RingEquiv.ringKrullDim.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommSemiring R] [CommSemiring S] (e : R ≃+* S) :
+  ringKrullDim R = ringKrullDim S
+ringKrullDim_eq_of_ringEquiv.{u_1, u_2} {R : Type u_1} {S : Type u_2} [CommSemiring R] [CommSemiring S] (e : R ≃+* S) :
+  ringKrullDim R = ringKrullDim S
+[exit 1]

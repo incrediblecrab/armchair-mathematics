@@ -1,0 +1,105 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1078:15: error: unsolved goals
+ι : Type u_1
+E : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℝ E
+K : Set E
+hK : IsCompact K
+hconv : Convex ℝ K
+hne : K.Nonempty
+u p : ι → E
+L : ι → ℝ
+D : ι → Set ℝ
+hu : ∀ (i : ι), ‖u i‖ = 1
+hL : ∀ (i : ι), 0 < L i
+hp : ∀ (i : ι), p i ∈ K
+hq : ∀ (i : ι), p i + L i • u i ∈ K
+hfin : ∀ (i : ι), volume (D i) ≠ ∞
+hc : ∀ z ∈ K, ∃ i, inner ℝ (u i) z ∈ D i
+S : ℝ := ∑ i, (volume (D i)).toReal / L i
+hbad : S < 1
+δ : ℝ := (1 - S) / (↑(Fintype.card ι) + 1)
+hn : 0 < ↑(Fintype.card ι) + 1
+hδ : 0 < δ
+hδeq : δ * (↑(Fintype.card ι) + 1) = 1 - S
+cap : ι → ℝ≥0∞ := fun i => ENNReal.ofReal ((volume (D i)).toReal + δ * L i)
+hpos : ∀ (i : ι), 0 ≤ (volume (D i)).toReal + δ * L i
+hcap : ∀ (i : ι), volume (D i) < cap i
+hf : ∀ (i : ι), Continuous fun z => inner ℝ (u i) z
+s : Finset (ι × ℝ × ℝ)
+hs : ∀ z ∈ K, ∃ p ∈ s, inner ℝ (u p.1) z ∈ Ioo p.2.1 p.2.2
+hl : ∀ p ∈ s, p.2.1 < p.2.2
+hcost : ∀ (i : ι), ∑ p ∈ s with p.1 = i, ENNReal.ofReal (p.2.2 - p.2.1) < cap i
+len : ι × ℝ × ℝ → ℝ := fun v => v.2.2 - v.2.1
+G : ι → Finset (ι × ℝ × ℝ) := fun i => {v ∈ s | v.1 = i}
+hlen : ∀ (i : ι), ∀ v ∈ G i, 0 ≤ len v
+price : ∀ (i : ι), ∑ v ∈ G i, len v ≤ (volume (D i)).toReal + δ * L i
+striped : ∀ z ∈ K, ∃ v, |inner ℝ (u (↑v).1) z - ((↑v).2.1 + (↑v).2.2) / 2| < len ↑v / 2
+hdbl : ∀ (v : ↥s), 2 * (len ↑v / 2) = len ↑v
+H : 1 ≤ ∑ x, len ↑x / L (↑x).1
+⊢ (∑ y, ∑ x ∈ s, if x.1 = y then len x / L y else 0) = ∑ x, ∑ i ∈ s, (if i.1 = x then len i else 0) / L x
+[exit 1]

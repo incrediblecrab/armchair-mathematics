@@ -1,0 +1,169 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:222:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:226:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.deletionSum`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:239:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:240:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:239:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:240:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:251:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:251:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:258:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:261:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample_derivative_identity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:306:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  n ≥ 0
+  m ≥ 0
+  l ≥ 0
+  k ≥ 0
+  i ≥ 0
+  h ≥ 0
+  h - i ≥ 0
+  h - k ≤ 0
+  g ≥ 0
+  g - l ≤ 0
+  f ≥ 0
+  f - h + i + m - n ≥ 1
+  e ≥ 0
+  c ≥ 0
+  c - e - f ≥ 0
+  c - e - g ≤ 0
+where
+ c := ↑((b + j).choose (s + 1))
+ e := ↑(b.choose (s + 1))
+ f := ↑j * ↑(b.choose s)
+ g := ↑j * ↑((b + j).choose s)
+ h := ↑((b + j).choose s)
+ i := ↑(b.choose s)
+ k := ↑((b + j + 1).choose s)
+ l := ↑j * ↑((b + j + 1).choose s)
+ m := ↑(b.choose (s + 0).succ)
+ n := ↑((b + j).choose s.succ)
+Submitted.lean:325:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  c - d + e - f ≤ -1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - e ≤ 0
+where
+ a := ↑h * ↑(h.choose s)
+ b := ↑(h.choose (s + 1))
+ c := ↑((h + 1).choose s)
+ d := ↑(h.choose s)
+ e := ↑h * ↑((h + 1).choose s)
+ f := ↑(h.choose s.succ)
+Submitted.lean:345:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  j - k ≥ 0
+  i ≥ 0
+  h ≥ 0
+  g ≥ 0
+  g - l ≤ -1
+  g + h - i - j ≥ 0
+  f ≥ 1
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 1
+where
+ b := ↑(∑ x ∈ W, (M x).card)
+ c := ↑a * ↑W.card
+ d := ↑(a.choose (s + 1))
+ e := ↑(u - 1) * ↑(W.card.choose s)
+ f := ↑W.card
+ g := ↑(∑ x ∈ W, (M x).card.choose (s + 1))
+ h := ↑(↑W.card * a) * ↑(a.choose s)
+ i := ↑↑W.card * ↑(a.choose (s + 1))
+ j := ↑(∑ i ∈ W, (M i).card) * ↑(a.choose s)
+ k := ↑W.card * ↑(a * a.choose s)
+ l := ↑W.card * ↑(a.choose (s + 1))
+Submitted.lean:358:46: error: Type mismatch
+  Finset.sum_le_sum hb
+has type
+  ∑ i ∈ Finset.powersetCard (s + 1) W, {x ∈ W | i ⊆ M x}.card ≤ ∑ i ∈ Finset.powersetCard (s + 1) W, (u - 1)
+but is expected to have type
+  ∑ A ∈ Finset.powersetCard (s + 1) W, {x ∈ W | A ⊆ M x}.card ≤ ∑ _A ∈ Finset.powersetCard (s + 1) W, u - 1
+Submitted.lean:359:15: error: unsolved goals
+V : Type u_1
+inst✝ : DecidableEq V
+W : Finset V
+M : V → Finset V
+hM : ∀ x ∈ W, M x ⊆ W
+a s u : ℕ
+hd : a * W.card < ∑ x ∈ W, (M x).card
+hc : (u - 1) * W.card.choose s < a.choose (s + 1)
+hp : 0 < W.card
+hj : W.card * a.choose (s + 1) ≤ ∑ x ∈ W, (M x).card.choose (s + 1)
+hn : ¬∃ A ∈ Finset.powersetCard (s + 1) W, u ≤ {x ∈ W | A ⊆ M x}.card
+hb : ∀ A ∈ Finset.powersetCard (s + 1) W, {x ∈ W | A ⊆ M x}.card ≤ u - 1
+⊢ u * W.card.choose (s + 1) - 1 = (u - 1) * W.card.choose (s + 1)
+[exit 1]

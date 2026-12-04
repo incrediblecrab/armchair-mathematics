@@ -1,0 +1,31 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:279:61: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:279:61: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasurableEquiv.prodAssoc.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] [MeasurableSpace γ] : (α × β) × γ ≃ᵐ α × β × γ
+MeasurableEquiv.prodComm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β] :
+  α × β ≃ᵐ β × α
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+MeasureTheory.measurePreserving_prodAssoc.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] (μa : Measure α) (μb : Measure β) (μc : Measure γ)
+  [SFinite μb] [SFinite μc] :
+  MeasurePreserving (⇑MeasurableEquiv.prodAssoc) ((μa.prod μb).prod μc) (μa.prod (μb.prod μc))
+Submitted.lean:304:7: error(lean.unknownIdentifier): Unknown identifier `measurePreserving_prodComm`
+MeasureTheory.volume_preserving_prodAssoc.{u_4, u_5, u_6} {α₁ : Type u_4} {β₁ : Type u_5} {γ₁ : Type u_6}
+  [MeasureSpace α₁] [MeasureSpace β₁] [MeasureSpace γ₁] [SFinite volume] [SFinite volume] :
+  MeasurePreserving (⇑MeasurableEquiv.prodAssoc) volume volume
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown identifier `volume_preserving_prodComm`
+[exit 1]

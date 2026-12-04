@@ -1,0 +1,158 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:222:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:226:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.deletionSum`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:239:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:240:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:239:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:240:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:251:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:251:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:258:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:261:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample_derivative_identity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:273:53: error: unexpected token 'open'; expected 'lemma'
+Submitted.lean:316:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:316:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:331:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ B, mass (insert v T) S (id i)
+in the target expression
+  p v * ∑ i, mass T S {i} + (1 - p v) * ∑ i, mass T (S.erase v) {i} - ∑ A ∈ B, mass (insert v T) S A -
+      w * ∑ A ∈ E, mass (insert v T) S A =
+    p v * (∑ v, mass T S {v} - ∑ A ∈ B, mass T S A - w * ∑ A ∈ E, mass T S A) +
+      (1 - p v) * (∑ v_1, mass T (S.erase v) {v_1} - ∑ A ∈ B, mass T (S.erase v) A - w * ∑ A ∈ E, mass T (S.erase v) A)
+
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+r k : ℕ
+B : Finset (Finset V)
+hne : ∀ A ∈ B, A.Nonempty
+hcover : ∀ (C : Finset V), C.card = r ∧ G.IsClique ↑C ∨ C.card = k ∧ G.IsIndepSet ↑C → ∃ A ∈ B, A ⊆ C
+p : V → ℝ
+hp : ∀ (v : V), 0 ≤ p v
+hp' : ∀ (v : V), p v ≤ 1
+w : ℝ
+hw : 0 ≤ w
+E : Finset (Finset V) := {C | C.card = 2 ∧ G.IsClique ↑C}
+mass : Finset V → Finset V → Finset V → ℝ := fun T S C => if C ⊆ S then ∏ x ∈ T ∩ C, p x else 0
+score : Finset V → Finset V → ℝ := fun T S => ∑ v, mass T S {v} - ∑ A ∈ B, mass T S A - w * ∑ e ∈ E, mass T S e
+splitMass :
+  ∀ (T S : Finset V),
+    ∀ v ∉ T, ∀ (C : Finset V), mass (insert v T) S C = p v * mass T S C + (1 - p v) * mass T (S.erase v) C
+T S : Finset V
+v : V
+hv : v ∉ T
+hs :
+  ∀ {ι : Type} (L : Finset ι) (f : ι → Finset V),
+    ∑ i ∈ L, mass (insert v T) S (f i) = p v * ∑ i ∈ L, mass T S (f i) + (1 - p v) * ∑ i ∈ L, mass T (S.erase v) (f i)
+⊢ p v * ∑ i, mass T S {i} + (1 - p v) * ∑ i, mass T (S.erase v) {i} - ∑ A ∈ B, mass (insert v T) S A -
+      w * ∑ A ∈ E, mass (insert v T) S A =
+    p v * (∑ v, mass T S {v} - ∑ A ∈ B, mass T S A - w * ∑ A ∈ E, mass T S A) +
+      (1 - p v) * (∑ v_1, mass T (S.erase v) {v_1} - ∑ A ∈ B, mass T (S.erase v) A - w * ∑ A ∈ E, mass T (S.erase v) A)
+Submitted.lean:356:54: error: unsolved goals
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+r k : ℕ
+B : Finset (Finset V)
+hne : ∀ A ∈ B, A.Nonempty
+hcover : ∀ (C : Finset V), C.card = r ∧ G.IsClique ↑C ∨ C.card = k ∧ G.IsIndepSet ↑C → ∃ A ∈ B, A ⊆ C
+p : V → ℝ
+hp : ∀ (v : V), 0 ≤ p v
+hp' : ∀ (v : V), p v ≤ 1
+w : ℝ
+hw : 0 ≤ w
+E : Finset (Finset V) := {C | C.card = 2 ∧ G.IsClique ↑C}
+mass : Finset V → Finset V → Finset V → ℝ := fun T S C => if C ⊆ S then ∏ x ∈ T ∩ C, p x else 0
+score : Finset V → Finset V → ℝ := fun T S => ∑ v, mass T S {v} - ∑ A ∈ B, mass T S A - w * ∑ e ∈ E, mass T S e
+splitMass :
+  ∀ (T S : Finset V),
+    ∀ v ∉ T, ∀ (C : Finset V), mass (insert v T) S C = p v * mass T S C + (1 - p v) * mass T (S.erase v) C
+splitScore : ∀ (T S : Finset V), ∀ v ∉ T, score (insert v T) S = p v * score T S + (1 - p v) * score T (S.erase v)
+round : ∀ (T S : Finset V), ∃ U, score T S ≤ score ∅ U
+S : Finset V
+hS : score Finset.univ Finset.univ ≤ score ∅ S
+count : ∀ {ι : Type} (L : Finset ι) (q : ι → Prop), (∑ i ∈ L, if q i then 1 else 0) = ↑(Finset.filter q L).card
+htop : score Finset.univ Finset.univ = ∑ v, p v - ∑ A ∈ B, ∏ v ∈ A, p v - w * ∑ e ∈ E, ∏ v ∈ e, p v
+hf : {v | v ∈ S} = S
+⊢ (((∑ x, if x ∈ S then 1 else 0) - ∑ x ∈ B, if x ⊆ S then 1 else 0) - w * ∑ x ∈ E, if x ⊆ S then 1 else 0) =
+    ↑S.card - ↑{A ∈ B | A ⊆ S}.card - w * ↑{e ∈ E | e ⊆ S}.card
+Submitted.lean:359:35: warning: This simp argument is unused:
+  count
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [score, mass, Finset.empty_inter, Finset.prod_empty, Finset.singleton_subset_iff, hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:359:42: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [score, mass, Finset.empty_inter, Finset.prod_empty, Finset.singleton_subset_iff, count]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

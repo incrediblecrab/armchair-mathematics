@@ -1,0 +1,37 @@
+Submitted.lean:605:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:605:6: warning: Unused tactic linter: `simpa only [add_zero, Finsupp.prod, Finsupp.sum] using
+  Form.times (prod u u.support) (Form.c (w := w) a)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:823:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:844:6: error: Type mismatch
+  hf (↑j) j.property
+has type
+  F (X ↑j) = X ↑j
+but is expected to have type
+  F ((rename Subtype.val) (X j)) = (rename Subtype.val) (X j)
+Submitted.lean:848:50: error: failed to create binder due to failure when reverting variable dependencies
+Submitted.lean:850:32: error: `simp` made no progress
+Submitted.lean:852:32: error: `simp` made no progress
+Submitted.lean:859:33: error: failed to create binder due to failure when reverting variable dependencies
+Submitted.lean:867:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:843:39: warning: This simp argument is unused:
+  rename_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [AlgHom.comp_apply, r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

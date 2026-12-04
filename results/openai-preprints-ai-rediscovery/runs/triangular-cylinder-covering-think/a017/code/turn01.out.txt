@@ -1,0 +1,103 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:932:4: error: unsolved goals
+case refine_2
+n : ℕ
+K : Set Space
+F : Fin n → Space →ₗ[ℝ] ℝ
+hsep : ∀ (x : Space), (∀ (i : Fin n), (F i) x = 0) → x = 0
+hshadow : ∀ (x : Space), ‖x‖ = 1 → shadowArea K x = ∑ i, |(F i) x|
+H : Space → ℝ := fun x => ∑ i, |(F i) x|
+hcF : ∀ (i : Fin n), Continuous ⇑(F i)
+hc : Continuous H
+hom : ∀ (a : ℝ) (x : Space), H (a • x) = |a| * H x
+unit : ∀ (x : Space), x ≠ 0 → ‖‖x‖⁻¹ • x‖ = 1
+w : Space
+hw : w ≠ 0
+hne : (Metric.sphere 0 1).Nonempty
+u : Space
+huS : u ∈ Metric.sphere 0 1
+hmin : IsMinOn H (Metric.sphere 0 1) u
+hu : ‖u‖ = 1
+hu0 : u ≠ 0
+minimal : ∀ (x : Space), ‖x‖ = 1 → H u ≤ H x
+k : Fin n
+hk : (F k) u ≠ 0
+hHu : 0 < H u
+low : ∀ (x : Space), H u * ‖x‖ ≤ H x
+tangent : ∀ (v : Space), (∀ (i : Fin n), (F i) u = 0 → (F i) v = 0) → inner ℝ u v = 0 → v = 0
+line : ∀ (v : Space), (∀ (i : Fin n), (F i) u = 0 → (F i) v = 0) → ∃ a, v = a • u
+ker : Finset (Fin n) → Submodule ℝ Space :=
+  fun s => { carrier := {x | ∀ i ∈ s, (F i) x = 0}, add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+htop : ker ∅ = ⊤
+choices : Finset (Finset (Fin n)) := {s | (∀ i ∈ s, (F i) u = 0) ∧ s.card + Module.finrank ℝ ↥(ker s) ≤ 3}
+⊢ Module.finrank ℝ ↥(ker ∅) ≤ 3
+Submitted.lean:932:12: warning: This simp argument is unused:
+  htop
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Space]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

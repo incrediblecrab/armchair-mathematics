@@ -1,0 +1,126 @@
+Submitted.lean:630:4: error: Type mismatch: After simplification, term
+  congrArg D hF
+ has type
+  C a * D p + C b * D q = C r * D (lin a b ^ 2)
+but is expected to have type
+  C a * D p + C b * D q = 0
+Submitted.lean:644:12: error: unsolved goals
+case C
+R : Type
+inst✝¹ : CommRing R
+inst✝ : IsDomain R
+a b r : R
+ha : Prime a
+hab : ¬a ∣ b
+p q : Plane R
+G : MvPolynomial (Fin 3) R
+hF : C a * p + C b * q = lin a b + C r * lin a b ^ 2
+hG : (aeval ![lin a b, p, q]) G = X 0
+hb : b ≠ 0
+D : Plane R → MvPolynomial (Fin 2) R := fun f => C b * (pderiv 0) f - C a * (pderiv 1) f
+dC : ∀ (c : R), D (C c) = 0
+dadd : ∀ (f g : Plane R), D (f + g) = D f + D g
+dmul : ∀ (f g : Plane R), D (f * g) = D f * g + f * D g
+dT : D (lin a b) = 0
+dX : D (X 0) = C b
+rel : C a * D p + C b * D q = 0
+E : Plane R
+k : R
+hp : E ∣ C k * D p
+hq : E ∣ C k * D q
+y : Fin 3 → Plane R := ![lin a b, p, q]
+hy : ∀ (i : Fin 3), E ∣ C k * D (y i)
+c : R
+hc : (aeval y) (C c) = C c
+⊢ E ∣ C k * D ((bind₁ y) (C c))
+Submitted.lean:657:4: error: Type mismatch: After simplification, term
+  step G
+ has type
+  E ∣ C k * D ((aeval y) G)
+but is expected to have type
+  E ∣ C k * C b
+Submitted.lean:627:61: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D, lin, Derivation.leibniz, smul_eq_mul, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:628:51: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:646:14: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dC]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:646:18: warning: This simp argument is unused:
+  dC
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:692:70: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, lin, pow_two, Derivation.leibniz, smul_eq_mul, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:721:43: error: unsolved goals
+p q : MvPolynomial (Fin 2) B₄
+G : MvPolynomial (Fin 3) B₄
+hF :
+  C (X 0 * X 2 - X 1 ^ 2) * p + C (X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3) * q =
+    lin (X 0 * X 2 - X 1 ^ 2) (X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3) +
+      C (X 0 * X 3 - X 1 * X 2) * lin (X 0 * X 2 - X 1 ^ 2) (X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3) ^ 2
+hG : (aeval ![lin (X 0 * X 2 - X 1 ^ 2) (X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3), p, q]) G = X 0
+R : Type := Polynomial (Polynomial ℂ)
+s : R := Polynomial.X
+t : R := Polynomial.C Polynomial.X
+b : R := t ^ 2 + s ^ 3
+θ : B₄ →+* R := (aeval ![1, 0, s, t]).toRingHom
+haθ : θ (X 0 * X 2 - X 1 ^ 2) = s
+hbθ : θ (X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3) = b
+hrθ : θ (X 0 * X 3 - X 1 * X 2) = t
+⊢ (C (θ (X 0)) * C (θ (X 2)) - C (θ (X 1)) ^ 2) * X 0 +
+      (C (θ (X 0)) * C (θ (X 3)) ^ 2 - C (θ 2) * C (θ (X 1)) * C (θ (X 2)) * C (θ (X 3)) + C (θ (X 2)) ^ 3) * X 1 =
+    C s * X 0 + C b * X 1
+Submitted.lean:743:4: error: Type mismatch: After simplification, term
+  congrArg (Polynomial.eval 0) hg
+ has type
+  Polynomial.eval 0 (Polynomial.C Polynomial.X ^ 2 + Polynomial.X ^ 3) = Polynomial.eval 0 (Polynomial.X * g)
+but is expected to have type
+  False
+Submitted.lean:746:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:704:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:721:57: warning: This simp argument is unused:
+  haθ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lin, hbθ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:721:62: warning: This simp argument is unused:
+  hbθ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lin, haθ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

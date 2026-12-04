@@ -1,0 +1,62 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:678:44: error: Type mismatch
+  Finset.sum_comm
+has type
+  ∑ x ∈ ?m.120, ∑ y ∈ ?m.121, ?m.122 x y = ∑ y ∈ ?m.121, ∑ x ∈ ?m.120, ?m.122 x y
+but is expected to have type
+  ∑ x, ∑ i_1, sign (x i_1) * sign (x i) = ∑ j, ∑ x, sign (x i) * sign (x j)
+Submitted.lean:691:57: error: unsolved goals
+n : ℕ
+f : Cube (Fin n) → ℝ
+⊢ ∑ x, ∑ i, (↑(Fintype.card (Cube (Fin n))))⁻¹ * (f x * sign (x i)) =
+    ∑ x, ∑ i, (↑(Fintype.card (Cube (Fin n))))⁻¹ * (f x * sign (x i))
+Submitted.lean:740:4: error: Type mismatch: After simplification, term
+  HasDerivAt.mul h ih
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (((fun x => 1) + fun y => y * sign (x i)) * fun t => ∏ i ∈ S, (1 + t * sign (x i)))
+    (sign (x i) + ∑ i ∈ S, sign (x i)) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t => (1 + t * sign (x i)) * ∏ i ∈ S, (1 + t * sign (x i))) (sign (x i) + ∑ i ∈ S, sign (x i)) 0
+Submitted.lean:751:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

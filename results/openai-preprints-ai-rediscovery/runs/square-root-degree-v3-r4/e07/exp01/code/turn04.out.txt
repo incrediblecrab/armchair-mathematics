@@ -1,0 +1,65 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:751:11: error: Type mismatch
+  HasDerivAt fun t => (1 + t * sign (x i)) * ∏ j ∈ S, (1 + t * sign (x j))
+has type
+  ℝ → ℝ → Prop
+but is expected to have type
+  Prop
+Submitted.lean:751:89: error: unexpected token ')'; expected command
+Submitted.lean:773:14: error: Application type mismatch: The argument
+  hinner
+has type
+  HasDerivAt (fun t => t / 2) (1 / 2) 0
+but is expected to have type
+  HasDerivAt (fun t => ∑ x, (fun x => f x * ∏ i, (1 + t / 2 * sign (x i))) x) (1 / 2) 0
+in the application
+  HasDerivAt.comp 0 ?m.152 hinner
+Submitted.lean:773:4: error: Application type mismatch: The argument
+  h0
+has type
+  HasDerivAt (biasMean f) (singletonSum f) (0 / 2)
+but is expected to have type
+  HasDerivAt (HMul.hMul (↑(Fintype.card (Cube (Fin n))))⁻¹) (singletonSum f)
+    (∑ x, (fun x => f x * ∏ i, (1 + 0 / 2 * sign (x i))) x)
+in the application
+  HasDerivAt.comp 0 h0
+Finset.sum_powerset_apply_card.{u_2, u_3} {α : Type u_2} {β : Type u_3} [AddCommMonoid α] (f : ℕ → α) {x : Finset β} :
+  ∑ m ∈ x.powerset, f m.card = ∑ m ∈ Finset.range (x.card + 1), x.card.choose m • f m
+Finset.prod_ite.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [CommMonoid M] {s : Finset ι} {p : ι → Prop} [DecidablePred p]
+  (f g : ι → M) : (∏ x ∈ s, if p x then f x else g x) = (∏ x ∈ s with p x, f x) * ∏ x ∈ s with ¬p x, g x
+Fintype.card_pi.{u_4, u_6} {ι : Type u_4} {α : ι → Type u_6} [DecidableEq ι] [Fintype ι] [(i : ι) → Fintype (α i)] :
+  Fintype.card ((i : ι) → α i) = ∏ i, Fintype.card (α i)
+[exit 1]

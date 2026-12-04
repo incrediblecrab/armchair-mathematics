@@ -1,0 +1,69 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:977:4: error: Type mismatch: After simplification, term
+  IsUnit.map MvPolynomial.C
+    (isUnit_iff_ne_zero.mpr
+      (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 33))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false)))
+ has type
+  True
+but is expected to have type
+  IsUnit 33
+Submitted.lean:983:36: error: unsolved goals
+S : Type := MvPolynomial (Fin 7) ℝ
+Z : Fin 7 → Polynomial S := fun i => Polynomial.X + Polynomial.C (MvPolynomial.X i)
+lift : S →+* Polynomial S := MvPolynomial.eval₂Hom (Polynomial.C.comp MvPolynomial.C) Z
+back : Polynomial S →+* S := Polynomial.evalRingHom 0
+hX : ∀ (i : Fin 7), lift (MvPolynomial.X i) = Z i
+hC : ∀ (c : ℝ), lift (MvPolynomial.C c) = Polynomial.C (MvPolynomial.C c)
+hback : ∀ (r : S), back (lift r) = r
+hal : lift vamosContraction = vamosSlopeTerm Z
+hbl : lift vamosDeletion = vamosInterceptTerm Z
+off : Fin 7 → ℝ := fun i => if ↑i < 4 then 0 else 1
+f : S →+* ℝ := MvPolynomial.eval off
+T : Polynomial ℝ := Polynomial.X
+A : Polynomial ℝ := 33 * T ^ 3 + 43 * T ^ 2 + 15 * T + 1
+B : Polynomial ℝ := 4 * T * (T + 1) * (4 * T + 1) * (2 * T + 1)
+i : Fin 7
+⊢ Polynomial.X + Polynomial.C ((MvPolynomial.eval off) (MvPolynomial.X i)) = Polynomial.X + Polynomial.C (off i)
+Submitted.lean:1015:6: error: Type mismatch: After simplification, term
+  IsUnit.map Polynomial.C
+    (isUnit_iff_ne_zero.mpr
+      (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 592))
+        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl false)))
+ has type
+  True
+but is expected to have type
+  IsUnit 592
+Submitted.lean:986:76: warning: This simp argument is unused:
+  MvPolynomial.eval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_X, Polynomial.map_C, f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

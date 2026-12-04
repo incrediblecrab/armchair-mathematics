@@ -1,0 +1,64 @@
+Submitted.lean:589:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:588:4: error: Alternative `ind` has not been provided
+ringKrullDim.{u_1} (R : Type u_1) [CommSemiring R] : WithBot ℕ∞
+Submitted.lean:604:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.ringKrullDim`
+Submitted.lean:605:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.ringKrullDim`
+Submitted.lean:606:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.ringKrullDim_eq_card`
+Ring.KrullDimLE.{u_1} (n : ℕ) (R : Type u_1) [CommSemiring R] : Prop
+Ring.DimensionLEOne.{u_1} (R : Type u_1) [CommRing R] : Prop
+Ring.DimensionLEOne.maximalOfPrime.{u_1} {R : Type u_1} {inst✝ : CommRing R} [self : Ring.DimensionLEOne R]
+  {p : Ideal R} : p ≠ ⊥ → p.IsPrime → p.IsMaximal
+Ideal.IsMaximal.{u} {α : Type u} [Semiring α] (I : Ideal α) : Prop
+Ideal.Quotient.field.{u_4} {R : Type u_4} [CommRing R] (I : Ideal R) [I.IsMaximal] : Field (R ⧸ I)
+IsAlgClosed.algebraMap_bijective_of_isIntegral.{u_1, u_2} {k : Type u_1} {K : Type u_2} [Field k] [Ring K] [IsDomain K]
+  [hk : IsAlgClosed k] [Algebra k K] [Algebra.IsIntegral k K] : Function.Bijective ⇑(algebraMap k K)
+Submitted.lean:613:7: error(lean.unknownIdentifier): Unknown constant `Algebra.IsAlgebraic.algEquiv`
+Submitted.lean:614:7: error(lean.unknownIdentifier): Unknown constant `Ideal.exists_mem_prime_of_ne_bot`
+WfDvdMonoid.exists_irreducible_factor.{u_1} {α : Type u_1} [CommMonoidWithZero α] [WfDvdMonoid α] {a : α}
+  (ha : ¬IsUnit a) (ha0 : a ≠ 0) : ∃ i, Irreducible i ∧ i ∣ a
+UniqueFactorizationMonoid.of_exists_prime_factors.{u_1} {α : Type u_1} [CommMonoidWithZero α] [IsCancelMulZero α]
+  (pf : ∀ (a : α), a ≠ 0 → ∃ f, (∀ b ∈ f, Prime b) ∧ Associated f.prod a) : UniqueFactorizationMonoid α
+Polynomial.natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} :
+  p.natDegree = 0 ↔ ∃ x, Polynomial.C x = p
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+MvPolynomial.totalDegree_mul_of_isDomain.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [NoZeroDivisors R]
+  {f g : MvPolynomial σ R} (hf : f ≠ 0) (hg : g ≠ 0) : (f * g).totalDegree = f.totalDegree + g.totalDegree
+MvPolynomial.totalDegree_sub.{u, u_1} {R : Type u} {σ : Type u_1} [CommRing R] (a b : MvPolynomial σ R) :
+  (a - b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_eq_zero_iff.{u_1, u_3} (σ : Type u_1) {R : Type u_3} [CommSemiring R] (p : MvPolynomial σ R) :
+  p.totalDegree = 0 ↔ ∀ m ∈ p.support, ∀ (x : σ), m x = 0
+Algebra.trdeg.{v, u_2} (R : Type u_2) (A : Type v) [CommRing R] [CommRing A] [Algebra R A] : Cardinal.{v}
+AlgebraicIndependent.lift_cardinalMk_le_trdeg.{u, v, u_2} {ι : Type u} {R : Type u_2} {A : Type v} {x : ι → A}
+  [CommRing R] [CommRing A] [Algebra R A] [Nontrivial R] (hx : AlgebraicIndependent R x) :
+  Cardinal.lift.{v, u} (Cardinal.mk ι) ≤ Cardinal.lift.{u, v} (Algebra.trdeg R A)
+Submitted.lean:624:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.trdeg`
+Submitted.lean:625:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.trdeg`
+Submitted.lean:627:58: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:629:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra ℂ R
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:630:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:629:78: warning: Overlapping instance parameters in `Problem.FilteredDivision._example`:
+
+⚠️ `[CommRing
+   R]` and `[Field
+   R]` can be used to infer conflicting versions of `[AddCommMagma
+   R]`, `[AddSemigroup
+   R]`, `[AddZero
+   R]`, `[CommMagma
+   R]`, `[Distrib
+   R]`, `[IntCast
+   R]`, `[MulOne
+   R]`, `[MulZeroClass
+   R]`, `[NPow
+   R]`, `[NSMul R]`, `[NatCast R]`, `[Neg R]`, `[Semigroup R]`, `[SemigroupWithZero R]`, `[Sub R]`, and `[ZSMul R]`.
+💡️ Of these, `[CommRing R]` may be removed.
+
+When a data-carrying type class has multiple potential instances coming from different instance parameters, then these potential instances are incompatible. This is an example of an "instance diamond", which leads to unexpected unification failures.
+
+Delete or combine some of your instance parameters to avoid this.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+[exit 1]

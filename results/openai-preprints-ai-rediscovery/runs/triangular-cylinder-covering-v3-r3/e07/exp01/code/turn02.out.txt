@@ -1,0 +1,18 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:358:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.290..?m.291, ?m.275 + id x ∂?m.287
+in the target expression
+  (∫ (x : ℝ) in -1..0, 1 + x) + ∫ (x : ℝ) in 0..1, 1 - x = 1
+
+f : ℝ → ℝ := fun x => 1 - |x|
+hf : Continuous f
+hlen : -1 ≤ 1
+hl : ∫ (x : ℝ) in -1..0, f x = ∫ (x : ℝ) in -1..0, 1 + x
+hr : ∫ (x : ℝ) in 0..1, f x = ∫ (x : ℝ) in 0..1, 1 - x
+⊢ (∫ (x : ℝ) in -1..0, 1 + x) + ∫ (x : ℝ) in 0..1, 1 - x = 1
+[exit 1]

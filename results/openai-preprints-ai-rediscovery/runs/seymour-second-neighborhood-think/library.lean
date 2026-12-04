@@ -1613,3 +1613,124 @@ theorem corner_transfer (μ : K → ℚ) (hμ : ∀ k, 0 ≤ μ k)
       exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => by ring
 
 end Problem.BatchTransfer
+
+-- from e10/library/l00
+namespace Problem.CosetCensus
+
+variable {G I V : Type} [Group G] [Fintype G] [Fintype I] [Fintype V] [MulAction G V]
+
+noncomputable def quotient (r : V → V → Prop) (lab : V → I) (rep : I → V)
+    (i j : I) : ℤ := by
+  classical
+  exact ∑ u : V, if lab u = j then signedNeighbor r (rep i) u else 0
+
+private theorem quotient_row (r : V → V → Prop) (lab : V → I) (rep : I → V)
+    (x : I → ℤ) (i : I) :
+    (∑ j, quotient r lab rep i j * x j) = ∑ u, signedNeighbor r (rep i) u * x (lab u) := by
+  classical
+  simp only [quotient, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl (fun u _ => by simp [ite_mul])
+
+private def actEquiv (g : G) : V ≃ V :=
+  ⟨fun v => g • v, fun v => g⁻¹ • v,
+    fun v => by simp [← mul_smul], fun v => by simp [← mul_smul]⟩
+
+private theorem sign_act (r : V → V → Prop)
+    (aut : ∀ (g : G) (v u : V), r (g • v) (g • u) ↔ r v u) (g : G) (v u : V) :
+    signedNeighbor r (g • v) (g • u) = signedNeighbor r v u := by
+  classical
+  let e : V ≃ V := actEquiv g
+  have hn : g • u ≠ g • v ↔ u ≠ v :=
+    ⟨fun h he => h (congrArg (fun t : V => g • t) he), fun h he => h (e.injective he)⟩
+  have ht : (∃ t, r (g • v) t ∧ r t (g • u)) ↔ ∃ t, r v t ∧ r t u := by
+    constructor
+    · rintro ⟨t, hvt, htu⟩
+      obtain ⟨k, rfl⟩ := e.surjective t
+      exact ⟨k, (aut g v k).mp hvt, (aut g k u).mp htu⟩
+    · rintro ⟨k, hvk, hku⟩
+      exact ⟨g • k, (aut g v k).mpr hvk, (aut g k u).mpr hku⟩
+  simp only [signedNeighbor, firstNeighbors, secondNeighbors, Finset.mem_filter,
+    Finset.mem_univ, true_and, hn, ht, aut]
+
+private theorem action_row (r : V → V → Prop)
+    (aut : ∀ (g : G) (v u : V), r (g • v) (g • u) ↔ r v u)
+    (w : V → ℤ) (g : G) (v : V) :
+    (∑ u, signedNeighbor r v u * w (g • u)) = ∑ u, signedNeighbor r (g • v) u * w u := by
+  calc
+    _ = ∑ u, signedNeighbor r (g • v) (g • u) * w (g • u) :=
+      Finset.sum_congr rfl (fun u _ => by rw [sign_act r aut g v u])
+    _ = _ := (actEquiv (V := V) g).sum_comp (fun u => signedNeighbor r (g • v) u * w u)
+
+theorem strict_iff (r : V → V → Prop) (lab : V → I) (rep : I → V)
+    (aut : ∀ (g : G) (v u : V), r (g • v) (g • u) ↔ r v u)
+    (fixedLab : ∀ (g : G) (v : V), lab (g • v) = lab v)
+    (orbit : ∀ v, ∃ g : G, g • rep (lab v) = v) :
+    (∃ w : V → ℤ, (∀ u, 0 < w u) ∧ ∀ v, 0 < ∑ u, signedNeighbor r v u * w u) ↔
+    ∃ x : I → ℤ, (∀ i, 0 < x i) ∧ ∀ i, 0 < ∑ j, quotient r lab rep i j * x j := by
+  classical
+  constructor
+  · rintro ⟨w, hw, hg⟩
+    let x (i : I) := ∑ g : G, w (g • rep i)
+    have hsum (v : V) : x (lab v) = ∑ g : G, w (g • v) := by
+      obtain ⟨a, ha⟩ := orbit v
+      let e : G ≃ G := ⟨fun g => g * a, fun g => g * a⁻¹,
+        fun g => by simp [mul_assoc], fun g => by simp [mul_assoc]⟩
+      calc
+        x (lab v) = ∑ g : G, w ((g * a) • rep (lab v)) :=
+          (e.sum_comp (fun g : G => w (g • rep (lab v)))).symm
+        _ = _ := by simp only [mul_smul, ha]
+    refine ⟨x, ?_, ?_⟩
+    · intro i
+      exact Finset.sum_pos' (fun g _ => (hw (g • rep i)).le) ⟨1, Finset.mem_univ _, hw _⟩
+    · intro i
+      rw [quotient_row]
+      simp_rw [hsum, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      simp_rw [action_row r aut w]
+      exact Finset.sum_pos' (fun g _ => (hg (g • rep i)).le) ⟨1, Finset.mem_univ _, hg _⟩
+  · rintro ⟨x, hx, hg⟩
+    let w (u : V) := x (lab u)
+    refine ⟨w, fun u => hx (lab u), ?_⟩
+    intro v
+    obtain ⟨g, hv⟩ := orbit v
+    have hf (u : V) : w (g • u) = w u := congrArg x (fixedLab g u)
+    have he := action_row r aut w g (rep (lab v))
+    simp only [hf, hv] at he
+    rw [← he]
+    simpa only [quotient_row, w] using hg (lab v)
+
+private theorem weighted_row (r : V → V → Prop) (w : V → ℤ) (i : V) :
+    (∑ j, signedNeighbor r i j * w j) =
+      (firstNeighbors r i).sum w - (secondNeighbors r i).sum w := by
+  classical
+  have aux (s : Finset V) : (∑ j : V, (if j ∈ s then (1 : ℤ) else 0) * w j) = s.sum w := by
+    have hf : Finset.univ.filter (fun j => j ∈ s) = s := by ext j; simp
+    simp only [ite_mul, one_mul, zero_mul, ← Finset.sum_filter, hf]
+  simp only [signedNeighbor, sub_mul, Finset.sum_sub_distrib, aux]
+
+theorem notP_of_quotient_gap [Nonempty V] (r : V → V → Prop) (hr : IsOriented r)
+    (lab : V → I) (rep : I → V)
+    (aut : ∀ (g : G) (v u : V), r (g • v) (g • u) ↔ r v u)
+    (fixedLab : ∀ (g : G) (v : V), lab (g • v) = lab v)
+    (orbit : ∀ v, ∃ g : G, g • rep (lab v) = v)
+    (x : I → ℤ) (hx : ∀ i, 0 < x i)
+    (hg : ∀ i, 0 < ∑ j, quotient r lab rep i j * x j) : ¬ P := by
+  obtain ⟨w, hw, hg'⟩ :=
+    (strict_iff r lab rep aut fixedLab orbit).mpr ⟨x, hx, hg⟩
+  let z (u : V) := (w u).toNat
+  have castZ (u : V) : (z u : ℤ) = w u := Int.toNat_of_nonneg (hw u).le
+  apply notP_of_weighted_gap hr z
+  · intro u
+    have := castZ u
+    have := hw u
+    omega
+  · intro i
+    have gap := hg' i
+    rw [weighted_row] at gap
+    have h : (((secondNeighbors r i).sum z : ℕ) : ℤ) <
+        (((firstNeighbors r i).sum z : ℕ) : ℤ) := by
+      simpa only [Nat.cast_sum, castZ] using sub_pos.mp gap
+    exact_mod_cast h
+
+end Problem.CosetCensus
