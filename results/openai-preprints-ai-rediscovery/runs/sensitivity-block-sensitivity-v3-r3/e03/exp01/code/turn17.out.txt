@@ -1,0 +1,48 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:138:6: error: unsolved goals
+case pos
+I : Type
+F : Finset I → Bool
+a b : I
+W : Finset I
+zero : F ∅ = false
+single : F {a} = true ∧ F {b} = true
+sat : ∀ A ⊆ W, F A = false → F (insert a A) = true → F (insert b A) = true → ∀ k ∈ W, F (insert k A) = false
+good : Finset I → Prop := fun D => ∀ A ⊆ D, F (insert a A) = true ∧ F (insert b A) = true
+S : Finset (Finset I) := Finset.filter good W.powerset
+empty : ∅ ∈ S
+D : Finset I
+hD : D ∈ S
+hmax : ∀ x' ∈ S, x'.card ≤ D.card
+sub : D ⊆ W
+top : good D
+base : ∀ A ⊆ D, F A = false
+k : I
+hk : k ∈ W \ D
+hW : k ∈ W
+hn : k ∉ D
+A : Finset I
+h : ∀ A ⊆ D, F (insert a (insert k A)) = true ∧ F (insert b (insert k A)) = true
+hA : A ⊆ insert k D
+ha : k ∈ A
+rest : A.erase k ⊆ D
+pair : F (insert a A) = true ∧ F (insert b A) = true
+⊢ True ∧ True
+[exit 1]

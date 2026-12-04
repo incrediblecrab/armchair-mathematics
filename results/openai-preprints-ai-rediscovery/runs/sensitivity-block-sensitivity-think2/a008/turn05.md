@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. At weighted budget \((L,q)=(3,3/2)\), the new results exclude fractional packing mass \(W>9\) when exactly two singletons accept.
+
+Lean accepted `no_four_pair_extension` and `no_three_pair_triple_extension` without `sorry`. They rule out both ways to extend two accepting singletons and three disjoint minimal accepting pairs by another disjoint minimal accepting block: a fourth pair on ten coordinates, or a triple on eleven. These finite exclusions were checked separately; the reduction from arbitrary dimension was not replayed end-to-end in Lean, and no separate axiom audit was run.
+
+The reduction uses the earlier six-coordinate lemma: if \(W>9\), no six coordinates hit every accepting singleton or pair. A maximal matching of pairs outside the two singletons must therefore contain at least three pairs; otherwise its endpoints and the two singletons would give such a cover. The resulting eight coordinates meet packing mass at most eight, so there is an accepting block outside them. After minimization it is a pair or triple by the deletion budget, exactly the two cases excluded above.
+
+Zero and one accepting singleton remain at this budget. The next test is one singleton, three disjoint minimal accepting pairs, and one further disjoint minimal accepting pair or triple, on nine or ten coordinates. Even excluding both remaining singleton counts would settle only this weighted budget, not the unrestricted proposition.

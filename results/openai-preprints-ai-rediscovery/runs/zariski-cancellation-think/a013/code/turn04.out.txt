@@ -1,0 +1,40 @@
+Submitted.lean:635:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:637:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:635:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:635:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:637:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:637:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:721:39: error: unsolved goals
+c m n : MvPolynomial (Fin 4) ℂ
+R : Type := MvPolynomial (Fin 4) ℂ
+S : Type := MvPolynomial (Fin 3) ℂ
+B : Type := MvPolynomial (Fin 2) ℂ
+a : R := X 0 * X 2 - X 1 ^ 2
+b : R := X 0 * X 3 ^ 2 - 2 * X 1 * X 2 * X 3 + X 2 ^ 3
+r : R := X 0 * X 3 - X 1 * X 2
+hs : c * r = a * m + b * n
+F : R →ₐ[ℂ] S := aeval ![X 0 ^ 3, X 0 ^ 2 * X 1, X 0 * X 1 ^ 2, X 1 ^ 3 + X 2]
+FX : ∀ (k : Fin 4), F (X k) = ![X 0 ^ 3, X 0 ^ 2 * X 1, X 0 * X 1 ^ 2, X 1 ^ 3 + X 2] k
+ha : F a = 0
+⊢ X 0 ^ 3 * X 1 ^ 3 * X 2 * 2 - X 0 ^ 3 * X 1 ^ 3 * X 2 * F 2 + X 0 ^ 3 * X 1 ^ 6 * 2 - X 0 ^ 3 * X 1 ^ 6 * F 2 +
+      X 0 ^ 3 * X 2 ^ 2 =
+    X 0 ^ 3 * X 2 ^ 2
+[exit 1]

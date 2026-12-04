@@ -1,0 +1,119 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:249:40: error: unsolved goals
+u v : Space
+hu : inner ℝ u u = 1
+hv : inner ℝ v v = 1
+huv : inner ℝ u v = 0
+S : Set (ℝ × ℝ)
+hS : MeasurableSet S
+p : SheetPlane → ℝ × ℝ := fun z => (z.ofLp 0, z.ofLp 1)
+hp : MeasurePreserving p volume volume
+hs : Function.Surjective p
+G : SheetPlane → Space := fun z => sheetOrtho u v (p z)
+x y : SheetPlane
+hsub : G x - G y = (x.ofLp 0 - y.ofLp 0) • u + (x.ofLp 1 - y.ofLp 1) • v
+hvu : inner ℝ v u = 0
+⊢ ‖(x.ofLp 0 - y.ofLp 0) • u + (x.ofLp 1 - y.ofLp 1) • v‖ ^ 2 =
+    -(x.ofLp 0 * y.ofLp 0 * 2) + x.ofLp 0 ^ 2 + y.ofLp 0 ^ 2 - x.ofLp 1 * y.ofLp 1 * 2 + x.ofLp 1 ^ 2 + y.ofLp 1 ^ 2
+Submitted.lean:251:12: warning: This simp argument is unused:
+  inner_add_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_right, real_inner_smul_left, real_inner_smul_right, hu, hv, huv, hvu, Fin.sum_univ_two,
+    PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:251:27: warning: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, real_inner_smul_left, real_inner_smul_right, hu, hv, huv, hvu, Fin.sum_univ_two,
+    PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:251:43: warning: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_right, hu, hv, huv, hvu, Fin.sum_univ_two,
+    PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:8: warning: This simp argument is unused:
+  real_inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_left, hu, hv, huv, hvu, Fin.sum_univ_two,
+    PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:30: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hv, huv, hvu,
+    Fin.sum_univ_two, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:33: warning: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hu, huv, hvu,
+    Fin.sum_univ_two, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:36: warning: This simp argument is unused:
+  huv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hu, hv, hvu,
+    Fin.sum_univ_two, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:252:40: warning: This simp argument is unused:
+  hvu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hu, hv, huv,
+    Fin.sum_univ_two, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EuclideanSpace.euclideanHausdorffMeasure_eq_volume (d : ℕ) : μHE[d] = volume
+Submitted.lean:268:7: error(lean.unknownIdentifier): Unknown constant `WithLp.homeomorph`
+OrthonormalBasis.prod.{u_1, u_2, u_3, u_4, u_5} {𝕜 : Type u_1} {ι₁ : Type u_2} {ι₂ : Type u_3} {E : Type u_4}
+  {F : Type u_5} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] [Fintype ι₁] [Fintype ι₂] (v : OrthonormalBasis ι₁ 𝕜 E) (w : OrthonormalBasis ι₂ 𝕜 F) :
+  OrthonormalBasis (ι₁ ⊕ ι₂) 𝕜 (WithLp 2 (E × F))
+OrthonormalBasis.sum_repr.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [Fintype ι] (b : OrthonormalBasis ι 𝕜 E) (x : E) : ∑ i, (b.repr x).ofLp i • b i = x
+OrthonormalBasis.repr_self.{u_1, u_3, u_4} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] [DecidableEq ι] (b : OrthonormalBasis ι 𝕜 E) (i : ι) :
+  b.repr (b i) = EuclideanSpace.single i 1
+Submodule.finrank_orthogonal_span_singleton.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {n : ℕ} [_i : Fact (Module.finrank 𝕜 E = n + 1)] {v : E} (hv : v ≠ 0) :
+  Module.finrank 𝕜 ↥(𝕜 ∙ v)ᗮ = n
+Submodule.finrank_add_finrank_orthogonal.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E] (K : Submodule 𝕜 E) :
+  Module.finrank 𝕜 ↥K + Module.finrank 𝕜 ↥Kᗮ = Module.finrank 𝕜 E
+finrank_span_singleton.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V] {v : V}
+  (hv : v ≠ 0) : Module.finrank K ↥(K ∙ v) = 1
+stdOrthonormalBasis.{u_3, u_4} (𝕜 : Type u_3) [RCLike 𝕜] (E : Type u_4) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [FiniteDimensional 𝕜 E] : OrthonormalBasis (Fin (Module.finrank 𝕜 E)) 𝕜 E
+Submitted.lean:276:7: error(lean.unknownIdentifier): Unknown constant `Matrix.crossProduct`
+crossProduct.{u_1} {R : Type u_1} [CommRing R] : (Fin 3 → R) →ₗ[R] (Fin 3 → R) →ₗ[R] Fin 3 → R
+EuclideanSpace.inner_eq_star_dotProduct.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [Fintype ι]
+  (x y : EuclideanSpace 𝕜 ι) : inner 𝕜 x y = y.ofLp ⬝ᵥ star x.ofLp
+Real.sqrt_div {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x / y) = √x / √y
+[exit 1]

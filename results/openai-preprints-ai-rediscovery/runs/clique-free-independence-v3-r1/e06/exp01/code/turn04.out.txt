@@ -1,0 +1,99 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:187:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:206:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:290:11: error: don't know how to synthesize implicit argument `b`
+  @And.intro (HasDerivAt (sampleMean (insert v W) f) ?m.152 p) (p * ?m.152 = sampleMean (insert v W) (deletionSum f) p)
+    ?m.155 ?m.156
+context:
+V : Type u_1
+inst✝ : DecidableEq V
+p : ℝ
+v : V
+W : Finset V
+hv : v ∉ W
+ih : ∀ (f : Finset V → ℝ), ∃ d, HasDerivAt (sampleMean W f) d p ∧ p * d = sampleMean W (deletionSum f) p
+f : Finset V → ℝ
+d₀ : ℝ
+hd₀ : HasDerivAt (sampleMean W f) d₀ p
+he₀ : p * d₀ = sampleMean W (deletionSum f) p
+d₁ : ℝ
+hd₁ : HasDerivAt (sampleMean W fun S => f (insert v S)) d₁ p
+he₁ : p * d₁ = sampleMean W (deletionSum fun S => f (insert v S)) p
+hsplit : sampleMean (insert v W) f = fun q => (1 - q) * sampleMean W f q + q * sampleMean W (fun S => f (insert v S)) q
+⊢ Prop
+Submitted.lean:290:11: error: don't know how to synthesize implicit argument `a`
+  @And.intro (HasDerivAt (sampleMean (insert v W) f) ?m.152 p) (p * ?m.152 = sampleMean (insert v W) (deletionSum f) p)
+    ?m.155 ?m.156
+context:
+V : Type u_1
+inst✝ : DecidableEq V
+p : ℝ
+v : V
+W : Finset V
+hv : v ∉ W
+ih : ∀ (f : Finset V → ℝ), ∃ d, HasDerivAt (sampleMean W f) d p ∧ p * d = sampleMean W (deletionSum f) p
+f : Finset V → ℝ
+d₀ : ℝ
+hd₀ : HasDerivAt (sampleMean W f) d₀ p
+he₀ : p * d₀ = sampleMean W (deletionSum f) p
+d₁ : ℝ
+hd₁ : HasDerivAt (sampleMean W fun S => f (insert v S)) d₁ p
+he₁ : p * d₁ = sampleMean W (deletionSum fun S => f (insert v S)) p
+hsplit : sampleMean (insert v W) f = fun q => (1 - q) * sampleMean W f q + q * sampleMean W (fun S => f (insert v S)) q
+⊢ Prop
+Submitted.lean:290:12: error: don't know how to synthesize placeholder for argument `w`
+context:
+V : Type u_1
+inst✝ : DecidableEq V
+p : ℝ
+v : V
+W : Finset V
+hv : v ∉ W
+ih : ∀ (f : Finset V → ℝ), ∃ d, HasDerivAt (sampleMean W f) d p ∧ p * d = sampleMean W (deletionSum f) p
+f : Finset V → ℝ
+d₀ : ℝ
+hd₀ : HasDerivAt (sampleMean W f) d₀ p
+he₀ : p * d₀ = sampleMean W (deletionSum f) p
+d₁ : ℝ
+hd₁ : HasDerivAt (sampleMean W fun S => f (insert v S)) d₁ p
+he₁ : p * d₁ = sampleMean W (deletionSum fun S => f (insert v S)) p
+hsplit : sampleMean (insert v W) f = fun q => (1 - q) * sampleMean W f q + q * sampleMean W (fun S => f (insert v S)) q
+⊢ ℝ
+[exit 1]

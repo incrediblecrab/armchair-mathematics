@@ -475,3 +475,55 @@ theorem ptOriginalAttains :
       529 * 2^2 * ∑ v, ptOriginal v := by decide
 
 end
+
+-- from e13/library/l00
+noncomputable def dyTreeWeight (σ : ℕ → ℝ) (i : ℕ) : ℝ :=
+  σ i / (2 : ℝ)^(i/2)
+
+private theorem dyTreePrefixLoss (σ : ℕ → ℝ) (hs : ∀ i, σ i = 1 ∨ σ i = -1)
+    (b : ℝ) (k : ℕ) :
+    (k : ℝ)/3 ≤ ∑ i ∈ Finset.range (2*k+1),
+      (2 : ℝ)^i * (dyTreeWeight σ i - b)^2 := by
+  let F (i : ℕ) : ℝ := (2 : ℝ)^i * (dyTreeWeight σ i - b)^2
+  change (k : ℝ)/3 ≤ ∑ i ∈ Finset.range (2*k+1), F i
+  have scale (t u v : ℝ) (ht : t ≠ 0) (hu : u = 1 ∨ u = -1)
+      (hv : v = 1 ∨ v = -1) :
+      (1/3 : ℝ) ≤ t^2*2*(u/t-b)^2 + t^2*2^2*(v/(t*2)-b)^2 := by
+    have bound (z : ℝ) : (1/3 : ℝ) ≤ 2*(u-z)^2 + (v-2*z)^2 := by
+      rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;>
+        nlinarith only [sq_nonneg (3*z-2), sq_nonneg (3*z+2), sq_nonneg z]
+    calc
+      (1/3 : ℝ) ≤ 2*(u-t*b)^2 + (v-2*(t*b))^2 := bound (t*b)
+      _ = _ := by field_simp [ht] <;> ring
+  have pair (r : ℕ) : (1/3 : ℝ) ≤ F (2*r+1) + F (2*r+2) := by
+    have h₁ : (2*r+1)/2 = r := by omega
+    have h₂ : (2*r+2)/2 = r+1 := by omega
+    have hp : (2 : ℝ)^(2*r) = ((2 : ℝ)^r)^2 := by
+      rw [Nat.mul_comm 2 r, pow_mul]
+    simp only [F, dyTreeWeight, h₁, h₂, pow_add (2 : ℝ) (2*r) 1,
+      pow_add (2 : ℝ) (2*r) 2, pow_succ (2 : ℝ) r, hp, pow_one]
+    exact scale ((2 : ℝ)^r) (σ (2*r+1)) (σ (2*r+2)) (by positivity) (hs _) (hs _)
+  induction k with
+  | zero =>
+    simp only [Nat.cast_zero, zero_div]
+    exact Finset.sum_nonneg fun i _ =>
+      show 0 ≤ (2 : ℝ)^i * (dyTreeWeight σ i - b)^2 by positivity
+  | succ k ih =>
+    have hp : (1/3 : ℝ) ≤ F (2*k+1) + F (2*k+1+1) := pair k
+    rw [show 2*(k+1)+1 = 2*k+1+1+1 by omega, Finset.sum_range_succ,
+      Finset.sum_range_succ, Nat.cast_succ]
+    linarith only [ih, hp]
+
+theorem dyTreeBlockLoss (σ : ℕ → ℝ) (hs : ∀ i, σ i = 1 ∨ σ i = -1)
+    (b : ℝ) (h : ℕ) (hh : 3 ≤ h) :
+    (h : ℝ)/12 ≤ ∑ i ∈ Finset.range h,
+      (2 : ℝ)^i * (dyTreeWeight σ i - b)^2 := by
+  let k := (h-1)/2
+  have hk : 2*k+1 ≤ h := by dsimp [k]; omega
+  have hk' : h ≤ 4*k := by dsimp [k]; omega
+  have hkR : (h : ℝ) ≤ 4*(k : ℝ) := by exact_mod_cast hk'
+  calc
+    (h : ℝ)/12 ≤ (k : ℝ)/3 := by linarith
+    _ ≤ _ := dyTreePrefixLoss σ hs b k
+    _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.range_mono hk) (fun _ _ _ => by positivity)

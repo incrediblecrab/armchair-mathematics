@@ -1,0 +1,111 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:833:54: error: unsolved goals
+k a b : ℝ
+hk : 0 < k
+ha : 0 < a
+hb : 0 ≤ b
+c : ℝ := a * k + b
+h : ℝ := 1 / c
+hc : 0 < c
+hh : 0 < h
+f : ℝ → ℝ := fun x => 1 / a - c / a * x ^ 1
+hf : ∀ (x : ℝ), (1 - b * x) / a - k * x = f x
+hrange : ∀ (x y : ℝ), k * x ≤ y → a * y + b * x ≤ 1 → x ≤ h
+hfiber : ∀ (x : ℝ), volume (Prod.mk x ⁻¹' contactWedge k a b) = (Icc 0 h).indicator (fun z => ENNReal.ofReal (f z)) x
+hfc : Continuous f
+hfi : Integrable f (volume.restrict (Icc 0 h))
+hnn : ∀ᵐ (x : ℝ) ∂volume.restrict (Icc 0 h), 0 ≤ f x
+⊢ 4 - c ^ 2 * c⁻¹ ^ 2 * 2 = 2
+Submitted.lean:876:31: error: Type mismatch: After simplification, term
+  hxy
+ has type
+  @Membership.mem (ℝ × ℝ) (Set (ℝ × ℝ)) instMembership S (x, -y)
+but is expected to have type
+  @Membership.mem (ℝ × ℝ) (Set (ℝ × ℝ)) instMembership S (Y (x, y))
+Submitted.lean:877:31: error: Type mismatch: After simplification, term
+  hxy
+ has type
+  (-x, y) ∈ S
+but is expected to have type
+  (x, y) ∈ X ⁻¹' S
+Submitted.lean:878:31: error: Type mismatch: After simplification, term
+  hxy
+ has type
+  (-x, -y) ∈ S
+but is expected to have type
+  Y (x, y) ∈ X ⁻¹' S
+Submitted.lean:897:37: error: typeclass instance problem is stuck
+  MeasureSpace ?m.206
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `MeasureSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+[exit 1]

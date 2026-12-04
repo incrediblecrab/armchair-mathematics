@@ -161,3 +161,244 @@ theorem three_regions_contra (a b c e A B C : ℝ)
   linarith only [ha,hb,hc,hvol,hA,hB,hC,hbd,la,lb,lc]
 
 end DoubleSlice
+
+-- from e06/library/l00
+namespace Problem
+
+namespace N60Loss
+
+def Lost {I : Type} (f : (I → Bool) → Bool) (x : I → Bool)
+    (i : I) (B : Finset I) : Prop :=
+  ∀ A ⊆ B, A.Nonempty → f (flip (flip x {i}) A) = f (flip x {i})
+
+private theorem commute {I : Type} (x : I → Bool) (A B : Finset I) :
+    flip (flip x A) B = flip (flip x B) A := by
+  classical
+  funext k
+  by_cases ha : k ∈ A <;> by_cases hb : k ∈ B <;> simp [flip, ha, hb]
+
+private theorem colors {a b c : Bool} (h : a ≠ b) : c = a ↔ c ≠ b := by
+  cases a <;> cases b <;> cases c <;> simp_all
+
+theorem singleton_exact {I : Type} (f : (I → Bool) → Bool) (x : I → Bool)
+    (i j : I) (hi : f (flip x {i}) = f x) (hj : f (flip x {j}) ≠ f x) :
+    Lost f x i {j} ↔ f (flip (flip x {j}) {i}) ≠ f (flip x {j}) := by
+  classical
+  rw [← colors (a := f x) hj.symm]
+  constructor
+  · intro l
+    rw [commute, ← hi]
+    exact l {j} (Finset.Subset.rfl) (Finset.singleton_nonempty _)
+  · intro h A hA hn
+    obtain ⟨k, hk⟩ := hn
+    have ek : k = j := Finset.mem_singleton.mp (hA hk)
+    subst k
+    have eA : A = {j} := Finset.Subset.antisymm hA (Finset.singleton_subset_iff.mpr hk)
+    rw [eA, commute, hi]
+    exact h
+
+theorem endpoint_capacity {I : Type} [Fintype I] (f : (I → Bool) → Bool)
+    (x : I → Bool) (B T : Finset I)
+    (hb : B.Nonempty) (hx : f (flip x B) ≠ f x)
+    (hmin : ∀ i ∈ B, f (flip x (B.erase i)) = f x)
+    (hdis : Disjoint B T)
+    (hT : ∀ i ∈ T, f (flip x {i}) = f x ∧ Lost f x i B) :
+    B.card + T.card ≤ sensitivity f := by
+  classical
+  have inside (i : I) (hi : i ∈ B) :
+      flip (flip x B) {i} = flip x (B.erase i) := by
+    funext k
+    by_cases e : k = i
+    · subst k
+      simp [flip, hi]
+    · simp [flip, e]
+  have sub : B ∪ T ⊆ Finset.univ.filter
+      (fun i => f (flip (flip x B) {i}) ≠ f (flip x B)) := by
+    intro i hi
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, ?_⟩
+    rcases Finset.mem_union.mp hi with h | h
+    · rw [inside i h, hmin i h]
+      exact hx.symm
+    · obtain ⟨same, lost⟩ := hT i h
+      rw [commute, lost B Finset.Subset.rfl hb, same]
+      exact hx.symm
+  calc
+    B.card + T.card = (B ∪ T).card := (Finset.card_union_of_disjoint hdis).symm
+    _ ≤ sensitivityAt f (flip x B) := Finset.card_le_card sub
+    _ ≤ sensitivity f := Finset.le_sup (f := sensitivityAt f) (Finset.mem_univ _)
+
+end N60Loss
+
+end Problem
+
+-- from e06/library/l01
+namespace Problem
+
+namespace N60Repair
+
+def Fits {I K : Type} (f : (I → Bool) → Bool) (x : I → Bool)
+    (W : K → Finset I) : Prop :=
+  (Pairwise fun j k => Disjoint (W j) (W k)) ∧
+  ∀ j, f (flip x (W j)) ≠ f x
+
+def Floor {I : Type} (K : Type) [Fintype K] (f : (I → Bool) → Bool)
+    (N : ℕ) : Prop :=
+  ∀ x (W : K → Finset I), Fits f x W → N ≤ ∑ j, (W j).card
+
+theorem squeeze {I K : Type} [Fintype K] {f : (I → Bool) → Bool}
+    {N : ℕ} (minimal : Floor K f N) (y : I → Bool) (V : K → Finset I)
+    (hd : Pairwise fun j k => Disjoint (V j) (V k))
+    (size : (∑ j, (V j).card) = N)
+    (alive : ∀ j, ∃ A ⊆ V j, f (flip y A) ≠ f y) :
+    ∀ j A, A ⊆ V j → (f (flip y A) ≠ f y ↔ A = V j) := by
+  classical
+  have tight (Z : K → Finset I) (sub : ∀ j, Z j ⊆ V j)
+      (hit : ∀ j, f (flip y (Z j)) ≠ f y) (j : K) : Z j = V j := by
+    have low := minimal y Z ⟨fun {a b} h => (hd h).mono (sub a) (sub b), hit⟩
+    by_contra ne
+    have ltj : (Z j).card < (V j).card := lt_of_not_ge fun h =>
+      ne (Finset.eq_of_subset_of_card_le (sub j) h)
+    have lt : (∑ k, (Z k).card) < ∑ k, (V k).card :=
+      Finset.sum_lt_sum (fun k _ => Finset.card_le_card (sub k))
+        ⟨j, Finset.mem_univ _, ltj⟩
+    omega
+  choose Z hZ sZ using alive
+  intro j A hA
+  constructor
+  · intro hs
+    let W (k : K) := if k = j then A else Z k
+    have sub (k : K) : W k ⊆ V k := by
+      by_cases hk : k = j
+      · subst k; simpa [W] using hA
+      · simpa [W, hk] using hZ k
+    have hit (k : K) : f (flip y (W k)) ≠ f y := by
+      by_cases hk : k = j
+      · subst k; simpa [W] using hs
+      · simpa [W, hk] using sZ k
+    simpa [W] using tight W sub hit j
+  · rintro rfl
+    simpa only [tight Z hZ sZ j] using sZ j
+
+theorem shift_erase {I : Type} [DecidableEq I] (x : I → Bool) (B : Finset I)
+    {i : I} (hi : i ∈ B) :
+    flip (flip x {i}) (B.erase i) = flip x B := by
+  funext k
+  by_cases hk : k = i
+  · subst k; simp [flip, hi]
+  · simp [flip, hk]
+
+theorem some_loss {I K : Type} [Fintype K] (f : (I → Bool) → Bool)
+    (x : I → Bool) (W : K → Finset I) (pack : Fits f x W)
+    (minimal : Floor K f (∑ k, (W k).card)) (d : K) {i : I}
+    (hi : i ∈ W d) (neutral : f (flip x {i}) = f x) :
+    ∃ l, l ≠ d ∧ ∀ A ⊆ W l, f (flip (flip x {i}) A) = f (flip x {i}) := by
+  classical
+  let y := flip x {i}
+  have shortened : f (flip y ((W d).erase i)) ≠ f y := by
+    dsimp [y]
+    rw [shift_erase x (W d) hi, neutral]
+    exact pack.2 d
+  by_contra! h
+  have alive (j : K) : ∃ A ⊆ W j, f (flip y A) ≠ f y := by
+    by_cases hj : j = d
+    · subst j
+      exact ⟨_, Finset.erase_subset _ _, shortened⟩
+    · exact h j hj
+  have e := (squeeze minimal y W pack.1 rfl alive d ((W d).erase i)
+    (Finset.erase_subset _ _)).mp shortened
+  exact Finset.notMem_erase i (W d) (e.symm ▸ hi)
+
+end N60Repair
+
+end Problem
+
+-- from e06/library/l02
+namespace Problem
+
+namespace N60Price
+
+abbrev Price := List ℕ
+abbrev v (p : Price) (i : ℕ) := p.getD i 0
+abbrev cap (p : Price) (t r : ℕ) :=
+  v p (if r < 2 then 9 + 2*r + (if t = 0 then 0 else 1) else 11+r)
+abbrev gc (p : Price) (g : Bool) (t : ℕ) :=
+  if t = 0 then (if g then v p 8 else 0) else 0
+
+def Valid (p : Price) (g : Bool) : Prop :=
+  (∀ t : Fin 4, v p t ≤ 2*v p (4+t.val) + gc p g t) ∧
+  (∀ (t : Fin 4) (r : Fin 5), v p (4+t.val) +
+    (if r.val = 0 then gc p g t else 0) ≤ cap p t r) ∧
+  (∀ (t : Fin 4) (r : Fin 5),
+    (if t.val = 0 then 0 else if r.val ≤ t.val then v p t else 0) ≤ cap p t r) ∧
+  (∀ h : Fin 4, v p 0 ≤ v p 9 + v p (16+h.val) + v p (20+h.val)) ∧
+  (∀ h : Fin 5, (4-h.val)*v p 9 + h.val*v p 10 +
+    (4-h.val)*v p (20+h.val) ≤ v p 24) ∧
+  (∀ h : Fin 4, (3-h.val)*v p 11 + h.val*v p 12 +
+    2*v p (16+h.val) ≤ v p 25)
+
+def p₀ : Price := [4,2,2,2,2,1,1,1,0,4,2,2,2,2,2,0+2,0,0,0,0,0,0,0,0,16,6]
+def p₁ : Price := [16,10,8,0,8,5,4,0,0,13,10,8,10,8,8,8,3,2,0,0,0,1,3,3,52,30]
+def p₂ : Price := [16,10,10,0,8,5,5,0,0,13,10,8,10,10,8,8,3,2,0,0,0,1,3,3,52,30]
+def p₃ : Price := [1,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0]
+def p₄ : Price := [7,4,2,0,2,2,1,0,3,5,4,2,4,2,2,2,2,2,1,0,0,0,1,2,20,12]
+def p₅ : Price := [34,18,0,10,10,9,0,5,14,24,18,10,18,10,10,10,10,8,4,0,0,2,6,10,96,54]
+
+set_option maxHeartbeats 4000000 in
+theorem valid_prices :
+    Valid p₀ false ∧ Valid p₁ false ∧ Valid p₂ false ∧
+    Valid p₃ true ∧ Valid p₄ true ∧ Valid p₅ true := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    unfold Valid <;> refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    intro i <;> fin_cases i <;> (try (intro r; fin_cases r)) <;> decide
+
+def Budget (p : Price) (a d e h t : ℕ) : Prop :=
+  v p 0 * 2 * d + v p 1 * 3 * e + v p 2 * 4 * h + v p 3 * 5 * t ≤
+  v p 24 * a + v p 25 * d + v p 13 * 2 * e + v p 14 * h
+
+theorem profile_cut (a d e h t : ℕ) (ha : a ≤ 5)
+    (hb : a+d+e+h+t = 26) (hN : a+2*d+3*e+4*h+5*t = 60)
+    (price : ∀ p : Price, Valid p (decide (a=5)) → Budget p a d e h t) :
+    a = 4 ∧ (d ≤ 13 →
+      (d=10 ∧ e=12 ∧ h=0 ∧ t=0) ∨ (d=11 ∧ e=10 ∧ h=1 ∧ t=0) ∨
+      (d=12 ∧ e=8 ∧ h=2 ∧ t=0) ∨ (d=12 ∧ e=9 ∧ h=0 ∧ t=1) ∨
+      (d=13 ∧ e=6 ∧ h=3 ∧ t=0) ∨ (d=13 ∧ e=7 ∧ h=1 ∧ t=1)) := by
+  obtain ⟨v₀,v₁,_,v₃,v₄,v₅⟩ := valid_prices
+  have D : d+2*a = 18+h+2*t := by omega
+  have E : e+2*h+3*t = 8+a := by omega
+  have a4 : a = 4 := by
+    by_cases hg : a=5
+    · subst a
+      have A := price p₃ v₃
+      have B := price p₄ v₄
+      have C := price p₅ v₅
+      change 1*2*d + 0*3*e + 0*4*h + 0*5*t ≤ 4*5 + 0*d + 0*2*e + 0*h at A
+      change 7*2*d + 4*3*e + 2*4*h + 0*5*t ≤ 20*5 + 12*d + 2*2*e + 2*h at B
+      change 34*2*d + 18*3*e + 0*4*h + 10*5*t ≤ 96*5 + 54*d + 10*2*e + 10*h at C
+      have hd : d ≤ 10 := by omega
+      have hht : h+2*t ≤ 2 := by omega
+      have ht : t ≠ 0 := by intro ht; omega
+      have h1 : t=1 := by omega
+      have h0 : h=0 := by omega
+      omega
+    · simp only [hg, decide_false] at price
+      have A := price p₀ v₀
+      have B := price p₁ v₁
+      change 4*2*d + 2*3*e + 2*4*h + 2*5*t ≤ 16*a + 6*d + 2*2*e + 2*h at A
+      change 16*2*d + 10*3*e + 8*4*h + 0*5*t ≤ 52*a + 30*d + 8*2*e + 8*h at B
+      have X : 52+4*h+8*t ≤ 18*a := by omega
+      by_contra hn
+      have a3 : a=3 := by omega
+      have h0 : h=0 := by omega
+      have t0 : t=0 := by omega
+      omega
+  refine ⟨a4, fun hd => ?_⟩
+  subst a
+  have hh : h ≤ 3 := by omega
+  have ht : t ≤ 1 := by omega
+  clear price ha hb hN v₀ v₁ v₃ v₄ v₅
+  interval_cases t <;> interval_cases h <;> simp_all <;> omega
+
+end N60Price
+
+end Problem

@@ -1,0 +1,62 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:275:7: error: unsolved goals
+U V O : Space
+a b d : ℝ
+ha : a ≠ 0
+hd : d ≠ 0
+hu : inner ℝ U U = a ^ 2
+hv : inner ℝ V V = b ^ 2 + d ^ 2
+huv : inner ℝ U V = a * b
+S : Set (ℝ × ℝ)
+C : Set Space
+hC : MeasurableSet C
+hSC : ∀ p ∈ S, p.1 • U + p.2 • V + O ∈ C
+L : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ := (a • LinearMap.fst ℝ ℝ ℝ + b • LinearMap.snd ℝ ℝ ℝ).prod (d • LinearMap.snd ℝ ℝ ℝ)
+hdet : LinearMap.det L = a * d
+F : ℝ × ℝ → Space := fun p => ((p.1 - b * (p.2 / d)) / a) • U + (p.2 / d) • V + O
+p : SheetPlane → ℝ × ℝ := fun z => (z.ofLp 0, z.ofLp 1)
+hp : MeasurePreserving p volume volume
+hFC : MeasurableSet (F ⁻¹' C)
+hvu : inner ℝ V U = a * b
+hG : Isometry (F ∘ p)
+x y : ℝ
+h : (x, y) ∈ S
+⊢ (a * x * a⁻¹) • U + y • V = x • U + y • V
+Submitted.lean:279:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  volume (⇑?m.1135 '' ?s)
+in the target expression
+  ENNReal.ofReal |a * d| * volume S = volume (⇑L '' S)
+
+U V O : Space
+a b d : ℝ
+ha : a ≠ 0
+hd : d ≠ 0
+hu : inner ℝ U U = a ^ 2
+hv : inner ℝ V V = b ^ 2 + d ^ 2
+huv : inner ℝ U V = a * b
+S : Set (ℝ × ℝ)
+C : Set Space
+hC : MeasurableSet C
+hSC : ∀ p ∈ S, p.1 • U + p.2 • V + O ∈ C
+L : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ := (a • LinearMap.fst ℝ ℝ ℝ + b • LinearMap.snd ℝ ℝ ℝ).prod (d • LinearMap.snd ℝ ℝ ℝ)
+hdet : LinearMap.det L = a * d
+F : ℝ × ℝ → Space := fun p => ((p.1 - b * (p.2 / d)) / a) • U + (p.2 / d) • V + O
+p : SheetPlane → ℝ × ℝ := fun z => (z.ofLp 0, z.ofLp 1)
+hp : MeasurePreserving p volume volume
+hFC : MeasurableSet (F ⁻¹' C)
+hvu : inner ℝ V U = a * b
+hG : Isometry (F ∘ p)
+himg : ⇑L '' S ⊆ F ⁻¹' C
+⊢ ENNReal.ofReal |a * d| * volume S = volume (⇑L '' S)
+[exit 1]

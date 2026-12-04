@@ -1,0 +1,89 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:282:59: error: Application type mismatch: The argument
+  hext (foot j) (hs j hj)
+has type
+  {S ∈ Q | foot j ⊆ S}.card = (Fintype.card V - (foot j).card).choose (m - (foot j).card)
+but is expected to have type
+  {S ∈ Q | foot j ⊆ S}.card = ?m.551
+in the application
+  Eq.trans (Eq.symm (indicator Q fun S => foot j ⊆ S)) (hext (foot j) (hs j hj))
+Submitted.lean:277:39: error: Type mismatch
+  indicator T fun j => foot j ⊆ S
+has type
+  {j ∈ T | foot j ⊆ S}.card = ∑ i ∈ T, if foot i ⊆ S then 1 else 0
+but is expected to have type
+  {j ∈ T | foot j ⊆ S}.card = ∑ j ∈ T, if foot j ⊆ S then 1 else 0
+Submitted.lean:341:4: error: Tactic `tauto` failed
+
+V : Type
+inst✝ : Fintype V
+G : SimpleGraph V
+r k m b L : ℕ
+F : Finset (Finset V)
+hm : 2 ≤ m
+hn : ∀ C ∈ F, C.Nonempty
+hs : ∀ C ∈ F, C.card ≤ m
+hcover : ∀ (T : Finset V), G.IsNClique r T ∨ G.IsNIndepSet k T → ∃ C ∈ F, C ⊆ T
+hbudget :
+  (L + 1) * ∑ C ∈ F, (Fintype.card V - C.card).choose (m - C.card) +
+      (b + 1) * (2 * G.edgeFinset.card * (Fintype.card V - 2).choose (m - 2)) <
+    (Fintype.card V).choose m * ((b + 1) * (L + 1))
+Q : Finset (Finset V) := Finset.powersetCard m Finset.univ
+bad : Finset V → Finset (Finset V) := fun S => {C ∈ F | C ⊆ S}
+arcs : Finset V → Finset (V × V) := fun S => {p ∈ S.product S | G.Adj p.1 p.2}
+E : Finset (V × V) := {p | G.Adj p.1 p.2}
+ends : V × V → Finset V := fun p => {p.1, p.2}
+hDE : Finset.univ.card = E.card
+hE : E.card = 2 * G.edgeFinset.card
+hends : ∀ p ∈ E, (ends p).card = 2
+hsub : ∀ (p : V × V) (S : Finset V), ends p ⊆ S ↔ p.1 ∈ S ∧ p.2 ∈ S
+S : Finset V
+p : V × V
+⊢ p ∈ S.product S ∧ G.Adj p.1 p.2 ↔ G.Adj p.1 p.2 ∧ p.1 ∈ S ∧ p.2 ∈ S
+Submitted.lean:339:43: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [arcs, E, Finset.mem_filter, Finset.mem_univ, true_and, hsub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

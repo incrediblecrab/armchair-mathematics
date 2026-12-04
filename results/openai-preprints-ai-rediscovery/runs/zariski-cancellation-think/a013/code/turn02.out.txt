@@ -1,0 +1,47 @@
+Submitted.lean:641:2: error: ring failed, ring expressions not equal
+R : Type
+inst✝ : CommRing R
+a b r m n i j : R
+hr : a * m + b * n = r ^ 2
+hd : i * n - j * m = 1
+S : Type := ⋯
+det : C i * C n - C j * C m = 1
+sq : C a * C m + C b * C n = C r ^ 2
+p : Fin 3 → S := ⋯
+q : Fin 3 → S := ⋯
+L : MvPolynomial (Fin 3) R ≃ₐ[R] MvPolynomial (Fin 3) R := ⋯
+k₁ : S → S → S := ⋯
+f₁ : S → S → S := ⋯
+g₁ : S → S → S := ⋯
+k₂ : S → S → S := ⋯
+f₂ : S → S → S := ⋯
+g₂ : S → S → S := ⋯
+u : Fin 3 → S := ⋯
+v : Fin 3 → S := ⋯
+N : MvPolynomial (Fin 3) R ≃ₐ[R] MvPolynomial (Fin 3) R := ⋯
+c : S := ⋯
+s : Fin 3 → S := ⋯
+t : Fin 3 → S := ⋯
+T : MvPolynomial (Fin 3) R ≃ₐ[R] MvPolynomial (Fin 3) R := ⋯
+⊢ X 0 ^ 2 * (algebraMap R S) r - X 0 ^ 2 * C r - (algebraMap R S) r ^ 2 * C i * X 2 +
+                          (algebraMap R S) r ^ 2 * C j * X 1 -
+                        C i * X 2 * C m * C a +
+                      C i * X 2 * C r ^ 2 +
+                    C i * X 1 * C n * C a -
+                  X 2 * C j * C m * C b +
+                X 2 * (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) a) *
+                    (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) i) *
+                  C m +
+              X 2 * (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) b) *
+                  (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) j) *
+                C m +
+            C j * X 1 * C n * C b -
+          C j * X 1 * C r ^ 2 -
+        X 1 * (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) a) *
+            (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) i) *
+          C n -
+      X 1 * (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) b) *
+          (aeval ![X 0, C n * X 1 - C m * X 2, C i * X 2 - C j * X 1]) ((algebraMap R S) j) *
+        C n =
+    0
+[exit 1]
