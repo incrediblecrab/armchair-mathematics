@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "A cycle could propagate around a ring of overlapping item pairs, with neither agent ever swapping the same pair as the other.",
+    "why": "Give agent 1 the consecutive pairs (a_j,b_j) and agent 2 the consecutive pairs (b_j,a_{j+1}), with indices modulo k. Flipping one pair can change which items remain when the opponent reaches a neighboring pair. The ring gives that effect a route back to its source. Unlike a single fixed-cut search, this allows loops of any length.",
+    "compute": "Use k=6,7,8. Independently permute and orient each agent's pairs to generate 256, 64, and 16 truthful profiles, respectively, with seed 315. From truth, allow flips within pairs only: the resulting graph has at most 2^(2k) vertices per instance. Retain edges gaining some true top-h count and find nontrivial strongly connected components. For candidate prefixes and loops, solve jointly for fixed rational utility gaps: gaps and gains over staying at least 1, chosen payoff at least every adjacent-swap payoff, including cuts between pairs. Replay every payoff through the repeated profile.",
+    "progress_signal": "A truth-reachable directed loop in the pair-flip graph is the first useful hit. If that graph is acyclic, the tested truth admits no pair-flip-only counterexample for any consistent utilities, including ties."
+  },
+  {
+    "idea": "Look for half a cycle that returns to the same reports up to exchanging two item names.",
+    "why": "If a path P takes R to σR for an item transposition σ, then P followed by σP returns exactly to R. Round robin respects relabeling, but utilities need not: both legs must pass separately under the original utilities. This targets 12- and 16-move loops without enumerating arbitrary move words.",
+    "compute": "At m=12,14, take 512 roots R from seeded truthful profiles or their one-swap prefixes. Choose x,y whose positions differ by (2,2) or (2,3) in the two reports, in either agent order. Enumerate shortest paths to σR: there are only 80 or 672 per pair, respectively. For each mover's bundle-change vector D, reject immediately if D+σD=0, since the two corresponding gains cannot both be positive. Test the prefix and both legs with one exact gap system per agent, including stay and every competing cut.",
+    "progress_signal": "A half-path for which both legs simultaneously pass strict-gain feasibility is informative even before best-response comparisons. A certificate requires those comparisons and exact replay; a repeated relative ranking alone is not a cycle."
+  },
+  {
+    "idea": "Two small blocks that converge separately could feed back on each other through two items placed on opposite sides of the block boundary.",
+    "why": "If both reports put all of A before all of B and moves stay within blocks, B starts on a fixed turn and cannot affect the gain from an A-swap. Two movable items x,y can break that independence: an early choice can switch who starts the remaining B suffix, while the value of that suffix can change which early swap is best.",
+    "compute": "Take |A|=|B|=5 or 6, giving m=12 or 14. Start both reports in block order A,B. Put x inside A and y inside B for agent 1, and vice versa for agent 2. In each block insert its extra item after the first or penultimate item. Use identity for agent 1 within each block; for agent 2 take the four relative orders with longest small-block retained paths, breaking ties lexicographically. This gives 256 truths per size. Explore all cuts from truth with the top-count filter, capping at 8192 vertices per truth and marking truncated searches. Check surviving loops and their prefixes by exact best-response inequalities and replay.",
+    "progress_signal": "Look for feedback in both directions in the same instance: an A-swap switches the first picker of a nonempty B-only suffix, and an opponent's B-swap changes whether an A-swap is best under the same utility gaps. That distinguishes active coupling from merely concatenating two long paths."
+  }
+]

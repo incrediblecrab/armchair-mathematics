@@ -5,5 +5,19 @@
   "reason": "Test both ways two states could fail: three histories may require distinct states at one vertex, or state assignments that work at individual vertices may be inconsistent across a shared edge. The known five-color construction gives a separate starting point.",
   "confirmed": false,
   "sandbox_runs": 7
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The failed searches fixed which histories had to conflict. Search instead for an arena where two states fail, letting the solver discover the conflict. This tests interleaved color occurrences and incompatible updates across shared edges without prescribing either.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "The search through three uncolored vertices rules out small arenas, but not arenas with many switches between the same colored occurrences. Test those switches together: for a fixed sequence of winning-mask families, one explicit arena can be at least as hard for two states as every ordinary arena realizing that sequence.",
+  "confirmed": false,
+  "sandbox_runs": 19
  }
 ]

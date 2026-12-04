@@ -1,0 +1,7 @@
+REPORT: No counterexample among the 64 seeded five-agent instances. The maximum achievable minimum prefix reserve was **2 for 30 seeds** and **3 for 34 seeds**. Three is the largest possible value because the empty-prefix reserve is 3. Thus every instance had a single fair allocation with at least two units of reserve in the three unit rows’ joint constraint at every prefix.
+
+The test used `----+++++--++-+` and Python `Random(seed)` for seeds 0–63, drawing magnitudes with `choice((2,3,5,7))` across row 4, then row 5. The search enforced \(5(u_i(A_i)+R_i)\ge u_i(G_t)\) for both named agents and tested decreasing integer reserve bounds. Each winning path was expanded into five recipients and checked directly against the repair definition at every prefix.
+
+For **seed 2**, a worst-case seed, the recipient map was `(4,5,1,4,4,1,1,2,4,5,1,1,3,1,1)`. Its minimum nonempty-prefix scaled slacks \(5(u_i(A_i)+R_i)-u_i(G_t)\) were `(1,1,1,0,2)`: agent 4 reached equality, but no agent failed. Of the 30 seeds with optimum 2, reserve 3 first became impossible at prefix 3 for 18 seeds, prefix 4 for 5, prefix 5 for 2, prefix 9 for 4, and prefix 13 for 1.
+
+The proposed conflict looks unpromising on this sample: the opening chores often prevented reserve 3, but neither they nor the later returns to \(T=1\) forced reserve below 2. This does not exclude an untested pair of rows or settle universal existence.

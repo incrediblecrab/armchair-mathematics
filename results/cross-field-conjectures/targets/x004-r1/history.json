@@ -26,5 +26,33 @@
   "reason": "The searches through nine items discarded swaps dominated by another swap. Test whether a larger instance can disable those competing swaps while preserving the profitable ones. This targets a mechanism the exhaustive searches did not rule out.",
   "confirmed": false,
   "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "No candidate cycle survived through m=11. At m=12, three tests address different gaps: an exhaustive family beyond one ascent, a targeted attempt to close a known swap reversal, and a reduction that could explain acyclicity beyond the tested sizes.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Six is the shortest unresolved cycle length, and the four-corner identity narrows its form. One agent must swap the same cut twice; parity leaves four moves for the other. A 1+3 split of those moves is impossible: the one-step leg makes its endpoints adjacent, and the three-step leg gives a strict net gain in reverse. The four corners would then violate the identity, even though the shortcut need not be a best response.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "The searches leave two distinct possibilities: cycles may be impossible from any reports, or truthfulness may prevent entry into an otherwise feasible cycle. Test that distinction alongside the shortest unresolved cycle length and the smallest unresolved instance size.",
+  "confirmed": false,
+  "sandbox_runs": 28
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "A profitable cycle must have nonzero circulation for at least one item. Testing that necessary condition needs only m\u00b7m! states per size, without enumerating truthful profiles or sampling utilities. It could also reveal an exact potential explaining the observed convergence.",
+  "confirmed": false,
+  "sandbox_runs": 30
  }
 ]
