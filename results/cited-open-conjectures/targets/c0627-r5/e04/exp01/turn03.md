@@ -1,0 +1,7 @@
+REPORT:
+
+**The hypothesis holds.** For all \(\binom{83}{52}=59,488,706,401,523,551,644,624\) allowed supports, the 156 terms formed by tripling the 52 masks already contain a 92-term zero sum. No choice of the five extra terms can make this family a counterexample.
+
+The \(5,4,4,4,4\) partition left two inclusion-minimal spectra at support size 52. Both contained every multiple of four from 8 through 88, but only one contained 92. A support realizing the miss has site nibbles `EFFFF FFFB 7111 7111 7111` in increasing site order, where bit \(t\) at site \(i\) selects \((4+t)2^i\). Its unrestricted indexed count was \(N_{92}=8,070,892,851,438,589,896,592,344,405\) from the triples alone, rising to \(870,507,777,660,155,771,636,686,382,991\) after adding masks \(0,1,2,3,4\).
+
+**Repartitioning into \(6,5,5,5\) sites certified every support.** The coordinate DP enumerated all \(2^{23}\) supports of the first block (mask 4 excluded) and all \(2^{20}\) supports of a five-site block, using multiplicities \(0\)–\(3\) and requiring both outgoing residues to vanish modulo 4. All **945 of 945** support-size allocations, up to permuting the five-site blocks, attained 92 for every combination of local spectra. Testing inclusion-minimal spectra suffices because enlarging a spectrum preserves every attainable sum of lengths. The local witnesses use disjoint indices, so their union is a zero sum even where coordinate spans overlap. This rules out the tested family, not a counterexample to Conjecture 1.1 elsewhere.

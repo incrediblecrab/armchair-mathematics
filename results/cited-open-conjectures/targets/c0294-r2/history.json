@@ -1,0 +1,30 @@
+[
+ {
+  "epoch": 1,
+  "action": "extremes",
+  "reason": "Start at c=5. The case (r,k)=(2,1) is a cheap exact search; (3,2) is the smallest admissible case with 1<k<r. In the latter, there are only 3^5=243 balanced vertex sets to check.",
+  "confirmed": false,
+  "sandbox_runs": 3
+ },
+ {
+  "epoch": 2,
+  "action": "team",
+  "reason": "The first round tested three constructions, not all orientations at a single parameter point. An exact search can now distinguish a failed construction from an impossible counterexample.",
+  "confirmed": false,
+  "sandbox_runs": 6
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "A first-moment argument settles (c,r,k)=(5,3,2). Delete one uniformly random vertex per class. A retained vertex has induced semidegree at most 2 only if all four deletions outside its class are outneighbors or all are inneighbors. In either direction its four neighbor counts sum to 6, so their product is at most 4. The expected number of bad retained vertices is therefore at most 10\u00b78/81 < 1. Some balanced subset has minimum semidegree at least 3 and is Hamiltonian by Proposition 2.5. A sharper local test could settle (5,4,2) without enumerating regular orientations.",
+  "confirmed": false,
+  "sandbox_runs": 8
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "One reusable ten-vertex test could settle (5,5,2) and several larger cases: determine whether two vertices of minimum semidegree exactly 2 can obstruct a Hamilton cycle when the other eight have minimum semidegree at least 3.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ }
+]

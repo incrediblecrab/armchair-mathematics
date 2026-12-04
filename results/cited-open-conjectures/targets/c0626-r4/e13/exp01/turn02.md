@@ -1,0 +1,6 @@
+REPORT:
+The one-pair hypothesis holds: every length-23 sequence in \(G=C_4^3\oplus C_2^2\) with exactly one disjoint equal-parity pair has \(N_{12}\ge 1\). This rules out the entire one-pair family as a source of counterexamples.
+
+The \(129{,}024{,}480\) possible 21-site sets formed 16 affine orbits. For each representative and each of the 32 repeated-pair sites \(p\), including sites already present, the test marked a direction \(d\) exactly when six disjoint \(d\)-pairs could be reserved and six of the remaining eleven indices had parity sum \(d\). Of the 512 cases, 257 marked every nonzero direction, while 90 left as many as 16 unmarked. Nevertheless, **no unmarked set contained a triple \(\{a,b,a+b\}\)**: zero of \(639{,}961{,}420{,}800\) labelled profile–kernel-plane combinations failed.
+
+Thus the actual doubling kernel always contains a marked direction. The six reserved pair sums lie in one coset of \(2G\) consisting of involutions. If two coincide, they give a four-sum, which forces a twelve-sum at length 23. If all six are distinct, their triple sums cover the coset, so three pairs cancel the disjoint six-term row. Together with the earlier exclusions, this leaves only two, three or four disjoint equal-parity pairs for a possible length-23 counterexample in this group. The general conjecture remains undecided.

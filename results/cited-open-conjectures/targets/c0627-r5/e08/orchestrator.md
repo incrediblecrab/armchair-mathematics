@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At q=4, k=r, the first packet count not excluded is P=2r−1. In the full-span case there is a distinguished parity class x: extras away from x can complete a switching argument, while extras at x admit a different test entirely over F₂. Use both constraints on the same sequence before searching its lifts.",
+  "hypothesis": {
+    "idea": "Every threshold sequence with 2r−1 triple packets whose residues affinely span F₂ʳ has a 4r-term zero sum. Write x for the sum of the packet residues; there are r+3 extras.",
+    "why": "Match r−1 packet pairs with independent differences, leaving a spare packet at s. Their differences generate K with C₄ʳ/K≅C₄. Three extras opposite s modulo the parity hyperplane span₂(differences) can switch independently against the spare's three copies: each switch adds an odd quotient element, so the three switches cover C₄. The matched pairs then correct in K, giving a 3r-term complement with sum σ(S). Every residue e≠x is opposite the spare for some such matching: append e as a formal packet, apply the nonzero-total independent-pairing lemma, and remove the pair containing e.",
+    "compute": "Enumerate normalized full-span packet parity profiles first at r=3,5. For every admissible matching impose the necessary inequality that at most two extras lie opposite its spare. Translate x to zero. For extras in that class write g_j=2u_j, and let w_i be the packet residues. Search for packet indices I and extra indices J with |J|=2|I|+2 and Σ_{j∈J}u_j=Σ_{i∈I}w_i in F₂ʳ. This gives an explicit 4r-term witness: take two copies from every packet outside I and the extras in J, using Σw_i=0. Only lift profiles surviving both tests. For any proposed failure, give all multiplicities and compute unrestricted indexed N_{4r}; neither restricted test can certify zero."
+  }
+}

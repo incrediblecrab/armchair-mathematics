@@ -1,0 +1,8 @@
+REPORT:
+**Both proposed lift families are excluded.** For \(G=C_4^3\oplus C_2^2\), \(D(G)=12\) and \(k_0=3\). A counterexample at this multiplier needs 23 terms with \(N_{12}=0\). Every tripled-fibre lift has \(N_{12}>0\), and every punctured-grid lift has \(N_{12}\ge 28\).
+
+**Tripled fibres.** There were 202 long-residue-zero masks of size 6 and 169 of size 8. For each mask \(M\) also having short sum zero, reaching length 12 requires adding respectively three or two pairs from distinct tripled fibres. The XOR sums of either three or two distinct points of \(P\) attain exactly the seven nonzero values. Thus avoiding a hit forces \(\bigoplus_{i\in M}u_i=c(M)\). Adding an affine function of the long residue to the short labels preserves these masks, so the singleton labels at \(0,1,2,4\) can be normalized to zero. Binary elimination found the forced equations **inconsistent for all \(4^4 3^5=62{,}208\) normalized projections**, covering all 15,925,248 labelled projections without enumerating high bits.
+
+**Punctured grid.** Pair terms at the same long residue whose short labels differ by \(01\). This gives 11 disjoint pairs, with one term left over. Any six pairs have short sum zero; their union is a 12-term zero sum exactly when their six divided long sums XOR to zero. Indexed subset counting over all \(\binom{18}{7}=31{,}824\) multisets of 11 divided sums in \(\mathbb F_2^3\) found **28 to 462 hits** among the \(\binom{11}{6}=462\) six-pair masks. The restricted minimum is attained, for example, by eight zeros and \(1,2,4\): exactly \(\binom86=28\) choices hit. Other 12-term masks can only increase \(N_{12}\).
+
+These exclusions agree with the conjecture at the tested threshold; they do not settle it for unrestricted sequences.

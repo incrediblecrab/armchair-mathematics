@@ -1,0 +1,5 @@
+REPORT: The proposed family is ruled out. Every tested 36-term core already contains a 24-term zero sum, so **no choice of six extra terms** can give \(N_{24}=0\) at length 42. The general conjecture remains unresolved.
+
+The exact enumeration covered all **3,255,774,283,776** affinely spanning 12-site parity supports in \(\mathbf F_2^6\), in 69 affine classes, and allowed arbitrary mod-4 lifts. In 10 classes the parity sum was zero, so taking two copies of every site worked for every lift. In 53 more, some dependency \(a\) had the property that the XOR sums of the \(|a|/2\)-subsets covered all 64 possible carries. In the remaining 6 classes, the exact search for a linear map \(E|_K\) avoiding every witness found none (13 search nodes total).
+
+Thus every core admits a count vector \(u\in\{0,1,2,3\}^{12}\) selecting 24 terms with sum zero. It contributes \(\prod_i\binom{3}{u_i}\ge1\) to the paper’s unrestricted indexed coefficient, and appending terms cannot remove that contribution. For dyadic \(q\ge4\), the same witness scaled to \((q/4)u\) gives a \(6q\)-term zero sum whenever each site has at least \(3q/4\) copies.

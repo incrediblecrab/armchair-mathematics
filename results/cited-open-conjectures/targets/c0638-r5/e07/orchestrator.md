@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No exact counterexample was found. All 249 apparent Charlier violations had strictly positive gaps when recomputed with exact LIS counts. All 5,780 interior gaps in the five complete rows n = m² for 32 ≤ m ≤ 36 were also positive. The evidence favors Chen’s conjecture but does not prove it for all n.","hypothesis":null}
