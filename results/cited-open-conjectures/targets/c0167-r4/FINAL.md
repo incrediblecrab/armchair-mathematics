@@ -1,0 +1,24 @@
+NO COUNTEREXAMPLE CONFIRMED: 4 epochs, 2 sandbox runs.
+
+LOG:
+Conjecture 1 holds. The only exceptions found, P₃ and K₄−e, violate an auxiliary energy bound, not the conjecture: both have λ₂=0, and their Randić indices are √2 and 1/3+4/√6, respectively. The proof below also removes the previous dependence on exhaustive enumeration.
+
+Spectral reduction. Write ρ=λ₁, t=λ₂, and s⁻ for the sum of squares of negative adjacency eigenvalues. If t≤0, then R≥m/(n−1)≥1. Otherwise the Rayleigh quotient on (√d_v) gives Σ_{uv∈E}√(d_ud_v)≤mρ, and Cauchy–Schwarz gives R≥m/ρ. Thus s⁻≥2t+1 suffices: 2m≥ρ²+t²+s⁻≥ρ²+(t+1)²≥2ρ(t+1).
+
+A t-eigenvector has both signs by Perron orthogonality. On a component C of either sign support, A_C|v_C|≥t|v_C|, so ρ(C)≥t. Grow one component of each sign to a partition into connected induced graphs H,J; both radii remain ≥t. Also s⁻(G)≥s⁻(H)+s⁻(J), by scalar Jensen for f(x)=min(x,0)² on the combined eigenbases of the two induced graphs.
+
+Energy lemma. Every connected graph has s⁻≥ρ. Every connected nonclique has D=s⁻−ρ−1≥0 except P₃ and K₄−e, with D=1−√2 and 4−√17. Thus a nonexceptional nonclique part supplies the extra 1 needed above 2t. Two exceptional parts suffice since each supplies >1/2 above its radius. For an exception E paired with a clique of integer radius ℓ, the slack above 2t+1 is at least D(E)+|ρ(E)−ℓ|. Its minimum over integers is 0 for P₃ and (13−3√17)/2>0 for the diamond. Two clique parts are treated separately below.
+
+Proof of lemma. For k=χ≥2, Ando–Lin gives s⁻≥max{2m/k,ρ²/(k−1)}. A k-critical subgraph has minimum degree ≥k−1, hence ρ≥k−1 and s⁻≥ρ. Cliques, including K₁, have s⁻=ρ. For noncliques D≥0 follows if ρ≥k or 2m≥k(k+1). For k≥4 without K_k, a critical subgraph has ≥k+2 vertices: on k+1 vertices two disjoint nonedges or an independent triple permit k−1 colors; otherwise the nonedges share an endpoint, leaving K_k. Brooks’ theorem gives a vertex of degree ≥k, so parity rounds the degree-sum bound (k+2)(k−1)+1 up to k(k+1). For k=3 without a triangle and m<6, only C₅ occurs, with s⁻=3+√5. It remains to check a marked K_k with 1 through k−1 additional edges and ρ<k.
+
+Marked clique. Two edges wholly outside the clique supply an induced P₃, K₃ or 2K₂, each with s⁻=2; adding the clique contribution gives s⁻≥k+1. Hence assume at most one such edge. For a vertex with r clique neighbors and y>1, the Schur complement of the clique block in A+yI gives λ_min<−y if F(r,y)=(r−y(y−1))(k−1+y)−r²>0. Clique interlacing then gives s⁻>k−2+y².
+
+If r=k−1, the edge budget forces K_{k+1}−e. Its spectrum is k−2+c, −c, 0 and k−2 copies of −1, where c is the positive root of c²+(k−2)c−2(k−1)=0. Thus D=c²−c−1. For k≥4 the defining quadratic at φ=(1+√5)/2 is (k−1)φ−2k+3≤3φ−5<0, so D>0. For k=2,3 this gives precisely the two stated exceptions. For k≥5 and 2≤r≤k−2, concavity gives F(r,√3)>0: its endpoint values are at least 3√3−5 and 4√3−6. For k=4,r=2, F(2,5/3)=4/27, giving s⁻>2+25/9>1+√14≥1+ρ. Here ρ²≤2m−n+1 by the maximum row sum of A².
+
+Remaining k≥4: every outside vertex has at most one clique neighbor, and some vertex has one. Let a∈{0,1} count outside edges, q≤k−1−a count cross edges, δ=ρ−k+1, and U,S be the maximum and sum of clique Perron coordinates. Outside coordinates are ≤U/(ρ−a). The summed and maximal clique equations give δS≤qU/(ρ−a) and (ρ+1)U≤S+qU/(ρ−a). Hence δ≤q/[(ρ−a)(ρ+1)−q]≤1/(k−1+2δ), implying δ<2/7. For y=4/√7, F(1,y)≥(12y−18)/7>0, so s⁻>k+2/7>ρ+1.
+
+Remaining k=3: a triangle with one leaf has polynomial (z+1)(z³−z²−3z+1), giving λ_min<−37/25 and ρ<109/50 by substitution and cubic monotonicity above 2. Thus s⁻>1+(37/25)²>1+ρ. The other shapes are a triangle with two leaves at the same root, two leaves at distinct roots, or a pendant two-edge path. Respectively det(−8I−5A)=5232, 232, 1482. Each characteristic polynomial has odd degree and is positive at −8/5, so λ_min<−8/5. Interlacing gives s⁻>1+64/25>1+√6≥1+ρ. These exact checks finish the lemma without numerical root isolation.
+
+Two clique parts. For sizes a≥b with e≥1 cross edges, let C indicate missing cross edges. Since A+I is the all-ones matrix minus the symmetric off-diagonal block matrix of C,Cᵀ, min–max gives t+1≤‖C‖₂≤√(ab−e). If a≥6b, the larger clique contributes ≥a(a−1)/(2(n−1))≥5a/12>√(ab). Otherwise use n−2R=Σ_{uv∈E}(1/√d_u−1/√d_v)². Within a clique of size s>1 put h_v=1/√(s−1)−1/√d_v≥0. Its contribution is ≤(s−1)Σh_v²≤e/[8(s−1)], using (1−1/z)²≤(z²−1)/8 for z≥1. Internal contributions total ≤e/(2b), omitting singletons. Cross-edge endpoint degrees lie in [b,7b), so each cross term is <4/(9b). Hence n−2R<e/b and R>(a+b−e/b)/2≥√(ab−e)≥t+1.
+
+Sharpness, not a counterexample: for two K_k joined by one edge, the exact margin R−λ₂−1 is 2/(k+1+√((k+1)²−4))−1/[k(√k+√(k−1))²] ∼ 1/k. Thus no positive universal additive improvement is possible. The two-clique bound excludes every other cross-edge pattern as well; no candidate remains for independent verification.

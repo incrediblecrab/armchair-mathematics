@@ -33,5 +33,33 @@
   "reason": "The joined-spider search compared trees only when their centers were adjacent and their combined arm multiset was fixed. A single search can remove both restrictions and exhaust a structural class, rather than sampling more branch exchanges.",
   "confirmed": false,
   "sandbox_runs": 13
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Order 21 is the smallest unresolved case. Centroid enumeration can cover it without generating duplicates or excluding comparisons across branching classes. The same method extends to order 22 with one extra case.",
+  "confirmed": false,
+  "sandbox_runs": 14
+ },
+ {
+  "epoch": 7,
+  "action": "team",
+  "reason": "Order 23 is the first unresolved order. Two complementary searches are inexpensive: pooling the order-24 matching expansions removes the same-quotient restriction, and a normalized rooted-tree test can screen billions of branch rearrangements without constructing every pair.",
+  "confirmed": false,
+  "sandbox_runs": 17
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Order 23 is the smallest unresolved case. Removing the largest centroid branch last reduces each comparison to a short dot product, making an unrestricted search practical without discarding pairs from different branch profiles.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 9,
+  "action": "deepen",
+  "reason": "Order 24 is the smallest possible counterexample. An unrestricted search covers all 39,299,897 trees and tests pairs across centroid classes that the structured searches missed.",
+  "confirmed": false,
+  "sandbox_runs": 19
  }
 ]

@@ -19,5 +19,40 @@
   "reason": "The smallest untested regime can be narrowed exactly. Decone at a singleton and call the two remaining block sizes a and b. Focus on the case where every line contains a crossing of two opposite-color lines, so no line in either block gives an immediate factorization deletion. Niceness makes the a+b witness points distinct. They consume at least 2(a+b) distinct red-blue pairs, and each blue witness needs its own red pair. Thus 2(a+b)\u2264ab, b\u2264binom(a,2), and a\u2264binom(b,2), forcing a,b\u22654. At (4,4), equality forces eight finite triple points and exactly four nonparallel pairs per color. Each color therefore has two parallel pairs; adding the line at infinity leaves only triple points, impossible over the reals by dual Sylvester\u2013Gallai. The first size not excluded is (4,5): ten hyperplanes including infinity.",
   "confirmed": false,
   "sandbox_runs": 10
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The (4,5) and (4,6) cases can be excluded without a coordinate search. With four red lines, each blue line uses at least two red lines at its required red-red crossing, leaving at most two distinct finite blue-blue crossings on it. For b\u22655, some blue triple point is necessary: otherwise every parallel class has size at least b\u22122, impossible with two or more classes. A blue line outside the triple must be parallel to one of its three lines, or it sees three crossings. Each direction class has size at most two, since a transversal meets every member. Thus the blue class sizes are (2,2,1) or (2,2,2).",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Test gluing along four hyperplanes rather than one. A shared rank-two flat has eight sectors, so two seeds can each have a good base without having compatible base choices after a twist. The singleton-gluing result does not settle this case.",
+  "confirmed": false,
+  "sandbox_runs": 18
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test the first remaining rank-three case, block sizes (1,5,6), without guessing coordinates. A wiring-diagram search can check every base before spending effort on realizability; even a nonrealizable diagram can be discarded if it has a successful base.",
+  "confirmed": false,
+  "sandbox_runs": 21
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "Search rank-four subarrangements of the real reflection arrangement H\u2084. This avoids the realizability failures of the rank-three searches, and a rank-two incidence test can screen out inductive constructions before any chambers are counted.",
+  "confirmed": false,
+  "sandbox_runs": 22
+ },
+ {
+  "epoch": 8,
+  "action": "deepen",
+  "reason": "Test the rank-three restriction of H\u2084. The previous search tested subsets of H\u2084, not subsets of its restriction to a hyperplane. This is a missing branch of the induction search, and it has only 31 distinct hyperplanes.",
+  "confirmed": false,
+  "sandbox_runs": 23
  }
 ]

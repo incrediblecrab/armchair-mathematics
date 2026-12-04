@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No certified counterexample emerged. All eight parameter cases left by the recorded reductions violate a necessary inequality for saturation. This favors the conjectured equality, but the reductions have not been independently checked end to end, so the search does not prove it for s ≥ 4.","hypothesis":null}

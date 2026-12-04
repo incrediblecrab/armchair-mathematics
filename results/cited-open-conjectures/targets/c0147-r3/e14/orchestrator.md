@@ -1,0 +1,1 @@
+{"action":"stop","reason":"No counterexample was found. The exact certificates establish Schur positivity for all 271 nonempty partitions of size at most 12 and every positive integer k. Searches in larger families also found no negative coefficient. The evidence favors the conjecture, but it does not prove positivity in unrestricted size.","hypothesis":null}

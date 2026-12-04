@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample exists for \(\mu=(5,4,3,2,1)\).** The exact computation certifies every Schur coefficient in every degree for every integer \(k\ge1\). This establishes the hypothesis for this staircase, not Haglund’s conjecture for arbitrary \(\mu\).
+
+**Band \(h=2\) passed.** Across all 73 dominated Schur targets and \(0\le r,s<20\), there were 28,963 positive coefficients and 237 zeros. All 21,900 strip differences and all 8,760 mixed differences were strictly positive, with minimum 16,379 in both tests. For example, at \(\lambda=(5,1^{10}),\,k=6,\,d=17\), the three signed layer contributions give \(1-3890+116280=112391\).
+
+**All-degree certificate.** Write \(N_\lambda=[s_\lambda]J_\mu(q,t)\). The Schur Gram system from (2.1), with leading coordinate fixed by (1.1), gave 16,708 nonzero integer entries modulo \((q^{21},t^{18})\), of maximum absolute value 30,867. The \(q\)-degree bound of 20 makes each recovered layer exact; \(N_\lambda(q,t)=-q^{20}t^{35}N_\lambda(q^{-1},t^{-1})\) supplies the remaining layers. For \(k=1,\ldots,5\), exact division by \((1-q)^{15}\) gave **32,817 positive coefficients, 7,698 zeros, and no negatives**.
+
+For \(k\ge6\), reciprocity reduces the check to \(d\le(5+35k)/2<18k\). Write \(d=hk+r\), \(k=r+1+s\), and \(G_j(u)=[q^ut^j]N_\lambda/(1-q)^{15}\). The coefficient is \(\sum_{i=0}^hG_{h-i}(r+ik)\). Across \(h=2,\ldots,17\), the finite squares gave 464,816 positives and 2,384 zeros. All 350,400 strip differences at \(s=20\) and all 140,160 mixed differences at \((r,s)=(20,0)\) were positive. These certify the infinite tails: each varying term there is a polynomial of total degree at most 14, and its sum is reconstructed by the tested differences in the nonnegative Newton binomial basis. Bands \(h=0,1\) also passed. All Schur targets outside the 73 tested vanish by dominance triangularity.
