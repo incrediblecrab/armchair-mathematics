@@ -1,0 +1,30 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id":"arXiv:cs/0004003","kind":"related","why":"It reports spaceship searches in Life and related 2D automata, but no result identifying which neighbor count advances a ship under any of the four listed rules."},
+    {"id":"10.5281/zenodo.23839578","kind":"related","why":"It searches for spaceships in bounded boxes, but its outer-totalistic searches are 3D and its 2D searches use block rules rather than the stated birth and survival rules."},
+    {"id":"10.5281/zenodo.23839579","kind":"related","why":"This record likewise reports bounded spaceship searches for 3D outer-totalistic and reversible block rules, not the four 2D state-blind rules."},
+    {"id":"10.48550/arxiv.1709.02655","kind":"related","why":"The count of four refers to live cells in a minimal phase of the Sayab glider gun, not to four live neighbors causing a birth at the front of a ship."},
+    {"id":"10.48550/arxiv.1504.01434","kind":"related","why":"It constructs gliders in a 2D Moore neighborhood, but the X-rule is explicitly not a birth/survival rule."},
+    {"id":"10.48550/arxiv.2608.27622","kind":"related","why":"It finds gliders on Archimedean lattices but does not compare the 3×3 and 4×4 fronts under the listed rules."},
+    {"id":"10.48550/arxiv.2105.09708","kind":"related","why":"Its mean-dimension result assumes a spaceship exists in a continuous-state automaton rather than identifying births that make a binary spaceship move."},
+    {"id":"10.48550/arxiv.1605.08870","kind":"related","why":"It counts positions in cellular-automaton neighborhoods, not the live neighbors visible to a cell ahead of a moving front."},
+    {"id":"10.48550/arxiv.2406.06195","kind":"related","why":"It studies the Moore neighborhood in 2D, but its results concern reversibility of linear rules under mixed boundary conditions."},
+    {"id":"10.5281/zenodo.6990025","kind":"related","why":"The simulator supports outer-totalistic rules, but the record reports no spaceship run or comparison of the two footprints."},
+    {"id":"10.5281/zenodo.6990024","kind":"related","why":"This simulator record describes support for neighbor-count rules without reporting which births occur in a compact spaceship."},
+    {"id":"10.5281/zenodo.22017379","kind":"related","why":"Its certificates concern how outer-totalistic updates depend algebraically on rule parameters, not whether a ship uses the count-four birth parameter."},
+    {"id":"10.5281/zenodo.22017378","kind":"related","why":"This record certifies algebraic-degree results for outer-totalistic updates but reports no birth at a spaceship front."},
+    {"id":"10.5281/zenodo.21538322","kind":"related","why":"Its four-rule result concerns expanding defects, not compact patterns that translate under the four listed birth/survival rules."},
+    {"id":"10.5281/zenodo.21538323","kind":"related","why":"This record proves results about expanding defect rays and their predecessors, not about births at the front of a translating ship."},
+    {"id":"10.5281/zenodo.24728002","kind":"related","why":"It proves total live-cell counts from a single seed for two von Neumann rules, not local birth counts in a moving front."},
+    {"id":"10.48550/arxiv.1503.01350","kind":"related","why":"It studies how update schedules affect structures in 2D outer-totalistic automata, not how a larger ship footprint changes the births available at its front."},
+    {"id":"10.48550/arxiv.1412.2287","kind":"related","why":"It searches for binary automata with Life-like behavior but reports no count-four spaceship mechanism."},
+    {"id":"10.48550/arxiv.2211.08166","kind":"related","why":"It classifies 2D outer-totalistic rules by thermodynamic behavior rather than by the local births that advance compact ships."},
+    {"id":"10.48550/arxiv.0812.2408","kind":"related","why":"It studies how graph topology and neighborhood size affect outer-totalistic patterns, not how ship footprint affects the number of live neighbors ahead."},
+    {"id":"10.48550/arxiv.2506.21226","kind":"related","why":"It develops metrics for Life-like rules on graphs but reports no comparison of compact spaceship fronts."},
+    {"id":"10.48550/arxiv.2406.01710","kind":"related","why":"It studies neighbor-count constraints for fixed points on random graphs rather than translating patterns on a lattice."},
+    {"id":"10.4230/lipics.stacs.2009.1836","kind":"related","why":"Its result for outer-totalistic rule families concerns the density of universal automata, not spaceship births."},
+    {"id":"10.48550/arxiv.0902.1253","kind":"related","why":"The preprint likewise studies universality in rule families that include outer-totalistic automata without making a claim about compact ships."}
+  ],
+  "note":"All four listed rules permit a birth with four live neighbors, but no supplied hit establishes or refutes that such a birth lets a 4×4 ship advance where a 3×3 front cannot."
+}

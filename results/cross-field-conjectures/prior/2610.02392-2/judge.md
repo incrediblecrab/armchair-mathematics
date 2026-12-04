@@ -1,0 +1,22 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "10.48550/arxiv.2610.02392", "kind": "same or special case", "why": "The source states Conjecture 27 and reports d_min(Q(7,2)) ≥ 8, which gives R_P(Mcent) ≥ 7 by the reported equality d_min = R_P + 1."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/13799", "kind": "related", "why": "This preregistration targets Conjecture 25, the upper bound d_min(Q(p,2)) ≤ p+1, which is compatible with but does not imply the conjectured lower bound."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Problems/kulhandjian-hanzo-2026-flagship-distance-conjecture-25.md", "kind": "related", "why": "The filename identifies Conjecture 25, which issue 13799 describes as the upper-bound problem, not Conjecture 27."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Blueprint/D5/S3/Quantum/Information/SingerQuadricQuditDistanceBound.md", "kind": "related", "why": "The filename names a Singer-quadric qudit distance bound but does not specify its direction, hypotheses, or proof status."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Library/QuantumStates/kulhandjian2026singer.md", "kind": "related", "why": "The filename points to the source work, but the hit quotes no mathematical statement from the file."},
+    {"id": "https://github.com/the-omega-institute/trureturing/issues/13470", "kind": "related", "why": "The issue targets Conjecture 24, a distance ceiling with field size q = 2 and varying d, whereas Conjecture 27 fixes d = 2 and requires field size p ≥ 5."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Problems/kulhandjian-hanzo-2026-q2-distance-ceiling.md", "kind": "related", "why": "The filename identifies the q = 2 distance ceiling, outside the odd-prime range of Conjecture 27."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Blueprint/D5/S3/Quantum/Information/SingerQuadricQubitDistanceCeiling.md", "kind": "related", "why": "The filename specifies a qubit distance ceiling rather than an odd-prime qudit distance lower bound."},
+    {"id": "https://github.com/the-omega-institute/trureturing/blob/ba57508c87b29b6ed8a99060d9460182f9edfead/Blueprint/D5/S3/Quantum/Information/SingerQuadricQubitDistanceCeiling.scribe.cs", "kind": "related", "why": "The filename likewise identifies the qubit ceiling, and no statement about Q(p,2) for p ≥ 5 is shown."},
+    {"id": "10.48550/arxiv.1712.07391", "kind": "related", "why": "The minimum weight p+1 is for the classical p-ary projective-plane code, and the excerpt does not transfer it to the logical distance of Q(p,2)."},
+    {"id": "10.48550/arxiv.1207.0732", "kind": "related", "why": "It reports minimum weights proportional to √n for quantum codes from projective-plane point-line subsets, without identifying those codes as Q(p,2) or giving the required p+1 bound."},
+    {"id": "10.48550/arxiv.1002.1138", "kind": "related", "why": "It determines ranks of point-line incidence submatrices defined by a conic in PG(2,q), not the paired column rigidity of Mcent."},
+    {"id": "arXiv:1002.1138", "kind": "related", "why": "This is the arXiv hit for the same conic incidence-rank result, which gives no paired-rigidity inequality."},
+    {"id": "10.48550/arxiv.1712.06907", "kind": "related", "why": "It gives symplectic-weight and distance lower bounds for index-two quasi-cyclic constructions, but no specialization yielding p+1 for Q(p,2) is shown."},
+    {"id": "10.48550/arxiv.2212.14225", "kind": "related", "why": "It bounds symplectic distances of one-generator quasi-cyclic codes and their duals, but the excerpt does not evaluate those bounds for the Singer-quadric family."},
+    {"id": "10.48550/arxiv.2303.07156", "kind": "related", "why": "It gives a symplectic-distance lower bound for one-generator quasi-cyclic codes of even index, without deriving a logical-distance bound for Q(p,2)."}
+  ],
+  "note": "The supplied text establishes the lower bound at p = 7 but shows neither a proof for every odd prime p ≥ 5 nor a counterexample at any such prime."
+}

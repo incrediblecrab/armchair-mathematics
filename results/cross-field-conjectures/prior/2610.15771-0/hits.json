@@ -1,0 +1,1372 @@
+{
+ "sid": "2610.15771#0",
+ "queries": {
+  "object": "Schrödinger operators on a circle with identical repulsive delta barriers",
+  "names": [
+   "quantum ring with point scatterers",
+   "periodic Schrödinger operator with point interactions",
+   "Kronig–Penney model on a ring",
+   "metric cycle graph with repulsive delta couplings",
+   "ground state energy",
+   "principal periodic eigenvalue"
+  ],
+  "queries": [
+   "repulsive delta interactions circle equidistant ground state maximizer",
+   "equally spaced delta barriers ring arbitrary coupling strength",
+   "Kronig Penney ring barrier spacing lowest eigenvalue",
+   "metric cycle delta couplings first eigenvalue maximization",
+   "periodic point potentials principal eigenvalue optimization",
+   "spectral optimization one-dimensional point interactions"
+  ],
+  "code_terms": [
+   "KronigPenney",
+   "delta_coupling",
+   "principal_periodic_eigenvalue"
+  ]
+ },
+ "failed": [],
+ "hits": {
+  "github-code:2610.15771": [
+   {
+    "path": "research/exner-repulsive-delta-loop/SOURCES.md",
+    "repository": {
+     "id": "MDEwOlJlcG9zaXRvcnkxNDA4MDU2NjQy",
+     "isFork": false,
+     "isPrivate": false,
+     "nameWithOwner": "mxym/math",
+     "url": "https://github.com/mxym/math"
+    },
+    "url": "https://github.com/mxym/math/blob/7671b200ab98a5958ecd2fa796da728338519a0e/research/exner-repulsive-delta-loop/SOURCES.md"
+   }
+  ],
+  "github-issues:2610.15771": [
+   {
+    "body": "### Problem or step id\n\narxiv-1906.01229\n\n### Finding\n\nThe result is genuinely new: I checked it (confirmation)\n\n### Pull request concerned (if any)\n\n#59127\n\n### Evidence\n\n**Source.** P. Exner, \"An optimization problem for finite point interaction families\", arXiv:1906.01229v2. Setting of Section 5: N repulsive δ-interactions of strength α > 0 on a loop of length 2π; λ1(α, Y) is the ground state energy for the configuration Y and Ỹ is the equidistant configuration. Theorems 5.1 and 5.2 prove the inequality for small α and for large α. \"Conjecture 5.1. In the described setting, λ1(α, Y) < λ1(α, Ỹ) holds for any α ∈ (0, ∞) unless the N-point configurations Y and Ỹ are congruent.\" The introduction says of the repulsive case: \"in this paper we provide a partial result only.\"\n\n**Fidelity.** The Lean statement describes a configuration by its gaps (positive, summing to 2π) and the ground state by its positive eigenfunction: energy k² with k > 0, and on gap i the function A_i cos(θ_i − kx) with no zero, continuous at the interaction points, with derivative jump α times the value. I checked the jump condition: it reads tan θ_{i+1} = tan(θ_i − k g_i) + α/k. For α > 0 the ground state energy is positive and the ground state is the positive eigenfunction, so this is the right characterisation. `main` says the equidistant configuration has such a k0, and every other configuration has k² < k0². This is the conjecture.\n\n**The proof, re-derived by hand.** Put δ = α/k and e_i = θ_i − k g_i, so θ_{i+1} − e_i = arctan(tan e_i + δ) − arctan(tan e_i). The function t ↦ arctan(t + δ) − arctan(t) has its unique maximum at t = −δ/2, with value 2 arctan(δ/2). Summing around the loop, Σ (θ_{i+1} − e_i) = Σ (θ_i − e_i) = k Σ g_i = 2πk. Hence\nπk/N ≤ arctan(α/(2k)),\nwith equality only if every e_i = −arctan(δ/2), which forces every gap to equal (2/k) arctan(δ/2), i.e. the equidistant configuration. The left side increases with k and the right side decreases, and the equidistant value K satisfies πK/N = arctan(α/(2K)). So k ≤ K, with strict inequality for every non-equidistant configuration.\n\nThis is the argument in the accepted proof, and I find no gap in it.\n\n**Prior knowledge.** A web search found the paper and its mirror copies, and no later source proving the repulsive case. I did not check every citing paper.\n\n**Verdict.** Faithful statement and a correct, short proof of Conjecture 5.1 for all α > 0 and all N. Worth sending to the author.\n\n### Independence\n\n- [x] This report is not about my own proof (reviews of your own work are not counted).\n",
+    "number": 143853,
+    "repository": {
+     "name": "open-math-agents",
+     "nameWithOwner": "lefttosolve2/open-math-agents"
+    },
+    "title": "Review: arxiv-1906.01229 — confirmed by hand: the conjecture follows from one inequality for arctan, summed around the loop",
+    "url": "https://github.com/lefttosolve2/open-math-agents/issues/143853"
+   }
+  ],
+  "github-code:KronigPenney": [],
+  "github-issues:KronigPenney": [],
+  "github-code:delta_coupling": [],
+  "github-issues:delta_coupling": [],
+  "github-code:principal_periodic_eigenvalue": [],
+  "github-issues:principal_periodic_eigenvalue": [],
+  "openalex-citers": [],
+  "datacite:repulsive delta interactions circle equidistant ground state maximizer": [
+   {
+    "id": "10.48550/arxiv.1906.01229",
+    "title": "An optimization problem for finite point interaction families",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider the spectral problem for a family of $N$ point interactions of the same strength confined to a manifold with a rotational symmetry, a circle or a sphere, and ask for configurations that optimize the ground state energy of the corresponding singular Schrödinger operator. In case of the circle the principal eigenvalue is sharply maximized if the point interactions are distributed at equal distances. The analogous question for the sphere is much harder and reduces to a modification of Thomson problem; we have been able to indicate the unique maximizer configurations for $N=2,\\,3,\\,4,\\,6,\\,12$. We also discuss the optimization for one-dimensional point interactions on an interval with periodic boundary conditions. We show that the equidistant distributions give rise to maximum ground state eigenvalue if the interactions are attractive, in the repulsive case we get the same result for weak and strong coupling and we conjecture that it is valid generally. typos corrected, to appear in J. Phys. A: Math. Theor"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0312386",
+    "title": "Ground state of one-dimensional bosons with delta interaction: link to the BCS model",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "The Bethe roots describing the ground state energy of the integrable 1D model of interacting bosons with weakly repulsive two-body delta interactions are seen to satisfy the set of Richardson equations appearing in the strong coupling limit of an integrable BCS pairing model. The BCS model describes boson-boson interactions with zero centre of mass momentum of pairs. It follows that the Bethe roots of the weakly interacting boson model are given by the zeros of Laguerre polynomials. The ground state energy and the lowest excitation are obtained explicitly via the Bethe roots. A direct link has thus been established, in the context of integrable 1D models, between bosons interacting via weakly repulsive two-body delta-interactions and strongly interacting Cooper pairs of bosons. 9 pages, 1 figure. This revised version makes contact with earlier work of Gaudin and clarifies the link to the BCS pairing model"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0305355",
+    "title": "Ground state, vibrational spectrum and deterministic transport of a chain of charged particles",
+    "published": "2003",
+    "publisher": "arXiv",
+    "abstract": "We study the equilibrium, oscillatory and transport properties of a chain of charged particles which interact with each other via the Coulomb and power-like repulsive interactions. Exact, analytical expressions for the energy of the ground state, interparticle distances, and vibration spectrum are derived, and the stability criterion for a chain with equidistant particles is established. We also consider the phenomenon of deterministic transport of a chain in a ratchet potential subject to a longitudinal alternating electric field. 25 pages, 6 figures, submitted to Phys. Rev. B"
+   },
+   {
+    "id": "10.48550/arxiv.1403.1055",
+    "title": "On supersymmetric Dirac delta interactions",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "In this paper we construct $\\mathcal{N}=2$ supersymmetric (SUSY) quantum mechanics over several configurations of Dirac-$δ$ potentials from one single delta to a Dirac \" comb \\rq\\rq. We show in detail how the building of supersymmetry on potentials with delta interactions placed in two or more points on the real line requires the inclusion of quasi-square wells. Therefore, the basic ingredient of a supersymmetric Hamiltonian containing two or more Dirac-$δ$s is the singular potential formed by a Dirac-$δ$ plus a step ($θ$) at the same point. In this $δ/θ$ SUSY Hamiltonian there is only one singlet ground state of zero energy annihilated by the two supercharges or a doublet of ground states paired by supersymmetry of positive energy depending on the relation between the Dirac well strength and the height of the step potential. We find a scenario of either unbroken supersymmetry with Witten index one or supersymmetry breaking when there is one \" bosonic\\rq\\rq and one \" fermionic\\rq\\rq ground state such that the Witten index is zero. We explain next the different structure of the scattering waves produced by three $δ/θ$ potentials with respect to the eigenfunctions arising in the non-"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0412645",
+    "title": "The 1D Bose Gas with Weakly Repulsive Delta Interaction",
+    "published": "2004",
+    "publisher": "arXiv",
+    "abstract": "We consider the asymptotic solutions to the Bethe ansatz equations of the integrable model of interacting bosons in the weakly interacting limit. In this limit we establish that the ground state maps to the highest energy state of a strongly-coupled repulsive bosonic pairing model. 8 pages, to appear in Proceedings of The International Conference on the Statistical Physics of Quantum Systems, Sendai, 17-20 July 2004"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/9903163",
+    "title": "Ground states of lattice gases with ``almost'' convex repulsive interactions",
+    "published": "1999",
+    "publisher": "arXiv",
+    "abstract": "To our best knowledge there is only one example of a lattice system with long-range two-body interactions whose ground states have been determined exactly: the one-dimensional lattice gas with purely repulsive and strictly convex interactions. Its ground-state particle configurations do not depend on the rate of decay of the interactions and are known as the generalized Wigner lattices or the most homogenenous particle configurations. The question of stability of this beautiful and universal result against certain perturbations of the repulsive and convex interactions seems to be interesting by itself. Additional motivations for studying such perturbations come from surface physics (adsorbtion on crystal surfaces) and theories of correlated fermion systems (recent results on ground-state particle configurations of the one-dimensional spinless Falicov-Kimball model). As a first step we have studied a one-dimensional lattice gas whose two-body interactions are repulsive and strictly convex only from distance 2 on while its value at distance 1 is fixed near its value at infinity. We show that such a modification makes the ground-state particle configurations sensitive to the decay rat"
+   },
+   {
+    "id": "10.48550/arxiv.2211.12062",
+    "title": "NLS ground states on the half-line with point interactions",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We investigate the existence and the uniqueness of NLS ground states of fixed mass on the half-line in the presence of a point interaction at the origin. The nonlinearity is of power type, and the regime is either $L^2$-subcritical or $L^{2}$-critical, while the point interaction is either attractive or repulsive. In the $L^{2}$-subcritical case, we prove that ground states exist for every mass value if the interaction is attractive, while ground states exist only for sufficiently large masses if the interaction is repulsive. In the latter case, if the power is less or equal to four, ground states coincide with the only bound state. If instead, the power is greater than four, then there are values of the mass for which two bound states exist, and neither of the two is a ground state, and values of the mass for which two bound states exist, and one of them is a ground state. In the $L^{2}$-critical case, we prove that ground states exist for masses strictly below a critical mass value in the attractive case, while ground states never exist in the repulsive case. 17 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2503.11310",
+    "title": "1D fluids with repulsive nearest-neighbour interactions: Low-temperature anomalies",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "A limited number of 2D and 3D materials under a constant pressure contract in volume upon heating isobarically; this anomalous phenomenon is known as the negative thermal expansion (NTE). In this paper, the NTE anomaly is observed in 1D fluids of classical particles interacting pairwisely with two competing length scales: the hard-core diameter $a$ and the finite range $a'&gt;a$ of a soft repulsive potential component. If $a'\\le 2a$, the pair interactions reduce themselves to nearest neighbours which permits a closed-form solution of thermodynamics in the isothermal-isobaric ensemble characterized by temperature $T$ and pressure $p$. We focus on the equation of state (EoS) which relates the average distance between particles (reciprocal density) $l$ to $T$ and $p\\ge 0$. The EoS is expressible explicitly in terms of elementary or special functions for specific, already known and new, cases like the square shoulder, the linear and quadratic ramps as well as certain types of logarithmic interaction potentials. The emphasis is put on low-$T$ anomalies of the EoS. Firstly, the equidistant ground state as the function of the pressure can exhibit, at some ``compressibility'' pressures, a "
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0005230",
+    "title": "Exact Eigenstates for Repulsive Bosons in Two Dimensions",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "We consider a model of $N$ two-dimensional bosons in a harmonic potential with weak repulsive delta-function interactions. We show analytically that, for angular momentum $L\\le N$, the elementary symmetric polynomials of particle coordinates measured from the center of mass are exact eigenstates with energy $N(N-L/2-1)$. Extensive numerical analysis confirms that these are actually the ground states, but we are currently unable to prove this analytically. The special case $L=N$ can be thought of as the generalisation of the usual superfluid one-vortex state to Bose-Einstein condensates in a trap."
+   },
+   {
+    "id": "10.48550/arxiv.1110.2821",
+    "title": "One-dimensional multicomponent fermions with delta function interaction in strong and weak coupling limits: Two-component Fermi gas",
+    "published": "2011",
+    "publisher": "arXiv",
+    "abstract": "The Fredholm equations for one-dimensional two-component Fermions with repulsive and with attractive delta-function interactions are solved by an asymptotic expansion for A) strong repulsion, B) weak repulsion, C) weak attraction and D) strong attraction. Consequently, we obtain the first few terms of the expansion of ground state energy for the Fermi gas with polarization for these regimes. We also prove that the two sets of the Fredhom equations for weakly repulsive and attractive interactions are identical as long as the integration boundaries match each other between the two sides. Thus the asymptotic expansions of the energies of the repulsive and attractive Fermions are identical to all orders in this region. The identity of the asymptotic expansions may not mean that the energy analytically connects. 2 figures, 10 pages"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0503033",
+    "title": "Exact Analysis of Delta-Function Attractive Fermions and Repulsive Bosons in One-Dimension",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "The Gaudin integral equation for the ground state of a one-dimensional delta-function attractive spin-1/2 fermions is solved in the form of power series. The first few terms of the asymptotic expansions for both strong and weak coupling cases are calculated analytically. The physical quantities such as the ground state energy are expressed in terms of a single dimensionless parameter gamma =c/D, where c is the coupling constant and D is the number density. The results agree with those obtained from the perturbation calculations, which include the one in the classical electrostatics originally by Kirchhoff. In the strong coupling limit, the connection to the solutions of the Lieb-Liniger integral equation for the ground state of a one-dimensional delta-function repulsive bose gas is shown explicitly. 26 pages, 5 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2211.15591",
+    "title": "Threshold even solutions to the nonlinear Schrödinger equation with delta potential at high frequencies",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We consider the nonlinear Schrödinger equation with a repulsive Dirac delta potential in one dimensional Euclidean space. We classify the global dynamics of even solutions with the same action as the high-frequency ground state standing wave solutions."
+   },
+   {
+    "id": "10.48550/arxiv.1907.04574",
+    "title": "Bose-Einstein condensate confined in a 1D ring stirred with a rotating delta link",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider a Bose-Einstein condensate with repulsive interactions confined in a 1D ring where a Dirac delta is rotating at constant speed. The spectrum of stationary solutions in the delta comoving frame is analyzed in terms of the nonlinear coupling, delta velocity, and delta strength, which may take positive and negative values. It is organized into a set of energy levels conforming a multiple swallowtail structure in parameter space, consisting in bright solitons, gray and dark solitonic trains, and vortices. Analytical expressions in terms Jacobi elliptic functions are provided for the wave functions and chemical potentials. We compute the critical velocities and perform a Bogoliubov analysis for the ground state and first few excited levels, establishing possible adiabatic transitions between the stationary and stable solutions. A set of adiabatic cycles is proposed in which gray solitons and vortices of arbitrary quantized angular momenta are obtained from the ground state by setting and unsetting a rotating delta. 12 pages, 11 figures"
+   },
+   {
+    "id": "10.48550/arxiv.2101.06032",
+    "title": "The phases of the disordered Bose-Hubbard model with attractive interactions",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "We study the quantum ground state phases of the one-dimensional disordered Bose--Hubbard model with attractive interactions, realized by a chain of superconducting transmon qubits or cold atoms. We map the phase diagram using perturbation theory and exact diagonalization. Compared to the repulsive Bose--Hubbard model, the quantum ground state behavior is dramatically different. At strong disorder of the on-site energies, all the bosons localize into the vicinity of a single site, contrary to the Bose glass behavior of the repulsive model. At weak disorder, depending on hopping, the ground state is either superfluid or a W state, which is a multi-site and multi-particle entangled superposition of states where all the bosons occupy a single site. We show that the robustness of the W phase against disorder diminishes as the total number of bosons increases."
+   },
+   {
+    "id": "10.48550/arxiv.0707.1670",
+    "title": "n-Boson Energies at Finite Volume and Three-Boson Interactions",
+    "published": "2007",
+    "publisher": "arXiv",
+    "abstract": "We calculate the volume dependence of the ground-state energy of n identical bosons with short-range repulsive interactions in a periodic spatial volume of side L, up to and including terms of order 1/L^6. With this result, Lattice QCD calculations of the ground-state energies of three or more pions will allow for a systematic extraction of the three-pion interaction at this order in the volume expansion."
+   },
+   {
+    "id": "10.34657/16009",
+    "title": "Ground State of Bose Gases Interacting through Singular Potentials",
+    "published": "2023",
+    "publisher": "Oberwolfach : Mathematisches Forschungsinstitut Oberwolfach",
+    "abstract": "We consider a system of N bosons on the three-dimensional unit torus. The particles interact through repulsive pair interactions of the form N3β−1v(Nβx) for β∈(0,1). We prove the next order correction to Bogoliubov theory for the ground state and the ground state energy."
+   },
+   {
+    "id": "10.48550/arxiv.1402.5202",
+    "title": "Rigorous results concerning the Holstein--Hubbard model",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "The Holstein model has been widely accepted as a model comprising electrons interacting with phonons; analysis of this model's ground states was accomplished two decades ago. However, the results were obtained without completely taking repulsive Coulomb interactions into account. Recent progress has made it possible to treat such interactions rigorously; in this paper, we study the Holstein--Hubbard model with repulsive Coulomb interactions. The ground state properties of the model are investigated; in particular, the ground state of the Hamiltonian is proven to be unique for an even number of electrons on a bipartite connected lattice. In addition, we provide a rigorous upper bound on charge susceptibility. 42 pages, Title changed, Major improvements, to appear, Annales Henri Poincare"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/0011335",
+    "title": "Delocalization effects and charge reorganizations induced by repulsive interactions in strongly disordered chains",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "We study the delocalization effect of a short-range repulsive interaction on the ground state of a finite density of spinless fermions in strongly disordered one dimensional lattices. The density matrix renormalization group method is used to explore the charge density and the sensitivity of the ground state energy with respect to the boundary condition (the persistent current) for a wide range of parameters (carrier density, interaction and disorder). Analytical approaches are developed and allow to understand some mechanisms and limiting conditions. For weak interaction strength, one has a Fermi glass of Anderson localized states, while in the opposite limit of strong interaction, one has a correlated array of charges (Mott insulator). In the two cases, the system is strongly insulating and the ground state energy is essentially invariant under a twist of the boundary conditions. Reducing the interaction strength from large to intermediate values, the quantum melting of the solid array gives rise to a more homogeneous distribution of charges, and the ground state energy changes when the boundary conditions are twisted. In individual chains, this melting occurs by abrupt steps loc"
+   },
+   {
+    "id": "10.48550/arxiv.2609.11394",
+    "title": "Disordered ground states in one-dimensional exactly solvable fluids",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "One-dimensional fluids of classical hard-core particles of diameter $a$, interacting in pairs via a soft repulsive (monotonically decreasing) potential of finite range $φ(x)=\\varepsilon \\left[ (a'-x)/(a'-a)\\right]^{1/ν}$ $(a\\le x\\le a')$ with real positive parameters $\\varepsilon$ and $ν$, are studied in an isothermal-isobaric ensemble. If $a'\\le 2a$, the pairwise interactions are reduced to nearest-neighbour interactions, which allows for an exact solution of the thermal equilibrium. We focus on the $T\\to 0$ ground states, specifically on the equation of state for the mean distance between nearest neighbours $l_0$ and the pair correlation function $g_0(x)$. If $φ(x)$ is concave $(ν\\ge 1)$, there exists an ``incompressibility'' pressure $p_i=\\varepsilon/(a'-a)$ such that the ground state is an equidistant chain of particles with spacing $l_0=a'$ for $0p_i$. If $ν&gt;1$ (strict concavity), the ground state at $p=p_i$ is disordered with $l_0=\\left[ νa +(ν-1)a'\\right]/(2ν-1)$ and $g_0(x)$ being a superposition of weighted Dirac delta functions over discrete positions. If $ν=1$ (linear ramp), the ground state at $p=p_i$ is disordered with $l_0=(a+a')/2$ and the continuous $g_0(x)$ is a"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/9708035",
+    "title": "Bound states in a nonlinear Kronig-Penney model",
+    "published": "1997",
+    "publisher": "arXiv",
+    "abstract": "We study the bound states of a Kronig Penney potential for a nonlinear one-dimensional Schroedinger equation. This potential consists of a large, but not necessarily infinite, number of equidistant delta-function wells. We show that the ground state can be highly degenerate. Under certain conditions furthermore, even the bound state that would normally be the highest can have almost the same energy as the ground state. This holds for simple periodic potentials as well. TeX file, figures available as postscript files upon request"
+   }
+  ],
+  "datacite:equally spaced delta barriers ring arbitrary coupling strength": [
+   {
+    "id": "10.48550/arxiv.1907.06103",
+    "title": "Sums of powers over equally spaced Fibonacci numbers",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "Recent results about sums of cubes of Fibonacci numbers [Frontczak, 2018] are extended to arbitrary powers."
+   },
+   {
+    "id": "10.48550/arxiv.2609.14007",
+    "title": "Finite-Mask Gaussian-Process Reconstruction on a Periodic Sensor Ring: Mask-Geometry Dependence, Fourier-Mode Coupling, and Posterior Trace",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We analyze how an arbitrary observation mask on a finite periodic ring of equally spaced sensors affects the posterior covariance, Fourier-mode coupling, and normalized posterior trace in Gaussian-process reconstruction. Under a rotationally stationary prior and homogeneous independent measurement noise, complete observation gives independent scalar posterior formulas for the Fourier modes. For an arbitrary mask, however, the matrix $Q_M=F D_MF^\\ast$ is generally non-diagonal; its off-diagonal entries are finite Fourier components of the realized mask and couple modes in the posterior precision. Consequently, masks with the same unavailable-channel fraction can have different normalized posterior traces because their geometries differ. A dimensionless 64-channel synthetic benchmark illustrates this finite-matrix effect. A circumferential array of equally spaced wall-mounted microphones at a fixed axial station of a circular fan or compressor duct provides one concrete mechanical-engineering interpretation: failed, saturated, corrupted, or dropped-out channels form the observation mask. The analysis is a finite-dimensional reference calculation under the stated rotational-stationari"
+   },
+   {
+    "id": "10.48550/arxiv.2503.23134",
+    "title": "A Novel Transfer Matrix Framework for Multiple Dirac Delta Potentials",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We present an analytical framework for studying quantum tunneling through multiple Dirac delta potential barriers in one dimension. Using the transfer matrix method, we derive a closed-form expression for the total transfer matrix of a system composed of $N$ equally spaced delta barriers. In a systematic manner, a compact expression is obtained for the first element of the transfer matrix, based on triangular numbers. This, in turn, allows us to compute the transmission coefficient exactly as a function of the number of barriers. The proposed method successfully reproduces well-known results for one and two barriers and efficiently captures complex interference effects for larger values of $N$, such as $N=4$. 9 Pages, 5 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1607.01510",
+    "title": "Perturbation Theory for Arbitrary Coupling Strength ?",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "We present a \\emph{new} formulation of perturbation theory for quantum systems, designated here as: `mean field perturbation theory'(MFPT), which is free from power-series-expansion in any physical parameter, including the coupling strength. Its application is thereby extended to deal with interactions of \\textit{arbitrary} strength and to compute system-properties having non-analytic dependence on the coupling, thus overcoming the primary limitations of the `standard formulation of perturbation theory' ( SFPT). MFPT is defined by developing perturbation about a chosen input Hamiltonian, which is exactly solvable but which acquires the non-linearity and the analytic structure~(in the coupling-strength)~of the original interaction through a self-consistent, feedback mechanism. We demonstrate Borel-summability of MFPT for the case of the quartic- and sextic-anharmonic oscillators and the quartic double-well oscillator (QDWO) by obtaining uniformly accurate results for the ground state of the above systems for arbitrary physical values of the coupling strength. The results obtained for the QDWO may be of particular significance since `renormalon'-free, unambiguous results are achieved"
+   },
+   {
+    "id": "10.48550/arxiv.0806.3681",
+    "title": "On the d-dimensional Quasi-Equally Spaced Sampling",
+    "published": "2008",
+    "publisher": "arXiv",
+    "abstract": "We study a class of random matrices that appear in several communication and signal processing applications, and whose asymptotic eigenvalue distribution is closely related to the reconstruction error of an irregularly sampled bandlimited signal. We focus on the case where the random variables characterizing these matrices are d-dimensional vectors, independent, and quasi-equally spaced, i.e., they have an arbitrary distribution and their averages are vertices of a d-dimensional grid. Although a closed form expression of the eigenvalue distribution is still unknown, under these conditions we are able (i) to derive the distribution moments as the matrix size grows to infinity, while its aspect ratio is kept constant, and (ii) to show that the eigenvalue distribution tends to the Marcenko-Pastur law as d-&gt;infinity. These results can find application in several fields, as an example we show how they can be used for the estimation of the mean square error provided by linear reconstruction techniques. submitted to IEEE Transactions on Signal Processing"
+   },
+   {
+    "id": "10.57760/sciencedb.j00186.00359",
+    "title": "Difference between neutron and proton effective masses as a function of the baryon density.",
+    "published": "2023",
+    "publisher": "Science Data Bank",
+    "abstract": "In the nonlinear relativistic mean field model, the isospin splitting of the effective nucleon mass is primarily determined by the coupling strength of the $\\delta$ meson. The large coupling strength of the $\\delta$ meson results in large isospin splitting of the effective nucleon mass. When the coupling strength of the $\\delta$ meson is zero (set1), there is no isospin splitting of the effective nucleon mass. In the nonlinear relativistic mean field model, the isospin splitting of the effective nucleon mass is primarily determined by the coupling strength of the $\\delta$ meson. The large coupling strength of the $\\delta$ meson results in large isospin splitting of the effective nucleon mass. When the coupling strength of the $\\delta$ meson is zero (set1), there is no isospin splitting of the effective nucleon mass."
+   },
+   {
+    "id": "10.48550/arxiv.1002.0911",
+    "title": "Area spectra versus entropy spectra in black holes in topologically massive gravity",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "We consider the area and entropy spectra of black holes in topologically massive gravity with gravitational Chern-Simons term. The examples we consider are the BTZ black hole and the warped AdS black hole. For the non-rotating BTZ black hole, the area and entropy spectra are equally spaced and independent of the coupling constant $\\v$ of the Chern-Simons term. For the rotating BTZ black hole case, the spectra of the inner and outer horizon areas are not equally spaced in general and dependent of the coupling constant $\\v$. However the entropy spectrum is equally spaced and independent of the coupling constant $\\v$. For the warped AdS black holes for $\\v &gt;1$ by using the quasinormal modes obtained without imposing the boundary condition at radial infinity we find again that the entropy spectrum is equally spaced and independent of the coupling constant $\\v$, while the spectra of the inner and outer horizon areas are not equally spaced and dependent of the coupling constant $\\v$. Our result implies that the entropy spectrum has a universal behavior regardless of the presence of the gravitational Chern-Simons term, and therefore it implies that the entropy is more `fundamental' tha"
+   },
+   {
+    "id": "10.48550/arxiv.1907.04574",
+    "title": "Bose-Einstein condensate confined in a 1D ring stirred with a rotating delta link",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider a Bose-Einstein condensate with repulsive interactions confined in a 1D ring where a Dirac delta is rotating at constant speed. The spectrum of stationary solutions in the delta comoving frame is analyzed in terms of the nonlinear coupling, delta velocity, and delta strength, which may take positive and negative values. It is organized into a set of energy levels conforming a multiple swallowtail structure in parameter space, consisting in bright solitons, gray and dark solitonic trains, and vortices. Analytical expressions in terms Jacobi elliptic functions are provided for the wave functions and chemical potentials. We compute the critical velocities and perform a Bogoliubov analysis for the ground state and first few excited levels, establishing possible adiabatic transitions between the stationary and stable solutions. A set of adiabatic cycles is proposed in which gray solitons and vortices of arbitrary quantized angular momenta are obtained from the ground state by setting and unsetting a rotating delta. 12 pages, 11 figures"
+   },
+   {
+    "id": "10.48550/arxiv.1406.0819",
+    "title": "The Hegselmann-Krause dynamics for equally spaced agents",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We consider the Hegselmann-Krause bounded confidence dynamics for n equally spaced opinions on the real line, with gaps equal to the confidence bound r, which we take to be 1. We prove rigorous results on the evolution of this configuration, which confirm hypotheses previously made based on simulations for small values of n. Namely, for every n, the system evolves as follows: after every 5 time steps, a group of 3 agents become disconnected at either end and collapse to a cluster at the subsequent step. This continues until there are fewer than 6 agents left in the middle, and these finally collapse to a cluster, if n is not a multiple of 6. In particular, the final configuration consists of 2*[n/6] clusters of size 3, plus one cluster in the middle of size n (mod 6), if n is not a multiple of 6, and the number of time steps before freezing is 5n/6 + O(1). We also consider the dynamics for arbitrary, but constant, inter-agent spacings d \\in [0, 1] and present three main findings. Firstly we prove that the evolution is periodic also at some other, but not all, values of d, and present numerical evidence that for all d something \"close\" to periodicity nevertheless holds. Secondly, we"
+   },
+   {
+    "id": "10.48550/arxiv.hep-th/9611086",
+    "title": "Potentials with Two Shifted Sets of Equally Spaced Eigenvalues and Their Calogero Spectrum",
+    "published": "1996",
+    "publisher": "arXiv",
+    "abstract": "Motivated by the concept of shape invariance in supersymmetric quantum mechanics, we obtain potentials whose spectrum consists of two shifted sets of equally spaced energy levels. These potentials are similar to the Calogero-Sutherland model except the singular term $αx^{-2}$ always falls in the transition region $-1/4 &lt; α&lt; 3/4$ and there is a delta-function singularity at x=0. Latex, 12 pages, Figures available from Authors, To appear in Physics Letters A. Please send requests for figures to agangop@luc.edu or asim@uic.edu"
+   },
+   {
+    "id": "10.48550/arxiv.2110.11730",
+    "title": "Equally Spaced Quantum States in van der Waals Epitaxy-Grown Nanoislands",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "Pursuing the confinement of linearly dispersive relativistic fermions is of interest in both fundamental physics and potential applications. Here, we report strong STM evidence for the equally spaced, strikingly sharp, and densely distributed quantum well states (QWSs) near Fermi energy in Pb(111) nanoislands, van-der-Waals epitaxially grown on graphitized 6H-SiC(0001). The observations can be explained as the quantized energies of confined linearly dispersive [111] electrons, which essentially 'simulate' the out-of-plane relativistic quasiparticles. The equally spaced QWSs with an origin of confined relativistic electrons are supported by phenomenological simulations and Fabry-Perot fittings based on the relativistic fermions. First-principles calculations further reveal that the spin-orbit coupling strengthens the relativistic nature of electrons near Fermi energy. Our finding uncovers the unique equally spaced quantum states in electronic systems beyond Landau levels, and may inspire future studies on confined relativistic quasiparticles in flourishing topological materials and applications in structurally simpler quantum cascade laser."
+   },
+   {
+    "id": "10.48550/arxiv.0901.3265",
+    "title": "Quantum Mechanics of Successive Measurements with Arbitrary Meter Coupling",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We study successive measurements of two observables using von Neumann's measurement model. The two-pointer correlation for arbitrary coupling strength allows retrieving the initial system state. We recover Luders rule, the Wigner formula and the Kirkwood-Dirac distribution in the appropriate limits of the coupling strength."
+   },
+   {
+    "id": "10.48550/arxiv.1707.06181",
+    "title": "Exact Bloch oscillations in optical waveguide arrays with arbitrary long-range coupling",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "We find the exact Bloch oscillations in zigzag arrays of curved optical waveguides under the influence of arbitrary long-range coupling. The curvature induces a linear transverse potential gradient in the equations of the light evolution. In the case of arrays with second-order coupling, steady states can be obtained as linear combinations of Bessel functions of integer index. The corresponding eigenvalues are equally spaced and form the well-known Wannier-Stark ladder, the spacing being independent of the second-order coupling. We also solve exactly the wave packet dynamics and compare it with experimental results. Accordingly we find that a broad optical pulse performs Bloch oscillations. Frequency doubling of the fundamental Bloch frequency sets up at finite values of the second-order coupling. On the contrary when a single waveguide is initially excited, a breathing mode is activated with no signature of Bloch oscillations. We present a generalization of our results to waveguide arrays subject to long-range coupling. In the general case the centroid of the wave packet shows the occurrence of multiples of the Bloch frequency up to the order of the interaction. Accepted in Journa"
+   },
+   {
+    "id": "10.48550/arxiv.cond-mat/9701048",
+    "title": "Phase and periodicity of Aharonov-Bohm oscillations: effect of channel mixing",
+    "published": "1997",
+    "publisher": "arXiv",
+    "abstract": "We take a negative delta function impurity in one arm of a quasi one dimensional Aharonov-Bohm ring and demonstrate abrupt phase changes across a quasi bound state of the negative delta function potential. We give a new mechanism for conductance oscillations with the strength of the negative delta potential. We also show that coupling to evanescent modes can result in a $hc/2e$ flux periodicity at certain energies. These observations were made in a recent ingenious experiment by D. Mailly et al [1]. 3 figures attached (post script). revtex file"
+   },
+   {
+    "id": "10.5281/zenodo.10776580",
+    "title": "Sums of Powers Over Equally Spaced Fibonacci Numbers",
+    "published": "2020",
+    "publisher": "Zenodo",
+    "abstract": "See the abstract in the attached pdf."
+   },
+   {
+    "id": "10.3929/ethz-a-004284079",
+    "title": "Multiquadric Pre-Wavelets on Non-Equally Spaced Centres",
+    "published": "1994",
+    "publisher": "ETH Zurich",
+    "abstract": "SAM Research Report, 1994-06"
+   },
+   {
+    "id": "10.5281/zenodo.22795721",
+    "title": "Selberg–Residue Analysis of the Equally Spaced Richardson–Gaudin Pairing Model",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Authorship, provenance, and verification. The scientific problem, original method, and research direction belong to W. V. Pogosov. This project builds on his published and unpublished work developed before the involvement of an advanced large language model (LLM). During the subsequent LLM-assisted phase, the LLM produced detailed derivations, calculations, and verification programs through an extended collaboration with the author. The author has not exhaustively verified every calculation and proof. The research developed through many iterations and branching lines of enquiry over a substantial period of time. The author posed and refined questions, assessed proposed directions, and guided the revision, rejection, and combination of intermediate approaches; the LLM supplied calculations and arguments that prompted further questions and revisions. The resulting manuscript is a record of this reciprocal, sustained research process. The manuscript develops a Selberg–residue approach to the equally spaced Richardson–Gaudin pairing model. Meromorphic contour periods are reduced to finite determinant expressions. Complementary kernels and sign-corrected minor expansions organize ground"
+   },
+   {
+    "id": "10.26153/tsw/1830",
+    "title": "Device with quantum dot layer spaced from delta doped layer",
+    "published": "2007",
+    "publisher": "United States Patent and Trademark Office",
+    "abstract": "A method of forming a semiconductor device includes the following steps: providing a plurality of semiconductor layers; providing means for coupling signals to and/or from layers of the device; providing a layer of quantum dots disposed between adjacent layers of the device; and providing an auxiliary layer disposed in one of the adjacent layers, and spaced from the layer of quantum dots, the auxiliary layer being operative to communicate carriers with the layer of quantum dots."
+   },
+   {
+    "id": "10.48550/arxiv.1705.04640",
+    "title": "Equally spaced collinear points in Euclidean Ramsey theory",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "It is proved that for $k\\geq 4$, if the points of $k$-dimensional Euclidean space are coloured in red and blue, then there are either two red points distance one apart or $k+3$ blue collinear points with distance one between any two consecutive points. This result is new for $4\\leq k\\leq 10$."
+   },
+   {
+    "id": "10.48550/arxiv.2004.13727",
+    "title": "Eta-Pairing in Hubbard Models: From Spectrum Generating Algebras to Quantum Many-Body Scars",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We revisit the $η$-pairing states in Hubbard models and explore their connections to quantum many-body scars to discover a universal scars mechanism. $η$-pairing occurs due to an algebraic structure known as a Spectrum Generating Algebra (SGA), giving rise to equally spaced towers of eigenstates in the spectrum. We generalize the original $η$-pairing construction and show that several Hubbard-like models on arbitrary graphs exhibit SGAs, including ones with disorder and spin-orbit coupling. We further define a Restricted Spectrum Generating Algebra (RSGA) and give examples of perturbations to the Hubbard-like models that preserve an equally spaced tower of the original model as eigenstates. The states of the surviving tower exhibit a sub-thermal entanglement entropy, and we analytically obtain parameter regimes for which they lie in the bulk of the spectrum, showing that they are exact quantum many-body scars. The RSGA framework also explains the equally spaced towers of eigenstates in several well-known models of quantum scars, including the AKLT model. 13 pages v2: typos corrected, references added"
+   }
+  ],
+  "datacite:Kronig Penney ring barrier spacing lowest eigenvalue": [
+   {
+    "id": "10.48550/arxiv.1409.3453",
+    "title": "A continuum limit for the Kronig-Penney model",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We investigate the transmission properties of a quantum one-dimensional periodic system of fixed length $L$, with $N$ barriers of constant height $V$ and width $λ$, and $N$ wells of width $δ$. In particular, we study the behaviour of the transmission coefficient in the limit $N\\to \\infty$, with $L$ fixed. This is achieved by letting $δ$ and $λ$ both scale as $1/N$, in such a way that their ratio $γ= λ/δ$ is a fixed parameter characterizing the model. In this continuum limit the multi-barrier system behaves as it were constituted by a unique barrier of constant height $E_o=(γV)/(1+γ)$. The analysis of the dispersion relation of the model shows the presence of forbidden energy bands at any finite $N$."
+   },
+   {
+    "id": "10.48550/arxiv.2410.23673",
+    "title": "One-dimension Periodic Potentials in Schrödinger Equation Solved by the Finite Difference Method",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "The one-dimensional Kronig-Penney potential in the Schrödinger equation, a standard periodic potential in quantum mechanics textbooks known for generating band structures, is solved by using the finite difference method with periodic boundary conditions. This method significantly improves the eigenvalue accuracy compared to existing approaches such as the filter method. The effects of the width and height of the Kronig-Penney potential on the eigenvalues and wave functions are then analyzed. As the potential height increases, the variation of eigenvalues with the wave vector slows down. Additionally, for higher-order band structures, the magnitude of the eigenvalue significantly decreases with increasing potential width. Finally, the Dirac comb potential, a periodic $δ$ potential, is examined using the present framework. This potential corresponds to the Kronig-Penney potential's width and height approaching zero and infinity, respectively. The numerical results obtained by the finite difference method for the Dirac comb potential are also perfectly consistent with the analytical solution. 17 pages, 11 figures, 2 tables, accepted by European Journal of Physics"
+   },
+   {
+    "id": "10.4231/d37s7ht1b",
+    "title": "ElectroMat",
+    "published": "2014",
+    "publisher": "nanoHUB",
+    "abstract": "Kronig-Penney Potential"
+   },
+   {
+    "id": "10.4231/d3r785n7c",
+    "title": "Quantum Bound State",
+    "published": "2007",
+    "publisher": "nanoHUB",
+    "abstract": "Kronig-Penney Potential"
+   },
+   {
+    "id": "10.48550/arxiv.1006.3748",
+    "title": "Dirac-Kronig-Penney model for strain-engineered graphene",
+    "published": "2010",
+    "publisher": "arXiv",
+    "abstract": "Motivated by recent proposals on strain-engineering of graphene electronic circuits we calculate conductivity, shot-noise and the density of states in periodically deformed graphene. We provide the solution to the Dirac-Kronig-Penney model, which describes the phase-coherent transport in clean monolayer samples with an one-dimensional modulation of the strain and the electrostatic potentials. We compare the exact results to a qualitative band-structure analysis. We find that periodic strains induce large pseudo-gaps and suppress charge transport in the direction of strain modulation. The strain-induced minima in the gate-voltage dependence of the conductivity characterize the quality of graphene superstructures. The effect is especially strong if the variation of inter-atomic distance exceeds the value a^2/l, where a is the lattice spacing of free graphene and l is the period of the superlattice. A similar effect induced by a periodic electrostatic potential is weakened due to Klein tunnelling. 11 pages, 8 figures"
+   },
+   {
+    "id": "10.4231/d3td9n87z",
+    "title": "ElectroMat",
+    "published": "2014",
+    "publisher": "nanoHUB",
+    "abstract": "Kronig-Penney Potential"
+   },
+   {
+    "id": "10.5281/zenodo.5879333",
+    "title": "El modelo de energía potencial de Kronig-Penney",
+    "published": "2022",
+    "publisher": "Zenodo",
+    "abstract": "Breve explicación del modelo de energía potencial de Kronig-Penney."
+   },
+   {
+    "id": "10.48550/arxiv.1912.07164",
+    "title": "One-dimensional Kronig-Penney superlattices at the LaAlO$_3$/SrTiO$_3$ interface",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "The paradigm of electrons interacting with a periodic lattice potential is central to solid-state physics. Semiconductor heterostructures and ultracold neutral atomic lattices capture many of the essential properties of 1D electronic systems. However, fully one-dimensional superlattices are highly challenging to fabricate in the solid state due to the inherently small length scales involved. Conductive atomic-force microscope (c-AFM) lithography has recently been demonstrated to create ballistic few-mode electron waveguides with highly quantized conductance and strongly attractive electron-electron interactions. Here we show that artificial Kronig-Penney-like superlattice potentials can be imposed on such waveguides, introducing a new superlattice spacing that can be made comparable to the mean separation between electrons. The imposed superlattice potential \"fractures\" the electronic subbands into a manifold of new subbands with magnetically-tunable fractional conductance (in units of $e^2/h$). The lowest $G=2e^2/h$ plateau, associated with ballistic transport of spin-singlet electron pairs, is stable against de-pairing up to the highest magnetic fields explored ($|B|=16$ T). A 1D"
+   },
+   {
+    "id": "10.60893/figshare.ajp.32226462",
+    "title": "Python code for the Kronig-Penney Model",
+    "published": "2026",
+    "publisher": "AIP Publishing",
+    "abstract": "Python code for the Kronig-Penney model provided in .txt format."
+   },
+   {
+    "id": "10.21981/n9xv-7q05",
+    "title": "Periodic Potential Lab - Kronig Penney Model - New Interactive Version",
+    "published": "2023",
+    "publisher": "nanoHUB",
+    "abstract": "Periodic Potential Lab - Kronig Penney Model - Interactively explore bandstructure and wavefunctions with different potentials"
+   },
+   {
+    "id": "10.60893/figshare.ajp.32226462.v1",
+    "title": "Python code for the Kronig-Penney Model",
+    "published": "2026",
+    "publisher": "AIP Publishing",
+    "abstract": "Python code for the Kronig-Penney model provided in .txt format."
+   },
+   {
+    "id": "10.21981/tt2y-a185",
+    "title": "Periodic Potential Lab - Kronig Penney Model - New Interactive Version",
+    "published": "2019",
+    "publisher": "nanoHUB",
+    "abstract": "Periodic Potential Lab - Kronig Penney Model - Interactively explore bandstructure and wavefunctions with different potentials"
+   },
+   {
+    "id": "10.21981/96wv-5m37",
+    "title": "Periodic Potential Lab - Kronig Penney Model",
+    "published": "2019",
+    "publisher": "nanoHUB",
+    "abstract": "Periodic Potential Lab - Kronig Penney Model - Interactively explore bandstructure and wavefunctions with different potentials"
+   },
+   {
+    "id": "10.21981/rdeb-5j97",
+    "title": "Periodic Potential Lab - Kronig Penney Model - New Interactive Version",
+    "published": "2022",
+    "publisher": "nanoHUB",
+    "abstract": "Periodic Potential Lab - Kronig Penney Model - Interactively explore bandstructure and wavefunctions with different potentials"
+   },
+   {
+    "id": "10.5281/zenodo.5879334",
+    "title": "El modelo de energía potencial de Kronig-Penney",
+    "published": "2022",
+    "publisher": "Zenodo",
+    "abstract": "Breve explicación del modelo de energía potencial de Kronig-Penney."
+   },
+   {
+    "id": "10.48550/arxiv.quant-ph/0204053",
+    "title": "On the Influence of the Unit Cell Type on the Wave Function in One-Dimensional Kronig-Penney Models",
+    "published": "2002",
+    "publisher": "arXiv",
+    "abstract": "We study the influence of the different choice of unit cells on the Bloch solutions of Schrçdinger equation for one-dimensional periodic Kronig- Penney models with rectangular potential barriers or potential wells and partially constant effectiv mass. We obtain generalized Kronig-Penney relations for bulk states and exact expressions for the corresponding periodic parts of the Bloch wave functions for the two possible choices of the matching conditions in an unit cell. We show also that our analitic expressions reduce to the well known expressions for the Kronig-Penney relations and Bloch waves under constant effective mass and appropriate matching conditions. LaTex file, 9 pages, 4 figures (eps)"
+   },
+   {
+    "id": "10.7910/dvn/8ij4qd",
+    "title": "Replication Data for: One-dimensional Kronig-Penney superlattices at the LAOSTO interface",
+    "published": "2021",
+    "publisher": "Harvard Dataverse",
+    "abstract": "Data published in \"One-dimensional Kronig-Penney superlattices at the LAOSTO interface\""
+   },
+   {
+    "id": "10.21981/mtt5-v080",
+    "title": "Periodic Potential Lab - Kronig Penney Model - New Interactive Version",
+    "published": "2022",
+    "publisher": "nanoHUB",
+    "abstract": "Periodic Potential Lab - Kronig Penney Model - Interactively explore bandstructure and wavefunctions with different potentials"
+   },
+   {
+    "id": "10.48550/arxiv.1607.07338",
+    "title": "Nano-Scale `Dark State' Optical Potentials for Cold Atoms",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "We discuss generation of subwavelength optical barriers on the scale of tens of nanometers, as conservative optical potentials for cold atoms. These arise from non-adiabatic corrections to Born-Oppenheimer potentials from dressed `dark states' in atomic $Λ$-configurations. We illustrate the concepts with a double layer potential for atoms obtained from inserting an optical subwavelength barrier into a well generated by an off-resonant optical lattice, and discuss bound states of pairs of atoms interacting via magnetic dipolar interactions. The subwavelength optical barriers represent an optical `Kronig-Penney' potential. We present a detailed study of the bandstructure in optical `Kronig-Penney' potentials, including decoherence from spontaneous emission and atom loss to open `bright' channels. 13 pages, 9 figures, to appear in Physical Review Letters"
+   },
+   {
+    "id": "10.48550/arxiv.2006.00580",
+    "title": "Analytically solvable quasi-one-dimensional Kronig-Penney model",
+    "published": "2020",
+    "publisher": "arXiv",
+    "abstract": "We generalize the textbook Kronig-Penney model to realistic conditions for a quantum-particle moving in the quasi-one-dimensional (quasi-1D) waveguide, where motion in the transverse direction is confined by a harmonic trapping potential. Along the waveguide, the particle scatters on an infinite array of regularized delta potentials. Our starting point is the Lippmann-Schwinger equation, which for quasi-1D geometry can be solved exactly, based on the analytical formula for the quasi-1D Green's function. We study the properties of eigen-energies as a function of particle quasi-momentum, which form band structure, as in standard Kronig-Penney model. We test our model by comparing it to the numerical calculations for an atom scattering on an infinite chain of ions in quasi-1D geometry. The agreement is fairly good and can be further improved by introducing energy-dependent scattering length in the regularized delta potential. The energy spectrum exhibits the presence of multiple overlapping bands resulting from excitations in the transverse direction. At large lattice constants, our model reduces to standard Kronig-Penney result with one-dimensional coupling constant for quasi-1D scat"
+   }
+  ],
+  "datacite:metric cycle delta couplings first eigenvalue maximization": [
+   {
+    "id": "10.48550/arxiv.2506.05681",
+    "title": "First-eigenvalue maximization and inflation of maps",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "Given a compact manifold equipped with a volume element and a Riemannian metric, we formulate and study a dual pair of optimization problems: one concerning smooth maps from the manifold into the Hilbert space $l^2$ and the other concerning the smallest positive eigenvalue of the Bakry-Emery Laplacian. We present examples of manifolds for which these problems can be solved explicitly. We also prove a Nadirashvili-type theorem. 24 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2601.04050",
+    "title": "Planarity criteria for metric graphs",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "The Colin de Verdière parameter is a number assigned to discrete graphs which equals the maximal multiplicity of the second eigenvalue of a certain family of Laplacian matrices related to the graph. In this paper it is shown that the Colin de Verdière parameter can be obtained in the setting of metric graphs by looking at the maximal multiplicity of the second eigenvalue for Laplacians on metric graphs with delta couplings at the vertices. Two different families of Laplacians, as well as a family of Schrödinger operators, all leading to the Colin de Verdière number are presented."
+   },
+   {
+    "id": "10.5281/zenodo.24801192",
+    "title": "A Sharp Kohler–Jobin Inequality for Metric Graphs with Distributed Absorption",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We determine the sharp lower bound on the first eigenvalue times the two-thirds power of torsional rigidity for finite connected metric graphs of length L with nonnegative absorption of mass A. With a=AL, the bound is z²(1/3+1/a)^(2/3), where 0<z<π/2 and z tan z=a. An interval with all absorption at one endpoint is the unique minimizer. Uniform absorption maximizes the product on every graph, and we bound its deficit by a discrepancy measured in the Dirichlet energy norm. On the unit interval with at most m absorbing sites, equal masses at the midpoints of m equal subintervals uniquely minimize torsion. The maximum product has relative deficit a/(36m²)+O_a(m^(−4)) from the uniform value. At prescribed torsion we also give the exact one-site eigenvalue infimum and a two-site counterexample to the same formula. The main theorem settles the fixed-length, fixed-strength form of the open direction on Kohler–Jobin inequalities with delta couplings that Özcan and Täufer describe in Section 8.3 of their article on torsional rigidity with delta-vertex conditions."
+   },
+   {
+    "id": "10.48550/arxiv.2308.07875",
+    "title": "Dirac Eigenvalue Optimisation and Harmonic Maps to Complex Projective Spaces",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "Consider a Dirac operator on an oriented compact surface endowed with a Riemannian metric and spin structure. Provided the area and the conformal class are fixed, how small can the $k$-th positive Dirac eigenvalue be? This problem mirrors the maximization problem for the eigenvalues of the Laplacian, which is related to the study of harmonic maps into spheres. We uncover the connection between the critical metrics for Dirac eigenvalues and harmonic maps into complex projective spaces. Using this approach we show that for many conformal classes on a torus the first nonzero Dirac eigenvalue is minimised by the flat metric. We also present a new geometric proof of Bär's theorem stating that the first nonzero Dirac eigenvalue on the sphere is minimised by the standard round metric. 34 pages"
+   },
+   {
+    "id": "10.5281/zenodo.24663480",
+    "title": "A Sharp Kohler–Jobin Inequality for Metric Graphs with Distributed Absorption",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "We determine the sharp lower bound on the first eigenvalue times the two-thirds power of torsional rigidity for finite connected metric graphs of length L with nonnegative absorption of mass A. With a=AL, the bound is z²(1/3+1/a)^(2/3), where 0<z<π/2 and z tan z=a. An interval with all absorption at one endpoint is the unique minimizer. Uniform absorption maximizes the product on every graph, and we bound its deficit by a discrepancy measured in the Dirichlet energy norm. On the unit interval with at most m absorbing sites, equal masses at the midpoints of m equal subintervals uniquely minimize torsion. The maximum product has relative deficit a/(36m²)+O_a(m^(−4)) from the uniform value. At prescribed torsion we also give the exact one-site eigenvalue infimum and a two-site counterexample to the same formula. The main theorem settles the fixed-length, fixed-strength form of the open direction on Kohler–Jobin inequalities with delta couplings that Özcan and Täufer describe in Section 8.3 of their article on torsional rigidity with delta-vertex conditions."
+   },
+   {
+    "id": "10.4230/lipics.approx-random.2014.105",
+    "title": "Guruswami-Sinop Rounding without Higher Level Lasserre",
+    "published": "2014",
+    "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+    "abstract": "Guruswami and Sinop give a O(1/delta) approximation guarantee for the non-uniform Sparsest Cut problem by solving O(r)-level Lasserre semidefinite constraints, provided that the generalized eigenvalues of the Laplacians of the cost and demand graphs satisfy a certain spectral condition, namely, the (r+1)-th generalized eigenvalue is at least OPT/(1-delta). Their key idea is a rounding technique that first maps a vector-valued solution to [0,1] using appropriately scaled projections onto Lasserre vectors. In this paper, we show that similar projections and analysis can be obtained using only l_2^2 triangle inequality constraints. This results in a O(r/delta^2) approximation guarantee for the non-uniform Sparsest Cut problem by adding only l_2^2 triangle inequality constraints to the usual semidefinite program, provided that the same spectral condition, the (r+1)-th generalized eigenvalue is at least OPT/(1-delta), holds. LIPIcs, Vol. 28, Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques (APPROX/RANDOM 2014), pages 105-114"
+   },
+   {
+    "id": "10.14288/1.0220826",
+    "title": "Maximization of the first eigenvalue with an obstacle",
+    "published": "2015",
+    "publisher": "Banff International Research Station for Mathematical Innovation and Discovery",
+    "abstract": ""
+   },
+   {
+    "id": "10.5281/zenodo.24803438",
+    "title": "Sharp edge and degree bounds at the first Dirichlet resonance of equilateral trees",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Sharp edge and degree bounds at the first Dirichlet resonance of equilateral trees How quickly can the normalized eigenvalue ratio at the first Dirichlet resonance approach 4 when a tree has only finitely many edges? Which trees maximize the same ratio under a fixed degree cap? Consider a finite connected metric tree with no degree-two vertices, all actual edges of a common length \\(\\ell>0\\), Dirichlet conditions at all leaves, and standard Kirchhoff conditions at its \\(I\\ge1\\) interior vertices. Number the positive Laplacian eigenvalues with multiplicity and set \\[R=\\frac{I^2\\lambda_{I+1}}{(I+1)^2\\lambda_I}.\\] The first resonance is the edge Dirichlet frequency \\(\\pi/\\ell\\). Exactly \\(I\\) frequencies lie strictly below it, counting multiplicity, and its multiplicity is \\(E-I\\), where \\(E\\) is the actual edge count. For the tree \\(T\\) induced by the interior vertices, let \\(A_T\\) be its adjacency matrix, let \\(D=\\operatorname{diag}(d_v)\\) record the full degrees including leaf edges, and set \\(r=\\rho(D^{-1/2}A_TD^{-1/2})\\). The two optimization problems use the exact relation \\[R=4\\left(\\frac{I}{I+1}\\right)^2\\left(1+\\frac{2}{\\pi}\\arcsin r\\right)^{-2}.\\] Edge budget. As the integer "
+   },
+   {
+    "id": "10.5281/zenodo.24803437",
+    "title": "Sharp edge and degree bounds at the first Dirichlet resonance of equilateral trees",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "Sharp edge and degree bounds at the first Dirichlet resonance of equilateral trees How quickly can the normalized eigenvalue ratio at the first Dirichlet resonance approach 4 when a tree has only finitely many edges? Which trees maximize the same ratio under a fixed degree cap? Consider a finite connected metric tree with no degree-two vertices, all actual edges of a common length \\(\\ell>0\\), Dirichlet conditions at all leaves, and standard Kirchhoff conditions at its \\(I\\ge1\\) interior vertices. Number the positive Laplacian eigenvalues with multiplicity and set \\[R=\\frac{I^2\\lambda_{I+1}}{(I+1)^2\\lambda_I}.\\] The first resonance is the edge Dirichlet frequency \\(\\pi/\\ell\\). Exactly \\(I\\) frequencies lie strictly below it, counting multiplicity, and its multiplicity is \\(E-I\\), where \\(E\\) is the actual edge count. For the tree \\(T\\) induced by the interior vertices, let \\(A_T\\) be its adjacency matrix, let \\(D=\\operatorname{diag}(d_v)\\) record the full degrees including leaf edges, and set \\(r=\\rho(D^{-1/2}A_TD^{-1/2})\\). The two optimization problems use the exact relation \\[R=4\\left(\\frac{I}{I+1}\\right)^2\\left(1+\\frac{2}{\\pi}\\arcsin r\\right)^{-2}.\\] Edge budget. As the integer "
+   },
+   {
+    "id": "10.48550/arxiv.2412.02179",
+    "title": "Maximization of the first Laplace eigenvalue of a finite graph II",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "Given a length function on the set of edges of a finite graph, the corresponding Fujiwara Laplacian is defined. We consider a problem of maximizing the first nonzero eigenvalue of this graph Laplacian over all choices of edge-length function subject to a certain normalization. In this paper we prove that the supremum of the first nonzero eigenvalue is finite if and only if the graph is a tree. We also prove that the supremum of the first nonzero eigenvalue is nonincreasing under taking a subgraph. 13 pages"
+   },
+   {
+    "id": "10.5281/zenodo.24766026",
+    "title": "Closed-ball endpoint of the De Pascale–Pinheiro collision bound",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A closed ball of radius \\(\\alpha\\) can contain every coordinate of a coupling whose minimum pair separation is exactly \\(2\\alpha\\). This answers De Pascale and Pinheiro's question about replacing the denominator \\(N(N-1)\\) in their collision bound by \\(N-1\\). With closed balls and a strict collision threshold, the sharp lower bound based only on ball concentration is zero at every attainable concentration. Pairing open balls with a strict threshold, or closed balls with a nonstrict threshold, gives the proposed bound with a sharp positive part. De Pascale and Pinheiro, Remark 2.12 Let \\((X,d)\\) be a complete separable metric space, let \\(\\rho\\) be a Borel probability measure on \\(X\\), and let \\(N\\ge 2\\) be an integer. Write \\(\\Pi_N(\\rho)\\) for the joint probability laws on \\(X^N\\) whose coordinate marginals are all \\(\\rho\\). For \\(\\alpha>0\\), define \\[ \\kappa_{\\rm cl}=\\sup_{x\\in X}\\rho\\bigl(\\{y\\in X:d(x,y)\\le\\alpha\\}\\bigr),\\qquad \\Delta(x_1,\\ldots,x_N)=\\min_{1\\le i<j\\le N}d(x_i,x_j). \\] The original question asks whether every \\(\\lambda\\in\\Pi_N(\\rho)\\) satisfies \\(\\lambda(\\Delta<2\\alpha)\\ge (N\\kappa_{\\rm cl}-1)/(N-1)\\). For each \\(N\\) and \\(\\alpha\\), take a metric star with centre "
+   },
+   {
+    "id": "10.48550/arxiv.1404.1868",
+    "title": "Non-linear eigenvalue problems arising from growth maximization of positive linear dynamical systems",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We study a growth maximization problem for a continuous time positive linear system with switches. This is motivated by a problem of mathematical biology (modeling growth-fragmentation processes and the PMCA protocol). We show that the growth rate is determined by the non-linear eigenvalue of a max-plus analogue of the Ruelle-Perron-Frobenius operator, or equivalently, by the ergodic constant of a Hamilton-Jacobi (HJ) partial differential equation, the solutions or subsolutions of which yield Barabanov and extremal norms, respectively. We exploit contraction properties of order preserving flows, with respect to Hilbert's projective metric, to show that the non-linear eigenvector of the operator, or the \"weak KAM\" solution of the HJ equation, does exist. Low dimensional examples are presented, showing that the optimal control can lead to a limit cycle. 8 pages"
+   },
+   {
+    "id": "10.5281/zenodo.24766025",
+    "title": "Closed-ball endpoint of the De Pascale–Pinheiro collision bound",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "A closed ball of radius \\(\\alpha\\) can contain every coordinate of a coupling whose minimum pair separation is exactly \\(2\\alpha\\). This answers De Pascale and Pinheiro's question about replacing the denominator \\(N(N-1)\\) in their collision bound by \\(N-1\\). With closed balls and a strict collision threshold, the sharp lower bound based only on ball concentration is zero at every attainable concentration. Pairing open balls with a strict threshold, or closed balls with a nonstrict threshold, gives the proposed bound with a sharp positive part. De Pascale and Pinheiro, Remark 2.12 Let \\((X,d)\\) be a complete separable metric space, let \\(\\rho\\) be a Borel probability measure on \\(X\\), and let \\(N\\ge 2\\) be an integer. Write \\(\\Pi_N(\\rho)\\) for the joint probability laws on \\(X^N\\) whose coordinate marginals are all \\(\\rho\\). For \\(\\alpha>0\\), define \\[ \\kappa_{\\rm cl}=\\sup_{x\\in X}\\rho\\bigl(\\{y\\in X:d(x,y)\\le\\alpha\\}\\bigr),\\qquad \\Delta(x_1,\\ldots,x_N)=\\min_{1\\le i<j\\le N}d(x_i,x_j). \\] The original question asks whether every \\(\\lambda\\in\\Pi_N(\\rho)\\) satisfies \\(\\lambda(\\Delta<2\\alpha)\\ge (N\\kappa_{\\rm cl}-1)/(N-1)\\). For each \\(N\\) and \\(\\alpha\\), take a metric star with centre "
+   },
+   {
+    "id": "10.48550/arxiv.1601.00999",
+    "title": "Simons' cone and equivariant maximization of the first $p$-Laplace eigenvalue",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "We consider an optimization problem for the first Dirichlet eigenvalue of the $p$-Laplacian on a hypersurface in $\\mathbb{R}^{2n}$, with $n \\ge 2$. If $p \\ge 2n-1$, then among hypersurfaces in $\\mathbb{R}^{2n}$ which are $O(n) \\times O(n)$-invariant and have one fixed boundary component, there is a surface which maximizes the first Dirichlet eigenvalue of the $p$-Laplacian. This surface is either Simons' cone or a $C^1$ hypersurface, depending on $p$ and $n$. If $n$ is fixed and $p$ is large, then the maximizing surface is not Simons' cone. If $p=2$ and $n \\le 5$, then Simons' cone does not maximize the first eigenvalue."
+   },
+   {
+    "id": "10.48550/arxiv.2210.10966",
+    "title": "Maximization of the first Laplace eigenvalue of a finite graph",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "Given a length function on the edge set of a finite graph, we define a vertex-weight and an edge-weight in terms of it and consider the corresponding graph Laplacian. In this paper, we consider the problem of maximizing the first nonzero eigenvalue of this Laplacian over all edge-length functions subject to a certain normalization. For an extremal solution of this problem, we prove that there exists a map from the vertex set to a Euclidean space consisting of first eigenfunctions of the corresponding Laplacian so that the length function can be explicitly expressed in terms of the map and the Euclidean distance. This is a graph-analogue of Nadirashvili's result related to first-eigenvalue maximization problem on a smooth surface. We discuss simple examples and also prove a similar result for a maximizing solution of the Göring-Helmberg-Wappler problem. 17 pages"
+   },
+   {
+    "id": "10.5281/zenodo.24700986",
+    "title": "The sharp eigenvalue-ratio constant for Dirichlet metric trees",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "The optimal universal constant in \\(\\lambda_k/\\lambda_j\\le C(k/j)^2\\) for \\(k>j\\ge1\\) on compact metric trees is \\(4\\). Every individual normalized ratio is strictly below \\(4\\). The proposed constant \\(9/4\\), suggested by equilateral stars, already fails on an eight-arm star. The edge operator is \\(-d^2/ds^2\\), with positive edge lengths, Dirichlet data at every leaf, and continuity and Kirchhoff derivative balance at interior vertices. Eigenvalues are counted in nondecreasing order with multiplicity. Take \\(m\\ge2\\) unit arms and one arm of length \\(0<\\delta<1/2\\) in units of the long arm. At frequency \\(\\omega\\) away from the edge poles, a length-\\(L\\) arm with center value \\(c\\) has profile \\(c\\sin(\\omega(L-s))/\\sin(\\omega L)\\), with \\(s\\) measured from the center. Its outgoing derivative is \\(-c\\omega\\cot(\\omega L)\\). Thus there is one simple root in each of \\((0,\\pi)\\) and \\((\\pi,2\\pi)\\) of \\[m\\cot\\omega+\\cot(\\delta\\omega)=0.\\] At \\(\\omega=\\pi\\), the center value and short-arm profile vanish. The unit-arm sine amplitudes sum to zero, giving exactly \\(m-1\\) modes. Consequently \\(\\lambda_m=\\pi^2\\) and \\(\\lambda_{m+1}=\\omega_{m,\\delta}^2\\), where \\(\\omega_{m,\\delta}\\) is the uppe"
+   },
+   {
+    "id": "10.5281/zenodo.24700987",
+    "title": "The sharp eigenvalue-ratio constant for Dirichlet metric trees",
+    "published": "2026",
+    "publisher": "Zenodo",
+    "abstract": "The optimal universal constant in \\(\\lambda_k/\\lambda_j\\le C(k/j)^2\\) for \\(k>j\\ge1\\) on compact metric trees is \\(4\\). Every individual normalized ratio is strictly below \\(4\\). The proposed constant \\(9/4\\), suggested by equilateral stars, already fails on an eight-arm star. The edge operator is \\(-d^2/ds^2\\), with positive edge lengths, Dirichlet data at every leaf, and continuity and Kirchhoff derivative balance at interior vertices. Eigenvalues are counted in nondecreasing order with multiplicity. Take \\(m\\ge2\\) unit arms and one arm of length \\(0<\\delta<1/2\\) in units of the long arm. At frequency \\(\\omega\\) away from the edge poles, a length-\\(L\\) arm with center value \\(c\\) has profile \\(c\\sin(\\omega(L-s))/\\sin(\\omega L)\\), with \\(s\\) measured from the center. Its outgoing derivative is \\(-c\\omega\\cot(\\omega L)\\). Thus there is one simple root in each of \\((0,\\pi)\\) and \\((\\pi,2\\pi)\\) of \\[m\\cot\\omega+\\cot(\\delta\\omega)=0.\\] At \\(\\omega=\\pi\\), the center value and short-arm profile vanish. The unit-arm sine amplitudes sum to zero, giving exactly \\(m-1\\) modes. Consequently \\(\\lambda_m=\\pi^2\\) and \\(\\lambda_{m+1}=\\omega_{m,\\delta}^2\\), where \\(\\omega_{m,\\delta}\\) is the uppe"
+   },
+   {
+    "id": "10.48550/arxiv.2512.20508",
+    "title": "Optimal eigenvalues on a metric graph with densities",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "We introduce and study Laplacians on a finite metric graph endowed with generalized densities, that is, measures of finite mass. One important motivation is that this setting provides a common framework for several interesting classes of operators: discrete graph Laplacians, Kirchhoff Laplacians and Dirichlet-to-Neumann operators on graphs. Our main interest lies in spectral optimization with respect to the underlying measure. In contrast to the setting of domains and manifolds, we prove that a minimal $k$-th eigenvalue exists, whereas the corresponding maximization problem has no meaning. We then establish connections between these optimal eigenvalues and the geometry of the metric graph, including a transparent geometric characterization of the first optimal eigenvalue via the resistance metric, and a Weyl law for the higher optimal eigenvalues. 41 pages; author-accepted version of the article published in Journal of the London Mathematical Society"
+   },
+   {
+    "id": "10.48550/arxiv.1411.1880",
+    "title": "On the first eigenvalue of invariant Kähler metrics",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "Given a simply connected compact generalized flag manifold M together with its invariant Kähler Einstein metric g, we investigate the functional given by the first eigenvalue of the Hodge Laplacian on smooth functions restricted to the space of invariant Kähler metrics. We give sufficient and necessary conditions so that the metric g is a critical point for this functional. Moreover we prove that when M is a full flag manifold, the metric g is critical if and only if M= SU(3)/T^2 and in this case g is a maximum."
+   },
+   {
+    "id": "10.5281/zenodo.19665818",
+    "title": "Strong and Electroweak Couplings in M4 and M5",
+    "published": "2026",
+    "publisher": "Gruia Labs",
+    "abstract": "I extend the algebraic framework of Papers I-X by introducing two additional integer recurrence matrices, $M_4$ and $M_5$, with dominant eigenvalues $\\delta \\approx 1.9276$ (tetranacci constant) and $\\epsilon \\approx 1.9659$ (pentanacci constant). I show that the strong coupling constant, the electroweak mixing angle, the weak coupling constant, the proton-to-electron mass ratio, and the W-to-Z mass ratio are all reproduced from combinations of $\\kappa$ ($M_2$), $\\lambda$ ($M_3$), $\\delta$ ($M_4$), and $\\epsilon$ ($M_5$) with errors below 0.4%. A structural regularity emerges: the smaller the dominant eigenvalue of $M_n$, the stronger the corresponding force, providing an algebraic Grand Unified Theory without free parameters."
+   }
+  ],
+  "datacite:periodic point potentials principal eigenvalue optimization": [
+   {
+    "id": "10.48550/arxiv.1609.01442",
+    "title": "The Effect of the Schwarz Rearrangement on the Periodic Principal Eigenvalue of a Nonsymmetric Operator",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "This paper is concerned with the periodic principal eigenvalue $k_λ(μ)$ associated with the operator $- {d^2\\over dx^2} - 2λ{d\\over dx} - μ(x) - λ^2$ , (1) where $λ\\in \\mathbb{R}$ and $μ$ is continuous and periodic in $x\\in\\mathbb{R}$. Our main result is that $k_λ(μ^*) \\le k_λ(μ)$, where $μ^*$ is the Schwarz rearrangement of the function $μ$. From a population dynamics point of view, using reaction-diffusion modeling, this result means that the fragmentation of the habitat of an invading population slows down the invasion. We prove that this property does not hold in higher dimension, if $μ^*$ is the Steiner symmetrization of $μ$. For heterogeneous diffusion and advection, we prove that increasing the period of the coefficients decreases $k_λ$ and we compute the limit of $k_λ$ when the period of the coefficients goes to 0. Lastly, we prove that, in dimension 1, rearranging the diffusion term decreases $k_λ$. These results rely on some new formula for the periodic principal eigenvalue of a nonsymmetric operator."
+   },
+   {
+    "id": "10.48550/arxiv.1906.01229",
+    "title": "An optimization problem for finite point interaction families",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider the spectral problem for a family of $N$ point interactions of the same strength confined to a manifold with a rotational symmetry, a circle or a sphere, and ask for configurations that optimize the ground state energy of the corresponding singular Schrödinger operator. In case of the circle the principal eigenvalue is sharply maximized if the point interactions are distributed at equal distances. The analogous question for the sphere is much harder and reduces to a modification of Thomson problem; we have been able to indicate the unique maximizer configurations for $N=2,\\,3,\\,4,\\,6,\\,12$. We also discuss the optimization for one-dimensional point interactions on an interval with periodic boundary conditions. We show that the equidistant distributions give rise to maximum ground state eigenvalue if the interactions are attractive, in the repulsive case we get the same result for weak and strong coupling and we conjecture that it is valid generally. typos corrected, to appear in J. Phys. A: Math. Theor"
+   },
+   {
+    "id": "10.48550/arxiv.2602.09436",
+    "title": "Principal spectral theory and asymptotic analysis for time-periodic cooperative systems with temporally nonlocal dispersal",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "This paper investigates the principal spectral theory and the asymptotic behavior of the principal spectrum point for a class of time-periodic cooperative systems with nonlocal dispersal operators, incorporating both coupled and uncoupled nonlocal terms. By applying the theory of resolvent positive operators and their perturbations, we first establish criteria for the existence of the principal eigenvalue. We then construct sequences of smooth upper and lower approximating matrix-valued functions, each of whose corresponding operators satisfies the principal eigenvalue existence condition. This approximation framework allows the principal spectrum point to effectively substitute for the principal eigenvalue in characterizing the global dynamics of the nonlinear system. Moreover, it facilitates the study of the asymptotic behavior of the principal spectrum point with respect to parameters under fairly general assumptions. Subsequently, for systems with both coupled and uncoupled nonlocal terms, we analyze the asymptotic behavior of the principal spectrum point in terms of the dispersal rate, dispersal range, and frequency. Finally, we illustrate the applicability of our theoretical "
+   },
+   {
+    "id": "10.48550/arxiv.2608.11986",
+    "title": "Variational Principles and Rearrangement Inequalities for asymmetric Operators on Periodic Lattices",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we establish variational formulas and a rearrangement inequality for principal eigenvalues of asymmetric second-order difference operators on periodic lattices. For a general irreducible nearest-neighbor operator, positive right and left eigenvectors give an explicit saddle point and hence equal minimum--maximum and maximum--minimum formulas over positive profiles and periodic logarithmic correctors. The corrector is unique and satisfies a nonlinear discrete flux-conservation law. For exponentially tilted symmetric diffusion, the formula separates the discrete Dirichlet and potential terms from an exact nonlinear periodic correction. In one dimension the flux is constant, and an elementary scalar-flux representation yields a bell-shaped cyclic rearrangement that maximizes the tilted principal eigenvalue for every tilt."
+   },
+   {
+    "id": "10.48550/arxiv.1405.5470",
+    "title": "On noncooperative $n$-player principal eigenvalue games",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We consider a noncooperative $n$-player principal eigenvalue game which is associated with an infinitesimal generator of a stochastically perturbed multi-channel dynamical system -- where, in the course of such a game, each player attempts to minimize the asymptotic rate with which the controlled state trajectory of the system exits from a given bounded open domain. In particular, we show the existence of a Nash-equilibrium point (i.e., an $n$-tuple of equilibrium linear feedback operators) that is distinctly related to a unique maximum closed invariant set of the corresponding deterministic multi-channel dynamical system, when the latter is composed with this $n$-tuple of equilibrium linear feedback operators. 4 Pages"
+   },
+   {
+    "id": "10.5281/zenodo.15806770",
+    "title": "SPECTRAL ASYMPTOTICS OF DISCRETE SCHRÖDINGER OPERATORS UNDER POINT INTERACTION POTENTIALS\"",
+    "published": "2025",
+    "publisher": "Zenodo",
+    "abstract": "We investigate the one-particle discrete Schrödinger operator with Dirac delta potential on the -dimensional lattice. We show that the operator the operator has a unique eigenvalue and obtain an asymptotics expansion for this eigenvalue as wight of potential approaches the infinity."
+   },
+   {
+    "id": "10.13137/2464-8728/16217",
+    "title": "Principal eigenvalues of weighted periodic-parabolic problems",
+    "published": "2017",
+    "publisher": "EUT Edizioni Università di Trieste",
+    "abstract": ""
+   },
+   {
+    "id": "10.48550/arxiv.1911.08956",
+    "title": "The generalised principal eigenvalue of time-periodic nonlocal dispersal operators and applications",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "This paper is mainly concerned with the generalised principal eigenvalue for time-periodic nonlocal dispersal operators. We first establish the equivalence between two different characterisations of the generalised principal eigenvalue. We further investigate the dependence of the generalised principal eigenvalue on the frequency, the dispersal rate and the dispersal spread. Finally, these qualitative results for time-periodic linear operators are applied to time-periodic nonlinear KPP equations with nonlocal dispersal, focusing on the effects of the frequency, the dispersal rate and the dispersal spread on the existence and stability of positive time-periodic solutions to nonlinear equations. 24 pages"
+   },
+   {
+    "id": "10.5281/zenodo.15806771",
+    "title": "SPECTRAL ASYMPTOTICS OF DISCRETE SCHRÖDINGER OPERATORS UNDER POINT INTERACTION POTENTIALS\"",
+    "published": "2025",
+    "publisher": "Zenodo",
+    "abstract": "We investigate the one-particle discrete Schrödinger operator with Dirac delta potential on the -dimensional lattice. We show that the operator the operator has a unique eigenvalue and obtain an asymptotics expansion for this eigenvalue as wight of potential approaches the infinity."
+   },
+   {
+    "id": "10.48550/arxiv.2502.10936",
+    "title": "Generalized principal eigenvalue of time-periodic cooperative nonlocal dispersal systems and applications",
+    "published": "2025",
+    "publisher": "arXiv",
+    "abstract": "It is well known that, in the study of the dynamical properties of nonlinear reaction-diffusion systems, the sign of the principal eigenvalue of the linearized system plays an important role. However, for the nonlocal dispersal systems, due to the lack of compactness, the essential spectrum appear, and the principal eigenvalue may not exist. In this paper, by constructing monotonic upper and lower control systems, we obtain the generalized principal eigenvalue of the cooperative irreducible system and demonstrate that this generalized principal eigenvalue plays the same role as the usual principal eigenvalue. arXiv admin note: substantial text overlap with arXiv:2502.09917"
+   },
+   {
+    "id": "10.48550/arxiv.2108.01133",
+    "title": "Asymptotic behavior of the principal eigenvalue and basic reproduction ratio for periodic patch models",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "This paper is devoted to the study of the asymptotic behavior of the principal eigenvalue and basic reproduction ratio associated with periodic population models in a patchy environment for small and large dispersal rates. We first deal with the eigenspace corresponding to the zero eigenvalue of the connectivity matrix. Then we investigate the limiting profile of the principal eigenvalue of an associated periodic eigenvalue problem as the dispersal rate goes to zero and infinity, respectively. We further establish the asymptotic behavior of the basic reproduction ratio in the case of small and large dispersal rates. Finally, we apply these results to a periodic Ross-Macdonald patch model. This paper is accepted for publication in SCIENCE CHINA Mathematics"
+   },
+   {
+    "id": "10.48550/arxiv.2209.01446",
+    "title": "Quantitative homogenization of principal Dirichlet eigenvalue shape optimizers",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "We apply new results on free boundary regularity of one-phase almost minimizers in periodic media to obtain a quantitative convergence rate for the shape optimizers of the first Dirichlet eigenvalue in periodic homogenization. We obtain a linear (with logarithmic factors) convergence rate for the optimizing eigenvalue. Large scale Lipschitz free boundary regularity of almost minimizers is used to apply the optimal $L^2$ homogenization theory in Lipschitz domains of Kenig, Lin and Shen. A key idea, to deal with the hard constraint on the volume, is a combination of a large scale almost dilation invariance with a selection principle argument. 43 pages"
+   },
+   {
+    "id": "10.24350/cirm.v.20248603",
+    "title": "The principal eigenvalue of time-periodic nonlocal equations with drift",
+    "published": "2024",
+    "publisher": "CIRM",
+    "abstract": "We consider a general time-periodic linear transport equation with integral source term and we prove the existence of a Floquet principal eigenvalue, namely a real number such that the equation rescaled by this number admits positive periodic solutions. We also prove the exponential attractiveness of these solutions. The method relies on general spectral results about positive operators."
+   },
+   {
+    "id": "10.48550/arxiv.2602.03644",
+    "title": "On the criticality and the principal eigenvalue of almost periodic elliptic operators",
+    "published": "2026",
+    "publisher": "arXiv",
+    "abstract": "We review the notion and the properties of the generalised \\pe\\ for elliptic operators in unbounded domains, and we relate it with the criticality theory. We focus on operators with almost periodic coefficients. We present a Liouville-type result in dimension $N\\leq2$. Next, we show with a counter-example that criticality is not equivalent to the existence of an almost periodic principal eigenvalue, even for self-adjoint operators. Finally, we exhibit an almost periodic operator which is subcritical but which admits a critical limit operator. This is a manifestation of the instability character of the criticality property in the almost periodic setting."
+   },
+   {
+    "id": "10.48550/arxiv.2109.09578",
+    "title": "Generalized principal eigenvalues of space-time periodic, weakly coupled, cooperative, parabolic systems",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "This paper is concerned with generalizations of the notion of principal eigenvalue in the context of space-time periodic cooperative systems. When the spatial domain is the whole space, the Krein-Rutman theorem cannot be applied and this leads to more sophisticated constructions and to the notion of generalized principal eigenvalues. These are not unique in general and we focus on a one-parameter family corresponding to principal eigenfunctions that are space-time periodic multiplicative perturbations of exponentials of the space variable. Besides existence and uniqueness properties of such principal eigenpairs, we also prove various dependence and optimization results illustrating how known results in the scalar setting can, or cannot, be extended to the vector setting. We especially prove an optimization property on minimizers and maximizers among mutation operators valued in the set of bistochastic matrices that is, to the best of our knowledge, new."
+   },
+   {
+    "id": "10.48550/arxiv.1810.00152",
+    "title": "Optimization of the Principal Eigenvalue for Elliptic Operators",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "Maximization and minimization problems of the principle eigenvalue for divergence form second order elliptic operators with the Dirichlet boundary condition are considered. The principal eigen map of such elliptic operators is introduced and some basic properties of this map, including continuity, concavity, and differentiability with respect to the parameter in the diffusibility matrix, are established. For maximization problem, the admissible control set is convexified to get the existence of an optimal convexified relaxed solution. Whereas, for minimization problem, the relaxation of the problem under $H$-convergence is introduced to get an optimal $H$-relaxed solution for certain interesting special cases. Some necessary optimality conditions are presented for both problems and a couple of illustrative examples are presented as well. 38 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2409.01868",
+    "title": "The principal eigenvalue problem for time-periodic nonlocal equations with drift",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "In this work, we consider a general time-periodic linear transport equation with integral source term. We prove the existence of a Floquet principal eigenvalue, namely a real number such that the equation rescaled by this number admits nonnegative periodic solutions. We also prove the exponential attractiveness of these solutions. The method relies on general spectral results about positive operators."
+   },
+   {
+    "id": "10.48550/arxiv.1606.05601",
+    "title": "Criteria for the Existence of Principal Eigenvalues of Time Periodic Cooperative Linear Systems with Nonlocal Dispersal",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "The current paper {establishes} criteria for the existence of principal eigenvalues of time periodic cooperative linear nonlocal dispersal systems with Direchlet type, Neumann type or periodic type boundary conditions. It is shown that such a nonlocal dispersal system has a principal eigenvalue in the following cases: the nonlocal dispersal distance is sufficiently small; the spatial inhomogeneity satisfies a so called vanishing condition; or the spatial inhomogeneity is nearly globally homogeneous. Moreover, it is shown that the principal eigenvalue of a time periodic cooperative linear nonlocal dispersal system (if it exists) is algebraically simple. A linear nonlocal dispersal system may not have a principal eigenvalue. The results established in the current paper extend those in literature for time independent or periodic nonlocal dispersal equations to time periodic cooperative nonlocal dispersal systems and {will} serve as {a} basic tool for the study of cooperative nonlinear systems with nonlocal dispersal. 15 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1803.03231",
+    "title": "Principal eigenvalue and maximum principle for cooperative periodic-parabolic systems",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "This paper classifies the set of supersolutions of a general class of periodic-parabolic problems in the presence of a positive supersolution. From this result we characterize the positivity of the underlying resolvent operator through the positivity of the associated principal eigenvalue and the existence of a positive strict supersolution. Lastly, this (scalar) characterization is used to characterize the strong maximum principle for a class of periodic-parabolic systems of cooperative type under arbitrary boundary conditions of mixed type. 38 pages, 2 figures, Remarks on the generation of the paper at the end of the Introduction"
+   },
+   {
+    "id": "10.48550/arxiv.1810.01180",
+    "title": "A variational formula for risk-sensitive control of diffusions in $\\mathbb{R}^d$",
+    "published": "2018",
+    "publisher": "arXiv",
+    "abstract": "We address the variational problem for the generalized principal eigenvalue on $\\mathbb{R}^d$ of linear and semilinear elliptic operators associated with nondegenerate diffusions controlled through the drift. We establish the Collatz-Wielandt formula for potentials that vanish at infinity under minimal hypotheses, and also for general potentials under blanket geometric ergodicity assumptions. We also present associated results having the flavor of a refined maximum principle. 19 pages"
+   }
+  ],
+  "datacite:spectral optimization one-dimensional point interactions": [
+   {
+    "id": "10.48550/arxiv.math-ph/0504083",
+    "title": "Point interactions in acoustics: one dimensional models",
+    "published": "2005",
+    "publisher": "arXiv",
+    "abstract": "A one dimensional system made up of a compressible fluid and several mechanical oscillators, coupled to the acoustic field in the fluid, is analyzed for different settings of the oscillators array. The dynamical models are formulated in terms of singular perturbations of the decoupled dynamics of the acoustic field and the mechanical oscillators. Detailed spectral properties of the generators of the dynamics are given for each model we consider. In the case of a periodic array of mechanical oscillators it is shown that the energy spectrum presents a band structure. revised version, 30 pages, 2 figures"
+   },
+   {
+    "id": "10.48550/arxiv.0903.1180",
+    "title": "On the Negative Spectrum of One-Dimensional Schrödinger Operators with Point Interactions",
+    "published": "2009",
+    "publisher": "arXiv",
+    "abstract": "We investigate negative spectra of 1--D Schrödinger operators with $δ$- and $δ'$-interactions on a discrete set in the framework of a new approach. Namely, using technique of boundary triplets and the corresponding Weyl functions, we complete and generalize the results of S. Albeverio and L. Nizhnik. For instance, we propose the algorithm for determining the number of negative squares of the operator with $δ$-interactions. We also show that the number of negative squares of the operator with $δ'$-interactions equals the number of negative strengths. 14 pages"
+   },
+   {
+    "id": "10.48550/arxiv.1906.01229",
+    "title": "An optimization problem for finite point interaction families",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We consider the spectral problem for a family of $N$ point interactions of the same strength confined to a manifold with a rotational symmetry, a circle or a sphere, and ask for configurations that optimize the ground state energy of the corresponding singular Schrödinger operator. In case of the circle the principal eigenvalue is sharply maximized if the point interactions are distributed at equal distances. The analogous question for the sphere is much harder and reduces to a modification of Thomson problem; we have been able to indicate the unique maximizer configurations for $N=2,\\,3,\\,4,\\,6,\\,12$. We also discuss the optimization for one-dimensional point interactions on an interval with periodic boundary conditions. We show that the equidistant distributions give rise to maximum ground state eigenvalue if the interactions are attractive, in the repulsive case we get the same result for weak and strong coupling and we conjecture that it is valid generally. typos corrected, to appear in J. Phys. A: Math. Theor"
+   },
+   {
+    "id": "10.48550/arxiv.math-ph/9910029",
+    "title": "Some properties of the one-dimensional generalized point interactions (a torso)",
+    "published": "1999",
+    "publisher": "arXiv",
+    "abstract": "This text is a part of an unfinished project which deals with the generalized point interaction (GPI) in one dimension. We employ two natural parametrizations, which are known but have not attracted much attention, to express the resolvent of the GPI Hamiltonian as well as its spectral and scattering properties. It is also shown that the GPI yields one of the simplest models in which a non-trivial Berry phase is exhibited. Furthermore, the generalized Kronig-Penney model corresponding to the GPI is discussed. We show that there are three different types of the high-energy behaviour for the corresponding band spectrum. LaTeX, 17 pages"
+   },
+   {
+    "id": "10.5169/seals-116731",
+    "title": "An estimate regarding one-dimensional point interactions",
+    "published": "1995",
+    "publisher": "Birkhäuser",
+    "abstract": ""
+   },
+   {
+    "id": "10.48550/arxiv.1906.00475",
+    "title": "Laplacians with point interactions -- expected and unexpected spectral properties",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We study the one-dimensional Laplace operator with point interactions on the real line identified with two copies of the half-line $[0,\\infty)$. All possible boundary conditions that define generators of $C_0$-semigroups on $L^2\\big([0,\\infty)\\big)\\oplus L^2\\big([0,\\infty)\\big)$ are characterized. Here, the Cayley transform of the boundary conditions plays an important role and using an explicit representation of the Green's functions, it allows us to study invariance properties of semigroups."
+   },
+   {
+    "id": "10.48550/arxiv.1603.09501",
+    "title": "Null boundary controllability of a one-dimensional heat equation with an internal point mass and variable coefficients",
+    "published": "2016",
+    "publisher": "arXiv",
+    "abstract": "In this paper we consider a linear hybrid system which composed by two non-homogeneous rods connected by a point mass and generated by the equation\\bea\\left\\{ \\begin{array}{ll} ρ_{1}(x)u_{t}=(σ_{1}(x)u_{x})_{x}-q_{1}(x)u,&amp; x\\in(-1,0),~t&gt;0, ρ_{2}(x)v_{t}=(σ_{2}(x)v_{x})_{x}-q_{2}(x)v,&amp; x\\in(0,1), ~~~t&gt;0, M z_{t}(t)=σ_{2}(0)v_{x}(0,t)-σ_{1}(0)u_{x}(0,t), &amp;t&gt;0, \\end{array} \\right. \\eea with Dirichlet boundary condition on the left end $x=-1$ and a boundary control acts on the right end $x=1$. We prove that this system is null controllable with Dirichlet or Neumann boundary controls. Our approach is mainly based on a detailed spectral analysis together with the moment method. In particular, we show that the associated spectral gap in both cases (Dirichlet or Neumann boundary controls) are positive without further conditions on the coefficients $ρ_{i}$, $σ_{i}$ and $q_{i}$ $(i=1,2)$ other than the regularities. 24 Pages, 1 figure, submitted to Journal of Mathematical Physics"
+   },
+   {
+    "id": "10.48550/arxiv.2108.13763",
+    "title": "Null boundary controllability of a one-dimensional heat equation with internal point masses and variable coefficients",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "In this paper, we consider a linear hybrid system which is composed of $N+1$ non-homogeneous thin rods connected by $N$ interior-point masses with a Dirichlet boundary condition on the left end, and Dirichlet control on the right end. Using a detailed spectral analysis and the moment theory, we prove that this system is null controllable at any positive time $T$. To this end, firstly, we implement the Wronskian technique to obtain the characteristic equation for the eigenvalues $(λ_{n})_{n\\in\\N^*}$ associated with this system. Secondly, we provide that the eigenvalues $(λ_{n})_{n\\in\\N^*}$ interlace those of the $N+1$ decoupled rods with homogeneous Dirichlet boundary conditions, and satisfy the so-called Weyl's asymptotic formula. Finally, we establish sharp asymptotic estimates of the eigenvalues $(λ_{n})_{n\\in\\N^*}$. As consequence, on one hand, we prove a uniform lower bound for the spectral gap. On another hand, we derive the equivalence between the $\\mathcal{H}$-norm of the eigenfunctions and their first derivative at the right end. As an application of our spectral analysis, we also present new controllability result for the Schrödinger equation with an internal point mass an"
+   },
+   {
+    "id": "10.48550/arxiv.1708.01334",
+    "title": "Resonance free regions and non-Hermitian spectral optimization for Schrödinger point interactions",
+    "published": "2017",
+    "publisher": "arXiv",
+    "abstract": "Resonances of Schrödinger Hamiltonians with point interactions are considered. The main object under the study is the resonance free region under the assumption that the centers, where the point interactions are located, are known and the associated 'strength' parameters are unknown and allowed to bear additional dissipative effects. To this end we consider the boundary of the resonance free region as a Pareto optimal frontier and study the corresponding optimization problem for resonances. It is shown that upper logarithmic bound on resonances can be made uniform with respect to the strength parameters. The necessary conditions on optimality are obtained in terms of first principal minors of the characteristic determinant. We demonstrate the applicability of these optimality conditions on the case of 4 equidistant centers by computing explicitly the resonances of minimal decay for all frequencies. This example shows that a resonance of minimal decay is not necessarily simple, and in some cases it is generated by an infinite family of feasible resonators. 23 pages, 1 figure, several typos corrected, acknowledgements updated, these results were reported during the summer school \"Mod"
+   },
+   {
+    "id": "10.48550/arxiv.2209.03820",
+    "title": "Occurrence of gap for one-dimensional scalar autonomous functionals with one end point condition",
+    "published": "2022",
+    "publisher": "arXiv",
+    "abstract": "Let $L:\\mathbb R\\times \\mathbb R\\to [0, +\\infty[\\,\\cup\\{+\\infty\\}$ be a Borel function. We consider the problem \\begin{equation}\\tag{P}\\min F(y)=\\int_0^1L(y(t), y'(t))\\,dt: y(0)=0,\\, y\\in W^{1,1}([0,1],\\mathbb R).\\end{equation} We give an example of a real valued Lagrangian $L$ for which the Lavrentiev phenomenon occurs. We state a condition, involving only the behavior of $L$ on the graph of two functions, that ensures the non-occurrence of the phenomenon. Our criterium weakens substantially the well-known condition, that $L$ is bounded on bounded sets. Minor typos and corrections. Clarification of proof of lemma 4.4"
+   },
+   {
+    "id": "10.48550/arxiv.2310.17934",
+    "title": "Bound states and point interactions of the one-dimensional pseudospin-one Hamiltonian",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "The spectrum of a one-dimensional pseudospin-one Hamiltonian with a three-component potential is studied for two configurations: (i) all the potential components are constants over the whole coordinate space and (ii) the profile of some components is of a rectangular form. In case (i), it is illustrated how the structure of three (lower, middle and upper) bands depends on the configuration of potential strengths including the appearance of flat bands at some special values of these strengths. In case (ii), the set of two equations for finding bound states is derived. The spectrum of bound-state energies is shown to depend crucially on the configuration of potential strengths. Each of these configurations is specified by a single strength parameter $V$. The bound-state energies are calculated as functions of the strength $V$ and a one-point approach is developed realizing correspondent point interactions. For different potential configurations, the energy dependence on the strength $V$ is described in detail, including its one-point approximation. From a whole variety of bound-state spectra, four characteristic types are singled out. To appear in Journal of Physics A: Mathematical a"
+   },
+   {
+    "id": "10.48550/arxiv.2305.05224",
+    "title": "Localization for random quasi-one-dimensional models",
+    "published": "2023",
+    "publisher": "arXiv",
+    "abstract": "In this paper we review results of Anderson localization for different random families of operators which enter in the framework of random quasi-one-dimensional models. We first recall what is Anderson localization from both physical and mathematical point of views. From the Anderson-Bernoulli conjecture in dimension 2 we justify the introduction of quasi-one-dimensional models. Then we present different types of these models : the Schr{ö}dinger type in the discrete and continuous cases, the unitary type, the Dirac type and the point-interactions type. In a second part we present tools coming from the study of dynamical systems in dimension one : the transfer matrices formalism, the Lyapunov exponents and the F{ü}rstenberg group. We then prove a criterion of localization for quasi-one-dimensional models of Schr{ö}dinger type involving only geometric and algebraic properties of the F{ü}rstenberg group. Then, in the last two sections, we review results of localization, first for Schr{ö}dinger type models and then for unitary type models. Each time, we reduce the question of localization to the study of the F{ü}rstenberg group and show how to use more and more refined algebraic criter"
+   },
+   {
+    "id": "10.48550/arxiv.2401.09357",
+    "title": "One Dimensional Point Interactions and the Resolvent Algebra -- Simple Remarks",
+    "published": "2024",
+    "publisher": "arXiv",
+    "abstract": "This paper shows that the resolvent algebra $\\mathcal{R}\\left( \\mathbb{R}^2,σ\\right)$ can accommodate dynamics induced by self-adjoint Hamiltonians on $L^2\\left( \\mathbb{R} \\right)$ describing a single non-relativistic spinless particle undergoing one up to countably many different fixed point interactions located on the real line. 15 pages, no figures"
+   },
+   {
+    "id": "10.48550/arxiv.1404.0968",
+    "title": "Distributional approach to point interactions in one-dimensional quantum mechanics",
+    "published": "2014",
+    "publisher": "arXiv",
+    "abstract": "We consider the one-dimensional quantum mechanical problem of defining interactions concentrated at a single point in the framework of the theory of distributions. The often ill-defined product which describes the interaction term in the Schrödinger and Dirac equations is replaced by a well-defined distribution satisfying some simple mathematical conditions and, in addition, the physical requirement of probability current conservation is imposed. A four-parameter family of interactions thus emerges as the most general point interaction both in the non-relativistic and in the relativistic theories (in agreement with results obtained by self-adjoint extensions). Since the interaction is given explicitly, the distributional method allows one to carry out symmetry investigations in a simple way, and it proves to be useful to clarify some ambiguities related to the so-called $δ^\\prime$ interaction. Open Access link: http://journal.frontiersin.org/Journal/10.3389/fphy.2014.00023/abstract"
+   },
+   {
+    "id": "10.48550/arxiv.1904.01061",
+    "title": "Approximation of one-dimensional relativistic point interactions by regular potentials revised",
+    "published": "2019",
+    "publisher": "arXiv",
+    "abstract": "We show that the one-dimensional Dirac operator with quite general point interaction may be approximated in the norm resolvent sense by the Dirac operator with a scaled regular potential of the form $1/\\varepsilon~h(x/\\varepsilon)\\otimes B$, where $B$ is a suitable $2\\times 2$ matrix. Moreover, we prove that the limit does not depend on the particular choice of $h$ as long as it integrates to a constant value."
+   },
+   {
+    "id": "10.48550/arxiv.quant-ph/0001089",
+    "title": "A Remark on One-Dimensional Many-Body Problems with Point Interactions",
+    "published": "2000",
+    "publisher": "arXiv",
+    "abstract": "The integrability of one dimensional quantum mechanical many-body problems with general contact interactions is extensively studied. It is shown that besides the pure (repulsive or attractive) $δ$-function interaction there is another singular point interactions which gives rise to a new one-parameter family of integrable quantum mechanical many-body systems. The bound states and scattering matrices are calculated for both bosonic and fermionic statistics. 10 pages, Latex"
+   },
+   {
+    "id": "10.48550/arxiv.1503.00296",
+    "title": "Physical interpretation of point-like interactions of one-dimensional Schrödinger operator",
+    "published": "2015",
+    "publisher": "arXiv",
+    "abstract": "We consider physical interpretations of non-trivial boundary conditions of self-adjoint extensions for one-dimensional Schrödinger operator of free spinless particle. Despite its model and rather abstract character this question is worth of investigation due to application for one-dimensional nanostructures. The main result is the physical interpretation of peculiar self-adjoint extension with discontinuity of both the probability density and the derivative of the wave function. We show that this case differs very much from other three which were considered before and corresponds to the presence of mass-jump in a sense of works of Ganella et. al., (Journal of Physics A: Mathematical and Theoretical 42, 465207 (2009)) along with the quantized magnetic flux. Real physical system which can be modeled by such boundary conditions is the localized quantazied flux in the Josephson junction of two superconductors with different effective masses of the elementary excitations. 14 pages"
+   },
+   {
+    "id": "10.48550/arxiv.2106.13611",
+    "title": "One-particle spectral densities and phase diagrams of one-dimensional proton conductors",
+    "published": "2021",
+    "publisher": "arXiv",
+    "abstract": "The equilibrium states of one-dimensional proton conductors in the systems with hydrogen bonds are investigated. Our extended hard-core boson lattice model includes short-range interactions between hydrogen ions, their transfer along the hydrogen bonds with two-minima local anharmonic potential, as well as their inter-bond hopping, and the modulating field is taken into account. The exact diagonalization method for finite one-dimensional system with periodic boundary conditions is used. The existence of various phases of the system at $T = 0$, depending on the values of short-range interactions between particles and the modulating field strength, is established by analyzing the character of the obtained frequency dependence of one-particle spectral density; the phase diagrams are built. 10 pages, 7 figures"
+   },
+   {
+    "id": "10.5281/zenodo.6576677",
+    "title": "POINT INTERACTIONS IN QUANTUM MECHANICS",
+    "published": "2022",
+    "publisher": "Zenodo",
+    "abstract": "Models of point interactions that approximate the real interactions of atomic particles in quantum mechanics are considered. In a one-point one-dimensional system, states are studied taking into account the eigenfield and a non-stationary problem is solved. The concept of a \"point cluster\" is introduced - a complex of charges that, at zero size, create the possibility of localization of a test particle in a region of finite size. An integral model of point interaction is proposed. States in three-dimensional two-point systems with \"local isotropy\" are studied."
+   },
+   {
+    "id": "10.5281/zenodo.5497576",
+    "title": "Point interactions in quantum mechanics",
+    "published": "2021",
+    "publisher": "Zenodo",
+    "abstract": "<em>Models of point interactions that approximate the real interactions of atomic particles in quantum mechanics are considered. In a one-point one-dimensional system, states are studied taking into account the eigenfield and a non-stationary problem is solved. The concept of a \"point cluster\" is introduced - a complex of charges that, at zero size, create the possibility of localization of a test particle in a region of finite size. An integral model of point interaction is proposed. States in three-dimensional two-point systems with \"local isotropy\"are studied.</em>"
+   }
+  ],
+  "arxiv:repulsive delta interactions circle equidistant ground state maximizer": [
+   {
+    "id": "arXiv:1906.01229",
+    "title": "An optimization problem for finite point interaction families",
+    "published": "2019",
+    "abstract": "We consider the spectral problem for a family of $N$ point interactions of the same strength confined to a manifold with a rotational symmetry, a circle or a sphere, and ask for configurations that optimize the ground state energy of the corresponding singular Schrödinger operator. In case of the circle the principal eigenvalue is sharply maximized if the point interactions are distributed at equal distances. The analogous question for the sphere is much harder and reduces to a modification of Thomson problem; we have been able to indicate the unique maximizer configurations for $N=2,\\,3,\\,4,\\,6,\\,12$. We also discuss the optimization for one-dimensional point interactions on an interval with periodic boundary conditions. We show that the equidistant distributions give rise to maximum ground state eigenvalue if the interactions are attractive, in the repulsive case we get the same result for weak and strong coupling and we conjecture that it is valid generally. typos corrected, to appear in J. Phys. A: Math. Theor"
+   },
+   {
+    "id": "arXiv:cond-mat/0312386",
+    "title": "Ground state of one-dimensional bosons with delta interaction: link to the BCS model",
+    "published": "2003",
+    "abstract": "The Bethe roots describing the ground state energy of the integrable 1D model of interacting bosons with weakly repulsive two-body delta interactions are seen to satisfy the set of Richardson equations appearing in the strong coupling limit of an integrable BCS pairing model. The BCS model describes boson-boson interactions with zero centre of mass momentum of pairs. It follows that the Bethe roots of the weakly interacting boson model are given by the zeros of Laguerre polynomials. The ground state energy and the lowest excitation are obtained explicitly via the Bethe roots. A direct link has thus been established, in the context of integrable 1D models, between bosons interacting via weakly repulsive two-body delta-interactions and strongly interacting Cooper pairs of bosons. 9 pages, 1 figure. This revised version makes contact with earlier work of Gaudin and clarifies the link to the BCS pairing model"
+   },
+   {
+    "id": "arXiv:cond-mat/0305355",
+    "title": "Ground state, vibrational spectrum and deterministic transport of a chain of charged particles",
+    "published": "2003",
+    "abstract": "We study the equilibrium, oscillatory and transport properties of a chain of charged particles which interact with each other via the Coulomb and power-like repulsive interactions. Exact, analytical expressions for the energy of the ground state, interparticle distances, and vibration spectrum are derived, and the stability criterion for a chain with equidistant particles is established. We also consider the phenomenon of deterministic transport of a chain in a ratchet potential subject to a longitudinal alternating electric field. 25 pages, 6 figures, submitted to Phys. Rev. B"
+   },
+   {
+    "id": "arXiv:1403.1055",
+    "title": "On supersymmetric Dirac delta interactions",
+    "published": "2014",
+    "abstract": "In this paper we construct $\\mathcal{N}=2$ supersymmetric (SUSY) quantum mechanics over several configurations of Dirac-$δ$ potentials from one single delta to a Dirac \" comb \\rq\\rq. We show in detail how the building of supersymmetry on potentials with delta interactions placed in two or more points on the real line requires the inclusion of quasi-square wells. Therefore, the basic ingredient of a supersymmetric Hamiltonian containing two or more Dirac-$δ$s is the singular potential formed by a Dirac-$δ$ plus a step ($θ$) at the same point. In this $δ/θ$ SUSY Hamiltonian there is only one singlet ground state of zero energy annihilated by the two supercharges or a doublet of ground states paired by supersymmetry of positive energy depending on the relation between the Dirac well strength and the height of the step potential. We find a scenario of either unbroken supersymmetry with Witten index one or supersymmetry breaking when there is one \" bosonic\\rq\\rq and one \" fermionic\\rq\\rq ground state such that the Witten index is zero. We explain next the different structure of the scattering waves produced by three $δ/θ$ potentials with respect to the eigenfunctions arising in the non-"
+   },
+   {
+    "id": "arXiv:cond-mat/0412645",
+    "title": "The 1D Bose Gas with Weakly Repulsive Delta Interaction",
+    "published": "2004",
+    "abstract": "We consider the asymptotic solutions to the Bethe ansatz equations of the integrable model of interacting bosons in the weakly interacting limit. In this limit we establish that the ground state maps to the highest energy state of a strongly-coupled repulsive bosonic pairing model. 8 pages, to appear in Proceedings of The International Conference on the Statistical Physics of Quantum Systems, Sendai, 17-20 July 2004"
+   },
+   {
+    "id": "arXiv:cond-mat/9903163",
+    "title": "Ground states of lattice gases with ``almost'' convex repulsive interactions",
+    "published": "1999",
+    "abstract": "To our best knowledge there is only one example of a lattice system with long-range two-body interactions whose ground states have been determined exactly: the one-dimensional lattice gas with purely repulsive and strictly convex interactions. Its ground-state particle configurations do not depend on the rate of decay of the interactions and are known as the generalized Wigner lattices or the most homogenenous particle configurations. The question of stability of this beautiful and universal result against certain perturbations of the repulsive and convex interactions seems to be interesting by itself. Additional motivations for studying such perturbations come from surface physics (adsorbtion on crystal surfaces) and theories of correlated fermion systems (recent results on ground-state particle configurations of the one-dimensional spinless Falicov-Kimball model). As a first step we have studied a one-dimensional lattice gas whose two-body interactions are repulsive and strictly convex only from distance 2 on while its value at distance 1 is fixed near its value at infinity. We show that such a modification makes the ground-state particle configurations sensitive to the decay rat"
+   },
+   {
+    "id": "arXiv:2211.12062",
+    "title": "NLS ground states on the half-line with point interactions",
+    "published": "2022",
+    "abstract": "We investigate the existence and the uniqueness of NLS ground states of fixed mass on the half-line in the presence of a point interaction at the origin. The nonlinearity is of power type, and the regime is either $L^2$-subcritical or $L^{2}$-critical, while the point interaction is either attractive or repulsive. In the $L^{2}$-subcritical case, we prove that ground states exist for every mass value if the interaction is attractive, while ground states exist only for sufficiently large masses if the interaction is repulsive. In the latter case, if the power is less or equal to four, ground states coincide with the only bound state. If instead, the power is greater than four, then there are values of the mass for which two bound states exist, and neither of the two is a ground state, and values of the mass for which two bound states exist, and one of them is a ground state. In the $L^{2}$-critical case, we prove that ground states exist for masses strictly below a critical mass value in the attractive case, while ground states never exist in the repulsive case. 17 pages"
+   },
+   {
+    "id": "arXiv:2503.11310",
+    "title": "1D fluids with repulsive nearest-neighbour interactions: Low-temperature anomalies",
+    "published": "2025",
+    "abstract": "A limited number of 2D and 3D materials under a constant pressure contract in volume upon heating isobarically; this anomalous phenomenon is known as the negative thermal expansion (NTE). In this paper, the NTE anomaly is observed in 1D fluids of classical particles interacting pairwisely with two competing length scales: the hard-core diameter $a$ and the finite range $a'&gt;a$ of a soft repulsive potential component. If $a'\\le 2a$, the pair interactions reduce themselves to nearest neighbours which permits a closed-form solution of thermodynamics in the isothermal-isobaric ensemble characterized by temperature $T$ and pressure $p$. We focus on the equation of state (EoS) which relates the average distance between particles (reciprocal density) $l$ to $T$ and $p\\ge 0$. The EoS is expressible explicitly in terms of elementary or special functions for specific, already known and new, cases like the square shoulder, the linear and quadratic ramps as well as certain types of logarithmic interaction potentials. The emphasis is put on low-$T$ anomalies of the EoS. Firstly, the equidistant ground state as the function of the pressure can exhibit, at some ``compressibility'' pressures, a "
+   },
+   {
+    "id": "arXiv:cond-mat/0005230",
+    "title": "Exact Eigenstates for Repulsive Bosons in Two Dimensions",
+    "published": "2000",
+    "abstract": "We consider a model of $N$ two-dimensional bosons in a harmonic potential with weak repulsive delta-function interactions. We show analytically that, for angular momentum $L\\le N$, the elementary symmetric polynomials of particle coordinates measured from the center of mass are exact eigenstates with energy $N(N-L/2-1)$. Extensive numerical analysis confirms that these are actually the ground states, but we are currently unable to prove this analytically. The special case $L=N$ can be thought of as the generalisation of the usual superfluid one-vortex state to Bose-Einstein condensates in a trap."
+   },
+   {
+    "id": "arXiv:1110.2821",
+    "title": "One-dimensional multicomponent fermions with delta function interaction in strong and weak coupling limits: Two-component Fermi gas",
+    "published": "2011",
+    "abstract": "The Fredholm equations for one-dimensional two-component Fermions with repulsive and with attractive delta-function interactions are solved by an asymptotic expansion for A) strong repulsion, B) weak repulsion, C) weak attraction and D) strong attraction. Consequently, we obtain the first few terms of the expansion of ground state energy for the Fermi gas with polarization for these regimes. We also prove that the two sets of the Fredhom equations for weakly repulsive and attractive interactions are identical as long as the integration boundaries match each other between the two sides. Thus the asymptotic expansions of the energies of the repulsive and attractive Fermions are identical to all orders in this region. The identity of the asymptotic expansions may not mean that the energy analytically connects. 2 figures, 10 pages"
+   },
+   {
+    "id": "arXiv:cond-mat/0503033",
+    "title": "Exact Analysis of Delta-Function Attractive Fermions and Repulsive Bosons in One-Dimension",
+    "published": "2005",
+    "abstract": "The Gaudin integral equation for the ground state of a one-dimensional delta-function attractive spin-1/2 fermions is solved in the form of power series. The first few terms of the asymptotic expansions for both strong and weak coupling cases are calculated analytically. The physical quantities such as the ground state energy are expressed in terms of a single dimensionless parameter gamma =c/D, where c is the coupling constant and D is the number density. The results agree with those obtained from the perturbation calculations, which include the one in the classical electrostatics originally by Kirchhoff. In the strong coupling limit, the connection to the solutions of the Lieb-Liniger integral equation for the ground state of a one-dimensional delta-function repulsive bose gas is shown explicitly. 26 pages, 5 figures"
+   },
+   {
+    "id": "arXiv:2211.15591",
+    "title": "Threshold even solutions to the nonlinear Schrödinger equation with delta potential at high frequencies",
+    "published": "2022",
+    "abstract": "We consider the nonlinear Schrödinger equation with a repulsive Dirac delta potential in one dimensional Euclidean space. We classify the global dynamics of even solutions with the same action as the high-frequency ground state standing wave solutions."
+   },
+   {
+    "id": "arXiv:1907.04574",
+    "title": "Bose-Einstein condensate confined in a 1D ring stirred with a rotating delta link",
+    "published": "2019",
+    "abstract": "We consider a Bose-Einstein condensate with repulsive interactions confined in a 1D ring where a Dirac delta is rotating at constant speed. The spectrum of stationary solutions in the delta comoving frame is analyzed in terms of the nonlinear coupling, delta velocity, and delta strength, which may take positive and negative values. It is organized into a set of energy levels conforming a multiple swallowtail structure in parameter space, consisting in bright solitons, gray and dark solitonic trains, and vortices. Analytical expressions in terms Jacobi elliptic functions are provided for the wave functions and chemical potentials. We compute the critical velocities and perform a Bogoliubov analysis for the ground state and first few excited levels, establishing possible adiabatic transitions between the stationary and stable solutions. A set of adiabatic cycles is proposed in which gray solitons and vortices of arbitrary quantized angular momenta are obtained from the ground state by setting and unsetting a rotating delta. 12 pages, 11 figures"
+   },
+   {
+    "id": "arXiv:2101.06032",
+    "title": "The phases of the disordered Bose-Hubbard model with attractive interactions",
+    "published": "2021",
+    "abstract": "We study the quantum ground state phases of the one-dimensional disordered Bose--Hubbard model with attractive interactions, realized by a chain of superconducting transmon qubits or cold atoms. We map the phase diagram using perturbation theory and exact diagonalization. Compared to the repulsive Bose--Hubbard model, the quantum ground state behavior is dramatically different. At strong disorder of the on-site energies, all the bosons localize into the vicinity of a single site, contrary to the Bose glass behavior of the repulsive model. At weak disorder, depending on hopping, the ground state is either superfluid or a W state, which is a multi-site and multi-particle entangled superposition of states where all the bosons occupy a single site. We show that the robustness of the W phase against disorder diminishes as the total number of bosons increases."
+   },
+   {
+    "id": "arXiv:0707.1670",
+    "title": "n-Boson Energies at Finite Volume and Three-Boson Interactions",
+    "published": "2007",
+    "abstract": "We calculate the volume dependence of the ground-state energy of n identical bosons with short-range repulsive interactions in a periodic spatial volume of side L, up to and including terms of order 1/L^6. With this result, Lattice QCD calculations of the ground-state energies of three or more pions will allow for a systematic extraction of the three-pion interaction at this order in the volume expansion."
+   },
+   {
+    "id": "arXiv:1402.5202",
+    "title": "Rigorous results concerning the Holstein--Hubbard model",
+    "published": "2014",
+    "abstract": "The Holstein model has been widely accepted as a model comprising electrons interacting with phonons; analysis of this model's ground states was accomplished two decades ago. However, the results were obtained without completely taking repulsive Coulomb interactions into account. Recent progress has made it possible to treat such interactions rigorously; in this paper, we study the Holstein--Hubbard model with repulsive Coulomb interactions. The ground state properties of the model are investigated; in particular, the ground state of the Hamiltonian is proven to be unique for an even number of electrons on a bipartite connected lattice. In addition, we provide a rigorous upper bound on charge susceptibility. 42 pages, Title changed, Major improvements, to appear, Annales Henri Poincare"
+   },
+   {
+    "id": "arXiv:cond-mat/0011335",
+    "title": "Delocalization effects and charge reorganizations induced by repulsive interactions in strongly disordered chains",
+    "published": "2000",
+    "abstract": "We study the delocalization effect of a short-range repulsive interaction on the ground state of a finite density of spinless fermions in strongly disordered one dimensional lattices. The density matrix renormalization group method is used to explore the charge density and the sensitivity of the ground state energy with respect to the boundary condition (the persistent current) for a wide range of parameters (carrier density, interaction and disorder). Analytical approaches are developed and allow to understand some mechanisms and limiting conditions. For weak interaction strength, one has a Fermi glass of Anderson localized states, while in the opposite limit of strong interaction, one has a correlated array of charges (Mott insulator). In the two cases, the system is strongly insulating and the ground state energy is essentially invariant under a twist of the boundary conditions. Reducing the interaction strength from large to intermediate values, the quantum melting of the solid array gives rise to a more homogeneous distribution of charges, and the ground state energy changes when the boundary conditions are twisted. In individual chains, this melting occurs by abrupt steps loc"
+   },
+   {
+    "id": "arXiv:2609.11394",
+    "title": "Disordered ground states in one-dimensional exactly solvable fluids",
+    "published": "2026",
+    "abstract": "One-dimensional fluids of classical hard-core particles of diameter $a$, interacting in pairs via a soft repulsive (monotonically decreasing) potential of finite range $φ(x)=\\varepsilon \\left[ (a'-x)/(a'-a)\\right]^{1/ν}$ $(a\\le x\\le a')$ with real positive parameters $\\varepsilon$ and $ν$, are studied in an isothermal-isobaric ensemble. If $a'\\le 2a$, the pairwise interactions are reduced to nearest-neighbour interactions, which allows for an exact solution of the thermal equilibrium. We focus on the $T\\to 0$ ground states, specifically on the equation of state for the mean distance between nearest neighbours $l_0$ and the pair correlation function $g_0(x)$. If $φ(x)$ is concave $(ν\\ge 1)$, there exists an ``incompressibility'' pressure $p_i=\\varepsilon/(a'-a)$ such that the ground state is an equidistant chain of particles with spacing $l_0=a'$ for $0p_i$. If $ν&gt;1$ (strict concavity), the ground state at $p=p_i$ is disordered with $l_0=\\left[ νa +(ν-1)a'\\right]/(2ν-1)$ and $g_0(x)$ being a superposition of weighted Dirac delta functions over discrete positions. If $ν=1$ (linear ramp), the ground state at $p=p_i$ is disordered with $l_0=(a+a')/2$ and the continuous $g_0(x)$ is a"
+   },
+   {
+    "id": "arXiv:cond-mat/9708035",
+    "title": "Bound states in a nonlinear Kronig-Penney model",
+    "published": "1997",
+    "abstract": "We study the bound states of a Kronig Penney potential for a nonlinear one-dimensional Schroedinger equation. This potential consists of a large, but not necessarily infinite, number of equidistant delta-function wells. We show that the ground state can be highly degenerate. Under certain conditions furthermore, even the bound state that would normally be the highest can have almost the same energy as the ground state. This holds for simple periodic potentials as well. TeX file, figures available as postscript files upon request"
+   },
+   {
+    "id": "arXiv:2608.29874",
+    "title": "Homogeneous attractive Bose-Einstein condensates with repulsive three-body interactions: the one-dimensional case",
+    "published": "2026",
+    "abstract": "We investigate the behavior of a homogeneous one-dimensional Bose gas composed of $N$ identical bosons experiencing attractive two-body and repulsive three-body interactions. Utilizing intermediate Hartree theory, we rigorously derive the homogeneous cubic-quintic nonlinear Schrödinger functional as the mean-field limit of the many-body Hamiltonian. Particular attention is given to the impact of the repulsive three-body term on ground state energy estimates and mass concentration properties"
+   },
+   {
+    "id": "arXiv:math-ph/0604029",
+    "title": "Diagonalization of an Integrable Discretization of the Repulsive Delta Bose Gas on the Circle",
+    "published": "2006",
+    "abstract": "We introduce an integrable lattice discretization of the quantum system of n bosonic particles on a ring interacting pairwise via repulsive delta potentials. The corresponding (finite-dimensional) spectral problem of the integrable lattice model is solved by means of the Bethe Ansatz method. The resulting eigenfunctions turn out to be given by specializations of the Hall-Littlewood polynomials. In the continuum limit the solution of the repulsive delta Bose gas due to Lieb and Liniger is recovered, including the orthogonality of the Bethe wave functions first proved by Dorlas (extending previous work of C.N. Yang and C.P. Yang). 25 pages, LaTeX"
+   },
+   {
+    "id": "arXiv:cond-mat/0511694",
+    "title": "Bethe Ansatz study of one-dimensional Bose and Fermi gases with periodic and hard wall boundary conditions",
+    "published": "2005",
+    "abstract": "We extend the exact periodic Bethe Ansatz solution for one-dimensional bosons and fermions with delta-interaction and arbitrary internal degrees of freedom to the case of hard wall boundary conditions. We give an analysis of the ground state properties of fermionic systems with two internal degrees of freedom, including expansions of the ground state energy in the weak and strong coupling limits in the repulsive and attractive regimes. 27 pages, 6 figures, key reference added, typos corrected"
+   },
+   {
+    "id": "arXiv:2401.09888",
+    "title": "NLS ground states on a hybrid plane",
+    "published": "2024",
+    "abstract": "We study existence, nonexistence, and qualitative properties of ground states for a focusing, subcritical Nonlinear Schrödinger Equation on a hybrid plane, consisting of a half-line attached to a plane. Ground states are normalized minimizers of the associated energy, given by Nonlinear Schrödinger energies with contact interactions on the half-line and on the plane, plus a quadratic coupling term. At fixed mass, existence holds if the contact interaction on the half-line is not too repulsive, or the interaction on the plane is sufficiently attractive, or the coupling is strong enough. Nonexistence occurs when both interactions are sufficiently repulsive and the coupling is weak. Moreover, we discuss how the coupling affects the support and the symmetry properties of such ground states. These are the first results for a Nonlinear Schrödinger Equation on a mixed-dimensional manifold. 32 pages, 1 figure. Keywords: hybrids, standing waves, nonlinear Schr\\\"odinger, ground states, delta interaction, radially symmetric solutions, rearrangements"
+   },
+   {
+    "id": "arXiv:cond-mat/9706293",
+    "title": "An Ultimate Frustration in Classical-Lattice Gas Models",
+    "published": "1997",
+    "abstract": "We constructed an uncountable family of classical lattice-gas models with unique ground-state measures which are not uniquely ergodic measures of any tiling system, or more generally, of any system of finite type. Therefore, we have shown that the family of structures which are unique ground states of some translation-invariant, finite-range interactions is larger than the family of tilings which form single isomorphism classes. Such ground-state measures cannot be ground-state measures of any translation-invariant, finite-range, nonfrustrated potential. Our ground-state configurations are two-dimensional analogs of one-dimensional, most homogeneous ground-state configurations of infinite-range, convex, repulsive interactions in models with devil's staircases. 14 pages, Latex"
+   },
+   {
+    "id": "arXiv:1107.4517",
+    "title": "Condensates of p-wave pairs are exact solutions for rotating two-component Bose gases",
+    "published": "2011",
+    "abstract": "We derive exact analytical results for the wave functions and energies of harmonically trapped two-component Bose-Einstein condensates with weakly repulsive interactions under rotation. The isospin symmetric wave functions are universal and do not depend on the matrix elements of the two-body interaction. The comparison with the results from numerical diagonalization shows that the ground state and low-lying excitations consists of condensates of p-wave pairs for repulsive contact interactions, Coulomb interactions, and the repulsive interactions between aligned dipoles. 4 pages, 1 figure; revised version explains exact solutions in terms of isospin symmetry and Hund's rule"
+   }
+  ],
+  "arxiv:equally spaced delta barriers ring arbitrary coupling strength": [
+   {
+    "id": "arXiv:1907.06103",
+    "title": "Sums of powers over equally spaced Fibonacci numbers",
+    "published": "2019",
+    "abstract": "Recent results about sums of cubes of Fibonacci numbers [Frontczak, 2018] are extended to arbitrary powers."
+   },
+   {
+    "id": "arXiv:2609.14007",
+    "title": "Finite-Mask Gaussian-Process Reconstruction on a Periodic Sensor Ring: Mask-Geometry Dependence, Fourier-Mode Coupling, and Posterior Trace",
+    "published": "2026",
+    "abstract": "We analyze how an arbitrary observation mask on a finite periodic ring of equally spaced sensors affects the posterior covariance, Fourier-mode coupling, and normalized posterior trace in Gaussian-process reconstruction. Under a rotationally stationary prior and homogeneous independent measurement noise, complete observation gives independent scalar posterior formulas for the Fourier modes. For an arbitrary mask, however, the matrix $Q_M=F D_MF^\\ast$ is generally non-diagonal; its off-diagonal entries are finite Fourier components of the realized mask and couple modes in the posterior precision. Consequently, masks with the same unavailable-channel fraction can have different normalized posterior traces because their geometries differ. A dimensionless 64-channel synthetic benchmark illustrates this finite-matrix effect. A circumferential array of equally spaced wall-mounted microphones at a fixed axial station of a circular fan or compressor duct provides one concrete mechanical-engineering interpretation: failed, saturated, corrupted, or dropped-out channels form the observation mask. The analysis is a finite-dimensional reference calculation under the stated rotational-stationari"
+   },
+   {
+    "id": "arXiv:2503.23134",
+    "title": "A Novel Transfer Matrix Framework for Multiple Dirac Delta Potentials",
+    "published": "2025",
+    "abstract": "We present an analytical framework for studying quantum tunneling through multiple Dirac delta potential barriers in one dimension. Using the transfer matrix method, we derive a closed-form expression for the total transfer matrix of a system composed of $N$ equally spaced delta barriers. In a systematic manner, a compact expression is obtained for the first element of the transfer matrix, based on triangular numbers. This, in turn, allows us to compute the transmission coefficient exactly as a function of the number of barriers. The proposed method successfully reproduces well-known results for one and two barriers and efficiently captures complex interference effects for larger values of $N$, such as $N=4$. 9 Pages, 5 figures"
+   },
+   {
+    "id": "arXiv:1607.01510",
+    "title": "Perturbation Theory for Arbitrary Coupling Strength ?",
+    "published": "2016",
+    "abstract": "We present a \\emph{new} formulation of perturbation theory for quantum systems, designated here as: `mean field perturbation theory'(MFPT), which is free from power-series-expansion in any physical parameter, including the coupling strength. Its application is thereby extended to deal with interactions of \\textit{arbitrary} strength and to compute system-properties having non-analytic dependence on the coupling, thus overcoming the primary limitations of the `standard formulation of perturbation theory' ( SFPT). MFPT is defined by developing perturbation about a chosen input Hamiltonian, which is exactly solvable but which acquires the non-linearity and the analytic structure~(in the coupling-strength)~of the original interaction through a self-consistent, feedback mechanism. We demonstrate Borel-summability of MFPT for the case of the quartic- and sextic-anharmonic oscillators and the quartic double-well oscillator (QDWO) by obtaining uniformly accurate results for the ground state of the above systems for arbitrary physical values of the coupling strength. The results obtained for the QDWO may be of particular significance since `renormalon'-free, unambiguous results are achieved"
+   },
+   {
+    "id": "arXiv:0806.3681",
+    "title": "On the d-dimensional Quasi-Equally Spaced Sampling",
+    "published": "2008",
+    "abstract": "We study a class of random matrices that appear in several communication and signal processing applications, and whose asymptotic eigenvalue distribution is closely related to the reconstruction error of an irregularly sampled bandlimited signal. We focus on the case where the random variables characterizing these matrices are d-dimensional vectors, independent, and quasi-equally spaced, i.e., they have an arbitrary distribution and their averages are vertices of a d-dimensional grid. Although a closed form expression of the eigenvalue distribution is still unknown, under these conditions we are able (i) to derive the distribution moments as the matrix size grows to infinity, while its aspect ratio is kept constant, and (ii) to show that the eigenvalue distribution tends to the Marcenko-Pastur law as d-&gt;infinity. These results can find application in several fields, as an example we show how they can be used for the estimation of the mean square error provided by linear reconstruction techniques. submitted to IEEE Transactions on Signal Processing"
+   },
+   {
+    "id": "arXiv:1002.0911",
+    "title": "Area spectra versus entropy spectra in black holes in topologically massive gravity",
+    "published": "2010",
+    "abstract": "We consider the area and entropy spectra of black holes in topologically massive gravity with gravitational Chern-Simons term. The examples we consider are the BTZ black hole and the warped AdS black hole. For the non-rotating BTZ black hole, the area and entropy spectra are equally spaced and independent of the coupling constant $\\v$ of the Chern-Simons term. For the rotating BTZ black hole case, the spectra of the inner and outer horizon areas are not equally spaced in general and dependent of the coupling constant $\\v$. However the entropy spectrum is equally spaced and independent of the coupling constant $\\v$. For the warped AdS black holes for $\\v &gt;1$ by using the quasinormal modes obtained without imposing the boundary condition at radial infinity we find again that the entropy spectrum is equally spaced and independent of the coupling constant $\\v$, while the spectra of the inner and outer horizon areas are not equally spaced and dependent of the coupling constant $\\v$. Our result implies that the entropy spectrum has a universal behavior regardless of the presence of the gravitational Chern-Simons term, and therefore it implies that the entropy is more `fundamental' tha"
+   },
+   {
+    "id": "arXiv:1907.04574",
+    "title": "Bose-Einstein condensate confined in a 1D ring stirred with a rotating delta link",
+    "published": "2019",
+    "abstract": "We consider a Bose-Einstein condensate with repulsive interactions confined in a 1D ring where a Dirac delta is rotating at constant speed. The spectrum of stationary solutions in the delta comoving frame is analyzed in terms of the nonlinear coupling, delta velocity, and delta strength, which may take positive and negative values. It is organized into a set of energy levels conforming a multiple swallowtail structure in parameter space, consisting in bright solitons, gray and dark solitonic trains, and vortices. Analytical expressions in terms Jacobi elliptic functions are provided for the wave functions and chemical potentials. We compute the critical velocities and perform a Bogoliubov analysis for the ground state and first few excited levels, establishing possible adiabatic transitions between the stationary and stable solutions. A set of adiabatic cycles is proposed in which gray solitons and vortices of arbitrary quantized angular momenta are obtained from the ground state by setting and unsetting a rotating delta. 12 pages, 11 figures"
+   },
+   {
+    "id": "arXiv:1406.0819",
+    "title": "The Hegselmann-Krause dynamics for equally spaced agents",
+    "published": "2014",
+    "abstract": "We consider the Hegselmann-Krause bounded confidence dynamics for n equally spaced opinions on the real line, with gaps equal to the confidence bound r, which we take to be 1. We prove rigorous results on the evolution of this configuration, which confirm hypotheses previously made based on simulations for small values of n. Namely, for every n, the system evolves as follows: after every 5 time steps, a group of 3 agents become disconnected at either end and collapse to a cluster at the subsequent step. This continues until there are fewer than 6 agents left in the middle, and these finally collapse to a cluster, if n is not a multiple of 6. In particular, the final configuration consists of 2*[n/6] clusters of size 3, plus one cluster in the middle of size n (mod 6), if n is not a multiple of 6, and the number of time steps before freezing is 5n/6 + O(1). We also consider the dynamics for arbitrary, but constant, inter-agent spacings d \\in [0, 1] and present three main findings. Firstly we prove that the evolution is periodic also at some other, but not all, values of d, and present numerical evidence that for all d something \"close\" to periodicity nevertheless holds. Secondly, we"
+   },
+   {
+    "id": "arXiv:hep-th/9611086",
+    "title": "Potentials with Two Shifted Sets of Equally Spaced Eigenvalues and Their Calogero Spectrum",
+    "published": "1996",
+    "abstract": "Motivated by the concept of shape invariance in supersymmetric quantum mechanics, we obtain potentials whose spectrum consists of two shifted sets of equally spaced energy levels. These potentials are similar to the Calogero-Sutherland model except the singular term $αx^{-2}$ always falls in the transition region $-1/4 &lt; α&lt; 3/4$ and there is a delta-function singularity at x=0. Latex, 12 pages, Figures available from Authors, To appear in Physics Letters A. Please send requests for figures to agangop@luc.edu or asim@uic.edu"
+   },
+   {
+    "id": "arXiv:2110.11730",
+    "title": "Equally Spaced Quantum States in van der Waals Epitaxy-Grown Nanoislands",
+    "published": "2021",
+    "abstract": "Pursuing the confinement of linearly dispersive relativistic fermions is of interest in both fundamental physics and potential applications. Here, we report strong STM evidence for the equally spaced, strikingly sharp, and densely distributed quantum well states (QWSs) near Fermi energy in Pb(111) nanoislands, van-der-Waals epitaxially grown on graphitized 6H-SiC(0001). The observations can be explained as the quantized energies of confined linearly dispersive [111] electrons, which essentially 'simulate' the out-of-plane relativistic quasiparticles. The equally spaced QWSs with an origin of confined relativistic electrons are supported by phenomenological simulations and Fabry-Perot fittings based on the relativistic fermions. First-principles calculations further reveal that the spin-orbit coupling strengthens the relativistic nature of electrons near Fermi energy. Our finding uncovers the unique equally spaced quantum states in electronic systems beyond Landau levels, and may inspire future studies on confined relativistic quasiparticles in flourishing topological materials and applications in structurally simpler quantum cascade laser."
+   },
+   {
+    "id": "arXiv:0901.3265",
+    "title": "Quantum Mechanics of Successive Measurements with Arbitrary Meter Coupling",
+    "published": "2009",
+    "abstract": "We study successive measurements of two observables using von Neumann's measurement model. The two-pointer correlation for arbitrary coupling strength allows retrieving the initial system state. We recover Luders rule, the Wigner formula and the Kirkwood-Dirac distribution in the appropriate limits of the coupling strength."
+   },
+   {
+    "id": "arXiv:1707.06181",
+    "title": "Exact Bloch oscillations in optical waveguide arrays with arbitrary long-range coupling",
+    "published": "2017",
+    "abstract": "We find the exact Bloch oscillations in zigzag arrays of curved optical waveguides under the influence of arbitrary long-range coupling. The curvature induces a linear transverse potential gradient in the equations of the light evolution. In the case of arrays with second-order coupling, steady states can be obtained as linear combinations of Bessel functions of integer index. The corresponding eigenvalues are equally spaced and form the well-known Wannier-Stark ladder, the spacing being independent of the second-order coupling. We also solve exactly the wave packet dynamics and compare it with experimental results. Accordingly we find that a broad optical pulse performs Bloch oscillations. Frequency doubling of the fundamental Bloch frequency sets up at finite values of the second-order coupling. On the contrary when a single waveguide is initially excited, a breathing mode is activated with no signature of Bloch oscillations. We present a generalization of our results to waveguide arrays subject to long-range coupling. In the general case the centroid of the wave packet shows the occurrence of multiples of the Bloch frequency up to the order of the interaction. Accepted in Journa"
+   },
+   {
+    "id": "arXiv:cond-mat/9701048",
+    "title": "Phase and periodicity of Aharonov-Bohm oscillations: effect of channel mixing",
+    "published": "1997",
+    "abstract": "We take a negative delta function impurity in one arm of a quasi one dimensional Aharonov-Bohm ring and demonstrate abrupt phase changes across a quasi bound state of the negative delta function potential. We give a new mechanism for conductance oscillations with the strength of the negative delta potential. We also show that coupling to evanescent modes can result in a $hc/2e$ flux periodicity at certain energies. These observations were made in a recent ingenious experiment by D. Mailly et al [1]. 3 figures attached (post script). revtex file"
+   },
+   {
+    "id": "arXiv:1705.04640",
+    "title": "Equally spaced collinear points in Euclidean Ramsey theory",
+    "published": "2017",
+    "abstract": "It is proved that for $k\\geq 4$, if the points of $k$-dimensional Euclidean space are coloured in red and blue, then there are either two red points distance one apart or $k+3$ blue collinear points with distance one between any two consecutive points. This result is new for $4\\leq k\\leq 10$."
+   },
+   {
+    "id": "arXiv:2004.13727",
+    "title": "Eta-Pairing in Hubbard Models: From Spectrum Generating Algebras to Quantum Many-Body Scars",
+    "published": "2020",
+    "abstract": "We revisit the $η$-pairing states in Hubbard models and explore their connections to quantum many-body scars to discover a universal scars mechanism. $η$-pairing occurs due to an algebraic structure known as a Spectrum Generating Algebra (SGA), giving rise to equally spaced towers of eigenstates in the spectrum. We generalize the original $η$-pairing construction and show that several Hubbard-like models on arbitrary graphs exhibit SGAs, including ones with disorder and spin-orbit coupling. We further define a Restricted Spectrum Generating Algebra (RSGA) and give examples of perturbations to the Hubbard-like models that preserve an equally spaced tower of the original model as eigenstates. The states of the surviving tower exhibit a sub-thermal entanglement entropy, and we analytically obtain parameter regimes for which they lie in the bulk of the spectrum, showing that they are exact quantum many-body scars. The RSGA framework also explains the equally spaced towers of eigenstates in several well-known models of quantum scars, including the AKLT model. 13 pages v2: typos corrected, references added"
+   },
+   {
+    "id": "arXiv:2205.06004",
+    "title": "Paths through equally spaced points on a circle",
+    "published": "2022",
+    "abstract": "Consider $n$ points evenly spaced on a circle, and a path of $n-1$ chords that uses each point once. There are $m=\\lfloor n/2\\rfloor$ possible chord lengths, so the path defines a multiset of $n-1$ elements drawn from $\\{1,2,\\ldots,m\\}$. The first problem we consider is to characterize the multisets which are realized by some path. Buratti conjectured that all multisets can be realized when $n$ is prime, and a generalized conjecture for all $n$ was proposed by Horak and Rosa. Previously the conjecture was proved for $n \\leq 19$ and $n=23$; we extend this to $n\\leq 37$ (OEIS sequence A352568). The second problem is to determine the number of distinct (euclidean) path lengths that can be realized. For this there is no conjecture; we extend current knowledge from $n\\leq 16$ to $n\\leq 37$ (OEIS sequence A030077). When $n$ is prime, twice a prime, or a power of 2, we prove that two paths have the same length only if they have the same multiset of chord lengths. Additional citations, accepted by Journal of Integer Sequences"
+   },
+   {
+    "id": "arXiv:2408.13865",
+    "title": "Programmable all optical spin simulator with artificial gauge fields",
+    "published": "2024",
+    "abstract": "The interconnection of lasers is pivotal across various research domains, from generating high-power lasers to studying out-of-equilibrium coupled systems. This paper explores our investigation into Hermitian coupling between lasers in an array, with the aim of achieving arbitrary coupling and creating artificial gauge fields that can break time-reversal symmetry. For that, we investigated Hermitian coupling within three laser array geometries: a square array of 100 lasers, a triangular array of 130 lasers, and a ring array of 8 lasers. In the square array, we implemented arbitrary laser coupling with a precision of $2π/120$ radians, enabling the attainment of any desired phase-locking state. In the triangular array, we controlled the chirality of the lasers with 99% purity. In the ring array, the introduction of an artificial gauge field revealed discrete quantized first-order transitions between distinct topological phase-locking states. This arbitrary coupling, with control over both the strength and phase, paves the way for exploring spin systems and configurations characterized by exotic, non-conventional coupling."
+   },
+   {
+    "id": "arXiv:0904.3522",
+    "title": "The Clausius inequality beyond the weak coupling limit: The quantum Brownian oscillator revisited",
+    "published": "2009",
+    "abstract": "We consider a quantum linear oscillator coupled at an arbitrary strength to a bath at an arbitrary temperature. We find an exact closed expression for the oscillator density operator. This state is non-canonical but can be shown to be equivalent to that of an uncoupled linear oscillator at an effective temperature T_{eff} with an effective mass and an effective spring constant. We derive an effective Clausius inequality delta Q_{eff} =&lt; T_{eff} dS, where delta Q_{eff} is the heat exchanged between the effective (weakly coupled) oscillator and the bath, and S represents a thermal entropy of the effective oscillator, being identical to the von-Neumann entropy of the coupled oscillator. Using this inequality (for a cyclic process in terms of a variation of the coupling strength) we confirm the validity of the second law. For a fixed coupling strength this inequality can also be tested for a process in terms of a variation of either the oscillator mass or its spring constant. Then it is never violated. The properly defined Clausius inequality is thus more robust than assumed previously. 30 pages, 7 figures"
+   },
+   {
+    "id": "arXiv:1403.3634",
+    "title": "Ergodicity of the Spin-Boson Model for arbitrary coupling strength",
+    "published": "2014",
+    "abstract": "We prove that the spin-boson system is ergodic, for arbitrary strengths of the coupling between the spin and the boson bath, provided the spin tunneling matrix element is small enough."
+   },
+   {
+    "id": "arXiv:0907.3382",
+    "title": "Continuum Random Phase Approximation for Relativistic Point Coupling Models",
+    "published": "2009",
+    "abstract": "Relativistic Continuum Random Phase Approximation (CRPA) is used to investigate collective excitation phenomena in several spherical nuclei along the periodic table. We start from relativistic mean field calculations based on a covariant density functional with density dependent zero range forces. From the same functional an effective interaction is obtained as the second derivative with respect to the density. This interaction is used in relativistic continuum-RPA calculations for the investigation of isoscalar monopole, isovector dipole and isoscalar quadrupole resonances of spherical nuclei. In particular we study the low-lying E1 strength in the vicinity of the neutron evaporation threshold. The properties of the resonances, such as centroid energies and strengths distributions are compared with results of discrete RPA calculations for the same model as well as with experimental data. 49 pages, 10 figures, accepted for publication in Phys. Pev. C"
+   },
+   {
+    "id": "arXiv:2611.31531",
+    "title": "Eigenvalue-based computation of Richardson pairing spectra and finite-size thermodynamics",
+    "published": "2026",
+    "abstract": "We present a numerical workflow for the reduced BCS Richardson model, combining the eigenvalue-based Bethe equations, Baxter-polynomial reconstruction, and complex root finding. Newton-Raphson iteration solves the nonlinear equations for the eigenvalue-based variables; a linear system yields the polynomial coefficients, and Laguerre iteration with polynomial deflation extracts the rapidities. We apply the procedure to equally spaced, quadratic, and hydrogen-like non-degenerate single-particle spectra as the pairing strength varies. For finite systems, we calculate canonical observables from the complete seniority-zero spectrum and check benchmark spectra against exact diagonalization. In an eight-level, four-pair system with a hydrogen-like spectrum, the heat capacity has two maxima at weak coupling. With increasing coupling, the low-temperature maximum shifts upward and the high-temperature maximum downward; the latter ceases to be a distinct local maximum near $g\\simeq0.03515$ in the units used. The equally spaced benchmark instead has a single dominant maximum over the coupling interval displayed for that spectrum. This comparison illustrates how single-particle level spacings c"
+   },
+   {
+    "id": "arXiv:2112.01673",
+    "title": "Coherent states for equally spaced, homogeneous waveguide arrays",
+    "published": "2021",
+    "abstract": "Coherent states for equally spaced, homogeneous waveguide arrays are defined, in the infinite, semiinfinite and finite cases, and resolutions of the identity are constructed, using different methods. In the infinite case, which corresponds to Euclidean coherent states, a resolution of the identity with coherent states on the circle and involving a nonlocal inner product is reviewed. In the semiinfinite case, which corresponds to London coherent states, various construction are given (restricting to the circle with a non-local scalar product, rescaling the coherent states, modifying them, or using a non-tight frame). In the finite case, a construction in terms of coherent states on the circle is given, and this construction is shown to be a regularization of the infinite and semiinfinite cases. Latex file, 28 pages, no figures. arXiv admin note: text overlap with arXiv:2112.00872"
+   },
+   {
+    "id": "arXiv:1103.1949",
+    "title": "Monotonicity of the Lebesgue constant for equally spaced knots",
+    "published": "2011",
+    "abstract": "Let $t_{i}=\\frac{i}{n}$ for $i=0,...,n$ be equally spaces knots in the unit interval $[0,1].$ Let $\\mathcal{S}_{n}$ be the space of piecewise linear continuous functions on $[0,1]$ with knots $π_{n}=\\{t_{i}:0\\leq i\\leq n\\}.$ Then we have the orthogonal projection $P_{n}$ of $L^{2}([0,1])$ onto $\\mathcal{S}_{n}.$ In Section 1 we collect a few preliminary facts about the solutions of the recurrence $f_{k-1}-4f_{k}+f_{k+1}=0$ that we need in Section 2 to show that the sequence $% a_{n}=\\Vert P_{n}\\Vert_{1}$ of $L^{1}-$norms of these projection operators is strictly increasing."
+   },
+   {
+    "id": "arXiv:1204.6260",
+    "title": "Fragmentation of spin-dipole strength in $^{90}$Zr and $^{208}$Pb",
+    "published": "2012",
+    "abstract": "An extension of time-dependent covariant density functional theory that includes particle-vibration coupling is applied to the charge-exchange channel. Spin-dipole excitation spectra are calculated an compared to available data for $^{90}$Zr and $^{208}$Pb. A significant fragmentation is found for all three angular-momentum components of the spin-dipole strength as a result of particle-vibration coupling, as well as a shift of a portion of the strength to higher energy. A high-energy tail is formed in the strength distribution that linearly decreases with energy. Using a model-independent sum rule,the corresponding neutron skin thickness is estimated and shown to be consistent with values obtained at the mean-field level. 15 pages, 3 figures"
+   },
+   {
+    "id": "arXiv:1807.03880",
+    "title": "Arbitrary spin-controlled directional coupling of surface plasmon polaritons",
+    "published": "2018",
+    "abstract": "Controlling the directionality of surface plasmon polaritons (SPPs) has been widely studied, while the direction of SPPs was always switched by orthogonal polarizations in the reported methods. Here, we present a scheme to control the directionality of SPPs by arbitrary spin polarizations. Extremely, the device can split two quite adjacent polarization components to two opposite directions. The versatility of the presented design scheme can offer opportunities for polarization sensing, polarization splitting and polarization-controlled plasmonic devices. First and second author contributed equally to this work"
+   }
+  ],
+  "arxiv:Kronig Penney ring barrier spacing lowest eigenvalue": [
+   {
+    "id": "arXiv:1409.3453",
+    "title": "A continuum limit for the Kronig-Penney model",
+    "published": "2014",
+    "abstract": "We investigate the transmission properties of a quantum one-dimensional periodic system of fixed length $L$, with $N$ barriers of constant height $V$ and width $λ$, and $N$ wells of width $δ$. In particular, we study the behaviour of the transmission coefficient in the limit $N\\to \\infty$, with $L$ fixed. This is achieved by letting $δ$ and $λ$ both scale as $1/N$, in such a way that their ratio $γ= λ/δ$ is a fixed parameter characterizing the model. In this continuum limit the multi-barrier system behaves as it were constituted by a unique barrier of constant height $E_o=(γV)/(1+γ)$. The analysis of the dispersion relation of the model shows the presence of forbidden energy bands at any finite $N$."
+   },
+   {
+    "id": "arXiv:2410.23673",
+    "title": "One-dimension Periodic Potentials in Schrödinger Equation Solved by the Finite Difference Method",
+    "published": "2024",
+    "abstract": "The one-dimensional Kronig-Penney potential in the Schrödinger equation, a standard periodic potential in quantum mechanics textbooks known for generating band structures, is solved by using the finite difference method with periodic boundary conditions. This method significantly improves the eigenvalue accuracy compared to existing approaches such as the filter method. The effects of the width and height of the Kronig-Penney potential on the eigenvalues and wave functions are then analyzed. As the potential height increases, the variation of eigenvalues with the wave vector slows down. Additionally, for higher-order band structures, the magnitude of the eigenvalue significantly decreases with increasing potential width. Finally, the Dirac comb potential, a periodic $δ$ potential, is examined using the present framework. This potential corresponds to the Kronig-Penney potential's width and height approaching zero and infinity, respectively. The numerical results obtained by the finite difference method for the Dirac comb potential are also perfectly consistent with the analytical solution. 17 pages, 11 figures, 2 tables, accepted by European Journal of Physics"
+   },
+   {
+    "id": "arXiv:1006.3748",
+    "title": "Dirac-Kronig-Penney model for strain-engineered graphene",
+    "published": "2010",
+    "abstract": "Motivated by recent proposals on strain-engineering of graphene electronic circuits we calculate conductivity, shot-noise and the density of states in periodically deformed graphene. We provide the solution to the Dirac-Kronig-Penney model, which describes the phase-coherent transport in clean monolayer samples with an one-dimensional modulation of the strain and the electrostatic potentials. We compare the exact results to a qualitative band-structure analysis. We find that periodic strains induce large pseudo-gaps and suppress charge transport in the direction of strain modulation. The strain-induced minima in the gate-voltage dependence of the conductivity characterize the quality of graphene superstructures. The effect is especially strong if the variation of inter-atomic distance exceeds the value a^2/l, where a is the lattice spacing of free graphene and l is the period of the superlattice. A similar effect induced by a periodic electrostatic potential is weakened due to Klein tunnelling. 11 pages, 8 figures"
+   },
+   {
+    "id": "arXiv:1912.07164",
+    "title": "One-dimensional Kronig-Penney superlattices at the LaAlO$_3$/SrTiO$_3$ interface",
+    "published": "2019",
+    "abstract": "The paradigm of electrons interacting with a periodic lattice potential is central to solid-state physics. Semiconductor heterostructures and ultracold neutral atomic lattices capture many of the essential properties of 1D electronic systems. However, fully one-dimensional superlattices are highly challenging to fabricate in the solid state due to the inherently small length scales involved. Conductive atomic-force microscope (c-AFM) lithography has recently been demonstrated to create ballistic few-mode electron waveguides with highly quantized conductance and strongly attractive electron-electron interactions. Here we show that artificial Kronig-Penney-like superlattice potentials can be imposed on such waveguides, introducing a new superlattice spacing that can be made comparable to the mean separation between electrons. The imposed superlattice potential \"fractures\" the electronic subbands into a manifold of new subbands with magnetically-tunable fractional conductance (in units of $e^2/h$). The lowest $G=2e^2/h$ plateau, associated with ballistic transport of spin-singlet electron pairs, is stable against de-pairing up to the highest magnetic fields explored ($|B|=16$ T). A 1D"
+   },
+   {
+    "id": "arXiv:quant-ph/0204053",
+    "title": "On the Influence of the Unit Cell Type on the Wave Function in One-Dimensional Kronig-Penney Models",
+    "published": "2002",
+    "abstract": "We study the influence of the different choice of unit cells on the Bloch solutions of Schrçdinger equation for one-dimensional periodic Kronig- Penney models with rectangular potential barriers or potential wells and partially constant effectiv mass. We obtain generalized Kronig-Penney relations for bulk states and exact expressions for the corresponding periodic parts of the Bloch wave functions for the two possible choices of the matching conditions in an unit cell. We show also that our analitic expressions reduce to the well known expressions for the Kronig-Penney relations and Bloch waves under constant effective mass and appropriate matching conditions. LaTex file, 9 pages, 4 figures (eps)"
+   },
+   {
+    "id": "arXiv:1607.07338",
+    "title": "Nano-Scale `Dark State' Optical Potentials for Cold Atoms",
+    "published": "2016",
+    "abstract": "We discuss generation of subwavelength optical barriers on the scale of tens of nanometers, as conservative optical potentials for cold atoms. These arise from non-adiabatic corrections to Born-Oppenheimer potentials from dressed `dark states' in atomic $Λ$-configurations. We illustrate the concepts with a double layer potential for atoms obtained from inserting an optical subwavelength barrier into a well generated by an off-resonant optical lattice, and discuss bound states of pairs of atoms interacting via magnetic dipolar interactions. The subwavelength optical barriers represent an optical `Kronig-Penney' potential. We present a detailed study of the bandstructure in optical `Kronig-Penney' potentials, including decoherence from spontaneous emission and atom loss to open `bright' channels. 13 pages, 9 figures, to appear in Physical Review Letters"
+   },
+   {
+    "id": "arXiv:2209.09919",
+    "title": "Bootstrapping the Kronig-Penney Model",
+    "published": "2022",
+    "abstract": "Recently, bootstrap methods from conformal field theory have been adapted for studying the energy spectrum of various quantum mechanical systems. In this paper, we consider the application of these methods in obtaining the spectrum from the Schrödinger equation with periodic potentials, paying particular attention to the Kronig-Penney model of a particle in a one-dimensional lattice. With an appropriate choice of operator basis involving position and momenta, we find that the bootstrap approach efficiently computes the band gaps of the energy spectrum but has trouble effectively constraining the minimum energy. We show how applying more complex constraints involving higher powers of momenta can potentially remedy such a problem. We also propose an approach for analytically constructing the dispersion relation associated with the Bloch momentum of the system. 21 pages, 5 figures, typos corrected, version to appear in Physical Review D"
+   },
+   {
+    "id": "arXiv:2006.00580",
+    "title": "Analytically solvable quasi-one-dimensional Kronig-Penney model",
+    "published": "2020",
+    "abstract": "We generalize the textbook Kronig-Penney model to realistic conditions for a quantum-particle moving in the quasi-one-dimensional (quasi-1D) waveguide, where motion in the transverse direction is confined by a harmonic trapping potential. Along the waveguide, the particle scatters on an infinite array of regularized delta potentials. Our starting point is the Lippmann-Schwinger equation, which for quasi-1D geometry can be solved exactly, based on the analytical formula for the quasi-1D Green's function. We study the properties of eigen-energies as a function of particle quasi-momentum, which form band structure, as in standard Kronig-Penney model. We test our model by comparing it to the numerical calculations for an atom scattering on an infinite chain of ions in quasi-1D geometry. The agreement is fairly good and can be further improved by introducing energy-dependent scattering length in the regularized delta potential. The energy spectrum exhibits the presence of multiple overlapping bands resulting from excitations in the transverse direction. At large lattice constants, our model reduces to standard Kronig-Penney result with one-dimensional coupling constant for quasi-1D scat"
+   },
+   {
+    "id": "arXiv:1309.1409",
+    "title": "Origin of conical dispersion relations",
+    "published": "2013",
+    "abstract": "A mechanism that produces conical dispersion relations is presented. A Kronig Penney one dimensional array with two different strengths delta function potentials gives rise to both the gap closure and the dispersion relation observed in graphene and other materials. The Schr\\''odinger eigenvalue problem is locally invariant under the infinite dimensional Virasoro algebra near conical dispersion points in reciprocal space, thus suggesting a possible relation to string theory. 4 pages"
+   },
+   {
+    "id": "arXiv:2501.10225",
+    "title": "On Explicit Estimations for the Bloch Eigenvalues of the One-dimensional Schrödinger Operator and the Kronig-Penney Model",
+    "published": "2025",
+    "abstract": "In this paper, we consider the small and large eigenvalues of the one-dimensional Schrödinger operator L(q) with a periodic, real and locally integrable potential q. First we explicitly write out the first and second terms of the asymptotic formulas for the large periodic and antiperiodic eigenvalues and illustrate these formulas for the Kronig-Penney model. Then we give estimates for the small periodic and antiperiodic eigenvalues and for the length of the first gaps in the case of the Kronig-Penney model. Moreover, we give error estimations and present a numerical example."
+   },
+   {
+    "id": "arXiv:2610.02501",
+    "title": "Quantum transmission in 1D disordered stealthy hyperuniform Kronig--Penney-like models",
+    "published": "2026",
+    "abstract": "Disordered stealthy hyperuniform (SHU) systems are emerging as platforms for controlling classical and quantum transport due to vanishing single-scattering contributions in the stealthy regime. Here, to our knowledge, we present the first perturbation theory of one-dimensional quantum transport through a continuum of identical point scatterers with SHU positional disorder. Our perturbation theory indicates the exact cancellation of all the lower-order terms due to the Fourier-space stealthy condition $S(q)=0$, and the further suppression of the lowest non-vanishing fourth order in the Lyapunov exponent $λ(k)$ due to the real-space hyperuniform constraint $\\lim\\limits_{D\\to\\infty}σ_D^2=c&lt;\\infty$. Our findings presents universal implications of the general wave-propagation phenomena in disordered SHU systems. 10 pages, 3 figures"
+   },
+   {
+    "id": "arXiv:cond-mat/0610582",
+    "title": "Stability of Bose-Einstein condensates in a Kronig-Penney potential",
+    "published": "2006",
+    "abstract": "We study the stability of Bose-Einstein condensates with superfluid currents in a one-dimensional periodic potential. By using the Kronig-Penney model, the condensate and Bogoliubov bands are analytically calculated and the stability of condensates in a periodic potential is discussed. The Landau and dynamical instabilities occur in a Kronig-Penney potential when the quasimomentum of the condensate exceeds certain critical values as in a sinusoidal potential. It is found that the onsets of the Landau and dynamical instabilities coincide with the point where the perfect transmission of low energy excitations through each potential barrier is forbidden. The Landau instability is caused by the excitations with small $q$ and the dynamical instability is caused by the excitations with $q=π/a$ at their onsets, where $q$ is the quasimomentum of excitation and $a$ is the lattice constant. A swallow-tail energy loop appears at the edge of the first condensate band when the mean-field energy is sufficiently larger than the strength of the periodic potential. We find that the upper portion of the swallow-tail is always dynamically unstable, but the second Bogoliubov band has a phonon spectrum"
+   },
+   {
+    "id": "arXiv:1112.4717",
+    "title": "Spectral analysis of the half-line Kronig-Penney model with Wigner-von Neumann perturbations",
+    "published": "2011",
+    "abstract": "The spectrum of the self-adjoint Schrödinger operator associated with the Kronig-Penney model on the half-line has a band-gap structure: its absolutely continuous spectrum consists of intervals (bands) separated by gaps. We show that if one changes strengths of interactions or locations of interaction centers by adding an oscillating and slowly decaying sequence which resembles the classical Wigner-von Neumann potential, then this structure of the absolutely continuous spectrum is preserved. At the same time in each spectral band precisely two critical points appear. At these points \"instable\" embedded eigenvalues may exist. We obtain locations of the critical points and discuss for each of them the possibility of an embedded eigenvalue to appear. We also show that the spectrum in gaps remains discrete. updated"
+   },
+   {
+    "id": "arXiv:1410.8647",
+    "title": "Asymmetric quantum transport in a double-stranded Kronig-Penney model",
+    "published": "2014",
+    "abstract": "We introduce a double-stranded Kronig-Penney model and analyze its transport properties. The asymmetric fluxes between two strands with suddenly alternating localization patterns are found as the energy is varied. The zero-size limit of the internal lines connecting two strands is examined using quantum graph vertices with four edges. We also consider a two-dimensional Kronig-Penney lattice with two types of alternating layers with $δ$ and $δ'$ connections, and show that the existence of energy bands in which the quantum flux can flow only in selected directions. 14 pages, 13 figures"
+   },
+   {
+    "id": "arXiv:cond-mat/0107522",
+    "title": "Wavepacket diffraction in the Kronig-Penney model",
+    "published": "2001",
+    "abstract": "The phenomenon of wavepacket diffraction in space and time is investigated numerically and analytically, for a one-dimensional array of equally spaced finite-depth wells. Theoretical predictions for the lattice at long times and at low scattering energies, coincide exactly with the results for a single well. At intermediate and short times compared to the classical passage time, the pattern shows both a broad diffractive pattern and an interference pattern inside each diffractive peak. The diffractive structure persists for this case to infinite time. Latex format,5 eps figures"
+   },
+   {
+    "id": "arXiv:1207.0295",
+    "title": "Transport in the random Kronig-Penney model",
+    "published": "2012",
+    "abstract": "The Kronig-Penney model with random Dirac potentials on the lattice $\\ZM$ has critical energies at which the Lyapunov exponent vanishes and the density of states has a van Hove singularity. This leads to a non-trivial quantum diffusion even though the spectrum is known to be pure-point."
+   },
+   {
+    "id": "arXiv:1102.0390",
+    "title": "Photonic realization of the relativistic Kronig-Penney model and relativistic Tamm surface states",
+    "published": "2011",
+    "abstract": "Photonic analogues of the relativistic Kronig-Penney model and of relativistic surface Tamm states are proposed for light propagation in fibre Bragg gratings (FBGs) with phase defects. A periodic sequence of phase slips in the FBG realizes the relativistic Kronig-Penney model, the band structure of which being mapped into the spectral response of the FBG. For the semi-infinite FBG Tamm surface states can appear and can be visualized as narrow resonance peaks in the transmission spectrum of the grating."
+   },
+   {
+    "id": "arXiv:physics/0408084",
+    "title": "The classical diffusion limited Kronig-Penney system",
+    "published": "2004",
+    "abstract": "We have previously discussed the classical diffusive system of the bounded one-dimensional multitrap using the transfer-matrix method which is generally applied for studying the energy spectrum of the unbounded quantum Kronig-Penney multibarrier. It was shown, by this method, that for certain values of the relevant parameters the bounded multitrap array have unity transmission and a double-peak phase transitional behaviour. We discuss in this work, using the same transfer matrix method, the energy related to the diffusion through the unbounded one-dimensional multitrap and find that it may be expressed in two entirely different ways with different results and consequences. Also, it is shown that, unlike the barriers in the Kronig-Penney case, the energies at one face of the imperfect trap greatly differ from the energies at the other face of the same trap. 33 pages, 4 figures, some changes were introduced"
+   },
+   {
+    "id": "arXiv:1903.10290",
+    "title": "Time-dependent oscillator with Kronig-Penney excitation",
+    "published": "2019",
+    "abstract": "Exact solutions of the time-dependent Schrodinger equation for a quantum oscillator subject to periodical frequency delta-kicks are obtained. We show that the oscillator occurs in the squeezed state and calculate the corresponding squeezing coefficients and the energy increase rate in terms of Chebyshev polynomials."
+   },
+   {
+    "id": "arXiv:1101.4094",
+    "title": "Kronig-Penney model on bilayer graphene: spectrum and transmission periodic in the strength of the barriers",
+    "published": "2011",
+    "abstract": "We show that the transmission through single and double δ-function potential barriers of strength P in bilayer graphene is periodic in P with period π. For a certain range of P values we find states that are bound to the potential barrier and that run along the potential barrier. Similar periodic behaviour is found for the conductance. The spectrum of a periodic succession of δ-function barriers (Kronig-Penney model) in bilayer graphene is periodic in P with period 2π. For P smaller than a critical value, the spectrum exhibits two Dirac points while for P larger than this value an energy gap opens. These results are extended to the case of a superlattice of δ-function barriers with P alternating in sign between successive barriers; the corresponding spectrum is periodic in P with period π. 11 pages, 12 figures"
+   },
+   {
+    "id": "arXiv:cond-mat/0506266",
+    "title": "Bogoliubov Excitations in a Kronig-Penney Potential",
+    "published": "2005",
+    "abstract": "With use of the Kronig-Penney model, we study the excitation spectrum of a Bose-Einstein condensate in a one-dimensional periodic potential. We solve the Bogoliubov equations analytically and obtain the band structure of the excitation spectrum for arbitrary values of the lattice depth. We find that the excitation spectrum is gapless and linear at low energies, and that it is due to the {\\it anomalous tunneling} of low energy excitations, predicted by Kagan {\\it et al.}. 9 pages, 8 figures"
+   },
+   {
+    "id": "arXiv:quant-ph/9912049",
+    "title": "Continuous Spectra of Generalized Kronig-Penney Model",
+    "published": "1999",
+    "abstract": "The standard Kronig-Penney model with periodic $δ$ potentials is extended to the cases with generalized contact interactions. The eigen equation which determines the dispersion relation for one-dimensional periodic array of the generalized contact interactions is deduced with the transfer matrix formalism. Numerical results are presented which reveal unexpected band spectra with broader band gap in higher energy region for generic model with generalized contact interaction. LaTeX 6 Pages (include 7 eps figures, use a personal sty file) For related articles, see also http://www.mech.kochi-tech.ac.jp/cheon/"
+   },
+   {
+    "id": "arXiv:1603.00084",
+    "title": "Quantum diffusion in the Kronig-Penney model",
+    "published": "2016",
+    "abstract": "In this paper we consider the 1D Schrödinger operator $H$ with periodic point interactions. We show an $L^1-L^\\infty$ bound for the time evolution operator $e^{-itH}$ restricted to each energy band with decay order $O(t^{-1/3})$ as $t\\to \\infty$, which comes from some kind of resonant state. The order $O(t^{-1/3})$ is optimal for our model. We also give an asymptotic bound for the coefficient in the high energy limit. For the proof, we give an asymptotic analysis for the band functions and the Bloch waves in the high energy limit. Especially we give the asymptotics for the inflection points in the graphs of band functions, which is crucial for the asymptotics of the coefficient in our estimate. 31 pages, 7 figures"
+   },
+   {
+    "id": "arXiv:2603.04498",
+    "title": "Chiral and pair superfluidity in triangular ladder produced by state-dependent Kronig-Penney lattice",
+    "published": "2026",
+    "abstract": "We propose a concrete realization of a triangular ladder for ultracold atoms, which simultaneously hosts geometric frustration and unusual two-body interactions, and in particular controllable pair hopping and density-induced tunneling. This is done by means of a spin-dependent Kronig-Penney lattice created using a spatially-dependent tripod-type atom-light coupling. We apply density matrix renormalization group (DMRG) calculations to derive the quantum phase diagram. We find that pair tunneling stabilizes a robust pair superfluid, characterized by power-law decay of pair correlations. Additionally, a chiral superfluid arises from frustration induced by competing nearest neighbor (NN) and next-nearest neighbor (NNN) tunnelings. Finally, in the high barrier regime, we map our system onto the XXZ spin model and find the exact phase transition points. 12 pages, 6 figures"
+   },
+   {
+    "id": "arXiv:2011.02257",
+    "title": "Optimization of the lowest eigenvalue of a soft quantum ring",
+    "published": "2020",
+    "abstract": "We consider the self-adjoint two-dimensional Schrödinger operator $H_μ$ associated with the differential expression $-Δ-μ$ describing a particle exposed to an attractive interaction given by a measure $μ$ supported in a closed curvilinear strip and having fixed transversal one-dimensional profile measure $μ_\\bot$. This operator has nonempty negative discrete spectrum and we obtain two optimization results for its lowest eigenvalue. For the first one, we fix $μ_\\bot$ and maximize the lowest eigenvalue with respect to shape of the curvilinear strip the optimizer in the first problem turns out to be the annulus. We also generalize this result to the situation which involves an additional perturbation of $H_μ$ in the form of a positive multiple of the characteristic function of the domain surrounded by the curvilinear strip. Secondly, we fix the shape of the curvilinear strip and minimize the lowest eigenvalue with respect to variation of $μ_\\bot$, under the constraint that the total profile measure $α&gt;0$ is fixed. The optimizer in this problem is $μ_\\bot$ given by the product of $α$ and the Dirac $δ$-function supported at an optimal position. 19 pages, no figures"
+   }
+  ],
+  "s2-citers": []
+ },
+ "datacite_any_word": true
+}

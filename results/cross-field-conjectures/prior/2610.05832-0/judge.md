@@ -1,0 +1,33 @@
+{
+  "verdict": "no hit settles it",
+  "flags": [
+    {"id": "10.48550/arxiv.2610.05832", "kind": "same or special case", "why": "This is the source whose conclusion poses the question; its abstract reports a linear-payoff result on every conflict graph but does not extend it to continuous priorities."},
+    {"id": "10.48550/arxiv.1005.2405", "kind": "related", "why": "It gives the potential, harmonic, and nonstrategic decomposition used by the source, but for finite games rather than a continuum of priority choices."},
+    {"id": "10.48550/arxiv.2003.13123", "kind": "related", "why": "It characterizes the graph structure of each component in a game decomposition without stating a result for priority coordination."},
+    {"id": "10.48550/arxiv.2003.13128", "kind": "related", "why": "It relates local payoff structure on hypergraphs to the potential and harmonic components of finite games, not to continuous priorities."},
+    {"id": "10.48550/arxiv.2411.03802", "kind": "related", "why": "It develops decompositions for differential games on Euclidean strategy spaces, but the abstract does not apply them to priority-based service on a conflict graph."},
+    {"id": "10.48550/arxiv.1405.1481", "kind": "related", "why": "It characterizes games that already have a graphical potential rather than determining what a potential omits in a priority coordination game."},
+    {"id": "10.48550/arxiv.1505.01539", "kind": "related", "why": "It treats graphical potential games, including coordination and resource-allocation models, without claiming that the continuous-priority result holds."},
+    {"id": "10.48550/arxiv.1412.0543", "kind": "related", "why": "Its continuous-action control result assumes a potential game and proves convergence to equilibrium, not a result about the accuracy of a common-objective model."},
+    {"id": "10.48550/arxiv.1901.06048", "kind": "related", "why": "It studies how finite-game decompositions behave under changes of strategies and payoffs, without establishing a passage from finite priority levels to a continuum."},
+    {"id": "10.48550/arxiv.2405.07224", "kind": "related", "why": "It connects potential and harmonic components of finite games to learning dynamics; continuous time there does not mean continuous priority choices."},
+    {"id": "10.48550/arxiv.2608.01967", "kind": "related", "why": "It relates a second-order potential to the standard decomposition when players have equally many finite actions, not when priorities range over a continuum."},
+    {"id": "10.48550/arxiv.1106.3552", "kind": "related", "why": "Its orthogonal decompositions concern two-player normal-form games, with no stated application to a continuous-priority game even on a single edge."},
+    {"id": "10.48550/arxiv.2011.05562", "kind": "related", "why": "It uses potential and rotational components to analyze local equilibrium stability in continuous games rather than priority coordination on regular graphs."},
+    {"id": "10.48550/arxiv.2007.07804", "kind": "related", "why": "It uses a Helmholtz decomposition to design a learning algorithm for continuous games, not to establish a property of priority payoffs."},
+    {"id": "10.48448/a3n0-hw07", "kind": "related", "why": "This second record of the Helmholtz-based learning algorithm likewise reports convergence results rather than a theorem about continuous priorities."},
+    {"id": "10.48550/arxiv.2412.09434", "kind": "related", "why": "It proves a Helmholtz–Hodge decomposition for vector fields on finite graphs but does not identify such a field with the incentives of a continuous-priority game."},
+    {"id": "10.48550/arxiv.2109.14539", "kind": "related", "why": "It uses Hodge decomposition to define a choice rule from dominance relations, a different object from agents announcing priorities for service."},
+    {"id": "10.48550/arxiv.1709.08318", "kind": "related", "why": "It uses graph Hodge decomposition to recover Shapley values in cooperative games rather than to decompose priority incentives on a conflict graph."},
+    {"id": "10.48550/arxiv.2303.17151", "kind": "related", "why": "Its Hodge decomposition is on a graph of coalitions, not a graph of conflicts between agents choosing priorities."},
+    {"id": "10.48550/arxiv.2107.10510", "kind": "related", "why": "Its Hodge-theoretic result on general weighted graphs concerns cooperative reward allocation, not priority-based service."},
+    {"id": "10.48550/arxiv.2412.20203", "kind": "related", "why": "It studies learning in harmonic games rather than the size or effect of the harmonic component in a priority coordination game."},
+    {"id": "10.48550/arxiv.1301.5738", "kind": "related", "why": "It studies simultaneous best responses on regular graphs, but its result concerns cellular automata rather than continuous priorities."},
+    {"id": "arXiv:1301.5738", "kind": "related", "why": "This arXiv record likewise describes regular-graph best-response dynamics without a priority-based service rule."},
+    {"id": "10.48550/arxiv.2505.10005", "kind": "related", "why": "Its potential-game result on certain 3-regular graphs concerns agents moving to obtain more varied neighbors, not agents choosing service priorities."},
+    {"id": "arXiv:2505.10005", "kind": "related", "why": "The restricted regular-graph result in this arXiv record is for a jump game, so it is not a special case of the priority question."},
+    {"id": "2610.30189", "kind": "related", "why": "This citing paper studies entropy production in a two-agent stochastic coordination game, and its abstract gives no result about continuous priorities."},
+    {"id": "https://doi.org/10.48550/arxiv.2610.30189", "kind": "related", "why": "This is the other record of the same citing paper, not a separate claim about regular graphs."}
+  ],
+  "note": "The quotation does not specify what “it” refers to, and none of the supplied hits identifies a proof for every regular graph or a counterexample on one with continuous priorities."
+}
