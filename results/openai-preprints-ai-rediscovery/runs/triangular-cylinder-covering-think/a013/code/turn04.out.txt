@@ -1,0 +1,102 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:843:50: error: unsolved goals
+u v : Space
+hu : ‖u‖ = 1
+hv : ‖v‖ = 1
+S K : Set Space
+hclear : ∀ x ∈ S, Metric.closedBall x (‖u - v‖ * ‖x‖) ⊆ K
+hz : ¬u + v = 0
+l : ℝ := ‖u + v‖
+hl : 0 < l
+n : Space := l⁻¹ • (u + v)
+hn : ‖n‖ = 1
+hs : l ^ 2 = 2 + 2 * inner ℝ u v
+hdiv : l⁻¹ * (l ^ 2 / 2) = l / 2
+hun : inner ℝ u n = l / 2
+hnv : inner ℝ n v = l / 2
+f : Space → Space := fun x => x - (2 * inner ℝ n x) • n
+fsub : ∀ (x y : Space), f (x - y) = f x - f y
+fsmul : ∀ (t : ℝ) (x : Space), f (t • x) = t • f x
+fnorm : ∀ (x : Space), ‖f x‖ = ‖x‖
+hf : Isometry f
+hfv : f v = -u
+hi : ∀ (x : Space), inner ℝ u (f x) = -inner ℝ v x
+hcomm : ∀ (x : Space), f (projection v x) = projection u (f x)
+⊢ 1 - inner ℝ n u ^ 2 = 1 + l ^ 2 * (-1 / 4)
+Submitted.lean:845:60: warning: This simp argument is unused:
+  hun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [projection, norm_sub_sq_real, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, real_inner_smul_right,
+    real_inner_comm n u, hn, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,125 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:187:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:191:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:206:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:221:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:225:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.deletionSum`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:238:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:239:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:238:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:239:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:250:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:250:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:257:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:260:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample_derivative_identity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+SimpleGraph.cliqueFinset.{u_1} {α : Type u_1} (G : SimpleGraph α) [Fintype α] [DecidableEq α] [DecidableRel G.Adj]
+  (n : ℕ) : Finset (Finset α)
+SimpleGraph.mem_cliqueFinset_iff.{u_1} {α : Type u_1} {G : SimpleGraph α} [Fintype α] [DecidableEq α]
+  [DecidableRel G.Adj] {n : ℕ} {s : Finset α} : s ∈ G.cliqueFinset n ↔ G.IsNClique n s
+SimpleGraph.IsNClique.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) (s : Finset α) : Prop
+SimpleGraph.IsClique.{u_1} {α : Type u_1} (G : SimpleGraph α) (s : Set α) : Prop
+SimpleGraph.neighborFinset.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V) [Fintype ↑(G.neighborSet v)] : Finset V
+SimpleGraph.card_neighborFinset_eq_degree.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V)
+  [Fintype ↑(G.neighborSet v)] : (G.neighborFinset v).card = G.degree v
+SimpleGraph.mem_neighborFinset.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V) [Fintype ↑(G.neighborSet v)] (w : V) :
+  w ∈ G.neighborFinset v ↔ G.Adj v w
+SimpleGraph.commonNeighbors.{u} {V : Type u} (G : SimpleGraph V) (v w : V) : Set V
+SimpleGraph.CliqueFree.{u_1} {α : Type u_1} (G : SimpleGraph α) (n : ℕ) : Prop
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq κ] (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s with g i ∈ t, f i
+Finset.card_eq_sum_ones.{u_1} {ι : Type u_1} (s : Finset ι) : s.card = ∑ x ∈ s, 1
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.card_union_add_card_inter.{u_1} {α : Type u_1} [DecidableEq α] (s t : Finset α) :
+  (s ∪ t).card + (s ∩ t).card = s.card + t.card
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_product.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] (s : Finset γ)
+  (t : Finset α) (f : γ × α → β) : ∑ x ∈ s ×ˢ t, f x = ∑ x ∈ s, ∑ y ∈ t, f (x, y)
+Finset.sum_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∑ x ∈ s, f x = ∑ x ∈ t, g x
+Finset.card_bij.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {t : Finset β} (i : (a : α) → a ∈ s → β)
+  (hi : ∀ (a : α) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : α) (ha₁ : a₁ ∈ s) (a₂ : α) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) : s.card = t.card
+Submitted.lean:286:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_congr`
+Finset.card_eq_three.{u_1} {α : Type u_1} {s : Finset α} [DecidableEq α] :
+  s.card = 3 ↔ ∃ x y z, x ≠ y ∧ x ≠ z ∧ y ≠ z ∧ s = {x, y, z}
+Finset.card_eq_two.{u_1} {α : Type u_1} {s : Finset α} [DecidableEq α] : s.card = 2 ↔ ∃ x y, x ≠ y ∧ s = {x, y}
+Submitted.lean:289:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.isNClique_insert`
+SimpleGraph.isClique_insert.{u_1} {α : Type u_1} {G : SimpleGraph α} {s : Set α} {a : α} :
+  G.IsClique (insert a s) ↔ G.IsClique s ∧ ∀ b ∈ s, a ≠ b → G.Adj a b
+SimpleGraph.adj_comm.{u} {V : Type u} (G : SimpleGraph V) (u v : V) : G.Adj u v ↔ G.Adj v u
+SimpleGraph.ne_of_adj.{u} {V : Type u} (G : SimpleGraph V) {a b : V} (h : G.Adj a b) : a ≠ b
+Finset.filter_or.{u_1} {α : Type u_1} (p q : α → Prop) [DecidablePred p] [DecidablePred q] [DecidableEq α]
+  (s : Finset α) : {a ∈ s | p a ∨ q a} = Finset.filter p s ∪ Finset.filter q s
+Finset.filter_and.{u_1} {α : Type u_1} (p q : α → Prop) [DecidablePred p] [DecidablePred q] [DecidableEq α]
+  (s : Finset α) : {a ∈ s | p a ∧ q a} = Finset.filter p s ∩ Finset.filter q s
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+[exit 1]

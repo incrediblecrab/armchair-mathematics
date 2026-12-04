@@ -1,0 +1,69 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:511:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube (I ⊕ J))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:512:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:512:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube J)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:540:13: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Finset.toLeft.{u_1, u_2} {α : Type u_1} {β : Type u_2} (u : Finset (α ⊕ β)) : Finset α
+Finset.toRight.{u_1, u_2} {α : Type u_1} {β : Type u_2} (u : Finset (α ⊕ β)) : Finset β
+Finset.toLeft_disjSum_toRight.{u_1, u_2} {α : Type u_1} {β : Type u_2} {u : Finset (α ⊕ β)} :
+  u.toLeft.disjSum u.toRight = u
+Submitted.lean:545:7: error(lean.unknownIdentifier): Unknown constant `Finset.disjSum_toLeft_toRight`
+Finset.prod_disjSum.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [CommMonoid M] (s : Finset ι)
+  (t : Finset κ) (f : ι ⊕ κ → M) : ∏ x ∈ s.disjSum t, f x = (∏ x ∈ s, f (Sum.inl x)) * ∏ x ∈ t, f (Sum.inr x)
+Finset.card_disjSum.{u_1, u_2} {α : Type u_1} {β : Type u_2} (s : Finset α) (t : Finset β) :
+  (s.disjSum t).card = s.card + t.card
+Finset.sup_le.{u_2, u_3} {α : Type u_2} {β : Type u_3} [SemilatticeSup α] [OrderBot α] {s : Finset β} {f : β → α}
+  {a : α} : (∀ b ∈ s, f b ≤ a) → s.sup f ≤ a
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Finset.card_le_univ.{u_1} {α : Type u_1} [Fintype α] (s : Finset α) : s.card ≤ Fintype.card α
+Fintype.card_option.{u_3} {α : Type u_3} [Fintype α] : Fintype.card (Option α) = Fintype.card α + 1
+[exit 1]

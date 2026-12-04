@@ -198,3 +198,54 @@ theorem triangle_axes (hf : Function.Injective f) {i j k : F} {x y z : Layer A F
   exact (mul_eq_zero.mp he').imp sub_eq_zero.mp sub_eq_zero.mp
 
 end Problem.IncidenceAxes
+
+-- from e06/library/l00
+namespace Problem.BernoulliDeletion
+
+variable {V : Type*} [DecidableEq V]
+
+noncomputable def sample : List V → (Finset V → ℝ) → Finset V → ℝ → ℝ
+  | [], f, S, _ => f S
+  | v :: L, f, S, p => p * sample L f S p + (1 - p) * sample L f (S.erase v) p
+
+noncomputable def deletionSum : List V → (Finset V → ℝ) → Finset V → ℝ
+  | [], _, _ => 0
+  | v :: L, f, S => f S - f (S.erase v) + deletionSum L f S
+
+private theorem sample_diff_add (L : List V) (f g : Finset V → ℝ) (v : V)
+    (S : Finset V) (p : ℝ) :
+    sample L (fun T => f T - f (T.erase v) + g T) S p =
+      sample L f S p - sample L f (S.erase v) p + sample L g S p := by
+  induction L generalizing S with
+  | nil => rfl
+  | cons u L ih =>
+    have hc : (S.erase u).erase v = (S.erase v).erase u := by
+      ext w
+      simp only [Finset.mem_erase] <;> tauto
+    simp only [sample, ih, hc] <;> ring
+
+private theorem sample_hasDeriv (L : List V) (f : Finset V → ℝ) (S : Finset V) (p : ℝ) :
+    ∃ a : ℝ, HasDerivAt (sample L f S) a p ∧ p * a = sample L (deletionSum L f) S p := by
+  induction L generalizing S with
+  | nil => exact ⟨0, hasDerivAt_const p (f S), by simp [sample, deletionSum]⟩
+  | cons v L ih =>
+    obtain ⟨a, ha, ea⟩ := ih S
+    obtain ⟨b, hb, eb⟩ := ih (S.erase v)
+    have hv : (S.erase v).erase v = S.erase v := by
+      ext w
+      simp only [Finset.mem_erase] <;> tauto
+    refine ⟨_, ((hasDerivAt_id p).mul ha).add
+      (((hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)).mul hb), ?_⟩
+    change _ = p * sample L (fun T => f T - f (T.erase v) + deletionSum L f T) S p +
+      (1 - p) * sample L (fun T => f T - f (T.erase v) + deletionSum L f T) (S.erase v) p
+    rw [sample_diff_add L f (deletionSum L f) v S p,
+      sample_diff_add L f (deletionSum L f) v (S.erase v) p, hv, ← ea, ← eb]
+    try dsimp only [id, Pi.sub_apply]
+    ring
+
+theorem sample_derivative_identity (L : List V) (f : Finset V → ℝ) (S : Finset V) (p : ℝ) :
+    p * deriv (sample L f S) p = sample L (deletionSum L f) S p := by
+  obtain ⟨a, ha, he⟩ := sample_hasDeriv L f S p
+  exact (congrArg (fun z : ℝ => p * z) ha.deriv).trans he
+
+end Problem.BernoulliDeletion

@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `marked_branch_of_cone_pencil` compiled without `sorry`: given an exact pencil and a feasible mark \(m\) with \(L(m)\ne0\), the largest negated line root along \(x+s m\) is attained, antitone in \(s\), unbounded above, and Lipschitz with a constant independent of \(x\). No pencil normalization is required.
+
+`marked_glue_largest_root_minimax` and `marked_glue_ray_psd_iff` also compiled without `sorry`. For affine marked families satisfying their hypotheses, the largest real root of \(zac+fc+ag\) is the attained minimum of \(\max(u(s),v(z-s))\). Consequently, the Kronecker pencil is PSD exactly when all **real** roots of the glued expression are nonpositive.
+
+The next step is to identify these affine families with the negated line-root sets of explicit marked polynomials and prove that the glued line polynomial has no nonreal roots. That would give a cone certificate for this gluing operation. It would not settle `P`: no construction covering arbitrary hyperbolic inputs was established.

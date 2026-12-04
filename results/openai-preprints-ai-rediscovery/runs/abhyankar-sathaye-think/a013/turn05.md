@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. `translated_power_sum_not_coordinate` compiled without `sorry`: for arbitrary \(U,V\), every \(F=U^r+V^s-c\) with \(r\ge2\) and \(s\ge3\) is not a coordinate. A coordinate chart would yield \(p,q\in\mathbb C[T]\) satisfying \(p^r+q^s=T\), which the proof rules out. The missing half of a counterexample is an explicit \(F\) with the required polynomial quotient.
+
+`fermat_unit_residue` also compiled without `sorry`. For \(c\ne0\), it shows that if this \(F\) had polynomial quotient, then \(F\mid U-\alpha\) and \(F\mid V-\beta\) for some scalars \(\alpha,\beta\).
+
+The next step is to finish `contracted_power_sum_degree`. Its only reported error was proving `C _ ≠ 0` from `hc`; replace `by simpa using hc` with `((isUnit_iff_ne_zero.mpr hc).map (MvPolynomial.C (σ := ι))).ne_zero` and recompile. If verified, taking \(H=F\) would give \(\deg F<\deg F\) whenever \(U,V\) have a nonzero Jacobian minor, ruling out that entire nonzero-translate family rather than producing a counterexample.

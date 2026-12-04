@@ -1,0 +1,34 @@
+Submitted.lean:608:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:608:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (X 0) = Polynomial.X
+MvPolynomial.finSuccEquiv_X_succ.{u} {R : Type u} [CommSemiring R] {n : ℕ} {j : Fin n} :
+  (MvPolynomial.finSuccEquiv R n) (X j.succ) = Polynomial.C (X j)
+MvPolynomial.renameEquiv.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} (R : Type u_4) [CommSemiring R] (f : σ ≃ τ) :
+  MvPolynomial σ R ≃ₐ[R] MvPolynomial τ R
+MvPolynomial.sumAlgEquiv.{u, v, w} (R : Type u) (S₁ : Type v) (S₂ : Type w) [CommSemiring R] :
+  MvPolynomial (S₁ ⊕ S₂) R ≃ₐ[R] MvPolynomial S₁ (MvPolynomial S₂ R)
+Polynomial.mapAlgEquiv.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A ≃ₐ[R] B) : Polynomial A ≃ₐ[R] Polynomial B
+Polynomial.mapAlgHom.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) : Polynomial A →ₐ[R] Polynomial B
+Polynomial.mapRingHom.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial R →+* Polynomial S
+Polynomial.X_dvd_sub_C.{u} {R : Type u} [Ring R] {p : Polynomial R} : Polynomial.X ∣ p - Polynomial.C (p.coeff 0)
+Polynomial.algEquivOfCompEqX.{u} {R : Type u} [CommSemiring R] (p q : Polynomial R) (hpq : p.comp q = Polynomial.X)
+  (hqp : q.comp p = Polynomial.X) : Polynomial R ≃ₐ[R] Polynomial R
+Submitted.lean:643:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.bivariateSwap`
+Submitted.lean:644:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.bivariateSwapAlgEquiv`
+MvPolynomial.optionEquivLeft.{u, v} (R : Type u) (S₁ : Type v) [CommSemiring R] :
+  MvPolynomial (Option S₁) R ≃ₐ[R] Polynomial (MvPolynomial S₁ R)
+MvPolynomial.uniqueAlgEquiv.{u, u_2} (R : Type u) [CommSemiring R] (σ : Type u_2) [Unique σ] :
+  MvPolynomial σ R ≃ₐ[R] Polynomial R
+finTwoEquiv : Fin 2 ≃ Bool
+finSumFinEquiv {m n : ℕ} : Fin m ⊕ Fin n ≃ Fin (m + n)
+[exit 1]

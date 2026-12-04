@@ -1,0 +1,118 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:231:53: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:231:53: warning: Unused tactic linter: `linarith [Real.exp_one_lt_d9]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:257:40: error(lean.unknownIdentifier): Unknown identifier `overlay_choose_product`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:316:68: error: unsolved goals
+V : Type u_1
+J : Type u_2
+U : Finset V
+B : Finset J
+p : J → Finset V
+a m : ℕ
+ham : a ≤ m
+hb : ∀ j ∈ B, p j ∈ Finset.powersetCard a U
+col : ∀ j ∈ B, {W ∈ Finset.powersetCard m U | p j ⊆ W}.card ≤ (U.card - a).choose (m - a)
+htranspose :
+  ∑ W ∈ Finset.powersetCard m U, {j ∈ B | p j ⊆ W}.card = ∑ j ∈ B, {W ∈ Finset.powersetCard m U | p j ⊆ W}.card
+hbin : U.card.choose m * m.choose a = U.card.choose a * (U.card - a).choose (m - a)
+⊢ ↑B.card * (U.card - a).choose (m - a) * U.card.choose a = (U.card - a).choose (m - a) * U.card.choose a * B.card
+Submitted.lean:301:14: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:304:24: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:339:32: error: Application type mismatch: The argument
+  F
+has type
+  Finset (Set V)
+but is expected to have type
+  Finset (Finset V)
+in the application
+  {S ∈ F | S ⊆ W}
+Submitted.lean:377:54: error: Type mismatch
+  (Finset.mem_filter.mp hS).left
+has type
+  S ∈ do
+    let a ← Finset.powersetCard k U
+    pure ↑a
+but is expected to have type
+  ?m.685 S ∈ Finset.powersetCard k U
+Submitted.lean:387:8: error: 'change' tactic failed, pattern
+  {x, y}.card = 2
+is not definitionally equal to target
+  s(x, y).toFinset.card = 2
+Submitted.lean:421:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (Finset V) (Finset (Set V))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:422:64: error: Application type mismatch: The argument
+  hb
+has type
+  G.IsIndepSet ↑B
+but is expected to have type
+  ?m.1168 B
+in the application
+  ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ B, hBk⟩, hb⟩
+[exit 1]

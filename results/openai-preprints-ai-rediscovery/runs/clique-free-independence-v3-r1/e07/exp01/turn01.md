@@ -1,0 +1,31 @@
+```lean
+#check SimpleGraph.cliqueFinset
+#check SimpleGraph.mem_cliqueFinset_iff
+#check SimpleGraph.IsNClique
+#check SimpleGraph.IsClique
+#check SimpleGraph.neighborFinset
+#check SimpleGraph.card_neighborFinset_eq_degree
+#check SimpleGraph.mem_neighborFinset
+#check SimpleGraph.commonNeighbors
+#check SimpleGraph.CliqueFree
+#check Finset.sum_comm
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.sum_fiberwise_eq_sum_filter
+#check Finset.card_eq_sum_ones
+#check Finset.sum_filter
+#check Finset.card_union_add_card_inter
+#check Finset.card_filter
+#check Finset.sum_product
+#check Finset.sum_bij
+#check Finset.card_bij
+#check Finset.card_congr
+#check Finset.card_eq_three
+#check Finset.card_eq_two
+#check SimpleGraph.isNClique_insert
+#check SimpleGraph.isClique_insert
+#check SimpleGraph.adj_comm
+#check SimpleGraph.ne_of_adj
+#check Finset.filter_or
+#check Finset.filter_and
+#check Finset.sum_boole
+```

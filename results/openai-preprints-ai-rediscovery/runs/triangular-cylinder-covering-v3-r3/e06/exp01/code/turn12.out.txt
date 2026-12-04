@@ -1,0 +1,76 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.Measure.prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν) (s ×ˢ t) = μ s * ν t
+MeasureTheory.Measure.prod_smul_left.{u_1, u_2, u_4} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {ν : Measure β} [hν : SFinite ν] {μ : Measure α} {R : Type u_4} [SMul R ENNReal]
+  [IsScalarTower R ENNReal ENNReal] (c : R) : (c • μ).prod ν = c • μ.prod ν
+MeasureTheory.Measure.prod_smul_right.{u_1, u_2, u_3} {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α}
+  {β : Type u_2} {mβ : MeasurableSpace β} {ν : Measure β} [SFinite ν] {R : Type u_3} [SMul R ENNReal]
+  [IsScalarTower R ENNReal ENNReal] (c : R) : μ.prod (c • ν) = c • μ.prod ν
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Real.map_volume_mul_left {a : ℝ} (h : a ≠ 0) : Measure.map (fun x => a * x) volume = ENNReal.ofReal |a⁻¹| • volume
+Real.map_volume_mul_right {a : ℝ} (h : a ≠ 0) : Measure.map (fun x => x * a) volume = ENNReal.ofReal |a⁻¹| • volume
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown constant `Real.map_volume_mul_left'`
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.map_mul_left_eq_self`
+MeasureTheory.MeasurePreserving.map_eq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {f : α → β} {μa : autoParam (Measure α) MeasurePreserving._auto_1}
+  {μb : autoParam (Measure β) MeasurePreserving._auto_3} (self : MeasurePreserving f μa μb) : Measure.map f μa = μb
+MeasureTheory.Measure.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : Measurable f) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+MeasureTheory.Measure.map_apply_of_aemeasurable.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : AEMeasurable f μ) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+MeasureTheory.Measure.ext.{u_1} {α : Type u_1} [MeasurableSpace α] {μ₁ μ₂ : Measure α}
+  (h : ∀ (s : Set α), MeasurableSet s → μ₁ s = μ₂ s) : μ₁ = μ₂
+ENNReal.div_eq_inv_mul {a b : ENNReal} : a / b = b⁻¹ * a
+MeasureTheory.Measure.smul_apply.{u_1, u_2, u_3, u_4} {M : Type u_1} {F : Type u_2} {α : outParam (Type u_3)}
+  {β : outParam (Type u_4)} {inst✝ : FunLike F α β} {inst✝¹ : SMul M β} {inst✝² : SMul M F} [self : IsSMulApply M F]
+  (f : F) (n : M) (x : α) : (n • f) x = n • f x
+MeasureTheory.Measure.prod_apply_symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] [SFinite μ] {s : Set (α × β)} (hs : MeasurableSet s) :
+  (μ.prod ν) s = ∫⁻ (y : β), μ ((fun x => (x, y)) ⁻¹' s) ∂ν
+MeasureTheory.Measure.prod_prod.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  {μ : Measure α} {ν : Measure β} [hν : SFinite ν] (s : Set α) (t : Set β) : (μ.prod ν) (s ×ˢ t) = μ s * ν t
+Submitted.lean:242:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_prod_null`
+MeasureTheory.measureReal_def.{u_5} {α : Type u_5} {m : MeasurableSpace α} (μ : Measure α) (s : Set α) :
+  μ.real s = (μ s).toReal
+MeasureTheory.measureReal_union_le.{u_1} {α : Type u_1} {x✝ : MeasurableSpace α} {μ : Measure α} (s₁ s₂ : Set α) :
+  μ.real (s₁ ∪ s₂) ≤ μ.real s₁ + μ.real s₂
+MeasureTheory.measure_union_add_inter.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {t : Set α}
+  (s : Set α) (ht : MeasurableSet t) : μ (s ∪ t) + μ (s ∩ t) = μ s + μ t
+MeasureTheory.measure_union₀.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} {s t : Set α}
+  (ht : NullMeasurableSet t μ) (hd : AEDisjoint μ s t) : μ (s ∪ t) = μ s + μ t
+MeasureTheory.measure_union.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s₁ s₂ : Set α}
+  (hd : Disjoint s₁ s₂) (h : MeasurableSet s₂) : μ (s₁ ∪ s₂) = μ s₁ + μ s₂
+MeasureTheory.measure_congr.{u_1, u_3} {α : Type u_1} {F : Type u_3} [FunLike F (Set α) ENNReal] [OuterMeasureClass F α]
+  {μ : F} {s t : Set α} (H : s =ᵐ[μ] t) : μ s = μ t
+MeasureTheory.NullSingletonClass.measure_singleton.{u_1} {α : Type u_1} {m0 : MeasurableSpace α} {μ : Measure α}
+  [self : NullSingletonClass μ] (x : α) : μ {x} = 0
+MeasureTheory.measurePreserving_add_prod.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [μ.IsAddRightInvariant] :
+  MeasurePreserving (fun z => (z.1 + z.2, z.2)) (μ.prod ν) (μ.prod ν)
+MeasureTheory.measurePreserving_prod_sub.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [MeasurableNeg G] [ν.IsAddRightInvariant] :
+  MeasurePreserving (fun z => (z.1, z.2 - z.1)) (μ.prod ν) (μ.prod ν)
+MeasureTheory.measurePreserving_sub_prod.{u_1} {G : Type u_1} [MeasurableSpace G] [AddGroup G] [MeasurableAdd₂ G]
+  (μ ν : Measure G) [SFinite ν] [SFinite μ] [MeasurableNeg G] [μ.IsAddRightInvariant] :
+  MeasurePreserving (fun z => (z.1 - z.2, z.2)) (μ.prod ν) (μ.prod ν)
+MeasureTheory.lintegral_const_mul'.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ENNReal)
+  (f : α → ENNReal) (hr : r ≠ ⊤) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+MeasureTheory.lintegral_mul_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ENNReal)
+  {f : α → ENNReal} (hf : Measurable f) : ∫⁻ (a : α), f a * r ∂μ = (∫⁻ (a : α), f a ∂μ) * r
+ENNReal.toReal_le_toReal {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : a.toReal ≤ b.toReal ↔ a ≤ b
+ENNReal.toReal_ofReal {r : ℝ} (h : 0 ≤ r) : (ENNReal.ofReal r).toReal = r
+ENNReal.toReal_add {a b : ENNReal} (ha : a ≠ ⊤) (hb : b ≠ ⊤) : (a + b).toReal = a.toReal + b.toReal
+ENNReal.ofReal_toReal {a : ENNReal} (h : a ≠ ⊤) : ENNReal.ofReal a.toReal = a
+[exit 1]

@@ -1,0 +1,23 @@
+Submitted.lean:131:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:138:45: error: invalid `▸` notation, expected result type of cast is 
+  c ∈ U
+however, the equality 
+  e
+of type 
+  ?m.343 = ?m.344
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:164:18: error: Application type mismatch: The argument
+  hA
+has type
+  A ∈ insert B M
+but is expected to have type
+  A ∈ M
+in the application
+  hd A hA
+[exit 1]

@@ -1,0 +1,116 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:802:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [real_inner_smul_left, hperp, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:855:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => μHE[_a] = volume
+Error: Application type mismatch: The argument
+  WithLp.measurableSpace 2 ((i : Fin _a) → (fun x => ℝ) i)
+has type
+  MeasurableSpace (WithLp 2 ((i : Fin _a) → (fun x => ℝ) i))
+but is expected to have type
+  MeasurableSpace E
+in the application
+  @Measure E (WithLp.measurableSpace 2 ((i : Fin _a) → (fun x => ℝ) i))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+u p : Space
+hu : ‖u‖ = 1
+r : ℝ
+E : Type := EuclideanSpace ℝ (Fin 2)
+L : Submodule ℝ Space := ℝ ∙ u
+H : Submodule ℝ Space := Lᗮ
+hu0 : u ≠ 0
+hL : Module.finrank ℝ ↥L = 1
+htotal : Module.finrank ℝ ↥L + Module.finrank ℝ ↥H = Module.finrank ℝ Space
+hS : Module.finrank ℝ Space = 3
+hH : Module.finrank ℝ ↥H = 2
+e : E ≃ₗᵢ[ℝ] ↥H := ((stdOrthonormalBasis ℝ ↥H).reindex (finCongr hH)).repr.symm
+hadd : ∀ (a b : Space), projection u (a + b) = projection u a + projection u b
+hperp : ∀ (a : Space), inner ℝ u (projection u a) = 0
+hmem : ∀ (a : Space), projection u a ∈ H
+huL : u ∈ L
+hfix : ∀ (y : ↥H), projection u ↑y = ↑y
+hcontract : ∀ (a : Space), ‖projection u a‖ ≤ ‖a‖
+f : E → Space := fun x => ↑(e x) + projection u p
+hf : Isometry f
+hset : projection u '' Metric.closedBall p r = f '' Metric.closedBall 0 r
+himg : μHE[2] (f '' Metric.closedBall 0 r) = μHE[2] (Metric.closedBall 0 r)
+hd : Module.finrank ℝ E = 2
+⊢ μHE[2] = volume
+Submitted.lean:796:62: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_sub_right, real_inner_smul_right, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

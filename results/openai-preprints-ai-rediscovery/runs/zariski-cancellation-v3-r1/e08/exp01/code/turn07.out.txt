@@ -1,0 +1,58 @@
+Submitted.lean:645:58: error: unsolved goals
+s : FourPoly
+d : ℕ
+F : ThreePoly
+h : Shape s d F
+c : ℂ
+Y : OpenParameters → ℂ := fun w => (c - val₃ F (↑w.1) w.2) / ↑w.1 ^ d
+hx : Continuous fun w => ↑w.1
+hy : Continuous Y
+w : OpenParameters
+⊢ c - val₃ F (↑w.1) w.2 + val₃ F (↑w.1) w.2 = c
+Submitted.lean:637:66: error: unsolved goals
+s : FourPoly
+d : ℕ
+F : ThreePoly
+h : Shape s d F
+c : ℂ
+Y : OpenParameters → ℂ := fun w => (c - val₃ F (↑w.1) w.2) / ↑w.1 ^ d
+hx : Continuous fun w => ↑w.1
+hy : Continuous Y
+he : ∀ (w : OpenParameters), (eval (pack (↑w.1) (Y w) w.2)) s = c
+recover : ∀ (u : OpenPart s c), (c - val₃ F (↑u 0) (tail₂ ↑u)) / ↑u 0 ^ d = ↑u 1
+⊢ OpenPart s c ≃ₜ OpenParameters
+Submitted.lean:683:65: error: don't know how to synthesize placeholder for argument `y`
+context:
+s : FourPoly
+d : ℕ
+F : ThreePoly
+hd : d ≠ 0
+h : Shape s d F
+c : ℂ
+hc : ∀ (u : ClosedPart s c), val₃ F 0 (tail₂ ↑u) = c
+he : ∀ (w : ℂ × Curve F c), (eval (pack 0 w.1 ↑w.2)) s = c
+w : ℂ × Curve F c
+⊢ ℂ
+Submitted.lean:683:63: error: don't know how to synthesize placeholder for argument `x`
+context:
+s : FourPoly
+d : ℕ
+F : ThreePoly
+hd : d ≠ 0
+h : Shape s d F
+c : ℂ
+hc : ∀ (u : ClosedPart s c), val₃ F 0 (tail₂ ↑u) = c
+he : ∀ (w : ℂ × Curve F c), (eval (pack 0 w.1 ↑w.2)) s = c
+w : ℂ × Curve F c
+⊢ ℂ
+Submitted.lean:668:80: error: unsolved goals
+s : FourPoly
+d : ℕ
+F : ThreePoly
+hd : d ≠ 0
+h : Shape s d F
+c : ℂ
+hc : ∀ (u : ClosedPart s c), val₃ F 0 (tail₂ ↑u) = c
+he : ∀ (w : ℂ × Curve F c), (eval (pack 0 w.1 ↑w.2)) s = c
+⊢ ClosedPart s c ≃ₜ ℂ × Curve F c
+[exit 1]

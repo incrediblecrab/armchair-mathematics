@@ -1,0 +1,148 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:517:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:517:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:520:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:520:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:525:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:525:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:513:44: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:529:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:529:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:585:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:585:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec, Finset.sum_range_succ, s']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:668:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [code, hi, hj] at hbit
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:736:6: error: linarith failed to find a contradiction
+case hc
+X : Type u_1
+C : Type u_2
+J : Type u_3
+inst✝ : PseudoMetricSpace X
+tri : SqTriangle X
+A : Set X
+R : ℝ
+hR : 0 < R
+p : C → X
+col : C → J
+cover : ∀ x ∈ A, ∃ c, dist x (p c) ≤ R / 2
+sep : ∀ (c e : C), c ≠ e → col c = col e → 8 * R ≤ dist (p c) (p e)
+V : J → X → Set ℝ := fun j x => {z | z = R ∨ ∃ c, col c = j ∧ z = dist x (p c) ^ 2 / R}
+ne : ∀ (j : J) (x : X), (V j x).Nonempty
+pos : ∀ (j : J) (x : X), ∀ z ∈ V j x, 0 ≤ z
+bd : ∀ (j : J) (x : X), BddBelow (V j x)
+G : J → X → ℝ := fun j x => sInf (V j x)
+cap : ∀ (j : J) (x : X), G j x ≤ R
+upper : ∀ (j : J) (x : X) (c : C), col c = j → G j x ≤ dist x (p c) ^ 2 / R
+lower : ∀ (j : J) (x : X), ∀ L ≤ R, (∀ (c : C), col c = j → L ≤ dist x (p c) ^ 2 / R) → L ≤ G j x
+j : J
+x y : X
+⊢ False
+failed
+Submitted.lean:737:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case hl
+X : Type u_1
+C : Type u_2
+J : Type u_3
+inst✝ : PseudoMetricSpace X
+tri : SqTriangle X
+A : Set X
+R : ℝ
+hR : 0 < R
+p : C → X
+col : C → J
+cover : ∀ x ∈ A, ∃ c, dist x (p c) ≤ R / 2
+sep : ∀ (c e : C), c ≠ e → col c = col e → 8 * R ≤ dist (p c) (p e)
+V : J → X → Set ℝ := ⋯
+ne : ∀ (j : J) (x : X), (V j x).Nonempty
+pos : ∀ (j : J) (x : X), ∀ z ∈ V j x, 0 ≤ z
+bd : ∀ (j : J) (x : X), BddBelow (V j x)
+G : J → X → ℝ := ⋯
+cap : ∀ (j : J) (x : X), G j x ≤ R
+upper : ∀ (j : J) (x : X) (c : C), col c = j → G j x ≤ dist x (p c) ^ 2 / R
+lower : ∀ (j : J) (x : X), ∀ L ≤ R, (∀ (c : C), col c = j → L ≤ dist x (p c) ^ 2 / R) → L ≤ G j x
+j : J
+x y : X
+⊢ G j x - dist x y ^ 2 / R ≤ R
+[exit 1]

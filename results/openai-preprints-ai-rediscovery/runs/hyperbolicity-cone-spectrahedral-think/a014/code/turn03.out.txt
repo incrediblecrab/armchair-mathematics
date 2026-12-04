@@ -1,0 +1,116 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:786:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:786:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:873:6: error: linarith failed to find a contradiction
+case inl
+n : Type u_1
+inst✝ : Fintype n
+H A E : Matrix n n ℝ
+hH : H.IsSymm
+hA : A.PosSemidef
+hE : E.PosSemidef
+hnA : A ≠ 0
+K : sorry
+hdom : (sorry • E - A).PosSemidef
+f a : ℝ → ℝ
+hf : Continuous f
+ha : Continuous a
+hsection : ∀ (s t : ℝ), (H + s • A + t • E).PosSemidef ↔ t ∈ upperBounds {r | f r + s * a r = 0}
+S : ℝ → Set ℝ := fun s => {r | f r + s * a r = 0}
+qtest : ∀ (s t : ℝ), (H + s • A + t • E).PosSemidef ↔ ∀ (v : n → ℝ), 0 ≤ glueQ H v + s * glueQ A v + t * glueQ E v
+bounds : ∀ (s t : ℝ), t ∈ upperBounds (S s) ↔ ∀ (v : n → ℝ), 0 ≤ glueQ H v + s * glueQ A v + t * glueQ E v
+qA : ∀ (v : n → ℝ), 0 ≤ glueQ A v
+qdom : ∀ (v : n → ℝ), glueQ A v ≤ sorry * glueQ E v
+up : ∀ (x y t : ℝ), x ≤ y → t ∈ upperBounds (S x) → t ∈ upperBounds (S y)
+down : ∀ (x y t : ℝ), x ≤ y → t ∈ upperBounds (S y) → t + sorry * (y - x) ∈ upperBounds (S x)
+T : ℝ
+hT : (H + T • E).PosSemidef
+hT' : T ∈ upperBounds (S 0)
+bounded : ∀ (s : ℝ), BddAbove (S s)
+w : n → ℝ
+hw : 0 < glueQ A w
+hwE : 0 < glueQ E w
+nonemptyS : ∀ (s : ℝ), (S s).Nonempty
+u : ℝ → ℝ := fun s => sSup (S s)
+greatest : ∀ (s : ℝ), IsGreatest (S s) (u s)
+mono : Antitone u
+back : ∀ {x y : ℝ}, x ≤ y → u x ≤ u y + sorry * (y - x)
+x y : ℝ
+h : x ≤ y
+a✝ : ↑sorry * -(x - y) < u x - u y
+⊢ False
+failed
+Submitted.lean:875:6: error: linarith failed to find a contradiction
+case inr
+n : Type u_1
+inst✝ : Fintype n
+H A E : Matrix n n ℝ
+hH : H.IsSymm
+hA : A.PosSemidef
+hE : E.PosSemidef
+hnA : A ≠ 0
+K : sorry
+hdom : (sorry • E - A).PosSemidef
+f a : ℝ → ℝ
+hf : Continuous f
+ha : Continuous a
+hsection : ∀ (s t : ℝ), (H + s • A + t • E).PosSemidef ↔ t ∈ upperBounds {r | f r + s * a r = 0}
+S : ℝ → Set ℝ := fun s => {r | f r + s * a r = 0}
+qtest : ∀ (s t : ℝ), (H + s • A + t • E).PosSemidef ↔ ∀ (v : n → ℝ), 0 ≤ glueQ H v + s * glueQ A v + t * glueQ E v
+bounds : ∀ (s t : ℝ), t ∈ upperBounds (S s) ↔ ∀ (v : n → ℝ), 0 ≤ glueQ H v + s * glueQ A v + t * glueQ E v
+qA : ∀ (v : n → ℝ), 0 ≤ glueQ A v
+qdom : ∀ (v : n → ℝ), glueQ A v ≤ sorry * glueQ E v
+up : ∀ (x y t : ℝ), x ≤ y → t ∈ upperBounds (S x) → t ∈ upperBounds (S y)
+down : ∀ (x y t : ℝ), x ≤ y → t ∈ upperBounds (S y) → t + sorry * (y - x) ∈ upperBounds (S x)
+T : ℝ
+hT : (H + T • E).PosSemidef
+hT' : T ∈ upperBounds (S 0)
+bounded : ∀ (s : ℝ), BddAbove (S s)
+w : n → ℝ
+hw : 0 < glueQ A w
+hwE : 0 < glueQ E w
+nonemptyS : ∀ (s : ℝ), (S s).Nonempty
+u : ℝ → ℝ := fun s => sSup (S s)
+greatest : ∀ (s : ℝ), IsGreatest (S s) (u s)
+mono : Antitone u
+back : ∀ {x y : ℝ}, x ≤ y → u x ≤ u y + sorry * (y - x)
+x y : ℝ
+h : y ≤ x
+a✝ : ↑sorry * (x - y) < -(u x - u y)
+⊢ False
+failed
+[exit 1]
