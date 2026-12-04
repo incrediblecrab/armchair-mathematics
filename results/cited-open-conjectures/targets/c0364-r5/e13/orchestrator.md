@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The evidence favors KTT, but three distinct six-part atoms can form a directed Ext cycle even when every pair has point quotient. This mechanism was not tested by the two-atom exclusion. There are only 240,464 triples of distinct atoms, and the dimension-three threshold can be tested without an arbitrary multiplicity cutoff.",
+  "hypothesis": {
+    "idea": "Search conjugates of D=mA+nB+pC at the coordinatewise-minimal multiplicities where the Ext quotient has dimension at least three. A unit coefficient of three there would contradict both stretching laws.",
+    "why": "Discard arrows between strongly connected components; they lie on no cycle. At multiplicity one, a component with E arrows and V vertices contributes E−V+1 dimensions. If the total is below three, each cyclic component is either a simple cycle or two cycles sharing a directed path, possibly just one vertex. A simple cycle contributes its minimum multiplicity. For two cycles, a multiplicity-one vertex on the shared path makes every closed-walk invariant a product of the two scalar cycle invariants. Doubling the shared path already gives three independent traces: tr(X), tr(Y), tr(XY), even with rank-one branch maps. Thus clipping each multiplicity at three preserves the threshold ‘dimension at least three’.",
+    "compute": "Enumerate all unordered triples of the 114 atoms, skip widths already covered, and prune only when a dominated boundary has exact unit count at least four. Test the minimal dimension-three vectors in {1,2,3}³ first. Count c(D) by exact LR tableaux; conjugation preserves this count. For any hit of three, print the conjugated partitions and independently certify dimension by four affinely independent rational hives satisfying every rhombus inequality. For plane cases encountered with c(D)=3, also test the doubled conjugate directly: a count outside {5,6} is already decisive."
+  }
+}
