@@ -1,0 +1,5 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest unconditional Lean instance of `answer` in the record remains \(\kappa=0\).
+
+`MellinGammaBound.shifted_right_line_bound` compiled without `sorry`. For \(T\ge2001\), \(|t|\le2T\), \(x>0\), and \(|a|,|b|\le1/4\), the normalized Gaussian Mellin integral on \(\Re w=4000\) converges absolutely and its norm is at most \(C(T/x)^{4000}\), with one constant \(C>0\) independent of all five parameters. Taking \(x=mn\) supplies the hypothesis of `MellinTruncation.right_line_tail`: for either shift choice, the sum of the weight norms over \(mn\ge T^{1001/1000}\) is at most \(4C/T\).
+
+The next step is to identify these weights in the shifted zeta approximate functional equation, including the dual prefactor, and bound their first two \(t\)-derivatives on the retained range so the off-diagonal estimate applies. The diagonal moment asymptotic and the argument-change estimate counting **simple** critical-line zeros also remain unproved. The verified numerical margin \(1-\log c(499/1000)>1/3\) therefore does not yet give a density bound.
