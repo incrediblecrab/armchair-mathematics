@@ -1,0 +1,95 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:870:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:870:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:882:18: error: unsolved goals
+case add
+α β : Type
+v : β → ℝ
+Y : α → MvPolynomial β ℝ
+p q : MvPolynomial α ℝ
+hp :
+  (MvPolynomial.eval v) ((MvPolynomial.eval₂Hom MvPolynomial.C Y) p) =
+    (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) p
+hq :
+  (MvPolynomial.eval v) ((MvPolynomial.eval₂Hom MvPolynomial.C Y) q) =
+    (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) q
+⊢ (MvPolynomial.eval v) ((MvPolynomial.bind₁ Y) p) + (MvPolynomial.eval v) ((MvPolynomial.bind₁ Y) q) =
+    (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) p +
+      (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) q
+Submitted.lean:883:17: error: unsolved goals
+case mul_X
+α β : Type
+v : β → ℝ
+Y : α → MvPolynomial β ℝ
+p : MvPolynomial α ℝ
+i : α
+hp :
+  (MvPolynomial.eval v) ((MvPolynomial.eval₂Hom MvPolynomial.C Y) p) =
+    (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) p
+⊢ (MvPolynomial.eval v) ((MvPolynomial.bind₁ Y) p) = (MvPolynomial.eval fun i => (MvPolynomial.eval v) (Y i)) p ∨
+    (MvPolynomial.eval v) (Y i) = 0
+Submitted.lean:882:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:882:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:883:26: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:896:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  (MvPolynomial.eval fun i => (MvPolynomial.eval fun x => k) (curve X i)) = MvPolynomial.eval (curve k)
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.78} {β : α → Sort ?u.77} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+D : MvPolynomial (Fin 3) ℝ
+hd : ∀ (x : Fin 3 → ℝ), 0 ≤ x 2 → x 2 ^ 2 = axialH (x 0) (x 1) → (MvPolynomial.eval x) D = 0
+X : MvPolynomial Unit ℝ := MvPolynomial.X ()
+F : MvPolynomial Unit ℝ := (MvPolynomial.eval₂Hom MvPolynomial.C (curve X)) D
+k : ℝ
+⊢ (MvPolynomial.eval fun i => (MvPolynomial.eval fun x => k) (curve X i)) = MvPolynomial.eval (curve k)
+[exit 1]

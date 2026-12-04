@@ -1,0 +1,46 @@
+RatFunc.num.{u} {K : Type u} [Field K] (x : RatFunc K) : K[X]
+RatFunc.denom.{u} {K : Type u} [Field K] (x : RatFunc K) : K[X]
+RatFunc.denom_ne_zero.{u} {K : Type u} [Field K] (x : RatFunc K) : x.denom ≠ 0
+RatFunc.monic_denom.{u} {K : Type u} [Field K] (x : RatFunc K) : x.denom.Monic
+Submitted.lean:579:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.denom_monic`
+Submitted.lean:580:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.denom_pow`
+Submitted.lean:581:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.num_pow`
+Submitted.lean:582:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.denom_neg`
+Submitted.lean:583:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.denom_add`
+Submitted.lean:584:7: error(lean.unknownIdentifier): Unknown constant `RatFunc.denom_eq`
+RatFunc.num_div_denom.{u} {K : Type u} [Field K] (x : RatFunc K) :
+  (algebraMap K[X] (RatFunc K)) x.num / (algebraMap K[X] (RatFunc K)) x.denom = x
+RatFunc.liftRingHom.{u_2, u_3} {L : Type u_2} {R : Type u_3} [Field L] [CommRing R] (φ : R[X] →+* L)
+  (hφ : nonZeroDivisors R[X] ≤ Submonoid.comap φ (nonZeroDivisors L)) : RatFunc R →+* L
+RatFunc.X.{u} {K : Type u} [CommRing K] [IsDomain K] : RatFunc K
+Submitted.lean:588:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.comp_X_pow`
+Polynomial.natDegree_comp.{u} {R : Type u} [Semiring R] {p q : R[X]} [NoZeroDivisors R] :
+  (p.comp q).natDegree = p.natDegree * q.natDegree
+Polynomial.coeff_derivative.{u} {R : Type u} [Semiring R] (p : R[X]) (n : ℕ) :
+  (derivative p).coeff n = p.coeff (n + 1) * (↑n + 1)
+Polynomial.coeff_X_pow_mul.{u} {R : Type u} [Semiring R] (p : R[X]) (n d : ℕ) :
+  (Polynomial.X ^ n * p).coeff (d + n) = p.coeff d
+Polynomial.coeff_mul_X_pow.{u} {R : Type u} [Semiring R] (p : R[X]) (n d : ℕ) :
+  (p * Polynomial.X ^ n).coeff (d + n) = p.coeff d
+Polynomial.coeff_C_mul.{u} {R : Type u} {a : R} {n : ℕ} [Semiring R] (p : R[X]) :
+  (Polynomial.C a * p).coeff n = a * p.coeff n
+Polynomial.coeff_natDegree.{u} {R : Type u} [Semiring R] {p : R[X]} : p.coeff p.natDegree = p.leadingCoeff
+Polynomial.leadingCoeff_ne_zero.{u} {R : Type u} [Semiring R] {p : R[X]} : p.leadingCoeff ≠ 0 ↔ p ≠ 0
+Polynomial.coeff_eq_zero_of_natDegree_lt.{u} {R : Type u} [Semiring R] {p : R[X]} {n : ℕ} (h : p.natDegree < n) :
+  p.coeff n = 0
+Submitted.lean:597:7: error(lean.unknownIdentifier): Unknown constant `UniqueFactorizationMonoid.exists_associated_pow_of_mul_eq_pow`
+IsCoprime.mul_add_left_left.{u} {R : Type u} [CommRing R] {x y : R} (h : IsCoprime x y) (z : R) :
+  IsCoprime (y * z + x) y
+IsCoprime.add_mul_right_left.{u} {R : Type u} [CommRing R] {x y : R} (h : IsCoprime x y) (z : R) :
+  IsCoprime (x + z * y) y
+IsCoprime.of_mul_left_left.{u} {R : Type u} [CommSemiring R] {x y z : R} (H : IsCoprime (x * y) z) : IsCoprime x z
+Submitted.lean:601:7: error(lean.unknownIdentifier): Unknown constant `IsCoprime.of_pow_left`
+IsCoprime.pow.{u} {R : Type u} [CommSemiring R] {x y : R} {m n : ℕ} (H : IsCoprime x y) : IsCoprime (x ^ m) (y ^ n)
+Submitted.lean:603:7: error(lean.unknownIdentifier): Unknown identifier `dvd_pow_iff_dvd_of_prime`
+Polynomial.C_ne_zero.{u} {R : Type u} {a : R} [Semiring R] : Polynomial.C a ≠ 0 ↔ a ≠ 0
+Polynomial.flt_catalan.{u_1} {k : Type u_1} [Field k] {p q r : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (hr : r ≠ 0)
+  (hineq : q * r + r * p + p * q ≤ p * q * r) (chp : ↑p ≠ 0) (chq : ↑q ≠ 0) (chr : ↑r ≠ 0) {a b c : k[X]} (ha : a ≠ 0)
+  (hb : b ≠ 0) (hc : c ≠ 0) (hab : IsCoprime a b) {u v w : k} (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0)
+  (heq : Polynomial.C u * a ^ p + Polynomial.C v * b ^ q + Polynomial.C w * c ^ r = 0) :
+  a.natDegree = 0 ∧ b.natDegree = 0 ∧ c.natDegree = 0
+[exit 1]

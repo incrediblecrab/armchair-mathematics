@@ -1,0 +1,47 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:909:28: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_add_le.trans`
+Submitted.lean:910:9: error: unsolved goals
+b r : ℝ
+rs : List ℝ
+ih : (∀ r ∈ rs, 0 < r + b) → ∃ s D, (s = 0 ∨ s.natDegree < rs.length) ∧ s ^ 2 - (X + C b) = momQ rs * D
+hp : ∀ r_1 ∈ r :: rs, 0 < r_1 + b
+s D : ℝ[X]
+hs : s = 0 ∨ s.natDegree < rs.length
+hD : s ^ 2 - (X + C b) = momQ rs * D
+hr : 0 < r + b
+Q : ℝ[X] := momQ rs
+he : eval r s ^ 2 - (r + b) = eval r Q * eval r D
+hc : ∃ c, eval r D + 2 * c * eval r s + c ^ 2 * eval r Q = 0
+c : ℝ := hc.choose
+B : ℝ[X] := D + 2 * C c * s + C c ^ 2 * Q
+T : ℝ[X]
+hT : B = (X - C r) * T
+h1 : s.natDegree ≤ rs.length
+h2 : (C c * Q).natDegree ≤ rs.length
+⊢ ?m.549 ≤ rs.length
+[exit 1]

@@ -1,0 +1,86 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:438:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:438:51: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:438:55: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:664:23: error: Tactic `assumption` failed
+
+hh : C (1 / 2) + C (1 / 2) = 1
+⊢ Bool
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:664:23: error: Tactic `assumption` failed
+
+hh : C (1 / 2) + C (1 / 2) = 1
+⊢ Bool
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:658:64: error: unsolved goals
+case a
+hh : C (1 / 2) + C (1 / 2) = 1
+⊢ (-1 + C (1 / 2) * 2 - (C (1 / 2) * if sorry = true then X else 1) * 2 + if sorry = true then X else 1) = 0
+
+case a
+hh : C (1 / 2) + C (1 / 2) = 1
+⊢ (C (1 / 2) * X * 2 - (C (1 / 2) * if sorry = true then X else 1) * 2 - X + if sorry = true then X else 1) = 0
+Finset.prod_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
+  ∏ i ∈ s, (f i + g i) = ∑ t ∈ s.powerset, (∏ i ∈ t, f i) * ∏ i ∈ s \ t, g i
+Finset.prod_ite.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [CommMonoid M] {s : Finset ι} {p : ι → Prop} [DecidablePred p]
+  (f g : ι → M) : (∏ x ∈ s, if p x then f x else g x) = (∏ x ∈ s with p x, f x) * ∏ x ∈ s with ¬p x, g x
+Finset.prod_const.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] (b : M) :
+  ∏ _x ∈ s, b = b ^ s.card
+Finset.card_sdiff_of_subset.{u_1} {α : Type u_1} {s t : Finset α} [DecidableEq α] (h : s ⊆ t) :
+  (t \ s).card = t.card - s.card
+Submitted.lean:670:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_dvd`
+Finset.dvd_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} {s : Finset ι} [NonUnitalSemiring R] {f : ι → R} {a : R}
+  (h : ∀ i ∈ s, a ∣ f i) : a ∣ ∑ i ∈ s, f i
+Finset.sum_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (h : s₁ ⊆ s₂) (hf : ∀ x ∈ s₂, x ∉ s₁ → f x = 0) : ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+Finset.sum_powerset.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid β] (s : Finset α) (f : Finset α → β) :
+  ∑ t ∈ s.powerset, f t = ∑ j ∈ Finset.range (s.card + 1), ∑ t ∈ Finset.powersetCard j s, f t
+Finset.powerset_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.powerset = Finset.univ
+Finset.prod_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∏ a ∈ s with p a, f a = ∏ a ∈ s, if p a then f a else 1
+Submitted.lean:676:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.C_prod`
+Submitted.lean:677:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.C_sum`
+Polynomial.coeff_X_pow.{u} {R : Type u} [Semiring R] (k n : ℕ) : (X ^ k).coeff n = if n = k then 1 else 0
+dvd_pow_self.{u_1} {α : Type u_1} [Monoid α] (a : α) {n : ℕ} (hn : n ≠ 0) : a ∣ a ^ n
+pow_dvd_pow.{u_1} {α : Type u_1} [Monoid α] {m n : ℕ} (a : α) (h : m ≤ n) : a ^ m ∣ a ^ n
+[exit 1]

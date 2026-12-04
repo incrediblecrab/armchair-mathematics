@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `rayleigh_profile_packing_obstruction` compiled without `sorry`. It shows that unique touching linear upper bounds and a uniform two-point gap at samples with distinct threshold values rule out a finite-dimensional Gram representation: the unit minimizers would have pairwise inner products at most \(c<1\), contradicting compactness of the unit sphere.
+
+The bridge from `IsSpectrahedral` to that Gram representation, `spectrahedral_threshold_has_gram_profile`, did not compile. The only reported errors were two uses of `hz.symm`; in both, replace `lt_of_le_of_ne ha hz.symm` with `lt_of_le_of_ne ha (fun h => hz h.symm)` and recompile.
+
+The substantive gap is an explicit hyperbolic polynomial and an infinite sample sequence satisfying the gap for one fixed \(c<1\). A concrete next test is the Vámos polynomial at \(e=\mathbf 1\): at a simple least root \(t=f(x)\), the touching coefficients are \(d_i(x)=\partial_i p(t\mathbf 1-x)/D_{\mathbf 1}p(t\mathbf 1-x)\). These give exact quantities to test near a face where some coefficients tend to zero. No such sequence was established.

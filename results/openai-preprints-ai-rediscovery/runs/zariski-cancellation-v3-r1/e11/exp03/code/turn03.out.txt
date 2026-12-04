@@ -1,0 +1,116 @@
+Try this:
+  [apply] exact Algebra.FiniteType.instSubtypeMemSubalgebraAdjoinOfFiniteElem
+Submitted.lean:598:18: error: unsolved goals
+case add
+R S α β : Type
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+h : R →+* S
+u : α → MvPolynomial β R
+p q : MvPolynomial α R
+hp : (map h) ((aeval u) p) = (aeval fun i => (map h) (u i)) ((map h) p)
+hq : (map h) ((aeval u) q) = (aeval fun i => (map h) (u i)) ((map h) q)
+⊢ (map h) ((bind₁ u) p) + (map h) ((bind₁ u) q) =
+    (bind₁ fun i => (map h) (u i)) ((map h) p) + (bind₁ fun i => (map h) (u i)) ((map h) q)
+Submitted.lean:599:17: error: unsolved goals
+case mul_X
+R S α β : Type
+inst✝¹ : CommRing R
+inst✝ : CommRing S
+h : R →+* S
+u : α → MvPolynomial β R
+p : MvPolynomial α R
+i : α
+hp : (map h) ((aeval u) p) = (aeval fun i => (map h) (u i)) ((map h) p)
+⊢ (map h) ((bind₁ u) p) * (map h) (u i) = (bind₁ fun i => (map h) (u i)) ((map h) p) * (map h) (u i)
+Submitted.lean:598:27: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:598:31: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:599:26: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Ideal.exists_maximal.{u} (α : Type u) [Semiring α] [Nontrivial α] : ∃ M, M.IsMaximal
+Algebra.FiniteType.trans.{uR, uS, uA} {R : Type uR} {S : Type uS} {A : Type uA} [CommSemiring R] [CommSemiring S]
+  [Semiring A] [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A] (hRS : Algebra.FiniteType R S)
+  (hSA : Algebra.FiniteType S A) : Algebra.FiniteType R A
+Subalgebra.fg_iff_finiteType.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A]
+  (S : Subalgebra R A) : S.FG ↔ Algebra.FiniteType R ↥S
+Ideal.isMaximal_under_of_isIntegral_of_isMaximal: ∀ {R : Type ?u.358} [inst : CommRing R] {S : Type ?u.357}
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra.IsIntegral R S] (I : Ideal S) [hI : I.IsMaximal],
+  (Ideal.under R I).IsMaximal
+Ideal.IsMaximal.under: ∀ (A : Type ?u.412) [inst : CommRing A] {B : Type ?u.411} [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) [P.IsMaximal], (Ideal.under A P).IsMaximal
+Ideal.isMaximal_under_of_isIntegral_of_isMaximal: ∀ {R : Type ?u.406} [inst : CommRing R] {S : Type ?u.405}
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra.IsIntegral R S] (I : Ideal S) [hI : I.IsMaximal],
+  (Ideal.under R I).IsMaximal
+Ideal.IsMaximal.under: ∀ (A : Type ?u.467) [inst : CommRing A] {B : Type ?u.466} [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) [P.IsMaximal], (Ideal.under A P).IsMaximal
+NumberField.RingOfIntegers.instIsIntegralInt: ∀ {K : Type ?u.25} [inst : Field K],
+  Algebra.IsIntegral ℤ (NumberField.RingOfIntegers K)
+Int.instFiniteQuotientIdealSpanSingletonSetOfNeZero: ∀ {n : ℤ} [NeZero n], Finite (ℤ ⧸ Ideal.span {n})
+module_finite_of_liesOver: ∀ {A : Type ?u.1224} {B : Type ?u.1223} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (P : Ideal B) (p : Ideal A) [inst_3 : P.LiesOver p] [Module.Finite A B],
+  Module.Finite (A ⧸ p) (B ⧸ P)
+Ideal.Quotient.finite_of_isInvariant: ∀ {A : Type ?u.1547} {B : Type ?u.1546} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (G : Type ?u.1545) [Finite G] [inst_4 : Group G] [inst_5 : MulSemiringAction G B]
+  [Algebra.IsInvariant A B G] (P : Ideal A) (Q : Ideal B) [inst_7 : Q.LiesOver P] [P.IsMaximal] [Q.IsMaximal]
+  [SMulCommClass G A B] [Algebra.IsSeparable (A ⧸ P) (B ⧸ Q)], Module.Finite (A ⧸ P) (B ⧸ Q)
+Submodule.instFiniteQuotientIdealHSMulTop: ∀ {R : Type ?u.1699} [inst : CommRing R] (M : Type ?u.1698)
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] [Module.Finite R M] (I : Ideal R), Module.Finite (R ⧸ I) (M ⧸ I • ⊤)
+Submitted.lean:615:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:616:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:617:66: error: Application type mismatch: The argument
+  ℤ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Algebra.FiniteType ?m.37 ?m.38
+of sort `Prop` in the application
+  Algebra.FiniteType.trans ℤ
+Submitted.lean:617:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:618:31: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:618:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

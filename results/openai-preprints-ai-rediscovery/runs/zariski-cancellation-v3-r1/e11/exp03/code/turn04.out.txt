@@ -1,0 +1,79 @@
+Submitted.lean:658:79: error: Application type mismatch: The argument
+  hh
+has type
+  e ((e.symm (u z)).1, 0) = u z
+but is expected to have type
+  (fun x => (⟨(e (x, 0)).1, ⋯⟩, (e (x, 0)).2)) ((fun z => (e.symm (u z)).1) z) = z
+in the application
+  congrArg Prod.snd hh
+RingHom.finite_of_algHom_finiteType_of_isJacobsonRing: ∀ {K : Type ?u.69} {L : Type ?u.68} {A : Type ?u.67}
+  [inst : CommRing K] [inst_1 : Field L] [inst_2 : CommRing A] [IsJacobsonRing K] [IsNoetherianRing K] [Nontrivial A]
+  (f : K →+* L) (g : L →+* A), (g.comp f).FiniteType → f.Finite
+RingHom.Finite.of_isIntegral_of_finiteType: ∀ {R : Type ?u.119} {S : Type ?u.118} [inst : CommRing R]
+  [inst_1 : CommRing S] {f : R →+* S}, f.IsIntegral → f.FiniteType → f.Finite
+RingHom.IsIntegral.to_finite: ∀ {R : Type ?u.142} {S : Type ?u.141} [inst : CommRing R] [inst_1 : CommRing S]
+  {f : R →+* S}, f.IsIntegral → f.FiniteType → f.Finite
+Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing: ∀ {R : Type ?u.100} [inst : CommRing R]
+  (P : Ideal (Polynomial R)) [hP : P.IsMaximal] [IsJacobsonRing R], ((Ideal.Quotient.mk P).comp Polynomial.C).IsIntegral
+MvPolynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing: ∀ {n : ℕ} {R : Type ?u.135} [inst : CommRing R]
+  [IsJacobsonRing R] (P : Ideal (MvPolynomial (Fin n) R)) [hP : P.IsMaximal], ((Ideal.Quotient.mk P).comp C).IsIntegral
+Submitted.lean:664:21: error: Application type mismatch: The argument
+  (Ideal.Quotient.mk ?m.7).comp ?m.15
+has type
+  @RingHom ?m.9 (?m.10 ⧸ ?m.7) ?m.12 (@Semiring.toNonAssocSemiring (?m.10 ⧸ ?m.7) (Ideal.Quotient.ring ?m.7).toSemiring)
+but is expected to have type
+  @RingHom ?m.1 ?m.2 CommRing.toCommSemiring.toNonAssocSemiring
+    (@Semiring.toNonAssocSemiring ?m.2 CommRing.toCommSemiring.toSemiring)
+in the application
+  ((Ideal.Quotient.mk ?m.7).comp ?m.15).Finite
+Int.not_isField: ¬IsField ℤ
+Ideal.isMaximal_iff_of_bijective: ∀ {R : Type ?u.111169} {S : Type ?u.111168} {F : Type ?u.111167} [inst : Semiring R]
+  [inst_1 : Semiring S] [inst_2 : FunLike F R S] (f : F) [RingHomClass F R S],
+  Function.Bijective ⇑f → (⊥.IsMaximal ↔ ⊥.IsMaximal)
+Ideal.bot_quotient_isMaximal_iff: ∀ {R : Type ?u.141945} [inst : Ring R] (I : Ideal R) [inst_1 : I.IsTwoSided],
+  ⊥.IsMaximal ↔ I.IsMaximal
+IsGaloisGroup.finite: ∀ (G : Type ?u.197) [inst : Group G] (R : Type ?u.196) (B : Type ?u.195) [inst_1 : CommRing R]
+  [inst_2 : CommRing B] [inst_3 : Algebra R B] [Module.Finite R B] [IsDomain B] [inst_6 : MulSemiringAction G B]
+  [IsGaloisGroup G R B], Finite G
+Submodule.finiteQuotientOfFreeOfRankEq: ∀ {M : Type ?u.377} [inst : AddCommGroup M] [Module.Free ℤ M]
+  [Module.Finite ℤ M] (N : Submodule ℤ M), Module.finrank ℤ ↥N = Module.finrank ℤ M → Finite (M ⧸ N)
+AffineBasis.finite: ∀ {ι : Type ?u.861} {k : Type ?u.860} {V : Type ?u.859} {P : Type ?u.858} [inst : AddCommGroup V]
+  [inst_1 : AddTorsor V P] [inst_2 : DivisionRing k] [inst_3 : Module k V] [FiniteDimensional k V]
+  (b : AffineBasis ι k P), Finite ι
+instFiniteAlgHomOfFinite: ∀ (R : Type ?u.900) [inst : CommSemiring R] (K : Type ?u.899) [inst_1 : Field K]
+  [inst_2 : Algebra R K] (S : Type ?u.898) [inst_3 : Semiring S] [inst_4 : Algebra R S] [Module.Finite R S],
+  Finite (S →ₐ[R] K)
+finite_of_fin_dim_affineIndependent: ∀ (k : Type ?u.1191) {V : Type ?u.1190} {P : Type ?u.1189} {ι : Type ?u.1188}
+  [inst : DivisionRing k] [inst_1 : AddCommGroup V] [inst_2 : Module k V] [inst_3 : AddTorsor V P] {p : ι → P},
+  AffineIndependent k p → ∀ [FiniteDimensional k ↥(vectorSpan k (Set.range p))], Finite ι
+Module.finite_of_finite: ∀ (R : Type ?u.1311) {M : Type ?u.1310} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [Finite R] [Module.Finite R M], Finite M
+Ideal.finiteQuotientOfFreeOfNeBot: ∀ {S : Type ?u.1680} [inst : CommRing S] [IsDomain S] [Module.Free ℤ S]
+  [Module.Finite ℤ S] (I : Ideal S), I ≠ ⊥ → Finite (S ⧸ I)
+IsLocalRing.ResidueField.finite_of_finite: ∀ {R : Type ?u.1734} {S : Type ?u.1733} [inst : CommRing R]
+  [inst_1 : IsLocalRing R] [inst_2 : CommRing S] [inst_3 : IsLocalRing S] [inst_4 : Algebra R S]
+  [IsLocalHom (algebraMap R S)] [Module.Finite R S],
+  Finite (IsLocalRing.ResidueField R) → Finite (IsLocalRing.ResidueField S)
+Module.Finite.finite_basis: ∀ {R : Type ?u.1858} {M : Type ?u.1857} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [Nontrivial R] {ι : Type ?u.1856} [Module.Finite R M] (b : Module.Basis ι R M), Finite ι
+ModN.instFinite: ∀ {G : Type ?u.1987} [inst : AddCommGroup G] {n : ℕ} [NeZero n] [Module.Finite ℤ G], Finite (ModN G n)
+LinearIndependent.finite: ∀ {R : Type ?u.2012} {M : Type ?u.2011} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [StrongRankCondition R] [Module.Finite R M] {ι : Type ?u.2010} {f : ι → M},
+  LinearIndependent R f → Finite ι
+Module.finite_of_fg_torsion: ∀ (M : Type ?u.2049) [inst : AddCommGroup M] [inst_1 : Module ℤ M] [Module.Finite ℤ M],
+  Module.IsTorsion ℤ M → Finite M
+Finite.algHom: ∀ (K : Type ?u.2174) (M : Type ?u.2173) (L : Type ?u.2175) [inst : CommRing K] [inst_1 : Ring M]
+  [inst_2 : Algebra K M] [Module.Free K M] [Module.Finite K M] [inst_5 : CommRing L] [IsDomain L]
+  [inst_7 : Algebra K L], Finite (M →ₐ[K] L)
+Module.Finite.of_restrictScalars_finite.{u_5, u_6, u_7} (R : Type u_5) (A : Type u_6) (M : Type u_7) [Semiring R]
+  [Semiring A] [AddCommMonoid M] [Module R M] [Module A M] [SMul R A] [IsScalarTower R A M] [hM : Module.Finite R M] :
+  Module.Finite A M
+RingHom.finiteType_algebraMap.{u_1, u_2} {A : Type u_1} {B : Type u_2} [CommRing A] [CommRing B] [Algebra A B] :
+  (algebraMap A B).FiniteType ↔ Algebra.FiniteType A B
+IsPrincipalIdealRing.principal.{u} {R : Type u} {inst✝ : Semiring R} [self : IsPrincipalIdealRing R] (S : Ideal R) :
+  Submodule.IsPrincipal S
+Try this:
+  [apply] (expose_names; exact RingHom.finiteType_algebraMap.mpr inst_1)
+Submitted.lean:677:48: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:678:4: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

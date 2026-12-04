@@ -1,0 +1,116 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:873:16: warning: declaration uses `sorry`
+Submitted.lean:879:16: warning: declaration uses `sorry`
+Submitted.lean:882:16: warning: declaration uses `sorry`
+Submitted.lean:885:16: warning: declaration uses `sorry`
+Submitted.lean:892:16: warning: declaration uses `sorry`
+Submitted.lean:899:16: warning: declaration uses `sorry`
+Submitted.lean:910:0: warning: automatically included section variable(s) unused in theorem `Problem.Mom.ws_step`:
+  [Algebra ℝ A]
+  [StarRing A]
+  [StarModule ℝ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ A] [StarRing A] [StarModule ℝ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:933:32: error: Invalid argument name `x` for function `Submodule.subset_span`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `R`: x̵R̲
+  • `M`: x̵M̲
+  • `s`: x̵s̲
+  • `a`: x̵a̲
+  • `t`: x̵t̲
+Submitted.lean:934:4: error: No goals to be solved
+Submitted.lean:944:19: error: Type mismatch: After simplification, term
+  gen_mul_mem G x ih
+ has type
+  @Membership.mem A (Submodule ℝ A) SetLike.instMembership (W G (n + j + 1)) (gen G x * (gen G x ^ j * v))
+but is expected to have type
+  @Membership.mem A (Submodule ℝ A) SetLike.instMembership (W G (n + (j + 1))) (gen G x * (gen G x ^ j * v))
+Submitted.lean:962:17: error: unsolved goals
+case cons
+s : ℝ[X]
+a : ℝ
+rs : List ℝ
+ih : (total rs) s = (List.map (fun r => eval r s) rs).sum
+⊢ eval a s + (List.map (fun r => eval r s) rs).sum =
+    eval a s + List.foldr (fun x1 x2 => x1 + x2) 0 (List.map (fun r => eval r s) rs)
+Submitted.lean:1026:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1031:63: error: mod_cast has type
+  ¬(MvPolynomial.eval e) p = 0
+but is expected to have type
+  ¬(algebraMap ℝ ℂ) ((MvPolynomial.eval e) p) = 0
+Submitted.lean:1032:86: error: unsolved goals
+ι A : Type
+inst✝⁴ : Fintype ι
+inst✝³ : Ring A
+inst✝² : Algebra ℝ A
+inst✝¹ : StarRing A
+inst✝ : StarModule ℝ A
+p : MvPolynomial ι ℝ
+e : ι → ℝ
+d : ℕ
+hd : 0 < d
+roots : (ι → ℝ) → List ℝ
+hlen : ∀ (x : ι → ℝ), (roots x).length = d
+he : (MvPolynomial.eval e) p ≠ 0
+hfac : ∀ (x : ι → ℝ), linePolynomial p e x = C ((MvPolynomial.eval e) p) * momQ (roots x)
+G : ι → A
+L : A →ₗ[ℝ] ℝ
+hG : ∀ (i : ι), star (G i) = G i
+hL : ∀ (z : A), L (star z) = L z
+hpos : ∀ z ∈ W G (2 * d), 0 ≤ L (star z * z)
+hann :
+  ∀ (x : ι → ℝ) (j k : ℕ),
+    j + d + k ≤ 4 * d → ∀ u ∈ W G j, ∀ v ∈ W G k, L (star u * (aeval (gen G x)) (momQ (roots x)) * v) = 0
+hnew : ∀ (x : ι → ℝ), ∀ j ≤ 2 * d - 1, ↑d * L (gen G x ^ j) = (List.map (fun r => r ^ j) (roots x)).sum
+B : Finset A := ws G (d - 1)
+N : ℕ := Fintype.card ↥B
+w : Fin N → A := fun i => ↑((Fintype.equivFin ↥B).symm i)
+hw : range w = ↑B
+this : Nonempty ↥B
+x : ι → ℝ
+hc : (algebraMap ℝ ℂ) ((MvPolynomial.eval e) p) ≠ 0
+t : ℂ
+⊢ (MvPolynomial.eval e) p = 0 → t.im = 0 ∧ t.re ∈ roots x
+Submitted.lean:1034:10: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

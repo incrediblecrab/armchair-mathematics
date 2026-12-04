@@ -512,3 +512,69 @@ theorem unique_iff_endpoints {I K : Type} [Fintype K]
     exact ⟨W k, Finset.Subset.rfl, endpoints k hd hl⟩
 
 end UniqueTransfer
+
+-- from e09/library/l00
+namespace CubicThreeAddress
+
+abbrev W := BitVec 256
+
+def tile64 (x : W) : W :=
+  let a := x &&& 0xffffffffffffffff
+  let b := a ||| (a <<< 64)
+  b ||| (b <<< 128)
+
+def rep (x : W) : W :=
+  let a := x &&& 0xff
+  let b := a ||| (a <<< 8)
+  let c := b ||| (b <<< 16)
+  tile64 (c ||| (c <<< 32))
+
+def edge (f mask : W) (s : Nat) : W :=
+  f ^^^ (((f &&& mask) <<< s) ||| ((f >>> s) &&& mask))
+
+def e8 (f : W) : W := edge f (tile64 0x00ff00ff00ff00ff) 8
+def e16 (f : W) : W := edge f (tile64 0x0000ffff0000ffff) 16
+def e32 (f : W) : W := edge f (tile64 0x00000000ffffffff) 32
+
+def byteParity (f : W) : W :=
+  let a := f ^^^ (f >>> 4)
+  let b := a ^^^ (a >>> 2)
+  (b ^^^ (b >>> 1)) &&& rep 1
+
+-- Bitwise threshold: at least four of the ten inputs are set.
+def four (a b c d e f g h i j : W) : W :=
+  let a1 := a ||| b ||| c
+  let a2 := (a &&& b) ||| ((a ||| b) &&& c)
+  let a3 := a &&& b &&& c
+  let b1 := d ||| e ||| f
+  let b2 := (d &&& e) ||| ((d ||| e) &&& f)
+  let b3 := d &&& e &&& f
+  let l1 := a1 ||| b1
+  let l2 := a2 ||| (a1 &&& b1) ||| b2
+  let l3 := a3 ||| (a2 &&& b1) ||| (a1 &&& b2) ||| b3
+  let l4 := (a3 &&& b1) ||| (a2 &&& b2) ||| (a1 &&& b3)
+  let r1 := g ||| h ||| i ||| j
+  let r2 := (g &&& h) ||| ((g ||| h) &&& (i ||| j)) ||| (i &&& j)
+  let r3 := ((g &&& h) &&& (i ||| j)) ||| ((g ||| h) &&& (i &&& j))
+  let r4 := g &&& h &&& i &&& j
+  l4 ||| (l3 &&& r1) ||| (l2 &&& r2) ||| (l1 &&& r3) ||| r4
+
+def fits (f m : W) : Prop :=
+  four (edge f (rep 0x55) 1) (edge f (rep 0x33) 2) (edge f (rep 0x0f) 4)
+    (e8 f) (e16 f) (e32 f)
+    (edge f 0xffffffffffffffff0000000000000000ffffffffffffffff 64)
+    (edge f 0xffffffffffffffffffffffffffffffff 128) m (~~~f) = 0
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 8000000 in
+theorem exterior_at_most_two (f m : W)
+    (shape : m = rep 9 ∨ m = rep 129)
+    (marks : f &&& m = 0 ∨ f &&& m = (m ^^^ rep 1))
+    (parity : byteParity f = 0 ∨ byteParity f = rep 1)
+    (h₀ : fits f m) (h₁ : fits (f ^^^ m) m) :
+    ¬ (e8 f ≠ 0 ∧ e16 f ≠ 0 ∧ e32 f ≠ 0) := by
+  rcases shape with rfl | rfl <;>
+    simp only [fits, four, e8, e16, e32, edge, byteParity, rep, tile64] at * <;>
+    bv_decide (config := { timeout := 600 })
+
+end CubicThreeAddress

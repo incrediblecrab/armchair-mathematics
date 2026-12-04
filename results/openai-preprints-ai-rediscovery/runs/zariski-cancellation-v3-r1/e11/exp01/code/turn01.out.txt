@@ -1,0 +1,36 @@
+Submitted.lean:576:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.derivative', which is 'noncomputable'
+Submitted.lean:594:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasUniqueDiv A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submodule.smithNormalForm.{u_1, u_2, u_3} {ι : Type u_1} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M]
+  [Module R M] [IsDomain R] [IsPrincipalIdealRing R] [Finite ι] (b : Module.Basis ι R M) (N : Submodule R M) :
+  (n : ℕ) × Module.Basis.SmithNormalForm N ι n
+Submitted.lean:604:7: error(lean.unknownIdentifier): Unknown constant `Submodule.exists_smithNormalForm`
+Submitted.lean:605:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.smithNormalForm`
+Submitted.lean:606:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.smithNormalFormCoeffs`
+Module.Free.chooseBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M] :
+  Module.Basis (Module.Free.ChooseBasisIndex R M) R M
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M]
+  [StrongRankCondition R] [Module.Finite R M] : Module.Basis (Fin (Module.finrank R M)) R M
+Module.finrank_prod.{u, v, v'} {R : Type u} {M : Type v} {M' : Type v'} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M'] [Module R M] [Module R M'] [StrongRankCondition R] [Module.Free R M] [Module.Free R M']
+  [Module.Finite R M] [Module.Finite R M'] : Module.finrank R (M × M') = Module.finrank R M + Module.finrank R M'
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+MvPolynomial.commAlgEquiv.{u_2, u_3, u_4} (R : Type u_2) (S₁ : Type u_3) (S₂ : Type u_4) [CommSemiring R] :
+  MvPolynomial S₁ (MvPolynomial S₂ R) ≃ₐ[R] MvPolynomial S₂ (MvPolynomial S₁ R)
+MvPolynomial.mapAlgEquiv.{u, u_1, u_2, u_3} {R : Type u} (σ : Type u_1) [CommSemiring R] {A₁ : Type u_2} {A₂ : Type u_3}
+  [CommSemiring A₁] [CommSemiring A₂] [Algebra R A₁] [Algebra R A₂] (e : A₁ ≃ₐ[R] A₂) :
+  MvPolynomial σ A₁ ≃ₐ[R] MvPolynomial σ A₂
+SymmetricAlgebra.equivMvPolynomial.{uκ, uR, uM} {κ : Type uκ} {R : Type uR} {M : Type uM} [CommSemiring R]
+  [AddCommMonoid M] [Module R M] (b : Module.Basis κ R M) : SymmetricAlgebra R M ≃ₐ[R] MvPolynomial κ R
+Submitted.lean:614:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.congr`
+Matrix.rank.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] (A : Matrix m n R) : ℕ
+Matrix.rank_eq_finrank_range_toLin.{um, un, uR, u_1, u_2} {m : Type um} {n : Type un} {R : Type uR} [Fintype n]
+  [Finite m] [DecidableEq n] {M₁ : Type u_1} {M₂ : Type u_2} [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂]
+  [Module R M₁] [Module R M₂] (A : Matrix m n R) (v₁ : Module.Basis m R M₁) (v₂ : Module.Basis n R M₂) :
+  A.rank = Module.finrank R ↥((Matrix.toLin v₂ v₁) A).range
+Polynomial.eq_C_of_derivative_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} [HasUniqueDiv R]
+  (h : Polynomial.derivative p = 0) : p = Polynomial.C (p.coeff 0)
+[exit 1]

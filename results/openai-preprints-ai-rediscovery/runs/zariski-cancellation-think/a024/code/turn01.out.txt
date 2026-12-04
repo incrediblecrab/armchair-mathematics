@@ -1,0 +1,66 @@
+Submitted.lean:603:40: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:603:55: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:603:40: warning: Unused tactic linter: `rw [mul_comm]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:603:55: warning: Unused tactic linter: `(apply step) <;> assumption` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:632:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:631:2: error: Alternative `ind` has not been provided
+Submitted.lean:677:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:676:4: error: Alternative `ind` has not been provided
+Submitted.lean:707:43: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C ((algebraMap B D) b) : D[X]
+  
+  MvPolynomial.C ((algebraMap B D) b) : MvPolynomial ?m.169 D
+Submitted.lean:708:30: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (ρ a) : B[X]
+  
+  MvPolynomial.C (ρ a) : MvPolynomial ?m.191 B
+Submitted.lean:708:41: error: unsolved goals
+B A D : Type
+inst✝⁸ : CommRing B
+inst✝⁷ : IsDomain B
+inst✝⁶ : CommRing A
+inst✝⁵ : IsDomain A
+inst✝⁴ : Algebra B A
+inst✝³ : CommRing D
+inst✝² : IsDomain D
+inst✝¹ : Algebra B D
+inst✝ : UniqueFactorizationMonoid D[X]
+e : A[X] ≃ₐ[B] D[X]
+ρ : A →ₐ[B] B
+horiz : ∀ (d : D), Polynomial.map ρ.toRingHom (e.symm (Polynomial.C d)) = 0 → d = 0
+hn : ∃ a, a ≠ (algebraMap B A) (ρ a)
+v : D[X] →+* B[X] := (mapRingHom ρ.toRingHom).comp e.symm.toRingEquiv.toRingHom
+j : A →ₐ[B] D[X] := (↑e).comp CAlgHom
+ji : Function.Injective ⇑j
+jB : ∀ (b : B), j ((algebraMap B A) b) = sorry
+a : A
+⊢ Polynomial.C (ρ a) = sorry ()
+Submitted.lean:733:10: error: overloaded, errors 
+  733:33 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C : ?m.564 →+* ?m.564[X]
+    
+    MvPolynomial.C : ?m.564 →+* MvPolynomial ?m.565 ?m.564
+  
+  733:33 Ambiguous term
+    C
+  Possible interpretations:
+    Polynomial.C : ?m.560 →+* ?m.560[X]
+    
+    MvPolynomial.C : ?m.560 →+* MvPolynomial ?m.561 ?m.560
+Submitted.lean:738:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:737:2: error: Alternative `ind` has not been provided
+[exit 1]

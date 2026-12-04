@@ -1,0 +1,38 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:934:58: error: unsolved goals
+m n : ℕ
+U V : Matrix (Fin m) (Fin n) ℝ
+htop : ∀ (x : Fin 3 → ℝ), 0 ≤ x 2 → x 2 ^ 2 = axialH (x 0) (x 1) → (axialMatrix U V x).det = 0
+liftM : Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) (MvPolynomial (Fin 3) ℝ) :=
+  fun A k i => MvPolynomial.C (A k i)
+M : Matrix (Fin n) (Fin n) (MvPolynomial (Fin 3) ℝ) := axialMatrix (liftM U) (liftM V) MvPolynomial.X
+he : ∀ (x : Fin 3 → ℝ), (MvPolynomial.eval x) M.det = (axialMatrix U V x).det
+hz : (axialMatrix U V ![0, 1, -1]).det = 0
+i j : Fin n
+⊢ (if i = j then 2 + -1 else 0) = if i = j then 1 else 0
+[exit 1]

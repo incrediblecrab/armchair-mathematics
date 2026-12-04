@@ -1,0 +1,82 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:144:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B j
+in the target expression
+  ∀ (j : Fin t), flip (fun x => false) (B j) = e j
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+h0 : (f fun x => false) = false
+t : ℕ
+e : Fin t → I → Bool
+he : ∀ (j : Fin t), f (e j) = true
+hu : ∀ (j k : Fin t) (i : I), e j i = true → e k i = true → j = k
+B : Fin t → Finset I := fun j => {i | e j i = true}
+hb : ∀ (j : Fin t) (i : I), i ∈ B j ↔ e j i = true
+hflip : ∀ (j : Fin t), flip (fun x => false) (B j) = e j
+j : Fin t
+hn : ¬(B j).Nonempty
+⊢ False
+Submitted.lean:167:49: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+h0 : (f fun x => false) = false
+t : ℕ
+e : Fin t → I → Bool
+he : ∀ (j : Fin t), f (e j) = true
+hu : ∀ (j k : Fin t) (i : I), e j i = true → e k i = true → j = k
+B : Fin t → Finset I := fun j => {i | e j i = true}
+hb : ∀ (j : Fin t) (i : I), i ∈ B j ↔ e j i = true
+hflip : ∀ (j : Fin t), flip (fun x => false) (B j) = e j
+hne : ∀ (j : Fin t), (B j).Nonempty
+inj : Function.Injective B
+S : Finset (Finset I) := Finset.image B Finset.univ
+hdis : ∀ A ∈ S, ∀ C ∈ S, A ≠ C → Disjoint A C
+hs : ∀ A ∈ S, A.Nonempty ∧ f (flip (fun x => false) A) ≠ f fun x => false
+hc : S.card = t
+⊢ S.card ≤
+    if
+        (∀ A ∈ S, ∀ B ∈ S, ¬A = B → Disjoint A B) ∧
+          ∀ B ∈ S, B.Nonempty ∧ ¬f (flip (fun x => false) B) = f fun x => false then
+      S.card
+    else 0
+Submitted.lean:170:12: warning: This simp argument is unused:
+  hdis
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:170:18: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hdis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

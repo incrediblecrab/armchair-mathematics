@@ -1,0 +1,23 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:601:40: error: unsolved goals
+p q : ℂ[X]
+h : p ^ 2 + q ^ 3 = Polynomial.X
+F : ℂ[X] →ₐ[ℂ] ℂ[X] := Polynomial.aeval (Polynomial.X ^ 6)
+degF : ∀ (r : ℂ[X]), (F r).natDegree = r.natDegree * 6
+he : F p ^ 2 + F q ^ 3 = Polynomial.X ^ 6
+hp : F p ≠ 0
+hq : F q ≠ 0
+⊢ derivative p * p * 2 + q ^ 2 * derivative q * 3 =
+    derivative p * p * Polynomial.C 2 + q ^ 2 * derivative q * Polynomial.C 3
+Submitted.lean:625:2: error: Type mismatch: After simplification, term
+  Eq.symm hh
+ has type
+  -G b ^ 3 + -G a ^ 2 = -Polynomial.X
+but is expected to have type
+  G a ^ 2 + G b ^ 3 = Polynomial.X
+[exit 1]

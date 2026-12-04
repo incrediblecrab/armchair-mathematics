@@ -1,0 +1,50 @@
+Submitted.lean:618:8: error: typeclass instance problem is stuck
+  Semiring ?m.54
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Semiring` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:643:33: error: Type mismatch: After simplification, term
+  hn 0
+ has type
+  Polynomial.eval 0 p ≠ 0
+but is expected to have type
+  p.coeff 0 ≠ 0
+Module.Basis.SmithNormalForm.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  (N : Submodule R M) (ι : Type u_4) (n : ℕ) : Type (max (max u_2 u_3) u_4)
+Submitted.lean:650:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.SmithNormalForm.coeffs`
+Module.Basis.SmithNormalForm.bM.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  {N : Submodule R M} {ι : Type u_4} {n : ℕ} (self : Module.Basis.SmithNormalForm N ι n) : Module.Basis ι R M
+Module.Basis.SmithNormalForm.bN.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  {N : Submodule R M} {ι : Type u_4} {n : ℕ} (self : Module.Basis.SmithNormalForm N ι n) : Module.Basis (Fin n) R ↥N
+Module.Basis.SmithNormalForm.a.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  {N : Submodule R M} {ι : Type u_4} {n : ℕ} (self : Module.Basis.SmithNormalForm N ι n) : Fin n → R
+Submitted.lean:654:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.SmithNormalForm.sn`
+Matrix.adjugate_mul.{v, w} {n : Type v} {α : Type w} [DecidableEq n] [Fintype n] [CommRing α] (A : Matrix n n α) :
+  A.adjugate * A = A.det • 1
+Matrix.det_fromBlocks₁₁.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α) (B : Matrix m n α) (C : Matrix n m α)
+  (D : Matrix n n α) [Invertible A] : (Matrix.fromBlocks A B C D).det = A.det * (D - C * ⅟A * B).det
+Matrix.det_succ_row_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ j, (-1) ^ ↑j * A 0 j * (A.submatrix Fin.succ j.succAbove).det
+Submitted.lean:658:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_zero`
+Submitted.lean:659:7: error(lean.unknownIdentifier): Unknown constant `Matrix.exists_submatrix_rank`
+Submitted.lean:660:7: error(lean.unknownIdentifier): Unknown constant `SymmetricAlgebra.equivMvPolynomial_apply_ι`
+Module.finBasisOfFinrankEq.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M]
+  [Module.Free R M] [StrongRankCondition R] [Module.Finite R M] {n : ℕ} (hn : Module.finrank R M = n) :
+  Module.Basis (Fin n) R M
+Module.Basis.prod.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {ι' : Type u_2} {R : Type u_3} {M : Type u_4} {M' : Type u_5}
+  [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M'] [Module R M'] (b : Module.Basis ι R M)
+  (b' : Module.Basis ι' R M') : Module.Basis (ι ⊕ ι') R (M × M')
+Module.Basis.reindex.{u_1, u_2, u_3, u_4} {ι : Type u_1} {ι' : Type u_2} {R : Type u_3} {M : Type u_4} [Semiring R]
+  [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) (e : ι ≃ ι') : Module.Basis ι' R M
+LinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]
+  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]
+  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V
+MvPolynomial.finSuccEquiv_X_zero.{u} {R : Type u} [CommSemiring R] {n : ℕ} :
+  (MvPolynomial.finSuccEquiv R n) (X 0) = Polynomial.X
+MvPolynomial.uniqueAlgEquiv.{u, u_2} (R : Type u) [CommSemiring R] (σ : Type u_2) [Unique σ] :
+  MvPolynomial σ R ≃ₐ[R] Polynomial R
+MvPolynomial.sumAlgEquiv.{u, v, w} (R : Type u) (S₁ : Type v) (S₂ : Type w) [CommSemiring R] :
+  MvPolynomial (S₁ ⊕ S₂) R ≃ₐ[R] MvPolynomial S₁ (MvPolynomial S₂ R)
+[exit 1]

@@ -1,0 +1,65 @@
+Submitted.lean:611:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:612:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:620:52: error: Application type mismatch: The argument
+  hdim
+has type
+  Module.finrank K ↥f.ker = m
+of sort `Prop` but is expected to have type
+  Type ?u.87
+of sort `Type (?u.87 + 1)` in the application
+  Module.finBasisOfFinrankEq hdim
+Submitted.lean:609:51: error: unsolved goals
+m : ℕ
+W : Type
+inst✝¹ : AddCommGroup W
+inst✝ : Module K W
+b : Module.Basis (Fin (m + 1)) K W
+f : W →ₗ[K] K
+u : W
+hu : f u = 1
+this✝ : Module.Free K W := Module.Free.of_basis b
+this : Module.Finite K W := Module.Finite.of_basis b
+Q : W ≃ₗ[K] K × ↥f.ker := splitOff f u hu
+hd : m + 1 = 1 + Module.finrank K ↥f.ker
+hw : Module.finrank K W = m + 1
+hdim : Module.finrank K ↥f.ker = m
+B₀ : Module.Basis (Fin 1) K K := Module.Basis.singleton (Fin 1) K
+⊢ ∃ B, B 0 = u
+Submitted.lean:636:8: error: (kernel) deterministic timeout
+Submitted.lean:673:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:677:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:678:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:672:8: warning: Unused tactic linter: `rw [← hu] at hc` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:673:8: warning: Unused tactic linter: `simpa using (congrArg (fun a : A => a * (↑u⁻¹ : A)) hc)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:677:8: warning: Unused tactic linter: `rw [← hu] at hc` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:678:8: warning: Unused tactic linter: `simpa [mul_assoc] using (congrArg (fun a : A => a * (↑u⁻¹ : A)) hc)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:681:8: error: (kernel) unknown constant 'Problem.AffineChart.row_coordinate'
+[exit 1]

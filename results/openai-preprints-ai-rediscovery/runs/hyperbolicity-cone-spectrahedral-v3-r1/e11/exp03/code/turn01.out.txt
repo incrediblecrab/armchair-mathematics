@@ -1,0 +1,115 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.det_one_add_mul_comm.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m n α) (B : Matrix n m α) : (1 + A * B).det = (1 + B * A).det
+Matrix.det_one_add_replicateCol_mul_replicateRow.{u_2, u_4, u_5} {m : Type u_2} {α : Type u_4} [Fintype m]
+  [DecidableEq m] [CommRing α] {ι : Type u_5} [Unique ι] (u v : m → α) :
+  (1 + replicateCol ι u * replicateRow ι v).det = 1 + v ⬝ᵥ u
+Submitted.lean:863:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_one_add_vecMulVec`
+Matrix.det_vecMulVec.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] [Nontrivial n]
+  (u v : n → R) : (vecMulVec u v).det = 0
+Matrix.vecMulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [Mul α] (w : m → α) (v : n → α) : Matrix m n α
+Matrix.det_mul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M N : Matrix n n R) :
+  (M * N).det = M.det * N.det
+Submitted.lean:867:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_one_add_mul`
+Matrix.det_mul_comm.{v, u_1} {m : Type u_1} [DecidableEq m] [Fintype m] {R : Type v} [CommRing R] (M N : Matrix m m R) :
+  (M * N).det = (N * M).det
+Matrix.det_of_upperTriangular.{v, u_2} {m : Type u_2} {R : Type v} {M : Matrix m m R} [CommRing R] [DecidableEq m]
+  [Fintype m] [LinearOrder m] (h : M.IsUpperTriangular) : M.det = ∏ i, M i i
+Matrix.det_of_lowerTriangular.{v, u_2} {m : Type u_2} {R : Type v} [CommRing R] [DecidableEq m] [Fintype m]
+  [LinearOrder m] (M : Matrix m m R) (h : M.IsLowerTriangular) : M.det = ∏ i, M i i
+Matrix.det_of_upperTriangular.{v, u_2} {m : Type u_2} {R : Type v} {M : Matrix m m R} [CommRing R] [DecidableEq m]
+  [Fintype m] [LinearOrder m] (h : M.IsUpperTriangular) : M.det = ∏ i, M i i
+Matrix.BlockTriangular.{v, u_1, u_2} {α : Type u_1} {m : Type u_2} {R : Type v} [LT α] [Zero R] (M : Matrix m m R)
+  (b : m → α) : Prop
+Matrix.BlockTriangular.det.{v, u_1, u_2} {α : Type u_1} {m : Type u_2} {R : Type v} {M : Matrix m m R} {b : m → α}
+  [CommRing R] [DecidableEq m] [Fintype m] [DecidableEq α] [LinearOrder α] (hM : M.BlockTriangular b) :
+  M.det = ∏ a ∈ Finset.image b Finset.univ, (M.toSquareBlock b a).det
+Submitted.lean:874:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_of_upperLeft`
+Matrix.det_apply.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, Equiv.Perm.sign σ • ∏ i, M (σ i) i
+Matrix.mul_vecMulVec.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α]
+  [Fintype m] (M : Matrix l m α) (x : m → α) (y : n → α) : M * vecMulVec x y = vecMulVec (M *ᵥ x) y
+Matrix.vecMulVec_mul.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α]
+  [Fintype m] (x : l → α) (y : m → α) (M : Matrix m n α) : vecMulVec x y * M = vecMulVec x (y ᵥ* M)
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M *ᵥ N *ᵥ v = (M * N) *ᵥ v
+Matrix.mulVec_add.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (A : Matrix m n α) (x y : n → α) : A *ᵥ (x + y) = A *ᵥ x + A *ᵥ y
+Matrix.add_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (A B : Matrix m n α) (x : n → α) : (A + B) *ᵥ x = A *ᵥ x + B *ᵥ x
+Matrix.vecMulVec_mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalSemiring α] [Fintype n]
+  (u : m → α) (v w : n → α) : vecMulVec u v *ᵥ w = MulOpposite.op (v ⬝ᵥ w) • u
+Matrix.det_fromBlocks₁₁.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α) (B : Matrix m n α) (C : Matrix n m α)
+  (D : Matrix n n α) [Invertible A] : (fromBlocks A B C D).det = A.det * (D - C * ⅟A * B).det
+Matrix.det_succ_row_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ j, (-1) ^ ↑j * A 0 j * (A.submatrix Fin.succ j.succAbove).det
+Matrix.det_succ_column_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ i, (-1) ^ ↑i * A i 0 * (A.submatrix i.succAbove Fin.succ).det
+Matrix.det_updateCol_sum.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (A : Matrix n n R) (j : n) (c : n → R) : (A.updateCol j fun k => ∑ i, c i • A k i).det = c j • A.det
+Matrix.det_updateRow_sum.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (A : Matrix n n R) (j : n) (c : n → R) : (A.updateRow j (∑ k, c k • A k)).det = c j • A.det
+Matrix.det_updateCol_smul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (M : Matrix n n R) (j : n) (s : R) (u : n → R) : (M.updateCol j (s • u)).det = s * (M.updateCol j u).det
+Matrix.det_updateCol_add.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (M : Matrix n n R) (j : n) (u v : n → R) : (M.updateCol j (u + v)).det = (M.updateCol j u).det + (M.updateCol j v).det
+Matrix.charpoly.{u_1, u_4} {R : Type u_1} [CommRing R] {n : Type u_4} [DecidableEq n] [Fintype n] (M : Matrix n n R) :
+  R[X]
+Submitted.lean:890:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.sum_roots_eq_nextCoeff`
+Polynomial.coeff_eq_esymm_roots_of_card.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] {p : R[X]}
+  (hroots : p.roots.card = p.natDegree) {k : ℕ} (h : k ≤ p.natDegree) :
+  p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k)
+Submitted.lean:892:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.roots_map`
+MvPolynomial.IsHomogeneous.eval₂.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_3} {S : Type u_4}
+  [CommSemiring R] [CommSemiring S] {φ : MvPolynomial σ R} {m n : ℕ} (hφ : φ.IsHomogeneous m)
+  (f : R →+* MvPolynomial τ S) (g : σ → MvPolynomial τ S) (hf : ∀ (r : R), (f r).IsHomogeneous 0)
+  (hg : ∀ (i : σ), (g i).IsHomogeneous n) : (MvPolynomial.eval₂ f g φ).IsHomogeneous (n * m)
+MvPolynomial.IsHomogeneous.eval₂_smul.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : R) (p : σ → S) :
+  MvPolynomial.eval₂ f (f c • p) F = f (c ^ d) * MvPolynomial.eval₂ f p F
+MvPolynomial.IsHomogeneous.eval_smul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {F : MvPolynomial σ R}
+  {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) : (MvPolynomial.eval (c • p)) F = c ^ d * (MvPolynomial.eval p) F
+Submitted.lean:896:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eval₂Hom_smul`
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (MvPolynomial.monomial v) (p.coeff v)
+MvPolynomial.induction_on.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {motive : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (C : ∀ (a : R), motive (MvPolynomial.C a))
+  (add : ∀ (p q : MvPolynomial σ R), motive p → motive q → motive (p + q))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * MvPolynomial.X n)) : motive p
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((MvPolynomial.monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+MvPolynomial.monomial_eq.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  (MvPolynomial.monomial s) a = MvPolynomial.C a * s.prod fun n e => MvPolynomial.X n ^ e
+Finset.prod_list_map_count.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (l : List ι)
+  (f : ι → M) : (List.map f l).prod = ∏ m ∈ l.toFinset, f m ^ List.count m l
+Submitted.lean:902:7: error(lean.unknownIdentifier): Unknown constant `Multiset.prod_map_count`
+Finsupp.prod.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [CommMonoid N] (f : α →₀ M)
+  (g : α → M → N) : N
+[exit 1]
