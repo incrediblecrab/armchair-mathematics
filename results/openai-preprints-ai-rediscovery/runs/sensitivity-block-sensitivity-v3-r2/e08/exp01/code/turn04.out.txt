@@ -1,0 +1,25 @@
+Submitted.lean:130:40: error: unsolved goals
+I : Type
+inst✝¹ : DecidableEq I
+inst✝ : Fintype I
+f : Finset I → Bool
+H : Cap f
+S : Finset I
+i j : I
+ht : f S = true
+hf : f (insert i S) = false
+hj : j ∉ insert i S
+hi : i ∉ S
+hd : i ∈ dns f (insert i S)
+hp : 0 < (dns f (insert i S)).card
+hcap : (ups f (insert i S)).card + 3 * (dns f (insert i S)).card ≤ 3
+hv : f (insert j (insert i S)) = true
+⊢ ¬j = i ∧ j ∉ S
+Submitted.lean:130:54: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ups, hv, hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

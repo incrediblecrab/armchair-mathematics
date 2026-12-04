@@ -1,0 +1,115 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:952:71: error: unsolved goals
+n : Type u_1
+m : Type u_2
+inst✝² : Fintype n
+inst✝¹ : DecidableEq n
+inst✝ : Fintype m
+T : Matrix n n ℝ →ₗ[ℝ] Matrix m m ℝ
+hT : ∀ (M : Matrix n n ℝ), M.PosSemidef → (T M).PosSemidef
+i : m
+y : n → ℝ
+hy : ∑ k, y k ^ 2 = 1
+hker : T (1 - Matrix.vecMulVec y y) i i = 0
+a : n → ℝ
+d : n → n → ℝ := fun k j => if k = j then 1 else 0
+hd : ∀ (z : n → ℝ), ∑ k, z k • d k = z
+k j : n
+⊢ (if j = k then 1 else 0) = if k = j then 1 else 0
+Submitted.lean:966:2: error: Type mismatch: After simplification, term
+  fibre_trace_saturation B hp d y y (hd y) hy htr a
+ has type
+  @Eq ℝ ((B a) a) ((B y) y * (∑ i, a i * y i) ^ 2)
+but is expected to have type
+  @Eq ℝ (T (Matrix.vecMulVec a a) i i) (T (Matrix.vecMulVec y y) i i * (∑ k, a k * y k) ^ 2)
+Submitted.lean:954:73: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.sum_apply, Matrix.vecMulVec_apply, Matrix.one_apply, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:986:4: error: unsolved goals
+case pos
+m : Type u_1
+inst✝ : Fintype m
+A : Matrix m m ℝ
+hA : A.PosSemidef
+i j : m
+q : ℝ
+hq' : A i j = q
+hs : A j i = q
+r : ℝ
+hr' : A j j = r
+test : ∀ (u v : ℝ), 0 ≤ A i i * u ^ 2 + 2 * q * (u * v) + r * v ^ 2
+hp : 0 ≤ A i i
+he : 0 = A i i
+hq : q = 0
+⊢ 0 ≤ A i i * r
+Submitted.lean:990:6: error: linarith failed to find a contradiction
+case neg
+m : Type u_1
+inst✝ : Fintype m
+A : Matrix m m ℝ
+hA : A.PosSemidef
+i j : m
+q : ℝ
+hq' : A i j = q
+hs : A j i = q
+r : ℝ
+hr' : A j j = r
+test : ∀ (u v : ℝ), 0 ≤ A i i * u ^ 2 + 2 * q * (u * v) + r * v ^ 2
+hp : 0 ≤ A i i
+he : 0 = A i i
+hq : ¬q = 0
+hc : 2 * q * (-(r + 1) / (2 * q)) = -(r + 1)
+hbad : 0 ≤ A i i * (-(r + 1) / (2 * q)) ^ 2 + -(r + 1) + r
+a✝ : A i i * r < q ^ 2
+⊢ False
+failed
+Submitted.lean:989:17: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, mul_one, one_pow, hc] at hbad
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:989:27: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_mul, mul_one, one_pow, hc] at hbad
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A =
+    ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Matrix.PosSemidef.eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.PosSemidef) (i : n) : 0 ≤ ⋯.eigenvalues i
+[exit 1]

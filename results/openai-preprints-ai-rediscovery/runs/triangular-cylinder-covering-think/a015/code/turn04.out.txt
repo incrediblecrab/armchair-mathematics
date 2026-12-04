@@ -1,0 +1,130 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:829:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:803:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:861:30: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:803:6: warning: Unused tactic linter: `exact
+  isCompact_Icc.of_isClosed_subset (isClosed_Icc.inter hclosed) inter_subset_left` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:861:30: warning: Unused tactic linter: `exact hmin v hv` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:974:6: error: Tactic `apply` failed: could not unify the conclusion of `sub_nonpos.mp`
+  ?m.539 ≤ ?m.540
+with the goal
+  v j ∈ {y | G y ≤ B}
+
+Note: The full type of `sub_nonpos.mp` is
+  ?m.539 - ?m.540 ≤ 0 → ?m.539 ≤ ?m.540
+
+n m k r : ℕ
+hk : 0 < k
+v : Fin n → Space
+c : Fin m → Cylinder
+owner : Fin k → Fin m
+F : Fin k → Fin r → Space →ₗ[ℝ] ℝ
+b : Fin k → Fin r → ℝ
+hker : ∀ (p : Fin k) (h : Fin r), (F p h) (c (owner p)).axis = 0
+hbase :
+  ∀ (i : Fin m) (z : Space),
+    inner ℝ (c i).axis z = 0 → (z ∈ (c i).base ↔ ∃ p, owner p = i ∧ ∀ (h : Fin r), (F p h) z ≤ b p h)
+hperp : ∀ (i : Fin m) (z : Space), inner ℝ (c i).axis (projection (c i).axis z) = 0
+hinv : ∀ (i : Fin m) (p : Fin k), owner p = i → ∀ (z : Space) (h : Fin r), (F p h) (projection (c i).axis z) = (F p h) z
+car : ∀ (z : Space), (∃ i, z ∈ (c i).carrier) ↔ ∃ p, ∀ (h : Fin r), (F p h) z ≤ b p h
+cert :
+  ∀ (s : Fin k → Fin r),
+    ∃ w, (∀ (p : Fin k), 0 ≤ w p) ∧ ∑ p, w p = 1 ∧ ∀ (j : Fin n), ∑ p, w p * ((F p (s p)) (v j) - b p (s p)) ≤ 0
+z : Space
+hz : z ∈ (convexHull ℝ) (range v)
+hnot : ¬∃ p, ∀ (h : Fin r), (F p h) z ≤ b p h
+s : Fin k → Fin r
+hs : ∀ (p : Fin k), b p (s p) < (F p (s p)) z
+w : Fin k → ℝ
+hw : ∀ (p : Fin k), 0 ≤ w p
+hw1 : ∑ p, w p = 1
+hcert : ∀ (j : Fin n), ∑ p, w p * ((F p (s p)) (v j) - b p (s p)) ≤ 0
+G : Space →ₗ[ℝ] ℝ := ∑ p, w p • F p (s p)
+B : ℝ := ∑ p, w p * b p (s p)
+he : ∀ (y : Space), G y - B = ∑ p, w p * ((F p (s p)) y - b p (s p))
+j : Fin n
+⊢ v j ∈ {y | G y ≤ B}
+Submitted.lean:920:6: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_sub_right, real_inner_smul_right, (c i).unit_axis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

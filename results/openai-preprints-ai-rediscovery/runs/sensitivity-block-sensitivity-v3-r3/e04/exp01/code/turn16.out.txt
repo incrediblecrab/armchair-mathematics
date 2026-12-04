@@ -1,0 +1,59 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:265:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:330:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑a < _a
+Error: Application type mismatch: The argument
+  a
+has type
+  Fin (m ^ 0)
+but is expected to have type
+  Fin _a
+in the application
+  ↑a
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n m : ℕ
+g : (Fin n → Bool) → Bool
+p : ZeroPack g (Fin m)
+w : Bool → ℝ
+A L : ℝ
+hA : 0 ≤ A
+hL : 0 ≤ L
+unit : ∀ (b : Bool), 1 ≤ A * w b
+hg : ∀ (y : Fin n → Bool), ∑ i ∈ dirs g y, w (y i) ≤ L * w (g y)
+f : (Fin 1 → Bool) → Bool := fun z => z 0
+a b : Fin (m ^ 0)
+hn : a ≠ b
+ha : ↑a < m ^ 0
+hb : ↑b < m ^ 0
+⊢ Disjoint {0} {0}
+[exit 1]

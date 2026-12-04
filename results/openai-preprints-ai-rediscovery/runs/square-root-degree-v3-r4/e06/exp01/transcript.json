@@ -1,0 +1,8 @@
+[
+ {
+  "turn": 1,
+  "reply": "```python\nfrom math import comb\nfrom collections import Counter\n\ndef C(n,k):\n    return comb(n,k) if 0<=k<=n else 0\n\ndef profiles(m,budget):\n    def rec(b,left,cost,p):\n        if b==6:\n            if cost+6*left<=budget: yield (*p,left)\n            return\n        for x in range(min(left,1 if b==0 else 11 if b==1 else left)+1):\n            if cost+b*x+(b+1)*(left-x)<=budget:\n                yield from rec(b+1,left-x,cost+b*x,p+[x])\n    yield from rec(0,m,0,[])\n\nps=list(profiles(32,56))\nprint(\"initial profiles\",len(ps))\nfor n in [10,11,12,13,14,15,16,18,20,24,32,56]:\n    ok=[p for p in ps if all(sum(a*C(n-6,k-b) for b,a in enumerate(p))<=C(n,k) for k in range(n+1))]\n    print(n,len(ok), Counter(sum(i*a for i,a in enumerate(p)) for p in ok), ok[:2])\n``` \n\n",
+  "output": "initial profiles 58\n10 0 Counter() []\n11 0 Counter() []\n12 0 Counter() []\n13 0 Counter() []\n14 0 Counter() []\n15 0 Counter() []\n16 0 Counter() []\n18 0 Counter() []\n20 0 Counter() []\n24 0 Counter() []\n32 0 Counter() []\n56 1 Counter({56: 1}) [(0, 8, 24, 0, 0, 0, 0)]\n[exit 0]\n",
+  "final": false
+ }
+]

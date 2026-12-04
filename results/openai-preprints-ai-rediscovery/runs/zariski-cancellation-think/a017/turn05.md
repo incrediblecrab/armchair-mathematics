@@ -1,0 +1,5 @@
+REPORT: `cancellation_one_unrestricted` compiled without `sorry`. It proves the **\(n=1\) case of `P`**: if \(A[w]\cong_{\mathbb C}\mathbb C[x,y]\), then \(A\cong_{\mathbb C}\mathbb C[t]\), without assuming finite generation. The proof finds a complex point \(\chi:A\to\mathbb C\) with principal kernel \((p)\). Dividing \(a-\chi(a)\) by \(p\) lowers ambient total degree, so induction gives \(A=\mathbb C[p]\).
+
+The stronger one-dimensional result over any field with any number of added variables did **not** compile. Its sole reported error was constructing `hx : (X i : T) = 0`: `simpa` reduced the goal to `False`. The untested repair is `rw [ht i, hX, if_neg (Nat.lt_irrefl _)] at hz`, followed by `exact hz` in the proof of `hx`.
+
+Neither `answer_P` nor `answer_notP` was proved. For general \(n\), the compiled `cancel_of_generator_surjection` shows that a surjection \(\mathbb C^{[n]}\to A\) suffices. The missing step is to construct those \(n\) algebra generators: the prime kernel used in the plane proof has height \(n\) in the higher-dimensional ambient ring, so the height-one principality argument no longer supplies the degree-lowering division.

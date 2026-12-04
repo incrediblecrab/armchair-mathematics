@@ -1,0 +1,16 @@
+Polynomial.natDegree_comp.{u} {R : Type u} [Semiring R] {p q : Polynomial R} [NoZeroDivisors R] :
+  (p.comp q).natDegree = p.natDegree * q.natDegree
+Submitted.lean:683:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_sub_lt`
+Submitted.lean:684:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_sub_lt_of_degree_eq`
+Submitted.lean:685:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.leadingCoeff_C_mul`
+Polynomial.leadingCoeff_pow.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] (p : Polynomial R) (n : ℕ) :
+  (p ^ n).leadingCoeff = p.leadingCoeff ^ n
+Polynomial.natDegree_C_mul.{u} {R : Type u} [Semiring R] {p : Polynomial R} {a : R} [NoZeroDivisors R] (a0 : a ≠ 0) :
+  (Polynomial.C a * p).natDegree = p.natDegree
+Polynomial.leadingCoeff_ne_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} : p.leadingCoeff ≠ 0 ↔ p ≠ 0
+Polynomial.degree_eq_natDegree.{u} {R : Type u} [Semiring R] {p : Polynomial R} (hp : p ≠ 0) : p.degree = ↑p.natDegree
+Polynomial.degree_sub_lt.{u} {R : Type u} [Ring R] {p q : Polynomial R} (hd : p.degree = q.degree) (hp0 : p ≠ 0)
+  (hlc : p.leadingCoeff = q.leadingCoeff) : (p - q).degree < p.degree
+Polynomial.eraseLead_add_monomial_natDegree_leadingCoeff.{u_1} {R : Type u_1} [Semiring R] (f : Polynomial R) :
+  f.eraseLead + (Polynomial.monomial f.natDegree) f.leadingCoeff = f
+[exit 1]

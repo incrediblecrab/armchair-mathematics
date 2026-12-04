@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit cover was found whose total perpendicular base area is strictly less than half the body’s minimum shadow area.
+
+Lean verified `twoRail_exact_mask_completion`: when the uncovered part of each slice is a finite union of rectangles, measurable rail bases attain the minimum completion cost at every height. Lean also verified `railSlab_strip_price` and `railSlab_polygon_certificate`: an affine strip is priced exactly by its midpoint width times the slab height, and endpoint inequalities certify coverage by rails and translating polygons, including all cell boundaries.
+
+The more general `faceChoice_polygon_union_cover_iff` did not compile. Its sole reported error was in `hverts`; inserting `change G (v j) ≤ B` before `apply sub_nonpos.mp` is an untested repair. The substantive next step is to choose rational tilted polygons with slopes surrounding zero, certify the residual rail cover, and price each perpendicular base union once. The coverage lemmas do not supply the required strict area gap.

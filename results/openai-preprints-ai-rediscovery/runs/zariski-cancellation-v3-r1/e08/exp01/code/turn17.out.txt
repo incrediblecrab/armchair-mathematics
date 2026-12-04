@@ -1,0 +1,36 @@
+Submitted.lean:685:29: error: Application type mismatch: The argument
+  AlgEquiv.surjective (shift ?m.62)
+has type
+  Function.Surjective ⇑(shift ?m.62)
+but is expected to have type
+  Function.Surjective fun x => x
+in the application
+  Function.Surjective.comp hs (AlgEquiv.surjective (shift ?m.62))
+Submitted.lean:685:2: error: Tactic `apply` failed: could not unify the conclusion of `zero_axis φ (Function.Surjective.comp hs sorry)`
+  Straight φ
+with the goal
+  Straight (AlgHom.comp φ ↑(shift (-Polynomial.C c)))
+
+Note: The full type of `zero_axis φ (Function.Surjective.comp hs sorry)` is
+  φ outer = 0 → Straight φ
+
+φ : Param
+hs : Function.Surjective ⇑φ
+hy : Polynomial.natDegree (φ outer) = 0
+c : ℂ := ⋯
+hc : Polynomial.C c = φ outer
+hcc : φ (Polynomial.C (Polynomial.C c)) = Polynomial.C c
+⊢ Straight (AlgHom.comp φ ↑(shift (-Polynomial.C c)))
+Submitted.lean:717:15: warning: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+
+Hint: Replace the deprecated name:
+  Polynomial.degree_sub_lt_̲l̲e̲f̲t̲
+Submitted.lean:731:2: error: Type mismatch
+  Nat.add_lt_add_left hlt ?m.421
+has type
+  ?m.421 + Polynomial.natDegree (b - q) < ?m.421 + Polynomial.natDegree b
+but is expected to have type
+  Polynomial.natDegree (φ inner) + Polynomial.natDegree (φ outer + -q) < Polynomial.natDegree a + Polynomial.natDegree b
+Submitted.lean:744:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:743:2: error: Alternative `ind` has not been provided
+[exit 1]
