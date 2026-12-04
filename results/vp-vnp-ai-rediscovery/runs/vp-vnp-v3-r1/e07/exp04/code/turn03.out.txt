@@ -1,0 +1,109 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:295:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (I z) (Fin (m z)) K) (Fin (m z) → J z → K) ?m.219
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:296:12: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:293:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:296:13: error: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Try this:
+  [apply] exact Ideal.height_add_one_le_of_lt_of_isPrime h
+MvPolynomial.degreeOf_mul_eq.{u_1, u_2} {R : Type u_1} {σ : Type u_2} {n : σ} [CommSemiring R] {p q : MvPolynomial σ R}
+  [NoZeroDivisors R] (hp : p ≠ 0) (hq : q ≠ 0) : degreeOf n (p * q) = degreeOf n p + degreeOf n q
+Submitted.lean:303:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degreeOf_mul`
+MvPolynomial.degreeOf_add_le.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (n : σ) (f g : MvPolynomial σ R) :
+  degreeOf n (f + g) ≤ max (degreeOf n f) (degreeOf n g)
+Submitted.lean:305:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.degreeOf_eq_zero_iff`
+MvPolynomial.degreeOf_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i j : σ) [Nontrivial R] :
+  degreeOf i (X j) = if i = j then 1 else 0
+MvPolynomial.degreeOf_le_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {n : σ} {f : MvPolynomial σ R}
+  {d : ℕ} : degreeOf n f ≤ d ↔ ∀ m ∈ f.support, m n ≤ d
+Submitted.lean:308:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.notMem_vars_iff_degreeOf_eq_zero`
+MvPolynomial.pderiv_eq_zero_of_notMem_vars.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ}
+  {f : MvPolynomial σ R} (h : i ∉ f.vars) : (pderiv i) f = 0
+MvPolynomial.totalDegree_eq_zero_iff.{u_1, u_3} (σ : Type u_1) {R : Type u_3} [CommSemiring R] (p : MvPolynomial σ R) :
+  p.totalDegree = 0 ↔ ∀ m ∈ p.support, ∀ (x : σ), m x = 0
+MvPolynomial.isUnit_iff.{u_1, u_2} {σ : Type u_1} {R : Type u_2} [CommRing R] {P : MvPolynomial σ R} :
+  IsUnit P ↔ IsUnit (P.coeff 0) ∧ ∀ (i : σ →₀ ℕ), i ≠ 0 → IsNilpotent (P.coeff i)
+MvPolynomial.IsHomogeneous.coeff_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R]
+  {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogeneous n) {d : σ →₀ ℕ} (hd : Finsupp.degree d ≠ n) : φ.coeff d = 0
+Finset.finsuppAntidiag.{u_1, u_2} {ι : Type u_1} {μ : Type u_2} [DecidableEq ι] [AddCommMonoid μ]
+  [Finset.HasAntidiagonal μ] [DecidableEq μ] (s : Finset ι) (n : μ) : Finset (ι →₀ μ)
+Finset.mem_finsuppAntidiag.{u_1, u_2} {ι : Type u_1} {μ : Type u_2} [DecidableEq ι] [AddCommMonoid μ]
+  [Finset.HasAntidiagonal μ] [DecidableEq μ] {s : Finset ι} {n : μ} {f : ι →₀ μ} :
+  f ∈ s.finsuppAntidiag n ↔ s.sum ⇑f = n ∧ f.support ⊆ s
+Finsupp.le_degree.{u_1, u_5} {σ : Type u_1} {R : Type u_5} [AddCommMonoid R] [PartialOrder R] [CanonicallyOrderedAdd R]
+  (s : σ) (f : σ →₀ R) : f s ≤ Finsupp.degree f
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+RingHom.ker_isPrime.{u, v, u_1} {R : Type u} {S : Type v} {F : Type u_1} [Semiring R] [Semiring S] [Nontrivial S]
+  [NoZeroDivisors S] [FunLike F R S] [RingHomClass F R S] (f : F) : (RingHom.ker f).IsPrime
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+Ideal.minimalPrimes.{u_1} {R : Type u_1} [CommSemiring R] (I : Ideal R) : Set (Ideal R)
+[exit 1]

@@ -1,0 +1,33 @@
+```lean
+#check Matrix.det_apply
+#check Matrix.det_apply'
+#check Fintype.prod_sum
+#check Finset.prod_univ_sum
+#check Finset.prod_sum
+#check Polynomial.monomial_mul_monomial
+#check Polynomial.coeff_monomial
+#check Polynomial.finset_sum_coeff
+#check Polynomial.coeff_sum
+#check Finset.sum_pow_mul_eq_add_pow
+#check Nat.popcount
+#check Nat.digits
+#check Nat.geomSum_eq
+#check Nat.geomSum_eq_mul
+#check geom_sum_mul
+#check Multiset.nodup_iff_count_le_one
+#check Multiset.le_iff_count
+#check Multiset.le_iff_exists_add
+#check Multiset.sum_map_add
+#check Multiset.sum_map_singleton
+#check Multiset.toFinset_card_of_nodup
+#check Multiset.mem_map
+#check Finset.sum_lt_sum_of_ssubset_of_pos
+#check Finset.sum_lt_sum_of_subset_of_pos
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Equiv.ofBijective
+#check Equiv.Perm.sum_comp
+#check Equiv.sum_comp
+#check Finite.injective_iff_surjective
+#check Int.units_eq_one_or
+#check Units.smul_def
+```

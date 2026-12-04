@@ -1,0 +1,106 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Matrix.det_apply.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, Equiv.Perm.sign σ • ∏ i, M (σ i) i
+Matrix.det_apply'.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, ↑↑(Equiv.Perm.sign σ) * ∏ i, M (σ i) i
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Finset.prod_univ_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  [Fintype ι] (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ i, ∑ j ∈ t i, f i j = ∑ x ∈ Fintype.piFinset t, ∏ i, f i (x i)
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Polynomial.monomial_mul_monomial.{u} {R : Type u} [Semiring R] (n m : ℕ) (r s : R) :
+  (Polynomial.monomial n) r * (Polynomial.monomial m) s = (Polynomial.monomial (n + m)) (r * s)
+Polynomial.coeff_monomial.{u} {R : Type u} [Semiring R] (n : ℕ) (r : R) :
+  ((Polynomial.monomial n) r).coeff = fun₀ | n => r
+Submitted.lean:229:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Polynomial.coeff_sum.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] (n : ℕ)
+  (f : ℕ → R → Polynomial S) : (p.sum f).coeff n = p.sum fun a b => (f a b).coeff n
+Finset.sum_pow_mul_eq_add_pow.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] (a b : R) (s : Finset ι) :
+  ∑ t ∈ s.powerset, a ^ t.card * b ^ (s.card - t.card) = (a + b) ^ s.card
+Submitted.lean:232:7: error(lean.unknownIdentifier): Unknown constant `Nat.popcount`
+Nat.digits : ℕ → ℕ → List ℕ
+Nat.geomSum_eq {m : ℕ} (hm : 2 ≤ m) (n : ℕ) : ∑ k ∈ Finset.range n, m ^ k = (m ^ n - 1) / (m - 1)
+Submitted.lean:235:7: error(lean.unknownIdentifier): Unknown constant `Nat.geomSum_eq_mul`
+geom_sum_mul.{u_1} {R : Type u_1} [Ring R] (x : R) (n : ℕ) : (∑ i ∈ Finset.range n, x ^ i) * (x - 1) = x ^ n - 1
+Multiset.nodup_iff_count_le_one.{u_1} {α : Type u_1} [DecidableEq α] {s : Multiset α} :
+  s.Nodup ↔ ∀ (a : α), Multiset.count a s ≤ 1
+Multiset.le_iff_count.{u_1} {α : Type u_1} [DecidableEq α] {s t : Multiset α} :
+  s ≤ t ↔ ∀ (a : α), Multiset.count a s ≤ Multiset.count a t
+Multiset.le_iff_exists_add.{u_1} {α : Type u_1} {s t : Multiset α} : s ≤ t ↔ ∃ u, t = s + u
+Multiset.sum_map_add.{u_2, u_5} {ι : Type u_2} {M : Type u_5} [AddCommMonoid M] {m : Multiset ι} {f g : ι → M} :
+  (Multiset.map (fun i => f i + g i) m).sum = (Multiset.map f m).sum + (Multiset.map g m).sum
+Multiset.sum_map_singleton.{u_5} {M : Type u_5} (s : Multiset M) : (Multiset.map (fun a => {a}) s).sum = s
+Multiset.toFinset_card_of_nodup.{u_1} {α : Type u_1} [DecidableEq α] {m : Multiset α} (h : m.Nodup) :
+  m.toFinset.card = m.card
+Multiset.mem_map.{v, u_1} {α : Type u_1} {β : Type v} {f : α → β} {b : β} {s : Multiset α} :
+  b ∈ Multiset.map f s ↔ ∃ a ∈ s, f a = b
+Submitted.lean:244:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_lt_sum_of_ssubset_of_pos`
+Submitted.lean:245:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_lt_sum_of_subset_of_pos`
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+Equiv.Perm.sum_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∑ x ∈ s, f (σ x) = ∑ x ∈ s, f x
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Finite.injective_iff_surjective.{u_1} {α : Type u_1} [Finite α] {f : α → α} :
+  Function.Injective f ↔ Function.Surjective f
+Int.units_eq_one_or (u : ℤˣ) : u = 1 ∨ u = -1
+Units.smul_def.{u_3, u_5} {M : Type u_3} {α : Type u_5} [Monoid M] [SMul M α] (m : Mˣ) (a : α) : m • a = ↑m • a
+[exit 1]

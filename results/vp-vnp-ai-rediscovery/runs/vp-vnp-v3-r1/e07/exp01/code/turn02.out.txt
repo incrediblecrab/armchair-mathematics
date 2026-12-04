@@ -1,0 +1,133 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+MvPolynomial.coeff_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (p q : MvPolynomial σ R)
+  (n : σ →₀ ℕ) : (p * q).coeff n = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, p.coeff x.1 * q.coeff x.2
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.coeff_X.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (i : σ) (m : σ →₀ ℕ) :
+  (X i).coeff m = if (fun₀ | i => 1) = m then 1 else 0
+MvPolynomial.coeff_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
+  (C a).coeff m = if 0 = m then a else 0
+Finsupp.degree.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] : (σ →₀ R) →+ R
+Finsupp.degree_single.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] (a : σ) (r : R) :
+  (Finsupp.degree fun₀ | a => r) = r
+Finset.mem_antidiagonal.{u_1} {α : Type u_1} [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
+  {s t : Set α} {hs : s.IsPWO} {ht : t.IsPWO} {a : α} {x : α × α} :
+  x ∈ Finset.antidiagonal hs ht a ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 + x.2 = a
+MvPolynomial.mem_support_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {m : σ →₀ ℕ} :
+  m ∈ p.support ↔ p.coeff m ≠ 0
+MvPolynomial.le_totalDegree.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {p : MvPolynomial σ R} {s : σ →₀ ℕ}
+  (h : s ∈ p.support) : (s.sum fun x e => e) ≤ p.totalDegree
+Finset.sum_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f : ι → M}
+  (h : s₁ ⊆ s₂) (hf : ∀ x ∈ s₂, x ∉ s₁ → f x = 0) : ∑ x ∈ s₁, f x = ∑ x ∈ s₂, f x
+MvPolynomial.homogeneousComponent_isHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ)
+  (φ : MvPolynomial σ R) : ((homogeneousComponent n) φ).IsHomogeneous n
+Submitted.lean:244:56: warning: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, Ne.symm, coeff_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:245:47: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, coeff_X, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:254:56: warning: This simp argument is unused:
+  eq_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, Ne.symm, coeff_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:255:47: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk, coeff_C, Ne.symm hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:266:36: error: Application type mismatch: The argument
+  m
+has type
+  V →₀ ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.90
+of sort `Prop` in the application
+  Finset.antidiagonal m
+Submitted.lean:266:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership ((V →₀ ℕ) × (V →₀ ℕ)) (Set.IsPWO ?m.91 → ?m.86 → Finset (?m.86 × ?m.86))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:268:40: error: Application type mismatch: The argument
+  Finset.mem_antidiagonal.mp ?m.137
+has type
+  ?m.134.1 ∈ ?m.129 ∧ ?m.134.2 ∈ ?m.130 ∧ ?m.134.1 + ?m.134.2 = ?m.133
+but is expected to have type
+  ?m.119 = ?m.120
+in the application
+  congrArg (⇑Finsupp.degree) (Finset.mem_antidiagonal.mp ?m.137)
+Submitted.lean:270:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:283:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

@@ -1,0 +1,149 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:251:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:254:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  e i
+in the target expression
+  fcLit (b i) ((fun i => fcBit (e i)) i) = 1
+
+case pos
+A : Type
+inst✝ : CommRing A
+n : ℕ
+s : Finset (Fin n)
+b e : Fin n → Bool
+h : ∀ i ∈ s, e i = b i
+i : Fin n
+hi : i ∈ s
+⊢ fcLit (b i) ((fun i => fcBit (e i)) i) = 1
+Submitted.lean:256:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:257:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:271:50: error: unsolved goals
+case false
+A : Type
+inst✝ : CommRing A
+n : ℕ
+s : Finset (Fin n)
+b e : Fin n → Bool
+x : Fin n → A
+h : ∀ i ∈ s, e i = b i
+hh : fcHit s b x = ∏ i ∈ s, fcLit (e i) (x i)
+i : Fin n
+a✝ : i ∈ Finset.univ \ s
+⊢ (if e i = true then x i else 0) + (1 - if e i = true then 1 else 0) * (1 - x i) = 1 - x i
+
+case true
+A : Type
+inst✝ : CommRing A
+n : ℕ
+s : Finset (Fin n)
+b e : Fin n → Bool
+x : Fin n → A
+h : ∀ i ∈ s, e i = b i
+hh : fcHit s b x = ∏ i ∈ s, fcLit (e i) (x i)
+i : Fin n
+a✝ : i ∈ Finset.univ \ s
+⊢ (if e i = true then x i else 0) + (1 - if e i = true then 1 else 0) * (1 - x i) = x i
+Submitted.lean:285:11: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:289:6: error: Type mismatch: After simplification, term
+  fc_clause_split (s j) (b j) e x hj
+ has type
+  (fcHit (s j) (b j) x * fcRest (s j) x fun i => fcBit (e i)) = ∏ i, fcLit (e i) (x i)
+but is expected to have type
+  (if ∀ i ∈ s j, e i = b j i then fcHit (s j) (b j) x * fcRest (s j) x fun i => fcBit (e i) else 0) +
+      (1 - if ∀ i ∈ s j, e i = b j i then 1 else 0) *
+        fcScan s b x (fun j => fcHit (s j) (b j) x) (fun i => fcBit (e i)) js =
+    ∏ i, fcLit (e i) (x i)
+Submitted.lean:290:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:306:8: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fcLit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:302:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:302:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:302:37: warning: Unused tactic linter: `apply Finset.prod_univ_sum` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:302:66: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

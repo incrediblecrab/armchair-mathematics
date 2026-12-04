@@ -1,0 +1,246 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:250:57: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:251:31: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:308:57: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:316:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:359:61: error: Application type mismatch: The argument
+  i
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.596
+of sort `Prop` in the application
+  Finset.antidiagonal i
+Submitted.lean:359:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (ℕ × ℕ) (Set.IsPWO ?m.597 → ?m.592 → Finset (?m.592 × ?m.592))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:360:40: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.631
+has type
+  ?m.628.1 ∈ ?m.623 ∧ ?m.628.2 ∈ ?m.624 ∧ ?m.628.1 + ?m.628.2 = ?m.627
+but is expected to have type
+  j.1 + j.2 = i
+Submitted.lean:362:68: error: Application type mismatch: The argument
+  i
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.642
+of sort `Prop` in the application
+  Finset.antidiagonal i
+Submitted.lean:366:44: error: Application type mismatch: The argument
+  i
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Set.IsPWO ?m.708
+of sort `Prop` in the application
+  Finset.antidiagonal i
+Submitted.lean:366:63: error: unsolved goals
+R V W : Type
+inst✝ : CommSemiring R
+D : MvPolynomial W R →+* Polynomial (MvPolynomial V R)
+dx : ∀ (w : W) (i : ℕ), (∃ v, (D (X w)).coeff i = X v) ∨ ∃ c, (D (X w)).coeff i = C c
+dc : ∀ (a : R) (i : ℕ), ∃ c, (D (C a)).coeff i = C c
+d : ℕ
+p : MvPolynomial W R
+s : ℕ
+l : ℕ → MvPolynomial W R
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+k : ℕ
+hk : k < s
+hout : l k = p
+b : ℕ := 1 + (d + 1) * 2
+m : ℕ := (d + 1) * b
+n : ℕ
+ih : n ≤ s → ∃ T, T.size ≤ n * m ∧ ∀ a < n, ∀ i ≤ d, (D (l a)).coeff i ∈ diagAvail T
+hn : n + 1 ≤ s
+T : DiagTape R V
+hT : T.size ≤ n * m
+hs : ∀ a < n, ∀ i ≤ d, (D (l a)).coeff i ∈ diagAvail T
+i : ℕ
+hi : i ≤ d
+U : DiagTape R V
+hTU : diagAvail T ⊆ diagAvail U
+cheap :
+  diagGate U.val U.size ((D (l n)).coeff i) →
+    ∃ Q, Q.size ≤ U.size + b ∧ diagAvail U ⊆ diagAvail Q ∧ (D (l n)).coeff i ∈ diagAvail Q
+a : ℕ
+ha : a < n
+z : ℕ
+hz : z < n
+he : l n = l a * l z
+cut : ∀ (j : ℕ × ℕ), sorry → j.1 ≤ d ∧ j.2 ≤ d
+Q : DiagTape R V
+hQ : Q.size ≤ U.size + (1 + sorry.card * 2)
+hUQ : diagAvail U ⊆ diagAvail Q
+hv : ∑ j ∈ sorry, (D (l a)).coeff j.1 * (D (l z)).coeff j.2 ∈ diagAvail Q
+⊢ sorry () = i + 1
+Submitted.lean:442:73: error: unsolved goals
+V : Type
+r s : ℕ
+f : (Fin r → Bool) → MvPolynomial V (ZMod 2)
+h : Computes (∑ e, (rename Sum.inl) (f e) * ∏ i, (X (Sum.inr i) + C (if e i = true then 0 else 1))) s
+D : MvPolynomial (V ⊕ Fin r) (ZMod 2) →+* Polynomial (MvPolynomial V (ZMod 2)) :=
+  eval₂Hom (Polynomial.C.comp C) (Sum.elim (fun v => Polynomial.C (X v)) fun x => Polynomial.X)
+dx : ∀ (w : V ⊕ Fin r) (n : ℕ), (∃ v, (D (X w)).coeff n = X v) ∨ ∃ c, (D (X w)).coeff n = C c
+dc : ∀ (a : ZMod 2) (n : ℕ), ∃ c, (D (C a)).coeff n = C c
+ren : ∀ (p : MvPolynomial V (ZMod 2)), D ((rename Sum.inl) p) = Polynomial.C p
+g : (Fin r → Bool) → Fin r → Polynomial (MvPolynomial V (ZMod 2)) :=
+  fun e i => Polynomial.X + Polynomial.C (C (if e i = true then 0 else 1))
+e : Fin r → Bool
+i : Fin r
+⊢ eval₂ (Polynomial.C.comp C) (Sum.elim (fun v => Polynomial.C (X v)) fun x => Polynomial.X)
+      (if e i = true then 0 else 1) =
+    if e i = true then 0 else 1
+Submitted.lean:450:26: error: unsolved goals
+case insert
+V : Type
+r s : ℕ
+f : (Fin r → Bool) → MvPolynomial V (ZMod 2)
+h : Computes (∑ e, (rename Sum.inl) (f e) * ∏ i, (X (Sum.inr i) + C (if e i = true then 0 else 1))) s
+D : MvPolynomial (V ⊕ Fin r) (ZMod 2) →+* Polynomial (MvPolynomial V (ZMod 2)) :=
+  eval₂Hom (Polynomial.C.comp C) (Sum.elim (fun v => Polynomial.C (X v)) fun x => Polynomial.X)
+dx : ∀ (w : V ⊕ Fin r) (n : ℕ), (∃ v, (D (X w)).coeff n = X v) ∨ ∃ c, (D (X w)).coeff n = C c
+dc : ∀ (a : ZMod 2) (n : ℕ), ∃ c, (D (C a)).coeff n = C c
+ren : ∀ (p : MvPolynomial V (ZMod 2)), D ((rename Sum.inl) p) = Polynomial.C p
+g : (Fin r → Bool) → Fin r → Polynomial (MvPolynomial V (ZMod 2)) :=
+  fun e i => Polynomial.X + Polynomial.C (C (if e i = true then 0 else 1))
+fac : ∀ (e : Fin r → Bool) (i : Fin r), D (X (Sum.inr i) + C (if e i = true then 0 else 1)) = g e i
+e : Fin r → Bool
+hm : ∀ (i : Fin r), (g e i).Monic
+i : Fin r
+t : Finset (Fin r)
+hi : i ∉ t
+ih : (∏ i ∈ t, g e i).natDegree = t.card ∧ (∏ i ∈ t, g e i).Monic
+⊢ (Polynomial.X + if e i = true then 0 else 1).natDegree = 1
+Submitted.lean:457:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (∏ i, g e i).coeff _a = 1
+Error: Application type mismatch: The argument
+  i
+has type
+  Fin _a
+but is expected to have type
+  Fin r
+in the application
+  g e i
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+V : Type
+r s : ℕ
+f : (Fin r → Bool) → MvPolynomial V (ZMod 2)
+h : Computes (∑ e, (rename Sum.inl) (f e) * ∏ i, (X (Sum.inr i) + C (if e i = true then 0 else 1))) s
+D : MvPolynomial (V ⊕ Fin r) (ZMod 2) →+* Polynomial (MvPolynomial V (ZMod 2)) :=
+  eval₂Hom (Polynomial.C.comp C) (Sum.elim (fun v => Polynomial.C (X v)) fun x => Polynomial.X)
+dx : ∀ (w : V ⊕ Fin r) (n : ℕ), (∃ v, (D (X w)).coeff n = X v) ∨ ∃ c, (D (X w)).coeff n = C c
+dc : ∀ (a : ZMod 2) (n : ℕ), ∃ c, (D (C a)).coeff n = C c
+ren : ∀ (p : MvPolynomial V (ZMod 2)), D ((rename Sum.inl) p) = Polynomial.C p
+g : (Fin r → Bool) → Fin r → Polynomial (MvPolynomial V (ZMod 2)) :=
+  fun e i => Polynomial.X + Polynomial.C (C (if e i = true then 0 else 1))
+fac : ∀ (e : Fin r → Bool) (i : Fin r), D (X (Sum.inr i) + C (if e i = true then 0 else 1)) = g e i
+e : Fin r → Bool
+hm : ∀ (i : Fin r), (g e i).Monic
+deg : ∀ (t : Finset (Fin r)), (∏ i ∈ t, g e i).natDegree = t.card ∧ (∏ i ∈ t, g e i).Monic
+hd : (∏ i, g e i).natDegree = Finset.univ.card
+hmon : (∏ i, g e i).Monic
+hr : (∏ i, g e i).natDegree = r
+⊢ (∏ i, g e i).coeff r = 1
+Submitted.lean:460:52: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:460:2: error: Type mismatch: After simplification, term
+  result
+ has type
+  Computes ((∑ x, Polynomial.C (f x) * ∏ x_1, g x x_1).coeff r) (s * ((r + 1) * (1 + (r + 1) * 2)))
+but is expected to have type
+  Computes (∑ e, f e) (s * ((r + 1) * (1 + (r + 1) * 2)))
+Submitted.lean:420:47: warning: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:425:57: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D, Polynomial.coeff_X, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:429:38: warning: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

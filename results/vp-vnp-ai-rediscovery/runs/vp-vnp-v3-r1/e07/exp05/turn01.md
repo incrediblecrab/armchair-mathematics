@@ -1,0 +1,35 @@
+```lean
+#check Matrix.rank_diagonal
+#check Matrix.rank_diagonal_le
+#check Matrix.rank_add_le
+#check Matrix.rank_vecMulVec_le
+#check Matrix.rank_vecMulVec
+#check Matrix.rank_submatrix_le
+#check Matrix.rank_one
+#check Matrix.rank_mul_le_left
+#check Matrix.rank_mul_le_right
+#check Matrix.rank_sum_le
+#check Matrix.vecMulVec
+#check Matrix.diagonal_apply
+#check Matrix.diagonal_apply_eq
+#check Matrix.diagonal_apply_ne
+#check Matrix.submatrix_apply
+#check Matrix.rank_eq_finrank_range
+#check Module.finrank_pi
+#check Finset.card_filter
+#check Finset.sum_eq_single
+#check Finset.sum_ite_eq'
+#check Finset.sum_ite_irrel
+#check Finset.sum_comm
+#check Finset.sum_mul
+#check Finset.mul_sum
+#check Finsupp.linearCombination
+#check MvPolynomial.induction_on
+#check MvPolynomial.coeff_mul
+#check Finsupp.antidiagonal
+#check MvPolynomial.as_sum
+#check MvPolynomial.sum_def
+#check MvPolynomial.monomial_mul
+#check Finset.powersetCard
+#check Finset.sum_powerset
+```

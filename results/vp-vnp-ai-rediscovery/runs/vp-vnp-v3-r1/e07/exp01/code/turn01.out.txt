@@ -1,0 +1,76 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+MvPolynomial.homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) :
+  MvPolynomial σ R →ₗ[R] MvPolynomial σ R
+Submitted.lean:223:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_mul`
+Submitted.lean:224:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_add`
+Submitted.lean:225:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_X`
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_C`
+MvPolynomial.sum_homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) :
+  ∑ i ∈ Finset.range (φ.totalDegree + 1), (homogeneousComponent i) φ = φ
+MvPolynomial.coeff_homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ)
+  (φ : MvPolynomial σ R) (d : σ →₀ ℕ) :
+  ((homogeneousComponent n) φ).coeff d = if Finsupp.degree d = n then φ.coeff d else 0
+Finset.Nat.sum_antidiagonal_eq_sum_range_succ.{u_2} {M : Type u_2} [AddCommMonoid M] (f : ℕ → ℕ → M) (n : ℕ) :
+  ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, f ij.1 ij.2 = ∑ k ∈ Finset.range n.succ, f k (n - k)
+Submitted.lean:275:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑c.size
+ b := ↑{ size := c.size + 1, gate := l, valid := ok }.size
+[exit 1]

@@ -1,0 +1,115 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:234:2: error: Type mismatch: After simplification, term
+  Eq.symm hh
+ has type
+  True
+but is expected to have type
+  A i j = ((fun i u => ↑(b u) i) * fun u j => (b.repr ⟨A.transpose j, ⋯⟩) u) i j
+Submitted.lean:264:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.71 ?m.68 = Finset.sum ?m.71 ?m.69
+with the goal
+  ∑ i, ∑ j, C (U i k) * C (W k j) * (L i * R j) = ∑ x, ∑ i, C (U i k) * L i * (C (W k x) * R x)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.71, ?m.68 x = ?m.69 x) → Finset.sum ?m.71 ?m.68 = Finset.sum ?m.71 ?m.69
+
+K V I J T : Type
+inst✝³ : CommSemiring K
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype T
+L : I → MvPolynomial V K
+R : J → MvPolynomial V K
+U : Matrix I T K
+W : Matrix T J K
+k : T
+a✝ : k ∈ Finset.univ
+⊢ ∑ i, ∑ j, C (U i k) * C (W k j) * (L i * R j) = ∑ x, ∑ i, C (U i k) * L i * (C (W k x) * R x)
+Matrix.rank_le_card_width.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card n
+Matrix.rank_le_card_height.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card m
+Module.Basis.sum_repr.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Fintype ι] (b : Module.Basis ι R M) (u : M) : ∑ i, (b.repr u) i • b i = u
+Submitted.lean:273:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff_totalDegree`
+Submitted.lean:274:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Zero (ℕ → Prop)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+MvPolynomial.isHomogeneous_monomial.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {d : σ →₀ ℕ} (r : R)
+  {n : ℕ} (hn : Finsupp.degree d = n) : ((monomial d) r).IsHomogeneous n
+Submitted.lean:276:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.finite_of_degree`
+Finsupp.degree.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [AddCommMonoid R] : (σ →₀ R) →+ R
+Submitted.lean:278:7: error(lean.unknownIdentifier): Unknown constant `Finsupp.finite_of_mem_degree`
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+MvPolynomial.pderiv_mul.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] {i : σ} {f g : MvPolynomial σ R} :
+  (pderiv i) (f * g) = (pderiv i) f * g + f * (pderiv i) g
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (pderiv i) (X j) = Pi.single i 1 j
+Submitted.lean:282:7: error(lean.unknownIdentifier): Unknown constant `Ideal.height_add_one_le_of_lt`
+Submitted.lean:283:7: error(lean.unknownIdentifier): Unknown constant `Ideal.height_strictMono`
+Ideal.height_mono.{u_1} {R : Type u_1} [CommRing R] {I J : Ideal R} (h : I ≤ J) : I.height ≤ J.height
+Ideal.exists_minimalPrimes_le.{u_1} {R : Type u_1} [CommSemiring R] {I J : Ideal R} [J.IsPrime] (e : I ≤ J) :
+  ∃ p ∈ I.minimalPrimes, p ≤ J
+Ideal.nonempty_minimalPrimes.{u_1} {R : Type u_1} [CommSemiring R] {I : Ideal R} (h : I ≠ ⊤) : Nonempty ↑I.minimalPrimes
+Submitted.lean:287:7: error(lean.unknownIdentifier): Unknown constant `Ideal.mem_minimalPrimes`
+Ideal.IsPrime.mem_or_mem.{u} {α : Type u} [Semiring α] {I : Ideal α} (hI : I.IsPrime) {x y : α} :
+  x * y ∈ I → x ∈ I ∨ y ∈ I
+Ideal.span_singleton_prime.{u} {α : Type u} [CommSemiring α] {p : α} (hp : p ≠ 0) : (Ideal.span {p}).IsPrime ↔ Prime p
+Submitted.lean:290:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.idealSpanX`
+Submitted.lean:291:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.ker_killCompl`
+[exit 1]

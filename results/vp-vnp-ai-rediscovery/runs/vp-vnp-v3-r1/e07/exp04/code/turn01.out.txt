@@ -1,0 +1,93 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Matrix.rank.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] (A : Matrix m n R) : ℕ
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Matrix.rank_vecMulVec_le.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (w : m → R) (v : n → R) : (Matrix.vecMulVec w v).rank ≤ 1
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_add_le`
+Matrix.vecMulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [Mul α] (w : m → α) (v : n → α) : Matrix m n α
+Submitted.lean:228:7: error(lean.unknownIdentifier): Unknown constant `Matrix.exists_mul_eq_of_rank_le`
+Matrix.rank_eq_finrank_range_toLin.{um, un, uR, u_1, u_2} {m : Type um} {n : Type un} {R : Type uR} [Fintype n]
+  [Finite m] [DecidableEq n] {M₁ : Type u_1} {M₂ : Type u_2} [CommSemiring R] [AddCommMonoid M₁] [AddCommMonoid M₂]
+  [Module R M₁] [Module R M₂] (A : Matrix m n R) (v₁ : Module.Basis m R M₁) (v₂ : Module.Basis n R M₂) :
+  A.rank = Module.finrank R ↥((Matrix.toLin v₂ v₁) A).range
+Matrix.rank_eq_finrank_span_cols.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  (A : Matrix m n R) : A.rank = Module.finrank R ↥(Submodule.span R (Set.range A.col))
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `Matrix.cols`
+Matrix.col.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} (A : Matrix m n α) : n → m → α
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Module.Free R M]
+  [StrongRankCondition R] [Module.Finite R M] : Module.Basis (Fin (Module.finrank R M)) R M
+Submitted.lean:234:7: error(lean.unknownIdentifier): Unknown identifier `Basis.sum_repr`
+finrank_span_le_card.{u, v} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] [Module R M]
+  [StrongRankCondition R] (s : Set M) [Fintype ↑s] : Module.finrank R ↥(Submodule.span R s) ≤ s.toFinset.card
+Submitted.lean:236:7: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.finrank_span_le_card`
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (monomial s) a * (monomial s') b = (monomial (s + s')) (a * b)
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+Submitted.lean:240:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff`
+Ideal.height_le_spanRank_toENat.{u_1} {R : Type u_1} [CommRing R] [IsNoetherianRing R] (I : Ideal R) (hI : I ≠ ⊤) :
+  I.height ≤ Cardinal.toENat (Submodule.spanRank I)
+Ideal.height_le_card_of_mem_minimalPrimes_span.{u_1} {R : Type u_1} [CommRing R] [IsNoetherianRing R] {p : Ideal R}
+  {s : Set R} (hs : s.Finite) (hI : p ∈ (Ideal.span s).minimalPrimes) : p.height ≤ ↑s.ncard
+Submitted.lean:243:7: error(lean.unknownIdentifier): Unknown constant `Ring.Dimension`
+ringKrullDim.{u_1} (R : Type u_1) [CommSemiring R] : WithBot ℕ∞
+Submitted.lean:245:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.ringKrullDim`
+[exit 1]
