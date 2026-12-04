@@ -1,0 +1,20 @@
+Try this:
+  [apply] exact measure_biUnion_finset_le s fun i => Icc (c i - h) (c i + h)
+Try this:
+  [apply] exact ncard_eq_toFinset_card S hS
+Submitted.lean:164:55: error: Function expected at
+  Real.abs_sin_le_abs
+but this term has type
+  |Real.sin ?m.375| ≤ |?m.375|
+
+Note: Expected a function because this term is being applied to the argument
+  ((x - r) / (2 * h))
+Submitted.lean:194:48: error: Application type mismatch: The argument
+  sq_nonneg ?m.1421
+has type
+  0 ≤ ?m.1421 ^ 2
+but is expected to have type
+  0 ≤ Real.sin (v / (2 * h))
+in the application
+  abs_of_nonneg (sq_nonneg ?m.1421)
+[exit 1]

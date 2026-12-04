@@ -1,0 +1,28 @@
+Submitted.lean:126:41: error: linarith failed to find a contradiction
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℝ V
+s c : ℕ
+A : V →ₗ[ℝ] Fin s → ℝ
+B I : V →ₗ[ℝ] Fin c → ℝ
+hpos : ∀ (x : V), x ≠ 0 → 0 < residueForm A B I x
+L : V →ₗ[ℝ] (Fin s → ℝ) × (Fin c → ℝ) := A.prod B
+x y : V
+heq : L x = L y
+hne : ¬x = y
+hz : L (x - y) = 0
+ha : A (x - y) = 0
+hb : B (x - y) = 0
+hn : 0 ≤ ∑ j, I (x - y) j ^ 2
+hp : 2 * ∑ x_1, (I x x_1 - I y x_1) ^ 2 < 0
+⊢ False
+failed
+Submitted.lean:127:56: error: Application type mismatch: The argument
+  L
+has type
+  V →ₗ[ℝ] (Fin s → ℝ) × (Fin c → ℝ)
+of sort `Type (max u_1 0)` but is expected to have type
+  Function.Injective ⇑?m.221
+of sort `Prop` in the application
+  LinearMap.finrank_le_finrank_of_injective L
+[exit 1]

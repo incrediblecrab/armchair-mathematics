@@ -1,0 +1,32 @@
+Submitted.lean:130:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.532..?m.533, (g ^ 2) x - 2 * c * g x ∂?m.529
+in the target expression
+  (∫ (x : ℝ) in a..b, g x ^ 2 - 2 * c * g x) + ∫ (x : ℝ) in a..b, c ^ 2 =
+    (∫ (x : ℝ) in a..b, g x ^ 2) - 2 * c * (f b - f a) + (b - a) * c ^ 2
+
+f g : ℝ → ℝ
+a b : ℝ
+hab : a ≤ b
+hf : ∀ (x : ℝ), HasDerivAt f (g x) x
+hg : Continuous g
+hab' : a < b
+c : ℝ := (f b - f a) / (b - a)
+hc : c * (b - a) = f b - f a
+hFTC : ∫ (x : ℝ) in a..b, g x = f b - f a
+h₁ : Continuous fun x => g x ^ 2 - 2 * c * g x
+h₂ : Continuous fun x => 2 * c * g x
+⊢ (∫ (x : ℝ) in a..b, g x ^ 2 - 2 * c * g x) + ∫ (x : ℝ) in a..b, c ^ 2 =
+    (∫ (x : ℝ) in a..b, g x ^ 2) - 2 * c * (f b - f a) + (b - a) * c ^ 2
+intervalIntegral.integral_mono_interval {f : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} {c d : ℝ} (hca : c ≤ a) (hab : a ≤ b)
+  (hbd : b ≤ d) (hf : 0 ≤ᵐ[μ.restrict (Ioc c d)] f) (hfi : IntervalIntegrable f μ c d) :
+  ∫ (x : ℝ) in a..b, f x ∂μ ≤ ∫ (x : ℝ) in c..d, f x ∂μ
+exists_hasDerivAt_eq_slope (f f' : ℝ → ℝ) {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Icc a b))
+  (hff' : ∀ x ∈ Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Ioo a b, f' c = (f b - f a) / (b - a)
+intermediate_value_Icc.{u, u_1} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {δ : Type u_1} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ] {a b : α} (hab : a ≤ b)
+  {f : α → δ} (hf : ContinuousOn f (Icc a b)) : Icc (f a) (f b) ⊆ f '' Icc a b
+intermediate_value_Icc'.{u, u_1} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α]
+  [OrderTopology α] [DenselyOrdered α] {δ : Type u_1} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ]
+  {a b : α} (hab : a ≤ b) {f : α → δ} (hf : ContinuousOn f (Icc a b)) : Icc (f b) (f a) ⊆ f '' Icc a b
+Real.volume_Icc {a b : ℝ} : volume (Icc a b) = ENNReal.ofReal (b - a)
+[exit 1]

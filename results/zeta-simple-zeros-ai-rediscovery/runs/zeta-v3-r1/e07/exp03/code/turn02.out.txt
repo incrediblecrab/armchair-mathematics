@@ -1,0 +1,48 @@
+Submitted.lean:122:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:128:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:128:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:163:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:162:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:162:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:163:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:163:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+integrableOn_exp_mul_Ioi: ∀ {a : ℝ}, a < 0 → ∀ (c : ℝ), IntegrableOn (fun x => Real.exp (a * x)) (Ioi c) volume
+exp_neg_integrableOn_Ioi: ∀ (a : ℝ) {b : ℝ}, 0 < b → IntegrableOn (fun x => Real.exp (-b * x)) (Ioi a) volume
+integral_exp_mul_Ioi: ∀ {a : ℝ}, a < 0 → ∀ (c : ℝ), ∫ (x : ℝ) in Ioi c, Real.exp (a * x) = -Real.exp (a * c) / a
+Submitted.lean:172:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:174:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto'.{u_1} {E : Type u_1} {f f' : ℝ → E} {a : ℝ} {m : E}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (hderiv : ∀ x ∈ Ici a, HasDerivAt f (f' x) x)
+  (f'int : MeasureTheory.IntegrableOn f' (Ioi a) MeasureTheory.volume) (hf : Filter.Tendsto f Filter.atTop (nhds m)) :
+  ∫ (x : ℝ) in Ioi a, f' x = m - f a
+Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero (n : ℕ) :
+  Filter.Tendsto (fun x => x ^ n * Real.exp (-x)) Filter.atTop (nhds 0)
+Real.log_le_sub_one_of_pos {x : ℝ} (hx : 0 < x) : Real.log x ≤ x - 1
+[exit 1]

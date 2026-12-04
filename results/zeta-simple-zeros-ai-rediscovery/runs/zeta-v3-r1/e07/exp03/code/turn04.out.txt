@@ -1,0 +1,35 @@
+Submitted.lean:192:6: error: `dsimp` made no progress
+Submitted.lean:217:2: error: Type mismatch: After simplification, term
+  integral_Ioi_of_hasDerivAt_of_tendsto' (fun x x_1 => hd x) h_int htend
+ has type
+  ∫ (x : ℝ) in Ioi 0, Real.exp (-(a * x)) * x = -(-1 / a ^ 2)
+but is expected to have type
+  ∫ (x : ℝ) in Ioi 0, Real.exp (-(a * x)) * x = (a ^ 2)⁻¹
+Submitted.lean:266:2: error: unsolved goals
+case neg
+N L : ℝ → ℝ
+hm : Monotone N
+hn : ∀ (t : ℝ), 0 ≤ N t
+A a : ℝ
+hA : 0 < A
+ha : 0 < a
+hN : Tendsto (fun T => N T / (A * T * Real.log T)) atTop (𝓝 1)
+hP : ∀ᶠ (T : ℝ) in atTop, L (a / T) = a * ∫ (x : ℝ) in Ioi 0, Real.exp (-a * x) * N (T * x)
+hbound : ∀ᶠ (T : ℝ) in atTop, ∀ (x : ℝ), 0 < x → |N (T * x) / (A * T * Real.log T)| ≤ 2 * (1 + x) ^ 2
+hI : Tendsto (fun T => ∫ (x : ℝ) in Ioi 0, Real.exp (-a * x) * (N (T * x) / (A * T * Real.log T))) atTop (𝓝 (1 / a ^ 2))
+hnum : Tendsto (fun T => L (a / T) / (A * T * Real.log T)) atTop (𝓝 (1 / a))
+hquot : Tendsto ((fun T => L (a / T) / (A * T * Real.log T)) / fun T => N T / (A * T * Real.log T)) atTop (𝓝 (1 / a))
+T : ℝ
+ht : 1 < T
+ht' : 0 < T
+hd : A * T * Real.log T ≠ 0
+hz : ¬N T = 0
+⊢ L (a / T) * Real.log T / Real.log T = L (a / T)
+Submitted.lean:285:39: warning: This simp argument is unused:
+  inter_eq_right.mpr hsub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inter_eq_left.mpr hsub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

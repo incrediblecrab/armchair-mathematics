@@ -66,3 +66,14 @@ theorem certified_family_le_simpleCriticalZeroCount {T : ℝ} {k : ℕ}
 -- from e04/library/l00
 theorem answer (κ : ℝ) (hκ : κ = 0) : SimpleCriticalLowerDensityAtLeast κ :=
   density_of_nonpos (le_of_eq hκ)
+
+-- from e06/library/l00
+theorem tenth_density_of_ordinate_energy (E : ℝ → ℝ)
+    (hcollision : ∀ᶠ T in Filter.atTop,
+      2 * (zeroCount T : ℝ) ≤ simpleCriticalZeroCount T + E T)
+    (henergy : ∀ᶠ T in Filter.atTop, E T ≤ 19 / 10 * (zeroCount T : ℝ)) :
+    SimpleCriticalLowerDensityAtLeast (1 / 10) := by
+  intro ε hε
+  filter_upwards [hcollision, henergy] with T hc he
+  have hN : 0 ≤ (zeroCount T : ℝ) := Nat.cast_nonneg _
+  nlinarith [mul_nonneg hε.le hN]

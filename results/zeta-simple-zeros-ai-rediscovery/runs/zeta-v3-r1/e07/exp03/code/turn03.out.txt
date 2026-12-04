@@ -1,0 +1,37 @@
+Submitted.lean:159:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:176:55: error: `fun_prop` was unable to prove `Measurable fun x => Real.exp (-a * x) * (N (T * x) / (A * T * Real.log T))`
+
+Issues:
+MeasureTheory.integral_tsum_of_summable_integral_norm.{u_1, u_2, u_4} {α : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {ι : Type u_4}
+  [Countable ι] {F : ι → α → E} (hF_int : ∀ (i : ι), MeasureTheory.Integrable (F i) μ)
+  (hF_sum : Summable fun i => ∫ (a : α), ‖F i a‖ ∂μ) : ∑' (i : ι), ∫ (a : α), F i a ∂μ = ∫ (a : α), ∑' (i : ι), F i a ∂μ
+MeasureTheory.hasSum_integral_of_summable_integral_norm.{u_1, u_2, u_4} {α : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} {ι : Type u_4}
+  [Countable ι] {F : ι → α → E} (hF_int : ∀ (i : ι), MeasureTheory.Integrable (F i) μ)
+  (hF_sum : Summable fun i => ∫ (a : α), ‖F i a‖ ∂μ) :
+  HasSum (fun x => ∫ (a : α), F x a ∂μ) (∫ (a : α), ∑' (i : ι), F i a ∂μ)
+MeasureTheory.lintegral_tsum.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α}
+  {μ : MeasureTheory.Measure α} [Countable β] {f : β → α → ENNReal} (hf : ∀ (i : β), AEMeasurable (f i) μ) :
+  ∫⁻ (a : α), ∑' (i : β), f i a ∂μ = ∑' (i : β), ∫⁻ (a : α), f i a ∂μ
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : MeasureTheory.Measure X}
+  (hs : MeasurableSet s) : ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+MeasureTheory.integral_Ici_eq_integral_Ioi.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {μ : MeasureTheory.Measure X} [PartialOrder X] {x : X}
+  [MeasureTheory.NullSingletonClass μ] : ∫ (t : X) in Ici x, f t ∂μ = ∫ (t : X) in Ioi x, f t ∂μ
+MeasureTheory.integral_const_mul.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α}
+  {L : Type u_6} [RCLike L] (r : L) (f : α → L) : ∫ (a : α), r * f a ∂μ = r * ∫ (a : α), f a ∂μ
+Filter.Tendsto.const_mul_atTop.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Semifield α] [LinearOrder α]
+  [IsStrictOrderedRing α] {l : Filter β} {f : β → α} {r : α} (hr : 0 < r) (hf : Filter.Tendsto f l Filter.atTop) :
+  Filter.Tendsto (fun x => r * f x) l Filter.atTop
+Filter.Tendsto.div_const.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [DivInvMonoid G₀] [TopologicalSpace G₀]
+  [SeparatelyContinuousMul G₀] {f : α → G₀} {l : Filter α} {x : G₀} (hf : Filter.Tendsto f l (nhds x)) (y : G₀) :
+  Filter.Tendsto (fun a => f a / y) l (nhds (x / y))
+Real.tendsto_exp_neg_atTop_nhds_zero : Filter.Tendsto (fun x => Real.exp (-x)) Filter.atTop (nhds 0)
+[exit 1]
