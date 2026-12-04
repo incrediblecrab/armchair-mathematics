@@ -1547,3 +1547,173 @@ theorem chart_graph_division
     ring
 
 end Problem
+
+-- from e07/library/l02
+namespace Problem
+
+open scoped Polynomial
+
+theorem exchange_fixedPoint_quotients {R : Type*} [CommRing R] (p q : R[X]) :
+    Nonempty ((R[X] ⧸ Ideal.span {Polynomial.X - Polynomial.aeval q p}) ≃ₐ[R]
+      (R[X] ⧸ Ideal.span {Polynomial.X - Polynomial.aeval p q})) := by
+  let S (v : R[X]) : R[X] →ₐ[R] R[X] := Polynomial.aeval v
+  have sX (v : R[X]) : S v Polynomial.X = v := Polynomial.aeval_X v
+  let I (u v : R[X]) : Ideal R[X] := Ideal.span {Polynomial.X - S v u}
+  let π (u v : R[X]) := Ideal.Quotient.mkₐ R (I u v)
+  let m (u v : R[X]) := (π v u).comp (S u)
+  have cycle (u v : R[X]) : (m v u).comp (S u) = π u v := by
+    apply Polynomial.algHom_ext
+    change π u v (S v (S u Polynomial.X)) = π u v Polynomial.X
+    rw [sX]
+    exact (Ideal.Quotient.eq.mpr (Ideal.subset_span (Set.mem_singleton _))).symm
+  have kills (u v r : R[X]) (hr : r ∈ I u v) : m u v r = 0 := by
+    obtain ⟨t, ht⟩ := Ideal.mem_span_singleton.mp hr
+    rw [ht, map_mul, map_sub]
+    change (π v u (S u Polynomial.X) - m u v (S v u)) * m u v t = 0
+    rw [sX, show m u v (S v u) = π v u u from DFunLike.congr_fun (cycle v u) u,
+      sub_self, zero_mul]
+  let L (u v : R[X]) := Ideal.Quotient.liftₐ (I u v) (m u v) (kills u v)
+  have lift_mk (u v r : R[X]) : L u v (π u v r) = m u v r :=
+    DFunLike.congr_fun (Ideal.Quotient.liftₐ_comp (I u v) (m u v) (kills u v)) r
+  have inv (u v : R[X]) : (L v u).comp (L u v) = AlgHom.id R _ := by
+    apply AlgHom.ext
+    intro z
+    obtain ⟨r, rfl⟩ := Ideal.Quotient.mkₐ_surjective R (I u v) z
+    change L v u (L u v (π u v r)) = π u v r
+    rw [lift_mk]
+    change L v u (π v u (S u r)) = π u v r
+    rw [lift_mk]
+    exact DFunLike.congr_fun (cycle u v) r
+  exact ⟨AlgEquiv.ofAlgHom (L p q) (L q p) (inv q p) (inv p q)⟩
+
+end Problem
+
+-- from e07/library/l03
+namespace Problem
+
+open scoped Polynomial
+
+theorem exchange_lift_fixing_divisor {k R : Type*} [CommRing k] [CommRing R]
+    [IsDomain R] [Algebra k R] (a : R) (ha : a ≠ 0) (q : R[X])
+    (σ : R[X] ≃ₐ[k] R[X]) (haσ : σ (Polynomial.C a) = Polynomial.C a)
+    (hXσ : σ Polynomial.X = Polynomial.X - Polynomial.C a * q) :
+    ∃ τ : R[X] ≃ₐ[k] R[X], τ Polynomial.X =
+      Polynomial.X - Polynomial.aeval (Polynomial.C a * Polynomial.X : R[X]) q := by
+  let ρ : R[X] →ₐ[k] R[X] :=
+    (Polynomial.aeval (Polynomial.C a * Polynomial.X : R[X]) :
+      R[X] →ₐ[R] R[X]).restrictScalars k
+  have rC (r : R) : ρ (Polynomial.C r) = Polynomial.C r :=
+    (Polynomial.aeval (Polynomial.C a * Polynomial.X : R[X])).commutes r
+  have rX : ρ Polynomial.X = Polynomial.C a * Polynomial.X := Polynomial.aeval_X _
+  have ext' (f g : R[X] →ₐ[k] R[X])
+      (hc : ∀ r : R, f (Polynomial.C r) = g (Polynomial.C r))
+      (hx : f Polynomial.X = g Polynomial.X) : f = g := by
+    apply AlgHom.ext
+    intro p
+    induction p using Polynomial.induction_on' with
+    | add p t hp ht => simp only [map_add, hp, ht]
+    | monomial n r =>
+      rw [← Polynomial.C_mul_X_pow_eq_monomial]
+      simp only [map_mul, map_pow, hc, hx]
+  let L (f : R[X] →ₐ[k] R[X]) (v : R[X]) :=
+    Polynomial.eval₂AlgHom ((ρ.comp f).comp Polynomial.CAlgHom) v
+      (fun _ => Commute.all _ _)
+  have lC (f : R[X] →ₐ[k] R[X]) (v : R[X]) (r : R) :
+      L f v (Polynomial.C r) = ρ (f (Polynomial.C r)) := by
+    simp [L, Polynomial.eval₂AlgHom_apply]
+  have lX (f : R[X] →ₐ[k] R[X]) (v : R[X]) : L f v Polynomial.X = v := by
+    simp [L, Polynomial.eval₂AlgHom_apply]
+  have natural (f : R[X] →ₐ[k] R[X]) (v : R[X])
+      (hf : f (Polynomial.C a) = Polynomial.C a)
+      (hv : Polynomial.C a * v = ρ (f Polynomial.X)) (p : R[X]) :
+      L f v (ρ p) = ρ (f p) := by
+    have e : (L f v).comp ρ = ρ.comp f := by
+      apply ext'
+      · intro r
+        change L f v (ρ (Polynomial.C r)) = ρ (f (Polynomial.C r))
+        rw [rC, lC]
+      · change L f v (ρ Polynomial.X) = ρ (f Polynomial.X)
+        rw [rX, map_mul, lC, hf, rC, lX, hv]
+    exact DFunLike.congr_fun e p
+  have unique' (f : R[X] →ₐ[k] R[X]) (h : ∀ p : R[X], f (ρ p) = ρ p) :
+      f = AlgHom.id k _ := by
+    have hc (r : R) : f (Polynomial.C r) = Polynomial.C r := by
+      simpa only [rC] using h (Polynomial.C r)
+    apply ext' _ _ hc
+    change f Polynomial.X = Polynomial.X
+    apply mul_left_cancel₀ (show (Polynomial.C a : R[X]) ≠ 0 by simpa using ha)
+    simpa only [rX, map_mul, hc] using h Polynomial.X
+  have hai : σ.symm (Polynomial.C a) = Polynomial.C a := by
+    apply σ.injective
+    rw [AlgEquiv.apply_symm_apply, haσ]
+  have hXi : σ.symm Polynomial.X = Polynomial.X + Polynomial.C a * σ.symm q := by
+    have e := congrArg σ.symm hXσ
+    rw [AlgEquiv.symm_apply_apply, map_sub, map_mul, hai] at e
+    linear_combination -e
+  let G := Polynomial.X - ρ q
+  let H := Polynomial.X + ρ (σ.symm q)
+  have nf := natural σ.toAlgHom G haσ (by
+    change Polynomial.C a * (Polynomial.X - ρ q) = ρ (σ Polynomial.X)
+    rw [hXσ, map_sub, rX, map_mul, rC, mul_sub])
+  have ni := natural σ.symm.toAlgHom H hai (by
+    change Polynomial.C a * (Polynomial.X + ρ (σ.symm q)) = ρ (σ.symm Polynomial.X)
+    rw [hXi, map_add, rX, map_mul, rC, mul_add])
+  refine ⟨AlgEquiv.ofAlgHom (L σ.toAlgHom G) (L σ.symm.toAlgHom H)
+    (unique' _ ?_) (unique' _ ?_), lX _ _⟩
+  · intro p
+    change L σ.toAlgHom G (L σ.symm.toAlgHom H (ρ p)) = ρ p
+    rw [ni, nf]
+    exact congrArg ρ (σ.apply_symm_apply p)
+  · intro p
+    change L σ.symm.toAlgHom H (L σ.toAlgHom G (ρ p)) = ρ p
+    rw [nf, ni]
+    exact congrArg ρ (σ.symm_apply_apply p)
+
+end Problem
+
+-- from e07/library/l04
+namespace Problem
+
+open scoped Polynomial
+
+noncomputable def infinityAtProduct (r : ℂ[X]) : (ℂ[X])[X] :=
+  (r.map (Polynomial.C : ℂ →+* ℂ[X])).comp
+    (Polynomial.C (Polynomial.X : ℂ[X]) * Polynomial.X)
+
+private theorem infinityAtProduct_specializes (r : ℂ[X]) :
+    (infinityAtProduct r).map (Polynomial.evalRingHom (0 : ℂ)) =
+      Polynomial.C (r.eval 0) := by
+  have hi : (Polynomial.evalRingHom (0 : ℂ)).comp
+      (Polynomial.C : ℂ →+* ℂ[X]) = RingHom.id ℂ := by
+    apply RingHom.ext
+    intro a
+    exact Polynomial.eval_C
+  have hz : (Polynomial.C (Polynomial.X : ℂ[X]) * Polynomial.X).map
+      (Polynomial.evalRingHom (0 : ℂ)) = Polynomial.C 0 := by simp
+  rw [infinityAtProduct, Polynomial.map_comp, Polynomial.map_map, hi,
+    Polynomial.map_id, hz, Polynomial.comp_C]
+
+noncomputable def infinityTail (r h : ℂ[X]) : (ℂ[X])[X] :=
+  Polynomial.X * infinityAtProduct r ^ 2 + infinityAtProduct h
+
+theorem infinityFamily_coordinate (m : ℕ) (r h : ℂ[X]) (hr : r.eval 0 ≠ 0) :
+    IsCoordinate 3
+      (planeCoeffHom ((Polynomial.X : ℂ[X]) ^ m) * MvPolynomial.X 2 +
+        (infinityTail r h).eval₂ planeCoeffHom (MvPolynomial.X 1)) := by
+  let k := (Polynomial.X : ℂ[X]) ^ m
+  have hk : k ≠ 0 := pow_ne_zero m Polynomial.X_ne_zero
+  have hf (a : ℂ) (ha : k.IsRoot a) :
+      ∃ b c : ℂ, b ≠ 0 ∧ (infinityTail r h).map (Polynomial.evalRingHom a) =
+        Polynomial.C b * Polynomial.X + Polynomial.C c := by
+    have H : a ^ m = 0 := by simpa [k, Polynomial.IsRoot.def] using ha
+    have e : a = 0 := by
+      by_contra hn
+      exact pow_ne_zero m hn H
+    subst a
+    refine ⟨r.eval 0 ^ 2, h.eval 0, pow_ne_zero _ hr, ?_⟩
+    simp only [infinityTail, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_X,
+      Polynomial.map_pow, infinityAtProduct_specializes, map_pow, mul_comm]
+  obtain ⟨d, hl, hr'⟩ := inverse_mod_of_linear_fibers k hk (infinityTail r h) hf
+  exact coordinate_of_inverse_mod k hk _ d hl hr'
+
+end Problem

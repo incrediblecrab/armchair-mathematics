@@ -1,0 +1,263 @@
+Submitted.lean:124:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f x
+in the target expression
+  (fun x => f x != g x) x = (fun x => f x != g x) y
+
+case zero
+I : Type
+f g : (I → Bool) → Bool
+hf : Degree 0 f
+hg : Degree 0 g
+x y : I → Bool
+⊢ (fun x => f x != g x) x = (fun x => f x != g x) y
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != false) != (false != false)
+
+case false.false.false.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != false) != (false != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != false) != (false != true)
+
+case false.false.false.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != false) != (false != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != false) != (true != false)
+
+case false.false.true.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != false) != (true != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != false) != (true != true)
+
+case false.false.true.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != false) != (true != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != true) != (false != false)
+
+case false.true.false.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != true) != (false != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != true) != (false != true)
+
+case false.true.false.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != true) != (false != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != true) != (true != false)
+
+case false.true.true.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != true) != (true != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (false != true) != (true != true)
+
+case false.true.true.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((false != true) != (true != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != false) != (false != false)
+
+case true.false.false.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != false) != (false != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != false) != (false != true)
+
+case true.false.false.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != false) != (false != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != false) != (true != false)
+
+case true.false.true.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != false) != (true != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != false) != (true != true)
+
+case true.false.true.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != false) != (true != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != true) != (false != false)
+
+case true.true.false.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != true) != (false != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != true) != (false != true)
+
+case true.true.false.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != true) != (false != true))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != true) != (true != false)
+
+case true.true.true.false
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != true) != (true != false))
+Submitted.lean:130:80: error: Tactic `rfl` failed: The left-hand side
+  (fun x => f x != g x) (flip x B) != (fun x => f x != g x) x
+is not definitionally equal to the right-hand side
+  (true != true) != (true != true)
+
+case true.true.true.true
+I : Type
+k : ℕ
+ih : ∀ (f g : (I → Bool) → Bool), Degree k f → Degree k g → Degree k fun x => f x != g x
+f g : (I → Bool) → Bool
+hf : Degree (k + 1) f
+hg : Degree (k + 1) g
+B : Finset I
+x : I → Bool
+⊢ ((fun x => f x != g x) (flip x B) != (fun x => f x != g x) x) = ((true != true) != (true != true))
+Submitted.lean:177:2: error: No goals to be solved
+Submitted.lean:195:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {j | ?a j = true}.card
+in the target expression
+  (supp fun x => decide (sensitivityAt f x % 2 = 1)).card = ∑ x, sensitivityAt f x % 2
+
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+⊢ (supp fun x => decide (sensitivityAt f x % 2 = 1)).card = ∑ x, sensitivityAt f x % 2
+[exit 1]

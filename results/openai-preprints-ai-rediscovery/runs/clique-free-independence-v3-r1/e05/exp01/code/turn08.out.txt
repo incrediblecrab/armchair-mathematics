@@ -1,0 +1,43 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Sym2.eq_iff.{u_1} {α : Type u_1} {x y z w : α} : s(x, y) = s(z, w) ↔ x = z ∧ y = w ∨ x = w ∧ y = z
+Sym2.mem_iff.{u_1} {α : Type u_1} {a b c : α} : a ∈ s(b, c) ↔ a = b ∨ a = c
+SimpleGraph.mem_edgeSet.{u} {V : Type u} (G : SimpleGraph V) {v w : V} : s(v, w) ∈ G.edgeSet ↔ G.Adj v w
+SimpleGraph.IsIndepSet.card_le_indepNum.{u_3} {α : Type u_3} {G : SimpleGraph α} [Finite α] {t : Finset α}
+  (tc : G.IsIndepSet ↑t) : t.card ≤ G.indepNum
+SimpleGraph.exists_isNIndepSet_indepNum.{u_3} {α : Type u_3} {G : SimpleGraph α} : ∃ s, G.IsNIndepSet G.indepNum s
+Submitted.lean:260:7: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.indepNum_le`
+SimpleGraph.cliqueFree_iff.{u_1} {α : Type u_1} {G : SimpleGraph α} {n : ℕ} :
+  G.CliqueFree n ↔ IsEmpty ((SimpleGraph.completeGraph (Fin n)).Copy G)
+SimpleGraph.card_neighborFinset_eq_degree.{u_1} {V : Type u_1} (G : SimpleGraph V) (v : V)
+  [Fintype ↑(G.neighborSet v)] : (G.neighborFinset v).card = G.degree v
+[exit 1]

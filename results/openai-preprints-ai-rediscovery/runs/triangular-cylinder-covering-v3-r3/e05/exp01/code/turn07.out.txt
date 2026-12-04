@@ -1,0 +1,35 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:242:65: error: unsolved goals
+t : ℝ
+h : t ∈ Icc 0 1
+x : ℝ
+⊢ t ≤ x + 1 → x ≤ 1 - t → 0 ≤ t ∧ t ≤ 1
+Submitted.lean:248:51: error: unsolved goals
+t : ℝ
+h : t ∉ Icc 0 1
+x : ℝ
+⊢ 0 ≤ t → t ≤ 1 → t ≤ x + 1 → 1 - t < x
+Submitted.lean:253:47: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.restrict_Ioc_eq_restrict_Icc`
+Submitted.lean:236:53: error: unsolved goals
+hsec : ∀ (t : ℝ), volume (Prod.mk t ⁻¹' sheetDomain) = (Icc 0 1).indicator (fun y => ENNReal.ofReal (2 - 2 * y)) t
+⊢ ∫⁻ (a : ℝ) in Icc 0 1, ENNReal.ofReal (2 - 2 * a) ∂volume = 1
+Submitted.lean:244:26: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sheetDomain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:250:26: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sheetDomain]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

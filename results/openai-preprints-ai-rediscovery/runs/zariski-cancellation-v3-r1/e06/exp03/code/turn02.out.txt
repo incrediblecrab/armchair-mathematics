@@ -1,0 +1,134 @@
+Try this:
+  [apply] exact IsSepClosed.exists_pow_nat_eq (x i) 2
+Submitted.lean:586:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:620:60: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:620:25: error: unsolved goals
+n : ℕ
+i : Fin n
+a b : S n
+⊢ (squareAt i) a * X i + (squareAt i) b * X i ^ 2 =
+    (squareAt i) a * X i + (squareAt i) b * if True then X i ^ 2 else X i
+Submitted.lean:621:66: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:620:60: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, squareAt_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:634:46: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:638:14: error: unsolved goals
+n : ℕ
+i : Fin n
+s : S n →ₐ[ℂ] S n
+hs : ∀ (j : Fin n), s (X j) = if j = i then -X j else X j
+p : S n
+he : s.comp (squareAt i) = squareAt i
+hfix : ∀ (a : S n), s ((squareAt i) a) = (squareAt i) a
+a b : S n
+h : (squareAt i) a + (squareAt i) b * -X i = (squareAt i) a + (squareAt i) b * X i
+hp : p = (squareAt i) a + (squareAt i) b * X i
+hh : (squareAt i) b * -X i = (squareAt i) b * X i
+hz : 2 * ((squareAt i) b * X i) = 0
+hz' : (squareAt i) b * X i = 0
+⊢ (squareAt i).toRingHom a = (squareAt i) a
+Submitted.lean:656:57: error: unsolved goals
+n : ℕ
+N : Finset (Fin n)
+s : S n →ₐ[ℂ] S n
+hs : ∀ (j : Fin n), s (X j) = if j ∈ N then -X j else X j
+t : S n
+ht : s t = -t
+hd : ∀ j ∈ N, t ∣ X j
+he : (aeval 0).comp s = aeval 0
+h0 : -(aeval 0) t = (aeval 0) t
+ht0 : (aeval 0) t = 0
+L : Fin n → S n → ℂ := fun k p => (aeval 0) ((pderiv k) p)
+k : Fin n
+p : S n
+⊢ constantCoeff t = 0 ∨ constantCoeff ((pderiv k) p) = 0
+Submitted.lean:667:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:667:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:668:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:657:46: warning: This simp argument is unused:
+  ht0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, Derivation.leibniz, smul_eq_mul, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:657:51: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, Derivation.leibniz, smul_eq_mul, ht0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:659:46: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, pderiv_X, h, Ne.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:659:66: warning: This simp argument is unused:
+  Ne.symm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, pderiv_X, Pi.single_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+IsAlgClosed.exists_pow_nat_eq.{u} {k : Type u} [Field k] [IsAlgClosed k] (x : k) {n : ℕ} (hn : 0 < n) : ∃ z, z ^ n = x
+Submitted.lean:674:7: error(lean.unknownIdentifier): Unknown identifier `isNoetherian_iff_wellFounded`
+Submitted.lean:675:7: error(lean.unknownIdentifier): Unknown identifier `monotone_stabilizes`
+WellFounded.has_min.{u_4} {α : Type u_4} {r : α → α → Prop} (H : WellFounded r) (s : Set α) :
+  s.Nonempty → ∃ a ∈ s, ∀ x ∈ s, ¬r x a
+AlgEquiv.ofInjective.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (hf : Function.Injective ⇑f) : A ≃ₐ[R] ↥f.range
+AlgEquiv.ofBijective.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (hf : Function.Bijective ⇑f) : A₁ ≃ₐ[R] A₂
+Submitted.lean:679:7: error(lean.unknownIdentifier): Unknown constant `AlgEquiv.ofSubalgebras`
+Subalgebra.equivOfEq.{u, v} {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (S T : Subalgebra R A)
+  (h : S = T) : ↥S ≃ₐ[R] ↥T
+QuadraticAlgebra.C.{u_1} {R : Type u_1} {a b : R} [Zero R] (x : R) : QuadraticAlgebra R a b
+Submitted.lean:682:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.re_mk`
+Submitted.lean:683:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.im_mk`
+QuadraticAlgebra.re_mul.{u_1} {R : Type u_1} {a b : R} [Mul R] [Add R] (z w : QuadraticAlgebra R a b) :
+  (z * w).re = z.re * w.re + a * z.im * w.im
+QuadraticAlgebra.im_mul.{u_1} {R : Type u_1} {a b : R} [Mul R] [Add R] (z w : QuadraticAlgebra R a b) :
+  (z * w).im = z.re * w.im + z.im * w.re + b * z.im * w.im
+Submitted.lean:686:7: error(lean.unknownIdentifier): Unknown constant `QuadraticAlgebra.C_mul_omega`
+QuadraticAlgebra.algebraMap_eq.{u_1} {R : Type u_1} {a b : R} [CommSemiring R] (r : R) :
+  (algebraMap R (QuadraticAlgebra R a b)) r = QuadraticAlgebra.C r
+AlgEquiv.ofAlgHom.{uR, uA₁, uA₂} {R : Type uR} {A₁ : Type uA₁} {A₂ : Type uA₂} [CommSemiring R] [Semiring A₁]
+  [Semiring A₂] [Algebra R A₁] [Algebra R A₂] (f : A₁ →ₐ[R] A₂) (g : A₂ →ₐ[R] A₁) (h₁ : f.comp g = AlgHom.id R A₂)
+  (h₂ : g.comp f = AlgHom.id R A₁) : A₁ ≃ₐ[R] A₂
+[exit 1]

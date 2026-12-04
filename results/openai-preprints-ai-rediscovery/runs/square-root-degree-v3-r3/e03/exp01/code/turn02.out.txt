@@ -1,0 +1,69 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:179:89: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+i : ι
+⊢ average (ctChild (fun x => if x i = true then -f x else f x) i false) +
+      average (ctChild (fun x => if x i = true then -f x else f x) i true) =
+    average (ctChild f i false) + -average (ctChild f i true)
+Submitted.lean:181:8: warning: This simp argument is unused:
+  ctChild
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign, ct_avg_neg, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:181:23: warning: This simp argument is unused:
+  ct_avg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ctChild, sign, sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:186:2: error: `simp` made no progress
+Submitted.lean:198:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:198:4: error: unsolved goals
+case neg
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+i j : ι
+h : ¬j = i
+⊢ average (ctChild (fun x => f x * sign (x j)) i false) + average (ctChild (fun x => f x * sign (x j)) i true) =
+    (average fun x => f (Function.update x i false) * sign (x j)) +
+      average fun x => f (Function.update x i true) * sign (x j)
+Submitted.lean:203:11: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:200:21: warning: This simp argument is unused:
+  Function.update_of_ne h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ctChild]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

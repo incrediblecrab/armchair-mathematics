@@ -1,0 +1,103 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:832:23: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:842:10: error(lean.unknownIdentifier): Unknown identifier `lintegral_finset_sum`
+Submitted.lean:841:40: error: unsolved goals
+Ω : Type u_1
+inst✝ : MeasurableSpace Ω
+μ : Measure Ω
+K : Set Space
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+Q : Ω → Set Space
+hQ : ∀ᵐ (t : Ω) ∂μ, Q t ⊆ K
+n : Fin m → ℕ
+site : (i : Fin m) → Fin (n i) → Ω → Space
+hs : ∀ (i : Fin m) (j : Fin (n i)), Measurable (site i j)
+hgrid : ∀ᵐ (t : Ω) ∂μ, ∀ z ∈ Q t, ∀ (i : Fin m), ∃ j, projection (c i).axis z = site i j t
+tile : (i : Fin m) → Fin (n i) → Set Space
+ht : ∀ (i : Fin m) (j : Fin (n i)), MeasurableSet (tile i j)
+hd : ∀ (i : Fin m) (j k : Fin (n i)), j ≠ k → Disjoint (tile i j) (tile i k)
+w : Fin m → ℝ≥0∞
+hbudget : ∀ (i : Fin m) (j : Fin (n i)), w i • Measure.map (site i j) μ ≤ μHE[2].restrict (tile i j)
+L : Ω → ℝ≥0∞
+hcut :
+  ∀ᵐ (t : Ω) ∂μ,
+    ∀ (F : (i : Fin m) → Finset (Fin (n i))),
+      (∀ z ∈ Q t, ∃ i, ∃ j ∈ F i, projection (c i).axis z = site i j t) → L t ≤ ∑ i, (F i).card • w i
+A : (i : Fin m) → Fin (n i) → Set Ω := fun i j => site i j ⁻¹' (c i).base
+hit : (i : Fin m) → Fin (n i) → Ω → ℝ≥0∞ := fun i j => (A i j).indicator fun x => w i
+hA : ∀ (i : Fin m) (j : Fin (n i)), MeasurableSet (A i j)
+hm : ∀ (i : Fin m) (j : Fin (n i)), Measurable (hit i j)
+hpoint : ∀ᵐ (t : Ω) ∂μ, L t ≤ ∑ i, ∑ j, hit i j t
+hrow : ∀ (i : Fin m), ∑ j, ∫⁻ (t : Ω), hit i j t ∂μ ≤ μHE[2] (c i).base
+hsum : ∀ (i : Fin m), Measurable fun t => ∑ j, hit i j t
+⊢ ∫⁻ (t : Ω), ∑ i, ∑ j, hit i j t ∂μ = ∑ i, ∑ j, ∫⁻ (t : Ω), hit i j t ∂μ
+[exit 1]

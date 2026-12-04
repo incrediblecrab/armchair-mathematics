@@ -1,0 +1,63 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:229:4: error: Type mismatch: After simplification, term
+  Fintype.card_le_of_injective f hf
+ has type
+  Fintype.card { x // x ∈ D ∧ s ⊆ x } ≤ Fintype.card { x // x ⊆ Finset.univ \ s ∧ x.card = m - s.card }
+but is expected to have type
+  {W ∈ D | s ⊆ W}.card ≤ (Fintype.card V - s.card).choose (m - s.card)
+Submitted.lean:264:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e] at hadj
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:282:53: error: Type mismatch
+  Finset.sum_le_sum h
+has type
+  ∑ i ∈ D, (L + 1) ≤ ∑ i ∈ D, cost i
+but is expected to have type
+  ∑ _W ∈ D, L + 1 ≤ ∑ W ∈ D, cost W
+Submitted.lean:283:35: error: Type mismatch: After simplification, term
+  hh
+ has type
+  L * D.card < ∑ W ∈ D, cost W
+but is expected to have type
+  D.card * (L + 1) ≤ ∑ W ∈ D, cost W
+Submitted.lean:301:51: warning: This simp argument is unused:
+  and_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, Finset.insert_subset_iff, and_comm, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

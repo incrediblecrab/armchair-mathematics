@@ -1,0 +1,51 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:295:29: error: Invalid argument name `s` for function `Finset.sum_congr`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: s̵ι̲
+  • `M`: s̵M̲
+  • `s₁`: s₁̲
+  • `s₂`: s₂̲
+  • `f`: s̵f̲
+  • `g`: s̵g̲
+  • `h`: s̵h̲
+Submitted.lean:288:39: error: unsolved goals
+m : Fin 8 → ℝ
+hc :
+  ∀ (c : Fin 8),
+    3920 * ↑(objRow c) =
+      -4365 * ↑(entry 0 0 c) - 4347 * ↑(entry 1 1 c) - 756 * ↑(entry 7 7 c) - 1008 * ↑(three 0 3 255 c) -
+            13248 * ↑(three 0 3 510 c) -
+          3780 * ↑(three 1 7 127 c) -
+        1512 * ↑(three 1 15 497 c)
+⊢ 10080 - 3920 * dot objRow m =
+    1008 * (1 + dot (three 0 3 255) m) + 13248 * (1 + dot (three 0 3 510) m) + 3780 * (1 + dot (three 1 7 127) m) +
+            1512 * (1 + dot (three 1 15 497) m) -
+          4365 * (1 - dot (entry 0 0) m) -
+        4347 * (1 - dot (entry 1 1) m) -
+      756 * (1 - dot (entry 7 7) m)
+[exit 1]

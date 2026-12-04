@@ -1,0 +1,74 @@
+Submitted.lean:721:4: error: Tactic `assumption` failed
+
+case pos
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial B
+F : Polynomial B →ₐ[B] Polynomial B
+b : B
+hF : F Yp = Yp ^ 2 + Cp b
+hstable : ∀ (a : A), ∃ c, e (Cp c) = F (e (Cp a))
+I : A →ₐ[ℂ] Polynomial B := (↑e).comp Polynomial.CAlgHom
+S : Subalgebra ℂ (Polynomial B) := I.range
+hc : ∀ (J : Polynomial B →ₐ[B] Polynomial B) (v : B), J (Cp v) = Cp v
+stable : ∀ {r : Polynomial B}, r ∈ S → F r ∈ S
+iterS : ∀ (n : ℕ) {r : Polynomial B}, r ∈ S → (F ^ n) r ∈ S
+factorS : ∀ {p r : Polynomial B}, r ∈ S → r ≠ 0 → p ∣ r → p ∈ S
+y : ℕ → Polynomial B := fun n => (F ^ n) Yp
+hy : ∀ (n : ℕ), y (n + 1) = y n ^ 2 + Cp b
+deg_step : ∀ (p : Polynomial B), 0 < p.natDegree → (p ^ 2 + Cp b).natDegree = p.natDegree + p.natDegree
+pos : ∀ (n : ℕ), 0 < (y n).natDegree
+mono : StrictMono fun n => (y n).natDegree
+hinf : (Set.range y).Infinite
+ev : ∀ (n : ℕ) (p : Polynomial B), Polynomial.eval (y n) (Polynomial.map Cp p) = (F ^ n) p
+ρ : Polynomial B →+* Polynomial B := (I.comp ((qc_cc A).comp ↑e.symm)).toRingHom
+fixS : ∀ {r : Polynomial B}, r ∈ S → ρ r = r
+a : A
+p : Polynomial B := e (Cp a)
+hp : p ∈ S
+h : F p = p
+hf : ∀ (n : ℕ), (F ^ n) p = p
+he : Polynomial.map Cp p = Cp p
+hh : (Polynomial.map Cp p).coeff 0 = (Cp p).coeff 0
+⊢ Cp (p.coeff 0) ∈ S
+Submitted.lean:632:60: error: unsolved goals
+case neg
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial B
+F : Polynomial B →ₐ[B] Polynomial B
+b : B
+hF : F Yp = Yp ^ 2 + Cp b
+hstable : ∀ (a : A), ∃ c, e (Cp c) = F (e (Cp a))
+I : A →ₐ[ℂ] Polynomial B := (↑e).comp Polynomial.CAlgHom
+S : Subalgebra ℂ (Polynomial B) := I.range
+hc : ∀ (J : Polynomial B →ₐ[B] Polynomial B) (v : B), J (Cp v) = Cp v
+stable : ∀ {r : Polynomial B}, r ∈ S → F r ∈ S
+iterS : ∀ (n : ℕ) {r : Polynomial B}, r ∈ S → (F ^ n) r ∈ S
+factorS : ∀ {p r : Polynomial B}, r ∈ S → r ≠ 0 → p ∣ r → p ∈ S
+y : ℕ → Polynomial B := fun n => (F ^ n) Yp
+hy : ∀ (n : ℕ), y (n + 1) = y n ^ 2 + Cp b
+deg_step : ∀ (p : Polynomial B), 0 < p.natDegree → (p ^ 2 + Cp b).natDegree = p.natDegree + p.natDegree
+pos : ∀ (n : ℕ), 0 < (y n).natDegree
+mono : StrictMono fun n => (y n).natDegree
+hinf : (Set.range y).Infinite
+ev : ∀ (n : ℕ) (p : Polynomial B), Polynomial.eval (y n) (Polynomial.map Cp p) = (F ^ n) p
+ρ : Polynomial B →+* Polynomial B := (I.comp ((qc_cc A).comp ↑e.symm)).toRingHom
+fixS : ∀ {r : Polynomial B}, r ∈ S → ρ r = r
+a : A
+p : Polynomial B := e (Cp a)
+hp : p ∈ S
+h : ¬F p = p
+⊢ Cp (p.coeff 0) ∈ S
+Submitted.lean:721:63: error: unexpected token 'at'; expected command
+[exit 1]

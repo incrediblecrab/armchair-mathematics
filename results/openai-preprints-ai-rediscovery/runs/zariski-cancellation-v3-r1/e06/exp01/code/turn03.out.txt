@@ -1,0 +1,55 @@
+Try this:
+  [apply] exact Derivation.map_algebraMap D c
+Submitted.lean:613:85: error: Ambiguous term
+  coeff_C_mul
+Possible interpretations:
+  Polynomial.coeff_C_mul : ∀ (p : ?m.84[X]), (Polynomial.C ?m.85 * p).coeff ?m.86 = ?m.85 * p.coeff ?m.86
+  
+  MvPolynomial.coeff_C_mul : ∀ (m : ?m.85 →₀ ℕ) (a : ?m.84) (p : MvPolynomial ?m.85 ?m.84),
+    (MvPolynomial.C a * p).coeff m = a * p.coeff m
+Submitted.lean:609:19: error: unsolved goals
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+D : Derivation ℂ A[X] A[X]
+d : ℕ
+c : ℂ
+a : A
+⊢ (Polynomial.C ((algebraMap ℂ A) c) * D (Polynomial.C a)).coeff d = (algebraMap ℂ A) c * (D (Polynomial.C a)).coeff d
+Submitted.lean:662:4: error: unsolved goals
+case refine_2.inr
+A : Type
+inst✝² : CommRing A
+inst✝¹ : Algebra ℂ A
+inst✝ : IsDomain A
+D : Derivation ℂ A[X] A[X]
+d : ℕ
+h : Bound D d
+k : ℕ
+p : A[X]
+hp : p.natDegree ≤ k
+j : ℕ
+a : A
+ha : a ≠ 0
+hj✝ : j ≤ k
+hb : (D (Polynomial.C a * Polynomial.X ^ j)).natDegree ≤ j + d
+hc : (D (Polynomial.C a * Polynomial.X ^ j)).coeff (j + d) = (base D d) a + ↑j * a * (D Polynomial.X).coeff (d + 1)
+hj : j < k
+hm : (Polynomial.C a * Polynomial.X ^ j).natDegree ≤ j
+⊢ (Polynomial.C a * (↑j * (Polynomial.X ^ (j - 1) * D Polynomial.X)) +
+        Polynomial.X ^ j * D (Polynomial.C a)).natDegree ≤
+    k + d
+Submitted.lean:665:12: warning: This simp argument is unused:
+  show (D (Polynomial.C a * Polynomial.X ^ j)).natDegree ≤ k + d by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Nat.find_min {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} : m < Nat.find H → ¬p m
+Nat.find_min' {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} (h : p m) : Nat.find H ≤ m
+Nat.cast_ofNat.{u_1} {R : Type u_1} {n : ℕ} [NatCast R] [n.AtLeastTwo] : ↑(OfNat.ofNat n) = OfNat.ofNat n
+Nat.choose_succ_succ (n k : ℕ) : n.succ.choose k.succ = n.choose k + n.choose k.succ
+Function.iterate_add_apply.{u} {α : Type u} (f : α → α) (m n : ℕ) (x : α) : f^[m + n] x = f^[m] (f^[n] x)
+Function.iterate_zero_apply.{u} {α : Type u} (f : α → α) (x : α) : f^[0] x = x
+[exit 1]

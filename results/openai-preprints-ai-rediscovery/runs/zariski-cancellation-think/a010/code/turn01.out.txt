@@ -1,0 +1,99 @@
+Submitted.lean:621:35: error: unsolved goals
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial B
+hstable : ∀ (a : A), ∃ a₀, e (Cp a₀) = Cp ((e (Cp a)).coeff 0)
+I : A →ₐ[ℂ] Polynomial B := (↑e).comp Polynomial.CAlgHom
+f : A →ₐ[ℂ] B := (qc_cc B).comp I
+g : B →ₐ[ℂ] A := (qc_cc A).comp ((↑e.symm).comp Polynomial.CAlgHom)
+hall : ∀ (a : A), e (Cp a) = Cp (f a)
+hn : e Xp ≠ Cp ((e Xp).coeff 0)
+b : B
+hh : ¬e.symm (Cp b) = Cp (g b)
+hz : b - f (g b) = 0
+⊢ Cp (f (g b)) = Cp (f (g (f (g b))))
+Submitted.lean:646:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:667:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f.toRingHom a
+in the target expression
+  e (Cp z) = Cp (f a)
+
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial B
+hstable : ∀ (a : A), ∃ a₀, e (Cp a₀) = Cp ((e (Cp a)).coeff 0)
+I : A →ₐ[ℂ] Polynomial B := (↑e).comp Polynomial.CAlgHom
+f : A →ₐ[ℂ] B := (qc_cc B).comp I
+g : B →ₐ[ℂ] A := (qc_cc A).comp ((↑e.symm).comp Polynomial.CAlgHom)
+a₁ : A
+ha₁ : e (Cp a₁) ≠ Cp (f a₁)
+u : A
+hu : e (Cp u) = Xp
+T : Subalgebra ℂ B := f.range
+f' : A →ₐ[ℂ] ↥T := f.codRestrict T ⋯
+t : ↥T
+a : A
+ha : f.toRingHom a = ↑t
+z : A
+hz : e (Cp z) = Cp (f a)
+⊢ e (Cp (g ↑t)) = Cp ↑t
+Submitted.lean:676:4: error: unsolved goals
+case h₁
+A B : Type
+inst✝⁵ : CommRing A
+inst✝⁴ : IsDomain A
+inst✝³ : Algebra ℂ A
+inst✝² : CommRing B
+inst✝¹ : IsDomain B
+inst✝ : Algebra ℂ B
+e : Polynomial A ≃ₐ[ℂ] Polynomial B
+hstable : ∀ (a : A), ∃ a₀, e (Cp a₀) = Cp ((e (Cp a)).coeff 0)
+I : A →ₐ[ℂ] Polynomial B := (↑e).comp Polynomial.CAlgHom
+f : A →ₐ[ℂ] B := (qc_cc B).comp I
+g : B →ₐ[ℂ] A := (qc_cc A).comp ((↑e.symm).comp Polynomial.CAlgHom)
+a₁ : A
+ha₁ : e (Cp a₁) ≠ Cp (f a₁)
+u : A
+hu : e (Cp u) = Xp
+T : Subalgebra ℂ B := f.range
+f' : A →ₐ[ℂ] ↥T := f.codRestrict T ⋯
+liftC : ∀ (t : ↥T), e (Cp (g ↑t)) = Cp ↑t
+H : Polynomial ↥T →ₐ[ℂ] A := Polynomial.eval₂AlgHom (g.comp T.val) u ⋯
+HC : ∀ (t : ↥T), H (Cp t) = g ↑t
+HX : H Xp = u
+t : ↥T
+⊢ Cp ↑t = Cp (T.val.toRingHom t)
+Submitted.lean:679:29: error(lean.unknownIdentifier): Unknown identifier `«Xp».map`
+Submitted.lean:686:10: warning: `Polynomial.ext` has been deprecated: Use `AddMonoidAlgebra.ext` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] {x y : AddMonoidAlgebra R M}, x.coeff = y.coeff → x = y
+instead of
+  ∀ {R : Type u} [inst : Semiring R] {p q : Polynomial R}, (∀ (n : ℕ), p.coeff n = q.coeff n) → p = q
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.ext` to `AddMonoidAlgebra.ext x`).
+Submitted.lean:689:4: error: Type mismatch: After simplification, term
+  congrArg (fun r => r.coeff i) he
+ has type
+  @Eq B (T.val.toRingHom (p.coeff i)) (T.val.toRingHom (q.coeff i))
+but is expected to have type
+  @Eq B ↑(p.coeff i) ↑(q.coeff i)
+Submitted.lean:693:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:692:4: error: Alternative `ind` has not been provided
+[exit 1]

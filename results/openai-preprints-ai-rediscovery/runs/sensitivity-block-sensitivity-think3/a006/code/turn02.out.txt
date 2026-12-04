@@ -1,0 +1,48 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:217:58: error: unsolved goals
+α β : Type
+A : Finset α
+B : Finset β
+p : α → β → Prop
+⊢ ∑ a ∈ A, {b ∈ B | p a b}.card = ∑ x ∈ A, ↑{a ∈ B | p x a}.card
+Submitted.lean:220:13: error: unsolved goals
+α β : Type
+A : Finset α
+B : Finset β
+p : α → β → Prop
+⊢ ∑ x ∈ B, ↑{a ∈ A | p a x}.card = ∑ b ∈ B, {a ∈ A | p a b}.card
+Submitted.lean:301:6: error: Type mismatch
+  transpose_count E V fun B i => i ∈ B
+has type
+  ∑ a ∈ E, {b ∈ V | b ∈ a}.card = ∑ b ∈ V, {a ∈ E | b ∈ a}.card
+but is expected to have type
+  ∑ B ∈ E, {i ∈ V | i ∈ B}.card = ∑ i ∈ V, {B ∈ E | i ∈ B}.card
+Submitted.lean:304:6: error: Type mismatch
+  transpose_count V S fun i a => g {a, i} = false
+has type
+  ∑ a ∈ V, {b ∈ S | g {b, a} = false}.card = ∑ b ∈ S, {a ∈ V | g {b, a} = false}.card
+but is expected to have type
+  ∑ i ∈ V, (L i).card = ∑ a ∈ S, {i ∈ V | g {a, i} = false}.card
+Submitted.lean:308:8: warning: automatically included section variable(s) unused in theorem `_private.Submitted.0.Problem.SingletonGuards.representatives`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:376:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:383:18: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+[exit 1]

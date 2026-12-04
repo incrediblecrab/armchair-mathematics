@@ -1,0 +1,144 @@
+Submitted.lean:592:17: error: unsolved goals
+case algebraMap
+A : Type
+inst✝² : CommRing A
+inst✝¹ : Algebra ℂ A
+inst✝ : Algebra.FiniteType ℂ A
+D : Derivation ℂ A[X] A[X]
+s : Finset A
+hs : Algebra.adjoin ℂ ↑s = ⊤
+d : ℕ := max (s.sup fun a => (D (Polynomial.C a)).natDegree) (D Polynomial.X).natDegree
+a : A
+c : ℂ
+⊢ (D (Polynomial.C ((algebraMap ℂ A) c))).natDegree ≤ d
+Submitted.lean:611:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulActionHomClass (Derivation ℂ A[X] A[X]) ℂ A[X] A[X]
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:611:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?C • ?p).coeff ?m
+in the target expression
+  (c • D (CAlgHom a)).coeff d = (RingHom.id ℂ) c • (D (Polynomial.C a)).coeff d
+
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+D : Derivation ℂ A[X] A[X]
+d : ℕ
+c : ℂ
+a : A
+⊢ (c • D (CAlgHom a)).coeff d = (RingHom.id ℂ) c • (D (Polynomial.C a)).coeff d
+Submitted.lean:604:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.C', which is 'noncomputable'
+Submitted.lean:620:8: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.16 A
+Submitted.lean:620:14: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.20[X]
+  
+  MvPolynomial.X : ?m.21 → MvPolynomial ?m.21 ?m.20
+Submitted.lean:621:8: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.42 A
+Submitted.lean:621:14: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.46[X]
+  
+  MvPolynomial.X : ?m.47 → MvPolynomial ?m.47 ?m.46
+Submitted.lean:625:20: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.117 A
+Submitted.lean:625:26: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.121[X]
+  
+  MvPolynomial.X : ?m.122 → MvPolynomial ?m.122 ?m.121
+Submitted.lean:627:30: error: unsolved goals
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+D : Derivation ℂ A[X] A[X]
+d : ℕ
+h : Bound D d
+a : A
+k : ℕ
+ih :
+  (D (sorry * sorry ^ k)).natDegree ≤ k + d ∧
+    (D (sorry * sorry ^ k)).coeff (k + d) = (base D d) a + ↑k * a * (D Polynomial.X).coeff (d + 1)
+m : A[X] := sorry * sorry ^ k
+⊢ (sorry ()).natDegree + (sorry () ^ k).natDegree ≤ k
+Submitted.lean:628:32: error: unsolved goals
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+D : Derivation ℂ A[X] A[X]
+d : ℕ
+h : Bound D d
+a : A
+k : ℕ
+ih :
+  (D (sorry * sorry ^ k)).natDegree ≤ k + d ∧
+    (D (sorry * sorry ^ k)).coeff (k + d) = (base D d) a + ↑k * a * (D Polynomial.X).coeff (d + 1)
+m : A[X] := sorry * sorry ^ k
+hm : m.natDegree ≤ k
+⊢ (sorry () * sorry () ^ k).coeff k = a
+Submitted.lean:629:17: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.163 A
+Submitted.lean:629:23: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.167[X]
+  
+  MvPolynomial.X : ?m.168 → MvPolynomial ?m.168 ?m.167
+Submitted.lean:629:34: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.185[X]
+  
+  MvPolynomial.X : ?m.186 → MvPolynomial ?m.186 ?m.185
+Submitted.lean:631:6: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `«Lean.Meta.acLt»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:633:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:654:17: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C a : A[X]
+  
+  MvPolynomial.C a : MvPolynomial ?m.159 A
+Submitted.lean:654:23: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.163[X]
+  
+  MvPolynomial.X : ?m.164 → MvPolynomial ?m.164 ?m.163
+Submitted.lean:654:72: error: `simp` made no progress
+Submitted.lean:659:11: error: Tactic `rcases` failed: `hf : f.natDegree ≤ k →
+  (D f).natDegree ≤ k + d ∧
+    (D f).coeff (k + d) =
+      (base D d) (f.coeff k) + ↑k * f.coeff k * (D Polynomial.X).coeff (d + 1)` is not an inductive datatype
+Submitted.lean:663:16: error(lean.unknownIdentifier): Unknown identifier `hp`
+[exit 1]

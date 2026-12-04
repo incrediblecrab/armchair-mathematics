@@ -1,0 +1,31 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:230:56: error: Tactic `decide` failed to reduce
+  @decide (Valid p₀ false ∧ Valid p₁ false ∧ Valid p₂ false ∧ Valid p₃ true ∧ Valid p₄ true ∧ Valid p₅ true)
+    instDecidableAnd
+to `true` or `false`.
+
+After unfolding the instances `decidable_of_decidable_of_iff`, `decidable_of_iff`, `forall_prop_decidable`, `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `Classical.propDecidable`, `isTrue`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `Nat.decidableBallLT`, and `Nat.decidableForallFin`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:261:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  -3 ≤ 2*b + 3*c ≤ 1
+  1 ≤ 3*b + 4*c ≤ 12
+  16*b + 23*c ≥ -1
+  39*b + 82*c ≥ -11
+  43*b + 82*c ≥ 11
+where
+ b := ↑h
+ c := ↑t
+[exit 1]

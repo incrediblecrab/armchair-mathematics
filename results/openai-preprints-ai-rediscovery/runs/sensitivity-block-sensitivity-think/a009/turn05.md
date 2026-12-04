@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. No counterexample was constructed.
+
+Lean accepted `three_singletons_fractional_cut` without `sorry`: at weighted budget \((L,q)=(3,3/2)\), three accepting singletons at a rejecting empty input force every unit-load fractional packing to have mass **at most \(15/2\)**, below the \(W>9\) needed for a counterexample. Every accepting block avoiding the three singletons contains at least two coordinates from a fixed set of size at most nine. Charging weight one to each singleton coordinate and one half to each coordinate in that set gives the bound.
+
+`forbidden_fan_double_exchange` also elaborated, and `forbidden_pairs_star_test` compiled cleanly. Together they imply that above a minimal accepting pair, on coordinates whose singletons reject but whose addition to the pair accepts, the forbidden pair extensions form a matching. An extension on those coordinates rejects exactly when it contains a matched edge. This corollary was not separately compiled; no axiom audit was run.
+
+The fractional bound excludes the prior tiled profile with three singletons and two pairs. The next finite test is to check the remaining profiles **\((1,3),(0,4),(2,3)\)**, counted as (singletons, pairs), each with an additional disjoint minimal accepting block of size at most three. This needs at most eleven coordinates. Excluding all three would settle this weighted budget, not the unrestricted proposition.
