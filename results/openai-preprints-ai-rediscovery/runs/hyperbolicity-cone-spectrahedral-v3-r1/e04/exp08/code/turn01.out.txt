@@ -1,0 +1,53 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.PosSemidef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) :
+  Prop
+Matrix.posSemidef_iff_dotProduct_mulVec.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [Fintype n] {M : Matrix n n R} : M.PosSemidef ↔ M.IsHermitian ∧ ∀ (x : n → R), 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosSemidef.dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM : M.PosSemidef) (x : n → R) : 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosSemidef.isHermitian.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian
+Matrix.PosSemidef.diag_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  {A : Matrix n n R} (hA : A.PosSemidef) {i : n} : 0 ≤ A i i
+Matrix.PosSemidef.submatrix.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] {M : Matrix n n R} (hM : M.PosSemidef) (e : m → n) : (M.submatrix e e).PosSemidef
+Matrix.PosSemidef.add.{u_1, u_3} {m : Type u_1} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
+  {A B : Matrix m m R} (hA : A.PosSemidef) (hB : B.PosSemidef) : (A + B).PosSemidef
+Matrix.PosSemidef.zero.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] :
+  Matrix.PosSemidef 0
+Submitted.lean:282:7: error(lean.unknownIdentifier): Unknown constant `Matrix.isClosed_setOf_posSemidef`
+Submitted.lean:283:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.isClosed`
+Matrix.det_fin_two.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) : A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0
+Matrix.PosSemidef.det_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.PosSemidef) : 0 ≤ A.det
+CompactIccSpace.isCompact_Icc.{u_1} {α : Type u_1} {inst✝ : TopologicalSpace α} {inst✝¹ : Preorder α}
+  [self : CompactIccSpace α] {a b : α} : IsCompact (Set.Icc a b)
+IsCompact.of_isClosed_subset.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (hs : IsCompact s) (ht : IsClosed t)
+  (h : t ⊆ s) : IsCompact t
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+Submitted.lean:289:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosed_proj`
+IsClosed.isCompact.{u} {X : Type u} [TopologicalSpace X] {s : Set X} [CompactSpace X] (h : IsClosed s) : IsCompact s
+Submitted.lean:291:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.eq_prod_roots_of_monic`
+Submitted.lean:292:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.prod_multiset_X_sub_C_of_monic_of_split`
+Submitted.lean:293:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.Monic.eq_prod_roots`
+Polynomial.Splits.eval_eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R] (hf : f.Splits)
+  (x : R) : Polynomial.eval x f = f.leadingCoeff * (Multiset.map (fun x_1 => x - x_1) f.roots).prod
+DenseRange.equalizer.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace β]
+  [TopologicalSpace γ] [T2Space γ] {f : α → β} (hfd : DenseRange f) {g h : β → γ} (hg : Continuous g)
+  (hh : Continuous h) (H : g ∘ f = h ∘ f) : g = h
+Set.Countable.{u} {α : Type u} (s : Set α) : Prop
+[exit 1]

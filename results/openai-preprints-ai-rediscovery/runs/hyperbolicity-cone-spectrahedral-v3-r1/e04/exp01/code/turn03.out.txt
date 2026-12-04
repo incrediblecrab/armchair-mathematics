@@ -1,0 +1,46 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:297:73: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Unitary.conjStarAlgAut_apply.{u_1, u_2} {S : Type u_1} {R : Type u_2} [Semiring R] [StarMul R] [SMul S R]
+  [IsScalarTower S R R] [SMulCommClass S R R] (u : ↥(unitary R)) (x : R) :
+  ((Unitary.conjStarAlgAut S R) u) x = ↑u * x * star ↑u
+Matrix.posSemidef_diagonal_iff.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [StarOrderedRing R] [DecidableEq n] {d : n → R} : (Matrix.diagonal d).PosSemidef ↔ ∀ (i : n), 0 ≤ d i
+Matrix.diagonal_sub.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [SubNegZeroMonoid α] (d₁ d₂ : n → α) :
+  Matrix.diagonal d₁ - Matrix.diagonal d₂ = Matrix.diagonal fun i => d₁ i - d₂ i
+Matrix.diagonal_smul.{v, u_3, u_4} {n : Type u_3} {R : Type u_4} {α : Type v} [DecidableEq n] [Zero α]
+  [SMulZeroClass R α] (r : R) (d : n → α) : Matrix.diagonal (r • d) = r • Matrix.diagonal d
+Matrix.IsHermitian.eigenvectorUnitary.{u_3, u_4} {𝕜 : Type u_3} [RCLike 𝕜] {n : Type u_4} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : ↥(unitaryGroup n 𝕜)
+Matrix.PosSemidef.diagonal.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [StarOrderedRing R] [DecidableEq n] {d : n → R} (h : 0 ≤ d) : (Matrix.diagonal d).PosSemidef
+Submitted.lean:346:7: error(lean.unknownIdentifier): Unknown constant `Matrix.IsHermitian.posSemidef_iff_dotProduct_mulVec`
+Matrix.PosSemidef.isHermitian.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `OrthonormalBasis.ne_zero`
+dotProduct_self_eq_zero.{u_2, u_4} {n : Type u_2} {R : Type u_4} [Fintype n] [Ring R] [LinearOrder R]
+  [IsStrictOrderedRing R] {v : n → R} : v ⬝ᵥ v = 0 ↔ v = 0
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+[exit 1]

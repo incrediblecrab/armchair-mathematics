@@ -1,0 +1,149 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:797:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  r • x - ((r * a x) • v - (r * a x) • u) = r • (x - a x • w)
+
+v u : Space
+hv : ‖v‖ = 1
+hu : ‖u‖ = 1
+w : Space := v - u
+hw : ¬w = 0
+hs : 0 < ‖w‖ ^ 2
+a : Space → ℝ := fun x => 2 * inner ℝ w x / ‖w‖ ^ 2
+ha : ∀ (x : Space), a x * ‖w‖ ^ 2 = 2 * inner ℝ w x
+r : ℝ
+x : Space
+h : a (r • x) = r * a x
+⊢ r • x - ((r * a x) • v - (r * a x) • u) = r • (x - a x • w)
+Submitted.lean:801:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ w x
+in the target expression
+  ‖x‖ ^ 2 - 2 * (a x * inner ℝ x w) + ‖a x • w‖ ^ 2 = ‖x‖ ^ 2
+
+v u : Space
+hv : ‖v‖ = 1
+hu : ‖u‖ = 1
+w : Space := v - u
+hw : ¬w = 0
+hs : 0 < ‖w‖ ^ 2
+a : Space → ℝ := fun x => 2 * inner ℝ w x / ‖w‖ ^ 2
+ha : ∀ (x : Space), a x * ‖w‖ ^ 2 = 2 * inner ℝ w x
+L : Space →ₗ[ℝ] Space := { toFun := fun x => x - a x • w, map_add' := ⋯, map_smul' := ⋯ }
+x : Space
+⊢ ‖x‖ ^ 2 - 2 * (a x * inner ℝ x w) + ‖a x • w‖ ^ 2 = ‖x‖ ^ 2
+Submitted.lean:845:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:846:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:847:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:849:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:845:6: warning: Unused tactic linter: `refine ⟨R.continuous.measurable, ?_⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:846:6: warning: Unused tactic linter: `ext B hB` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:847:6: warning: Unused tactic linter: `rw [Measure.map_apply R.continuous.measurable hB, ←
+  EuclideanSpace.euclideanHausdorffMeasure_eq_volume 3]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:849:6: warning: Unused tactic linter: `calc
+  _ = Measure.euclideanHausdorffMeasure 3 (R '' (R ⁻¹' B)) := (R.isometry.euclideanHausdorffMeasure_image _).symm
+  _ = _ := by rw [Set.image_preimage_eq _ R.surjective]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:880:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Q, v, EuclideanSpace.inner_single_left]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:885:58: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.single_apply`
+Submitted.lean:885:58: error(lean.unknownIdentifier): Unknown constant `EuclideanSpace.single_apply`
+MeasurableEquiv.piFinSuccAbove.{u_8} {n : ℕ} (α : Fin (n + 1) → Type u_8) [(i : Fin (n + 1)) → MeasurableSpace (α i)]
+  (i : Fin (n + 1)) : ((j : Fin (n + 1)) → α j) ≃ᵐ α i × ((j : Fin n) → α (i.succAbove j))
+MeasureTheory.measurePreserving_piFinSuccAbove: ∀ {n : ℕ} {α : Fin (n + 1) → Type ?u.472}
+  {m : (i : Fin (n + 1)) → MeasurableSpace (α i)} (μ : (i : Fin (n + 1)) → Measure (α i))
+  [∀ (i : Fin (n + 1)), SigmaFinite (μ i)] (i : Fin (n + 1)),
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) (Measure.pi μ)
+    ((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))
+MeasureTheory.volume_preserving_piFinSuccAbove: ∀ {n : ℕ} (α : Fin (n + 1) → Type ?u.1130)
+  [inst : (i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)),
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+MeasurableEquiv.toLp.{u_1} (p : ℝ≥0∞) (X : Type u_1) [MeasurableSpace X] : X ≃ᵐ WithLp p X
+MeasureTheory.MeasurePreserving.prod.{u_1, u_2, u_3, u_4} {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+  [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ] {δ : Type u_4} [MeasurableSpace δ] {μa : Measure α}
+  {μb : Measure β} {μc : Measure γ} {μd : Measure δ} [SFinite μa] [SFinite μc] {f : α → β} {g : γ → δ}
+  (hf : MeasurePreserving f μa μb) (hg : MeasurePreserving g μc μd) :
+  MeasurePreserving (Prod.map f g) (μa.prod μc) (μb.prod μd)
+Submitted.lean:896:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measurePreserving_swap`
+[exit 1]

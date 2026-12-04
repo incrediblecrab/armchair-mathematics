@@ -1,0 +1,21 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:105:15: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:104:4: error: Unexpected syntax
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+Submitted.lean:96:43: error: unsolved goals
+r f₀ f₁ f₂ f₃ x₀ x₁ x₂ x₃ : ℝ
+hs : x₀ + x₁ + x₂ + x₃ = 0
+h₁ : r ≤ f₁
+h₂ : r ≤ f₂
+h₃ : r ≤ f₃
+z : ℝ := f₀ * x₀ + f₁ * x₁ + f₂ * x₂ + f₃ * x₃
+he : (r - f₀) * x₀ = -z + (f₁ - r) * x₁ + (f₂ - r) * x₂ + (f₃ - r) * x₃
+h : (r - f₀) * |x₀| ≤ |z| + (f₁ - r) * |x₁| + (f₂ - r) * |x₂| + (f₃ - r) * |x₃|
+⊢ r * (|x₀| + |x₁| + |x₂| + |x₃|) ≤
+    f₀ * |x₀| + f₁ * |x₁| + f₂ * |x₂| + f₃ * |x₃| + |f₀ * x₀ + f₁ * x₁ + f₂ * x₂ + f₃ * x₃|
+[exit 1]

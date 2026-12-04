@@ -1,0 +1,67 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:297:73: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:312:40: error(lean.unknownIdentifier): Unknown identifier `smul_mulVec_assoc`
+Submitted.lean:312:2: error: Type mismatch: After simplification, term
+  H
+ has type
+  0 ≤ z ⬝ᵥ (t • 1) *ᵥ z - z ⬝ᵥ (u • A) *ᵥ z - z ⬝ᵥ (v • B) *ᵥ z
+but is expected to have type
+  0 ≤ t * z ⬝ᵥ z - u * (a * z ⬝ᵥ z) - v * z ⬝ᵥ B *ᵥ z
+Matrix.IsHermitian.trace_eq_sum_eigenvalues.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) : A.trace = ∑ i, ↑(hA.eigenvalues i)
+Matrix.IsHermitian.mulVec_eigenvectorBasis.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) (j : n) :
+  A *ᵥ (hA.eigenvectorBasis j).ofLp = hA.eigenvalues j • (hA.eigenvectorBasis j).ofLp
+Matrix.IsHermitian.eigenvectorBasis.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : OrthonormalBasis n 𝕜 (EuclideanSpace 𝕜 n)
+Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) : A.PosSemidef ↔ 0 ≤ hA.eigenvalues
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A =
+    ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Matrix.IsHermitian.ext.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] {A : Matrix n n α} :
+  (∀ (i j : n), star (A j i) = A i j) → A.IsHermitian
+Matrix.vecMul_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype n]
+  (A : Matrix m n α) (x : n → α) : x ᵥ* Aᵀ = A *ᵥ x
+Submitted.lean:322:7: error(lean.unknownIdentifier): Unknown constant `Matrix.transpose_mulVec`
+Matrix.dotProduct_mulVec.{u_2, u_3, u_5} {m : Type u_2} {n : Type u_3} {R : Type u_5} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A *ᵥ w = v ᵥ* A ⬝ᵥ w
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M *ᵥ N *ᵥ v = (M * N) *ᵥ v
+Submitted.lean:325:7: error(lean.unknownIdentifier): Unknown constant `Matrix.dotProduct_comm`
+Submitted.lean:326:7: error(lean.unknownIdentifier): Unknown constant `Matrix.single_dotProduct`
+Matrix.mulVec_single.{u_2, u_3, u_5} {m : Type u_2} {n : Type u_3} {R : Type u_5} [Fintype n] [DecidableEq n]
+  [NonUnitalNonAssocSemiring R] (M : Matrix m n R) (j : n) (x : R) : M *ᵥ Pi.single j x = MulOpposite.op x • M.col j
+Submitted.lean:328:7: error(lean.unknownIdentifier): Unknown constant `Matrix.dotProduct_single`
+MvPolynomial.IsHomogeneous.eval₂_smul.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] {F : MvPolynomial σ R} {d : ℕ} (hF : F.IsHomogeneous d) (f : R →+* S) (c : R) (p : σ → S) :
+  MvPolynomial.eval₂ f (f c • p) F = f (c ^ d) * MvPolynomial.eval₂ f p F
+MvPolynomial.IsHomogeneous.eval_smul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {F : MvPolynomial σ R}
+  {d : ℕ} (hF : F.IsHomogeneous d) (c : R) (p : σ → R) : (MvPolynomial.eval (c • p)) F = c ^ d * (MvPolynomial.eval p) F
+MvPolynomial.eval₂Hom_comp_C.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] (f : R →+* S) (g : σ → S) : (MvPolynomial.eval₂Hom f g).comp MvPolynomial.C = f
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+MvPolynomial.map_eval₂Hom.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] [CommSemiring S₂] (f : R →+* S₁) (g : σ → S₁) (φ : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  φ ((MvPolynomial.eval₂Hom f g) p) = (MvPolynomial.eval₂Hom (φ.comp f) fun i => φ (g i)) p
+[exit 1]

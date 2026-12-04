@@ -1,0 +1,48 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:279:14: warning: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+Submitted.lean:328:21: error: `fun_prop` was unable to prove `Continuous ?m.126`
+
+Issues:
+Submitted.lean:319:61: error: unsolved goals
+m n : ℕ
+box : IsCompact {A | ∀ (i : Fin m) (j k : Fin n), A i j k ∈ Icc (-1) 1}
+⊢ IsClosed ({A | ∀ (i : Fin m), (A i).PosSemidef} ∩ {A | ∑ i, A i = 1})
+Submitted.lean:330:7: error(lean.unknownIdentifier): Unknown constant `Matrix.continuous_det`
+Submitted.lean:331:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedEmbedding_subtypeVal`
+isCompact_iff_compactSpace.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : IsCompact s ↔ CompactSpace ↑s
+Set.disjoint_left.{u} {α : Type u} {s t : Set α} : Disjoint s t ↔ ∀ ⦃a : α⦄, a ∈ s → a ∉ t
+IsClosed.preimage.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) {t : Set Y} (h : IsClosed t) : IsClosed (f ⁻¹' t)
+Submitted.lean:335:7: error(lean.unknownIdentifier): Unknown constant `IsClosed.biUnion_finset`
+Submitted.lean:336:7: error(lean.unknownIdentifier): Unknown constant `Finset.isClosed_biUnion`
+Matrix.PosDef.det_pos.{u_2, u_4} {n : Type u_2} {R' : Type u_4} [CommRing R'] [PartialOrder R'] [StarRing R']
+  [Fintype n] [DecidableEq n] [Nontrivial R'] [IsOrderedRing R'] [PosMulReflectLT R'] {A : Matrix n n R'}
+  (hA : A.PosDef) : 0 < A.det
+Matrix.PosSemidef.posDef_iff_det_ne_zero.{u_2, u_5} {n : Type u_2} [Fintype n] {K : Type u_5} [Field K] [PartialOrder K]
+  [StarRing K] [DecidableEq n] [StarOrderedRing K] {A : Matrix n n K} (hA : A.PosSemidef) : A.PosDef ↔ A.det ≠ 0
+Matrix.IsHermitian.eigenvalues.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : n → ℝ
+Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) : A.PosSemidef ↔ 0 ≤ hA.eigenvalues
+Polynomial.Splits.eq_prod_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R] (hf : f.Splits) :
+  f = Polynomial.C f.leadingCoeff * (Multiset.map (fun x => Polynomial.X - Polynomial.C x) f.roots).prod
+Submitted.lean:342:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.Splits.roots_card`
+Polynomial.Splits.natDegree_eq_card_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R]
+  (hf : f.Splits) : f.natDegree = f.roots.card
+[exit 1]

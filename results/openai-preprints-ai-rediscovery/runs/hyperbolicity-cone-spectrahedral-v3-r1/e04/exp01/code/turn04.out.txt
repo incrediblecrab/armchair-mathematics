@@ -1,0 +1,44 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:329:14: error: No applicable extensionality theorem found for type
+  ℂ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+Submitted.lean:331:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff`
+Submitted.lean:332:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eq_degree`
+MvPolynomial.IsHomogeneous.map.{u_1, u_3, u_4} {σ : Type u_1} {R : Type u_3} {S : Type u_4} [CommSemiring R]
+  [CommSemiring S] {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogeneous n) (f : R →+* S) :
+  ((MvPolynomial.map f) φ).IsHomogeneous n
+MvPolynomial.eval₂_map.{u, v, w, u_1} {R : Type u} {S₁ : Type v} {S₂ : Type w} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] [CommSemiring S₂] (f : R →+* S₁) (g : σ → S₂) (φ : S₁ →+* S₂) (p : MvPolynomial σ R) :
+  MvPolynomial.eval₂ φ g ((MvPolynomial.map f) p) = MvPolynomial.eval₂ (φ.comp f) g p
+Finset.prod_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∏ x ∈ s, if x = a then b x else 1) = if a ∈ s then b a else 1
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) :
+  MvPolynomial.eval₂ g X f = ∑ d ∈ f.support, g (f.coeff d) * ∏ i ∈ d.support, X i ^ d i
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (MvPolynomial.eval₂Hom f g) (MvPolynomial.C r) = f r
+Complex.ofReal_injective : Function.Injective Complex.ofReal
+[exit 1]

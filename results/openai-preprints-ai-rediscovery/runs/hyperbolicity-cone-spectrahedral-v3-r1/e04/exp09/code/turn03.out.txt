@@ -1,0 +1,620 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.det_succ_row_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ j, (-1) ^ ↑j * A 0 j * (A.submatrix Fin.succ j.succAbove).det
+Matrix.det_fin_three.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R) :
+  A.det =
+    A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1 - A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +
+        A 0 2 * A 1 0 * A 2 1 -
+      A 0 2 * A 1 1 * A 2 0
+Matrix.eval_charpoly.{u_1, u_3} {R : Type u_1} [CommRing R] {m : Type u_3} [DecidableEq m] [Fintype m]
+  (M : Matrix m m R) (t : R) : Polynomial.eval t M.charpoly = ((Matrix.scalar m) t - M).det
+Matrix.IsHermitian.charpoly_eq.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : A.charpoly = ∏ i, (Polynomial.X - Polynomial.C ↑(hA.eigenvalues i))
+Matrix.IsHermitian.eigenvalues.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : n → ℝ
+Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) : A.PosSemidef ↔ 0 ≤ hA.eigenvalues
+Submitted.lean:280:7: error(lean.unknownIdentifier): Unknown constant `Matrix.posSemidef_iff_eigenvalues_nonneg`
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A =
+    ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (Matrix.diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Matrix.PosSemidef.eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.PosSemidef) (i : n) : 0 ≤ ⋯.eigenvalues i
+Polynomial.eval_prod.{u, u_1} {R : Type u} [CommSemiring R] {ι : Type u_1} (s : Finset ι) (p : ι → Polynomial R)
+  (x : R) : Polynomial.eval x (∏ j ∈ s, p j) = ∏ j ∈ s, Polynomial.eval x (p j)
+Polynomial.aeval_prod.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (x : A × B) : Polynomial.aeval x = (Polynomial.aeval x.1).prod (Polynomial.aeval x.2)
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (MvPolynomial.eval₂Hom f g) (MvPolynomial.C r) = f r
+MvPolynomial.eval₂Hom_X.{u, v} {S : Type v} [CommRing S] {R : Type u} (c : ℤ →+* S) (f : MvPolynomial R ℤ →+* S)
+  (x : MvPolynomial R ℤ) : MvPolynomial.eval₂ c (⇑f ∘ MvPolynomial.X) x = f x
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : Polynomial R}
+  (ext : ∀ (r : R), Polynomial.eval r p = Polynomial.eval r q) : p = q
+Matrix.isHermitian_iff_isSymm.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] [TrivialStar α] {A : Matrix n n α} :
+  A.IsHermitian ↔ A.IsSymm
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:302:57: error: unsolved goals
+a b c u v : ℝ
+⊢ ⋯ - ⋯ + ⋯ * ⋯ - ⋯ * ⋯ * ![v, -v, 0, u, u, c] ⋯ +
+                                                                                                  ⋯ * ⋯ *
+                                                                                                      ![-v, 0, v, u, b,
+                                                                                                          u]
+                                                                                                        ⋯ *
+                                                                                                    ![v, -v, 0, u, u, c]
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        ⋯) +
+                                                                                                ⋯ * ⋯ *
+                                                                                                      Matrix.vecCons 0 ⋯
+                                                                                                        ⋯ *
+                                                                                                    ![-v, 0, v, u, b, u]
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        ⋯) *
+                                                                                                  ![v, -v, 0, u, u, c]
+                                                                                                    (Fin.succAbove 2
+                                                                                                      (Fin.succAbove 3
+                                                                                                        ⋯)) -
+                                                                                              u * ⋯ *
+                                                                                                      Matrix.vecCons u ⋯
+                                                                                                        ⋯ *
+                                                                                                    ![0, v, -v, a, u, u]
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        ⋯) *
+                                                                                                  ![-v, 0, v, u, b, u]
+                                                                                                    (Fin.succAbove 2
+                                                                                                      (Fin.succAbove 3
+                                                                                                        ⋯)) *
+                                                                                                ![v, -v, 0, u, u, c]
+                                                                                                  (Fin.succAbove 2
+                                                                                                    (Fin.succAbove 3
+                                                                                                      ⋯.succ)) -
+                                                                                            u * Matrix.vecCons u ⋯ ⋯ *
+                                                                                                    Matrix.vecCons u
+                                                                                                      (Matrix.vecCons u
+                                                                                                        ⋯)
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        (Fin.succAbove 3
+                                                                                                          0)) *
+                                                                                                  ![0, v, -v, a, u, u]
+                                                                                                    (Fin.succAbove 2
+                                                                                                      (Fin.succAbove 3
+                                                                                                        3)) *
+                                                                                                ![-v, 0, v, u, b, u]
+                                                                                                  (Fin.succAbove 2
+                                                                                                    (Fin.succAbove 3
+                                                                                                      ⋯.succ)) *
+                                                                                              ![v, -v, 0, u, u, c]
+                                                                                                (Fin.succAbove 2
+                                                                                                  (Fin.succAbove 3
+                                                                                                    (Fin.succAbove ⋯
+                                                                                                        ⋯).succ)) +
+                                                                                          u *
+                                                                                                    Matrix.vecCons u
+                                                                                                      (Matrix.vecCons b
+                                                                                                        ⋯)
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        3) *
+                                                                                                  ![u, u, c, -v, v, 0]
+                                                                                                    (Fin.succAbove 2
+                                                                                                      (Fin.succAbove 3
+                                                                                                        0)) *
+                                                                                                ![0, v, -v, a, u, u]
+                                                                                                  (Fin.succAbove 2
+                                                                                                    (Fin.succAbove 3
+                                                                                                      3)) *
+                                                                                              ![-v, 0, v, u, b, u]
+                                                                                                (Fin.succAbove 2
+                                                                                                  (Fin.succAbove 3
+                                                                                                    (Fin.succAbove ⋯
+                                                                                                        ⋯).succ)) *
+                                                                                            ![v, -v, 0, u, u, c]
+                                                                                              (Fin.succAbove 2
+                                                                                                (Fin.succAbove 3
+                                                                                                  (Fin.succAbove 2
+                                                                                                      (Fin.succAbove ⋯
+                                                                                                        0)).succ)) +
+                                                                                        u *
+                                                                                                  Matrix.vecCons u
+                                                                                                    (Matrix.vecCons b
+                                                                                                      (Matrix.vecCons u
+                                                                                                        ⋯))
+                                                                                                    (Fin.succAbove 2
+                                                                                                      3) *
+                                                                                                ![u, u, c, -v, v, 0]
+                                                                                                  (Fin.succAbove 2
+                                                                                                    (Fin.succAbove 3
+                                                                                                      1)) *
+                                                                                              ![0, v, -v, a, u, u]
+                                                                                                (Fin.succAbove 2
+                                                                                                  (Fin.succAbove 3
+                                                                                                    (Fin.succAbove 1
+                                                                                                      0))) *
+                                                                                            ![-v, 0, v, u, b, u]
+                                                                                              (Fin.succAbove 2
+                                                                                                (Fin.succAbove 3
+                                                                                                  (Fin.succAbove 1
+                                                                                                    1))) *
+                                                                                          ![v, -v, 0, u, u, c]
+                                                                                            (Fin.succAbove 2
+                                                                                              (Fin.succAbove 3
+                                                                                                (Fin.succAbove 1 2))) -
+                                                                                      u *
+                                                                                                Matrix.vecCons u
+                                                                                                  (Matrix.vecCons b
+                                                                                                    (Matrix.vecCons u
+                                                                                                      (Matrix.vecCons v
+                                                                                                        ⋯)))
+                                                                                                  (Fin.succAbove 2 3) *
+                                                                                              ![u, u, c, -v, v, 0]
+                                                                                                (Fin.succAbove 2
+                                                                                                  (Fin.succAbove 3 1)) *
+                                                                                            ![0, v, -v, a, u, u]
+                                                                                              (Fin.succAbove 2
+                                                                                                (Fin.succAbove 3
+                                                                                                  (Fin.succAbove 1
+                                                                                                    0))) *
+                                                                                          ![-v, 0, v, u, b, u]
+                                                                                            (Fin.succAbove 2
+                                                                                              (Fin.succAbove 3
+                                                                                                (Fin.succAbove 1 2))) *
+                                                                                        ![v, -v, 0, u, u, c]
+                                                                                          (Fin.succAbove 2
+                                                                                            (Fin.succAbove 3
+                                                                                              (Fin.succAbove 1
+                                                                                                (Fin.succAbove 1
+                                                                                                    0).succ))) -
+                                                                                    u *
+                                                                                              ![u, b, u, v, 0, -v]
+                                                                                                (Fin.succAbove 2 3) *
+                                                                                            ![u, u, c, -v, v, 0]
+                                                                                              (Fin.succAbove 2
+                                                                                                (Fin.succAbove 3 1)) *
+                                                                                          ![0, v, -v, a, u, u]
+                                                                                            (Fin.succAbove 2
+                                                                                              (Fin.succAbove 3
+                                                                                                (Fin.succAbove 1 1))) *
+                                                                                        ![-v, 0, v, u, b, u]
+                                                                                          (Fin.succAbove 2
+                                                                                            (Fin.succAbove 3
+                                                                                              (Fin.succAbove 1
+                                                                                                (Fin.succAbove 1 0)))) *
+                                                                                      ![v, -v, 0, u, u, c]
+                                                                                        (Fin.succAbove 2
+                                                                                          (Fin.succAbove 3
+                                                                                            (Fin.succAbove 1
+                                                                                              (Fin.succAbove 1 1)))) +
+                                                                                  u *
+                                                                                            ![u, b, u, v, 0, -v]
+                                                                                              (Fin.succAbove 2 3) *
+                                                                                          ![u, u, c, -v, v, 0]
+                                                                                            (Fin.succAbove 2
+                                                                                              (Fin.succAbove 3 1)) *
+                                                                                        ![0, v, -v, a, u, u]
+                                                                                          (Fin.succAbove 2
+                                                                                            (Fin.succAbove 3
+                                                                                              (Fin.succAbove 1 1))) *
+                                                                                      ![-v, 0, v, u, b, u]
+                                                                                        (Fin.succAbove 2
+                                                                                          (Fin.succAbove 3
+                                                                                            (Fin.succAbove 1
+                                                                                              (Fin.succAbove 1 1)))) *
+                                                                                    ![v, -v, 0, u, u, c]
+                                                                                      (Fin.succAbove 2
+                                                                                        (Fin.succAbove 3
+                                                                                          (Fin.succAbove 1
+                                                                                            (Fin.succAbove 1
+                                                                                              (Fin.succAbove 1 0))))) +
+                                                                                u *
+                                                                                          ![u, b, u, v, 0, -v]
+                                                                                            (Fin.succAbove 2 3) *
+                                                                                        ![u, u, c, -v, v, 0]
+                                                                                          (Fin.succAbove 2
+                                                                                            (Fin.succAbove 3 1)) *
+                                                                                      ![0, v, -v, a, u, u]
+                                                                                        (Fin.succAbove 2
+                                                                                          (Fin.succAbove 3
+                                                                                            (Fin.succAbove 1 2))) *
+                                                                                    ![-v, 0, v, u, b, u]
+                                                                                      (Fin.succAbove 2
+                                                                                        (Fin.succAbove 3
+                                                                                          (Fin.succAbove 1
+                                                                                            (Fin.succAbove 2 0)))) *
+                                                                                  ![v, -v, 0, u, u, c]
+                                                                                    (Fin.succAbove 2
+                                                                                      (Fin.succAbove 3
+                                                                                        (Fin.succAbove 1
+                                                                                          (Fin.succAbove 2 1)))) -
+                                                                              u *
+                                                                                        ![u, b, u, v, 0, -v]
+                                                                                          (Fin.succAbove 2 3) *
+                                                                                      ![u, u, c, -v, v, 0]
+                                                                                        (Fin.succAbove 2
+                                                                                          (Fin.succAbove 3 1)) *
+                                                                                    ![0, v, -v, a, u, u]
+                                                                                      (Fin.succAbove 2
+                                                                                        (Fin.succAbove 3
+                                                                                          (Fin.succAbove 1 2))) *
+                                                                                  ![-v, 0, v, u, b, u]
+                                                                                    (Fin.succAbove 2
+                                                                                      (Fin.succAbove 3
+                                                                                        (Fin.succAbove 1
+                                                                                          (Fin.succAbove 2 1)))) *
+                                                                                ![v, -v, 0, u, u, c]
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 3
+                                                                                      (Fin.succAbove 1
+                                                                                        (Fin.succAbove 2
+                                                                                          (Fin.succAbove 1 0))))) -
+                                                                            u *
+                                                                                      ![u, b, u, v, 0, -v]
+                                                                                        (Fin.succAbove 2 3) *
+                                                                                    ![u, u, c, -v, v, 0]
+                                                                                      (Fin.succAbove 2
+                                                                                        (Fin.succAbove 3 2)) *
+                                                                                  ![0, v, -v, a, u, u]
+                                                                                    (Fin.succAbove 2
+                                                                                      (Fin.succAbove 3
+                                                                                        (Fin.succAbove 2 0))) *
+                                                                                ![-v, 0, v, u, b, u]
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 3
+                                                                                      (Fin.succAbove 2 1))) *
+                                                                              ![v, -v, 0, u, u, c]
+                                                                                (Fin.succAbove 2
+                                                                                  (Fin.succAbove 3
+                                                                                    (Fin.succAbove 2 2))) +
+                                                                          u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                                  ![u, u, c, -v, v, 0]
+                                                                                    (Fin.succAbove 2
+                                                                                      (Fin.succAbove 3 2)) *
+                                                                                ![0, v, -v, a, u, u]
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 3
+                                                                                      (Fin.succAbove 2 0))) *
+                                                                              ![-v, 0, v, u, b, u]
+                                                                                (Fin.succAbove 2
+                                                                                  (Fin.succAbove 3
+                                                                                    (Fin.succAbove 2 2))) *
+                                                                            ![v, -v, 0, u, u, c]
+                                                                              (Fin.succAbove 2
+                                                                                (Fin.succAbove 3
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 1 0).succ))) +
+                                                                        u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                                ![u, u, c, -v, v, 0]
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 3 2)) *
+                                                                              ![0, v, -v, a, u, u]
+                                                                                (Fin.succAbove 2
+                                                                                  (Fin.succAbove 3
+                                                                                    (Fin.succAbove 2 1))) *
+                                                                            ![-v, 0, v, u, b, u]
+                                                                              (Fin.succAbove 2
+                                                                                (Fin.succAbove 3
+                                                                                  (Fin.succAbove 2
+                                                                                    (Fin.succAbove 1 0)))) *
+                                                                          ![v, -v, 0, u, u, c]
+                                                                            (Fin.succAbove 2
+                                                                              (Fin.succAbove 3
+                                                                                (Fin.succAbove 2
+                                                                                  (Fin.succAbove 1 1)))) -
+                                                                      u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                              ![u, u, c, -v, v, 0]
+                                                                                (Fin.succAbove 2 (Fin.succAbove 3 2)) *
+                                                                            ![0, v, -v, a, u, u]
+                                                                              (Fin.succAbove 2
+                                                                                (Fin.succAbove 3 (Fin.succAbove 2 1))) *
+                                                                          ![-v, 0, v, u, b, u]
+                                                                            (Fin.succAbove 2
+                                                                              (Fin.succAbove 3
+                                                                                (Fin.succAbove 2
+                                                                                  (Fin.succAbove 1 1)))) *
+                                                                        ![v, -v, 0, u, u, c]
+                                                                          (Fin.succAbove 2
+                                                                            (Fin.succAbove 3
+                                                                              (Fin.succAbove 2
+                                                                                (Fin.succAbove 1
+                                                                                  (Fin.succAbove 1 0))))) -
+                                                                    u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                            ![u, u, c, -v, v, 0]
+                                                                              (Fin.succAbove 2 (Fin.succAbove 3 2)) *
+                                                                          ![0, v, -v, a, u, u]
+                                                                            (Fin.succAbove 2
+                                                                              (Fin.succAbove 3 (Fin.succAbove 2 2))) *
+                                                                        ![-v, 0, v, u, b, u]
+                                                                          (Fin.succAbove 2
+                                                                            (Fin.succAbove 3
+                                                                              (Fin.succAbove 2 (Fin.succAbove 2 0)))) *
+                                                                      ![v, -v, 0, u, u, c]
+                                                                        (Fin.succAbove 2
+                                                                          (Fin.succAbove 3
+                                                                            (Fin.succAbove 2 (Fin.succAbove 2 1)))) +
+                                                                  u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                          ![u, u, c, -v, v, 0]
+                                                                            (Fin.succAbove 2 (Fin.succAbove 3 2)) *
+                                                                        ![0, v, -v, a, u, u]
+                                                                          (Fin.succAbove 2
+                                                                            (Fin.succAbove 3 (Fin.succAbove 2 2))) *
+                                                                      ![-v, 0, v, u, b, u]
+                                                                        (Fin.succAbove 2
+                                                                          (Fin.succAbove 3
+                                                                            (Fin.succAbove 2 (Fin.succAbove 2 1)))) *
+                                                                    ![v, -v, 0, u, u, c]
+                                                                      (Fin.succAbove 2
+                                                                        (Fin.succAbove 3
+                                                                          (Fin.succAbove 2
+                                                                            (Fin.succAbove 2 (Fin.succAbove 1 0))))) +
+                                                                u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                        ![u, u, c, -v, v, 0]
+                                                                          (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                                      ![0, v, -v, a, u, u]
+                                                                        (Fin.succAbove 2
+                                                                          (Fin.succAbove 3 (Fin.succAbove 3 0))) *
+                                                                    ![-v, 0, v, u, b, u]
+                                                                      (Fin.succAbove 2
+                                                                        (Fin.succAbove 3 (Fin.succAbove 3 1))) *
+                                                                  ![v, -v, 0, u, u, c]
+                                                                    (Fin.succAbove 2
+                                                                      (Fin.succAbove 3 (Fin.succAbove 3 2))) -
+                                                              u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                      ![u, u, c, -v, v, 0]
+                                                                        (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                                    ![0, v, -v, a, u, u]
+                                                                      (Fin.succAbove 2
+                                                                        (Fin.succAbove 3 (Fin.succAbove 3 0))) *
+                                                                  ![-v, 0, v, u, b, u]
+                                                                    (Fin.succAbove 2
+                                                                      (Fin.succAbove 3 (Fin.succAbove 3 2))) *
+                                                                ![v, -v, 0, u, u, c]
+                                                                  (Fin.succAbove 2
+                                                                    (Fin.succAbove 3
+                                                                      (Fin.succAbove 3 (Fin.succAbove 1 0).succ))) -
+                                                            u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                    ![u, u, c, -v, v, 0]
+                                                                      (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                                  ![0, v, -v, a, u, u]
+                                                                    (Fin.succAbove 2
+                                                                      (Fin.succAbove 3 (Fin.succAbove 3 1))) *
+                                                                ![-v, 0, v, u, b, u]
+                                                                  (Fin.succAbove 2
+                                                                    (Fin.succAbove 3
+                                                                      (Fin.succAbove 3 (Fin.succAbove 1 0)))) *
+                                                              ![v, -v, 0, u, u, c]
+                                                                (Fin.succAbove 2
+                                                                  (Fin.succAbove 3
+                                                                    (Fin.succAbove 3 (Fin.succAbove 1 1)))) +
+                                                          u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                  ![u, u, c, -v, v, 0]
+                                                                    (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                                ![0, v, -v, a, u, u]
+                                                                  (Fin.succAbove 2
+                                                                    (Fin.succAbove 3 (Fin.succAbove 3 1))) *
+                                                              ![-v, 0, v, u, b, u]
+                                                                (Fin.succAbove 2
+                                                                  (Fin.succAbove 3
+                                                                    (Fin.succAbove 3 (Fin.succAbove 1 1)))) *
+                                                            ![v, -v, 0, u, u, c]
+                                                              (Fin.succAbove 2
+                                                                (Fin.succAbove 3
+                                                                  (Fin.succAbove 3
+                                                                    (Fin.succAbove 1 (Fin.succAbove 1 0))))) +
+                                                        u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                                ![u, u, c, -v, v, 0]
+                                                                  (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                              ![0, v, -v, a, u, u]
+                                                                (Fin.succAbove 2
+                                                                  (Fin.succAbove 3 (Fin.succAbove 3 2))) *
+                                                            ![-v, 0, v, u, b, u]
+                                                              (Fin.succAbove 2
+                                                                (Fin.succAbove 3
+                                                                  (Fin.succAbove 3 (Fin.succAbove 2 0)))) *
+                                                          ![v, -v, 0, u, u, c]
+                                                            (Fin.succAbove 2
+                                                              (Fin.succAbove 3 (Fin.succAbove 3 (Fin.succAbove 2 1)))) -
+                                                      u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 3) *
+                                                              ![u, u, c, -v, v, 0]
+                                                                (Fin.succAbove 2 (Fin.succAbove 3 3)) *
+                                                            ![0, v, -v, a, u, u]
+                                                              (Fin.succAbove 2 (Fin.succAbove 3 (Fin.succAbove 3 2))) *
+                                                          ![-v, 0, v, u, b, u]
+                                                            (Fin.succAbove 2
+                                                              (Fin.succAbove 3 (Fin.succAbove 3 (Fin.succAbove 2 1)))) *
+                                                        ![v, -v, 0, u, u, c]
+                                                          (Fin.succAbove 2
+                                                            (Fin.succAbove 3
+                                                              (Fin.succAbove 3
+                                                                (Fin.succAbove 2 (Fin.succAbove 1 0))))) +
+                                                    u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                            ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                          ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                                        ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                                                      ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 3)) -
+                                                  u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                          ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                        ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                                      ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                                                    ![v, -v, 0, u, u, c]
+                                                      (Fin.succAbove 2
+                                                        (Fin.succAbove 4 (Fin.succAbove 1 0).succ.succ)) -
+                                                u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                        ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                      ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                                                    ![-v, 0, v, u, b, u]
+                                                      (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 0).succ)) *
+                                                  ![v, -v, 0, u, u, c]
+                                                    (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 1).succ)) +
+                                              u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                      ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                    ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                                                  ![-v, 0, v, u, b, u]
+                                                    (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 1).succ)) *
+                                                ![v, -v, 0, u, u, c]
+                                                  (Fin.succAbove 2
+                                                    (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 0)).succ)) +
+                                            u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                    ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                  ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                                                ![-v, 0, v, u, b, u]
+                                                  (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 0).succ)) *
+                                              ![v, -v, 0, u, u, c]
+                                                (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 1).succ)) -
+                                          u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                  ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 0)) *
+                                                ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                                              ![-v, 0, v, u, b, u]
+                                                (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 1).succ)) *
+                                            ![v, -v, 0, u, u, c]
+                                              (Fin.succAbove 2
+                                                (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 0)).succ)) -
+                                        u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                                ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                              ![0, v, -v, a, u, u]
+                                                (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 0))) *
+                                            ![-v, 0, v, u, b, u]
+                                              (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 1))) *
+                                          ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 2))) +
+                                      u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                              ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                            ![0, v, -v, a, u, u]
+                                              (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 0))) *
+                                          ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 2))) *
+                                        ![v, -v, 0, u, u, c]
+                                          (Fin.succAbove 2
+                                            (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 0).succ))) +
+                                    u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                            ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                          ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 1))) *
+                                        ![-v, 0, v, u, b, u]
+                                          (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 0)))) *
+                                      ![v, -v, 0, u, u, c]
+                                        (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 1)))) -
+                                  u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                          ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                        ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 1))) *
+                                      ![-v, 0, v, u, b, u]
+                                        (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 1)))) *
+                                    ![v, -v, 0, u, u, c]
+                                      (Fin.succAbove 2
+                                        (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 1 (Fin.succAbove 1 0))))) -
+                                u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                        ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                      ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 2))) *
+                                    ![-v, 0, v, u, b, u]
+                                      (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 2 0)))) *
+                                  ![v, -v, 0, u, u, c]
+                                    (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 2 1)))) +
+                              u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                      ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 1)) *
+                                    ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 2))) *
+                                  ![-v, 0, v, u, b, u]
+                                    (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 2 1)))) *
+                                ![v, -v, 0, u, u, c]
+                                  (Fin.succAbove 2
+                                    (Fin.succAbove 4 (Fin.succAbove 1 (Fin.succAbove 2 (Fin.succAbove 1 0))))) +
+                            u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                    ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                                  ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 0))) *
+                                ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 1))) *
+                              ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 2))) -
+                          u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                  ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                                ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 0))) *
+                              ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 2))) *
+                            ![v, -v, 0, u, u, c]
+                              (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 0).succ))) -
+                        u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                                ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                              ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 1))) *
+                            ![-v, 0, v, u, b, u]
+                              (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 0)))) *
+                          ![v, -v, 0, u, u, c]
+                            (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 1)))) +
+                      u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                              ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                            ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 1))) *
+                          ![-v, 0, v, u, b, u]
+                            (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 1)))) *
+                        ![v, -v, 0, u, u, c]
+                          (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 1 (Fin.succAbove 1 0))))) +
+                    u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                            ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                          ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 2))) *
+                        ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 2 0)))) *
+                      ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 2 1)))) -
+                  u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                          ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 2)) *
+                        ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 2))) *
+                      ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 2 1)))) *
+                    ![v, -v, 0, u, u, c]
+                      (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 2 (Fin.succAbove 2 (Fin.succAbove 1 0))))) -
+                u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                        ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                      ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 0))) *
+                    ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 1))) *
+                  ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 2))) +
+              u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) *
+                      ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                    ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 0))) *
+                  ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 2))) *
+                ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 1 0).succ))) +
+            u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) * ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                  ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 1))) *
+                ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 1 0)))) *
+              ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 1 1)))) -
+          u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) * ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+                ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 1))) *
+              ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 1 1)))) *
+            ![v, -v, 0, u, u, c]
+              (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 1 (Fin.succAbove 1 0))))) -
+        u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) * ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+              ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 2))) *
+            ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 2 0)))) *
+          ![v, -v, 0, u, u, c] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 2 1)))) +
+      u * ![u, b, u, v, 0, -v] (Fin.succAbove 2 4) * ![u, u, c, -v, v, 0] (Fin.succAbove 2 (Fin.succAbove 4 3)) *
+            ![0, v, -v, a, u, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 2))) *
+          ![-v, 0, v, u, b, u] (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 2 1)))) *
+        ![v, -v, 0, u, u, c]
+          (Fin.succAbove 2 (Fin.succAbove 4 (Fin.succAbove 3 (Fin.succAbove 2 (Fin.succAbove 1 0))))) =
+    -(a * b * v ^ 2 * u * c * 12) + a * b * v ^ 2 * u ^ 2 * ⋯ - ⋯ + ⋯ - ⋯ + ⋯ + ⋯ - ⋯ - ⋯ + ⋯ + ⋯ + ⋯ + ⋯ + ⋯ - ⋯ - ⋯ -
+                                                  ⋯ +
+                                                ⋯ +
+                                              ⋯ +
+                                            ⋯ +
+                                          ⋯ +
+                                        ⋯ +
+                                      ⋯ +
+                                    ⋯ +
+                                  ⋯ +
+                                ⋯ -
+                              ⋯ +
+                            ⋯ +
+                          ⋯ +
+                        ⋯ +
+                      ⋯ +
+                    ⋯ -
+                  ⋯ +
+                ⋯ +
+              ⋯ +
+            ⋯ +
+          ⋯ -
+        ⋯ +
+      ⋯
+[exit 1]

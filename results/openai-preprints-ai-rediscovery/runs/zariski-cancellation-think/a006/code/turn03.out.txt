@@ -1,0 +1,56 @@
+Submitted.lean:392:47: error: unsolved goals
+R : Type u_1
+A : Type u_2
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : CommRing A
+inst✝¹ : IsDomain A
+inst✝ : UniqueFactorizationMonoid (Polynomial R)
+e : Polynomial A ≃+* Polynomial R
+p f : R
+hp : Prime p
+d : ℕ
+hs : e Polynomial.X = Polynomial.C (p ^ d) * Polynomial.X + Polynomial.C f
+H : Polynomial R →+* A := Polynomial.constantCoeff.comp e.symm.toRingHom
+i : R →+* A := H.comp Polynomial.C
+hnu : ¬IsUnit (i p)
+section_eq : ∀ (a : A), H (e (Polynomial.C a)) = a
+hH : H (e Polynomial.X) = 0
+lin : i p ^ d * H Polynomial.X = -i f
+r : R
+hr : i r = 0
+z : Polynomial A := e.symm (Polynomial.C r)
+hz : z.coeff 0 = 0
+q : Polynomial A
+hq : z = Polynomial.X * q
+he : Polynomial.C r = e Polynomial.X * e q
+hq0 : ¬e q = 0
+⊢ ¬(Polynomial.C p ^ d).coeff 0 = 0
+Submitted.lean:427:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:443:21: error: Type mismatch: After simplification, term
+  map_dvd H hb
+ has type
+  H (e (Polynomial.C (i p))) ∣ b
+but is expected to have type
+  i p ∣ b
+Submitted.lean:444:21: error: Type mismatch: After simplification, term
+  map_dvd H hc'
+ has type
+  H (e (Polynomial.C (i p))) ∣ c
+but is expected to have type
+  i p ∣ c
+Submitted.lean:393:16: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hs, hp.ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:393:40: warning: This simp argument is unused:
+  hp.ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hs, Polynomial.coeff_C_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,66 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+isCompact_univ_pi.{u_1, u_2} {ι : Type u_1} {X : ι → Type u_2} [(i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)} (h : ∀ (i : ι), IsCompact (s i)) : IsCompact (univ.pi s)
+isCompact_pi_infinite.{u_1, u_2} {ι : Type u_1} {X : ι → Type u_2} [(i : ι) → TopologicalSpace (X i)]
+  {s : (i : ι) → Set (X i)} : (∀ (i : ι), IsCompact (s i)) → IsCompact {x | ∀ (i : ι), x i ∈ s i}
+Set.mem_univ_pi.{u_1, u_2} {ι : Type u_1} {α : ι → Type u_2} {t : (i : ι) → Set (α i)} {f : (i : ι) → α i} :
+  f ∈ univ.pi t ↔ ∀ (i : ι), f i ∈ t i
+isClosed_iInter.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] {f : ι → Set X} (h : ∀ (i : ι), IsClosed (f i)) :
+  IsClosed (⋂ i, f i)
+Submitted.lean:281:7: error(lean.unknownIdentifier): Unknown identifier `isClosed_setOf_forall`
+Matrix.IsHermitian.ext.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] {A : Matrix n n α} :
+  (∀ (i j : n), star (A j i) = A i j) → A.IsHermitian
+Matrix.IsHermitian.apply.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] {A : Matrix n n α} (h : A.IsHermitian)
+  (i j : n) : star (A j i) = A i j
+Matrix.IsHermitian.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] (A : Matrix n n α) : Prop
+Matrix.conjTranspose_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [Star α] (M : Matrix m n α) (i : m)
+  (j : n) : Mᴴ j i = star (M i j)
+Matrix.sum_apply.{u_2, u_3, u_8, u_9} {m : Type u_2} {n : Type u_3} {α : Type u_8} {β : Type u_9} [AddCommMonoid α]
+  (i : m) (j : n) (s : Finset β) (g : β → Matrix m n α) : (∑ c ∈ s, g c) i j = ∑ c ∈ s, g c i j
+Matrix.one_apply.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] {i j : n} :
+  1 i j = if i = j then 1 else 0
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Finset.single_le_sum_of_canonicallyOrdered.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [Preorder M]
+  [CanonicallyOrderedAdd M] {f : ι → M} {s : Finset ι} {i : ι} (hi : i ∈ s) : f i ≤ ∑ j ∈ s, f j
+IsCompact.elim_finite_subfamily_closed.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v}
+  (hs : IsCompact s) (t : ι → Set X) (htc : ∀ (i : ι), IsClosed (t i)) (hst : Disjoint s (⋂ i, t i)) :
+  ∃ u, Disjoint s (⋂ i ∈ u, t i)
+Submitted.lean:291:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.iInter_nonempty`
+Submitted.lean:292:7: error(lean.unknownIdentifier): Unknown constant `IsClosedMap.prod_fst`
+isClosedMap_fst_of_compactSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace Y] : IsClosedMap Prod.fst
+Submitted.lean:294:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosed_projection`
+Rat.denseRange_cast.{u_1} {𝕜 : Type u_1} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜]
+  [OrderTopology 𝕜] [Archimedean 𝕜] : DenseRange Rat.cast
+DenseRange.piMap.{u_3, u_4, u_5} {ι : Type u_3} {X : ι → Type u_4} {Y : ι → Type u_5} [(i : ι) → TopologicalSpace (Y i)]
+  {f : (i : ι) → X i → Y i} (hf : ∀ (i : ι), DenseRange (f i)) : DenseRange (Pi.map f)
+Submitted.lean:304:8: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:313:2: error: Tactic `apply` failed: could not unify the conclusion of `@IsClosed.inter`
+  IsClosed (?s₁ ∩ ?s₂)
+with the goal
+  IsClosed {M | (∀ (i j : Fin n), M j i = M i j) ∧ ∀ (x : Fin n → ℝ), 0 ≤ ∑ i, x i * ∑ j, M i j * x j}
+
+Note: The full type of `@IsClosed.inter` is
+  ∀ {X : Type ?u.85} {s₁ s₂ : Set X} [inst : TopologicalSpace X], IsClosed s₁ → IsClosed s₂ → IsClosed (s₁ ∩ s₂)
+
+n : ℕ
+heq : {M | M.PosSemidef} = {M | (∀ (i j : Fin n), M j i = M i j) ∧ ∀ (x : Fin n → ℝ), 0 ≤ ∑ i, x i * ∑ j, M i j * x j}
+⊢ IsClosed {M | (∀ (i j : Fin n), M j i = M i j) ∧ ∀ (x : Fin n → ℝ), 0 ≤ ∑ i, x i * ∑ j, M i j * x j}
+[exit 1]

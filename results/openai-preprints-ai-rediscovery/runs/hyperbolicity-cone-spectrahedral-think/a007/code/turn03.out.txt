@@ -1,0 +1,103 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:356:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:403:24: error: Application type mismatch: The argument
+  le_max_right ?m.156 ?m.157
+has type
+  ?m.157 ≤ max ?m.156 ?m.157
+but is expected to have type
+  E ≤ E
+in the application
+  LE.le.trans (he a b) (le_max_right ?m.156 ?m.157)
+Submitted.lean:413:6: error: Tactic `apply` failed: could not unify the conclusion of `@Polynomial.natDegree_add_le_of_le`
+  (?p + ?q).natDegree ≤ max ?m ?n
+with the goal
+  (Polynomial.C (a i) + Polynomial.C (b i) * Polynomial.X).natDegree ≤ 1
+
+Note: The full type of `@Polynomial.natDegree_add_le_of_le` is
+  ∀ {R : Type ?u.109} {n m : ℕ} [inst : Semiring R] {p q : Polynomial R},
+    p.natDegree ≤ m → q.natDegree ≤ n → (p + q).natDegree ≤ max m n
+
+ι : Type
+p : MvPolynomial ι ℝ
+i : ι
+ep :
+  ∀ (a b : ι → ℂ) (z : ℂ),
+    Polynomial.eval z (tubeSlice p a b) = MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => a i + b i * z) p
+D : ℕ
+hd : ∀ (a b : ι → ℂ), (tubeSlice p a b).natDegree ≤ D
+a b : ι → ℂ
+⊢ (Polynomial.C (a i) + Polynomial.C (b i) * Polynomial.X).natDegree ≤ 1
+Submitted.lean:467:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:467:19: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:543:21: error: Type mismatch: After simplification, term
+  Continuous.add hp hq
+ has type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) v p) + fun v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) v q)
+but is expected to have type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun v =>
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) v p + MvPolynomial.eval₂ (algebraMap ℝ ℂ) v q
+Submitted.lean:545:4: error: Type mismatch: After simplification, term
+  Continuous.mul hp (continuous_apply i)
+ has type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) v p) * fun p => p i)
+but is expected to have type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun v =>
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) v p * v i
+Submitted.lean:576:10: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:610:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:616:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:617:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:647:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:616:6: warning: Unused tactic linter: `exact mem_connectedComponentIn.mpr heU` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:617:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:647:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

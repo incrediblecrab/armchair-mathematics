@@ -472,3 +472,149 @@ theorem netGraph_escape {E : Type*} [NormedAddCommGroup E]
     rw [min_eq_right (le_of_not_ge h)] at H
     rw [abs_of_nonpos (sub_nonpos.mpr ht')]
     linarith
+
+-- from e08/library/l00
+private noncomputable def routeBudget (d h : ℝ) : ℝ :=
+  if h ≤ d then h else 3*d - 2*d^2/h
+
+private theorem routeBudget_bounds {d h : ℝ} (hd : 0 ≤ d) (hh : 0 < h) :
+    0 ≤ routeBudget d h ∧ routeBudget d h ≤ 3*d := by
+  unfold routeBudget
+  split_ifs with H
+  · constructor <;> linarith
+  · have A : 2*d^2/h ≤ 2*d := by
+      apply (div_le_iff₀ hh).mpr
+      nlinarith [mul_nonneg hd (sub_nonneg.mpr (le_of_not_ge H))]
+    have B : 0 ≤ 2*d^2/h := by positivity
+    constructor <;> linarith
+
+private theorem routeBudget_step {d h : ℝ} (hd : 0 ≤ d) (hh : 0 < h) :
+    min h (d^2/h) ≤ routeBudget d (2*h) - routeBudget d h := by
+  by_cases H : 2*h ≤ d
+  · have H' : h ≤ d := by linarith
+    simp only [routeBudget, if_pos H, if_pos H']
+    linarith [min_le_left h (d^2/h)]
+  by_cases K : h ≤ d
+  · simp only [routeBudget, if_neg H, if_pos K]
+    apply (min_le_left h _).trans
+    have Q := mul_nonneg (sub_nonneg.mpr K) (sub_nonneg.mpr (le_of_not_ge H))
+    field_simp [ne_of_gt hh]
+    nlinarith
+  · simp only [routeBudget, if_neg H, if_neg K]
+    apply (min_le_right h _).trans
+    apply le_of_eq
+    field_simp [ne_of_gt hh]
+    <;> ring
+
+theorem route_dyadic_scalar_glue {X : Type*} [PseudoMetricSpace X]
+    (n : ℕ) (h : ℕ → ℝ) (hh : ∀ i, 0 < h i)
+    (step : ∀ i, h (i+1) = 2*h i)
+    (G : ℕ → X → ℝ)
+    (osc : ∀ i < n, ∀ x y, |G i x - G i y| ≤ h i)
+    (smooth : ∀ i < n, ∀ x y, |G i x - G i y| ≤ (dist x y)^2 / h i) :
+    ∀ x y, |(∑ i ∈ Finset.range n, G i x) - (∑ i ∈ Finset.range n, G i y)|
+      ≤ 3*dist x y := by
+  intro x y
+  let d := dist x y
+  have hd : 0 ≤ d := dist_nonneg
+  have aux (m : ℕ) (hm : m ≤ n) :
+      |(∑ i ∈ Finset.range m, G i x) - (∑ i ∈ Finset.range m, G i y)| ≤
+        routeBudget d (h m) - routeBudget d (h 0) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      have hm' : m < n := by omega
+      have A := ih hm'.le
+      have B := (le_min (osc m hm' x y) (smooth m hm' x y)).trans
+        (routeBudget_step hd (hh m))
+      rw [← step] at B
+      rw [Finset.sum_range_succ, Finset.sum_range_succ]
+      rw [show (∑ i ∈ Finset.range m, G i x) + G m x -
+              ((∑ i ∈ Finset.range m, G i y) + G m y) =
+            ((∑ i ∈ Finset.range m, G i x) - (∑ i ∈ Finset.range m, G i y)) +
+              (G m x - G m y) by ring]
+      exact (abs_add_le ..).trans (by linarith only [A, B])
+  have A := aux n le_rfl
+  have B := (routeBudget_bounds hd (hh n)).2
+  have C := (routeBudget_bounds hd (hh 0)).1
+  change _ ≤ 3*d
+  linarith only [A, B, C]
+
+-- from e08/library/l01
+theorem route_select_signs {I : Type*} (A : Finset I) (w : I → ℝ)
+    (hw : ∀ j ∈ A, 0 ≤ w j) (v : ℕ → I → ℝ) (level : I → ℕ)
+    (n : ℕ) (hn : ∀ j ∈ A, level j < n) :
+    ∃ s : ℕ → ℝ, (∀ i, |s i| = 1) ∧
+      (∑ j ∈ A, w j * |v (level j) j|) ≤
+        ∑ j ∈ A, w j * |∑ i ∈ Finset.range n, s i * v i j| := by
+  classical
+  have two (x y : ℝ) : 2 * |x| ≤ |x+y| + |x-y| := by
+    calc
+      2 * |x| = |(x+y)+(x-y)| := by
+        rw [show (x+y)+(x-y) = 2*x by ring, abs_mul]
+        norm_num
+      _ ≤ _ := abs_add_le ..
+  let gain (m : ℕ) (j : I) (z : ℝ) :=
+    if level j < m then |z| - |v (level j) j| else 0
+  have pair (m : ℕ) (j : I) (z : ℝ) :
+      2 * gain m j z ≤ gain (m+1) j (z+v m j) + gain (m+1) j (z-v m j) := by
+    by_cases h : level j < m
+    · have h' : level j < m+1 := by omega
+      simp only [gain, if_pos h, if_pos h']
+      linarith only [two z (v m j)]
+    by_cases he : level j = m
+    · simp [gain, he]
+      have T := two (v m j) z
+      rw [add_comm (v m j) z, abs_sub_comm (v m j) z] at T
+      linarith only [T]
+    · have h' : ¬level j < m+1 := by omega
+      simp [gain, h, h']
+  let vec (m : ℕ) (s : ℕ → ℝ) (j : I) := ∑ i ∈ Finset.range m, s i * v i j
+  let score (m : ℕ) (u : I → ℝ) := ∑ j ∈ A, w j * gain m j (u j)
+  have pick (m : ℕ) : ∃ s : ℕ → ℝ, (∀ i, |s i| = 1) ∧ 0 ≤ score m (vec m s) := by
+    induction m with
+    | zero => exact ⟨fun _ => 1, by simp, by simp [score, gain]⟩
+    | succ m ih =>
+      obtain ⟨s, hs, hscore⟩ := ih
+      let u := vec m s
+      have total : 2 * score m u ≤
+          score (m+1) (fun j => u j + v m j) + score (m+1) (fun j => u j - v m j) := by
+        unfold score
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+        apply Finset.sum_le_sum
+        intro j hj
+        have J := mul_nonneg (le_refl (0 : ℝ)) (hw j hj)
+        clear J
+        have J := mul_le_mul_of_nonneg_left (pair m j (u j)) (hw j hj)
+        linarith only [J]
+      have upd (t : ℝ) (ht : |t| = 1)
+          (H : 0 ≤ score (m+1) (fun j => u j + t * v m j)) :
+          ∃ s' : ℕ → ℝ, (∀ i, |s' i| = 1) ∧ 0 ≤ score (m+1) (vec (m+1) s') := by
+        let s' (i : ℕ) := if i = m then t else s i
+        refine ⟨s', fun i => by by_cases h : i = m <;> simp [s', h, ht, hs], ?_⟩
+        have eqv : vec (m+1) s' = fun j => u j + t * v m j := by
+          funext j
+          simp only [vec, Finset.sum_range_succ, s', if_pos rfl]
+          apply congrArg (· + t * v m j)
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp [ne_of_lt (Finset.mem_range.mp hi)]
+        rwa [eqv]
+      change 0 ≤ score m u at hscore
+      by_cases hp : 0 ≤ score (m+1) (fun j => u j + v m j)
+      · apply upd 1 (by norm_num)
+        simpa using hp
+      · apply upd (-1) (by norm_num)
+        simp only [neg_one_mul, ← sub_eq_add_neg]
+        linarith only [hp, total, hscore]
+  obtain ⟨s, hs, H⟩ := pick n
+  refine ⟨s, hs, ?_⟩
+  have eqs : score n (vec n s) =
+      (∑ j ∈ A, w j * |vec n s j|) - ∑ j ∈ A, w j * |v (level j) j| := by
+    unfold score
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    simp [gain, hn j hj, mul_sub]
+  rw [eqs] at H
+  exact sub_nonneg.mp H

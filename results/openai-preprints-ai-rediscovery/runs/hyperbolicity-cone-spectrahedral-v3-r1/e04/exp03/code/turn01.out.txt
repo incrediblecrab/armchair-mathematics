@@ -1,0 +1,43 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.exists_mulVec_eq_zero_iff.{u_1, u_4} {n : Type u_1} [Fintype n] {A : Type u_4} [CommRing A] [IsDomain A]
+  {M : Matrix n n A} [DecidableEq n] : (∃ v, v ≠ 0 ∧ M.mulVec v = 0) ↔ M.det = 0
+Matrix.mulVec_injective_iff_isUnit.{u, u_3} {m : Type u} [DecidableEq m] {K : Type u_3} [Field K] [Fintype m]
+  {A : Matrix m m K} : Function.Injective A.mulVec ↔ IsUnit A
+Matrix.PosSemidef.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] (M : Matrix n n R) :
+  Prop
+Submitted.lean:289:7: error(lean.unknownIdentifier): Unknown constant `Matrix.posSemidef_iff_eq_transpose_mul_self`
+Submitted.lean:290:7: error(lean.unknownIdentifier): Unknown constant `Matrix.posSemidef_iff_eq_conjTranspose_mul_self`
+Matrix.PosSemidef.dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM : M.PosSemidef) (x : n → R) : 0 ≤ star x ⬝ᵥ M.mulVec x
+IsLocalization.exist_integer_multiples.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2}
+  [CommSemiring S] [Algebra R S] [IsLocalization M S] {ι : Type u_3} (s : Finset ι) (f : ι → S) :
+  ∃ b, ∀ i ∈ s, IsLocalization.IsInteger R (↑b • f i)
+IsLocalization.surj.{u_1, u_2} {R : Type u_1} [CommSemiring R] (M : Submonoid R) {S : Type u_2} [CommSemiring S]
+  [Algebra R S] [IsLocalization M S] (z : S) : ∃ x, z * (algebraMap R S) ↑x.2 = (algebraMap R S) x.1
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (MvPolynomial.pderiv i) (MvPolynomial.X j) = Pi.single i 1 j
+MvPolynomial.pderiv_C.{u, v} {R : Type u} {σ : Type v} {a : R} [CommSemiring R] {i : σ} :
+  (MvPolynomial.pderiv i) (MvPolynomial.C a) = 0
+MvPolynomial.funext.{u_1, u_2} {R : Type u_1} [CommRing R] [IsDomain R] [Infinite R] {σ : Type u_2}
+  {p q : MvPolynomial σ R} (h : ∀ (x : σ → R), (MvPolynomial.eval x) p = (MvPolynomial.eval x) q) : p = q
+Polynomial.eval₂_at_apply.{u, u_1} {R : Type u} [Semiring R] {p : Polynomial R} {S : Type u_1} [Semiring S]
+  (f : R →+* S) (r : R) : Polynomial.eval₂ f (f r) p = f (Polynomial.eval r p)
+[exit 1]

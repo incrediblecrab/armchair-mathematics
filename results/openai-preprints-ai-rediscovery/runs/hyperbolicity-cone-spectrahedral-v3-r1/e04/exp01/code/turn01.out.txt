@@ -1,0 +1,63 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:295:46: error: unsolved goals
+case e'_8
+a b c n q : ℝ
+ha : 0 < a
+hs :
+  ∀ (t u v : ℝ),
+    0 ≤ t → a * u + b * v ≤ 2 * t → t ^ 2 - (a * u + b * v) * t + c * u * v = 0 → 0 ≤ t * n - u * (a * n) - v * q
+near : ∀ {f : ℝ → ℝ}, Continuous f → 0 < f 0 → ∀ᶠ (s : ℝ) in 𝓝 0, 0 < f s
+F : ℝ → ℝ := fun s => s * ((a * b - c) * n - a * q) + s ^ 2 * (c * q)
+hm : IsLocalMin F 0
+⊢ (fun s => s * ((a * b - c) * n - a * q) + s ^ 2 * (c * q)) =
+    (fun y => y * ((a * b - c) * n - a * q)) + fun y => y ^ 2 * (c * q)
+Submitted.lean:297:73: warning: This simp argument is unused:
+  id_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.PosSemidef.dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM : M.PosSemidef) (x : n → R) : 0 ≤ star x ⬝ᵥ M *ᵥ x
+Matrix.PosSemidef.conjTranspose_mul_mul_same.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R]
+  [PartialOrder R] [StarRing R] [Fintype n] {A : Matrix n n R} (hA : A.PosSemidef) (B : Matrix n m R) :
+  (Bᴴ * A * B).PosSemidef
+Matrix.PosSemidef.mul_mul_conjTranspose_same.{u_1, u_2, u_3} {m : Type u_1} {n : Type u_2} {R : Type u_3} [Ring R]
+  [PartialOrder R] [StarRing R] [Fintype n] {A : Matrix n n R} (hA : A.PosSemidef) (B : Matrix m n R) :
+  (B * A * Bᴴ).PosSemidef
+Matrix.dotProduct_mulVec.{u_2, u_3, u_5} {m : Type u_2} {n : Type u_3} {R : Type u_5} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A *ᵥ w = v ᵥ* A ⬝ᵥ w
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown constant `Matrix.dotProduct_mulVec_zero_iff`
+Matrix.ext_of_mulVec_single.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonAssocSemiring α]
+  [DecidableEq n] [Fintype n] {M N : Matrix m n α} (h : ∀ (i : n), M *ᵥ Pi.single i 1 = N *ᵥ Pi.single i 1) : M = N
+Matrix.trace_sum.{u_1, u_3, u_6} {ι : Type u_1} {n : Type u_3} {R : Type u_6} [Fintype n] [AddCommMonoid R]
+  (s : Finset ι) (f : ι → Matrix n n R) : (∑ i ∈ s, f i).trace = ∑ i ∈ s, (f i).trace
+Matrix.IsHermitian.eigenvalues.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : n → ℝ
+Matrix.PosSemidef.eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.PosSemidef) (i : n) : 0 ≤ ⋯.eigenvalues i
+MvPolynomial.eval₂_eq.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (g : R →+* S₁) (X : σ → S₁) (f : MvPolynomial σ R) :
+  MvPolynomial.eval₂ g X f = ∑ d ∈ f.support, g (f.coeff d) * ∏ i ∈ d.support, X i ^ d i
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+MvPolynomial.degreeOf_le_iff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {n : σ} {f : MvPolynomial σ R}
+  {d : ℕ} : MvPolynomial.degreeOf n f ≤ d ↔ ∀ m ∈ f.support, m n ≤ d
+Finsupp.prod_subtypeDomain_index.{u_1, u_5, u_6} {α : Type u_1} {M : Type u_5} {N : Type u_6} [Zero M] {p : α → Prop}
+  [CommMonoid N] {v : α →₀ M} {h : α → M → N} (hp : ∀ x ∈ v.support, p x) :
+  ((Finsupp.subtypeDomain p v).prod fun a b => h (↑a) b) = v.prod h
+[exit 1]

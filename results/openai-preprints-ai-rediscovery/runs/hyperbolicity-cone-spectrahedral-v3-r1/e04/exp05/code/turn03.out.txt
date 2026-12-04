@@ -1,0 +1,116 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:283:45: error: unsolved goals
+case inl.inl
+n : Type
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+x k : ℝ
+M : Mat n
+h : M * M = k • 1
+i j : n
+⊢ ((if i = j then k else 0) + if i = j then x * x else 0) = if i = j then k + x * x else 0
+
+case inr.inr
+n : Type
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+x k : ℝ
+M : Mat n
+h : M * M = k • 1
+i j : n
+⊢ ((if i = j then k else 0) + if i = j then x * x else 0) = if i = j then k + x * x else 0
+Submitted.lean:287:36: warning: This simp argument is unused:
+  neg_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, Matrix.neg_mul, Matrix.mul_neg,
+    smul_smul, h, add_neg_cancel, neg_add_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:288:4: warning: This simp argument is unused:
+  neg_add_cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, Matrix.neg_mul, Matrix.mul_neg,
+    neg_neg, smul_smul, h, add_neg_cancel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:47: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.one_apply, Matrix.fromBlocks, add_comm, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:315:8: warning: This simp argument is unused:
+  Matrix.smul_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_smul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:315:25: warning: This simp argument is unused:
+  Matrix.mul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.smul_mul, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:328:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?b + (?b - ?c)
+in the target expression
+  (u + v + w + q) • ((u + v + w + q) • 1 + G u v w q) -
+      ((u + v + w + q) • G u v w q + (u * u + (v * v + (w * w + q * q))) • 1) =
+    (2 * a u v w q) • 1
+
+u v w q : ℝ
+⊢ (u + v + w + q) • ((u + v + w + q) • 1 + G u v w q) -
+      ((u + v + w + q) • G u v w q + (u * u + (v * v + (w * w + q * q))) • 1) =
+    (2 * a u v w q) • 1
+Submitted.lean:327:53: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C, adjC, Matrix.add_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul,
+    Matrix.mul_one, G_square]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.det_fromBlocks₂₂.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α) (B : Matrix m n α) (C : Matrix n m α)
+  (D : Matrix n n α) [Invertible D] : (Matrix.fromBlocks A B C D).det = D.det * (A - B * ⅟D * C).det
+Matrix.PosDef.fromBlocks₂₂.{u_1, u_2, u_4} {m : Type u_1} {n : Type u_2} {R' : Type u_4} [CommRing R'] [PartialOrder R']
+  [StarRing R'] [Fintype n] [StarOrderedRing R'] [DecidableEq n] (A : Matrix m m R') (B : Matrix m n R')
+  {D : Matrix n n R'} (hD : D.PosDef) [Invertible D] :
+  (Matrix.fromBlocks A B B.conjTranspose D).PosSemidef ↔ (A - B * D⁻¹ * B.conjTranspose).PosSemidef
+Submitted.lean:349:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.fromBlocks₂₂`
+Matrix.IsHermitian.eigenvalues.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : n → ℝ
+Matrix.IsHermitian.charpoly_eq.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) : A.charpoly = ∏ i, (Polynomial.X - Polynomial.C ↑(hA.eigenvalues i))
+Matrix.IsHermitian.posSemidef_iff_eigenvalues_nonneg.{u_2, u_3} {n : Type u_2} {𝕜 : Type u_3} [Fintype n] [RCLike 𝕜]
+  {A : Matrix n n 𝕜} [DecidableEq n] (hA : A.IsHermitian) : A.PosSemidef ↔ 0 ≤ hA.eigenvalues
+Matrix.nonsing_inv_mul.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α] (A : Matrix n n α)
+  (h : IsUnit A.det) : A⁻¹ * A = 1
+Matrix.inv_mul_cancel_left_of_invertible.{u, u', v} {m : Type u} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n]
+  [CommRing α] (A : Matrix n n α) (B : Matrix n m α) [Invertible A] : A⁻¹ * (A * B) = B
+Matrix.det_fromBlocks_zero₂₁.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (A : Matrix m m R) (B : Matrix m n R) (D : Matrix n n R) :
+  (Matrix.fromBlocks A B 0 D).det = A.det * D.det
+Matrix.PosDef.isUnit.{u_2, u_5} {n : Type u_2} [Fintype n] {K : Type u_5} [Field K] [PartialOrder K] [StarRing K]
+  [DecidableEq n] {M : Matrix n n K} (hM : M.PosDef) : IsUnit M
+Matrix.isUnit_iff_isUnit_det.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  (A : Matrix n n α) : IsUnit A ↔ IsUnit A.det
+[exit 1]

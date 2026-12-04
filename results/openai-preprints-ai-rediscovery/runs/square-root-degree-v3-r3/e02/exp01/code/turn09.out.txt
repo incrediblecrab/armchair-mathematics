@@ -1,0 +1,335 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:198:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case false.false.left
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 16 ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 16 + 2 * (6 * a - 2 * c + 6 * e) + 2 * (a + b + c + d + e)
+t : 3 * (16 - 2 * (a + b + c + d + e)) + 2 * (6 * a - 2 * c + 6 * e) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 48
+a✝ : 2 < 2 * hlLevel f 1 + (2 * hlLevel f 0 + 2 * hlLevel f 2)
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case false.false.right
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 16 ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 16 + 2 * (6 * a - 2 * c + 6 * e) + 2 * (a + b + c + d + e)
+t : 3 * (16 - 2 * (a + b + c + d + e)) + 2 * (6 * a - 2 * c + 6 * e) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 48
+a✝ : 6 < 2 * hlLevel f 1 + (3 * (2 * hlLevel f 0) - 2 * hlLevel f 2)
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case false.true.left
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (6 * a - 2 * c + 6 * e) + (2 * (a + b + c + d + e) - 16) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 16
+t : -(2 * (6 * a - 2 * c + 6 * e)) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 48 + 3 * (16 - 2 * (a + b + c + d + e))
+a✝ : 2 < 2 * hlLevel f 1 + (-(2 * hlLevel f 2) + -(2 * hlLevel f 0))
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case false.true.right
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (6 * a - 2 * c + 6 * e) + (2 * (a + b + c + d + e) - 16) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 16
+t : -(2 * (6 * a - 2 * c + 6 * e)) ≤ 2 * (4 * a + 2 * b - 2 * d - 4 * e) + 48 + 3 * (16 - 2 * (a + b + c + d + e))
+a✝ : 6 < 2 * hlLevel f 1 + (2 * hlLevel f 2 - 3 * (2 * hlLevel f 0))
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case true.false.left
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (16 - 2 * (a + b + c + d + e) + -(2 * (6 * a - 2 * c + 6 * e))) ≤ 16
+t : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (3 * (16 - 2 * (a + b + c + d + e)) + 2 * (6 * a - 2 * c + 6 * e)) ≤ 48
+a✝ : 2 * hlLevel f 1 + 2 < 2 * hlLevel f 0 + 2 * hlLevel f 2
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case true.false.right
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (16 - 2 * (a + b + c + d + e) + -(2 * (6 * a - 2 * c + 6 * e))) ≤ 16
+t : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (3 * (16 - 2 * (a + b + c + d + e)) + 2 * (6 * a - 2 * c + 6 * e)) ≤ 48
+a✝ : 2 * hlLevel f 1 + 6 + 2 * hlLevel f 2 < 3 * (2 * hlLevel f 0)
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case true.true.left
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (2 * (6 * a - 2 * c + 6 * e) + (2 * (a + b + c + d + e) - 16)) ≤ 16
+t : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (-(2 * (6 * a - 2 * c + 6 * e)) + -(3 * (16 - 2 * (a + b + c + d + e)))) ≤ 48
+a✝ : 2 * hlLevel f 1 + 2 + 2 * hlLevel f 0 < -(2 * hlLevel f 2)
+⊢ False
+failed
+Submitted.lean:282:39: error: linarith failed to find a contradiction
+case true.true.right
+f : Cube (Fin 4) → ℝ
+hf : IsBoolean f
+h3 : hlLevel f 3 = 0
+h4 : hlLevel f 4 = 0
+a : ℤ
+a₀ : 0 ≤ a
+b : ℤ
+b₀ : 0 ≤ b
+c : ℤ
+c₀ : 0 ≤ c
+d : ℤ
+d₀ : 0 ≤ d
+e : ℤ
+e₀ : 0 ≤ e
+a₁ : a ≤ 1
+b₁ : b ≤ 4
+c₁ : c ≤ 6
+d₁ : d ≤ 4
+e₁ : e ≤ 1
+ra : hlLayerRaw f 0 = 1 - 2 * ↑a
+rb : hlLayerRaw f 1 = 4 - 2 * ↑b
+rc : hlLayerRaw f 2 = 6 - 2 * ↑c
+rd : hlLayerRaw f 3 = 4 - 2 * ↑d
+re : hlLayerRaw f 4 = 1 - 2 * ↑e
+m0 : 16 * hlLevel f 0 = 1 - 2 * ↑a + (4 - 2 * ↑b) + (6 - 2 * ↑c) + (4 - 2 * ↑d) + (1 - 2 * ↑e)
+m1 : 16 * hlLevel f 1 = 4 * (1 - 2 * ↑a) + 2 * (4 - 2 * ↑b) - 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m2 : 16 * hlLevel f 2 = 6 * (1 - 2 * ↑a) - 2 * (6 - 2 * ↑c) + 6 * (1 - 2 * ↑e)
+m3 : 16 * 0 = 4 * (1 - 2 * ↑a) - 2 * (4 - 2 * ↑b) + 2 * (4 - 2 * ↑d) - 4 * (1 - 2 * ↑e)
+m4 : 16 * 0 = 1 - 2 * ↑a - (4 - 2 * ↑b) + (6 - 2 * ↑c) - (4 - 2 * ↑d) + (1 - 2 * ↑e)
+q3 : 4 * a - 2 * b + 2 * d - 4 * e = 0
+q4 : a - b + c - d + e = 0
+s : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (2 * (6 * a - 2 * c + 6 * e) + (2 * (a + b + c + d + e) - 16)) ≤ 16
+t : 2 * (4 * a + 2 * b - 2 * d - 4 * e) + (-(2 * (6 * a - 2 * c + 6 * e)) + -(3 * (16 - 2 * (a + b + c + d + e)))) ≤ 48
+a✝ : 2 * hlLevel f 1 + 6 + 3 * (2 * hlLevel f 0) < 2 * hlLevel f 2
+⊢ False
+failed
+[exit 1]

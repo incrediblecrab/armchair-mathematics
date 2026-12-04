@@ -1,0 +1,63 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:197:9: error: unsolved goals
+case zero
+h : ℕ
+⊢ 1 + (h + 1) = 1 + h + 1
+Submitted.lean:203:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  b - c - d + e ≥ 0
+  2*b - 2*c - d + e ≥ 0
+  a ≥ 0
+  a - c - d + e ≤ -1
+  a + 2*b - 2*c - d + e ≥ 0
+where
+ a := ↑((h + 1).choose (t + 1 + 1))
+ b := ↑(ball h (t + 1 + 1))
+ c := ↑(h.choose (t + 1 + 1))
+ d := ↑(h.succ.choose (t + 1).succ)
+ e := ↑(h.choose (t + 1).succ)
+Submitted.lean:264:75: error: unsolved goals
+A : Type
+S : Finset A
+h : A → ℕ
+H t Z : ℕ
+hZ : ∑ i ∈ S, 2 ^ h i ≤ Z
+⊢ 2 ^ H * (S.card * (ball H t + 2)) + ∑ x ∈ S, ball H t * 2 ^ h x =
+    S.card * (2 ^ H * (ball H t + 2)) + ball H t * ∑ i ∈ S, 2 ^ h i
+[exit 1]

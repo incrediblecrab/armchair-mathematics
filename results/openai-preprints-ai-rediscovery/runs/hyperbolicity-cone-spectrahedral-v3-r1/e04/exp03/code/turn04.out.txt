@@ -1,0 +1,56 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:4: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  @Eq (n → R) (K.map ⇑D *ᵥ v + K *ᵥ fun j => D (v j)) fun j => 0
+but is expected to have type
+  @Eq (n → R) (K.map ⇑D *ᵥ v + K *ᵥ fun j => D (v j)) 0
+Matrix.transpose_mul.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [AddCommMonoid α]
+  [CommMagma α] [Fintype n] (M : Matrix m n α) (N : Matrix n l α) : (M * N)ᵀ = Nᵀ * Mᵀ
+Matrix.transpose_map.{v, w, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} {β : Type w} {f : α → β}
+  {M : Matrix m n α} : Mᵀ.map f = (M.map f)ᵀ
+Matrix.IsSymm.smul.{u_1, u_3, u_5} {α : Type u_1} {n : Type u_3} {R : Type u_5} [SMul R α] {A : Matrix n n α}
+  (h : A.IsSymm) (k : R) : (k • A).IsSymm
+Matrix.IsSymm.sub.{u_1, u_3} {α : Type u_1} {n : Type u_3} {A B : Matrix n n α} [Sub α] (hA : A.IsSymm)
+  (hB : B.IsSymm) : (A - B).IsSymm
+Matrix.IsSymm.add.{u_1, u_3} {α : Type u_1} {n : Type u_3} {A B : Matrix n n α} [Add α] (hA : A.IsSymm)
+  (hB : B.IsSymm) : (A + B).IsSymm
+Submitted.lean:338:7: error(lean.unknownIdentifier): Unknown constant `Matrix.IsSymm.sum`
+Matrix.mulVec_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype m]
+  (A : Matrix m n α) (x : m → α) : Aᵀ *ᵥ x = x ᵥ* A
+Matrix.map_apply.{v, w, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} {β : Type w} {M : Matrix m n α} {f : α → β}
+  {i : m} {j : n} : M.map f i j = f (M i j)
+RingHom.mapMatrix_apply.{u_2, u_8, u_9} {m : Type u_2} {α : Type u_8} {β : Type u_9} [Fintype m] [DecidableEq m]
+  [NonAssocSemiring α] [NonAssocSemiring β] (f : α →+* β) (M : Matrix m m α) : f.mapMatrix M = M.map ⇑f
+Submitted.lean:342:7: error(lean.unknownIdentifier): Unknown constant `RingHom.mapMatrix_mul`
+Matrix.conjTranspose_eq_transpose_of_trivial.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [Star α]
+  [TrivialStar α] (A : Matrix m n α) : Aᴴ = Aᵀ
+MvPolynomial.C_apply.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} [CommSemiring R] :
+  MvPolynomial.C a = (MvPolynomial.monomial 0) a
+MvPolynomial.eval₂Hom_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (r : R) : (MvPolynomial.eval₂Hom f g) (MvPolynomial.C r) = f r
+MvPolynomial.eval_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {f : σ → R} (a : R) :
+  (MvPolynomial.eval f) (MvPolynomial.C a) = a
+MvPolynomial.pderiv_X_self.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  (MvPolynomial.pderiv i) (MvPolynomial.X i) = 1
+Submitted.lean:348:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.exists_eq_transpose_mul_self`
+Submitted.lean:352:2: error: Type mismatch: After simplification, term
+  CStarAlgebra.nonneg_iff_eq_star_mul_self.mp (nonneg_iff_posSemidef.mpr h)
+ has type
+  ∃ b, A = star b * b
+but is expected to have type
+  ∃ T, A = Tᵀ * T
+[exit 1]

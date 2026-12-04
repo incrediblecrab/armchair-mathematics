@@ -1,0 +1,68 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:300:27: error(lean.unknownIdentifier): Unknown constant `Matrix.smul_mulVec_assoc`
+Submitted.lean:305:2: error: Tactic `apply` failed: could not unify the conclusion of `exists_mulVec_eq_zero_iff.mpr`
+  ∃ v, v ≠ 0 ∧ ?m.137 *ᵥ v = 0
+with the goal
+  (B + c • Z).det = 0
+
+Note: The full type of `exists_mulVec_eq_zero_iff.mpr` is
+  det ?m.137 = 0 → ∃ v, v ≠ 0 ∧ ?m.137 *ᵥ v = 0
+
+R n : Type
+inst✝³ : CommRing R
+inst✝² : IsDomain R
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+a b c : R
+B Z : Matrix n n R
+ha : a ≠ 0
+hd : (a • B - b • Z).det = 0
+hi : (B + c • Z).det ≠ 0
+v : n → R
+hv : v ≠ 0
+he : (a • B - b • Z) *ᵥ v = 0
+hz : Z *ᵥ v = 0
+hb : B *ᵥ v = 0
+⊢ (B + c • Z).det = 0
+Matrix.dotProduct_mulVec.{u_2, u_3, u_5} {m : Type u_2} {n : Type u_3} {R : Type u_5} [Fintype n] [Fintype m]
+  [NonUnitalSemiring R] (v : m → R) (A : Matrix m n R) (w : n → R) : v ⬝ᵥ A *ᵥ w = v ᵥ* A ⬝ᵥ w
+Matrix.vecMul_transpose.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalCommSemiring α] [Fintype n]
+  (A : Matrix m n α) (x : n → α) : x ᵥ* Aᵀ = A *ᵥ x
+Matrix.mulVec_mulVec.{v, u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {o : Type u_4} {α : Type v} [NonUnitalSemiring α]
+  [Fintype n] [Fintype o] (v : o → α) (M : Matrix m n α) (N : Matrix n o α) : M *ᵥ N *ᵥ v = (M * N) *ᵥ v
+Submitted.lean:311:7: error(lean.unknownIdentifier): Unknown constant `Matrix.smul_mulVec_assoc`
+dotProduct_smul.{v, u_2, u_5} {m : Type u_2} {R : Type u_5} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α]
+  [DistribSMul R α] [SMulCommClass R α α] (x : R) (v w : m → α) : v ⬝ᵥ x • w = x • (v ⬝ᵥ w)
+dotProduct_sum.{v, u_2, u_7} {m : Type u_2} {α : Type v} [Fintype m] [NonUnitalNonAssocSemiring α] {ι : Type u_7}
+  (u : m → α) (s : Finset ι) (v : ι → m → α) : u ⬝ᵥ ∑ i ∈ s, v i = ∑ i ∈ s, u ⬝ᵥ v i
+Submitted.lean:314:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_dotProduct`
+Matrix.sum_mulVec.{u_2, u_3, u_8, u_11} {m : Type u_2} {n : Type u_3} {α : Type u_8} {ι : Type u_11}
+  [NonUnitalNonAssocSemiring α] [Fintype n] (s : Finset ι) (x : ι → Matrix m n α) (y : n → α) :
+  (∑ i ∈ s, x i) *ᵥ y = ∑ i ∈ s, x i *ᵥ y
+Submitted.lean:316:7: error(lean.unknownIdentifier): Unknown constant `Matrix.map_mulVec`
+RingHom.map_det.{v, w, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] {S : Type w}
+  [CommRing S] (f : R →+* S) (M : Matrix n n R) : f M.det = (f.mapMatrix M).det
+Matrix.det_smul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (A : Matrix n n R)
+  (c : R) : (c • A).det = c ^ Fintype.card n * A.det
+Submitted.lean:319:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.sqrt`
+CFC.sqrt_mul_sqrt_self.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A]
+  [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A]
+  [T2Space A] (a : A) (ha : 0 ≤ a := by cfc_tac) : CFC.sqrt a * CFC.sqrt a = a
+Matrix.PosSemidef.isHermitian.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  {M : Matrix n n R} (hM : M.PosSemidef) : M.IsHermitian
+Submitted.lean:323:54: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]

@@ -1,0 +1,93 @@
+Submitted.lean:71:34: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:78:16: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:71:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:71:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@feedback_diagonal_expansion : ∀ {ι : Type u_1} [inst : Fintype ι] (f : Cube ι → Real) (z : Real),
+  @Eq Real
+    (@average (Cube ι)
+      (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst fun a => Bool.fintype)
+      fun x =>
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (f x)
+        (∏ i,
+          @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+            (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (sign (x i)) z)
+            (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))))
+    (∑ s,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@fourierCoeff ι inst f s)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) z
+          (@Finset.card ι s)))
+Submitted.lean:130:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:131:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:141:38: error: failed to synthesize
+  Subsingleton Real
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:141:38: error: failed to synthesize
+  Subsingleton (Finset (Cube ι))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ι : Type
+inst✝ : Fintype ι
+f : Cube ι → Real
+z : Real
+h :
+  @Eq Real
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@Inv.inv Real Real.instInv
+        (@Nat.cast Real Real.instNatCast
+          (@Fintype.card (Cube ι)
+            (@Pi.instFintype ι (fun a => Bool) (fun a b => Classical.propDecidable (@Eq ι a b)) inst✝ fun a =>
+              Bool.fintype))))
+      (∑ x,
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (f x)
+          (∏ i,
+            @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (sign (x i)) z)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+    (∑ s,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@fourierCoeff ι inst✝ f s)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) z
+          (@Finset.card ι s)))
+⊢ @Eq Real
+    (@HMul.hMul Real Real Real (@instHMul Real Real.instMul)
+      (@Inv.inv Real Real.instInv
+        (sorryAx (Unit → Real) true
+          (@Function.const Unit Lean.Name Unit.unit
+            `Submitted.130.5.130.26.5.26._sorry._@.Submitted.2021293395._hygCtx._hyg.31)))
+      (∑
+        x ∈
+          sorryAx (Unit → Finset (Cube ι)) true
+            (@Function.const Unit Lean.Name Unit.unit
+              `Submitted.131.9.131.19.9.19._sorry._@.Submitted.2021293395._hygCtx._hyg.40),
+        @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (f x)
+          (∏ i,
+            @HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd)
+              (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) (sign (x i)) z)
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne)))))
+    (∑ s,
+      @HMul.hMul Real Real Real (@instHMul Real Real.instMul) (@fourierCoeff ι inst✝ f s)
+        (@HPow.hPow Real Nat Real (@instHPow Real Nat (@NPow.toPow Real (@Monoid.toNPow Real Real.instMonoid))) z
+          (@Finset.card ι s)))
+[exit 1]

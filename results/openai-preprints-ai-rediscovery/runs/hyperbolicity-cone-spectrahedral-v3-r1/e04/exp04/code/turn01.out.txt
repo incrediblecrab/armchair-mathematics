@@ -1,0 +1,44 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Matrix.PosSemidef.kronecker.{u_1, u_2, u_3} {𝕜 : Type u_1} {m : Type u_2} {n : Type u_3} [RCLike 𝕜] {x : Matrix n n 𝕜}
+  {y : Matrix m m 𝕜} (hx : x.PosSemidef) (hy : y.PosSemidef) :
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) x y).PosSemidef
+Matrix.PosSemidef.add.{u_1, u_3} {m : Type u_1} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
+  {A B : Matrix m m R} (hA : A.PosSemidef) (hB : B.PosSemidef) : (A + B).PosSemidef
+Matrix.posSemidef_iff_dotProduct_mulVec.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [Fintype n] {M : Matrix n n R} : M.PosSemidef ↔ M.IsHermitian ∧ ∀ (x : n → R), 0 ≤ star x ⬝ᵥ M.mulVec x
+Matrix.PosSemidef.dotProduct_mulVec_nonneg.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R]
+  [StarRing R] [Fintype n] {M : Matrix n n R} (hM : M.PosSemidef) (x : n → R) : 0 ≤ star x ⬝ᵥ M.mulVec x
+Submitted.lean:314:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.eq_zero_of_dotProduct_mulVec_eq_zero`
+Matrix.kronecker_apply.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [Mul α] (A : Matrix l m α) (B : Matrix n p α) (i₁ : l) (i₂ : n) (j₁ : m) (j₂ : p) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B (i₁, i₂) (j₁, j₂) = A i₁ j₁ * B i₂ j₂
+Matrix.smul_kronecker.{u_1, u_3, u_9, u_10, u_11, u_12} {R : Type u_1} {α : Type u_3} {l : Type u_9} {m : Type u_10}
+  {n : Type u_11} {p : Type u_12} [Mul α] [SMul R α] [IsScalarTower R α α] (r : R) (A : Matrix l m α)
+  (B : Matrix n p α) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (r • A) B = r • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B
+Matrix.kronecker_smul.{u_1, u_3, u_9, u_10, u_11, u_12} {R : Type u_1} {α : Type u_3} {l : Type u_9} {m : Type u_10}
+  {n : Type u_11} {p : Type u_12} [Mul α] [SMul R α] [SMulCommClass R α α] (r : R) (A : Matrix l m α)
+  (B : Matrix n p α) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A (r • B) = r • Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B
+Matrix.add_kronecker.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [Distrib α] (A₁ A₂ : Matrix l m α) (B : Matrix n p α) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A₁ + A₂) B =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A₁ B + Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A₂ B
+Matrix.kronecker_add.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [Distrib α] (A : Matrix l m α) (B₁ B₂ : Matrix n p α) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A (B₁ + B₂) =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B₁ + Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B₂
+[exit 1]

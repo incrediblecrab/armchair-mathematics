@@ -1,0 +1,298 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:818:31: error: unsolved goals
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+t : ℝ
+ht : t ∈ Icc 0 1
+I : Set ℝ := Icc 0 (1 - t)
+J : Set ℝ := Icc 0 t
+Z : Fin m → Set (ℝ × ℝ) := fun i => (fun p => p - t • v i) ⁻¹' B i
+hz : ∀ (i : Fin m), volume (Z i) = volume (B i)
+hsub : I ×ˢ J ⊆ sec X t ×ˢ J ∪ I ×ˢ sec Y t ∪ ⋃ i, Z i
+⊢ ENNReal.ofReal (1 - t) * ENNReal.ofReal t = volume (Icc (0, 0) (1 - t, t))
+Submitted.lean:834:10: error: unsolved goals
+case inr
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+t : ℝ
+ht : t ∈ Icc 0 1
+I : Set ℝ := Icc 0 (1 - t)
+J : Set ℝ := Icc 0 t
+Z : Fin m → Set (ℝ × ℝ) := fun i => (fun p => p - t • v i) ⁻¹' B i
+hz : ∀ (i : Fin m), volume (Z i) = volume (B i)
+hsub : I ×ˢ J ⊆ sec X t ×ˢ J ∪ I ×ˢ sec Y t ∪ ⋃ i, Z i
+hraw :
+  ENNReal.ofReal (1 - t) * ENNReal.ofReal t ≤
+    volume (sec X t) * ENNReal.ofReal t + volume (sec Y t) * ENNReal.ofReal (1 - t) + Q
+h : 1 - t ≤ t
+⊢ ENNReal.ofReal t * ENNReal.ofReal (1 - t) = ENNReal.ofReal (1 - t) * ENNReal.ofReal t
+Submitted.lean:838:10: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_right`
+  ?a + ?b ≤ ?a + ?c
+with the goal
+  volume (sec X t) * ENNReal.ofReal t + volume (sec Y t) * ENNReal.ofReal (1 - t) + Q ≤
+    volume (sec X t) * broad t + volume (sec Y t) * broad t + Q
+
+Note: The full type of `@add_le_add_right` is
+  ∀ {α : Type ?u.498} {b c : α} [inst : Add α] [inst_1 : LE α] [AddLeftMono α], b ≤ c → ∀ (a : α), a + b ≤ a + c
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+t : ℝ
+ht : t ∈ Icc 0 1
+I : Set ℝ := Icc 0 (1 - t)
+J : Set ℝ := Icc 0 t
+Z : Fin m → Set (ℝ × ℝ) := fun i => (fun p => p - t • v i) ⁻¹' B i
+hz : ∀ (i : Fin m), volume (Z i) = volume (B i)
+hsub : I ×ˢ J ⊆ sec X t ×ˢ J ∪ I ×ˢ sec Y t ∪ ⋃ i, Z i
+hraw :
+  ENNReal.ofReal (1 - t) * ENNReal.ofReal t ≤
+    volume (sec X t) * ENNReal.ofReal t + volume (sec Y t) * ENNReal.ofReal (1 - t) + Q
+⊢ volume (sec X t) * ENNReal.ofReal t + volume (sec Y t) * ENNReal.ofReal (1 - t) + Q ≤
+    volume (sec X t) * broad t + volume (sec Y t) * broad t + Q
+Submitted.lean:848:9: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_right'`
+Submitted.lean:874:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.1271..?m.1272, ?m.1256 - id x ∂?m.1268
+in the target expression
+  (∫ (t : ℝ) in 0..1 / 2, t) + ∫ (t : ℝ) in 1 / 2..1, 1 - t = 1 / 4
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+slice : ∀ t ∈ Icc 0 1, narrow t ≤ volume (sec X t) + volume (sec Y t) + price t
+hcont : Continuous fun t => min t (1 - t)
+hl : ∫ (t : ℝ) in 0..1 / 2, min t (1 - t) = ∫ (t : ℝ) in 0..1 / 2, t
+hr : ∫ (t : ℝ) in 1 / 2..1, min t (1 - t) = ∫ (t : ℝ) in 1 / 2..1, 1 - t
+hid : ∀ (a b : ℝ), ∫ (t : ℝ) in a..b, t = (b ^ 2 - a ^ 2) / 2
+⊢ (∫ (t : ℝ) in 0..1 / 2, t) + ∫ (t : ℝ) in 1 / 2..1, 1 - t = 1 / 4
+Submitted.lean:877:62: error: unsolved goals
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+slice : ∀ t ∈ Icc 0 1, narrow t ≤ volume (sec X t) + volume (sec Y t) + price t
+hcont : Continuous fun t => min t (1 - t)
+heval : ∫ (t : ℝ) in 0..1, min t (1 - t) = 1 / 4
+hi : IntegrableOn (fun t => min t (1 - t)) (Icc 0 1) volume
+hn : 0 ≤ᵐ[volume.restrict (Icc 0 1)] fun t => min t (1 - t)
+⊢ ENNReal.ofReal (1 / 4) = 4⁻¹
+Submitted.lean:907:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : ℝ), ((fun t => volume (sec X t)) + fun t => volume (sec Y t)) a + ?g a ∂?m.1756
+in the target expression
+  ∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t) + price t =
+    (∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+slice : ∀ t ∈ Icc 0 1, narrow t ≤ volume (sec X t) + volume (sec Y t) + price t
+hcont : Continuous fun t => min t (1 - t)
+heval : ∫ (t : ℝ) in 0..1, min t (1 - t) = 1 / 4
+hmass : ∫⁻ (t : ℝ) in Icc 0 1, narrow t = 1 / 4
+hmeas : ∀ (S : Set (ℝ × ℝ)), MeasurableSet S → Measurable fun t => volume (sec S t)
+harea : ∀ (S : Set (ℝ × ℝ)), MeasurableSet S → ∫⁻ (t : ℝ), volume (sec S t) = volume S
+⊢ ∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t) + price t =
+    (∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t
+Submitted.lean:910:6: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_right`
+  ?a + ?b ≤ ?a + ?c
+with the goal
+  (∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t ≤
+    (∫⁻ (t : ℝ), volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t
+
+Note: The full type of `@add_le_add_right` is
+  ∀ {α : Type ?u.1056} {b c : α} [inst : Add α] [inst_1 : LE α] [AddLeftMono α], b ≤ c → ∀ (a : α), a + b ≤ a + c
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+B : Fin m → Set (ℝ × ℝ)
+v : Fin m → ℝ × ℝ
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcov : ∀ t ∈ Icc 0 1, ∀ x ∈ Icc 0 (1 - t), ∀ y ∈ Icc 0 t, (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x, y) - t • v i ∈ B i
+Q : ℝ≥0∞ := ∑ i, volume (B i)
+narrow : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (min t (1 - t))
+broad : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (max t (1 - t))
+price : ℝ → ℝ≥0∞ := fun t => min (narrow t) (Q / broad t)
+sec : Set (ℝ × ℝ) → ℝ → Set ℝ := fun S t => Prod.mk t ⁻¹' S
+rect : ∀ (A C : Set ℝ), volume (A ×ˢ C) = volume A * volume C
+slice : ∀ t ∈ Icc 0 1, narrow t ≤ volume (sec X t) + volume (sec Y t) + price t
+hcont : Continuous fun t => min t (1 - t)
+heval : ∫ (t : ℝ) in 0..1, min t (1 - t) = 1 / 4
+hmass : ∫⁻ (t : ℝ) in Icc 0 1, narrow t = 1 / 4
+hmeas : ∀ (S : Set (ℝ × ℝ)), MeasurableSet S → Measurable fun t => volume (sec S t)
+harea : ∀ (S : Set (ℝ × ℝ)), MeasurableSet S → ∫⁻ (t : ℝ), volume (sec S t) = volume S
+⊢ (∫⁻ (t : ℝ) in Icc 0 1, volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t ≤
+    (∫⁻ (t : ℝ), volume (sec X t) + volume (sec Y t)) + ∫⁻ (t : ℝ) in Icc 0 1, price t
+Submitted.lean:818:40: warning: This simp argument is unused:
+  rect
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [I, J, Real.volume_Icc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:818:49: warning: This simp argument is unused:
+  Real.volume_Icc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rect, I, J]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:833:31: warning: This simp argument is unused:
+  min_eq_left h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [narrow, broad, max_eq_right h, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:833:45: warning: This simp argument is unused:
+  max_eq_right h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [narrow, broad, min_eq_left h, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:834:31: warning: This simp argument is unused:
+  min_eq_right h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [narrow, broad, max_eq_left h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:834:46: warning: This simp argument is unused:
+  max_eq_left h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [narrow, broad, min_eq_right h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

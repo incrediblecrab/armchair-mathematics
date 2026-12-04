@@ -1,0 +1,90 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:120:0: warning: automatically included section variable(s) unused in theorem `Problem.LocalStars.swapFlip`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:126:0: warning: automatically included section variable(s) unused in theorem `Problem.LocalStars.rejoin`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:135:0: warning: automatically included section variable(s) unused in theorem `Problem.LocalStars.noErase`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:164:4: warning: Unused tactic linter: `rw [CubeSAT.flip_erase x (B j) hi]` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:190:0: warning: automatically included section variable(s) unused in theorem `Problem.LocalStars.cardJoin`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:221:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  2*c - e - g ≥ 1
+  b ≥ 0
+  b + c - d ≤ 0
+  a ≥ 0
+  a - e ≤ 0
+  a + b - c ≥ 0
+where
+ a := ↑(hits f x).card
+ b := ↑(∑ j, (E j).card)
+ c := ↑(∑ j, (B j).card)
+ d := ↑↑(Fintype.card J) * ↑(sensitivity f)
+ e := ↑(sensitivity f)
+ g := ↑(Fintype.card J) * ↑(sensitivity f)
+Submitted.lean:241:6: error: Type mismatch: After simplification, term
+  hj
+ has type
+  ¬f (flip x ∅) = f x
+but is expected to have type
+  False
+Submitted.lean:251:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c + e - 2*g ≤ -1
+  b ≥ 0
+  b + c - 2*d ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - e ≤ 0
+where
+ a := ↑(hits f x).card
+ b := ↑(∑ j, (T j).card)
+ c := ↑(∑ x, (B x).card)
+ d := ↑↑(Fintype.card J)
+ e := ↑(sensitivity f)
+ g := ↑(Fintype.card J)
+[exit 1]

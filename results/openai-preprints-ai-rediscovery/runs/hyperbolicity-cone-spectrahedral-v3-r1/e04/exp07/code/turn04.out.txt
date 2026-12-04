@@ -1,0 +1,67 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:282:91: error: unsolved goals
+case e_a
+n K : Type
+inst✝² : Fintype n
+inst✝¹ : DecidableEq n
+inst✝ : Field K
+d : n → K
+c : K
+hd : ∀ (i : n), d i ≠ 0
+u : n → K := fun i => c / d i
+v : n → K := fun x => 1
+i j : n
+⊢ c = ∑ x, Matrix.diagonal d i x * (c / d x)
+Submitted.lean:286:10: warning: This simp argument is unused:
+  Matrix.diagonal_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, u, v, hd i, mul_div_cancel₀, mul_comm (d i)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:286:55: warning: This simp argument is unused:
+  hd i
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_mul, Matrix.mul_apply, u, v, mul_div_cancel₀, mul_comm (d i)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:286:61: warning: This simp argument is unused:
+  mul_div_cancel₀
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_mul, Matrix.mul_apply, u, v, hd i, mul_comm (d i)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:287:6: warning: This simp argument is unused:
+  mul_comm (d i)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.diagonal_mul, Matrix.mul_apply, u, v, hd i, mul_div_cancel₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Matrix.diagonal_mul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  [DecidableEq m] (d : m → α) (M : Matrix m n α) (i : m) (j : n) : (Matrix.diagonal d * M) i j = d i * M i j
+Finset.mul_prod_erase.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] [DecidableEq ι] (s : Finset ι) (f : ι → M)
+  {a : ι} (h : a ∈ s) : f a * ∏ x ∈ s.erase a, f x = ∏ x ∈ s, f x
+IsFractionRing.injective.{u_1, u_5} (R : Type u_1) [CommRing R] (K : Type u_5) [CommRing K] [Algebra R K]
+  [IsFractionRing R K] : Function.Injective ⇑(algebraMap R K)
+Polynomial.X_sub_C_ne_zero.{u} {R : Type u} [Ring R] [Nontrivial R] (r : R) : Polynomial.X - Polynomial.C r ≠ 0
+Matrix.PosSemidef.diagonal.{u_2, u_3} {n : Type u_2} {R : Type u_3} [Ring R] [PartialOrder R] [StarRing R]
+  [StarOrderedRing R] [DecidableEq n] {d : n → R} (h : 0 ≤ d) : (Matrix.diagonal d).PosSemidef
+Matrix.isHermitian_diagonal.{u_1, u_4} {α : Type u_1} {n : Type u_4} [AddMonoid α] [StarAddMonoid α] [TrivialStar α]
+  [DecidableEq n] (v : n → α) : (Matrix.diagonal v).IsHermitian
+[exit 1]

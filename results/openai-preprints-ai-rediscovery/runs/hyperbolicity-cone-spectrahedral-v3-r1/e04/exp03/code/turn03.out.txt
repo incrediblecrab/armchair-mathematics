@@ -1,0 +1,37 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:336:7: error(lean.unknownIdentifier): Unknown constant `Matrix.PosSemidef.posSemidef_iff`
+Matrix.isHermitian_iff_isSelfAdjoint.{u_1, u_4} {α : Type u_1} {n : Type u_4} [Star α] {A : Matrix n n α} :
+  A.IsHermitian ↔ IsSelfAdjoint A
+Matrix.le_iff.{u_1, u_3} {𝕜 : Type u_1} {n : Type u_3} [RCLike 𝕜] {A B : Matrix n n 𝕜} : A ≤ B ↔ (B - A).PosSemidef
+Matrix.nonneg_iff_posSemidef.{u_1, u_3} {𝕜 : Type u_1} {n : Type u_3} [RCLike 𝕜] {A : Matrix n n 𝕜} :
+  0 ≤ A ↔ A.PosSemidef
+StarOrderedRing.nonneg_iff.{u_1} {R : Type u_1} [NonUnitalSemiring R] [PartialOrder R] [StarRing R] [StarOrderedRing R]
+  {x : R} : 0 ≤ x ↔ x ∈ AddSubmonoid.closure (Set.range fun s => star s * s)
+CStarAlgebra.nonneg_iff_eq_star_mul_self.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A]
+  [StarRing A] [Module ℝ A] [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] [IsSemitopologicalRing A]
+  [T2Space A] {a : A} : 0 ≤ a ↔ ∃ b, a = star b * b
+CFC.sqrt_nonneg.{u_1} {A : Type u_1} [PartialOrder A] [NonUnitalRing A] [TopologicalSpace A] [StarRing A] [Module ℝ A]
+  [SMulCommClass ℝ A A] [IsScalarTower ℝ A A] [StarOrderedRing A]
+  [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A] (a : A) : 0 ≤ CFC.sqrt a
+IsSelfAdjoint.star_eq.{u_1} {R : Type u_1} [Star R] {x : R} (hx : IsSelfAdjoint x) : star x = x
+Matrix.IsHermitian.spectral_theorem.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {n : Type u_2} [Fintype n] {A : Matrix n n 𝕜}
+  [DecidableEq n] (hA : A.IsHermitian) :
+  A = ((Unitary.conjStarAlgAut 𝕜 (Matrix n n 𝕜)) hA.eigenvectorUnitary) (diagonal (RCLike.ofReal ∘ hA.eigenvalues))
+Submitted.lean:345:7: error(lean.unknownIdentifier): Unknown constant `Derivation.map_sum`
+MvPolynomial.eval₂Hom_X'.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) (i : σ) : (MvPolynomial.eval₂Hom f g) (MvPolynomial.X i) = g i
+[exit 1]
