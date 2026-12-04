@@ -1,0 +1,195 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:307:63: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:294:65: error: unsolved goals
+F V : Type
+inst✝¹ : CommSemiring F
+inst✝ : Fintype V
+r d : ℕ
+g : MvPolynomial (V ⊕ Fin r) F
+hd : g.totalDegree ≤ d
+b : ℕ := 2 * d + 2
+T : MvPolynomial (Option V) F := X none
+Y : ℕ → MvPolynomial (Option V) F := fun i => T ^ b ^ i
+H : MvPolynomial (Option V) F → MvPolynomial (Option V) F := fun z => ∑ j ∈ Finset.range d, z ^ j + (z ^ d + z ^ d)
+D : MvPolynomial (Option V) F →+* Polynomial (MvPolynomial V F) :=
+  eval₂Hom (Polynomial.C.comp C) fun v =>
+    match v with
+    | none => Polynomial.X
+    | some x => Polynomial.C (X x)
+L : Polynomial (MvPolynomial V F) := Polynomial.X
+w : Fin r → ℕ := fun i => b ^ ↑i
+W : (Fin r → ℕ) → ℕ := fun a => ∑ i, w i * a i
+N : ℕ := W fun x => d
+q : Fin (d + 1) → MvPolynomial V F := fun j => if ↑j = d then 2 else 1
+Q : (Fin r → Fin (d + 1)) → MvPolynomial V F := fun z => ∏ i, q (z i)
+u : V ⊕ Fin r → MvPolynomial (Option V) F := Sum.elim (fun x => X (some x)) fun i => Y ↑i
+E : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (Option V) F := aeval u
+J : MvPolynomial (Option V) F := ∏ j ∈ Finset.range r, H (Y j)
+ev : (Fin r → Bool) → MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial V F :=
+  fun e => aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+hDX : ∀ (x : V), D (X (some x)) = Polynomial.C (X x)
+hDC : ∀ (c : F), D (C c) = Polynomial.C (C c)
+hY : ∀ (i : ℕ), D (Y i) = L ^ b ^ i
+sumFin : ∀ {S : Type} [inst : AddCommMonoid S] (f : ℕ → S) (n : ℕ), ∑ i, f ↑i = ∑ j ∈ Finset.range n, f j
+prodFin : ∀ {S : Type} [inst : CommMonoid S] (f : ℕ → S) (n : ℕ), ∏ i, f ↑i = ∏ j ∈ Finset.range n, f j
+distribute :
+  ∀ {S I : Type} [inst : CommSemiring S] [inst_1 : Fintype I] (f : Fin r → I → S), ∏ i, ∑ j, f i j = ∑ z, ∏ i, f i (z i)
+prodPow : ∀ (k : Fin r → ℕ), ∏ i, L ^ k i = L ^ ∑ i, k i
+sumCoeff :
+  ∀ {I : Type} (s : Finset I) (f : I → Polynomial (MvPolynomial V F)), (∑ i ∈ s, f i).coeff N = ∑ i ∈ s, (f i).coeff N
+i : Fin r
+t : ℕ → Polynomial (MvPolynomial V F) := fun j => Polynomial.C (if j = d then 2 else 1) * L ^ (w i * j)
+hs : ∑ j ∈ Finset.range d, t j = ∑ j ∈ Finset.range d, L ^ (w i * j)
+htwo : Polynomial.C 2 = 2
+⊢ ∑ x ∈ Finset.range d, L ^ (b ^ ↑i * x) + (L ^ (b ^ ↑i * d) + L ^ (b ^ ↑i * d)) =
+    ∑ x ∈ Finset.range d, L ^ (b ^ ↑i * x) + Polynomial.C (if True then 2 else 1) * L ^ (b ^ ↑i * d)
+Submitted.lean:430:8: error: Tactic `rfl` failed: equality lhs
+  Polynomial.C (Q z) *
+    (Polynomial.C (∏ x, X x ^ m (Sum.inl x)) * (Polynomial.C (C c) * (L ^ W a * L ^ W fun i => ↑(z i))))
+is not definitionally equal to rhs
+  Polynomial.C (c0 * Q z) * (L ^ W a * L ^ W fun i => ↑(z i))
+
+F V : Type
+inst✝¹ : CommSemiring F
+inst✝ : Fintype V
+r d : ℕ
+g : MvPolynomial (V ⊕ Fin r) F
+hd : g.totalDegree ≤ d
+b : ℕ := 2 * d + 2
+T : MvPolynomial (Option V) F := X none
+Y : ℕ → MvPolynomial (Option V) F := fun i => T ^ b ^ i
+H : MvPolynomial (Option V) F → MvPolynomial (Option V) F := fun z => ∑ j ∈ Finset.range d, z ^ j + (z ^ d + z ^ d)
+D : MvPolynomial (Option V) F →+* Polynomial (MvPolynomial V F) :=
+  eval₂Hom (Polynomial.C.comp C) fun v =>
+    match v with
+    | none => Polynomial.X
+    | some x => Polynomial.C (X x)
+L : Polynomial (MvPolynomial V F) := Polynomial.X
+w : Fin r → ℕ := fun i => b ^ ↑i
+W : (Fin r → ℕ) → ℕ := fun a => ∑ i, w i * a i
+N : ℕ := W fun x => d
+q : Fin (d + 1) → MvPolynomial V F := fun j => if ↑j = d then 2 else 1
+Q : (Fin r → Fin (d + 1)) → MvPolynomial V F := fun z => ∏ i, q (z i)
+u : V ⊕ Fin r → MvPolynomial (Option V) F := Sum.elim (fun x => X (some x)) fun i => Y ↑i
+E : MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial (Option V) F := aeval u
+J : MvPolynomial (Option V) F := ∏ j ∈ Finset.range r, H (Y j)
+ev : (Fin r → Bool) → MvPolynomial (V ⊕ Fin r) F →ₐ[F] MvPolynomial V F :=
+  fun e => aeval (Sum.elim X fun i => if e i = true then 1 else 0)
+hDX : ∀ (x : V), D (X (some x)) = Polynomial.C (X x)
+hDC : ∀ (c : F), D (C c) = Polynomial.C (C c)
+hY : ∀ (i : ℕ), D (Y i) = L ^ b ^ i
+sumFin : ∀ {S : Type} [inst : AddCommMonoid S] (f : ℕ → S) (n : ℕ), ∑ i, f ↑i = ∑ j ∈ Finset.range n, f j
+prodFin : ∀ {S : Type} [inst : CommMonoid S] (f : ℕ → S) (n : ℕ), ∏ i, f ↑i = ∏ j ∈ Finset.range n, f j
+distribute :
+  ∀ {S I : Type} [inst : CommSemiring S] [inst_1 : Fintype I] (f : Fin r → I → S), ∏ i, ∑ j, f i j = ∑ z, ∏ i, f i (z i)
+prodPow : ∀ (k : Fin r → ℕ), ∏ i, L ^ k i = L ^ ∑ i, k i
+sumCoeff :
+  ∀ {I : Type} (s : Finset I) (f : I → Polynomial (MvPolynomial V F)), (∑ i ∈ s, f i).coeff N = ∑ i ∈ s, (f i).coeff N
+hH : ∀ (i : Fin r), D (H (Y ↑i)) = ∑ j, Polynomial.C (q j) * L ^ (w i * ↑j)
+hJ : D J = ∑ z, Polynomial.C (Q z) * L ^ W fun i => ↑(z i)
+uniqueDigits :
+  ∀ {n : ℕ} (a v : Fin n → ℕ),
+    (∀ (i : Fin n), a i < b) → (∀ (i : Fin n), v i < b) → ∑ i, b ^ ↑i * a i = ∑ i, b ^ ↑i * v i → a = v
+evalMon :
+  ∀ {U : Type} (v : V ⊕ Fin r → MvPolynomial U F) (m : V ⊕ Fin r →₀ ℕ) (c : F),
+    (aeval v) ((monomial m) c) = (C c * ∏ x, v (Sum.inl x) ^ m (Sum.inl x)) * ∏ i, v (Sum.inr i) ^ m (Sum.inr i)
+m : V ⊕ Fin r →₀ ℕ
+c : F
+hm : ∀ (i : Fin r), m (Sum.inr i) ≤ d
+a : Fin r → ℕ := fun i => m (Sum.inr i)
+c0 : MvPolynomial V F := C c * ∏ x, X x ^ m (Sum.inl x)
+zstar : Fin r → Fin (d + 1) := fun i => ⟨d - a i, ⋯⟩
+ha : ∀ (i : Fin r), a i ≤ d
+moment : ∀ (j : ℕ), ∑ t, (if t = true then 1 else 0) ^ j = if j = 0 then 2 else 1
+hleft : ∑ e, (ev e) ((monomial m) c) = c0 * Q zstar
+hE : D (E ((monomial m) c)) = Polynomial.C c0 * L ^ W a
+hit : ∀ (z : Fin r → Fin (d + 1)), (W a + W fun i => ↑(z i)) = N ↔ z = zstar
+z : Fin r → Fin (d + 1)
+⊢ Polynomial.C (Q z) *
+      (Polynomial.C (∏ x, X x ^ m (Sum.inl x)) * (Polynomial.C (C c) * (L ^ W a * L ^ W fun i => ↑(z i)))) =
+    Polynomial.C (c0 * Q z) * (L ^ W a * L ^ W fun i => ↑(z i))
+Submitted.lean:307:63: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [H, map_add, map_sum, map_pow, hY, ← pow_mul, t, htwo, two_mul, w]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:307:75: warning: This simp argument is unused:
+  htwo
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [H, map_add, map_sum, map_pow, hY, ← pow_mul, t, if_pos rfl, two_mul, w]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:307:81: warning: This simp argument is unused:
+  two_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [H, map_add, map_sum, map_pow, hY, ← pow_mul, t, if_pos rfl, htwo, w]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:437:18: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, Ne.symm hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

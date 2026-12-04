@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Two lemmas produced no local Lean errors: over any commutative semiring, turn 2 identifies the Boolean sum of a degree-at-most-\(d\) polynomial in \(r\) witness variables with a single coefficient at index \(N=d\sum_{i<r}(2d+2)^i\); turn 3 constructs the packed polynomial for an \(s\)-gate verifier with free variables in at most \(s+r(2d+5)+4\) gates.
+
+The free-variable coefficient identity did not compile: `hH` leaves an `if True` to simplify, and `hp` needs `map_mul` applied specifically to `Polynomial.C (c0 * Q z)`. The supplied l09 also fails at `coeff d p` (use `p.coeff d`); there was no clean whole-file build or axiom audit.
+
+The substantive gap is **extracting the coefficient**, not constructing its input. A circuit bound polynomial in \(s,d,r\) for extracting this particular coefficient over even one field would yield `answer_notP`. A bound polynomial in \(N\) does not suffice: \(N\) grows exponentially in \(r\) even at \(d=1\).
