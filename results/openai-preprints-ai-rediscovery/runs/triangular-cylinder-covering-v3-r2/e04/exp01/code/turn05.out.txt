@@ -1,0 +1,155 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:258:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:274:55: error(lean.invalidField): Invalid field `det`: The environment does not contain `Function.det`, so it is not possible to project the field `det` from an expression
+  ![u.ofLp, v.ofLp, w.ofLp]
+of type `Fin (Nat.succ 2) → Fin 3 → ℝ`
+Submitted.lean:282:75: error: unsolved goals
+u : Space
+hu : ‖u‖ = 1
+e : MedianE →ₗᵢ[ℝ] Space
+a b : MedianE
+ha : inner ℝ u (e a) = 0
+hb : inner ℝ u (e b) = 0
+r : Fin 3 → Space := ![u, e a, e b]
+R : Matrix (Fin 3) (Fin 3) ℝ := fun i => (r i).ofLp
+i j : Fin 3
+⊢ ((fun i => (r i).ofLp) * Matrix.transpose fun i => (r i).ofLp) i j = ∑ x, (r i).ofLp x * (r j).ofLp x
+Submitted.lean:291:4: error: linarith failed to find a contradiction
+case h1
+u : Space
+hu : ‖u‖ = 1
+e : MedianE →ₗᵢ[ℝ] Space
+a b : MedianE
+ha : inner ℝ u (e a) = 0
+hb : inner ℝ u (e b) = 0
+r : Fin 3 → Space := ![u, e a, e b]
+R : Matrix (Fin 3) (Fin 3) ℝ := fun i => (r i).ofLp
+gram : ∀ (i j : Fin 3), (R * R.transpose) i j = inner ℝ (r j) (r i)
+h :
+  ‖a‖ ^ 2 * ‖b‖ ^ 2 - (a.ofLp 0 * b.ofLp 0 + a.ofLp 1 * b.ofLp 1) * (b.ofLp 0 * a.ofLp 0 + b.ofLp 1 * a.ofLp 1) =
+    R.det * R.det
+a✝ : R.det ^ 2 < (a.ofLp 0 * b.ofLp 1 - a.ofLp 1 * b.ofLp 0) ^ 2
+⊢ False
+failed
+Submitted.lean:292:2: error: 'change' tactic failed, pattern
+  |R.det| = ?m.212
+is not definitionally equal to target
+  |medDet u (e a) (e b)| = |a.ofLp 0 * b.ofLp 1 - a.ofLp 1 * b.ofLp 0|
+Submitted.lean:283:10: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.transpose_apply, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, R]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:283:28: warning: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.mul_apply, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, R]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:288:36: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq u
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [r, ha, hb, e.inner_map_map, hu] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:8: warning: declaration uses `sorry`
+Submitted.lean:295:8: warning: declaration uses `sorry`
+Submitted.lean:297:16: warning: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, projection, PiLp.sub_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:38: warning: This simp argument is unused:
+  projection
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, Matrix.det_fin_three, PiLp.sub_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:50: warning: This simp argument is unused:
+  PiLp.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, Matrix.det_fin_three, projection, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:66: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, Matrix.det_fin_three, projection, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:87: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:83: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:87: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:319:57: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [projection, inner_sub_right, inner_smul_right, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:340:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:340:77: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:378:30: error: Application type mismatch: The argument
+  add_le_add_right (norm_add_le ?m.143 ?m.144) ?m.145
+has type
+  ?m.145 + ‖?m.143 + ?m.144‖ ≤ ?m.145 + (‖?m.143‖ + ‖?m.144‖)
+but is expected to have type
+  ‖x • X + y • Y‖ + ‖t • H‖ ≤ ‖x • X‖ + ‖y • Y‖ + ‖t • H‖
+in the application
+  LE.le.trans (norm_add_le (x • X + y • Y) (t • H)) (add_le_add_right (norm_add_le ?m.143 ?m.144) ?m.145)
+[exit 1]

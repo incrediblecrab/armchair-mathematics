@@ -1,0 +1,18 @@
+Submitted.lean:59:4: error: ring failed, ring expressions not equal
+u v w b₀ b₁ b₂ b₃ b₄ : ℤ
+h₀ : u + v + w = 16 * (1 - 2 * b₀)
+h₁ : 10 * u + 6 * v + 2 * w = 16 * (12 - 2 * b₁)
+h₂ : 44 * u + 12 * v - 4 * w = 16 * (66 - 2 * b₂)
+h₃ : 110 * u + 2 * v - 10 * w = 16 * (220 - 2 * b₃)
+h₄ : 165 * u - 27 * v - 5 * w = 16 * (495 - 2 * b₄)
+hb₀ : 0 ≤ b₀
+hb₃ : 0 ≤ b₃
+hb₄ : 0 ≤ b₄
+p q r t : Fin 12 → ℤ
+hr : ∀ (i : Fin 12), 0 ≤ r i ∧ r i ≤ b₃
+ht : ∀ (i : Fin 12), 0 ≤ t i
+hd : ∀ (i : Fin 12), -50 * p i + 20 * q i - 6 * r i + t i = -77 * b₀ + 27 * b₁ - 7 * b₂ + b₃
+hs : ∑ i, t i = 4 * b₄
+h : 35 < u
+⊢ w * 30 = 0
+[exit 1]

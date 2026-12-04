@@ -1,0 +1,108 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:278:69: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:275:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:275:50: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:278:65: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:278:69: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:310:82: error: unsolved goals
+α : Type u_1
+inst✝ : MeasurableSpace α
+μ : Measure α
+f : ℝ → α → ℝ
+J : ℝ
+t : ℕ → ℝ
+ht : ∀ (n : ℕ), 0 < t n
+ht0 : Tendsto t atTop (𝓝 0)
+hf : ∀ (u : ℝ), Integrable (f u) μ
+sat : ∫ (z : α), f 0 z ∂μ = J
+cap : ∀ (u : ℝ), ∫ (z : α), f u z ∂μ ≤ J / √(1 + u ^ 2)
+g bound : α → ℝ
+hb : Integrable bound μ
+hbound : ∀ (n : ℕ), ∀ᵐ (z : α) ∂μ, ‖(f (t n) z + f (-t n) z - 2 * f 0 z) / t n ^ 2‖ ≤ bound z
+hlim : ∀ᵐ (z : α) ∂μ, Tendsto (fun n => (f (t n) z + f (-t n) z - 2 * f 0 z) / t n ^ 2) atTop (𝓝 (g z))
+Q : ℕ → α → ℝ := fun n z => (f (t n) z + f (-t n) z - 2 * f 0 z) / t n ^ 2
+hi : ∀ (n : ℕ), Integrable (Q n) μ
+hh : Tendsto (fun n => ∫ (z : α), Q n z ∂μ) atTop (𝓝 (∫ (z : α), g z ∂μ))
+n : ℕ
+⊢ (∫ (a : α), f (t n) a + f (-t n) a - 2 * f 0 a ∂μ) / t n ^ 2 =
+    (∫ (z : α), f (t n) z ∂μ + ∫ (z : α), f (-t n) z ∂μ - 2 * ∫ (z : α), f 0 z ∂μ) / t n ^ 2
+Submitted.lean:311:32: warning: This simp argument is unused:
+  integral_sub ((hf (t n)).add (hf (-t n))) ((hf 0).const_mul 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Q, integral_div, integral_add (hf (t n)) (hf (-t n)), integral_const_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:6: warning: This simp argument is unused:
+  integral_add (hf (t n)) (hf (-t n))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Q, integral_div, integral_sub ((hf (t n)).add (hf (-t n))) ((hf 0).const_mul 2),
+    integral_const_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:43: warning: This simp argument is unused:
+  integral_const_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Q, integral_div, integral_sub ((hf (t n)).add (hf (-t n))) ((hf 0).const_mul 2),
+    integral_add (hf (t n)) (hf (-t n))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+intervalIntegral.integral_mono_on {f g : ℝ → ℝ} {a b : ℝ} {μ : Measure ℝ} (hab : a ≤ b)
+  (hf : IntervalIntegrable f μ a b) (hg : IntervalIntegrable g μ a b) (h : ∀ x ∈ Icc a b, f x ≤ g x) :
+  ∫ (u : ℝ) in a..b, f u ∂μ ≤ ∫ (u : ℝ) in a..b, g u ∂μ
+intervalIntegral.integral_add_adjacent_intervals.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b c : ℝ} {f : ℝ → E} {μ : Measure ℝ} (hab : IntervalIntegrable f μ a b) (hbc : IntervalIntegrable f μ b c) :
+  ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in b..c, f x ∂μ = ∫ (x : ℝ) in a..c, f x ∂μ
+intervalIntegral.integral_comp_mul_deriv {a b : ℝ} {f f' g : ℝ → ℝ} (h : ∀ x ∈ uIcc a b, HasDerivAt f (f' x) x)
+  (h' : ContinuousOn f' (uIcc a b)) (hg : Continuous g) :
+  ∫ (x : ℝ) in a..b, (g ∘ f) x * f' x = ∫ (x : ℝ) in f a..f b, g x
+intervalIntegral.integral_comp_mul_add.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : ℝ}
+  (f : ℝ → E) (hc : c ≠ 0) (d : ℝ) : ∫ (x : ℝ) in a..b, f (c * x + d) = c⁻¹ • ∫ (x : ℝ) in c * a + d..c * b + d, f x
+MeasureTheory.tendsto_integral_of_dominated_convergence.{u_1, u_3} {α : Type u_1} {G : Type u_3} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {F : ℕ → α → G} {f : α → G} (bound : α → ℝ)
+  (F_measurable : ∀ (n : ℕ), AEStronglyMeasurable (F n) μ) (bound_integrable : Integrable bound μ)
+  (h_bound : ∀ (n : ℕ), ∀ᵐ (a : α) ∂μ, ‖F n a‖ ≤ bound a)
+  (h_lim : ∀ᵐ (a : α) ∂μ, Tendsto (fun n => F n a) atTop (𝓝 (f a))) :
+  Tendsto (fun n => ∫ (a : α), F n a ∂μ) atTop (𝓝 (∫ (a : α), f a ∂μ))
+[exit 1]

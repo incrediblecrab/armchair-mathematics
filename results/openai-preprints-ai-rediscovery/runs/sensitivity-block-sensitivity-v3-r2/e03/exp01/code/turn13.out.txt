@@ -1,0 +1,28 @@
+Submitted.lean:177:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:177:37: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:210:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:210:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (BitVec.setWidth 4 x)
+in the target expression
+  (if (↑hi).testBit (x.toNat - 8) = true then -1 else 0)[↑lo] = g x
+
+case neg
+g : BitVec 4 → Bool
+lo : Fin 256
+hlo : ∀ (i : Fin 8), (↑lo).testBit ↑i = g (BitVec.ofNat 4 ↑i)
+hi : Fin 256
+hhi : ∀ (i : Fin 8), (↑hi).testBit ↑i = g (BitVec.ofNat 4 (↑i + 8))
+x : BitVec 4
+h : ¬x.toNat < 8
+hb : x.toNat < 2 ^ 4
+hk : x.toNat - 8 < 8
+he : (↑hi).testBit (x.toNat - 8) = g (BitVec.setWidth 4 x)
+⊢ (if (↑hi).testBit (x.toNat - 8) = true then -1 else 0)[↑lo] = g x
+[exit 1]

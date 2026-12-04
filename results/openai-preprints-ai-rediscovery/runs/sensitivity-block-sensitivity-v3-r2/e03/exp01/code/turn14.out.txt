@@ -1,0 +1,25 @@
+Submitted.lean:210:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:246:28: error: unsolved goals
+g : (Fin 4 → Bool) → Bool
+u : Fin 4 → Bool
+hn : ∃ z, g z ≠ g u
+q : BitVec 4 → Bool := fun v => g (ts4Point u v) ^^ g u
+hq : ∀ (v : BitVec 4), q v = true ↔ g (ts4Point u v) ≠ g u
+⊢ g (ts4Point u 0#4) = g u
+Submitted.lean:252:4: error: Type mismatch: After simplification, term
+  ts4_gate_checked q
+ has type
+  q 0#4 = true ∨ ∃ x ∈ ts4Roots, ts4RootOK q x = true
+but is expected to have type
+  ∃ x ∈ ts4Roots, ts4RootOK q x = true
+Submitted.lean:246:40: warning: This simp argument is unused:
+  ts4Zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,51 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:281:67: error: linarith failed to find a contradiction
+F : ℝ → ℝ
+J D : ℝ
+sat : F 0 = J
+cap : ∀ (t : ℝ), F t ≤ J / √(1 + t ^ 2)
+t : ℕ → ℝ
+ht : ∀ (n : ℕ), 0 < t n
+ht0 : Tendsto t atTop (𝓝 0)
+hD : Tendsto (fun n => (F (t n) + F (-t n) - 2 * F 0) / t n ^ 2) atTop (𝓝 D)
+c : ℝ → ℝ := fun u => √(1 + u ^ 2)
+hc : ∀ (u : ℝ), 0 < c u
+hc2 : ∀ (u : ℝ), c u ^ 2 = 1 + u ^ 2
+est : ∀ (u : ℝ), 0 < u → (F u + F (-u) - 2 * F 0) / u ^ 2 ≤ -2 * J / (c u * (1 + c u))
+hd : Continuous fun u => c u * (1 + c u)
+u : ℝ
+a✝ : { cauchy := 1 + (√(1 + u ^ 2)).cauchy } ≤ 0
+⊢ False
+failed
+Submitted.lean:301:4: error: `dsimp` made no progress
+Submitted.lean:305:2: error: `simp` made no progress
+[exit 1]

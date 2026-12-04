@@ -1,0 +1,74 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:338:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:425:6: error: Type mismatch: After simplification, term
+  Continuous.add hf hg
+ has type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun w => (MvPolynomial.eval₂Hom Complex.ofRealHom w) f) + fun w => (MvPolynomial.eval₂Hom Complex.ofRealHom w) g)
+but is expected to have type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun w =>
+    (MvPolynomial.eval₂Hom Complex.ofRealHom w) f + (MvPolynomial.eval₂Hom Complex.ofRealHom w) g
+Submitted.lean:427:6: error: Type mismatch: After simplification, term
+  Continuous.mul hf (continuous_apply i)
+ has type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun w => MvPolynomial.eval₂ Complex.ofRealHom w f) * fun p => p i)
+but is expected to have type
+  @Continuous (ι → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun w =>
+    MvPolynomial.eval₂ Complex.ofRealHom w f * w i
+Submitted.lean:434:6: error: Type mismatch: After simplification, term
+  Continuous.add hf hg
+ has type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun w => (MvPolynomial.eval w) f) + fun w => (MvPolynomial.eval w) g)
+but is expected to have type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun w =>
+    (MvPolynomial.eval w) f + (MvPolynomial.eval w) g
+Submitted.lean:436:6: error: Type mismatch: After simplification, term
+  Continuous.mul hf (continuous_apply i)
+ has type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun w => (MvPolynomial.eval w) f) * fun p => p i)
+but is expected to have type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun w =>
+    (MvPolynomial.eval w) f * w i
+Submitted.lean:449:6: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:458:13: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:473:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:404:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

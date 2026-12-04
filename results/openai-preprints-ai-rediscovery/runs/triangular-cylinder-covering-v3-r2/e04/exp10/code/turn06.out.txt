@@ -1,0 +1,77 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.IsAddFundamentalDomain.{u_1, u_2} (G : Type u_1) {α : Type u_2} [Zero G] [VAdd G α] [MeasurableSpace α]
+  (s : Set α) (μ : Measure α := by volume_tac) : Prop
+MeasureTheory.IsAddFundamentalDomain.lintegral_eq_tsum.{u_1, u_3} {G : Type u_1} {α : Type u_3} [AddGroup G]
+  [AddAction G α] [MeasurableSpace α] {s : Set α} {μ : Measure α} [MeasurableConstVAdd G α] [VAddInvariantMeasure G α μ]
+  [Countable G] (h : IsAddFundamentalDomain G s μ) (f : α → ℝ≥0∞) :
+  ∫⁻ (x : α), f x ∂μ = ∑' (g : G), ∫⁻ (x : α) in g +ᵥ s, f x ∂μ
+MeasureTheory.IsAddFundamentalDomain.lintegral_eq_tsum'.{u_1, u_3} {G : Type u_1} {α : Type u_3} [AddGroup G]
+  [AddAction G α] [MeasurableSpace α] {s : Set α} {μ : Measure α} [MeasurableConstVAdd G α] [VAddInvariantMeasure G α μ]
+  [Countable G] (h : IsAddFundamentalDomain G s μ) (f : α → ℝ≥0∞) :
+  ∫⁻ (x : α), f x ∂μ = ∑' (g : G), ∫⁻ (x : α) in s, f (-g +ᵥ x) ∂μ
+MeasureTheory.IsAddFundamentalDomain.vadd.{u_1, u_3} {G : Type u_1} {α : Type u_3} [AddGroup G] [AddAction G α]
+  [MeasurableSpace α] {s : Set α} {μ : Measure α} [MeasurableConstVAdd G α] [VAddInvariantMeasure G α μ]
+  (h : IsAddFundamentalDomain G s μ) (g : G) : IsAddFundamentalDomain G (g +ᵥ s) μ
+Submitted.lean:254:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.IsAddFundamentalDomain.vadd_of_mem_normalizer`
+MeasureTheory.lintegral_tsum.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [Countable β] {f : β → α → ℝ≥0∞} (hf : ∀ (i : β), AEMeasurable (f i) μ) :
+  ∫⁻ (a : α), ∑' (i : β), f i a ∂μ = ∑' (i : β), ∫⁻ (a : α), f i a ∂μ
+MeasureTheory.lintegral_const_mul.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (r : ℝ≥0∞) {f : α → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), r * f a ∂μ = r * ∫⁻ (a : α), f a ∂μ
+Submitted.lean:257:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.lintegral_finset_sum`
+MeasureTheory.MeasurePreserving.lintegral_comp.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : Measure α} {ν : Measure β} {g : α → β} (hg : MeasurePreserving g μ ν) {f : β → ℝ≥0∞}
+  (hf : Measurable f) : ∫⁻ (a : α), f (g a) ∂μ = ∫⁻ (b : β), f b ∂ν
+MeasureTheory.MeasurePreserving.integral_comp.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {β : Type u_6} {x✝ : MeasurableSpace β} {f : α → β}
+  {ν : Measure β} (h₁ : MeasurePreserving f μ ν) (h₂ : MeasurableEmbedding f) (g : β → G) :
+  ∫ (x : α), g (f x) ∂μ = ∫ (y : β), g y ∂ν
+MeasureTheory.lintegral_indicator.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s : Set α}
+  (hs : MeasurableSet s) (f : α → ℝ≥0∞) : ∫⁻ (a : α), s.indicator f a ∂μ = ∫⁻ (a : α) in s, f a ∂μ
+MeasureTheory.lintegral_const.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} (c : ℝ≥0∞) :
+  ∫⁻ (x : α), c ∂μ = c * μ univ
+MeasureTheory.setLIntegral_congr_fun.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {f g : α → ℝ≥0∞}
+  {s : Set α} (hs : MeasurableSet s) (hfg : EqOn f g s) : ∫⁻ (x : α) in s, f x ∂μ = ∫⁻ (x : α) in s, g x ∂μ
+Int.floor_neg.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] {a : R} [IsOrderedAddMonoid R] : ⌊-a⌋ = -⌈a⌉
+Submitted.lean:264:7: error(lean.unknownIdentifier): Unknown constant `Int.floor_sub`
+Int.floor_add_intCast.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] [IsOrderedAddMonoid R] (a : R)
+  (z : ℤ) : ⌊a + ↑z⌋ = ⌊a⌋ + z
+Int.floor_eq_iff.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] {z : ℤ} {a : R} :
+  ⌊a⌋ = z ↔ ↑z ≤ a ∧ a < ↑z + 1
+Finset.sum_fiberwise_eq_sum_filter.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  [DecidableEq κ] (s : Finset ι) (t : Finset κ) (g : ι → κ) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s with g i ∈ t, f i
+Submitted.lean:284:58: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

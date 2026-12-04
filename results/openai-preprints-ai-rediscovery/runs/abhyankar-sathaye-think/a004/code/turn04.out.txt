@@ -1,0 +1,59 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:44:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:73:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:157:4: error: unsolved goals
+case refine_2
+n : ℕ
+s : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+F : MvPolynomial (Fin (n + 1)) ℂ
+i : Fin (n + 1)
+A : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial (Fin n) ℂ
+E : A ≃ₐ[ℂ] Polynomial B := MvPolynomial.finSuccEquiv ℂ n
+g : Polynomial B →ₐ[ℂ] A :=
+  let __RingHom := Polynomial.eval₂RingHom s.toRingHom F;
+  { toRingHom := __RingHom, commutes' := ⋯ }
+τ : Equiv.Perm (Fin (n + 1)) := Equiv.swap i 0
+f : Fin (n + 1) → B := Fin.cases 0 fun j => MvPolynomial.X j
+r : A →ₐ[ℂ] B := MvPolynomial.aeval fun j => f (τ j)
+J : Ideal A := Ideal.span {MvPolynomial.X i}
+π : A →ₐ[ℂ] A ⧸ J := Ideal.Quotient.mkₐ ℂ J
+t : B →ₐ[ℂ] A ⧸ J := MvPolynomial.aeval fun j => π (MvPolynomial.X ((Equiv.symm τ) j.succ))
+j : Fin (n + 1)
+k : Fin n
+⊢ (MvPolynomial.aeval fun j => π (MvPolynomial.X ((Equiv.symm τ) j.succ))) (MvPolynomial.X k) =
+    π (MvPolynomial.X ((Equiv.symm τ) k.succ))
+Submitted.lean:165:25: error: unsolved goals
+n : ℕ
+s : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+F : MvPolynomial (Fin (n + 1)) ℂ
+i : Fin (n + 1)
+A : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial (Fin n) ℂ
+E : A ≃ₐ[ℂ] Polynomial B := MvPolynomial.finSuccEquiv ℂ n
+g : Polynomial B →ₐ[ℂ] A :=
+  let __RingHom := Polynomial.eval₂RingHom s.toRingHom F;
+  { toRingHom := __RingHom, commutes' := ⋯ }
+τ : Equiv.Perm (Fin (n + 1)) := Equiv.swap i 0
+f : Fin (n + 1) → B := Fin.cases 0 fun j => MvPolynomial.X j
+r : A →ₐ[ℂ] B := MvPolynomial.aeval fun j => f (τ j)
+J : Ideal A := Ideal.span {MvPolynomial.X i}
+π : A →ₐ[ℂ] A ⧸ J := Ideal.Quotient.mkₐ ℂ J
+t : B →ₐ[ℂ] A ⧸ J := MvPolynomial.aeval fun j => π (MvPolynomial.X ((Equiv.symm τ) j.succ))
+hgen : ∀ (j : Fin (n + 1)), t (f j) = π (MvPolynomial.X ((Equiv.symm τ) j))
+j : Fin (n + 1)
+⊢ t ((MvPolynomial.aeval fun j => f (τ j)) (MvPolynomial.X j)) = t (f (τ j))
+Submitted.lean:165:42: warning: This simp argument is unused:
+  MvPolynomial.aeval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

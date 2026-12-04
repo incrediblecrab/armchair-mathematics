@@ -1,0 +1,61 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:283:4: error: `fun_prop` was unable to prove `Continuous fun u => -2 * J / (√(1 + u ^ 2) * (1 + √(1 + u ^ 2)))`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+  Failed to prove necessary assumption `∀ (x : ℝ), √(1 + x ^ 2) * (1 + √(1 + x ^ 2)) ≠ 0` when applying theorem `Continuous.div₀`.
+Submitted.lean:286:2: error: Type mismatch: After simplification, term
+  hle
+ has type
+  D ≤ -(2 * J) / (1 + 1)
+but is expected to have type
+  D ≤ -J
+MeasureTheory.integral_mono_ae.{u_1, u_2} {α : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {m : MeasurableSpace α} {μ : Measure α} [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ) (h : f ≤ᵐ[μ] g) :
+  ∫ (x : α), f x ∂μ ≤ ∫ (x : α), g x ∂μ
+MeasureTheory.setIntegral_const.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {s : Set X} {μ : Measure X} [CompleteSpace E] (c : E) : ∫ (x : X) in s, c ∂μ = μ.real s • c
+MeasureTheory.integral_mul_const.{u_1, u_6} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {L : Type u_6}
+  [RCLike L] (r : L) (f : α → L) : ∫ (a : α), f a * r ∂μ = (∫ (a : α), f a ∂μ) * r
+MeasureTheory.integrableOn_const.{u_1, u_4} {α : Type u_1} {ε' : Type u_4} {mα : MeasurableSpace α} {s : Set α}
+  {μ : Measure α} [TopologicalSpace ε'] [ESeminormedAddMonoid ε'] {C : ε'} (hs : μ s ≠ ∞ := by finiteness)
+  (hC : ‖C‖ₑ ≠ ∞ := by finiteness) : IntegrableOn (fun x => C) s μ
+MeasureTheory.integral_indicator.{u_1, u_3} {X : Type u_1} {E : Type u_3} {mX : MeasurableSpace X}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {f : X → E} {s : Set X} {μ : Measure X} (hs : MeasurableSet s) :
+  ∫ (x : X), s.indicator f x ∂μ = ∫ (x : X) in s, f x ∂μ
+MeasureTheory.Integrable.integrableOn.{u_1, u_3} {α : Type u_1} {ε : Type u_3} {mα : MeasurableSpace α} {f : α → ε}
+  {s : Set α} {μ : Measure α} [TopologicalSpace ε] [ContinuousENorm ε] (h : Integrable f μ) : IntegrableOn f s μ
+Submitted.lean:294:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.tendsto_setIntegral_nhds_zero`
+Submitted.lean:295:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Integrable.exists_pos_setIntegral_lt`
+Submitted.lean:296:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_union`
+[exit 1]

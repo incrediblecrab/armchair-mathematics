@@ -1,0 +1,238 @@
+```lean
+noncomputable def ucTop {I : Type} [Fintype I] [DecidableEq I]
+    (g : Finset I → Bool) (s : Finset I) : Finset I :=
+  Finset.univ.filter fun i => g (insert i s) = true
+
+-- A rejecting endpoint of a downward sensitive edge is isolated among
+-- sensitive edges if it has no second accepting neighbor. This is weaker
+-- than requiring sensitivity at most one at every rejecting input.
+theorem fractional_bound_of_isolated_descents
+    {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
+    (g : Finset I → Bool) (hzero : g ∅ = false)
+    (hiso : ∀ (s : Finset I) i, i ∉ s → g s = true → g (insert i s) = false →
+      (∀ j ∈ s, g ((insert i s).erase j) = false) ∧
+      (∀ j, j ∉ insert i s → g (insert j (insert i s)) = false))
+    (B : J → Finset I) (hB : ∀ b, g (B b) = true)
+    (w : J → ℝ) (hw : ∀ b, 0 ≤ w b)
+    (hload : ∀ i, (∑ b, if i ∈ B b then w b else 0) ≤ 1)
+    (k h : ℝ) (hk₀ : 0 ≤ k) (hh₀ : 0 ≤ h)
+    (hk : ∀ s, g s = false →
+      ((Finset.univ.filter fun i => i ∉ s ∧ g (insert i s) = true).card : ℝ) ≤ k)
+    (hh : ∀ b, (((ucTop g (B b))ᶜ).card : ℝ) ≤ h) :
+    (∑ b, w b) ≤ k + h := by
+  classical
+  have memTop (i : I) (s : Finset I) :
+      i ∈ ucTop g s ↔ g (insert i s) = true := by simp [ucTop]
+  have step (s : Finset I) (i : I) (hs : g s = true) (hi' : g (insert i s) = true) :
+      ucTop g (insert i s) = ucTop g s := by
+    by_cases hi : i ∈ s
+    · rw [Finset.insert_eq_of_mem hi]
+    ext j
+    simp only [memTop]
+    by_cases hj : j ∈ s
+    · have hji : j ∈ insert i s := Finset.mem_insert_of_mem hj
+      rw [Finset.insert_eq_of_mem hji, Finset.insert_eq_of_mem hj, hs, hi']
+    by_cases hji : j = i
+    · subst j
+      simp
+    have hjout : j ∉ insert i s := by simp [hji, hj]
+    have hiout : i ∉ insert j s := by simp [Ne.symm hji, hi]
+    cases e : g (insert j s) with
+    | false =>
+      have hbad := (hiso s j hj hs e).2 i hiout
+      rw [Finset.insert_comm] at hbad
+      simp [hbad]
+    | true =>
+      have hgood : g (insert j (insert i s)) = true := by
+        cases ee : g (insert j (insert i s)) with
+        | true => rfl
+        | false =>
+          have hbad := (hiso (insert i s) j hjout hi' ee).1 i (Finset.mem_insert_self _ _)
+          have herase : (insert j (insert i s)).erase i = insert j s := by
+            ext t
+            simp only [Finset.mem_erase, Finset.mem_insert]
+            by_cases ht : t = i
+            · subst t
+              simp [Ne.symm hji, hi]
+            · tauto
+          rw [herase, e] at hbad
+          contradiction
+      simp [hgood]
+  have interval (s u : Finset I) (hs : g s = true) (hsu : s ⊆ u)
+      (hu : u ⊆ ucTop g s) : g u = true ∧ ucTop g u = ucTop g s := by
+    have aux (D : Finset I) : D ⊆ ucTop g s →
+        g (D ∪ s) = true ∧ ucTop g (D ∪ s) = ucTop g s := by
+      induction D using Finset.induction_on with
+      | empty => simp [hs]
+      | @insert i D hi ih =>
+        intro hD
+        have hsub : D ⊆ ucTop g s := by
+          intro t ht
+          exact hD (Finset.mem_insert_of_mem ht)
+        obtain ⟨hv, he⟩ := ih hsub
+        have hit := hD (Finset.mem_insert_self i D)
+        rw [← he] at hit
+        have hnext := (memTop i (D ∪ s)).mp hit
+        have eu : insert i D ∪ s = insert i (D ∪ s) := by
+          ext t
+          simp [or_assoc]
+        rw [eu]
+        exact ⟨hnext, (step _ _ hv hnext).trans he⟩
+    simpa only [Finset.union_eq_left.mpr hsu] using aux u hu
+  let T (b : J) := ucTop g (B b)
+  have incl (b : J) : B b ⊆ T b := by
+    intro i hi
+    apply (memTop _ _).mpr
+    rwa [Finset.insert_eq_of_mem hi]
+  have tally (D : Finset I) :
+      (∑ b, w b * ((B b ∩ D).card : ℝ)) ≤ (D.card : ℝ) := by
+    have term (b : J) : (∑ i ∈ D, if i ∈ B b then w b else 0) =
+        w b * ((B b ∩ D).card : ℝ) := by
+      rw [← Finset.sum_filter]
+      have he : D.filter (fun i => i ∈ B b) = B b ∩ D := by
+        ext i
+        simp [and_comm]
+      rw [he]
+      simp [mul_comm]
+    calc
+      _ = ∑ b, ∑ i ∈ D, if i ∈ B b then w b else 0 := by simp only [term]
+      _ = ∑ i ∈ D, ∑ b, if i ∈ B b then w b else 0 := Finset.sum_comm
+      _ ≤ ∑ _i ∈ D, (1 : ℝ) := Finset.sum_le_sum fun i _ => hload i
+      _ = _ := by simp
+  -- In each class with a common top, one maximal rejecting subset of
+  -- that top hits every block in the class by a sensitive addition.
+  have groupMass (t : Finset I) : (∑ b, if T b = t then w b else 0) ≤ k := by
+    let F := t.powerset.filter fun y => g y = false
+    have hz : (∅ : Finset I) ∈ F := by simp [F, hzero]
+    obtain ⟨y, hy, hmax⟩ := Finset.exists_max_image F Finset.card ⟨∅, hz⟩
+    have hyt : y ⊆ t := Finset.mem_powerset.mp (Finset.mem_filter.mp hy).1
+    have hyv : g y = false := (Finset.mem_filter.mp hy).2
+    let D := t \ y
+    have hsens : D ⊆ Finset.univ.filter (fun i => i ∉ y ∧ g (insert i y) = true) := by
+      intro i hi
+      obtain ⟨hit, hiy⟩ := Finset.mem_sdiff.mp hi
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, hiy, ?_⟩
+      cases ee : g (insert i y) with
+      | true => rfl
+      | false =>
+        have hsub : insert i y ⊆ t := Finset.insert_subset_iff.mpr ⟨hit, hyt⟩
+        have hnew : insert i y ∈ F :=
+          Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hsub, ee⟩
+        have hc := hmax _ hnew
+        have hc' := Finset.card_insert_of_notMem hiy
+        omega
+    calc
+      _ ≤ ∑ b, w b * ((B b ∩ D).card : ℝ) := by
+        apply Finset.sum_le_sum
+        intro b _
+        by_cases ht : T b = t
+        · rw [if_pos ht]
+          have hns : ¬ B b ⊆ y := by
+            intro hs
+            have hh' : y ⊆ ucTop g (B b) := by
+              change y ⊆ T b
+              rwa [ht]
+            have := (interval (B b) y (hB b) hs hh').1
+            simp_all
+          obtain ⟨i, hib, hiy⟩ := Finset.not_subset.mp hns
+          have hit := incl b hib
+          rw [ht] at hit
+          have hiD : i ∈ B b ∩ D := Finset.mem_inter.mpr ⟨hib, Finset.mem_sdiff.mpr ⟨hit,hiy⟩⟩
+          have hc : 1 ≤ (B b ∩ D).card := Finset.card_pos.mpr ⟨i, hiD⟩
+          exact le_mul_of_one_le_right (hw b) (by exact_mod_cast hc)
+        · rw [if_neg ht]
+          exact mul_nonneg (hw b) (Nat.cast_nonneg _)
+      _ ≤ (D.card : ℝ) := tally D
+      _ ≤ _ := le_trans (by exact_mod_cast Finset.card_le_card hsens) (hk y hyv)
+  -- Distinct classes have total directed conflict at least two. If one
+  -- direction has zero conflict, a single conflict in reverse would
+  -- give adjacent accepting points with different tops.
+  have bridge (a b : J) (hba : B b ⊆ T a) (hone : (B a ∩ (T b)ᶜ).card ≤ 1) :
+      T a = T b := by
+    let U := B b ∪ B a
+    let V := U ∩ T b
+    have hau : B a ⊆ U := Finset.subset_union_right
+    have hut : U ⊆ T a := Finset.union_subset hba (incl a)
+    obtain ⟨hgu, htu⟩ := interval (B a) U (hB a) hau hut
+    have hbv : B b ⊆ V := by
+      intro i hi
+      exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ hi, incl b hi⟩
+    have hvt : V ⊆ T b := Finset.inter_subset_right
+    obtain ⟨_, htv⟩ := interval (B b) V (hB b) hbv hvt
+    change ucTop g U = T a at htu
+    change ucTop g V = T b at htv
+    have splitU : V ∪ (B a ∩ (T b)ᶜ) = U := by
+      ext i
+      have hb : i ∈ B b → i ∈ T b := fun hi => incl b hi
+      simp only [V, U, Finset.mem_union, Finset.mem_inter, Finset.mem_compl]
+      tauto
+    by_cases he : B a ∩ (T b)ᶜ = ∅
+    · have ev : V = U := by simpa [he] using splitU
+      rw [ev] at htv
+      exact htu.symm.trans htv
+    · have hpos := Finset.card_pos.mpr (Finset.nonempty_iff_ne_empty.mpr he)
+      obtain ⟨i, hi⟩ := Finset.card_eq_one.mp (show (B a ∩ (T b)ᶜ).card = 1 by omega)
+      have ev : insert i V = U := by
+        rw [hi, Finset.union_comm] at splitU
+        simpa using splitU
+      have hiV : i ∈ ucTop g V := (memTop _ _).mpr (ev ▸ hgu)
+      rw [htv] at hiV
+      have him : i ∈ B a ∩ (T b)ᶜ := by rw [hi]; simp
+      exact False.elim ((Finset.mem_compl.mp (Finset.mem_inter.mp him).2) hiV)
+  have clearOf {s t : Finset I} (hz : (s ∩ tᶜ).card = 0) : s ⊆ t := by
+    intro i hi
+    by_contra hn
+    have him : i ∈ s ∩ tᶜ := Finset.mem_inter.mpr ⟨hi, Finset.mem_compl.mpr hn⟩
+    rw [Finset.card_eq_zero.mp hz] at him
+    exact Finset.notMem_empty _ him
+  let e (a b : J) : ℝ := ((B b ∩ (T a)ᶜ).card : ℝ)
+  have out (a : J) : (∑ b, w b * e a b) ≤ h := (tally (T a)ᶜ).trans (hh a)
+  have pairBound (a b : J) : 2 * w b ≤
+      2 * (if T b = T a then w b else 0) + w b * e a b + w b * e b a := by
+    by_cases he : T b = T a
+    · rw [if_pos he]
+      have h₁ : 0 ≤ e a b := Nat.cast_nonneg _
+      have h₂ : 0 ≤ e b a := Nat.cast_nonneg _
+      linarith [mul_nonneg (hw b) h₁, mul_nonneg (hw b) h₂]
+    · have hn : 2 ≤ (B b ∩ (T a)ᶜ).card + (B a ∩ (T b)ᶜ).card := by
+        by_contra! hlt
+        by_cases hz : (B b ∩ (T a)ᶜ).card = 0
+        · exact he (bridge a b (clearOf hz) (by omega)).symm
+        · have hz' : (B a ∩ (T b)ᶜ).card = 0 := by omega
+          exact he (bridge b a (clearOf hz') (by omega))
+      have hr : (2 : ℝ) ≤ e a b + e b a := by dsimp only [e]; exact_mod_cast hn
+      rw [if_neg he]
+      nlinarith only [mul_nonneg (hw b) (sub_nonneg.mpr hr)]
+  let W := ∑ b, w b
+  have rowBound (a : J) :
+      2 * W ≤ 2 * k + h + ∑ b, w b * e b a := by
+    have hr := Finset.sum_le_sum (s := Finset.univ) (fun b _ => pairBound a b)
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hr
+    dsimp only [W]
+    linarith [groupMass (T a), out a]
+  have colBound : (∑ a, w a * ∑ b, w b * e b a) ≤ W * h := by
+    calc
+      _ = ∑ b, w b * ∑ a, w a * e b a := by
+        simp only [Finset.mul_sum]
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro b _
+        apply Finset.sum_congr rfl
+        intro a _
+        ring
+      _ ≤ ∑ b, w b * h :=
+        Finset.sum_le_sum fun b _ => mul_le_mul_of_nonneg_left (out b) (hw b)
+      _ = _ := by rw [← Finset.sum_mul]
+  have big : W * (2 * W) ≤ W * (2 * k + h) + W * h := by
+    calc
+      _ = ∑ a, w a * (2 * W) := by rw [← Finset.sum_mul]
+      _ ≤ ∑ a, w a * ((2 * k + h) + ∑ b, w b * e b a) :=
+        Finset.sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (rowBound a) (hw a)
+      _ = W * (2 * k + h) + ∑ a, w a * ∑ b, w b * e b a := by
+        simp only [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, W]
+      _ ≤ _ := add_le_add_left colBound _
+  change W ≤ k + h
+  by_contra! hlt
+  have hW := lt_of_le_of_lt (add_nonneg hk₀ hh₀) hlt
+  nlinarith only [big, mul_pos hW (sub_pos.mpr hlt)]
+```

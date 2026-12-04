@@ -1235,3 +1235,149 @@ theorem weighted_witness {W : Type} [Fintype W]
 
 end BlockInterface
 end Problem
+
+-- from e07/library/l00
+namespace Problem.InsertionRefit
+
+variable {V : Type} [Fintype V]
+attribute [local instance] Classical.propDecidable
+
+def reached (r : V → V → Prop) (i j : V) : Prop :=
+  r i j ∨ ∃ k, r i k ∧ r k j
+
+def insertArc (r : V → V → Prop) (u v i j : V) : Prop :=
+  r i j ∨ i = u ∧ j = v
+
+private theorem signed_eq {r : V → V → Prop} (hr : IsOriented r) (i j : V) :
+    signedNeighbor r i j = 2 * (if r i j then (1 : ℤ) else 0) -
+      (if reached r i j then 1 else 0) := by
+  by_cases ha : r i j
+  · simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha] <;> norm_num
+  · by_cases hp : ∃ k, r i k ∧ r k j
+    · have hn : j ≠ i := by
+        rintro rfl
+        obtain ⟨k, hik, hki⟩ := hp
+        exact hr.asymmetric hik hki
+      simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha, hp, hn]
+    · simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha, hp]
+
+theorem reached_insert (r : V → V → Prop) {u v : V} (hne : u ≠ v) (i j : V) :
+    reached (insertArc r u v) i j ↔ reached r i j ∨ (i = u ∧ j = v) ∨
+      (i = u ∧ r v j) ∨ (r i u ∧ j = v) := by
+  unfold reached insertArc
+  constructor
+  · rintro ((h | h) | ⟨k, h₁, h₂⟩)
+    · exact Or.inl (Or.inl h)
+    · exact Or.inr (Or.inl h)
+    · rcases h₁ with ha | ⟨hi, hk⟩
+      · rcases h₂ with hb | ⟨hk, hj⟩
+        · exact Or.inl (Or.inr ⟨k, ha, hb⟩)
+        · exact Or.inr (Or.inr (Or.inr ⟨hk ▸ ha, hj⟩))
+      · rcases h₂ with hb | ⟨hku, _⟩
+        · exact Or.inr (Or.inr (Or.inl ⟨hi, hk ▸ hb⟩))
+        · exact (hne (hku.symm.trans hk)).elim
+  · rintro ((h | ⟨k, ha, hb⟩) | h | ⟨hi, hb⟩ | ⟨ha, hj⟩)
+    · exact Or.inl (Or.inl h)
+    · exact Or.inr ⟨k, Or.inl ha, Or.inl hb⟩
+    · exact Or.inl (Or.inr h)
+    · exact Or.inr ⟨v, Or.inr ⟨hi, rfl⟩, Or.inl hb⟩
+    · exact Or.inr ⟨u, Or.inl ha, Or.inr ⟨rfl, hj⟩⟩
+
+theorem coeff_insert {r : V → V → Prop} (hr : IsOriented r) {u v : V}
+    (hne : u ≠ v) (huv : ¬ r u v) (hvu : ¬ r v u) (i j : V) :
+    signedNeighbor (insertArc r u v) i j = signedNeighbor r i j +
+      (if i = u ∧ j = v then (if reached r u v then (2 : ℤ) else 1) else 0) -
+      (if i = u ∧ r v j ∧ ¬ reached r u j then 1 else 0) -
+      (if r i u ∧ ¬ reached r i v ∧ j = v then 1 else 0) := by
+  have ho : IsOriented (insertArc r u v) := by
+    constructor
+    · intro a ha
+      rcases ha with h | ⟨h₁, h₂⟩
+      · exact hr.loopless a h
+      · exact hne (h₁.symm.trans h₂)
+    · intro a b hab hba
+      rcases hab with h | ⟨rfl, rfl⟩
+      · rcases hba with h' | ⟨rfl, rfl⟩
+        · exact hr.asymmetric h h'
+        · exact hvu h
+      · rcases hba with h | ⟨hv, _⟩
+        · exact hvu h
+        · exact hne hv.symm
+  simp only [signed_eq ho, signed_eq hr, reached_insert r hne]
+  by_cases hi : i = u <;> by_cases hj : j = v
+  · subst i
+    subst j
+    by_cases h : reached r u v <;>
+      simp [insertArc, huv, hr.loopless u, hr.loopless v, h] <;> norm_num
+  · subst i
+    by_cases h : reached r u j <;> by_cases he : r v j <;>
+      simp [insertArc, hj, hr.loopless u, h, he] <;> ring
+  · subst j
+    by_cases h : reached r i v <;> by_cases he : r i u <;>
+      simp [insertArc, hi, h, he] <;> ring
+  · simp [insertArc, hi, hj]
+
+end Problem.InsertionRefit
+
+-- from e07/library/l01
+namespace Problem.InsertionRefit
+
+open Matrix
+
+theorem coordinates {V : Type} [Fintype V] [DecidableEq V]
+    {M B : Matrix V V ℚ} (hBM : B * M = 1) (u v : V) (K : Finset V)
+    (l : V → ℚ) (c : ℚ) (w g : V → ℚ)
+    (hw : g = M *ᵥ w + Pi.single u (c * w v - K.sum w) - (w v) • l) :
+    let a := fun i => B i u
+    let m := B *ᵥ l
+    let x := B *ᵥ g
+    let k := K.sum a
+    let h := K.sum m
+    let q := K.sum x
+    let D := (1 - k) * (1 - m v) + a v * (c - h)
+    let E := (c - h) * x v - (1 - m v) * q
+    let T := (1 - k) * x v + a v * q
+    D * w v = T ∧ ∀ i, D * w i = D * x i - a i * E + m i * T := by
+  let a := fun i => B i u
+  let m := B *ᵥ l
+  let x := B *ᵥ g
+  let k := K.sum a
+  let h := K.sum m
+  let q := K.sum x
+  let D := (1 - k) * (1 - m v) + a v * (c - h)
+  let E := (c - h) * x v - (1 - m v) * q
+  let T := (1 - k) * x v + a v * q
+  let s := c * w v - K.sum w
+  have he (i : V) : x i = w i + a i * s - m i * w v := by
+    change (B *ᵥ g) i = _
+    rw [hw, Matrix.mulVec_sub, Matrix.mulVec_add, Matrix.mulVec_mulVec, hBM,
+      Matrix.one_mulVec]
+    change w i + (B i ⬝ᵥ Pi.single u s) - (∑ j, B i j * (w v * l j)) = _
+    rw [dotProduct_single]
+    have hm : (∑ j, B i j * (w v * l j)) = m i * w v := by
+      change _ = (∑ j, B i j * l j) * w v
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl (fun j _ => by ring)
+    rw [hm]
+  have hq : q = K.sum w + k * s - h * w v := by
+    calc
+      q = ∑ j ∈ K, (w j + a j * s - m j * w v) :=
+        Finset.sum_congr rfl (fun j _ => he j)
+      _ = _ := by simp only [k, h, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+        Finset.sum_mul]
+  have hT : T = D * w v := by
+    change (1 - k) * x v + a v * q = D * w v
+    rw [he v, hq]
+    dsimp only [D, s]
+    ring
+  have hE : E = D * s := by
+    change (c - h) * x v - (1 - m v) * q = D * s
+    rw [he v, hq]
+    dsimp only [D, s]
+    ring
+  change D * w v = T ∧ ∀ i, D * w i = D * x i - a i * E + m i * T
+  refine ⟨hT.symm, fun i => ?_⟩
+  rw [hE, hT, he i]
+  ring
+
+end Problem.InsertionRefit

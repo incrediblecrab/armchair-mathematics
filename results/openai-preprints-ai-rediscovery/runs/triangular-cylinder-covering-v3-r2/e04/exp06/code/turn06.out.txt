@@ -1,0 +1,64 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:529:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ENNReal.ofReal (∑ i ∈ ?m.229, ENNReal.toReal (?m.233 i))
+in the target expression
+  ENNReal.ofReal (∑ i, area (c i).base) = ∑ j, μHE[2] (c j).base
+
+ι : Type u_1
+inst✝ : Fintype ι
+kernel : DiskKernel
+K : Set Space
+hK : Convex ℝ K
+r R δ η : ℝ
+hr : 0 < r
+he : 0 < R * δ + η
+hball : Metric.closedBall 0 r ⊆ K
+x : ι → Space
+hx : ∀ (i : ι), x i ∈ K
+hR : ∀ (i : ι), ‖x i‖ ≤ R
+w : ι → ℝ
+hw : ∀ (i : ι), 0 ≤ w i
+d : ℕ
+V : Fin d → MeshView x (fun i => ENNReal.ofReal (w i)) η
+hnet : ∀ (u : Space), ‖u‖ = 1 → ∃ j, ‖u - (V j).axis‖ ≤ δ
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+e : ℝ := R * δ + η
+he' : 0 < e
+ρ : ℝ := √(r * e)
+hρ : 0 < ρ
+hpos : 0 ≤ ρ + e
+hsum : 0 ≤ ∑ i, w i
+htot : 0 ≤ totalArea c
+⊢ ENNReal.ofReal (∑ i, area (c i).base) = ∑ j, μHE[2] (c j).base
+[exit 1]

@@ -1,0 +1,334 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact measurePreserving_add_right volume q
+Try this:
+  [apply] exact Measure.addHaar_preimage_linearMap volume hf S
+Submitted.lean:838:15: error: unsolved goals
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+⊢ volume X + volume Y + ENNReal.ofReal |-b + (-a + -2)|⁻¹ * volume Z =
+    volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+Submitted.lean:837:8: error: Type mismatch
+  add_le_add_right (measure_union_le ?m.844 ?m.845) ?m.846
+has type
+  ?m.846 + ?m.843 (?m.844 ∪ ?m.845) ≤ ?m.846 + (?m.843 ?m.844 + ?m.843 ?m.845)
+but is expected to have type
+  volume (pre M₁ q X ∪ pre M₂ 0 Y) + volume (pre M₃ q Z) ≤
+    volume (pre M₁ q X) + volume (pre M₂ 0 Y) + volume (pre M₃ q Z)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:852:42: error: unsolved goals
+case «0»
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+hu : volume V ≤ volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+z : E
+hs : 0 ≤ z 0
+hr : 0 ≤ z 1
+hsr : z 0 + z 1 ≤ 1
+x : ℝ := -1 + (a + 1) * z 0 + (a + 3) / 2 * z 1
+y : ℝ := (b + 1) * z 0 + (b - 1) / 2 * z 1
+t : ℝ := z 0 + z 1 / 2
+H : ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+⊢ (![a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2), z 0 + z 1 * (1 / 2)] + ![-1, 0]) 0 =
+    -1 + a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2)
+
+case «1»
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+hu : volume V ≤ volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+z : E
+hs : 0 ≤ z 0
+hr : 0 ≤ z 1
+hsr : z 0 + z 1 ≤ 1
+x : ℝ := -1 + (a + 1) * z 0 + (a + 3) / 2 * z 1
+y : ℝ := (b + 1) * z 0 + (b - 1) / 2 * z 1
+t : ℝ := z 0 + z 1 / 2
+H : ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+⊢ (![a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2), z 0 + z 1 * (1 / 2)] + ![-1, 0]) 1 = z 0 + z 1 * (1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:858:42: error: unsolved goals
+case «0»
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+hu : volume V ≤ volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+z : E
+hs : 0 ≤ z 0
+hr : 0 ≤ z 1
+hsr : z 0 + z 1 ≤ 1
+x : ℝ := -1 + (a + 1) * z 0 + (a + 3) / 2 * z 1
+y : ℝ := (b + 1) * z 0 + (b - 1) / 2 * z 1
+t : ℝ := z 0 + z 1 / 2
+H : ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+e₁ : M₁.mulVec z + q = ![x, t]
+e₂ : M₂.mulVec z + 0 = ![y, t]
+⊢ (![a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2), z 0 + z 0 * b + z 1 * (-1 / 2) + z 1 * b * (1 / 2)] + ![-1, 0])
+      0 =
+    -1 + a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2)
+
+case «1»
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+hu : volume V ≤ volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+z : E
+hs : 0 ≤ z 0
+hr : 0 ≤ z 1
+hsr : z 0 + z 1 ≤ 1
+x : ℝ := -1 + (a + 1) * z 0 + (a + 3) / 2 * z 1
+y : ℝ := (b + 1) * z 0 + (b - 1) / 2 * z 1
+t : ℝ := z 0 + z 1 / 2
+H : ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+e₁ : M₁.mulVec z + q = ![x, t]
+e₂ : M₂.mulVec z + 0 = ![y, t]
+⊢ (![a * z 0 + a * z 1 * (1 / 2) + z 0 + z 1 * (3 / 2), z 0 + z 0 * b + z 1 * (-1 / 2) + z 1 * b * (1 / 2)] + ![-1, 0])
+      1 =
+    z 0 + z 0 * b + z 1 * (-1 / 2) + z 1 * b * (1 / 2)
+Try this:
+  [apply] exact Measure.measurePreserving_sub_left volume 1
+Submitted.lean:875:30: error: unsolved goals
+a b : ℝ
+ha : 0 ≤ a
+hb : 0 ≤ b
+X Y Z : Set (Fin 2 → ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+hZ : MeasurableSet Z
+hc : ∀ (x y t : ℝ), 0 ≤ t → t ≤ 1 → |x - a * t| ≤ 1 - t → |y - b * t| ≤ t → ![x, t] ∈ X ∨ ![y, t] ∈ Y ∨ ![x, y] ∈ Z
+E : Type := Fin 2 → ℝ
+pre : Matrix (Fin 2) (Fin 2) ℝ → E → Set E → Set E := fun M q B => (fun z => M.mulVec z + q) ⁻¹' B
+linmeas : ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E), Measurable fun z => M.mulVec z + q
+price :
+  ∀ (M : Matrix (Fin 2) (Fin 2) ℝ) (q : E) (B : Set E),
+    MeasurableSet B → M.det ≠ 0 → volume (pre M q B) = ENNReal.ofReal |M.det⁻¹| * volume B
+M₁ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; 1, 1 / 2]
+M₂ : Matrix (Fin 2) (Fin 2) ℝ := !![b + 1, (b - 1) / 2; 1, 1 / 2]
+M₃ : Matrix (Fin 2) (Fin 2) ℝ := !![a + 1, (a + 3) / 2; b + 1, (b - 1) / 2]
+q : E := ![-1, 0]
+d₁ : M₁.det = -1
+d₂ : M₂.det = 1
+d₃ : M₃.det = -(2 + a + b)
+hp : 0 < 2 + a + b
+V : Set E := pre M₁ q X ∪ pre M₂ 0 Y ∪ pre M₃ q Z
+hV : MeasurableSet V
+hu : volume V ≤ volume X + volume Y + ENNReal.ofReal (2 + a + b)⁻¹ * volume Z
+sheet : ∀ (z : E), 0 ≤ z 0 → 0 ≤ z 1 → z 0 + z 1 ≤ 1 → z ∈ V
+flip : E → E := fun z => 1 - z
+hflip : MeasurePreserving flip volume volume
+hfV : volume (flip ⁻¹' V) = volume V
+Sq : Set E := univ.pi fun x => Icc 0 1
+⊢ (Measure.pi fun x => volume) (Icc (fun i => 0) fun i => 1) = 1
+Submitted.lean:843:23: warning: This simp argument is unused:
+  abs_of_pos hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:877:21: warning: This simp argument is unused:
+  Measure.pi_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [volume_pi, Real.volume_Icc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:877:36: warning: This simp argument is unused:
+  Real.volume_Icc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [volume_pi, Measure.pi_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,188 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:258:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:282:75: error: unsolved goals
+u : Space
+hu : ‖u‖ = 1
+e : MedianE →ₗᵢ[ℝ] Space
+a b : MedianE
+ha : inner ℝ u (e a) = 0
+hb : inner ℝ u (e b) = 0
+r : Fin 3 → Space := ![u, e a, e b]
+R : Matrix (Fin 3) (Fin 3) ℝ := fun i => (r i).ofLp
+i j : Fin 3
+⊢ ∑ x, (r i).ofLp x * Matrix.transpose (fun i => (r i).ofLp) x j = ∑ x, (r i).ofLp x * (r j).ofLp x
+Submitted.lean:289:59: error: unsolved goals
+u : Space
+hu : ‖u‖ = 1
+e : MedianE →ₗᵢ[ℝ] Space
+a b : MedianE
+ha : inner ℝ u (e a) = 0
+hb : inner ℝ u (e b) = 0
+r : Fin 3 → Space := ![u, e a, e b]
+R : Matrix (Fin 3) (Fin 3) ℝ := fun i => (r i).ofLp
+gram : ∀ (i j : Fin 3), (R * R.transpose) i j = inner ℝ (r j) (r i)
+h : ‖a‖ ^ 2 * ‖b‖ ^ 2 - inner ℝ b a * inner ℝ a b = R.det * R.det
+z : MedianE
+⊢ ‖z‖ ^ 2 = z.ofLp 0 * z.ofLp 0 + z.ofLp 1 * z.ofLp 1
+Submitted.lean:284:10: warning: This simp argument is unused:
+  Matrix.transpose_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, R]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:10: warning: This simp argument is unused:
+  EuclideanSpace.inner_eq_star_dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:51: warning: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:63: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:300:87: error: `ring_nf` made no progress on the goal
+Submitted.lean:300:16: warning: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, projection, PiLp.sub_apply, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:300:50: warning: This simp argument is unused:
+  PiLp.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, Matrix.det_fin_three, projection, PiLp.smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:300:66: warning: This simp argument is unused:
+  PiLp.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medDet, Matrix.det_fin_three, projection, PiLp.sub_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:343:77: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:343:77: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:413:62: error: Tactic `aesop` failed, maximum number of rule applications (200) reached. Set the 'maxRuleApplications' option to increase the limit.
+Initial goal:
+  m : ℕ
+  c : Fin m → Cylinder
+  K : Set Space
+  hcov : Covers K c
+  o v w : Space
+  hs : ∀ p ∈ medianSorted, o + p 0 • v + p 1 • w ∈ K
+  L : ℝ
+  hL : ∀ (i : Fin m), L ≤ |medDet (c i).axis v w|
+  f : VoxelPlane → Space := fun p => o + p 0 • v + p 1 • w
+  U : Fin m → Set VoxelPlane := fun i => {p | p ∈ medianSorted ∧ f p ∈ (c i).carrier}
+  hU : medianSorted ⊆ ⋃ i, U i
+  hi : ∀ (i : Fin m), (fun p => projection (c i).axis (f p)) '' U i ⊆ (c i).base
+  B : Fin m → ℝ≥0∞ := fun i => μHE[2] (c i).base
+  hb : ∀ (i : Fin m), ENNReal.ofReal L * volume (U i) ≤ B i
+  hm : volume medianSorted ≤ ∑ i, volume (U i)
+  hsum : ENNReal.ofReal L * volume medianSorted ≤ ∑ i, B i
+  h : ENNReal.ofReal L ≤ 2 * ∑ i, B i
+  hfin : ∀ i ∈ Finset.univ, B i ≠ ∞
+  ⊢ 2 * ∑ i, B i ≠ ∞
+Remaining goals after safe rules:
+  m : ℕ
+  c : Fin m → Cylinder
+  K : Set Space
+  hcov : Covers K c
+  o v w : Space
+  hs : ∀ p ∈ medianSorted, o + p 0 • v + p 1 • w ∈ K
+  L : ℝ
+  hL : ∀ (i : Fin m), L ≤ |medDet (c i).axis v w|
+  f : VoxelPlane → Space := fun p => o + p 0 • v + p 1 • w
+  U : Fin m → Set VoxelPlane := fun i => {p | p ∈ medianSorted ∧ f p ∈ (c i).carrier}
+  hU : medianSorted ⊆ ⋃ i, U i
+  hi : ∀ (i : Fin m), (fun p => projection (c i).axis (f p)) '' U i ⊆ (c i).base
+  B : Fin m → ℝ≥0∞ := fun i => μHE[2] (c i).base
+  hb : ∀ (i : Fin m), ENNReal.ofReal L * volume (U i) ≤ B i
+  hm : volume medianSorted ≤ ∑ i, volume (U i)
+  hsum : ENNReal.ofReal L * volume medianSorted ≤ ∑ i, B i
+  h : ENNReal.ofReal L ≤ 2 * ∑ i, B i
+  hfin : ∀ i ∈ Finset.univ, B i ≠ ∞
+  ⊢ 2 * ∑ i, B i ≠ ∞
+Submitted.lean:416:13: error(lean.unknownIdentifier): Unknown constant `ENNReal.le_toReal_ofReal`
+Submitted.lean:379:69: error: unsolved goals
+m : ℕ
+c : Fin m → Cylinder
+K : Set Space
+hcov : Covers K c
+o v w : Space
+hs : ∀ p ∈ medianSorted, o + p 0 • v + p 1 • w ∈ K
+L : ℝ
+hL : ∀ (i : Fin m), L ≤ |medDet (c i).axis v w|
+f : VoxelPlane → Space := fun p => o + p 0 • v + p 1 • w
+U : Fin m → Set VoxelPlane := fun i => {p | p ∈ medianSorted ∧ f p ∈ (c i).carrier}
+hU : medianSorted ⊆ ⋃ i, U i
+hi : ∀ (i : Fin m), (fun p => projection (c i).axis (f p)) '' U i ⊆ (c i).base
+B : Fin m → ℝ≥0∞ := fun i => μHE[2] (c i).base
+hb : ∀ (i : Fin m), ENNReal.ofReal L * volume (U i) ≤ B i
+hm : volume medianSorted ≤ ∑ i, volume (U i)
+hsum : ENNReal.ofReal L * volume medianSorted ≤ ∑ i, B i
+h : ENNReal.ofReal L ≤ 2 * ∑ i, B i
+hfin : ∀ i ∈ Finset.univ, B i ≠ ∞
+hreal : (ENNReal.ofReal L).toReal ≤ ENNReal.toReal 2 * ∑ a, (B a).toReal
+⊢ L / 2 ≤ ∑ i, (B i).toReal
+Submitted.lean:445:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:445:32: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

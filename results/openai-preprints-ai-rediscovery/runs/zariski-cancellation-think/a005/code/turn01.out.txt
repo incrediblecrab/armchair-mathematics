@@ -1,0 +1,202 @@
+Submitted.lean:320:37: error: unsolved goals
+R A : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : Algebra ℂ R
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial R)
+a : R
+ha : a ≠ 0
+f g : Polynomial R
+hfg : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval g) f
+hgf : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval f) g
+hs :
+  e Polynomial.X =
+    (algebraMap R (Polynomial (Polynomial R))) a * Polynomial.C Polynomial.X + (Polynomial.aeval Polynomial.X) f
+V : Type := Polynomial R
+W : Type := Polynomial V
+x : W := Polynomial.X
+y : W := Polynomial.C Polynomial.X
+α : W := (algebraMap R W) a
+ev : W → V →ₐ[R] W := fun u => Polynomial.aeval u
+T : W → W → W →ₐ[R] W := fun u v => Polynomial.eval₂AlgHom (ev v) u ⋯
+u v : W
+⊢ (Polynomial.eval₂AlgHom (ev v) u ⋯) Polynomial.X = u
+Submitted.lean:322:37: error: unsolved goals
+R A : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : Algebra ℂ R
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial R)
+a : R
+ha : a ≠ 0
+f g : Polynomial R
+hfg : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval g) f
+hgf : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval f) g
+hs :
+  e Polynomial.X =
+    (algebraMap R (Polynomial (Polynomial R))) a * Polynomial.C Polynomial.X + (Polynomial.aeval Polynomial.X) f
+V : Type := Polynomial R
+W : Type := Polynomial V
+x : W := Polynomial.X
+y : W := Polynomial.C Polynomial.X
+α : W := (algebraMap R W) a
+ev : W → V →ₐ[R] W := fun u => Polynomial.aeval u
+T : W → W → W →ₐ[R] W := fun u v => Polynomial.eval₂AlgHom (ev v) u ⋯
+Tx : ∀ (u v : W), (T u v) x = u
+u v : W
+⊢ (Polynomial.eval₂AlgHom (Polynomial.aeval v) u ⋯) (Polynomial.C Polynomial.X) = v
+Submitted.lean:334:17: error: unsolved goals
+R A : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : Algebra ℂ R
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial R)
+a : R
+ha : a ≠ 0
+f g : Polynomial R
+hfg : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval g) f
+hgf : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval f) g
+hs :
+  e Polynomial.X =
+    (algebraMap R (Polynomial (Polynomial R))) a * Polynomial.C Polynomial.X + (Polynomial.aeval Polynomial.X) f
+V : Type := Polynomial R
+W : Type := Polynomial V
+x : W := Polynomial.X
+y : W := Polynomial.C Polynomial.X
+α : W := (algebraMap R W) a
+ev : W → V →ₐ[R] W := fun u => Polynomial.aeval u
+T : W → W → W →ₐ[R] W := fun u v => Polynomial.eval₂AlgHom (ev v) u ⋯
+Tx : ∀ (u v : W), (T u v) x = u
+Ty : ∀ (u v : W), (T u v) y = v
+Ta : ∀ (u v : W), (T u v) α = α
+agree : ∀ (F G : V →ₐ[R] W), F Polynomial.X = G Polynomial.X → F = G
+u v z : W
+p : V
+⊢ (T u v) ((Polynomial.aeval z) Polynomial.X) = (Polynomial.aeval ((T u v) z)) Polynomial.X
+Submitted.lean:344:6: error: Tactic `apply` failed: could not unify the conclusion of `@dvd_mul_of_dvd_right`
+  ?a ∣ ?c * ?b
+with the goal
+  u - v ∣
+    (Polynomial.aeval u) (Polynomial.C r) * (Polynomial.aeval u) Polynomial.X ^ n -
+      (Polynomial.aeval v) (Polynomial.C r) * (Polynomial.aeval v) Polynomial.X ^ n
+
+Note: The full type of `@dvd_mul_of_dvd_right` is
+  ∀ {α : Type ?u.245} [inst : CommSemigroup α] {a b : α}, a ∣ b → ∀ (c : α), a ∣ c * b
+
+case monomial
+R A : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : Algebra ℂ R
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial R)
+a : R
+ha : a ≠ 0
+f g : Polynomial R
+hfg : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval g) f
+hgf : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval f) g
+hs :
+  e Polynomial.X =
+    (algebraMap R (Polynomial (Polynomial R))) a * Polynomial.C Polynomial.X + (Polynomial.aeval Polynomial.X) f
+V : Type := Polynomial R
+W : Type := Polynomial V
+x : W := Polynomial.X
+y : W := Polynomial.C Polynomial.X
+α : W := (algebraMap R W) a
+ev : W → V →ₐ[R] W := fun u => Polynomial.aeval u
+T : W → W → W →ₐ[R] W := fun u v => Polynomial.eval₂AlgHom (ev v) u ⋯
+Tx : ∀ (u v : W), (T u v) x = u
+Ty : ∀ (u v : W), (T u v) y = v
+Ta : ∀ (u v : W), (T u v) α = α
+agree : ∀ (F G : V →ₐ[R] W), F Polynomial.X = G Polynomial.X → F = G
+Te : ∀ (u v z : W) (p : V), (T u v) ((ev z) p) = (ev ((T u v) z)) p
+u v : W
+n : ℕ
+r : R
+⊢ u - v ∣
+    (Polynomial.aeval u) (Polynomial.C r) * (Polynomial.aeval u) Polynomial.X ^ n -
+      (Polynomial.aeval v) (Polynomial.C r) * (Polynomial.aeval v) Polynomial.X ^ n
+Submitted.lean:350:17: error: unsolved goals
+R A : Type
+inst✝⁴ : CommRing R
+inst✝³ : IsDomain R
+inst✝² : Algebra ℂ R
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] Polynomial (Polynomial R)
+a : R
+ha : a ≠ 0
+f g : Polynomial R
+hfg : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval g) f
+hgf : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval f) g
+hs :
+  e Polynomial.X =
+    (algebraMap R (Polynomial (Polynomial R))) a * Polynomial.C Polynomial.X + (Polynomial.aeval Polynomial.X) f
+V : Type := Polynomial R
+W : Type := Polynomial V
+x : W := Polynomial.X
+y : W := Polynomial.C Polynomial.X
+α : W := (algebraMap R W) a
+ev : W → V →ₐ[R] W := fun u => Polynomial.aeval u
+T : W → W → W →ₐ[R] W := fun u v => Polynomial.eval₂AlgHom (ev v) u ⋯
+Tx : ∀ (u v : W), (T u v) x = u
+Ty : ∀ (u v : W), (T u v) y = v
+Ta : ∀ (u v : W), (T u v) α = α
+agree : ∀ (F G : V →ₐ[R] W), F Polynomial.X = G Polynomial.X → F = G
+Te : ∀ (u v z : W) (p : V), (T u v) ((ev z) p) = (ev ((T u v) z)) p
+diff : ∀ (u v : W) (p : V), u - v ∣ (ev u) p - (ev v) p
+p q : V
+hp : Polynomial.C a ∣ Polynomial.X - (Polynomial.aeval q) p
+⊢ (Polynomial.aeval x) ((Polynomial.aeval q) Polynomial.X) = (Polynomial.aeval ((Polynomial.aeval x) q)) Polynomial.X
+Submitted.lean:355:6: error: Type mismatch: After simplification, term
+  map_dvd (ev x) hp
+ has type
+  (Polynomial.aeval x) (Polynomial.C a) ∣
+    (Polynomial.aeval x) Polynomial.X - (Polynomial.aeval x) ((Polynomial.aeval q) p)
+but is expected to have type
+  (algebraMap R W) a ∣ x - (Polynomial.aeval x) ((Polynomial.aeval q) p)
+Submitted.lean:321:16: warning: This simp argument is unused:
+  Polynomial.eval₂AlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, x]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:323:20: warning: This simp argument is unused:
+  Polynomial.eval₂AlgHom_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, y, ev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:343:12: warning: This simp argument is unused:
+  Polynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, ev, Polynomial.aeval_X, ← mul_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:343:32: warning: This simp argument is unused:
+  Polynomial.aeval_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, ev, Polynomial.aeval_C, ← mul_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:343:52: warning: This simp argument is unused:
+  ← mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, ev, Polynomial.aeval_C, Polynomial.aeval_X]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

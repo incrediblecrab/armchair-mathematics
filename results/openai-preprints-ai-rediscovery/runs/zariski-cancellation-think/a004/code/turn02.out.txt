@@ -1,0 +1,176 @@
+Submitted.lean:325:65: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+i j : Fin (n + 1)
+hij : i ≠ j
+κ : Type
+r : κ → Fin (n + 1)
+hri : ∀ (k : κ), r k ≠ i
+hrj : ∀ (k : κ), r k ≠ j
+hfix : ∀ (k : κ), e.symm (X (r k)) = Polynomial.C ((e.symm (X (r k))).coeff 0)
+u v : MvPolynomial κ ℂ
+hu : e.symm (X i) - Polynomial.C ((e.symm (X i)).coeff 0) = Polynomial.X * e.symm ((rename r) u)
+hv : e.symm (X j) - Polynomial.C ((e.symm (X j)).coeff 0) = Polynomial.X * e.symm ((rename r) v)
+S : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial κ ℂ
+J : B →ₐ[ℂ] S := rename r
+a b : MvPolynomial κ ℂ
+hab : a * u + b * v = 1
+hJ : J a * J u + J b * J v = 1
+L : S → S → S → S → S →ₐ[ℂ] S :=
+  fun p q l t => aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k
+p q l t : S
+⊢ (aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k) (X i) =
+    p * X i + q * X j
+Submitted.lean:327:65: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+i j : Fin (n + 1)
+hij : i ≠ j
+κ : Type
+r : κ → Fin (n + 1)
+hri : ∀ (k : κ), r k ≠ i
+hrj : ∀ (k : κ), r k ≠ j
+hfix : ∀ (k : κ), e.symm (X (r k)) = Polynomial.C ((e.symm (X (r k))).coeff 0)
+u v : MvPolynomial κ ℂ
+hu : e.symm (X i) - Polynomial.C ((e.symm (X i)).coeff 0) = Polynomial.X * e.symm ((rename r) u)
+hv : e.symm (X j) - Polynomial.C ((e.symm (X j)).coeff 0) = Polynomial.X * e.symm ((rename r) v)
+S : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial κ ℂ
+J : B →ₐ[ℂ] S := rename r
+a b : MvPolynomial κ ℂ
+hab : a * u + b * v = 1
+hJ : J a * J u + J b * J v = 1
+L : S → S → S → S → S →ₐ[ℂ] S :=
+  fun p q l t => aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k
+Li : ∀ (p q l t : S), (L p q l t) (X i) = p * X i + q * X j
+p q l t : S
+⊢ (aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k) (X j) =
+    l * X i + t * X j
+Submitted.lean:330:40: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+i j : Fin (n + 1)
+hij : i ≠ j
+κ : Type
+r : κ → Fin (n + 1)
+hri : ∀ (k : κ), r k ≠ i
+hrj : ∀ (k : κ), r k ≠ j
+hfix : ∀ (k : κ), e.symm (X (r k)) = Polynomial.C ((e.symm (X (r k))).coeff 0)
+u v : MvPolynomial κ ℂ
+hu : e.symm (X i) - Polynomial.C ((e.symm (X i)).coeff 0) = Polynomial.X * e.symm ((rename r) u)
+hv : e.symm (X j) - Polynomial.C ((e.symm (X j)).coeff 0) = Polynomial.X * e.symm ((rename r) v)
+S : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial κ ℂ
+J : B →ₐ[ℂ] S := rename r
+a b : MvPolynomial κ ℂ
+hab : a * u + b * v = 1
+hJ : J a * J u + J b * J v = 1
+L : S → S → S → S → S →ₐ[ℂ] S :=
+  fun p q l t => aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k
+Li : ∀ (p q l t : S), (L p q l t) (X i) = p * X i + q * X j
+Lj : ∀ (p q l t : S), (L p q l t) (X j) = l * X i + t * X j
+p q l t : S
+x : B
+k : κ
+⊢ (aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k) ((rename r) (X k)) =
+    (rename r) (X k)
+Submitted.lean:352:8: error: unsolved goals
+case neg
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+i j : Fin (n + 1)
+hij : i ≠ j
+κ : Type
+r : κ → Fin (n + 1)
+hri : ∀ (k : κ), r k ≠ i
+hrj : ∀ (k : κ), r k ≠ j
+hfix : ∀ (k : κ), e.symm (X (r k)) = Polynomial.C ((e.symm (X (r k))).coeff 0)
+u v : MvPolynomial κ ℂ
+hu : e.symm (X i) - Polynomial.C ((e.symm (X i)).coeff 0) = Polynomial.X * e.symm ((rename r) u)
+hv : e.symm (X j) - Polynomial.C ((e.symm (X j)).coeff 0) = Polynomial.X * e.symm ((rename r) v)
+S : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial κ ℂ
+J : B →ₐ[ℂ] S := rename r
+a b : MvPolynomial κ ℂ
+hab : a * u + b * v = 1
+hJ : J a * J u + J b * J v = 1
+L : S → S → S → S → S →ₐ[ℂ] S :=
+  fun p q l t => aeval fun k => if k = i then p * X i + q * X j else if k = j then l * X i + t * X j else X k
+Li : ∀ (p q l t : S), (L p q l t) (X i) = p * X i + q * X j
+Lj : ∀ (p q l t : S), (L p q l t) (X j) = l * X i + t * X j
+LJ : ∀ (p q l t : S) (x : B), (L p q l t) (J x) = J x
+F : S →ₐ[ℂ] S := L (J a) (J b) (-J v) (J u)
+G : S →ₐ[ℂ] S := L (J u) (-J b) (J v) (J a)
+k : Fin (n + 1)
+hi : ¬k = i
+hj : ¬k = j
+⊢ (aeval fun k => if k = i then J a * X i + J b * X j else if k = j then -(J v * X i) + J u * X j else X k)
+      ((aeval fun k => if k = i then J u * X i + -(J b * X j) else if k = j then J v * X i + J a * X j else X k)
+        (X k)) =
+    X k
+Submitted.lean:342:8: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:301:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:328:13: warning: This simp argument is unused:
+  Ne.symm hij
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:334:18: warning: This simp argument is unused:
+  hri
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, L, hrj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:334:23: warning: This simp argument is unused:
+  hrj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [J, L, hri]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:350:53: warning: This simp argument is unused:
+  map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, G, Li, Lj, map_add, map_mul, LJ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:352:25: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, G, L, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:352:29: warning: This simp argument is unused:
+  hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [F, G, L, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

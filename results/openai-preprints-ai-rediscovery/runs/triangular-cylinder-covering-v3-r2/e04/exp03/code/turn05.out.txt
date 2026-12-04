@@ -1,0 +1,67 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:257:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:257:11: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:285:69: error: could not synthesize default value for parameter 'hs' using tactics
+Submitted.lean:285:69: error: Tactic `aesop` failed, failed to prove the goal. Some goals were not explored because the maximum rule application depth (30) was reached. Set option 'maxRuleApplicationDepth' to increase the limit.
+Initial goal:
+  a : ℝ
+  ha : 0 ≤ a
+  ν : Measure ℝ
+  inst✝ : IsFiniteMeasure ν
+  hcap : ν ≤ volume
+  hm : ν.real univ = 2 * a
+  h2 : Integrable (fun x => x ^ 2) ν
+  I : Set ℝ := Icc (-a) a
+  d : ℝ → ℝ := I.indicator fun x => a ^ 2 - x ^ 2
+  hI : MeasurableSet I
+  hdint : Integrable d volume
+  hd : ∀ (x : ℝ), d x = max (a ^ 2 - x ^ 2) 0
+  ⊢ volume (Icc (-a) a) ≠ ∞
+Remaining goals after safe rules:
+  a : ℝ
+  ha : 0 ≤ a
+  ν : Measure ℝ
+  inst : IsFiniteMeasure ν
+  hcap : ν ≤ volume
+  hm : ν.real univ = 2 * a
+  h2 : Integrable (fun x => x ^ 2) ν
+  I : Set ℝ := ⋯
+  d : ℝ → ℝ := ⋯
+  hI : MeasurableSet I
+  hdint : Integrable d volume
+  hd : ∀ (x : ℝ), d x = max (a ^ 2 - x ^ 2) 0
+  ⊢ volume (Icc (-a) a) ≠ ∞
+[exit 1]

@@ -1,0 +1,60 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:157:37: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:157:2: error: unsolved goals
+case neg
+F : I → I → I → ℕ
+i : I
+a✝¹ : i ∈ Finset.univ
+j : I
+a✝ : j ∈ Finset.univ
+h : ¬grp j = grp i
+⊢ (if grp j ≠ grp i then ∑ a, if grp a ≠ grp i ∧ grp a ≠ grp j then F i j a else 0 else 0) =
+    ∑ k, if grp j ≠ grp i ∧ grp k ≠ grp i ∧ grp k ≠ grp j then F i j k else 0
+Submitted.lean:157:15: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [not_false_eq_true, if_true, third, Finset.sum_filter, wt, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:157:18: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, if_true, third, Finset.sum_filter, wt, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:157:37: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, not_false_eq_true, third, Finset.sum_filter, wt, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:157:76: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, not_false_eq_true, if_true, third, Finset.sum_filter, wt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:180:13: error: unsolved goals
+a : ℕ
+h30 : ∀ (i : I), (outside i).card = 30
+⊢ 33 * (30 * (27 * a)) = 26730 * a
+Submitted.lean:182:17: warning: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h30]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

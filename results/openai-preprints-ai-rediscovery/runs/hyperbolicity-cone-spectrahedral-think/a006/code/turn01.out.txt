@@ -1,0 +1,108 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:294:4: error: unsolved goals
+case add
+ι : Type
+p : MvPolynomial ι ℝ
+d : ℕ
+hp : p.IsHomogeneous d
+y b : ι → ℂ
+hy : MvPolynomial.eval₂ (algebraMap ℝ ℂ) y p ≠ 0
+F : ℂ → ℂ → ℂ := fun z v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) p
+q : Polynomial ℂ :=
+  MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+    (fun i => Polynomial.X * Polynomial.C (y i) + Polynomial.C (b i)) p
+t : ℂ
+f g : MvPolynomial ι ℝ
+hf :
+  Polynomial.eval t
+      (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+        (fun i => Polynomial.X * Polynomial.C (y i) + Polynomial.C (b i)) f) =
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) f
+hg :
+  Polynomial.eval t
+      (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+        (fun i => Polynomial.X * Polynomial.C (y i) + Polynomial.C (b i)) g) =
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) g
+⊢ Polynomial.eval t
+        (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+          (fun i => Polynomial.C (y i) * Polynomial.X + Polynomial.C (b i)) f) +
+      Polynomial.eval t
+        (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+          (fun i => Polynomial.C (y i) * Polynomial.X + Polynomial.C (b i)) g) =
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) f +
+      MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) g
+Submitted.lean:296:4: error: unsolved goals
+case mul_X
+ι : Type
+p : MvPolynomial ι ℝ
+d : ℕ
+hp : p.IsHomogeneous d
+y b : ι → ℂ
+hy : MvPolynomial.eval₂ (algebraMap ℝ ℂ) y p ≠ 0
+F : ℂ → ℂ → ℂ := fun z v => MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => z * y i + v * b i) p
+q : Polynomial ℂ :=
+  MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+    (fun i => Polynomial.X * Polynomial.C (y i) + Polynomial.C (b i)) p
+t : ℂ
+f : MvPolynomial ι ℝ
+i : ι
+hf :
+  Polynomial.eval t
+      (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+        (fun i => Polynomial.X * Polynomial.C (y i) + Polynomial.C (b i)) f) =
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) f
+⊢ Polynomial.eval t
+        (MvPolynomial.eval₂ (Polynomial.C.comp (algebraMap ℝ ℂ))
+          (fun i => Polynomial.C (y i) * Polynomial.X + Polynomial.C (b i)) f) *
+      (y i * t + b i) =
+    MvPolynomial.eval₂ (algebraMap ℝ ℂ) (fun i => t * y i + b i) f * (t * y i + b i)
+Submitted.lean:303:14: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:298:57: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:275:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:295:36: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.eval₂_add, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:295:40: warning: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.eval₂_add, hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:36: warning: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [MvPolynomial.eval₂_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

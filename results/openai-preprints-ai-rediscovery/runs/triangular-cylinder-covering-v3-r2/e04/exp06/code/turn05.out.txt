@@ -1,0 +1,73 @@
+Submitted.lean:93:65: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:131:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:131:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:5: warning: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:172:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:172:33: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:198:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:198:20: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:52: error(lean.unknownIdentifier): Unknown identifier `isClosed_closedBall.measurableSet`
+Submitted.lean:468:41: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+kernel : DiskKernel
+K : Set Space
+hK : Convex ℝ K
+r ρ : ℝ
+hr : 0 < r
+hρ : 0 < ρ
+hball : Metric.closedBall 0 r ⊆ K
+x : ι → Space
+hx : ∀ (i : ι), x i ∈ K
+w : ι → ℝ≥0∞
+H : ℝ≥0∞
+hcap : ∀ (u : Space), ‖u‖ = 1 → ∀ (p : Space), (∑ i, if ‖projection u (x i) - p‖ ≤ ρ then w i else 0) ≤ H
+m : ℕ
+c : Fin m → Cylinder
+hc : Covers K c
+a : ℝ := r / (r + ρ)
+ha : 0 < a
+t : ℝ := a * ρ
+ht : 0 < t
+Q : ℝ≥0∞ := ENNReal.ofReal (Real.pi * t ^ 2)
+μ : Measure Space := μHE[2]
+D : Fin m → ι → Set Space := fun j i => Metric.closedBall (projection (c j).axis (a • x i)) t
+ν : ι → Measure Space
+hm : ∀ (i : ι), 1 ≤ (ν i) (Metric.closedBall (a • x i) t)
+hk :
+  ∀ (i : ι) (c : Cylinder),
+    ENNReal.ofReal (Real.pi * t ^ 2) * (ν i) c.carrier ≤
+      μHE[2] (c.base ∩ Metric.closedBall (projection c.axis (a • x i)) t)
+hone : ∀ (i : ι), 1 ≤ ∑ j, (ν i) (c j).carrier
+hover : ∀ (j : Fin m) (p : Space), ∑ i, (D j i).indicator (fun x => w i) p ≤ H
+⊢ (∑ i, w i) * Q = ∑ x, w x * Q
+Submitted.lean:468:50: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,160 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:789:71: error: unsolved goals
+l r A B : ℝ
+f g : ℝ → ℝ
+hlr : l ≤ r
+hf : Continuous f
+hg : Continuous g
+hfg : ∀ x ∈ Icc l r, f x ≤ g x
+hlin : ∀ (x : ℝ), g x - f x = A * x + B
+hm : MeasurableSet (medianStrip l r f g)
+x : ℝ
+hx : x ∈ Icc l r
+y : ℝ
+⊢ f x ≤ y → y ≤ g x → l ≤ x ∧ x ≤ r
+Submitted.lean:793:57: error: unsolved goals
+l r A B : ℝ
+f g : ℝ → ℝ
+hlr : l ≤ r
+hf : Continuous f
+hg : Continuous g
+hfg : ∀ x ∈ Icc l r, f x ≤ g x
+hlin : ∀ (x : ℝ), g x - f x = A * x + B
+hm : MeasurableSet (medianStrip l r f g)
+x : ℝ
+hx : x ∉ Icc l r
+y : ℝ
+⊢ l ≤ x → x ≤ r → f x ≤ y → g x < y
+Submitted.lean:791:27: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medianStrip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:795:27: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [medianStrip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:857:53: error: unsolved goals
+a b : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1 / 2
+hb : 0 ≤ b
+hb' : b ≤ 1
+R : Set (ℝ × ℝ) := medianStrip 0 a (fun x => 0) fun x => 1
+hR : volume R = ENNReal.ofReal a
+hD : 0 ≤ 1 - 2 * a
+hb₁ : 0 ≤ 1 - b
+ha₁ : 0 ≤ 1 - a
+bounds :
+  ∀ z ∈ medianChartShadow a b,
+    ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ z.1 ∧ z.1 ≤ a + (1 - 2 * a) * t ∧ (1 - b) * t ≤ z.2 ∧ b * t ≤ 1 - z.2
+hd : ¬1 - 2 * a = 0
+hpos : 0 < 1 - 2 * a
+v : ℝ → ℝ := fun x => (x - a) / (1 - 2 * a)
+T : Set (ℝ × ℝ) := medianStrip a (1 - a) (fun x => (1 - b) * v x) fun x => 1 - b * v x
+H :
+  volume (medianStrip a (1 - a) (fun x => (1 - b) * v x) fun x => 1 - b * v x) =
+    ENNReal.ofReal ((1 - a - a) * (-1 / (1 - 2 * a) * (a + (1 - a)) / 2 + (1 + a / (1 - 2 * a))))
+⊢ 2 - a * 4 + a * (1 - a * 2)⁻¹ * 4 - a ^ 2 * (1 - a * 2)⁻¹ * 4 - (1 - a * 2)⁻¹ = 1 - a * 2
+Submitted.lean:884:43: error(lean.unknownIdentifier): Unknown identifier `half_nonneg`
+Submitted.lean:883:13: error: unsolved goals
+a b : ℝ
+ha : 0 ≤ a
+ha' : a ≤ 1 / 2
+hb : 0 ≤ b
+hb' : b ≤ 1
+R : Set (ℝ × ℝ) := medianStrip 0 a (fun x => 0) fun x => 1
+hR : volume R = ENNReal.ofReal a
+hD : 0 ≤ 1 - 2 * a
+hb₁ : 0 ≤ 1 - b
+ha₁ : 0 ≤ 1 - a
+bounds :
+  ∀ z ∈ medianChartShadow a b,
+    ∃ t, 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ z.1 ∧ z.1 ≤ a + (1 - 2 * a) * t ∧ (1 - b) * t ≤ z.2 ∧ b * t ≤ 1 - z.2
+hd : ¬1 - 2 * a = 0
+hpos : 0 < 1 - 2 * a
+v : ℝ → ℝ := fun x => (x - a) / (1 - 2 * a)
+T : Set (ℝ × ℝ) := medianStrip a (1 - a) (fun x => (1 - b) * v x) fun x => 1 - b * v x
+hT : volume T = ENNReal.ofReal ((1 - 2 * a) / 2)
+H : medianChartShadow a b ⊆ R ∪ T
+⊢ ENNReal.ofReal a + ENNReal.ofReal ((1 - 2 * a) / 2) = ENNReal.ofReal (1 / 2)
+Submitted.lean:945:15: error: typeclass instance problem is stuck
+  OuterMeasureClass ?m.798 (ℝ × ℝ)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `OuterMeasureClass` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+[exit 1]

@@ -608,3 +608,767 @@ theorem coordinate_of_inverse_mod (k : ℂ[X]) (hk : k ≠ 0)
   exact ⟨AlgEquiv.ofAlgHom φ ψ fg gf, 2, fy⟩
 
 end Problem
+
+-- from e05/library/l04
+namespace Problem
+
+theorem axis_count_modEq {k : Type*} [Field k] [Fintype k]
+    {p r : ℕ} [Fact p.Prime] (u : Fin r → k)
+    (hu : ∀ i, u i ^ p = 1) (hne : ∀ i, u i ≠ 1)
+    (f : k → (Fin r → k) → k)
+    (hinv : ∀ x y, f x (fun i => u i * y i) = f x y) :
+    Nat.card {z : k × (Fin r → k) // f z.1 z.2 = 0} ≡
+      Nat.card {x : k // f x 0 = 0} [MOD p] := by
+  classical
+  let S := {z : k × (Fin r → k) // f z.1 z.2 = 0}
+  let T : S → S := fun z =>
+    ⟨(z.1.1, fun i => u i * z.1.2 i), (hinv _ _).trans z.2⟩
+  have iter (m : ℕ) (z : S) :
+      (T^[m] z).1 = (z.1.1, fun i => u i ^ m * z.1.2 i) := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Function.iterate_succ_apply']
+      change ((T^[m] z).1.1, fun i => u i * (T^[m] z).1.2 i) = _
+      rw [ih]
+      simp only [pow_succ', mul_assoc]
+  have hper : T^[p ^ 1] = id := by
+    funext z
+    apply Subtype.ext
+    simpa [hu] using iter p z
+  have hzero (z : Function.fixedPoints T) : z.1.1.2 = 0 := by
+    funext i
+    have h := congrArg (fun t : S => t.1.2 i) z.2
+    change u i * z.1.1.2 i = z.1.1.2 i at h
+    have hz : (u i - 1) * z.1.1.2 i = 0 := by rw [sub_mul, one_mul, h, sub_self]
+    exact (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr (hne i))
+  let e : Function.fixedPoints T ≃ {x : k // f x 0 = 0} :=
+    { toFun := fun z => ⟨z.1.1.1, hzero z ▸ z.1.2⟩
+      invFun := fun x => ⟨⟨(x.1, 0), x.2⟩, by
+        apply Subtype.ext
+        exact Prod.ext rfl (funext fun i => mul_zero (u i))⟩
+      left_inv := fun z => by
+        apply Subtype.ext
+        apply Subtype.ext
+        exact Prod.ext rfl (hzero z).symm
+      right_inv := fun x => rfl }
+  have hc := Equiv.Perm.card_fixedPoints_modEq (p := p) (n := 1) hper
+  change Nat.card S ≡ _ [MOD p]
+  rw [← Nat.card_congr e]
+  simpa only [Nat.card_eq_fintype_card] using hc
+
+theorem axis_count_one {k : Type*} [Field k] [Fintype k]
+    {p r : ℕ} [hp : Fact p.Prime] (u : Fin r → k)
+    (hu : ∀ i, u i ^ p = 1) (hne : ∀ i, u i ≠ 1)
+    (f : k → (Fin r → k) → k)
+    (hinv : ∀ x y, f x (fun i => u i * y i) = f x y)
+    (hq : Fintype.card k ≡ 1 [MOD p])
+    (hcount : Nat.card {z : k × (Fin r → k) // f z.1 z.2 = 0} = Fintype.card k ^ r)
+    (hsmall : Nat.card {x : k // f x 0 = 0} < p) :
+    Nat.card {x : k // f x 0 = 0} = 1 := by
+  have h := axis_count_modEq u hu hne f hinv
+  rw [hcount] at h
+  have hq' := hq.pow r
+  rw [one_pow] at hq'
+  exact (h.symm.trans hq').eq_of_lt_of_lt hsmall hp.out.one_lt
+
+end Problem
+
+-- from e05/library/l05
+namespace Problem
+
+open MvPolynomial
+
+theorem axis_adjoin_of_linear_residue {σ : Type*}
+    (x w g : MvPolynomial σ ℂ) (c : ℂ) (hw : 0 < w.totalDegree)
+    (hg : g ∈ Algebra.adjoin ℂ ({x, w} : Set _)) (hx : x = C c + w * g) :
+    x ∈ Algebra.adjoin ℂ ({w} : Set _) := by
+  let S := Algebra.adjoin ℂ ({x, w} : Set (MvPolynomial σ ℂ))
+  let W := Algebra.adjoin ℂ ({w} : Set (MvPolynomial σ ℂ))
+  have hcS (a : ℂ) : C a ∈ S := S.algebraMap_mem a
+  have hcW (a : ℂ) : C a ∈ W := W.algebraMap_mem a
+  have hwW : w ∈ W := Algebra.subset_adjoin (Set.mem_singleton w)
+  have expand (z : MvPolynomial σ ℂ) (hz : z ∈ S) :
+      ∃ d : ℂ, ∃ b ∈ S, z = C d + w * b := by
+    change z ∈ Algebra.adjoin ℂ ({x, w} : Set _) at hz
+    induction hz using Algebra.adjoin_induction with
+    | mem a ha =>
+      rcases Set.mem_insert_iff.mp ha with h | h
+      · subst a
+        exact ⟨c, g, hg, hx⟩
+      · have he : a = w := Set.mem_singleton_iff.mp h
+        exact ⟨0, 1, S.one_mem, by simp [he]⟩
+    | algebraMap a =>
+      exact ⟨a, 0, S.zero_mem, by simp [MvPolynomial.algebraMap_eq]⟩
+    | add a b ha hb ia ib =>
+      obtain ⟨s, u, hu, ea⟩ := ia
+      obtain ⟨t, v, hv, eb⟩ := ib
+      exact ⟨s + t, u + v, S.add_mem hu hv, by rw [ea, eb, map_add]; ring⟩
+    | mul a b ha hb ia ib =>
+      obtain ⟨s, u, hu, ea⟩ := ia
+      obtain ⟨t, v, hv, eb⟩ := ib
+      refine ⟨s * t, u * b + C s * v, S.add_mem (S.mul_mem hu hb) (S.mul_mem (hcS s) hv), ?_⟩
+      rw [ea, eb, map_mul]
+      ring
+  have hw0 : w ≠ 0 := by
+    intro h
+    simp [h] at hw
+  have finish (d : ℕ) : ∀ z ∈ S, z.totalDegree = d → z ∈ W := by
+    induction d using Nat.strong_induction_on with
+    | ind d ih =>
+      intro z hz hdz
+      obtain ⟨s, u, hu, e⟩ := expand z hz
+      by_cases h0 : u = 0
+      · rw [e, h0, mul_zero, add_zero]
+        exact hcW s
+      have he : z - C s = w * u := by rw [e]; ring
+      have hle := totalDegree_sub z (C s)
+      rw [he, totalDegree_mul_of_isDomain hw0 h0, totalDegree_C, Nat.max_zero] at hle
+      have huW := ih u.totalDegree (by omega) u hu rfl
+      rw [e]
+      exact W.add_mem (hcW s) (W.mul_mem hwW huW)
+  exact finish _ x (Algebra.subset_adjoin (by simp)) rfl
+
+theorem axis_graph_dvd {n : ℕ} (F x w g : MvPolynomial (Fin n) ℂ) (c : ℂ)
+    (hF : QuotientIsPolynomialRing n F)
+    (hg : g ∈ Algebra.adjoin ℂ ({x, w} : Set _))
+    (hx : F ∣ x - (C c + w * g))
+    (hpoint : ∃ z : Fin n → ℂ, eval z F = 0 ∧ eval z w = 0) :
+    ∃ p : Polynomial ℂ, F ∣ x - Polynomial.aeval w p := by
+  obtain ⟨e⟩ := hF
+  let ψ := e.toAlgHom.comp (Ideal.Quotient.mkₐ ℂ (Ideal.span {F}))
+  have ker (a b : MvPolynomial (Fin n) ℂ) : ψ a = ψ b ↔ F ∣ a - b := by
+    change e (Ideal.Quotient.mk _ a) = e (Ideal.Quotient.mk _ b) ↔ _
+    rw [e.injective.eq_iff, Ideal.Quotient.eq, Ideal.mem_span_singleton]
+  have hC (a : ℂ) : ψ (C a) = C a := ψ.commutes a
+  have hres := (ker _ _).mpr hx
+  rw [map_add, map_mul, hC] at hres
+  let S := Algebra.adjoin ℂ ({ψ x, ψ w} : Set _)
+  have incl : Algebra.adjoin ℂ ({x, w} : Set _) ≤ S.comap ψ := by
+    apply Algebra.adjoin_le
+    intro z hz
+    change ψ z ∈ S
+    rcases Set.mem_insert_iff.mp hz with h | h
+    · subst z
+      exact Algebra.subset_adjoin (by simp)
+    · obtain rfl := Set.mem_singleton_iff.mp h
+      exact Algebra.subset_adjoin (by simp)
+  have hxW : ψ x ∈ Algebra.adjoin ℂ ({ψ w} : Set _) := by
+    by_cases hw : 0 < (ψ w).totalDegree
+    · exact axis_adjoin_of_linear_residue _ _ _ c hw (incl hg) hres
+    · let a := constantCoeff (ψ w)
+      have he : ψ w = C a :=
+        totalDegree_eq_zero_iff_eq_C.mp (Nat.eq_zero_of_not_pos hw)
+      obtain ⟨Q, hQ⟩ := (ker w (C a)).mp (he.trans (hC a).symm)
+      obtain ⟨z, hz, hwz⟩ := hpoint
+      have hh := congrArg (eval z) hQ
+      simp only [map_sub, map_mul, eval_C, hwz, hz, zero_mul, zero_sub, neg_eq_zero] at hh
+      rw [hres, he, hh, map_zero, zero_mul, add_zero]
+      exact Subalgebra.algebraMap_mem _ c
+  let W := Algebra.adjoin ℂ ({w} : Set _)
+  have le : Algebra.adjoin ℂ ({ψ w} : Set _) ≤ W.map ψ := by
+    apply Algebra.adjoin_le
+    intro z hz
+    obtain rfl := Set.mem_singleton_iff.mp hz
+    exact ⟨w, Algebra.subset_adjoin (Set.mem_singleton w), rfl⟩
+  obtain ⟨b, hb, eb⟩ := le hxW
+  change b ∈ Algebra.adjoin ℂ ({w} : Set _) at hb
+  rw [Algebra.adjoin_singleton_eq_range_aeval] at hb
+  obtain ⟨p, rfl⟩ := hb
+  exact ⟨p, (ker _ _).mp eb.symm⟩
+
+theorem axis_affine_equiv {n : ℕ} (a : ℂ) (ha : a ≠ 0)
+    (v : MvPolynomial (Fin n) ℂ) :
+    ∃ φ : MvPolynomial (Fin (n+1)) ℂ ≃ₐ[ℂ] MvPolynomial (Fin (n+1)) ℂ,
+      φ (X 0) = C a * (X 0 - rename Fin.succ v) := by
+  let R := MvPolynomial (Fin (n+1)) ℂ
+  let V : R := rename Fin.succ v
+  let sub (z : R) : R →ₐ[ℂ] R := aeval (Fin.cases z (fun j => X j.succ))
+  have sX (z : R) (i : Fin (n+1)) :
+      sub z (X i) = (Fin.cases z (fun j => X j.succ) : Fin (n+1) → R) i := by
+    dsimp only [sub, R]
+    first | apply MvPolynomial.aeval_X | simp [MvPolynomial.aeval_def]
+  have s0 (z : R) : sub z (X 0) = z := by simpa using sX z 0
+  have ss (z : R) (j : Fin n) : sub z (X j.succ) = X j.succ := by
+    simpa using sX z j.succ
+  have sc (z : R) (b : ℂ) : sub z (C b) = C b := (sub z).commutes b
+  have fixed (z : R) : sub z V = V := by
+    have he : (sub z).comp (rename (R := ℂ) (Fin.succ : Fin n → Fin (n+1))) =
+        rename Fin.succ := by
+      ext1 i
+      change sub z (rename Fin.succ (X i)) = rename Fin.succ (X i)
+      simpa only [rename_X] using ss z i
+    exact DFunLike.congr_fun he v
+  let f := sub (C a * (X 0 - V))
+  let g := sub (C a⁻¹ * X 0 + V)
+  have hl : (C a⁻¹ : R) * C a = 1 := by rw [← map_mul, inv_mul_cancel₀ ha, map_one]
+  have hr : (C a : R) * C a⁻¹ = 1 := by rw [mul_comm, hl]
+  have fg : f.comp g = AlgHom.id ℂ R := by
+    ext1 i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · change f (g (X 0)) = X 0
+      simp only [f, g, s0, map_add, map_mul, sc, fixed, ← mul_assoc, hl, one_mul,
+        sub_add_cancel]
+    · change f (g (X j.succ)) = X j.succ
+      simp only [f, g, ss]
+  have gf : g.comp f = AlgHom.id ℂ R := by
+    ext1 i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · change g (f (X 0)) = X 0
+      simp only [f, g, s0, map_sub, map_mul, sc, fixed, add_sub_cancel_right,
+        ← mul_assoc, hr, one_mul]
+    · change g (f (X j.succ)) = X j.succ
+      simp only [f, g, ss]
+  exact ⟨AlgEquiv.ofAlgHom f g fg gf, s0 _⟩
+
+theorem axis_coordinate_of_dvd_graph {n : ℕ} (F : MvPolynomial (Fin (n+1)) ℂ)
+    (v : MvPolynomial (Fin n) ℂ) (hnon : ¬ IsUnit F)
+    (hdvd : F ∣ X 0 - rename Fin.succ v) :
+    IsCoordinate (n+1) F := by
+  obtain ⟨e, he⟩ := axis_affine_equiv (1 : ℂ) one_ne_zero v
+  have hX : Irreducible (X (0 : Fin (n+1)) : MvPolynomial (Fin (n+1)) ℂ) :=
+    prime_X.irreducible
+  have hirr : Irreducible ((X 0 : MvPolynomial (Fin (n+1)) ℂ) - rename Fin.succ v) := by
+    simpa only [he, map_one, one_mul] using (MulEquiv.irreducible_iff e).mpr hX
+  obtain ⟨b, hb⟩ := hdvd
+  have hub := (hirr.isUnit_or_isUnit hb).resolve_left hnon
+  obtain ⟨hu, hdeg⟩ := isUnit_iff_totalDegree_of_isReduced.mp hub
+  let d : ℂ := b.coeff 0
+  have hb' : b = C d := totalDegree_eq_zero_iff_eq_C.mp hdeg
+  have hd : d ≠ 0 := isUnit_iff_ne_zero.mp hu
+  obtain ⟨φ, hφ⟩ := axis_affine_equiv d⁻¹ (inv_ne_zero hd) v
+  refine ⟨φ, 0, ?_⟩
+  rw [hφ, hb, hb']
+  calc
+    C d⁻¹ * (F * C d) = (C d⁻¹ * C d) * F := by ring
+    _ = F := by rw [← map_mul, inv_mul_cancel₀ hd, map_one, one_mul]
+
+theorem axis_coordinate_of_graph_relation {n : ℕ} (F : MvPolynomial (Fin (n+1)) ℂ)
+    (w : MvPolynomial (Fin n) ℂ)
+    (hpoint : ∃ z : Fin (n+1) → ℂ, eval z F = 0)
+    (hp : ∃ p : Polynomial ℂ, F ∣ X 0 - Polynomial.aeval (rename Fin.succ w) p) :
+    IsCoordinate (n+1) F := by
+  obtain ⟨p, hp⟩ := hp
+  obtain ⟨z, hz⟩ := hpoint
+  have hn : ¬ IsUnit F := by
+    intro hu
+    have h := hu.map (eval z)
+    rw [hz] at h
+    exact not_isUnit_zero h
+  apply axis_coordinate_of_dvd_graph F (Polynomial.aeval w p) hn
+  rwa [← Polynomial.aeval_algHom_apply (rename (R := ℂ) (Fin.succ : Fin n → Fin (n+1))) w p]
+
+end Problem
+
+-- from e05/library/l06
+namespace Problem
+
+open MvPolynomial
+
+def cyclicDiff {A : Type*} [CommRing A] [Algebra ℂ A] (s : A →ₐ[ℂ] A) : Ideal A :=
+  Ideal.span (Set.range fun a => s a - a)
+
+theorem cyclicDiff_presentation {A ι : Type*} [CommRing A] [Algebra ℂ A]
+    (s : A →ₐ[ℂ] A) (q : MvPolynomial ι ℂ →ₐ[ℂ] A) (hq : Function.Surjective q) :
+    cyclicDiff s = Ideal.span (Set.range fun i => s (q (X i)) - q (X i)) := by
+  let J : Ideal A := Ideal.span (Set.range fun i => s (q (X i)) - q (X i))
+  let p := Ideal.Quotient.mkₐ ℂ J
+  apply le_antisymm
+  · apply Ideal.span_le.mpr
+    rintro _ ⟨a, rfl⟩
+    obtain ⟨f, rfl⟩ := hq a
+    have h : (p.comp s).comp q = p.comp q := by
+      apply MvPolynomial.algHom_ext
+      intro i
+      exact Ideal.Quotient.eq.mpr (Ideal.subset_span ⟨i, rfl⟩)
+    exact Ideal.Quotient.eq.mp (DFunLike.congr_fun h f : p (s (q f)) = p (q f))
+  · apply Ideal.span_le.mpr
+    rintro _ ⟨i, rfl⟩
+    exact Ideal.subset_span ⟨q (X i), rfl⟩
+
+theorem cyclicDiff_diagonal {A ι : Type*} [CommRing A] [Algebra ℂ A]
+    (s : A →ₐ[ℂ] A) (q : MvPolynomial ι ℂ →ₐ[ℂ] A) (hq : Function.Surjective q)
+    (w : ι → ℂ) (he : ∀ i, s (q (X i)) = algebraMap ℂ A (w i) * q (X i)) :
+    cyclicDiff s = Ideal.span ((fun i => q (X i)) '' {i | w i ≠ 1}) := by
+  rw [cyclicDiff_presentation s q hq]
+  have hd i : s (q (X i)) - q (X i) = algebraMap ℂ A (w i - 1) * q (X i) := by
+    rw [he, map_sub, map_one, sub_mul, one_mul]
+  apply le_antisymm <;> apply Ideal.span_le.mpr
+  · rintro _ ⟨i, rfl⟩
+    change s (q (X i)) - q (X i) ∈ Ideal.span _
+    rw [hd i]
+    by_cases hi : w i = 1
+    · simp [hi]
+    · exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, hi, rfl⟩)
+  · rintro _ ⟨i, hi, rfl⟩
+    change w i ≠ 1 at hi
+    have hm : s (q (X i)) - q (X i) ∈
+        Ideal.span (Set.range fun j => s (q (X j)) - q (X j)) :=
+      Ideal.subset_span ⟨i, rfl⟩
+    rw [hd i] at hm
+    have H := Ideal.mul_mem_left _ (algebraMap ℂ A ((w i - 1)⁻¹)) hm
+    rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ (sub_ne_zero.mpr hi), map_one, one_mul] at H
+
+theorem scalar_X_of_principal_moved {ι : Type*} (S : Set ι) (u : MvPolynomial ι ℂ)
+    (hp : Ideal.span {u} = Ideal.span (X '' S)) (hne : u ≠ 0) (hnu : ¬ IsUnit u) :
+    ∃ i ∈ S, ∃ c : ℂ, c ≠ 0 ∧ C c * X i = u := by
+  classical
+  by_cases hs : S.Nonempty
+  · obtain ⟨i, hi⟩ := hs
+    have hm : X i ∈ Ideal.span {u} := hp ▸ Ideal.subset_span ⟨i, hi, rfl⟩
+    obtain ⟨b, hb⟩ := Ideal.mem_span_singleton.mp hm
+    have hbu := ((prime_X (R := ℂ) (i := i)).irreducible.isUnit_or_isUnit hb).resolve_left hnu
+    obtain ⟨hc, hd⟩ := isUnit_iff_totalDegree_of_isReduced.mp hbu
+    let c := b.coeff 0
+    have hbc : b = C c := totalDegree_eq_zero_iff_eq_C.mp hd
+    have hc' : c ≠ 0 := isUnit_iff_ne_zero.mp hc
+    refine ⟨i, hi, c⁻¹, inv_ne_zero hc', ?_⟩
+    rw [hb, hbc, mul_left_comm, ← map_mul, inv_mul_cancel₀ hc', map_one, mul_one]
+  · have hm : u ∈ Ideal.span {u} := Ideal.subset_span (Set.mem_singleton u)
+    rw [hp, Set.not_nonempty_iff_eq_empty.mp hs, Set.image_empty, Ideal.span_empty,
+      Ideal.mem_bot] at hm
+    exact (hne hm).elim
+
+theorem scaled_X_coordinate {m : ℕ} (i : Fin m) {c : ℂ} (hc : c ≠ 0) :
+    IsCoordinate m (C c * X i) := by
+  let d (a : ℂ) : MvPolynomial (Fin m) ℂ →ₐ[ℂ] MvPolynomial (Fin m) ℂ :=
+    aeval (fun j => C a * X j)
+  have hX (a : ℂ) (j : Fin m) : d a (X j) = C a * X j := aeval_X _ _
+  have hC (a b : ℂ) : d a (C b) = C b := (d a).commutes b
+  have hd a b (hab : b * a = 1) : (d a).comp (d b) = AlgHom.id ℂ _ := by
+    apply MvPolynomial.algHom_ext
+    intro j
+    change d a (d b (X j)) = X j
+    rw [hX b j, map_mul, hC, hX, ← mul_assoc, ← map_mul, hab, map_one, one_mul]
+  exact ⟨AlgEquiv.ofAlgHom (d c) (d c⁻¹) (hd _ _ (inv_mul_cancel₀ hc))
+    (hd _ _ (mul_inv_cancel₀ hc)), i, hX c i⟩
+
+theorem one_moved_coordinate_in_eigenchart {ι : Type*} {m : ℕ}
+    (k : ι) (F : MvPolynomial ι ℂ) (hdeg : 1 < F.totalDegree)
+    (q : MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Fin m) ℂ) (hq : Function.Surjective q)
+    (hker : RingHom.ker q = Ideal.span {F})
+    (s : MvPolynomial (Fin m) ℂ →ₐ[ℂ] MvPolynomial (Fin m) ℂ)
+    {ζ : ℂ} (hζ : ζ ≠ 1) (hz : s (q (X k)) = C ζ * q (X k))
+    (hfix : ∀ i, i ≠ k → s (q (X i)) = q (X i))
+    (w : Fin m → ℂ) (hw : ∀ j, s (X j) = C (w j) * X j) :
+    IsCoordinate m (q (X k)) := by
+  classical
+  have hnC (a : ℂ) : q (X k) ≠ C a := by
+    intro ha
+    have hC : q (C a) = C a := q.commutes a
+    have hm : X k - C a ∈ RingHom.ker q := by
+      change q (X k - C a) = 0
+      rw [map_sub, ha, hC, sub_self]
+    rw [hker] at hm
+    obtain ⟨b, hb⟩ := Ideal.mem_span_singleton.mp hm
+    have hx : (X k - C a : MvPolynomial ι ℂ) ≠ 0 := by
+      intro hh
+      have hh' := congrArg MvPolynomial.totalDegree (sub_eq_zero.mp hh)
+      rw [totalDegree_X, totalDegree_C] at hh'
+      omega
+    have hF : F ≠ 0 := by intro hf; simp [hf] at hdeg
+    have hb' : b ≠ 0 := fun h => hx (by rw [hb, h, mul_zero])
+    have hle := totalDegree_sub (X (R := ℂ) k) (C a)
+    rw [hb, totalDegree_mul_of_isDomain hF hb', totalDegree_X, totalDegree_C] at hle
+    omega
+  have hne : q (X k) ≠ 0 := by simpa only [map_zero] using hnC 0
+  have hnu : ¬ IsUnit (q (X k)) := by
+    intro hu
+    exact hnC _ (totalDegree_eq_zero_iff_eq_C.mp (isUnit_iff_totalDegree_of_isReduced.mp hu).2)
+  let v (i : ι) : ℂ := if i = k then ζ else 1
+  have he i : s (q (X i)) = algebraMap ℂ _ (v i) * q (X i) := by
+    change s (q (X i)) = C (v i) * q (X i)
+    by_cases hi : i = k
+    · subst i
+      simpa only [v, if_pos rfl] using hz
+    · rw [hfix i hi]
+      simp [v, hi]
+  have hv : {i | v i ≠ 1} = {k} := by
+    ext i
+    by_cases hi : i = k <;> simp [v, hi, hζ]
+  have h1 : cyclicDiff s = Ideal.span {q (X k)} := by
+    rw [cyclicDiff_diagonal s q hq v he, hv, Set.image_singleton]
+  have h2 := cyclicDiff_diagonal s (AlgHom.id ℂ (MvPolynomial (Fin m) ℂ))
+    (fun a => ⟨a, rfl⟩) w hw
+  change cyclicDiff s = Ideal.span (X '' {j | w j ≠ 1}) at h2
+  obtain ⟨i, _, c, hc, hi⟩ :=
+    scalar_X_of_principal_moved _ _ (h1.symm.trans h2) hne hnu
+  rw [← hi]
+  exact scaled_X_coordinate i hc
+
+noncomputable def fixedProj (ι κ : Type*) :
+    MvPolynomial (Sum ι κ) ℂ →ₐ[ℂ] MvPolynomial ι ℂ :=
+  aeval (Sum.elim X (fun _ => 0))
+
+noncomputable def fixedIncl (ι κ : Type*) :
+    MvPolynomial ι ℂ →ₐ[ℂ] MvPolynomial (Sum ι κ) ℂ :=
+  aeval (fun i => X (Sum.inl i))
+
+theorem fixedProj_left (ι κ : Type*) (i : ι) :
+    fixedProj ι κ (X (Sum.inl i)) = X i := aeval_X _ _
+
+theorem fixedProj_right (ι κ : Type*) (j : κ) :
+    fixedProj ι κ (X (Sum.inr j)) = 0 := aeval_X _ _
+
+theorem fixedIncl_X (ι κ : Type*) (i : ι) :
+    fixedIncl ι κ (X i) = X (Sum.inl i) := aeval_X _ _
+
+theorem fixedProj_section (ι κ : Type*) (f : MvPolynomial ι ℂ) :
+    fixedProj ι κ (fixedIncl ι κ f) = f := by
+  have h : (fixedProj ι κ).comp (fixedIncl ι κ) = AlgHom.id ℂ _ := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    change fixedProj ι κ (fixedIncl ι κ (X i)) = X i
+    rw [fixedIncl_X, fixedProj_left]
+  exact DFunLike.congr_fun h f
+
+theorem fixedProj_kernel (ι κ : Type*) :
+    RingHom.ker (fixedProj ι κ) =
+      Ideal.span ((X (R := ℂ)) '' Set.range (Sum.inr : κ → Sum ι κ)) := by
+  let J := Ideal.span ((X (R := ℂ)) '' Set.range (Sum.inr : κ → Sum ι κ))
+  let p := Ideal.Quotient.mkₐ ℂ J
+  have h : (p.comp (fixedIncl ι κ)).comp (fixedProj ι κ) = p := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    change p (fixedIncl ι κ (fixedProj ι κ (X i))) = p (X i)
+    cases i with
+    | inl i => rw [fixedProj_left, fixedIncl_X]
+    | inr j =>
+      rw [fixedProj_right, map_zero, map_zero]
+      have hm : X (Sum.inr j) ∈ J :=
+        Ideal.subset_span ⟨Sum.inr j, ⟨j, rfl⟩, rfl⟩
+      exact (Ideal.Quotient.eq_zero_iff_mem.mpr hm).symm
+  apply le_antisymm
+  · intro f hf
+    change fixedProj ι κ f = 0 at hf
+    apply Ideal.Quotient.eq_zero_iff_mem.mp
+    change p f = 0
+    have he : p (fixedIncl ι κ (fixedProj ι κ f)) = p f := DFunLike.congr_fun h f
+    rw [← he, hf, map_zero, map_zero]
+  · apply Ideal.span_le.mpr
+    rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
+    exact fixedProj_right ι κ j
+
+theorem split_diff_map {A ι κ : Type*} [CommRing A] [Algebra ℂ A]
+    (s : A →ₐ[ℂ] A) (q : MvPolynomial (Sum ι κ) ℂ →ₐ[ℂ] A)
+    (hq : Function.Surjective q) (w : κ → ℂ) (hw : ∀ j, w j ≠ 1)
+    (hfix : ∀ i, s (q (X (Sum.inl i))) = q (X (Sum.inl i)))
+    (hmove : ∀ j, s (q (X (Sum.inr j))) =
+      algebraMap ℂ A (w j) * q (X (Sum.inr j))) :
+    cyclicDiff s = Ideal.map q (RingHom.ker (fixedProj ι κ)) := by
+  rw [cyclicDiff_presentation s q hq, fixedProj_kernel, Ideal.map_span, Set.image_image]
+  have hd j : s (q (X (Sum.inr j))) - q (X (Sum.inr j)) =
+      algebraMap ℂ A (w j - 1) * q (X (Sum.inr j)) := by
+    rw [hmove, map_sub, map_one, sub_mul, one_mul]
+  apply le_antisymm <;> apply Ideal.span_le.mpr
+  · rintro _ ⟨i, rfl⟩
+    change s (q (X i)) - q (X i) ∈ Ideal.span _
+    cases i with
+    | inl i => rw [hfix, sub_self]; exact Ideal.zero_mem _
+    | inr j =>
+      rw [hd]
+      exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨Sum.inr j, ⟨j, rfl⟩, rfl⟩)
+  · rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
+    have hm : s (q (X (Sum.inr j))) - q (X (Sum.inr j)) ∈
+        Ideal.span (Set.range fun i => s (q (X i)) - q (X i)) :=
+      Ideal.subset_span ⟨Sum.inr j, rfl⟩
+    rw [hd] at hm
+    have H := Ideal.mul_mem_left _ (algebraMap ℂ A ((w j - 1)⁻¹)) hm
+    rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ (sub_ne_zero.mpr (hw j)),
+      map_one, one_mul] at H
+
+theorem fixedSquare_quotient {A B U V : Type*}
+    [CommRing A] [CommRing B] [CommRing U] [CommRing V]
+    [Algebra ℂ A] [Algebra ℂ B] [Algebra ℂ U] [Algebra ℂ V]
+    (F : A) (q : A →ₐ[ℂ] B) (r : A →ₐ[ℂ] U) (b : U →ₐ[ℂ] A) (t : B →ₐ[ℂ] V)
+    (hq : Function.Surjective q) (ht : Function.Surjective t) (hb : ∀ x, r (b x) = x)
+    (hker : RingHom.ker q = Ideal.span {F})
+    (hmatch : Ideal.map q (RingHom.ker r) = RingHom.ker t) :
+    Nonempty ((U ⧸ Ideal.span {r F}) ≃ₐ[ℂ] V) := by
+  let u := (t.comp q).comp b
+  have hr : Function.Surjective r := fun x => ⟨b x, hb x⟩
+  have hcom : Ideal.comap r (Ideal.span {r F}) = Ideal.comap q (RingHom.ker t) := by
+    have h := Ideal.comap_map_of_surjective r hr (Ideal.span {F})
+    rw [Ideal.map_span, Set.image_singleton] at h
+    rw [h, ← hmatch, Ideal.comap_map_of_surjective q hq]
+    change Ideal.span {F} ⊔ RingHom.ker r = RingHom.ker r ⊔ RingHom.ker q
+    rw [hker, sup_comm]
+  have hiff (x : U) : x ∈ Ideal.span {r F} ↔ u x = 0 := by
+    have h : b x ∈ Ideal.comap r (Ideal.span {r F}) ↔ b x ∈ Ideal.comap q (RingHom.ker t) := by
+      rw [hcom]
+    change r (b x) ∈ Ideal.span {r F} ↔ u x = 0 at h
+    simpa only [hb] using h
+  have hcomp (a : A) : u (r a) = t (q a) := by
+    have hm : b (r a) - a ∈ RingHom.ker r := by
+      change r (b (r a) - a) = 0
+      rw [map_sub, hb, sub_self]
+    have ht' : q (b (r a) - a) ∈ RingHom.ker t := by
+      rw [← hmatch]
+      exact Ideal.mem_map_of_mem q hm
+    change t (q (b (r a) - a)) = 0 at ht'
+    rw [map_sub, map_sub] at ht'
+    exact sub_eq_zero.mp ht'
+  let I := Ideal.span {r F}
+  let p := Ideal.Quotient.mkₐ ℂ I
+  let l := Ideal.Quotient.liftₐ I u (fun a ha => (hiff a).mp ha)
+  have hl (a) : l (p a) = u a :=
+    DFunLike.congr_fun (Ideal.Quotient.liftₐ_comp I u (fun x hx => (hiff x).mp hx)) a
+  refine ⟨AlgEquiv.ofBijective l ⟨?_, ?_⟩⟩
+  · intro x y heq
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mkₐ_surjective ℂ I x
+    obtain ⟨d, rfl⟩ := Ideal.Quotient.mkₐ_surjective ℂ I y
+    change l (p a) = l (p d) at heq
+    rw [hl, hl] at heq
+    apply Ideal.Quotient.eq.mpr
+    apply (hiff _).mpr
+    rw [map_sub, heq, sub_self]
+  · intro y
+    obtain ⟨v, rfl⟩ := ht y
+    obtain ⟨a, rfl⟩ := hq v
+    exact ⟨p (r a), (hl (r a)).trans (hcomp a)⟩
+
+theorem fixedScheme_polynomial_in_eigenchart {ι κ μ ν : Type*}
+    (F : MvPolynomial (Sum ι κ) ℂ)
+    (q : MvPolynomial (Sum ι κ) ℂ →ₐ[ℂ] MvPolynomial (Sum μ ν) ℂ)
+    (hq : Function.Surjective q) (hker : RingHom.ker q = Ideal.span {F})
+    (s : MvPolynomial (Sum μ ν) ℂ →ₐ[ℂ] MvPolynomial (Sum μ ν) ℂ)
+    (v : κ → ℂ) (hv : ∀ j, v j ≠ 1)
+    (hqfix : ∀ i, s (q (X (Sum.inl i))) = q (X (Sum.inl i)))
+    (hqmove : ∀ j, s (q (X (Sum.inr j))) = C (v j) * q (X (Sum.inr j)))
+    (w : ν → ℂ) (hw : ∀ j, w j ≠ 1)
+    (hsfix : ∀ i, s (X (Sum.inl i)) = X (Sum.inl i))
+    (hsmove : ∀ j, s (X (Sum.inr j)) = C (w j) * X (Sum.inr j)) :
+    Nonempty ((MvPolynomial ι ℂ ⧸ Ideal.span {fixedProj ι κ F}) ≃ₐ[ℂ]
+      MvPolynomial μ ℂ) := by
+  have h₁ := split_diff_map s q hq v hv hqfix hqmove
+  have h₂ := split_diff_map s (AlgHom.id ℂ (MvPolynomial (Sum μ ν) ℂ))
+    (fun a => ⟨a, rfl⟩) w hw hsfix hsmove
+  change cyclicDiff s = Ideal.map (RingHom.id _) (RingHom.ker (fixedProj μ ν)) at h₂
+  have hmatch : Ideal.map q (RingHom.ker (fixedProj ι κ)) = RingHom.ker (fixedProj μ ν) := by
+    simpa using h₁.symm.trans h₂
+  exact fixedSquare_quotient F q (fixedProj ι κ) (fixedIncl ι κ) (fixedProj μ ν)
+    hq (fun f => ⟨_, fixedProj_section μ ν f⟩) (fixedProj_section ι κ) hker hmatch
+
+end Problem
+
+-- from e05/library/l07
+namespace Problem
+
+open MvPolynomial
+
+noncomputable def cyclicSpecialize {ι K : Type*} [CommRing K] [Algebra ℂ K] (c : K) :
+    MvPolynomial (Option ι) ℂ →ₐ[ℂ] MvPolynomial ι K :=
+  aeval (fun | none => C c | some i => X i)
+
+theorem cyclicSpecialize_none {ι K : Type*} [CommRing K] [Algebra ℂ K] (c : K) :
+    cyclicSpecialize (ι := ι) c (X none) = C c := aeval_X _ _
+
+theorem cyclicSpecialize_some {ι K : Type*} [CommRing K] [Algebra ℂ K] (c : K) (i : ι) :
+    cyclicSpecialize c (X (some i)) = X i := aeval_X _ _
+
+noncomputable def cyclicFiberMap {ι κ K : Type*} [CommRing K] [Algebra ℂ K] (c : K)
+    (q : MvPolynomial (Option ι) ℂ →ₐ[ℂ] MvPolynomial (Option κ) ℂ) :
+    MvPolynomial ι K →ₐ[K] MvPolynomial κ K :=
+  aeval (fun i => cyclicSpecialize c (q (X (some i))))
+
+theorem cyclicFiberMap_X {ι κ K : Type*} [CommRing K] [Algebra ℂ K] (c : K)
+    (q : MvPolynomial (Option ι) ℂ →ₐ[ℂ] MvPolynomial (Option κ) ℂ) (i : ι) :
+    cyclicFiberMap c q (X i) = cyclicSpecialize c (q (X (some i))) := aeval_X _ _
+
+theorem cyclicFiberMap_natural {ι κ K : Type*} [CommRing K] [Algebra ℂ K] (c : K)
+    (q : MvPolynomial (Option ι) ℂ →ₐ[ℂ] MvPolynomial (Option κ) ℂ)
+    (hz : q (X none) = X none) (f : MvPolynomial (Option ι) ℂ) :
+    cyclicFiberMap c q (cyclicSpecialize c f) = cyclicSpecialize c (q f) := by
+  have h : ((cyclicFiberMap c q).restrictScalars ℂ).comp (cyclicSpecialize c) =
+      (cyclicSpecialize c).comp q := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    change cyclicFiberMap c q (cyclicSpecialize c (X i)) = cyclicSpecialize c (q (X i))
+    cases i with
+    | none =>
+      rw [hz, cyclicSpecialize_none, cyclicSpecialize_none]
+      exact (cyclicFiberMap c q).commutes c
+    | some i => rw [cyclicSpecialize_some, cyclicFiberMap_X]
+  exact DFunLike.congr_fun h f
+
+theorem cyclic_all_base_fibers {ι κ K : Type*} [CommRing K] [Algebra ℂ K] (c : K)
+    (F : MvPolynomial (Option ι) ℂ)
+    (q : MvPolynomial (Option ι) ℂ →ₐ[ℂ] MvPolynomial (Option κ) ℂ)
+    (hq : Function.Surjective q) (hker : RingHom.ker q = Ideal.span {F})
+    (hz : q (X none) = X none) :
+    Nonempty ((MvPolynomial ι K ⧸ Ideal.span {cyclicSpecialize c F}) ≃ₐ[K]
+      MvPolynomial κ K) := by
+  classical
+  choose g hg using fun j : κ => hq (X (some j))
+  let b : MvPolynomial (Option κ) ℂ →ₐ[ℂ] MvPolynomial (Option ι) ℂ :=
+    aeval (fun | none => X none | some j => g j)
+  have hb0 : b (X none) = X none := aeval_X _ _
+  have hb1 (j : κ) : b (X (some j)) = g j := aeval_X _ _
+  have hsect : q.comp b = AlgHom.id ℂ _ := by
+    apply MvPolynomial.algHom_ext
+    intro j
+    change q (b (X j)) = X j
+    cases j with
+    | none => rw [hb0, hz]
+    | some j => rw [hb1, hg]
+  have hqb (f) : q (b f) = f := DFunLike.congr_fun hsect f
+  let I := Ideal.span {cyclicSpecialize c F}
+  let p := Ideal.Quotient.mkₐ K I
+  let Q := cyclicFiberMap c q
+  let B := cyclicFiberMap c b
+  have hQ (f) : Q (cyclicSpecialize c f) = cyclicSpecialize c (q f) :=
+    cyclicFiberMap_natural c q hz f
+  have hB (f) : B (cyclicSpecialize c f) = cyclicSpecialize c (b f) :=
+    cyclicFiberMap_natural c b hb0 f
+  have hQX (i) : Q (X i) = cyclicSpecialize c (q (X (some i))) := cyclicFiberMap_X c q i
+  have hBX (j) : B (X j) = cyclicSpecialize c (b (X (some j))) := cyclicFiberMap_X c b j
+  have hf : F ∈ RingHom.ker q := hker ▸ Ideal.subset_span (Set.mem_singleton F)
+  change q F = 0 at hf
+  have h0 : Q (cyclicSpecialize c F) = 0 := by rw [hQ, hf, map_zero]
+  have hI (a) (ha : a ∈ I) : Q a = 0 := by
+    obtain ⟨d, hd⟩ := Ideal.mem_span_singleton.mp ha
+    rw [hd, map_mul, h0, zero_mul]
+  let l := Ideal.Quotient.liftₐ I Q hI
+  have hl (a) : l (p a) = Q a :=
+    DFunLike.congr_fun (Ideal.Quotient.liftₐ_comp I Q hI) a
+  have hbq (a) : p (cyclicSpecialize c (b (q a))) = p (cyclicSpecialize c a) := by
+    have hm : b (q a) - a ∈ RingHom.ker q := by
+      change q (b (q a) - a) = 0
+      rw [map_sub, hqb, sub_self]
+    rw [hker] at hm
+    obtain ⟨d, hd⟩ := Ideal.mem_span_singleton.mp hm
+    have hd' := congrArg (cyclicSpecialize c) hd
+    rw [map_sub, map_mul] at hd'
+    exact Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr ⟨_, hd'⟩)
+  refine ⟨AlgEquiv.ofAlgHom l (p.comp B) ?_ ?_⟩
+  · apply MvPolynomial.algHom_ext
+    intro j
+    change l (p (B (X j))) = X j
+    rw [hl, hBX, hQ, hqb, cyclicSpecialize_some]
+  · have hinv : (p.comp B).comp Q = p := by
+      apply MvPolynomial.algHom_ext
+      intro i
+      change p (B (Q (X i))) = p (X i)
+      rw [hQX, hB, hbq, cyclicSpecialize_some]
+    apply AlgHom.ext
+    intro a
+    obtain ⟨f, rfl⟩ := Ideal.Quotient.mkₐ_surjective K I a
+    change p (B (l (p f))) = p f
+    rw [hl]
+    exact DFunLike.congr_fun hinv f
+
+end Problem
+
+-- from e05/library/l08
+namespace Problem
+
+open MvPolynomial
+
+theorem pencil_hopfian {R : Type*} [CommRing R] [IsNoetherianRing R]
+    (f : R →+* R) (hf : Function.Surjective f) : Function.Injective f := by
+  classical
+  let j : ℕ → R →+* R := Nat.rec (RingHom.id R) (fun _ g => f.comp g)
+  let I (k : ℕ) := RingHom.ker (j k)
+  have hs (k : ℕ) : Function.Surjective (j k) := by
+    induction k with
+    | zero => exact Function.surjective_id
+    | succ k ih => exact hf.comp ih
+  obtain ⟨J, ⟨k, rfl⟩, hmax⟩ :=
+    (wellFounded_gt : WellFounded ((· > ·) : Ideal R → Ideal R → Prop)).has_min
+      (Set.range I) ⟨I 0, 0, rfl⟩
+  have hle : I k ≤ I (k + 1) := by
+    intro x hx
+    change f (j k x) = 0
+    change j k x = 0 at hx
+    rw [hx, map_zero]
+  have hback : I (k + 1) ≤ I k := by
+    by_contra hn
+    exact hmax (I (k + 1)) ⟨k + 1, rfl⟩ (lt_of_le_not_ge hle hn)
+  intro a b hab
+  obtain ⟨x, hx⟩ := hs k (a - b)
+  have hm : x ∈ I (k + 1) := by
+    change f (j k x) = 0
+    rw [hx, map_sub, hab, sub_self]
+  exact sub_eq_zero.mp (hx.symm.trans (show j k x = 0 from hback hm))
+
+theorem pencil_generic_aut {n k : ℕ}
+    (b : Fin k → MvPolynomial (Fin n) ℂ)
+    (hb : Algebra.adjoin ℂ (Set.range b) = ⊤)
+    (f : ℂ → MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin n) ℂ)
+    (M : Matrix (Fin k) (Fin k) (Polynomial ℂ))
+    (h0 : (Polynomial.evalRingHom (0 : ℂ)).mapMatrix M = 1)
+    (hM : ∀ c i, f c (b i) = ∑ j, ((M i j).eval c) • b j) :
+    M.det ≠ 0 ∧ ∀ c : ℂ, M.det.eval c ≠ 0 →
+      ∃ e : MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] MvPolynomial (Fin n) ℂ,
+        e.toAlgHom = f c := by
+  classical
+  constructor
+  · intro h
+    have hh := (Polynomial.evalRingHom (0 : ℂ)).map_det M
+    rw [h, map_zero, h0, Matrix.det_one] at hh
+    exact zero_ne_one hh
+  intro c hc
+  let A := (Polynomial.evalRingHom c).mapMatrix M
+  have ha : IsUnit A.det := by
+    apply isUnit_iff_ne_zero.mpr
+    change ((Polynomial.evalRingHom c).mapMatrix M).det ≠ 0
+    rwa [← RingHom.map_det]
+  have hinv := Matrix.nonsing_inv_mul A ha
+  have hlin (i : Fin k) : ∑ j, A⁻¹ i j • f c (b j) = b i := by
+    simp_rw [hM, Finset.smul_sum, smul_smul]
+    change (∑ j, ∑ l, (A⁻¹ i j * A j l) • b l) = b i
+    rw [Finset.sum_comm]
+    simp_rw [← Finset.sum_smul, ← Matrix.mul_apply, hinv]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro l _ hl
+      simp [Ne.symm hl]
+    · simp
+  have hs : Function.Surjective (f c) := by
+    apply (AlgHom.range_eq_top _).mp
+    apply top_unique
+    rw [← hb]
+    apply Algebra.adjoin_le
+    rintro _ ⟨i, rfl⟩
+    rw [← hlin i]
+    exact (f c).range.toSubmodule.sum_mem fun j _ =>
+      (f c).range.toSubmodule.smul_mem _ ⟨b j, rfl⟩
+  exact ⟨AlgEquiv.ofBijective (f c) ⟨pencil_hopfian (f c).toRingHom hs, hs⟩, rfl⟩
+
+theorem pencil_scalar_cofactor {n : ℕ} (hn : 1 ≤ n)
+    {F : MvPolynomial (Fin n) ℂ} (hF : QuotientIsPolynomialRing n F)
+    (G : MvPolynomial (Fin n) (Polynomial ℂ)) (δ : Polynomial ℂ) (hδ : δ ≠ 0)
+    (hgen : ∀ c : ℂ, δ.eval c ≠ 0 →
+      ∃ e : MvPolynomial (Fin n) ℂ ≃ₐ[ℂ] MvPolynomial (Fin n) ℂ,
+        e F = (F - C c) * MvPolynomial.map (Polynomial.evalRingHom c) G) :
+    ∃ g : Polynomial ℂ, G = C g := by
+  classical
+  have hI : Irreducible F := by
+    simpa using Problem.allFibers_irreducible hn hF 0
+  have hs (c : ℂ) (hc : δ.eval c ≠ 0) :
+      ∃ a : ℂ, MvPolynomial.map (Polynomial.evalRingHom c) G = C a := by
+    obtain ⟨e, he⟩ := hgen c hc
+    have hu := (((MulEquiv.irreducible_iff e).2 hI).isUnit_or_isUnit he).resolve_left
+      (Problem.allFibers_irreducible hn hF c).not_isUnit
+    exact ⟨_, totalDegree_eq_zero_iff_eq_C.mp (isUnit_iff_totalDegree_of_isReduced.mp hu).2⟩
+  refine ⟨G.coeff 0, ?_⟩
+  apply MvPolynomial.ext
+  intro m
+  by_cases hm : 0 = m
+  · subst m
+    simp
+  rw [MvPolynomial.coeff_C, if_neg hm]
+  have hz : G.coeff m * δ = 0 := by
+    apply Polynomial.funext
+    intro c
+    by_cases hc : δ.eval c = 0
+    · simp [hc]
+    obtain ⟨a, ha⟩ := hs c hc
+    have h := congrArg (fun p : MvPolynomial (Fin n) ℂ => p.coeff m) ha
+    change (MvPolynomial.map (Polynomial.evalRingHom c) G).coeff m = (C a).coeff m at h
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_C, if_neg hm] at h
+    have hc' : (G.coeff m).eval c = 0 := h
+    simp [hc']
+  exact (mul_eq_zero.mp hz).resolve_right hδ
+
+end Problem

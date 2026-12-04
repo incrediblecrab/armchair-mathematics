@@ -1,0 +1,33 @@
+Polynomial.mapAlgEquiv.{u, z, u_2} {R : Type u} {A : Type z} {B : Type u_2} [CommSemiring R] [Semiring A] [Semiring B]
+  [Algebra R A] [Algebra R B] (f : A ≃ₐ[R] B) : Polynomial A ≃ₐ[R] Polynomial B
+Polynomial.mapEquiv.{u, v} {R : Type u} {S : Type v} [Semiring R] [Semiring S] (e : R ≃+* S) :
+  Polynomial R ≃+* Polynomial S
+Submitted.lean:303:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.mapAlgEquiv_apply`
+Polynomial.map_C.{u, v} {R : Type u} {S : Type v} {a : R} [Semiring R] [Semiring S] (f : R →+* S) :
+  Polynomial.map f (Polynomial.C a) = Polynomial.C (f a)
+MvPolynomial.isEmptyAlgEquiv.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] [IsEmpty σ] :
+  MvPolynomial σ R ≃ₐ[R] R
+Algebra.ofId.{u, v} (R : Type u) (A : Type v) [CommSemiring R] [Semiring A] [Algebra R A] : R →ₐ[R] A
+Submitted.lean:360:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [D] at H
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:373:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:371:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]

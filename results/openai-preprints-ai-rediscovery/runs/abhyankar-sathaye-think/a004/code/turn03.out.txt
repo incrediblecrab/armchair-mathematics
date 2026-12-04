@@ -1,0 +1,72 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.lowDegree_unit_residue`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:44:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.quotientPolynomial_totalDegree_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:73:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.allFibers_irreducible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:51: error: unsolved goals
+n : ℕ
+s : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+F : MvPolynomial (Fin (n + 1)) ℂ
+i : Fin (n + 1)
+A : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial (Fin n) ℂ
+E : A ≃ₐ[ℂ] Polynomial B := (MvPolynomial.renameEquiv ℂ (Equiv.swap i 0)).trans (MvPolynomial.finSuccEquiv ℂ n)
+⊢ (MvPolynomial.finSuccEquiv ℂ n) (MvPolynomial.X 0) = Polynomial.X
+Submitted.lean:145:8: error: Type mismatch: After simplification, term
+  AlgHom.commutes s z
+ has type
+  @Eq (MvPolynomial (Fin (n + 1)) ℂ) (s ((algebraMap ℂ (MvPolynomial (Fin n) ℂ)) z))
+    ((algebraMap ℂ (MvPolynomial (Fin (n + 1)) ℂ)) z)
+but is expected to have type
+  @Eq (MvPolynomial (Fin (n + 1)) ℂ) (s.toRingHom (MvPolynomial.C z)) (MvPolynomial.C z)
+Submitted.lean:183:4: error: Type mismatch: After simplification, term
+  hz
+ has type
+  Polynomial.eval 0 (E (g p)) = 0
+but is expected to have type
+  (E (g p)).coeff 0 = 0
+Submitted.lean:194:19: error: unsolved goals
+case monomial
+n : ℕ
+s : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+F : MvPolynomial (Fin (n + 1)) ℂ
+i : Fin (n + 1)
+A : Type := MvPolynomial (Fin (n + 1)) ℂ
+B : Type := MvPolynomial (Fin n) ℂ
+E : A ≃ₐ[ℂ] Polynomial B := (MvPolynomial.renameEquiv ℂ (Equiv.swap i 0)).trans (MvPolynomial.finSuccEquiv ℂ n)
+hX : E (MvPolynomial.X i) = Polynomial.X
+g : Polynomial B →ₐ[ℂ] A :=
+  let __RingHom := Polynomial.eval₂RingHom s.toRingHom F;
+  { toRingHom := __RingHom, commutes' := ⋯ }
+o : Polynomial B →ₐ[ℂ] B :=
+  let __RingHom := Polynomial.evalRingHom 0;
+  { toRingHom := __RingHom, commutes' := ⋯ }
+h : A →ₐ[ℂ] B := ((o.comp ↑E).comp g).comp ↑E
+hnot : ¬Function.Injective ⇑h
+a a' : A
+haa : h a = h a'
+hne : a ≠ a'
+p : Polynomial B := E (a - a')
+hp : p ≠ 0
+hz : Polynomial.eval 0 (E (g p)) = 0
+hdvd : Polynomial.X ∣ E (g p)
+hd : MvPolynomial.X i ∣ g p
+v : MvPolynomial (Fin n) ℂ →ₐ[ℂ] ℂ
+c : MvPolynomial (Fin (n + 1)) ℂ →ₐ[ℂ] Polynomial ℂ
+hc : ∀ (a : MvPolynomial (Fin n) ℂ), c (s a) = Polynomial.C (v a)
+hv : v p.leadingCoeff ≠ 0
+hF : 0 < (c F).natDegree
+k : ℕ
+r : B
+hC : g (Polynomial.C r) = s r
+hT : g Polynomial.X = F
+⊢ Polynomial.C (v r) * c F ^ k = Polynomial.C (v.toRingHom r) * c F ^ k
+Submitted.lean:209:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+[exit 1]

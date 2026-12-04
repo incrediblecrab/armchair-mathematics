@@ -1,0 +1,139 @@
+Submitted.lean:154:8: error: unsolved goals
+case nil
+β : Type
+v : Fin 256
+f : β → BitVec 256
+⊢ (115792089237316195423570985008687907853269984665640564039457584007913129639935#256)[↑v] = true
+Submitted.lean:170:74: error: unsolved goals
+v : Fin 256
+f : BitVec 4 → BitVec 256
+⊢ ((f 0)[↑v] ||
+      (!(ts4Any
+              { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+              ts4Words f)[↑v] ||
+        (ts4Any
+            { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2, meet := fun x1 x2 => x1 &&& x2,
+              diff := fun x1 x2 => x1 ^^^ x2 }
+            ts4Roots fun x =>
+            (ts4Any
+                { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                  meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+                ts4Dirs fun i => f (x ^^^ i) ^^^ f x) &&&
+              ts4All
+                { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                  meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+                ts4Dirs fun i =>
+                ~~~(f (x ^^^ i) ^^^ f x) |||
+                  ts4All
+                    { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                      meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+                    ts4Words fun z =>
+                    ~~~f z |||
+                      ((ts4Any
+                          { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                            meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+                          (List.filter (fun j => z &&& j != 0) ts4Dirs) fun i => f (x ^^^ i) ^^^ f x) |||
+                        ts4Any
+                          { bot := 0, top := -1, neg := fun x => ~~~x, join := fun x1 x2 => x1 ||| x2,
+                            meet := fun x1 x2 => x1 &&& x2, diff := fun x1 x2 => x1 ^^^ x2 }
+                          (List.filter (fun j => z &&& j != 0) ts4Dirs) fun i_1 =>
+                          f (x ^^^ i ^^^ i_1) ^^^ f (x ^^^ i)))[↑v])) =
+    ((f 0)[↑v] || ((!ts4Words.any fun x => (f x)[↑v]) || ts4Roots.any (ts4RootOK fun x => (f x)[↑v])))
+Submitted.lean:171:35: warning: This simp argument is unused:
+  ts4RootOK
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4Hit, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, BitVec.getElem_xor, ts4LaneAny, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:171:46: warning: This simp argument is unused:
+  ts4Hit
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, BitVec.getElem_xor, ts4LaneAny, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:171:54: warning: This simp argument is unused:
+  ts4Edge
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Hit, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, BitVec.getElem_xor, ts4LaneAny, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:23: warning: This simp argument is unused:
+  BitVec.getElem_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Hit, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_not,
+    BitVec.getElem_xor, ts4LaneAny, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:172:63: warning: This simp argument is unused:
+  BitVec.getElem_xor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Hit, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, ts4LaneAny, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:173:4: warning: This simp argument is unused:
+  ts4LaneAny
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Hit, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, BitVec.getElem_xor, ts4LaneAll]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:173:16: warning: This simp argument is unused:
+  ts4LaneAll
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ts4Circuit, ts4Plain, ts4RootOK, ts4Hit, ts4Edge, ts4VecOps, BitVec.getElem_or, BitVec.getElem_and,
+    BitVec.getElem_not, BitVec.getElem_xor, ts4LaneAny]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:186:4: error: unsolved goals
+case neg.false
+g : BitVec 4 → Bool
+lo : Fin 256
+hlo : ∀ (i : Fin 8), (↑lo).testBit ↑i = g (BitVec.ofNat 4 ↑i)
+hi : Fin 256
+hhi : ∀ (i : Fin 8), (↑hi).testBit ↑i = g (BitVec.ofNat 4 (↑i + 8))
+x : BitVec 4
+hbit✝ : (↑hi).testBit (x.toNat - 8) = false
+h : 8 ≤ x.toNat
+hb : x.toNat < 16
+hk : x.toNat - 8 < 8
+he : g x = false
+hbit : (↑hi).testBit (x.toNat - 8) = false
+⊢ (if x.toNat < 8 then ts4LoCol x.toNat else 0#256)[↑lo] = false
+
+case neg.true
+g : BitVec 4 → Bool
+lo : Fin 256
+hlo : ∀ (i : Fin 8), (↑lo).testBit ↑i = g (BitVec.ofNat 4 ↑i)
+hi : Fin 256
+hhi : ∀ (i : Fin 8), (↑hi).testBit ↑i = g (BitVec.ofNat 4 (↑i + 8))
+x : BitVec 4
+hbit✝ : (↑hi).testBit (x.toNat - 8) = true
+h : 8 ≤ x.toNat
+hb : x.toNat < 16
+hk : x.toNat - 8 < 8
+he : g x = true
+hbit : (↑hi).testBit (x.toNat - 8) = true
+⊢ (if x.toNat < 8 then ts4LoCol x.toNat
+      else 115792089237316195423570985008687907853269984665640564039457584007913129639935#256)[↑lo] =
+    true
+Submitted.lean:178:70: error: unsolved goals
+g : BitVec 4 → Bool
+lo : Fin 256
+hlo : ∀ (i : Fin 8), (↑lo).testBit ↑i = g (BitVec.ofNat 4 ↑i)
+hi : Fin 256
+hhi : ∀ (i : Fin 8), (↑hi).testBit ↑i = g (BitVec.ofNat 4 (↑i + 8))
+ht : (fun x => (ts4Batch hi x)[↑lo]) = g
+⊢ (115792089237316195423570985008687907853269984665640564039457584007913129639935#256)[↑lo] = true
+[exit 1]

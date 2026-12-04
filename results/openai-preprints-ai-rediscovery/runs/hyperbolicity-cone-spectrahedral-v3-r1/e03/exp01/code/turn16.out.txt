@@ -1,0 +1,54 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Multiset.countP.{u_1} {α : Type u_1} (p : α → Prop) [DecidablePred p] (s : Multiset α) : ℕ
+Multiset.countP_map.{v, u_1} {α : Type u_1} {β : Type v} (f : α → β) (s : Multiset α) (p : β → Prop) [DecidablePred p] :
+  Multiset.countP p (Multiset.map f s) = (Multiset.filter (fun a => p (f a)) s).card
+Multiset.map_coe.{v, u_1} {α : Type u_1} {β : Type v} (f : α → β) (l : List α) : Multiset.map f ↑l = ↑(List.map f l)
+Multiset.toList.{u_1} {α : Type u_1} (s : Multiset α) : List α
+Multiset.coe_toList.{u_1} {α : Type u_1} (s : Multiset α) : ↑s.toList = s
+List.ofFn_get.{u} {α : Type u} (l : List α) : List.ofFn l.get = l
+List.ofFn_getElem.{u_1} {α : Type u_1} {xs : List α} : (List.ofFn fun i => xs[↑i]) = xs
+List.map_get_finRange.{u_1} {α : Type u_1} (l : List α) : List.map l.get (List.finRange l.length) = l
+List.ofFn_eq_map.{u} {α : Type u} {n : ℕ} {f : Fin n → α} : List.ofFn f = List.map f (List.finRange n)
+Fin.univ_val_map.{u_1} {α : Type u_1} {n : ℕ} (f : Fin n → α) : Multiset.map f Finset.univ.val = ↑(List.ofFn f)
+List.toFinset_finRange (n : ℕ) : (List.finRange n).toFinset = Finset.univ
+Submitted.lean:288:7: error(lean.unknownIdentifier): Unknown constant `Multiset.map_finRange`
+Submitted.lean:289:7: error(lean.unknownIdentifier): Unknown constant `Fin.univ_val`
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.card_eq_sum_ones.{u_1} {ι : Type u_1} (s : Finset ι) : s.card = ∑ x ∈ s, 1
+Finset.filter_val.{u_1} {α : Type u_1} (p : α → Prop) [DecidablePred p] (s : Finset α) :
+  (Finset.filter p s).val = Multiset.filter p s.val
+Polynomial.roots_prod.{u, u_1} {R : Type u} [CommRing R] [IsDomain R] {ι : Type u_1} (f : ι → R[X]) (s : Finset ι) :
+  s.prod f ≠ 0 → (s.prod f).roots = s.val.bind fun i => (f i).roots
+Polynomial.roots_multiset_prod.{u} {R : Type u} [CommRing R] [IsDomain R] (m : Multiset R[X]) :
+  0 ∉ m → m.prod.roots = m.bind roots
+Polynomial.roots_X_sub_C.{u} {R : Type u} [CommRing R] [IsDomain R] (r : R) : (X - C r).roots = {r}
+Finset.prod_ne_zero_iff.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  [Nontrivial M₀] [NoZeroDivisors M₀] : ∏ x ∈ s, f x ≠ 0 ↔ ∀ a ∈ s, f a ≠ 0
+isClosed_iUnion_of_finite.{u, v} {X : Type u} {ι : Sort v} [TopologicalSpace X] [Finite ι] {s : ι → Set X}
+  (h : ∀ (i : ι), IsClosed (s i)) : IsClosed (⋃ i, s i)
+Polynomial.funext.{u} {R : Type u} [CommRing R] [IsDomain R] [Infinite R] {p q : R[X]}
+  (ext : ∀ (r : R), eval r p = eval r q) : p = q
+Polynomial.Monic.ne_zero.{u} {R : Type u} [Semiring R] [Nontrivial R] {p : R[X]} (hp : p.Monic) : p ≠ 0
+Submitted.lean:300:7: error(lean.unknownIdentifier): Unknown constant `List.length_toList`
+Multiset.length_toList.{u_1} {α : Type u_1} (s : Multiset α) : s.toList.length = s.card
+Submitted.lean:317:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:317:4: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]
