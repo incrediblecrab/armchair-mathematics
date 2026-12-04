@@ -1,0 +1,42 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:255:25: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:308:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:308:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:2: error: Tactic `apply` failed: could not unify the conclusion of `MeasurableSet.inter (measurable_fst measurableSet_Ioc)`
+  MeasurableSet (Prod.fst ⁻¹' Ioc ?m.14 ?m.15 ∩ ?m.20)
+with the goal
+  MeasurableSet stripeTriangle
+
+Note: The full type of `MeasurableSet.inter (measurable_fst measurableSet_Ioc)` is
+  MeasurableSet ?m.20 → MeasurableSet (Prod.fst ⁻¹' Ioc ?m.14 ?m.15 ∩ ?m.20)
+
+⊢ MeasurableSet stripeTriangle
+Submitted.lean:329:8: error: No goals to be solved
+Submitted.lean:344:34: error: Application type mismatch: The argument
+  Continuous.intervalIntegrable continuous_const
+has type
+  ∀ (a b : ℝ), IntervalIntegrable (fun x => ?m.374) ?m.377 a b
+but is expected to have type
+  IntervalIntegrable ?m.367 ?m.369 ?m.365 ?m.366
+in the application
+  intervalIntegral.integral_sub (Continuous.intervalIntegrable continuous_const)
+Submitted.lean:318:86: error: unsolved goals
+F : ∀ (a : ℝ), volume (Prod.mk a ⁻¹' stripeTriangle) = (Ioc 0 (1 / 2)).indicator (fun a => ENNReal.ofReal (1 / 2 - a)) a
+hI : IntervalIntegrable (fun a => 1 / 2 - a) volume 0 (1 / 2)
+hn : 0 ≤ᵐ[volume.restrict (Ioc 0 (1 / 2))] fun a => 1 / 2 - a
+⊢ ENNReal.ofReal (∫ (x : ℝ) in 0..1 / 2, 1 / 2 - x) = ENNReal.ofReal (1 / 8)
+[exit 1]

@@ -1,0 +1,67 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:848:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  v (z - s)
+in the target expression
+  (fun r => max (u r) (v (z - r))) s = u s
+
+f a g c u v : ℝ → ℝ
+z : ℝ
+hu : Continuous u
+hv : Continuous v
+hmu : Antitone u
+hmv : Antitone v
+hbu : ∀ (b : ℝ), ∃ s, b < u s
+hbv : ∀ (b : ℝ), ∃ s, b < v s
+hfu : ∀ (s : ℝ), IsGreatest {t | f t + s * a t = 0} (u s)
+hgv : ∀ (s : ℝ), IsGreatest {t | g t + s * c t = 0} (v s)
+earlier :
+  ∀ (F A U : ℝ → ℝ),
+    Continuous U →
+      Antitone U →
+        (∀ (b : ℝ), ∃ r, b < U r) →
+          (∀ (r : ℝ), IsGreatest {t | F t + r * A t = 0} (U r)) →
+            ∀ (s t : ℝ), U s < t → ∃ r < s, F t + r * A t = 0 ∧ A t ≠ 0
+l : ℝ
+hl : v z < u l
+r : ℝ
+hr : u 0 < v r
+L : ℝ := min l 0
+R : ℝ := max (z - r) 0
+hL0 : L ≤ 0
+h0R : 0 ≤ R
+hL : v (z - L) ≤ u L
+hRr : z - r ≤ R
+hR : u R ≤ v (z - R)
+D : ℝ → ℝ := fun s => v (z - s) - u s
+hD : Continuous D
+s : ℝ
+left✝ : s ∈ Icc L R
+hs : D s = 0
+he : u s = v (z - s)
+⊢ (fun r => max (u r) (v (z - r))) s = u s
+[exit 1]

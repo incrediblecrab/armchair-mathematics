@@ -1,0 +1,47 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:253:4: error: Type mismatch
+  MeasurePreserving.measure_preimage hf.left (MeasurableSet.nullMeasurableSet (MeasurableSet.inter hS (B h)))
+has type
+  volume (f ⁻¹' (S ∩ stripeBox h)) = volume (S ∩ stripeBox h)
+but is expected to have type
+  volume (f ⁻¹' (S ∩ stripeBox h)) = volume (S ∩ f ⁻¹' stripeBox h)
+Submitted.lean:254:25: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:263:11: error: Function expected at
+  Measure.measurePreserving_swap
+but this term has type
+  MeasurePreserving Prod.swap (Measure.prod ?m.11 ?m.12) (Measure.prod ?m.12 ?m.11)
+
+Note: Expected a function because this term is being applied to the argument
+  (volume : Measure ℝ)
+Submitted.lean:275:45: error: Function expected at
+  Measure.measurePreserving_swap
+but this term has type
+  MeasurePreserving Prod.swap (Measure.prod ?m.46 ?m.47) (Measure.prod ?m.47 ?m.46)
+
+Note: Expected a function because this term is being applied to the argument
+  V
+MeasureTheory.MeasurePreserving.symm.{u_1, u_2} {α : Type u_1} {β : Type u_2} [MeasurableSpace α] [MeasurableSpace β]
+  (e : α ≃ᵐ β) {μa : Measure α} {μb : Measure β} (h : MeasurePreserving (⇑e) μa μb) : MeasurePreserving (⇑e.symm) μb μa
+Submitted.lean:299:7: error(lean.unknownIdentifier): Unknown constant `Real.volume_stdSimplex`
+Submitted.lean:300:7: error(lean.unknownIdentifier): Unknown constant `Real.volume_stdSimplex_pi`
+Submitted.lean:301:7: error(lean.unknownIdentifier): Unknown identifier `volume_stdSimplex`
+Submitted.lean:302:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.volume_stdSimplex`
+MeasureTheory.Measure.restrict_apply_univ.{u_2} {α : Type u_2} {m0 : MeasurableSpace α} {μ : Measure α} (s : Set α) :
+  (μ.restrict s) univ = μ s
+MeasureTheory.measure_union.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {s₁ s₂ : Set α}
+  (hd : Disjoint s₁ s₂) (h : MeasurableSet s₂) : μ (s₁ ∪ s₂) = μ s₁ + μ s₂
+Real.volume_Iio {a : ℝ} : volume (Iio a) = ⊤
+Real.volume_Ico {a b : ℝ} : volume (Ico a b) = ENNReal.ofReal (b - a)
+Submitted.lean:307:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.measure_preimage_eq_of_measurePreserving`
+MeasureTheory.MeasurePreserving.id.{u_1} {α : Type u_1} [MeasurableSpace α] (μ : Measure α) : MeasurePreserving id μ μ
+[exit 1]

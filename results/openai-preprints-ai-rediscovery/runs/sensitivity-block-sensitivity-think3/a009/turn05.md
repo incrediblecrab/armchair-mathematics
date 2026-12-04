@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. No counterexample was constructed.
+
+Lean accepted `GuardPrincipal.two_singletons_mass_le_seven` without `sorry`: at weighted budget `(3,2)`, if the empty input rejects and at least two singletons accept, every unit-load fractional packing of accepting blocks has mass **at most 7**, below the counterexample threshold of 9. The blocks may overlap and need not be minimal. `spoiled_slice_is_principal` also elaborated: on the clean directions, a spoiled extension either always rejects or accepts exactly the supersets of one nonempty required set. No separate axiom audit was run.
+
+The **exactly-one-singleton case** remains unverified. `SingleSheetCut.one_singleton_cover` would give a set of at most nine coordinates meeting every accepting block, hence mass at most nine. Its sole reported error was an insertion-order mismatch: `simpa [ej] using tail` proves `insert c (insert j D) = W`, while the goal has `j` first. The next step is to commute the insertions with `Finset.insert_comm` and recompile. Together with the earlier zero-singleton bound, this would exclude budget `(3,2)` entirely, not settle `P`.

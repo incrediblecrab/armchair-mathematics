@@ -1,0 +1,40 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:255:25: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:308:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:308:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:366:27: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:380:41: error: Application type mismatch: The argument
+  add_le_add_left
+    (LE.le.trans (measure_union_le (?m.698 ∪ ?m.699) ?m.681)
+      (add_le_add_left (measure_union_le ?m.698 ?m.699) (?m.697 ?m.681)))
+    ?m.701
+has type
+  ?m.697 (?m.698 ∪ ?m.699 ∪ ?m.681) + ?m.701 ≤ ?m.697 ?m.698 + ?m.697 ?m.699 + ?m.697 ?m.681 + ?m.701
+but is expected to have type
+  stripeMass A + stripeMass (B ∪ (F ∪ G)) ≤ stripeMass A + (stripeMass B + (stripeMass F + stripeMass G))
+in the application
+  LE.le.trans (measure_union_le A (B ∪ (F ∪ G)))
+    (add_le_add_left
+      (LE.le.trans (measure_union_le (?m.698 ∪ ?m.699) ?m.681)
+        (add_le_add_left (measure_union_le ?m.698 ?m.699) (?m.697 ?m.681)))
+      ?m.701)
+[exit 1]

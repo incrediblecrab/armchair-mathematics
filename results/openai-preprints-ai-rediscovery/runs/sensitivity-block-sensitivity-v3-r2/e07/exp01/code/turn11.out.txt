@@ -1,0 +1,67 @@
+Submitted.lean:184:27: error: Application type mismatch: The argument
+  hab
+has type
+  code j a = code j b
+but is expected to have type
+  (Fintype.equivFin ↥(B j)) a = (Fintype.equivFin ↥(B j)) b
+in the application
+  congrArg Fin.val hab
+Submitted.lean:196:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:214:4: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+m : ℕ
+j₀ : Fin m
+B : Fin m → Finset I
+hd : ∀ (j k : Fin m), j ≠ k → Disjoint (B j) (B k)
+hsize : ∀ (j : Fin m), (B j).card ≤ 2
+code : (j : Fin m) → ↥(B j) → Fin 2 := fun j i => Fin.castLE ⋯ ((Fintype.equivFin ↥(B j)) i)
+hc : ∀ (j : Fin m), Function.Injective (code j)
+unique : ∀ {i : I} {j k : Fin m}, i ∈ B j → i ∈ B k → j = k
+A : Finset I := Finset.univ.biUnion B
+hA : ∀ {i : I}, i ∈ A ↔ ∃ j, i ∈ B j
+e : I → Fin m × Fin 2 := fun i => if h : ∃ j, i ∈ B j then (h.choose, code h.choose ⟨i, ⋯⟩) else (j₀, 0)
+he : ∀ {i : I} {j : Fin m} (hi : i ∈ B j), e i = (j, code j ⟨i, hi⟩)
+hinj : Set.InjOn e ↑A
+j : Fin m
+i : I
+hi : i ∈ A
+hk : i ∈ B j
+⊢ 0 = code j ⟨i, hk⟩ ∨ 1 = code j ⟨i, hk⟩
+Submitted.lean:216:4: error: unsolved goals
+case neg
+I : Type
+inst✝ : Fintype I
+m : ℕ
+j₀ : Fin m
+B : Fin m → Finset I
+hd : ∀ (j k : Fin m), j ≠ k → Disjoint (B j) (B k)
+hsize : ∀ (j : Fin m), (B j).card ≤ 2
+code : (j : Fin m) → ↥(B j) → Fin 2 := fun j i => Fin.castLE ⋯ ((Fintype.equivFin ↥(B j)) i)
+hc : ∀ (j : Fin m), Function.Injective (code j)
+unique : ∀ {i : I} {j k : Fin m}, i ∈ B j → i ∈ B k → j = k
+A : Finset I := Finset.univ.biUnion B
+hA : ∀ {i : I}, i ∈ A ↔ ∃ j, i ∈ B j
+e : I → Fin m × Fin 2 := fun i => if h : ∃ j, i ∈ B j then (h.choose, code h.choose ⟨i, ⋯⟩) else (j₀, 0)
+he : ∀ {i : I} {j : Fin m} (hi : i ∈ B j), e i = (j, code j ⟨i, hi⟩)
+hinj : Set.InjOn e ↑A
+j : Fin m
+i : I
+hi : i ∈ A
+k : Fin m
+hk : i ∈ B k
+hkj : ¬k = j
+hnot : i ∉ B j
+⊢ (j = k → ¬0 = code k ⟨i, hk⟩) ∧ (j = k → ¬1 = code k ⟨i, hk⟩)
+Submitted.lean:217:40: warning: This simp argument is unused:
+  hkj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pull, pairSlots, hi, he hk, hnot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,72 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:246:2: error: Tactic `apply` failed: could not unify the conclusion of `Measurable.ite
+  (MeasurableSet.inter (measurable_fst measurableSet_Icc) (measurable_snd measurableSet_Icc))`
+  Measurable fun x =>
+    @ite ?m.9 (x ∈ Prod.fst ⁻¹' Icc ?m.26 ?m.27 ∧ x ∈ Prod.snd ⁻¹' Icc ?m.43 ?m.44) (?m.15 x) (?m.10 x) (?m.11 x)
+with the goal
+  Measurable fun p =>
+    @ite ENNReal (p.1 ∈ Icc 0 h ∧ p.2 ∈ Icc 0 h) instDecidableAnd
+      (ENNReal.ofReal (min h (1 - p.1 - p.2) - max 0 (1 - p.1 - p.2 - h))) 0
+
+Note: The full type of `Measurable.ite
+  (MeasurableSet.inter (measurable_fst measurableSet_Icc) (measurable_snd measurableSet_Icc))` is
+  Measurable ?m.10 →
+    Measurable ?m.11 →
+      Measurable fun x =>
+        if x ∈ Prod.fst ⁻¹' Icc ?m.26 ?m.27 ∧ x ∈ Prod.snd ⁻¹' Icc ?m.43 ?m.44 then ?m.10 x else ?m.11 x
+
+h : ℝ
+⊢ Measurable fun p =>
+    if p.1 ∈ Icc 0 h ∧ p.2 ∈ Icc 0 h then ENNReal.ofReal (min h (1 - p.1 - p.2) - max 0 (1 - p.1 - p.2 - h)) else 0
+Submitted.lean:258:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:266:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:297:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:297:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:297:46: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stripeLen, if_pos h1, if_pos hh, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:56: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [stripeLen, if_pos h1, if_pos hh, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:319:4: error: unsolved goals
+case pos.e_6
+S : Set (ℝ × ℝ)
+hS : MeasurableSet S
+hB : MeasurableSet (Prod.fst ⁻¹' S)
+h : ℝ
+p : ℝ × ℝ
+hp : p ∈ S
+z : ℝ
+⊢ (p, z) ∈ stripeBox h ↔ z ∈ Prod.mk p ⁻¹' stripeBox h
+Submitted.lean:330:18: warning: `MeasureTheory.Measure.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+[exit 1]
