@@ -1,0 +1,36 @@
+Try this:
+  [apply] exact AnalyticAt.meromorphicOrderAt_eq (hf z hz)
+Try this:
+  [apply] exact Function.locallyFinsuppWithin.supportWithinDomain d
+Try this:
+  [apply] exact Function.locallyFinsuppWithin.finiteSupport d hcompact
+Submitted.lean:148:22: error(lean.unknownIdentifier): Unknown constant `Int.cast_nonneg.mpr`
+Submitted.lean:157:4: error: Type mismatch: After simplification, term
+  AnalyticOnNhd.circleAverage_log_norm hf' hc
+ has type
+  @Eq ℝ (Real.circleAverage (fun x => Real.log ‖f x‖) c 3)
+    (∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor f (Metric.closedBall c |3|)) u) * Real.log (3 * ‖c - u‖⁻¹) + Real.log ‖f c‖)
+but is expected to have type
+  @Eq ℝ (Real.circleAverage (fun z => Real.log ‖f z‖) c 3)
+    (∑ᶠ (z : ℂ), ↑((MeromorphicOn.divisor f (Metric.closedBall c 3)) z) * Real.log (3 * ‖c - z‖⁻¹) + Real.log ‖f c‖)
+Submitted.lean:179:24: error(lean.invalidField): Invalid field `mono`: The environment does not contain `Function.mono`, so it is not possible to project the field `mono` from an expression
+  AnalyticOnNhd.meromorphicOn hf
+of type
+  ∀ x ∈ Metric.closedBall c 3, MeromorphicAt f x
+Submitted.lean:189:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+analyticOrderAt_mul.{u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {f g : 𝕜 → 𝕜} {z₀ : 𝕜} (hf : AnalyticAt 𝕜 f z₀)
+  (hg : AnalyticAt 𝕜 g z₀) : analyticOrderAt (f * g) z₀ = analyticOrderAt f z₀ + analyticOrderAt g z₀
+analyticOrderAt_const.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (z₀ : 𝕜) (e : E) [Decidable (e = 0)] : analyticOrderAt (fun x => e) z₀ = if e = 0 then ⊤ else 0
+analyticOrderAt_eq_zero.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {f : 𝕜 → E} {z₀ : 𝕜} : analyticOrderAt f z₀ = 0 ↔ ¬AnalyticAt 𝕜 f z₀ ∨ f z₀ ≠ 0
+ENat.recTopCoe.{u_1} {C : ℕ∞ → Sort u_1} (top : C ⊤) (coe : (a : ℕ) → C ↑a) (n : ℕ∞) : C n
+Function.locallyFinsuppWithin.finiteSupport.{u_1, u_2} {X : Type u_1} [TopologicalSpace X] {U : Set X} {Y : Type u_2}
+  [T2Space X] [Zero Y] (D : Function.locallyFinsuppWithin U Y) (hU : IsCompact U) : D.support.Finite
+Function.locallyFinsuppWithin.supportWithinDomain.{u_1, u_2} {X : Type u_1} [TopologicalSpace X] {U : Set X}
+  {Y : Type u_2} [Zero Y] (D : Function.locallyFinsuppWithin U Y) : D.support ⊆ U
+[exit 1]

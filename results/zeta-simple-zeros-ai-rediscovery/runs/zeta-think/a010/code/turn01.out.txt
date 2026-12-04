@@ -1,0 +1,18 @@
+Submitted.lean:149:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:262:56: error: Application type mismatch: The argument
+  add_le_add_left hsmall ?m.1509
+has type
+  ∑ _p ∈ P with _p ≤ K, 1 + ?m.1509 ≤ ↑K + ?m.1509
+but is expected to have type
+  ∑ p ∈ P with ¬p ∣ r, w p + ∑ _p ∈ P with _p ≤ K, 1 ≤
+    ∑ p ∈ Finset.filter Nat.Prime (Finset.Icc 1 n) with ¬p ∣ r, Real.log ↑p / (↑p - 1) + ↑K
+in the application
+  add_le_add (add_le_add_left hsmall ?m.1509)
+[exit 1]

@@ -1,0 +1,53 @@
+Submitted.lean:129:8: error: mod_cast has type
+  n = ∏ p ∈ n.primeFactors, p
+but is expected to have type
+  ↑n = ∏ p ∈ n.primeFactors, ↑p
+Submitted.lean:161:56: error: Application type mismatch: The argument
+  p
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  ?m.544 ∣ ?m.545
+of sort `Prop` in the application
+  Nat.mul_dvd_mul_right p
+Submitted.lean:219:4: error: unsolved goals
+M : ℕ
+F : ℕ → ℝ
+S : Finset ℕ := Finset.filter Squarefree (Finset.Icc 1 M)
+P : Finset ℕ := Finset.filter Nat.Prime (Finset.Icc 1 M)
+B : ℕ → Finset ℕ := fun r => {p ∈ Finset.filter Nat.Prime (Finset.Icc 1 (M / r)) | ¬p ∣ r}
+L : ℕ → ℕ → ℝ := fun n p => Real.log ↑p * F n / ↑n.totient
+R : ℕ → ℕ → ℝ := fun r p => Real.log ↑p / (↑p - 1) * F (r * p) / ↑r.totient
+smem : ∀ {n : ℕ}, n ∈ S ↔ 1 ≤ n ∧ n ≤ M ∧ Squarefree n
+pmem : ∀ {p : ℕ}, p ∈ P ↔ 1 ≤ p ∧ p ≤ M ∧ Nat.Prime p
+bmem : ∀ {r p : ℕ}, p ∈ B r ↔ 1 ≤ p ∧ p ≤ M / r ∧ Nat.Prime p ∧ ¬p ∣ r
+logrow : ∀ {n : ℕ}, n ∈ S → Real.log ↑n = ∑ p ∈ n.primeFactors, Real.log ↑p
+leftRow : ∀ {n : ℕ}, n ∈ S → Real.log ↑n * F n / ↑n.totient = ∑ p ∈ P, if p ∣ n then L n p else 0
+p : ℕ
+hp : p ∈ P
+hpr : Nat.Prime p
+hinj : Function.Injective fun r => r * p
+cop : ∀ {r : ℕ}, ¬p ∣ r → r.Coprime p
+notdvd : ∀ {r : ℕ}, Squarefree (r * p) → ¬p ∣ r
+sfmul : ∀ {r : ℕ}, Squarefree r → ¬p ∣ r → Squarefree (r * p)
+himage : Finset.image (fun r => r * p) ({r ∈ S | p ∈ B r}) = {n ∈ S | p ∣ n}
+r : ℕ
+hr : r ∈ {r ∈ S | p ∈ B r}
+hnd : ¬p ∣ r
+he : ↑(r * p).totient = ↑r.totient * (↑p - 1)
+⊢ (↑(p * r).totient)⁻¹ * Real.log ↑p = (↑r.totient)⁻¹ * ((↑p - 1)⁻¹ * Real.log ↑p) ∨ F (p * r) = 0
+Submitted.lean:225:18: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, R, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:225:63: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, R, he, div_eq_mul_inv, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
