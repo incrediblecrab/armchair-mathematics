@@ -1,0 +1,90 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:312:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:312:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:388:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:388:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:451:6: error: No goals to be solved
+Submitted.lean:483:37: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:605:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  n ^ c * ?m
+in the target expression
+  (n ^ 3) ^ (a + 2) ^ 3 * (n ^ a) ^ 3 = n ^ (a * 3) * (n ^ 3) ^ (a + 2) ^ 3
+
+a : ℕ
+G : ℕ → ℕ := fun u => (u + a) * ((u + a + 1) * (2 * (u + a + 1) + 1))
+c : ℕ := 3 * (a + 2) ^ 3
+est : ∀ (u : ℕ), 1 ≤ u → G u ≤ c * u ^ 3
+n : ℕ
+hn : ¬n ≤ 1
+hpos : 0 < n
+grow : ∀ (k : ℕ), k ≤ n ^ k
+⊢ (n ^ 3) ^ (a + 2) ^ 3 * (n ^ a) ^ 3 = n ^ (a * 3) * (n ^ 3) ^ (a + 2) ^ 3
+Submitted.lean:633:49: error: not a positivity goal
+[exit 1]

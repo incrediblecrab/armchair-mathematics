@@ -1,0 +1,217 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:372:6: error: unsolved goals
+case pos
+A : Type
+inst✝ : CommSemiring A
+r d : ℕ
+p : MvPolynomial (Fin r) A
+hd : p.totalDegree ≤ d
+b : ℕ := 2 * d + 2
+w : Fin r → ℕ := fun i => b ^ ↑i
+K : Polynomial A := ∏ i, ∑ j, Polynomial.C (if ↑j = d then 2 else 1) * Polynomial.X ^ (w i * ↑j)
+T : Polynomial A := Polynomial.X
+W : (Fin r → ℕ) → ℕ := fun u => ∑ i, w i * u i
+N : ℕ := W fun x => d
+q : Fin (d + 1) → A := fun j => if ↑j = d then 2 else 1
+Q : (Fin r → Fin (d + 1)) → A := fun z => ∏ i, q (z i)
+E : MvPolynomial (Fin r) A →ₐ[A] Polynomial A := aeval fun i => T ^ w i
+ev : (Fin r → Bool) → MvPolynomial (Fin r) A →ₐ[A] A := fun e => aeval fun i => if e i = true then 1 else 0
+uniqueDigits :
+  ∀ {n : ℕ} (u v : Fin n → ℕ),
+    (∀ (i : Fin n), u i < b) → (∀ (i : Fin n), v i < b) → ∑ i, b ^ ↑i * u i = ∑ i, b ^ ↑i * v i → u = v
+distribute :
+  ∀ {S J : Type} [inst : CommSemiring S] [inst_1 : Fintype J] (f : Fin r → J → S), ∏ i, ∑ j, f i j = ∑ z, ∏ i, f i (z i)
+prodPow : ∀ {S : Type} [inst : CommMonoid S] (x : S) (k : Fin r → ℕ), ∏ i, x ^ k i = x ^ ∑ i, k i
+hK : K = ∑ z, Polynomial.C (Q z) * T ^ W fun i => ↑(z i)
+evalMon :
+  ∀ {S : Type} [inst : CommSemiring S] [inst_1 : Algebra A S] (u : Fin r → S) (m : Fin r →₀ ℕ) (c : A),
+    (aeval u) ((monomial m) c) = (algebraMap A S) c * ∏ i, u i ^ m i
+m : Fin r →₀ ℕ
+c : A
+hm : ∀ (i : Fin r), m i ≤ d
+zstar : Fin r → Fin (d + 1) := fun i => ⟨d - m i, ⋯⟩
+moment : ∀ (a : ℕ), ∑ t, (if t = true then 1 else 0) ^ a = if a = 0 then 2 else 1
+hleft : ∑ e, (ev e) ((monomial m) c) = c * Q zstar
+hE : E ((monomial m) c) = Polynomial.C c * T ^ W fun i => m i
+hit : ∀ (z : Fin r → Fin (d + 1)), ((W fun i => m i) + W fun i => ↑(z i)) = N ↔ z = zstar
+hp :
+  (Polynomial.C c * T ^ W fun i => m i) * (Polynomial.C (Q zstar) * T ^ W fun i => ↑(zstar i)) =
+    Polynomial.C (c * Q zstar) * T ^ ((W fun i => m i) + W fun i => ↑(zstar i))
+hi : ((W fun i => m i) + W fun i => ↑(zstar i)) = N
+⊢ (Polynomial.C c * Polynomial.C (Q zstar) * Polynomial.X ^ N).coeff N = c * Q zstar
+Submitted.lean:375:6: error: unsolved goals
+case neg
+A : Type
+inst✝ : CommSemiring A
+r d : ℕ
+p : MvPolynomial (Fin r) A
+hd : p.totalDegree ≤ d
+b : ℕ := 2 * d + 2
+w : Fin r → ℕ := fun i => b ^ ↑i
+K : Polynomial A := ∏ i, ∑ j, Polynomial.C (if ↑j = d then 2 else 1) * Polynomial.X ^ (w i * ↑j)
+T : Polynomial A := Polynomial.X
+W : (Fin r → ℕ) → ℕ := fun u => ∑ i, w i * u i
+N : ℕ := W fun x => d
+q : Fin (d + 1) → A := fun j => if ↑j = d then 2 else 1
+Q : (Fin r → Fin (d + 1)) → A := fun z => ∏ i, q (z i)
+E : MvPolynomial (Fin r) A →ₐ[A] Polynomial A := aeval fun i => T ^ w i
+ev : (Fin r → Bool) → MvPolynomial (Fin r) A →ₐ[A] A := fun e => aeval fun i => if e i = true then 1 else 0
+uniqueDigits :
+  ∀ {n : ℕ} (u v : Fin n → ℕ),
+    (∀ (i : Fin n), u i < b) → (∀ (i : Fin n), v i < b) → ∑ i, b ^ ↑i * u i = ∑ i, b ^ ↑i * v i → u = v
+distribute :
+  ∀ {S J : Type} [inst : CommSemiring S] [inst_1 : Fintype J] (f : Fin r → J → S), ∏ i, ∑ j, f i j = ∑ z, ∏ i, f i (z i)
+prodPow : ∀ {S : Type} [inst : CommMonoid S] (x : S) (k : Fin r → ℕ), ∏ i, x ^ k i = x ^ ∑ i, k i
+hK : K = ∑ z, Polynomial.C (Q z) * T ^ W fun i => ↑(z i)
+evalMon :
+  ∀ {S : Type} [inst : CommSemiring S] [inst_1 : Algebra A S] (u : Fin r → S) (m : Fin r →₀ ℕ) (c : A),
+    (aeval u) ((monomial m) c) = (algebraMap A S) c * ∏ i, u i ^ m i
+m : Fin r →₀ ℕ
+c : A
+hm : ∀ (i : Fin r), m i ≤ d
+zstar : Fin r → Fin (d + 1) := fun i => ⟨d - m i, ⋯⟩
+moment : ∀ (a : ℕ), ∑ t, (if t = true then 1 else 0) ^ a = if a = 0 then 2 else 1
+hleft : ∑ e, (ev e) ((monomial m) c) = c * Q zstar
+hE : E ((monomial m) c) = Polynomial.C c * T ^ W fun i => m i
+hit : ∀ (z : Fin r → Fin (d + 1)), ((W fun i => m i) + W fun i => ↑(z i)) = N ↔ z = zstar
+z : Fin r → Fin (d + 1)
+hp :
+  (Polynomial.C c * T ^ W fun i => m i) * (Polynomial.C (Q z) * T ^ W fun i => ↑(z i)) =
+    Polynomial.C (c * Q z) * T ^ ((W fun i => m i) + W fun i => ↑(z i))
+hz : ¬z = zstar
+hi : ¬((W fun i => m i) + W fun i => ↑(z i)) = N
+⊢ (Polynomial.C c * Polynomial.C (Q z) * Polynomial.X ^ ((W fun i => m i) + W fun i => ↑(z i))).coeff N = 0
+Submitted.lean:377:39: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:399:12: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:398:13: error: unsolved goals
+A : Type
+inst✝ : CommSemiring A
+r d : ℕ
+p : MvPolynomial (Fin r) A
+hd : p.totalDegree ≤ d
+b : ℕ := 2 * d + 2
+w : Fin r → ℕ := fun i => b ^ ↑i
+K : Polynomial A := ∏ i, ∑ j, Polynomial.C (if ↑j = d then 2 else 1) * Polynomial.X ^ (w i * ↑j)
+T : Polynomial A := Polynomial.X
+W : (Fin r → ℕ) → ℕ := fun u => ∑ i, w i * u i
+N : ℕ := W fun x => d
+q : Fin (d + 1) → A := fun j => if ↑j = d then 2 else 1
+Q : (Fin r → Fin (d + 1)) → A := fun z => ∏ i, q (z i)
+E : MvPolynomial (Fin r) A →ₐ[A] Polynomial A := aeval fun i => T ^ w i
+ev : (Fin r → Bool) → MvPolynomial (Fin r) A →ₐ[A] A := fun e => aeval fun i => if e i = true then 1 else 0
+uniqueDigits :
+  ∀ {n : ℕ} (u v : Fin n → ℕ),
+    (∀ (i : Fin n), u i < b) → (∀ (i : Fin n), v i < b) → ∑ i, b ^ ↑i * u i = ∑ i, b ^ ↑i * v i → u = v
+distribute :
+  ∀ {S J : Type} [inst : CommSemiring S] [inst_1 : Fintype J] (f : Fin r → J → S), ∏ i, ∑ j, f i j = ∑ z, ∏ i, f i (z i)
+prodPow : ∀ {S : Type} [inst : CommMonoid S] (x : S) (k : Fin r → ℕ), ∏ i, x ^ k i = x ^ ∑ i, k i
+hK : K = ∑ z, Polynomial.C (Q z) * T ^ W fun i => ↑(z i)
+evalMon :
+  ∀ {S : Type} [inst : CommSemiring S] [inst_1 : Algebra A S] (u : Fin r → S) (m : Fin r →₀ ℕ) (c : A),
+    (aeval u) ((monomial m) c) = (algebraMap A S) c * ∏ i, u i ^ m i
+monCase :
+  ∀ (m : Fin r →₀ ℕ) (c : A), (∀ (i : Fin r), m i ≤ d) → ∑ e, (ev e) ((monomial m) c) = (E ((monomial m) c) * K).coeff N
+⊢ ∑ m ∈ p.support, (E ((monomial m) (p.coeff m)) * K).coeff N = (E p * K).coeff N
+Submitted.lean:313:24: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:374:21: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hi, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:374:45: warning: This simp argument is unused:
+  Polynomial.coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hi, Polynomial.coeff_C_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:376:21: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hz, Ne.symm hi, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:376:25: warning: This simp argument is unused:
+  Ne.symm hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hz, hi, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:376:37: warning: This simp argument is unused:
+  Polynomial.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hz, hi, Ne.symm hi, Polynomial.coeff_X_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:376:61: warning: This simp argument is unused:
+  Polynomial.coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, hz, hi, Ne.symm hi, Polynomial.coeff_C_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
