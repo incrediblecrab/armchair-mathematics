@@ -1,0 +1,178 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:266:71: error: unsolved goals
+F V : Type
+inst✝ : Field F
+a b : MvPolynomial V F
+ha : (eval fun x => 0) a = 0
+hb : (eval fun x => 0) b = 0
+i j : V
+⊢ constantCoeff a * constantCoeff ((pderiv i) ((pderiv j) b)) +
+          constantCoeff ((pderiv j) b) * constantCoeff ((pderiv i) a) +
+        constantCoeff b * constantCoeff ((pderiv i) ((pderiv j) a)) +
+      constantCoeff ((pderiv j) a) * constantCoeff ((pderiv i) b) =
+    constantCoeff ((pderiv j) b) * constantCoeff ((pderiv i) a) +
+      constantCoeff ((pderiv j) a) * constantCoeff ((pderiv i) b)
+Submitted.lean:268:55: warning: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hess0, grad0, Derivation.leibniz, smul_eq_mul, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:268:59: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hess0, grad0, Derivation.leibniz, smul_eq_mul, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:283:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [grad0, pderiv_X]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:27: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [grad0, pderiv_X, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:47: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [grad0, pderiv_X, Pi.single_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:298:69: warning: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hess0_XX, Matrix.one_apply, mul_ite, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:314:4: error: Type mismatch
+  Finset.sum_congr rfl fun t x => hess0_mul (ha t) (hb t) (?m.136 t) (?m.137 t)
+has type
+  ∑ t ∈ ?m.124, hess0 (a t * b t) (?m.136 t) (?m.137 t) =
+    ∑ t ∈ ?m.124, (grad0 (a t) (?m.136 t) * grad0 (b t) (?m.137 t) + grad0 (b t) (?m.136 t) * grad0 (a t) (?m.137 t))
+but is expected to have type
+  ∑ t, hess0 (a t * b t) i j.swap =
+    ((fun i q => Sum.elim (fun t => grad0 (a t) i) (fun t => grad0 (b t) i) q) * fun q j =>
+        Sum.elim (fun t => grad0 (b t) j.swap) (fun t => grad0 (a t) j.swap) q)
+      i j
+Try this:
+  [apply] exact Matrix.rank_le_card_width A
+Submitted.lean:312:15: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_sum_type, A, B, Sum.elim_inl, Sum.elim_inr, ← Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:33: warning: This simp argument is unused:
+  Fintype.sum_sum_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_apply, A, B, Sum.elim_inl, Sum.elim_inr, ← Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:61: warning: This simp argument is unused:
+  Sum.elim_inl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_apply, Fintype.sum_sum_type, A, B, Sum.elim_inr, ← Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:75: warning: This simp argument is unused:
+  Sum.elim_inr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_apply, Fintype.sum_sum_type, A, B, Sum.elim_inl, ← Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:6: warning: This simp argument is unused:
+  ← Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.mul_apply, Fintype.sum_sum_type, A, B, Sum.elim_inl, Sum.elim_inr]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MvPolynomial.IsHomogeneous.coeff_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R]
+  {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogeneous n) {d : σ →₀ ℕ} (hd : Finsupp.degree d ≠ n) : φ.coeff d = 0
+MvPolynomial.eval_zero.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : eval 0 = constantCoeff
+MvPolynomial.constantCoeff_eq.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  constantCoeff p = p.coeff 0
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (pderiv i) (X j) = Pi.single i 1 j
+MvPolynomial.isHomogeneous_X.{u_1, u_3} {σ : Type u_1} (R : Type u_3) [CommSemiring R] (i : σ) : (X i).IsHomogeneous 1
+Ideal.mem_span_range_iff_exists_fun.{u_1, u_2} {α : Type u_1} {R : Type u_2} [Semiring R] [Fintype α] {x : R}
+  {v : α → R} : x ∈ Ideal.span (Set.range v) ↔ ∃ c, ∑ i, c i * v i = x
+Submitted.lean:327:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_mul`
+Submitted.lean:328:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.homogeneousComponent_same`
+Submitted.lean:333:19: error(lean.unknownIdentifier): Unknown constant `Finsupp.zero`
+[exit 1]

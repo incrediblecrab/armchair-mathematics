@@ -1,0 +1,85 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:239:2: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:238:2: error: Alternative `ind` has not been provided
+MvPolynomial.IsHomogeneous.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) (n : ℕ) :
+  Prop
+MvPolynomial.IsHomogeneous.add.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ ψ : MvPolynomial σ R}
+  {n : ℕ} (hφ : φ.IsHomogeneous n) (hψ : ψ.IsHomogeneous n) : (φ + ψ).IsHomogeneous n
+MvPolynomial.IsHomogeneous.mul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ ψ : MvPolynomial σ R}
+  {m n : ℕ} (hφ : φ.IsHomogeneous m) (hψ : ψ.IsHomogeneous n) : (φ * ψ).IsHomogeneous (m + n)
+MvPolynomial.isHomogeneous_zero.{u_1, u_3} (σ : Type u_1) (R : Type u_3) [CommSemiring R] (n : ℕ) : IsHomogeneous 0 n
+MvPolynomial.isHomogeneous_one.{u_1, u_3} (σ : Type u_1) (R : Type u_3) [CommSemiring R] : IsHomogeneous 1 0
+Submitted.lean:260:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.IsHomogeneous.eq_sum`
+MvPolynomial.eval_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {f : σ → R} :
+  (eval f) ((monomial s) a) = a * s.prod fun n e => f n ^ e
+MvPolynomial.homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) :
+  MvPolynomial σ R →ₗ[R] MvPolynomial σ R
+Finsupp.sum_eq_single.{u_1, u_8, u_10} {α : Type u_1} {M : Type u_8} {N : Type u_10} [Zero M] [AddCommMonoid N]
+  {f : α →₀ M} (a : α) {g : α → M → N} (h₀ : ∀ (b : α), f b ≠ 0 → b ≠ a → g b (f b) = 0) (h₁ : f a = 0 → g a 0 = 0) :
+  f.sum g = g a (f a)
+Finsupp.eq_single_iff.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] {f : α →₀ M} {a : α} {b : M} :
+  (f = fun₀ | a => b) ↔ f.support ⊆ {a} ∧ f a = b
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Submitted.lean:266:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_le_card_cols`
+Matrix.rank_one.{un, uR} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] [DecidableEq n]
+  [StrongRankCondition R] : Matrix.rank 1 = Fintype.card n
+Fintype.sum_sum_type.{u_4, u_5, u_6} {α₁ : Type u_4} {α₂ : Type u_5} {M : Type u_6} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid M] (f : α₁ ⊕ α₂ → M) : ∑ x, f x = ∑ a₁, f (Sum.inl a₁) + ∑ a₂, f (Sum.inr a₂)
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+Submitted.lean:270:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_iff_totalDegree`
+[exit 1]
