@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `ScalarObstruction.P_of_primeField_obstructions` elaborated without local errors. It gives a sufficient condition for `P`: for each prime field \(B=\mathbb Q\) or \(\mathbb F_p\), find a family in \(\mathrm{VNP}(B)\) that remains outside \(\mathrm{VP}(\overline B)\). The key lemma, `specializeRun`, preserves the gate budget exactly: if a polynomial over \(B\) has an \(s\)-gate circuit over any extension of \(B\), it has an \(s\)-gate circuit over \(\overline B\).
+
+The missing step is the lower bound. A concrete next target is a single integer-coefficient VNP family for which, in each characteristic and for every exponent \(a\), some index \(n\) requires more than \(n^a+a\) gates over the algebraic closure of the prime field. The specialization lemma transfers such a bound; it does not produce one.
+
+The whole-file build still exited 1: supplied lemma l09 uses `coeff d p` where this Mathlib expects `p.coeff d`, and l11 fails downstream. There was no clean build or axiom audit.
