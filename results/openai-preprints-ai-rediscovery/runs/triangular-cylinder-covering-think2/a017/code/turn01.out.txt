@@ -1,0 +1,237 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:849:48: error: unsolved goals
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : InnerProductSpace ℝ V
+inst✝¹ : MeasurableSpace V
+inst✝ : BorelSpace V
+μ : Measure V
+htrans : ∀ (v : V) (S : Set V), μ ((fun x => x + v) ⁻¹' S) = μ S
+K E : Set V
+hK : Convex ℝ K
+hE : MeasurableSet E
+m : ℕ
+u p q : Fin m → V
+c r L : Fin m → ℝ
+hu : ∀ (i : Fin m), ‖u i‖ = 1
+hr : ∀ (i : Fin m), 0 < r i
+hL : ∀ (i : Fin m), 0 < L i
+hp : ∀ (i : Fin m), p i ∈ K
+hq : ∀ (i : Fin m), q i ∈ K
+hchord : ∀ (i : Fin m), q i - p i = L i • u i
+hs : ∑ i, 2 * r i / L i ≤ 1
+hcover : ∀ y ∈ K, y ∈ E ∨ ∃ i, |inner ℝ (u i) y - c i| < r i
+w : Fin m → ℝ := fun i => 2 * r i / L i
+R : V → V := fun x => (1 - ∑ i, w i) • x
+b : Finset (Fin m) → Fin m → V := fun t i => if i ∈ t then q i else p i
+d : Finset (Fin m) → V := fun t => ∑ i, w i • b t i
+hw : ∀ (i : Fin m), 0 ≤ w i
+hstay : ∀ x ∈ K, ∀ (t : Finset (Fin m)), R x + d t ∈ K
+t : Finset (Fin m)
+i : Fin m
+hi : i ∉ t
+hsplit : ∀ (s : Finset (Fin m)), d s = ∑ j ∈ Finset.univ.erase i, w j • b s j + w i • b s i
+he : ∑ j ∈ Finset.univ.erase i, w j • b (insert i t) j = ∑ j ∈ Finset.univ.erase i, w j • b t j
+hv : q i = p i + L i • u i
+hinc : w i • q i = w i • p i + (2 * r i) • u i
+⊢ (∑ x, if x ∈ t then w x • q x else w x • p x) - w i • p i + (w i • p i + (2 * r i) • u i) =
+    (∑ x, if x ∈ t then w x • q x else w x • p x) + (2 * r i) • u i
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:873:61: error: unsolved goals
+V : Type u_1
+inst✝³ : NormedAddCommGroup V
+inst✝² : InnerProductSpace ℝ V
+inst✝¹ : MeasurableSpace V
+inst✝ : BorelSpace V
+μ : Measure V
+htrans : ∀ (v : V) (S : Set V), μ ((fun x => x + v) ⁻¹' S) = μ S
+K E : Set V
+hK : Convex ℝ K
+hE : MeasurableSet E
+m : ℕ
+u p q : Fin m → V
+c r L : Fin m → ℝ
+hu : ∀ (i : Fin m), ‖u i‖ = 1
+hr : ∀ (i : Fin m), 0 < r i
+hL : ∀ (i : Fin m), 0 < L i
+hp : ∀ (i : Fin m), p i ∈ K
+hq : ∀ (i : Fin m), q i ∈ K
+hchord : ∀ (i : Fin m), q i - p i = L i • u i
+hs : ∑ i, 2 * r i / L i ≤ 1
+hcover : ∀ y ∈ K, y ∈ E ∨ ∃ i, |inner ℝ (u i) y - c i| < r i
+w : Fin m → ℝ := fun i => 2 * r i / L i
+R : V → V := fun x => (1 - ∑ i, w i) • x
+b : Finset (Fin m) → Fin m → V := fun t i => if i ∈ t then q i else p i
+d : Finset (Fin m) → V := fun t => ∑ i, w i • b t i
+hw : ∀ (i : Fin m), 0 ≤ w i
+hstay : ∀ x ∈ K, ∀ (t : Finset (Fin m)), R x + d t ∈ K
+hstep : ∀ (t : Finset (Fin m)), ∀ i ∉ t, d (insert i t) = d t + (2 * r i) • u i
+side : Finset (Fin m) → Fin m → Set V :=
+  fun t i => if i ∈ t then {y | c i + r i ≤ inner ℝ (u i) y} else {y | inner ℝ (u i) y ≤ c i - r i}
+z : V
+F : Finset (Fin m) → ℝ := fun t => ‖z + d t‖ ^ 2 - ∑ i ∈ t, 4 * r i * c i
+s : Finset (Fin m)
+i : Fin m
+hi : i ∉ s
+hc : inner ℝ (z + d s) (u i) = inner ℝ (u i) (z + d s)
+hn : 0 ≤ 2 * r i
+⊢ r i * inner ℝ (d s) (u i) * 4 - r i * c i * 4 + r i ^ 2 * 4 + inner ℝ z (d s + (r i * 2) • u i) * 2 -
+      inner ℝ z (d s) * 2 =
+    -(r i * c i * 4) + r i * inner ℝ (u i) (z + d s) * 4 + r i ^ 2 * 4
+Submitted.lean:896:27: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:896:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:902:27: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:902:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:912:27: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:914:27: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:920:27: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:920:36: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:922:27: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:922:37: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:941:30: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:941:39: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:943:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:943:40: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+Submitted.lean:865:23: warning: This simp argument is unused:
+  add_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b, hi, hinc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:877:34: warning: This simp argument is unused:
+  ← add_assoc z (d s) ((2 * r i) • u i)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, hstep s i hi, Finset.sum_insert hi, norm_add_sq_real, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg hn, hu i, real_inner_smul_right, real_inner_smul_left, hc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:879:55: warning: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, hstep s i hi, ← add_assoc z (d s) ((2 * r i) • u i), Finset.sum_insert hi, norm_add_sq_real,
+    norm_smul, Real.norm_eq_abs, abs_of_nonneg hn, hu i, real_inner_smul_right, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:879:77: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [F, hstep s i hi, ← add_assoc z (d s) ((2 * r i) • u i), Finset.sum_insert hi, norm_add_sq_real,
+    norm_smul, Real.norm_eq_abs, abs_of_nonneg hn, hu i, real_inner_smul_right, real_inner_smul_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

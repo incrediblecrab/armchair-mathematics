@@ -1,0 +1,48 @@
+IsLocallyConstant.iff_exists_open.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] (f : X → Y) :
+  IsLocallyConstant f ↔ ∀ (x : X), ∃ U, IsOpen U ∧ x ∈ U ∧ ∀ x' ∈ U, f x' = f x
+IsLocallyConstant.iff_continuous.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] {x✝ : TopologicalSpace Y}
+  [DiscreteTopology Y] (f : X → Y) : IsLocallyConstant f ↔ Continuous f
+Submitted.lean:576:7: error(lean.unknownIdentifier): Unknown constant `IsLocallyConstant.iff_eventuallyEq`
+IsLocallyConstant.eq_const.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [PreconnectedSpace X]
+  {f : X → Y} (hf : IsLocallyConstant f) (x : X) : f = Function.const X (f x)
+IsLocallyConstant.of_constant.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] (f : X → Y)
+  (h : ∀ (x y : X), f x = f y) : IsLocallyConstant f
+isOpen_connectedComponent.{u} {α : Type u} [TopologicalSpace α] [LocallyConnectedSpace α] {x : α} :
+  IsOpen (connectedComponent x)
+Submitted.lean:580:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_connectedComponentIn`
+Submitted.lean:581:7: error(lean.unknownIdentifier): Unknown constant `Homeomorph.image_connectedComponent`
+Homeomorph.setCongr.{u_1} {X : Type u_1} [TopologicalSpace X] {s t : Set X} (h : s = t) : ↑s ≃ₜ ↑t
+Homeomorph.Set.univ.{u_5} (X : Type u_5) [TopologicalSpace X] : ↑Set.univ ≃ₜ X
+Homeomorph.image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
+  (s : Set X) : ↑s ≃ₜ ↑(⇑e '' s)
+Homeomorph.subtype.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {q : Y → Prop} (h : X ≃ₜ Y) (h_iff : ∀ (x : X), p x ↔ q (h x)) : { x // p x } ≃ₜ { y // q y }
+connectedComponent_eq.{u} {α : Type u} [TopologicalSpace α] {x y : α} (h : y ∈ connectedComponent x) :
+  connectedComponent x = connectedComponent y
+connectedComponent_eq_iff_mem.{u} {α : Type u} [TopologicalSpace α] {x y : α} :
+  connectedComponent x = connectedComponent y ↔ x ∈ connectedComponent y
+Submitted.lean:588:7: error(lean.unknownIdentifier): Unknown identifier `connectedComponent_eq_iff`
+IsOpen.isOpenMap_subtype_val.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsOpen s) : IsOpenMap Subtype.val
+IsOpenMap.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W} (hf : IsOpenMap f)
+  (hg : IsOpenMap g) : IsOpenMap (Prod.map f g)
+IsOpenMap.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsOpenMap g) (hf : IsOpenMap f) : IsOpenMap (g ∘ f)
+Submitted.lean:592:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.image`
+isOpen_prod_iff.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set (X × Y)} :
+  IsOpen s ↔ ∀ (a : X) (b : Y), (a, b) ∈ s → ∃ u v, IsOpen u ∧ IsOpen v ∧ a ∈ u ∧ b ∈ v ∧ u ×ˢ v ⊆ s
+IsOpen.prod.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X} {t : Set Y}
+  (hs : IsOpen s) (ht : IsOpen t) : IsOpen (s ×ˢ t)
+Topology.IsInducing.isOpen_iff.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace Y]
+  [TopologicalSpace X] (hf : Topology.IsInducing f) {s : Set X} : IsOpen s ↔ ∃ t, IsOpen t ∧ f ⁻¹' t = s
+Homeomorph.isOpenMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) :
+  IsOpenMap ⇑h
+FiberBundle.{u_2, u_3, u_5} {B : Type u_2} (F : Type u_3) [TopologicalSpace B] [TopologicalSpace F] (E : B → Type u_5)
+  [TopologicalSpace (Bundle.TotalSpace F E)] [(b : B) → TopologicalSpace (E b)] : Type (max (max u_2 u_3) u_5)
+Submitted.lean:598:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization`
+Submitted.lean:599:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.homeomorphFiber`
+Submitted.lean:600:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.toHomeomorph`
+Submitted.lean:601:7: error(lean.unknownIdentifier): Unknown constant `IsPreconnected.preconnectedSpace`
+Submitted.lean:602:7: error(lean.unknownIdentifier): Unknown constant `IsPathConnected.isPreconnected`
+TopologicalSpace.Opens.{u_2} (α : Type u_2) [TopologicalSpace α] : Type u_2
+[exit 1]

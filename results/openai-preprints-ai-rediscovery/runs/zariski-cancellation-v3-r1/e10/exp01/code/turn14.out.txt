@@ -1,0 +1,22 @@
+Submitted.lean:596:22: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slideHom_X, hij.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:608:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:627:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_sub_lt`
+Polynomial.degree_sub_lt.{u} {R : Type u} [Ring R] {p q : Polynomial R} (hd : p.degree = q.degree) (hp0 : p ≠ 0)
+  (hlc : p.leadingCoeff = q.leadingCoeff) : (p - q).degree < p.degree
+Polynomial.coeff_natDegree.{u} {R : Type u} [Semiring R] {p : Polynomial R} : p.coeff p.natDegree = p.leadingCoeff
+Polynomial.eq_C_of_natDegree_eq_zero.{u} {R : Type u} [Semiring R] {p : Polynomial R} (h : p.natDegree = 0) :
+  p = Polynomial.C (p.coeff 0)
+Submitted.lean:631:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.irreducible_X`
+MvPolynomial.totalDegree_mul_of_isDomain.{u_1, u_2} {R : Type u_1} {σ : Type u_2} [CommSemiring R] [NoZeroDivisors R]
+  {f g : MvPolynomial σ R} (hf : f ≠ 0) (hg : g ≠ 0) : (f * g).totalDegree = f.totalDegree + g.totalDegree
+[exit 1]

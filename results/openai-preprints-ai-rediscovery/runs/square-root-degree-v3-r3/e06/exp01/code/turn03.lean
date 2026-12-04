@@ -1,0 +1,672 @@
+import Mathlib
+
+open scoped BigOperators
+
+namespace Problem
+
+abbrev Cube (ι : Type*) := ι → Bool
+
+def sign (b : Bool) : ℝ := if b then -1 else 1
+
+noncomputable def average {α : Type*} [Fintype α] (f : α → ℝ) : ℝ :=
+  (Fintype.card α : ℝ)⁻¹ * ∑ x, f x
+
+noncomputable def character {ι : Type*} (s : Finset ι) (x : Cube ι) : ℝ :=
+  ∏ i ∈ s, sign (x i)
+
+noncomputable def fourierCoeff {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (s : Finset ι) : ℝ := by
+  classical
+  exact average (fun x => f x * character s x)
+
+noncomputable def fourierDegree {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun s : Finset ι => fourierCoeff f s ≠ 0)).sup Finset.card
+
+def IsBoolean {α : Type*} (f : α → ℝ) : Prop :=
+  ∀ x, f x = -1 ∨ f x = 1
+
+noncomputable def singletonSum {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  ∑ i, fourierCoeff f {i}
+
+def P : Prop :=
+  ∃ C : ℝ, ∀ n : ℕ, ∀ f : Cube (Fin n) → ℝ, IsBoolean f →
+    singletonSum f ≤ C * Real.sqrt (fourierDegree f)
+
+
+-- from e01/library/l00
+open Classical in
+theorem feedback_coeff_zero {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (s : Finset ι) (h : fourierDegree f < s.card) : fourierCoeff f s = 0 := by
+  classical
+  by_contra hn
+  have hm : s ∈ Finset.univ.filter (fun u : Finset ι => fourierCoeff f u ≠ 0) :=
+    Finset.mem_filter.mpr ⟨Finset.mem_univ _, hn⟩
+  exact (not_le_of_gt h) (Finset.le_sup (f := Finset.card) hm)
+
+-- from e01/library/l01
+open Classical in
+theorem feedback_diagonal_expansion {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (z : ℝ) :
+    average (fun x => f x * ∏ i, (sign (x i) * z + 1)) =
+      ∑ s : Finset ι, fourierCoeff f s * z ^ s.card := by
+  classical
+  have hp : (Finset.univ : Finset ι).powerset = Finset.univ := by
+    ext s
+    simp
+  have he (x : Cube ι) :
+      ∏ i, (sign (x i) * z + 1) = ∑ s : Finset ι, character s x * z ^ s.card := by
+    simp [Finset.prod_add, Finset.prod_mul_distrib, character, hp]
+  simp only [he, fourierCoeff, average, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+  rw [Finset.sum_comm]
+
+-- from e01/library/l02
+open Classical in
+theorem feedback_truncated_response {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (d : ℕ) (hd : fourierDegree f ≤ d) (p : ℝ) :
+    (∑ x : Cube ι, f x * ∏ i, (if x i then p else 1 - p)) =
+      ∑ s ∈ (Finset.univ : Finset (Finset ι)).filter (fun s => s.card ≤ d),
+        fourierCoeff f s * (1 - 2 * p) ^ s.card := by
+  classical
+  have hk (x : Cube ι) (i : ι) :
+      sign (x i) * (1 - 2 * p) + 1 = 2 * (if x i then p else 1 - p) := by
+    cases h : x i <;> simp [sign, h] <;> ring
+  have hu (x : Cube ι) :
+      f x * (∏ i, (sign (x i) * (1 - 2 * p) + 1)) =
+        (2 : ℝ) ^ Fintype.card ι * (f x * ∏ i, (if x i then p else 1 - p)) := by
+    simp only [hk x, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
+    ring
+  have hc : (Fintype.card (Cube ι) : ℝ) = 2 ^ Fintype.card ι := by
+    simp [Cube, Fintype.card_fun]
+  calc
+    _ = average (fun x => f x * ∏ i, (sign (x i) * (1 - 2 * p) + 1)) := by
+      unfold average
+      simp_rw [hu]
+      rw [← Finset.mul_sum, hc, ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
+    _ = ∑ s : Finset ι, fourierCoeff f s * (1 - 2 * p) ^ s.card :=
+      feedback_diagonal_expansion f _
+    _ = _ := by
+      rw [Finset.sum_filter]
+      refine Finset.sum_congr rfl ?_
+      intro s _
+      by_cases h : s.card ≤ d
+      · simp [h]
+      · have hz := feedback_coeff_zero f s (lt_of_le_of_lt hd (lt_of_not_ge h))
+        simp [h, hz]
+
+-- from e01/library/l03
+noncomputable section
+
+def orbitForm (i j d : ℕ) (w z : ℕ → ℕ → ℝ) : ℝ :=
+  ∑ a ∈ Finset.range (d + 1), ∑ b ∈ Finset.range (d + 1 - a),
+    (i.choose a : ℝ) * (j.choose b : ℝ) * w a b * z a b
+
+def quarterOrbitBound (m k d num den : ℕ) : Prop :=
+  ∀ z : ℕ → ℕ → ℝ,
+    (∀ i : Fin (m + 1), ∀ j : Fin (k + 1),
+      0 ≤ orbitForm i j d (fun _ _ => 1) z ∧
+        orbitForm i j d (fun _ _ => 1) z ≤ 1) →
+    orbitForm m k d (fun a b => 4 ^ (d - (a + b))) z = 4 ^ (d - 1) →
+    (den : ℝ) * orbitForm m k d
+      (fun a b => ((a : ℝ) - (b : ℝ)) * 4 ^ (d - (a + b))) z ≤
+      (num : ℝ) * 4 ^ (d - 1)
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+theorem quarterOrbitBounds :
+    (∀ k ≤ 10, quarterOrbitBound (10 - k) k 3 293 170) ∧
+    (∀ k ≤ 9, quarterOrbitBound (9 - k) k 4 845 464) := by
+  constructor <;> intro k hk <;> interval_cases k <;> intro z h e
+  all_goals
+    norm_num [Fin.forall_fin_succ] at h
+    norm_num [orbitForm, Finset.sum_range_succ, Nat.choose] at h e ⊢
+    linarith (config := { splitHypotheses := true })
+
+end
+
+-- from e03/library/l00
+noncomputable section
+open Classical
+
+def ctChild {ι : Type*} (f : Cube ι → ℝ) (i : ι) (b : Bool) : Cube ι → ℝ :=
+  fun x => f (Function.update x i b)
+
+private def ctFlip {ι : Type*} (i : ι) : Cube ι ≃ Cube ι where
+  toFun x := Function.update x i (!(x i))
+  invFun x := Function.update x i (!(x i))
+  left_inv x := by
+    funext j
+    by_cases h : j = i
+    · subst j
+      simp
+    · simp [Function.update_of_ne h]
+  right_inv x := by
+    funext j
+    by_cases h : j = i
+    · subst j
+      simp
+    · simp [Function.update_of_ne h]
+
+theorem ct_average_split {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    2 * average f = average (ctChild f i false) + average (ctChild f i true) := by
+  have pair (x : Cube ι) :
+      f x + f (ctFlip i x) = ctChild f i false x + ctChild f i true x := by
+    have hu : Function.update x i (x i) = x := by
+      funext j
+      by_cases h : j = i
+      · subst j
+        simp
+      · simp [Function.update_of_ne h]
+    cases hb : x i <;> simp only [hb] at hu <;>
+      simp [ctChild, ctFlip, hb, hu, add_comm]
+  have hsum : (∑ x, f x) + (∑ x, f x) =
+      (∑ x, ctChild f i false x) + (∑ x, ctChild f i true x) := by
+    calc
+      _ = (∑ x, f x) + ∑ x, f (ctFlip i x) := by rw [Equiv.sum_comp]
+      _ = _ := by
+        rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun x _ => pair x
+  unfold average
+  rw [← mul_add, ← hsum]
+  ring
+
+private theorem ct_avg_neg {α : Type*} [Fintype α] (f : α → ℝ) :
+    average (fun x => -f x) = -average f := by
+  simp [average, Finset.sum_neg_distrib]
+
+private theorem ct_single {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    fourierCoeff f {i} = average (fun x => f x * sign (x i)) := by
+  simp [fourierCoeff, character]
+
+theorem ct_mean_diff {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    2 * fourierCoeff f {i} = average (ctChild f i false) - average (ctChild f i true) := by
+  rw [ct_single, ct_average_split _ i]
+  change average (fun x => f (Function.update x i false) * sign (Function.update x i false i)) +
+      average (fun x => f (Function.update x i true) * sign (Function.update x i true i)) =
+    average (fun x => f (Function.update x i false)) -
+      average (fun x => f (Function.update x i true))
+  simp [sign, ct_avg_neg, sub_eq_add_neg]
+
+private theorem ct_fixed_zero {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (i : ι) (b : Bool) : fourierCoeff (ctChild f i b) {i} = 0 := by
+  have h := ct_mean_diff (ctChild f i b) i
+  change 2 * fourierCoeff (ctChild f i b) {i} =
+    average (fun x => f (Function.update (Function.update x i false) i b)) -
+    average (fun x => f (Function.update (Function.update x i true) i b)) at h
+  simp only [Function.update_idem, sub_self] at h
+  linarith
+
+theorem ct_L_split {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    2 * singletonSum f = 2 * fourierCoeff f {i} +
+      singletonSum (ctChild f i false) + singletonSum (ctChild f i true) := by
+  have term (j : ι) : 2 * fourierCoeff f {j} =
+      (if j = i then 2 * fourierCoeff f {i} else 0) +
+      fourierCoeff (ctChild f i false) {j} + fourierCoeff (ctChild f i true) {j} := by
+    by_cases h : j = i
+    · subst j
+      simp [ct_fixed_zero]
+    · simp only [if_neg h, zero_add, ct_single]
+      rw [ct_average_split _ i]
+      change average (fun x => f (Function.update x i false) * sign (Function.update x i false j)) +
+          average (fun x => f (Function.update x i true) * sign (Function.update x i true j)) =
+        average (fun x => f (Function.update x i false) * sign (x j)) +
+          average (fun x => f (Function.update x i true) * sign (x j))
+      simp only [Function.update_of_ne h]
+  unfold singletonSum
+  calc
+    _ = ∑ j : ι, 2 * fourierCoeff f {j} := by rw [Finset.mul_sum]
+    _ = ∑ j : ι, ((if j = i then 2 * fourierCoeff f {i} else 0) +
+          fourierCoeff (ctChild f i false) {j} + fourierCoeff (ctChild f i true) {j}) :=
+      Finset.sum_congr rfl fun j _ => term j
+    _ = _ := by simp [Finset.sum_add_distrib]
+
+def ctVar {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  average (fun x => (f x)^2) - (average f)^2
+
+theorem ct_V_split {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (i : ι) :
+    2 * ctVar f = 2 * (fourierCoeff f {i})^2 +
+      ctVar (ctChild f i false) + ctVar (ctChild f i true) := by
+  have h := ct_average_split f i
+  have a := ct_mean_diff f i
+  have s := ct_average_split (fun x => (f x)^2) i
+  change 2 * average (fun x => (f x)^2) =
+    average (fun x => (ctChild f i false x)^2) +
+    average (fun x => (ctChild f i true x)^2) at s
+  unfold ctVar
+  linear_combination s -
+    (average f + (average (ctChild f i false) + average (ctChild f i true)) / 2) * h -
+    (fourierCoeff f {i} + (average (ctChild f i false) - average (ctChild f i true)) / 2) * a
+
+inductive ctTree (ι : Type*) where
+  | leaf
+  | node (i : ι) (lo hi : ctTree ι)
+
+def ctExact {ι : Type*} : ctTree ι → (Cube ι → ℝ) → Prop
+  | .leaf, f => ∃ c : ℝ, f = fun _ => c
+  | .node i l r, f => ctExact l (ctChild f i false) ∧ ctExact r (ctChild f i true)
+
+def ctMass {ι : Type*} [Fintype ι] (w : ℝ → ℝ) : ctTree ι → (Cube ι → ℝ) → ℝ
+  | .leaf, _ => 0
+  | .node i l r, f => w (fourierCoeff f {i}) +
+      (ctMass w l (ctChild f i false) + ctMass w r (ctChild f i true)) / 2
+
+def ctCharge {ι : Type*} [Fintype ι] (t : ctTree ι) (f : Cube ι → ℝ) : ℝ :=
+  ctMass (fun a => if 0 < a then 1 else 0) t f
+
+private theorem ct_avg_const {ι : Type*} [Fintype ι] (c : ℝ) :
+    average (fun _ : Cube ι => c) = c := by
+  have hn : (Fintype.card (Cube ι) : ℝ) ≠ 0 := by positivity
+  simp [average, nsmul_eq_mul, ← mul_assoc, hn]
+
+theorem ct_identities {ι : Type*} [Fintype ι] (t : ctTree ι) (f : Cube ι → ℝ)
+    (he : ctExact t f) :
+    singletonSum f = ctMass id t f ∧ ctVar f = ctMass (fun a => a^2) t f := by
+  induction t generalizing f with
+  | leaf =>
+    rcases he with ⟨c, rfl⟩
+    constructor
+    · change ∑ i : ι, fourierCoeff (fun _ : Cube ι => c) {i} = 0
+      refine Finset.sum_eq_zero fun i _ => ?_
+      have h := ct_mean_diff (fun _ : Cube ι => c) i
+      change 2 * fourierCoeff (fun _ : Cube ι => c) {i} =
+        average (fun _ : Cube ι => c) - average (fun _ : Cube ι => c) at h
+      linarith only [h]
+    · change average (fun _ : Cube ι => c^2) - (average (fun _ : Cube ι => c))^2 = 0
+      rw [ct_avg_const, ct_avg_const, sub_self]
+  | node i l r il ir =>
+    obtain ⟨ll, vl⟩ := il (ctChild f i false) he.1
+    obtain ⟨lr, vr⟩ := ir (ctChild f i true) he.2
+    constructor
+    · simp only [ctMass, id_eq, ← ll, ← lr]
+      linarith only [ct_L_split f i]
+    · simp only [ctMass, ← vl, ← vr]
+      linarith only [ct_V_split f i]
+
+private theorem ct_mass_nonneg {ι : Type*} [Fintype ι] (w : ℝ → ℝ)
+    (hw : ∀ a, 0 ≤ w a) (t : ctTree ι) (f : Cube ι → ℝ) : 0 ≤ ctMass w t f := by
+  induction t generalizing f with
+  | leaf => exact le_rfl
+  | node i l r il ir =>
+    exact add_nonneg (hw _) (div_nonneg (add_nonneg (il _) (ir _)) (by norm_num))
+
+private theorem ct_charge_nonneg {ι : Type*} [Fintype ι] (t : ctTree ι) (f : Cube ι → ℝ) :
+    0 ≤ ctCharge t f := by
+  apply ct_mass_nonneg
+  intro a
+  split_ifs <;> norm_num
+
+private theorem ct_weight_bound {ι : Type*} [Fintype ι] (s : ℝ) (hs : 0 ≤ s)
+    (t : ctTree ι) (f : Cube ι → ℝ) :
+    2*s*ctMass id t f ≤ s^2*ctMass (fun a => if 0 < a then 1 else 0) t f +
+      ctMass (fun a => a^2) t f := by
+  induction t generalizing f with
+  | leaf => simp [ctMass]
+  | node i l r il ir =>
+    have root (a : ℝ) : 2*s*a ≤ s^2*(if 0 < a then (1 : ℝ) else 0) + a^2 := by
+      split_ifs with h
+      · nlinarith only [sq_nonneg (s-a)]
+      · have hn := mul_nonpos_of_nonneg_of_nonpos hs (le_of_not_gt h)
+        nlinarith only [hn, sq_nonneg a]
+    simp only [ctMass, id_eq]
+    linarith only [root (fourierCoeff f {i}), il (ctChild f i false), ir (ctChild f i true)]
+
+private theorem ct_cauchy {x k v : ℝ} (hk : 0 ≤ k) (hv : 0 ≤ v)
+    (h : ∀ s : ℝ, 0 ≤ s → 2*s*x ≤ s^2*k + v) : x ≤ Real.sqrt (k*v) := by
+  by_cases hx : 0 < x
+  · rcases eq_or_lt_of_le hk with hk0 | hkp
+    · have h' := h ((v+1)/(2*x)) (by positivity)
+      rw [← hk0, mul_zero, zero_add] at h'
+      have he : 2*((v+1)/(2*x))*x = v+1 := by field_simp [ne_of_gt hx] <;> ring
+      linarith only [he, h']
+    · have h' := h (x/k) (by positivity)
+      have hsq : x^2 ≤ k*v := calc
+        x^2 = (2*(x/k)*x - (x/k)^2*k)*k := by field_simp [ne_of_gt hkp] <;> ring
+        _ ≤ v*k := mul_le_mul_of_nonneg_right (by linarith only [h']) hk
+        _ = k*v := mul_comm _ _
+      by_contra! hn
+      have hm := mul_self_lt_mul_self (Real.sqrt_nonneg (k*v)) hn
+      nlinarith only [hm, Real.sq_sqrt (mul_nonneg hk hv), hsq]
+  · exact le_trans (le_of_not_gt hx) (Real.sqrt_nonneg _)
+
+theorem ct_tree_bound {ι : Type*} [Fintype ι] (t : ctTree ι) (f : Cube ι → ℝ)
+    (he : ctExact t f) : singletonSum f ≤ Real.sqrt (ctCharge t f * ctVar f) := by
+  obtain ⟨hl, hv⟩ := ct_identities t f he
+  rw [hl, hv]
+  exact ct_cauchy (ct_charge_nonneg t f) (ct_mass_nonneg _ (fun a => sq_nonneg a) t f)
+    (fun s hs => ct_weight_bound s hs t f)
+
+private theorem ct_bool_var {ι : Type*} [Fintype ι] (f : Cube ι → ℝ)
+    (hb : IsBoolean f) : ctVar f ≤ 1 := by
+  have e : (fun x => (f x)^2) = fun _ => (1 : ℝ) := by
+    funext x
+    rcases hb x with h | h <;> rw [h] <;> norm_num
+  rw [ctVar, e, ct_avg_const]
+  linarith only [sq_nonneg (average f)]
+
+theorem ct_budget_suffices (A : ℝ) (hA : 0 ≤ A)
+    (h : ∀ n : ℕ, ∀ f : Cube (Fin n) → ℝ, IsBoolean f →
+      ∃ t : ctTree (Fin n), ctExact t f ∧ ctCharge t f ≤ A * (fourierDegree f : ℝ)) :
+    P := by
+  refine ⟨Real.sqrt A, ?_⟩
+  intro n f hb
+  obtain ⟨t, ht, hc⟩ := h n f hb
+  calc
+    singletonSum f ≤ Real.sqrt (ctCharge t f * ctVar f) := ct_tree_bound t f ht
+    _ ≤ Real.sqrt (A * (fourierDegree f : ℝ)) := by
+      apply Real.sqrt_le_sqrt
+      calc
+        ctCharge t f * ctVar f ≤ ctCharge t f * 1 :=
+          mul_le_mul_of_nonneg_left (ct_bool_var f hb) (ct_charge_nonneg t f)
+        _ ≤ A * (fourierDegree f : ℝ) := by simpa using hc
+    _ = _ := Real.sqrt_mul hA _
+
+end
+
+-- from e03/library/l01
+section
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 16384
+
+def q13K (n k d : ℕ) : ℤ :=
+  ((List.range (k + 1)).map fun j =>
+    (-1 : ℤ) ^ j * (d.choose j : ℤ) * ((n - d).choose (k - j) : ℤ)).sum
+
+def q13Row (n k shift : ℕ) (a b c : ℤ) : ℤ :=
+  a * q13K n k (1 - shift) + b * q13K n k (3 - shift) +
+    c * q13K n k (5 - shift)
+
+def q13Band (n k : ℕ) (s : ℤ) : Bool :=
+  let v : ℤ := 16 * (n.choose k : ℤ)
+  decide (-v ≤ s ∧ s ≤ v ∧ (v - s) % 32 = 0)
+
+def q13Global (A B C : ℤ) : Bool :=
+  (List.range 7).all fun k => q13Band 13 k (q13Row 13 k 0 A B C)
+
+theorem q13_global_certificate :
+    ∀ (i : Fin 22) (negative : Bool) (j : Fin 14),
+      let A : ℤ := (i.val : ℤ) + 36
+      let ep : ℤ := if negative then -1 else 1
+      let E : ℤ := (j.val : ℤ)
+      let B := 40 * ep - 8 * ep * E - 2 * A
+      q13Global A B (16 * ep - A - B) = true →
+        A = 36 ∧ ((ep = 1 ∧ 2 ≤ E ∧ E ≤ 5) ∨ (ep = -1 ∧ E = 6)) := by
+  decide
+
+def q13CubicInc (ep E a e r : ℤ) : ℤ :=
+  4 * r - 2 * a - 12 * ep * e + 24 * (ep - 1) - 4 * ep * E
+
+def q13Vertex (B C ep E a e r : ℤ) : Bool :=
+  let b := q13CubicInc ep E a e r
+  let c := 16 * ep * e - a - b
+  (List.range 7).all fun k =>
+    let base := q13Row 12 k 0 (36 - a) (B - b) (C - c)
+    let delta := q13Row 12 k 1 a b c
+    q13Band 12 k (base + delta) && q13Band 12 k (base - delta)
+
+theorem q13_vertex_certificate :
+    ∀ (i : Fin 33) (marked : Bool) (j : Fin 13),
+      let a : ℤ := (i.val : ℤ) - 16
+      let e : ℤ := if marked then 1 else 0
+      let r : ℤ := (j.val : ℤ)
+      (q13Vertex (-72) 52 1 5 a e r = true → e = 1) ∧
+      (q13Vertex (-64) 12 (-1) 6 a e r = false) ∧
+      (q13Vertex (-56) 36 1 3 a e r = true →
+        -2 + 2 * e ≤ 4 * a + q13CubicInc 1 3 a e r) ∧
+      (q13Vertex (-48) 28 1 2 a e r = true →
+        -2 ≤ 3 * a + q13CubicInc 1 2 a e r) ∧
+      (q13Vertex (-64) 44 1 4 a e r = true →
+        6 * a + q13CubicInc 1 4 a e r =
+          (if marked then (if a = 1 then 4 else 8) else 0)) := by
+  decide
+
+def q13LowPair (p q : ℤ) : Bool :=
+  (List.range 6).all fun k =>
+    let neither := q13Row 11 k 0 34 (-60 + p) (10 + q)
+    let one := q13Row 11 k 1 1 (-2 - p) (17 - q)
+    let both := q13Row 11 k 2 0 p q
+    q13Band 11 k (neither + 2 * one + both) &&
+      q13Band 11 k (neither - 2 * one + both) &&
+      q13Band 11 k (neither - both)
+
+theorem q13_mandatory_pair_certificate :
+    ∀ (negative : Bool) (j : Fin 12),
+      let h : ℤ := if negative then 1 else 0
+      let p : ℤ := 4 + 6 * h - 2 * (j.val : ℤ)
+      q13LowPair p (16 - 8 * h - p) = false := by
+  decide
+
+end
+
+-- from e05/library/l00
+section
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+
+def pentBit (x : Cube (Fin 5)) : Bool :=
+  (x 0 && x 1 && !(x 2)) || (x 1 && x 2 && !(x 3)) ||
+  (x 2 && x 3 && !(x 4)) || (x 3 && x 4 && !(x 0)) ||
+  (x 4 && x 0 && !(x 1))
+
+private def pentInt (b : Bool) : ℤ := if b then -1 else 1
+
+private def pentWalsh (s : Finset (Fin 5)) : ℤ :=
+  ∑ x : Cube (Fin 5), pentInt (pentBit x) * ∏ i ∈ s, pentInt (x i)
+
+private theorem pentWalsh_cert :
+    (∀ s : Finset (Fin 5), 3 < s.card → pentWalsh s = 0) ∧
+    (∃ s : Finset (Fin 5), s.card = 3 ∧ pentWalsh s ≠ 0) := by
+  decide
+
+private theorem pentCoeff (s : Finset (Fin 5)) :
+    fourierCoeff (fun x => sign (pentBit x)) s =
+      (32 : ℝ)⁻¹ * (pentWalsh s : ℝ) := by
+  classical
+  have h (b : Bool) : (pentInt b : ℝ) = sign b := by
+    cases b <;> norm_num [pentInt, sign]
+  simp [fourierCoeff, average, character, pentWalsh, Cube, h] <;>
+    first
+    | rfl
+    | exact Finset.sum_congr (by ext x; simp) (fun _ _ => rfl)
+    | congr!
+
+theorem pentagon_isBoolean : IsBoolean (fun x => sign (pentBit x)) := by
+  intro x
+  cases h : pentBit x <;> simp [h, sign]
+
+theorem pentagon_degree :
+    fourierDegree (fun x => sign (pentBit x)) = 3 := by
+  classical
+  obtain ⟨hz, s, hs, hn⟩ := pentWalsh_cert
+  apply le_antisymm
+  · unfold fourierDegree
+    refine Finset.sup_le ?_
+    intro t ht
+    by_contra! h
+    exact (Finset.mem_filter.mp ht).2 (by simp [pentCoeff, hz t h])
+  · rw [← hs]
+    unfold fourierDegree
+    apply Finset.le_sup (f := Finset.card)
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _, ?_⟩
+    rw [pentCoeff]
+    exact mul_ne_zero (by norm_num) (by exact_mod_cast hn)
+
+private abbrev PentTuple := Bool × Bool × Bool × Bool × Bool
+
+private def pentEquiv : PentTuple ≃ Cube (Fin 5) where
+  toFun b := ![b.1, b.2.1, b.2.2.1, b.2.2.2.1, b.2.2.2.2]
+  invFun x := (x 0, x 1, x 2, x 3, x 4)
+  left_inv := by rintro ⟨a,b,c,d,e⟩; rfl
+  right_inv := by intro x; funext i; fin_cases i <;> rfl
+
+noncomputable def pentPoly (v : Fin 5 → ℝ) : ℝ :=
+  v 0 * v 1 * (1-v 2) + v 1 * v 2 * (1-v 3) +
+  v 2 * v 3 * (1-v 4) + v 3 * v 4 * (1-v 0) +
+  v 4 * v 0 * (1-v 1)
+
+theorem pentagon_response (v : Fin 5 → ℝ) :
+    (∑ x : Cube (Fin 5), (if pentBit x then (1:ℝ) else 0) *
+      ∏ i, (if x i then v i else 1-v i)) = pentPoly v := by
+  let f (x : Cube (Fin 5)) : ℝ :=
+    (if pentBit x then 1 else 0) * ∏ i, (if x i then v i else 1-v i)
+  change ∑ x, f x = pentPoly v
+  rw [← Equiv.sum_comp pentEquiv f]
+  simp [PentTuple, Fintype.sum_prod_type, f, pentEquiv, pentBit, pentPoly,
+    Fin.prod_univ_succ] <;> ring
+
+noncomputable def pentMass (p : ℝ) : ℝ :=
+  ∑ i : Fin 5, |pentPoly (Function.update (fun _ => p) i 1) -
+                 pentPoly (Function.update (fun _ => p) i 0)|
+
+theorem pentagon_mass (p : ℝ) : pentMass p = 5 * |2*p - 3*p^2| := by
+  have h (i : Fin 5) :
+      pentPoly (Function.update (fun _ => p) i 1) -
+      pentPoly (Function.update (fun _ => p) i 0) = 2*p-3*p^2 := by
+    fin_cases i <;> norm_num [pentPoly, Function.update] <;> ring
+  simp [pentMass, h, nsmul_eq_mul]
+
+theorem pentagon_golden_stationary :
+    let p : ℝ := (5 - Real.sqrt 5)/10
+    0 < p ∧ p < 1/2 ∧ pentPoly (fun _ => p) = p ∧
+      pentMass p = (1 + Real.sqrt 5)/2 := by
+  dsimp only
+  set p : ℝ := (5 - Real.sqrt 5)/10 with hdef
+  have hs := Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)
+  have hn := Real.sqrt_nonneg (5:ℝ)
+  have hp : 0 < p := by rw [hdef]; nlinarith
+  have hh : p < 1/2 := by rw [hdef]; nlinarith
+  have he : 5*p*(1-p) = 1 := by rw [hdef]; nlinarith
+  have ha : 0 ≤ 2*p-3*p^2 := by
+    nlinarith [mul_nonneg hp.le (show 0 ≤ 2-3*p by linarith)]
+  refine ⟨hp, hh, ?_, ?_⟩
+  · calc
+      pentPoly (fun _ => p) = p * (5*p*(1-p)) := by unfold pentPoly; ring
+      _ = p := by rw [he, mul_one]
+  · rw [pentagon_mass, abs_of_nonneg ha]
+    nlinarith [he, hdef]
+
+theorem pentagon_golden_subcritical :
+    ((1 + Real.sqrt 5)/2 : ℝ)^2 < 3 := by
+  have hs := Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)
+  have h : Real.sqrt 5 < 3 := by nlinarith [Real.sqrt_nonneg (5:ℝ)]
+  nlinarith
+
+end
+
+noncomputable section
+open Classical
+
+theorem ac_avg_sum {α J : Type*} [Fintype α] [Fintype J] (g : J → α → ℝ) :
+    average (fun x => ∑ j, g j x) = ∑ j, average (g j) := by
+  unfold average
+  rw [← Finset.mul_sum, Finset.sum_comm]
+
+theorem ac_avg_scale {α : Type*} [Fintype α] (a : ℝ) (g : α → ℝ) :
+    average (fun x => a * g x) = a * average g := by
+  unfold average
+  rw [← Finset.mul_sum]
+  ring
+
+theorem ac_avg_add {α : Type*} [Fintype α] (g k : α → ℝ) :
+    average (fun x => g x + k x) = average g + average k := by
+  simp [average, Finset.sum_add_distrib, mul_add]
+
+theorem ac_avg_const {α : Type*} [Fintype α] [Nonempty α] (c : ℝ) :
+    average (fun _ : α => c) = c := by
+  have hn : (Fintype.card α : ℝ) ≠ 0 := by positivity
+  simp [average, nsmul_eq_mul, ← mul_assoc, hn]
+
+theorem ac_ch_mem {ι : Type*} (s : Finset ι) (i : ι) (hi : i ∈ s)
+    (x : Cube ι) (b : Bool) :
+    character s (Function.update x i b) = sign b * character (s.erase i) x := by
+  conv_lhs => rw [← Finset.insert_erase hi]
+  simp only [character, Finset.prod_insert (Finset.notMem_erase i s), Function.update_self]
+  congr 1
+  exact Finset.prod_congr rfl fun j hj => by rw [Function.update_of_ne (Finset.mem_erase.mp hj).1]
+
+theorem ac_ch_notMem {ι : Type*} (s : Finset ι) (i : ι) (hi : i ∉ s)
+    (x : Cube ι) (b : Bool) : character s (Function.update x i b) = character s x := by
+  unfold character
+  refine Finset.prod_congr rfl fun j hj => ?_
+  rw [Function.update_of_ne (show j ≠ i by rintro rfl; exact hi hj)]
+
+theorem ac_ch_cancel {ι : Type*} [Fintype ι] (s t : Finset ι) (i : ι)
+    (hs : i ∈ s) (ht : i ∉ t) :
+    average (fun x => character s x * character t x) = 0 := by
+  let g (x : Cube ι) := character s x * character t x
+  have h := ct_average_split g i
+  have e : ctChild g i true = fun x => -(ctChild g i false x) := by
+    funext x
+    simp [ctChild, g, ac_ch_mem s i hs, ac_ch_notMem t i ht, sign]
+  have en : average (fun x => -(ctChild g i false x)) = -average (ctChild g i false) := by
+    simp [average, Finset.sum_neg_distrib]
+  rw [e, en] at h
+  change average g = 0
+  linarith
+
+theorem ac_ortho {ι : Type*} [Fintype ι] (s t : Finset ι) :
+    average (fun x => character s x * character t x) = if s = t then 1 else 0 := by
+  by_cases he : s = t
+  · subst t
+    have hh (b : Bool) : sign b * sign b = 1 := by cases b <;> norm_num [sign]
+    simp [character, ← Finset.prod_mul_distrib, hh, ac_avg_const]
+  · rw [if_neg he]
+    by_cases hst : s ⊆ t
+    · have hts : ¬ t ⊆ s := fun h => he (le_antisymm hst h)
+      obtain ⟨i, hit, his⟩ := Finset.not_subset.mp hts
+      simpa only [mul_comm] using ac_ch_cancel t s i hit his
+    · obtain ⟨i, his, hit⟩ := Finset.not_subset.mp hst
+      exact ac_ch_cancel s t i his hit
+
+theorem ac_energy {ι J : Type*} [Fintype ι] [Fintype J] (b : J → Finset ι)
+    (hb : Function.Injective b) (a : J → ℝ) :
+    average (fun x => (∑ i, a i * character (b i) x)^2) = ∑ i, (a i)^2 := by
+  have ex (x : Cube ι) : (∑ i, a i * character (b i) x)^2 =
+      ∑ i, ∑ j, (a i * a j) * (character (b i) x * character (b j) x) := by
+    rw [pow_two, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  simp only [ex, ac_avg_sum, ac_avg_scale, ac_ortho, hb.eq_iff]
+  simp [mul_ite, pow_two]
+
+def acZ {ι : Type*} [Fintype ι] (x : Cube ι) : ℝ := ∑ i, sign (x i)
+
+theorem ac_uniform_energy {ι : Type*} [Fintype ι] :
+    average (fun x : Cube ι => (acZ x)^2) = (Fintype.card ι : ℝ) := by
+  simpa [acZ, character] using ac_energy (fun i : ι => ({i} : Finset ι))
+    (by intro i j h; simpa using h) (fun _ => 1)
+
+theorem ac_cover_bound {ι J : Type*} [Fintype ι] [Fintype J]
+    {K : J → Type*} [∀ j, Fintype (K j)] (point : ∀ j, K j → Cube ι)
+    (p cost : J → ℝ) (hp : ∀ j, 0 ≤ p j) (h1 : ∑ j, p j = 1)
+    (hmix : ∀ g : Cube ι → ℝ, average g =
+      ∑ j, p j * average (fun y => g (point j y)))
+    (f : Cube ι → ℝ) (hf : IsBoolean f)
+    (hmono : ∀ j, ∃ v : ℝ, ∀ y, f (point j y) = v)
+    (hlocal : ∀ j (r : ℝ), (Fintype.card ι : ℝ) - cost j ≤
+      average (fun y => (acZ (point j y) - r)^2)) :
+    (singletonSum f)^2 ≤ ∑ j, p j * cost j := by
+  let L := singletonSum f
+  have hc : average (fun x => f x * acZ x) = L := by
+    simp [L, acZ, Finset.mul_sum, ac_avg_sum, singletonSum, fourierCoeff, character]
+  have ex (x : Cube ι) : (acZ x - L * f x)^2 =
+      (acZ x)^2 + (-(2*L)) * (f x * acZ x) + L^2 := by
+    rcases hf x with h | h <;> rw [h] <;> ring
+  have he : average (fun x => (acZ x - L * f x)^2) = (Fintype.card ι : ℝ) - L^2 := by
+    simp only [ex, ac_avg_add, ac_avg_scale, ac_avg_const, hc, ac_uniform_energy]
+    ring
+  have hh : ∑ j, p j * ((Fintype.card ι : ℝ) - cost j) ≤
+      ∑ j, p j * average (fun y => (acZ (point j y) - L * f (point j y))^2) := by
+    refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left ?_ (hp j)
+    obtain ⟨v, hv⟩ := hmono j
+    simpa only [hv] using hlocal j (L*v)
+  rw [← hmix (fun x => (acZ x - L * f x)^2), he] at hh
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, h1, one_mul] at hh
+  change L^2 ≤ _
+  linarith
+
+end
+
+
+
+end Problem

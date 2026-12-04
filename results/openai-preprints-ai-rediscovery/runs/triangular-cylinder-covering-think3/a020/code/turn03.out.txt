@@ -1,0 +1,108 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1160:36: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:1148:64: error: unsolved goals
+case edge
+a b c d : Space
+m : ℕ
+C : Fin m → Cylinder
+hc : Covers ((convexHull ℝ) {a, b, c, d}) C
+hax :
+  ∀ (i : Fin m),
+    ∃ t,
+      (∀ (j : Fin 4), 0 ≤ t j) ∧
+        ((C i).axis = ∑ j, t j • ![a - b, d - c, d - a, c - b] j ∨
+          (C i).axis = -∑ j, t j • ![a - b, d - c, d - a, c - b] j)
+K : Set Space := (convexHull ℝ) {a, b, c, d}
+M : ℝ := (volume refTri).toReal
+z : Space := (1 / 2) • b + (1 / 2) • d
+g : Fin 4 → Space := ![a - b, d - c, d - a, c - b]
+D : ℝ := det3 (a - b) (c - a) (z - a)
+gen : ∀ (j : Fin 4), det3 (g j) (c - a) (z - a) = D
+p q r s : Space
+hs : {p, q, r, s} = {a, b, c, d}
+hd : det3 (q - p) (r - p) (s - p) = -(2 * D)
+⊢ minShadowArea K * ‖q - p‖ ≤ 2 * |D|
+
+a b c d : Space
+m : ℕ
+C : Fin m → Cylinder
+hc : Covers ((convexHull ℝ) {a, b, c, d}) C
+hax :
+  ∀ (i : Fin m),
+    ∃ t,
+      (∀ (j : Fin 4), 0 ≤ t j) ∧
+        ((C i).axis = ∑ j, t j • ![a - b, d - c, d - a, c - b] j ∨
+          (C i).axis = -∑ j, t j • ![a - b, d - c, d - a, c - b] j)
+K : Set Space := (convexHull ℝ) {a, b, c, d}
+M : ℝ := (volume refTri).toReal
+z : Space := (1 / 2) • b + (1 / 2) • d
+g : Fin 4 → Space := ![a - b, d - c, d - a, c - b]
+D : ℝ := det3 (a - b) (c - a) (z - a)
+gen : ∀ (j : Fin 4), det3 (g j) (c - a) (z - a) = D
+edge :
+  ∀ (p q r s : Space),
+    {p, q, r, s} = {a, b, c, d} → det3 (q - p) (r - p) (s - p) = -(2 * D) → minShadowArea K * ‖q - p‖ ≤ 2 * |D|
+⊢ minShadowArea ((convexHull ℝ) {a, b, c, d}) / 2 ≤ totalArea C
+[exit 1]

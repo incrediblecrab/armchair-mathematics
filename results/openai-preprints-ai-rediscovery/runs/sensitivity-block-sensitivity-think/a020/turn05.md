@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean compiled `PairTraffic.ordered_minimal_pairs` without `sorry`: **at every input, there are at most \(5s(f)^2\) inclusion-minimal sensitive pairs**, even counting overlapping pairs. The theorem bounds the ordered count by \(10s(f)^2\); each pair occurs in both orders.
+
+Lean also compiled `LockedEdgeCut.repair_cut_or_crossed_square`. Starting from a sensitive upward edge, it gives a repair set of at most \(s(f)-1\) coordinates. Every same-color ascending path that escapes the chosen locked set either uses a repair coordinate or supplies one axis of a minimal sensitive pair at a reachable input. No separate axiom audit was run.
+
+`InwardStar.enumerator` did **not** compile. Its sole reported error was in reindexing a sum by the toggle permutation; the proposed replacement is `Equiv.sum_comp (perm i) (fun A => out A i)`, not rerun. Even if repaired, the estimate weights a width-\(d\) block by \(t^d\), so it does not give the needed uniform bound.
+
+The gap is controlling blocks of width at least three. A concrete sufficient next lemma is this: for any packing of \(m\) disjoint sensitive blocks, find **one input** where a constant fraction of those blocks each contain a sensitive direction or an axis of a minimal sensitive pair. Disjointness would then bound that fraction by \(s(f)+10s(f)^2\). The cut lemma can produce pairs at different inputs; the checked pair bound applies at one input at a time.

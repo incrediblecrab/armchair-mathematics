@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. Lean verified `projected_patch_gram_price`: for any planar parameter set \(S\), the shadow area of its affine image is its area times the square root of the Gram determinant of the two projected basis vectors. This includes edge-on projections. For a unit axis \(u\) and edge vectors \(a,b\), `gram_eq_triple` also elaborated: that factor is \(|u\cdot(a\times b)|\).
+
+The triangle specialization did not compile. Its sole reported error was in `hull_image`, where Lean could not infer the set after `∈`. The proposed, untested repair is `change f (a • y + b • z) ∈ convexHull ℝ (f '' S)`.
+
+The missing witness is a finite cover of an explicit convex body with `2 * totalArea c < minShadowArea K`. After repairing `hull_image`, the next step is to test rational polygonal covers using the switch-plane coverage criterion and the triangle determinant formula. Triangulating each projected base union without overlap lets the common positive reference-triangle area cancel in the strict price comparison.

@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit convex body and finite cylinder cover with a strict deficit was found.
+
+Lean accepted `projectedFace_mixedMask_price`: for a unit axis \(u\), the shadow of \(p+F(S)\) has area \(\lvert\langle u,Fe_0\times Fe_1\rangle\rvert\,(\mathrm{volume}\,S).toReal\). This prices a union of planar masks once and remains valid for edge-on projections. Lean also accepted `projectedFace_triangle_price`, giving half the absolute mixed product for the closed parameter triangle \(0\le x_1\le x_0\le1\). The direct three-vertex convex-hull corollary did not compile: the remaining errors concern reversing `hz : x 0 ≠ 0` and evaluating `EuclideanSpace.basisFun` in coordinates.
+
+The missing witness is a cover of **every point** whose cost is strictly below half the **minimum** shadow area. The next step is to assign whole cells of a rational polytope to noncoplanar axes, price the projected union for each axis, and compare twice their summed cost with the body’s shadow at every candidate minimizing direction.

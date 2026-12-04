@@ -1,0 +1,154 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:188:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Layer`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:192:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.Step`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:207:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.IncidenceAxes.triangle_axes`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:222:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:226:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.deletionSum`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:239:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:240:31: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:239:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:240:31: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:251:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:251:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:258:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:261:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.BernoulliDeletion.sample_derivative_identity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:296:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e, hx]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:332:28: error: Application type mismatch: The argument
+  fun g => if Finset.map ?m.207 s = s then 1 else 0
+has type
+  ?m.204 → ℝ
+but is expected to have type
+  Finset (Equiv.Perm V)
+in the application
+  Equiv.Perm.sum_comp E fun g => if Finset.map ?m.207 s = s then 1 else 0
+Submitted.lean:332:47: error(lean.invalidField): Invalid field notation: Type of
+  g
+is not known; cannot resolve field `toEmbedding`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Equiv.toEmbedding`
+  • `RelEmbedding.toEmbedding`
+  • `SimpleGraph.Copy.toEmbedding`
+  • `SimpleGraph.Iso.toEmbedding`
+  • `FirstOrder.Language.ElementaryEmbedding.toEmbedding`
+  • `FirstOrder.Language.Embedding.toEmbedding`
+  • `FirstOrder.Language.Equiv.toEmbedding`
+  • `FirstOrder.Language.PartialEquiv.toEmbedding`
+  • `FirstOrder.Language.StrongHomClass.toEmbedding`
+Submitted.lean:331:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if _a then 1 else 0) = if Finset.map (Equiv.trans g f).toEmbedding s = s then 1 else 0
+Error: Application type mismatch: The argument
+  (Finset.map (Equiv.toEmbedding g) s).decidableEq t
+has type
+  Decidable (Finset.map (Equiv.toEmbedding g) s = t)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℝ _a ((Finset.map (Equiv.toEmbedding g) s).decidableEq t)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+V : Type u_1
+inst✝¹ : Fintype V
+inst✝ : DecidableEq V
+s : Finset V
+B : Finset (Finset V)
+hB : ∀ t ∈ B, t.card = s.card
+m : Finset V → ℝ := fun t => ∑ g, if Finset.map (Equiv.toEmbedding g) s = t then 1 else 0
+t : Finset V
+ht : t.card = s.card
+f : Equiv.Perm V
+hf : Finset.map (Equiv.toEmbedding f) t = s
+E : Equiv.Perm (Equiv.Perm V) :=
+  { toFun := fun g => Equiv.trans g f, invFun := fun g => Equiv.trans g (Equiv.symm f), left_inv := ⋯, right_inv := ⋯ }
+he : ∀ (g : Equiv.Perm V), Finset.map (Equiv.toEmbedding g) s = t ↔ Finset.map (Equiv.trans g f).toEmbedding s = s
+g : Equiv.Perm V
+a✝ : g ∈ Finset.univ
+⊢ (if Finset.map (Equiv.toEmbedding g) s = t then 1 else 0) =
+    if Finset.map (Equiv.trans g f).toEmbedding s = s then 1 else 0
+Submitted.lean:349:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:399:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [nsmul_eq_mul] at hlt
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:379:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:388:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:379:35: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:388:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

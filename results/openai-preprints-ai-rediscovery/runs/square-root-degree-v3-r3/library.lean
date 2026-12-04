@@ -517,3 +517,190 @@ theorem pentagon_golden_subcritical :
   nlinarith
 
 end
+
+-- from e06/library/l00
+namespace AffineBudget
+noncomputable section
+open Classical
+
+def score {ι : Type*} [Fintype ι] (x : Cube ι) : ℝ := ∑ i, sign (x i)
+
+def cost {ι κ : Type*} [Fintype ι] [Fintype κ] (s : ι → Finset κ) : ℝ :=
+  (Fintype.card ι : ℝ) - ∑ u : Finset κ,
+    if u ≠ ∅ ∧ Odd (Finset.univ.filter (fun i => s i = u)).card then (1 : ℝ) else 0
+
+private theorem avg_add {α : Type*} [Fintype α] (f g : α → ℝ) :
+    average (fun x => f x + g x) = average f + average g := by
+  simp [average, Finset.sum_add_distrib, mul_add]
+
+private theorem avg_scale {α : Type*} [Fintype α] (c : ℝ) (f : α → ℝ) :
+    average (fun x => c * f x) = c * average f := by
+  unfold average
+  rw [← Finset.mul_sum] <;> ring
+
+private theorem avg_sum {α β : Type*} [Fintype α] [Fintype β] (f : β → α → ℝ) :
+    average (fun x => ∑ i, f i x) = ∑ i, average (f i) := by
+  unfold average
+  rw [Finset.sum_comm, Finset.mul_sum]
+
+private theorem avg_const {ι : Type*} [Fintype ι] (c : ℝ) :
+    average (fun _ : Cube ι => c) = c := by
+  have hn : (Fintype.card (Cube ι) : ℝ) ≠ 0 := by positivity
+  simp [average, nsmul_eq_mul, ← mul_assoc, hn]
+
+private theorem ch_same {κ : Type*} (s : Finset κ) (x : Cube κ) :
+    character s x * character s x = 1 := by
+  have hs (i : κ) : sign (x i) * sign (x i) = 1 := by
+    cases h : x i <;> simp [h, sign]
+  unfold character
+  rw [← Finset.prod_mul_distrib]
+  simp [hs]
+
+private theorem ch_update {κ : Type*} (s : Finset κ) (i : κ) (x : Cube κ) :
+    character s (Function.update x i true) =
+      (if i ∈ s then (-1 : ℝ) else 1) * character s (Function.update x i false) := by
+  induction s using Finset.induction_on with
+  | empty => simp [character]
+  | @insert j s hj ih =>
+    simp only [character, Finset.prod_insert hj] at ih ⊢
+    rw [ih]
+    by_cases e : i = j
+    · subst j
+      simp [hj, sign]
+    · simp [e, Function.update_of_ne (Ne.symm e), mul_left_comm]
+
+private theorem ch_ortho {κ : Type*} [Fintype κ] (s t : Finset κ) :
+    average (fun x => character s x * character t x) = (if s = t then 1 else 0) := by
+  by_cases h : s = t
+  · subst t
+    simp [ch_same, avg_const]
+  · rw [if_neg h]
+    have hex : ∃ i, ¬ (i ∈ s ↔ i ∈ t) := by
+      by_contra nh
+      apply h
+      apply Finset.ext
+      intro i
+      by_contra hn
+      exact nh ⟨i, hn⟩
+    obtain ⟨i, hi⟩ := hex
+    let a : Cube κ → ℝ := fun x => character s x * character t x
+    have H := ct_average_split a i
+    have e : ctChild a i true = fun x => -(ctChild a i false x) := by
+      funext x
+      change character s (Function.update x i true) * character t (Function.update x i true) =
+        -(character s (Function.update x i false) * character t (Function.update x i false))
+      rw [ch_update s, ch_update t]
+      by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp_all
+    have hneg : average (fun x => -(ctChild a i false x)) = -average (ctChild a i false) := by
+      simp [average, Finset.sum_neg_distrib]
+    rw [e, hneg] at H
+    change average a = 0
+    linarith only [H]
+
+private theorem pair_energy {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (s : ι → Finset κ) (g : ι → ℝ) :
+    average (fun y => (∑ i, g i * character (s i) y)^2) =
+      ∑ i, ∑ j, (g i * g j) * (if s i = s j then (1 : ℝ) else 0) := by
+  have expand (y : Cube κ) : (∑ i, g i * character (s i) y)^2 =
+      ∑ i, ∑ j, (g i * g j) * (character (s i) y * character (s j) y) := by
+    rw [pow_two, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  simp only [expand, avg_sum, avg_scale, ch_ortho]
+
+private theorem score_energy {ι : Type*} [Fintype ι] :
+    average (fun x : Cube ι => (score x)^2) = (Fintype.card ι : ℝ) := by
+  simpa [score, character] using
+    (pair_energy (fun i : ι => ({i} : Finset ι)) (fun _ => (1 : ℝ)))
+
+private def signInt (b : Bool) : ℤ := if b then -1 else 1
+
+private theorem cast_signInt (b : Bool) : (signInt b : ℝ) = sign b := by
+  cases b <;> norm_num [signInt, sign]
+
+private theorem odd_sq {ι : Type*} (F : Finset ι) (b : ι → Bool) (h : Odd F.card) :
+    (1 : ℝ) ≤ (∑ i ∈ F, sign (b i))^2 := by
+  have e (T : Finset ι) : ∑ i ∈ T, signInt (b i) =
+      (T.card : ℤ) - 2 * ∑ i ∈ T, (if b i then (1 : ℤ) else 0) := by
+    induction T using Finset.induction_on with
+    | empty => simp
+    | @insert j T hj ih =>
+      simp only [Finset.sum_insert hj, ih]
+      cases hb : b j <;> simp [hj, hb, signInt] <;> ring
+  let z : ℤ := ∑ i ∈ F, signInt (b i)
+  have ez : z = (F.card : ℤ) - 2 * ∑ i ∈ F, (if b i then (1 : ℤ) else 0) := e F
+  have hz : z ≤ -1 ∨ 1 ≤ z := by
+    obtain ⟨k, hk⟩ := h
+    omega
+  have hc : (z : ℝ) = ∑ i ∈ F, sign (b i) := by
+    dsimp only [z]
+    push_cast <;> simp only [cast_signInt]
+  rw [← hc]
+  rcases hz with hz | hz
+  · have hh : (z : ℝ) ≤ -1 := by exact_mod_cast hz
+    nlinarith only [hh, sq_nonneg ((z : ℝ) + 1)]
+  · have hh : (1 : ℝ) ≤ (z : ℝ) := by exact_mod_cast hz
+    nlinarith only [hh, sq_nonneg ((z : ℝ) - 1)]
+
+theorem local_bound {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (point : Cube κ → Cube ι) (s : ι → Finset κ) (b : ι → Bool)
+    (ha : ∀ y i, sign (point y i) = sign (b i) * character (s i) y) (r : ℝ) :
+    (Fintype.card ι : ℝ) - cost s ≤ average (fun y => (score (point y) - r)^2) := by
+  let B (u : Finset κ) : ℝ := ∑ i ∈ Finset.univ.filter (fun i => s i = u), sign (b i)
+  let D (u : Finset κ) : ℝ := B u - (if u = ∅ then r else 0)
+  have he (y : Cube κ) : ∑ u, B u * character u y = score (point y) := by
+    simp only [B, Finset.sum_filter, Finset.sum_mul, ite_mul, zero_mul]
+    rw [Finset.sum_comm]
+    simp [score, ha]
+  have hr (y : Cube κ) :
+      (∑ u : Finset κ, (if u = ∅ then r else 0) * character u y) = r := by
+    simp [ite_mul, character]
+  have hd (y : Cube κ) : score (point y) - r = ∑ u : Finset κ, D u * character u y := by
+    simp only [D, sub_mul, Finset.sum_sub_distrib, he, hr]
+  have heq : average (fun y => (score (point y) - r)^2) = ∑ u : Finset κ, (D u)^2 := by
+    simp_rw [hd]
+    simpa [mul_ite, pow_two] using (pair_energy (fun u : Finset κ => u) D)
+  rw [heq]
+  calc
+    _ = ∑ u : Finset κ, (if u ≠ ∅ ∧ Odd (Finset.univ.filter (fun i => s i = u)).card
+          then (1 : ℝ) else 0) := by unfold cost; ring
+    _ ≤ _ := by
+      refine Finset.sum_le_sum fun u _ => ?_
+      by_cases h : u ≠ ∅ ∧ Odd (Finset.univ.filter (fun i => s i = u)).card
+      · rw [if_pos h]
+        simpa only [D, if_neg h.1, sub_zero, B] using
+          (odd_sq (Finset.univ.filter (fun i => s i = u)) b h.2)
+      · rw [if_neg h]
+        exact sq_nonneg _
+
+theorem affine_cover_bound {ι J : Type*} [Fintype ι] [Fintype J]
+    {κ : J → Type*} [∀ j, Fintype (κ j)]
+    (point : ∀ j, Cube (κ j) → Cube ι) (s : ∀ j, ι → Finset (κ j)) (b : J → ι → Bool)
+    (ha : ∀ j y i, sign (point j y i) = sign (b j i) * character (s j i) y)
+    (p : J → ℝ) (hp : ∀ j, 0 ≤ p j) (h1 : ∑ j, p j = 1)
+    (hmix : ∀ g : Cube ι → ℝ, average g = ∑ j, p j * average (fun y => g (point j y)))
+    (f : Cube ι → ℝ) (hf : IsBoolean f)
+    (hmono : ∀ j, ∃ v : ℝ, ∀ y, f (point j y) = v) :
+    (singletonSum f)^2 ≤ ∑ j, p j * cost (s j) := by
+  let L := singletonSum f
+  have hc : average (fun x => f x * score x) = L := by
+    simp [L, score, Finset.mul_sum, avg_sum, singletonSum, fourierCoeff, character]
+  have ex (x : Cube ι) : (score x - L * f x)^2 =
+      (score x)^2 + (-(2*L)) * (f x * score x) + L^2 := by
+    rcases hf x with h | h <;> rw [h] <;> ring
+  have he : average (fun x => (score x - L * f x)^2) = (Fintype.card ι : ℝ) - L^2 := by
+    simp only [ex, avg_add, avg_scale, avg_const, hc, score_energy]
+    ring
+  have hh : ∑ j, p j * ((Fintype.card ι : ℝ) - cost (s j)) ≤
+      ∑ j, p j * average (fun y => (score (point j y) - L * f (point j y))^2) := by
+    refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left ?_ (hp j)
+    obtain ⟨v, hv⟩ := hmono j
+    simpa only [hv] using local_bound (point j) (s j) (b j) (ha j) (L*v)
+  rw [← hmix (fun x => (score x - L * f x)^2), he] at hh
+  simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, h1, one_mul] at hh
+  change L^2 ≤ _
+  linarith
+
+end
+end AffineBudget

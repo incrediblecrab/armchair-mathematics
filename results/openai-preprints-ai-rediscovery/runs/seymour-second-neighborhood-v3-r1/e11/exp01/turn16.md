@@ -1,0 +1,108 @@
+```lean
+namespace PairRepairColumnPrices
+
+open Matrix
+
+variable {W V : Type} [Fintype W] [Fintype V]
+
+/-- At a failed redirect, the two obstructing rows may change when the old
+weights change. A dual of the smaller graph instead gives one mixture of
+row pairs that works simultaneously on every column of the old inverse. -/
+theorem common_prices [DecidableEq V]
+    (e : W → V) (s : W) (N : Matrix W W ℚ) (T : Matrix W V ℚ)
+    (C : Matrix W V ℚ) (H K : Finset W) (hd : Disjoint H K)
+    (kind : ∀ i, N i s =
+      (if i ∈ H then (1 : ℚ) else 0) - (if i ∈ K then 1 else 0))
+    (hT : ∀ a j, 0 ≤ T a j)
+    (bound : ∀ i j, (if e i = j then (1 : ℚ) else 0) ≤ (N*T) i j + C i j)
+    (free : ∀ i, i ∉ H → ∀ j, C i j ≤ 0)
+    (y : W → ℚ) (hy : ∀ i, 0 ≤ y i) (hp : ∃ i, 0 < y i)
+    (dual : ∀ a, (y ᵥ* N) a ≤ 0) :
+    ∃ p q : W → ℚ, (∀ i, 0 ≤ p i ∧ 0 ≤ q i) ∧
+      (∀ i, i ∉ H → p i = 0) ∧ (∀ i, i ∉ K → q i = 0) ∧
+      (∑ i, p i) = 1 ∧ (∑ i, q i) = 1 ∧
+      ∀ j, (∑ i, (p i + q i) * (if e i = j then (1 : ℚ) else 0)) ≤
+        ∑ i, (p i + q i) * C i j := by
+  classical
+  let A := N*T
+  let u (i : W) := if i ∈ H then y i else 0
+  let v (i : W) := if i ∈ K then y i else 0
+  let U := ∑ i, u i
+  let Z := ∑ i, v i
+  have hu (i : W) : 0 ≤ u i := by dsimp [u]; split <;> simp [hy]
+  have hv (i : W) : 0 ≤ v i := by dsimp [v]; split <;> simp [hy]
+  have order : U ≤ Z := by
+    have hh := dual s
+    change (∑ i, y i * N i s) ≤ 0 at hh
+    simp only [kind, mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib] at hh
+    exact sub_nonpos.mp hh
+  have residual (j : V) : (∑ i, y i * A i j) ≤ 0 := by
+    change (y ᵥ* (N*T)) j ≤ 0
+    rw [← Matrix.vecMul_vecMul]
+    exact Finset.sum_nonpos fun k _ => mul_nonpos_of_nonpos_of_nonneg (dual k) (hT k j)
+  have outs (i : W) (hi : i ∉ H) (j : V) :
+      (if e i = j then (1 : ℚ) else 0) ≤ A i j := by
+    have h := bound i j
+    change _ ≤ A i j + C i j at h
+    linarith [free i hi j]
+  have out0 (i : W) (hi : i ∉ H) (j : V) : 0 ≤ A i j := by
+    have hh := outs i hi j
+    split at hh <;> linarith
+  have inside : ∃ a ∈ H, 0 < y a := by
+    by_contra! hno
+    obtain ⟨i, hi⟩ := hp
+    have hn : i ∉ H := fun ha => hi.not_ge (hno i ha)
+    have hpos : 0 < ∑ k, y k * A k (e i) := by
+      apply Finset.sum_pos'
+      · intro k _
+        by_cases hk : k ∈ H
+        · rw [le_antisymm (hno k hk) (hy k), zero_mul]
+        · exact mul_nonneg (hy k) (out0 k hk _)
+      · have hk : 1 ≤ A i (e i) := by simpa using outs i hn (e i)
+        exact ⟨i, Finset.mem_univ _, mul_pos hi (zero_lt_one.trans_le hk)⟩
+    exact hpos.not_ge (residual _)
+  obtain ⟨a, ha, hay⟩ := inside
+  have hU : 0 < U := Finset.sum_pos' (fun k _ => hu k)
+    ⟨a, Finset.mem_univ _, by simpa [u, ha] using hay⟩
+  have hZ : 0 < Z := hU.trans_le order
+  let p (i : W) := u i / U
+  let q (i : W) := v i / Z
+  have normP : (∑ i, p i) = 1 := by
+    change (∑ i, u i / U) = 1
+    rw [← Finset.sum_div]
+    exact div_self hU.ne'
+  have normQ : (∑ i, q i) = 1 := by
+    change (∑ i, v i / Z) = 1
+    rw [← Finset.sum_div]
+    exact div_self hZ.ne'
+  have pq (i : W) : 0 ≤ p i + q i :=
+    add_nonneg (div_nonneg (hu i) hU.le) (div_nonneg (hv i) hZ.le)
+  refine ⟨p,q,fun i => ⟨div_nonneg (hu i) hU.le, div_nonneg (hv i) hZ.le⟩,
+    fun i hi => by simp [p,u,hi], fun i hi => by simp [q,v,hi], normP, normQ, ?_⟩
+  intro j
+  have neg : (∑ i, (p i + q i) * A i j) ≤ 0 := by
+    calc
+      _ ≤ ∑ i, (y i / U) * A i j := by
+        apply Finset.sum_le_sum
+        intro i _
+        by_cases hh : i ∈ H
+        · have hk : i ∉ K := fun h => Finset.disjoint_left.mp hd hh h
+          simp [p,q,u,v,hh,hk]
+        · apply mul_le_mul_of_nonneg_right _ (out0 i hh j)
+          by_cases hk : i ∈ K
+          · simp only [p,q,u,v,if_neg hh,if_pos hk,zero_div,zero_add]
+            exact div_le_div_of_nonneg_left (hy i) hU order
+          · simpa [p,q,u,v,hh,hk] using div_nonneg (hy i) hU.le
+      _ = (∑ i, y i * A i j) / U := by
+        rw [Finset.sum_div]
+        exact Finset.sum_congr rfl fun i _ => by ring
+      _ ≤ 0 := div_nonpos_of_nonpos_of_nonneg (residual j) hU.le
+  calc
+    _ ≤ ∑ i, (p i + q i) * (A i j + C i j) :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (bound i j) (pq i)
+    _ = (∑ i, (p i + q i) * A i j) + ∑ i, (p i + q i) * C i j := by
+      simp only [mul_add, Finset.sum_add_distrib]
+    _ ≤ _ := le_add_of_nonneg_left (le_refl _) |>.trans' (by linarith only [neg])
+
+end PairRepairColumnPrices
+```

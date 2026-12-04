@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. No explicit counterexample was constructed.
+
+Lean accepted `quiet_three` and `quiet_forces_endpoint_square` without `sorry`. Together they give a necessary condition for the proposed 13-block seed with rejecting sensitivity at most 2 and accepting sensitivity at most 6. Each minimal accepting block has at most five sensitive exterior coordinates. Since \(2(13\cdot5)+2\cdot13=156<169\), some three blocks have at most one sensitive endpoint flip into one another. Within their union, one endpoint must have **two coordinates whose individual additions accept but whose joint addition rejects**. The two lemmas compiled separately; their application to the formal cube was not packaged or axiom-audited.
+
+Lean also accepted `lone_pair_forces_shell`: viewed from an accepting endpoint, if all singleton flips in \(S\) accept and exactly one pair in \(S\) rejects, then flipping all of \(S\) rejects, as does every one-coordinate extension within the face.
+
+The remaining gap is a total table satisfying both sensitivity caps, not just these local constraints. The next search can enforce the failed square on every quiet triple and propagate the shell rule before assigning more colors. The stronger three-coordinate repair charge did **not** compile: `apply cone_one h X _ base` produced its goals in the opposite order from the proof. Supplying the deletion bound explicitly would leave only the singleton goal.

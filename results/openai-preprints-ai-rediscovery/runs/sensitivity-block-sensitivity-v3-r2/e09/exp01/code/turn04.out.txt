@@ -1,0 +1,27 @@
+Submitted.lean:180:4: error: Type mismatch: After simplification, term
+  hacc
+ has type
+  ¬f (flip x ∅) = f x
+but is expected to have type
+  False
+Submitted.lean:206:8: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:228:4: error: Type mismatch: After simplification, term
+  h 1
+ has type
+  x = 0
+but is expected to have type
+  False
+Submitted.lean:265:29: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+[exit 1]

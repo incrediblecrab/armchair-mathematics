@@ -85,3 +85,25 @@ theorem mixed_dimension (h m D G : ℤ)
   · nlinarith only [hc, h₁, h₂, sq_nonneg (m-15), hm]
 
 end MixedCharge
+
+-- from e09/library/l00
+namespace SpectralPacking
+
+noncomputable def step {I : Type} [Fintype I] (f : (I → Bool) → Bool)
+    (v : (I → Bool) → ℝ) (x : I → Bool) : ℝ :=
+  ∑ i ∈ Finset.univ.filter (fun i => f (flip x {i}) ≠ f x), v (flip x {i})
+
+theorem step_domination {I : Type} [Fintype I] (f : (I → Bool) → Bool)
+    {v w : (I → Bool) → ℝ} {a : ℝ} (h : ∀ y, v y ≤ a * w y) (x : I → Bool) :
+    step f v x ≤ a * step f w x := by
+  classical
+  unfold step
+  rw [Finset.mul_sum]
+  exact Finset.sum_le_sum fun i _ => h _
+
+theorem step_one {I : Type} [Fintype I] (f : (I → Bool) → Bool) (x : I → Bool) :
+    step f (fun _ => 1) x = (sensitivityAt f x : ℝ) := by
+  classical
+  simp [step, sensitivityAt]
+
+end SpectralPacking

@@ -1,0 +1,63 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:910:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  0 ≤ glueQ (fun k l => H k l a a) fun k => if k = i then 1 else 0
+but is expected to have type
+  0 ≤ H i i a a
+Submitted.lean:928:14: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+H : cwCoeff I J
+hne : H ≠ 0
+hsI : ∀ (i j : I) (a b : J), H i j a b = H j i a b
+hsJ : ∀ (i j : I) (a b : J), H i j a b = H i j b a
+hp : ∀ (x : I → ℝ) (y : J → ℝ), 0 ≤ glueQ (cwEval H x) y
+hQdiag : ∀ (x : I → ℝ) (a : J), 0 ≤ cwEval H x a a
+hdiag : ∀ (i : I) (a : J), 0 ≤ H i i a a
+hi : ∀ (i : I), 0 ≤ ∑ a, H i i a a
+hnon : 0 ≤ cwTrace H
+he : 0 = ∑ i, ∑ a, H i i a a
+hd0 : ∀ (i : I) (a : J), H i i a a = 0
+haa : ∀ (a : J) (i j : I), H i j a a = 0
+x : I → ℝ
+a : J
+⊢ cwEval H x a a = 0
+Submitted.lean:932:6: error: 'change' tactic failed, pattern
+  glueQ (fun i j => H i j a a) x = 0
+is not definitionally equal to target
+  ∀ (j : J), cwEval H x a j = cwEval H x j a
+Submitted.lean:941:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (glueQ (fun p q => H p q a b) fun l => if l = k then 1 else 0) = 0
+but is expected to have type
+  H k k a b = 0
+[exit 1]

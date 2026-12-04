@@ -1,0 +1,68 @@
+Submitted.lean:301:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:302:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:489:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:490:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:586:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:715:48: error: unsolved goals
+I K : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype K
+f : (I → Bool) → Bool
+p : Packing I K f
+z : I → Bool := fun x => false
+e : K ↪ Finset I := { toFun := p.block, inj' := ⋯ }
+A : Finset (Finset I) := Finset.map e Finset.univ
+hd : ∀ B ∈ A, ∀ D ∈ A, B ≠ D → Disjoint B D
+hs : ∀ B ∈ A, B.Nonempty ∧ f (flip z B) ≠ f z
+⊢ A.card ≤
+    if (∀ A_1 ∈ A, ∀ B ∈ A, ¬A_1 = B → Disjoint A_1 B) ∧ ∀ B ∈ A, B.Nonempty ∧ ¬f (flip z B) = f z then A.card else 0
+Submitted.lean:718:10: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:718:13: warning: This simp argument is unused:
+  hs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
