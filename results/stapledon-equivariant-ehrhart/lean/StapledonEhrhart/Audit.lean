@@ -1,5 +1,6 @@
 import StapledonEhrhart.Main
 import StapledonEhrhart.Main124
+import StapledonEhrhart.Main15
 
 /-!
 # Axiom audit
@@ -10,7 +11,8 @@ and `Quot.sound` appears, in particular `sorryAx`. So `lake build` succeeding ce
 theorems below use only Lean's three standard axioms. The statement is in
 `StapledonEhrhart/Statement.lean`; the refutation is `Stapledon122.not_conjecture122`. Conjecture 12.4 in
 the fixed-interior-point case is stated in `StapledonEhrhart/Statement124.lean`; its refutation is
-`Stapledon124.not_conjecture124Fixed`.
+`Stapledon124.not_conjecture124Fixed`. Clarke and Kölbl's Conjecture 1.5 in the same case is stated
+in `StapledonEhrhart/Statement15.lean`; its refutation is `Stapledon15.not_conjecture15Fixed`.
 -/
 
 section AxiomAudit
@@ -59,3 +61,15 @@ end AxiomAudit
 #assert_standard_axioms Stapledon124.phi_ten_isCharacter
 #assert_standard_axioms Stapledon124.not_conjecture124Fixed
 #assert_standard_axioms Stapledon124.not_conjecture124
+
+-- Clarke and Kölbl's Conjecture 1.5 in the fixed-interior-point case (`StapledonEhrhart/Statement15.lean`)
+#assert_standard_axioms Stapledon15.HQ_wF
+#assert_standard_axioms Stapledon15.phi_eq
+#assert_standard_axioms Stapledon15.isCharacter_C2
+#assert_standard_axioms Stapledon15.effective
+#assert_standard_axioms Stapledon15.trivialMult_ten
+#assert_standard_axioms Stapledon15.ρW_injective
+#assert_standard_axioms Stapledon15.ℓW_fixed
+#assert_standard_axioms Stapledon124.Conjecture124Fixed.to15
+#assert_standard_axioms Stapledon15.not_conjecture15Fixed
+#assert_standard_axioms Stapledon15.not_conjecture15
