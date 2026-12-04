@@ -1,0 +1,78 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:426:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:39: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:428:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_sum`
+MvPolynomial.totalDegree_finsetSum.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3}
+  (s : Finset ι) (f : ι → MvPolynomial σ R) : (s.sum f).totalDegree ≤ s.sup fun i => (f i).totalDegree
+Submitted.lean:430:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_aeval`
+Submitted.lean:431:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_prod`
+MvPolynomial.totalDegree_pow.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : MvPolynomial σ R) (n : ℕ) :
+  (a ^ n).totalDegree ≤ n * a.totalDegree
+MvPolynomial.totalDegree_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (s : σ →₀ ℕ) {c : R}
+  (hc : c ≠ 0) : ((monomial s) c).totalDegree = s.sum fun x e => e
+MvPolynomial.aeval_monomial.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (g : σ → S₁) (d : σ →₀ ℕ) (r : R) :
+  (aeval g) ((monomial d) r) = (algebraMap R S₁) r * d.prod fun i k => g i ^ k
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+MvPolynomial.rename_rename.{u_1, u_2, u_3, u_4} {σ : Type u_1} {τ : Type u_2} {α : Type u_3} {R : Type u_4}
+  [CommSemiring R] (f : σ → τ) (g : τ → α) (p : MvPolynomial σ R) : (rename g) ((rename f) p) = (rename (g ∘ f)) p
+Nat.lt_two_pow_self {n : ℕ} : n < 2 ^ n
+[exit 1]
