@@ -1,0 +1,123 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:310:41: warning: This simp argument is unused:
+  show 1 ≠ t by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_monomial, show t ≠ 1 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:312:34: warning: This simp argument is unused:
+  show 0 ≠ t by omega
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Polynomial.coeff_C, show t ≠ 0 by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:369:43: warning: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cutDir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:372:49: warning: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cutDir]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:398:26: warning: This simp argument is unused:
+  Polynomial.coeff_C
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [cutL, cutScale_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:456:18: error: unsolved goals
+case add.zero
+R V : Type
+inst✝ : CommSemiring R
+p q : MvPolynomial V R
+hp : ∀ (n : ℕ), (eval fun x => 0) (cutL n p) = if 0 = n then (eval fun x => 0) p else 0
+hq : ∀ (n : ℕ), (eval fun x => 0) (cutL n q) = if 0 = n then (eval fun x => 0) q else 0
+⊢ constantCoeff (cutL 0 p) + constantCoeff (cutL 0 q) = constantCoeff p + constantCoeff q
+
+case add.succ
+R V : Type
+inst✝ : CommSemiring R
+p q : MvPolynomial V R
+hp : ∀ (n : ℕ), (eval fun x => 0) (cutL n p) = if 0 = n then (eval fun x => 0) p else 0
+hq : ∀ (n : ℕ), (eval fun x => 0) (cutL n q) = if 0 = n then (eval fun x => 0) q else 0
+n✝ : ℕ
+⊢ constantCoeff (cutL (n✝ + 1) p) + constantCoeff (cutL (n✝ + 1) q) = 0
+Submitted.lean:456:39: warning: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:456:43: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:459:16: error: (kernel) deterministic timeout
+Submitted.lean:483:8: error: (kernel) unknown constant '_private.Submitted.0.Problem.cutPolar_layer'
+[exit 1]

@@ -1,0 +1,173 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:439:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:440:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:450:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:487:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (trErr ?v ?c ?L)
+in the target expression
+  f (trErr (fun x => X ⟨n, x⟩) (fun m => C ((T.poly n).coeff m)) L) = 0
+
+case mp
+T : Family ℤ
+s d : ℕ → ℕ
+F : Type
+inst✝ : Field F
+f : TrJointRing T s →+* F
+h : ∀ (j : TrJointLaw T s d), f (trJointPoly T s d j) = 0
+n : ℕ
+hc : f.comp C = Int.castRingHom F
+hC : ∀ (z : ℤ), f (C z) = (Int.castRingHom F) z
+L : TrLaw ((trSpecial T F).vars n) (s n) (d n)
+e : f (trErr (fun x => X ⟨n, x⟩) (fun m => C ((T.poly n).coeff m)) L) = 0
+⊢ trErr (fun x => f (X ⟨n, x⟩)) (⇑((trSpecial T F).poly n).coeff) L = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    L
+  has type
+    TrLaw ((trSpecial T F).vars n) (s n) (d n)
+  but is expected to have type
+    TrLaw (T.vars n) (s n) (d n)
+  in the application
+    trErr (fun x => X ⟨n, x⟩) (fun m => C ((T.poly n).coeff m)) L
+Submitted.lean:502:4: error: Type mismatch: After simplification, term
+  hv n L
+ has type
+  @Eq F (trErr (v n) (⇑((map (Int.castRingHom F)) (T.poly n)).coeff) L) 0
+but is expected to have type
+  @Eq F (trErr (fun x => v n x) (fun m => (Int.castRingHom F) ((T.poly n).coeff m)) L) 0
+Submitted.lean:514:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:518:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:542:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:542:21: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:542:25: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:580:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  j ≥ 0
+  i ≥ 0
+  h ≥ 0
+  g ≥ 0
+  g - h ≥ 0
+  2*g - i ≤ 0
+  f ≥ 0
+  e ≥ 0
+  e + f + j - l ≥ 1
+  d ≥ 0
+  d - e - f ≥ 1
+  d - g ≤ 0
+  c ≥ 2
+where
+ c := ↑n
+ d := ↑(n ^ (a + 1))
+ e := ↑(n ^ a)
+ f := ↑a
+ g := ↑(n ^ k)
+ h := ↑(n ^ a + a) * ↑((n ^ a + a + 1) ^ 2)
+ i := ↑(n ^ k) * ↑n
+ j := ↑(n ^ a + a) * ↑((n ^ a + a + 1) ^ 1 * (n ^ a + a + 1))
+ l := ↑(n ^ (k + 1))
+Submitted.lean:622:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[exit 1]
