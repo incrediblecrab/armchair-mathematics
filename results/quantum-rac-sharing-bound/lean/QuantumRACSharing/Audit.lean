@@ -1,5 +1,6 @@
 import QuantumRACSharing.Sharp
-import QuantumRACSharing.Bloch
+import QuantumRACSharing.Assembly
+import QuantumRACSharing.Smoothing
 
 /-!
 # Axiom audit
@@ -28,3 +29,14 @@ end AxiomAudit
 #assert_standard_axioms QuantumRAC.pauli_anticomm
 #assert_standard_axioms QuantumRAC.hermitian_decomp
 #assert_standard_axioms QuantumRAC.psd_bloch
+#assert_standard_axioms QuantumRAC.channelConstraint
+#assert_standard_axioms QuantumRAC.reduction
+#assert_standard_axioms QuantumRAC.meanNorm_le_beta
+#assert_standard_axioms QuantumRAC.classicalValue_eq
+#assert_standard_axioms QuantumRAC.beta_succ_of_even
+#assert_standard_axioms QuantumRAC.ellipsoidBound_odd
+#assert_standard_axioms QuantumRAC.sharingBound_of_ellipsoidBound
+#assert_standard_axioms QuantumRAC.sqrt_le_smooth
+#assert_standard_axioms QuantumRAC.smooth_convex
+#assert_standard_axioms QuantumRAC.smooth_mono
+#assert_standard_axioms QuantumRAC.linear_le_beta_sqrt
