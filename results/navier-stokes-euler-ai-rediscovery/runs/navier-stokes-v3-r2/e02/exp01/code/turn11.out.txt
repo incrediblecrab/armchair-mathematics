@@ -1,0 +1,92 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:6: error: Type mismatch: After simplification, term
+  HasDerivAt.sub (hasDerivAt_const t 1) (hasDerivAt_id t)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => 1) - id)
+    (-1) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun r => 1 - r) (-1) t
+Submitted.lean:194:102: error: No goals to be solved
+Submitted.lean:202:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g 0
+in the target expression
+  1 + 4 * g t + 2 * (((fun x => -2) * g) t - ((fun x => -2) * g) 0) = 5
+
+case refine_2
+g : ℝ → ℝ := fun t => √(1 - t)
+e : ℝ → ℝ := fun t => 1 + 4 * g t
+y : ℝ → ℝ := fun t => 1 / g t
+z : ℝ → ℝ := fun t => y t ^ 3
+gp : ∀ t < 1, 0 < g t
+gd : ∀ t < 1, HasDerivAt g (1 / (2 * g t) * -1) t
+yd : ∀ t < 1, HasDerivAt y (y t ^ 3 / 2) t
+t : ℝ
+ht : t ∈ Ico 0 1
+hc : ContinuousOn y (Icc 0 t)
+hi : IntervalIntegrable y volume 0 t
+hd : ∀ r ∈ Ioo 0 t, HasDerivAt (fun u => -2 * g u) (y r) r
+hg : Continuous g
+heq : ∫ (y_1 : ℝ) in 0..t, y y_1 = ((fun x => -2) * g) t - ((fun x => -2) * g) 0
+hg₀ : g 0 = 1
+⊢ 1 + 4 * g t + 2 * (((fun x => -2) * g) t - ((fun x => -2) * g) 0) = 5
+Submitted.lean:211:4: error: unsolved goals
+case refine_3.refine_2
+g : ℝ → ℝ := fun t => √(1 - t)
+e : ℝ → ℝ := fun t => 1 + 4 * g t
+y : ℝ → ℝ := fun t => 1 / g t
+z : ℝ → ℝ := fun t => y t ^ 3
+gp : ∀ t < 1, 0 < g t
+gd : ∀ t < 1, HasDerivAt g (1 / (2 * g t) * -1) t
+yd : ∀ t < 1, HasDerivAt y (y t ^ 3 / 2) t
+H : ℝ
+hH : 1 ≤ H
+hp : 0 < H
+u : ℝ := 1 / H
+hu : 0 < u
+hu₁ : u ≤ 1
+⊢ √(H ^ 2) = H
+Submitted.lean:211:18: warning: This simp argument is unused:
+  Real.sqrt_sq hu.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, g, u]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
