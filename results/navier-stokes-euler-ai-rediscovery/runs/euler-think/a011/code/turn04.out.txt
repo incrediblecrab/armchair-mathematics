@@ -1,0 +1,122 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:390:61: error: unsolved goals
+case e'_8
+w : CircleCascade.X → CircleCascade.X
+hw : ContDiff ℝ 1 w
+o : CircleCascade.X
+γ J : ℝ → CircleCascade.X
+cJ : ContinuousOn J (Icc 0 1)
+closed : γ 0 = γ 1
+tangent : ∀ s ∈ Icc 0 1, HasDerivAt γ (J s) s
+I : Set ℝ := Icc 0 1
+R : Set (ℝ × ℝ) := I ×ˢ I
+q : ℝ → CircleCascade.X := fun s => γ s - o
+y : ℝ → ℝ → CircleCascade.X := fun s r => o + r • q s
+m : ℝ → ℝ → CircleCascade.X := fun s r => w (y s r)
+A : ℝ → ℝ → CircleCascade.X →L[ℝ] CircleCascade.X := fun s r => fderiv ℝ w (y s r)
+F : ℝ → ℝ → ℝ := fun s r => r * Inner.inner ℝ (m s r) (J s)
+G : ℝ → ℝ → ℝ := fun s r => Inner.inner ℝ (m s r) (q s)
+K : ℝ → ℝ → ℝ := fun s r => Inner.inner ℝ (m s r) (J s) + r * Inner.inner ℝ ((A s r) (J s)) (q s)
+H : ℝ → ℝ → ℝ := fun s r => r * (Inner.inner ℝ ((A s r) (q s)) (J s) - Inner.inner ℝ ((A s r) (J s)) (q s))
+h01 : 0 ≤ 1
+dq : ∀ s ∈ I, HasDerivAt q (J s) s
+cq : ContinuousOn q I
+cqR : ContinuousOn (fun z => q z.1) R
+cJR : ContinuousOn (fun z => J z.1) R
+cy : ContinuousOn (Function.uncurry y) R
+cm : ContinuousOn (Function.uncurry m) R
+cA : ContinuousOn (Function.uncurry A) R
+ci :
+  ∀ {f g : ℝ × ℝ → CircleCascade.X},
+    ContinuousOn f R → ContinuousOn g R → ContinuousOn (fun z => Inner.inner ℝ (f z) (g z)) R
+cK : ContinuousOn (Function.uncurry K) R
+cH : ContinuousOn (Function.uncurry H) R
+innerD :
+  ∀ {f g : ℝ → CircleCascade.X} {df dg : CircleCascade.X} {a : ℝ},
+    HasDerivAt f df a →
+      HasDerivAt g dg a →
+        HasDerivAt (fun z => Inner.inner ℝ (f z) (g z)) (Inner.inner ℝ df (g a) + Inner.inner ℝ (f a) dg) a
+dw : ∀ (x : CircleCascade.X), HasFDerivAt w (fderiv ℝ w x) x
+dyr : ∀ (s r : ℝ), HasDerivAt (y s) (q s) r
+dys : ∀ s ∈ I, ∀ (r : ℝ), HasDerivAt (fun a => y a r) (r • J s) s
+s r : ℝ
+dm : HasDerivAt (m s) ((A s r) (q s)) r
+he :
+  HasDerivAt (id * fun z => Inner.inner ℝ (m s z) (J s))
+    (1 * Inner.inner ℝ (m s r) (J s) + id r * (Inner.inner ℝ ((A s r) (q s)) (J s) + Inner.inner ℝ (m s r) 0)) r
+⊢ (fun r => r * Inner.inner ℝ (m s r) (J s)) = id * fun z => Inner.inner ℝ (m s z) (J s)
+Submitted.lean:419:12: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:423:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:339:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]
