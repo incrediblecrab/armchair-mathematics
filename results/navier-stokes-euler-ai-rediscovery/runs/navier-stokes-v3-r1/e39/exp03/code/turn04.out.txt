@@ -1,0 +1,157 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:270:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:270:56: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:270:60: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:68: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:289:64: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:68: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:348:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (⇑M ∘ u ∘ HSMul.hSMul b) x
+in the target expression
+  fderiv ℝ (⇑M ∘ u ∘ ⇑L) x = (a * b) • fderiv ℝ u (b • x)
+
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+u : E → F
+a b : ℝ
+x : E
+hu : DifferentiableAt ℝ u (b • x)
+L : E →L[ℝ] E := b • ContinuousLinearMap.id ℝ E
+M : F →L[ℝ] F := a • ContinuousLinearMap.id ℝ F
+h : fderiv ℝ (⇑M ∘ u ∘ HSMul.hSMul b) x = M ∘SL fderiv ℝ u (b • x) ∘SL L
+⊢ fderiv ℝ (⇑M ∘ u ∘ ⇑L) x = (a * b) • fderiv ℝ u (b • x)
+Submitted.lean:374:33: error: Type mismatch: After simplification, term
+  hu.decay
+ has type
+  ∀ (m : ℕ) (K : ℝ), ∃ C, ∀ (x : EuclideanSpace ℝ (Fin 3)), ‖iteratedFDeriv ℝ m u x‖ ≤ C / (1 + ‖x‖) ^ K
+but is expected to have type
+  ∀ (m : ℕ) (K : ℝ), ∃ C, ∀ (x : X), ‖iteratedFDerivWithin ℝ m u univ x‖ ≤ C / (1 + ‖x‖) ^ K
+Submitted.lean:375:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∃ C, ∀ (x : X), ‖iteratedFDerivWithin ℝ m (⇑M ∘ u ∘ ⇑L) univ x‖ ≤ C / (1 + ‖x‖) ^ K
+but is expected to have type
+  ∃ C, ∀ (x : EuclideanSpace ℝ (Fin 3)), ‖iteratedFDeriv ℝ m (fun x => a • u (b • x)) x‖ ≤ C / (1 + ‖x‖) ^ K
+fun u x => Laplacian.laplacian u x : (Problem.X → Problem.X) → Problem.X → Problem.X
+Submitted.lean:410:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.gradient`
+gradient.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
+  [CompleteSpace F] (f : F → 𝕜) (x : F) : F
+Submitted.lean:412:7: error(lean.unknownIdentifier): Unknown identifier `laplacian_eq_sum`
+Laplacian.laplacian.{v, w} {E : Type v} {F : outParam (Type w)} [self : Laplacian E F] : E → F
+HasDerivWithinAt.comp.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) {s : Set 𝕜} {𝕜' : Type u_1}
+  [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {s' : Set 𝕜'} {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'}
+  (hh₂ : HasDerivWithinAt h₂ h₂' s' (h x)) (hh : HasDerivWithinAt h h' s x) (hst : MapsTo h s s') :
+  HasDerivWithinAt (h₂ ∘ h) (h₂' * h') s x
+HasDerivWithinAt.scomp.{u, v, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] (x : 𝕜) {s : Set 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
+  [NormedSpace 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {t' : Set 𝕜'} {h : 𝕜 → 𝕜'} {h' : 𝕜'} {g₁ : 𝕜' → F} {g₁' : F}
+  (hg : HasDerivWithinAt g₁ g₁' t' (h x)) (hh : HasDerivWithinAt h h' s x) (hst : MapsTo h s t') :
+  HasDerivWithinAt (g₁ ∘ h) (h' • g₁') s x
+HasFDerivWithinAt.comp_hasDerivWithinAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F}
+  (x : 𝕜) {s : Set 𝕜} {l : F → E} {l' : F →L[𝕜] E} {t : Set F} (hl : HasFDerivWithinAt l l' t (f x))
+  (hf : HasDerivWithinAt f f' s x) (hst : MapsTo f s t) : HasDerivWithinAt (l ∘ f) (l' f') s x
+ContinuousMultilinearMap.map_smul_univ.{u, v, w₁, w₂} {R : Type u} {ι : Type v} {M₁ : ι → Type w₁} {M₂ : Type w₂}
+  [CommSemiring R] [(i : ι) → AddCommMonoid (M₁ i)] [AddCommMonoid M₂] [(i : ι) → Module R (M₁ i)] [Module R M₂]
+  [(i : ι) → TopologicalSpace (M₁ i)] [TopologicalSpace M₂] (f : ContinuousMultilinearMap R M₁ M₂) [Fintype ι]
+  (c : ι → R) (m : (i : ι) → M₁ i) : (f fun i => c i • m i) = (∏ i, c i) • f m
+MeasureTheory.integral_smul_measure.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} (f : α → G) (c : ENNReal) :
+  ∫ (x : α), f x ∂c • μ = c.toReal • ∫ (x : α), f x ∂μ
+MeasureTheory.integral_map.{u_1, u_5, u_6} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {m : MeasurableSpace α} {μ : Measure α} {β : Type u_6} [MeasurableSpace β] {φ : α → β} (hφ : AEMeasurable φ μ)
+  {f : β → G} (hfm : AEStronglyMeasurable f (Measure.map φ μ)) : ∫ (y : β), f y ∂Measure.map φ μ = ∫ (x : α), f (φ x) ∂μ
+MeasureTheory.MemLp.comp_measurePreserving.{u_1, u_8, u_9} {α : Type u_1} {m0 : MeasurableSpace α} {p : ENNReal}
+  {μ : Measure α} {ε : Type u_8} [TopologicalSpace ε] [ContinuousENorm ε] {β : Type u_9} {mβ : MeasurableSpace β}
+  {f : α → β} {g : β → ε} {ν : Measure β} (hg : MemLp g p ν) (hf : MeasurePreserving f μ ν) : MemLp (g ∘ f) p μ
+MeasureTheory.memLp_map_measure_iff.{u_1, u_8, u_9} {α : Type u_1} {m0 : MeasurableSpace α} {p : ENNReal}
+  {μ : Measure α} {ε : Type u_8} [TopologicalSpace ε] [ContinuousENorm ε] {β : Type u_9} {mβ : MeasurableSpace β}
+  {f : α → β} {g : β → ε} (hg : AEStronglyMeasurable g (Measure.map f μ)) (hf : AEMeasurable f μ) :
+  MemLp g p (Measure.map f μ) ↔ MemLp (g ∘ f) p μ
+[exit 1]

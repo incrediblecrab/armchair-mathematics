@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 56, in <module>
+    check = S.Matrix(3,3,lambda i,j:S.integrate(origin(HH[i][j]).subs(q,h*h),(h,0,1))/4)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 567, in __new__
+    return cls._new(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/repmatrix.py", line 578, in _new
+    rows, cols, flat_list = cls._handle_creation_inputs(*args, **kwargs)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sympy/matrices/matrixbase.py", line 3999, in _handle_creation_inputs
+    [cls._sympify(op(cls._sympify(i), cls._sympify(j)))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/_temp/w/script.py", line 56, in <lambda>
+    check = S.Matrix(3,3,lambda i,j:S.integrate(origin(HH[i][j]).subs(q,h*h),(h,0,1))/4)
+                                                ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'subs'
+[exit 1]
