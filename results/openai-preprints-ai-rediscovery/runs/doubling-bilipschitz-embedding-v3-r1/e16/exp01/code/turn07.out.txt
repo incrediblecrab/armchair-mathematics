@@ -1,0 +1,179 @@
+Submitted.lean:142:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:235:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:290:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:414:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:414:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:477:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:517:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:517:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:520:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:520:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:525:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:525:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:513:44: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:529:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:529:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:585:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:585:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:619:53: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec, Finset.sum_range_succ, s']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:668:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [code, hi, hj] at hbit
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:742:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (i = j ∧ Reach N sched i seed (0, none))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:745:2: error: unsolved goals
+case pos
+m N n : ℕ
+sched : ℕ → Fin m → Prop
+i : Fin m
+seed : Site m
+hn : n < N
+hj : sched n i
+path : Reach N sched i (n, some i) (0, none)
+eqv : Reach N sched i seed (n, some i) ↔ Reach N sched i seed (0, none)
+⊢ (if Reach N sched i seed (0, none) then 25 / 16 else 0) = sorry ()
+Submitted.lean:750:2: error: unsolved goals
+case neg
+m N n : ℕ
+sched : ℕ → Fin m → Prop
+i j : Fin m
+seed : Site m
+hn : n < N
+hj : sched n j
+h : ¬i = j
+h' : j ≠ i
+⊢ 0 = sorry ()
+Submitted.lean:751:22: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gate, bump, h']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:776:6: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+case mp
+m N k : ℕ
+sched : ℕ → Fin m → Prop
+meets : ∀ (i j : Fin m), i ≠ j → ∃ n < N, sched n i ∧ sched n j
+used : Fin k → Fin m → Site m → Prop
+G : Fin k → Site m → ℝ
+max_spec :
+  ∀ (t : Fin k) (n : ℕ) (j : Fin m),
+    n < N →
+      sched n j →
+        (G t (n, some j) = 0 ∨ G t (n, some j) = 25 / 16) ∧
+          (0 < G t (n, some j) ↔ ∃ i seed, used t i seed ∧ 0 < gate N sched i seed (n, some j))
+detect : ∀ n < N, ∀ (i j : Fin m), i ≠ j → sched n i → sched n j → ∃ t, G t (n, some i) ≠ G t (n, some j)
+code : Fin m → Fin k → Bool := fun j t => decide (∃ seed, used t j seed ∧ Reach N sched j seed (0, none))
+t : Fin k
+n : ℕ
+j : Fin m
+hn : n < N
+hj : sched n j
+i : Fin m
+s : Site m
+hused : used t i s
+hp : 0 < sorry
+⊢ ∃ seed, used t j seed ∧ Reach N sched j seed (0, none)
+Submitted.lean:780:4: error: unsolved goals
+case mpr
+m N k : ℕ
+sched : ℕ → Fin m → Prop
+meets : ∀ (i j : Fin m), i ≠ j → ∃ n < N, sched n i ∧ sched n j
+used : Fin k → Fin m → Site m → Prop
+G : Fin k → Site m → ℝ
+max_spec :
+  ∀ (t : Fin k) (n : ℕ) (j : Fin m),
+    n < N →
+      sched n j →
+        (G t (n, some j) = 0 ∨ G t (n, some j) = 25 / 16) ∧
+          (0 < G t (n, some j) ↔ ∃ i seed, used t i seed ∧ 0 < gate N sched i seed (n, some j))
+detect : ∀ n < N, ∀ (i j : Fin m), i ≠ j → sched n i → sched n j → ∃ t, G t (n, some i) ≠ G t (n, some j)
+code : Fin m → Fin k → Bool := fun j t => decide (∃ seed, used t j seed ∧ Reach N sched j seed (0, none))
+t : Fin k
+n : ℕ
+j : Fin m
+hn : n < N
+hj : sched n j
+s : Site m
+hu : used t j s
+hs : Reach N sched j s (0, none)
+⊢ 0 < sorry ()
+[exit 1]

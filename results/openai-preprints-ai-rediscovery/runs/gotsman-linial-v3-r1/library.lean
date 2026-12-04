@@ -539,3 +539,18 @@ theorem fh_first_hit_scalar {ρ e o : ℝ} (hρ : 0 < ρ) (he : 0 ≤ e)
     nlinarith only [mul_nonneg he ha, mul_nonneg h ho]
   · have ha : 0 ≤ 8 * e - ρ := by linarith
     nlinarith only [sq_nonneg (ρ - 2 * e), mul_nonneg ha (sub_nonneg.mpr hs)]
+
+-- from e17/library/l00
+private theorem pvGate (u z : ℝ) (hu : u ≠ 0) :
+    vcG (u ^ 2 * z) = vcG z := by
+  have hp : 0 < u ^ 2 := sq_pos_of_ne_zero hu
+  have hh : 0 ≤ u ^ 2 * z ↔ 0 ≤ z := by
+    simpa only [mul_zero] using
+      (mul_le_mul_iff_of_pos_left hp : u ^ 2 * 0 ≤ u ^ 2 * z ↔ 0 ≤ z)
+  simp only [vcG, thresholdSign, mul_eq_zero, ne_of_gt hp, false_or, hh]
+
+theorem pvGatedError (a b : ℝ) :
+    vcG a - vcG b = vcG ((a-b)^2 * a) - vcG ((a-b)^2 * b) := by
+  by_cases h : a = b
+  · simp [h]
+  · simp [pvGate, sub_ne_zero.mpr h]

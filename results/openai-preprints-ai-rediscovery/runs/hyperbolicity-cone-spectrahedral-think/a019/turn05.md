@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Two Lean lemmas compiled without `sorry` and together establish this necessary condition: if \(p\) is irreducible and hyperbolic at \(e\), every \(p_{e,x}\) has a root, and \(\Lambda(p,e)=\Lambda(q,e)\), then \(p\mid q\). No hyperbolicity assumption on \(q\) is needed. The key is that translating \(x\) along \(e\) recovers the least root from cone membership; equal cones therefore force a common root on the generic line.
+
+The stronger `one_exact_block` submission did not compile. Its sole error was extracting a root of a positive-degree complex polynomial. The immediate repair is to use splitting over \(\mathbb C\): the multiset of roots has cardinality equal to the positive degree, so it has a member.
+
+Even that repair would not refute \(P\). For the Vámos candidate \(V\), divisibility still permits a definite pencil with determinant \(Vh\) whenever the multiplier makes no extra cut, \(\Lambda(V,e)\subseteq\Lambda(h,e)\). The missing obstruction must exclude **every** such pencil, with no bound on its size or on the degree of \(h\).

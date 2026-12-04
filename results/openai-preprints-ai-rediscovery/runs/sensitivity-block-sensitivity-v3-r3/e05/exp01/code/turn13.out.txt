@@ -1,0 +1,47 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:197:6: error: Tactic `apply` failed: could not unify the type of `le_trans ?m.312 (Finset.le_sup (Finset.mem_univ y))`
+  ?m.309 ≤ Finset.univ.sup (sensitivityAt f)
+with the goal
+  D.card ≤ sensitivity f
+
+I J : Type
+inst✝¹ : Fintype I
+inst✝ : Fintype J
+f : (I × J → Bool) → Bool
+x : I × J → Bool
+a : I
+j : J
+E : Finset I
+hE : ∀ i ∈ E, ∀ (k : J), x (a, k) = x (i, k)
+cost : I → Equiv.Perm I → ℝ := fun i p => |mark (f (pull p (flip x {(i, j)}))) - mark (f (pull p x))|
+one : ∀ (i : I), |mass f (flip x {(i, j)}) - mass f x| ≤ ∑ p, cost i p
+p : Equiv.Perm I
+y : I × J → Bool := pull p x
+D : Finset I := {i ∈ E | f (flip y {((Equiv.symm p) i, j)}) ≠ f y}
+eqcost : ∀ (i : I), cost i p = if f (flip y {((Equiv.symm p) i, j)}) ≠ f y then 1 else 0
+eqsum : ∑ i ∈ E, cost i p = ↑D.card
+⊢ D.card ≤ sensitivity f
+[exit 1]

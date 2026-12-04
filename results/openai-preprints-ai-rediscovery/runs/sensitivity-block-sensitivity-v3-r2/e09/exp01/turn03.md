@@ -1,0 +1,395 @@
+```lean
+namespace Rect
+
+noncomputable def bits {I : Type} (S : Finset I) : I → Bool :=
+  fun i => decide (i ∈ S)
+
+def Row {I : Type} (f : (I → Bool) → Bool) (B : Finset I) : Prop :=
+  B.Nonempty ∧ ∀ S ⊆ B, f (bits S) = decide (S = B)
+
+def comp {I J : Type} (f : (I → Bool) → Bool) (g : (J → Bool) → Bool)
+    (x : I × J → Bool) : Bool :=
+  f (fun i => g (fun j => x (i,j)))
+
+theorem row_product {I J : Type} {f : (I → Bool) → Bool}
+    {g : (J → Bool) → Bool} {B : Finset I} {D : Finset J}
+    (hB : Row f B) (hD : Row g D) : Row (comp f g) (B ×ˢ D) := by
+  classical
+  refine ⟨?_, ?_⟩
+  · obtain ⟨i, hi⟩ := hB.1
+    obtain ⟨j, hj⟩ := hD.1
+    exact ⟨(i,j), Finset.mem_product.mpr ⟨hi,hj⟩⟩
+  intro S hS
+  let R (i : I) := D.filter (fun j => (i,j) ∈ S)
+  have hr (i : I) : R i ⊆ D := Finset.filter_subset _ _
+  have hx (i : I) : (fun j => bits S (i,j)) = bits (R i) := by
+    funext j
+    by_cases h : (i,j) ∈ S
+    · have h' := (Finset.mem_product.mp (hS h)).2
+      simp [bits, R, h, h']
+    · simp [bits, R, h]
+  let T := B.filter fun i => R i = D
+  have ht : T ⊆ B := Finset.filter_subset _ _
+  have hv : (fun i => g (fun j => bits S (i,j))) = bits T := by
+    funext i
+    rw [hx, hD.2 (R i) (hr i)]
+    by_cases hi : i ∈ B
+    · simp [bits,T,hi]
+    · have hn : R i ≠ D := by
+        intro he
+        obtain ⟨j,hj⟩ := hD.1
+        have hj' : j ∈ R i := he.symm ▸ hj
+        exact hi (Finset.mem_product.mp (hS (Finset.mem_filter.mp hj').2)).1
+      simp [bits,T,hi,hn]
+  have he : T = B ↔ S = B ×ˢ D := by
+    constructor
+    · intro h
+      apply Finset.Subset.antisymm hS
+      intro p hp
+      obtain ⟨hi,hj⟩ := Finset.mem_product.mp hp
+      have hi' : p.1 ∈ T := h.symm ▸ hi
+      have hd : R p.1 = D := (Finset.mem_filter.mp hi').2
+      have hj' : p.2 ∈ R p.1 := hd.symm ▸ hj
+      exact (Finset.mem_filter.mp hj').2
+    · rintro rfl
+      apply Finset.Subset.antisymm ht
+      intro i hi
+      apply Finset.mem_filter.mpr
+      refine ⟨hi, Finset.Subset.antisymm (hr i) ?_⟩
+      intro j hj
+      exact Finset.mem_filter.mpr ⟨hj, Finset.mem_product.mpr ⟨hi,hj⟩⟩
+  unfold comp
+  rw [hv, hB.2 T ht]
+  by_cases h : S = B ×ˢ D
+  · simp [he.mpr h, h]
+  · have h' : T ≠ B := fun ht => h (he.mp ht)
+    simp [h', h]
+
+noncomputable def dirs {I : Type} [Fintype I] (f : (I → Bool) → Bool)
+    (x : I → Bool) := Finset.univ.filter fun i => f (flip x {i}) ≠ f x
+
+theorem dirs_le {I : Type} [Fintype I] (f : (I → Bool) → Bool) (x : I → Bool) :
+    (dirs f x).card ≤ sensitivity f :=
+  Finset.le_sup (f := sensitivityAt f) (Finset.mem_univ x)
+
+theorem sensitivity_comp {I J : Type} [Fintype I] [Fintype J]
+    (f : (I → Bool) → Bool) (g : (J → Bool) → Bool) :
+    sensitivity (comp f g) ≤ sensitivity f * sensitivity g := by
+  classical
+  apply Finset.sup_le
+  intro x _
+  let v (i : I) := fun j : J => x (i,j)
+  let u (i : I) := g (v i)
+  let A := dirs f u
+  let E (i : I) := (dirs g (v i)).image (Prod.mk i)
+  have hsub : dirs (comp f g) x ⊆ A.biUnion E := by
+    rintro ⟨i,j⟩ hp
+    have hc := (Finset.mem_filter.mp hp).2
+    let w (k : I) := g (fun l : J => flip x {(i,j)} (k,l))
+    have hw : w i = g (flip (v i) {j}) := by
+      apply congrArg g
+      funext l
+      simp [flip,v]
+    have haway (k : I) (hk : k ≠ i) : w k = u k := by
+      apply congrArg g
+      funext l
+      simp [flip,v,hk]
+    change f w ≠ f u at hc
+    have hg : g (flip (v i) {j}) ≠ u i := by
+      intro he
+      apply hc
+      apply congrArg f
+      funext k
+      by_cases hk : k = i
+      · subst k
+        exact hw.trans he
+      · exact haway k hk
+    have hw' : w = flip u {i} := by
+      funext k
+      by_cases hk : k = i
+      · subst k
+        simp only [flip, Finset.mem_singleton, hw]
+        cases hu : u i <;> cases hv : g (flip (v i) {j}) <;> simp_all
+      · simpa [flip,hk] using haway k hk
+    have hi : i ∈ A :=
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, hw' ▸ hc⟩
+    exact Finset.mem_biUnion.mpr ⟨i,hi,Finset.mem_image.mpr
+      ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,hg⟩,rfl⟩⟩
+  change (dirs (comp f g) x).card ≤ _
+  calc
+    _ ≤ (A.biUnion E).card := Finset.card_le_card hsub
+    _ ≤ ∑ i ∈ A, (E i).card := Finset.card_biUnion_le
+    _ ≤ ∑ _i ∈ A, sensitivity g := Finset.sum_le_sum fun i _ =>
+      Finset.card_image_le.trans (dirs_le g (v i))
+    _ = A.card * sensitivity g := by simp
+    _ ≤ _ := Nat.mul_le_mul_right _ (dirs_le f u)
+
+structure Packing (I K : Type) (f : (I → Bool) → Bool) where
+  block : K → Finset I
+  row : ∀ k, Row f (block k)
+  sep : ∀ k l, k ≠ l → Disjoint (block k) (block l)
+
+def product {I J K L : Type} {f : (I → Bool) → Bool} {g : (J → Bool) → Bool}
+    (p : Packing I K f) (q : Packing J L g) :
+    Packing (I × J) (K × L) (comp f g) where
+  block := fun a => p.block a.1 ×ˢ q.block a.2
+  row := fun a => row_product (p.row a.1) (q.row a.2)
+  sep := by
+    rintro ⟨k,l⟩ ⟨k',l'⟩ h
+    apply Finset.disjoint_left.mpr
+    intro z hz hz'
+    obtain ⟨hk,hl⟩ := Finset.mem_product.mp hz
+    obtain ⟨hk',hl'⟩ := Finset.mem_product.mp hz'
+    by_cases e : k = k'
+    · have hn : l ≠ l' := fun e' => h (Prod.ext e e')
+      exact Finset.disjoint_left.mp (q.sep l l' hn) hl hl'
+    · exact Finset.disjoint_left.mp (p.sep k k' e) hk hk'
+
+theorem power {I K : Type} [Fintype I] [Fintype K]
+    {f : (I → Bool) → Bool} (p : Packing I K f) (t : ℕ) :
+    ∃ (X L : Type) (iX : Fintype X) (iL : Fintype L)
+      (g : (X → Bool) → Bool) (q : Packing X L g) (c : L → K → ℕ),
+      @Fintype.card L iL = Fintype.card K ^ t ∧
+      @sensitivity X iX g ≤ sensitivity f ^ t ∧
+      (∀ l i, c l i ≤ t) ∧
+      ∀ l, (q.block l).card = ∏ i, (p.block i).card ^ c l i := by
+  classical
+  induction t with
+  | zero =>
+    let g : (Unit → Bool) → Bool := fun x => x ()
+    let q : Packing Unit Unit g := {
+      block := fun _ => {()}
+      row := by
+        intro _
+        refine ⟨Finset.singleton_nonempty _, ?_⟩
+        intro S h
+        by_cases h' : () ∈ S
+        · have e := Finset.Subset.antisymm h (Finset.singleton_subset_iff.mpr h')
+          simp [g, bits, e]
+        · have e : S ≠ {()} := by
+            rintro rfl
+            simp at h'
+          simp [g, bits, h', e]
+      sep := fun k l h => (h (Subsingleton.elim k l)).elim }
+    have hs : sensitivity g ≤ 1 := by
+      apply Finset.sup_le
+      intro x _
+      change (dirs g x).card ≤ 1
+      simpa using Finset.card_le_univ (dirs g x)
+    refine ⟨Unit, Unit, inferInstance, inferInstance, g, q, fun _ _ => 0,
+      by simp, by simpa using hs, by simp, ?_⟩
+    simp [q]
+  | succ t ih =>
+    obtain ⟨X,L,iX,iL,g,q,c,hL,hg,hc,hq⟩ := ih
+    letI : Fintype X := iX
+    letI : Fintype L := iL
+    let c' (l : K × L) (i : K) : ℕ := (if i = l.1 then 1 else 0) + c l.2 i
+    refine ⟨I × X, K × L, inferInstance, inferInstance, comp f g, product p q, c',
+      ?_, ?_, ?_, ?_⟩
+    · rw [Fintype.card_prod, hL, pow_succ']
+    · simpa only [pow_succ'] using
+        (sensitivity_comp f g).trans (Nat.mul_le_mul_left (sensitivity f) hg)
+    · intro l i
+      have hi := hc l.2 i
+      dsimp [c']
+      split_ifs <;> omega
+    · rintro ⟨k,l⟩
+      have hprod : (∏ i : K, (p.block i).card ^ (if i = k then 1 else 0 : ℕ)) =
+          (p.block k).card := by
+        rw [Finset.prod_eq_single k]
+        · simp
+        · intro b _ hb
+          simp [hb]
+        · simp
+      change (p.block k ×ˢ q.block l).card = _
+      simp only [Finset.card_product, hq, c', pow_add, Finset.prod_mul_distrib, hprod]
+
+theorem histogram_bound {K L : Type} [Fintype K] [Fintype L] (t M : ℕ)
+    (c : L → K → ℕ) (hc : ∀ l i, c l i ≤ t)
+    (hf : ∀ d : K → Fin (t+1),
+      (Finset.univ.filter fun l => ∀ i, c l i = (d i : ℕ)).card ≤ M) :
+    Fintype.card L ≤ (t+1)^(Fintype.card K)*M := by
+  classical
+  let F (d : K → Fin (t+1)) := Finset.univ.filter fun l => ∀ i, c l i = (d i : ℕ)
+  have hsub : (Finset.univ : Finset L) ⊆ Finset.univ.biUnion F := by
+    intro l hl
+    let d (i : K) : Fin (t+1) := ⟨c l i, Nat.lt_succ_of_le (hc l i)⟩
+    exact Finset.mem_biUnion.mpr ⟨d, Finset.mem_univ _, Finset.mem_filter.mpr ⟨hl,fun _ => rfl⟩⟩
+  calc
+    Fintype.card L = (Finset.univ : Finset L).card := Finset.card_univ.symm
+    _ ≤ (Finset.univ.biUnion F).card := Finset.card_le_card hsub
+    _ ≤ ∑ d, (F d).card := Finset.card_biUnion_le
+    _ ≤ ∑ _d : K → Fin (t+1), M := Finset.sum_le_sum fun d _ => hf d
+    _ = _ := by simp
+
+noncomputable def extend {X I : Type} (e : X ↪ I) (z : X → Bool) (i : I) : Bool :=
+  if h : ∃ a, e a = i then z h.choose else false
+
+@[simp] theorem extend_apply {X I : Type} (e : X ↪ I) (z : X → Bool) (a : X) :
+    extend e z (e a) = z a := by
+  classical
+  unfold extend
+  split
+  next h => rw [e.injective h.choose_spec]
+  next h => exact (h ⟨a,rfl⟩).elim
+
+theorem extend_flip {X I : Type} (e : X ↪ I) (z : X → Bool) (a : X) :
+    extend e (flip z {a}) = flip (extend e z) {e a} := by
+  classical
+  funext i
+  by_cases h : ∃ b, e b = i
+  · obtain ⟨b,rfl⟩ := h
+    by_cases hb : b = a
+    · subst b
+      simp [flip]
+    · have hn : e b ≠ e a := fun he => hb (e.injective he)
+      simp [flip,hb,hn]
+  · have hn : i ≠ e a := fun he => h ⟨a,he.symm⟩
+    simp [extend,flip,h,hn]
+
+theorem extend_bits {X I : Type} (e : X ↪ I) (S : Finset X) :
+    extend e (bits S) = bits (S.map e) := by
+  classical
+  funext i
+  by_cases h : ∃ a, e a = i
+  · obtain ⟨a,rfl⟩ := h
+    rw [extend_apply]
+    by_cases ha : a ∈ S <;> simp [bits,ha]
+  · have hn : i ∉ S.map e := by
+      intro hi
+      obtain ⟨a,_,he⟩ := Finset.mem_map.mp hi
+      exact h ⟨a,he⟩
+    simp [extend,h,bits,hn]
+
+noncomputable def pull {X I : Type} (e : X ↪ I) (f : (I → Bool) → Bool)
+    (z : X → Bool) := f (extend e z)
+
+theorem sensitivity_pull {X I : Type} [Fintype X] [Fintype I]
+    (e : X ↪ I) (f : (I → Bool) → Bool) : sensitivity (pull e f) ≤ sensitivity f := by
+  classical
+  apply Finset.sup_le
+  intro z _
+  have hs : (dirs (pull e f) z).map e ⊆ dirs f (extend e z) := by
+    intro i hi
+    obtain ⟨a,ha,rfl⟩ := Finset.mem_map.mp hi
+    have hh := (Finset.mem_filter.mp ha).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa only [pull,extend_flip] using hh⟩
+  change (dirs (pull e f) z).card ≤ _
+  exact (by simpa only [Finset.card_map] using Finset.card_le_card hs :
+    (dirs (pull e f) z).card ≤ (dirs f (extend e z)).card) |>.trans (dirs_le f _)
+
+theorem row_pull {X I : Type} (e : X ↪ I) (f : (I → Bool) → Bool)
+    (A : Finset X) (ha : Row f (A.map e)) : Row (pull e f) A := by
+  classical
+  refine ⟨?_, ?_⟩
+  · obtain ⟨_, hi⟩ := ha.1
+    obtain ⟨a, ha', _⟩ := Finset.mem_map.mp hi
+    exact ⟨a,ha'⟩
+  intro S h
+  have hs : S.map e ⊆ A.map e := by
+    intro i hi
+    obtain ⟨a,ha',rfl⟩ := Finset.mem_map.mp hi
+    exact Finset.mem_map.mpr ⟨a,h ha',rfl⟩
+  unfold pull
+  rw [extend_bits, ha.2 _ hs]
+  by_cases he : S = A
+  · subst S
+    simp
+  · have hn : S.map e ≠ A.map e := by
+      intro h'
+      apply he
+      ext a
+      simpa using Finset.ext_iff.mp h' (e a)
+    simp [he,hn]
+
+def line (m r : ℕ) (k : Fin m) : Finset (Fin m × Fin r) :=
+  {k} ×ˢ Finset.univ
+
+theorem rectangle {I L : Type} [Fintype I] {f : (I → Bool) → Bool}
+    (p : Packing I L f) (A : Finset L) (r : ℕ) (hr : ∀ l ∈ A, (p.block l).card = r) :
+    ∃ g : (Fin A.card × Fin r → Bool) → Bool,
+      sensitivity g ≤ sensitivity f ∧ ∀ k, Row g (line A.card r k) := by
+  classical
+  let a : Fin A.card ≃ ↥A := Fintype.equivOfCardEq (by simp)
+  let b (k : Fin A.card) : Fin r ≃ ↥(p.block (a k).val) :=
+    Fintype.equivOfCardEq (by simp [hr _ (a k).property])
+  let e : (Fin A.card × Fin r) ↪ I := ⟨fun z => (b z.1 z.2).val, by
+    rintro ⟨k,j⟩ ⟨l,d⟩ h
+    change (b k j).val = (b l d).val at h
+    by_cases hk : k = l
+    · subst l
+      exact Prod.ext rfl ((b k).injective (Subtype.ext h))
+    · have hl : (a k).val ≠ (a l).val := fun he => hk (a.injective (Subtype.ext he))
+      exact (Finset.disjoint_left.mp (p.sep _ _ hl) (b k j).property
+        (h.symm ▸ (b l d).property)).elim⟩
+  refine ⟨pull e f, sensitivity_pull e f, fun k => row_pull e f _ ?_⟩
+  have he : (line A.card r k).map e = p.block (a k).val := by
+    ext i
+    constructor
+    · intro hi
+      obtain ⟨⟨l,j⟩,hl,rfl⟩ := Finset.mem_map.mp hi
+      have hl' : l = k := Finset.mem_singleton.mp (Finset.mem_product.mp hl).1
+      subst l
+      exact (b k j).property
+    · intro hi
+      let v : ↥(p.block (a k).val) := ⟨i,hi⟩
+      apply Finset.mem_map.mpr
+      refine ⟨(k,(b k).symm v), by simp [line], ?_⟩
+      change ((b k) ((b k).symm v)).val = i
+      rw [Equiv.apply_symm_apply]
+  rw [he]
+  exact p.row _
+
+theorem row_size {I : Type} [Fintype I] {f : (I → Bool) → Bool}
+    {B : Finset I} (h : Row f B) : B.card ≤ sensitivity f := by
+  classical
+  have hb : f (bits B) = true := by simpa using h.2 B (Finset.Subset.refl _)
+  have hs : B ⊆ dirs f (bits B) := by
+    intro i hi
+    have hflip : flip (bits B) {i} = bits (B.erase i) := by
+      funext j
+      by_cases hj : j = i
+      · subst j
+        simp [flip,bits,hi]
+      · simp [flip,bits,hj]
+    have hn : B.erase i ≠ B := by
+      intro he
+      have hm : i ∈ B.erase i := he.symm ▸ hi
+      simpa using hm
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+      rw [hflip,hb,h.2 _ (Finset.erase_subset _ _)]
+      simp [hn]⟩
+  exact (Finset.card_le_card hs).trans (dirs_le _ _)
+
+theorem amplify {I K : Type} [Fintype I] [Fintype K] [Nonempty K]
+    {f : (I → Bool) → Bool} (p : Packing I K f) (t : ℕ) :
+    ∃ (m r : ℕ) (g : (Fin m × Fin r → Bool) → Bool),
+      Fintype.card K ^ t ≤ (t+1)^(Fintype.card K)*m ∧
+      sensitivity g ≤ sensitivity f ^ t ∧ r ≤ sensitivity g ∧
+      ∀ k, Row g (line m r k) := by
+  classical
+  obtain ⟨X,L,iX,iL,g,q,c,hL,hg,hc,hq⟩ := power p t
+  letI : Fintype X := iX
+  letI : Fintype L := iL
+  let F (d : K → Fin (t+1)) := Finset.univ.filter fun l => ∀ i, c l i = (d i : ℕ)
+  obtain ⟨d, _, hd⟩ := Finset.univ.exists_max_image (fun d => (F d).card)
+    Finset.univ_nonempty
+  have hle := histogram_bound t (F d).card c hc (fun d' => hd d' (Finset.mem_univ _))
+  rw [hL] at hle
+  let r := ∏ i, (p.block i).card ^ (d i : ℕ)
+  have hr (l : L) (hl : l ∈ F d) : (q.block l).card = r := by
+    have he := (Finset.mem_filter.mp hl).2
+    rw [hq]
+    exact Finset.prod_congr rfl fun i _ => by rw [he i]
+  obtain ⟨G,hG,hrow⟩ := rectangle q (F d) r hr
+  have hp : 0 < Fintype.card K ^ t := pow_pos Fintype.card_pos _
+  have hm : 0 < (F d).card := by
+    by_contra! h
+    have hh : (F d).card = 0 := by omega
+    rw [hh,Nat.mul_zero] at hle
+    omega
+  refine ⟨(F d).card,r,G,hle,hG.trans hg,?_,hrow⟩
+  simpa [line, Finset.card_product] using row_size (hrow ⟨0,hm⟩)
+
+end Rect
+```

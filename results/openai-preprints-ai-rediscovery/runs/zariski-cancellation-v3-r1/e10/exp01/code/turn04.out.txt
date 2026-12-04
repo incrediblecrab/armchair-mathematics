@@ -1,0 +1,31 @@
+Submitted.lean:584:4: error: Type mismatch: After simplification, term
+  Continuous.add hp hq
+ has type
+  @Continuous (I → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => (eval x) p) + fun x => (eval x) q)
+but is expected to have type
+  @Continuous (I → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun x =>
+    (eval x) p + (eval x) q
+Submitted.lean:586:4: error: Type mismatch: After simplification, term
+  Continuous.mul hp (continuous_apply i)
+ has type
+  @Continuous (I → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => (eval x) p) * fun p => p i)
+but is expected to have type
+  @Continuous (I → ℂ) ℂ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun x =>
+    (eval x) p * x i
+Submitted.lean:606:41: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+c : ℂ
+ec : Polynomial A →ₐ[ℂ] A := Polynomial.eval₂AlgHom (AlgHom.id ℂ A) ((algebraMap ℂ A) c) ⋯
+ecC : ∀ (a : A), ec (Polynomial.C a) = a
+ecX : ec Polynomial.X = (algebraMap ℂ A) c
+K : Polynomial A →ₐ[ℂ] Polynomial A := Polynomial.CAlgHom.comp ec
+hKX : K Polynomial.X = (algebraMap ℂ (Polynomial A)) c
+F : MvPolynomial (Fin (n + 1)) ℂ →ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ := ((↑e).comp K).comp ↑e.symm
+⊢ (algebraMap ℂ (MvPolynomial (Fin (n + 1)) ℂ)) c = C c
+[exit 1]

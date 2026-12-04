@@ -1,0 +1,76 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:991:42: error: unsolved goals
+E : Type
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+S : Set E
+hS : IsCompact S
+x v : E
+hx : x ∈ S
+hv0 : v ≠ 0
+hv : ∀ᶠ (t : ℝ) in 𝓝 0, x + t • v ∈ S
+f : ℝ → E := fun t => x + t • v
+hf : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f
+m : E
+left✝ : m ∈ S
+hm : IsMaxOn (fun a => ‖a‖) S m
+L : ℝ := (‖m‖ + ‖x‖) / ‖v‖
+hL : ∀ (t : ℝ), f t ∈ S → t ∈ Icc (-L) L
+T : Set ℝ := Icc (-L) L ∩ f ⁻¹' S
+hT : IsCompact T
+memT : ∀ (t : ℝ), t ∈ T ↔ f t ∈ S
+hn : T.Nonempty
+l : ℝ
+hl : l ∈ T
+hmin : IsMinOn id T l
+u : ℝ
+hu : u ∈ T
+hmax : IsMaxOn id T u
+lo : ∀ (t : ℝ), f t ∈ S → l ≤ t
+hi : ∀ (t : ℝ), f t ∈ S → t ≤ u
+hl0 : l < 0
+hu0 : 0 < u
+hd : 0 < u - l
+a : ℝ := -l / (u - l)
+b : ℝ := u / (u - l)
+hab : a + b = 1
+hz : a * u + b * l = 0
+t : ℝ
+ht : 0 < t
+hbad : f l + t • -v ∈ S
+⊢ x + (l + -t) • v = x + (l • v + -(t • v))
+Submitted.lean:992:20: warning: This simp argument is unused:
+  sub_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, smul_neg, sub_eq_add_neg, add_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1003:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:1002:4: error: Alternative `ind` has not been provided
+[exit 1]

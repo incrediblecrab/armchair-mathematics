@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Prove P by reducing to witnesses whose disjoint minimal sensitive blocks all have exactly the same size. Even a bound of the form m ≤ C·s²·(1+log r)^a for common block size r would suffice.",
+    "why": "Normalize a putative witness to f(0)=0 with m>s² disjoint minimal blocks B₁,…,Bₘ. In the t-fold self-composition on disjoint inputs, every word (i₁,…,iₜ) gives a minimal sensitive block Bᵢ₁×⋯×Bᵢₜ at zero. These mᵗ boxes are disjoint, and sensitivity is at most sᵗ. Words with the same letter counts have the same box size, so some equal-size family contains at least mᵗ/(t+1)ᵐ boxes. Its common size is at most sᵗ: a polylogarithmic loss costs only a polynomial in t, while (m/s²)ᵗ grows exponentially.",
+    "compute": "Formalize the two-level box lemma first: inside a subset of B×D, an inner copy changes output exactly when its entire D-fiber is present. Prove the sensitivity product upper bound separately, then iterate and pigeonhole by letter counts. Fix coordinates outside the selected boxes to zero to obtain a function on a rectangular array.",
+    "progress_signal": "A Lean reduction showing it suffices to handle rectangular arrays where every full row alone accepts and every proper subset of one row rejects. The reduction must preserve minimality, not merely equalize sizes by padding."
+  },
+  {
+    "idea": "Construct a not-P witness by solving for a complete symmetry-invariant truth table with 12 sensitive pairs and five sensitive triples at the same origin.",
+    "why": "Arrange the pairs in three interchangeable packets of four interchangeable pairs; make the five triples interchangeable and allow permutations within each block. A pair packet has 15 possible multisets of block weights. The whole 39-bit cube therefore has only binom(17,3)·binom(8,3)=38,080 vertex orbits. Unlike a feasible radius-limited labeling, a coloring of this quotient defines a total function.",
+    "compute": "Pin the origin and proper subsets of a lone block to 0, and each lone full block to 1. For every orbit, count single-bit moves to each neighboring orbit with multiplicity and constrain the total multiplicity crossing colors to at most four. First contract any orbit edge whose multiplicity exceeds four at either endpoint; then solve the remaining Boolean constraints. If symmetry forces a contradiction, split the five triples into packets of two and three and rerun.",
+    "progress_signal": "A satisfying orbit table gives s≤4 and 17 explicit disjoint sensitive blocks, hence 17>4²; replay the orbit counts in Lean and apply `P_iff_unit_bound`. An equality path between oppositely pinned orbits, or a checked UNSAT certificate, excludes precisely the tested symmetry class."
+  },
+  {
+    "idea": "Test a sufficient spectral inequality for P: can the two-step sensitivity graph certify every disjoint block family of size m?",
+    "why": "Let A be the zero-one adjacency matrix from rejecting to accepting vertices along sensitive single-bit edges, and M=A Aᵀ. A nonnegative vector v of sum one satisfying Mv≥m v certifies m≤s²: sum the inequalities and use that every column sum of M is at most s². This tests a global property of the actual boundary graph without assuming spectral monotonicity under variable identification.",
+    "compute": "Enumerate four-bit functions up to input permutations and input/output negations, compute exact block sensitivity by disjoint-set packing, and test the rational linear feasibility problem only when m=bs>s; a single sensitivity star handles m≤s. For feasible cases, test whether v can be supported just on rejecting neighbors of the chosen block endpoints before allowing arbitrary support. For an unrestricted failure, extract a rational w>0 with Mw<m w.",
+    "progress_signal": "A checked w rules out this stronger proof route by a dot-product contradiction, without claiming not-P. If the test passes, the supports of the exact v certificates distinguish whether endpoint-local charging suffices on the tested functions or a general proof must use more of the cube."
+  }
+]

@@ -1,0 +1,31 @@
+Submitted.lean:133:63: error: unsolved goals
+case refine_2
+I J : Type
+f : (I → Bool) → Bool
+g : (J → Bool) → Bool
+B : Finset I
+D : Finset J
+hB : Row f B
+hD : Row g D
+S : Finset (I × J)
+hS : S ⊆ B ×ˢ D
+R : I → Finset J := fun i => {j ∈ D | (i, j) ∈ S}
+hr : ∀ (i : I), R i ⊆ D
+hx : ∀ (i : I), (fun j => bits S (i, j)) = bits (R i)
+T : Finset I := {i ∈ B | R i = D}
+ht : T ⊆ B
+hv : (fun i => g fun j => bits S (i, j)) = bits T
+he : T = B ↔ S = B ×ˢ D
+⊢ decide (S = B ×ˢ D) = decide (S = B ×ˢ D)
+Submitted.lean:225:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:225:47: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [flip, Finset.mem_singleton, hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

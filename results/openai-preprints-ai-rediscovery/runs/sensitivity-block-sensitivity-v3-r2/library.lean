@@ -67,3 +67,21 @@ theorem independent_certificates_le_sensitivityAt
   refine ⟨flip x S, hs.2, ?_⟩
   change J.card ≤ D.card
   simpa only [Fintype.card_coe] using Fintype.card_le_of_injective F hF
+
+-- from e08/library/l00
+namespace MixedCharge
+
+theorem mixed_dimension (h m D G : ℤ)
+    (hh : 0 ≤ h) (hh2 : h ≤ 2)
+    (hp : 2*m ≤ D+6*h) (hg : h*m ≤ G+3*h)
+    (hc : m*(2*D+G) ≤ 3*m^2 + 8*D + 3*G) : m+2*h ≤ 18 := by
+  by_contra! hbig
+  have hm : 15 ≤ m := by omega
+  have h₁ := mul_nonneg (show 0 ≤ 2*m-8 by omega) (show 0 ≤ D+6*h-2*m by omega)
+  have h₂ := mul_nonneg (show 0 ≤ m-3 by omega) (show 0 ≤ G+3*h-h*m by omega)
+  interval_cases h
+  · nlinarith only [hc, h₁, h₂, mul_pos (show 0 < m by omega) (show 0 < m-16 by omega)]
+  · nlinarith only [hc, h₁, h₂, mul_nonneg (show 0 ≤ m by omega) (show 0 ≤ m-17 by omega)]
+  · nlinarith only [hc, h₁, h₂, sq_nonneg (m-15), hm]
+
+end MixedCharge

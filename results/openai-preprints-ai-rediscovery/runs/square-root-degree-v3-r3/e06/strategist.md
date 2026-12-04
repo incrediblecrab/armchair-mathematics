@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Prove P via fractional covers by monochromatic affine subspaces, charging only coordinate dependencies visible to first and second moments.",
+    "why": "For a cell A=t+V⊥ over F₂, group coordinates by the cosets eᵢ+V. Let c(V) be the size of the zero class plus Σ 2⌊|B|/2⌋ over nonzero classes B. For Z=Σᵢ sign(xᵢ), distinct nonzero classes give orthogonal characters on A, and each odd-sized class contributes at least 1 to Var(Z|A). Thus n−Var(Z|A)≤c(V). For any nonnegative fractional cover of constant multiplicity 1 by monochromatic cells, total variance and Cauchy give L²≤E[c(V)]. An O(d) cover-cost bound would prove P without constructing a decision tree.",
+    "compute": "Enumerate all monochromatic affine cells of the six-bit cubic 0x7ff8eca8eac8e001. Minimize Σ_A w_A Pr(A)c(V_A) subject to Σ_{A∋x}w_A=1 and w_A≥0. Recover rational primal and dual certificates; repeat for its restrictions. The dual gives a precise general target: prove E[h]≤O(d) whenever E[h|A]≤c(V_A) on every monochromatic affine cell.",
+    "progress_signal": "A Lean lemma L²≤cover cost and an exact optimum for the cubic. In particular, the computation decides whether cost ≤3 is possible on the example whose decision-tree charge is 61/16."
+  },
+  {
+    "idea": "Construct a counterexample by substitution with two distinct, exactly preserved dyadic bias types.",
+    "why": "For each output type a, use a gate whose inputs have types p or q and whose output has bias exactly a. Set J_ab to the sum of absolute input derivatives of its response over inputs of type b. Reflecting all leaves of an individual child preserves its bias and reverses its singleton sum, so these absolute gains are simultaneously attainable. With cubic gates, k rounds give gain vector JᵏL₀ and degree at most D·3ᵏ. Thus ρ(J)>√3 refutes P. Unlike common-bias mixing, both biases persist at every depth and no selector is needed.",
+    "compute": "Take distinct p,q in {1/16,…,8/16}. For pentBit, the six-bit cubic, and their restrictions, enumerate placements of p,q and their complements. Compute responses and derivatives exactly; retain rows yielding p or q after optional output complementation. Discard coordinatewise dominated rows for each output type and test every remaining two-row matrix using its quadratic characteristic polynomial. Initialize each type by a monotone binary threshold of the required dyadic bias, giving positive initial singleton sums.",
+    "progress_signal": "Either two explicit gate wirings and an exact spectral-radius witness, or a certified maximum for this finite heterogeneous menu. The former gives a recursive Boolean family directly, with no bias-tracking limit to formalize."
+  },
+  {
+    "idea": "Search for a septic seed by degree-preserving signed trades on actual Boolean tables rather than by relaxing Fourier profiles.",
+    "why": "Start with odd f₀=Maj₇ padded to 16 bits. A product T of at most seven factors of the form (u±v)/2, with u,v coordinate signs or 1, is integer-valued and has degree ≤7. Then H_T(x)=T(x)−T(−x) is odd. For integer coefficients, f=f₀−2Σ_T c_T H_T is Boolean exactly when 0≤f₀(x)Σ_T c_T H_T(x)≤1 on every antipodal pair. These linear constraints allow overlapping trades that are illegal individually.",
+    "compute": "First exhaust single trades with pins and at most one coordinate-pair factor modulo S₇×S₉. Seed a larger integer search with verified neutral moves: pin six majority coordinates to a three-three tie, then use (x₇−x₈)/2 to replace the deciding dictator on that face and its antipode. Add overlapping translates around the resulting tables, take c_T in {−1,0,1}, and maximize 64L over the 32,768 antipodal constraints.",
+    "progress_signal": "Record the exact best single-trade gain and the best feasible table for each enlarged dictionary. A table with 64L≥170 is already a counterexample seed; its degree, oddness, and objective can be checked independently by an integer Walsh transform before formalizing iteration."
+  }
+]

@@ -1,0 +1,111 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:881:23: error: Type mismatch
+  add_le_add_right (isMaxOn_iff.mp hm (f t) ht) ?m.295
+has type
+  ?m.295 + ‖f t‖ ≤ ?m.295 + ‖m‖
+but is expected to have type
+  ‖f t‖ + ‖x‖ ≤ ‖m‖ + ‖x‖
+Submitted.lean:901:22: error: unsolved goals
+E : Type
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+S : Set E
+hS : IsCompact S
+x v : E
+hx : x ∈ S
+hv0 : v ≠ 0
+hv : ∀ᶠ (t : ℝ) in 𝓝 0, x + t • v ∈ S
+f : ℝ → E := fun t => x + t • v
+hf : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f
+m : E
+left✝ : m ∈ S
+hm : IsMaxOn (fun a => ‖a‖) S m
+L : ℝ := (‖m‖ + ‖x‖) / ‖v‖
+hL : ∀ (t : ℝ), f t ∈ S → t ∈ Icc (-L) L
+T : Set ℝ := Icc (-L) L ∩ f ⁻¹' S
+hT : IsCompact T
+memT : ∀ (t : ℝ), t ∈ T ↔ f t ∈ S
+hn : T.Nonempty
+l : ℝ
+hl : l ∈ T
+hmin : IsMinOn id T l
+u : ℝ
+hu : u ∈ T
+hmax : IsMaxOn id T u
+lo : ∀ (t : ℝ), f t ∈ S → l ≤ t
+hi : ∀ (t : ℝ), f t ∈ S → t ≤ u
+hl0 : l < 0
+hu0 : 0 < u
+hd : 0 < u - l
+a : ℝ := -l / (u - l)
+b : ℝ := u / (u - l)
+⊢ -l + u = u - l
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:902:25: error: unsolved goals
+E : Type
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+S : Set E
+hS : IsCompact S
+x v : E
+hx : x ∈ S
+hv0 : v ≠ 0
+hv : ∀ᶠ (t : ℝ) in 𝓝 0, x + t • v ∈ S
+f : ℝ → E := fun t => x + t • v
+hf : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f
+m : E
+left✝ : m ∈ S
+hm : IsMaxOn (fun a => ‖a‖) S m
+L : ℝ := (‖m‖ + ‖x‖) / ‖v‖
+hL : ∀ (t : ℝ), f t ∈ S → t ∈ Icc (-L) L
+T : Set ℝ := Icc (-L) L ∩ f ⁻¹' S
+hT : IsCompact T
+memT : ∀ (t : ℝ), t ∈ T ↔ f t ∈ S
+hn : T.Nonempty
+l : ℝ
+hl : l ∈ T
+hmin : IsMinOn id T l
+u : ℝ
+hu : u ∈ T
+hmax : IsMaxOn id T u
+lo : ∀ (t : ℝ), f t ∈ S → l ≤ t
+hi : ∀ (t : ℝ), f t ∈ S → t ≤ u
+hl0 : l < 0
+hu0 : 0 < u
+hd : 0 < u - l
+a : ℝ := -l / (u - l)
+b : ℝ := u / (u - l)
+hab : a + b = 1
+⊢ l * u * (-1 + 1) = (u - l) * 0
+Submitted.lean:902:66: error: `ring_nf` made no progress on the goal
+[exit 1]

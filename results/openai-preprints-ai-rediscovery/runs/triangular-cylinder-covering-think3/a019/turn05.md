@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit cover was found with \(2\,\texttt{totalArea}<\texttt{minShadowArea}\).
+
+Lean verified `switchPlane_covers_iff`: for a compact polytope and closed polygonal cylinders, any hole contains a witness uniquely determined by at most three planes. Each is either a body wall or a plane where two cylinder-wall violations are equal, with one comparison wall fixed across the test. Thus coverage can be checked at finitely many points without a mesh.
+
+Lean also verified `facetPair_cluster_counterexample`: if \(F(u)=\sum_j|\langle n_j,u\rangle|\) is a shadow-area minorant with two nonparallel normals, it suffices to check \(2\sum_i b_i<F(u)\) at unit directions perpendicular to nonparallel pairs of normals, where \(b_i\) bound the projected cluster areas. `facetPair_projected_facet_balance` gives twice the shadow measure as the sum of the non-edge-on projected facet measures, assuming projected facet intersections are null.
+
+The missing witness must pass **both** the coverage and strict price tests. A concrete next search is the regular tetrahedron with the two opposite-edge axes and both tilt pairs \((1,\pm\tfrac12,0)\), \((1,0,\pm\tfrac12)\) together in the stated slice coordinates. Test rational polygonal bases at the switch-plane points and price each same-axis base union once in its perpendicular plane. The opposite-edge cover alone attains equality.

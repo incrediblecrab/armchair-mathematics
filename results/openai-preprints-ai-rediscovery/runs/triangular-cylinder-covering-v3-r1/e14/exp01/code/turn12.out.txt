@@ -1,0 +1,119 @@
+Submitted.lean:90:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:314:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:402:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:402:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:402:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:409:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:409:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:425:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:425:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:441:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:503:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:503:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:847:51: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 1
+  e ≥ 0
+  e ≥ 2
+  d ≥ 0
+  d + g ≥ 1
+  c ≥ 0
+  c - d - g ≤ -1
+  b ≥ 0
+  a ≥ 0
+  a - 2*b - d - g ≥ -1
+where
+ a := ↑(s.card ^ 2)
+ b := ↑(∑ i, (s.card - (Finset.image (f i) s).card))
+ c := ↑bad.card
+ d := ↑(Finset.image (f i) s).card
+ e := ↑(if ∃ a ∈ s, f i a = f i x then 1 else 0)
+ g := ↑(s.card + 1 - (Finset.image (f i) s).card)
+Submitted.lean:848:6: error: unsolved goals
+case neg
+α : Type u_1
+β : Type u_2
+ι : Type u_3
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq β
+f : ι → α → β
+hpair : ∀ (i j : ι), i ≠ j → Function.Injective fun x => (f i x, f j x)
+x : α
+s : Finset α
+hx : x ∉ s
+ih : 2 * ∑ i, (s.card - (Finset.image (f i) s).card) + s.card ≤ s.card ^ 2
+bad : Finset ι := {i | f i x ∈ Finset.image (f i) s}
+S : α → Finset ι := fun y => {i | f i x = f i y}
+hone : ∀ y ∈ s, (S y).card ≤ 1
+hsub : bad ⊆ s.biUnion S
+hb : bad.card ≤ s.card
+i : ι
+hle : (Finset.image (f i) s).card ≤ s.card
+hi : f i x ∉ Finset.image (f i) s
+⊢ ∀ x_1 ∈ s, ¬f i x_1 = f i x
+Submitted.lean:847:43: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.card_insert_of_notMem hx, Finset.image_insert, Finset.insert_eq_of_mem hi, bad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:849:48: warning: This simp argument is unused:
+  hi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.card_insert_of_notMem hx, Finset.image_insert, Finset.card_insert_of_notMem hi, bad]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

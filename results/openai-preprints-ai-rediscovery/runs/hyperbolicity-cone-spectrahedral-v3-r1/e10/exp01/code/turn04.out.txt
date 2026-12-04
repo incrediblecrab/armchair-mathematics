@@ -1,0 +1,60 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:892:32: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:902:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:892:28: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:892:32: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:902:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:926:13: error: Function expected at
+  transfer 0 1
+but this term has type
+  (0 ≤ 0 → ∀ (w : W), 0 * ∑ r, v w r ^ 2 ≤ 1 * B w) ↔ ∀ (d : D), 0 * q d ≤ 1 * y d
+
+Note: Expected a function because this term is being applied to the argument
+  le_rfl
+Submitted.lean:925:47: error: unsolved goals
+W R D : Type
+inst✝ : Fintype R
+v : W → R → ℝ
+B : W → ℝ
+q y : D → ℝ
+s : ℝ
+hs : 0 ≤ s
+transfer : ∀ (a b : ℝ), (0 ≤ a → ∀ (w : W), a * ∑ r, v w r ^ 2 ≤ b * B w) ↔ ∀ (d : D), a * q d ≤ b * y d
+⊢ (∀ (w : W) (z : R → ℝ), 0 ≤ B w + ∑ r, (2 * z r * v w r + s * z r ^ 2)) ↔
+    (∀ (d : D), 0 ≤ y d) ∧ ∀ (d : D), q d ≤ s * y d
+[exit 1]

@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. Lean verified `GroundedArcSearch.notP_of_grounded_arc`: for a missing arc, if the computed integers satisfy \(h z_j>0\) at every vertex, then inserting the arc and taking \(h z_j\) clones of vertex \(j\) gives every clone the same strictly positive gap \(h^2\). No graph and arc passing this test were found.
+
+Exact integer dual certificates ruled out all 1,161,297 involution-invariant one-vertex attachments across 59 connected 18-vertex seeds. For 12 edits of one seed, they also ruled out **every unrestricted one-vertex attachment**: \(3^{18}\) per edit, or 4,649,045,868 labeled instances. These exclusions cover arbitrary positive clone weights; the certificates were checked in Python, not Lean.
+
+The next search should insert a single old-to-old arc into the 19-vertex attachments, rather than refit weights on the same graphs. A known dual with zero weight at the proposed tail survives insertion: only the tail row can gain a positive entry. This filters candidates before applying the Lean-verified sign test.

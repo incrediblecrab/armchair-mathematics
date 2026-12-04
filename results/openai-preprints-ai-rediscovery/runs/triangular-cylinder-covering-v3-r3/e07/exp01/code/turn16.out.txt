@@ -1,0 +1,32 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:236:26: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:247:34: error: unexpected token '|*'; expected '|' or '|ₘ'
+Submitted.lean:245:59: error: unsolved goals
+case H'
+q r k l x y : ℝ
+hx : x ∈ ridgeMixedSection q r k l
+hy : y ∈ ridgeMixedSection q r k l
+hxy : x ≤ y
+H : |q + k * y| ≤ |q + k * x| + |k|
+⊢ |r + l * x| ≤ |r + l * y| + |l|
+
+q r k l x y : ℝ
+hx : x ∈ ridgeMixedSection q r k l
+hy : y ∈ ridgeMixedSection q r k l
+hxy : x ≤ y
+H : |q + k * y| ≤ |q + k * x| + |k|
+H' : |r + l * x| ≤ |r + l * y| + |l|
+⊢ y - x ≤ 2 ∧ (1 - 2 * |k|) * (y - x) ≤ 1 ∧ (1 - 2 * |l|) * (y - x) ≤ 1
+Submitted.lean:272:58: error: typeclass instance problem is stuck
+  OuterMeasureClass ?m.131 ℝ
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `OuterMeasureClass` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:306:16: error: expected no space before
+[exit 1]

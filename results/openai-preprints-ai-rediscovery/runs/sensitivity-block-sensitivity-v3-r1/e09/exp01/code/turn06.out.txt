@@ -1,0 +1,3266 @@
+Submitted.lean:75:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:131:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:199:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.Lost`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:212:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.singleton_exact`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:229:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.endpoint_capacity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:269:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.Fits`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:274:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.Floor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:278:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.squeeze`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:312:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.shift_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:320:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.some_loss`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:350:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Price`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:351:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.v`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:352:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.cap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:354:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.gc`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:357:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Valid`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:369:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₀`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:370:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₁`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:371:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₂`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:372:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₃`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:373:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₄`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:374:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₅`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:377:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.valid_prices`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:384:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:429:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:388:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.profile_cut`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:429:53: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:429:57: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:596:2: error: The prover found a potentially spurious counterexample:
+- It abstracted the following unsupported expressions as opaque variables:
+  - (List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.1
+  - List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (r &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6)
+  - List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (q &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6)
+  - (List.foldl
+    (fun s j =>
+      (~~~(~~~s.1 &&&
+            (~~~((List.foldl
+                      (fun h j =>
+                        h ^^^
+                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                            BitVec.ofNatClamp 7 (2 ^ j))
+                      (p &&&
+                        List.foldl
+                          (fun w i =>
+                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                            else w)
+                          (0#64) (List.range 64))
+                      (List.range 6) ^^^
+                    List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) >>>
+                      BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                  BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+              ~~~(((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                  BitVec.ofNatClamp 7 (2 ^ j)))),
+        ~~~(~~~s.2.1 &&&
+            ~~~(s.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j))))),
+        ~~~(~~~s.2.2 &&&
+            ~~~(s.2.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j)))))))
+    (0#64, 0#64, 0#64) (List.range 6)).1
+  - (List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2
+  - (List.foldl
+    (fun s j =>
+      (~~~(~~~s.1 &&&
+            (~~~((List.foldl
+                      (fun h j =>
+                        h ^^^
+                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                            BitVec.ofNatClamp 7 (2 ^ j))
+                      (q &&&
+                        List.foldl
+                          (fun w i =>
+                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                            else w)
+                          (0#64) (List.range 64))
+                      (List.range 6) ^^^
+                    List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) >>>
+                      BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                  BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+              ~~~(((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                  BitVec.ofNatClamp 7 (2 ^ j)))),
+        ~~~(~~~s.2.1 &&&
+            ~~~(s.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j))))),
+        ~~~(~~~s.2.2 &&&
+            ~~~(s.2.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j)))))))
+    (0#64, 0#64, 0#64) (List.range 6)).1
+  - List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (p &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6)
+  - (List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                        List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (r &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                      (List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (r &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6)) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (r &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                        (List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (r &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6)) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (r &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            (List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6)) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              (List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (p &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                    List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (q &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (r &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6)) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (r &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            (List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6)) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              (List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (p &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                    List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (q &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (r &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6)) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2
+  - (List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.1
+  - (List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2
+Consider the following assignment:
+(List.foldl
+    (fun s j =>
+      (~~~(~~~s.1 &&&
+            (~~~((List.foldl
+                      (fun h j =>
+                        h ^^^
+                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                            BitVec.ofNatClamp 7 (2 ^ j))
+                      (p &&&
+                        List.foldl
+                          (fun w i =>
+                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                            else w)
+                          (0#64) (List.range 64))
+                      (List.range 6) ^^^
+                    List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) >>>
+                      BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                  BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+              ~~~(((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                  BitVec.ofNatClamp 7 (2 ^ j)))),
+        ~~~(~~~s.2.1 &&&
+            ~~~(s.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j))))),
+        ~~~(~~~s.2.2 &&&
+            ~~~(s.2.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j)))))))
+    (0#64, 0#64, 0#64) (List.range 6)).1 = 18446744073709551615#64
+List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (p &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6) = 18446744073709551615#64
+List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (q &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6) = 18446744073709551615#64
+List.foldl
+  (fun h j => h ^^^ (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<< BitVec.ofNatClamp 7 (2 ^ j))
+  (r &&&
+    List.foldl
+      (fun w i =>
+        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i)) else w)
+      (0#64) (List.range 64))
+  (List.range 6) = 9223372036854775807#64
+(List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.1 = 9223372036854775807#64
+(List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (p &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (p &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2 = 0#64
+(List.foldl
+    (fun s j =>
+      (~~~(~~~s.1 &&&
+            (~~~((List.foldl
+                      (fun h j =>
+                        h ^^^
+                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                            BitVec.ofNatClamp 7 (2 ^ j))
+                      (q &&&
+                        List.foldl
+                          (fun w i =>
+                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                            else w)
+                          (0#64) (List.range 64))
+                      (List.range 6) ^^^
+                    List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) >>>
+                      BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                  BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+              ~~~(((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                  BitVec.ofNatClamp 7 (2 ^ j)))),
+        ~~~(~~~s.2.1 &&&
+            ~~~(s.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j))))),
+        ~~~(~~~s.2.2 &&&
+            ~~~(s.2.1 &&&
+                ~~~(~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) >>>
+                            BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                        BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                    ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                        BitVec.ofNatClamp 7 (2 ^ j)))))))
+    (0#64, 0#64, 0#64) (List.range 6)).1 = 18446744073709551615#64
+(List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.1 = 9223372036854775807#64
+(List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                        (fun h j =>
+                          h ^^^
+                            (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                              BitVec.ofNatClamp 7 (2 ^ j))
+                        (q &&&
+                          List.foldl
+                            (fun w i =>
+                              if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                              else w)
+                            (0#64) (List.range 64))
+                        (List.range 6) ^^^
+                      List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (q &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                        List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2 = 0#64
+(List.foldl
+      (fun s j =>
+        (~~~(~~~s.1 &&&
+              (~~~((List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (p &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (q &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                        List.foldl
+                          (fun h j =>
+                            h ^^^
+                              (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                BitVec.ofNatClamp 7 (2 ^ j))
+                          (r &&&
+                            List.foldl
+                              (fun w i =>
+                                if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                  ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                else w)
+                              (0#64) (List.range 64))
+                          (List.range 6) ^^^
+                      (List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (r &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6)) >>>
+                        BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                    BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                ~~~(((List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (p &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (q &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6) ^^^
+                          List.foldl
+                            (fun h j =>
+                              h ^^^
+                                (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                  BitVec.ofNatClamp 7 (2 ^ j))
+                            (r &&&
+                              List.foldl
+                                (fun w i =>
+                                  if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                    ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                  else w)
+                                (0#64) (List.range 64))
+                            (List.range 6) ^^^
+                        (List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (p &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (q &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            List.foldl
+                              (fun h j =>
+                                h ^^^
+                                  (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                    BitVec.ofNatClamp 7 (2 ^ j))
+                              (r &&&
+                                List.foldl
+                                  (fun w i =>
+                                    if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                      ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                    else w)
+                                  (0#64) (List.range 64))
+                              (List.range 6)) >>>
+                          BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                      BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                    BitVec.ofNatClamp 7 (2 ^ j)))),
+          ~~~(~~~s.2.1 &&&
+              ~~~(s.1 &&&
+                  ~~~(~~~((List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (r &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            (List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6)) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              (List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (p &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                    List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (q &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (r &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6)) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j))))),
+          ~~~(~~~s.2.2 &&&
+              ~~~(s.2.1 &&&
+                  ~~~(~~~((List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (p &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (q &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              List.foldl
+                                (fun h j =>
+                                  h ^^^
+                                    (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                      BitVec.ofNatClamp 7 (2 ^ j))
+                                (r &&&
+                                  List.foldl
+                                    (fun w i =>
+                                      if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                        ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                      else w)
+                                    (0#64) (List.range 64))
+                                (List.range 6) ^^^
+                            (List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6)) >>>
+                              BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                          BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) &&&
+                      ~~~(((List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (p &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (q &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6) ^^^
+                                List.foldl
+                                  (fun h j =>
+                                    h ^^^
+                                      (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                        BitVec.ofNatClamp 7 (2 ^ j))
+                                  (r &&&
+                                    List.foldl
+                                      (fun w i =>
+                                        if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                          ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                        else w)
+                                      (0#64) (List.range 64))
+                                  (List.range 6) ^^^
+                              (List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (p &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                    List.foldl
+                                      (fun h j =>
+                                        h ^^^
+                                          (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                            BitVec.ofNatClamp 7 (2 ^ j))
+                                      (q &&&
+                                        List.foldl
+                                          (fun w i =>
+                                            if List.countP (fun j => i.testBit j) (List.range 6) ≤ 2 then
+                                              ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                            else w)
+                                          (0#64) (List.range 64))
+                                      (List.range 6) ^^^
+                                  List.foldl
+                                    (fun h j =>
+                                      h ^^^
+                                        (h &&& BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                                          BitVec.ofNatClamp 7 (2 ^ j))
+                                    (r &&&
+                                      List.foldl
+                                        (fun w i =>
+                                          if List.countP (fun j => i.testBit j) (List.range 6) ≤ 1 then
+                                            ~~~(~~~w &&& ~~~BitVec.ofNat 64 (1 <<< i))
+                                          else w)
+                                        (0#64) (List.range 64))
+                                    (List.range 6)) >>>
+                                BitVec.ofNatClamp 7 (2 ^ j)) &&&
+                            BitVec.ofNat 64 (18446744073709551615 / (2 ^ 2 ^ j + 1))) <<<
+                          BitVec.ofNatClamp 7 (2 ^ j)))))))
+      (0#64, 0#64, 0#64) (List.range 6)).2.2 = 0#64
+[exit 1]

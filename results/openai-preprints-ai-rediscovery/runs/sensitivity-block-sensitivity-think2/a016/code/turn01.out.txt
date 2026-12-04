@@ -1,0 +1,180 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:200:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.Lost`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:213:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.singleton_exact`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:230:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Loss.endpoint_capacity`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:270:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.Fits`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:275:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.Floor`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:279:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.squeeze`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:313:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.shift_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:321:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Repair.some_loss`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:351:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Price`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:352:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.v`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:353:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.cap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:355:7: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.gc`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:358:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Valid`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:370:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₀`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:371:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₁`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:372:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₂`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:373:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₃`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:374:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₄`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:375:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.p₅`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:378:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.valid_prices`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:385:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.Budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:430:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:389:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.N60Price.profile_cut`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:430:53: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:430:57: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:642:2: error: unsolved goals
+case refine_1
+I : Type
+inst✝¹ : DecidableEq I
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+p : I → ℝ
+w : Bool → ℝ
+i : I
+hp : ∀ (j : I), 0 ≤ p j
+hw : ∀ (b : Bool), 0 < w b
+zero : (f fun x => false) = false
+single : f (flip (fun x => false) {i}) = true
+budget : ∀ (x : I → Bool), ∑ j with f (flip x {j}) ≠ f x, p j * w (x j) ≤ w (f x)
+bits : ∀ (B : Finset I), flip (fun x => false) B = point B
+emptyPoint : point ∅ = fun x => false
+partialCost : ∀ (X D : Finset I), D ⊆ crossings f X → ∑ j ∈ D, p j * w (point X j) ≤ w (f (point X))
+U : Finset I := {j | j ≠ i ∧ 1 < p i + p j}
+inU : ∀ (j : I), j ∈ U ↔ j ≠ i ∧ 1 < p i + p j
+outside : ∀ {X : Finset I}, X ⊆ U → i ∉ X
+sheet : Bool → Finset I → Finset I := fun b X => if b = true then insert i X else X
+aligned : Finset I → Prop := fun X => ∀ (b : Bool), f (point (sheet b X)) = b
+base : aligned ∅
+stay : ∀ X ⊆ U, aligned X → ∀ (b : Bool), ∀ j ∈ U, w b ≤ w (point X j) → f (point (sheet b (toggle X j))) = b
+X : Finset I
+hX : X ⊆ U
+aX : aligned X
+lower : ∀ B ⊆ X, aligned B
+guards : ∀ j ∈ U, j ∉ X → f (point (sheet true (insert j X))) = false
+G : Finset I := U \ X
+Z : Finset I := insert i X
+iz : i ∉ X
+fZ : f (point Z) = true
+mi : i ∈ crossings f Z
+hg : ∀ j ∈ G, j ∉ Z ∧ f (point (insert j Z)) = false
+mg : ∀ {j : I}, j ∈ G → j ∈ crossings f Z
+reverseCost : ∀ j ∈ G, p j * w true ≤ w false
+sub : insert i G ⊆ crossings f Z
+notG : i ∉ G
+cap : p i * w true + ∑ x ∈ G, p x * w (point Z x) ≤ w true
+vi : point Z i = true
+sq : (∑ j ∈ G, p j ^ 2) * w true ≤ ∑ j ∈ G, p j * w (point Z j)
+this : 1 - p i < ∑ j ∈ G, p j ^ 2
+⊢ False
+Submitted.lean:475:60: error: unsolved goals
+case refine_2
+I : Type
+inst✝¹ : DecidableEq I
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+p : I → ℝ
+w : Bool → ℝ
+i : I
+hp : ∀ (j : I), 0 ≤ p j
+hw : ∀ (b : Bool), 0 < w b
+zero : (f fun x => false) = false
+single : f (flip (fun x => false) {i}) = true
+budget : ∀ (x : I → Bool), ∑ j with f (flip x {j}) ≠ f x, p j * w (x j) ≤ w (f x)
+bits : ∀ (B : Finset I), flip (fun x => false) B = point B
+emptyPoint : point ∅ = fun x => false
+partialCost : ∀ (X D : Finset I), D ⊆ crossings f X → ∑ j ∈ D, p j * w (point X j) ≤ w (f (point X))
+U : Finset I := {j | j ≠ i ∧ 1 < p i + p j}
+inU : ∀ (j : I), j ∈ U ↔ j ≠ i ∧ 1 < p i + p j
+outside : ∀ {X : Finset I}, X ⊆ U → i ∉ X
+sheet : Bool → Finset I → Finset I := fun b X => if b = true then insert i X else X
+aligned : Finset I → Prop := fun X => ∀ (b : Bool), f (point (sheet b X)) = b
+base : aligned ∅
+stay : ∀ X ⊆ U, aligned X → ∀ (b : Bool), ∀ j ∈ U, w b ≤ w (point X j) → f (point (sheet b (toggle X j))) = b
+X : Finset I
+hX : X ⊆ U
+aX : aligned X
+lower : ∀ B ⊆ X, aligned B
+guards : ∀ j ∈ U, j ∉ X → f (point (sheet true (insert j X))) = false
+G : Finset I := U \ X
+Z : Finset I := insert i X
+iz : i ∉ X
+fZ : f (point Z) = true
+mi : i ∈ crossings f Z
+hg : ∀ j ∈ G, j ∉ Z ∧ f (point (insert j Z)) = false
+mg : ∀ {j : I}, j ∈ G → j ∈ crossings f Z
+reverseCost : ∀ j ∈ G, p j * w true ≤ w false
+sub : insert i G ⊆ crossings f Z
+notG : i ∉ G
+cap : p i * w true + ∑ x ∈ G, p x * w (point Z x) ≤ w true
+vi : point Z i = true
+sq : (∑ j ∈ G, p j ^ 2) * w true ≤ ∑ j ∈ G, p j * w (point Z j)
+⊢ ∀ (B : Finset I), f (flip (fun x => false) B) = true → i ∈ B ∨ ∃ j ∈ B, j ≠ i ∧ (p i + p j ≤ 1 ∨ j ∈ G)
+Submitted.lean:605:29: warning: This simp argument is unused:
+  aX true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Z, toggle, iz, lo, show f (point (insert i X)) = true from fZ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:642:15: error: unexpected token 'over'; expected command
+[exit 1]

@@ -1,0 +1,14 @@
+Submitted.lean:152:40: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Submitted.lean:184:2: error: Tactic `decide` failed to reduce
+  @decide
+    (∀ (t : Fin 7) (k : Fin 6),
+      mask t ↑k = mask t (↑k + 1) ∨ 6 ≤ (dirs (input (mask t ↑k)) (input (mask t (↑k + 1)))).card)
+    (Nat.decidableForallFin fun t =>
+      ∀ (k : Fin 6), mask t ↑k = mask t (↑k + 1) ∨ 6 ≤ (dirs (input (mask t ↑k)) (input (mask t (↑k + 1)))).card)
+to `true` or `false`.
+
+Reduction got stuck at
+  Nat.ble 6 (dirs (input (mask ⟨0, ⋯⟩ ↑⟨1, ⋯⟩)) (input (mask ⟨0, ⋯⟩ (↑⟨1, ⋯⟩ + 1)))).card
+[exit 1]
