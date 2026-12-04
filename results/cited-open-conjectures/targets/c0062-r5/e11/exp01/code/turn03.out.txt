@@ -1,0 +1,57 @@
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp: In function ‘const Weights& weights(A, int, int)’:
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:98:37: error: reference to ‘ws’ is ambiguous
+   98 |  auto key=make_tuple(a,r,m);auto it=ws.find(key);if(it!=ws.end())return it->second;
+      |                                     ^~
+In file included from /usr/include/c++/15/istream:1111,
+                 from /usr/include/c++/15/iostream:44,
+                 from /home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:8:
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:74:31: note:                 ‘std::map<std::tuple<std::array<int, 4>, int, int>, Weights> ws’
+   74 | map<tuple<A,int,int>,Weights> ws;
+      |                               ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:98:57: error: reference to ‘ws’ is ambiguous
+   98 |  auto key=make_tuple(a,r,m);auto it=ws.find(key);if(it!=ws.end())return it->second;
+      |                                                         ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:74:31: note:                 ‘std::map<std::tuple<std::array<int, 4>, int, int>, Weights> ws’
+   74 | map<tuple<A,int,int>,Weights> ws;
+      |                               ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:119:9: error: reference to ‘ws’ is ambiguous
+  119 |  return ws.emplace(key,move(o)).first->second;
+      |         ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:74:31: note:                 ‘std::map<std::tuple<std::array<int, 4>, int, int>, Weights> ws’
+   74 | map<tuple<A,int,int>,Weights> ws;
+      |                               ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp: In function ‘int main(int, char**)’:
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:159:33: error: reference to ‘ws’ is ambiguous
+  159 |    A a=sources[si];memo.clear();ws.clear();scales.clear();
+      |                                 ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:74:31: note:                 ‘std::map<std::tuple<std::array<int, 4>, int, int>, Weights> ws’
+   74 | map<tuple<A,int,int>,Weights> ws;
+      |                               ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:164:17: error: reference to ‘ws’ is ambiguous
+  164 |    memo.clear();ws.clear();scales.clear();
+      |                 ^~
+/usr/include/c++/15/bits/istream.tcc:1078:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_istream<_CharT, _Traits>& std::ws(basic_istream<_CharT, _Traits>&)’
+ 1078 |     ws(basic_istream<_CharT, _Traits>& __in)
+      |     ^~
+/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp:74:31: note:                 ‘std::map<std::tuple<std::array<int, 4>, int, int>, Weights> ws’
+   74 | map<tuple<A,int,int>,Weights> ws;
+      |                               ^~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 207, in <module>
+    subprocess.run(["g++","-std=c++17","-O2",str(wd/"grid.cpp"),"-lgmpxx","-lgmp","-o",str(wd/"grid")],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O2', '/home/runner/work/_temp/w/tmpyxknw42_/grid.cpp', '-lgmpxx', '-lgmp', '-o', '/home/runner/work/_temp/w/tmpyxknw42_/grid']' returned non-zero exit status 1.
+[exit 1]

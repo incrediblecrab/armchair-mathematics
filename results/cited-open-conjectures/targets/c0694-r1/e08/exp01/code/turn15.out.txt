@@ -1,0 +1,30 @@
+/tmp/tmp59cikg91/switch.cpp: In member function ‘void Run::repair(int)’:
+/tmp/tmp59cikg91/switch.cpp:155:116: warning: format ‘%d’ expects argument of type ‘int’, but argument 6 has type ‘std::__iterator_traits<__gnu_cxx::__normal_iterator<char*, std::vector<char> >, void>::difference_type’ {aka ‘long int’} [-Wformat=]
+  155 |  auto chk=audit(r);printf("root %d actual binary switches %d rank %d span contains target %d; selected alternates %d; faces %d, literal cut defects %d,%td,%d\n",
+      |                                                                                                                   ~^
+      |                                                                                                                    |
+      |                                                                                                                    int
+      |                                                                                                                   %ld
+  156 |  r,n,rank,solved,count(use.begin(),use.end(),1),chk.faces,chk.faces%4!=0,count_if(chk.h.begin(),chk.h.end(),[](int n){return n%3!=0;}),chk.v.weight());
+      |                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                                                     
+      |                       |
+      |                       std::__iterator_traits<__gnu_cxx::__normal_iterator<char*, std::vector<char> >, void>::difference_type {aka long int}
+BRANCH 0
+core stage 0 completed at 10258
+core stage 1 completed at 121
+full four-cycle covers before repair 1, seed centers 14921
+root 0 actual binary switches 5340 rank 5330 span contains target 1; selected alternates 2738; faces 29768, literal cut defects 0,0,0
+root 1 actual binary switches 5340 rank 5330 span contains target 1; selected alternates 2637; faces 29768, literal cut defects 0,0,0
+final root 0 four rows 10920/10920 full layers 10 odd layers 550 uncovered (3,2) rows 44814; residual triples 90352, bad edge/pair cuts 0/0
+final root 1 four rows 10920/10920 full layers 10 odd layers 542 uncovered (3,2) rows 44844; residual triples 90352, bad edge/pair cuts 0/0
+shared rows 2260/2260, actual centers 25873 distinct te 3104760
+BRANCH 1
+core stage 0 completed at 2361
+core stage 1 completed at 85
+full four-cycle covers before repair 1, seed centers 14810
+root 0 actual binary switches 5340 rank 5332 span contains target 1; selected alternates 2646; faces 29432, literal cut defects 0,0,0
+root 1 actual binary switches 5340 rank 5332 span contains target 1; selected alternates 2618; faces 29456, literal cut defects 0,0,0
+final root 0 four rows 10920/10920 full layers 4 odd layers 558 uncovered (3,2) rows 45596; residual triples 90688, bad edge/pair cuts 0/0
+final root 1 four rows 10920/10920 full layers 4 odd layers 574 uncovered (3,2) rows 45538; residual triples 90664, bad edge/pair cuts 0/0
+shared rows 1412/1412, actual centers 25736 distinct te 3088320
+[exit 0]

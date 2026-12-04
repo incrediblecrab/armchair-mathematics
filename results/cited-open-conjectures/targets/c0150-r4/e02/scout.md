@@ -1,0 +1,15 @@
+I know of **no certified counterexample** to Conjecture 2.11. Three lines of prior work give useful candidates, but each preserves less than the full stable principal specialization.
+
+1. **Grafting: search for “pseudosimilar vertices.”** This is the reconstruction-theory term for vertices \(u,v\) in different automorphism orbits with \(H-u\cong H-v\); Harary and Palmer studied vertex similarity in trees. The proposed seed extends directly: chain \(k\ge3\) copies of \(a_i-b_i-c_i\) using \(b_i-x_i-a_{i+1}\). Deleting \(x_1\) or \(x_{k-1}\) leaves a one-block chain and a \((k-1)\)-block chain. Yet only \(x_1\) has a neighbor with two leaf neighbors. Thus \(k=3,4\) give explicit hosts of orders **11 and 15** in the requested range. This certifies the host condition, not equality after grafting.
+
+2. **Spectral lifts: distinguish adjacency mates from Laplacian mates.** Schwenk’s limb replacements and McKay’s *On the spectral characterisation of trees* are classical starting points. An adjacency-cospectral seed pair alone does not justify the lift; check the seed Laplacians. The matrix–forest theorem explains exactly what that check preserves: the coefficient of \(t^c\) in \(\det(tI+L_H)\) sums \(\prod_C |C|\) over spanning forests with \(c\) components. It does **not** give their full component-size distribution. For the lifted trees, the classical characteristic-polynomial/matching-polynomial identity for forests then gives precisely the claimed cancellation of matching terms.
+
+3. **Parity arms: compare with Prouhet constructions for the restricted \(U\)-polynomial.** Aliste-Prieto, de Mier and Zamora constructed nonisomorphic trees agreeing on component-size data through a prescribed number of edge deletions. Their trees are a particularly relevant **alternative test family**. The proposed parity arms do not give that same guarantee: they already differ on a **single-edge cut**. Put \(s=L+\sum_j r_j\). Only the tree containing the all-ones word has an arm of size \(s\), and cutting its hub edge is the unique way to cut off \(s\) vertices. Every other side away from the hub is smaller, and \(n>2s\). Hence the two trees differ by exactly one in the count of cuts of type \((n-s,s)\). This distinguishes their ordinary chromatic symmetric functions, **not necessarily their stable specializations**.
+
+For an exact certificate common to all three searches, Stanley’s spanning-subgraph expansion gives a direct check independent of the rooted recurrence. Let \(N_T(\lambda)\) count edge subsets whose spanning forest has component sizes \(\lambda\). For two \(n\)-vertex trees the cleared difference is
+\[
+\sum_{\lambda\vdash n}(-1)^{n-\ell(\lambda)}
+\bigl(N_T(\lambda)-N_{T'}(\lambda)\bigr)
+\frac{\prod_{j=1}^{n}(1-q^j)}{\prod_{a\in\lambda}(1-q^a)}.
+\]
+Each quotient is an integer polynomial: for every \(d\), at most \(\lfloor n/d\rfloor\) parts are divisible by \(d\). A nonzero modular evaluation therefore rejects a candidate; an identically zero polynomial for an explicitly nonisomorphic pair certifies one. None of the partial equalities above establishes that zero.

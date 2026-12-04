@@ -1,0 +1,1 @@
+{"action":"stop","reason":"The exact checks found no counterexample: every Schur coefficient is nonnegative for every shape of size 10 at every positive integer k, and for every shape of size 14 at k=2,3. Targeted larger cases also showed cancellation without a negative coefficient. The evidence favors Haglund’s conjecture but does not prove it in general.","hypothesis":null}

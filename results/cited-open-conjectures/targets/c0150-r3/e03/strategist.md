@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Pair four distinct rooted trees around a central edge in two different ways. Use all rooted trees of order k=8 or k=9, giving candidate pairs on 34 or 38 vertices.",
+    "why": "Write G_i(z)=S_i−F_i(z) and M_ij=L(zG_iG_j). Attaching branches a,b at one endpoint and c,d at the other gives S=M_ab M_cd−L(z²G_aG_bG_cG_d). The second term is unchanged by re-pairing. Thus ab|cd and ac|bd collide exactly when M_ab M_cd=M_ac M_bd. They are nonisomorphic: the unique edge splitting the tree in half recovers the unordered grouping of the four branches.",
+    "compute": "Precompute M for the 115 rooted types at k=8 and the 286 at k=9. For each column pair b,c, group rows a by the projective pair (M_ab:M_ac), checking zero vectors separately by cross multiplication. Screen at q=3, then q=9 modulo 998244353. Even the larger run needs fewer than 12 million row keys.",
+    "progress_signal": "A four-distinct-index minor vanishing at both points warrants exact computation. For this and the other searches, certify a hit with both edge lists, distinct unrooted canonical codes, and the common integer coefficient vector of D_n S, where D_n=∏_{j=1}^n(1−q^j). No surviving minor excludes both stated orders within this construction."
+  },
+  {
+    "idea": "Start with nonisomorphic Laplacian-cospectral trees R,R′. Subdivide every edge once, then attach t new leaves to each subdivision vertex, for t=0,1,2,3.",
+    "why": "These pairs agree on an entire class of terms in the stable specialization. If R has m vertices and h_R(y)=det(yI−L_R)/y, the expanded tree has adjacency characteristic polynomial x^(1+t(m−1))h_R(x²−t): the subdivision incidence matrix gains t on the diagonal of its column Gram matrix. For a tree, the adjacency characteristic polynomial records every matching count. Hence the inclusion–exclusion contributions from all edge subsets that are matchings agree exactly, at every t tested.",
+    "compute": "Enumerate the 32,307 unlabeled cores of orders 11 through 16 and bucket by (m,h_R) over the integers. Expand only nonsingleton buckets. Within each bucket and fixed t, compare the full rooted-DP evaluations at q=3 and q=9 modulo 998244353; the largest expanded tree has 76 vertices.",
+    "progress_signal": "Count the cospectral pairs at each t and how many split under the full specialization. A split must come from edge subsets containing adjacent edges. A pair still tied at both points advances to the integer-polynomial certificate; cospectrality alone is not a hit."
+  },
+  {
+    "idea": "Exchange two moment-matched leaf-count multisets between four short arms and four long arms of one hub. An explicit seed is A=(0,4,7,11), B=(1,2,9,10), adding 7 to every entry. This gives two 113-vertex trees.",
+    "why": "A short arm is hub–parent and a long arm is hub–spacer–parent; each parent carries its assigned leaves. Swapping A and B preserves the degree sequence but not the tree, since the unique center distinguishes the two arm lengths. The seed has equal power sums through degree three. With every leaf count at least 7, a zero-colored parent costs at least 14 in total weight: its own leaves cost at least 7 and each other arm costs at least 1. With all parents positive, the nonleaf vertices cost at least 10. Thus through weight 13 at most three leaves are positive, and their coloring counts are symmetric polynomials of degree at most three in the leaf counts of each arm class. The stable coefficients therefore agree through q^13.",
+    "compute": "Bucket the 1,820 sorted four-tuples from 0 through 12, allowing repetitions, by their first three power sums. For each distinct pair in a bucket, add a common shift from 7 through 10 and retain orders at most 140. Compare the swapped trees at the two modular points. Compute exact coefficients through weight 24 using colors 0 through 24 and truncating by weight.",
+    "progress_signal": "Record the first unequal coefficient beyond the forced prefix, or agreement through weight 24. This measures how much the moment match conceals without mistaking it for equality. Only a pair with identical full cleared numerators is a counterexample."
+  }
+]

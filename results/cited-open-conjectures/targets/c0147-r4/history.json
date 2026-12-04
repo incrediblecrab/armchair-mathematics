@@ -26,5 +26,31 @@
   "reason": "The moment tests leave 274 nonzero triples unresolved: positive moments can coexist with a negative coefficient. At each evaluation point, one orthogonality solve gives every Schur coefficient for a fixed \u03bc and k, so six batches cover all 274 triples.",
   "confirmed": false,
   "sandbox_runs": 6
+ },
+ {
+  "epoch": 5,
+  "action": "team",
+  "reason": "The two stored numerators can settle their pairs for every remaining k without another orthogonality solve. For new cases, a single Gram factorization at each evaluation point yields every shape of a fixed size, making an exhaustive search preferable to guessing another pair.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The evidence favors positivity, but the size-14 search tested only one shape and one degree window. An all-shape scan at k=2,3 would test the unexamined middle coefficients as well as the support boundaries.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The evidence favors the conjecture. The size-14 scan covered every pair but only two values of k; the all-k method covered only two pairs. A single packed interpolation at size 10 can test every dominated pair over the entire range of k.",
+  "confirmed": false,
+  "sandbox_runs": 13
+ },
+ {
+  "epoch": 8,
+  "action": "stop",
+  "reason": "The exact checks found no counterexample: every Schur coefficient is nonnegative for every shape of size 10 at every positive integer k, and for every shape of size 14 at k=2,3. Targeted larger cases also showed cancellation without a negative coefficient. The evidence favors Haglund\u2019s conjecture but does not prove it in general."
  }
 ]

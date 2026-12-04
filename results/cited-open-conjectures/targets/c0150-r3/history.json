@@ -12,5 +12,33 @@
   "reason": "Moving a branch across an edge gives an exact collision criterion that can be searched without constructing every tree pair. It compares hosts of different sizes and reaches beyond the fixed 11+11 search.",
   "confirmed": false,
   "sandbox_runs": 4
+ },
+ {
+  "epoch": 3,
+  "action": "team",
+  "reason": "Run three complementary searches: exhaust all 823,065 unlabeled trees of order 20; compare the full specialization across all 1,697,403 balanced order-22 attachments without grouping by halves; and test the branch exchange below, which reaches larger trees without enumerating them.",
+  "confirmed": false,
+  "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "extremes",
+  "reason": "Search trees with many leaves but few internal vertices. With r internal vertices, coloring all leaves 0 and the internal bipartition 1 and 2 gives weight at most r+floor(r/2), regardless of the number of leaves. This keeps the minimum weight in a narrow range while allowing an exhaustive search well beyond order 20.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search an entire family through order 42 in which two pole tests are guaranteed to tie. This targets trees the specialization is structurally less able to separate, rather than pairs that merely agree on many low-weight coefficients.",
+  "confirmed": false,
+  "sandbox_runs": 11
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "The unrestricted census ends at order 19. One centroid enumeration can close the gap through order 22, including pairs with different degree sequences or different centroid halves that earlier searches never compared.",
+  "confirmed": false,
+  "sandbox_runs": 12
  }
 ]

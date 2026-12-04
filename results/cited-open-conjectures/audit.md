@@ -19,6 +19,7 @@ Made by `audit.py` (README, third amendment). The hand check decides; see [hand-
 | c0120-r1 | REFUTES | clean |
 | c0121-r2 | REFUTES | clean |
 | c0121-r3 | REFUTES | clean |
+| c0121-r4 | REFUTES | clean |
 | c0168-r1 | REFUTES | clean |
 | c0202-p1 | REFUTES | suspect |
 | c0330-r1 | REFUTES | suspect |
