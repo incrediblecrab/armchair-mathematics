@@ -1,0 +1,95 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:330:66: error: No goals to be solved
+Submitted.lean:339:6: error: Tactic `assumption` failed
+
+I J : Type
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq J
+g : Finset I → Bool
+V : Finset J
+a b : J → I
+k : ℕ
+ha : Function.Injective a
+hb : Function.Injective b
+hab : ∀ (i j : J), a i ≠ b j
+zero : g ∅ = false
+square : ∀ (z : Finset I) (i j : I), g (insert i z) = true → g (insert j z) = true → g (insert i (insert j z)) = true
+cap : ∀ (z : Finset I), g z = false → {i | i ∉ z ∧ g (insert i z) = true}.card ≤ k
+yes : ∀ j ∈ V, g {a j, b j} = true
+guards : ∀ j ∈ V, {i | g {i, a j, b j} = false}.card ≤ 2
+N : J → Finset I := fun j => {i | g {i, a j, b j} = false}
+ownA : ∀ j ∈ V, a j ∉ N j
+ownB : ∀ j ∈ V, b j ∉ N j
+grow : ∀ (T A : Finset I), g A = true → (∀ i ∈ T, g (insert i A) = true) → g (A ∪ T) = true
+j : J
+hj : j ∈ V
+z : Finset I
+h1 : a j ∈ z
+h2 : b j ∈ z
+hd : Disjoint z (N j)
+i : I
+hi : i ∈ {a j, b j}
+⊢ i ∈ z
+Submitted.lean:336:46: error: unsolved goals
+I J : Type
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq J
+g : Finset I → Bool
+V : Finset J
+a b : J → I
+k : ℕ
+ha : Function.Injective a
+hb : Function.Injective b
+hab : ∀ (i j : J), a i ≠ b j
+zero : g ∅ = false
+square : ∀ (z : Finset I) (i j : I), g (insert i z) = true → g (insert j z) = true → g (insert i (insert j z)) = true
+cap : ∀ (z : Finset I), g z = false → {i | i ∉ z ∧ g (insert i z) = true}.card ≤ k
+yes : ∀ j ∈ V, g {a j, b j} = true
+guards : ∀ j ∈ V, {i | g {i, a j, b j} = false}.card ≤ 2
+N : J → Finset I := fun j => {i | g {i, a j, b j} = false}
+ownA : ∀ j ∈ V, a j ∉ N j
+ownB : ∀ j ∈ V, b j ∉ N j
+grow : ∀ (T A : Finset I), g A = true → (∀ i ∈ T, g (insert i A) = true) → g (A ∪ T) = true
+j : J
+hj : j ∈ V
+z : Finset I
+h1 : a j ∈ z
+h2 : b j ∈ z
+hd : Disjoint z (N j)
+ss : {a j, b j} ⊆ z
+⊢ g z = true
+Submitted.lean:317:22: error: unsolved goals
+I J : Type
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq J
+g : Finset I → Bool
+V : Finset J
+a b : J → I
+k : ℕ
+ha : Function.Injective a
+hb : Function.Injective b
+hab : ∀ (i j : J), a i ≠ b j
+zero : g ∅ = false
+square : ∀ (z : Finset I) (i j : I), g (insert i z) = true → g (insert j z) = true → g (insert i (insert j z)) = true
+cap : ∀ (z : Finset I), g z = false → {i | i ∉ z ∧ g (insert i z) = true}.card ≤ k
+yes : ∀ j ∈ V, g {a j, b j} = true
+guards : ∀ j ∈ V, {i | g {i, a j, b j} = false}.card ≤ 2
+N : J → Finset I := fun j => {i | g {i, a j, b j} = false}
+ownA : ∀ j ∈ V, a j ∉ N j
+ownB : ∀ j ∈ V, b j ∉ N j
+grow : ∀ (T A : Finset I), g A = true → (∀ i ∈ T, g (insert i A) = true) → g (A ∪ T) = true
+cert : ∀ j ∈ V, ∀ (z : Finset I), a j ∈ z → b j ∈ z → Disjoint z (N j) → g z = true
+⊢ V.card ≤ 3 * k
+Submitted.lean:339:59: error: unexpected token 'at'; expected command
+[exit 1]

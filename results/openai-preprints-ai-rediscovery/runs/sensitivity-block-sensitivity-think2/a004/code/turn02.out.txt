@@ -1,0 +1,40 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:517:4: error: Type mismatch: After simplification, term
+  hgB
+ has type
+  g (bits ∅) = true
+but is expected to have type
+  False
+Submitted.lean:596:44: error: unsolved goals
+C : ℕ
+H :
+  ∀ (I J : Type) [inst : Fintype I] [inst_1 : Fintype J] (g : (I → Bool) → Bool) (A : J → Finset I),
+    (∀ (j : J), (A j).Nonempty) →
+      (∀ (j : J), MinimalRow g (A j)) →
+        (∀ (a b : J), a ≠ b → Disjoint (A a) (A b)) →
+          (∃ k, ∀ (j : J), (A j).card = k) → Fintype.card J ≤ C * sensitivity g ^ 2
+n : ℕ
+f : (Fin n → Bool) → Bool
+x : Fin n → Bool
+a✝¹ : x ∈ Finset.univ
+blocks : Finset (Finset (Fin n))
+a✝ : blocks ∈ Finset.univ
+hv : (∀ A ∈ blocks, ∀ B ∈ blocks, A ≠ B → Disjoint A B) ∧ ∀ B ∈ blocks, B.Nonempty ∧ f (flip x B) ≠ f x
+g : (Fin n → Bool) → Bool := translate f x
+⊢ f (shift x fun x => false) = f x
+Submitted.lean:596:67: warning: This simp argument is unused:
+  shift
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, translate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

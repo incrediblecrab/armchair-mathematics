@@ -1,0 +1,55 @@
+Submitted.lean:703:8: warning: `ext` did not consume the patterns `j`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+Submitted.lean:704:68: error(lean.unknownIdentifier): Unknown identifier `j`
+Submitted.lean:710:8: warning: `ext` did not consume the patterns `j`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+Submitted.lean:711:4: error: Tactic `apply` failed: could not unify the conclusion of `hι`
+  ?a₁ = ?a₂
+with the goal
+  q.coeff = (Polynomial.C (q.coeff 0)).coeff
+
+Note: The full type of `hι` is
+  Function.Injective ⇑ι
+
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+k : Fin (n + 1) → ℕ
+hk : ∀ (j : Fin (n + 1)), 0 < k j
+hstable : ∀ (t : ℂ) (a : A), ∃ b, (aeval fun j => C (t ^ k j) * X j) (e (Polynomial.C a)) = e (Polynomial.C b)
+R : Type := ⋯
+s : R := ⋯
+D : R → R := ⋯
+T : ℂ → R →ₐ[ℂ] R := ⋯
+TX : ∀ (t : ℂ) (j : Fin (n + 1)), (T t) (X j) = C (t ^ k j) * X j
+hbase : ∀ (a : A), D (e (Polynomial.C a)) = 0
+hC : ∀ (c : ℂ), D (C c) = 0
+hadd : ∀ (p q : R), D (p + q) = D p + D q
+hmul : ∀ (p q : R), D (p * q) = D p * q + p * D q
+hDs : D s = 1
+hone : ∑ j, D (X j) * (pderiv j) s = 1
+i : Fin (n + 1)
+hi : (eval 0) (D (X i)) ≠ 0
+hchain : ∀ (t : ℂ) (p : R), D ((T t) p) = D ((T t) s) * (T t) (D p)
+v : R := ⋯
+c : ℂ := ⋯
+hc : c ≠ 0
+hscale : ∀ (t : ℂ), C (t ^ k i) * v = D ((T t) s) * (T t) v
+hTE : ∀ (x : Fin (n + 1) → ℂ) (t : ℂ) (p : R), (eval x) ((T t) p) = (eval fun j => t ^ k j * x j) p
+hval : ∀ (x : Fin (n + 1) → ℂ), (eval x) v ≠ 0 → (eval x) v = c
+hprod : v * (v - C c) = 0
+hv : D (X i) = C c
+p : R := ⋯
+hDp : D p = 1
+q : Polynomial A := ⋯
+hdq : Polynomial.derivative q = 0
+ι : A →+* R := ⋯
+hι : Function.Injective ⇑ι
+hdm : Polynomial.derivative (Polynomial.map ι q) = 0
+hqmap : Polynomial.map ι q = Polynomial.map ι (Polynomial.C (q.coeff 0))
+⊢ q.coeff = (Polynomial.C (q.coeff 0)).coeff
+[exit 1]

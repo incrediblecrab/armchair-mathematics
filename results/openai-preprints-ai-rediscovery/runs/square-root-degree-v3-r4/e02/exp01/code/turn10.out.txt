@@ -1,0 +1,97 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Finset.prod_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] (f g : ι → R) (s : Finset ι) :
+  ∏ i ∈ s, (f i + g i) = ∑ t ∈ s.powerset, (∏ i ∈ t, f i) * ∏ i ∈ s \ t, g i
+Finset.prod_add_one.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {f : ι → R} (s : Finset ι) :
+  ∏ i ∈ s, (f i + 1) = ∑ t ∈ s.powerset, ∏ i ∈ t, f i
+Finset.prod_one_add.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [CommSemiring R] {f : ι → R} (s : Finset ι) :
+  ∏ i ∈ s, (1 + f i) = ∑ t ∈ s.powerset, ∏ i ∈ t, f i
+Finset.prod_ite_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {p : ι → Prop} [DecidablePred p]
+  {f : ι → M₀} {s : Finset ι} : (∏ i ∈ s, if p i then f i else 0) = if ∀ i ∈ s, p i then ∏ i ∈ s, f i else 0
+Finset.prod_eq_zero.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  {i : ι} (hi : i ∈ s) (h : f i = 0) : ∏ j ∈ s, f j = 0
+Finset.mem_powerset.{u_1} {α : Type u_1} {s t : Finset α} : s ∈ t.powerset ↔ s ⊆ t
+Finset.powerset_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.powerset = Finset.univ
+Finset.sum_powerset_insert.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Finset α} {a : α} [AddCommMonoid β]
+  [DecidableEq α] (ha : a ∉ s) (f : Finset α → β) :
+  ∑ t ∈ (insert a s).powerset, f t = ∑ t ∈ s.powerset, f t + ∑ t ∈ s.powerset, f (insert a t)
+Finset.powerset_insert.{u_1} {α : Type u_1} [DecidableEq α] (s : Finset α) (a : α) :
+  (insert a s).powerset = s.powerset ∪ Finset.image (insert a) s.powerset
+Finset.prod_mul_distrib.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] {f g : ι → M} :
+  ∏ x ∈ s, f x * g x = (∏ x ∈ s, f x) * ∏ x ∈ s, g x
+Finset.sum_ite_irrel.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [AddCommMonoid M] (p : Prop) [Decidable p] (s : Finset ι)
+  (f g : ι → M) : (∑ x ∈ s, if p then f x else g x) = if p then ∑ x ∈ s, f x else ∑ x ∈ s, g x
+Finset.sum_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+Finset.sum_biUnion.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] {s : Finset κ} {t : κ → Finset ι} (hs : (↑s).PairwiseDisjoint t) :
+  ∑ x ∈ s.biUnion t, f x = ∑ x ∈ s, ∑ i ∈ t x, f i
+Finset.sum_filter.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [AddCommMonoid M] (p : ι → Prop)
+  [DecidablePred p] (f : ι → M) : ∑ a ∈ s with p a, f a = ∑ a ∈ s, if p a then f a else 0
+Finset.sum_sub_distrib.{u_1, u_5} {ι : Type u_1} {G : Type u_5} {s : Finset ι} [SubtractionCommMonoid G] (f g : ι → G) :
+  ∑ x ∈ s, (f x - g x) = ∑ x ∈ s, f x - ∑ x ∈ s, g x
+Finset.sum_congr.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [AddCommMonoid M] {f g : ι → M}
+  (h : s₁ = s₂) : (∀ x ∈ s₂, f x = g x) → s₁.sum f = s₂.sum g
+Finset.prod_boole.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {p : ι → Prop} [DecidablePred p]
+  {s : Finset ι} : (∏ i ∈ s, if p i then 1 else 0) = if ∀ i ∈ s, p i then 1 else 0
+Fintype.card_pi.{u_4, u_6} {ι : Type u_4} {α : ι → Type u_6} [DecidableEq ι] [Fintype ι] [(i : ι) → Fintype (α i)] :
+  Fintype.card ((i : ι) → α i) = ∏ i, Fintype.card (α i)
+Fintype.card_bool : Fintype.card Bool = 2
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+Finset.card_erase_add_one.{u_1} {α : Type u_1} {s : Finset α} {a : α} [DecidableEq α] :
+  a ∈ s → (s.erase a).card + 1 = s.card
+Finset.sum_erase_add.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι)
+  (f : ι → M) {a : ι} (h : a ∈ s) : ∑ x ∈ s.erase a, f x + f a = ∑ x ∈ s, f x
+Finset.sum_ite.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] {s : Finset ι} {p : ι → Prop}
+  [DecidablePred p] (f g : ι → M) : (∑ x ∈ s, if p x then f x else g x) = ∑ x ∈ s with p x, f x + ∑ x ∈ s with ¬p x, g x
+Finset.strongInductionOn.{u_1, u_3} {α : Type u_1} {p : Finset α → Sort u_3} (s : Finset α) :
+  ((s : Finset α) → ((t : Finset α) → t ⊂ s → p t) → p s) → p s
+Nat.strong_induction_on {motive : ℕ → Prop} (n : ℕ) (ind : ∀ (n : ℕ), (∀ m < n, motive m) → motive n) : motive n
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Finset.ssubset_iff_subset_ne.{u_1} {α : Type u_1} {s t : Finset α} : s ⊂ t ↔ s ⊆ t ∧ s ≠ t
+Submitted.lean:272:7: error(lean.unknownIdentifier): Unknown constant `Finset.sum_intCast`
+Int.cast_sum.{u_4, u_5} {R : Type u_4} {ι : Type u_5} [AddCommGroupWithOne R] (s : Finset ι) (f : ι → ℤ) :
+  ↑(∑ x ∈ s, f x) = ∑ x ∈ s, ↑(f x)
+Finset.prod_insert.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} {a : ι} [CommMonoid M] {f : ι → M}
+  [DecidableEq ι] : a ∉ s → ∏ x ∈ insert a s, f x = f a * ∏ x ∈ s, f x
+Finset.prod_subset.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s₁ s₂ : Finset ι} [CommMonoid M] {f : ι → M} (h : s₁ ⊆ s₂)
+  (hf : ∀ x ∈ s₂, x ∉ s₁ → f x = 1) : ∏ x ∈ s₁, f x = ∏ x ∈ s₂, f x
+Finset.sum_powerset_apply_card.{u_2, u_3} {α : Type u_2} {β : Type u_3} [AddCommMonoid α] (f : ℕ → α) {x : Finset β} :
+  ∑ m ∈ x.powerset, f m.card = ∑ m ∈ Finset.range (x.card + 1), x.card.choose m • f m
+Finset.sum_powerset_neg_one_pow_card.{u_2} {α : Type u_2} [DecidableEq α] {x : Finset α} :
+  ∑ m ∈ x.powerset, (-1) ^ m.card = if x = ∅ then 1 else 0
+Finset.sum_powerset.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid β] (s : Finset α) (f : Finset α → β) :
+  ∑ t ∈ s.powerset, f t = ∑ j ∈ Finset.range (s.card + 1), ∑ t ∈ Finset.powersetCard j s, f t
+Finset.prod_const.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} [CommMonoid M] (b : M) :
+  ∏ _x ∈ s, b = b ^ s.card
+Fintype.prod_bool.{u_1} {α : Type u_1} [CommMonoid α] (f : Bool → α) : ∏ b, f b = f true * f false
+Finset.sum_ite_mem.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s t : Finset ι)
+  (f : ι → M) : (∑ i ∈ s, if i ∈ t then f i else 0) = ∑ i ∈ s ∩ t, f i
+Finset.prod_eq_zero_iff.{u_1, u_4} {ι : Type u_1} {M₀ : Type u_4} [CommMonoidWithZero M₀] {f : ι → M₀} {s : Finset ι}
+  [Nontrivial M₀] [NoZeroDivisors M₀] : ∏ x ∈ s, f x = 0 ↔ ∃ a ∈ s, f a = 0
+Bool.cond_eq_ite.{u_1} {α : Sort u_1} (b : Bool) (t e : α) : (bif b then t else e) = if b = true then t else e
+[exit 1]

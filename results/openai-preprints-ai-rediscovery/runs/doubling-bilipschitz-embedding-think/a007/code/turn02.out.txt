@@ -1,0 +1,285 @@
+Submitted.lean:143:38: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:236:24: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:291:46: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, hpast i j _ hn', flip (hpast j i _ hn'), ht, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:415:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:415:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:478:20: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [netGraphPoint, inner_sub_left, inner_add_left, real_inner_smul_left, hu, hv, hx, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:518:28: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:518:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:521:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:521:38: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:526:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:526:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:514:44: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:530:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:530:4: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:586:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:586:33: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:620:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:620:53: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [vec, Finset.sum_range_succ, s']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:875:6: error: linarith failed to find a contradiction
+case inr.inr.inl
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+bands :
+  ∀ (j : J) (x y : X),
+    |v (axis j) x - v (axis j) y| ≤ lo j / 128 ∨
+      lo j ≤ |v (axis j) x - v (axis j) y| ∧ |v (axis j) x - v (axis j) y| ≤ hi j ∨
+        128 * hi j ≤ |v (axis j) x - v (axis j) y|
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+memA : ∀ (i : I) (j : J), j ∈ A i ↔ axis j = i
+memB : ∀ (c : K) (j : J), j ∈ B c ↔ color j = c
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+j t : J
+hne : j ≠ t
+h : axis j = axis t ∨ color j = color t
+L : lo j / 8 ≤ |d j x - d j y|
+M : lo t / 8 ≤ |d t x - d t y|
+H : 128 * hi j ≤ lo t
+a✝ : |d t x - d t y| < 4 * |d j x - d j y|
+⊢ False
+failed
+Submitted.lean:878:6: error: linarith failed to find a contradiction
+case inr.inr.inr
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+bands :
+  ∀ (j : J) (x y : X),
+    |v (axis j) x - v (axis j) y| ≤ lo j / 128 ∨
+      lo j ≤ |v (axis j) x - v (axis j) y| ∧ |v (axis j) x - v (axis j) y| ≤ hi j ∨
+        128 * hi j ≤ |v (axis j) x - v (axis j) y|
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+memA : ∀ (i : I) (j : J), j ∈ A i ↔ axis j = i
+memB : ∀ (c : K) (j : J), j ∈ B c ↔ color j = c
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+j t : J
+hne : j ≠ t
+h : axis j = axis t ∨ color j = color t
+L : lo j / 8 ≤ |d j x - d j y|
+M : lo t / 8 ≤ |d t x - d t y|
+H : 128 * hi t ≤ lo j
+a✝ : |d j x - d j y| < 4 * |d t x - d t y|
+⊢ False
+failed
+Submitted.lean:918:18: error: linarith failed to find a contradiction
+case left
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+bands :
+  ∀ (j : J) (x y : X),
+    |v (axis j) x - v (axis j) y| ≤ lo j / 128 ∨
+      lo j ≤ |v (axis j) x - v (axis j) y| ∧ |v (axis j) x - v (axis j) y| ≤ hi j ∨
+        128 * hi j ≤ |v (axis j) x - v (axis j) y|
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+memA : ∀ (i : I) (j : J), j ∈ A i ↔ axis j = i
+memB : ∀ (c : K) (j : J), j ∈ B c ↔ color j = c
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+sep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 4 * |w j| ≤ |w t| ∨ 4 * |w t| ≤ |w j|
+row : ∀ (i : I), 9 / 16 * (v i x - v i y) ^ 2 ≤ ∑ j ∈ A i, w j ^ 2 ∧ ∑ j ∈ A i, w j ^ 2 ≤ 5 / 3 * (v i x - v i y) ^ 2
+col : ∀ (c : K), 5 / 12 * ∑ j ∈ B c, w j ^ 2 ≤ (f c x - f c y) ^ 2 ∧ (f c x - f c y) ^ 2 ≤ 5 / 3 * ∑ j ∈ B c, w j ^ 2
+R₁ : 9 / 16 * ∑ i, (v i x - v i y) ^ 2 ≤ ∑ x, ∑ j with axis j = x, w j ^ 2
+R₂ : ∑ x, ∑ j with axis j = x, w j ^ 2 ≤ 5 / 3 * ∑ i, (v i x - v i y) ^ 2
+C₁ : 5 / 12 * ∑ i, ∑ j with color j = i, w j ^ 2 ≤ ∑ i, (f i x - f i y) ^ 2
+C₂ : ∑ i, (f i x - f i y) ^ 2 ≤ 5 / 3 * ∑ i, ∑ j with color j = i, w j ^ 2
+N : 0 ≤ ∑ i, (v i x - v i y) ^ 2
+a✝ : ∑ c, (f c x - f c y) ^ 2 < 1 / 5 * ∑ i, (v i x - v i y) ^ 2
+⊢ False
+failed
+Submitted.lean:918:18: error: linarith failed to find a contradiction
+case right
+X : Type u_1
+I : Type u_2
+J : Type u_3
+K : Type u_4
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Fintype K
+v : I → X → ℝ
+axis : J → I
+color : J → K
+lo hi : J → ℝ
+hpos : ∀ (j : J), 0 < lo j
+hwidth : ∀ (j : J), lo j ≤ hi j
+hcover : ∀ (i : I) (x y : X), v i x ≠ v i y → ∃ j, axis j = i ∧ lo j ≤ |v i x - v i y| ∧ |v i x - v i y| ≤ hi j
+hsep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 128 * hi j ≤ lo t ∨ 128 * hi t ≤ lo j
+bands :
+  ∀ (j : J) (x y : X),
+    |v (axis j) x - v (axis j) y| ≤ lo j / 128 ∨
+      lo j ≤ |v (axis j) x - v (axis j) y| ∧ |v (axis j) x - v (axis j) y| ≤ hi j ∨
+        128 * hi j ≤ |v (axis j) x - v (axis j) y|
+d : J → X → ℝ
+hd :
+  ∀ (j : J) (x y : X),
+    (d j x = d j y ∨ lo j / 8 ≤ |d j x - d j y|) ∧
+      |d j x - d j y| ≤ 3 * hi j ∧
+        |d j x - d j y| ≤ 5 / 4 * |v (axis j) x - v (axis j) y| ∧
+          (lo j ≤ |v (axis j) x - v (axis j) y| →
+            |v (axis j) x - v (axis j) y| ≤ hi j → 3 / 4 * |v (axis j) x - v (axis j) y| ≤ |d j x - d j y|)
+A : I → Finset J := fun i => {j | axis j = i}
+B : K → Finset J := fun c => {j | color j = c}
+memA : ∀ (i : I) (j : J), j ∈ A i ↔ axis j = i
+memB : ∀ (c : K) (j : J), j ∈ B c ↔ color j = c
+f : K → X → ℝ := fun c x => ∑ j ∈ B c, d j x
+x y : X
+w : J → ℝ := fun j => d j x - d j y
+sep : ∀ (j t : J), j ≠ t → axis j = axis t ∨ color j = color t → 4 * |w j| ≤ |w t| ∨ 4 * |w t| ≤ |w j|
+row : ∀ (i : I), 9 / 16 * (v i x - v i y) ^ 2 ≤ ∑ j ∈ A i, w j ^ 2 ∧ ∑ j ∈ A i, w j ^ 2 ≤ 5 / 3 * (v i x - v i y) ^ 2
+col : ∀ (c : K), 5 / 12 * ∑ j ∈ B c, w j ^ 2 ≤ (f c x - f c y) ^ 2 ∧ (f c x - f c y) ^ 2 ≤ 5 / 3 * ∑ j ∈ B c, w j ^ 2
+R₁ : 9 / 16 * ∑ i, (v i x - v i y) ^ 2 ≤ ∑ x, ∑ j with axis j = x, w j ^ 2
+R₂ : ∑ x, ∑ j with axis j = x, w j ^ 2 ≤ 5 / 3 * ∑ i, (v i x - v i y) ^ 2
+C₁ : 5 / 12 * ∑ i, ∑ j with color j = i, w j ^ 2 ≤ ∑ i, (f i x - f i y) ^ 2
+C₂ : ∑ i, (f i x - f i y) ^ 2 ≤ 5 / 3 * ∑ i, ∑ j with color j = i, w j ^ 2
+N : 0 ≤ ∑ i, (v i x - v i y) ^ 2
+a✝ : 3 * ∑ i, (v i x - v i y) ^ 2 < ∑ c, (f c x - f c y) ^ 2
+⊢ False
+failed
+Submitted.lean:916:34: warning: This simp argument is unused:
+  palette_fibers
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [A, B, ← Finset.mul_sum] at R₁ R₂ C₁ C₂
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

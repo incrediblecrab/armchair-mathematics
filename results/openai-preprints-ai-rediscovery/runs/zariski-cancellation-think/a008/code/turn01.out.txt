@@ -1,0 +1,58 @@
+Submitted.lean:598:84: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:598:84: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:687:82: error: unsolved goals
+n : ℕ
+A : Type
+inst✝¹ : CommRing A
+inst✝ : Algebra ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin (n + 1)) ℂ
+k : Fin (n + 1) → ℕ
+hk : ∀ (i : Fin (n + 1)), 0 < k i
+hstable : ∀ (a : A), ∃ b, (aeval fun i => C (2 ^ k i) * X i) (e (Polynomial.C a)) = e (Polynomial.C b)
+R : Type := MvPolynomial (Fin (n + 1)) ℂ
+T : R →ₐ[ℂ] R := aeval fun i => C (2 ^ k i) * X i
+D : R → R := fun p => e (Polynomial.derivative (e.symm p))
+m : R := D (T (e Polynomial.X))
+TC : ∀ (c : ℂ), T (C c) = C c
+TX : ∀ (i : Fin (n + 1)), T (X i) = C (2 ^ k i) * X i
+De : ∀ (p : Polynomial A), D (e p) = e (Polynomial.derivative p)
+Ds : D (e Polynomial.X) = 1
+DC : ∀ (c : ℂ), D (C c) = 0
+Da : ∀ (p q : R), D (p + q) = D p + D q
+Dm : ∀ (p q : R), D (p * q) = D p * q + p * D q
+chain : ∀ (p : Polynomial A), D (T (e p)) = m * T (D (e p))
+hsemi : ∀ (p : R), D (T p) = m * T (D p)
+eigen : ∀ (i : Fin (n + 1)), C (2 ^ k i) * D (X i) = m * T (D (X i))
+hz : ∀ (i : Fin (n + 1)), (eval 0) (D (X i)) = 0
+h : D (e Polynomial.X) = ∑ i, D (X i) * (AlgHom.id ℂ R) ((pderiv i) (e Polynomial.X))
+h' : 1 = ∑ x, constantCoeff (D (X x)) * constantCoeff ((AlgHom.id ℂ R) ((pderiv x) (e Polynomial.X)))
+⊢ False
+Submitted.lean:720:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  ¬Polynomial.eval 0 (F (D (X i))) = 0
+but is expected to have type
+  ¬(F (D (X i))).coeff 0 = 0
+Submitted.lean:737:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HasUniqueDiv A
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:670:38: warning: This simp argument is unused:
+  map_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, Dm, hr, Ds, mul_one, map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:691:23: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ds, map_sum] at h'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

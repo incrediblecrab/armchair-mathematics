@@ -1,0 +1,55 @@
+Submitted.lean:144:33: error: unexpected token ':='; expected '⟩'
+Submitted.lean:136:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+Submitted.lean:134:53: error: unsolved goals
+case neg
+A Z : Type
+F : A → Z → Bool
+r : ℕ
+ih :
+  ∀ (T : Finset A),
+    T.Nonempty → T.card ≤ 2 ^ r → ∃ t ∈ T, ∃ Q, Q.card ≤ r ∧ ∀ u ∈ T, (∀ z ∈ Q, F t z = F u z) → F t = F u
+T : Finset A
+hn : T.card ≤ 2 ^ r * 2
+a : A
+ha : a ∈ T
+v : A
+hv : v ∈ T
+hav : F a ≠ F v
+z : Z
+hz : F a z ≠ F v z
+U : Finset A := {t ∈ T | F t z = F a z}
+V : Finset A := {t ∈ T | F t z ≠ F a z}
+hd : Disjoint U V
+huv : U ∪ V = T
+hs : T.card = U.card + V.card
+he : ¬U.card ≤ V.card
+⊢ ∃ W, W.Nonempty ∧ W.card ≤ 2 ^ r ∧ W ⊆ T ∧ ∀ t ∈ W, ∀ u ∈ T, F t z = F u z → u ∈ W
+Submitted.lean:113:14: error: unsolved goals
+case neg
+A Z : Type
+F : A → Z → Bool
+r : ℕ
+ih :
+  ∀ (T : Finset A),
+    T.Nonempty → T.card ≤ 2 ^ r → ∃ t ∈ T, ∃ Q, Q.card ≤ r ∧ ∀ u ∈ T, (∀ z ∈ Q, F t z = F u z) → F t = F u
+T : Finset A
+hn : T.card ≤ 2 ^ r * 2
+a : A
+ha : a ∈ T
+v : A
+hv : v ∈ T
+hav : F a ≠ F v
+z : Z
+hz : F a z ≠ F v z
+U : Finset A := {t ∈ T | F t z = F a z}
+V : Finset A := {t ∈ T | F t z ≠ F a z}
+hd : Disjoint U V
+huv : U ∪ V = T
+hs : T.card = U.card + V.card
+W : Finset A
+hw : W.Nonempty
+hwcard : W.card ≤ 2 ^ r
+hwsub : W ⊆ T
+hwtest : ∀ t ∈ W, ∀ u ∈ T, F t z = F u z → u ∈ W
+⊢ ∃ t ∈ T, ∃ Q, Q.card ≤ r + 1 ∧ ∀ u ∈ T, (∀ z ∈ Q, F t z = F u z) → F t = F u
+[exit 1]

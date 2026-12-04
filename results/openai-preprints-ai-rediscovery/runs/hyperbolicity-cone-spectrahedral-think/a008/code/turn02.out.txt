@@ -1,0 +1,69 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:289:4: error: unsolved goals
+case mul_X
+ι : Type
+p : MvPolynomial ι ℝ
+e x : ι → ℝ
+hp : IsHyperbolic p e
+m s : ℝ
+z : ℂ
+f : MvPolynomial ι ℝ
+i : ι
+hf :
+  (Polynomial.aeval z)
+      (MvPolynomial.eval₂ Polynomial.C
+        (fun i => Polynomial.C (e i) * Polynomial.X - (Polynomial.C (x i) - Polynomial.C s * Polynomial.C (e i))) f) =
+    (Polynomial.aeval (z + ↑s))
+      (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) f)
+⊢ z *
+            (Polynomial.aeval (z + ↑s))
+              (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) f) *
+          (algebraMap ℝ ℂ) (e i) +
+        (Polynomial.aeval (z + ↑s))
+              (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) f) *
+            (algebraMap ℝ ℂ) (e i) *
+          (algebraMap ℝ ℂ) s -
+      (Polynomial.aeval (z + ↑s))
+          (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.C (e i) * Polynomial.X - Polynomial.C (x i)) f) *
+        (algebraMap ℝ ℂ) (x i) =
+    z * (algebraMap ℝ ℂ) (e i) *
+          (Polynomial.aeval (z + ↑s))
+            (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) f) +
+        ↑s * (algebraMap ℝ ℂ) (e i) *
+          (Polynomial.aeval (z + ↑s))
+            (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) f) -
+      (algebraMap ℝ ℂ) (x i) *
+        (Polynomial.aeval (z + ↑s))
+          (MvPolynomial.eval₂ Polynomial.C (fun i => Polynomial.X * Polynomial.C (e i) - Polynomial.C (x i)) f)
+Submitted.lean:327:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:330:6: error: Type mismatch: After simplification, term
+  Polynomial.mem_roots hn
+ has type
+  Iff (r ∈ (linePolynomial p e x).roots) ((linePolynomial p e x).IsRoot r)
+but is expected to have type
+  Iff (r ∈ (linePolynomial p e x).roots) (Polynomial.eval r (linePolynomial p e x) = 0)
+[exit 1]

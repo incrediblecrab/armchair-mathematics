@@ -1,0 +1,75 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:249:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Cube ι)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:260:2: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : Fintype ι
+x : Cube ι
+H : ∏ i, (1 + sign (x i) * sign (x i)) = ∑ x_1, (∏ x_2 ∈ x_1, sign (x x_2)) * ∏ x_2 ∈ x_1, sign (x x_2)
+h : ∀ (i : ι), 1 + sign (x i) * sign (x i) = if x i = x i then 2 else 0
+⊢ 2 ^ Fintype.card ι = sorry ()
+Submitted.lean:262:2: error: unsolved goals
+case neg
+ι : Type u_1
+inst✝ : Fintype ι
+x y : Cube ι
+H : ∏ i, (1 + sign (x i) * sign (y i)) = ∑ x_1, (∏ x_2 ∈ x_1, sign (x x_2)) * ∏ x ∈ x_1, sign (y x)
+h : ∀ (i : ι), 1 + sign (x i) * sign (y i) = if x i = y i then 2 else 0
+he : ¬x = y
+hn : ¬∀ i ∈ Finset.univ, x i = y i
+⊢ ∃ x_1, ¬x x_1 = y x_1
+Submitted.lean:261:16: warning: This simp argument is unused:
+  Fintype.card_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:264:10: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:280:15: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+f : Cube ι → ℝ
+x : Cube ι
+⊢ f x * ((2 ^ Fintype.card ι)⁻¹ * sorry ()) = f x
+Submitted.lean:283:12: warning: This simp argument is unused:
+  Fintype.card_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

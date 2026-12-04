@@ -1,0 +1,200 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:820:13: error: unsolved goals
+E : Set (ℝ × ℝ × ℝ)
+hE : MeasurableSet E
+B : Set (ℝ × ℝ)
+hB : MeasurableSet B
+p q : ℝ
+W : ℝ → ℝ≥0∞
+hW : Measurable W
+d : ℝ → ℝ × ℝ := fun t => (p * t, q * t)
+f : ℝ → ℝ × ℝ → ℝ≥0∞ := fun t z => E.indicator (fun k => W k.1) (t, z + d t)
+hc : Continuous fun k => (k.1, k.2 + d k.1)
+hf : Measurable (Function.uncurry f)
+section_eq : ∀ (t : ℝ), W t * volume {z | (t, z) ∈ E ∧ (z.1 - p * t, z.2 - q * t) ∈ B} = ∫⁻ (z : ℝ × ℝ) in B, f t z
+z : ℝ × ℝ
+hm : Measurable fun t => (t, z + d t)
+⊢ ∫⁻ (a : ℝ) in (fun t => (t, z + d t)) ⁻¹' E, W a ∂volume =
+    (fun a => ∫⁻ (t : ℝ) in {t | (t, a.1 + p * t, a.2 + q * t) ∈ E}, W t) z
+Submitted.lean:854:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:879:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:881:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:854:53: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:879:46: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:881:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:919:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : ℝ × ℝ), ((fun a => (?m.523, id a)) ⁻¹' C).indicator ?f a ∂?m.511
+in the target expression
+  ∫⁻ (z : ℝ × ℝ), (Prod.mk t ⁻¹' C).indicator (fun x => W t) z = (fun a => W a * volume (Prod.mk a ⁻¹' C)) t
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+B : Fin m → Set (ℝ × ℝ)
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+p q : Fin m → ℝ
+hc : ∀ t ∈ Icc 0 1, ∀ (x y : ℝ), |x| ≤ 1 - t → |y| ≤ t → (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x - p i * t, y - q i * t) ∈ B i
+W : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (1 / max t (1 - t))
+pos : ∀ (t : ℝ), 0 < max t (1 - t)
+hw : Continuous fun t => 1 / max t (1 - t)
+hW : Measurable W
+ν : Measure (ℝ × ℝ × ℝ) := volume.withDensity fun k => W k.1
+C : Set (ℝ × ℝ × ℝ)
+hC : MeasurableSet C
+F : ℝ × ℝ × ℝ → ℝ≥0∞ := C.indicator fun k => W k.1
+hF : Measurable F
+t : ℝ
+⊢ ∫⁻ (z : ℝ × ℝ), (Prod.mk t ⁻¹' C).indicator (fun x => W t) z = (fun a => W a * volume (Prod.mk a ⁻¹' C)) t
+Submitted.lean:937:4: error: Tactic `apply` failed: could not unify the conclusion of `MeasurableSet.inter
+  (MeasurableSet.preimage measurableSet_Icc measurable_fst)`
+  MeasurableSet (Prod.fst ⁻¹' Icc ?m.804 ?m.805 ∩ ?m.798)
+with the goal
+  MeasurableSet E
+
+Note: The full type of `MeasurableSet.inter (MeasurableSet.preimage measurableSet_Icc measurable_fst)` is
+  MeasurableSet ?m.798 → MeasurableSet (Prod.fst ⁻¹' Icc ?m.804 ?m.805 ∩ ?m.798)
+
+m : ℕ
+X Y : Set (ℝ × ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+B : Fin m → Set (ℝ × ℝ)
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+p q : Fin m → ℝ
+hc : ∀ t ∈ Icc 0 1, ∀ (x y : ℝ), |x| ≤ 1 - t → |y| ≤ t → (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x - p i * t, y - q i * t) ∈ B i
+W : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (1 / max t (1 - t))
+pos : ∀ (t : ℝ), 0 < max t (1 - t)
+hw : Continuous fun t => 1 / max t (1 - t)
+hW : Measurable W
+ν : Measure (ℝ × ℝ × ℝ) := volume.withDensity fun k => W k.1
+slice : ∀ (C : Set (ℝ × ℝ × ℝ)), MeasurableSet C → ν C = ∫⁻ (t : ℝ), W t * volume (Prod.mk t ⁻¹' C)
+I : ℝ → Set ℝ := fun r => Icc (-r) r
+width : ∀ (t r : ℝ), r ≤ max t (1 - t) → W t * volume (I r) ≤ 2
+E : Set (ℝ × ℝ × ℝ) := {k | k.1 ∈ Icc 0 1 ∧ |k.2.1| ≤ 1 - k.1 ∧ |k.2.2| ≤ k.1}
+Cx : Set (ℝ × ℝ × ℝ) := {k | (k.1, k.2.1) ∈ X ∧ k.2.2 ∈ I k.1}
+Cy : Set (ℝ × ℝ × ℝ) := {k | k.2.1 ∈ I (1 - k.1) ∧ (k.1, k.2.2) ∈ Y}
+D : Fin m → Set (ℝ × ℝ × ℝ) := fun i => {k | k ∈ E ∧ (k.2.1 - p i * k.1, k.2.2 - q i * k.1) ∈ B i}
+⊢ MeasurableSet E
+Submitted.lean:956:53: error: unsolved goals
+m : ℕ
+X Y : Set (ℝ × ℝ)
+hX : MeasurableSet X
+hY : MeasurableSet Y
+B : Fin m → Set (ℝ × ℝ)
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+p q : Fin m → ℝ
+hc : ∀ t ∈ Icc 0 1, ∀ (x y : ℝ), |x| ≤ 1 - t → |y| ≤ t → (t, x) ∈ X ∨ (t, y) ∈ Y ∨ ∃ i, (x - p i * t, y - q i * t) ∈ B i
+W : ℝ → ℝ≥0∞ := fun t => ENNReal.ofReal (1 / max t (1 - t))
+pos : ∀ (t : ℝ), 0 < max t (1 - t)
+hw : Continuous fun t => 1 / max t (1 - t)
+hW : Measurable W
+ν : Measure (ℝ × ℝ × ℝ) := volume.withDensity fun k => W k.1
+slice : ∀ (C : Set (ℝ × ℝ × ℝ)), MeasurableSet C → ν C = ∫⁻ (t : ℝ), W t * volume (Prod.mk t ⁻¹' C)
+I : ℝ → Set ℝ := fun r => Icc (-r) r
+width : ∀ (t r : ℝ), r ≤ max t (1 - t) → W t * volume (I r) ≤ 2
+E : Set (ℝ × ℝ × ℝ) := {k | k.1 ∈ Icc 0 1 ∧ |k.2.1| ≤ 1 - k.1 ∧ |k.2.2| ≤ k.1}
+Cx : Set (ℝ × ℝ × ℝ) := {k | (k.1, k.2.1) ∈ X ∧ k.2.2 ∈ I k.1}
+Cy : Set (ℝ × ℝ × ℝ) := {k | k.2.1 ∈ I (1 - k.1) ∧ (k.1, k.2.2) ∈ Y}
+D : Fin m → Set (ℝ × ℝ × ℝ) := fun i => {k | k ∈ E ∧ (k.2.1 - p i * k.1, k.2.2 - q i * k.1) ∈ B i}
+hE : MeasurableSet E
+band : ∀ (g r : ℝ × ℝ × ℝ → ℝ), Measurable g → Measurable r → MeasurableSet {k | g k ∈ I (r k)}
+hCx : MeasurableSet Cx
+hCy : MeasurableSet Cy
+hD : ∀ (i : Fin m), MeasurableSet (D i)
+t : ℝ
+ht : t ∈ Icc 0 1
+z : ℝ × ℝ
+⊢ (0 ≤ t ∧ t ≤ 1) ∧ (t ≤ z.1 + 1 ∧ z.1 ≤ 1 - t) ∧ -t ≤ z.2 ∧ z.2 ≤ t ↔ (t - 1, -t) ≤ z ∧ z ≤ (1 - t, t)
+Submitted.lean:981:6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:883:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:958:20: warning: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E, I, abs_le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

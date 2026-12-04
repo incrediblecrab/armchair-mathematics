@@ -1,0 +1,126 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:824:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  s * h + t
+in the target expression
+  (fun x => h / max (t + h * x) (1 - (t + h * x))) s = (fun x => h * W (x * h + t)) s
+
+v : ℝ × ℝ
+B : Set (ℝ × ℝ)
+C : ℝ
+hcap :
+  ∀ (t h : ℝ),
+    (0 ≤ h ∧
+        ∃ x y, |x - h * v.1| ≤ 1 - t + h ∧ |x + h * v.1| ≤ 1 - t - h ∧ |y - h * v.2| ≤ t - h ∧ |y + h * v.2| ≤ t + h) →
+      ∫ (s : ℝ) in -1..1, h / max (t + h * s) (1 - (t + h * s)) ≤ C
+W : ℝ → ℝ := fun t => 1 / max t (1 - t)
+hd : ∀ (t : ℝ), 0 < max t (1 - t)
+hw : Continuous W
+hw₀ : ∀ (t : ℝ), 0 ≤ W t
+b : ℝ × ℝ
+l u : ℝ
+hlu : l ≤ u
+hl : repairSweepHit v b l
+hu : repairSweepHit v b u
+h : ℝ := (u - l) / 2
+t : ℝ := (u + l) / 2
+hh : 0 ≤ h
+hm : t - h = l
+hp : t + h = u
+hf : ∫ (s : ℝ) in -1..1, h / max (t + h * s) (1 - (t + h * s)) ≤ C
+hz : ¬h = 0
+hshift : ∫ (r : ℝ) in -h..h, W (r + t) = ∫ (r : ℝ) in -h + t..h + t, W r
+hscale : ∫ (s : ℝ) in -1..1, W (s * h + t) = h⁻¹ • ∫ (r : ℝ) in -1 * h..1 * h, W (r + t)
+s : ℝ
+a✝ : s ∈ uIcc (-1) 1
+⊢ (fun x => h / max (t + h * x) (1 - (t + h * x))) s = (fun x => h * W (x * h + t)) s
+Submitted.lean:870:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  S
+in the target expression
+  ∫⁻ (a : ℝ) in {t | repairSweepHit v b t}, ENNReal.ofReal (W a) ∂volume ≤ ENNReal.ofReal C
+
+case neg
+v : ℝ × ℝ
+B : Set (ℝ × ℝ)
+C : ℝ
+hcap :
+  ∀ (t h : ℝ),
+    (0 ≤ h ∧
+        ∃ x y, |x - h * v.1| ≤ 1 - t + h ∧ |x + h * v.1| ≤ 1 - t - h ∧ |y - h * v.2| ≤ t - h ∧ |y + h * v.2| ≤ t + h) →
+      ∫ (s : ℝ) in -1..1, h / max (t + h * s) (1 - (t + h * s)) ≤ C
+W : ℝ → ℝ := fun t => 1 / max t (1 - t)
+hd : ∀ (t : ℝ), 0 < max t (1 - t)
+hw : Continuous W
+hw₀ : ∀ (t : ℝ), 0 ≤ W t
+chord : ∀ (b : ℝ × ℝ) (l u : ℝ), l ≤ u → repairSweepHit v b l → repairSweepHit v b u → ∫ (r : ℝ) in l..u, W r ≤ C
+hj : IsClosed {k | repairSweepHit v k.2 k.1}
+htclosed : ∀ (t : ℝ), IsClosed {b | repairSweepHit v b t}
+hbclosed : ∀ (b : ℝ × ℝ), IsClosed {t | repairSweepHit v b t}
+F : ℝ → ℝ × ℝ → ℝ≥0∞ := fun t b => {z | repairSweepHit v z t}.indicator (fun x => ENNReal.ofReal (W t)) b
+hF : Measurable (Function.uncurry F)
+b : ℝ × ℝ
+S : Set ℝ := {t | repairSweepHit v b t}
+hS : ¬S.Nonempty
+⊢ ∫⁻ (a : ℝ) in {t | repairSweepHit v b t}, ENNReal.ofReal (W a) ∂volume ≤ ENNReal.ofReal C
+[exit 1]

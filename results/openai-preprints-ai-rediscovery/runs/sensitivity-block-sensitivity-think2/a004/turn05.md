@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean accepted `UniformRows.P_of_dyadic_polylog_bound` without `sorry`: to obtain `P` with constant **1**, it suffices to find fixed naturals \(C,d\) such that \(m\le C(q+1)^d s(f)^2\) whenever \(m\) pairwise disjoint inclusion-minimal sensitive blocks at zero all have size \(2^q\). No separate axiom audit was run.
+
+The reduction preserves a strict violation under composition. From \(m\) minimal blocks, depth \(t\) gives at least \(m^t/(t+1)^m\) blocks of one common size, with sensitivity at most \(s(f)^t\). Padding makes that size dyadic at a sensitivity cost of at most a factor of three. Further composition then overwhelms any polynomial loss in the logarithm of the block size.
+
+The missing result is the dyadic bound itself. A concrete next target is to split each block into halves and show that the worst ratio \(m/s(f)^2\) increases by at most an additive constant per doubling of block size. That would suffice with \(d=1\). The obstacle is that minimality determines the output on subsets of **one** block, but not after halves of several blocks are filled simultaneously.

@@ -1,0 +1,53 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:649:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {some false, some true}.card
+in the target expression
+  ((A \ D).product {none}).card + (D.product {some false, some true}).card = A.card + D.card
+
+I : Type
+A D : Finset I
+hD : D ⊆ A
+hd : Disjoint ((A \ D).product {none}) (D.product {some false, some true})
+hc : D.card ≤ A.card
+two : {some false, some true}.card = 2
+⊢ ((A \ D).product {none}).card + (D.product {some false, some true}).card = A.card + D.card
+Submitted.lean:646:55: warning: This simp argument is unused:
+  Finset.card_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padded, Finset.card_union_of_disjoint hd, Finset.card_singleton, Nat.mul_one,
+    Finset.card_sdiff_of_subset hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:647:4: warning: This simp argument is unused:
+  Finset.card_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padded, Finset.card_union_of_disjoint hd, Finset.card_product, Nat.mul_one,
+    Finset.card_sdiff_of_subset hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:647:27: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padded, Finset.card_union_of_disjoint hd, Finset.card_product, Finset.card_singleton,
+    Finset.card_sdiff_of_subset hD]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:647:40: warning: This simp argument is unused:
+  Finset.card_sdiff_of_subset hD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [padded, Finset.card_union_of_disjoint hd, Finset.card_product, Finset.card_singleton, Nat.mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

@@ -1,0 +1,104 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:259:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:260:10: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  c - d - e ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑Z
+ b := ↑F.card * ↑(2 ^ (m + 1))
+ c := ↑(T i).card
+ d := ↑m * ↑(m + 1)
+ e := ↑D
+Submitted.lean:255:57: error: unsolved goals
+case neg
+A V : Type
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+S : Finset A
+T : A → Finset V
+m D Z : ℕ
+ht : ∀ i ∈ S, ∀ y ∈ T i, Ind G (Finset.filter (G.Adj y) (T i))
+hD : ∀ i ∈ S, (T i).card ≤ D
+htail : ∀ F ⊆ S, (∀ i ∈ F, ∃ Q ⊆ T i, Ind G Q ∧ m < Q.card) → F.card * 2 ^ (m + 1) ≤ Z
+bad : A → Prop := fun i => m * (m + 1) < (T i).card
+F : Finset A := Finset.filter bad S
+hb : F.card * 2 ^ (m + 1) ≤ Z
+i : A
+hi : i ∈ S
+h : ¬bad i
+⊢ (T i).card ≤ m * (m + 1) + if bad i then D else 0
+Submitted.lean:253:41: error: unsolved goals
+case calc.step
+A V : Type
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+S : Finset A
+T : A → Finset V
+m D Z : ℕ
+ht : ∀ i ∈ S, ∀ y ∈ T i, Ind G (Finset.filter (G.Adj y) (T i))
+hD : ∀ i ∈ S, (T i).card ≤ D
+htail : ∀ F ⊆ S, (∀ i ∈ F, ∃ Q ⊆ T i, Ind G Q ∧ m < Q.card) → F.card * 2 ^ (m + 1) ≤ Z
+bad : A → Prop := fun i => m * (m + 1) < (T i).card
+F : Finset A := Finset.filter bad S
+hb : F.card * 2 ^ (m + 1) ≤ Z
+⊢ ∑ i ∈ S, (m * (m + 1) + if bad i then D else 0) ≤ S.card * (m * (m + 1)) + F.card * D
+Submitted.lean:242:46: error: unsolved goals
+A V : Type
+inst✝¹ : DecidableEq V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+S : Finset A
+T : A → Finset V
+m D Z : ℕ
+ht : ∀ i ∈ S, ∀ y ∈ T i, Ind G (Finset.filter (G.Adj y) (T i))
+hD : ∀ i ∈ S, (T i).card ≤ D
+htail : ∀ F ⊆ S, (∀ i ∈ F, ∃ Q ⊆ T i, Ind G Q ∧ m < Q.card) → F.card * 2 ^ (m + 1) ≤ Z
+bad : A → Prop := fun i => m * (m + 1) < (T i).card
+F : Finset A := Finset.filter bad S
+hb : F.card * 2 ^ (m + 1) ≤ Z
+hsum : ∑ i ∈ S, (T i).card ≤ S.card * (m * (m + 1)) + F.card * D
+⊢ (∑ i ∈ S, (T i).card) * 2 ^ (m + 1) ≤ S.card * (m * (m + 1)) * 2 ^ (m + 1) + D * Z
+Submitted.lean:260:16: error: unexpected token '['; expected command
+[exit 1]

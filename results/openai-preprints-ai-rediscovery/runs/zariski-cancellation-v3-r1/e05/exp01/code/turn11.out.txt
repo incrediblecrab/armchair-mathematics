@@ -1,0 +1,89 @@
+Submitted.lean:681:11: error: unsolved goals
+case none
+ι K : Type
+inst✝⁴ : Field K
+inst✝³ : Fintype K
+inst✝² : DecidableEq K
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+s : MvPolynomial ι K
+E : MvPolynomial (Option ι) K ≃ₐ[K] MvPolynomial (Option ι) K
+hfix : E (X none) = X none
+hmove : E ((rename some) s) = (rename some) s + X none
+c : K
+W : Type := MvPolynomial (Option ι) K
+ins : (ι → K) → Option ι → K := fun x o => o.elim c x
+L : (W →ₐ[K] W) → (ι → K) → ι → K := fun F x i => pull F (ins x) (some i)
+F : W →ₐ[K] W
+hF : F (X none) = X none
+x : ι → K
+⊢ c = ins x none
+Submitted.lean:686:48: error: unsolved goals
+ι K : Type
+inst✝⁴ : Field K
+inst✝³ : Fintype K
+inst✝² : DecidableEq K
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+s : MvPolynomial ι K
+E : MvPolynomial (Option ι) K ≃ₐ[K] MvPolynomial (Option ι) K
+hfix : E (X none) = X none
+hmove : E ((rename some) s) = (rename some) s + X none
+c : K
+W : Type := MvPolynomial (Option ι) K
+ins : (ι → K) → Option ι → K := fun x o => o.elim c x
+L : (W →ₐ[K] W) → (ι → K) → ι → K := fun F x i => pull F (ins x) (some i)
+extend : ∀ (F : W →ₐ[K] W), F (X none) = X none → ∀ (x : ι → K), ins (L F x) = pull F (ins x)
+D : W ≃ₐ[K] W
+hD : D (X none) = X none
+x : ι → K
+i : ι
+⊢ ins x (some i) = x i
+Submitted.lean:707:27: error: unsolved goals
+ι K : Type
+inst✝⁴ : Field K
+inst✝³ : Fintype K
+inst✝² : DecidableEq K
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+s : MvPolynomial ι K
+E : MvPolynomial (Option ι) K ≃ₐ[K] MvPolynomial (Option ι) K
+hfix : E (X none) = X none
+hmove : E ((rename some) s) = (rename some) s + X none
+c : K
+W : Type := MvPolynomial (Option ι) K
+ins : (ι → K) → Option ι → K := fun x o => o.elim c x
+L : (W →ₐ[K] W) → (ι → K) → ι → K := fun F x i => pull F (ins x) (some i)
+extend : ∀ (F : W →ₐ[K] W), F (X none) = X none → ∀ (x : ι → K), ins (L F x) = pull F (ins x)
+inv : ∀ (D : W ≃ₐ[K] W), D (X none) = X none → ∀ (x : ι → K), L (↑D.symm) (L (↑D) x) = x
+hfix' : E.symm (X none) = X none
+b : (ι → K) ≃ (ι → K) := { toFun := L ↑E, invFun := L ↑E.symm, left_inv := ⋯, right_inv := ⋯ }
+ren : ∀ (x : ι → K), (aeval (ins x)) ((rename some) s) = (aeval x) s
+x : ι → K
+⊢ (aeval x) s + ins x none = (aeval x) s + c
+Ideal.isMaximal_comap_of_isIntegral_of_isMaximal': ∀ {R : Type ?u.207} {S : Type ?u.206} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S), f.IsIntegral → ∀ (I : Ideal S) [I.IsMaximal], (Ideal.comap f I).IsMaximal
+Ideal.comap_isMaximal_of_surjective: ∀ {R : Type ?u.256} {S : Type ?u.255} {F : Type ?u.254} [inst : Ring R]
+  [inst_1 : Ring S] [inst_2 : FunLike F R S] [inst_3 : RingHomClass F R S] (f : F),
+  Function.Surjective ⇑f → ∀ {K : Ideal S} [H : K.IsMaximal], (Ideal.comap f K).IsMaximal
+Ideal.IsMaximal.comap_bijective: ∀ {R : Type ?u.314} {S : Type ?u.313} {F : Type ?u.312} [inst : Semiring R]
+  [inst_1 : Semiring S] [inst_2 : FunLike F R S] (f : F) [inst_3 : RingHomClass F R S],
+  Function.Bijective ⇑f → ∀ {K : Ideal S}, K.IsMaximal → (Ideal.comap f K).IsMaximal
+Ideal.comap_isMaximal_of_equiv: ∀ {R : Type ?u.350} {S : Type ?u.349} [inst : Semiring R] [inst_1 : Semiring S]
+  {E : Type ?u.348} [inst_2 : EquivLike E R S] [inst_3 : RingEquivClass E R S] (e : E) {p : Ideal S} [hp : p.IsMaximal],
+  (Ideal.comap e p).IsMaximal
+Polynomial.isMaximal_comap_C_of_isJacobsonRing: ∀ {R : Type ?u.450} [inst : CommRing R] (P : Ideal (Polynomial R))
+  [hP : P.IsMaximal] [IsJacobsonRing R], (Ideal.comap Polynomial.C P).IsMaximal
+Polynomial.isMaximal_comap_C_of_isMaximal: ∀ {R : Type ?u.461} [inst : CommRing R] (P : Ideal (Polynomial R))
+  [hP : P.IsMaximal] [IsJacobsonRing R] [Nontrivial R],
+  (∀ (x : R), Polynomial.C x ∈ P → x = 0) → (Ideal.comap Polynomial.C P).IsMaximal
+Ideal.isMaximal_under_of_isIntegral_of_isMaximal: ∀ {R : Type ?u.545} [inst : CommRing R] {S : Type ?u.544}
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra.IsIntegral R S] (I : Ideal S) [hI : I.IsMaximal],
+  (Ideal.under R I).IsMaximal
+Ideal.isMaximal_comap_of_isIntegral_of_isMaximal: ∀ {R : Type ?u.567} {S : Type ?u.566} [inst : CommRing R]
+  [inst_1 : CommRing S] (f : R →+* S), f.IsIntegral → ∀ (I : Ideal S) [I.IsMaximal], (Ideal.comap f I).IsMaximal
+Ideal.IsMaximal.comap_piEvalRingHom: ∀ {ι : Type ?u.591} {R : ι → Type ?u.590} [inst : (i : ι) → Semiring (R i)] {i : ι}
+  {I : Ideal (R i)}, I.IsMaximal → (Ideal.comap (Pi.evalRingHom R i) I).IsMaximal
+Ideal.IsMaximal.under: ∀ (A : Type ?u.627) [inst : CommRing A] {B : Type ?u.626} [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) [P.IsMaximal], (Ideal.under A P).IsMaximal
+[exit 1]

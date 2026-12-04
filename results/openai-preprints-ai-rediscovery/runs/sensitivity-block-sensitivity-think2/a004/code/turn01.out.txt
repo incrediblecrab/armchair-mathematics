@@ -1,0 +1,63 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:313:9: error: unsolved goals
+case zero
+I J : Type
+f : (I → Bool) → Bool
+A : J → Finset I
+hne : ∀ (j : J), (A j).Nonempty
+hm : ∀ (j : J), MinimalRow f (A j)
+w : Axis J 0
+z : Axis I 0 → Bool
+a✝ : ∀ (i : Axis I 0), z i = true → i ∈ rect A 0 w
+⊢ z () = true ↔ ∀ (i : Unit), z i = true
+Submitted.lean:367:9: error: unsolved goals
+case zero
+I J : Type
+inst✝¹ : Fintype J
+inst✝ : DecidableEq J
+A : J → Finset I
+one : ∀ (a : J), (∏ j, (A j).card ^ if j = a then 1 else 0) = (A a).card
+w : Axis J 0
+⊢ {()}.card = 1
+Submitted.lean:372:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?s ×ˢ ?t).card
+in the target expression
+  ((A w.1).product (rect A t w.2)).card = ∏ j, (A j).card ^ (count t w.2 j + if j = w.1 then 1 else 0)
+
+case succ
+I J : Type
+inst✝¹ : Fintype J
+inst✝ : DecidableEq J
+A : J → Finset I
+one : ∀ (a : J), (∏ j, (A j).card ^ if j = a then 1 else 0) = (A a).card
+t : ℕ
+ih : ∀ (w : Axis J t), (rect A t w).card = ∏ j, (A j).card ^ count t w j
+w : Axis J (t + 1)
+⊢ ((A w.1).product (rect A t w.2)).card = ∏ j, (A j).card ^ (count t w.2 j + if j = w.1 then 1 else 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    w
+  has type
+    Axis J (t + 1)
+  but is expected to have type
+    J × Axis J t
+  in the application
+    w.1
+Submitted.lean:417:24: warning: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

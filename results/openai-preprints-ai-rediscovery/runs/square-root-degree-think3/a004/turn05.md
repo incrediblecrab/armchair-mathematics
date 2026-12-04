@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` is proved. Lean verified `FoldedShell22.four_eight`: for any Boolean table on four heavy and eight light inputs whose supported masks satisfy \(9h+4\ell\le22\), the respective singleton sums \(A,B\) satisfy \(3A+2B\le37/8<\sqrt{22}\). No symmetry assumption is needed. This rules out the proposed profile \((A,B)=(3/4,5/4)\), which would give \(3A+2B=19/4\).
+
+The key verified step is that some pair of heavy inputs can be identified without decreasing the weighted sum. A shell bound on the folded table, together with integrality, then gives \(37/8\). The extension to every heavy/light weight ratio \(r\ge3/2\) timed out while unfolding an empty-mask Fourier coefficient and was not verified.
+
+No violating Boolean table was found. A concrete next search is **three heavy and nine light inputs** under the same cap: require \(3A+2B\ge19/4\) and impose each forbidden Fourier coefficient’s vanishing individually. The four-heavy folding obstruction does not force a nonlosing pair there.

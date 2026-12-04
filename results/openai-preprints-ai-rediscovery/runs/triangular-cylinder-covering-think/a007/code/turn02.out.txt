@@ -1,0 +1,155 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:834:14: warning: `MeasureTheory.measure_diff` has been deprecated: Use `MeasureTheory.measure_sdiff` instead
+
+Hint: Replace the deprecated name:
+  measure_s̲diff
+Submitted.lean:835:36: error: Application type mismatch: The argument
+  mul_nonneg (LT.lt.le Real.pi_pos) (le_max_right ?m.1227 0)
+has type
+  0 ≤ Real.pi * max ?m.1227 0
+of sort `Prop` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  @ENNReal.ofReal_sub (mul_nonneg (LT.lt.le Real.pi_pos) (le_max_right ?m.1227 0))
+Submitted.lean:860:37: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  volume (Prod.mk x ⁻¹' S)
+in the target expression
+  d ≤ (fun a => volume (Prod.mk a ⁻¹' S)) x
+
+case pos
+m : ℕ
+q : ℝ
+hq : 0 ≤ q
+T : Fin m → ℂ × ℂ → ℂ × ℂ
+B : Fin m → Set ℂ
+hT : ∀ (i : Fin m), MeasurePreserving (T i) (volume.prod volume) (volume.prod volume)
+hrad : ∀ (i : Fin m) (z : ℂ × ℂ), ‖(T i z).1‖ ^ 2 + ‖(T i z).2‖ ^ 2 = ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcover : ∀ (z : ℂ × ℂ), ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ≤ q → ∃ i, (T i z).1 ∈ B i
+D : ℝ → Set ℂ := fun t => {x | ‖x‖ ^ 2 ≤ t}
+mD : ∀ (t : ℝ), MeasurableSet (D t)
+disk : ∀ (t : ℝ), volume (D t) = ENNReal.ofReal (Real.pi * max t 0)
+μ : Measure (ℂ × ℂ) := volume.prod volume
+s : ℝ
+hs : 0 ≤ s
+hsq : s < q
+d : ℝ≥0∞ := ENNReal.ofReal (Real.pi * (q - s))
+S : Set (ℂ × ℂ) := {z | s < ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ∧ ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ≤ q}
+mr : Measurable fun z => ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2
+mS : MeasurableSet S
+fiber : ∀ (x : ℂ), volume (Prod.mk x ⁻¹' S) = ENNReal.ofReal (Real.pi * (max (q - ‖x‖ ^ 2) 0 - max (s - ‖x‖ ^ 2) 0))
+upper : ∀ (x : ℂ), volume (Prod.mk x ⁻¹' S) ≤ d
+full : ∀ x ∈ D s, volume (Prod.mk x ⁻¹' S) = d
+ind : ∀ (C : Set ℂ), MeasurableSet C → ∫⁻ (x : ℂ), C.indicator (fun x => d) x = volume C * d
+x : ℂ
+hx : x ∈ D s
+⊢ d ≤ (fun a => volume (Prod.mk a ⁻¹' S)) x
+Submitted.lean:878:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Prod.mk x ⁻¹' cut i
+in the target expression
+  (fun a => volume (Prod.mk a ⁻¹' cut i)) x ≤ 0
+
+case neg
+m : ℕ
+q : ℝ
+hq : 0 ≤ q
+T : Fin m → ℂ × ℂ → ℂ × ℂ
+B : Fin m → Set ℂ
+hT : ∀ (i : Fin m), MeasurePreserving (T i) (volume.prod volume) (volume.prod volume)
+hrad : ∀ (i : Fin m) (z : ℂ × ℂ), ‖(T i z).1‖ ^ 2 + ‖(T i z).2‖ ^ 2 = ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2
+hB : ∀ (i : Fin m), MeasurableSet (B i)
+hcover : ∀ (z : ℂ × ℂ), ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ≤ q → ∃ i, (T i z).1 ∈ B i
+D : ℝ → Set ℂ := fun t => {x | ‖x‖ ^ 2 ≤ t}
+mD : ∀ (t : ℝ), MeasurableSet (D t)
+disk : ∀ (t : ℝ), volume (D t) = ENNReal.ofReal (Real.pi * max t 0)
+μ : Measure (ℂ × ℂ) := volume.prod volume
+s : ℝ
+hs : 0 ≤ s
+hsq : s < q
+d : ℝ≥0∞ := ENNReal.ofReal (Real.pi * (q - s))
+S : Set (ℂ × ℂ) := {z | s < ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ∧ ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2 ≤ q}
+mr : Measurable fun z => ‖z.1‖ ^ 2 + ‖z.2‖ ^ 2
+mS : MeasurableSet S
+fiber : ∀ (x : ℂ), volume (Prod.mk x ⁻¹' S) = ENNReal.ofReal (Real.pi * (max (q - ‖x‖ ^ 2) 0 - max (s - ‖x‖ ^ 2) 0))
+upper : ∀ (x : ℂ), volume (Prod.mk x ⁻¹' S) ≤ d
+full : ∀ x ∈ D s, volume (Prod.mk x ⁻¹' S) = d
+ind : ∀ (C : Set ℂ), MeasurableSet C → ∫⁻ (x : ℂ), C.indicator (fun x => d) x = volume C * d
+lower : volume (D s) * d ≤ μ S
+cut : Fin m → Set (ℂ × ℂ) := fun i => S ∩ Prod.fst ⁻¹' B i
+mc : ∀ (i : Fin m), MeasurableSet (cut i)
+i : Fin m
+x : ℂ
+hx : x ∉ B i
+he : Prod.mk x ⁻¹' cut i = ∅
+⊢ (fun a => volume (Prod.mk a ⁻¹' cut i)) x ≤ 0
+Submitted.lean:906:8: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_right'`
+Submitted.lean:809:26: warning: This simp argument is unused:
+  Real.pi_pos.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ENNReal.toReal_mul, ENNReal.toReal_pow, Real.sq_sqrt ht, Real.sqrt_nonneg, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
