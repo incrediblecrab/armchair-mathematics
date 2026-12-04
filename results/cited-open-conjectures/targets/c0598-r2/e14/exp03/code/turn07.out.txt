@@ -1,0 +1,38 @@
+/tmp/tmpexuso_3o/scan.cc:24:9: error: invalid use of non-static data member ‘Root::pair’
+   24 |  vector<pair<int,int>> three;
+      |         ^~~~
+/tmp/tmpexuso_3o/scan.cc:23:54: note: declared here
+   23 |  int mask,deg[7];V aut;bool unary[128];unsigned char pair[128][128];
+      |                                                      ^~~~
+/tmp/tmpexuso_3o/scan.cc:24:21: error: template argument 1 is invalid
+   24 |  vector<pair<int,int>> three;
+      |                     ^~
+/tmp/tmpexuso_3o/scan.cc:24:21: error: template argument 2 is invalid
+/tmp/tmpexuso_3o/scan.cc: In function ‘void setup()’:
+/tmp/tmpexuso_3o/scan.cc:71:20: error: request for member ‘push_back’ in ‘R.Root::three’, which is of non-class type ‘int’
+   71 |    if(n==3)R.three.push_back({S,b});
+      |                    ^~~~~~~~~
+/tmp/tmpexuso_3o/scan.cc: In function ‘void finish()’:
+/tmp/tmpexuso_3o/scan.cc:196:21: error: ‘begin’ was not declared in this scope; did you mean ‘std::begin’?
+  196 |   for(auto [S,b]:R->three)
+      |                     ^~~~~
+      |                     std::begin
+In file included from /usr/include/c++/15/array:46,
+                 from /tmp/tmpexuso_3o/scan.cc:3:
+/usr/include/c++/15/bits/range_access.h:120:37: note: ‘std::begin’ declared here
+  120 |   template<typename _Tp> const _Tp* begin(const valarray<_Tp>&) noexcept;
+      |                                     ^~~~~
+/tmp/tmpexuso_3o/scan.cc:196:21: error: ‘end’ was not declared in this scope; did you mean ‘std::end’?
+  196 |   for(auto [S,b]:R->three)
+      |                     ^~~~~
+      |                     std::end
+/usr/include/c++/15/bits/range_access.h:122:37: note: ‘std::end’ declared here
+  122 |   template<typename _Tp> const _Tp* end(const valarray<_Tp>&) noexcept;
+      |                                     ^~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 269, in <module>
+    subprocess.run([shutil.which("g++") or "clang++", "-std=c++17", "-O3",
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-O3', '/tmp/tmpexuso_3o/scan.cc', '-o', '/tmp/tmpexuso_3o/scan']' returned non-zero exit status 1.
+[exit 1]

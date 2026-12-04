@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The tilted A5 scan tested evaluation at s>0, not extraction at a fixed separator exponent. A quadrilateral glue realizes that extraction in coefficient-free A7, and all flip powers can be tested using two integer parameters rather than repeated Laurent expansions.",
+  "hypothesis": {
+    "idea": "Some compatible octagon product M of degree at most 8 has a slice that fails after gluing a quadrilateral along a marked edge s and multiplying M by the Dth power of the new flip y'=(1+s)/y. Test every marked-edge placement up to actual polygon symmetry: moving the mark by rescaling can shift the extracted exponent by an amount depending on q.",
+    "why": "If F_q(s) is the original weighted slice, the enlarged seed has entries G_q=[s^K](1+s)^D F_q(s) at y-exponent -D. The binomial weights can truncate the three neighboring profiles differently even when F_q(s)^2≥F_{q-1}(s)F_{q+1}(s) for every positive s. The new flip is compatible with every factor of M, so the product is a single monomial in another seed.",
+    "compute": "Write F_q(s)=s^r Σ_{i=0}^m f_{q,i}s^i using a common exponent window across the row. Set u=K-r and v=D+m-u. Up to the positive common factor D!/(u!v!), G_q equals H_q=Σ_i f_{q,i}(u)_i(v)_{m-i}, with falling factorials. Search u,v≥0, u+v≥m, starting with narrow truncations; recover D=u+v-m and K=r+u. Check gaps as well as negative adjacent determinants, and do not restrict to the 164 exceptional tilted determinants. Deduplicate identical profile triples; for unbounded ranges try nonnegative-coefficient certificates after shifting u,v≥m and handle the strips u<m or v<m separately. Also check separator-direction rows at D=0, since larger D convolves them with a binomial row. Reconstruct any failure independently by Ptolemy and report the labelled seed, factors, powers, fixed exponents, and exact failing entries."
+  }
+}

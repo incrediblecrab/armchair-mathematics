@@ -1,0 +1,82 @@
+/tmp/tmpe98brjon/q.cpp: In function ‘void init()’:
+/tmp/tmpe98brjon/q.cpp:31:21: error: reference to ‘sample’ is ambiguous
+   31 |  copy_n(v.begin(),K,sample);for(int k=0;k<128;k++)pc[k]=__builtin_popcount(k);
+      |                     ^~~~~~
+In file included from /usr/include/c++/15/algorithm:63,
+                 from /usr/include/x86_64-linux-gnu/c++/15/bits/stdc++.h:53,
+                 from /tmp/tmpe98brjon/q.cpp:2:
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+/tmp/tmpe98brjon/q.cpp: In function ‘void rinit()’:
+/tmp/tmpe98brjon/q.cpp:66:8: error: reference to ‘sample’ is ambiguous
+   66 |  int z=sample[k],m=v.get(z);if(cyl[z])found|=m;
+      |        ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+/tmp/tmpe98brjon/q.cpp:66:46: error: ‘m’ was not declared in this scope
+   66 |  int z=sample[k],m=v.get(z);if(cyl[z])found|=m;
+      |                                              ^
+/tmp/tmpe98brjon/q.cpp:67:12: error: ‘m’ was not declared in this scope
+   67 |  for(int a=m;a;a&=a-1)cover[h/64][k][a&-a]|=1ULL<<(h%64);}
+      |            ^
+/tmp/tmpe98brjon/q.cpp: In function ‘int miss(const T&)’:
+/tmp/tmpe98brjon/q.cpp:76:36: error: reference to ‘sample’ is ambiguous
+   76 |  B m[K];for(int k=0;k<K;k++)m[k]=b[sample[k]];
+      |                                    ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+/tmp/tmpe98brjon/q.cpp: In function ‘bool cylinder(const T&)’:
+/tmp/tmpe98brjon/q.cpp:88:67: error: reference to ‘sample’ is ambiguous
+   88 | bool cylinder(const T&b){int h=safe;for(int k=0;k<K&&h;k++)if(cyl[sample[k]])h&=b[sample[k]];
+      |                                                                   ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+/tmp/tmpe98brjon/q.cpp:88:83: error: reference to ‘sample’ is ambiguous
+   88 | bool cylinder(const T&b){int h=safe;for(int k=0;k<K&&h;k++)if(cyl[sample[k]])h&=b[sample[k]];
+      |                                                                                   ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+/tmp/tmpe98brjon/q.cpp: In function ‘int canonical(T&)’:
+/tmp/tmpe98brjon/q.cpp:91:28: error: expected primary-expression before ‘int’
+   91 |  for(int i=0;i<K&&!d;i++)d=int(b[fl[k][sample[i]]])-b[fl[f][sample[i]]];
+      |                            ^~~
+/tmp/tmpe98brjon/q.cpp: In function ‘Sig sig(const T&)’:
+/tmp/tmpe98brjon/q.cpp:95:58: error: expected primary-expression before ‘(’ token
+   95 | Sig sig(const T&b){Sig a{};for(int i=0;i<64;i++)a[i/8]|=U(b[sample[i]])<<(8*(i%8));return a;}
+      |                                                          ^
+/tmp/tmpe98brjon/q.cpp:95:61: error: reference to ‘sample’ is ambiguous
+   95 | Sig sig(const T&b){Sig a{};for(int i=0;i<64;i++)a[i/8]|=U(b[sample[i]])<<(8*(i%8));return a;}
+      |                                                             ^~~~~~
+/usr/include/c++/15/bits/stl_algo.h:5904:5: note: candidates are: ‘template<class _PopulationIterator, class _SampleIterator, class _Distance, class _UniformRandomBitGenerator> _SampleIterator std::sample(_PopulationIterator, _PopulationIterator, _SampleIterator, _Distance, _UniformRandomBitGenerator&&)’
+ 5904 |     sample(_PopulationIterator __first, _PopulationIterator __last,
+      |     ^~~~~~
+/tmp/tmpe98brjon/q.cpp:9:17: note:                 ‘int sample [128]’
+    9 | int row[144][4],sample[K],safe=127;
+      |                 ^~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 174, in <module>
+    subprocess.run(['g++','-std=c++17','-O3','-march=native',str(p/'q.cpp'),'-o',str(p/'q')],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-std=c++17', '-O3', '-march=native', '/tmp/tmpe98brjon/q.cpp', '-o', '/tmp/tmpe98brjon/q']' returned non-zero exit status 1.
+[exit 1]

@@ -1,0 +1,9 @@
+REPORT:
+
+**The lost-host hypothesis is ruled out in the entire stated box.** For every \(4\le s\le8\) and \(1\le d\le8\), no isolate-free \(F\) with the specified root and \(\tau(J)=2\) satisfies both the deletion-witness condition and \(e(F)\ge\binom{d+2}{2}+1\). No row masks were generated. No graph reached the path-saturation tests, so there is no candidate counterexample. This excludes the tested branch, not the full conjecture.
+
+The cover edge and the four adjacency-type counts give **7,360 ordered shards**, or **4,336** after exchanging the two cover vertices. Of these, 600 admitted a one-cover, 1,832 exceeded the degree cap inside \(J\), and 1,445 had an isolated column in \(J\). Such a column must touch some row \(u\) to avoid being isolated in \(F\). A witness for the root edge \(ru\) must then delete that column and the other \(d-1\) rows, leaving only one deletion to cover \(J\), which requires two.
+
+**All 459 remaining shards had checked direct UNSAT proofs.** Every row–row and row–column edge was a free Boolean variable on one shared graph. Each present edge \(xy\) required a deletion set avoiding \(x,y\), of size at most \(d+1\), meeting every other present edge. A smaller witness can be padded to exactly \(d+1\). Independent unit propagation verified all 256,449 RUP additions through the terminal empty clauses. The uncompressed direct CNF/proof archive had SHA-256 `5d5c28c31ef7e860f769ce749e12d4e99c18e1da11e3d3ec19267a81e5341d0e`; the initial exclusion-core/proof stream had SHA-256 `734c218f7ed26396701ff854e9bb7d88261340a6cd9923a56acf3a7d11640c8b`.
+
+An independent integer edge bound also excluded all 459: 30 had no feasible count of absent row–row edges, and 429 fell below threshold. Only five shard bounds came within one edge, all at \(s=4\): \(J=2P_3\) for \(d=2\), and \(J=K_{1,3}\cup K_2\) for \(d=3,4,5,6\). These are upper bounds, not attained hosts.
