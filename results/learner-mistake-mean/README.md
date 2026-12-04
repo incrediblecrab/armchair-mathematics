@@ -26,7 +26,9 @@ At m = 24, Ldim(Int₂₄) = 7 and N(24) = 8.
 - Every deterministic learner that never makes more than 7 mistakes averages at least **2506417370713/805811446440 ≈ 3.110427** [Lean]. This minimum is attained [computation].
 - The difference is 5402115353/805811446440 ≈ 0.006704 > 0.
 
-So no learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer, proved in Lean for deterministic learners at m = 24. The same holds at m = 25 and m = 26 by computation. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
+So no deterministic learner meets both requirements at m = 24, and problem (4), which asks for one "for every m", has a negative answer, proved in Lean for deterministic learners at m = 24. The same holds at m = 25 and m = 26 by computation. Of the m ≤ 30 with N(m) > Ldim(Int_m), those are the only failures: at m = 3, 5, 7, 8, 11, 12, 15–18 and 23 some learner meets both requirements, at m = 12 only barely.
+
+The paper already reports, by simulation, that one learner with the worst-case guarantee is worse on average. Its Table 4 (page 21) compares the optimal learner of Section 8.1 with the natural learner on sampled random streams at m = 15, 63, 255, 1023 and 4095 (from 5000 trials at m = 15 down to 300 at m = 4095), and the natural learner has the smaller mean at every size; Figure 6 on the same page plots the same comparison for m = 2^t − 1, 3 ≤ t ≤ 13. That concerns one particular learner, and 24 is not among those sizes. What this folder adds to Table 4 is the exact statement that at m = 24 every deterministic learner with at most Ldim(Int₂₄) = 7 mistakes averages more than the natural learner. At m = 15, by contrast, the computation finds a deterministic learner that meets both requirements, so the Section 8.1 learner's higher mean there is not forced.
 
 The means in the table are rounded to six decimal places.
 
@@ -60,7 +62,7 @@ The means in the table are rounded to six decimal places.
   - Ldim equals Theorem 1's formula max{d : P(d) ≤ m + 1} for every m ≤ 30.
   - The natural learner's worst case equals 1 + max_x λ(x) + λ(m − x + 1), the adversary described in Remark 25, for m ≤ 30.
   - N(m) = Ldim + 1 exactly at 3, 5, 7, 8, 11, 12, 15–18 and 23–26, consistent with Remark 25's list "3, 5, 7, 8, 11, 12, 15, 16, …".
-  - As a statistical anchor, Table 4 reports a natural-learner mean of 2.67 (standard deviation 1.04, 5000 trials) at m = 15. The exact value is about 2.690751, within three standard errors.
+  - As a statistical anchor, Table 4 reports a natural-learner mean of 2.67 (population standard deviation 1.04, 5000 trials) at m = 15. The exact value is about 2.690751, within three standard errors.
 - **Planted defects.**
   - Reversing the natural learner's majority rule changes its mean.
   - With a budget of 6 < Ldim at m = 24, no learner is feasible.
@@ -81,6 +83,15 @@ Gate output on GitHub Actions (December 2, 2026): 16 of 16 checks passed.
 - lefttosolve.com has no page for arxiv-2611.28727.
 - lefttosolve2/open-math-agents has no statement file, pull request or issue mentioning the id.
 - A web search for the problem, and for exact random-order mistake counts of interval learners, found nothing on it.
+
+Checked again December 3, 2026:
+
+- **Follow-ups to the paper.** Four records build on it: three Zenodo preprints and one GitHub repository. None addresses problem (4), the natural learner's average or random-order streams. We have not checked their proofs.
+  - Salem Levinstein, *Resolution of Two Conjectures on Exact Littlestone Dimensions of Intervals*, Zenodo, November 25, 2026, [doi:10.5281/zenodo.24536079](https://doi.org/10.5281/zenodo.24536079): states proofs of problem (1) and of Conjecture 31, the first part of problem (3). Its Lean and Python companion is in s66lem/conjectures.
+  - Le Duy Phuc, *The Littlestone dimension of axis-parallel boxes on two rows*, Zenodo, November 26, 2026, [doi:10.5281/zenodo.24553871](https://doi.org/10.5281/zenodo.24553871): boxes in a grid with two rows, toward problem (2). It mentions the natural learner only for its worst case.
+  - [Jac0xb/littlestone-intervals-lean](https://github.com/Jac0xb/littlestone-intervals-lean) (GitHub, created November 28, 2026): by its README, Lean proofs of the exact randomised Littlestone dimension of Int_m, which it presents as Conjecture 31.
+  - Henry Chan Jung, *Randomized Littlestone dimension of discrete intervals and selected segment states*, Zenodo, December 3, 2026, [doi:10.5281/zenodo.24760125](https://doi.org/10.5281/zenodo.24760125): exact checks of values of the paper's cutting game, around Conjecture 31 and problem (3). It states that the randomised dimension of unions of j ≥ 2 intervals remains open.
+- **Where we looked.** Zenodo, DataCite, OpenAlex, Crossref, figshare, OSF preprints, arXiv, GitHub code and repository search, and Stack Exchange (MathOverflow, Mathematics, Theoretical Computer Science, Computer Science and Cross Validated). GitHub code search also finds rainwangphy/aftd-platform, whose Lean files cite the paper for some of its definitions and small lemmas, none about averages. We found no record that answers problem (4). Semantic Scholar's keyword search was rate-limited (HTTP 429) and is not counted; its citation list for the paper was empty.
 
 ## Credit
 
