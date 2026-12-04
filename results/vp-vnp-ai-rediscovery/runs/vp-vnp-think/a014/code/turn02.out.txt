@@ -1,0 +1,189 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:254:55: error: Application type mismatch: The argument
+  i
+has type
+  ↥D →ₗ[K] ↥g.ker
+of sort `Type` but is expected to have type
+  Function.Injective ⇑?m.552
+of sort `Prop` in the application
+  LinearMap.finrank_le_finrank_of_injective i
+Submitted.lean:232:51: error: unsolved goals
+K A : Type
+inst✝⁴ : Field K
+inst✝³ : AddCommGroup A
+inst✝² : Module K A
+P Q D : Submodule K A
+inst✝¹ : FiniteDimensional K ↥P
+inst✝ : FiniteDimensional K ↥Q
+μ : A →ₗ[K] A
+hDQ : D ≤ Q
+hDP : ∀ x ∈ D, μ x ∈ P
+g : ↥P × ↥Q →ₗ[K] A := P.subtype ∘ₗ LinearMap.fst K ↥P ↥Q + μ ∘ₗ Q.subtype ∘ₗ LinearMap.snd K ↥P ↥Q
+hr : g.range = P ⊔ Submodule.map μ Q
+f : ↥D →ₗ[K] ↥P := LinearMap.codRestrict P (μ ∘ₗ D.subtype) ⋯
+j : ↥D →ₗ[K] ↥P × ↥Q := (-f).prod (Submodule.inclusion hDQ)
+i : ↥D →ₗ[K] ↥g.ker := LinearMap.codRestrict g.ker j ⋯
+hi : Function.Injective ⇑i
+⊢ Module.finrank K ↥(P ⊔ Submodule.map μ Q) + Module.finrank K ↥D ≤ Module.finrank K ↥P + Module.finrank K ↥Q
+Submitted.lean:281:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:282:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:287:30: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_bot`
+Submitted.lean:287:18: error: Type mismatch: After simplification, term
+  hd
+ has type
+  Module.finrank K ↥(H 1 ⊔ Submodule.map μ (H 0)) + Module.finrank K ↥⊥ ≤
+    Module.finrank K ↥(H 1) + Module.finrank K ↥(H 0)
+but is expected to have type
+  Module.finrank K ↥(hull H μ (0 + 1)) ≤ Module.finrank K ↥(H (0 + 1)) + Module.finrank K ↥(H 0)
+Submitted.lean:290:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:291:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:296:19: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c - d + e ≤ 0
+  a ≥ 0
+  a - f + g ≤ -1
+  a + b - c ≥ 0
+where
+ a := ↑(Module.finrank K ↥(H (n + 1)))
+ b := ↑(Module.finrank K ↥(H n))
+ c := ↑(Module.finrank K ↥(hull H μ (n + 1)))
+ d := ↑(Module.finrank K ↥(H (n + 2)))
+ e := ↑(Module.finrank K ↥(hull H μ (n + 2)))
+ f := ↑(Module.finrank K ↥(hull H μ (n + 1 + 1)))
+ g := ↑(Module.finrank K ↥(H (n + 1 + 1)))
+Submitted.lean:366:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:369:48: error: Application type mismatch: The argument
+  h
+has type
+  (Submodule.inclusion ⋯) x = (Submodule.inclusion ⋯) y
+but is expected to have type
+  x = y
+in the application
+  congrArg Subtype.val h
+Submitted.lean:370:60: error: Application type mismatch: The argument
+  Submodule.inclusion ⋯
+has type
+  ↥(H k) →ₗ[K] ↥(H (k + 1))
+of sort `Type` but is expected to have type
+  Function.Injective ⇑?m.910
+of sort `Prop` in the application
+  LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion (hm k))
+Submitted.lean:373:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:377:44: error: Application type mismatch: The argument
+  h
+has type
+  i x = i y
+but is expected to have type
+  x = y
+in the application
+  congrArg Subtype.val h
+Submitted.lean:379:47: error: Application type mismatch: The argument
+  i
+has type
+  ↥(U ^ n) →ₗ[K] ↥(E n)
+of sort `Type` but is expected to have type
+  Function.Injective ⇑?m.988
+of sort `Prop` in the application
+  LinearMap.finrank_le_finrank_of_injective i
+[exit 1]
