@@ -1,0 +1,152 @@
+Submitted.lean:180:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:193:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:206:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:193:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:374:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:413:33: error: Ambiguous term
+  cos
+Possible interpretations:
+  Real.cos (q * t) : ℝ
+  
+  Complex.cos (↑q * ↑t) : ℂ
+Submitted.lean:418:56: error: `fun_prop` was unable to prove `AEStronglyMeasurable (fun t => (↑1 - sorry) / t ^ 2) volume`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ), x ≠ 0` when applying theorem `Continuous.div₀`.
+Submitted.lean:421:15: error: Ambiguous term
+  cos
+Possible interpretations:
+  Real.cos (q * t) : ℝ
+  
+  Complex.cos (↑q * ↑t) : ℂ
+Submitted.lean:441:2: error: unsolved goals
+case pos
+a : ℝ
+ha : a = 0
+⊢ ∫ (t : ℝ), (1 - sorry ()) / t ^ 2 = 0
+Submitted.lean:441:14: warning: declaration uses `sorry`
+Submitted.lean:444:23: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kernel, mul_pow, div_eq_mul_inv, mul_inv_rev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:455:27: error: Ambiguous term
+  cos
+Possible interpretations:
+  Real.cos (d * t) : ℝ
+  
+  Complex.cos (↑d * ↑t) : ℂ
+Submitted.lean:462:43: error: Ambiguous term
+  cos_add
+Possible interpretations:
+  Real.cos_add : ∀ (x y : ℝ), Real.cos (x + y) = Real.cos x * Real.cos y - Real.sin x * Real.sin y
+  
+  Complex.cos_add : ∀ (x y : ℂ), Complex.cos (x + y) = Complex.cos x * Complex.cos y - Complex.sin x * Complex.sin y
+Submitted.lean:462:52: error: Ambiguous term
+  cos_sub
+Possible interpretations:
+  Real.cos_sub : ∀ (x y : ℝ), Real.cos (x - y) = Real.cos x * Real.cos y + Real.sin x * Real.sin y
+  
+  Complex.cos_sub : ∀ (x y : ℂ), Complex.cos (x - y) = Complex.cos x * Complex.cos y + Complex.sin x * Complex.sin y
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:458:83: error: unsolved goals
+q d t : ℝ
+⊢ t⁻¹ ^ 2 * sorry - t⁻¹ ^ 2 * sorry ^ 2 = 0
+Submitted.lean:466:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), (kernel ?m.155 + kernel ?m.165) a - 2 * kernel ?m.166 a
+in the target expression
+  1 / 2 * ∫ (a : ℝ), kernel (d + q) a + kernel (d - q) a - 2 * kernel d a =
+    (|d + q| + |d - q| - 2 * |d|) / 2 * ∫ (t : ℝ), kernel 1 t
+
+q d : ℝ
+⊢ 1 / 2 * ∫ (a : ℝ), kernel (d + q) a + kernel (d - q) a - 2 * kernel d a =
+    (|d + q| + |d - q| - 2 * |d|) / 2 * ∫ (t : ℝ), kernel 1 t
+Submitted.lean:462:17: warning: declaration uses `sorry`
+Submitted.lean:462:25: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kernel, sub_mul, cos_add, cos_sub, div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:473:27: error: Ambiguous term
+  cos
+Possible interpretations:
+  Real.cos (d * t) : ℝ
+  
+  Complex.cos (↑d * ↑t) : ℂ
+MeasureTheory.integral_neg_eq_self.{u_2, u_3} {G : Type u_2} {E : Type u_3} [MeasurableSpace G] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [AddGroup G] [MeasurableNeg G] (f : G → E) (μ : Measure G) [μ.IsNegInvariant] :
+  ∫ (x : G), f (-x) ∂μ = ∫ (x : G), f x ∂μ
+Submitted.lean:489:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_complex_ofReal`
+Submitted.lean:490:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_re`
+Submitted.lean:491:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_im`
+Complex.exp_mul_I (x : ℂ) : cexp (x * I) = cos x + sin x * I
+Complex.normSq_eq_conj_mul_self {z : ℂ} : ↑(normSq z) = (starRingEnd ℂ) z * z
+Complex.sq_norm (z : ℂ) : ‖z‖ ^ 2 = normSq z
+MeasureTheory.Integrable.bdd_mul.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {f g : α → 𝕜} {c : ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (hf_bound : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ c) : Integrable (fun x => f x * g x) μ
+MeasureTheory.Integrable.mul_bdd.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {f g : α → 𝕜} {c : ℝ} (hf : Integrable f μ) (hg : AEStronglyMeasurable g μ)
+  (hg_bound : ∀ᵐ (x : α) ∂μ, ‖g x‖ ≤ c) : Integrable (fun x => f x * g x) μ
+[exit 1]
