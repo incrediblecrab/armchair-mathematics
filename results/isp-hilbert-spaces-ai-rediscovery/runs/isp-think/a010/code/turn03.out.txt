@@ -1,0 +1,98 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1026:40: warning: `Submodule.closed_of_finiteDimensional` has been deprecated: Use `Submodule.isClosed_of_finiteDimensional` instead
+Submitted.lean:1061:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun z => U + z • B) z
+in the target expression
+  (U + z • B) (↑u⁻¹ w) = w
+
+H E : Type
+inst✝⁶ : NormedAddCommGroup H
+inst✝⁵ : InnerProductSpace ℂ H
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℂ E
+inst✝² : CompleteSpace E
+inst✝¹ : FiniteDimensional ℂ E
+inst✝ : Nontrivial E
+T : H →L[ℂ] H
+J : E →L[ℂ] H
+Q : H →L[ℂ] E
+hJ : Function.Injective ⇑J
+hQ : DenseRange ⇑Q
+hno : ¬∃ M, IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑M ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧ ∀ x ∈ M, T x ∈ M
+hall : ∀ (x : H), x ≠ 0 → orbitClosure T x = ⊤
+K : ℕ → E →L[ℂ] E := fun n => (Q ∘SL (T ^ n)) ∘SL J
+S : Submodule ℂ (E →L[ℂ] E) := Submodule.span ℂ (Set.range K)
+hsing : ∀ A ∈ S, ¬Function.Surjective ⇑A
+hpow : ∀ (n : ℕ) (w : H), (T ^ n) w = (⇑T)^[n] w
+interp : ∀ (x : E), x ≠ 0 → ∀ (y : E), ∃ A ∈ S, A x = y
+U B : E →L[ℂ] E
+hs : Function.Surjective ⇑U
+hsu : Function.Surjective ⇑↑U
+hin : Function.Injective ⇑↑U
+e : E ≃ₗ[ℂ] E := LinearEquiv.ofBijective ↑U ⋯
+V : E →L[ℂ] E := LinearMap.toContinuousLinearMap ↑e.symm
+hi : IsUnit U
+ho : IsOpen {C | IsUnit C}
+hc : Continuous fun z => U + z • B
+hm : 0 ∈ (fun z => U + z • B) ⁻¹' {C | IsUnit C}
+z : ℂ
+u : (E →L[ℂ] E)ˣ
+hu : ↑u = (fun z => U + z • B) z
+w : E
+⊢ (U + z • B) (↑u⁻¹ w) = w
+Submitted.lean:1125:15: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+[exit 1]

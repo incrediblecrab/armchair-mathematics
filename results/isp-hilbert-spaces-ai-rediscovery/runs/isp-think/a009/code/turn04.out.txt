@@ -1,0 +1,131 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1066:8: error: mod_cast has type
+  ↑(‖u + v‖ ^ 2 + ‖u - v‖ ^ 2) = 2 * ↑(‖u‖ ^ 2 + ‖v‖ ^ 2)
+but is expected to have type
+  ‖u + v‖ ^ 2 + ‖u - v‖ ^ 2 = 2 * (‖u‖ ^ 2 + ‖v‖ ^ 2)
+Submitted.lean:1107:42: error: unsolved goals
+ι E Y : Type
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℂ E
+inst✝² : CompleteSpace E
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℂ Y
+V : E →L[ℂ] Y
+L : ι → Y →L[ℂ] ℂ
+C : ℝ
+hC : 0 ≤ C
+hL : ∀ (s : Finset ι) (y : Y), ∑ j ∈ s, ‖(L j) y‖ ≤ C * ‖y‖
+ε : ℝ
+hε : 0 < ε
+f : ι → E →L[ℂ] ℂ := fun j => L j ∘SL V
+D : ℝ := C * ‖V‖
+hD : 0 ≤ D
+bound : ∀ (s : Finset ι) (y : E), ∑ j ∈ s, ‖(f j) y‖ ≤ D * ‖y‖
+good : Finset ι → E → Prop := fun s u => ∀ (y : E), ‖inner ℂ u y‖ ≤ ∑ j ∈ s, ‖(f j) y‖
+A : Set ℝ := {r | ∃ s u, good s u ∧ r = ‖u‖ ^ 2}
+hnonempty : A.Nonempty
+hb : BddAbove A
+s : Finset ι
+u : E
+hu : good s u
+hnear : sSup A - ε ^ 2 < ‖u‖ ^ 2
+t : Finset ι
+hst : Disjoint s t
+x : E
+small : ∀ (v : E), good t v → ‖v‖ ≤ ε
+a : ι → ℂ := fun j => ↑‖(f j) x‖ / (f j) x
+ha : ∀ (j : ι), ‖a j‖ ≤ 1
+hamul : ∀ (j : ι), a j * (f j) x = ↑‖(f j) x‖
+evalSum : ∀ (b : Finset ι) (y : E), (∑ j ∈ b, a j • f j) y = ∑ j ∈ b, a j * (f j) y
+g : E →L[ℂ] ℂ := ∑ j ∈ t, a j • f j
+v : E := (InnerProductSpace.toDual ℂ E).symm g
+repr : ∀ (y : E), inner ℂ v y = ∑ j ∈ t, a j * (f j) y
+hv : good t v
+hval : inner ℂ v x = ↑(∑ j ∈ t, ‖(f j) x‖)
+hn : 0 ≤ ∑ j ∈ t, ‖(f j) x‖
+⊢ ∑ j ∈ t, ‖(f j) x‖ = ‖∑ i ∈ t, ↑‖(f i) x‖‖
+Submitted.lean:1033:50: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_self_eq_norm_sq_to_K, norm_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1074:15: warning: This simp argument is unused:
+  norm_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, Real.norm_eq_abs, (norm_pos_iff.mpr hj).ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1074:25: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, norm_div, (norm_pos_iff.mpr hj).ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1109:12: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [abs_of_nonneg hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1109:30: warning: This simp argument is unused:
+  abs_of_nonneg hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
