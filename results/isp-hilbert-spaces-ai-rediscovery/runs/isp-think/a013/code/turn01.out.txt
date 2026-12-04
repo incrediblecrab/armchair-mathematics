@@ -1,0 +1,165 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1044:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:1044:4: error: unsolved goals
+case pos
+X K : Type
+inst✝⁵ : NormedAddCommGroup X
+inst✝⁴ : NormedSpace ℂ X
+inst✝³ : NormedAddCommGroup K
+inst✝² : InnerProductSpace ℂ K
+inst✝¹ : CompleteSpace K
+inst✝ : TopologicalSpace.SeparableSpace K
+hdim : ¬FiniteDimensional ℂ X
+S : X →L[ℂ] X
+hS :
+  ∀ (N : Submodule ℂ X),
+    IsClosed[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ↑N → (∀ x ∈ N, S x ∈ N) → N = ⊥ ∨ N = ⊤
+U : X →L[ℂ] K
+V : K →L[ℂ] X
+hU : Function.Injective ⇑U
+hV : Function.Injective ⇑V
+d : ℕ
+a : Fin (d + 1) → ℂ
+hrec : ∀ (x : X), V (U x) = (S ^ (d + 1)) x - ∑ i, a i • (S ^ ↑i) x
+H : Type := PiLp 2 fun x => K
+e : H ≃L[ℂ] Fin (d + 1) → K := PiLp.continuousLinearEquiv 2 ℂ fun x => K
+C : Fin (d + 1) → H →L[ℂ] K := fun i => ContinuousLinearMap.proj i ∘SL ↑e
+J₀ : X →L[ℂ] Fin (d + 1) → K := ContinuousLinearMap.pi fun i => U ∘SL (S ^ ↑i)
+J : X →L[ℂ] H := ↑e.symm ∘SL J₀
+hj : ∀ (i : Fin (d + 1)) (x : X), (C i) (J x) = U ((S ^ ↑i) x)
+B : H →L[ℂ] X := V ∘SL C 0
+hBJ : ∀ (x : X), B (J x) = V (U x)
+last : H →L[ℂ] K := U ∘SL B + ∑ i, a i • C i
+row : Fin (d + 1) → H →L[ℂ] K := fun i => if hi : ↑i < d then C ⟨↑i + 1, ⋯⟩ else last
+R : H →L[ℂ] H := ↑e.symm ∘SL ContinuousLinearMap.pi row
+hr : ∀ (i : Fin (d + 1)) (y : H), (C i) (R y) = (row i) y
+x : X
+i : Fin (d + 1)
+hi : ↑i < d
+⊢ U ((S ^ ↑i * S) x) = U ((S ^ ↑i) (S x))
+Submitted.lean:1048:22: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:1051:12: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:1054:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1055:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1062:10: error: invalid `▸` notation, expected result type of cast is 
+  ↑J x ∈ ⇑R ⁻¹' ↑Z
+however, the equality 
+  Eq.symm (hinter x)
+of type 
+  J (S x) = R (J x)
+does not contain the expected result type on either the left or the right hand side
+Submitted.lean:1090:13: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:1108:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1130:19: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:1130:50: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Submitted.lean:1051:12: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1090:13: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, hpowj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
