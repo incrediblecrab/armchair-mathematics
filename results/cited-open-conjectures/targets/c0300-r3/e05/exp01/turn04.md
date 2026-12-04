@@ -1,0 +1,7 @@
+REPORT:
+
+No counterexample. **The four-mark obstruction is impossible on every triangle-free subcubic planar 13-vertex core \(H\) with \(\alpha(H)=5\).** In every legal extension tested, at least two of the six marked pairs can each occur in an independent set taking five core vertices. Thus for \(w=3\mathbf1_H+\mathbf1_T\), the minimum attainable \(\alpha_w\) is **17**, not 16: \(8\cdot17=136>129=3w(V)\).
+
+For the specified \(GP(7,2)-b_2-a_0a_1\) core, exact enumeration found 39 independent five-sets. Across all **28,419** labeled legal extensions with completed mark sets, \(\alpha_w\) was 17 in 4,925 cases, 18 in 19,272, and 19 in 4,222. A separate exhaustive census, deleting and reconstructing the closed neighborhood of a minimum-degree vertex, found **15** possible 13-vertex cores up to isomorphism, including one disconnected core. Testing which marks could accompany each independent five-set ruled out both zero and one compatible pair on all 15. The minimum 17 was attained on every core for each of one through four new marks.
+
+**Rebuildable closest case:** On the specified core, add \(z\) adjacent only to \(a_1,b_4\), and mark \(T=(a_1,a_2,a_3,z)\). The six pair values in that order are \((\text{edge},5,\text{edge},\text{edge},5,4)\). The independent set \(\{a_1,a_3,a_5,b_0,b_4\}\) has weight 17. This is optimal: \(T\) induces the path \(z-a_1-a_2-a_3\), so an independent set takes at most two marks and at most five core vertices. This eliminates the proposed certificate, not the possibility of a fractional counterexample with different weights.

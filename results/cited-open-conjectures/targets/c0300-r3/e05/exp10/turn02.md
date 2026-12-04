@@ -1,0 +1,9 @@
+REPORT:
+
+The two-ring hypothesis is ruled out. **Every legal completion has an independent nine-set containing six ring vertices.** Thus whenever \(\alpha(G)=9\), the proposed weight \(w=1+1_T\) has \(\alpha_w(G)=15\) exactly: the nine-set attains 15, and no independent set can use more than nine vertices or more than six ring vertices. Hence \(8\alpha_w=120>114=3w(V)\), not the strict reverse inequality needed for a counterexample.
+
+The exact computation eliminated every attachment pattern before planarity or the interior edges had to be tested. For each of the 49 ring-triple unions \(S\), let \(d=6-|N(S)\setminus T|\). There are \(4+d\) untouched interior vertices. If \(d\ge2\), they contain an independent triple: enumeration found no triangle-free graph on six vertices with independence number at most two. If \(d=1\), the only triangle-free five-vertex residual avoiding an independent triple is \(C_5\) (12 labeled copies). In particular, a surviving vertex with two ring neighbors rules out \(C_5\), since its residual degree is at most one.
+
+Every possible triple of ring sites attached to one interior vertex occurs together in some \(S\), immediately giving \(d\ge2\). The remaining patterns therefore use only holes, single attachments and pairs of sites sharing a neighbor. If \(k\) counts holes plus shared pairs, there are \(14-k\) distinct attachment vertices, so fitting ten interior vertices requires \(k\ge4\). Exactly **1,078** labeled patterns met that requirement and avoided \(d\ge2\) in all 49 tests. All failed the five-vertex test: 980 had a surviving shared-pair vertex in 32 of the 49 tests, and the other 98 had one in 36.
+
+This excludes the specified weight on the entire annular family, not just a sample. It does not settle the fractional conjecture for other weights or graphs.

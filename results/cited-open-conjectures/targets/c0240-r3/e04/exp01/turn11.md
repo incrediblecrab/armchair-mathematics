@@ -1,0 +1,10 @@
+REPORT:
+No counterexample. The rotation-invariant weights certify that the maximum density is exactly \(2^{-|B|}\) for **every \(B\) whenever the odd part of \(n\) is at most 27**. This includes every \(n\le 28\), but does not settle the conjecture for arbitrary \(n\).
+
+For the requested \(n=17\), \(|D|=8,9\), the computation covered all **48,620 labeled masks**. On the 95 affine classes paired with their complements, it checked all \(95\cdot17\cdot(256+512)=1,240,320\) projection sums exactly. Denominator-one witnesses sufficed for 75 class pairs; denominator-17 witnesses certified the other 20. No infeasible case remained.
+
+**Replayable fractional certificate.** Take \(D=\{0,1,2,3,4,5,6,9\}\subset\mathbb Z_{17}\) and \(B=\mathbb Z_{17}\setminus D\). Let \(C\) be the binary span of the following row masks, with bit \(i\) denoting residue \(i\):
+`[61569, 2306, 11652, 115848, 62864, 93472, 107968, 73344]`.
+Set \(17q(u)=\#\{t:u\in C+t\}\), where \(C+t\) rotates the coordinates of every word by \(t\). The positive numerators were 1 on 4,267 words, 2 on 34 words, and 17 on the zero word alone. On each of the 17 translates of \(D\), **every one of the 256 patterns had numerator sum 17**. Thus for any valid hole family \(A\), the weighted character-square sum equals \(256|A|\), while its zero-word term is \(|A|^2\). Hence \(|A|\le256\); all sets containing \(B\) attain 256, giving density \(1/512\).
+
+The infinite range follows from **doubling**, not extrapolation. Every odd base length through 27 was certified. For \(D\subseteq\mathbb Z_{2m}\), let \(P,Q\subseteq\mathbb Z_m\) be the residues hit by \(D\) at least once and twice, respectively. Give the word \((a,a\oplus b)\) weight \(q_P(a)q_Q(b)\). A pattern on \(D+t\) fixes \(b\) on \(Q+t\); for each such \(b\), it fixes \(a\) on \(P+t\). Summing first over \(a\), then over \(b\), gives exactly 1. Averaging over rotations preserves these sums and the zero-word weight. The same certificate hypothesis therefore survives every further doubling.

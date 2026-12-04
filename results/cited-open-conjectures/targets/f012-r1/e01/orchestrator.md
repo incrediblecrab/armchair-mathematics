@@ -1,0 +1,9 @@
+{
+  "action": "swarm",
+  "reason": "Degree 1 is ruled out. Its trivial multiplicity is the number of lattice-point orbits minus \u0001dim(P^G)+1\u0001, where the subtracted quantity is the affine dimension of the fixed polytope plus one. If this multiplicity vanishes, the orbit barycenters affinely span P^G and hence form a simplex. Take a point in its relative interior. Its unique carrier in an invariant triangulation is a G-stable simplex; projecting its vertices by group averaging shows it must contain every orbit. Thus all lattice points are vertices of one simplex and the entire degree-1 coefficient vanishes. The top coefficient is also excluded by equivariant Ehrhart reciprocity: it permutes the first interior lattice points. Search strictly intermediate degrees, starting with degree 2.",
+  "hypothesis": {
+    "idea": "Test independently: alcove triangulations of hypersimplices under their triangulation stabilizers; staircase triangulations of order polytopes under poset symmetries; and small lattice configurations with invariant triangulations found by enumerating compatible orbits of maximal simplices, without assuming regularity.",
+    "why": "The first two families supply explicit triangulations in dimensions where intermediate degrees exist. The third tests what these structured families miss, including nonregular triangulations. For a fixed triangulation, test its full affine lattice symmetry group first: a trivial constituent there stays trivial on every subgroup.",
+    "compute": "For each conjugacy class representative g, count fixed lattice points at heights j=0,1,2. The exact degree-2 trace is L_2(g) − tr(g|M̃)L_1(g) + tr(∧²g|M̃). Screen for positive identity trace and zero class-size-weighted sum; extend to higher intermediate degrees by determinant convolution. For a hit, retain the lattice, action generators, maximal simplex list, intersection and normalized-volume certificates, and class trace table."
+  }
+}

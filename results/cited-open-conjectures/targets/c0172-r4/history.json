@@ -19,5 +19,19 @@
   "reason": "The polygon closure rules out every marking on those cores, but the deletion search tested only unmarked disks. On a disk with interior vertices, one exact coloring witness can rule out many face markings at once, making this a promising next search.",
   "confirmed": false,
   "sandbox_runs": 19
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A failing face marking can be recovered from its untouched vertices alone. This reduces the search from one bit per bounded face to one bit per core vertex and gives a structural pruning rule for the first untested core sizes.",
+  "confirmed": false,
+  "sandbox_runs": 27
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "A four-vertex boundary is the smallest cycle separator beyond the certified triangular interfaces. Exact profile closure can test arbitrarily long sequences of such separators, rather than increasing the parent order by one.",
+  "confirmed": false,
+  "sandbox_runs": 30
  }
 ]

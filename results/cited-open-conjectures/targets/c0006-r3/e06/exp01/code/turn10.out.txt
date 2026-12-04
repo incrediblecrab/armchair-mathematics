@@ -1,0 +1,60 @@
+/tmp/tmpt6o8m5xh/local.cpp: In function ‘void gen(const B&, int, int, int)’:
+/tmp/tmpt6o8m5xh/local.cpp:114:3: error: reference to ‘count’ is ambiguous
+  114 |   count++;for(auto t:{q.r,q.b,q.o})fwrite(t.data(),4,25,f);return;
+      |   ^~~~~
+In file included from /usr/include/c++/15/algorithm:89,
+                 from /tmp/tmpt6o8m5xh/local.cpp:2:
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:102:1: note: candidates are: ‘template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)’
+  102 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);
+      | ^~~~~
+In file included from /usr/include/c++/15/algorithm:63:
+/usr/include/c++/15/bits/stl_algo.h:4070:5: note:                 ‘template<class _IIter, class _Tp> typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)’
+ 4070 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+      |     ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:110:28: note:                 ‘unsigned int count’
+  110 | int cut,v;FILE *f;unsigned count;
+      |                            ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp: In function ‘int main(int, char**)’:
+/tmp/tmpt6o8m5xh/local.cpp:129:8: error: reference to ‘count’ is ambiguous
+  129 |   v=pv;count=0;long pos=ftell(f);fwrite(&count,4,1,f);
+      |        ^~~~~
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:102:1: note: candidates are: ‘template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)’
+  102 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);
+      | ^~~~~
+/usr/include/c++/15/bits/stl_algo.h:4070:5: note:                 ‘template<class _IIter, class _Tp> typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)’
+ 4070 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+      |     ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:110:28: note:                 ‘unsigned int count’
+  110 | int cut,v;FILE *f;unsigned count;
+      |                            ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:129:42: error: reference to ‘count’ is ambiguous
+  129 |   v=pv;count=0;long pos=ftell(f);fwrite(&count,4,1,f);
+      |                                          ^~~~~
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:102:1: note: candidates are: ‘template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)’
+  102 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);
+      | ^~~~~
+/usr/include/c++/15/bits/stl_algo.h:4070:5: note:                 ‘template<class _IIter, class _Tp> typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)’
+ 4070 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+      |     ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:110:28: note:                 ‘unsigned int count’
+  110 | int cut,v;FILE *f;unsigned count;
+      |                            ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:147:33: error: reference to ‘count’ is ambiguous
+  147 |   fseek(f,pos,SEEK_SET);fwrite(&count,4,1,f);fseek(f,0,SEEK_END);
+      |                                 ^~~~~
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:102:1: note: candidates are: ‘template<class _ExecutionPolicy, class _ForwardIterator, class _Tp> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, typename std::iterator_traits<_II>::difference_type> std::count(_ExecutionPolicy&&, _ForwardIterator, _ForwardIterator, const _Tp&)’
+  102 | count(_ExecutionPolicy&& __exec, _ForwardIterator __first, _ForwardIterator __last, const _Tp& __value);
+      | ^~~~~
+/usr/include/c++/15/bits/stl_algo.h:4070:5: note:                 ‘template<class _IIter, class _Tp> typename std::iterator_traits<_Iterator>::difference_type std::count(_IIter, _IIter, const _Tp&)’
+ 4070 |     count(_InputIterator __first, _InputIterator __last, const _Tp& __value)
+      |     ^~~~~
+/tmp/tmpt6o8m5xh/local.cpp:110:28: note:                 ‘unsigned int count’
+  110 | int cut,v;FILE *f;unsigned count;
+      |                            ^~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 307, in <module>
+    subprocess.run([shutil.which("c++"),"-O3","-std=c++17",str(src),"-o",str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/c++', '-O3', '-std=c++17', '/tmp/tmpt6o8m5xh/local.cpp', '-o', '/tmp/tmpt6o8m5xh/local']' returned non-zero exit status 1.
+[exit 1]

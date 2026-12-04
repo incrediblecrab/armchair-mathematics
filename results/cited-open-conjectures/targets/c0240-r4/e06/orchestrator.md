@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Target all prime orders for seven-point complements at once. The four-overlap obstruction gives a candidate cutoff of 108: above it, an integer lift should prove the bound; below it, only complements with at most three runs need testing.",
+  "hypothesis": {
+    "idea": "Every seven-point complement D in prime order has maximum hole-family size 128. A strict winner requires four distinct pairs of points of D with the same nonzero displacement h. Scale h to 1.",
+    "why": "For p>7, the four directed edges are a forest, so their incidence vectors v₀,…,v₃ give three independent relation rows vᵢ−v₀. Extend these to a rational row basis of all equalities between three-term sums in D, allowing repetitions. Its rank r is at most 6. Every nonzero maximal minor has absolute value at most 4·3^(r−3)≤108: at most four terms survive expansion of the first three rows because v₀ cannot occur twice; each remaining row is a sum of three incidence vectors, and incidence minors are 0 or ±1. Thus for p>108 the basis retains rank modulo p, so the residues lift to integers satisfying all the same relations. Reduction modulo p prevents distinct differences from collapsing.",
+    "compute": "Verify the transfer explicitly: on K=D−D, map dᵢ−dⱼ to its lifted difference. Equalities of three-term sums ensure that all points of any one trace K∩(D+t) map into one translate of the lifted D. The ordered binary-column bound then gives 128. For primes p≤108, enumerate the one-, two-, and three-run shapes after scaling h to 1; four unit edges force at most three runs. Apply the existing exact filters, then clique search on unresolved pools. Certify any win with maximal holes, pairwise covering shifts including diagonals, and an exact down-closure count above 128."
+  }
+}

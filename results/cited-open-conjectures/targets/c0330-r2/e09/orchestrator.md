@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "Search by the common parameter n−s=11 rather than by path length. One rooted-complement search covers the remaining k=3,5,6 cases. In particular, k=6 adds only an equality case at degree seven: a counterexample needs at least 46 missing edges, and a repair can account for at most 1+e(Q₆)+5·7=46.",
+  "hypothesis": {
+    "idea": "Split the search by maximum complement degree D=9,8,7. These are exhaustive after universal-vertex reduction and the repair bound.",
+    "why": "The missing-edge cutoffs are 51 for k=3 and 47 for k=5. For k=6, verify the 11-vertex tree whose center has three neighbors carrying 2,2,3 leaves respectively. Its P₆-saturation suffices for the search cutoff of 46; an exact path benchmark is needed only to certify a survivor.",
+    "compute": "At D=9, test a parameter-independent obstruction. If F[B] is independent, color each cross endpoint in A by its missed B vertex. Distinct colors must be at host distance at most two inside A. Equality q=T−1 therefore makes the colored vertices a tree. A nonstar tree has an internal edge forcing all vertices except its endpoints to share one color; in a star, two leaves of distinct colors different from the center's color cannot repair their pair. All s+1 colors occur. In the spanning-star branch, repairing each cross edge to the star center requires s host neighbors outside its cross-endpoint set, giving q≥sT+C(s,2). At D=8, enumerate once for all three paths: b+T≤pD+p²=20 gives q≤10 and s≤20, since every vertex outside a fixed B-cover needs an internal or cross edge. At D=7 the analogous caps are q≤12 and s≤30. Skip k=3 there; for k=6 enforce m=46, five independent degree-seven omissions, and residual exactly Q₆ plus isolates in every repair. For each survivor check target absence and every individual missing edge by exact embedding."
+  }
+}
