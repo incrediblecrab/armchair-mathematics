@@ -1,0 +1,9 @@
+REPORT:
+
+**The hypothesis holds at every order.** Every bare chordless irreducible disk with a 2-connected peeled core whose hidden vertices induce a matching and isolated vertices has \(D^*(G)=0\). There is no counterexample in this class; the unrestricted conjecture remains open.
+
+The key check used only real neighbors. In a two-hub cell, choose a common perimeter vertex \(p\) away from the parent edge, with consecutive perimeter vertices \(s,p,t\). If \(x\) serves the \(sp\) side and \(y\) the \(pt\) side, then \(x\) can witness three colors on \((s,p,y)\), and \(y\) on \((p,t,x)\). Both hubs supply \(p\), and their colors may agree. This test can discard help at the other common endpoint, so passing it implies passing the full two-arc join. If the two common endpoints instead form the **actual** parent edge, both receive both hub colors. No virtual chord supplied a color.
+
+The exact 400-state transfer stabilized after three rounds. For rim progress \(0,1,2,3,\ge4\), the minimal child-table counts were **2, 21, 20, 33, 30**; the corresponding path-table counts were **2, 34, 39, 66, 71**. With those tables frozen, all 11,236 joins **for each** of the ordinary, single-hub, and two-hub cases passed, as did all 22,472 extensions in each direction and all 212 checks for each parent-edge case. Closure under extension on either side covers arbitrary arc lengths; closure under child substitution covers arbitrary dissection depth.
+
+**All 1,894 admissible root checks closed**, each with at least 108 diagonal states. Both active supplies reset during a traversal, so closure cannot rely on fictitious initial colors. Independently, original-open-neighborhood SAT agreed with the unweakened transfer on all **75,600** tested interface memberships. Directly verified zero-deficit maps were also found for **18,381** generated rooted examples and for larger disks up to **1,220 vertices**, with hidden matchings as large as **62 edges**.

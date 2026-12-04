@@ -1,0 +1,8 @@
+REPORT:
+**No counterexample occurs in any connected subgraph of a finite simple connected cubic graph on at most 18 vertices.** Under the partial rule—proper on every edge, exactly two neighbour colours at every degree-three vertex—every such subgraph that admits any colouring admits one with at most four colours. The proposed cap completion therefore cannot produce a counterexample from this census.
+
+For \(GP(7,2)\), deleting one outer edge, spoke, or inner edge gives exactly **94, 150, or 174** valid partitions into at most four colour classes, respectively, up to colour renaming. These are all three edge orbits. Every proper subgraph inherits one of these colourings: a vertex still of degree three retains its entire neighbourhood. The intact graph admits no colouring with any palette.
+
+Of **45,982** nonisomorphic cubic seeds through order 18, **45,838** admitted four or fewer colours. All **144** four-colour rejections also failed with \(|V|\) labels, an unrestricted test. Searching their deletion lattices found exactly **seven edge-minimal rejections** up to isomorphism, of orders \(4,7,10,10,10,14,16\). An independent enumeration on each chose an equal pair at every cubic vertex and contracted it while retaining the required inequalities. Zero consistent selections survived on each core; every single-edge deletion admitted a four-palette colouring.
+
+The only noncubic minimal rejection, graph6 `FFqbG`, occurred in **138 of the 144** rejected seeds, including all 114 at order 18. The other six seeds were themselves edge-minimal. Thus the deletion hypothesis is ruled out in this range, not merely unsuccessful in a sample. Question 4.1 remains open beyond it.
