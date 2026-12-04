@@ -1,0 +1,274 @@
+Submitted.lean:91:89: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:315:5: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:315:32: warning: Variable name `hy` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hy
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:403:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:403:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:78: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:410:65: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:410:78: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:426:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:426:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:442:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:442:28: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:504:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:504:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:894:43: error: unsolved goals
+case «0»
+K : Set Space
+hK : IsCompact K
+S : Set Space := (fun p => p.1 - p.2) '' K ×ˢ K
+hS : IsCompact S
+e : Fin 3 → Fin 3 → ℝ := fun i j => if j = i then 1 else 0
+u : Fin 3 → Space := fun i => WithLp.toLp 2 (e i)
+x : Space
+hx : x ∈ interior K
+ε : ℝ
+hε : ε > 0
+hball : Metric.ball x ε ⊆ interior K
+s : Fin 3 → ℝ := fun i => ε / (1 + ‖u i‖)
+w : Fin 3 → Space := fun i => s i • u i
+hs : ∀ (i : Fin 3), 0 < s i
+hw : ∀ (i : Fin 3), w i ∈ S
+hij : ∀ (i j : Fin 3), (w i).ofLp j = s i * if j = i then 1 else 0
+hdet : chordFrameDet (w 0) (w 1) (w 2) ≠ 0
+price : Space × Space × Space → ℝ := fun v => |chordFrameDet v.1 v.2.1 v.2.2|
+hprice : Continuous price
+htriple : IsCompact (S ×ˢ S ×ˢ S)
+hne : (S ×ˢ S ×ˢ S).Nonempty
+a b c : Space
+hmax : IsMaxOn price (S ×ˢ S ×ˢ S) (a, b, c)
+ha : (a, b, c).1 ∈ S
+hb : (a, b, c).2.1 ∈ S
+hc : (a, b, c).2.2 ∈ S
+d : ℝ := chordFrameDet a b c
+bound : ∀ (z₀ z₁ z₂ : Space), z₀ ∈ S → z₁ ∈ S → z₂ ∈ S → |chordFrameDet z₀ z₁ z₂| ≤ |d|
+hd : d ≠ 0
+L : (Fin 3 → ℝ) →ₗ[ℝ] Space := { toFun := fun t => t 0 • a + t 1 • b + t 2 • c, map_add' := ⋯, map_smul' := ⋯ }
+hL : ∀ (t : Fin 3 → ℝ) (i : Fin 3), (L t).ofLp i = t 0 * a.ofLp i + t 1 * b.ofLp i + t 2 * c.ofLp i
+U : Space → Fin 3 → ℝ := fun v => ![chordFrameDet v b c / d, chordFrameDet a v c / d, chordFrameDet a b v / d]
+hleft : ∀ (t : Fin 3 → ℝ), U (L t) = t
+v : Space
+⊢ v.ofLp 0 * b.ofLp 1 * c.ofLp 2 * a.ofLp ⟨0, ⋯⟩ - v.ofLp 0 * b.ofLp 1 * a.ofLp 2 * c.ofLp ⟨0, ⋯⟩ -
+                                    v.ofLp 0 * c.ofLp 2 * a.ofLp 1 * b.ofLp ⟨0, ⋯⟩ -
+                                  v.ofLp 0 * b.ofLp 2 * c.ofLp 1 * a.ofLp ⟨0, ⋯⟩ +
+                                v.ofLp 0 * b.ofLp 2 * a.ofLp 1 * c.ofLp ⟨0, ⋯⟩ +
+                              v.ofLp 0 * c.ofLp 1 * a.ofLp 2 * b.ofLp ⟨0, ⋯⟩ -
+                            b.ofLp 1 * c.ofLp 0 * v.ofLp 2 * a.ofLp ⟨0, ⋯⟩ +
+                          b.ofLp 1 * v.ofLp 2 * a.ofLp 0 * c.ofLp ⟨0, ⋯⟩ -
+                        c.ofLp 2 * v.ofLp 1 * b.ofLp 0 * a.ofLp ⟨0, ⋯⟩ +
+                      c.ofLp 2 * v.ofLp 1 * a.ofLp 0 * b.ofLp ⟨0, ⋯⟩ +
+                    b.ofLp 2 * v.ofLp 1 * c.ofLp 0 * a.ofLp ⟨0, ⋯⟩ -
+                  b.ofLp 2 * v.ofLp 1 * a.ofLp 0 * c.ofLp ⟨0, ⋯⟩ +
+                c.ofLp 1 * b.ofLp 0 * v.ofLp 2 * a.ofLp ⟨0, ⋯⟩ -
+              c.ofLp 1 * v.ofLp 2 * a.ofLp 0 * b.ofLp ⟨0, ⋯⟩ -
+            v.ofLp 1 * c.ofLp 0 * a.ofLp 2 * b.ofLp ⟨0, ⋯⟩ +
+          v.ofLp 1 * b.ofLp 0 * a.ofLp 2 * c.ofLp ⟨0, ⋯⟩ +
+        c.ofLp 0 * v.ofLp 2 * a.ofLp 1 * b.ofLp ⟨0, ⋯⟩ -
+      b.ofLp 0 * v.ofLp 2 * a.ofLp 1 * c.ofLp ⟨0, ⋯⟩ =
+    b.ofLp 1 * c.ofLp 2 * a.ofLp 0 * v.ofLp ⟨0, ⋯⟩ - b.ofLp 1 * c.ofLp 0 * a.ofLp 2 * v.ofLp ⟨0, ⋯⟩ -
+            c.ofLp 2 * b.ofLp 0 * a.ofLp 1 * v.ofLp ⟨0, ⋯⟩ -
+          b.ofLp 2 * c.ofLp 1 * a.ofLp 0 * v.ofLp ⟨0, ⋯⟩ +
+        b.ofLp 2 * c.ofLp 0 * a.ofLp 1 * v.ofLp ⟨0, ⋯⟩ +
+      c.ofLp 1 * b.ofLp 0 * a.ofLp 2 * v.ofLp ⟨0, ⋯⟩
+
+case «1»
+K : Set Space
+hK : IsCompact K
+S : Set Space := (fun p => p.1 - p.2) '' K ×ˢ K
+hS : IsCompact S
+e : Fin 3 → Fin 3 → ℝ := fun i j => if j = i then 1 else 0
+u : Fin 3 → Space := fun i => WithLp.toLp 2 (e i)
+x : Space
+hx : x ∈ interior K
+ε : ℝ
+hε : ε > 0
+hball : Metric.ball x ε ⊆ interior K
+s : Fin 3 → ℝ := fun i => ε / (1 + ‖u i‖)
+w : Fin 3 → Space := fun i => s i • u i
+hs : ∀ (i : Fin 3), 0 < s i
+hw : ∀ (i : Fin 3), w i ∈ S
+hij : ∀ (i j : Fin 3), (w i).ofLp j = s i * if j = i then 1 else 0
+hdet : chordFrameDet (w 0) (w 1) (w 2) ≠ 0
+price : Space × Space × Space → ℝ := fun v => |chordFrameDet v.1 v.2.1 v.2.2|
+hprice : Continuous price
+htriple : IsCompact (S ×ˢ S ×ˢ S)
+hne : (S ×ˢ S ×ˢ S).Nonempty
+a b c : Space
+hmax : IsMaxOn price (S ×ˢ S ×ˢ S) (a, b, c)
+ha : (a, b, c).1 ∈ S
+hb : (a, b, c).2.1 ∈ S
+hc : (a, b, c).2.2 ∈ S
+d : ℝ := chordFrameDet a b c
+bound : ∀ (z₀ z₁ z₂ : Space), z₀ ∈ S → z₁ ∈ S → z₂ ∈ S → |chordFrameDet z₀ z₁ z₂| ≤ |d|
+hd : d ≠ 0
+L : (Fin 3 → ℝ) →ₗ[ℝ] Space := { toFun := fun t => t 0 • a + t 1 • b + t 2 • c, map_add' := ⋯, map_smul' := ⋯ }
+hL : ∀ (t : Fin 3 → ℝ) (i : Fin 3), (L t).ofLp i = t 0 * a.ofLp i + t 1 * b.ofLp i + t 2 * c.ofLp i
+U : Space → Fin 3 → ℝ := fun v => ![chordFrameDet v b c / d, chordFrameDet a v c / d, chordFrameDet a b v / d]
+hleft : ∀ (t : Fin 3 → ℝ), U (L t) = t
+v : Space
+⊢ v.ofLp 0 * b.ofLp 1 * c.ofLp 2 * a.ofLp ⟨1, ⋯⟩ - v.ofLp 0 * b.ofLp 1 * a.ofLp 2 * c.ofLp ⟨1, ⋯⟩ -
+                                    v.ofLp 0 * c.ofLp 2 * a.ofLp 1 * b.ofLp ⟨1, ⋯⟩ -
+                                  v.ofLp 0 * b.ofLp 2 * c.ofLp 1 * a.ofLp ⟨1, ⋯⟩ +
+                                v.ofLp 0 * b.ofLp 2 * a.ofLp 1 * c.ofLp ⟨1, ⋯⟩ +
+                              v.ofLp 0 * c.ofLp 1 * a.ofLp 2 * b.ofLp ⟨1, ⋯⟩ -
+                            b.ofLp 1 * c.ofLp 0 * v.ofLp 2 * a.ofLp ⟨1, ⋯⟩ +
+                          b.ofLp 1 * v.ofLp 2 * a.ofLp 0 * c.ofLp ⟨1, ⋯⟩ -
+                        c.ofLp 2 * v.ofLp 1 * b.ofLp 0 * a.ofLp ⟨1, ⋯⟩ +
+                      c.ofLp 2 * v.ofLp 1 * a.ofLp 0 * b.ofLp ⟨1, ⋯⟩ +
+                    b.ofLp 2 * v.ofLp 1 * c.ofLp 0 * a.ofLp ⟨1, ⋯⟩ -
+                  b.ofLp 2 * v.ofLp 1 * a.ofLp 0 * c.ofLp ⟨1, ⋯⟩ +
+                c.ofLp 1 * b.ofLp 0 * v.ofLp 2 * a.ofLp ⟨1, ⋯⟩ -
+              c.ofLp 1 * v.ofLp 2 * a.ofLp 0 * b.ofLp ⟨1, ⋯⟩ -
+            v.ofLp 1 * c.ofLp 0 * a.ofLp 2 * b.ofLp ⟨1, ⋯⟩ +
+          v.ofLp 1 * b.ofLp 0 * a.ofLp 2 * c.ofLp ⟨1, ⋯⟩ +
+        c.ofLp 0 * v.ofLp 2 * a.ofLp 1 * b.ofLp ⟨1, ⋯⟩ -
+      b.ofLp 0 * v.ofLp 2 * a.ofLp 1 * c.ofLp ⟨1, ⋯⟩ =
+    b.ofLp 1 * c.ofLp 2 * a.ofLp 0 * v.ofLp ⟨1, ⋯⟩ - b.ofLp 1 * c.ofLp 0 * a.ofLp 2 * v.ofLp ⟨1, ⋯⟩ -
+            c.ofLp 2 * b.ofLp 0 * a.ofLp 1 * v.ofLp ⟨1, ⋯⟩ -
+          b.ofLp 2 * c.ofLp 1 * a.ofLp 0 * v.ofLp ⟨1, ⋯⟩ +
+        b.ofLp 2 * c.ofLp 0 * a.ofLp 1 * v.ofLp ⟨1, ⋯⟩ +
+      c.ofLp 1 * b.ofLp 0 * a.ofLp 2 * v.ofLp ⟨1, ⋯⟩
+
+case «2»
+K : Set Space
+hK : IsCompact K
+S : Set Space := (fun p => p.1 - p.2) '' K ×ˢ K
+hS : IsCompact S
+e : Fin 3 → Fin 3 → ℝ := fun i j => if j = i then 1 else 0
+u : Fin 3 → Space := fun i => WithLp.toLp 2 (e i)
+x : Space
+hx : x ∈ interior K
+ε : ℝ
+hε : ε > 0
+hball : Metric.ball x ε ⊆ interior K
+s : Fin 3 → ℝ := fun i => ε / (1 + ‖u i‖)
+w : Fin 3 → Space := fun i => s i • u i
+hs : ∀ (i : Fin 3), 0 < s i
+hw : ∀ (i : Fin 3), w i ∈ S
+hij : ∀ (i j : Fin 3), (w i).ofLp j = s i * if j = i then 1 else 0
+hdet : chordFrameDet (w 0) (w 1) (w 2) ≠ 0
+price : Space × Space × Space → ℝ := fun v => |chordFrameDet v.1 v.2.1 v.2.2|
+hprice : Continuous price
+htriple : IsCompact (S ×ˢ S ×ˢ S)
+hne : (S ×ˢ S ×ˢ S).Nonempty
+a b c : Space
+hmax : IsMaxOn price (S ×ˢ S ×ˢ S) (a, b, c)
+ha : (a, b, c).1 ∈ S
+hb : (a, b, c).2.1 ∈ S
+hc : (a, b, c).2.2 ∈ S
+d : ℝ := chordFrameDet a b c
+bound : ∀ (z₀ z₁ z₂ : Space), z₀ ∈ S → z₁ ∈ S → z₂ ∈ S → |chordFrameDet z₀ z₁ z₂| ≤ |d|
+hd : d ≠ 0
+L : (Fin 3 → ℝ) →ₗ[ℝ] Space := { toFun := fun t => t 0 • a + t 1 • b + t 2 • c, map_add' := ⋯, map_smul' := ⋯ }
+hL : ∀ (t : Fin 3 → ℝ) (i : Fin 3), (L t).ofLp i = t 0 * a.ofLp i + t 1 * b.ofLp i + t 2 * c.ofLp i
+U : Space → Fin 3 → ℝ := fun v => ![chordFrameDet v b c / d, chordFrameDet a v c / d, chordFrameDet a b v / d]
+hleft : ∀ (t : Fin 3 → ℝ), U (L t) = t
+v : Space
+⊢ v.ofLp 0 * b.ofLp 1 * c.ofLp 2 * a.ofLp ⟨2, ⋯⟩ - v.ofLp 0 * b.ofLp 1 * a.ofLp 2 * c.ofLp ⟨2, ⋯⟩ -
+                                    v.ofLp 0 * c.ofLp 2 * a.ofLp 1 * b.ofLp ⟨2, ⋯⟩ -
+                                  v.ofLp 0 * b.ofLp 2 * c.ofLp 1 * a.ofLp ⟨2, ⋯⟩ +
+                                v.ofLp 0 * b.ofLp 2 * a.ofLp 1 * c.ofLp ⟨2, ⋯⟩ +
+                              v.ofLp 0 * c.ofLp 1 * a.ofLp 2 * b.ofLp ⟨2, ⋯⟩ -
+                            b.ofLp 1 * c.ofLp 0 * v.ofLp 2 * a.ofLp ⟨2, ⋯⟩ +
+                          b.ofLp 1 * v.ofLp 2 * a.ofLp 0 * c.ofLp ⟨2, ⋯⟩ -
+                        c.ofLp 2 * v.ofLp 1 * b.ofLp 0 * a.ofLp ⟨2, ⋯⟩ +
+                      c.ofLp 2 * v.ofLp 1 * a.ofLp 0 * b.ofLp ⟨2, ⋯⟩ +
+                    b.ofLp 2 * v.ofLp 1 * c.ofLp 0 * a.ofLp ⟨2, ⋯⟩ -
+                  b.ofLp 2 * v.ofLp 1 * a.ofLp 0 * c.ofLp ⟨2, ⋯⟩ +
+                c.ofLp 1 * b.ofLp 0 * v.ofLp 2 * a.ofLp ⟨2, ⋯⟩ -
+              c.ofLp 1 * v.ofLp 2 * a.ofLp 0 * b.ofLp ⟨2, ⋯⟩ -
+            v.ofLp 1 * c.ofLp 0 * a.ofLp 2 * b.ofLp ⟨2, ⋯⟩ +
+          v.ofLp 1 * b.ofLp 0 * a.ofLp 2 * c.ofLp ⟨2, ⋯⟩ +
+        c.ofLp 0 * v.ofLp 2 * a.ofLp 1 * b.ofLp ⟨2, ⋯⟩ -
+      b.ofLp 0 * v.ofLp 2 * a.ofLp 1 * c.ofLp ⟨2, ⋯⟩ =
+    b.ofLp 1 * c.ofLp 2 * a.ofLp 0 * v.ofLp ⟨2, ⋯⟩ - b.ofLp 1 * c.ofLp 0 * a.ofLp 2 * v.ofLp ⟨2, ⋯⟩ -
+            c.ofLp 2 * b.ofLp 0 * a.ofLp 1 * v.ofLp ⟨2, ⋯⟩ -
+          b.ofLp 2 * c.ofLp 1 * a.ofLp 0 * v.ofLp ⟨2, ⋯⟩ +
+        b.ofLp 2 * c.ofLp 0 * a.ofLp 1 * v.ofLp ⟨2, ⋯⟩ +
+      c.ofLp 1 * b.ofLp 0 * a.ofLp 2 * v.ofLp ⟨2, ⋯⟩
+Submitted.lean:919:21: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:921:4: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:938:41: error: Application type mismatch: The argument
+  1 / 2
+has type
+  ℝ
+but is expected to have type
+  Prop
+in the application
+  @And.left (1 / 2)
+[exit 1]

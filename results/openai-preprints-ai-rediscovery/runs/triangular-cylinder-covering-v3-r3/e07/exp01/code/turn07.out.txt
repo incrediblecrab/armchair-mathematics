@@ -1,0 +1,47 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:242:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a_1 : ℝ), ?m.264 * (f ∘ fun t => a * t) a_1 ∂?m.263
+in the target expression
+  ∫⁻ (t : ℝ), ENNReal.ofReal |b⁻¹| * f (a * t) = ENNReal.ofReal |b⁻¹| * ∫⁻ (t : ℝ), f (a * t)
+
+a b : ℝ
+ha : a ≠ 0
+hb : b ≠ 0
+E : Set (ℝ × ℝ)
+hE : MeasurableSet E
+f : ℝ → ENNReal := fun t => volume (Prod.mk t ⁻¹' E)
+hf : Measurable f
+hm : Measurable fun p => (a * p.1, b * p.2)
+⊢ ∫⁻ (t : ℝ), ENNReal.ofReal |b⁻¹| * f (a * t) = ENNReal.ofReal |b⁻¹| * ∫⁻ (t : ℝ), f (a * t)
+Submitted.lean:253:13: warning: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+MeasurableEquiv.finTwoArrow.{u_1} {α : Type u_1} [MeasurableSpace α] : (Fin 2 → α) ≃ᵐ α × α
+MeasureTheory.volume_preserving_finTwoArrow.{u} (α : Type u) [MeasureSpace α] [SigmaFinite volume] :
+  MeasurePreserving (⇑MeasurableEquiv.finTwoArrow) volume volume
+MeasureTheory.measurePreserving_finTwoArrow.{u} {α : Type u} {m : MeasurableSpace α} (μ : Measure α) [SigmaFinite μ] :
+  MeasurePreserving (⇑MeasurableEquiv.finTwoArrow) (Measure.pi fun x => μ) (μ.prod μ)
+MeasureTheory.measurePreserving_piFinSuccAbove.{u} {n : ℕ} {α : Fin (n + 1) → Type u}
+  {m : (i : Fin (n + 1)) → MeasurableSpace (α i)} (μ : (i : Fin (n + 1)) → Measure (α i))
+  [∀ (i : Fin (n + 1)), SigmaFinite (μ i)] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) (Measure.pi μ)
+    ((μ i).prod (Measure.pi fun j => μ (i.succAbove j)))
+MeasureTheory.volume_preserving_piFinSuccAbove.{u} {n : ℕ} (α : Fin (n + 1) → Type u)
+  [(i : Fin (n + 1)) → MeasureSpace (α i)] [∀ (i : Fin (n + 1)), SigmaFinite volume] (i : Fin (n + 1)) :
+  MeasurePreserving (⇑(MeasurableEquiv.piFinSuccAbove α i)) volume volume
+PiLp.volume_preserving_ofLp.{u_4} (ι : Type u_4) [Fintype ι] : MeasurePreserving WithLp.ofLp volume volume
+EuclideanSpace.dist_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x y : EuclideanSpace 𝕜 n) :
+  dist x y = √(∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2)
+EuclideanSpace.norm_eq.{u_7, u_8} {𝕜 : Type u_7} [RCLike 𝕜] {n : Type u_8} [Fintype n] (x : EuclideanSpace 𝕜 n) :
+  ‖x‖ = √(∑ i, ‖x.ofLp i‖ ^ 2)
+Isometry.of_dist_eq.{u, v} {α : Type u} {β : Type v} [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β} :
+  (∀ (x y : α), dist (f x) (f y) = dist x y) → Isometry f
+[exit 1]

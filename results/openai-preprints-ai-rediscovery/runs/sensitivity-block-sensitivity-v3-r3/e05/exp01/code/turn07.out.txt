@@ -1,0 +1,46 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:94:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.countOn`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:98:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.SaturatedBase.sheet_budget`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:63: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:136:59: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:136:63: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:73: error: unsolved goals
+I : Type
+inst✝ : Fintype I
+T : Finset ℕ
+score : (I → Bool) → ℕ
+x : I → Bool
+c : I → ℕ
+lo : ∀ (i : I), score x ≤ score (flip x {i}) + c i
+hi : ∀ (i : I), score (flip x {i}) ≤ score x + c i
+cross : I → ℕ := fun i => {t ∈ T | decide (t < score (flip x {i})) ≠ decide (t < score x)}.card
+⊢ ∑ t ∈ T, ∑ x with decide (t < score (flip x {x})) ≠ decide (t < score x), 1 =
+    ∑ y ∈ T, ∑ x_1, if decide (y < score (flip x {x_1})) ≠ decide (y < score x) then 1 else 0
+[exit 1]

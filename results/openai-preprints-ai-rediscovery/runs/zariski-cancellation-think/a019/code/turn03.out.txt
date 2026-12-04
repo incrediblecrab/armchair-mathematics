@@ -1,0 +1,36 @@
+Submitted.lean:605:14: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dir, map_add, Derivation.leibniz, smul_eq_mul, pderiv_C, mul_zero, add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:605:34: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dir, map_add, Derivation.leibniz, smul_eq_mul, pderiv_C, mul_zero, zero_mul, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:715:6: error: Type mismatch: After simplification, term
+  hd
+ has type
+  b * (eval 0) (dir i j (dir e f z)) - a * (eval 0) (dir i j (dir g h z)) =
+    (eval 0) (dir i j ((C e * C h - C f * C g) * C ((eval 0) (dir m (-l) z))))
+but is expected to have type
+  b * (eval 0) (dir i j (dir e f z)) = a * (eval 0) (dir i j (dir g h z))
+Submitted.lean:735:24: warning: This simp argument is unused:
+  dscale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [J, dadd, dsq, dmul, dt₁, dC, zero_mul, mul_zero, zero_add, add_zero, map_mul, map_add, eval_C]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:748:44: error: unexpected token 'set_option'; expected 'lemma'
+Submitted.lean:764:21: error: typeclass instance problem is stuck
+  CommSemiring ?m.315
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `CommSemiring` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+[exit 1]

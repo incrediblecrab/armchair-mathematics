@@ -1,0 +1,256 @@
+```lean
+namespace SignedShellMuntz
+
+open MeasureTheory intervalIntegral
+
+noncomputable def layer {n : ℕ} (f : Cube (Fin n) → ℝ) (j : ℕ) : ℝ :=
+  ∑ s : Finset (Fin n), if s.card = j then fourierCoeff f s else 0
+
+private theorem layer_one {n : ℕ} (f : Cube (Fin n) → ℝ) :
+    layer f 1 = singletonSum f := by
+  classical
+  have h (s : Finset (Fin n)) :
+      (if s.card = 1 then fourierCoeff f s else 0) =
+        ∑ i : Fin n, if s = {i} then fourierCoeff f {i} else 0 := by
+    by_cases hs : s.card = 1
+    · obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hs
+      simp
+    · have hn (i : Fin n) : s ≠ {i} := by
+        rintro rfl
+        exact hs (Finset.card_singleton i)
+      simp [hs, hn]
+  unfold layer singletonSum
+  simp_rw [h]
+  rw [Finset.sum_comm]
+  simp
+
+private theorem avg_mono' {α : Type*} [Fintype α] {g h : α → ℝ}
+    (hle : ∀ x, g x ≤ h x) : average g ≤ average h := by
+  unfold average
+  exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun x _ => hle x) (by positivity)
+
+private theorem full_bound {n : ℕ} (f : Cube (Fin n) → ℝ) (hf : IsBoolean f)
+    (V : Finset ℕ) (hV : ∀ s : Finset (Fin n), s.card ∈ V)
+    (t : ℝ) (ht : |t| ≤ 1) : |∑ j ∈ V, layer f j * t^j| ≤ 1 := by
+  classical
+  let w (x : Cube (Fin n)) := ∏ i, (1 + t * sign (x i))
+  have hw (x : Cube (Fin n)) : 0 ≤ w x := by
+    apply Finset.prod_nonneg
+    intro i _
+    obtain ⟨hl, hu⟩ := abs_le.mp ht
+    cases e : x i <;> simp [sign, e] <;> linarith
+  have expand (x : Cube (Fin n)) :
+      w x = ∑ s : Finset (Fin n), t^s.card * character s x := by
+    dsimp only [w]
+    rw [Finset.prod_one_add]
+    simp [Finset.prod_mul_distrib, character]
+  have diag (g : Cube (Fin n) → ℝ) :
+      average (fun x => g x * w x) =
+        ∑ s : Finset (Fin n), t^s.card * fourierCoeff g s := by
+    calc
+      _ = average (fun x => ∑ s : Finset (Fin n), t^s.card * (g x * character s x)) := by
+        apply congrArg average
+        funext x
+        rw [expand, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun s _ => by ring
+      _ = _ := by
+        rw [cut_avg_sum Finset.univ
+          (fun (s : Finset (Fin n)) (x : Cube (Fin n)) => t^s.card * (g x * character s x))]
+        apply Finset.sum_congr rfl
+        intro s _
+        rw [cut_avg_scale, coeffAvg (inferInstance : Fintype (Cube (Fin n)))]
+  have hc (s : Finset (Fin n)) :
+      fourierCoeff (fun _ : Cube (Fin n) => (1 : ℝ)) s = if s = ∅ then 1 else 0 := by
+    rw [coeffAvg (inferInstance : Fintype (Cube (Fin n)))]
+    simpa [character] using cut_orth s (∅ : Finset (Fin n))
+  have hm : average w = 1 := by
+    simpa [hc, mul_ite] using diag (fun _ => 1)
+  have hneg : average (fun x => -w x) = -average w := by
+    simp [average, Finset.sum_neg_distrib]
+  have hb (x : Cube (Fin n)) : -w x ≤ f x * w x ∧ f x * w x ≤ w x := by
+    rcases hf x with h | h <;> rw [h] <;> constructor <;> nlinarith only [hw x]
+  have h₁ := avg_mono' (fun x => (hb x).1)
+  have h₂ := avg_mono' (fun x => (hb x).2)
+  rw [hneg, hm] at h₁
+  rw [hm] at h₂
+  have group : (∑ j ∈ V, layer f j * t^j) =
+      ∑ s : Finset (Fin n), t^s.card * fourierCoeff f s := by
+    simp only [layer, Finset.sum_mul, ite_mul, zero_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro s _
+    simp [hV s, mul_comm]
+  rw [group, ← diag]
+  exact abs_le.mpr ⟨h₁, h₂⟩
+
+private def freq (m i : ℕ) : ℝ := (m : ℝ) * i + 1/2
+
+private theorem freq_pos (m i : ℕ) : 0 < freq m i := by
+  unfold freq
+  positivity
+
+private noncomputable def damp (m k i : ℕ) : ℝ :=
+  (freq m k - freq m i) / (freq m k + freq m i)
+
+private noncomputable def gram (m : ℕ) (U : Finset ℕ) (c : ℕ → ℝ) : ℝ :=
+  ∑ i ∈ U, ∑ j ∈ U, c i * c j / (freq m i + freq m j)
+
+-- Removing a level costs a positive rank-one form, not a factor of three.
+private theorem drop_one (m k : ℕ) (U : Finset ℕ) (c : ℕ → ℝ) :
+    gram m U (fun i => c i * damp m k i) ≤ gram m U c := by
+  let u i := c i / (freq m k + freq m i)
+  have hn (i j : ℕ) : freq m i + freq m j ≠ 0 :=
+    (add_pos (freq_pos m i) (freq_pos m j)).ne'
+  have entry (i j : ℕ) :
+      c i * c j / (freq m i + freq m j) -
+        (c i * damp m k i) * (c j * damp m k j) / (freq m i + freq m j) =
+        (2 * freq m k) * (u i * u j) := by
+    dsimp only [u, damp]
+    field_simp [hn k i, hn k j, hn i j] <;> ring
+  have eqn : gram m U c - gram m U (fun i => c i * damp m k i) =
+      (2 * freq m k) * (∑ i ∈ U, u i)^2 := by
+    unfold gram
+    simp only [← Finset.sum_sub_distrib, entry, ← Finset.mul_sum, ← Finset.sum_mul, pow_two]
+  apply sub_nonneg.mp
+  rw [eqn]
+  exact mul_nonneg (mul_nonneg (by norm_num) (freq_pos m k).le) (sq_nonneg _)
+
+private theorem drop_many (m : ℕ) (U D : Finset ℕ) (c : ℕ → ℝ) :
+    gram m U (fun i => c i * ∏ k ∈ D, damp m k i) ≤ gram m U c := by
+  classical
+  induction D using Finset.induction_on with
+  | empty => simp
+  | @insert k D hk ih =>
+    have h (i : ℕ) : (c i * ∏ j ∈ insert k D, damp m j i) =
+        (c i * ∏ j ∈ D, damp m j i) * damp m k i := by
+      rw [Finset.prod_insert hk]
+      ring
+    simp_rw [h]
+    exact (drop_one m k U (fun i => c i * ∏ j ∈ D, damp m j i)).trans ih
+
+private theorem int_sum {ι : Type*} (U : Finset ι) (g : ι → ℝ → ℝ)
+    (hg : ∀ i, Continuous (g i)) :
+    (∫ x : ℝ in 0..1, ∑ i ∈ U, g i x) = ∑ i ∈ U, ∫ x : ℝ in 0..1, g i x := by
+  apply intervalIntegral.integral_finset_sum
+  intro i _
+  exact (hg i).intervalIntegrable _ _
+
+private theorem gram_le_one (m : ℕ) (U : Finset ℕ) (c : ℕ → ℝ)
+    (hb : ∀ x ∈ Set.Icc (0 : ℝ) 1, |∑ i ∈ U, c i * x^(m*i)| ≤ 1) :
+    gram m U c ≤ 1 := by
+  have entry (i j : ℕ) :
+      (∫ x : ℝ in 0..1, (c i * c j) * x^(m*i+m*j)) =
+        c i * c j / (freq m i + freq m j) := by
+    have e : freq m i + freq m j = ((m*i+m*j : ℕ) : ℝ) + 1 := by
+      simp [freq] <;> ring
+    rw [e, intervalIntegral.integral_const_mul, integral_pow]
+    simp [div_eq_mul_inv]
+  have expand (x : ℝ) :
+      (∑ i ∈ U, c i * x^(m*i))^2 =
+        ∑ i ∈ U, ∑ j ∈ U, (c i * c j) * x^(m*i+m*j) := by
+    simp only [pow_two, Finset.sum_mul, Finset.mul_sum, pow_add]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  have eqn : (∫ x : ℝ in 0..1, (∑ i ∈ U, c i * x^(m*i))^2) = gram m U c := by
+    simp_rw [expand]
+    rw [int_sum U (fun i x => ∑ j ∈ U, (c i * c j) * x^(m*i+m*j)) (by intro i; fun_prop)]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [int_sum U (fun j x => (c i * c j) * x^(m*i+m*j)) (by intro j; fun_prop)]
+    exact Finset.sum_congr rfl fun j _ => entry i j
+  have hle : (∫ x : ℝ in 0..1, (∑ i ∈ U, c i * x^(m*i))^2) ≤
+      ∫ _x : ℝ in 0..1, (1 : ℝ) := by
+    apply intervalIntegral.integral_mono_on (by norm_num)
+    · apply Continuous.intervalIntegrable
+      fun_prop
+    · exact continuous_const.intervalIntegrable _ _
+    · intro x hx
+      simpa only [← sq, sq_abs, one_pow] using
+        mul_self_le_mul_self (abs_nonneg _) (hb x hx)
+  simpa [eqn] using hle
+
+/-- A product bound depending only on the *signed* nonlinear odd level sums.
+The stretch `m` is free. The reciprocal cost of a level `j > 1` is
+`1 + (2 + 1/m)/(j-1)` for `m > 0`, so high exceptional levels are cheap. -/
+theorem signed_shell_product {n : ℕ} (f : Cube (Fin n) → ℝ) (hf : IsBoolean f)
+    (D : Finset ℕ) (h1 : 1 ∉ D)
+    (hD : ∀ j : ℕ, Odd j → j ≠ 1 → j ∉ D → layer f j = 0) (m : ℕ) :
+    (singletonSum f *
+      ∏ j ∈ D, ((m : ℝ) * ((j : ℝ) - 1)) / ((m : ℝ) * ((j : ℝ) + 1) + 1))^2
+      ≤ 2 * (m : ℝ) + 1 := by
+  classical
+  let U := insert 1 D
+  let V := Finset.range (n+1) ∪ U
+  let c (j : ℕ) := if Odd j then layer f j else 0
+  have hV (s : Finset (Fin n)) : s.card ∈ V := by
+    have hs : s.card ≤ n := by simpa using s.card_le_univ
+    exact Finset.mem_union_left _ (Finset.mem_range.mpr (by omega))
+  have truncate (t : ℝ) : (∑ j ∈ U, c j * t^j) = ∑ j ∈ V, c j * t^j := by
+    apply Finset.sum_subset (Finset.subset_union_right (s₁ := Finset.range (n+1)) (s₂ := U))
+    intro j _ hj
+    have hn : j ≠ 1 := by rintro rfl; exact hj (by simp [U])
+    have hd : j ∉ D := fun h => hj (Finset.mem_insert_of_mem h)
+    by_cases ho : Odd j <;> simp [c, ho, hD j ho hn hd]
+  have hb (t : ℝ) (ht : |t| ≤ 1) : |∑ j ∈ U, c j * t^j| ≤ 1 := by
+    have term (j : ℕ) : c j * t^j = (layer f j * t^j - layer f j * (-t)^j)/2 := by
+      rcases Nat.even_or_odd j with he | ho
+      · have hn : ¬ Odd j := by
+          obtain ⟨a, ha⟩ := he
+          rintro ⟨b, hb'⟩
+          omega
+        rw [c, if_neg hn, he.neg_pow]
+        ring
+      · rw [c, if_pos ho, ho.neg_pow]
+        ring
+    rw [truncate]
+    simp_rw [term]
+    simp only [div_eq_mul_inv, ← Finset.sum_mul, Finset.sum_sub_distrib]
+    have hp := abs_le.mp (full_bound f hf V hV t ht)
+    have hn := abs_le.mp (full_bound f hf V hV (-t) (by simpa using ht))
+    exact abs_le.mpr ⟨by linarith [hp.1, hn.2], by linarith [hp.2, hn.1]⟩
+  have hg : gram m U c ≤ 1 := by
+    apply gram_le_one
+    intro x hx
+    have hp : |x^m| ≤ 1 := by
+      rw [abs_of_nonneg (pow_nonneg hx.1 _)]
+      exact pow_le_one₀ hx.1 hx.2
+    simpa only [pow_mul] using hb (x^m) hp
+  let b (i : ℕ) := c i * ∏ j ∈ D, damp m j i
+  have hb0 {i : ℕ} (hi : i ∈ U) (hne : i ≠ 1) : b i = 0 := by
+    have hiD : i ∈ D := (Finset.mem_insert.mp hi).resolve_left hne
+    have hz : (∏ j ∈ D, damp m j i) = 0 :=
+      Finset.prod_eq_zero hiD (by simp [damp])
+    simp [b, hz]
+  have hi1 : 1 ∈ U := Finset.mem_insert_self _ _
+  have gsingle : gram m U b = (b 1)^2 / (freq m 1 + freq m 1) := by
+    unfold gram
+    calc
+      _ = ∑ j ∈ U, b 1 * b j / (freq m 1 + freq m j) := by
+        apply Finset.sum_eq_single 1
+        · intro i hi hne
+          simp [hb0 hi hne]
+        · exact fun h => (h hi1).elim
+      _ = b 1 * b 1 / (freq m 1 + freq m 1) := by
+        apply Finset.sum_eq_single 1
+        · intro j hj hne
+          simp [hb0 hj hne]
+        · exact fun h => (h hi1).elim
+      _ = _ := by rw [pow_two]
+  have hcost : gram m U b ≤ 1 := (drop_many m U D c).trans hg
+  rw [gsingle] at hcost
+  have hsq := (div_le_iff₀ (add_pos (freq_pos m 1) (freq_pos m 1))).mp hcost
+  have hfac (j : ℕ) : damp m j 1 =
+      ((m : ℝ) * ((j : ℝ) - 1)) / ((m : ℝ) * ((j : ℝ) + 1) + 1) := by
+    unfold damp freq
+    norm_num only [Nat.cast_one, mul_one]
+    congr 1 <;> ring
+  have hc1 : c 1 = singletonSum f := by simp [c, layer_one]
+  have eden : freq m 1 + freq m 1 = 2 * (m : ℝ) + 1 := by
+    simp [freq] <;> ring
+  simpa only [b, hc1, hfac, one_mul, eden] using hsq
+
+end SignedShellMuntz
+```

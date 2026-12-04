@@ -1,0 +1,62 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:874:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:874:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:893:6: error: Type mismatch: After simplification, term
+  Continuous.tendsto (Continuous.sub continuous_id continuous_const) s
+ has type
+  @Tendsto ℝ ℝ (id - fun x => s) (𝓝 s) (𝓝 0)
+but is expected to have type
+  @Tendsto ℝ ℝ (fun y => y - s) (𝓝 s) (𝓝 0)
+Submitted.lean:909:15: error: Function expected at
+  Finset.prod_le_prod fun x x_1 => LT.lt.le t.property.left
+but this term has type
+  ∏ i ∈ ?m.435, 0 ≤ ∏ i ∈ ?m.435, ↑t
+
+Note: Expected a function because this term is being applied to the argument
+  (fun i _ => by linarith only [mul_nonneg (sub_nonneg.mpr t.property.2) (hr0 i)])
+Submitted.lean:952:23: error: Type mismatch: After simplification, term
+  Continuous.add ha hb
+ has type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => (MvPolynomial.eval x) a) + fun x => (MvPolynomial.eval x) b)
+but is expected to have type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun x =>
+    (MvPolynomial.eval x) a + (MvPolynomial.eval x) b
+Submitted.lean:953:22: error: Type mismatch: After simplification, term
+  Continuous.mul ha (continuous_apply i)
+ has type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => (MvPolynomial.eval x) a) * fun p => p i)
+but is expected to have type
+  @Continuous (ι → ℝ) ℝ Pi.topologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun x =>
+    (MvPolynomial.eval x) a * x i
+[exit 1]

@@ -1,0 +1,42 @@
+Submitted.lean:643:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:672:7: error: unsolved goals
+R : Type u_1
+A : Type u_2
+inst✝³ : CommRing R
+inst✝² : IsDomain R
+inst✝¹ : UniqueFactorizationMonoid R[X]
+inst✝ : CommRing A
+e : A[X] ≃+* R[X]
+x F : R
+d : ℕ
+hx : Prime x
+hs : e Polynomial.X = Polynomial.C (x ^ (d + 1)) * Polynomial.X + Polynomial.C F
+ι : A →+* R[X] := e.toRingHom.comp Polynomial.C
+hι : Function.Injective ⇑ι
+this : IsDomain A := Function.Injective.isDomain ι hι
+π : R[X] →+* A := Polynomial.constantCoeff.comp e.symm.toRingHom
+f : R →+* A := π.comp Polynomial.C
+hπ : Function.Surjective ⇑π
+hπX : π (e Polynomial.X) = 0
+hk : ∀ (p : R[X]), π p = 0 ↔ Polynomial.C (x ^ (d + 1)) * Polynomial.X + Polynomial.C F ∣ p
+hlin : (Polynomial.C (x ^ (d + 1)) * Polynomial.X).natDegree = 1
+⊢ 0 < (Polynomial.C x ^ (d + 1) * Polynomial.X).natDegree
+Submitted.lean:754:75: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Try this:
+  [apply] exact (MulEquiv.irreducible_iff e).mpr hC
+Submitted.lean:759:70: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:673:14: warning: This simp argument is unused:
+  hlin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

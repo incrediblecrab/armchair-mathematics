@@ -1,0 +1,7 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. No explicit counterexample was constructed.
+
+Lean compiled `MixedWitness.composite_pack_iff` without `sorry`: an outer family of sensitive blocks, allowing repetitions and overlaps, lifts to a disjoint packing in the composite exactly when each row’s load is at most its inner block sensitivity at the chosen input. `GateNetwork.network_growth` also elaborated: a supplied typed gate plan gives actual Boolean tables with at least \(b^n q_a\) disjoint sensitive blocks at zero and sensitivity at most \(Q s^n p_a\). No separate axiom audit was run.
+
+The conditional theorem `notP_of_plan` did **not** compile. The reported repairs are to remove the already-closed branch in `indexed_le` and give the reindexed sum an explicit right-hand side in `fin_realize`. Even after those repairs, the missing mathematical object is a plan with \(q_a>0\) for some type and \(b>s^2\).
+
+A necessary condition narrows that search. In a finite candidate plan, choose a type \(a\) maximizing \(R=q_a/p_a^2>0\). Give each of its \(bq_a\) block occurrences weight \(1/R\). A child of price \(p_i\) then has load at most \(q_i/R\le p_i^2\), while the total mass is \(b p_a^2>(s p_a)^2\). Thus the first search target can be **one total gate table** whose packing mass exceeds the square of its maximum sensitive-coordinate price sum under these loads. This reduction was not Lean-checked; a passing table would still need compatible child gates.

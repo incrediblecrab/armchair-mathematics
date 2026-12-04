@@ -1,0 +1,72 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ (ridgeV ?x ?y ?z) (ridgeV ?X ?Y ?Z)
+in the target expression
+  inner ℝ
+      (match edgeW with
+      | edgeS => ridgeV 0 1 0
+      | edgeW => ridgeV 0 0 1
+      | tiltS k => ridgeV 1 (ridgeSlope k) 0
+      | tiltW k => ridgeV 1 0 (ridgeSlope k))
+      ((match (motive := RidgeDir → RidgeE2 → Space) edgeW with
+        | edgeS => fun z => ridgeV (1 * z.ofLp 0) (0 * z.ofLp 0) (z.ofLp 1)
+        | edgeW => ridgeFrameXY
+        | tiltS k => fun z => ridgeV (-ridgeSlope k * ridgeUnit k * z.ofLp 0) (ridgeUnit k * z.ofLp 0) (z.ofLp 1)
+        | tiltW k => ridgeFrameW (-ridgeSlope k * ridgeUnit k) (ridgeUnit k))
+        (ridgePairE (edgeW.scales.1 * p.1, edgeW.scales.2 * p.2))) =
+    0
+
+case edgeW
+p : RidgePlane
+⊢ inner ℝ
+      (match edgeW with
+      | edgeS => ridgeV 0 1 0
+      | edgeW => ridgeV 0 0 1
+      | tiltS k => ridgeV 1 (ridgeSlope k) 0
+      | tiltW k => ridgeV 1 0 (ridgeSlope k))
+      ((match (motive := RidgeDir → RidgeE2 → Space) edgeW with
+        | edgeS => fun z => ridgeV (1 * z.ofLp 0) (0 * z.ofLp 0) (z.ofLp 1)
+        | edgeW => ridgeFrameXY
+        | tiltS k => fun z => ridgeV (-ridgeSlope k * ridgeUnit k * z.ofLp 0) (ridgeUnit k * z.ofLp 0) (z.ofLp 1)
+        | tiltW k => ridgeFrameW (-ridgeSlope k * ridgeUnit k) (ridgeUnit k))
+        (ridgePairE (edgeW.scales.1 * p.1, edgeW.scales.2 * p.2))) =
+    0
+Submitted.lean:291:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ (ridgeV ?x ?y ?z) (ridgeV ?X ?Y ?Z)
+in the target expression
+  inner ℝ
+      (match tiltW k✝ with
+      | edgeS => ridgeV 0 1 0
+      | edgeW => ridgeV 0 0 1
+      | tiltS k => ridgeV 1 (ridgeSlope k) 0
+      | tiltW k => ridgeV 1 0 (ridgeSlope k))
+      ((match (motive := RidgeDir → RidgeE2 → Space) tiltW k✝ with
+        | edgeS => fun z => ridgeV (1 * z.ofLp 0) (0 * z.ofLp 0) (z.ofLp 1)
+        | edgeW => ridgeFrameXY
+        | tiltS k => fun z => ridgeV (-ridgeSlope k * ridgeUnit k * z.ofLp 0) (ridgeUnit k * z.ofLp 0) (z.ofLp 1)
+        | tiltW k => ridgeFrameW (-ridgeSlope k * ridgeUnit k) (ridgeUnit k))
+        (ridgePairE ((tiltW k✝).scales.1 * p.1, (tiltW k✝).scales.2 * p.2))) =
+    0
+
+case tiltW
+p : RidgePlane
+k✝ : ℝ
+⊢ inner ℝ
+      (match tiltW k✝ with
+      | edgeS => ridgeV 0 1 0
+      | edgeW => ridgeV 0 0 1
+      | tiltS k => ridgeV 1 (ridgeSlope k) 0
+      | tiltW k => ridgeV 1 0 (ridgeSlope k))
+      ((match (motive := RidgeDir → RidgeE2 → Space) tiltW k✝ with
+        | edgeS => fun z => ridgeV (1 * z.ofLp 0) (0 * z.ofLp 0) (z.ofLp 1)
+        | edgeW => ridgeFrameXY
+        | tiltS k => fun z => ridgeV (-ridgeSlope k * ridgeUnit k * z.ofLp 0) (ridgeUnit k * z.ofLp 0) (z.ofLp 1)
+        | tiltW k => ridgeFrameW (-ridgeSlope k * ridgeUnit k) (ridgeUnit k))
+        (ridgePairE ((tiltW k✝).scales.1 * p.1, (tiltW k✝).scales.2 * p.2))) =
+    0
+[exit 1]

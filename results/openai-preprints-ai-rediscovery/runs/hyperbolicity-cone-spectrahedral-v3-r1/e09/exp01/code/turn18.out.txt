@@ -1,0 +1,92 @@
+Submitted.lean:66:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:200:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:272:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:272:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:296:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:298:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:296:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:298:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:898:76: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [L, fibreTensorColumns, Finset.mul_sum, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:998:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1016:32: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Metric.mem_sphere]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:1182:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fibrePull L) 1
+in the target expression
+  glueQ 1 (Matrix.mulVec (fun k i => ↑i k) z) = glueQ ((fibrePull (fibreTensorColumns y U)) 1) z
+
+case refine_1
+n m : Type
+inst✝³ : Fintype n
+inst✝² : DecidableEq n
+inst✝¹ : Fintype m
+inst✝ : DecidableEq m
+T : Matrix n n ℝ →ₗ[ℝ] Matrix m m ℝ
+hT : ∀ (M : Matrix n n ℝ), M.PosSemidef → (T M).PosSemidef
+hI : T 1 = 1
+hrep : fibreFamilyEntries T
+S : Finset (m → ℝ)
+hs : ↑S ⊆ fibreUnion T
+hcov : fibreUnion T ⊆ ↑(Submodule.span ℝ ↑S)
+L : Matrix m ↥S ℝ := fun k i => ↑i k
+y : ↥S → n → ℝ
+hy : ∀ (i : ↥S), ∑ k, y i k ^ 2 = 1
+hk : ∀ (i : ↥S), (T (1 - Matrix.vecMulVec (y i) (y i))).mulVec ↑i = 0
+U : Matrix ↥S ↥S ℝ
+hU :
+  ∀ (Y : Matrix n n ℝ),
+    Y.IsSymm → ∀ (i j : ↥S), ∑ k, ∑ l, L k i * T Y k l * L l j = (∑ r, U r i * U r j) * ∑ k, ∑ l, y i k * Y k l * y j l
+J : Matrix (↥S × n) ↥S ℝ := fibreTensorColumns y U
+hspan : ∀ w ∈ Submodule.span ℝ (fibreUnion T), ∃ z, L.mulVec z = w
+hall :
+  ∀ (Y : Matrix n n ℝ), Y.IsSymm → (fibrePull L) (T Y) = (fibrePull J) (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 Y)
+h : (fibrePull L) 1 = (fibrePull J) 1
+z : ↥S → ℝ
+⊢ glueQ 1 (Matrix.mulVec (fun k i => ↑i k) z) = glueQ ((fibrePull (fibreTensorColumns y U)) 1) z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun k i => ↑i k
+  has type
+    m → ↥S → ℝ
+  but is expected to have type
+    Matrix m ↥S ℝ
+  in the application
+    Matrix.mulVec fun k i => ↑i k
+[exit 1]

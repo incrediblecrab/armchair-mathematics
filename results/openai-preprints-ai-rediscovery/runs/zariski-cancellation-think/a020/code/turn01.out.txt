@@ -1,0 +1,128 @@
+Submitted.lean:640:16: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.16 R
+Submitted.lean:640:34: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.30[X]
+  
+  MvPolynomial.X : ?m.31 → MvPolynomial ?m.31 ?m.30
+Submitted.lean:640:38: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C F : R[X]
+  
+  MvPolynomial.C F : MvPolynomial ?m.35 R
+Submitted.lean:645:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:657:17: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.249 R
+Submitted.lean:657:35: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.263[X]
+  
+  MvPolynomial.X : ?m.264 → MvPolynomial ?m.264 ?m.263
+Submitted.lean:657:39: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C F : R[X]
+  
+  MvPolynomial.C F : MvPolynomial ?m.268 R
+Submitted.lean:668:15: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.404 R
+Submitted.lean:668:33: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.418[X]
+  
+  MvPolynomial.X : ?m.419 → MvPolynomial ?m.419 ?m.418
+Submitted.lean:669:28: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.440 R
+Submitted.lean:672:15: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.469 R
+Submitted.lean:672:33: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.483[X]
+  
+  MvPolynomial.X : ?m.484 → MvPolynomial ?m.484 ?m.483
+Submitted.lean:672:37: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C F : R[X]
+  
+  MvPolynomial.C F : MvPolynomial ?m.488 R
+Submitted.lean:673:53: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C F : R[X]
+  
+  MvPolynomial.C F : MvPolynomial ?m.552 R
+Submitted.lean:674:7: error: Ambiguous term
+  C
+Possible interpretations:
+  Polynomial.C (x ^ (d + 1)) : R[X]
+  
+  MvPolynomial.C (x ^ (d + 1)) : MvPolynomial ?m.557 R
+Submitted.lean:674:25: error: Ambiguous term
+  X
+Possible interpretations:
+  Polynomial.X : ?m.571[X]
+  
+  MvPolynomial.X : ?m.572 → MvPolynomial ?m.572 ?m.571
+Submitted.lean:673:47: error: unsolved goals
+R : Type u_1
+A : Type u_2
+inst✝³ : CommRing R
+inst✝² : IsDomain R
+inst✝¹ : UniqueFactorizationMonoid R[X]
+inst✝ : CommRing A
+e : A[X] ≃+* R[X]
+x F : R
+d : ℕ
+hx : Prime x
+hs : e Polynomial.X = sorry * sorry + sorry
+ι : A →+* R[X] := e.toRingHom.comp Polynomial.C
+hι : Function.Injective ⇑ι
+this : IsDomain A := Function.Injective.isDomain ι hι
+π : R[X] →+* A := Polynomial.constantCoeff.comp e.symm.toRingHom
+f : R →+* A := π.comp Polynomial.C
+hπ : Function.Surjective ⇑π
+hπX : π (e Polynomial.X) = 0
+hk : ∀ (p : R[X]), π p = 0 ↔ sorry * sorry + sorry ∣ p
+hlin : (sorry * sorry).natDegree = 1
+⊢ sorry () < sorry ()
+Submitted.lean:674:47: warning: This simp argument is unused:
+  hlin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

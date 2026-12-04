@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit finite cylinder cover with a strict deficit was found.
+
+Lean verified `axial_loss_clipped_shadow_budget`: for compact convex \(K\), unit \(u\), \(t\ge0\), and measurable \(B\), record each \(z\in K\) with \(z+tu\notin K\) and \(\pi_u z\in B\) as \((\pi_u z,\langle u,z\rangle)\). The resulting set has \((\mathcal H^2\times\mathrm{Lebesgue})\)-measure at most \(t\,\mathcal H^2(B\cap\pi_u K)\). Each nonempty axial fiber lies in the final length-\(t\) interval of its chord.
+
+The transfer to physical volume had one compiler error: `zero_le` takes no argument here. Replacing `(zero_le _)` with `zero_le` is untested. After that repair, supplying measure-preserving orthogonal frames and instantiating the tetrahedral cubic loss estimate would give \(A_{\min}(T)\ge 3V/D\) for volume \(V\) and diameter \(D\). The missing witness is a cover of **every point** of a specific \(T\) with total base area **strictly below** \(3V/(2D)\); the known opposite-edge cover attains equality.

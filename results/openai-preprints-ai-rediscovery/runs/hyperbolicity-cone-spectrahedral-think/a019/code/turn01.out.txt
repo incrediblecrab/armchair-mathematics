@@ -1,0 +1,134 @@
+Submitted.lean:67:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:201:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:273:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:273:30: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:297:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:299:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:297:50: warning: Unused tactic linter: `exact hgu hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:299:50: warning: Unused tactic linter: `exact hfv hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:876:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:889:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:889:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:889:55: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:889:59: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:889:69: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:923:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hi
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:932:22: error: Application type mismatch: The argument
+  add_le_add_right (hmin v ((hS v).mpr hv)) s
+has type
+  s + u.re ≤ s + v.re
+but is expected to have type
+  u.re + s ≤ v.re + s
+in the application
+  LE.le.trans h (add_le_add_right (hmin v ((hS v).mpr hv)) s)
+Submitted.lean:974:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:975:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:975:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:978:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:982:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:974:8: warning: Unused tactic linter: `exact mem_nonZeroDivisors_iff_ne_zero.mp d.property` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:975:8: warning: Unused tactic linter: `intro hz` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:975:18: warning: Unused tactic linter: `exact one_ne_zero (d.property 1 (by simp [hz]))` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:978:46: warning: Unused tactic linter: `simpa [mul_comm] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:982:6: warning: Unused tactic linter: `simp only [← Polynomial.C_mul_X_pow_eq_monomial, Polynomial.map_mul, Polynomial.map_pow,
+  Polynomial.map_X, Polynomial.map_C, hk, map_mul, mul_assoc]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1005:4: error: ring failed, ring expressions not equal
+ι : Type
+p q : MvPolynomial ι ℝ
+e : ι → ℝ
+hp : IsHyperbolic p e
+hK : hyperbolicityCone p e = hyperbolicityCone q e
+hex : ∀ (x : ι → ℝ), ∃ t, (Polynomial.aeval t) (linePolynomial p e x) = 0
+R : Type := ⋯
+f : R →+* FractionRing R := ⋯
+U V : Polynomial (FractionRing (MvPolynomial ι ℝ))
+hUV :
+  U * Polynomial.map (algebraMap (MvPolynomial ι ℝ) (FractionRing (MvPolynomial ι ℝ))) ((rayObstructionSymbol e) p) +
+      V *
+        Polynomial.map (algebraMap (MvPolynomial ι ℝ) (FractionRing (MvPolynomial ι ℝ))) ((rayObstructionSymbol e) q) =
+    1
+c : R
+hc : c ≠ 0
+A : Polynomial R
+hA : Polynomial.map (algebraMap R (FractionRing R)) A = Polynomial.C ((algebraMap R (FractionRing R)) c) * U
+d : R
+hd : d ≠ 0
+B : Polynomial R
+hB : Polynomial.map (algebraMap R (FractionRing R)) B = Polynomial.C ((algebraMap R (FractionRing R)) d) * V
+⊢ Polynomial.C (f d) * Polynomial.map f A * Polynomial.map f ((rayObstructionSymbol e) p) -
+          Polynomial.C (f d) * Polynomial.map f ((rayObstructionSymbol e) p) * Polynomial.C (f c) * U -
+        Polynomial.C (f d) * Polynomial.C (f c) * Polynomial.map f ((rayObstructionSymbol e) q) * V +
+      Polynomial.C (f c) * Polynomial.map f B * Polynomial.map f ((rayObstructionSymbol e) q) =
+    0
+Submitted.lean:1004:73: warning: This simp argument is unused:
+  hA
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, hB, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1004:77: warning: This simp argument is unused:
+  hB
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, hA, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

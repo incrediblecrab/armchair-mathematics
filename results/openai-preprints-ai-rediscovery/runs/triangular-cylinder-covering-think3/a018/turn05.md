@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean verified `threeAxis_alternating_octahedron_faces`: if Borel coordinate bases \(A_{xy},B_{yz},C_{xz}\) cover the four faces \(|x|+|y|+|z|=1\), \(xyz\ge0\), then \(|A_{xy}|+|B_{yz}|+|C_{xz}|\ge2\). The stronger `threeAxis_clipped_face_budget` allows each face to have its own radius and to be clipped independently. The four costs add without double-counting because the faces project into distinct quadrants on each coordinate plane.
+
+The next step is a physical-area corollary for \(T(O)\subseteq K\subseteq T([-1,1]^3)\), where \(O\) is the unit coordinate octahedron and \(T\) is invertible. For axes \(Te_i\), the coordinate-to-perpendicular area factor is \(J_i=|\det T|/\|Te_i\|\). Formalizing this identity would give total area at least \(2\min_i J_i\), while the enclosing box gives \(A_{\min}(K)\le4\min_i J_i\).
+
+The attempted adapted-frame lemma did not compile. Even repairing it would not settle \(P\): the frame is chosen from \(K\), not from the cover, and the verified face bound does not price cylinders oblique to that frame.

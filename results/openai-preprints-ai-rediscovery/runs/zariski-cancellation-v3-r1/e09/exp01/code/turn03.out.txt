@@ -1,0 +1,107 @@
+Try this:
+  [apply] exact finite_of_finite_type_of_isJacobsonRing ℂ K
+Submitted.lean:612:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:613:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:614:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:615:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:634:25: error: typeclass instance problem is stuck
+  Algebra ?m.30 A
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Submitted.lean:657:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:661:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:670:10: error: unsolved goals
+case coe.top
+A : Type
+inst✝² : CommRing A
+inst✝¹ : Algebra ℂ A
+inst✝ : Algebra.FiniteType ℂ A
+e : Polynomial A ≃ₐ[ℂ] MvPolynomial (Fin 2) ℂ
+this : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing ℂ A
+h : ringKrullDim A + 1 = ringKrullDim ℂ + ↑(ENat.card (Fin 2))
+hd : ringKrullDim A = ↑⊤
+he : ⊤ = 2
+⊢ ↑⊤ = 1
+Submitted.lean:674:6: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+MvPolynomial.uniqueAlgEquiv.{u, u_2} (R : Type u) [CommSemiring R] (σ : Type u_2) [Unique σ] :
+  MvPolynomial σ R ≃ₐ[R] Polynomial R
+Polynomial.prime_C_iff.{u} {R : Type u} [CommRing R] {r : R} : Prime (Polynomial.C r) ↔ Prime r
+Submitted.lean:678:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.prime_C_iff_of_isDomain`
+MulEquiv.prime_iff.{u_1, u_2, u_5} {M : Type u_1} {N : Type u_2} [CommMonoidWithZero M] [CommMonoidWithZero N] {p : M}
+  {E : Type u_5} [EquivLike E M N] [MulEquivClass E M N] (e : E) : Prime (e p) ↔ Prime p
+MulEquiv.isUnit_map.{u_1, u_3, u_4} {F : Type u_1} {M : Type u_3} {N : Type u_4} [Monoid M] [Monoid N] [EquivLike F M N]
+  [MulEquivClass F M N] (f : F) {x : M} : IsUnit (f x) ↔ IsUnit x
+Polynomial.isUnit_C.{u} {R : Type u} [Semiring R] {x : R} : IsUnit (Polynomial.C x) ↔ IsUnit x
+Polynomial.natDegree_le_of_dvd.{u} {R : Type u} [Semiring R] [NoZeroDivisors R] {p q : Polynomial R} (h1 : p ∣ q)
+  (h2 : q ≠ 0) : p.natDegree ≤ q.natDegree
+Function.Injective.isDomain.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} [Semiring α] [IsDomain α] [Semiring β]
+  {F : Type u_3} [FunLike F β α] [MonoidWithZeroHomClass F β α] (f : F) (hf : Function.Injective ⇑f) : IsDomain β
+Ring.KrullDimLE.{u_1} (n : ℕ) (R : Type u_1) [CommSemiring R] : Prop
+Ring.krullDimLE_iff.{u_1} {R : Type u_1} [CommSemiring R] {n : ℕ} : Ring.KrullDimLE n R ↔ ringKrullDim R ≤ ↑n
+Submitted.lean:686:7: error(lean.unknownIdentifier): Unknown identifier `ringKrullDim_le_iff`
+ringKrullDim_eq_zero_of_isField.{u_1} {F : Type u_1} [CommRing F] (hF : IsField F) : ringKrullDim F = 0
+IsField.toField.{u} {R : Type u} [Ring R] (h : IsField R) : Field R
+Submitted.lean:689:7: error(lean.unknownIdentifier): Unknown identifier `not_isField_iff_exists_prime`
+Submitted.lean:690:7: error(lean.unknownIdentifier): Unknown identifier `not_isField_iff_exists_nonunit`
+Submitted.lean:691:7: error(lean.unknownIdentifier): Unknown constant `Field.finite_of_finite_type`
+Ring.krullDimLE_one_iff_of_noZeroDivisors: ∀ {R : Type ?u.6818} [inst : CommSemiring R] [NoZeroDivisors R],
+  Ring.KrullDimLE 1 R ↔ ∀ (I : Ideal R), I ≠ ⊥ → I.IsPrime → I.IsMaximal
+Ring.krullDimLE_one_iff_of_isPrime_bot: ∀ {R : Type ?u.28263} [inst : CommSemiring R] [⊥.IsPrime],
+  Ring.KrullDimLE 1 R ↔ ∀ (I : Ideal R), I ≠ ⊥ → I.IsPrime → I.IsMaximal
+Ring.krullDimLE_one_iff: ∀ {R : Type ?u.71285} [inst : CommSemiring R],
+  Ring.KrullDimLE 1 R ↔ ∀ (I : Ideal R), I.IsPrime → I ∈ minimalPrimes R ∨ I.IsMaximal
+MulEquiv.isField_congr: ∀ {A : Type ?u.6233} {B : Type ?u.6232} [inst : Semiring A] [inst_1 : Semiring B] (e : A ≃* B),
+  IsField A ↔ IsField B
+IsLocalRing.isField_iff_maximalIdeal_eq: ∀ {R : Type ?u.11339} [inst : CommSemiring R] [inst_1 : IsLocalRing R],
+  IsField R ↔ IsLocalRing.maximalIdeal R = ⊥
+Ring.isField_iff_maximal_bot: ∀ {R : Type ?u.23117} [inst : CommSemiring R] [Nontrivial R], IsField R ↔ ⊥.IsMaximal
+AdjoinRoot.isField_iff_irreducible: ∀ {K : Type ?u.41289} [inst : Field K] {f : Polynomial K},
+  IsField (AdjoinRoot f) ↔ Irreducible f
+QuadraticAlgebra.isField_iff_not_isSquare_discr: ∀ {K : Type ?u.44331} [inst : Field K] [NeZero 2] {a b : K},
+  IsField (QuadraticAlgebra K a b) ↔ ¬IsSquare (QuadraticAlgebra.discr a b)
+Algebra.IsIntegral.isField_iff_isField: ∀ {R : Type ?u.94969} {S : Type ?u.94968} [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra.IsIntegral R S] [IsDomain S],
+  Function.Injective ⇑(algebraMap R S) → (IsField R ↔ IsField S)
+Ring.isField_iff_isSimpleOrder_ideal: ∀ {R : Type ?u.142807} [inst : CommSemiring R],
+  IsField R ↔ IsSimpleOrder (Ideal R)
+IsAdjoinRoot.isField_iff_irreducible: ∀ {F : Type ?u.173183} [inst : Field F] {f : Polynomial F} {E : Type ?u.173182}
+  [inst_1 : Ring E] [inst_2 : Algebra F E] (h : IsAdjoinRoot E f), IsField E ↔ Irreducible f
+[exit 1]
