@@ -1,0 +1,70 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ENNReal.HolderTriple.mk {p q : ℝ≥0∞} {r : semiOutParam ℝ≥0∞} (inv_add_inv_eq_inv : p⁻¹ + q⁻¹ = r⁻¹) : p.HolderTriple q r
+ENNReal.HolderTriple.of_toReal {p q r : ℝ≥0∞} (h : p.toReal.HolderTriple q.toReal r.toReal) : p.HolderTriple q r
+Submitted.lean:153:7: error(lean.unknownIdentifier): Unknown constant `ENNReal.toReal_eq_toReal`
+ENNReal.toReal_add {a b : ℝ≥0∞} (ha : a ≠ ∞) (hb : b ≠ ∞) : (a + b).toReal = a.toReal + b.toReal
+ENNReal.toReal_le_toReal {a b : ℝ≥0∞} (ha : a ≠ ∞) (hb : b ≠ ∞) : a.toReal ≤ b.toReal ↔ a ≤ b
+ENNReal.toReal_mono {a b : ℝ≥0∞} (hb : b ≠ ∞) (h : a ≤ b) : a.toReal ≤ b.toReal
+Submitted.lean:157:7: error(lean.unknownIdentifier): Unknown identifier `lpNorm_eq_toReal`
+Submitted.lean:158:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MemLp.lpNorm_eq_toReal`
+Submitted.lean:159:7: error(lean.unknownIdentifier): Unknown identifier `eLpNorm_eq_lintegral_rpow_enorm`
+MeasureTheory.eLpNorm_norm_rpow.{u_1, u_6} {α : Type u_1} {F : Type u_6} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {q : ℝ}
+  {μ : Measure α} [NormedAddCommGroup F] (f : α → F) (hf : AEStronglyMeasurable f μ) (hq_pos : 0 < q) :
+  eLpNorm (fun x => ‖f x‖ ^ q) p μ = eLpNorm f (p * ENNReal.ofReal q) μ ^ q
+Submitted.lean:161:7: error(lean.unknownIdentifier): Unknown identifier `eLpNorm_norm_rpow_of_pos`
+Submitted.lean:162:7: error(lean.unknownIdentifier): Unknown identifier `eLpNorm_rpow`
+MeasureTheory.MemLp.norm_rpow.{u_1, u_4} {α : Type u_1} {E : Type u_4} {m : MeasurableSpace α} {p : ℝ≥0∞}
+  {μ : Measure α} [NormedAddCommGroup E] {f : α → E} (hf : MemLp f p μ) (hp_ne_zero : p ≠ 0) (hp_ne_top : p ≠ ∞) :
+  MemLp (fun x => ‖f x‖ ^ p.toReal) 1 μ
+MeasureTheory.MemLp.norm.{u_1, u_5} {α : Type u_1} {E : Type u_5} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
+  [NormedAddCommGroup E] {f : α → E} (h : MemLp f p μ) : MemLp (fun x => ‖f x‖) p μ
+Continuous.memLp_of_hasCompactSupport.{u_2, u_3} {E : Type u_2} {p : ℝ≥0∞} [NormedAddCommGroup E] {X : Type u_3}
+  [TopologicalSpace X] [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasureOnCompacts μ] [OpensMeasurableSpace X]
+  {f : X → E} (hf : Continuous f) (h'f : HasCompactSupport f) : MemLp f p μ
+ContinuousLinearMap.le_opNorm.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} {𝕜₂ : Type u_2} {E : Type u_4} {F : Type u_5}
+  [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜₂]
+  [NormedSpace 𝕜 E] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂] (f : E →SL[σ₁₂] F) (x : E) :
+  ‖f x‖ ≤ ‖f‖ * ‖x‖
+Continuous.clm_apply.{u_1, u_2, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {X : Type u_5} [TopologicalSpace X] {f : X → E →L[𝕜] F} {g : X → E} (hf : Continuous f) (hg : Continuous g) :
+  Continuous fun x => (f x) (g x)
+MeasureTheory.eLpNorm_norm.{u_1, u_6} {α : Type u_1} {F : Type u_6} {m0 : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
+  [NormedAddCommGroup F] (f : α → F) (hf : AEStronglyMeasurable f μ) : eLpNorm (fun x => ‖f x‖) p μ = eLpNorm f p μ
+Submitted.lean:169:7: error(lean.unknownIdentifier): Unknown identifier `lintegral_mul_le_Lp_mul_Lq`
+[exit 1]

@@ -1,0 +1,101 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_norm.{u_1, u_2, u_3, u_4} {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  {G : Type u_4} {m : MeasurableSpace α} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+  {μ : Measure α} {f : α → E} {g : α → F} {p q r : ENNReal} (b : E → F → G) (c : NNReal)
+  (hb : Continuous (Function.uncurry b)) (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖b (f x) (g x)‖ ≤ ↑c * ‖f x‖ * ‖g x‖) [hpqr : p.HolderTriple q r] :
+  eLpNorm (fun x => b (f x) (g x)) r μ ≤ ↑c * eLpNorm f p μ * eLpNorm g q μ
+MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm_of_nnnorm.{u_1, u_2, u_3, u_4} {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  {G : Type u_4} {m : MeasurableSpace α} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+  {μ : Measure α} {f : α → E} {g : α → F} {p q r : ENNReal} (b : E → F → G) (c : NNReal)
+  (hb : Continuous (Function.uncurry b)) (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖b (f x) (g x)‖₊ ≤ c * ‖f x‖₊ * ‖g x‖₊) [hpqr : p.HolderTriple q r] :
+  eLpNorm (fun x => b (f x) (g x)) r μ ≤ ↑c * eLpNorm f p μ * eLpNorm g q μ
+MeasureTheory.eLpNorm_le_eLpNorm_mul_eLpNorm.{u_1, u_2, u_3, u_4} {α : Type u_1} {E : Type u_2} {F : Type u_3}
+  {G : Type u_4} {m : MeasurableSpace α} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+  {μ : Measure α} {f : α → E} {g : α → F} {p q r : ENNReal} (b : E → F → G) (c : NNReal)
+  (hb : Continuous (Function.uncurry b)) (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖b (f x) (g x)‖₊ ≤ c * ‖f x‖₊ * ‖g x‖₊) [hpqr : p.HolderTriple q r] :
+  eLpNorm (fun x => b (f x) (g x)) r μ ≤ ↑c * eLpNorm f p μ * eLpNorm g q μ
+Submitted.lean:141:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.eLpNorm_mul_le`
+MeasureTheory.MemLp.mul.{u_1, u_2} {α : Type u_1} {x✝ : MeasurableSpace α} {𝕜 : Type u_2} [NormedRing 𝕜] {μ : Measure α}
+  {p q r : ENNReal} {f φ : α → 𝕜} (hφ : MemLp φ p μ) (hf : MemLp f q μ) [hpqr : p.HolderTriple q r] : MemLp (φ * f) r μ
+MeasureTheory.MemLp.integrable_mul.{u_1, u_7} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {𝕜 : Type u_7}
+  [NormedRing 𝕜] {p q : ENNReal} {f g : α → 𝕜} (hf : MemLp f p μ) (hg : MemLp g q μ) [p.HolderTriple q 1] :
+  Integrable (f * g) μ
+MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {p q : ℝ}
+  (hpq : p.HolderConjugate q) {f g : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f) (hg_nonneg : 0 ≤ᵐ[μ] g)
+  (hf : MemLp f (ENNReal.ofReal p) μ) (hg : MemLp g (ENNReal.ofReal q) μ) :
+  ∫ (a : α), f a * g a ∂μ ≤ (∫ (a : α), f a ^ p ∂μ) ^ (1 / p) * (∫ (a : α), g a ^ q ∂μ) ^ (1 / q)
+Submitted.lean:145:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_mul_le_Lp_mul_Lq`
+MeasureTheory.lpNorm.{u_1, u_3} {α : Type u_1} {E : Type u_3} {m0 : MeasurableSpace α} [NormedAddCommGroup E]
+  (f : α → E) (p : ENNReal) (μ : Measure α) : ℝ
+MeasureTheory.lpNorm_eq_integral_norm_rpow_toReal.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α}
+  {p : ENNReal} {μ : Measure α} [NormedAddCommGroup E] {f : α → E} (hp₀ : p ≠ 0) (hp : p ≠ ⊤)
+  (hf : AEStronglyMeasurable f μ) : lpNorm f p μ = (∫ (x : α), ‖f x‖ ^ p.toReal ∂μ) ^ p.toReal⁻¹
+Submitted.lean:148:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.MemLp.lpNorm_mul_le`
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} (hu : ContDiff ℝ 1 u)
+  (h2u : HasCompactSupport u) {p p' : NNReal} (hp : 1 ≤ p) (hn : 0 < Module.finrank ℝ E)
+  (hp' : (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹) :
+  eLpNorm u (↑p') μ ≤ ↑(SNormLESNormFDerivOfEqConst F μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} {s : Set E} (hu : ContDiff ℝ 1 u)
+  (h2u : Function.support u ⊆ s) {p : NNReal} (hp : 1 ≤ p) (h2p : p < ↑(Module.finrank ℝ E))
+  (hs : Bornology.IsBounded s) :
+  eLpNorm u (↑p) μ ≤ ↑(eLpNormLESNormFDerivOfLeConst F μ s p p) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} (hu : ContDiff ℝ 1 u)
+  (h2u : HasCompactSupport u) {p p' : NNReal} (hp : 1 ≤ p) (hn : 0 < Module.finrank ℝ E)
+  (hp' : (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹) :
+  eLpNorm u (↑p') μ ≤ ↑(SNormLESNormFDerivOfEqConst F μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} {s : Set E} (hu : ContDiff ℝ 1 u)
+  (h2u : Function.support u ⊆ s) {p : NNReal} (hp : 1 ≤ p) (h2p : p < ↑(Module.finrank ℝ E))
+  (hs : Bornology.IsBounded s) :
+  eLpNorm u (↑p) μ ≤ ↑(eLpNormLESNormFDerivOfLeConst F μ s p p) * eLpNorm (fderiv ℝ u) (↑p) μ
+ENNReal.HolderTriple (p q : ENNReal) (r : semiOutParam ENNReal) : Prop
+Real.HolderConjugate (p q : ℝ) : Prop
+Submitted.lean:155:7: error(lean.unknownIdentifier): Unknown constant `Real.HolderConjugate.of_toReal`
+Real.rpow_add {x : ℝ} (hx : 0 < x) (y z : ℝ) : x ^ (y + z) = x ^ y * x ^ z
+Real.mul_rpow {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : (x * y) ^ z = x ^ z * y ^ z
+[exit 1]

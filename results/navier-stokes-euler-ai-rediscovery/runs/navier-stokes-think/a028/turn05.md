@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Lean reported no declaration errors for two abstract lemmas. For the mild equation \(u=d+B(u,u)\), an exact right inverse \(S\) of the linearization at \(w\) gives a solution within distance \(R\) of \(w\) if \(\|SB(x,y)\|\le K\|x\|\|y\|\) and \(\|S(d+B(w,w)-w)\|+KR^2\le R\). This includes the endpoint \(2KR=1\). The second lemma constructs such an inverse from a trial \(T\) with \(\|I-LT\|\le\theta<1\), with correction \(\|Sy-Ty\|\le\|T\|\|y-LTy\|/(1-\theta)\).
+
+No clean build or axiom audit was obtained. The slab argument reached the geometric bound \(\|D^n\|\le\max(1,4C)^N2^{-n}\), but its `Summable.of_norm_bounded` call failed at line 290. The supplied library independently failed at line 127 on a missing measurability argument.
+
+The next mathematical step is to realize the certificate for the Navier–Stokes mild equation and prove its residual budget for arbitrary admissible data on intervals covering every finite time. No such trial or continuation estimate was established; the abstract lemmas alone produce no `NSGlobalSol`.
