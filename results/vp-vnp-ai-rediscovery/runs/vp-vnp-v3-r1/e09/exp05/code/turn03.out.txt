@@ -1,0 +1,88 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:222:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'AddMonoidAlgebra.semiring', which is 'noncomputable'
+Submodule.IsPrincipal.generator.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  (S : Submodule R M) [S.IsPrincipal] : M
+Submodule.IsPrincipal.span_singleton_generator.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M]
+  [Module R M] (S : Submodule R M) [S.IsPrincipal] : R ∙ Submodule.IsPrincipal.generator S = S
+Submodule.IsPrincipal.mem_iff_eq_smul_generator.{u, v} {R : Type u} {M : Type v} [AddCommMonoid M] [Semiring R]
+  [Module R M] (S : Submodule R M) [S.IsPrincipal] {x : M} : x ∈ S ↔ ∃ s, x = s • Submodule.IsPrincipal.generator S
+Submitted.lean:257:7: error(lean.unknownIdentifier): Unknown constant `Ideal.IsPrincipal`
+Ideal.mem_span_singleton.{u} {α : Type u} [CommSemiring α] {x y : α} : x ∈ Ideal.span {y} ↔ y ∣ x
+Submitted.lean:259:7: error(lean.unknownIdentifier): Unknown constant `Ideal.span_induction`
+MvPolynomial.coeff_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) (a : R)
+  (p : MvPolynomial σ R) : (C a * p).coeff m = a * p.coeff m
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((monomial n) a).coeff m = if n = m then a else 0
+exists_isTranscendenceBasis_subset.{w, u_1} {R : Type u_1} {A : Type w} [CommRing R] [CommRing A] [Algebra R A]
+  [NoZeroDivisors A] [FaithfulSMul R A] (s : Set A) [Algebra.IsAlgebraic (↥(Algebra.adjoin R s)) A] :
+  ∃ t ⊆ s, IsTranscendenceBasis R Subtype.val
+AlgebraicIndependent.cardinalMk_le_trdeg.{v, u_2} {R : Type u_2} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
+  [Nontrivial R] {ι : Type v} {x : ι → A} (hx : AlgebraicIndependent R x) : Cardinal.mk ι ≤ Algebra.trdeg R A
+AlgebraicIndependent.lift_cardinalMk_le_trdeg.{u, v, u_2} {ι : Type u} {R : Type u_2} {A : Type v} {x : ι → A}
+  [CommRing R] [CommRing A] [Algebra R A] [Nontrivial R] (hx : AlgebraicIndependent R x) :
+  Cardinal.lift.{v, u} (Cardinal.mk ι) ≤ Cardinal.lift.{u, v} (Algebra.trdeg R A)
+Submitted.lean:266:7: error(lean.unknownIdentifier): Unknown constant `IntermediateField.trdeg_adjoin_le`
+Submitted.lean:267:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trdeg_add_eq`
+Submitted.lean:268:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trdeg_add_eq_of_isScalarTower`
+IsTranscendenceBasis.isAlgebraic.{u, w, u_1} {ι : Type u} {R : Type u_1} {A : Type w} {x : ι → A} [CommRing R]
+  [CommRing A] [Algebra R A] [Nontrivial R] (hx : IsTranscendenceBasis R x) :
+  Algebra.IsAlgebraic (↥(Algebra.adjoin R (Set.range x))) A
+IsFractionRing.isAlgebraic_iff.{u_3, u_4, u_5} (A : Type u_3) (K : Type u_4) (C : Type u_5) [CommRing A] [IsDomain A]
+  [Field K] [Algebra A K] [IsFractionRing A K] [CommRing C] [Algebra A C] [Algebra K C] [IsScalarTower A K C] {x : C} :
+  IsAlgebraic A x ↔ IsAlgebraic K x
+[exit 1]

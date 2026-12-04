@@ -1,0 +1,89 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:309:31: error: unsolved goals
+F : Type
+inst✝ : Field F
+U V : Fin 3 → K4Vertex → K4Vertex → F
+H K : K4Vertex → K4Vertex → F
+h : ∀ (a b c d : K4Vertex), k4Binary a b c d = H a c * K b d + ∑ t, U t a b * V t c d
+A : Bool → Matrix K4Pair K4Pair F := fun i x z => H (i, x) (false, z)
+B : Bool → Matrix K4Pair K4Pair F := fun j y w => K (j, y) (false, w)
+L : Bool → Bool → Matrix K4Side (Fin 3) F := fun i j r t => U t (i, r.1) (j, r.2)
+R : Matrix (Fin 3) K4Side F := fun t c => V t (false, c.1) (false, c.2)
+M : Bool → Bool → Matrix K4Side K4Side F := fun i j r c => k4Binary (i, r.1) (j, r.2) (false, c.1) (false, c.2)
+he : ∀ (i j : Bool), k4Box (A i) (B j) + L i j * R = M i j
+i : Bool
+r c : K4Side
+⊢ (if k4Shuffle r = c then 1 else 0) = if k4Shuffle r = c then 1 else 0
+Submitted.lean:318:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -?a * ?b
+in the target expression
+  k4Box (A false) (B true) = -L false true * R
+
+F : Type
+inst✝ : Field F
+U V : Fin 3 → K4Vertex → K4Vertex → F
+H K : K4Vertex → K4Vertex → F
+h : ∀ (a b c d : K4Vertex), k4Binary a b c d = H a c * K b d + ∑ t, U t a b * V t c d
+A : Bool → Matrix K4Pair K4Pair F := fun i x z => H (i, x) (false, z)
+B : Bool → Matrix K4Pair K4Pair F := fun j y w => K (j, y) (false, w)
+L : Bool → Bool → Matrix K4Side (Fin 3) F := fun i j r t => U t (i, r.1) (j, r.2)
+R : Matrix (Fin 3) K4Side F := fun t c => V t (false, c.1) (false, c.2)
+M : Bool → Bool → Matrix K4Side K4Side F := fun i j r c => k4Binary (i, r.1) (j, r.2) (false, c.1) (false, c.2)
+he : ∀ (i j : Bool), k4Box (A i) (B j) + L i j * R = M i j
+hd : ∀ (i : Bool), (k4Box (A i) (B i) + L i i * R).rank = 16
+hz : M false true = 0
+⊢ k4Box (A false) (B true) = -L false true * R
+[exit 1]

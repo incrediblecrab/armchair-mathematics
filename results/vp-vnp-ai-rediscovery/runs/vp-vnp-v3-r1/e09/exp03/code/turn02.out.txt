@@ -1,0 +1,134 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Matrix.det_apply.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, Equiv.Perm.sign σ • ∏ i, M (σ i) i
+Matrix.det_apply'.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, ↑↑(Equiv.Perm.sign σ) * ∏ i, M (σ i) i
+Matrix.det_mul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M N : Matrix n n R) :
+  (M * N).det = M.det * N.det
+Matrix.det_transpose.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.transpose.det = M.det
+Matrix.det_updateCol_sum.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (A : Matrix n n R) (j : n) (c : n → R) : (A.updateCol j fun k => ∑ i, c i • A k i).det = c j • A.det
+Matrix.det_updateCol_smul.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (M : Matrix n n R) (j : n) (s : R) (u : n → R) : (M.updateCol j (s • u)).det = s * (M.updateCol j u).det
+Matrix.det_updateCol_add.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R]
+  (M : Matrix n n R) (j : n) (u v : n → R) : (M.updateCol j (u + v)).det = (M.updateCol j u).det + (M.updateCol j v).det
+Matrix.det_fin_three.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R) :
+  A.det =
+    A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1 - A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +
+        A 0 2 * A 1 0 * A 2 1 -
+      A 0 2 * A 1 1 * A 2 0
+Matrix.detRowAlternating.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] :
+  (n → R) [⋀^n]→ₗ[R] R
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `Matrix.det_apply_of_commute`
+Matrix.IsSymm.{u_1, u_3} {α : Type u_1} {n : Type u_3} (A : Matrix n n α) : Prop
+Matrix.IsSymm.apply.{u_1, u_3} {α : Type u_1} {n : Type u_3} {A : Matrix n n α} (h : A.IsSymm) (i j : n) : A j i = A i j
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Matrix.vecMul.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype m]
+  (v : m → α) (M : Matrix m n α) : n → α
+Equiv.Perm.sign.{u} {α : Type u} [DecidableEq α] [Fintype α] : Equiv.Perm α →* ℤˣ
+Equiv.Perm.prod_comp.{u_1, u_3} {ι : Type u_1} {M : Type u_3} [CommMonoid M] (σ : Equiv.Perm ι) (s : Finset ι)
+  (f : ι → M) (hs : {a | σ a ≠ a} ⊆ ↑s) : ∏ x ∈ s, f (σ x) = ∏ x ∈ s, f x
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Finset.prod_univ_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  [Fintype ι] (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ i, ∑ j ∈ t i, f i j = ∑ x ∈ Fintype.piFinset t, ∏ i, f i (x i)
+Finset.sum_bij.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [AddCommMonoid M] {s : Finset ι}
+  {t : Finset κ} {f : ι → M} {g : κ → M} (i : (a : ι) → a ∈ s → κ) (hi : ∀ (a : ι) (ha : a ∈ s), i a ha ∈ t)
+  (i_inj : ∀ (a₁ : ι) (ha₁ : a₁ ∈ s) (a₂ : ι) (ha₂ : a₂ ∈ s), i a₁ ha₁ = i a₂ ha₂ → a₁ = a₂)
+  (i_surj : ∀ b ∈ t, ∃ a, ∃ (ha : a ∈ s), i a ha = b) (h : ∀ (a : ι) (ha : a ∈ s), f a = g (i a ha)) :
+  ∑ x ∈ s, f x = ∑ x ∈ t, g x
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((monomial n) a).coeff m = if n = m then a else 0
+MvPolynomial.coeff_smul.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {S₁ : Type u_2} [SMulZeroClass S₁ R]
+  (m : σ →₀ ℕ) (C : S₁) (p : MvPolynomial σ R) : (C • p).coeff m = C • p.coeff m
+MvPolynomial.monomial_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {s s' : σ →₀ ℕ} {a b : R} :
+  (monomial s) a * (monomial s') b = (monomial (s + s')) (a * b)
+MvPolynomial.prod_X_pow_eq_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {s : σ →₀ ℕ} [CommSemiring R] :
+  ∏ x ∈ s.support, X x ^ s x = (monomial s) 1
+MvPolynomial.monomial_sum_one.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {α : Type u_2} (s : Finset α)
+  (f : α → σ →₀ ℕ) : (monomial (∑ i ∈ s, f i)) 1 = ∏ i ∈ s, (monomial (f i)) 1
+Submitted.lean:248:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff_prod`
+Finsupp.single_apply.{u_1, u_4} {α : Type u_1} {M : Type u_4} [Zero M] {a a' : α} {b : M} [Decidable (a = a')] :
+  (fun₀ | a => b) a' = if a = a' then b else 0
+Finsupp.finsetSum_apply.{u_1, u_2, u_10} {α : Type u_1} {ι : Type u_2} {N : Type u_10} [AddCommMonoid N] (S : Finset ι)
+  (f : ι → α →₀ N) (a : α) : (∑ i ∈ S, f i) a = ∑ i ∈ S, (f i) a
+Equiv.ofBijective.{u, v} {α : Sort u} {β : Sort v} (f : α → β) (hf : Function.Bijective f) : α ≃ β
+Fintype.bijective_iff_injective_and_card.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β) :
+  Function.Bijective f ↔ Function.Injective f ∧ Fintype.card α = Fintype.card β
+Fintype.bijective_iff_surjective_and_card.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β) :
+  Function.Bijective f ↔ Function.Surjective f ∧ Fintype.card α = Fintype.card β
+CharTwo.add_self_eq_zero.{u_1} {R : Type u_1} [NonAssocSemiring R] [CharP R 2] (x : R) : x + x = 0
+CharTwo.neg_eq.{u_1} {R : Type u_1} [NonAssocRing R] [CharP R 2] (x : R) : -x = x
+Matrix.det_permute.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (σ : Equiv.Perm n)
+  (M : Matrix n n R) : (M.submatrix (⇑σ) id).det = ↑↑(Equiv.Perm.sign σ) * M.det
+Matrix.det_permute'.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (σ : Equiv.Perm n)
+  (M : Matrix n n R) : (M.submatrix id ⇑σ).det = ↑↑(Equiv.Perm.sign σ) * M.det
+Matrix.det_reindex_self.{v, u_1, u_2} {m : Type u_1} {n : Type u_2} [DecidableEq n] [Fintype n] [DecidableEq m]
+  [Fintype m] {R : Type v} [CommRing R] (e : m ≃ n) (A : Matrix m m R) : ((Matrix.reindex e e) A).det = A.det
+Matrix.rank_submatrix_le.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀}
+  {R : Type uR} [Fintype n] [CommSemiring R] [StrongRankCondition R] [Fintype n₀] (A : Matrix m n R) (r : m₀ → m)
+  (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank
+Matrix.rank_vecMulVec_le.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (w : m → R) (v : n → R) : (Matrix.vecMulVec w v).rank ≤ 1
+[exit 1]

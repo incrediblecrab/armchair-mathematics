@@ -1,0 +1,83 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:248:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CharP.cast_eq_zero_iff.{u_2} (R : Type u_2) {inst✝ : AddMonoidWithOne R} (p : outParam ℕ) [self : CharP R p] (x : ℕ) :
+  ↑x = 0 ↔ p ∣ x
+Submitted.lean:265:7: error(lean.unknownIdentifier): Unknown constant `Int.cast_zmod_eq_zero_iff_dvd`
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((map f) p).coeff m = f (p.coeff m)
+MvPolynomial.as_sum.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  p = ∑ v ∈ p.support, (monomial v) (p.coeff v)
+Int.gcd (m n : ℤ) : ℕ
+Submitted.lean:269:7: error(lean.unknownIdentifier): Unknown constant `Subfield.primeSubfield`
+IntermediateField.adjoin.{u_1, u_2} (F : Type u_1) [Field F] {E : Type u_2} [Field E] [Algebra F E] (S : Set E) :
+  IntermediateField F E
+algebraicIndependent_iff.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {A : Type u_4} {x : ι → A} [CommRing R]
+  [CommRing A] [Algebra R A] : AlgebraicIndependent R x ↔ ∀ (p : MvPolynomial ι R), (aeval x) p = 0 → p = 0
+Submitted.lean:272:7: error(lean.unknownIdentifier): Unknown constant `AlgebraicIndependent.aeval_injective`
+IsTranscendenceBasis.cardinalMk_eq_trdeg.{w, u_1} {R : Type u_1} {A : Type w} [CommRing R] [CommRing A] [Algebra R A]
+  [Nontrivial R] [NoZeroDivisors A] {ι : Type w} {x : ι → A} (hx : IsTranscendenceBasis R x) :
+  Cardinal.mk ι = Algebra.trdeg R A
+Submitted.lean:274:7: error(lean.unknownIdentifier): Unknown constant `Algebra.trdeg_le_cardinalMk`
+IsLocalization.integerNormalization.{u_1, u_2} {R : Type u_1} [CommRing R] (M : Submonoid R) {S : Type u_2} [CommRing S]
+  [Algebra R S] [IsLocalization M S] (p : Polynomial S) : Polynomial R
+[exit 1]

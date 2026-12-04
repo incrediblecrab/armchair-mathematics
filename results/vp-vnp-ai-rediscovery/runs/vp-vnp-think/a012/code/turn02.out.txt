@@ -1,0 +1,338 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:254:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:271:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:279:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:279:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Polynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing: ∀ {R : Type ?u.112} [inst : CommRing R]
+  (P : Ideal (Polynomial R)) [hP : P.IsMaximal] [IsJacobsonRing R], ((Ideal.Quotient.mk P).comp Polynomial.C).IsIntegral
+MvPolynomial.quotient_mk_comp_C_isIntegral_of_isJacobsonRing: ∀ {n : ℕ} {R : Type ?u.151} [inst : CommRing R]
+  [IsJacobsonRing R] (P : Ideal (MvPolynomial (Fin n) R)) [hP : P.IsMaximal], ((Ideal.Quotient.mk P).comp C).IsIntegral
+instIsIntegralQuotientIdeal: ∀ {R : Type ?u.8} {A : Type ?u.7} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A], Algebra.IsIntegral R (A ⧸ I)
+Algebra.IsIntegral.quotient: ∀ {R : Type ?u.146} {A : Type ?u.145} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A],
+  Algebra.IsIntegral (R ⧸ Ideal.comap (algebraMap R A) I) (A ⧸ I)
+Ideal.Quotient.algebra_isIntegral_of_liesOver: ∀ {A : Type ?u.201} [inst : CommRing A] {B : Type ?u.200}
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) (p : Ideal A)
+  [inst_4 : P.LiesOver p], Algebra.IsIntegral (A ⧸ p) (B ⧸ P)
+Try this:
+  [apply] refine algebraMap_isIntegral_iff.mpr ?_
+  -- Remaining subgoals:
+  -- ⊢ Algebra.IsIntegral F L
+Try this:
+  [apply] refine RingHom.IsIntegral.of_finite ?_
+  -- Remaining subgoals:
+  -- ⊢ (algebraMap F L).Finite
+Try this:
+  [apply] refine RingHom.Finite.to_isIntegral ?_
+  -- Remaining subgoals:
+  -- ⊢ (algebraMap F L).Finite
+Try this:
+  [apply] refine RingHom.isIntegral_of_surjective (algebraMap F L) ?_
+  -- Remaining subgoals:
+  -- ⊢ Function.Surjective ⇑(algebraMap F L)
+found a partial proof, but the corresponding tactic failed:
+  (expose_names; refine RingHom.IsIntegral.tower_bot (algebraMap F L) ?_ (fun ⦃a₁⦄ => ?_) ?_)
+
+It may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.
+found a partial proof, but the corresponding tactic failed:
+  (expose_names; refine RingHom.IsIntegral.tower_top ?_ (algebraMap F L) fun x => ?_)
+
+It may be possible to correct this proof by adding type annotations, explicitly specifying implicit arguments, or eliminating unnecessary function abstractions.
+Try this:
+  [apply] refine PrimeSpectrum.isIntegral_of_isClosedMap_comap_mapRingHom (algebraMap F L) ?_
+  -- Remaining subgoals:
+  -- ⊢ IsClosedMap (PrimeSpectrum.comap (Polynomial.mapRingHom (algebraMap F L)))
+Submitted.lean:298:16: warning: declaration uses `sorry`
+Submitted.lean:308:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:309:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:314:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:316:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:318:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:319:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:320:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:322:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:323:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:325:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:326:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:333:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:334:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:337:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:338:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:340:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:342:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:343:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:344:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:345:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:346:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:304:2: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:311:4: warning: Unused tactic linter: `infer_instance` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:312:4: warning: Unused tactic linter: `exact?` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:14: warning: Unused tactic linter: `exact?` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:34: warning: Unused tactic linter: `first
+| assumption
+| infer_instance
+| exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:316:4: warning: Unused tactic linter: `have h : (algebraMap F L).Finite := by
+  first
+  | exact?
+  |
+    apply? <;>
+      first
+      | assumption
+      | infer_instance
+      | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:318:4: warning: Unused tactic linter: `have h' := h.isIntegral` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:319:4: warning: Unused tactic linter: `exact ⟨fun x => (show IsIntegral F x from h' x).isAlgebraic⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:320:4: warning: Unused tactic linter: `haveI : Module.Finite F L := by
+  first
+  | exact?
+  |
+    apply? <;>
+      first
+      | assumption
+      | infer_instance
+      | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:322:4: warning: Unused tactic linter: `infer_instance` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:323:4: warning: Unused tactic linter: `have h : Algebra.IsIntegral F L := by
+  first
+  | exact?
+  |
+    apply? <;>
+      first
+      | assumption
+      | infer_instance
+      | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:325:4: warning: Unused tactic linter: `exact ⟨fun x => (h.isIntegral x).isAlgebraic⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:326:4: warning: Unused tactic linter: `obtain ⟨n, π, hπ⟩ : ∃ (n : ℕ) (π : MvPolynomial (Fin n) F →ₐ[F] L), Function.Surjective π := by
+  first
+  | exact Algebra.FiniteType.iff_quotient_mvPolynomial'.mp hft
+  | exact Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
+  | exact Algebra.FiniteType.iff_quotient_mvPolynomial.mp hft
+  | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:333:4: warning: Unused tactic linter: `let I := RingHom.ker π.toRingHom` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:334:4: warning: Unused tactic linter: `have hmax : I.IsMaximal := by
+  dsimp [I]
+  first
+  | exact RingHom.ker_isMaximal_of_surjective π.toRingHom hπ
+  | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:337:4: warning: Unused tactic linter: `letI : I.IsMaximal := hmax` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:338:4: warning: Unused tactic linter: `have hI :
+  ((Ideal.Quotient.mk I).comp (MvPolynomial.C : F →+* MvPolynomial (Fin n) F)).IsIntegral := by
+  first
+  | exact?
+  |
+    apply? <;>
+      first
+      | assumption
+      | infer_instance
+      | exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:340:4: warning: Unused tactic linter: `let ψ : (MvPolynomial (Fin n) F ⧸ I) →ₐ[F] L :=
+  Ideal.Quotient.liftₐ I π (fun _ hp => hp)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:342:4: warning: Unused tactic linter: `constructor` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:343:4: warning: Unused tactic linter: `intro x` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:344:4: warning: Unused tactic linter: `obtain ⟨p, rfl⟩ := hπ x` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:345:4: warning: Unused tactic linter: `have hh : IsIntegral F (Ideal.Quotient.mk I p) := hI _` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:346:4: warning: Unused tactic linter: `exact (hh.map ψ).isAlgebraic` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:358:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:367:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:368:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:369:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:374:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:375:65: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:381:13: error: Type mismatch
+  congrArg (⇑C) (AlgHom.commutes ρ a)
+has type
+  C (ρ ((algebraMap F ↥A) a)) = C ((algebraMap F K) a)
+but is expected to have type
+  (map ρ.toRingHom) ((map (algebraMap F ↥A)) (C a)) = (map (algebraMap F K)) (C a)
+[exit 1]

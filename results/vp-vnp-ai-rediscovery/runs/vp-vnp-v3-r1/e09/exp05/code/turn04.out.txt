@@ -1,0 +1,104 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:242:28: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `q` is a value of type
+  MvPolynomial T ℤ
+Submitted.lean:285:11: error: unsolved goals
+T K : Type
+inst✝ : Field K
+θ : MvPolynomial T ℤ →+* K
+hθ : ∀ (q : MvPolynomial T ℤ), (∀ (L : Type) [inst : Field L], (map (Int.castRingHom L)) q ≠ 0) → θ q ≠ 0
+p : MvPolynomial T ℤ
+h : ¬(map (Int.castRingHom K)) p = 0
+hp : p ≠ 0
+g : ℤ
+q : MvPolynomial T ℤ
+hz : ↑g * θ q = 0
+he : p = C g * q
+hq : ∀ (K : Type) [inst : Field K], (map (Int.castRingHom K)) q ≠ 0
+hc : θ.comp C = Int.castRingHom K
+hcg : θ (C g) = ↑g
+hg : ↑g = 0
+⊢ ↑g = 0 ∨ (map (Int.castRingHom K)) q = 0
+Submitted.lean:285:29: warning: This simp argument is unused:
+  hg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AlgebraicIndependent.of_comp.{u_1, u_3, u_4, u_5} {ι : Type u_1} {R : Type u_3} {A : Type u_4} {A' : Type u_5}
+  {x : ι → A} [CommRing R] [CommRing A] [CommRing A'] [Algebra R A] [Algebra R A'] (f : A →ₐ[R] A')
+  (hfv : AlgebraicIndependent R (⇑f ∘ x)) : AlgebraicIndependent R x
+Submitted.lean:288:7: error(lean.unknownIdentifier): Unknown constant `AlgebraicIndependent.restrict`
+AlgebraicIndependent.option_iff.{v, u_1, u_3} {ι : Type u_1} {R : Type u_3} {A : Type v} {x : ι → A} [CommRing R]
+  [CommRing A] [Algebra R A] {a : A} :
+  (AlgebraicIndependent R fun o => o.elim a x) ↔
+    AlgebraicIndependent R x ∧ Transcendental (↥(Algebra.adjoin R (Set.range x))) a
+Submitted.lean:290:7: error(lean.unknownIdentifier): Unknown constant `AlgebraicIndependent.union`
+Submitted.lean:291:7: error(lean.unknownIdentifier): Unknown constant `IsTranscendenceBasis.sum`
+Submitted.lean:292:7: error(lean.unknownIdentifier): Unknown constant `IsTranscendenceBasis.trans`
+AlgebraicIndependent.comp.{u_1, u_2, u_3, u_4} {ι : Type u_1} {ι' : Type u_2} {R : Type u_3} {A : Type u_4} {x : ι → A}
+  [CommRing R] [CommRing A] [Algebra R A] (hx : AlgebraicIndependent R x) (f : ι' → ι) (hf : Function.Injective f) :
+  AlgebraicIndependent R (x ∘ f)
+Submitted.lean:294:7: error(lean.unknownIdentifier): Unknown constant `IntermediateField.algebraicIndependent_iff`
+IsAlgebraic.tower_top.{u_1, u_2, u_5} {K : Type u_1} (L : Type u_2) {A : Type u_5} [Field K] [Field L] [Ring A]
+  [Algebra K L] [Algebra L A] [Algebra K A] [IsScalarTower K L A] {x : A} (A_alg : IsAlgebraic K x) : IsAlgebraic L x
+Algebra.IsAlgebraic.tower_top.{u_1, u_2, u_5} {K : Type u_1} (L : Type u_2) {A : Type u_5} [Field K] [Field L] [Ring A]
+  [Algebra K L] [Algebra L A] [Algebra K A] [IsScalarTower K L A] [Algebra.IsAlgebraic K A] : Algebra.IsAlgebraic L A
+Subfield.closure_empty.{u} {K : Type u} [DivisionRing K] : Subfield.closure ∅ = ⊥
+RingHom.rangeRestrict.{u, v} {R : Type u} {S : Type v} [NonAssocRing R] [NonAssocRing S] (f : R →+* S) : R →+* ↥f.range
+MvPolynomial.map_surjective.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (hf : Function.Surjective ⇑f) : Function.Surjective ⇑(map f)
+[exit 1]

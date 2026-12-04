@@ -1,0 +1,91 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:266:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq (I ⊕ L)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:278:45: error: unsolved goals
+I L F : Type
+inst✝⁴ : Fintype I
+inst✝³ : Fintype L
+inst✝² : Field F
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq L
+u : I → F
+c : I → I ⊕ L → F
+b : Matrix (I ⊕ L) (I ⊕ L) F
+σ : Equiv.Perm (I ⊕ L)
+a✝¹ : σ ∈ Finset.univ
+t : Finset I
+a✝ : t ∈ Finset.univ
+⊢ (((↑↑(Equiv.Perm.sign σ) * ∏ i ∈ t, u i) * ∏ i ∈ t, c i (σ (Sum.inl i))) *
+        ∏ i ∈ Finset.univ \ t, b (σ (Sum.inl i)) (Sum.inl i)) *
+      ∏ a₂, b (σ (Sum.inr a₂)) (Sum.inr a₂) =
+    ((((∏ i ∈ t, u i) * ∏ i ∈ t, c i (σ (Sum.inl i))) * ∏ i ∈ Finset.univ \ t, b (σ (Sum.inl i)) (Sum.inl i)) *
+        ∏ a₂, b (σ (Sum.inr a₂)) (Sum.inr a₂)) *
+      ↑sorry
+Matrix.transpose_apply.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} (M : Matrix m n α) (i : n) (j : m) :
+  M.transpose i j = M j i
+Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (M : Matrix m n α) (v : n → α) : m → α
+dotProduct.{v, u_2} {m : Type u_2} {α : Type v} [Fintype m] [Mul α] [AddCommMonoid α] (v w : m → α) : α
+Finset.powerset_univ.{u_1} {α : Type u_1} [Fintype α] : Finset.univ.powerset = Finset.univ
+[exit 1]
