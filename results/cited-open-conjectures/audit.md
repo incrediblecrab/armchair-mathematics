@@ -38,3 +38,4 @@ Made by `audit.py` (README, third amendment). The hand check decides; see [hand-
 | f005-r1 | REFUTES | clean |
 | f008-r1 | REFUTES | clean |
 | f011-r1 | REFUTES | clean |
+| f013-r1 | REFUTES | clean |

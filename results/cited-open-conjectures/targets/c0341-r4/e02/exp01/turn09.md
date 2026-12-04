@@ -1,0 +1,11 @@
+REPORT:
+
+**No counterexample.** At \(k=5\), the modified caps retained a common seam profile throughout two exhaustive neighborhoods of the \(68/31\) control. This rules out incompatible deficits for **independently** chosen caps in those neighborhoods, not just for identical copies.
+
+- **One \(-2,+2\) trade per cap:** Of 322 trades, 12 preserved odd girth 13. Those 12 caps, the control, and all 24 single lengthenings each realized the **entire** seam triangle \(x,y\ge0,\ x+y\le1\). All \(37^2=1{,}369\) ordered quarter-turn gluings had exact odd girth 13.
+- **Up to four shortening steps per cap, with arbitrary compensating lengthenings:** There were \(1,49,812,7{,}368,44{,}196\) coordinatewise minimal repairs at shortening totals zero through four. Every one admitted a rational \((68q:31q)\)-coloring with both seam deficits equal to \(3q\). After clearing denominators, the seven seam-class sizes are \(q(0,3,3,3,3,28,28)\), unchanged by rotation. Thus **every pairing in this neighborhood satisfies \(\chi_f\le68/31\)**. Longer same-parity paths preserve the witnesses.
+- **Up to six lengthened paths per cap, with unrestricted shortening:** Every odd-girth-eligible cap realized all three vertices of the seam triangle at \(11/5\). Convexity gives the whole triangle. The witnesses were checked by integer arithmetic on core-mask multiplicities and path-endpoint overlaps.
+
+**The control remains an exact near miss.** Its expanded double is planar, with 210 vertices, 244 edges, and odd girth 13. An explicit weight certificate assigns 1 to the four seam vertices and, in each cap, to columns \(1,2,3\) of rings 1 and 2 and to the private interiors of paths \(R_1[1],R_2[2],D_0[3]\); all other weights are zero. Here \(R_i[j]\) starts at column \(j\), and \(D_0[j]\) joins seam column \(j+1\) to ring-1 column \(j\). The exact maximum independent-set weight is 30 with empty seam and 31 for each of the six nonempty independent seam masks. Hence \(W=68,\ A=31\), and **\(11A-5W=1\)**, the wrong sign for a violation.
+
+The incompatible-seam hypothesis looks dead near the control. A directed search farther away tested 3,501 caps without finding an identical-cap double worse than \(68/31\). That search was not exhaustive; neither the unrestricted family nor Conjecture 1 is decided.

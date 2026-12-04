@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample: the annulus hypothesis is ruled out for the tested seeds at every depth.** Starting from any of the 3,674 quadrilateral disk cores on 4–10 vertices, with any subset of its bounded faces stellated, every finite sequence of the specified partially stellated annuli admits a valid 4-coloring. After at least one layer, at least **60 of the 256 labeled outer boundary colorings** extend to a valid coloring of the entire disk.
+
+The exact computation recovered the 14 basis profiles covering all 52,413,284 seed markings. Independent annulus enumeration found 7 unmarked types and 1,063 marked types up to symmetry, keeping the inner and outer rims distinct. Across the 37 distinct orientations of the basis profiles, **all 39,331 transfers** contained a basis profile with matching boundary chords and degree caps. Each transfer matched the shared colors, united the old and new neighbor-color sets, and tested all four inner vertices before retaining the joint outer state. Since enlarging the input profile preserves every witnessed output, this gives induction rather than a depth cutoff.
+
+**The bound of 60 is attained.** Take seed faces `013, 123` and annulus faces `014, 034, 124, 235, 245, 347, 356, 367`, where each digit is a vertex label and the outer rim is `4567`. Stellate exactly `013, 123, 245, 347, 356, 367`, once each. On this 14-vertex disk, independent enumeration using the open-neighborhood test counted **608,256 valid labeled colorings**: fixing the necessarily distinct colors of vertices `0,1,3` to `0,1,2` gave 25,344, with 24 choices of the pinned colors. The only outer patterns up to color renaming were `0101`, `0102`, and `0121`, accounting for \(12+24+24=60\) labeled tuples.
+
+Thus layers can sharply restrict the boundary without blocking it. This supports Conjecture 1.4 for the certified family; it does not settle the conjecture for arbitrary near-triangulations.

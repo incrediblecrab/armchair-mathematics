@@ -1,0 +1,18 @@
+WORK /tmp/port-majority-wj4nqwsf
+cube delete 0 ports [1, 2, 4] exact minimum 3/16 primal denominator 16 parent maximal rows 6
+primal (row bitmask,multiplicity) (16, [(24, 2), (36, 2), (66, 2), (104, 4), (130, 1), (132, 1), (144, 1), (150, 3)]) dual (scale,intercept,nonzero weights) (4, -3, {1: 2, 2: 2, 3: 1, 4: 2, 5: 1, 6: 1, 7: 1})
+ring-8 delete 0 ports [1, 7, 8] exact minimum 1/16 primal denominator 64 parent maximal rows 68
+primal (row bitmask,multiplicity) (64, [(2196, 1), (2450, 4), (4776, 2), (6308, 8), (8980, 1), (13124, 8), (13128, 6), (19474, 1), (25236, 5), (25744, 2), (26248, 2), (35152, 4), (35156, 1), (35922, 5), (50218, 14)]) dual (scale,intercept,nonzero weights) (2, -1, {1: 1, 7: 1, 8: 1})
+ring-8 delete 8 ports [0, 10, 14] exact minimum 1/8 primal denominator 40 parent maximal rows 68
+primal (row bitmask,multiplicity) (40, [(4776, 3), (9290, 2), (9362, 3), (9808, 1), (12362, 2), (12873, 1), (16554, 3), (17961, 4), (25236, 6), (35922, 4), (38949, 4), (38981, 5), (51234, 1), (52241, 1)]) dual (scale,intercept,nonzero weights) (1, -1, {10: 1, 12: 1, 14: 1})
+ring-12 delete 0 ports [1, 11, 12] exact minimum 1/16 primal denominator 448 parent maximal rows 816
+ring-12 delete 12 ports [0, 14, 22] exact minimum 1/16 primal denominator 4224 parent maximal rows 816
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 153, in <module>
+    q,p,d = solve(G,v,M)
+            ^^^^^^^^^^^^
+  File "/tmp/port-majority-wj4nqwsf/majority.py", line 95, in solve
+    assert min(p)>=0 and sum(p)==D
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit 1]

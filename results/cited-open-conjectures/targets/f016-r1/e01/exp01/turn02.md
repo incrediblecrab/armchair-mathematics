@@ -1,0 +1,6 @@
+REPORT:
+**No counterexample occurs in the 48 specified \(D_8\) prisms at \(N=4\).** Across all \(21{,}360\) irreducible multiplicities, \(20{,}976\) were positive, \(384\) were zero, and none were negative. Every irreducible occurred in every interior degree \(0<k<3d+4\) of \(q=t^{1/4}\). Only the trivial representation occurred at either endpoint.
+
+The computation projected the full trace polynomials onto all five irreducibles. For each cycle list \((\ell_i)\), the traces were also checked directly from Definition 2.24 using the fixed-point count \((m+1)[q^m]\prod_i(1-q^{\ell_i})^{-1}\) and determinant \((1-q^4)\prod_i(1-q^{4\ell_i})\).
+
+The proposed negative term is real but does not survive multiplication. For the single regular orbit \((a,b,c)=(0,0,1)\), the bracket has \(\varepsilon\)-multiplicity \(-2\) at \(q^2\), but the full coefficient has traces \((108,12,0,12,12)\) in class order \((1,r^2,r,s,rs)\), giving multiplicity \((108+12-24-24)/8=9\). Across all 48 cases, the smallest positive \(\varepsilon\)-multiplicity for \(k>4\) was \(8\), attained at \(k=27\) for that same orbit, with traces \((64,0,0,0,0)\). The hypothesis is ruled out on the specified range; the computation does not settle Question 3.10 in general.

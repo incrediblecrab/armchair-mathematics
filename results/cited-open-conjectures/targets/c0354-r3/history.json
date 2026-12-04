@@ -19,5 +19,19 @@
   "reason": "Search by small slack H=n\u2212p\u2212q rather than small n. At fixed H, shifting reduces the unrestricted problem to one finite compatibility graph whose weights vary with p and q. This can test arbitrarily large parameters without assuming the extremizer resembles a product.",
   "confirmed": false,
   "sandbox_runs": 7
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "The fixed-slack search has an exact pruning rule: at even slack, a single identifiable member of a shifted family can force the entire family inside one product. Removing all such profiles loses no counterexample and makes the search finite in p and q for each fixed slack.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "Search H=9 exhaustively. Unlike a parameter sweep, this can either produce a counterexample or close the entire slack: two compatible boundary profiles can be handled analytically, and the remaining cases have an explicit finite cutoff.",
+  "confirmed": false,
+  "sandbox_runs": 18
  }
 ]

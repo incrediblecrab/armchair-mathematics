@@ -12,5 +12,19 @@
   "reason": "Search by increasing cycle rank c, starting at 5. The pruning bound makes each rank a finite core problem: a violation requires (\u03b1+\u03b2)K < c+1, while \u03b1+\u03b2 \u2265 (2\u22121/\u221a2)/\u221a\u0394 and \u0394 \u2264 K. Thus K < ((c+1)/(2\u22121/\u221a2))\u00b2. This bounds the leaf count t, and \u03a3_{d\u22653}(d\u22122)=t+2c\u22122 bounds the number of branch vertices. No arbitrary order cutoff is needed.",
   "confirmed": false,
   "sandbox_runs": 28
+ },
+ {
+  "epoch": 3,
+  "action": "synth",
+  "reason": "The unbounded segment-length search has an exact parity reduction. Subdivide an edge twice in a graph of radius r. Take a BFS tree rooted at a center. If the edge is in the tree, subdivide it there; otherwise attach one new vertex as a leaf at each endpoint. Either spanning tree has diameter at most 2r+2, so the new radius is at most r+1. If either endpoint had degree 2, the edge sum increases by exactly 1. Thus stretching an already-subdivided segment by two cannot decrease R\u2212rad.",
+  "confirmed": false,
+  "sandbox_runs": 78
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "Minimize cycle rank first, then order. Every nonbridge edge e of a minimal violator must satisfy R(G\u2212e)>R(G): deletion cannot lower radius, and the rank screen ensures G\u2212e is not an even path. This gives a local test that rules out whole core profiles before any distance search.",
+  "confirmed": false,
+  "sandbox_runs": 80
  }
 ]
