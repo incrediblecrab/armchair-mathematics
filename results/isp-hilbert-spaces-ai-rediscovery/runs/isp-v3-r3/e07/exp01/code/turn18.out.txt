@@ -1,0 +1,69 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:870:18: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Submitted.lean:872:4: error: Type mismatch: After simplification, term
+  coord n 0
+ has type
+  @Eq E (↑((⇑B)^[n] v) 0) (↑v n)
+but is expected to have type
+  @Eq E (F ((⇑B)^[n] v)) (↑v n)
+Submitted.lean:892:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f^[Nat.succ ?n] ?x
+in the target expression
+  (fun n => (⇑B)^[n] v) (n + 1) ∈ ↑M
+
+case succ
+E : Type
+inst✝¹ : NormedAddCommGroup E
+inst✝ : InnerProductSpace ℂ E
+B : ShiftSeq E →L[ℂ] ShiftSeq E
+hB : ∀ (z : ShiftSeq E) (n : ℕ), ↑(B z) n = ↑z (n + 1)
+M : Submodule ℂ (ShiftSeq E)
+hi : ∀ z ∈ M, B z ∈ M
+hb : ∀ z ∈ M, ‖B z‖ ≤ 1 / 2 * ‖z‖
+v w : ShiftSeq E
+hv : v ∈ M
+hw : w ∈ M
+C : Submodule ℂ E := Submodule.span ℂ (Set.range fun n => ↑v n)
+F : ↥(lp (fun x => E) 2) →L[ℂ] E := lp.evalCLM ℂ (fun x => E) 2 0
+coord : ∀ (n j : ℕ), ↑((⇑B)^[n] v) j = ↑v (j + n)
+ev : ∀ (n : ℕ), F ((⇑B)^[n] v) = ↑v n
+inSpan : ∀ (n : ℕ), (⇑B)^[n] v ∈ orbitSpan B v
+image : Submodule.map (↑F) (orbitSpan B v) = C
+n : ℕ
+ih : (fun n => (⇑B)^[n] v) n ∈ ↑M
+⊢ (fun n => (⇑B)^[n] v) (n + 1) ∈ ↑M
+[exit 1]
