@@ -1,0 +1,98 @@
+Submitted.lean:204:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:221:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:204:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:221:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:593:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:593:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:727:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:728:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:918:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:922:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:959:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Polynomial.aeval_def.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] (x : A)
+  (p : Polynomial R) : (Polynomial.aeval x) p = Polynomial.eval₂ (algebraMap R A) x p
+Polynomial.eval₂_eq_sum.{u, v} {R : Type u} {S : Type v} [Semiring R] {p : Polynomial R} [Semiring S] {f : R →+* S}
+  {x : S} : Polynomial.eval₂ f x p = p.sum fun e a => f a * x ^ e
+Polynomial.sum_def.{u, u_1} {R : Type u} [Semiring R] {S : Type u_1} [AddCommMonoid S] (p : Polynomial R)
+  (f : ℕ → R → S) : p.sum f = ∑ n ∈ p.support, f n (p.coeff n)
+Polynomial.aeval_eq_sum_range.{u, v} {R : Type u} {S : Type v} [CommSemiring R] [Semiring S] [Algebra R S]
+  {p : Polynomial R} (x : S) : (Polynomial.aeval x) p = ∑ i ∈ Finset.range (p.natDegree + 1), p.coeff i • x ^ i
+Polynomial.natDegree_mem_support_of_nonzero.{u} {R : Type u} [Semiring R] {p : Polynomial R} (H : p ≠ 0) :
+  p.natDegree ∈ p.support
+Polynomial.coeff_natDegree.{u} {R : Type u} [Semiring R] {p : Polynomial R} : p.coeff p.natDegree = p.leadingCoeff
+Polynomial.natTrailingDegree.{u} {R : Type u} [Semiring R] (p : Polynomial R) : ℕ
+Polynomial.trailingCoeff.{u} {R : Type u} [Semiring R] (p : Polynomial R) : R
+Polynomial.aeval_mul.{u, z} {R : Type u} {A : Type z} [CommSemiring R] [Semiring A] [Algebra R A] {p q : Polynomial R}
+  (x : A) : (Polynomial.aeval x) (p * q) = (Polynomial.aeval x) p * (Polynomial.aeval x) q
+lp.single_apply.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) (j : α) : ↑(lp.single p i a) j = Pi.single i a j
+lp.single_apply_self.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) : ↑(lp.single p i a) i = a
+lp.single_apply_ne.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} [(i : α) → NormedAddCommGroup (E i)] [DecidableEq α]
+  (p : ENNReal) (i : α) (a : E i) {j : α} (hij : j ≠ i) : ↑(lp.single p i a) j = 0
+lp.hasSum_single.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  [DecidableEq α] [Fact (1 ≤ p)] (hp : p ≠ ⊤) (f : ↥(lp E p)) : HasSum (fun i => lp.single p i (↑f i)) f
+Submitted.lean:1013:7: error(lean.unknownIdentifier): Unknown constant `lp.summable_single`
+Submitted.lean:1014:7: error(lean.unknownIdentifier): Unknown constant `lp.inclusion`
+Submitted.lean:1015:7: error(lean.unknownIdentifier): Unknown constant `lp.inclusionCLM`
+lp.norm_eq_tsum_rpow.{u_3, u_4} {α : Type u_3} {E : α → Type u_4} {p : ENNReal} [(i : α) → NormedAddCommGroup (E i)]
+  (hp : 0 < p.toReal) (f : ↥(lp E p)) : ‖f‖ = (∑' (i : α), ‖↑f i‖ ^ p.toReal) ^ (1 / p.toReal)
+IsCompactOperator.{u_1, u_2} {M₁ : Type u_1} {M₂ : Type u_2} [Zero M₁] [TopologicalSpace M₁] [TopologicalSpace M₂]
+  (f : M₁ → M₂) : Prop
+IsCompactOperator.image_closedBall_subset_compact.{u_1, u_2, u_3, u_4} {𝕜₁ : Type u_1} {𝕜₂ : Type u_2}
+  [NontriviallyNormedField 𝕜₁] [SeminormedRing 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ : Type u_3} {M₂ : Type u_4}
+  [SeminormedAddCommGroup M₁] [TopologicalSpace M₂] [AddCommMonoid M₂] [NormedSpace 𝕜₁ M₁] [Module 𝕜₂ M₂]
+  [ContinuousConstSMul 𝕜₂ M₂] {f : M₁ →ₛₗ[σ₁₂] M₂} (hf : IsCompactOperator ⇑f) (r : ℝ) :
+  ∃ K, IsCompact K ∧ ⇑f '' Metric.closedBall 0 r ⊆ K
+IsCompact.tendsto_subseq.{u_1} {X : Type u_1} [TopologicalSpace X] [FirstCountableTopology X] {s : Set X} {x : ℕ → X}
+  (hs : IsCompact s) (hx : ∀ (n : ℕ), x n ∈ s) : ∃ a ∈ s, ∃ φ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 a)
+Finset.single_le_sum.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] {f : ι → N} {s : Finset ι}
+  [AddLeftMono N] (hf : ∀ i ∈ s, 0 ≤ f i) {a : ι} (h : a ∈ s) : f a ≤ ∑ x ∈ s, f x
+Finset.sum_eq_single.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι)
+  (h₀ : ∀ b ∈ s, b ≠ a → f b = 0) (h₁ : a ∉ s → f a = 0) : ∑ x ∈ s, f x = f a
+summable_nat_add_iff.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] {f : ℕ → G}
+  (k : ℕ) : (Summable fun n => f (n + k)) ↔ Summable f
+Summable.of_nonneg_of_le.{u_2} {β : Type u_2} {f g : β → ℝ} (hg : ∀ (b : β), 0 ≤ g b) (hgf : ∀ (b : β), g b ≤ f b)
+  (hf : Summable f) : Summable g
+Finset.prod_range_succ.{u_4} {M : Type u_4} [CommMonoid M] (f : ℕ → M) (n : ℕ) :
+  ∏ x ∈ Finset.range (n + 1), f x = (∏ x ∈ Finset.range n, f x) * f n
+[exit 1]
