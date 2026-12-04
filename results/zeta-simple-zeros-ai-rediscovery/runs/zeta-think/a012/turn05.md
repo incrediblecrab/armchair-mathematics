@@ -1,0 +1,5 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest verified `answer` remains \(\kappa=0\).
+
+Two lemmas compiled without `sorry`. `hardy_realization_on_compact` constructs, for every compact \(K\subset\mathbb R\), a real function \(H\) with \(|H(t)|=|\zeta(1/2+it)|\) everywhere and derivatives of every order on \(K\). Applying `hardy_simple_root_iff` with \(a\equiv1\) gives, for every \(t\in K\), that \(H(t)=0\) and \(H'(t)\ne0\) **if and only if** \(1/2+it\) is a simple zeta zero. This identifies the roots to count, but does not estimate their frequency.
+
+The next step is quantitative. Set \(h=1/\log T\) and take \(K=[T/2,T]\). It would suffice to prove that, for every sufficiently large \(T\), a set of centers \(t\in[T/2+h,T-h]\) of measure at least \(pT\) satisfies both \(2|H(t)|\le h|H'(t)|\) and \(4h\int_{t-h}^{t+h}|H''(x)|^2\,dx<|H'(t)|^2\). Each such center lies within \(h\) of a simple critical zero, so \(2hN_0^*(T)\ge pT\). Together with \(N(T)\le CT\log T\), this would give \(\kappa=p/(2C)\). Neither estimate was established with explicit positive constants.

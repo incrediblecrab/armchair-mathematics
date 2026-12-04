@@ -1,0 +1,129 @@
+Submitted.lean:180:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:193:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:206:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:193:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:374:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:406:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:406:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:6: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:416:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Try this:
+  [apply] exact Function.locallyFinsuppWithin.supportWithinDomain D
+Submitted.lean:519:2: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_right`
+  ?a + ?b ≤ ?a + ?c
+with the goal
+  ↑(zeroCount T) * Real.log 2 + Real.log ‖X 2‖ ≤
+    ∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor X (Metric.closedBall 2 |2 * R|)) u) * Real.log (2 * R * ‖2 - u‖⁻¹) +
+      Real.log ‖X 2‖
+
+Note: The full type of `@add_le_add_right` is
+  ∀ {α : Type ?u.213} {b c : α} [inst : Add α] [inst_1 : LE α] [AddLeftMono α], b ≤ c → ∀ (a : α), a + b ≤ a + c
+
+T R : ℝ
+hR : 0 < R
+hTR : T + 2 ≤ R
+K : Set ℂ := Metric.closedBall 2 |2 * R|
+D : Function.locallyFinsuppWithin K ℤ := MeromorphicOn.divisor X K
+hcomp : IsCompact K
+hfin : (Function.support ⇑D).Finite
+hwithin : Function.support ⇑D ⊆ K
+A : Finset ℂ := hfin.toFinset
+n : ℂ → ℕ := (nontrivialZerosUpTo T).indicator zetaZeroOrder
+q : ℂ → ℝ := fun z => ↑(D z) * Real.log (2 * R * ‖2 - z‖⁻¹)
+hrad : |2 * R| = 2 * R
+hdist : ∀ (z : ℂ), z ∈ K ↔ ‖2 - z‖ ≤ 2 * R
+hD : ∀ z ∈ nontrivialZerosUpTo T, D z = ↑(zetaZeroOrder z)
+hnA : Function.support n ⊆ ↑A
+hqA : Function.support q ⊆ ↑A
+hN : zeroCount T = ∑ z ∈ A, n z
+hJ :
+  Real.circleAverage (fun x => Real.log ‖X x‖) 2 (2 * R) =
+    ∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor X (Metric.closedBall 2 |2 * R|)) u) * Real.log (2 * R * ‖2 - u‖⁻¹) +
+      Real.log ‖X 2‖
+⊢ ↑(zeroCount T) * Real.log 2 + Real.log ‖X 2‖ ≤
+    ∑ᶠ (u : ℂ), ↑((MeromorphicOn.divisor X (Metric.closedBall 2 |2 * R|)) u) * Real.log (2 * R * ‖2 - u‖⁻¹) +
+      Real.log ‖X 2‖
+Submitted.lean:554:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:554:46: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+s : ℂ
+h :
+  (∫ (t : ℝ) in Ioi 0,
+        ↑t ^ (s / 2 - 1) •
+          (((Ioi 1).indicator fun x => (ofReal ∘ HurwitzZeta.evenKernel 0) x - if 0 = 0 then 1 else 0) +
+              (Ioo 0 1).indicator fun x => (ofReal ∘ HurwitzZeta.evenKernel 0) x - (1 * ↑(x ^ (-(1 / 2)))) • 1)
+            t) /
+      2 =
+    0
+⊢ completedRiemannZeta₀ s = 0
+Submitted.lean:563:7: error(lean.unknownIdentifier): Unknown constant `Complex.differentiableAt_Gammaℝ`
+Complex.differentiableAt_Gamma (s : ℂ) (hs : ∀ (m : ℕ), s ≠ -↑m) : DifferentiableAt ℂ Gamma s
+finsum_eq_sum_of_support_subset.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (f : α → M) {s : Finset α}
+  (h : Function.support f ⊆ ↑s) : ∑ᶠ (i : α), f i = ∑ i ∈ s, f i
+Submitted.lean:566:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.Real.volume_Ioi`
+Real.circleAverage_const.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (a : E) (c : ℂ)
+  (R : ℝ) : Real.circleAverage (fun x => a) c R = a
+[exit 1]
