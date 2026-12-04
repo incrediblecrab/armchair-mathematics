@@ -1,0 +1,133 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:235:18: error: failed to synthesize
+  Decidable (val (toBit ((fun i => i) ⟨0, ⋯⟩)) = (fun i => i) ⟨0, ⋯⟩)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:235:18: error: failed to synthesize
+  Decidable (val (toBit ((fun i => i) ⟨1, ⋯⟩)) = (fun i => i) ⟨1, ⋯⟩)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:252:16: warning: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [parity]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:261:42: error: unsolved goals
+r k : ℕ
+A : Type
+inst✝¹ : AddCommMonoid A
+inst✝ : Module K A
+h : Bits r → Bits k
+v : Bits k → A
+⊢ (∑ x, ∑ x_1, if x = h x_1 then v x else 0) = ∑ x, ↑{x_1 | x = h x_1}.card • v x
+Submitted.lean:270:24: error: Tactic `decide` failed to reduce
+  @decide ((fun i => i) ⟨0, ⋯⟩ = 0 ∨ (fun i => i) ⟨0, ⋯⟩ = 1) instDecidableOr
+to `true` or `false`.
+
+After unfolding the instances `instDecidableOr` and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:270:24: error: Tactic `decide` failed to reduce
+  @decide ((fun i => i) ⟨1, ⋯⟩ = 0 ∨ (fun i => i) ⟨1, ⋯⟩ = 1) instDecidableOr
+to `true` or `false`.
+
+After unfolding the instances `instDecidableOr` and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:263:20: warning: This simp argument is unused:
+  Finset.sum_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [parity]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:295:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:296:51: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+MvPolynomial.rename_monomial.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ)
+  (d : σ →₀ ℕ) (r : R) : (rename f) ((monomial d) r) = (monomial (Finsupp.mapDomain f d)) r
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+MvPolynomial.totalDegree_finsetProd.{u, u_1, u_3} {R : Type u} {σ : Type u_1} [CommSemiring R] {ι : Type u_3}
+  (s : Finset ι) (f : ι → MvPolynomial σ R) : (s.prod f).totalDegree ≤ ∑ i ∈ s, (f i).totalDegree
+MvPolynomial.totalDegree_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a + b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_C.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a : R) : (C a).totalDegree = 0
+MvPolynomial.eval_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a : R} {s : σ →₀ ℕ} [CommSemiring R] {f : σ → R} :
+  (eval f) ((monomial s) a) = a * s.prod fun n e => f n ^ e
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((monomial n) a).coeff m = if n = m then a else 0
+Finsupp.mapDomain_apply.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} {M : Type u_5} [AddCommMonoid M] (f : α → β)
+  (x : α →₀ M) (b : β) : (Finsupp.mapDomain f x) b = x.sum fun a m => (fun₀ | f a => m) b
+Finsupp.sum_apply.{u_1, u_7, u_8, u_10} {α : Type u_1} {β : Type u_7} {M : Type u_8} {N : Type u_10} [Zero M]
+  [AddCommMonoid N] {f : α →₀ M} {g : α → M → β →₀ N} {a₂ : β} : (f.sum g) a₂ = f.sum fun a₁ b => (g a₁ b) a₂
+Finset.prod_sum.{u_1, u_4, u_5} {ι : Type u_1} {R : Type u_4} [CommSemiring R] [DecidableEq ι] {κ : ι → Type u_5}
+  (s : Finset ι) (t : (i : ι) → Finset (κ i)) (f : (i : ι) → κ i → R) :
+  ∏ a ∈ s, ∑ b ∈ t a, f a b = ∑ p ∈ s.pi t, ∏ x ∈ s.attach, f (↑x) (p ↑x ⋯)
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+[exit 1]

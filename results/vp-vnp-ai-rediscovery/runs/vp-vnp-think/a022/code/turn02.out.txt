@@ -1,0 +1,216 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:280:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] exact isHomogeneous_X R v
+Submitted.lean:283:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:287:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] exact isHomogeneous_C V c
+Submitted.lean:290:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:297:35: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.768
+has type
+  ?m.765.1 ∈ ?m.760 ∧ ?m.765.2 ∈ ?m.761 ∧ ?m.765.1 + ?m.765.2 = ?m.764
+but is expected to have type
+  z.1 + z.2 = j
+Submitted.lean:297:62: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ Finset.HasAntidiagonal.antidiagonal j
+but is expected to have type
+  ?m.765 ∈ Finset.antidiagonal ?m.762 ?m.763 ?m.764
+in the application
+  Finset.mem_antidiagonal.mp hz
+Submitted.lean:329:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b t
+in the target expression
+  (fun t => b t * y) t ∈ H (i + j - w t)
+
+case neg.left
+R V : Type
+inst✝ : CommSemiring R
+p : MvPolynomial V R
+s : ℕ
+L : MvPolynomial V R →+* Polynomial (MvPolynomial V R) := ⋯
+H : ℕ → AddSubmonoid (MvPolynomial V R) := ⋯
+oneH : 1 ∈ H 0
+mulH : ∀ {i j : ℕ} {x y : MvPolynomial V R}, x ∈ H i → y ∈ H j → x * y ∈ H (i + j)
+varC : ∀ (v : V) (j : ℕ), (L (X v)).coeff j = if j = 1 then X v else 0
+litC : ∀ (c : R) (j : ℕ), (L (C c)).coeff j = if j = 0 then C c else 0
+l : ℕ → MvPolynomial V R
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+o : ℕ
+ho : o < s
+hout : l o = p
+graded : ∀ k < s, ∀ (j : ℕ), (L (l k)).coeff j ∈ H j
+a : Fin s → ℕ → MvPolynomial V R := ⋯
+m d : ℕ
+hm : 0 < m
+hd : m < d
+w : Fin s × Fin m → ℕ := ⋯
+S : ℕ → AddSubmonoid (MvPolynomial V R) := ⋯
+i j : ℕ
+x y : MvPolynomial V R
+hy : y ∈ H j
+b : Fin s × Fin m → MvPolynomial V R
+hb : ∀ (t : Fin s × Fin m), b t ∈ H (i - w t) ∧ (i < w t → b t = 0)
+he : x = ∑ t, a t.1 (w t) * b t
+t : Fin s × Fin m
+hw : ¬w t ≤ i
+hz : b t = 0
+⊢ (fun t => b t * y) t ∈ H (i + j - w t)
+Submitted.lean:332:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b t
+in the target expression
+  (fun t => b t * y) t = 0
+
+case neg.right
+R V : Type
+inst✝ : CommSemiring R
+p : MvPolynomial V R
+s : ℕ
+L : MvPolynomial V R →+* Polynomial (MvPolynomial V R) :=
+  eval₂Hom (Polynomial.C.comp C) fun v => Polynomial.C (X v) * Polynomial.X
+H : ℕ → AddSubmonoid (MvPolynomial V R) :=
+  fun j => { carrier := {q | q.IsHomogeneous j}, add_mem' := ⋯, zero_mem' := ⋯ }
+oneH : 1 ∈ H 0
+mulH : ∀ {i j : ℕ} {x y : MvPolynomial V R}, x ∈ H i → y ∈ H j → x * y ∈ H (i + j)
+varC : ∀ (v : V) (j : ℕ), (L (X v)).coeff j = if j = 1 then X v else 0
+litC : ∀ (c : R) (j : ℕ), (L (C c)).coeff j = if j = 0 then C c else 0
+l : ℕ → MvPolynomial V R
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+o : ℕ
+ho : o < s
+hout : l o = p
+graded : ∀ k < s, ∀ (j : ℕ), (L (l k)).coeff j ∈ H j
+a : Fin s → ℕ → MvPolynomial V R := fun i j => (L (l ↑i)).coeff j
+m d : ℕ
+hm : 0 < m
+hd : m < d
+w : Fin s × Fin m → ℕ := fun t => m + 1 + ↑t.2
+S : ℕ → AddSubmonoid (MvPolynomial V R) :=
+  fun e =>
+    {
+      carrier :=
+        {x | ∃ b, (∀ (t : Fin s × Fin m), b t ∈ H (e - w t) ∧ (e < w t → b t = 0)) ∧ x = ∑ t, a t.1 (w t) * b t},
+      add_mem' := ⋯, zero_mem' := ⋯ }
+i j : ℕ
+x y : MvPolynomial V R
+hy : y ∈ H j
+b : Fin s × Fin m → MvPolynomial V R
+hb : ∀ (t : Fin s × Fin m), b t ∈ H (i - w t) ∧ (i < w t → b t = 0)
+he : x = ∑ t, a t.1 (w t) * b t
+t : Fin s × Fin m
+hw : ¬w t ≤ i
+hz : b t = 0
+a✝ : i + j < w t
+⊢ (fun t => b t * y) t = 0
+Submitted.lean:347:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:347:14: error: Type mismatch: After simplification, term
+  oneH
+ has type
+  @Membership.mem (MvPolynomial V R) (AddSubmonoid (MvPolynomial V R)) SetLike.instMembership (H 0) 1
+but is expected to have type
+  @Membership.mem (MvPolynomial V R) (AddSubmonoid (MvPolynomial V R)) SetLike.instMembership (H 0)
+    (if True then 1 else 0)
+Submitted.lean:351:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:350:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:360:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:362:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:369:39: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.1490
+has type
+  ?m.1487.1 ∈ ?m.1482 ∧ ?m.1487.2 ∈ ?m.1483 ∧ ?m.1487.1 + ?m.1487.2 = ?m.1486
+but is expected to have type
+  z.1 + z.2 = e
+Submitted.lean:369:66: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ Finset.HasAntidiagonal.antidiagonal e
+but is expected to have type
+  ?m.1487 ∈ Finset.antidiagonal ?m.1484 ?m.1485 ?m.1486
+in the application
+  Finset.mem_antidiagonal.mp hz
+[exit 1]
