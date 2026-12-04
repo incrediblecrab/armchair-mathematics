@@ -2375,3 +2375,659 @@ theorem notP_iff_hurwitz_negative_packet :
     rw [hurwitzPacketDisc_re, hP s hz (nontriv hsl) (not_one hsu),
       hP t hw (nontriv htl) (not_one htu)] at hd
     nlinarith only [hd, sq_nonneg (s.im - t.im)]
+
+-- from e10/library/l00
+namespace BinaryAF
+
+structure Fit where
+  mid : ℝ
+  slope : ℝ
+  residual : ℝ
+
+noncomputable def loss (L : ℝ) (f : Fit) (v s : ℝ) : ℝ :=
+  f.residual + L * (f.mid - v)^2 + L^3 * (f.slope - s)^2 / 12
+
+theorem min_loss {L : ℝ} (hL : 0 ≤ L) (f : Fit) (v s : ℝ) :
+    loss L f f.mid f.slope = f.residual ∧ f.residual ≤ loss L f v s := by
+  constructor
+  · simp [loss]
+  · unfold loss
+    linarith only [mul_nonneg hL (sq_nonneg (f.mid - v)),
+      mul_nonneg (pow_nonneg hL 3) (sq_nonneg (f.slope - s))]
+
+noncomputable def cell (a b : ℝ) : Fit :=
+  ⟨(a + b) / 2, b - a, 0⟩
+
+theorem cell_loss (a b v s : ℝ) :
+    let u := a - (v - s/2)
+    let w := b - (v + s/2)
+    loss 1 (cell a b) v s = (u^2 + u*w + w^2)/3 := by
+  dsimp [loss, cell]
+  ring
+
+noncomputable def valueJump (L : ℝ) (a b : Fit) : ℝ :=
+  (b.mid - L/4 * b.slope) - (a.mid + L/4 * a.slope)
+
+noncomputable def detail (L : ℝ) (a b : Fit) : ℝ :=
+  L * (valueJump L a b)^2 / 16 + L^3 * (b.slope - a.slope)^2 / 192
+
+noncomputable def merge (L : ℝ) (a b : Fit) : Fit :=
+  ⟨(a.mid + b.mid)/2,
+   (a.slope + b.slope)/2 + 3 * valueJump L a b / (2*L),
+   a.residual + b.residual + detail L a b⟩
+
+set_option maxHeartbeats 800000 in
+theorem merge_loss {L : ℝ} (hL : L ≠ 0) (a b : Fit) (v s : ℝ) :
+    loss (L/2) a (v - L/4*s) s + loss (L/2) b (v + L/4*s) s =
+      loss L (merge L a b) v s := by
+  dsimp [loss, merge, detail, valueJump]
+  field_simp [hL] <;> ring
+
+theorem four_regression :
+    let left := merge 2 (cell 0 (-1)) (cell (-1) (-3))
+    let right := merge 2 (cell (-3) (-4)) (cell (-4) (-6))
+    left.residual = 1/24 ∧ right.residual = 1/24 ∧
+      detail 4 left right = 0 ∧ (merge 4 left right).residual = 1/12 := by
+  norm_num [merge, detail, valueJump, cell]
+
+end BinaryAF
+
+-- from e10/library/l01
+namespace BinaryLeaf
+
+noncomputable def remainder (u : ℕ → ℝ) (H : ℕ) (t : ℝ) : ℝ :=
+  ∑ k ∈ Finset.range H, u k * max (t - ((k : ℝ) + 1)) 0
+
+theorem hinge_step (x : ℝ) :
+    2 * max (x - 1) 0 + (max (x - 1) 0)^2 ≤ (max x 0)^2 := by
+  by_cases hx : x ≤ 0
+  · rw [max_eq_right hx, max_eq_right (show x - 1 ≤ 0 by linarith)]
+    norm_num
+  · rw [max_eq_left (le_of_not_ge hx)]
+    by_cases h : 0 ≤ x - 1
+    · rw [max_eq_left h]
+      nlinarith
+    · rw [max_eq_right (le_of_not_ge h)]
+      nlinarith [sq_nonneg x]
+
+theorem remainder_envelope (u : ℕ → ℝ) (hu : ∀ k, |u k| ≤ 1) (H : ℕ) (t : ℝ) :
+    2 * |remainder u H t| + (max (t - (H : ℝ)) 0)^2 ≤ (max t 0)^2 := by
+  induction H with
+  | zero => simp [remainder]
+  | succ H ih =>
+    let d := max (t - ((H : ℝ) + 1)) 0
+    have hd : 0 ≤ d := le_max_right _ _
+    have hstep : 2*d + d^2 ≤ (max (t - (H : ℝ)) 0)^2 := by
+      simpa only [d, sub_sub] using hinge_step (t - (H : ℝ))
+    have hb : |u H * d| ≤ d := by
+      rw [abs_mul, abs_of_nonneg hd]
+      exact mul_le_of_le_one_left hd (hu H)
+    have he : remainder u (H + 1) t = remainder u H t + u H * d :=
+      Finset.sum_range_succ _ _
+    rw [he, Nat.cast_succ]
+    change 2 * |remainder u H t + u H * d| + d^2 ≤ _
+    linarith only [ih, hstep, hb, abs_add_le (remainder u H t) (u H * d)]
+
+theorem leaf_integral (u : ℕ → ℝ) (hu : ∀ k, |u k| ≤ 1) (H : ℕ) :
+    (∫ t in (0 : ℝ)..(H : ℝ), (remainder u H t)^2) ≤ (H : ℝ)^5 / 20 := by
+  have hc : Continuous (remainder u H) := by
+    unfold remainder
+    fun_prop
+  calc
+    _ ≤ ∫ t in (0 : ℝ)..(H : ℝ), t^4 / 4 := by
+      apply intervalIntegral.integral_mono_on (Nat.cast_nonneg H)
+        ((hc.pow 2).intervalIntegrable _ _)
+        ((by fun_prop : Continuous (fun t : ℝ => t^4 / 4)).intervalIntegrable _ _)
+      intro t ht
+      change (remainder u H t)^2 ≤ t^4 / 4
+      have h := remainder_envelope u hu H t
+      rw [max_eq_left ht.1] at h
+      have hle : |remainder u H t| ≤ t^2 / 2 := by
+        linarith only [h, sq_nonneg (max (t - (H : ℝ)) 0)]
+      calc
+        _ = |remainder u H t|^2 := (sq_abs _).symm
+        _ ≤ (t^2 / 2)^2 := pow_le_pow_left₀ (abs_nonneg _) hle 2
+        _ = _ := by ring
+    _ = _ := by
+      rw [intervalIntegral.integral_div, integral_pow]
+      norm_num <;> ring
+
+noncomputable def hingeSum (w : ℕ → ℝ) (N : ℕ) (x : ℝ) : ℝ :=
+  ∑ n ∈ Finset.range N, w n * max (x - (n : ℝ)) 0
+
+theorem leaf_subtract_affine (w : ℕ → ℝ) (l H K : ℕ) {t : ℝ}
+    (ht : 0 ≤ t) (htH : t ≤ H) :
+    hingeSum w (l + 1 + H + K) ((l : ℝ) + t) -
+      ((∑ n ∈ Finset.range (l + 1), w n * ((l : ℝ) - n)) +
+       (∑ n ∈ Finset.range (l + 1), w n) * t) =
+      remainder (fun k => w (l + 1 + k)) H t := by
+  let f := fun n : ℕ => w n * max ((l : ℝ) + t - n) 0
+  have ha : (∑ n ∈ Finset.range (l + 1), f n) =
+      (∑ n ∈ Finset.range (l + 1), w n * ((l : ℝ) - n)) +
+      (∑ n ∈ Finset.range (l + 1), w n) * t := by
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro n hn
+    have hn' : n ≤ l := Nat.le_of_lt_succ (Finset.mem_range.mp hn)
+    have hh : (n : ℝ) ≤ l := by exact_mod_cast hn'
+    dsimp only [f]
+    rw [max_eq_left (show 0 ≤ (l : ℝ) + t - n by linarith)]
+    ring
+  have hb : (∑ k ∈ Finset.range H, f (l + 1 + k)) =
+      remainder (fun k => w (l + 1 + k)) H t := by
+    unfold remainder
+    apply Finset.sum_congr rfl
+    intro k _
+    dsimp only [f]
+    push_cast
+    rw [show (l : ℝ) + t - (l + 1 + k) = t - ((k : ℝ) + 1) by ring]
+  have hc : (∑ k ∈ Finset.range K, f (l + 1 + H + k)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro k _
+    have he : (l : ℝ) + t - ((l + 1 + H + k : ℕ) : ℝ) ≤ 0 := by
+      push_cast
+      linarith only [htH, Nat.cast_nonneg (α := ℝ) k]
+    simp only [f, max_eq_right he, mul_zero]
+  change (∑ n ∈ Finset.range (l + 1 + H + K), f n) - _ = _
+  rw [Finset.sum_range_add f (l + 1 + H) K, Finset.sum_range_add f (l + 1) H,
+    ha, hb, hc]
+  ring
+
+theorem stopped_sizes (j : ℕ) :
+    let H := 2 ^ (3*j/4)
+    let B := 2 ^ ((j+3)/4)
+    H * B = 2^j ∧ H^4 ≤ (2^j)^3 ∧ B^4 ≤ 8 * 2^j := by
+  dsimp only
+  constructor
+  · rw [← pow_add, show 3*j/4 + (j+3)/4 = j by omega]
+  constructor
+  · rw [← pow_mul, ← pow_mul]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+  · rw [← pow_mul, show 8 * 2^j = 2^(3+j) by rw [pow_add]; norm_num]
+    exact pow_le_pow_right₀ (by norm_num) (by omega)
+
+theorem stopped_moebius_trial_error (j : ℕ) :
+    let X : ℕ := 2^j
+    let H : ℕ := 2^(3*j/4)
+    let B : ℕ := 2^((j+3)/4)
+    let err := ∑ i ∈ Finset.range B, ∫ t in (0 : ℝ)..(H : ℝ),
+      (remainder (fun k => (ArithmeticFunction.moebius (X+i*H+1+k) : ℝ)) H t)^2
+    err ≤ (X : ℝ) * (H : ℝ)^4 / 20 ∧ (X : ℝ) * (H : ℝ)^4 / 20 ≤ (X : ℝ)^4 / 20 := by
+  intro X H B err
+  have hsize : H * B = X ∧ H^4 ≤ X^3 ∧ B^4 ≤ 8*X := stopped_sizes j
+  have hprod : (H : ℝ) * (B : ℝ) = (X : ℝ) := by exact_mod_cast hsize.1
+  have hpow : (H : ℝ)^4 ≤ (X : ℝ)^3 := by exact_mod_cast hsize.2.1
+  constructor
+  · calc
+      err ≤ ∑ _i ∈ Finset.range B, (H : ℝ)^5 / 20 := by
+        apply Finset.sum_le_sum
+        intro i _
+        apply leaf_integral
+        intro k
+        exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n := X+i*H+1+k))
+      _ = ((H : ℝ) * (B : ℝ)) * (H : ℝ)^4 / 20 := by simp [nsmul_eq_mul] <;> ring
+      _ = _ := by rw [hprod]
+  · linarith only [mul_le_mul_of_nonneg_left hpow (Nat.cast_nonneg (α := ℝ) X)]
+
+end BinaryLeaf
+
+-- from e10/library/l02
+namespace BinaryMask
+
+noncomputable def hinge (r y : ℝ) := max (y - r) 0
+noncomputable def mid (r : ℝ) := (1-r)^2 / 2
+noncomputable def slope (r : ℝ) := (1-r)^2 * (1+2*r)
+
+theorem affine_square_integral (a b p q : ℝ) :
+    (∫ y in a..b, (p+q*y)^2) =
+      p^2*(b-a) + p*q*(b^2-a^2) + q^2*(b^3-a^3)/3 := by
+  let F := fun y : ℝ => p^2*y + (p*q)*y^2 + q^2*y^3/3
+  have hd (y : ℝ) : HasDerivAt F ((p+q*y)^2) y := by
+    convert ((((hasDerivAt_id y).const_mul (p^2)).add
+      (((hasDerivAt_id y).pow 2).const_mul (p*q))).add
+      ((((hasDerivAt_id y).pow 3).const_mul (q^2)).div_const 3)) using 1 <;>
+      (try funext x) <;> simp [F, Pi.add_apply] <;> ring
+  calc
+    _ = F b - F a := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (fun y _ => hd y)
+      ((by fun_prop : Continuous (fun y : ℝ => (p+q*y)^2)).intervalIntegrable _ _)
+    _ = _ := by dsimp [F]; ring
+
+theorem hinge_fit {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) (v s : ℝ) :
+    (∫ y in (0:ℝ)..1, (hinge r y - (v+s*(y-1/2)))^2) =
+      r^3*(1-r)^3/3 + (mid r-v)^2 + (slope r-s)^2/12 := by
+  let f := fun y : ℝ => (hinge r y - (v+s*(y-1/2)))^2
+  have hf : Continuous f := by dsimp [f, hinge]; fun_prop
+  have hl : (∫ y in (0:ℝ)..r, f y) =
+      ∫ y in (0:ℝ)..r, ((s/2-v)+(-s)*y)^2 := by
+    apply intervalIntegral.integral_congr
+    intro y hy
+    rw [Set.uIcc_of_le h0] at hy
+    dsimp only [f, hinge]
+    rw [max_eq_right (sub_nonpos.mpr hy.2)]
+    ring
+  have hr : (∫ y in r..(1:ℝ), f y) =
+      ∫ y in r..(1:ℝ), ((s/2-v-r)+(1-s)*y)^2 := by
+    apply intervalIntegral.integral_congr
+    intro y hy
+    rw [Set.uIcc_of_le h1] at hy
+    dsimp only [f, hinge]
+    rw [max_eq_left (sub_nonneg.mpr hy.1)]
+    ring
+  change (∫ y in (0:ℝ)..1, f y) = _
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (hf.intervalIntegrable 0 r) (hf.intervalIntegrable r 1), hl, hr,
+    affine_square_integral, affine_square_integral]
+  unfold mid slope
+  ring
+
+noncomputable def evenWeight (r : ℝ) := r^2*(3-2*r)
+noncomputable def oddWeight (r : ℝ) := r^2*(1-r)
+
+theorem mirror_jump (r a b : ℝ) :
+    let lm := a * mid r
+    let ls := a * slope r
+    let rm := a * (3/2-r) + b * mid (1-r)
+    let rs := a + b * slope (1-r)
+    (rm-rs/2) - (lm+ls/2) = (a-b)*oddWeight r ∧
+      rs-ls = (a+b)*evenWeight r := by
+  dsimp [mid, slope, evenWeight, oddWeight]
+  constructor <;> ring
+
+theorem detail_from_masks (h oddSum evenSum : ℝ) :
+    (2*h)*(h*oddSum)^2/16 + (2*h)^3*evenSum^2/192 =
+      (2*h)^3/192 * (3*oddSum^2 + evenSum^2) := by ring
+
+theorem mirror_kernel_nonneg {r t : ℝ}
+    (hr : 0 ≤ r) (hr' : r ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    0 ≤ evenWeight r * evenWeight t - 3 * oddWeight r * oddWeight t := by
+  calc
+    0 ≤ r^3 * t^2 * (3-2*t) + 3 * r^2 * (1-r) * t^2 * (2-t) := by
+      have h₁ : 0 ≤ 3-2*t := by linarith
+      have h₂ : 0 ≤ 2-t := by linarith
+      have h₃ := sub_nonneg.mpr hr'
+      positivity
+    _ = _ := by unfold evenWeight oddWeight; ring
+
+theorem diagonal_le_weight {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ 1) :
+    evenWeight r ^ 2 + 3 * oddWeight r ^ 2 ≤ evenWeight r := by
+  have he : evenWeight r - (evenWeight r ^ 2 + 3 * oddWeight r ^ 2) =
+      r^2*(1-r)^3*(3+7*r) := by unfold evenWeight oddWeight; ring
+  have h₁ := sub_nonneg.mpr hr'
+  have h : 0 ≤ r^2*(1-r)^3*(3+7*r) := by positivity
+  linarith only [he, h]
+
+theorem even_mass (h : ℕ) (hh : 0 < h) :
+    1 + 2 * ∑ k ∈ Finset.range h, evenWeight ((k : ℝ) / h) = (h : ℝ) := by
+  let S (x : ℝ) := x*(x-1)*(2*x-1)*(h : ℝ)/2 - x^2*(x-1)^2/2
+  have hs (m : ℕ) :
+      (∑ k ∈ Finset.range m, (k : ℝ)^2*(3*(h : ℝ)-2*k)) = S m := by
+    induction m with
+    | zero => simp [S]
+    | succ m ih =>
+      rw [Finset.sum_range_succ, ih, Nat.cast_succ]
+      dsimp [S]
+      ring
+  have hne : (h : ℝ) ≠ 0 := by exact_mod_cast hh.ne'
+  have hw (k : ℕ) : evenWeight ((k : ℝ)/h) =
+      ((k : ℝ)^2*(3*(h : ℝ)-2*k))/(h : ℝ)^3 := by
+    unfold evenWeight
+    field_simp [hne] <;> ring
+  simp_rw [hw]
+  rw [← Finset.sum_div, hs]
+  dsimp [S]
+  field_simp [hne] <;> ring
+
+end BinaryMask
+
+-- from e10/library/l03
+theorem dyadicNewton_two_node_energy (c₀ c₁ : ℂ) :
+    ‖c₀ / 2‖^2 / (2 / 5) +
+      ‖(c₀ - c₁) / 4 - (2 / 9 : ℂ) / (2 / 5) * (c₀ / 2)‖^2 /
+        (2 / 13 - (2 / 9)^2 / (2 / 5)) =
+      5 * ‖c₀‖^2 / 8 + 13 * ‖c₀ + 9 * c₁‖^2 / 512 := by
+  rw [show (c₀ - c₁) / 4 - (2 / 9 : ℂ) / (2 / 5) * (c₀ / 2) =
+    -(c₀ + 9 * c₁) / 36 by ring]
+  simp only [norm_div, norm_neg]
+  norm_num <;> ring
+
+-- from e10/library/l04
+open MeasureTheory Set
+open scoped BigOperators
+
+theorem pick_positive_measure_form {ι : Type*} [Fintype ι]
+    (x H v : ι → ℝ) (hx : ∀ i, 0 < x i)
+    (μ : Measure ℝ) {a : ℝ} (ha : 0 ≤ a)
+    (hi : ∀ i, Integrable (fun t : ℝ => x i / (x i ^ 2 + t ^ 2)) μ)
+    (hH : ∀ i, H i = a * x i + ∫ t : ℝ, x i / (x i ^ 2 + t ^ 2) ∂μ) :
+    0 ≤ ∑ i, ∑ j, v i * v j * ((H i + H j) / (x i + x j)) := by
+  classical
+  let q (i : ι) (t : ℝ) := x i / (x i ^ 2 + t ^ 2)
+  let W (i j : ι) := v i * v j / (x i + x j)
+  let K (i j : ι) (t : ℝ) := W i j * (q i t + q j t)
+  have hK (i j : ι) : Integrable (K i j) μ :=
+    ((hi i).add (hi j)).const_mul _
+  have split_entry (i j : ι) :
+      v i * v j * ((H i + H j) / (x i + x j)) =
+        a * (v i * v j) + ∫ t, K i j t ∂μ := by
+    dsimp only [K, W, q]
+    rw [integral_const_mul, integral_add (hi i) (hi j), hH i, hH j]
+    field_simp [(add_pos (hx i) (hx j)).ne'] <;> ring
+  have pos_kernel (t : ℝ) : 0 ≤ ∑ i, ∑ j, K i j t := by
+    let f (i : ι) := v i * x i / (x i ^ 2 + t ^ 2)
+    let g (i : ι) := v i * t / (x i ^ 2 + t ^ 2)
+    have hd (i : ι) : x i ^ 2 + t ^ 2 ≠ 0 :=
+      (add_pos_of_pos_of_nonneg (sq_pos_of_pos (hx i)) (sq_nonneg t)).ne'
+    have h (i j : ι) : K i j t = f i * f j + g i * g j := by
+      dsimp only [K, W, q, f, g]
+      field_simp [hd, (add_pos (hx i) (hx j)).ne'] <;> ring
+    simp only [h, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
+    exact add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
+  have exch (F : ι → ℝ → ℝ) (hF : ∀ i, Integrable (F i) μ) (S : Finset ι) :
+      Integrable (fun t => ∑ i ∈ S, F i t) μ ∧
+        (∫ t, ∑ i ∈ S, F i t ∂μ) = ∑ i ∈ S, ∫ t, F i t ∂μ := by
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert i S hn ih =>
+      simp only [Finset.sum_insert hn]
+      exact ⟨(hF i).add ih.1, (integral_add (hF i) ih.1).trans
+        (congrArg (fun b : ℝ => (∫ t, F i t ∂μ) + b) ih.2)⟩
+  have row (i : ι) := exch (K i) (hK i) Finset.univ
+  have allRows := exch (fun i t => ∑ j, K i j t) (fun i => (row i).1) Finset.univ
+  calc
+    0 ≤ a * ((∑ i, v i) * (∑ i, v i)) + ∫ t, ∑ i, ∑ j, K i j t ∂μ :=
+      add_nonneg (mul_nonneg ha (mul_self_nonneg _)) (integral_nonneg pos_kernel)
+    _ = ∑ i, ∑ j, v i * v j * ((H i + H j) / (x i + x j)) := by
+      rw [allRows.2]
+      simp only [(row _).2, split_entry, Finset.sum_add_distrib,
+        ← Finset.mul_sum, ← Finset.sum_mul]
+
+theorem pick_poisson_interval {x : ℝ} (hx : 0 < x) (a b : ℝ) :
+    (∫ t in a..b, x / (x^2 + t^2)) = Real.arctan (b/x) - Real.arctan (a/x) := by
+  have hd (t : ℝ) : 0 < x^2 + t^2 := add_pos_of_pos_of_nonneg (sq_pos_of_pos hx) (sq_nonneg t)
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro t _
+    have h := (Real.hasDerivAt_arctan (t / x)).comp t ((hasDerivAt_id t).div_const x)
+    have he : 1 / (1 + (t / x)^2) * (1 / x) = x / (x^2 + t^2) := by
+      field_simp [hx.ne', (hd t).ne', (show 0 < 1 + (t / x)^2 by positivity).ne'] <;> ring
+    rwa [← he]
+  · exact (continuous_const.div (continuous_const.add (continuous_id.pow 2))
+      (fun t => (hd t).ne')).intervalIntegrable a b
+
+-- from e10/library/l05
+open MeasureTheory Set
+
+noncomputable def pickBandB₂ (x : ℝ) : ℝ :=
+  1 / 6 - Int.fract x * (1 - Int.fract x)
+
+noncomputable def pickBandRem (s : ℂ) : ℂ :=
+  ∫ x in Ioi (4 : ℝ), (pickBandB₂ x : ℂ) * (x : ℂ) ^ (-s - 2)
+
+theorem pick_band_rem_bound {s : ℂ} (hre : s.re = 1 / 2) :
+    ‖pickBandRem s‖ ≤ 1 / 72 := by
+  let b : ℝ := -5 / 2
+  have hb : b < -1 := by norm_num [b]
+  have he : b + 1 = -(3 : ℝ) / 2 := by norm_num [b]
+  have hp : (4 : ℝ) ^ (-(3 : ℝ) / 2) = 1 / 8 := by
+    rw [show -(3 : ℝ) / 2 = (1/2 : ℝ) * (-3 : ℝ) by norm_num,
+      Real.rpow_mul (by norm_num : 0 ≤ (4 : ℝ)), ← Real.sqrt_eq_rpow]
+    norm_num
+  have hpoly (x : ℝ) : |pickBandB₂ x| ≤ 1/6 := by
+    have h := mul_nonneg (Int.fract_nonneg x) (sub_nonneg.mpr (Int.fract_lt_one x).le)
+    unfold pickBandB₂
+    exact abs_le.mpr ⟨by nlinarith only [sq_nonneg (Int.fract x - 1/2)], by linarith⟩
+  have hexp : (-s - 2).re = b := by norm_num [Complex.sub_re, hre, b]
+  have hi := integrableOn_Ioi_rpow_of_lt hb (by norm_num : 0 < (4 : ℝ))
+  calc
+    ‖pickBandRem s‖ ≤ ∫ x in Ioi (4 : ℝ), (1/6 : ℝ) * x ^ b := by
+      apply norm_integral_le_of_norm_le (hi.const_mul _)
+      filter_upwards [ae_restrict_mem (μ := volume)
+        (measurableSet_Ioi : MeasurableSet (Ioi (4 : ℝ)))] with x hx
+      have hx0 : 0 < x := lt_trans (by norm_num : 0 < (4 : ℝ)) hx
+      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
+        Complex.norm_cpow_eq_rpow_re_of_pos hx0, hexp]
+      exact mul_le_mul_of_nonneg_right (hpoly x) (Real.rpow_nonneg hx0.le _)
+    _ = _ := by
+      rw [integral_const_mul, integral_Ioi_rpow_of_lt hb (by norm_num : 0 < (4 : ℝ))]
+      simp only [he, hp]
+      norm_num [b]
+
+theorem pick_band_bound_of_em_four {s : ℂ} (hre : s.re = 1 / 2)
+    (hl : 14 ≤ |s.im|) (hu : |s.im| ≤ 15)
+    (hem : riemannZeta s = 1 + (2 : ℂ)^(-s) + (3 : ℂ)^(-s) +
+      (4 : ℂ)^(-s) * (4/(s-1) + 1/2 + s/48) - s*(s+1)/2 * pickBandRem s) :
+    ‖riemannZeta s‖ < 5 := by
+  have hn : ‖s‖ ≤ 16 := (Complex.norm_le_abs_re_add_abs_im s).trans (by
+    rw [hre]; norm_num; linarith)
+  have hn' : ‖s + 1‖ ≤ 17 := (norm_add_le s 1).trans (by rw [norm_one]; linarith)
+  have hden : 14 ≤ ‖s - 1‖ := hl.trans (by
+    simpa [Complex.sub_im] using Complex.abs_im_le_norm (s - 1))
+  have hrat : ‖(4 : ℂ)/(s-1)‖ ≤ 2/7 := by
+    rw [norm_div, show ‖(4 : ℂ)‖ = 4 by norm_num, div_le_iff₀ (by linarith only [hden])]
+    linarith
+  have hpow (x : ℝ) (hx : 0 < x) : ‖(x : ℂ)^(-s)‖ = (Real.sqrt x)⁻¹ := by
+    rw [Complex.norm_cpow_eq_rpow_re_of_pos hx, Complex.neg_re, hre,
+      Real.rpow_neg hx.le, ← Real.sqrt_eq_rpow]
+  have hb (x : ℝ) (hx : 2 ≤ x) : ‖(x : ℂ)^(-s)‖ ≤ 3/4 := by
+    have hp : 0 < x := by linarith
+    have hh : 4/3 ≤ Real.sqrt x := Real.le_sqrt_of_sq_le (by linarith)
+    rw [hpow x hp, ← one_div, div_le_iff₀ (Real.sqrt_pos.2 hp)]
+    linarith
+  have h₂ : ‖(2 : ℂ)^(-s)‖ ≤ 3/4 := by simpa using hb 2 (by norm_num)
+  have h₃ : ‖(3 : ℂ)^(-s)‖ ≤ 3/4 := by simpa using hb 3 (by norm_num)
+  have h₄ : ‖(4 : ℂ)^(-s)‖ = 1/2 := by
+    convert hpow 4 (by norm_num) using 1 <;> norm_num
+  let A : ℂ := 1 + (2 : ℂ)^(-s) + (3 : ℂ)^(-s)
+  have hA : ‖A‖ ≤ 5/2 := by
+    dsimp only [A]
+    have h := norm_add_le (1 : ℂ) ((2 : ℂ)^(-s))
+    rw [norm_one] at h
+    linarith only [h, h₂, h₃, norm_add_le (1 + (2 : ℂ)^(-s)) ((3 : ℂ)^(-s))]
+  let U : ℂ := 4/(s-1) + 1/2 + s/48
+  have hU : ‖U‖ ≤ 2/7 + 1/2 + 16/48 := by
+    have h := norm_add_le ((4 : ℂ)/(s-1)) (1/2)
+    have h' := norm_add_le ((4 : ℂ)/(s-1) + 1/2) (s/48)
+    rw [show ‖(1/2 : ℂ)‖ = 1/2 by norm_num [norm_div]] at h
+    rw [norm_div, show ‖(48 : ℂ)‖ = 48 by norm_num] at h'
+    change ‖4/(s-1) + 1/2 + s/48‖ ≤ _
+    linarith only [h, h', hrat, hn]
+  have hR : ‖s*(s+1)/2 * pickBandRem s‖ ≤ (16*17/2)*(1/72) := calc
+    _ = ‖s‖ * ‖s+1‖ / 2 * ‖pickBandRem s‖ := by norm_num [norm_mul, norm_div]
+    _ ≤ _ := mul_le_mul (by gcongr) (pick_band_rem_bound hre) (norm_nonneg _) (by norm_num)
+  change riemannZeta s = A + (4 : ℂ)^(-s) * U - s*(s+1)/2 * pickBandRem s at hem
+  rw [hem]
+  have hm := norm_add_le A ((4 : ℂ)^(-s) * U)
+  rw [norm_mul, h₄] at hm
+  linarith only [norm_sub_le (A + (4 : ℂ)^(-s) * U) (s*(s+1)/2 * pickBandRem s),
+    hA, hm, hU, hR]
+
+-- from e10/library/l06
+theorem pick_band_minorant_of_zeta_bound {t : ℝ} (ht : 14 ≤ |t|)
+    (hζ : ‖riemannZeta (⟨1 / 2, t⟩ : ℂ)‖ < 5) :
+    ‖pickZetaB (⟨1 / 2, t⟩ : ℂ)‖ < 1 / 8 := by
+  let s : ℂ := ⟨1 / 2, t⟩
+  have hre : s.re = 1 / 2 := rfl
+  have h1 : s ≠ 1 := by
+    intro he
+    rw [he, Complex.one_re] at hre
+    norm_num at hre
+  have hn : 14 ≤ ‖s‖ := ht.trans (Complex.abs_im_le_norm s)
+  have he : ‖s - 1‖ = ‖s‖ := by
+    have hh : ‖s - 1‖ ^ 2 = ‖s‖ ^ 2 := by
+      rw [Complex.sq_norm, Complex.sq_norm]
+      simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+        Complex.one_re, Complex.one_im, sub_zero, hre]
+      ring
+    nlinarith only [hh, norm_nonneg (s - 1), norm_nonneg s]
+  change ‖riemannZeta s‖ < 5 at hζ
+  change ‖pickZetaB s‖ < 1 / 8
+  rw [pickZetaB, if_neg h1, norm_div, norm_mul, norm_mul, norm_pow, he,
+    show ‖(4 : ℂ)‖ = 4 by norm_num, div_lt_iff₀ (by positivity : 0 < 4 * ‖s‖ ^ 2)]
+  nlinarith only [mul_pos (by linarith only [hn] : 0 < ‖s‖)
+    (by linarith only [hn, hζ] : 0 < ‖s‖ / 2 - ‖riemannZeta s‖)]
+
+-- from e10/library/l07
+noncomputable def logPickJet24 (a b d : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![2*a, d, a+b;
+     d, 2*a, d + (2/5)*(a+b);
+     a+b, d + (2/5)*(a+b), 2*b / (1 - (2/5 : ℝ)^2)]
+
+theorem logPickJet24_det (a b d : ℝ) :
+    (logPickJet24 a b d).det =
+      (50/21)*a*((4/25)*(a+b) - (b-a))*((4/25)*(a+b) + (b-a)) +
+      (4/5)*d*((a+b)*(b-a) - (10/21)*b*d) := by
+  norm_num [logPickJet24, Matrix.det_fin_three] <;> ring
+
+theorem logPickJet24_leading_pos {a b d : ℝ}
+    (ha : 227/100 ≤ a ∧ a ≤ 228/100)
+    (hb : 298/100 ≤ b ∧ b ≤ 299/100)
+    (hd : 0 ≤ d ∧ d ≤ 252/100) :
+    0 < 2*a ∧ 0 < (2*a)^2 - d^2 ∧ 0 < (logPickJet24 a b d).det := by
+  obtain ⟨hal, hau⟩ := ha
+  obtain ⟨hbl, hbu⟩ := hb
+  obtain ⟨hdl, hdu⟩ := hd
+  have ha0 : 0 < a := by linarith
+  have hm : 0 < (4/25)*(a+b) - (b-a) := by linarith
+  have hp : 0 < (4/25)*(a+b) + (b-a) := by linarith
+  have h₁ := mul_le_mul (show (21/4 : ℝ) ≤ a+b by linarith)
+    (show (7/10 : ℝ) ≤ b-a by linarith) (by norm_num : (0 : ℝ) ≤ 7/10)
+    (show 0 ≤ a+b by linarith)
+  have h₂ := mul_le_mul (show b ≤ 3 by linarith) hdu hdl (by norm_num : (0 : ℝ) ≤ 3)
+  have hq : 0 ≤ (a+b)*(b-a) - (10/21)*b*d := by linarith only [h₁, h₂]
+  refine ⟨by linarith, ?_, ?_⟩
+  · nlinarith only [mul_pos (show 0 < 2*a-d by linarith) (show 0 < 2*a+d by linarith)]
+  · rw [logPickJet24_det]
+    exact add_pos_of_pos_of_nonneg (by positivity) (by positivity)
+
+-- from e10/library/l08
+theorem spline_arch_point {β v d : ℝ} (hβ : 1/2 ≤ β)
+    (hv : 0 ≤ v) (hL : v ≤ Real.log 6) (hd : |d| ≤ 1)
+    (hh : Real.log 6 / 2 ≤ v → |d| ≤ 1/2) :
+    (if v ≤ Real.log 2 then v/2 else if v ≤ Real.log 3 then 0 else -v/2) ≤
+      Real.exp (-v) + Real.exp (-β*v) * (Real.exp v - 2) * d := by
+  let x := Real.exp (v/2)
+  let y := Real.exp (-v/2)
+  let a := Real.exp (-β*v) * d
+  have hy : 0 ≤ y := (Real.exp_pos _).le
+  have hxy : y*x = 1 := by
+    dsimp [y,x]
+    rw [← Real.exp_add, show -v/2 + v/2 = 0 by ring, Real.exp_zero]
+  have hxx : x^2 = Real.exp v := by
+    dsimp [x]
+    rw [pow_two, ← Real.exp_add, show v/2 + v/2 = v by ring]
+  have hyy : y^2 = Real.exp (-v) := by
+    dsimp [y]
+    rw [pow_two, ← Real.exp_add, show -v/2 + -v/2 = -v by ring]
+  have hid : y*(Real.exp v - 2) = x-2*y := by
+    rw [← hxx]
+    linear_combination x*hxy
+  have ha (b : ℝ) (hb : |d| ≤ b) : |a| ≤ y*b := by
+    dsimp only [a]
+    rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+    apply mul_le_mul _ hb (abs_nonneg _) hy
+    apply Real.exp_le_exp.mpr
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hβ) hv]
+  have ha1 : |a| ≤ y := by simpa using ha 1 hd
+  have he : Real.exp (-v) + Real.exp (-β*v) * (Real.exp v-2) * d =
+      y^2 + a*(Real.exp v-2) := by rw [hyy]; dsimp only [a]; ring
+  rw [he]
+  by_cases h2 : v ≤ Real.log 2
+  · rw [if_pos h2]
+    have h := Real.exp_le_exp.mpr h2
+    rw [Real.exp_log (by norm_num : (0:ℝ) < 2)] at h
+    have H := mul_le_mul_of_nonpos_right (abs_le.mp ha1).2 (sub_nonpos.mpr h)
+    have hx : 1 + v/2 ≤ x := by linarith only [Real.add_one_le_exp (v/2)]
+    linarith only [hid, H, sq_nonneg (y-1), hx]
+  · rw [if_neg h2]
+    have ht : 2 ≤ Real.exp v := by
+      simpa only [Real.exp_log (by norm_num : (0:ℝ) < 2)] using
+        Real.exp_le_exp.mpr (le_of_not_ge h2)
+    by_cases h3 : v ≤ Real.log 3
+    · rw [if_pos h3]
+      have ht3 := Real.exp_le_exp.mpr h3
+      rw [Real.exp_log (by norm_num : (0:ℝ) < 3)] at ht3
+      have hx2 : x ≤ 2 := by nlinarith only [hxx, ht3, sq_nonneg (x-2)]
+      have hy2 : 1/2 ≤ y := by
+        linarith only [hxy, mul_le_mul_of_nonneg_left hx2 hy]
+      by_cases hm : Real.log 6 / 2 ≤ v
+      · have hb := (abs_le.mp (ha _ (hh hm))).1
+        have H := mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr ht)
+        nlinarith only [H, mul_nonneg hy (sub_nonneg.mpr hy2),
+          mul_nonneg hy (sub_nonneg.mpr ht3)]
+      · have hl := Real.exp_le_exp.mpr (show v+v ≤ Real.log 6 by linarith)
+        rw [Real.exp_add, Real.exp_log (by norm_num : (0:ℝ) < 6)] at hl
+        have ht5 : Real.exp v ≤ 5/2 := by nlinarith only [hl, sq_nonneg (Real.exp v-5/2)]
+        have H := mul_le_mul_of_nonneg_right (abs_le.mp ha1).1 (sub_nonneg.mpr ht)
+        nlinarith only [H, mul_nonneg hy (show 0 ≤ y-(Real.exp v-2) by linarith)]
+    · rw [if_neg h3]
+      have hlog : Real.log 6 / 2 ≤ Real.log 3 := by
+        have h : Real.log 6 ≤ Real.log (3*3) :=
+          Real.log_le_log (by norm_num) (by norm_num)
+        rw [Real.log_mul (by norm_num) (by norm_num)] at h
+        linarith
+      have H := mul_le_mul_of_nonneg_right
+        (abs_le.mp (ha _ (hh (hlog.trans (le_of_not_ge h3))))).1 (sub_nonneg.mpr ht)
+      have ht6 := Real.exp_le_exp.mpr hL
+      rw [Real.exp_log (by norm_num : (0:ℝ) < 6)] at ht6
+      have hx5 : x ≤ 5/2 := by nlinarith only [hxx, ht6, sq_nonneg (x-5/2)]
+      have hlog2 : 1/2 ≤ Real.log 2 := by
+        have h := Real.add_one_le_exp (-Real.log 2)
+        rw [Real.exp_neg, Real.exp_log (by norm_num : (0:ℝ) < 2)] at h
+        linarith
+      have hj := Real.add_one_le_exp (Real.log 2 + -v/2)
+      rw [Real.exp_add, Real.exp_log (by norm_num : (0:ℝ) < 2)] at hj
+      change Real.log 2 + -v/2 + 1 ≤ 2*y at hj
+      linarith only [hj, hlog2, hx5, sq_nonneg (y-1/2), hid, H]
+
+theorem spline_prime_gap {β : ℝ} (hβ : 1/2 ≤ β) :
+    1/50 < Real.log 4 -
+      (Real.exp (-β * Real.log 2) + Real.exp (-β * Real.log 3)/2 +
+       Real.exp (-β * Real.log 4)/4 + Real.exp (-β * Real.log 5)/2) := by
+  have bound (q u : ℝ) (hq : 1 ≤ q) (hu : 0 ≤ u) (hs : q⁻¹ ≤ u^2) :
+      Real.exp (-β * Real.log q) ≤ u := by
+    have hsq : Real.exp (-β * Real.log q)^2 ≤ q⁻¹ := calc
+      _ = Real.exp (-β * Real.log q + -β * Real.log q) := by rw [Real.exp_add, pow_two]
+      _ ≤ Real.exp (-Real.log q) := Real.exp_le_exp.mpr (by
+        nlinarith only [mul_nonneg (sub_nonneg.mpr hβ) (Real.log_nonneg hq)])
+      _ = _ := by rw [Real.exp_neg, Real.exp_log (lt_of_lt_of_le zero_lt_one hq)]
+    by_contra! h
+    nlinarith only [hsq, hs, mul_self_lt_mul_self hu h]
+  have hlog : (70:ℝ)/51 ≤ Real.log 4 := by
+    have hp : (51/50:ℝ)^70 ≤ 4 := by norm_num
+    have h := Real.log_le_log (by positivity) hp
+    rw [Real.log_pow] at h
+    have ht := Real.add_one_le_exp (-Real.log (51/50))
+    rw [Real.exp_neg, Real.exp_log (by norm_num : (0:ℝ) < 51/50)] at ht
+    norm_num at ht h ⊢
+    linarith
+  linarith only [hlog,
+    bound 2 (708/1000) (by norm_num) (by norm_num) (by norm_num),
+    bound 3 (578/1000) (by norm_num) (by norm_num) (by norm_num),
+    bound 4 (1/2) (by norm_num) (by norm_num) (by norm_num),
+    bound 5 (448/1000) (by norm_num) (by norm_num) (by norm_num)]
+
+open MeasureTheory Set in
+theorem spline_arch_integrated (K : ℝ → ℝ)
+    (h₁ : IntervalIntegrable K volume 0 (Real.log 2))
+    (h₂ : IntervalIntegrable K volume (Real.log 2) (Real.log 3))
+    (h₃ : IntervalIntegrable K volume (Real.log 3) (Real.log 6))
+    (hl : ∀ v ∈ Icc 0 (Real.log 2), 1/2 ≤ K v)
+    (hm : ∀ v ∈ Icc (Real.log 2) (Real.log 3), 0 ≤ K v)
+    (hr : ∀ v ∈ Icc (Real.log 3) (Real.log 6), -(1/2) ≤ K v) :
+    0 ≤ ∫ v in (0:ℝ)..Real.log 6, K v := by
+  have hab : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have hbc : Real.log 2 ≤ Real.log 3 := Real.log_le_log (by norm_num) (by norm_num)
+  have hcd : Real.log 3 ≤ Real.log 6 := Real.log_le_log (by norm_num) (by norm_num)
+  have a := intervalIntegral.integral_mono_on hab
+    (intervalIntegrable_const (c := (1/2:ℝ))) h₁ hl
+  have b := intervalIntegral.integral_mono_on hbc
+    (intervalIntegrable_const (c := (0:ℝ))) h₂ hm
+  have c := intervalIntegral.integral_mono_on hcd
+    (intervalIntegrable_const (c := (-(1/2):ℝ))) h₃ hr
+  simp only [intervalIntegral.integral_const, smul_eq_mul] at a b c
+  rw [← intervalIntegral.integral_add_adjacent_intervals (h₁.trans h₂) h₃,
+    ← intervalIntegral.integral_add_adjacent_intervals h₁ h₂]
+  have he : Real.log 6 = Real.log 2 + Real.log 3 := by
+    rw [← Real.log_mul (by norm_num) (by norm_num)]
+    norm_num
+  linarith
