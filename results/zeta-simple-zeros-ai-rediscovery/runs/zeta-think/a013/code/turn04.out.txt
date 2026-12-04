@@ -1,0 +1,133 @@
+Submitted.lean:181:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:175:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:175:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:194:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:208:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:201:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:194:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:208:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:375:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:375:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:396:54: error: Application type mismatch: The argument
+  d
+has type
+  ℝ
+but is expected to have type
+  ℕ
+in the application
+  v d
+Submitted.lean:408:59: error: Application type mismatch: The argument
+  d
+has type
+  ℝ
+but is expected to have type
+  ℕ
+in the application
+  v d
+Submitted.lean:488:4: error: Invalid alternative name `h`: Expected `ind`
+Submitted.lean:487:4: error: Alternative `ind` has not been provided
+Submitted.lean:558:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:561:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:566:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership ℝ (Finset ℕ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:567:22: error: Application type mismatch: The argument
+  d
+has type
+  ℝ
+but is expected to have type
+  ℕ
+in the application
+  A d
+Submitted.lean:579:20: error: Application type mismatch: The argument
+  d
+has type
+  ℝ
+but is expected to have type
+  ℕ
+in the application
+  outside d
+Submitted.lean:579:4: error: unsolved goals
+case neg
+M : ℕ
+hM : 1 ≤ M
+D : Finset ℕ := Finset.Icc 1 M
+S : Finset ℕ := Finset.filter Squarefree D
+w : ℕ → ℝ := fun n => 1 / ↑n.totient
+W : ℝ := ∑ n ∈ S, w n
+u : ℕ → ℝ := fun d => ↑(moebius d)
+R : ℕ → Finset ℕ := fun d => {n ∈ S | d ∣ n}
+A : ℕ → ℝ := fun d => ∑ n ∈ R d, w n
+v : ℕ → ℝ := fun d => u d * A d / W
+hw : ∀ (n : ℕ), 0 ≤ w n
+hW : 0 < W
+down : ∀ {n a : ℕ}, n ∈ S → a ∣ n → a ∈ S
+hA1 : A 1 = W
+outside : ∀ d ∉ S, v d = 0
+thin : ∀ (p d : ℕ), Nat.Prime p → ↑p * A (p * d) ≤ A d
+major : ∀ (d : ℕ), d ≠ 0 → ↑d * A d ≤ W
+mu_sum : ∀ (n : ℕ), ∑ d ∈ n.divisors, u d = if n = 1 then 1 else 0
+abs_u : ∀ {d : ℕ}, Squarefree d → |u d| ≤ 1
+inner : ∀ (r n : ℕ), r ∈ D → n ∈ S → (∑ d ∈ D, if r ∣ d ∧ d ∣ n then u d else 0) = if r = n then u r else 0
+d : ℝ
+hd : ¬sorry
+⊢ |d| * |v (sorry ())| ≤ 1
+Submitted.lean:584:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+[exit 1]

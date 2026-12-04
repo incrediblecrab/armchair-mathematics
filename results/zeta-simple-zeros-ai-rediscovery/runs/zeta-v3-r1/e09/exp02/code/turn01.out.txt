@@ -1,0 +1,151 @@
+Submitted.lean:180:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:174:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:174:34: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:30: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:180:34: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:193:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:39: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:206:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:207:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:200:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:193:57: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:15: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:35: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:200:39: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:206:8: warning: Unused tactic linter: `exact isOpen_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:207:8: warning: Unused tactic linter: `exact isOpen_setOf_analyticAt.mem_nhds hg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:374:40: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:374:44: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:439:19: error: unexpected token '('; expected ']'
+Submitted.lean:398:4: error: Type mismatch: After simplification, term
+  HasDerivAt.sub (hasDerivAt_const t x) (hasDerivAt_id t)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x_1 => x) - id)
+    (-1) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun v => x - v) (-1) t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:401:27: error: unsolved goals
+case e'_9
+F D A G : ℝ → ℝ
+hF : ∀ (t : ℝ), HasDerivAt F (D t) t
+hD : ∀ (t : ℝ), HasDerivAt D (A t) t
+hA : ∀ (t : ℝ), HasDerivAt A (G t) t
+hG : Continuous G
+u : ℝ
+hu : F u = 0
+hd : D u = 0
+ha : A u = 0
+x : ℝ
+he : ¬x = u
+hk : ∀ (t : ℝ), HasDerivAt (fun v => x - v) (-1) t
+t : ℝ
+⊢ -(x * t * G t * 2) + x ^ 2 * G t + t ^ 2 * G t = G t * ((fun v => x - v) ^ 2) t
+Submitted.lean:438:44: error: unsolved goals
+F D A G : ℝ → ℝ
+hF : ∀ (t : ℝ), HasDerivAt F (D t) t
+hD : ∀ (t : ℝ), HasDerivAt D (A t) t
+hA : ∀ (t : ℝ), HasDerivAt A (G t) t
+hG : Continuous G
+u : ℝ
+hu : F u = 0
+hd : D u = 0
+ha : A u = 0
+x : ℝ
+he : ¬x = u
+hk : ∀ (t : ℝ), HasDerivAt (fun v => x - v) (-1) t
+hP : ∀ (t : ℝ), HasDerivAt (fun v => 2 * F v + 2 * ((x - v) * D v) + (x - v) ^ 2 * A v) ((x - t) ^ 2 * G t) t
+hK : ∀ (t : ℝ), HasDerivAt (fun v => -1 / 5 * (x - v) ^ 5) ((x - t) ^ 4) t
+hcont : Continuous fun v => (x - v) ^ 2 * G v
+hpow : Continuous fun v => (x - v) ^ 4
+hI : ∫ (v : ℝ) in u..x, (x - v) ^ 2 * G v = 2 * F x
+hJ : ∫ (v : ℝ) in u..x, (x - v) ^ 4 = (x - u) ^ 5 / 5
+c : ℝ := 10 * F x / (x - u) ^ 5
+hc : c * (x - u) ^ 5 = 10 * F x
+h₁ : Continuous fun v => G v ^ 2 - 2 * c * ((x - v) ^ 2 * G v)
+h₂ : Continuous fun v => 2 * c * ((x - v) ^ 2 * G v)
+h₃ : Continuous fun v => c ^ 2 * (x - v) ^ 4
+h₄ : Continuous fun v => G v ^ 2
+hQ :
+  ∫ (v : ℝ) in u..x, (G v - c * (x - v) ^ 2) ^ 2 =
+    (∫ (v : ℝ) in u..x, G v ^ 2) - 2 * c * (2 * F x) + c ^ 2 * ((x - u) ^ 5 / 5)
+h : x ≤ u
+⊢ ?m.2393 ≤ 0
+Submitted.lean:393:53: error: unsolved goals
+case neg
+F D A G : ℝ → ℝ
+hF : ∀ (t : ℝ), HasDerivAt F (D t) t
+hD : ∀ (t : ℝ), HasDerivAt D (A t) t
+hA : ∀ (t : ℝ), HasDerivAt A (G t) t
+hG : Continuous G
+u : ℝ
+hu : F u = 0
+hd : D u = 0
+ha : A u = 0
+x : ℝ
+he : ¬x = u
+hk : ∀ (t : ℝ), HasDerivAt (fun v => x - v) (-1) t
+hP : ∀ (t : ℝ), HasDerivAt (fun v => 2 * F v + 2 * ((x - v) * D v) + (x - v) ^ 2 * A v) ((x - t) ^ 2 * G t) t
+hK : ∀ (t : ℝ), HasDerivAt (fun v => -1 / 5 * (x - v) ^ 5) ((x - t) ^ 4) t
+hcont : Continuous fun v => (x - v) ^ 2 * G v
+hpow : Continuous fun v => (x - v) ^ 4
+hI : ∫ (v : ℝ) in u..x, (x - v) ^ 2 * G v = 2 * F x
+hJ : ∫ (v : ℝ) in u..x, (x - v) ^ 4 = (x - u) ^ 5 / 5
+c : ℝ := 10 * F x / (x - u) ^ 5
+hc : c * (x - u) ^ 5 = 10 * F x
+h₁ : Continuous fun v => G v ^ 2 - 2 * c * ((x - v) ^ 2 * G v)
+h₂ : Continuous fun v => 2 * c * ((x - v) ^ 2 * G v)
+h₃ : Continuous fun v => c ^ 2 * (x - v) ^ 4
+h₄ : Continuous fun v => G v ^ 2
+hQ :
+  ∫ (v : ℝ) in u..x, (G v - c * (x - v) ^ 2) ^ 2 =
+    (∫ (v : ℝ) in u..x, G v ^ 2) - 2 * c * (2 * F x) + c ^ 2 * ((x - u) ^ 5 / 5)
+hs : 0 ≤ (x - u) ^ 5 * ∫ (v : ℝ) in u..x, (G v - c * (x - v) ^ 2) ^ 2
+⊢ 20 * F x ^ 2 ≤ (x - u) ^ 5 * ∫ (v : ℝ) in u..x, G v ^ 2
+[exit 1]

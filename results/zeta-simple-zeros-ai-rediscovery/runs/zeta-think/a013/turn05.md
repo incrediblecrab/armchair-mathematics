@@ -1,0 +1,5 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest verified unconditional `answer` remains \(\kappa=0\); this is not an optimality claim.
+
+Two `sorry`-free Lean lemmas compiled. For \(M\ge1\), write \(W_M=\sum_{1\le r\le M,\ r\ \mathrm{squarefree}}1/\varphi(r)\) and \(H_M=\sum_{n=1}^M1/n\). `selberg_harmonic_le_squarefree_totient_mass` proves \(H_M\le W_M\). `selberg_exact_gcd_diagonal_minimum` proves that among real coefficients with \(v(1)=1\), the minimum of \(\sum_{1\le h,k\le M}\gcd(h,k)v(h)v(k)\) is attained and equals \(1/W_M\). Thus the optimized diagonal is at most \(1/H_M\).
+
+The explicit coefficient bound \(|d\,v(d)|\le1\) did **not** compile. The immediate repair is to bind `∀ d : ℕ` in both the theorem statement and the `change` expression, and use `| ind d ih =>` for strong induction. Even with that repair, the finite diagonal does not control the full mollified zeta second moment: the dual sum, cross term, and remainder still need bounds strong enough for a contour inequality that counts **simple** critical-line zeros.
