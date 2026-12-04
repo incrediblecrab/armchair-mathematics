@@ -1,0 +1,120 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1010:4: error: Type mismatch: After simplification, term
+  Continuous.add (hf j) ih
+ has type
+  @Continuous Z ℝ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace (f j + fun z => ∑ j ∈ s, f j z)
+but is expected to have type
+  @Continuous Z ℝ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun z => f j z + ∑ j ∈ s, f j z
+Submitted.lean:1026:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1096:59: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:1129:59: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:1096:59: warning: Unused tactic linter: `exact hmax q' hqE` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1129:59: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:1182:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1207:54: error: unsolved goals
+a : ℕ → ℕ → ℝ
+ha : ∀ (i j : ℕ), 0 ≤ a i j
+C D : ℝ
+htest : ∀ (n : ℕ) (p : Fin (n + 1) → ℝ), (∀ (i : Fin (n + 1)), 0 ≤ p i) → ∑ i, p i = 1 → ∑ j, √(∑ i, p i * a ↑i ↑j) ≤ C
+δ : ℕ → ℝ
+hδ : ∀ (j : ℕ), 0 < δ j
+hD : ∀ (n : ℕ), ∑ j, δ ↑j ≤ D
+finiteWeights :
+  ∀ (n : ℕ), ∃ w, (∀ (j : Fin (n + 1)), δ ↑j ≤ w j) ∧ ∑ j, w j ≤ C + D ∧ ∀ (i : Fin (n + 1)), ∑ j, a ↑i ↑j / w j ≤ C + D
+hcap : ∀ (j : ℕ), δ j ≤ C + D
+box : ℕ → Set ℝ := fun j => Set.Icc (δ j) (C + D)
+this : ∀ (j : ℕ), CompactSpace ↑(box j) := fun j => isCompact_iff_compactSpace.mp isCompact_Icc
+Z : Type := (j : ℕ) → ↑(box j)
+get : Z → ℕ → ℝ := fun z j => ↑(z j)
+ev : ∀ (j : ℕ), Continuous fun z => get z j
+F : ℕ × ℕ → Set Z :=
+  fun q => {z | ∑ j ∈ Finset.range (q.2 + 1), get z j ≤ C + D ∧ ∑ j ∈ Finset.range (q.2 + 1), a q.1 j / get z j ≤ C + D}
+closedF : ∀ (q : ℕ × ℕ), IsClosed (F q)
+n : ℕ
+w : Fin (n + 1) → ℝ
+hw : ∀ (j : Fin (n + 1)), δ ↑j ≤ w j
+hc : ∑ j, w j ≤ C + D
+hr : ∀ (i : Fin (n + 1)), ∑ j, a ↑i ↑j / w j ≤ C + D
+upper : ∀ (k : Fin (n + 1)), w k ≤ C + D
+z : Z := fun j => if hj : j < n + 1 then ⟨w ⟨j, hj⟩, ⋯⟩ else ⟨δ j, ⋯⟩
+j : Fin (n + 1)
+⊢ ↑(if h : ↑j ≤ n then ⟨w j, ⋯⟩ else ⟨δ ↑j, ⋯⟩) = w j
+Submitted.lean:1207:71: warning: This simp argument is unused:
+  j.isLt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [get, z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

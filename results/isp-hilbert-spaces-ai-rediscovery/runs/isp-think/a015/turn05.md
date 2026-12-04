@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No Hilbert-space counterexample was constructed.
+
+`injective_hilbert_factors_of_column_estimates` compiled without `sorry`. For an injective bounded operator \(A\), dense linear column maps \(u,v\) satisfying \(\|vd\|\le a\|ud\|\) and \(\|Aud\|\le b\|vd\|\) for every finite combination \(d\) yield a factorization \(A=VU\) through a closed Hilbert subspace, with both factors bounded and injective.
+
+`countable_diagonal_weights_of_column_mixtures` also compiled without `sorry`. For a nonnegative matrix \(a_{ij}\), suppose \(\sum_j\sqrt{\sum_i\pi_i a_{ij}}\le C\) on every square finite section for every probability vector \(\pi\). For any positive summable \(\delta\), there is **one** sequence \(w\ge\delta\) with both \(\sum_j w_j\) and \(\sup_i\sum_j a_{ij}/w_j\) bounded by \(C+\sum_j\delta_j\). The finite sections need not have compatible weights. Neither compilation included a separate axiom audit.
+
+**Remaining gap:** Find an explicit coupled operator \(S\) on \(\ell^1\oplus\ell^2\) with no nontrivial closed invariant subspace, and a nonzero polynomial \(p\) for which the mixture bound holds for \(a_{ij}=|(p(A)e_i)_j|^2\), where \(A\) is the \(\ell^1\)-corner of that same \(S\). The next step is to compute those columns for an actual coupled candidate; choosing a factorable corner in isolation does not establish the required property of \(S\).
