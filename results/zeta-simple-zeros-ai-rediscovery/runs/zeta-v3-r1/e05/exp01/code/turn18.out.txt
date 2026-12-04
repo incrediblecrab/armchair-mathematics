@@ -1,0 +1,28 @@
+Submitted.lean:105:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:105:66: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:134:60: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv, mul_pow, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+hasDerivAt_integral_of_dominated_loc_of_deriv_le.{u_1, u_2, u_3} {α : Type u_1} [MeasurableSpace α] {μ : Measure α}
+  {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] {bound : α → ℝ}
+  {F : 𝕜 → α → E} {x₀ : 𝕜} {s : Set 𝕜} (hs : s ∈ nhds x₀)
+  (hF_meas : ∀ᶠ (x : 𝕜) in nhds x₀, AEStronglyMeasurable (F x) μ) (hF_int : Integrable (F x₀) μ) {F' : 𝕜 → α → E}
+  (hF'_meas : AEStronglyMeasurable (F' x₀) μ) (h_bound : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, ‖F' x a‖ ≤ bound a)
+  (bound_integrable : Integrable bound μ) (h_diff : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, HasDerivAt (fun x => F x a) (F' x a) x) :
+  Integrable (F' x₀) μ ∧ HasDerivAt (fun n => ∫ (a : α), F n a ∂μ) (∫ (a : α), F' x₀ a ∂μ) x₀
+integrable_exp_neg_mul_sq {b : ℝ} (hb : 0 < b) : Integrable (fun x => Real.exp (-b * x ^ 2)) volume
+MeasureTheory.Integrable.mono'.{u_1, u_2} {α : Type u_1} {β : Type u_2} {m : MeasurableSpace α} {μ : Measure α}
+  [NormedAddCommGroup β] {f : α → β} {g : α → ℝ} (hg : Integrable g μ) (hf : AEStronglyMeasurable f μ)
+  (h : ∀ᵐ (a : α) ∂μ, ‖f a‖ ≤ g a) : Integrable f μ
+MeasureTheory.norm_integral_le_of_norm_le.{u_1, u_5} {α : Type u_1} {G : Type u_5} [NormedAddCommGroup G]
+  [NormedSpace ℝ G] {m : MeasurableSpace α} {μ : Measure α} {f : α → G} {g : α → ℝ} (hg : Integrable g μ)
+  (h : ∀ᵐ (x : α) ∂μ, ‖f x‖ ≤ g x) : ‖∫ (x : α), f x ∂μ‖ ≤ ∫ (x : α), g x ∂μ
+[exit 0]

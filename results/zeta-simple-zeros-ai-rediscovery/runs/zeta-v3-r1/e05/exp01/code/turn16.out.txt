@@ -1,0 +1,27 @@
+Submitted.lean:150:11: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:102:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:171:7: error(lean.unknownIdentifier): Unknown constant `AnalyticAt.iteratedDeriv`
+DifferentiableOn.analyticAt.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {s : Set ℂ}
+  {f : ℂ → E} {z : ℂ} (hd : DifferentiableOn ℂ f s) (hz : s ∈ nhds z) : AnalyticAt ℂ f z
+AnalyticAt.differentiableAt.{u, v, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type v} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} :
+  AnalyticAt 𝕜 f x → DifferentiableAt 𝕜 f x
+HasDerivAt.comp_ofReal {e : ℂ → ℂ} {e' : ℂ} {z : ℝ} (hf : HasDerivAt e e' ↑z) : HasDerivAt (fun y => e ↑y) e' z
+iteratedDeriv_mul.{u_1, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {n : ℕ} {x : 𝕜} {𝔸 : Type u_5} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {f g : 𝕜 → 𝔸} (hf : ContDiffAt 𝕜 (↑n) f x) (hg : ContDiffAt 𝕜 (↑n) g x) :
+  iteratedDeriv n (f * g) x =
+    ∑ i ∈ Finset.range (n + 1), ↑(n.choose i) * iteratedDeriv i f x * iteratedDeriv (n - i) g x
+MeasureTheory.integral_integral_swap.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {E : Type u_3} [MeasurableSpace α]
+  [MeasurableSpace β] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} [NormedAddCommGroup E]
+  [MeasureTheory.SFinite ν] [NormedSpace ℝ E] [MeasureTheory.SFinite μ] ⦃f : α → β → E⦄
+  (hf : MeasureTheory.Integrable (Function.uncurry f) (μ.prod ν)) :
+  ∫ (x : α), ∫ (y : β), f x y ∂ν ∂μ = ∫ (y : β), ∫ (x : α), f x y ∂μ ∂ν
+[exit 1]

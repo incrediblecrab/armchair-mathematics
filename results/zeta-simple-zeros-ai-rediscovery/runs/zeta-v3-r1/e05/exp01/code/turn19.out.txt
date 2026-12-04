@@ -1,0 +1,100 @@
+Submitted.lean:127:23: error: Application type mismatch: The argument
+  j
+has type
+  ℝ → ℂ
+but is expected to have type
+  ℕ
+in the application
+  iteratedDeriv j
+Submitted.lean:127:37: error: Application type mismatch: The argument
+  j
+has type
+  ℝ → ℂ
+but is expected to have type
+  ℕ
+in the application
+  J j
+Submitted.lean:127:58: error: Application type mismatch: The argument
+  j
+has type
+  ℝ → ℂ
+but is expected to have type
+  ℕ
+in the application
+  iteratedDeriv j
+Submitted.lean:144:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:148:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:155:6: error: Application type mismatch: The argument
+  IsOpen.mem_nhds isOpen_Ioo ht
+has type
+  Ioo L U ∈ 𝓝 t
+but is expected to have type
+  {t}ᶜ ∈ 𝓝 t
+in the application
+  mem_nhdsWithin_of_mem_nhds (IsOpen.mem_nhds isOpen_Ioo ht)
+Submitted.lean:150:79: error: unsolved goals
+L U t : ℝ
+ht : t ∈ Ioo L U
+f : ℝ → ℝ → ℂ
+g : ℝ → ℂ
+hm : ∀ u ∈ Ioo L U, AEStronglyMeasurable (f u) volume
+hd : ∀ (v : ℝ), HasDerivAt (fun u => f u v) (g v) t
+A : ℝ → ℝ → ℂ := fun u v => if u ∈ Ioo L U then slope (fun y => f y v) t u else 0
+hA : ∀ (u : ℝ), AEStronglyMeasurable (A u) volume
+v u : ℝ
+hu : u ∈ {t}ᶜ
+⊢ (L < u → U ≤ u) → slope (fun u => f u v) t u = 0
+Submitted.lean:156:13: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:185:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:185:47: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:185:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:185:6: warning: Unused tactic linter: `simp only [Complex.cpow_def, if_neg hn]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:185:47: warning: Unused tactic linter: `unfold mellinArg` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:185:65: warning: Unused tactic linter: `fun_prop` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:201:52: error: unsolved goals
+a b c d : ℂ
+hc : ‖c‖ ≤ 1 / 16
+hd : ‖d‖ ≤ 1 / 16
+t : ℝ
+e q : ℂ
+he : ‖e‖ ≤ 1 / 16
+hq : q.im = 0
+hc' : Continuous (packetTop e q)
+v : ℝ
+j : ℕ
+h : packetTop e q v = -↑j
+hr : ↑j < 0
+⊢ False
+Submitted.lean:231:6: error: Type mismatch: After simplification, term
+  Continuous.aestronglyMeasurable (Continuous.mul (mellinKernel_cont hx) (packetPair_cont_v hc hd t))
+ has type
+  @AEStronglyMeasurable ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.measurableSpace
+    Real.measurableSpace (mellinKernel x * fun v => packetPair a b c d v ↑t) volume
+but is expected to have type
+  @AEStronglyMeasurable ℝ ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace Real.measurableSpace
+    Real.measureSpace.toMeasurableSpace (fun v => mellinKernel x v * packetPair a b c d v ↑t) volume
+[exit 1]
