@@ -1,0 +1,126 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:301:6: error: Type mismatch: After simplification, term
+  HasDerivAt.add (HasDerivAt.mul (hasDerivAt_const x (2 * q)) (hU x hxt))
+    (HasDerivAt.mul (hasDerivAt_const x (2 / ν)) (hZ x hxt))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x => 2 * q) * U + (fun x => 2 / ν) * Z) (2 * q * D x + 2 / ν * G x ^ 2) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => 2 * q * U t + 2 / ν * Z t)
+    (2 * q * D x + 2 / ν * G x ^ 2) x
+Submitted.lean:304:4: error: linarith failed to find a contradiction
+case hd
+b c T H ν M C q I J : ℝ
+D U Z κ η L G : ℝ → ℝ
+hbc : b < c
+hcT : c ≤ T
+hν : 0 < ν
+hM : 0 ≤ M
+hC : 0 ≤ C
+hq : 0 ≤ q
+hDc : Continuous D
+hUc : Continuous U
+hZc : Continuous Z
+hU : ∀ t ∈ Ioo b T, HasDerivAt U (D t) t
+hZ : ∀ t ∈ Ioo b T, HasDerivAt Z (G t ^ 2) t
+hcost : ∀ l ∈ Icc b T, ∀ r ∈ Icc l T, U r - U l ≤ I ∧ Z r - Z l ≤ J
+hcap : C ^ 4 * M * H ≤ (ν / 4) ^ 4
+hsmall : I / (c - b) + 2 * q * I + 2 / ν * J < H
+hform : ∀ t ∈ Ioo b T, κ t ≤ ν / 4
+hint : ∀ t ∈ Ioo b T, η t ^ 4 ≤ C ^ 4 * M * D t
+hstrong : ∀ t ∈ Ioo b T, ∃ d, HasDerivAt D d t ∧ d / 2 + ν * L t ^ 2 ≤ q * D t + (κ t + η t) * L t ^ 2 + G t * L t
+hbt : b ≤ T
+s : ℝ
+hs : s ∈ Ioo b c
+hslope : deriv U s = (U c - U b) / (c - b)
+hsI : D s ≤ I / (c - b)
+B : ℝ → ℝ := fun t => 2 * q * U t + 2 / ν * Z t
+hBc : Continuous B
+hst : s ≤ T
+x : ℝ
+hx : x ∈ Ioo s T
+hlt : D x < H
+hxt : x ∈ Ioo b T
+hfour : η x ^ 4 ≤ (ν / 4) ^ 4
+hη : η x ≤ ν / 4
+d : ℝ
+hd : HasDerivAt D d x
+he : d / 2 + ν * L x ^ 2 ≤ q * D x + (κ x + η x) * L x ^ 2 + G x * L x
+hy : G x * L x - ν / 4 * L x ^ 2 ≤ G x ^ 2 / ν
+hBd : HasDerivAt B (2 * q * D x + 2 / ν * G x ^ 2) x
+a✝ : 0 < d - (2 * q * D x + 2 / ν * G x ^ 2)
+⊢ False
+failed
+[exit 1]

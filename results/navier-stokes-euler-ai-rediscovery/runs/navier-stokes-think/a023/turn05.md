@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No admissible initial velocity and force were found for which every global smooth solution is excluded.
+
+Lean reported no error in `uniform_two_tilt_angular_momentum_force_floor`. For a stationary angular-momentum profile on a fixed radial interval, a positive gap between an interior value and all boundary values forces **\(\eta \le Cr^3\)** at any scale \(r\) where the forced balance holds. Here \(\eta>0\) and \(C\ge0\) are uniform over profiles with the same gap and radial drift bound, even with arbitrary dilation rate and axial drift. Thus such profiles cannot satisfy the balance along \(r\to0\).
+
+For an evolving profile, the same estimate forces \(\partial_\tau G\le Cr^3-\eta\) at a selected point, but that point can move; this does not prove that the peak decays. The next step is to finish `angular_momentum_parabolic_escape` and use it to quantify the inward drift needed to sustain the peak. Its last reported error is at line 399: replace `(hEpos _).le` with `(hEpos q.1).le` and recheck. The supplied library separately fails at line 127 because `eLpNorm_mono_ae` lacks a measurability argument.

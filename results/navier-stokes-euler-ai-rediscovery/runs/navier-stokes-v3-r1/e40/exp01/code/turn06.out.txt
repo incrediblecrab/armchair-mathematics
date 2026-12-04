@@ -1,0 +1,110 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:218:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:285:31: error(lean.invalidField): Invalid field `le_of_mem`: The environment does not contain `Function.le_of_mem`, so it is not possible to project the field `le_of_mem` from an expression
+  hmin
+of type
+  ?m.452 ∈ D → ?m.452 ∈ {x | (fun x => id c ≤ id x) x}
+Submitted.lean:308:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv (m * E - G) x
+in the target expression
+  deriv (fun s => m s * E s - G s) x ≤ 0
+
+E m G σ R : ℝ → ℝ
+T θ ν : ℝ
+hE : Continuous E
+hm : ContinuousOn m (Icc 0 T)
+hG : ContinuousOn G (Icc 0 T)
+hmpos : ∀ t ∈ Icc 0 T, 0 < m t
+hd : ∀ t ∈ Ioo 0 T, E t ≤ θ → DifferentiableAt ℝ E t ∧ deriv E t ≤ 2 * σ t * E t + 2 * R t ^ 2 / ν
+hmd : ∀ t ∈ Ioo 0 T, HasDerivAt m (-(2 * σ t) * m t) t
+hGd : ∀ t ∈ Ioo 0 T, HasDerivAt G (m t * (2 * R t ^ 2 / ν)) t
+hmargin : ∀ t ∈ Icc 0 T, m 0 * E 0 + (G t - G 0) < m t * θ
+F : ℝ → ℝ := fun t => m t * E t - G t
+hF : ContinuousOn F (Icc 0 T)
+x : ℝ
+hx : x ∈ Ioo 0 T
+h : E x ≤ θ
+he : DifferentiableAt ℝ E x
+hrate : deriv E x ≤ 2 * σ x * E x + 2 * R x ^ 2 / ν
+hp : HasDerivAt (m * E - G) (-(2 * σ x) * m x * E x + m x * deriv E x - m x * (2 * R x ^ 2 / ν)) x
+⊢ deriv (fun s => m s * E s - G s) x ≤ 0
+Submitted.lean:312:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MulRightStrictMono ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:313:4: error: No goals to be solved
+[exit 1]
