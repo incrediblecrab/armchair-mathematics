@@ -1,0 +1,20 @@
+[
+  {
+    "idea": "Test whether three individually CHSH-tight rectangles admit a single local model once their cross-correlations are specified.",
+    "why": "Saturation forces every deterministic strategy in a local decomposition to score +2 on every rectangle. For three rectangles this leaves only 256 distinct sign matrices. The entries between rectangles can therefore reveal an obstruction that none of the three CHSH tests detects.",
+    "compute": "Take W = diag(4,3)/5 or diag(12,5)/13. For each e in {(1,0), (1,1)/√2, (3,4)/5}, let f be its perpendicular unit vector, a = ||We|| and b = ||Wf||. Add Alice settings We/a, Wf/b and Bob settings ae+bf, ae−bf. Since a²+b²=1, these are unit vectors and the rectangle scores exactly 2. Test the full 6×6 matrix Z = UWVᵀ for membership in the hull of the 256 surviving strategies by an exact LP; all entries lie in a field of degree at most four. A fourth rectangle with e=(3,−4)/5 increases the hull to only 2048 strategies.",
+    "progress_signal": "If a rational H separates Z on the restricted hull, add an integer multiple of the sum of the tight CHSH functionals until the unrestricted classical maximum is attained on that hull. For the resulting M, report β_C = max_{s:s₁=1} ||Mᵀs||₁ and the exact squared norm tr(UUᵀMVVᵀMᵀ). A feasible decomposition instead settles that entire configuration."
+  },
+  {
+    "idea": "Split an odd-clique cut inequality between the parties, replacing each same-party edge by an auxiliary setting. Test the resulting 5×4 and 9×7 matrices.",
+    "why": "This gives explicit non-CHSH candidates with known classical bounds. For vector settings, each auxiliary can independently reward the distance between two tilted directions, while the cross-party term depends only on the two sums of core vectors.",
+    "compute": "Use core sizes (p,q)=(2,3) or (3,4). Put −1 on every core cross-edge. For each same-party pair i<j add one opposite-party setting with coefficients +1 at i and −1 at j; all other entries are zero. Maximizing over auxiliary signs replaces each pair by |z_i−z_j|=1−z_i z_j, so β_C is exactly 6 or 12, respectively. Enumerate unordered core tuples from the circle grid {(a,b)/R : a,b integers, a²+b²=R²}, using R=65 for (2,3) and R=5 for (3,4). For D=diag(2,1), diag(3,1), and diag(4,3), precompute the grid auxiliary maximizing dᵀD(x_i−x_j) for each pair.",
+    "progress_signal": "A projected score tr(DᵀUᵀMV) > β_C||D||_F is sufficient. The comparison can be squared and made in integers; the saved grid vectors then give the requested Frobenius norm squared as a rational number. A miss excludes only the tested grids and tilts."
+  },
+  {
+    "idea": "Fix six genuinely three-dimensional Alice settings and search over every possible Bob direction at once.",
+    "why": "Six is the first size permitting an extreme rank-three Gram matrix. For fixed U and W, a distribution p on the 32 Alice signs with s₁=1 works for every Bob direction exactly when Σ_s p_s|s·h| ≥ ||WᵀUᵀh|| for every h. This tests an entire ellipsoid of correlation columns rather than a sampled Bob grid.",
+    "compute": "Use Alice rows e₁,e₂,e₃ and (3e_i+4e_j)/5 for cyclic pairs (1,2),(2,3),(3,1). Try W=diag(6,3,2)/7 and diag(12,4,3)/13. Enumerate primitive h in [−3,3]⁶ up to sign, retaining those perpendicular to five independent sign vectors. These include every chamber ray of the hyperplanes s·h=0: its cofactor coordinates are 5×5 sign determinants, divisible by 16 and smaller than 64 in magnitude. On each chamber the left side is linear and the right side is a norm, so testing rays suffices. Maximize Σ_h w_h||WᵀUᵀh|| over w≥0 subject to Σ_h w_h|s·h|≤1 for each of the 32 signs. Use rational lower and upper square-root bounds to obtain exact LP certificates.",
+    "progress_signal": "A lower LP value above 1 gives columns M_h=w_h h and unit vectors v_h parallel to WᵀUᵀh on the nonzero support. Compute ||UᵀMV||_F² exactly and β_C from the same 32 signs. An upper LP value at most 1 certifies locality for that U,W for any number of Bob settings."
+  }
+]

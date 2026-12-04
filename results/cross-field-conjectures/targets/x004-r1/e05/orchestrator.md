@@ -1,0 +1,9 @@
+{
+  "action": "team",
+  "reason": "No candidate cycle survived through m=11. At m=12, three tests address different gaps: an exhaustive family beyond one ascent, a targeted attempt to close a known swap reversal, and a reduction that could explain acyclicity beyond the tested sizes.",
+  "hypothesis": {
+    "idea": "Use the known reversal to target a four-step cycle: agent 1 swaps, agent 2 swaps, agent 1 undoes her swap, and agent 2 undoes hers. Every legal four-step cycle must have this form up to exchanging agents.",
+    "why": "Returning both bids in four moves requires each agent to undo her own swap; consecutive moves by the same agent cannot undo each other profitably against an unchanged opponent. The logged m=12 execution already realizes three sides of this square after its setup move. The missing test is whether the fourth side can also be strictly optimal under the same utilities.",
+    "compute": "1. Exhaust the 478,271 relative orders with exactly two ascents at m=12 using the prefix-count graph from truth; retain predecessors for any back edge. 2. At every reachable state in the staggered family, test all pairs of cuts for a four-step square, starting with the logged reversal and then varying the relative order by one item relocation. For each retained square, solve the gap inequalities jointly for its access path and all four moves. Certify a feasible result by replaying every admissible payoff; an infeasible path does not exclude other paths into the square. 3. Test a first-pick induction: if the first pick is fixed from truth through a repeat, deleting it and exchanging agent labels preserves allocations on the remaining items and projects every retained edge. Investigate what forces or prevents a first-pick change in a minimal cycle witness. Do not assume the projected tail starts truthfully if the pick is fixed only on the loop."
+  }
+}
