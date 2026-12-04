@@ -1,0 +1,75 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:306:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.natDegree_eq_card_roots'`
+Polynomial.Splits.natDegree_eq_card_roots.{u_1} {R : Type u_1} [CommRing R] {f : Polynomial R} [IsDomain R]
+  (hf : f.Splits) : f.natDegree = f.roots.card
+Submitted.lean:308:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.Splits.natDegree_eq_card_roots'`
+Submitted.lean:309:7: error(lean.unknownIdentifier): Unknown constant `Polynomial.Separable.nodup_roots`
+IsAlgClosed.splits.{u} {k : Type u} {inst✝ : Field k} [self : IsAlgClosed k] (p : Polynomial k) : p.Splits
+Polynomial.mem_roots.{u} {R : Type u} {a : R} [CommRing R] [IsDomain R] {p : Polynomial R} (hp : p ≠ 0) :
+  a ∈ p.roots ↔ p.IsRoot a
+Polynomial.derivative_X_pow.{u} {R : Type u} [Semiring R] (n : ℕ) :
+  Polynomial.derivative (Polynomial.X ^ n) = Polynomial.C ↑n * Polynomial.X ^ (n - 1)
+Matrix.isUnit_iff_isUnit_det.{u', v} {n : Type u'} {α : Type v} [Fintype n] [DecidableEq n] [CommRing α]
+  (A : Matrix n n α) : IsUnit A ↔ IsUnit A.det
+Matrix.det_transpose.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.transpose.det = M.det
+Matrix.mulVec_sub.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocRing α] [Fintype n]
+  (A : Matrix m n α) (x y : n → α) : A.mulVec (x - y) = A.mulVec x - A.mulVec y
+Matrix.mulVec_zero.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (A : Matrix m n α) : A.mulVec 0 = 0
+Pi.sub_apply.{u_1, u_4} {ι : Type u_1} {G : ι → Type u_4} [(i : ι) → Sub (G i)] (f g : (i : ι) → G i) (i : ι) :
+  (f - g) i = f i - g i
+[exit 1]

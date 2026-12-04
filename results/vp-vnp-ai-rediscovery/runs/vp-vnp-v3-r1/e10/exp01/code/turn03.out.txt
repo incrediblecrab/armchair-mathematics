@@ -1,0 +1,77 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:299:12: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+MvPolynomial.pderiv.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] (i : σ) :
+  Derivation R (MvPolynomial σ R) (MvPolynomial σ R)
+MvPolynomial.pderiv_X.{u, v} {R : Type u} {σ : Type v} [CommSemiring R] [DecidableEq σ] (i j : σ) :
+  (pderiv i) (X j) = Pi.single i 1 j
+MvPolynomial.pderiv_C.{u, v} {R : Type u} {σ : Type v} {a : R} [CommSemiring R] {i : σ} : (pderiv i) (C a) = 0
+Derivation.leibniz.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [CommSemiring A]
+  [AddCommMonoid M] [Algebra R A] [Module A M] [Module R M] (D : Derivation R A M) (a b : A) :
+  D (a * b) = a • D b + b • D a
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (aeval f) (X s) = f s
+MvPolynomial.aeval_C.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (r : R) : (aeval f) (C r) = (algebraMap R S₁) r
+Submodule.smul_mem.{u, v} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M] {module_M : Module R M}
+  (p : Submodule R M) {x : M} (r : R) (h : x ∈ p) : r • x ∈ p
+Algebra.smul_def.{u, w} {R : Type u} {A : Type w} [CommSemiring R] [Semiring A] [Algebra R A] (r : R) (x : A) :
+  r • x = (algebraMap R A) r * x
+[exit 1]

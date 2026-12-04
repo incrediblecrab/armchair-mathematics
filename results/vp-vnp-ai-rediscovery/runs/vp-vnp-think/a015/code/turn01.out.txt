@@ -1,0 +1,181 @@
+Submitted.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:145:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:180:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:183:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:188:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:190:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:219:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:214:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:268:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:342:12: error: Type mismatch
+  h✝
+has type
+  Pool ?m.51 ?m.52 → T ⊆ ?m.52 → Pool (?m.51 + 1) (insert 0 ?m.52)
+but is expected to have type
+  Pool n✝ U✝ → T ⊆ U✝ → Pool (n✝ + 1) (insert 0 U✝)
+Submitted.lean:354:57: error: Application type mismatch: The argument
+  Fin.elim0
+has type
+  Fin 0 → ?m.57
+but is expected to have type
+  ∀ (i : Fin 0), u i ∈ U
+in the application
+  ⟨fun x hx => hx, Fin.elim0⟩
+Submitted.lean:369:43: error: Application type mismatch: The argument
+  p
+has type
+  MvPolynomial V L
+but is expected to have type
+  ?m.21 →₀ L
+in the application
+  Finsupp.mapRange ⇑f ⋯ p
+Submitted.lean:373:4: error: Type mismatch
+  LinearMap.map_zero f
+has type
+  f 0 = 0
+but is expected to have type
+  (AddMonoidAlgebra.coeff (?m.39 0)) m = (AddMonoidAlgebra.coeff 0) m
+Submitted.lean:379:0: error: Not a definitional equality: the left-hand side
+  ((project f) p).coeff m
+is not definitionally equal to the right-hand side
+  f (p.coeff m)
+Submitted.lean:380:45: error: Type mismatch
+  rfl
+has type
+  ?m.32 = ?m.32
+but is expected to have type
+  ((project f) p).coeff m = f (p.coeff m)
+Submitted.lean:401:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:403:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:401:4: warning: Unused tactic linter: `simpa [MvPolynomial.finset_sum_coeff, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map,
+  projectCoeff, Algebra.smul_def, mul_comm] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:403:4: warning: Unused tactic linter: `simpa [projectCoeff, Algebra.smul_def, mul_comm] using h` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:472:23: error: don't know how to synthesize implicit argument `U`
+  @eSum K V inst✝² d (1 + d * (3 + 1)) T (fun a => ∑ c, u a c) (fun a {n} {U} => eSum d 3 T (u a) (hterm a)) ?m.771
+    ?m.772
+context:
+K L V : Type
+inst✝² : Field K
+inst✝¹ : Field L
+inst✝ : Algebra K L
+d : ℕ
+b : Module.Basis (Fin d) K L
+p : MvPolynomial V K
+s : ℕ
+l : ℕ → MvPolynomial V L
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+out : ℕ
+hout : out < s
+heq : l out = (map (algebraMap K L)) p
+B : ℕ := ⋯
+M : ℕ := ⋯
+k : ℕ
+ih : k ≤ s → ∃ T, Pool (k * M) T ∧ ∀ j < k, ∀ (i : Fin d), (project (b.coord i)) (l j) ∈ T
+hk : k + 1 ≤ s
+T : Set (MvPolynomial V K)
+hT : Pool (k * M) T
+hm : ∀ j < k, ∀ (i : Fin d), (project (b.coord i)) (l j) ∈ T
+i : Fin d
+j : ℕ
+hj : j < k
+t : ℕ
+ht : t < k
+e : l k = l j * l t
+u : Fin d → Fin d → MvPolynomial V K := ⋯
+hterm : ∀ (a c : Fin d), Emit T 3 (u a c)
+⊢ Set (MvPolynomial V K)
+Submitted.lean:472:23: error: don't know how to synthesize implicit argument `n`
+  @eSum K V inst✝² d (1 + d * (3 + 1)) T (fun a => ∑ c, u a c) (fun a {n} {U} => eSum d 3 T (u a) (hterm a)) ?m.771
+    ?m.772
+context:
+K L V : Type
+inst✝² : Field K
+inst✝¹ : Field L
+inst✝ : Algebra K L
+d : ℕ
+b : Module.Basis (Fin d) K L
+p : MvPolynomial V K
+s : ℕ
+l : ℕ → MvPolynomial V L
+hl :
+  ∀ k < s, (∃ v, l k = X v) ∨ (∃ a, l k = C a) ∨ (∃ i < k, ∃ j < k, l k = l i + l j) ∨ ∃ i < k, ∃ j < k, l k = l i * l j
+out : ℕ
+hout : out < s
+heq : l out = (map (algebraMap K L)) p
+B : ℕ := ⋯
+M : ℕ := ⋯
+k : ℕ
+ih : k ≤ s → ∃ T, Pool (k * M) T ∧ ∀ j < k, ∀ (i : Fin d), (project (b.coord i)) (l j) ∈ T
+hk : k + 1 ≤ s
+T : Set (MvPolynomial V K)
+hT : Pool (k * M) T
+hm : ∀ j < k, ∀ (i : Fin d), (project (b.coord i)) (l j) ∈ T
+i : Fin d
+j : ℕ
+hj : j < k
+t : ℕ
+ht : t < k
+e : l k = l j * l t
+u : Fin d → Fin d → MvPolynomial V K := ⋯
+hterm : ∀ (a c : Fin d), Emit T 3 (u a c)
+⊢ ℕ
+Submitted.lean:472:15: error: failed to infer `have` declaration type
+[exit 1]
