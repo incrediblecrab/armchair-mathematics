@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search Hilbert generators of hive parameter chambers rather than sampling more triples. Within a chamber, any counterexample must already occur at a generator. This gives an exact way to eliminate infinitely many triples at once.",
+  "hypothesis": {
+    "idea": "Target chambers containing a fractional hive vertex, prioritizing wider rank-six and rank-seven fibers and including collinear unit hives. Use chambers of the parametric hive inequalities, not just Horn cones: the required property is P(b+c)=P(b)+P(c) throughout each closed chamber.",
+    "why": "Decompose an integral boundary into chamber Hilbert generators, counting repetitions. By saturation each summand has a unit hive. For finite lattice sets, |A+B|≥|A|+|B|−1, so if the total coefficient is three, a coefficient-three summand can have only coefficient-one companions. By Fulton's theorem their polytopes are single lattice points, so the total has exactly the generator's stretching law. If no summand has coefficient three, the proven coefficient-two law makes each nonpoint summand a primitive lattice segment. There must then be exactly two segments, parallel since otherwise their sum contains four lattice points. Their sum gives 2M+1.",
+    "compute": "Construct selected chambers by exact feasible-basis inequalities and compute their Hilbert bases in the integral boundary lattice, not the lattice of integral hive lifts. Filter generators by exact LR tableau count F(1)=3. For each survivor compute the real fiber dimension d. A segment gives the linear law; for d=2 count relative-interior unit hives I and use F(2)=6+I; for d≥3 neither proposed polynomial has the required degree. For any failure, return the generator partitions, their three unit tableaux, and an exact tableau count at a specific dilation outside both predictions."
+  }
+}

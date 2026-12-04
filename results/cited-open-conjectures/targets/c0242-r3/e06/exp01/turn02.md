@@ -1,0 +1,4 @@
+REPORT:
+No counterexample in the prescribed five-layer family. Across the first 16 qualifying odd dimensions, from 9005 to 9063, the exact search covered **3,694,727,424 distinct translated supports**. Writing \(P_i=\binom{n}{k_i}D_i\), exactly **61** placements had \(P_0=P_1\). Every one had \(k_1-k_0=1\), and none of \(P_2,P_3,P_4\) equaled that common value. The counts reaching three, four, and five equal products were therefore **0, 0, 0** among the first-pair hits.
+
+For each of the 28,608 distinct gap vectors per dimension, integer cross-multiplication located or excluded the unique possible first-pair match: \(\binom n{k+a}/\binom nk\) strictly decreases with \(k\) for fixed first gap \(a\). Thus no placement in the tested family has \(M_0=M_1=M_2=M_3=0\). This rules out the hypothesis in the specified range and is consistent with the conjecture, but does not bound \(\Delta(n)\) for unrestricted profiles.

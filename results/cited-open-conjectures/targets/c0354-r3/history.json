@@ -75,5 +75,19 @@
   "reason": "Search slack H=12 without assuming a product structure. The H=10 and H=8 results can prune this search directly: fixing one or two outer coordinates in a shifted profile gives a smaller-slack bound on an entire section, not just on individual profiles.",
   "confirmed": false,
   "sandbox_runs": 40
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "At (36,2,6), distinguishing one of the 26 right coordinates lets a family use part of a previously indivisible rank. The earlier whole-cell bound also gives a pruning rule: a strict improvement must lose compatibility whenever any one of the six trace coordinates is merged back into the right block.",
+  "confirmed": false,
+  "sandbox_runs": 43
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Test unrestricted slack H=13. A single boundary pin reduces to an intersecting-family problem on one shell, giving an inexpensive exact upper bound. This leaves the weighted clique search for the no-pin cases and any single-pin cases where the bound is inconclusive.",
+  "confirmed": false,
+  "sandbox_runs": 51
  }
 ]

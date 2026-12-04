@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (10,5,40), every avoiding coloring contains two disjoint red 9-cliques. This gives a seed-independent search, and in the maximum-blue-degree ≥26 branch only 4,862 relative orders of the two cliques need testing before accounting for the linear cut.",
+  "hypothesis": {
+    "idea": "Search for a counterexample by extending two forced red 9-cliques. Start with the branch where they share a blue anchor, since its possible orders admit an exact reduction.",
+    "why": "If a blue anchor has degree ≥26, its three forward-path levels have sizes at most 9, so two have size 9. Call the lower full level L and the higher H. Every H-before-L edge in cyclic order after the anchor is red. If any prefix had more H than L, its H vertices together with the suffix L vertices would form a red clique of size at least 10. Thus the projected word is one of Catalan(9)=4,862 Dyck words. If instead maximum degree is 25, the total deficit from 25 is at most 25·40−2·496=8. A degree-25 anchor yields a red 9-clique Q, and Q must itself contain a degree-25 vertex. That vertex's blue neighborhood is disjoint from Q and yields the second red 9-clique.",
+    "compute": "For degree 26 or 27, enumerate the Dyck words and every linear cut. Insert the third level (8 or 9 vertices) in each possible level rank, pruning as soon as forced red edges realize either path orientation. Keep forward level-increasing edges free when solving for the remaining vertices and gaps. For the degree-25 branch, use unrestricted two-clique interleavings with a vertex of Q blue to the entire second clique; do not impose the Dyck constraint there. In both branches, for each outsider x and full clique Q, each path orientation on Q∪{x} requires at least one path edge incident to x to be blue. Add these unit or binary clauses before full completion. Verify any returned 40-vertex coloring independently by exact (I,R,C) counts."
+  }
+}

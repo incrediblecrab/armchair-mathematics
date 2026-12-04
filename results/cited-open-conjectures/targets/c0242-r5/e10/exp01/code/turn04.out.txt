@@ -1,0 +1,45 @@
+/tmp/tmpolkcg4z9/join.cpp:78:13: error: ‘int j0’ redeclared as different kind of entity
+   78 | int z,t,c,y,j0,maxdepth,ntail;
+      |             ^~
+In file included from /usr/include/features.h:539,
+                 from /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h:39,
+                 from /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h:727,
+                 from /usr/include/c++/15/bits/stl_algobase.h:59,
+                 from /usr/include/c++/15/algorithm:62,
+                 from /tmp/tmpolkcg4z9/join.cpp:2:
+/usr/include/x86_64-linux-gnu/bits/mathcalls.h:274:1: note: previous declaration ‘double j0(double)’
+  274 | __MATHCALL (j0,, (_Mdouble_));
+      | ^~~~~~~~~~
+/tmp/tmpolkcg4z9/join.cpp: In function ‘Stage& prepare(int)’:
+/tmp/tmpolkcg4z9/join.cpp:87:21: warning: pointer to a function used in arithmetic [-Wpointer-arith]
+   87 |     int raw=rs.at(j0+d),p=s->p=N-raw,e=s->e=min(raw,E);
+      |                   ~~^~
+/tmp/tmpolkcg4z9/join.cpp:87:21: error: invalid conversion from ‘double (*)(double) noexcept’ to ‘std::vector<int>::size_type’ {aka ‘long unsigned int’} [-fpermissive]
+   87 |     int raw=rs.at(j0+d),p=s->p=N-raw,e=s->e=min(raw,E);
+      |                   ~~^~
+      |                     |
+      |                     double (*)(double) noexcept
+In file included from /usr/include/c++/15/vector:68,
+                 from /tmp/tmpolkcg4z9/join.cpp:13:
+/usr/include/c++/15/bits/stl_vector.h:1313:20: note: initializing argument 1 of ‘std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::at(size_type) [with _Tp = int; _Alloc = std::allocator<int>; reference = int&; size_type = long unsigned int]’
+ 1313 |       at(size_type __n)
+      |          ~~~~~~~~~~^~~
+/tmp/tmpolkcg4z9/join.cpp: In function ‘int main()’:
+/tmp/tmpolkcg4z9/join.cpp:174:11: error: assignment of function ‘double j0(double)’
+  174 |         j0=lower_bound(rs.begin(),rs.end(),t)-rs.begin();
+      |         ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tmpolkcg4z9/join.cpp:176:14: error: ISO C++ forbids comparison between pointer and integer [-fpermissive]
+  176 |         if(j0!=last){memo.clear();mem=0;last=j0;}
+      |            ~~^~~~~~
+/tmp/tmpolkcg4z9/join.cpp:176:46: error: invalid conversion from ‘double (*)(double) noexcept’ to ‘int’ [-fpermissive]
+  176 |         if(j0!=last){memo.clear();mem=0;last=j0;}
+      |                                              ^~
+      |                                              |
+      |                                              double (*)(double) noexcept
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 212, in <module>
+    subprocess.run(["c++","-O3","-std=c++17",str(f),"-o",str(exe)],check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['c++', '-O3', '-std=c++17', '/tmp/tmpolkcg4z9/join.cpp', '-o', '/tmp/tmpolkcg4z9/join']' returned non-zero exit status 1.
+[exit 1]

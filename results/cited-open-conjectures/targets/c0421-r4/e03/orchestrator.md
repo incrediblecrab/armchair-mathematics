@@ -1,0 +1,1 @@
+{"action":"stop","reason":"Every odd prime through 18,433 has a certified all-rank survivor. At p=97,459, all ranks together give only 24,706 incidences for 48,729 nonresidues, so coverage is impossible even before accounting for repeated hits. The evidence favors Conjecture 1.7: no counterexample was found, but the conjecture remains unproved.","hypothesis":null}

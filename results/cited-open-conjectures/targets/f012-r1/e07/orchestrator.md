@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "For C₁₂, the unresolved character sum is H₄+2H₁₂, where subscripts denote element orders: the earlier C₆ bound handles H₂+2H₆, leaving the positive identity contribution. Target the first case where the order-4 and order-12 fixed slices differ: a polygon versus a point. Here the triangulation gives an exhaustive local case split, not just another family to sample.",
+  "hypothesis": {
+    "idea": "Let G=⟨g⟩=C₁₂, a=g³ and b=g⁴. If dim Pᵃ=2 and Pᴳ={c}, conjecture that H₄+2H₁₂ is coefficientwise nonnegative. In the induced triangulation of Pᵃ, c is either a vertex or lies inside a triangle whose vertices b cycles. It cannot lie inside an edge: the order-3 action would fix that edge pointwise.",
+    "why": "On any rational ⟨a,b⟩-module W with Wᵃ=0, the moving determinant already has the desired positivity: det(1−tab|W)=det(1+tb|W₋₁)det(1+t²b²|Wᵢ), using the a-eigenspaces. The i and −i eigenspaces are isomorphic as C₃-modules by Galois conjugacy. Thus this determinant is the b-character of a graded exterior algebra whose identity character is det(1−ta|W). The obstacle is the weighted fixed polygon, not the primitive Φ₁₂ factor alone.",
+    "compute": "Treat the central-triangle case first: its stable carrier spans the entire a-fixed slice after taking a-invariants. Pair its a-fixed box points under b, apply the exterior-algebra identity on the quotient by the carrier span, and count the exterior triangles half-open. For the central-vertex case, order the incident triangles cyclically and group sectors in b-triples. Retain the actual orbit-sum ray heights 1, 2 or 4 and lattice box residues; do not replace the slice by a lattice polygon. Test the resulting exact sector inequality. If it fails, compute all six order traces before treating the failure as a candidate: a negative partial sum alone is not a counterexample."
+  }
+}

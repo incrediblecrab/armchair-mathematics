@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search the boundary cone of a single fractional vertex rather than another full hive chamber. A vertex can persist across several chambers, and its cone gives an exact reduction: if it contains a fractional vertex over a coefficient-three boundary, one of its Hilbert generators also has both properties.",
+  "hypothesis": {
+    "idea": "Use the known fractional rank-seven vertices as seeds for finding wider vertex cones with a fractional coefficient-three generator.",
+    "why": "Let G be a face of the normalized hive cone on whose span the boundary map is injective. Every boundary in its image has a unique lift in G, which is a vertex of its fiber. Decompose an integral boundary b into Hilbert generators of the projected cone using the ambient boundary lattice, not the image of the hive lattice. The lifts add, so a fractional lift requires a fractional generator lift. Saturation supplies integer hives for the complementary boundary, so translation gives c(generator) ≤ c(b). Since coefficient-one and coefficient-two fibers have integral vertices, a fractional generator under c(b)=3 must itself have coefficient three.",
+    "compute": "Recover injective faces from the tight rhombi at the known fractional vertices and explore adjacent feasible vertex bases in ranks seven and eight. Skip cones whose inverse boundary map is integral on the saturated span lattice. For each remaining cone, enumerate its boundary Hilbert generators, retain fractional lifts, and count unit LR tableaux, stopping at four. For every count of exactly three, compute the dimension of the full fiber, not the vertex face. In dimension two, count relative-interior unit hives I and check F(2)=6+I; in higher dimension, enumerate dilations until the count exceeds both laws. Retain the explicit partitions and exact counts; fractionality alone is not a counterexample."
+  }
+}

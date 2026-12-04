@@ -1,0 +1,9 @@
+REPORT:
+
+No counterexample was found. Every tested rank-six boundary with three noncollinear base hives had exactly the predicted \(\binom{q+2}{2}\) scaled hives. The Hilbert-generator test gave cutoff-free exclusions on several faces, but the full rank-six Hilbert basis remains uncomputed even at \(q=2\).
+
+**All normalized triples with \(\nu_1\le5\).** Exactly 12,346 boundaries with \(\lambda_6=\mu_6=0\) had three noncollinear base hives. For every one, at each \(q=2,\ldots,10\), the entire scaled fiber equaled the set of \(q\)-fold base sums. Agreement at \(0,\ldots,10\) proves the quadratic law at every scale for these triples, since the rank-six stretching polynomial has degree at most ten. A reproducible example is \(\lambda=\mu=(2,2,1,1,0,0)\), \(\nu=(3,3,2,2,1,1)\): its three LR tableaux, read top to bottom with one cell per row, are `123412`, `121324`, and `121234`. Their six pair sums exhaust the doubled fiber.
+
+**Without a width cutoff.** On the 48 maximal dominance-wall faces with linearly independent ordinary hive generators and fiber dimension two, the numbers of distinct noncollinear base-three generators tested at \(q=2,\ldots,10\) were respectively \(12,90,234,444,720,1062,1470,1944,2484\), with zero misses. This excludes failures throughout those faces: a nonsplitting hive must have a nonsplitting generator summand, and translation embeds that summand’s base fiber into the target triple. Fibers of size one or two already split by their proved stretching laws.
+
+The fractional-vertex search illustrates both the promise and the limit: all 2,114 distinct fractional doubled generators tested had **at least four** base tableaux, so none met the premise. On the full cone, the parity computation reached 73,452 intermediate generators and stopped before examining 385,517,028 candidate pairs. The evidence favors the conjecture; it does not settle the unrestricted noncollinear case or the collinear case.
