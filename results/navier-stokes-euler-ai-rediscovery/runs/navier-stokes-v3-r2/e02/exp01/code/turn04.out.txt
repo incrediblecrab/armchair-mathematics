@@ -1,0 +1,84 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:146:71: error: unsolved goals
+f : V → ℝ → V
+hf : AdmissibleForce f
+C : ℝ
+hC :
+  ∀ (x : EuclideanSpace ℝ (Fin 3)),
+    ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 4
+W : V → ℝ := fun x => 1 / (1 + ‖x‖) ^ 4
+⊢ 3 < 4
+Submitted.lean:158:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le ℝ Real.instLE ‖↿f (x, t)‖ (C / (1 + ‖x‖ + t) ^ 4)
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖f x t‖ (C / (1 + ‖x‖ + t) ^ 4)
+Submitted.lean:165:21: error: linarith failed to find a contradiction
+case h₂
+f : V → ℝ → V
+hf : AdmissibleForce f
+C : ℝ
+hC :
+  ∀ (x : EuclideanSpace ℝ (Fin 3)),
+    ∀ t ≥ 0, ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 4
+W : V → ℝ := fun x => 1 / (1 + ‖x‖) ^ 4
+hW : Integrable W volume
+t : ℝ
+ht : 0 ≤ t
+x : V
+h : ‖iteratedFDerivWithin ℝ 0 (↿f) (univ ×ˢ Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ 4
+hd : ‖f x t‖ ≤ C / (1 + ‖x‖ + t) ^ 4
+hx : 0 < 1 + ‖x‖
+ht' : 0 < 1 + t
+hxt : 0 < 1 + ‖x‖ + t
+a✝ : t < ‖x‖
+⊢ False
+failed
+norm_iteratedFDerivWithin_zero.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {x : E} :
+  ‖iteratedFDerivWithin 𝕜 0 f s x‖ = ‖f x‖
+Real.rpow_neg {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : x ^ (-y) = (x ^ y)⁻¹
+ContinuousOn.comp_continuous.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [TopologicalSpace α]
+  [TopologicalSpace β] [TopologicalSpace γ] {g : β → γ} {f : α → β} {s : Set β} (hg : ContinuousOn g s)
+  (hf : Continuous f) (hs : ∀ (x : α), f x ∈ s) : Continuous (g ∘ f)
+integral_Ioi_rpow_of_lt {a : ℝ} (ha : a < -1) {c : ℝ} (hc : 0 < c) : ∫ (t : ℝ) in Ioi c, t ^ a = -c ^ (a + 1) / (a + 1)
+intervalIntegral.integral_comp_add_left.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  (f : ℝ → E) (d : ℝ) : ∫ (x : ℝ) in a..b, f (d + x) = ∫ (x : ℝ) in d + a..d + b, f x
+Submitted.lean:190:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.integral_comp_add_left`
+[exit 1]

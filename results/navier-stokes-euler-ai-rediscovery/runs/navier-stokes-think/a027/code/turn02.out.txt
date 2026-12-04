@@ -1,0 +1,158 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:309:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((-fun y => (fderiv ℝ q y) c) - ⇑(B c) ∘ fun y => (fderiv ℝ U y) (U y)) x
+in the target expression
+  (fderiv ℝ (fun y => -(fderiv ℝ q y) c - (B c) ((fderiv ℝ U y) (U y))) x) d = -(H d) c - (B c) (L (L d) + (S d) (U x))
+
+nu : ℝ
+u₀ : V₃ → V₃
+f v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+sol : NSGlobalSol nu u₀ f v p
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+a b : V₃
+U : V₃ → V₃ := fun y => v y t
+q : V₃ → ℝ := fun y => p y t
+L : V₃ →L[ℝ] V₃ := fderiv ℝ U x
+S : V₃ →L[ℝ] V₃ →L[ℝ] V₃ := fderiv ℝ (fderiv ℝ U) x
+H : V₃ →L[ℝ] V₃ →L[ℝ] ℝ := fderiv ℝ (fderiv ℝ q) x
+B : V₃ → V₃ →L[ℝ] ℝ := fun c => (toDual ℝ V₃) c
+A : V₃ → V₃ := fun y => derivWithin (v y) (Ici 0) t - nu • Δ U y - f y t
+W : V₃ → ℝ := fun y => (B b) ((fderiv ℝ U y) a) - (B a) ((fderiv ℝ U y) b)
+hm : MapsTo (fun y => (y, t)) univ (univ ×ˢ Ici 0)
+hi : ContDiffOn ℝ ∞ (fun y => (y, t)) univ
+hU : ContDiff ℝ ∞ U
+hq : ContDiff ℝ ∞ q
+diffD :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {g : V₃ → F},
+    ContDiff ℝ ∞ g → DifferentiableAt ℝ (fderiv ℝ g) x
+symmD :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {g : V₃ → F},
+    ContDiff ℝ ∞ g → ∀ (c d : V₃), ((fderiv ℝ (fderiv ℝ g) x) c) d = ((fderiv ℝ (fderiv ℝ g) x) d) c
+hL : HasFDerivAt U L x
+hS : HasFDerivAt (fderiv ℝ U) S x
+hH : HasFDerivAt (fderiv ℝ q) H x
+hcst : ∀ (c : V₃), HasFDerivAt (fun x => c) 0 x
+hA : ∀ (y : V₃), A y = -gradient q y - (fderiv ℝ U y) (U y)
+hgrad : ∀ (c y : V₃), (B c) (gradient q y) = (fderiv ℝ q y) c
+c d : V₃
+heq : (fun y => (B c) (A y)) = fun y => -(fderiv ℝ q y) c - (B c) ((fderiv ℝ U y) (U y))
+hp : HasFDerivAt (fun y => (fderiv ℝ q y) c) (fderiv ℝ q x ∘SL 0 + H.flip c) x
+hv : HasFDerivAt (⇑(B c) ∘ fun y => (fderiv ℝ U y) (U y)) (B c ∘SL (fderiv ℝ U x ∘SL L + S.flip (U x))) x
+⊢ (fderiv ℝ (fun y => -(fderiv ℝ q y) c - (B c) ((fderiv ℝ U y) (U y))) x) d = -(H d) c - (B c) (L (L d) + (S d) (U x))
+Submitted.lean:317:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((⇑(B b) ∘ fun y => (fderiv ℝ U y) a) - ⇑(B a) ∘ fun y => (fderiv ℝ U y) b) x
+in the target expression
+  (fderiv ℝ (fun y => (B b) ((fderiv ℝ U y) a) - (B a) ((fderiv ℝ U y) b)) x) d = (B b) ((S d) a) - (B a) ((S d) b)
+
+nu : ℝ
+u₀ : V₃ → V₃
+f v : V₃ → ℝ → V₃
+p : V₃ → ℝ → ℝ
+sol : NSGlobalSol nu u₀ f v p
+x : V₃
+t : ℝ
+ht : 0 ≤ t
+a b : V₃
+U : V₃ → V₃ := fun y => v y t
+q : V₃ → ℝ := fun y => p y t
+L : V₃ →L[ℝ] V₃ := fderiv ℝ U x
+S : V₃ →L[ℝ] V₃ →L[ℝ] V₃ := fderiv ℝ (fderiv ℝ U) x
+H : V₃ →L[ℝ] V₃ →L[ℝ] ℝ := fderiv ℝ (fderiv ℝ q) x
+B : V₃ → V₃ →L[ℝ] ℝ := fun c => (toDual ℝ V₃) c
+A : V₃ → V₃ := fun y => derivWithin (v y) (Ici 0) t - nu • Δ U y - f y t
+W : V₃ → ℝ := fun y => (B b) ((fderiv ℝ U y) a) - (B a) ((fderiv ℝ U y) b)
+hm : MapsTo (fun y => (y, t)) univ (univ ×ˢ Ici 0)
+hi : ContDiffOn ℝ ∞ (fun y => (y, t)) univ
+hU : ContDiff ℝ ∞ U
+hq : ContDiff ℝ ∞ q
+diffD :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {g : V₃ → F},
+    ContDiff ℝ ∞ g → DifferentiableAt ℝ (fderiv ℝ g) x
+symmD :
+  ∀ {F : Type} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] {g : V₃ → F},
+    ContDiff ℝ ∞ g → ∀ (c d : V₃), ((fderiv ℝ (fderiv ℝ g) x) c) d = ((fderiv ℝ (fderiv ℝ g) x) d) c
+hL : HasFDerivAt U L x
+hS : HasFDerivAt (fderiv ℝ U) S x
+hH : HasFDerivAt (fderiv ℝ q) H x
+hcst : ∀ (c : V₃), HasFDerivAt (fun x => c) 0 x
+hA : ∀ (y : V₃), A y = -gradient q y - (fderiv ℝ U y) (U y)
+hgrad : ∀ (c y : V₃), (B c) (gradient q y) = (fderiv ℝ q y) c
+hwork : ∀ (c d : V₃), (fderiv ℝ (fun y => (B c) (A y)) x) d = -(H d) c - (B c) (L (L d) + (S d) (U x))
+d : V₃
+ha : HasFDerivAt (⇑(B b) ∘ fun y => (fderiv ℝ U y) a) (B b ∘SL (fderiv ℝ U x ∘SL 0 + S.flip a)) x
+hb : HasFDerivAt (⇑(B a) ∘ fun y => (fderiv ℝ U y) b) (B a ∘SL (fderiv ℝ U x ∘SL 0 + S.flip b)) x
+⊢ (fderiv ℝ (fun y => (B b) ((fderiv ℝ U y) a) - (B a) ((fderiv ℝ U y) b)) x) d = (B b) ((S d) a) - (B a) ((S d) b)
+[exit 1]

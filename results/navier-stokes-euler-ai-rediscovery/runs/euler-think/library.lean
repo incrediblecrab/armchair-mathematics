@@ -1463,3 +1463,155 @@ theorem full_tail_window {Q T : ℝ} {z dz : ℝ → ℝ} (hQ : 0 < Q)
   nlinarith only [he', mul_pos hQ (sub_pos.mpr hbad)]
 
 end HermiteTailCover
+
+-- from e10/library/l00
+namespace ShellJets
+
+private theorem real_cube (a : ℝ) : ∃ b : ℝ, b ^ 3 = a := by
+  have pos (v : ℝ) (hv : 0 < v) : Real.exp (Real.log v / 3) ^ 3 = v := by
+    rw [← Real.exp_nat_mul]
+    convert Real.exp_log hv using 1 <;> congr 1 <;> push_cast <;> ring
+  rcases lt_trichotomy a 0 with h | h | h
+  · refine ⟨-Real.exp (Real.log (-a) / 3), ?_⟩
+    linear_combination -(pos (-a) (neg_pos.mpr h))
+  · exact ⟨0, by simp [h]⟩
+  · exact ⟨_, pos a h⟩
+
+private theorem dilation_moments (A B C : ℝ) :
+    ∃ x y z : ℝ,
+      x^3 / 3^3 + y^3 / 9^3 + z^3 / 27^3 = A ∧
+      x^3 / 3^5 + y^3 / 9^5 + z^3 / 27^5 = B ∧
+      x^3 / 3^7 + y^3 / 9^7 + z^3 / 27^7 = C := by
+  let w := fun i j k : ℝ => (C - (j+k)*B + j*k*A) / ((i-j)*(i-k))
+  obtain ⟨x, hx⟩ := real_cube (3^3 * w (1/9) (1/81) (1/729))
+  obtain ⟨y, hy⟩ := real_cube (9^3 * w (1/81) (1/9) (1/729))
+  obtain ⟨z, hz⟩ := real_cube (27^3 * w (1/729) (1/9) (1/81))
+  refine ⟨x, y, z, ?_, ?_, ?_⟩ <;>
+    rw [hx, hy, hz] <;> norm_num [w] <;> ring
+
+theorem simultaneous_calibration
+    (c₂ t₂ t₄ t₆ s₂ s₄ s₆ J₂ J₄ : ℝ) (c₄ : ℝ → ℝ → ℝ → ℝ)
+    (hs₂ : s₂ ≠ 0) (hs₄ : s₄ ≠ 0) (hs₆ : s₆ ≠ 0)
+    (hJ₂ : 0 < J₂) (hJ₄ : 0 < J₄) (hc₄ : ∀ x y z, 0 < c₄ x y z) :
+    ∃ x y z d e : ℝ,
+      c₂ - 16/105 * J₂ * e * (3*d + e) = 0 ∧
+      c₄ x y z - 16/231 * J₄ * e^2 = 0 ∧
+      t₂ + s₂ * (x^3 / 3^3 + y^3 / 9^3 + z^3 / 27^3) = 0 ∧
+      t₄ + s₄ * (x^3 / 3^5 + y^3 / 9^5 + z^3 / 27^5) = 0 ∧
+      t₆ + s₆ * (x^3 / 3^7 + y^3 / 9^7 + z^3 / 27^7) = 0 := by
+  obtain ⟨x, y, z, hx, hy, hz⟩ :=
+    dilation_moments (-t₂/s₂) (-t₄/s₄) (-t₆/s₆)
+  let e := Real.sqrt (231 * c₄ x y z / (16*J₄))
+  have hp : 0 < 231 * c₄ x y z / (16*J₄) :=
+    div_pos (mul_pos (by norm_num) (hc₄ x y z)) (mul_pos (by norm_num) hJ₄)
+  have he : 0 < e := Real.sqrt_pos.mpr hp
+  have he₂ : e^2 = 231 * c₄ x y z / (16*J₄) := Real.sq_sqrt hp.le
+  refine ⟨x, y, z, (105*c₂/(16*J₂*e) - e)/3, e, ?_, ?_, ?_, ?_, ?_⟩
+  · field_simp [hJ₂.ne', he.ne'] <;> ring
+  · rw [he₂]
+    field_simp [hJ₄.ne'] <;> ring
+  · rw [hx]
+    field_simp [hs₂] <;> ring
+  · rw [hy]
+    field_simp [hs₄] <;> ring
+  · rw [hz]
+    field_simp [hs₆] <;> ring
+
+end ShellJets
+
+-- from e10/library/l01
+namespace ShellMellin
+
+noncomputable def op (c : ℝ) (f : ℝ → ℝ) (r : ℝ) : ℝ :=
+  r * deriv f r + c * f r
+
+def CollarRegular (f : ℝ → ℝ) : Prop :=
+  (∀ r ∈ uIcc (1 : ℝ) 2, DifferentiableAt ℝ f r) ∧
+  ContinuousOn (deriv f) (uIcc (1 : ℝ) 2) ∧ f 1 = 0 ∧ f 2 = 0
+
+theorem moment_step {f : ℝ → ℝ} (hf : CollarRegular f) (c : ℝ) (n : ℕ) :
+    (∫ r in (1 : ℝ)..2, op c f r / r ^ n) =
+      (c + (n : ℝ) - 1) * (∫ r in (1 : ℝ)..2, f r / r ^ n) := by
+  obtain ⟨hd, cd, h₁, h₂⟩ := hf
+  have hn (r : ℝ) (hr : r ∈ uIcc (1 : ℝ) 2) : r ≠ 0 := by
+    rw [uIcc_of_le (by norm_num : (1 : ℝ) ≤ 2)] at hr
+    exact (lt_of_lt_of_le zero_lt_one hr.1).ne'
+  have cf : ContinuousOn f (uIcc (1 : ℝ) 2) :=
+    fun r hr => (hd r hr).continuousAt.continuousWithinAt
+  have co : ContinuousOn (op c f) (uIcc (1 : ℝ) 2) :=
+    (continuousOn_id.mul cd).add (continuousOn_const.mul cf)
+  have cq : ContinuousOn (fun r => f r / r ^ n) (uIcc (1 : ℝ) 2) :=
+    cf.div (continuousOn_id.pow n) (fun r hr => pow_ne_zero n (hn r hr))
+  have ca : ContinuousOn (fun r => op c f r / r ^ n) (uIcc (1 : ℝ) 2) :=
+    co.div (continuousOn_id.pow n) (fun r hr => pow_ne_zero n (hn r hr))
+  have cb : ContinuousOn (fun r => (c + (n : ℝ) - 1) * (f r / r ^ n))
+      (uIcc (1 : ℝ) 2) := continuousOn_const.mul cq
+  have dF (r : ℝ) (hr : r ∈ uIcc (1 : ℝ) 2) :
+      HasDerivAt (fun x => x * f x / x ^ n)
+        (op c f r / r ^ n - (c + (n : ℝ) - 1) * (f r / r ^ n)) r := by
+    have H := ((hasDerivAt_id r).mul (hd r hr).hasDerivAt).div
+      ((hasDerivAt_id r).pow n) (show (id r) ^ n ≠ 0 from pow_ne_zero n (hn r hr))
+    convert H using 1 <;> first | rfl |
+      (dsimp [op]; cases n <;> simp [pow_succ] <;> field_simp [hn r hr] <;> ring)
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt dF
+    (ca.intervalIntegrable.sub cb.intervalIntegrable)
+  rw [intervalIntegral.integral_sub ca.intervalIntegrable cb.intervalIntegrable,
+    intervalIntegral.integral_const_mul] at he
+  simpa [h₁, h₂, sub_eq_zero] using he
+
+theorem remote_moments_zero {f : ℝ → ℝ}
+    (h₀ : CollarRegular f) (h₁ : CollarRegular (op (-12) f))
+    (h₂ : CollarRegular (op (-8) (op (-12) f))) :
+    ∀ n ∈ ({0, 9, 13} : Finset ℕ),
+      (∫ r in (1 : ℝ)..2, op 1 (op (-8) (op (-12) f)) r / r ^ n) = 0 := by
+  intro n hn
+  rw [moment_step h₂ 1 n, moment_step h₁ (-8) n, moment_step h₀ (-12) n]
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hn
+  rcases hn with h | h | h <;> subst n <;> norm_num
+
+end ShellMellin
+
+-- from e10/library/l02
+namespace ShellGreen
+
+theorem full_pressure_mode {a b t j : ℝ} {p v F : ℝ → ℝ}
+    (ht : t ∈ Icc a b) (cF : ContinuousOn F (Icc a b))
+    (dp : ∀ s ∈ Icc a b, HasDerivAt p (v s) s)
+    (dv : ∀ s ∈ Icc a b, HasDerivAt v
+      (j * (j + 1) * p s - v s - F s) s)
+    (regular_inside : v a = j * p a)
+    (decaying_outside : v b = -(j + 1) * p b) :
+    (2*j + 1) * p t =
+      (∫ s in a..t, Real.exp ((j+1)*s) * F s) / Real.exp ((j+1)*t) +
+      (∫ s in t..b, Real.exp (-j*s) * F s) / Real.exp (-j*t) := by
+  have de (k s : ℝ) :
+      HasDerivAt (fun x : ℝ => Real.exp (k*x)) (Real.exp (k*s)*k) s := by
+    have dk : HasDerivAt (fun x : ℝ => k*x) k s := by
+      simpa using (hasDerivAt_id s).const_mul k
+    simpa [mul_comm] using dk.exp
+  have left : uIcc a t ⊆ Icc a b := by
+    rw [uIcc_of_le ht.1]
+    exact Icc_subset_Icc le_rfl ht.2
+  have right : uIcc t b ⊆ Icc a b := by
+    rw [uIcc_of_le ht.2]
+    exact Icc_subset_Icc ht.1 le_rfl
+  have ci (k : ℝ) : Continuous (fun x : ℝ => Real.exp (k*x)) := by fun_prop
+  have dL (s : ℝ) (hs : s ∈ uIcc a t) :
+      HasDerivAt (fun x => Real.exp ((j+1)*x) * (j*p x - v x))
+        (Real.exp ((j+1)*s) * F s) s := by
+    convert (de (j+1) s).mul (((dp s (left hs)).const_mul j).sub (dv s (left hs)))
+      using 1 <;> first | rfl | (simp only [Pi.sub_apply]; ring)
+  have dR (s : ℝ) (hs : s ∈ uIcc t b) :
+      HasDerivAt (fun x => Real.exp (-j*x) * (-(v x + (j+1)*p x)))
+        (Real.exp (-j*s) * F s) s := by
+    convert (de (-j) s).mul
+      (((dv s (right hs)).add ((dp s (right hs)).const_mul (j+1))).neg)
+      using 1 <;> first | rfl | (simp only [Pi.neg_apply, Pi.add_apply]; ring)
+  have hL := intervalIntegral.integral_eq_sub_of_hasDerivAt dL
+    (((ci (j+1)).continuousOn.mul (cF.mono left)).intervalIntegrable)
+  have hR := intervalIntegral.integral_eq_sub_of_hasDerivAt dR
+    (((ci (-j)).continuousOn.mul (cF.mono right)).intervalIntegrable)
+  rw [hL, hR, regular_inside, decaying_outside]
+  field_simp [(Real.exp_pos ((j+1)*t)).ne', (Real.exp_pos (-j*t)).ne'] <;> ring
+
+end ShellGreen
