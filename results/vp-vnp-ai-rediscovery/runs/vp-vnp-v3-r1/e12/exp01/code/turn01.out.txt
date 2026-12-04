@@ -1,0 +1,82 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:230:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'X', which is 'noncomputable'
+MvPolynomial.homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ) :
+  MvPolynomial σ R →ₗ[R] MvPolynomial σ R
+Submitted.lean:254:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_C`
+Submitted.lean:255:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_X`
+Submitted.lean:256:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.homogeneousComponent_mul`
+MvPolynomial.homogeneousComponent_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R]
+  (φ : MvPolynomial σ R) : (homogeneousComponent 0) φ = C (φ.coeff 0)
+MvPolynomial.sum_homogeneousComponent.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (φ : MvPolynomial σ R) :
+  ∑ i ∈ Finset.range (φ.totalDegree + 1), (homogeneousComponent i) φ = φ
+MvPolynomial.homogeneousComponent_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] (n : ℕ)
+  (φ : MvPolynomial σ R) (h : φ.totalDegree < n) : (homogeneousComponent n) φ = 0
+MvPolynomial.constantCoeff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : MvPolynomial σ R →+* R
+Submitted.lean:261:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_finset_sum`
+MvPolynomial.totalDegree_add.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a + b).totalDegree ≤ max a.totalDegree b.totalDegree
+MvPolynomial.totalDegree_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (a b : MvPolynomial σ R) :
+  (a * b).totalDegree ≤ a.totalDegree + b.totalDegree
+MvPolynomial.totalDegree_X.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] [Nontrivial R] (s : σ) :
+  (X s).totalDegree = 1
+Finset.mem_antidiagonal.{u_1} {α : Type u_1} [AddCommMonoid α] [PartialOrder α] [IsOrderedCancelAddMonoid α]
+  {s t : Set α} {hs : s.IsPWO} {ht : t.IsPWO} {a : α} {x : α × α} :
+  x ∈ Finset.antidiagonal hs ht a ↔ x.1 ∈ s ∧ x.2 ∈ t ∧ x.1 + x.2 = a
+MvPolynomial.eval₂Hom.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (g : σ → S₁) : MvPolynomial σ R →+* S₁
+MvPolynomial.ringHom_ext.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {A : Type u_2} [Semiring A]
+  {f g : MvPolynomial σ R →+* A} (hC : ∀ (r : R), f (C r) = g (C r)) (hX : ∀ (i : σ), f (X i) = g (X i)) : f = g
+[exit 1]

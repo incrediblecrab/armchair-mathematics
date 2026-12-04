@@ -1,0 +1,178 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:298:6: error: Tactic `rfl` failed: The left-hand side
+  ∑ x, ∑ x_1, C (u (b x_1 * b x)) * (v x_1 * w x)
+is not definitionally equal to the right-hand side
+  ∑ i, ∑ j, C (u (b i * b j)) * (rsCoord (b.coord i) p * rsCoord (b.coord j) q)
+
+K L V I : Type
+inst✝³ : Field K
+inst✝² : Field L
+inst✝¹ : Algebra K L
+inst✝ : Fintype I
+b : Module.Basis I K L
+u : L →ₗ[K] K
+p q : MvPolynomial V L
+v : I → MvPolynomial V K := fun i => rsCoord (b.coord i) p
+w : I → MvPolynomial V K := fun i => rsCoord (b.coord i) q
+term : ∀ (i j : I), C (b i) * rsLift L (v i) * (C (b j) * rsLift L (w j)) = C (b i * b j) * rsLift L (v i * w j)
+⊢ ∑ x, ∑ x_1, C (u (b x_1 * b x)) * (v x_1 * w x) =
+    ∑ i, ∑ j, C (u (b i * b j)) * (rsCoord (b.coord i) p * rsCoord (b.coord j) q)
+Submitted.lean:351:44: error: unsolved goals
+K L V I : Type
+inst✝³ : Field K
+inst✝² : Field L
+inst✝¹ : Algebra K L
+inst✝ : Fintype I
+w : I → L
+p : I → MvPolynomial V K
+D : ℕ
+h : ∀ (i : I), (p i).totalDegree ≤ D
+m : V →₀ ℕ
+hm : m ∈ (rsMix w p).support
+hle : ¬(m.sum fun x e => e) ≤ D
+hz : ∀ (i : I), (p i).coeff m = 0
+⊢ ∑ x, w x * ((map (algebraMap K L)) (p x)).coeff m = 0
+Submitted.lean:351:94: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rsMix, MvPolynomial.coeff_C_mul, rsLift]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:359:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:365:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:387:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  l ≥ 0
+  k ≥ 0
+  j ≥ 0
+  i ≥ 0
+  i - j ≥ 0
+  h ≥ 0
+  g ≥ 0
+  f ≥ 0
+  2*f + g - j + l ≤ -1
+  e ≥ 0
+  e - f ≥ 0
+  d ≥ 2
+where
+ d := ↑n
+ e := ↑(n ^ c)
+ f := ↑c
+ g := ↑a
+ h := ↑c * ↑(a + 2)
+ i := ↑(n ^ (a + c * (a + 2) + c))
+ j := ↑c * ↑(n ^ a)
+ k := ↑c * ↑a
+ l := ↑(n ^ (a + (c * a + c * 2) + c))
+Submitted.lean:416:0: warning: automatically included section variable(s) unused in theorem `Problem.rsCoord_vp`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Submitted.lean:466:82: error: unsolved goals
+K L : Type
+inst✝³ : Field K
+inst✝² : Field L
+inst✝¹ : Algebra K L
+W : ℕ → Type
+inst✝ : (n : ℕ) → Fintype (W n)
+H : rsMixOK K L
+a : L
+p : (n : ℕ) → MvPolynomial (W n) K
+r : ℕ → ℕ
+g : (n : ℕ) → MvPolynomial ((rsFam W p).vars n ⊕ Fin (r n)) K
+hg :
+  { vars := fun n => (rsFam W p).vars n ⊕ Fin (r n), fin := fun n => instFintypeSum ((rsFam W p).vars n) (Fin (r n)),
+      poly := g } ∈
+    VP K
+he : ∀ (n : ℕ), (rsFam W p).poly n = ∑ e, (aeval (Sum.elim X fun i => if e i = true then 1 else 0)) (g n)
+n : ℕ
+⊢ C a * (map (algebraMap K L)) (∑ e, (rsBits e) (g n)) = ∑ x, (rsBits x) (C a * (map (algebraMap K L)) (g n))
+Submitted.lean:471:13: warning: This simp argument is unused:
+  rsBits_scaled
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rsLift, map_sum, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:471:36: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rsBits_scaled, rsLift, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:471:45: warning: This simp argument is unused:
+  Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rsBits_scaled, rsLift, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Nat.lt_two_pow_self {n : ℕ} : n < 2 ^ n
+Submitted.lean:495:7: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.finBasis`
+Module.finrank_pos.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M]
+  [StrongRankCondition R] [Module.Finite R M] [IsDomain R] [Module.IsTorsionFree R M] [h : Nontrivial M] :
+  0 < Module.finrank R M
+[exit 1]
