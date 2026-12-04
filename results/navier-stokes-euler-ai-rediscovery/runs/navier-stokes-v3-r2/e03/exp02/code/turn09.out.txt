@@ -1,0 +1,99 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:319:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:319:50: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:342:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:342:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:343:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:342:10: warning: Unused tactic linter: `rw [map_smul]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:342:25: warning: Unused tactic linter: `exact mul_comm _ _` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:343:10: warning: Unused tactic linter: `simp [mul_comm]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : V), ((fun x => q x * Δ e x) - fun x => q x * divR W x) a - q a * Y a
+in the target expression
+  ∫ (x : V), q x * Δ e x - q x * divR W x - q x * Y x =
+    ((∫ (x : V), Δ q x * e x) + ∫ (x : V), (fderiv ℝ q x) (W x)) - ∫ (x : V), q x * Y x
+
+q e : V → ℝ
+W : V → V
+Y g : V → ℝ
+hq : ContDiff ℝ ∞ q
+hc : HasCompactSupport q
+he : ContDiff ℝ ∞ e
+hW : ContDiff ℝ ∞ W
+hY : Continuous Y
+hbal : ∀ (x : V), g x = Δ e x - divR W x - Y x
+B : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V := (stdOrthonormalBasis ℝ V).toBasis
+hL : Continuous fun x => Δ e x
+hD : Continuous fun x => divR W x
+ha : Integrable (fun x => q x * Δ e x) volume
+hb : Integrable (fun x => q x * divR W x) volume
+hd : Integrable (fun x => q x * Y x) volume
+⊢ ∫ (x : V), q x * Δ e x - q x * divR W x - q x * Y x =
+    ((∫ (x : V), Δ q x * e x) + ∫ (x : V), (fderiv ℝ q x) (W x)) - ∫ (x : V), q x * Y x
+Submitted.lean:440:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:441:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:425:6: warning: Unused tactic linter: `fun_prop` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:440:6: warning: Unused tactic linter: `exact continuous_finset_sum _ (fun i _ => H i)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:441:6: warning: Unused tactic linter: `fun_prop (disch := apply H)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+[exit 1]

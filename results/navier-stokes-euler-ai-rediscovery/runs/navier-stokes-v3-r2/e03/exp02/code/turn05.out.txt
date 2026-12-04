@@ -1,0 +1,104 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:151:78: error: unsolved goals
+w : V → V
+hw : ContDiff ℝ ∞ w
+x b : V
+D : V → V →L[ℝ] V := fderiv ℝ w
+hd : ∀ (y : V), HasFDerivAt w (fderiv ℝ w y) y
+hg : (fderiv ℝ fun y => ‖w y‖ ^ 2 / 2) = fun y => (innerSL ℝ) (w y) ∘SL D y
+hD : ContDiff ℝ ∞ D
+hA : HasFDerivAt (fun y => (innerSL ℝ) (w y)) (innerSL ℝ ∘SL D x) x
+hp :
+  HasFDerivAt (fun y => (innerSL ℝ) (w y) ∘SL D y)
+    ((ContinuousLinearMap.compL ℝ V V ℝ) ((innerSL ℝ) (w x)) ∘SL fderiv ℝ D x +
+      (ContinuousLinearMap.compL ℝ V V ℝ).flip (D x) ∘SL innerSL ℝ ∘SL D x)
+    x
+⊢ ‖(D x) b‖ ^ 2 + ⟪w x, ↑(↑(fderiv ℝ D x) b) b⟫_ℝ = ‖(fderiv ℝ w x) b‖ ^ 2 + ⟪w x, ((fderiv ℝ (fderiv ℝ w) x) b) b⟫_ℝ
+Submitted.lean:171:39: error: unsolved goals
+F : Type
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+w : V → F
+x : V
+⊢ ∑ x_1, ((bilinearIteratedFDerivTwo ℝ w x) ((stdOrthonormalBasis ℝ V) x_1)) ((stdOrthonormalBasis ℝ V) x_1) =
+    ∑ i, ((fderiv ℝ (fderiv ℝ w) x) ((stdOrthonormalBasis ℝ V) i)) ((stdOrthonormalBasis ℝ V) i)
+F : Type
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+w : V → F
+x : V
+⊢ ∑ x_1, ((bilinearIteratedFDerivTwo ℝ w x) ((stdOrthonormalBasis ℝ V) x_1)) ((stdOrthonormalBasis ℝ V) x_1) =
+    ∑ i, ((fderiv ℝ (fderiv ℝ w) x) ((stdOrthonormalBasis ℝ V) i)) ((stdOrthonormalBasis ℝ V) i)
+Submitted.lean:173:29: warning: This simp argument is unused:
+  instLaplacian
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Laplacian.laplacian, tensorIteratedFDerivTwo, canonicalCovariantTensor, map_sum,
+    iteratedFDeriv_two_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:174:39: warning: This simp argument is unused:
+  iteratedFDeriv_two_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Laplacian.laplacian, instLaplacian, tensorIteratedFDerivTwo, canonicalCovariantTensor, map_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+HasFDerivAt.clm_comp.{u_1, u_2, u_3, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4}
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E} {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H]
+  {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {d : E → F →L[𝕜] G} {d' : E →L[𝕜] F →L[𝕜] G} (hc : HasFDerivAt c c' x)
+  (hd : HasFDerivAt d d' x) :
+  HasFDerivAt (fun y => c y ∘SL d y)
+    ((ContinuousLinearMap.compL 𝕜 F G H) (c x) ∘SL d' + (ContinuousLinearMap.compL 𝕜 F G H).flip (d x) ∘SL c') x
+integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable.{u_1, u_5} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] {μ : Measure E} [BorelSpace E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {𝕜 : Type u_5}
+  [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] {f g : E → 𝕜} {v : E} (hf'g : Integrable (fun x => (fderiv ℝ f x) v * g x) μ)
+  (hfg' : Integrable (fun x => f x * (fderiv ℝ g x) v) μ) (hfg : Integrable (fun x => f x * g x) μ)
+  (hf : ∀ x ∈ tsupport g, DifferentiableAt ℝ f x) (hg : ∀ x ∈ tsupport f, DifferentiableAt ℝ g x) :
+  ∫ (x : E), f x * (fderiv ℝ g x) v ∂μ = -∫ (x : E), (fderiv ℝ f x) v * g x ∂μ
+integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable.{u_1, u_3, u_5} {E : Type u_1} {G : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G] [MeasurableSpace E] {μ : Measure E}
+  [BorelSpace E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure] {𝕜 : Type u_5} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜]
+  [NormedSpace 𝕜 G] {f : E → 𝕜} {g : E → G} {v : E} (hf'g : Integrable (fun x => (fderiv ℝ f x) v • g x) μ)
+  (hfg' : Integrable (fun x => f x • (fderiv ℝ g x) v) μ) (hfg : Integrable (fun x => f x • g x) μ)
+  (hf : ∀ x ∈ tsupport g, DifferentiableAt ℝ f x) (hg : ∀ x ∈ tsupport f, DifferentiableAt ℝ g x) :
+  ∫ (x : E), f x • (fderiv ℝ g x) v ∂μ = -∫ (x : E), (fderiv ℝ f x) v • g x ∂μ
+Submitted.lean:180:7: error(lean.unknownIdentifier): Unknown identifier `integral_fderiv_eq_zero_of_integrable`
+Submitted.lean:181:7: error(lean.unknownIdentifier): Unknown constant `HasCompactSupport.integral_fderiv_eq_zero`
+[exit 1]

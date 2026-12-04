@@ -1,0 +1,114 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:6: error: unsolved goals
+case e'_11
+u : V
+hi :
+  HasFDerivAt (fun y => ((innerSL ℝ) y) (id y)) ((innerSL ℝ) u ∘SL ContinuousLinearMap.id ℝ V + (innerSL ℝ).flip (id u))
+    u
+z : V
+⊢ ‖z‖ ^ 2 = ((innerSL ℝ) z) z
+Submitted.lean:148:6: error: unsolved goals
+case e'_12
+u : V
+hi :
+  HasFDerivAt (fun y => ((innerSL ℝ) y) (id y)) ((innerSL ℝ) u ∘SL ContinuousLinearMap.id ℝ V + (innerSL ℝ).flip (id u))
+    u
+e_4✝ : WithLp.instAddCommGroup 2 ((i : Fin 3) → (fun x => ℝ) i) = (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup
+he✝¹ : (PiLp.innerProductSpace fun x => ℝ).toModule = (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+e_8✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+he✝ : Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+z : V
+⊢ ⟪z, u⟫_ℝ + ⟪z, u⟫_ℝ = ((innerSL ℝ) u) z + ((innerSL ℝ) u) z
+Submitted.lean:147:21: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:152:17: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, div_eq_inv_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:165:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:165:4: warning: Unused tactic linter: `change LinearMap.trace ℝ V (Q.smulRight (w x) + q x • L) = _` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:181:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪gradient p x, w x⟫_ℝ
+in the target expression
+  ⟪w x, (fderiv ℝ w x) (w x)⟫_ℝ + (fderiv ℝ p x) (w x) = ⟪w x, (fderiv ℝ w x) (w x)⟫_ℝ + ⟪w x, gradient p x⟫_ℝ
+
+w : V → V
+p : V → ℝ
+x : V
+hw : DifferentiableAt ℝ w x
+hp : DifferentiableAt ℝ p x
+hz : divR w x = 0
+q : V → ℝ := fun y => ‖w y‖ ^ 2 / 2 + p y
+hq : HasFDerivAt q ((innerSL ℝ) (w x) ∘SL fderiv ℝ w x + fderiv ℝ p x) x
+⊢ ⟪w x, (fderiv ℝ w x) (w x)⟫_ℝ + (fderiv ℝ p x) (w x) = ⟪w x, (fderiv ℝ w x) (w x)⟫_ℝ + ⟪w x, gradient p x⟫_ℝ
+w : V → V
+x : V
+b : OrthonormalBasis (Fin 3) ℝ V
+⊢ instLaplacian.1 w x = ∑ i, (iteratedFDeriv ℝ 2 w x) ![b i, b i]
+Submitted.lean:186:0: warning: declaration uses `sorry`
+Submitted.lean:192:7: error(lean.unknownIdentifier): Unknown constant `Laplacian.laplacian_eq_sum`
+Submitted.lean:193:7: error(lean.unknownIdentifier): Unknown constant `Laplacian.laplacian_eq_sum_of_orthonormalBasis`
+iteratedFDeriv_two_apply.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (z : E) (m : Fin 2 → E) :
+  (iteratedFDeriv 𝕜 2 f z) m = ((fderiv 𝕜 (fderiv 𝕜 f) z) (m 0)) (m 1)
+Submitted.lean:195:7: error(lean.unknownIdentifier): Unknown identifier `integral_fderiv_apply_eq_zero_of_integrable`
+HasFDerivAt.clm_apply.{u_1, u_2, u_4, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {x : E}
+  {H : Type u_5} [NormedAddCommGroup H] [NormedSpace 𝕜 H] {c : E → G →L[𝕜] H} {c' : E →L[𝕜] G →L[𝕜] H} {u : E → G}
+  {u' : E →L[𝕜] G} (hc : HasFDerivAt c c' x) (hu : HasFDerivAt u u' x) :
+  HasFDerivAt (fun y => (c y) (u y)) (c x ∘SL u' + c'.flip (u x)) x
+HasFDerivAt.norm_sq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {G : Type u_4}
+  [NormedAddCommGroup G] [NormedSpace ℝ G] {x : G} {f : G → F} {f' : G →L[ℝ] F} (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (fun x => ‖f x‖ ^ 2) (2 • (innerSL ℝ) (f x) ∘SL f') x
+HasFDerivAt.inner.{u_1, u_2, u_4} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [NormedSpace ℝ E] {G : Type u_4} [NormedAddCommGroup G] [NormedSpace ℝ G] {f g : G → E}
+  {f' g' : G →L[ℝ] E} {x : G} (hf : HasFDerivAt f f' x) (hg : HasFDerivAt g g' x) :
+  HasFDerivAt (fun t => ⟪f t, g t⟫_𝕜) (fderivInnerCLM 𝕜 (f x, g x) ∘SL f'.prod g') x
+[exit 1]

@@ -1,0 +1,127 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:171:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:171:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.469..?m.470, (J ∘ fun u => (s, u)) x + (N ∘ fun u => (s, u)) x ∂?m.466
+in the target expression
+  HasDerivAt (materialCirc C) (∫ (u : ℝ) in 0..1, J (s, u) + N (s, u)) s
+
+C : LoopPar → V
+hC : ContDiff ℝ ∞ C
+hclosed : ∀ (t : ℝ), C (t, 1) = C (t, 0)
+s : ℝ
+W : LoopPar → V := loopD C timeDir
+Q : LoopPar → V := loopD C labelDir
+A : LoopPar → V := loopD W timeDir
+Z : LoopPar → V := loopD Q timeDir
+hw : ContDiff ℝ ∞ W
+hq : ContDiff ℝ ∞ Q
+ha : Continuous A
+hz : Continuous Z
+hwc : Continuous W
+hqc : Continuous Q
+F : LoopPar → ℝ := fun z => ⟪W z, Q z⟫_ℝ
+J : LoopPar → ℝ := fun z => ⟪W z, Z z⟫_ℝ
+N : LoopPar → ℝ := fun z => ⟪A z, Q z⟫_ℝ
+hf : Continuous F
+hj : Continuous J
+hn : Continuous N
+slice : ∀ (t : ℝ), Continuous fun u => (t, u)
+hg : HasDerivAt (materialCirc C) (∫ (u : ℝ) in 0..1, J (s, u) + N (s, u)) s
+hzero : ∫ (u : ℝ) in 0..1, J (s, u) = 0
+⊢ HasDerivAt (materialCirc C) (∫ (u : ℝ) in 0..1, ⟪loopD (loopD C timeDir) timeDir (s, u), loopD C labelDir (s, u)⟫_ℝ) s
+Submitted.lean:284:25: error: Application type mismatch: The argument
+  HasDerivAt.prodMk hq (hasDerivAt_id s)
+has type
+  HasDerivAt (fun x => (q x, id x)) (v (q s) s, 1) s
+but is expected to have type
+  HasDerivAt (Prod.mk (q s)) ?m.328 s
+in the application
+  HasFDerivAt.comp_hasDerivAt s hL (HasDerivAt.prodMk hq (hasDerivAt_id s))
+Submitted.lean:289:2: error: Type mismatch: After simplification, term
+  hpath
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V (WithLp.instAddCommGroup 2 (Fin 3 → ℝ))
+    (WithLp.instModule 2 ℝ (Fin 3 → ℝ)) (PiLp.topologicalSpace 2 fun x => ℝ) ⋯ (↿v ∘ fun t => (q t, t))
+    (L (v (q s) s, 1)) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V (WithLp.instAddCommGroup 2 (Fin 3 → ℝ))
+    (WithLp.instModule 2 ℝ (Fin 3 → ℝ)) (PiLp.topologicalSpace 2 fun x => ℝ) ⋯ (fun t => v (q t) t) (L (v (q s) s, 1)) s
+Submitted.lean:335:72: error: `fun_prop` was unable to prove `Continuous fun u => ⟪A (s, u), Q (s, u)⟫_ℝ`
+
+Issues:
+  No theorems found for `_private.Submitted.0.Problem.loopD` in order to prove `Continuous fun x0 => loopD (loopD C timeDir) timeDir x0`
+  No theorems found for `_private.Submitted.0.Problem.loopD` in order to prove `Continuous fun t0 => loopD (loopD C timeDir) timeDir t0`
+Submitted.lean:342:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Δ (fun x => v x s) (C (s, u))
+in the target expression
+  (fun x => ⟪Δ (fun x => v x s) (C (s, x)), Q (s, x)⟫_ℝ) u =
+    (fun x => ⟪A (s, x), Q (s, x)⟫_ℝ + ⟪gradient p (C (s, x)), Q (s, x)⟫_ℝ) u
+
+C : LoopPar → V
+v : V → ℝ → V
+p : V → ℝ
+s : ℝ
+hC : ContDiff ℝ ∞ C
+hclosed : ∀ (t : ℝ), C (t, 1) = C (t, 0)
+hmat : ∀ (u : ℝ), (fun t => loopD C timeDir (t, u)) =ᶠ[nhds s] fun t => v (C (t, u)) t
+hv : ∀ (u : ℝ), DifferentiableAt ℝ ↿v (C (s, u), s)
+hp : ContDiff ℝ ∞ p
+heq :
+  ∀ (u : ℝ),
+    deriv (fun x => v (C (s, u)) x) s + (fderiv ℝ (fun x => v x s) (C (s, u))) (v (C (s, u)) s) =
+      Δ (fun x => v x s) (C (s, u)) - gradient p (C (s, u))
+A : LoopPar → V := loopD (loopD C timeDir) timeDir
+Q : LoopPar → V := loopD C labelDir
+hacc : ∀ (u : ℝ), A (s, u) = Δ (fun x => v x s) (C (s, u)) - gradient p (C (s, u))
+hsmooth : ContDiff ℝ ∞ fun u => C (s, u)
+hpi : IntervalIntegrable (fun u => ⟪gradient p (C (s, u)), loopD C labelDir (s, u)⟫_ℝ) volume 0 1
+hpz : ∫ (u : ℝ) in 0..1, ⟪gradient p (C (s, u)), loopD C labelDir (s, u)⟫_ℝ = 0
+hins : Continuous fun u => (s, u)
+ha : Continuous fun u => A (s, u)
+hq : Continuous fun u => Q (s, u)
+hi : Continuous fun u => ⟪A (s, u), Q (s, u)⟫_ℝ
+u : ℝ
+a✝ : u ∈ uIcc 0 1
+⊢ (fun x => ⟪Δ (fun x => v x s) (C (s, x)), Q (s, x)⟫_ℝ) u =
+    (fun x => ⟪A (s, x), Q (s, x)⟫_ℝ + ⟪gradient p (C (s, x)), Q (s, x)⟫_ℝ) u
+[exit 1]

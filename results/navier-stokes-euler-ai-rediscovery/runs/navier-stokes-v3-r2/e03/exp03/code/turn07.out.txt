@@ -1,0 +1,117 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:145:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (η * g) x
+in the target expression
+  ‖fderiv ℝ (fun y => η y * g y) x‖ ≤ a + b
+
+η g : V → ℝ
+x : V
+hη : DifferentiableAt ℝ η x
+hg : DifferentiableAt ℝ g x
+a : ℝ := |η x| * ‖fderiv ℝ g x‖
+b : ℝ := |g x| * ‖fderiv ℝ η x‖
+⊢ ‖fderiv ℝ (fun y => η y * g y) x‖ ≤ a + b
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_one: ∀ {F : Type ?u.1790} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {E : Type ?u.1789} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] [inst_6 : FiniteDimensional ℝ E] (μ : Measure E)
+  [inst_7 : μ.IsAddHaarMeasure] {u : E → F},
+  ContDiff ℝ 1 u →
+    HasCompactSupport u →
+      ∀ {p : NNReal},
+        (↑(Module.finrank ℝ E)).HolderConjugate p →
+          eLpNorm u (↑p) μ ≤ ↑(eLpNormLESNormFDerivOneConst μ ↑p) * eLpNorm (fderiv ℝ u) 1 μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq_inner: ∀ {E : Type ?u.134377} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : MeasurableSpace E] [inst_3 : BorelSpace E] [inst_4 : FiniteDimensional ℝ E]
+  (μ : Measure E) [inst_5 : μ.IsAddHaarMeasure] {F' : Type ?u.134376} [inst_6 : NormedAddCommGroup F']
+  [inst_7 : InnerProductSpace ℝ F'] {u : E → F'},
+  ContDiff ℝ 1 u →
+    HasCompactSupport u →
+      ∀ {p p' : NNReal},
+        1 ≤ p →
+          0 < Module.finrank ℝ E →
+            (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹ →
+              eLpNorm u (↑p') μ ≤ ↑(eLpNormLESNormFDerivOfEqInnerConst μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_le: ∀ {F : Type ?u.154719} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {E : Type ?u.154718} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] [inst_6 : FiniteDimensional ℝ E] (μ : Measure E)
+  [inst_7 : μ.IsAddHaarMeasure] [inst_8 : FiniteDimensional ℝ F] {u : E → F} {s : Set E},
+  ContDiff ℝ 1 u →
+    Function.support u ⊆ s →
+      ∀ {p q : NNReal},
+        1 ≤ p →
+          p < ↑(Module.finrank ℝ E) →
+            ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹ ≤ (↑q)⁻¹ →
+              Bornology.IsBounded s →
+                eLpNorm u (↑q) μ ≤ ↑(eLpNormLESNormFDerivOfLeConst F μ s p q) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq: ∀ {F : Type ?u.237289} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] {E : Type ?u.237288} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : MeasurableSpace E] [inst_5 : BorelSpace E] [inst_6 : FiniteDimensional ℝ E] (μ : Measure E)
+  [inst_7 : μ.IsAddHaarMeasure] [inst_8 : FiniteDimensional ℝ F] {u : E → F},
+  ContDiff ℝ 1 u →
+    HasCompactSupport u →
+      ∀ {p p' : NNReal},
+        1 ≤ p →
+          0 < Module.finrank ℝ E →
+            (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹ →
+              eLpNorm u (↑p') μ ≤ ↑(SNormLESNormFDerivOfEqConst F μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv: ∀ {F : Type ?u.381460} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F]
+  {E : Type ?u.381459} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : MeasurableSpace E]
+  [inst_5 : BorelSpace E] [inst_6 : FiniteDimensional ℝ E] (μ : Measure E) [inst_7 : μ.IsAddHaarMeasure]
+  [inst_8 : FiniteDimensional ℝ F] {u : E → F} {s : Set E},
+  ContDiff ℝ 1 u →
+    Function.support u ⊆ s →
+      ∀ {p : NNReal},
+        1 ≤ p →
+          p < ↑(Module.finrank ℝ E) →
+            Bornology.IsBounded s →
+              eLpNorm u (↑p) μ ≤ ↑(eLpNormLESNormFDerivOfLeConst F μ s p p) * eLpNorm (fderiv ℝ u) (↑p) μ
+Submitted.lean:155:12: error: A placeholder `_` cannot be used where a function is expected
+Submitted.lean:155:18: error: A placeholder `_` cannot be used where a function is expected
+PUnit.le: ∀ (a b : PUnit.{?u.68117 + 1}), a ≤ b
+MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg.{u_1} {α : Type u_1} {m : MeasurableSpace α} {μ : Measure α} {p q : ℝ}
+  (hpq : p.HolderConjugate q) {f g : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f) (hg_nonneg : 0 ≤ᵐ[μ] g)
+  (hf : MemLp f (ENNReal.ofReal p) μ) (hg : MemLp g (ENNReal.ofReal q) μ) :
+  ∫ (a : α), f a * g a ∂μ ≤ (∫ (a : α), f a ^ p ∂μ) ^ (1 / p) * (∫ (a : α), g a ^ q ∂μ) ^ (1 / q)
+Submitted.lean:157:7: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.eLpNorm_mul_le`
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} (hu : ContDiff ℝ 1 u)
+  (h2u : HasCompactSupport u) {p p' : NNReal} (hp : 1 ≤ p) (hn : 0 < Module.finrank ℝ E)
+  (hp' : (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹) :
+  eLpNorm u (↑p') μ ≤ ↑(SNormLESNormFDerivOfEqConst F μ ↑p) * eLpNorm (fderiv ℝ u) (↑p) μ
+[exit 1]

@@ -1,0 +1,71 @@
+Submitted.lean:76:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:77:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:33: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:62: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:107:86: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:106:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:76:6: warning: Unused tactic linter: `exact (contDiff_infty_iff_fderiv.mp hF).2` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:77:6: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:106:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:33: warning: Unused tactic linter: `exact ⟨inferInstance, rfl⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:62: warning: Unused tactic linter: `exact ⟨inferInstance⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:107:86: warning: Unused tactic linter: `exact?` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:141:42: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:142:12: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  h
+of type
+  HasFDerivAtFilter (fun z => ‖z‖ ^ 2) (2 • (innerSL ℝ) u) (nhds u ×ˢ pure u)
+Submitted.lean:149:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (q • w) x
+in the target expression
+  (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3))) ↑(fderiv ℝ (fun y => q y • w y) x) =
+    q x * (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3))) ↑(fderiv ℝ w x) + (fderiv ℝ q x) (w x)
+
+q : V → ℝ
+w : V → V
+x : V
+hq : DifferentiableAt ℝ q x
+hw : DifferentiableAt ℝ w x
+⊢ (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3))) ↑(fderiv ℝ (fun y => q y • w y) x) =
+    q x * (LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3))) ↑(fderiv ℝ w x) + (fderiv ℝ q x) (w x)
+Submitted.lean:164:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  divR (fun y => ((fun z => ‖z‖ ^ 2 / 2) ∘ w + p) y • w y) x
+in the target expression
+  divR (fun y => (‖w y‖ ^ 2 / 2 + p y) • w y) x = ⟪w x, (fderiv ℝ w x) (w x) + gradient p x⟫_ℝ
+
+w : V → V
+p : V → ℝ
+x : V
+hw : DifferentiableAt ℝ w x
+hp : DifferentiableAt ℝ p x
+hz : divR w x = 0
+he : HasFDerivAt ((fun z => ‖z‖ ^ 2 / 2) ∘ w) ((innerSL ℝ) (w x) ∘SL fderiv ℝ w x) x
+hq : HasFDerivAt ((fun z => ‖z‖ ^ 2 / 2) ∘ w + p) ((innerSL ℝ) (w x) ∘SL fderiv ℝ w x + fderiv ℝ p x) x
+⊢ divR (fun y => (‖w y‖ ^ 2 / 2 + p y) • w y) x = ⟪w x, (fderiv ℝ w x) (w x) + gradient p x⟫_ℝ
+fun w x => Laplacian.laplacian w x : (V → V) → V → V
+Submitted.lean:177:39: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+[exit 1]
