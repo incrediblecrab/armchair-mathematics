@@ -1,5 +1,6 @@
 import ChenCluster.Disproof
 import ChenCluster.Witness2
+import ChenCluster.RankFive
 
 /-!
 # Axiom audit
@@ -45,3 +46,17 @@ end AxiomAudit
 #assert_standard_axioms ChenCluster.seed_dependence_logConcave
 #assert_standard_axioms ChenCluster.seed_dependence_unimodal
 #assert_standard_axioms ChenCluster.not_seedIndependence
+#assert_standard_axioms ChenCluster.A5.typeA_B5
+#assert_standard_axioms ChenCluster.A5.run5
+#assert_standard_axioms ChenCluster.A5.c5_expansion
+#assert_standard_axioms ChenCluster.A5.collapse
+#assert_standard_axioms ChenCluster.A5.c5_apply
+#assert_standard_axioms ChenCluster.A5.value102
+#assert_standard_axioms ChenCluster.A5.value101
+#assert_standard_axioms ChenCluster.A5.value100
+#assert_standard_axioms ChenCluster.A5.K5_eq
+#assert_standard_axioms ChenCluster.A5.not_laurentUnimodal_M5
+#assert_standard_axioms ChenCluster.A5.not_laurentLogConcave_M5
+#assert_standard_axioms ChenCluster.not_conjecture511U_rank5
+#assert_standard_axioms ChenCluster.unimodality_fails_rank5
+#assert_standard_axioms ChenCluster.not_conjecture511U_of_rank5

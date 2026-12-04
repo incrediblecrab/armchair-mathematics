@@ -7,11 +7,12 @@ import ChenCluster.LaurentAt
 import ChenCluster.TruncW
 import ChenCluster.SeedStatement
 import ChenCluster.Witness2
+import ChenCluster.RankFive
 import ChenCluster.Audit
 
 /-!
 # Chen's Conjecture 5.11 (arXiv:2601.21496): cluster monomials of type A₇ that are not log-concave
-# and not unimodal, and depend on the initial seed
+# and not unimodal, and depend on the initial seed; and one of type A₅ that is not unimodal
 
 Root module.
 * `ChenCluster/Statement.lean` defines seeds, mutation, type A, cluster monomials, Laurent
@@ -26,6 +27,8 @@ Root module.
 * `ChenCluster/Witness2.lean`: p₃₆·p₁₈¹⁹ is neither log-concave nor unimodal in one seed
   (`not_conjecture511U`) and is a single monomial in another seed of the same algebra
   (`not_seedIndependence`).
+* `ChenCluster/RankFive.lean`: in type A₅, p₂₇²·p₃₅²⁰⁰⁰ is not unimodal and not log-concave, so
+  Conjecture 5.11(1) fails already for n = 5 (`not_conjecture511U_rank5`).
 * `ChenCluster/Audit.lean` fails the build if a main theorem depends on `sorryAx` or on an axiom
   other than `propext`, `Classical.choice` and `Quot.sound`.
 -/
