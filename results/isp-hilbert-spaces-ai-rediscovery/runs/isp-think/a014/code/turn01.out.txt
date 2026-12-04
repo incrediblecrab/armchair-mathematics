@@ -1,0 +1,96 @@
+Submitted.lean:205:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:222:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:205:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:222:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:594:64: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:594:64: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:728:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:729:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:919:17: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Submitted.lean:923:37: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:960:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:1043:29: error: unsolved goals
+H : Type
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℂ H
+A : ℕ → H →L[ℂ] H
+depth : ℕ → ℕ
+D : ℕ → Submodule ℂ H
+hD : ∀ (n : ℕ), ¬FiniteDimensional ℂ ↥(D n)
+m : ℕ
+u : Fin m → H
+hu : Orthonormal ℂ u
+n : ℕ
+g : Fin n → H
+I : Type := Fin n ⊕ Fin n × Fin (depth n + 1) × Bool
+L : I → H →L[ℂ] ℂ :=
+  fun x =>
+    match x with
+    | Sum.inl i => (innerSL ℂ) (g i)
+    | Sum.inr (i, k, false) => (innerSL ℂ) (g i) ∘SL A ↑k
+    | Sum.inr (i, k, true) => (innerSL ℂ) ((A ↑k) (g i))
+Φ : ↥(D n) →ₗ[ℂ] I → ℂ := LinearMap.pi fun t => ↑(L t) ∘ₗ (D n).subtype
+hbad : ¬Function.Injective ⇑Φ
+x y : ↥(D n)
+heq : Φ x = Φ y
+hne : x ≠ y
+w : ↥(D n) := x - y
+hw : w ≠ 0
+hwΦ : Φ w = 0
+z : ↥(D n) := (↑‖w‖)⁻¹ • w
+hz : Φ z = 0
+⊢ ‖↑w‖⁻¹ * ‖↑w‖ = 1
+Submitted.lean:1044:45: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, norm_smul, Complex.norm_real, (norm_pos_iff.mpr hw).ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:1044:63: warning: This simp argument is unused:
+  (norm_pos_iff.mpr hw).ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, norm_smul, Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]
