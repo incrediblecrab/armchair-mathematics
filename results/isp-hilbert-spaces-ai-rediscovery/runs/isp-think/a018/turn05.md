@@ -1,0 +1,9 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. Three partial results compiled without `sorry`; their axiom dependencies were not separately audited.
+
+- `compression_invariant_of_pairwise_refinement`: If approximate invariant projections split one fixed vector uniformly and admit pairwise near-Pythagorean refinements on that vector, a subsequence supplies the two fixed witnesses required by `compression_limit_invariant`.
+- `schur_atom_limit_forces_eigenfunctional_on_orbit`: A norm limit \(u\) of unit Schur atoms yields \(\langle u,Ty\rangle=\langle u,Tu\rangle\langle u,y\rangle\) on the closed orbit span of \(u\). If \(u\) is noncyclic, that span is a witness; if \(u\) is cyclic, the identity makes \(u^\perp\) a witness.
+- `invariant_of_iterated_orbit_pairing_decay`: Bounded sequences \(x_i,y_j\), each retaining a uniformly nonzero pairing with a fixed vector, yield a nontrivial closed invariant subspace if, for every \(k\) and \(\varepsilon>0\), eventually in \(i\) and then eventually in \(j\), \(|\langle y_j,T^k x_i\rangle|\le\varepsilon\). The iterated bounds pass to two nonzero weak limits; diagonal bounds alone do not justify that passage.
+
+The finite Krylov estimate did **not** compile. Its sole reported error was the triangle-inequality step: replace `add_le_add_left (norm_sub_le _ _) _` with `add_le_add le_rfl (norm_sub_le _ _)`. That repair was not rerun.
+
+**Remaining gap:** No construction gives the anchored sequences and iterated bounds for arbitrary \(T\). The next concrete test is to apply the repaired estimate with \(S=T^k\) to chains from two independently indexed Krylov compressions: seek a uniform ratio \((|r|+|s|)/|c-d|<1\) bounded away from one, bounded terminal pairings, and vanishing normalized intertwining defects without losing either anchor. Success only at matching compression indices would not suffice.
