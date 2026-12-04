@@ -1,0 +1,110 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Matrix.rank.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] (A : Matrix m n R) : ℕ
+Submitted.lean:223:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_add_le`
+Submitted.lean:224:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_sub_le`
+Matrix.rank_mul_le_left.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n] [Fintype o]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ A.rank
+Matrix.rank_mul_le_right.{um, un, uo, uR} {m : Type um} {n : Type un} {o : Type uo} {R : Type uR} [Fintype n]
+  [Fintype o] [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) (B : Matrix n o R) : (A * B).rank ≤ B.rank
+Matrix.rank_le_card_width.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card n
+Matrix.rank_le_card_height.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Fintype m]
+  [CommSemiring R] [StrongRankCondition R] (A : Matrix m n R) : A.rank ≤ Fintype.card m
+Matrix.rank_one.{un, uR} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] [DecidableEq n]
+  [StrongRankCondition R] : Matrix.rank 1 = Fintype.card n
+Submitted.lean:230:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_kronecker`
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_kronecker_le`
+Matrix.kronecker.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [Mul α] : Matrix l m α → Matrix n p α → Matrix (l × n) (m × p) α
+Matrix.kronecker_apply.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [Mul α] (A : Matrix l m α) (B : Matrix n p α) (i₁ : l) (i₂ : n) (j₁ : m) (j₂ : p) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B (i₁, i₂) (j₁, j₂) = A i₁ j₁ * B i₂ j₂
+Matrix.mul_kronecker_mul.{u_3, u_9, u_10, u_11, u_15, u_16, u_17} {α : Type u_3} {l : Type u_9} {m : Type u_10}
+  {n : Type u_11} {l' : Type u_15} {m' : Type u_16} {n' : Type u_17} [Fintype m] [Fintype m'] [CommSemiring α]
+  (A : Matrix l m α) (B : Matrix m n α) (A' : Matrix l' m' α) (B' : Matrix m' n' α) :
+  Matrix.kroneckerMap (fun x1 x2 => x1 * x2) (A * B) (A' * B') =
+    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A A' * Matrix.kroneckerMap (fun x1 x2 => x1 * x2) B B'
+Matrix.one_kronecker_one.{u_3, u_10, u_11} {α : Type u_3} {m : Type u_10} {n : Type u_11} [MulZeroOneClass α]
+  [DecidableEq m] [DecidableEq n] : Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 1 1 = 1
+Submitted.lean:236:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_one_of_isUnit`
+Matrix.rank_of_isUnit.{un, uR} {n : Type un} {R : Type uR} [Fintype n] [DecidableEq n] [CommSemiring R]
+  [StrongRankCondition R] (A : Matrix n n R) (h : IsUnit A) : A.rank = Fintype.card n
+Submitted.lean:238:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_card_iff_isUnit`
+Matrix.rank_vecMulVec_le.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R]
+  [StrongRankCondition R] (w : m → R) (v : n → R) : (Matrix.vecMulVec w v).rank ≤ 1
+Matrix.vecMulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [Mul α] (w : m → α) (v : n → α) : Matrix m n α
+Matrix.rank_reindex.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀} {R : Type uR}
+  [Fintype n] [Fintype n₀] [CommSemiring R] (em : m ≃ m₀) (en : n ≃ n₀) (A : Matrix m n R) :
+  ((Matrix.reindex em en) A).rank = A.rank
+Matrix.rank_submatrix.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀} {R : Type uR}
+  [Fintype n] [Fintype n₀] [CommSemiring R] (A : Matrix m n R) (em : m₀ ≃ m) (en : n₀ ≃ n) :
+  (A.submatrix ⇑em ⇑en).rank = A.rank
+Matrix.rank_transpose.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [Field R] [Fintype m]
+  (A : Matrix m n R) : A.transpose.rank = A.rank
+Matrix.rank_diagonal.{um, uR} {m : Type um} {R : Type uR} [Field R] [Fintype m] [DecidableEq m] [DecidableEq R]
+  (w : m → R) : (Matrix.diagonal w).rank = Fintype.card { i // w i ≠ 0 }
+Submitted.lean:245:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_finrank_range_toLin'`
+Submitted.lean:246:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_le_iff`
+Submitted.lean:247:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_le_one`
+Submitted.lean:248:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_le_one_iff`
+Submitted.lean:249:7: error(lean.unknownIdentifier): Unknown constant `Matrix.exists_mul_eq_of_rank_le`
+Submitted.lean:250:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_card_iff_det_ne_zero`
+Matrix.det_kronecker.{u_1, u_10, u_11} {R : Type u_1} {m : Type u_10} {n : Type u_11} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing R] (A : Matrix m m R) (B : Matrix n n R) :
+  (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A B).det = A.det ^ Fintype.card n * B.det ^ Fintype.card m
+Fintype.card_prod.{u_3, u_4} (α : Type u_3) (β : Type u_4) [Fintype α] [Fintype β] :
+  Fintype.card (α × β) = Fintype.card α * Fintype.card β
+[exit 1]

@@ -1,0 +1,137 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:239:8: warning: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+Submitted.lean:246:18: error: Tactic `decide` failed to reduce
+  @decide ((fun i => i) ⟨0, ⋯⟩ ≠ 0 → (fun i => i) ⟨0, ⋯⟩ * (fun i => i) ⟨0, ⋯⟩ = 1)
+    (forall_prop_decidable fun a => (fun i => i) ⟨0, ⋯⟩ * (fun i => i) ⟨0, ⋯⟩ = 1)
+to `true` or `false`.
+
+After unfolding the instances `forall_prop_decidable`, `instDecidableNot`, and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:246:18: error: Tactic `decide` failed to reduce
+  @decide ((fun i => i) ⟨1, ⋯⟩ ≠ 0 → (fun i => i) ⟨1, ⋯⟩ * (fun i => i) ⟨1, ⋯⟩ = 1)
+    (forall_prop_decidable fun a => (fun i => i) ⟨1, ⋯⟩ * (fun i => i) ⟨1, ⋯⟩ = 1)
+to `true` or `false`.
+
+After unfolding the instances `forall_prop_decidable`, `instDecidableNot`, and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:246:18: error: Tactic `decide` failed to reduce
+  @decide ((fun i => i) ⟨2, ⋯⟩ ≠ 0 → (fun i => i) ⟨2, ⋯⟩ * (fun i => i) ⟨2, ⋯⟩ = 1)
+    (forall_prop_decidable fun a => (fun i => i) ⟨2, ⋯⟩ * (fun i => i) ⟨2, ⋯⟩ = 1)
+to `true` or `false`.
+
+After unfolding the instances `forall_prop_decidable`, `instDecidableNot`, and `Classical.propDecidable`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+Submitted.lean:276:16: error: unsolved goals
+case pos
+E R : Type
+inst✝¹ : CommRing R
+inst✝ : Algebra (ZMod 3) R
+d : E →₀ ℕ
+c : R
+i : E
+L : List E
+ih : (e3Many L) ((monomial d) c) = if ∀ i ∈ L, 3 ∣ d i then (monomial d) c else 0
+hc : (∀ j ∈ i :: L, 3 ∣ d j) ↔ 3 ∣ d i ∧ ∀ j ∈ L, 3 ∣ d j
+h : ∀ j ∈ L, 3 ∣ d j
+⊢ (e3Keep i) (if ∀ i ∈ L, 3 ∣ d i then (monomial d) c else 0) = if 3 ∣ d i ∧ ∀ i ∈ L, 3 ∣ d i then (monomial d) c else 0
+Submitted.lean:278:56: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e3Many, ih, h, e3Keep_monomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:278:63: warning: This simp argument is unused:
+  e3Keep_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e3Many, ih, hc, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:286:38: warning: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+Submitted.lean:286:38: warning: This simp argument is unused:
+  monomial_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Finsupp.finsetSum_apply.{u_1, u_2, u_10} {α : Type u_1} {ι : Type u_2} {N : Type u_10} [AddCommMonoid N] (S : Finset ι)
+  (f : ι → α →₀ N) (a : α) : (∑ i ∈ S, f i) a = ∑ i ∈ S, (f i) a
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+Finset.sum_boole.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [AddCommMonoidWithOne R] (p : ι → Prop) [DecidablePred p]
+  (s : Finset ι) : (∑ x ∈ s, if p x then 1 else 0) = ↑{x ∈ s | p x}.card
+Finset.sum_ite_eq'.{u_1, u_2} {ι : Type u_1} {M : Type u_2} [AddCommMonoid M] [DecidableEq ι] (s : Finset ι) (a : ι)
+  (b : ι → M) : (∑ x ∈ s, if x = a then b x else 0) = if a ∈ s then b a else 0
+Finset.sum_subtype.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [AddCommMonoid M] {p : ι → Prop} {F : Fintype (Subtype p)}
+  (s : Finset ι) (h : ∀ (x : ι), x ∈ s ↔ p x) (f : ι → M) : ∑ a ∈ s, f a = ∑ a, f ↑a
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+Finset.mem_toList.{u_1} {α : Type u_1} {a : α} {s : Finset α} : a ∈ s.toList ↔ a ∈ s
+[exit 1]

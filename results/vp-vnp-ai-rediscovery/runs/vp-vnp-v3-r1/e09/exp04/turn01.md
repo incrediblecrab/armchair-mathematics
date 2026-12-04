@@ -1,0 +1,33 @@
+```lean
+#check Matrix.rank
+#check Matrix.rank_add_le
+#check Matrix.rank_sub_le
+#check Matrix.rank_mul_le_left
+#check Matrix.rank_mul_le_right
+#check Matrix.rank_le_card_width
+#check Matrix.rank_le_card_height
+#check Matrix.rank_one
+#check Matrix.rank_kronecker
+#check Matrix.rank_kronecker_le
+#check Matrix.kronecker
+#check Matrix.kronecker_apply
+#check Matrix.mul_kronecker_mul
+#check Matrix.one_kronecker_one
+#check Matrix.rank_one_of_isUnit
+#check Matrix.rank_of_isUnit
+#check Matrix.rank_eq_card_iff_isUnit
+#check Matrix.rank_vecMulVec_le
+#check Matrix.vecMulVec
+#check Matrix.rank_reindex
+#check Matrix.rank_submatrix
+#check Matrix.rank_transpose
+#check Matrix.rank_diagonal
+#check Matrix.rank_eq_finrank_range_toLin'
+#check Matrix.rank_le_iff
+#check Matrix.rank_le_one
+#check Matrix.rank_le_one_iff
+#check Matrix.exists_mul_eq_of_rank_le
+#check Matrix.rank_eq_card_iff_det_ne_zero
+#check Matrix.det_kronecker
+#check Fintype.card_prod
+```

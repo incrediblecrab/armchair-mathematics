@@ -1,0 +1,97 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Matrix.fromCols_mul_fromRows.{u_1, u_2, u_5, u_6, u_7} {R : Type u_1} {m : Type u_2} {n : Type u_5} {n₁ : Type u_6}
+  {n₂ : Type u_7} [Semiring R] [Fintype n₁] [Fintype n₂] (A₁ : Matrix m n₁ R) (A₂ : Matrix m n₂ R) (B₁ : Matrix n₁ n R)
+  (B₂ : Matrix n₂ n R) : A₁.fromCols A₂ * B₁.fromRows B₂ = A₁ * B₁ + A₂ * B₂
+Matrix.fromCols.{u_1, u_2, u_6, u_7} {R : Type u_1} {m : Type u_2} {n₁ : Type u_6} {n₂ : Type u_7} (B₁ : Matrix m n₁ R)
+  (B₂ : Matrix m n₂ R) : Matrix m (n₁ ⊕ n₂) R
+Matrix.fromRows.{u_1, u_3, u_4, u_5} {R : Type u_1} {m₁ : Type u_3} {m₂ : Type u_4} {n : Type u_5} (A₁ : Matrix m₁ n R)
+  (A₂ : Matrix m₂ n R) : Matrix (m₁ ⊕ m₂) n R
+Matrix.submatrix_mul.{v, u_1, u_2, u_3, u_4, u_7, u_8} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4}
+  {α : Type v} [Fintype n] [Fintype o] [Mul α] [AddCommMonoid α] {p : Type u_7} {q : Type u_8} (M : Matrix m n α)
+  (N : Matrix n p α) (e₁ : l → m) (e₂ : o → n) (e₃ : q → p) (he₂ : Function.Bijective e₂) :
+  (M * N).submatrix e₁ e₃ = M.submatrix e₁ e₂ * N.submatrix e₂ e₃
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `Matrix.mul_submatrix`
+Matrix.submatrix_mul_equiv.{v, u_1, u_2, u_3, u_4, u_7, u_8} {l : Type u_1} {m : Type u_2} {n : Type u_3} {o : Type u_4}
+  {α : Type v} [Fintype n] [Fintype o] [AddCommMonoid α] [Mul α] {p : Type u_7} {q : Type u_8} (M : Matrix m n α)
+  (N : Matrix n p α) (e₁ : l → m) (e₂ : o ≃ n) (e₃ : q → p) :
+  M.submatrix e₁ ⇑e₂ * N.submatrix (⇑e₂) e₃ = (M * N).submatrix e₁ e₃
+Matrix.mul_apply.{v, u_1, u_2, u_3} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type v} [Fintype m] [Mul α]
+  [AddCommMonoid α] {M : Matrix l m α} {N : Matrix m n α} {i : l} {k : n} : (M * N) i k = ∑ j, M i j * N j k
+Matrix.smul_mul.{v, u_1, u_2, u_3, u_5} {l : Type u_1} {m : Type u_2} {n : Type u_3} {R : Type u_5} {α : Type v}
+  [AddCommMonoid α] [Mul α] [Fintype n] [Monoid R] [DistribMulAction R α] [IsScalarTower R α α] (a : R)
+  (M : Matrix m n α) (N : Matrix n l α) : a • M * N = a • (M * N)
+Submitted.lean:230:7: error(lean.unknownIdentifier): Unknown constant `Matrix.smul_mul_assoc`
+Matrix.kronecker_zero.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [MulZeroClass α] (A : Matrix l m α) : Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 0 = 0
+Matrix.zero_kronecker.{u_3, u_9, u_10, u_11, u_12} {α : Type u_3} {l : Type u_9} {m : Type u_10} {n : Type u_11}
+  {p : Type u_12} [MulZeroClass α] (B : Matrix n p α) : Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 0 B = 0
+Matrix.kroneckerMap_zero_left.{u_3, u_5, u_7, u_9, u_10, u_11, u_12} {α : Type u_3} {β : Type u_5} {γ : Type u_7}
+  {l : Type u_9} {m : Type u_10} {n : Type u_11} {p : Type u_12} [Zero α] [Zero γ] (f : α → β → γ)
+  (hf : ∀ (b : β), f 0 b = 0) (B : Matrix n p β) : Matrix.kroneckerMap f 0 B = 0
+Matrix.kroneckerMap_zero_right.{u_3, u_5, u_7, u_9, u_10, u_11, u_12} {α : Type u_3} {β : Type u_5} {γ : Type u_7}
+  {l : Type u_9} {m : Type u_10} {n : Type u_11} {p : Type u_12} [Zero β] [Zero γ] (f : α → β → γ)
+  (hf : ∀ (a : α), f a 0 = 0) (A : Matrix l m α) : Matrix.kroneckerMap f A 0 = 0
+Matrix.rank_zero.{um, un, uR} {m : Type um} {n : Type un} {R : Type uR} [Fintype n] [CommSemiring R] [Nontrivial R] :
+  Matrix.rank 0 = 0
+Matrix.one_apply.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] {i j : n} :
+  1 i j = if i = j then 1 else 0
+Matrix.one_apply_eq.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] (i : n) : 1 i i = 1
+Matrix.one_apply_ne.{v, u_3} {n : Type u_3} {α : Type v} [DecidableEq n] [Zero α] [One α] {i j : n} : i ≠ j → 1 i j = 0
+Finset.mul_sum.{u_1, u_4} {ι : Type u_1} {R : Type u_4} [NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R)
+  (a : R) : a * ∑ i ∈ s, f i = ∑ i ∈ s, a * f i
+Fintype.card_sum.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] :
+  Fintype.card (α ⊕ β) = Fintype.card α + Fintype.card β
+[exit 1]

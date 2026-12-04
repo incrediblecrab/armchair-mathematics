@@ -1,0 +1,104 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Unknown identifier `W`
+Unknown identifier `W_F`
+Unknown identifier `wf_notP_iff_profile`
+Fin.consEquiv.{u_1} {n : ℕ} (α : Fin (n + 1) → Type u_1) : α 0 × ((i : Fin n) → α i.succ) ≃ ((i : Fin (n + 1)) → α i)
+Equiv.sum_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (g : κ → M) : ∑ i, g (e i) = ∑ i, g i
+Fintype.sum_prod_type.{u_3, u_4, u_5} {γ : Type u_3} {α₁ : Type u_4} {α₂ : Type u_5} [Fintype α₁] [Fintype α₂]
+  [AddCommMonoid γ] (f : α₁ × α₂ → γ) : ∑ x, f x = ∑ x, ∑ y, f (x, y)
+Fintype.sum_bool.{u_1} {α : Type u_1} [AddCommMonoid α] (f : Bool → α) : ∑ b, f b = f true + f false
+Fin.sum_univ_succ.{u_2} {M : Type u_2} [AddCommMonoid M] {n : ℕ} (f : Fin (n + 1) → M) : ∑ i, f i = f 0 + ∑ i, f i.succ
+Submodule.finrank_sup_add_finrank_inf_eq.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  (s t : Submodule K V) [FiniteDimensional K ↥s] [FiniteDimensional K ↥t] :
+  Module.finrank K ↥(s ⊔ t) + Module.finrank K ↥(s ⊓ t) = Module.finrank K ↥s + Module.finrank K ↥t
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.finrank_map_eq_of_injective`
+LinearMap.mulLeft.{u_14, u_15} (R : Type u_14) {A : Type u_15} [Semiring R] [NonUnitalNonAssocSemiring A] [Module R A]
+  [SMulCommClass R A A] (a : A) : A →ₗ[R] A
+Submitted.lean:233:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.finrank_restrictTotalDegree`
+Unknown identifier `computes_rename_nonexistent`
+Submitted.lean:254:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (lbScan (n + 1) (fun i => lbBit (e i)) y).1 = if _a then 1 else 0
+Error: Application type mismatch: The argument
+  Nat.decidableForallFin fun i => e i = false
+has type
+  Decidable (∀ (i : Fin (n + 1)), e i = false)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite A _a (Nat.decidableForallFin fun i => e i = false)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case succ
+A : Type
+inst✝ : CommRing A
+n : ℕ
+ih :
+  ∀ (e : Fin n → Bool) (y : Fin n → A),
+    (lbScan n (fun i => lbBit (e i)) y).1 = if ∀ (i : Fin n), e i = false then 1 else 0
+e : Fin (n + 1) → Bool
+y : Fin (n + 1) → A
+⊢ (lbScan (n + 1) (fun i => lbBit (e i)) y).1 = if ∀ (i : Fin (n + 1)), e i = false then 1 else 0
+Submitted.lean:270:58: error: Type mismatch
+  Fin.consEquiv ?m.111
+has type
+  Prod (?m.111 0) ((i : Fin ?m.110) → ?m.111 i.succ) ≃ ((i : Fin (?m.110 + 1)) → ?m.111 i)
+but is expected to have type
+  Prod Bool (Fin n → Bool) ≃ (Fin (n + 1) → Bool)
+[exit 1]
