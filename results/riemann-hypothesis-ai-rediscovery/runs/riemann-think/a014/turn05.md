@@ -1,0 +1,5 @@
+REPORT: Neither `answer_P` nor `answer_notP` was proved. `dyadic_eta_peak_extraction` compiled without `sorry`. For \(\sigma=\Re s>0\), it shows that weights bounded by one, with total even–odd variation at most two per dyadic block and pointwise limit selecting powers of two, give a filtered sum converging to \(\sum_{j\ge0}(2^{j+1})^{-s}\). The proof bounds block \(j\) by \((2+|s|)2^{-j\sigma}\), uniformly in the filter index. The geometric limit is \(1/(2^s-1)\); that evaluation was not separately formalized.
+
+`dyadicBinomialPeak_bounds` did not compile, so the concrete cosine-power filter remains unverified. The next step is to repair its variation proof using `abs (abs x - abs y)`, then expand the filter as a finite binomial average of eta values at \(s+2\pi i m/\log 2\).
+
+The remaining gap is not just compilation: a zero of \(\zeta(s)\) forces the central eta value to vanish, not its vertical translates. A nonzero limit of their averages therefore does not exclude a zero at \(s\).
