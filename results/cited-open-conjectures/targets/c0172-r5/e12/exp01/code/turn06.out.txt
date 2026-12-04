@@ -1,0 +1,29 @@
+exp.cpp: In function ‘void stats(std::string)’:
+exp.cpp:125:21: error: reference to ‘ends’ is ambiguous
+  125 |  <<" width8 ends "<<ends<<" subsumed "<<skip<<" retired "<<retired<<" live "<<accepted-retired<<" geometries "<<buckets.size()
+      |                     ^~~~
+In file included from /usr/include/c++/15/iostream:43,
+                 from exp.cpp:7:
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+exp.cpp:122:24: note:                 ‘long long int ends’
+  122 | long long tested[3]={},ends=0,skip=0,retired=0,expanded=0,accepted=0,liveRows=0;
+      |                        ^~~~
+exp.cpp: In function ‘int main()’:
+exp.cpp:161:39: error: reference to ‘ends’ is ambiguous
+  161 |    if(n==7)for(bool tip:{false,true}){ends++;
+      |                                       ^~~~
+/usr/include/c++/15/ostream:78:5: note: candidates are: ‘template<class _CharT, class _Traits> std::basic_ostream<_CharT, _Traits>& std::ends(basic_ostream<_CharT, _Traits>&)’
+   78 |     ends(basic_ostream<_CharT, _Traits>& __os)
+      |     ^~~~
+exp.cpp:122:24: note:                 ‘long long int ends’
+  122 | long long tested[3]={},ends=0,skip=0,retired=0,expanded=0,accepted=0,liveRows=0;
+      |                        ^~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 229, in <module>
+    subprocess.run([shutil.which('g++') or 'clang++','-O3','-std=c++17','exp.cpp','-o','exp'],cwd=d,check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/g++', '-O3', '-std=c++17', 'exp.cpp', '-o', 'exp']' returned non-zero exit status 1.
+[exit 1]

@@ -68,5 +68,19 @@
   "reason": "The last round ruled out many caps because a fully marked cap satisfies every seam vertex by itself. With both disks partially marked, they can accept the same seam colors yet both supply the same two neighbor colors at a vertex that needs three. The existing rejected-trace test does not detect that failure.",
   "confirmed": false,
   "sandbox_runs": 123
+ },
+ {
+  "epoch": 11,
+  "action": "synth",
+  "reason": "The last near miss cannot be locked by an outer attachment alone. Vertices 1 and 2 are interior. Once the two marked faces are rainbow, choose \u03c6(1) outside {\u03c6(3),\u03c6(8)} to satisfy target 2. Target 1 already sees distinct \u03c6(0),\u03c6(3), so \u03c6(2) can supply a third color. Neither choice changes what an outer vertex sees that still needs a witness.",
+  "confirmed": false,
+  "sandbox_runs": 157
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The 25-vertex disk has a verified interior conflict, but only under a fixed trace. Its exposed boundary is a six-cycle. An exact search over attachments to that cycle can test whether the conflict can be forced without fixing any colors or changing the interior targets\u2019 neighborhoods.",
+  "confirmed": false,
+  "sandbox_runs": 166
  }
 ]

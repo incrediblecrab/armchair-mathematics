@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test the first multiplicity regime not ruled out by padding. If a sequence contains at least k−1 disjoint constant q-blocks, reserve k−1 of them. The remainder has length q+r(q−1), so the Davenport bound in C_q^(r+1), applied to (g,1), gives a zero sum of length hq with 1≤h≤r. The reserved blocks pad it to kq. This makes k−2 blocks the next case, and its minimum possible support size is r+3.",
+  "hypothesis": {
+    "idea": "At k=r and prime q, seek a threshold sequence on r+3 types with k−2 constant q-blocks concentrated at zero. Give zero multiplicity c₀=(k−2)q+q−1−e₀ and each of the r+2 nonzero types multiplicity q−1−eᵢ. The threshold condition is exactly Σeᵢ=q−3.",
+    "why": "Concentrating the full blocks loses no counterexample in this regime: move them to one type that originally had a full block. Any witness after the move can redistribute its selected full blocks back, since only the concentrated type can use a residue exceeding its original remainder, and then it consumes one block of capacity there. For full-rank nonzero types, the remaining zero-sum test has only q² residue profiles, regardless of r.",
+    "compute": "Start with q=5,7,11, k=r, 3≤r≤8, skipping parameters already proved. Generate two-dimensional kernels K in F_q^(r+2) up to coordinate permutation, prioritizing repeated or proportional coordinate forms as well as distinct directions. For each e₀ and x∈K take representatives 0≤xᵢ<q and H=Σxᵢ. Exactly the profiles with 2q−(q−1−e₀)≤H≤kq can be padded to length kq. Solve the exact covering problem: choose nonnegative deficits of sum q−3−e₀ so every such profile has some eᵢ≥q−xᵢ. For a hit, construct the type matrix with row space K⊥ and independently compute the indexed count Σₓ binom(c₀,kq−H)∏ᵢ binom(q−1−eᵢ,xᵢ), taking out-of-range binomials as zero. Report an explicit matrix and multiplicities only if that count is zero."
+  }
+}
