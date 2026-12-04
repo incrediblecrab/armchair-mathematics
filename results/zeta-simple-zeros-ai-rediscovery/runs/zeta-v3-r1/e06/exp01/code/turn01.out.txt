@@ -1,0 +1,20 @@
+Submitted.lean:104:22: error(lean.unknownIdentifier): Unknown identifier `MeasureTheory.ae_ne`
+Submitted.lean:106:44: error: Application type mismatch: The argument
+  hxb
+has type
+  x ∈ ?m.97
+but is expected to have type
+  x ≠ b
+in the application
+  lt_of_le_of_ne hx'.right hxb
+intervalIntegral.integral_congr_ae.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {f g : ℝ → E}
+  {μ : Measure ℝ} (h : ∀ᵐ (x : ℝ) ∂μ, x ∈ Ι a b → f x = g x) : ∫ (x : ℝ) in a..b, f x ∂μ = ∫ (x : ℝ) in a..b, g x ∂μ
+IntervalIntegrable.congr_ae.{u_3} {ε : Type u_3} [TopologicalSpace ε] [ENormedAddMonoid ε]
+  [TopologicalSpace.PseudoMetrizableSpace ε] {f : ℝ → ε} {a b : ℝ} {μ : Measure ℝ} {g : ℝ → ε}
+  (hf : IntervalIntegrable f μ a b) (h : f =ᵐ[μ.restrict (Ι a b)] g) : IntervalIntegrable g μ a b
+intervalIntegral.integral_add_adjacent_intervals.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {a b c : ℝ} {f : ℝ → E} {μ : Measure ℝ} (hab : IntervalIntegrable f μ a b) (hbc : IntervalIntegrable f μ b c) :
+  ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in b..c, f x ∂μ = ∫ (x : ℝ) in a..c, f x ∂μ
+Real.arctan_lt_pi_div_two (x : ℝ) : Real.arctan x < Real.pi / 2
+Real.neg_pi_div_two_lt_arctan (x : ℝ) : -(Real.pi / 2) < Real.arctan x
+[exit 1]

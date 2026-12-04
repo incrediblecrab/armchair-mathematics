@@ -1,0 +1,17 @@
+Submitted.lean:137:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:137:17: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+intervalIntegral.sum_integral_adjacent_intervals.{u_5} {E : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {f : ℝ → E} {μ : Measure ℝ} {a : ℕ → ℝ} {n : ℕ} (hint : ∀ k < n, IntervalIntegrable f μ (a k) (a (k + 1))) :
+  ∑ k ∈ Finset.range n, ∫ (x : ℝ) in a k..a (k + 1), f x ∂μ = ∫ (x : ℝ) in a 0..a n, f x ∂μ
+hasDerivAt_iff_tendsto_slope.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} :
+  HasDerivAt f f' x ↔ Filter.Tendsto (slope f x) (nhdsWithin x {x}ᶜ) (nhds f')
+Real.sign_of_pos {r : ℝ} (hr : 0 < r) : r.sign = 1
+Real.sign_of_neg {r : ℝ} (hr : r < 0) : r.sign = -1
+Set.ncard_le_ncard_of_injOn.{u_1, u_2} {α : Type u_1} {β : Type u_2} {s : Set α} {t : Set β} (f : α → β)
+  (hf : ∀ a ∈ s, f a ∈ t) (f_inj : InjOn f s) (ht : t.Finite := by toFinite_tac) : s.ncard ≤ t.ncard
+[exit 0]

@@ -1,0 +1,37 @@
+Submitted.lean:161:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:186:69: error: unsolved goals
+case pos
+M : ℕ
+w : ℕ → ℝ
+a b : ℝ
+D : Finset ℕ := Finset.Icc 1 M
+Y : ℕ → ℝ := fun r => ∑ d ∈ D, if r ∣ d then w d / ↑d else 0
+u : ℕ → ℝ := fun d => w d / ↑d
+g : ℕ → ℝ := fun d => u d * (a + b * Real.log ↑d)
+hmem : ∀ {d : ℕ}, d ∈ D ↔ 0 < d ∧ d ≤ M
+hlogsum : ∀ (k : ℕ), ∑ j ∈ k.divisors, ArithmeticFunction.vonMangoldt j = Real.log ↑k
+hlog :
+  ∀ (d r : ℕ),
+    d ∈ D →
+      r ∈ D → r ∣ d → (∑ j ∈ D, if r * j ∣ d then ArithmeticFunction.vonMangoldt j else 0) = Real.log ↑d - Real.log ↑r
+hturn :
+  ∀ (r : ℕ),
+    ∑ j ∈ D, ArithmeticFunction.vonMangoldt j * Y (r * j) =
+      ∑ d ∈ D, (∑ j ∈ D, if r * j ∣ d then ArithmeticFunction.vonMangoldt j else 0) * u d
+hw :
+  ∀ r ∈ D,
+    (∑ d ∈ D, if r ∣ d then g d else 0) =
+      (a + b * Real.log ↑r) * Y r + b * ∑ j ∈ D, ArithmeticFunction.vonMangoldt j * Y (r * j)
+hkernel : ∀ (d e : ℕ), d ∈ D → (∑ r ∈ D, if r ∣ d ∧ r ∣ e then ↑(φ r) else 0) = ↑(d.gcd e)
+K : ℕ → ℕ → ℕ → ℝ := fun r d e => (if r ∣ d ∧ r ∣ e then ↑(φ r) else 0) * (g d * g e)
+r d : ℕ
+hd : d ∈ D
+e : ℕ
+he : e ∈ D
+h₁ : r ∣ d
+h₂ : r ∣ e
+⊢ g d * g e = g e * g d ∨ r = 0
+[exit 1]

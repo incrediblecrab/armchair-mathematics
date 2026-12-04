@@ -1,0 +1,36 @@
+Submitted.lean:131:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:167:11: error(lean.unknownIdentifier): Unknown identifier `mul_le_mul_left₀`
+Submitted.lean:168:4: error: No goals to be solved
+Submitted.lean:190:55: error: unsolved goals
+M K : ℕ
+hM : 0 < M
+hK : 0 < K
+N : ℕ := (K + 1) * M
+A : Finset ℕ := Finset.Icc 1 M
+B : Finset ℕ := Finset.Icc 1 N
+P : Finset ℕ := Finset.filter Nat.Prime A
+w : ℕ → ℝ := fun n => ArithmeticFunction.vonMangoldt n
+c : ℝ := (↑K + 1) / ↑K
+hKr : 0 < ↑K
+hMr : 0 < ↑M
+hc : 0 ≤ c
+hw : ∀ (n : ℕ), 0 ≤ w n
+hfloor : ∀ n ∈ A, ↑K * ↑M * (w n / ↑n) ≤ ↑(N / n) * w n
+hcopies : ∀ n ∈ A, ↑(N / n) * w n ≤ ∑ t ∈ B, if n ∣ t then w n else 0
+hrow : ∀ t ∈ B, (∑ n ∈ A, if n ∣ t then w n else 0) ≤ Real.log ↑N
+hmain : ∑ n ∈ A, w n / ↑n ≤ c * Real.log ↑N
+hmass : ∑ p ∈ P, w p / ↑p ≤ c * Real.log ↑N
+hs : {p ∈ P | p ≤ K} ⊆ Finset.Icc 1 K
+⊢ (∑ a ∈ A, if Nat.Prime a then if a ≤ K then 1 else 0 else 0) = ∑ _p ∈ P with _p ≤ K, 1
+Submitted.lean:201:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:206:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+[exit 1]

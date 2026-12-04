@@ -1,0 +1,92 @@
+zeta_nat_eq_tsum_of_gt_one: ∀ {k : ℕ}, 1 < k → riemannZeta ↑k = ∑' (n : ℕ), 1 / ↑n ^ k
+zeta_eq_tsum_one_div_nat_cpow: ∀ {s : ℂ}, 1 < s.re → riemannZeta s = ∑' (n : ℕ), 1 / ↑n ^ s
+zeta_eq_tsum_one_div_nat_add_one_cpow: ∀ {s : ℂ}, 1 < s.re → riemannZeta s = ∑' (n : ℕ), 1 / (↑n + 1) ^ s
+Submitted.lean:114:0: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Complex.norm_cpow_eq_rpow_re_of_pos {x : ℝ} (hx : 0 < x) (y : ℂ) : ‖↑x ^ y‖ = x ^ y.re
+Complex.norm_cpow_eq_rpow_re_of_nonneg {x : ℝ} (hx : 0 ≤ x) {y : ℂ} (hy : y.re ≠ 0) : ‖↑x ^ y‖ = x ^ y.re
+Summable.tsum_eq_zero_add.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+  [T2Space G] {f : ℕ → G} (hf : Summable f) : ∑' (b : ℕ), f b = f 0 + ∑' (b : ℕ), f (b + 1)
+summable_nat_add_iff.{u_2} {G : Type u_2} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] {f : ℕ → G}
+  (k : ℕ) : (Summable fun n => f (n + k)) ↔ Summable f
+hasSum_iff_tendsto_nat_of_nonneg {f : ℕ → ℝ} (hf : ∀ (i : ℕ), 0 ≤ f i) (r : ℝ) :
+  HasSum f r ↔ Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, f i) Filter.atTop (nhds r)
+Finset.sum_range_sub'.{u_3} {G : Type u_3} [AddCommGroup G] (f : ℕ → G) (n : ℕ) :
+  ∑ i ∈ Finset.range n, (f i - f (i + 1)) = f 0 - f n
+tendsto_one_div_add_atTop_nhds_zero_nat.{u_4} {𝕜 : Type u_4} [DivisionSemiring 𝕜] [CharZero 𝕜] [TopologicalSpace 𝕜]
+  [ContinuousSMul ℚ≥0 𝕜] : Filter.Tendsto (fun n => 1 / (↑n + 1)) Filter.atTop (nhds 0)
+Submitted.lean:123:7: error(lean.unknownIdentifier): Unknown identifier `circleAverage`
+MeromorphicOn.divisor.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (f : 𝕜 → E) (U : Set 𝕜) : Function.locallyFinsuppWithin U ℤ
+Submitted.lean:125:6: error(lean.unknownIdentifier): Unknown identifier `circleAverage`
+PUnit.div_eq: ∀ (x y : PUnit.{?u.5942 + 1}), x / y = PUnit.unit
+Std.DTreeMap.Const.get_insertManyIfNewUnit_list: ∀ {α : Type ?u.7041} {cmp : α → α → Ordering}
+  {t : Std.DTreeMap α (fun x => Unit) cmp} {l : List α} {k : α} {h' : k ∈ Std.DTreeMap.Const.insertManyIfNewUnit t l},
+  Std.DTreeMap.Const.get (Std.DTreeMap.Const.insertManyIfNewUnit t l) k h' = ()
+Std.DTreeMap.Internal.Impl.Const.get_insertManyIfNewUnit!_list: ∀ {α : Type ?u.8184} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} {l : List α} {k : α}
+  {h' : Std.DTreeMap.Internal.Impl.contains k ↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l) = true},
+  Std.DTreeMap.Internal.Impl.Const.get (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit! t l)) k h' = ()
+Std.DHashMap.Internal.Raw₀.Const.get!_insertManyIfNewUnit_emptyWithCapacity_list: ∀ {α : Type ?u.20780} [inst : BEq α]
+  [inst_1 : Hashable α] {l : List α} {k : α},
+  Std.DHashMap.Internal.Raw₀.Const.get!
+      (↑(Std.DHashMap.Internal.Raw₀.Const.insertManyIfNewUnit Std.DHashMap.Internal.Raw₀.emptyWithCapacity l)) k =
+    ()
+PUnit.sup_eq: ∀ (a b : PUnit.{?u.21421 + 1}), max a b = PUnit.unit
+Std.ExtDHashMap.Const.get!_insertManyIfNewUnit_list: ∀ {α : Type ?u.31065} {x : BEq α} {x_1 : Hashable α}
+  {m : Std.ExtDHashMap α fun x => Unit} [inst : EquivBEq α] [inst_1 : LawfulHashable α] {l : List α} {k : α},
+  Std.ExtDHashMap.Const.get! (Std.ExtDHashMap.Const.insertManyIfNewUnit m l) k = ()
+Std.DTreeMap.Internal.Impl.Const.getD_insertManyIfNewUnit_list: ∀ {α : Type ?u.33367} {instOrd : Ord α}
+  {t : Std.DTreeMap.Internal.Impl α fun x => Unit} (h : t.WF) {l : List α} {k : α} {fallback : Unit},
+  Std.DTreeMap.Internal.Impl.Const.getD (↑(Std.DTreeMap.Internal.Impl.Const.insertManyIfNewUnit t l ⋯)) k fallback = ()
+CategoryTheory.CostructuredArrow.preEquivalence.functor_obj_right_as: ∀ {C : Type ?u.35656}
+  [inst : CategoryTheory.Category.{?u.35659, ?u.35656} C] {D : Type ?u.35655}
+  [inst_1 : CategoryTheory.Category.{?u.35658, ?u.35655} D] {E : Type ?u.35654}
+  [inst_2 : CategoryTheory.Category.{?u.35657, ?u.35654} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow (CategoryTheory.CostructuredArrow.pre F G e) f),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.functor F f).obj g).right.as = PUnit.unit
+CategoryTheory.Bicategory.RightLift.ofIdComp_right_as: ∀ {B : Type ?u.49277} [inst : CategoryTheory.Bicategory B]
+  {a b c : B} {f : b ⟶ a} {g : c ⟶ a}
+  (t :
+    CategoryTheory.Bicategory.RightLift f (CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id c) g)),
+  t.ofIdComp.right.as = PUnit.unit
+Std.DTreeMap.Const.getD_unitOfList: ∀ {α : Type ?u.62825} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Const.getD (Std.DTreeMap.Const.unitOfList l cmp) k fallback = ()
+Std.ExtTreeMap.getElem_unitOfList: ∀ {α : Type ?u.62885} {cmp : α → α → Ordering} [inst : Std.TransCmp cmp] {l : List α}
+  {k : α} {h : k ∈ Std.ExtTreeMap.unitOfList l cmp}, (Std.ExtTreeMap.unitOfList l cmp)[k] = ()
+Std.DTreeMap.Raw.Const.getD_unitOfList: ∀ {α : Type ?u.65713} {cmp : α → α → Ordering} {l : List α} {k : α}
+  {fallback : Unit}, Std.DTreeMap.Raw.Const.getD (Std.DTreeMap.Raw.Const.unitOfList l cmp) k fallback = ()
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.70683}
+  [inst : CategoryTheory.Category.{?u.70685, ?u.70683} T] {D : Type ?u.70682}
+  [inst_1 : CategoryTheory.Category.{?u.70684, ?u.70682} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow Y ((CategoryTheory.Under.forget X).comp F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.inverse F Y X).obj Y_1).left.as = PUnit.unit
+PUnit.neg_eq: ∀ (x : PUnit.{?u.71163 + 1}), -x = PUnit.unit
+PUnit.vadd_eq: ∀ {R : Type ?u.71773} (y : PUnit.{?u.71772 + 1}) (r : R), r +ᵥ y = PUnit.unit
+Equiv.equivPUnit_apply: ∀ (α : Sort ?u.72399) [inst : Unique α] (a : α), (Equiv.equivPUnit α) a = PUnit.unit
+Std.HashMap.Raw.getElem!_unitOfList: ∀ {α : Type ?u.81438} [inst : BEq α] [inst_1 : Hashable α] {l : List α} {k : α},
+  (Std.HashMap.Raw.unitOfList l)[k]! = ()
+CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse_obj_left_as: ∀ {T : Type ?u.81757}
+  [inst : CategoryTheory.Category.{?u.81758, ?u.81757} T] (X : T × T)
+  (Y : CategoryTheory.StructuredArrow X.2 (CategoryTheory.Under.forget X.1)),
+  ((CategoryTheory.StructuredArrow.ofDiagEquivalence.inverse X).obj Y).left.as = PUnit.unit
+CategoryTheory.CostructuredArrow.preEquivalence.inverse_obj_left_right_as: ∀ {C : Type ?u.84298}
+  [inst : CategoryTheory.Category.{?u.84301, ?u.84298} C] {D : Type ?u.84297}
+  [inst_1 : CategoryTheory.Category.{?u.84300, ?u.84297} D] {E : Type ?u.84296}
+  [inst_2 : CategoryTheory.Category.{?u.84299, ?u.84296} E] (F : CategoryTheory.Functor C D)
+  {G : CategoryTheory.Functor D E} {e : E} (f : CategoryTheory.CostructuredArrow G e)
+  (g : CategoryTheory.CostructuredArrow F f.left),
+  ((CategoryTheory.CostructuredArrow.preEquivalence.inverse F f).obj g).left.right.as = PUnit.unit
+CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.functor_obj_left_as: ∀ {T : Type ?u.85320}
+  [inst : CategoryTheory.Category.{?u.85322, ?u.85320} T] {D : Type ?u.85319}
+  [inst_1 : CategoryTheory.Category.{?u.85321, ?u.85319} D] (F : CategoryTheory.Functor D T) (Y : T) (X : D)
+  (Y_1 : CategoryTheory.StructuredArrow X (CategoryTheory.StructuredArrow.proj Y F)),
+  ((CategoryTheory.StructuredArrow.ofStructuredArrowProjEquivalence.functor F Y X).obj Y_1).left.as = PUnit.unit
+maximum number of search results reached
+Submitted.lean:126:6: error(lean.unknownIdentifier): Unknown identifier `circleAverage`
+PUnit.le: ∀ (a b : PUnit.{?u.18570 + 1}), a ≤ b
+[exit 1]

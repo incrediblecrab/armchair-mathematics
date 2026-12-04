@@ -1,0 +1,5 @@
+REPORT: No explicit \(\kappa>0\) was proved. The strongest compiled `answer` remains \(\kappa=0\).
+
+Three `sorry`-free lemmas compiled. `interval_divisor_square_error` bounds the error in replacing an interval sum of \((\sum_{d\mid n}w_d)^2\) by its lcm main term by \((\sum_d |w_d|)^2\), uniformly in both endpoints. `selberg_squarefree_divisor_mass_le` gives \(d\sum_{n\in S,\,d\mid n}1/\varphi(n)\le\sum_{n\in S}1/\varphi(n)\) for finite divisor-closed squarefree \(S\). This bounds the normalized Selberg weights by \(1\) in absolute value, so weights supported on \(1,\ldots,M\) give interval error at most \(M^2\). `logarithmic_mollifier_lcm_diagonal` expresses the lcm form for \(w_d(a+b\log d)\) exactly as a totient-weighted sum of squares.
+
+The next step is to bound the von Mangoldt sums in that last identity for the chosen weights, then control the dual sum, cross term, and remainder in the mollified \(\zeta+c\zeta'\) second moment. The finite diagonal alone gives no saving of the required form \(2C_G-E/\pi\le(1-\kappa)N(T)+o(N(T))\) for any explicit \(\kappa>0\) at all sufficiently large heights.

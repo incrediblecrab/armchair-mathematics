@@ -1,0 +1,134 @@
+Submitted.lean:118:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:118:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:118:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:118:22: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:118:32: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:118:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:152:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:152:41: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+differentiableAt_riemannZeta: ∀ {s : ℂ}, s ≠ 1 → DifferentiableAt ℂ riemannZeta s
+DifferentiableOn.analyticOnNhd.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] {s : Set ℂ}
+  {f : ℂ → E} (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : AnalyticOnNhd ℂ f s
+Function.FactorizedRational.meromorphicOrderAt_eq: ∀ {𝕜 : Type ?u.21118} [inst : NontriviallyNormedField 𝕜] {z : 𝕜}
+  (d : 𝕜 → ℤ), Function.HasFiniteSupport d → meromorphicOrderAt (∏ᶠ (u : 𝕜), (fun x => x - u) ^ d u) z = ↑(d z)
+meromorphicOrderAt_comp_add_const_eq_meromorphicOrderAt: ∀ {𝕜 : Type ?u.156121} [inst : NontriviallyNormedField 𝕜]
+  {E : Type ?u.156120} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x c : 𝕜} {f : 𝕜 → E},
+  meromorphicOrderAt (f ∘ fun x => x + c) x = meromorphicOrderAt f (x + c)
+meromorphicOrderAt_comp_of_deriv_ne_zero: ∀ {𝕜 : Type ?u.186725} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.186724}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : 𝕜} {f : 𝕜 → E} {g : 𝕜 → 𝕜},
+  AnalyticAt 𝕜 g x →
+    deriv g x ≠ 0 → ∀ [CompleteSpace 𝕜] [CharZero 𝕜], meromorphicOrderAt (f ∘ g) x = meromorphicOrderAt f (g x)
+meromorphicOrderAt_mul_of_ne_zero: ∀ {𝕜 : Type ?u.190340} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {g f : 𝕜 → 𝕜},
+  AnalyticAt 𝕜 g x → g x ≠ 0 → meromorphicOrderAt (g * f) x = meromorphicOrderAt f x
+MeromorphicOn.meromorphicOrderAt_eq_top_of_isPreconnected: ∀ {𝕜 : Type ?u.218561} [inst : NontriviallyNormedField 𝕜]
+  {E : Type ?u.218560} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜} {U : Set 𝕜},
+  MeromorphicOn f U →
+    ∀ {y : 𝕜}, IsPreconnected U → x ∈ U → y ∈ U → meromorphicOrderAt f x = ⊤ → meromorphicOrderAt f y = ⊤
+meromorphicOrderAt_const_smul_eq_meromorphicOrderAt: ∀ {𝕜 : Type ?u.270722} [inst : NontriviallyNormedField 𝕜]
+  {E : Type ?u.270721} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : 𝕜} {f : 𝕜 → E} {s : 𝕜},
+  s ≠ 0 → meromorphicOrderAt (s • f) x = meromorphicOrderAt f x
+meromorphicOrderAt_fun_comp_add_const_eq_meromorphicOrderAt: ∀ {𝕜 : Type ?u.285031} [inst : NontriviallyNormedField 𝕜]
+  {E : Type ?u.285030} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x c : 𝕜} {f : 𝕜 → E},
+  meromorphicOrderAt (fun x => f (x + c)) x = meromorphicOrderAt f (x + c)
+meromorphicOrderAt_deriv_eq_sub_one: ∀ {𝕜 : Type ?u.307487} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.307486}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [CompleteSpace E] {f : 𝕜 → E} {x : 𝕜} {n : ℤ},
+  ↑n ≠ 0 → meromorphicOrderAt f x = ↑n → meromorphicOrderAt (deriv f) x = ↑(n - 1)
+meromorphicOrderAt_of_not_meromorphicAt: ∀ {𝕜 : Type ?u.494783} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.494782}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜},
+  ¬MeromorphicAt f x → meromorphicOrderAt f x = 0
+meromorphicOrderAt_const_ofNat: ∀ {𝕜 : Type ?u.516913} [inst : NontriviallyNormedField 𝕜] {𝕜' : Type ?u.516912}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] (z₀ : 𝕜) (n : ℕ) [inst_3 : Decidable (↑n = 0)],
+  meromorphicOrderAt (OfNat.ofNat n) z₀ = if ↑n = 0 then ⊤ else 0
+PeriodPair.order_weierstrassP: ∀ (L : PeriodPair), ∀ l₀ ∈ L.lattice, meromorphicOrderAt L.weierstrassP l₀ = -2
+meromorphicOrderAt_fun_const_smul_eq_meromorphicOrderAt: ∀ {𝕜 : Type ?u.571258} [inst : NontriviallyNormedField 𝕜]
+  {E : Type ?u.571257} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : 𝕜} {f : 𝕜 → E} {s : 𝕜},
+  s ≠ 0 → meromorphicOrderAt (fun i => s • f i) x = meromorphicOrderAt f x
+MeromorphicAt.meromorphicOrderAt_comp: ∀ {𝕜 : Type ?u.696312} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.696311}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {x : 𝕜} {f : 𝕜 → E} {g : 𝕜 → 𝕜},
+  MeromorphicAt f (g x) →
+    AnalyticAt 𝕜 g x →
+      ¬EventuallyConst g (𝓝 x) →
+        meromorphicOrderAt (f ∘ g) x =
+          meromorphicOrderAt f (g x) * ENat.map Nat.cast (analyticOrderAt (fun x_1 => g x_1 - g x) x)
+meromorphicOrderAt_mul: ∀ {𝕜 : Type ?u.738519} [inst : NontriviallyNormedField 𝕜] {𝕜' : Type ?u.738518}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {x : 𝕜} {f g : 𝕜 → 𝕜'},
+  MeromorphicAt f x → MeromorphicAt g x → meromorphicOrderAt (f * g) x = meromorphicOrderAt f x + meromorphicOrderAt g x
+meromorphicOrderAt_add_eq_right_of_lt: ∀ {𝕜 : Type ?u.753350} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.753349}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f₁ f₂ : 𝕜 → E} {x : 𝕜},
+  MeromorphicAt f₁ x →
+    meromorphicOrderAt f₂ x < meromorphicOrderAt f₁ x → meromorphicOrderAt (f₁ + f₂) x = meromorphicOrderAt f₂ x
+meromorphicOrderAt_congr: ∀ {𝕜 : Type ?u.814383} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.814382}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f₁ f₂ : 𝕜 → E} {x : 𝕜},
+  f₁ =ᶠ[𝓝[≠] x] f₂ → meromorphicOrderAt f₁ x = meromorphicOrderAt f₂ x
+meromorphicOrderAt_add_of_top_left: ∀ {𝕜 : Type ?u.824237} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.824236}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f₁ f₂ : 𝕜 → E} {x : 𝕜},
+  meromorphicOrderAt f₁ x = ⊤ → meromorphicOrderAt (f₁ + f₂) x = meromorphicOrderAt f₂ x
+fun_meromorphicOrderAt_mul: ∀ {𝕜 : Type ?u.839478} [inst : NontriviallyNormedField 𝕜] {𝕜' : Type ?u.839477}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {x : 𝕜} {f g : 𝕜 → 𝕜'},
+  MeromorphicAt f x →
+    MeromorphicAt g x → meromorphicOrderAt (fun i => f i * g i) x = meromorphicOrderAt f x + meromorphicOrderAt g x
+meromorphicOrderAt.eq_1: ∀ {𝕜 : Type ?u.864815} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.864814}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] (f : 𝕜 → E) (x : 𝕜),
+  meromorphicOrderAt f x =
+    if hf : MeromorphicAt f x then
+      ENat.map (fun x => ↑x) (analyticOrderAt (fun z => (z - x) ^ Exists.choose hf • f z) x) - ↑(Exists.choose hf)
+    else 0
+meromorphicOrderAt_add_of_ne: ∀ {𝕜 : Type ?u.890390} [inst : NontriviallyNormedField 𝕜] {E : Type ?u.890389}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f₁ f₂ : 𝕜 → E} {x : 𝕜},
+  MeromorphicAt f₁ x →
+    MeromorphicAt f₂ x →
+      meromorphicOrderAt f₁ x ≠ meromorphicOrderAt f₂ x →
+        meromorphicOrderAt (f₁ + f₂) x = min (meromorphicOrderAt f₁ x) (meromorphicOrderAt f₂ x)
+maximum number of search results reached
+Real.circleAverage_mono: ∀ {c : ℂ} {R : ℝ} {f₁ f₂ : ℂ → ℝ},
+  CircleIntegrable f₁ c R →
+    CircleIntegrable f₂ c R →
+      (∀ x ∈ Metric.sphere c |R|, f₁ x ≤ f₂ x) → Real.circleAverage f₁ c R ≤ Real.circleAverage f₂ c R
+PUnit.le: ∀ (a b : PUnit.{?u.55722 + 1}), a ≤ b
+Real.circleAverage_mono: ∀ {c : ℂ} {R : ℝ} {f₁ f₂ : ℂ → ℝ},
+  CircleIntegrable f₁ c R →
+    CircleIntegrable f₂ c R →
+      (∀ x ∈ Metric.sphere c |R|, f₁ x ≤ f₂ x) → Real.circleAverage f₁ c R ≤ Real.circleAverage f₂ c R
+PUnit.le: ∀ (a b : PUnit.{?u.39210 + 1}), a ≤ b
+Real.circleAverage_mono_on_of_le_circle: ∀ {c : ℂ} {R : ℝ} {f : ℂ → ℝ} {a : ℝ},
+  CircleIntegrable f c R → (∀ x ∈ Metric.sphere c |R|, f x ≤ a) → Real.circleAverage f c R ≤ a
+MeromorphicOn.circleIntegrable_log_norm: ∀ {E : Type ?u.107} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {c : ℂ} {R : ℝ} {f : ℂ → E}, MeromorphicOn f (Metric.sphere c |R|) → CircleIntegrable (fun x => Real.log ‖f x‖) c R
+circleIntegrable_log_norm_sub_const: ∀ {c a : ℂ} (r : ℝ), CircleIntegrable (fun x => Real.log ‖x - a‖) c r
+MeromorphicOn.circleIntegrable_log_norm_of_nonneg: ∀ {E : Type ?u.185} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {c : ℂ} {R : ℝ} {f : ℂ → E},
+  MeromorphicOn f (Metric.sphere c R) → 0 ≤ R → CircleIntegrable (fun x => Real.log ‖f x‖) c R
+ValueDistribution.circleIntegrable_log_meromorphicTrailingCoeffAt: ∀ {f : ℂ → ℂ},
+  CircleIntegrable (fun a => Real.log ‖meromorphicTrailingCoeffAt (fun x => f x - a) 0‖) 0 1
+Submitted.lean:170:28: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:171:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+finsum_eq_sum_of_support_subset.{u_1, u_5} {α : Type u_1} {M : Type u_5} [AddCommMonoid M] (f : α → M) {s : Finset α}
+  (h : Function.support f ⊆ ↑s) : ∑ᶠ (i : α), f i = ∑ i ∈ s, f i
+Finset.sum_le_sum_of_subset_of_nonneg.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N]
+  {f : ι → N} {s t : Finset ι} [AddLeftMono N] (h : s ⊆ t) (hf : ∀ i ∈ t, i ∉ s → 0 ≤ f i) : ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+[exit 1]

@@ -1,0 +1,23 @@
+Submitted.lean:222:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ Finset.range ?L, ∑ j ∈ Finset.range ?L, A i j
+in the target expression
+  ∑ x, ∑ i ∈ Finset.range L, A (↑x) i =
+    ↑L * ↑(Fintype.card ι) ^ 2 +
+      2 * ∑ d ∈ Finset.range L, (↑L - (↑d + 1)) * normSq (∑ i, ordinatePhase ((↑d + 1) * τ) (g i))
+
+ι : Type u_1
+inst✝ : Fintype ι
+g : ι → ℝ
+L : ℕ
+τ : ℝ
+H : ℝ → ℝ := fun u => normSq (∑ i, ordinatePhase (u * τ) (g i))
+hneg : ∀ (u : ℝ), H (-u) = H u
+A : ℕ → ℕ → ℝ := fun r s => H (↑r - ↑s)
+hs : ∀ (r s : ℕ), A r s = A s r
+ht : ∀ (r s : ℕ), A (r + 1) (s + 1) = A r s
+h00 : A 0 0 = ↑(Fintype.card ι) ^ 2
+hc : ∀ (d : ℕ), A (d + 1) 0 = H (↑d + 1)
+⊢ ∑ x, ∑ i ∈ Finset.range L, A (↑x) i =
+    ↑L * ↑(Fintype.card ι) ^ 2 +
+      2 * ∑ d ∈ Finset.range L, (↑L - (↑d + 1)) * normSq (∑ i, ordinatePhase ((↑d + 1) * τ) (g i))
+[exit 1]
