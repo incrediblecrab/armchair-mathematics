@@ -1,0 +1,113 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] abel_nf
+Submitted.lean:391:40: error: unsolved goals
+case e'_8
+q u a : ℝ → X
+K B : ℝ → ℝ
+t T : ℝ
+ht : 0 ≤ t
+htT : t ≤ T
+cq : ContinuousOn q (Icc 0 t)
+cu : ContinuousOn u (Icc 0 t)
+dq : ∀ s ∈ Ioo 0 t, HasDerivAt q (u s) s
+du : ∀ s ∈ Ioo 0 t, HasDerivAt u (a s) s
+cB : ContinuousOn B (Icc 0 t)
+dB : ∀ s ∈ Ioo 0 t, HasDerivAt B ((T - s) * K s) s
+hK : ∀ s ∈ Ioo 0 t, 0 ≤ K s
+hpressure : ∀ c ∈ Icc 0 t, ∀ s ∈ Ioo 0 c, ⟪q c, a s⟫ ≤ ‖q c‖ * K s * ‖q s‖
+W : ℝ → ℝ := fun s => Real.exp (B s - B 0)
+wp : ∀ (s : ℝ), 0 < W s
+w0 : W 0 = 1
+cw : ContinuousOn W (Icc 0 t)
+dw : ∀ s ∈ Ioo 0 t, HasDerivAt W (W s * ((T - s) * K s)) s
+c : ℝ
+hc : c ∈ Icc 0 t
+hmax : IsMaxOn ((fun x => ‖q x‖) / W) (Icc 0 t) c
+M : ℝ := ‖q c‖ / W c
+C : ℝ := ‖q 0‖ + t * ‖u 0‖
+hC : 0 ≤ C
+hq : ∀ s ∈ Icc 0 t, ‖q s‖ ≤ M * W s
+hqc : ‖q c‖ = M * W c
+hc0 : ¬c = 0
+hn : ¬‖q c‖ = 0
+hcp : 0 < c
+hnp : 0 < ‖q c‖
+hsub : Icc 0 c ⊆ Icc 0 t
+hinside : ∀ {s : ℝ}, s ∈ Ioo 0 c → s ∈ Ioo 0 t
+z : ℝ → X := fun s => q s + (c - s) • u s
+cz : ContinuousOn z (Icc 0 c)
+s : ℝ
+hs : s ∈ Ioo 0 c
+⊢ (fun s => q s + (c + -1 • s) • u s) = q + ((fun x => c) + -1 • id) • u
+Submitted.lean:402:4: error: Type mismatch: After simplification, term
+  HasDerivAt.sub (HasFDerivAt.comp_hasDerivAt s (ContinuousLinearMap.hasFDerivAt L) (dz s hs))
+    (HasDerivAt.const_mul (‖q c‖ * M) (dw s (hinside hs)))
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun x => L (z x)) - fun y => ‖q c‖ * M * W y) ((c - s) * L (a s) - ‖q c‖ * M * (W s * ((T - s) * K s))) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun s => L (z s) - ‖q c‖ * M * W s)
+    ((c - s) * L (a s) - ‖q c‖ * M * (W s * ((T - s) * K s))) s
+Submitted.lean:437:13: error: Type mismatch
+  add_le_add_left (mul_le_mul_of_nonneg_right hc.right (norm_nonneg ?m.1949)) ?m.1950
+has type
+  c * ‖?m.1949‖ + ?m.1950 ≤ t * ‖?m.1949‖ + ?m.1950
+but is expected to have type
+  ‖q 0‖ + c * ‖u 0‖ ≤ C
+[exit 1]

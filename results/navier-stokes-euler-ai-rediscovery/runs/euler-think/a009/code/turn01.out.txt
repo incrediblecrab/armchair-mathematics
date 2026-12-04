@@ -1,0 +1,136 @@
+Submitted.lean:108:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:109:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:109:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:266:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:266:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:291:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:291:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:304:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:304:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:401:4: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+Submitted.lean:431:68: error(lean.invalidField): Invalid field `exp`: The environment does not contain `Function.exp`, so it is not possible to project the field `exp` from an expression
+  ContinuousOn.mul continuousOn_const (ContinuousOn.log cS fun t ht => LT.lt.ne' (sPos t ht))
+of type
+  ∀ x ∈ Icc 0 T, ContinuousWithinAt ((fun x => ?m.1482) * fun x => Real.log (S x)) (Icc 0 T) x
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Submitted.lean:449:56: error: unsolved goals
+case e'_9
+u₀ : X → X
+v : X → ℝ → X
+p : X → ℝ → ℝ
+hs : EulerGlobalSol u₀ v p
+x : ℝ → X
+T a : ℝ
+hT : 0 < T
+ha : 0 < a
+cx : ContinuousOn x (Icc 0 T)
+hx : ∀ t ∈ Ioo 0 T, HasDerivAt x (v (x t) t) t
+hp : ∀ t ∈ Ioo 0 T, axial (x t) (-gradient (fun x => p x t) (x t)) = 0
+hG : axial (x 0) (u₀ (x 0)) ≠ 0
+deadline :
+  (x 0).ofLp 0 ^ 2 + (x 0).ofLp 1 ^ 2 + a * T * ((x 0).ofLp 0 * (u₀ (x 0)).ofLp 0 + (x 0).ofLp 1 * (u₀ (x 0)).ofLp 1) ≤
+    0
+w : ℝ → X := fun t => v (x t) t
+g : ℝ → X := fun t => gradient (fun x => p x t) (x t)
+S : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 ^ 2 + (x t).ofLp 1 ^ 2
+D : ℝ → (fun x => ℝ) 0 := fun t => (x t).ofLp 0 * (w t).ofLp 0 + (x t).ofLp 1 * (w t).ofLp 1
+A : ℝ → (fun x => ℝ) 0 :=
+  fun t => (w t).ofLp 0 ^ 2 + (w t).ofLp 1 ^ 2 - ((x t).ofLp 0 * (g t).ofLp 0 + (x t).ofLp 1 * (g t).ofLp 1)
+moment : ∀ t ∈ Icc 0 T, axial (x t) (w t) = axial (x 0) (u₀ (x 0))
+sPos : ∀ t ∈ Icc 0 T, 0 < S t
+cw : ContinuousOn w (Icc 0 T)
+cc : ∀ {q : ℝ → X}, ContinuousOn q (Icc 0 T) → ∀ (i : Fin 3), ContinuousOn (fun t => (q t).ofLp i) (Icc 0 T)
+cS : ContinuousOn S (Icc 0 T)
+cD : ContinuousOn D (Icc 0 T)
+hd : S 0 + a * T * D 0 ≤ 0
+d0 : D 0 < 0
+K : Set ↑(Icc 0 T) := {s | ↑s = T ∨ 0 ≤ D ↑s}
+cDr : Continuous fun s => D ↑s
+hK : IsClosed K
+hnK : K.Nonempty
+b : ↑(Icc 0 T)
+hb : b ∈ K
+hmin : IsMinOn Subtype.val K b
+bcase : ↑b = T ∨ 0 ≤ D ↑b
+bpos : 0 < ↑b
+inward : ∀ {t : ℝ}, t ∈ Ioo 0 ↑b → D t < 0
+M : ℝ → ℝ := fun t => Real.exp ((a / 2 - 1) * Real.log (S t))
+F : ℝ → ℝ := fun t => M t * (S t + a * (T - t) * D t)
+L : ℝ → ℝ := fun t => (a - 2) * D t ^ 2 + S t * A t
+cM : ContinuousOn M (Icc 0 T)
+cF : ContinuousOn F (Icc 0 T)
+F0 : F 0 ≤ 0
+Fb : 0 < F ↑b
+coord : ∀ {q : ℝ → X} {z : X} {t : ℝ}, HasDerivAt q z t → ∀ (i : Fin 3), HasDerivAt (fun s => (q s).ofLp i) (z.ofLp i) t
+t : ℝ
+ht : t ∈ Ioo 0 ↑b
+hti : t ∈ Ioo 0 T
+sp : 0 < S t
+h₁ : HasDerivAt x (w t) t
+h₂ : HasDerivAt w (-g t) t
+ds : HasDerivAt S (2 * D t) t
+dd : HasDerivAt D (A t) t
+dm :
+  HasDerivAt (fun x => Real.exp ((a / 2 - 1) * Real.log (S x)))
+    (Real.exp ((a / 2 - 1) * Real.log (S t)) * ((a / 2 - 1) * (2 * D t / S t))) t
+dt : HasDerivAt ((fun x => T) - id) (0 - 1) t
+⊢ -(a * T * D t ^ 2 * 2) + a * T * S t * A t + a * t * D t ^ 2 * 2 - a * t * S t * A t + a ^ 2 * T * D t ^ 2 -
+      a ^ 2 * t * D t ^ 2 =
+    -(a * D t * S t) + a * D t * (S + (fun y => a * ((fun x => T) - id) y) * D) t +
+          a * S t * A t * ((fun x => T) - id) t +
+        D t * S t * 2 -
+      D t * (S + (fun y => a * ((fun x => T) - id) y) * D) t * 2
+[exit 1]

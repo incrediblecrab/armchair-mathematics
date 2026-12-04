@@ -1,0 +1,163 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:220:41: error: A placeholder `_` cannot be used where a function is expected
+Submitted.lean:221:42: error: A placeholder `_` cannot be used where a function is expected
+Submitted.lean:222:44: error: A placeholder `_` cannot be used where a function is expected
+hasFDerivAt_integral_of_dominated_of_fderiv_le.{u_1, u_2, u_3, u_4} {α : Type u_1} [MeasurableSpace α] {μ : Measure α}
+  {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] {H : Type u_4}
+  [NormedAddCommGroup H] [NormedSpace 𝕜 H] {F : H → α → E} {x₀ : H} {bound : α → ℝ} {s : Set H} {F' : H → α → H →L[𝕜] E}
+  (hs : s ∈ nhds x₀) (hF_meas : ∀ᶠ (x : H) in nhds x₀, AEStronglyMeasurable (F x) μ) (hF_int : Integrable (F x₀) μ)
+  (hF'_meas : AEStronglyMeasurable (F' x₀) μ) (h_bound : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, ‖F' x a‖ ≤ bound a)
+  (bound_integrable : Integrable bound μ) (h_diff : ∀ᵐ (a : α) ∂μ, ∀ x ∈ s, HasFDerivAt (fun x => F x a) (F' x a) x) :
+  HasFDerivAt (fun x => ∫ (a : α), F x a ∂μ) (∫ (a : α), F' x₀ a ∂μ) x₀
+hasFDerivAt_integral_of_dominated_loc_of_lip.{u_1, u_2, u_3, u_4} {α : Type u_1} [MeasurableSpace α] {μ : Measure α}
+  {𝕜 : Type u_2} [RCLike 𝕜] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] {H : Type u_4}
+  [NormedAddCommGroup H] [NormedSpace 𝕜 H] {F : H → α → E} {x₀ : H} {bound : α → ℝ} {s : Set H} {F' : α → H →L[𝕜] E}
+  (hs : s ∈ nhds x₀) (hF_meas : ∀ᶠ (x : H) in nhds x₀, AEStronglyMeasurable (F x) μ) (hF_int : Integrable (F x₀) μ)
+  (hF'_meas : AEStronglyMeasurable F' μ)
+  (h_lip : ∀ᵐ (a : α) ∂μ, LipschitzOnWith (Real.nnabs (bound a)) (fun x => F x a) s)
+  (bound_integrable : Integrable bound μ) (h_diff : ∀ᵐ (a : α) ∂μ, HasFDerivAt (fun x => F x a) (F' a) x₀) :
+  Integrable F' μ ∧ HasFDerivAt (fun x => ∫ (a : α), F x a ∂μ) (∫ (a : α), F' a ∂μ) x₀
+intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le.{u_1, u_2, u_3} {𝕜 : Type u_1} [RCLike 𝕜]
+  {μ : Measure ℝ} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [NormedAddCommGroup H] [NormedSpace 𝕜 H] {s : Set H} {a b : ℝ} {bound : ℝ → ℝ} {F : H → ℝ → E}
+  {F' : H → ℝ → H →L[𝕜] E} {x₀ : H} (hs : s ∈ nhds x₀)
+  (hF_meas : ∀ᶠ (x : H) in nhds x₀, AEStronglyMeasurable (F x) (μ.restrict (Ι a b)))
+  (hF_int : IntervalIntegrable (F x₀) μ a b) (hF'_meas : AEStronglyMeasurable (F' x₀) (μ.restrict (Ι a b)))
+  (h_bound : ∀ᵐ (t : ℝ) ∂μ, t ∈ Ι a b → ∀ x ∈ s, ‖F' x t‖ ≤ bound t) (bound_integrable : IntervalIntegrable bound μ a b)
+  (h_diff : ∀ᵐ (t : ℝ) ∂μ, t ∈ Ι a b → ∀ x ∈ s, HasFDerivAt (fun x => F x t) (F' x t) x) :
+  HasFDerivAt (fun x => ∫ (t : ℝ) in a..b, F x t ∂μ) (∫ (t : ℝ) in a..b, F' x₀ t ∂μ) x₀
+Submitted.lean:226:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.hasFDerivAt_integral_of_contDiff`
+Submitted.lean:227:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.contDiff_parametric_intervalIntegral_of_contDiff`
+Submitted.lean:228:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_comp_commCLM`
+ContinuousLinearMap.intervalIntegral_comp_comm.{u_2, u_5, u_6} {𝕜 : Type u_2} {E : Type u_5} {F : Type u_6}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ} {μ : Measure ℝ} {f : ℝ → E} [RCLike 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace ℝ F] [CompleteSpace F] [CompleteSpace E] (L : E →L[𝕜] F)
+  (hf : IntervalIntegrable f μ a b) : ∫ (x : ℝ) in a..b, L (f x) ∂μ = L (∫ (x : ℝ) in a..b, f x ∂μ)
+ContinuousLinearMap.integral_comp_comm.{u_1, u_3, u_5, u_6} {X : Type u_1} {E : Type u_3} {Fₗ : Type u_5}
+  [MeasurableSpace X] {μ : Measure X} {𝕜 : Type u_6} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup Fₗ] [NormedSpace 𝕜 Fₗ] [NormedSpace ℝ Fₗ] [CompleteSpace Fₗ] [NormedSpace ℝ E] [CompleteSpace E]
+  (L : E →L[𝕜] Fₗ) {φ : X → E} (φ_int : Integrable φ μ) : ∫ (x : X), L (φ x) ∂μ = L (∫ (x : X), φ x ∂μ)
+Submitted.lean:231:7: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_apply`
+intervalIntegral.integral_eq_sub_of_hasDerivAt.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] {f f' : ℝ → E} (hderiv : ∀ x ∈ [[a, b]], HasDerivAt f (f' x) x)
+  (hint : IntervalIntegrable f' volume a b) : ∫ (y : ℝ) in a..b, f' y = f b - f a
+intervalIntegral.integral_deriv_eq_sub.{u_3} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b : ℝ}
+  [CompleteSpace E] {f : ℝ → E} (hderiv : ∀ x ∈ [[a, b]], DifferentiableAt ℝ f x)
+  (hint : IntervalIntegrable (deriv f) volume a b) : ∫ (y : ℝ) in a..b, deriv f y = f b - f a
+hasGradientAt_iff_hasFDerivAt.{u_1, u_2} {𝕜 : Type u_1} {F : Type u_2} [RCLike 𝕜] [NormedAddCommGroup F]
+  [InnerProductSpace 𝕜 F] [CompleteSpace F] {f : F → 𝕜} {f' x : F} :
+  HasGradientAt f f' x ↔ HasFDerivAt f ((toDual 𝕜 F) f') x
+Submitted.lean:235:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.toDual_apply`
+HasFDerivAt.comp_hasDerivAt.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {E : Type w} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {l : F → E}
+  {l' : F →L[𝕜] E} (hl : HasFDerivAt l l' (f x)) (hf : HasDerivAt f f' x) : HasDerivAt (l ∘ f) (l' f') x
+HasDerivAt.inner.{u_1, u_2} (𝕜 : Type u_1) {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  [NormedSpace ℝ E] {f g : ℝ → E} {f' g' : E} {x : ℝ} :
+  HasDerivAt f f' x → HasDerivAt g g' x → HasDerivAt (fun t => ⟪f t, g t⟫_𝕜) (⟪f x, g'⟫_𝕜 + ⟪f', g x⟫_𝕜) x
+HasDerivAt.smul_const.{u, v, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {x : 𝕜} {𝕜' : Type u_2} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F]
+  [IsScalarTower 𝕜 𝕜' F] {c : 𝕜 → 𝕜'} {c' : 𝕜'} (hc : HasDerivAt c c' x) (f : F) :
+  HasDerivAt (fun y => c y • f) (c' • f) x
+HasDerivAt.const_smul.{u, v, u_2} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} {R : Type u_2} [Monoid R] [DistribMulAction R F] [SMulCommClass 𝕜 R F]
+  [ContinuousConstSMul R F] (c : R) (hf : HasDerivAt f f' x) : HasDerivAt (c • f) (c • f') x
+IsCompact.exists_bound_of_continuousOn.{u_1, u_2} {α : Type u_1} {E : Type u_2} [SeminormedAddGroup E]
+  [TopologicalSpace α] {s : Set α} (hs : IsCompact s) {f : α → E} (hf : ContinuousOn f s) : ∃ C, ∀ x ∈ s, ‖f x‖ ≤ C
+ContDiff.continuous_fderiv.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {n : ℕ∞ω} (h : ContDiff 𝕜 n f)
+  (hn : n ≠ 0) : Continuous (fderiv 𝕜 f)
+ContDiffOn.fderivWithin.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E} {f : E → F} {m n : ℕ∞ω}
+  (hf : ContDiffOn 𝕜 n f s) (hs : UniqueDiffOn 𝕜 s) (hmn : m + 1 ≤ n) : ContDiffOn 𝕜 m (fderivWithin 𝕜 f s) s
+Submitted.lean:243:7: error(lean.unknownIdentifier): Unknown constant `ContDiffOn.fderivWithin_apply`
+IsSymmSndFDerivWithinAt.{u_1, u_2, u_3} (𝕜 : Type u_1) [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (f : E → F) (s : Set E) (x : E) :
+  Prop
+ContDiffAt.isSymmSndFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (hf : ContDiffAt 𝕜 n f x) (hn : minSmoothness 𝕜 2 ≤ n) : IsSymmSndFDerivAt 𝕜 f x
+Submitted.lean:252:76: error: unsolved goals
+case e'_8
+R : RadE → RadE
+hR : ContDiff ℝ 1 R
+hs : ∀ (y a b : RadE), ⟪(fderiv ℝ R y) a, b⟫_ℝ = ⟪(fderiv ℝ R y) b, a⟫_ℝ
+x h : RadE
+s : ℝ
+ha : HasDerivAt (R ∘ fun y => id y • x) ((fderiv ℝ R (s • x)) (1 • x)) s
+hb :
+  HasDerivAt (id * fun t => ⟪(R ∘ fun y => id y • x) t, h⟫_ℝ)
+    (1 * ⟪(R ∘ fun y => id y • x) s, h⟫_ℝ +
+      id s * (⟪(R ∘ fun y => id y • x) s, 0⟫_ℝ + ⟪(fderiv ℝ R (s • x)) (1 • x), h⟫_ℝ))
+    s
+⊢ (fun r => r * ⟪R (r • x), h⟫_ℝ) = id * fun t => ⟪R (t • x), h⟫_ℝ
+[exit 1]

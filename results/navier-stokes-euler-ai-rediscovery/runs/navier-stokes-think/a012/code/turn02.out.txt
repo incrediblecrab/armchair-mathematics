@@ -1,0 +1,99 @@
+Submitted.lean:54:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:127:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:107:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:149:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:147:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:149:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:157:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:159:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:133:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:147:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:149:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:159:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:192:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:195:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:296:2: error: linarith failed to find a contradiction
+a T C budget : ℝ
+Y low angular : ℝ → ℝ
+hC : 0 < C
+hY : ∀ t ∈ Ico a T, 0 < Y t
+hd : ∀ t ∈ Ico a T, DifferentiableAt ℝ Y t
+hcubic : ∀ t ∈ Ico a T, deriv Y t ≤ C * Y t ^ 3
+hgrowth : ∀ t ∈ Ico a T, deriv Y t / Y t ≤ low t + angular t
+hiLog : ∀ t ∈ Ico a T, IntervalIntegrable (fun s => deriv Y s / Y s) volume a t
+hiLow : ∀ t ∈ Ico a T, IntervalIntegrable low volume a t
+hiAng : ∀ t ∈ Ico a T, IntervalIntegrable angular volume a t
+hbudget : ∀ t ∈ Ico a T, ∫ (s : ℝ) in a..t, low s ≤ budget
+hbreak : ∀ t ∈ Ico a T, ∀ (M : ℝ), ∃ s ∈ Ico t T, M ≤ Y s
+F : ℝ → ℝ := fun x => 1 / Y x ^ 2 + 2 * C * x
+hF : ∀ x ∈ Ico a T, HasDerivAt F (2 * C - 2 * deriv Y x / Y x ^ 3) x
+hmono : MonotoneOn F (Ico a T)
+t : ℝ
+ht : t ∈ Ico a T
+hrate : 1 / Y t ^ 2 ≤ 2 * C * (T - t)
+hincl : ∀ {s : ℝ}, s ∈ Icc a t → s ∈ Ico a T
+hlogDeriv : ∀ s ∈ [[a, t]], HasDerivAt (fun r => Real.log (Y r)) (deriv Y s / Y s) s
+hFTC : ∫ (s : ℝ) in a..t, deriv Y s / Y s = Real.log (Y t) - Real.log (Y a)
+hcost : Real.log (Y t) - Real.log (Y a) ≤ budget + ∫ (s : ℝ) in a..t, angular s
+hlog : -(↑2 * Real.log (Y t)) ≤ Real.log (2 * C * (T - t))
+a✝ : ∫ (s : ℝ) in a..t, angular s < -Real.log (2 * C * (T - t)) / 2 - Real.log (Y a) - budget
+⊢ False
+failed
+[exit 1]
