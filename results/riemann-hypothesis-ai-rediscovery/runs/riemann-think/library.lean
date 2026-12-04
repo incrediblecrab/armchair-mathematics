@@ -1796,3 +1796,583 @@ theorem folded_box_uniform_filter (m : ℕ → ℝ)
     apply (mul_le_mul_iff_right₀ hpos).mp
     linarith only [hu (f 2) (-(f 1))]
   linarith only [hd, hC]
+
+-- from e08/library/l00
+theorem nmShell_dyadic_decay (h : ℕ) : (3/5 : ℝ)^(2*h) ≤ 1 / ((2^h : ℕ) : ℝ) := by
+  simpa only [pow_mul, div_pow, one_pow, Nat.cast_pow, Nat.cast_ofNat] using
+    pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ (3/5)^2)
+      (by norm_num : (3/5 : ℝ)^2 ≤ 1/2) h
+
+-- from e08/library/l01
+noncomputable def mobTent (x u : ℝ) : ℝ :=
+  max (x - u) 0 - 3 * max (x / 2 - u) 0 + 2 * max (x / 4 - u) 0
+
+theorem mobTent_eq (x u : ℝ) (hx : 0 ≤ x) :
+    mobTent x u = max (min (2 * u - x / 2) (x - u)) 0 := by
+  unfold mobTent
+  simp only [max_def, min_def]
+  split_ifs <;> linarith
+
+theorem mobFilter_inverse_partial (F : ℕ → ℝ) (J : ℕ) :
+    (∑ j ∈ Finset.range J, ((2 : ℝ) ^ (j + 1) - 1) *
+      (F j - 3 * F (j + 1) + 2 * F (j + 2))) =
+      F 0 - ((2 : ℝ) ^ (J + 1) - 1) * F J +
+        ((2 : ℝ) ^ (J + 1) - 2) * F (J + 1) := by
+  induction J with
+  | zero => norm_num
+  | succ J ih =>
+    rw [Finset.sum_range_succ, ih, pow_succ (2 : ℝ) (J + 1)]
+    ring
+
+-- from e08/library/l02
+open scoped BigOperators
+open NormedSpace
+
+theorem poissonNewton_partial_kernel (u : ℝ) (K : ℕ) :
+    (∑ k ∈ Finset.range K, u * (1 - u)^k) = 1 - (1 - u)^K := by
+  induction K with
+  | zero => simp
+  | succ K ih =>
+    rw [Finset.sum_range_succ, ih, pow_succ]
+    ring
+
+theorem poissonNewton_scalar (x u : ℝ) :
+    HasSum (fun K : ℕ =>
+      (Real.exp (-x) * x^K / (K.factorial : ℝ)) * (1 - (1 - u)^K))
+      (1 - Real.exp (-x * u)) := by
+  have hex (t : ℝ) :
+      HasSum (fun K : ℕ => t^K / (K.factorial : ℝ)) (Real.exp t) := by
+    simpa only [Real.exp_eq_exp_ℝ] using expSeries_div_hasSum_exp t
+  have he : Real.exp (-x) * (Real.exp x - Real.exp (x * (1 - u))) =
+      1 - Real.exp (-x * u) := by
+    rw [mul_sub, ← Real.exp_add, ← Real.exp_add, neg_add_cancel, Real.exp_zero,
+      show -x + x * (1 - u) = -x * u by ring]
+  rw [← he]
+  convert ((hex x).sub (hex (x * (1 - u)))).mul_left (Real.exp (-x)) using 1
+  funext K
+  simp only [mul_pow]
+  ring
+
+theorem poissonNewton_infinite {ι : Type*} (a u : ι → ℝ)
+    (hu : ∀ n, 0 ≤ u n ∧ u n ≤ 1)
+    (ha : Summable (fun n => |a n| * u n)) {x : ℝ} (hx : 0 ≤ x) :
+    let w := fun K : ℕ => Real.exp (-x) * x^K / (K.factorial : ℝ)
+    Summable (fun p : ι × ℕ => a p.1 * (w p.2 * (1 - (1 - u p.1)^p.2))) ∧
+    (∑' K : ℕ, w K * (∑ k ∈ Finset.range K, ∑' n, a n * (u n * (1 - u n)^k))) =
+      ∑' n, a n * (1 - Real.exp (-x * u n)) := by
+  classical
+  let w := fun K : ℕ => Real.exp (-x) * x^K / (K.factorial : ℝ)
+  let f := fun (n : ι) (K : ℕ) => a n * (w K * (1 - (1 - u n)^K))
+  let g := fun (n : ι) (K : ℕ) => |a n| * (w K * (1 - (1 - u n)^K))
+  have hw (K : ℕ) : 0 ≤ w K := by dsimp [w]; positivity
+  have hp (n : ι) (K : ℕ) : (1 - u n)^K ≤ 1 :=
+    pow_le_one₀ (sub_nonneg.mpr (hu n).2) (by linarith [(hu n).1])
+  have ht (n : ι) (K : ℕ) := sub_nonneg.mpr (hp n K)
+  have hg (n : ι) : HasSum (g n) (|a n| * (1 - Real.exp (-x * u n))) :=
+    (poissonNewton_scalar x (u n)).mul_left _
+  have hg0 (n : ι) (K : ℕ) : 0 ≤ g n K :=
+    mul_nonneg (abs_nonneg _) (mul_nonneg (hw K) (ht n K))
+  have hG : Summable (Function.uncurry g) := by
+    apply (summable_prod_of_nonneg (f := Function.uncurry g)
+      (fun p => hg0 p.1 p.2)).mpr
+    refine ⟨fun n => (hg n).summable, ?_⟩
+    change Summable (fun n => ∑' K, g n K)
+    apply Summable.of_nonneg_of_le (fun n => tsum_nonneg (hg0 n)) _ (ha.mul_left x)
+    intro n
+    rw [(hg n).tsum_eq]
+    calc
+      _ ≤ |a n| * (x * u n) := mul_le_mul_of_nonneg_left
+        (by linarith only [Real.add_one_le_exp (-x * u n)]) (abs_nonneg _)
+      _ = _ := by ring
+  have hf : Summable (Function.uncurry f) := by
+    apply hG.of_norm_bounded
+    rintro ⟨n, K⟩
+    change ‖a n * (w K * (1 - (1 - u n)^K))‖ ≤ |a n| * (w K * (1 - (1 - u n)^K))
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (mul_nonneg (hw K) (ht n K))]
+  have hrow (k : ℕ) : Summable (fun n => a n * (u n * (1 - u n)^k)) := by
+    apply ha.of_norm_bounded
+    intro n
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg
+      (mul_nonneg (hu n).1 (pow_nonneg (sub_nonneg.mpr (hu n).2) k))]
+    exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (hu n).1 (hp n k)) (abs_nonneg _)
+  have hS (K : ℕ) : HasSum (fun n => a n * (1 - (1 - u n)^K))
+      (∑ k ∈ Finset.range K, ∑' n, a n * (u n * (1 - u n)^k)) := by
+    have H : HasSum (fun n => ∑ k ∈ Finset.range K, a n * (u n * (1 - u n)^k))
+        (∑ k ∈ Finset.range K, ∑' n, a n * (u n * (1 - u n)^k)) :=
+      hasSum_sum (fun k _ => (hrow k).hasSum)
+    convert H using 1
+    funext n
+    rw [← Finset.mul_sum, poissonNewton_partial_kernel]
+  refine ⟨hf, ?_⟩
+  calc
+    (∑' K : ℕ, w K * (∑ k ∈ Finset.range K, ∑' n, a n * (u n * (1 - u n)^k))) =
+        ∑' K : ℕ, ∑' n, f n K := by
+      apply tsum_congr
+      intro K
+      rw [← (hS K).tsum_eq, ← tsum_mul_left]
+      apply tsum_congr
+      intro n
+      dsimp only [f]
+      ring
+    _ = ∑' n, ∑' K, f n K := hf.tsum_comm
+    _ = _ := tsum_congr (fun n => ((poissonNewton_scalar x (u n)).mul_left (a n)).tsum_eq)
+
+theorem poissonNewton_moebius {x : ℝ} (hx : 0 ≤ x) :
+    let u := fun n : ℕ => ((n : ℝ)^2)⁻¹
+    let a := fun n : ℕ => (ArithmeticFunction.moebius n : ℝ)
+    (∑' K : ℕ, (Real.exp (-x) * x^K / (K.factorial : ℝ)) *
+      (∑ k ∈ Finset.range K, ∑' n, a n * (u n * (1 - u n)^k))) =
+      ∑' n, a n * (1 - Real.exp (-x * u n)) := by
+  let u := fun n : ℕ => ((n : ℝ)^2)⁻¹
+  let a := fun n : ℕ => (ArithmeticFunction.moebius n : ℝ)
+  have hu (n : ℕ) : 0 ≤ u n ∧ u n ≤ 1 := by
+    refine ⟨inv_nonneg.mpr (sq_nonneg _), ?_⟩
+    cases n with
+    | zero => norm_num [u]
+    | succ k =>
+      have h : (1 : ℝ) ≤ (k.succ : ℝ) := by exact_mod_cast Nat.succ_pos k
+      change ((k.succ : ℝ)^2)⁻¹ ≤ 1
+      rw [← one_div, div_le_iff₀ (by positivity : 0 < (k.succ : ℝ)^2), one_mul]
+      nlinarith
+  have huSum : Summable u := Real.summable_nat_pow_inv.mpr (by decide : 1 < 2)
+  have ha : Summable (fun n => |a n| * u n) := by
+    apply Summable.of_nonneg_of_le (fun n => mul_nonneg (abs_nonneg _) (hu n).1) _ huSum
+    intro n
+    have h : |(ArithmeticFunction.moebius n : ℝ)| ≤ 1 := by
+      exact_mod_cast (ArithmeticFunction.abs_moebius_le_one (n := n))
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right h (hu n).1
+  exact (poissonNewton_infinite a u hu ha hx).2
+
+-- from e08/library/l03
+noncomputable def pickZetaB (s : ℂ) : ℂ :=
+  if s = 1 then 1 / 4 else (s - 1) * riemannZeta s / (4 * s ^ 2)
+
+theorem pickZetaB_one : pickZetaB 1 = 1 / 4 := by
+  simp [pickZetaB]
+
+set_option maxRecDepth 8192 in
+theorem pickZetaB_even_seeds :
+    pickZetaB 2 = (Real.pi : ℂ)^2 / 96 ∧
+    pickZetaB 4 = (Real.pi : ℂ)^4 / 1920 := by
+  have hb2 : bernoulli 2 = 1 / 6 := by decide +kernel
+  have hb4 : bernoulli 4 = -1 / 30 := by decide +kernel
+  have hz2 := riemannZeta_two_mul_nat (k := 1) (by decide)
+  have hz4 := riemannZeta_two_mul_nat (k := 2) (by decide)
+  norm_num [hb2, hb4, Nat.factorial] at hz2 hz4
+  constructor <;> norm_num [pickZetaB, hz2, hz4] <;> ring
+
+theorem pickZetaB_zero_free_iff :
+    P ↔ ∀ s : ℂ, 1 / 2 < s.re → pickZetaB s ≠ 0 := by
+  constructor
+  · intro hp s hs
+    by_cases h1 : s = 1
+    · subst s
+      norm_num [pickZetaB]
+    have hs0 : s ≠ 0 := by rintro rfl; norm_num at hs
+    have hz : riemannZeta s ≠ 0 := by
+      by_cases ht : s.re < 1
+      · exact P_iff_right_half_strip.mp hp s hs ht
+      · exact riemannZeta_ne_zero_of_one_le_re (le_of_not_gt ht)
+    rw [pickZetaB, if_neg h1]
+    exact div_ne_zero (mul_ne_zero (sub_ne_zero.mpr h1) hz)
+      (mul_ne_zero (by norm_num) (pow_ne_zero _ hs0))
+  · intro h
+    apply P_iff_right_half_strip.mpr
+    intro s hs ht hz
+    have h1 : s ≠ 1 := by rintro rfl; norm_num at ht
+    exact h s hs (by simp [pickZetaB, h1, hz])
+
+theorem pickZetaB_bound_of_floor_integral {s J : ℂ} (hs : 1 / 2 < s.re)
+    (hrep : s ≠ 1 → riemannZeta s = s / (s - 1) - s * J)
+    (hJ : ‖J‖ ≤ 1 / s.re) : ‖pickZetaB s‖ < 1 := by
+  have hs0 : s ≠ 0 := by rintro rfl; norm_num at hs
+  have hform : pickZetaB s = (1 - (s - 1) * J) / (4 * s) := by
+    by_cases h1 : s = 1
+    · subst s
+      norm_num [pickZetaB]
+    · rw [pickZetaB, if_neg h1, hrep h1]
+      field_simp [hs0, sub_ne_zero.mpr h1] <;> ring
+  have hd : ‖s - 1‖ ≤ ‖s‖ := by
+    by_contra! h
+    have hsq := pow_le_pow_left₀ (norm_nonneg s) h.le 2
+    rw [Complex.sq_norm, Complex.sq_norm] at hsq
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      Complex.one_re, Complex.one_im, sub_zero] at hsq
+    nlinarith
+  have hj : ‖J‖ < 2 :=
+    hJ.trans_lt ((div_lt_iff₀ (show 0 < s.re by linarith)).2 (by linarith))
+  have hn := norm_pos_iff.mpr hs0
+  have hnum := norm_sub_le (1 : ℂ) ((s - 1) * J)
+  rw [norm_one, norm_mul] at hnum
+  rw [hform, norm_div, norm_mul, show ‖(4 : ℂ)‖ = 4 by norm_num,
+    div_lt_iff₀ (by positivity)]
+  linarith only [hnum, mul_le_mul_of_nonneg_right hd (norm_nonneg J),
+    mul_lt_mul_of_pos_left hj hn, Complex.re_le_norm s, hs]
+
+-- from e08/library/l04
+noncomputable def pickEvenFactor (s : ℂ) (j : ℕ) : ℂ :=
+  (s - (↑(2 * (j : ℝ)) : ℂ)) / (s - 1 + (↑(2 * (j : ℝ)) : ℂ))
+
+theorem pick_even_factor_decay {s : ℂ} (hs : 1 / 2 < s.re) {j : ℕ}
+    (hj : 1 ≤ j) (hsize : ‖s - 1‖ ≤ (j : ℝ)) :
+    ‖pickEvenFactor s j‖ ≤
+      Real.exp (((2 * s.re - 1) / 6) *
+        (Real.log (j : ℝ) - Real.log ((j : ℝ) + 1))) := by
+  let x : ℝ := 2 * (j : ℝ)
+  let d : ℂ := s - 1 + (x : ℂ)
+  let r : ℝ := ‖pickEvenFactor s j‖
+  let a : ℝ := (2 * s.re - 1) / 6
+  have hJ : (1 : ℝ) ≤ j := by exact_mod_cast hj
+  have hj0 : 0 < (j : ℝ) := by linarith
+  have hx : 0 ≤ x := by dsimp [x]; positivity
+  have ha : 0 < a := by dsimp [a]; linarith
+  have hdre : 0 < d.re := by
+    simp only [d, x, Complex.add_re, Complex.sub_re, Complex.one_re, Complex.ofReal_re]
+    linarith
+  have hd := hdre.trans_le (Complex.re_le_norm d)
+  have hid : (1 - r ^ 2) * ‖d‖ ^ 2 = (2 * s.re - 1) * (2 * x - 1) := by
+    change (1 - ‖(s - (x : ℂ)) / d‖ ^ 2) * ‖d‖ ^ 2 = _
+    rw [norm_div, div_pow, sub_mul, one_mul, div_mul_cancel₀ _ (pow_ne_zero _ hd.ne')]
+    simp only [d, Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.sub_re,
+      Complex.add_im, Complex.sub_im, Complex.one_re, Complex.one_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    ring
+  have hgap : 0 ≤ 1 - r ^ 2 := by
+    have hp : 0 < (2 * s.re - 1) * (2 * x - 1) :=
+      mul_pos (by linarith) (by dsimp [x]; linarith)
+    by_contra! hn
+    linarith only [hid, hp, mul_nonpos_of_nonpos_of_nonneg hn.le (sq_nonneg ‖d‖)]
+  have hden : ‖d‖ ≤ 3 * (j : ℝ) := calc
+    ‖d‖ ≤ ‖s - 1‖ + ‖(x : ℂ)‖ := norm_add_le _ _
+    _ ≤ 3 * (j : ℝ) := by
+      simp only [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hx]
+      dsimp only [x]
+      linarith
+  have hhi := mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg d) hden 2) hgap
+  have hlo : (2 * s.re - 1) * (3 * (j : ℝ)) ≤ (2 * s.re - 1) * (2 * x - 1) :=
+    mul_le_mul_of_nonneg_left (by dsimp [x]; linarith) (by linarith)
+  have hq : 2 * s.re - 1 ≤ (1 - r ^ 2) * (3 * (j : ℝ)) := by
+    apply (mul_le_mul_iff_left₀ (show 0 < 3 * (j : ℝ) by positivity)).mp
+    nlinarith only [hid, hhi, hlo]
+  have hr : r ≤ 1 - a / (j : ℝ) := by
+    have h := (div_le_iff₀ hj0).2
+      (show a ≤ (1 - r ^ 2) / 2 * (j : ℝ) by dsimp only [a]; linarith only [hq])
+    nlinarith only [h, sq_nonneg (1 - r)]
+  have hj1 : 0 < (j : ℝ) + 1 := by positivity
+  have hl := Real.log_le_sub_one_of_pos (div_pos hj1 hj0)
+  rw [Real.log_div hj1.ne' hj0.ne',
+    show ((j : ℝ) + 1) / (j : ℝ) - 1 = 1 / (j : ℝ) by field_simp [hj0.ne'] <;> ring] at hl
+  change r ≤ Real.exp (a * _)
+  calc
+    r ≤ 1 - a / (j : ℝ) := hr
+    _ ≤ Real.exp (-(a / (j : ℝ))) := by
+      linarith only [Real.add_one_le_exp (-(a / (j : ℝ)))]
+    _ ≤ _ := by
+      apply Real.exp_le_exp.mpr
+      calc
+        -(a / (j : ℝ)) = -(a * (1 / (j : ℝ))) := by simp only [div_eq_mul_inv, one_mul]
+        _ ≤ -(a * (Real.log ((j : ℝ) + 1) - Real.log (j : ℝ))) :=
+          neg_le_neg (mul_le_mul_of_nonneg_left hl ha.le)
+        _ = _ := by ring
+
+theorem pick_even_product_decay {s : ℂ} (hs : 1 / 2 < s.re) {J : ℕ}
+    (hJ : 1 ≤ J) (hsize : ‖s - 1‖ ≤ (J : ℝ)) (n : ℕ) :
+    (∏ k ∈ Finset.range n, ‖pickEvenFactor s (J + k)‖) ≤
+      Real.exp (((2 * s.re - 1) / 6) *
+        (Real.log (J : ℝ) - Real.log ((J : ℝ) + (n : ℝ)))) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.prod_range_succ]
+    have hn : (J : ℝ) ≤ ((J + n : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right J n
+    have hf := pick_even_factor_decay hs (j := J + n) (by omega) (hsize.trans hn)
+    refine (mul_le_mul ih hf (norm_nonneg _) (Real.exp_pos _).le).trans_eq ?_
+    rw [← Real.exp_add]
+    push_cast
+    congr 1 <;> ring_nf
+
+theorem pick_even_product_eventually_small {s : ℂ} (hs : 1 / 2 < s.re) {J : ℕ}
+    (hJ : 1 ≤ J) (hsize : ‖s - 1‖ ≤ (J : ℝ)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ n ≥ N, (∏ k ∈ Finset.range n, ‖pickEvenFactor s (J + k)‖) < ε := by
+  let a : ℝ := (2 * s.re - 1) / 6
+  have ha : 0 < a := by dsimp [a]; linarith
+  obtain ⟨N, hN⟩ := exists_nat_gt (Real.exp (Real.log (J : ℝ) - Real.log ε / a))
+  refine ⟨N, fun n hn => (pick_even_product_decay hs hJ hsize n).trans_lt ?_⟩
+  have hNn : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  have hbig : Real.exp (Real.log (J : ℝ) - Real.log ε / a) < (J : ℝ) + (n : ℝ) := by
+    linarith only [hN, hNn, Nat.cast_nonneg (α := ℝ) J]
+  have hlog := Real.log_lt_log (Real.exp_pos _) hbig
+  rw [Real.log_exp] at hlog
+  change Real.exp (a * _) < ε
+  calc
+    _ < Real.exp (Real.log ε) := by
+      apply Real.exp_lt_exp.mpr
+      calc
+        _ < a * (Real.log ε / a) := mul_lt_mul_of_pos_left (by linarith only [hlog]) ha
+        _ = _ := by field_simp [ha.ne']
+    _ = ε := Real.exp_log hε
+
+-- from e08/library/l05
+open Filter
+open scoped Topology BigOperators
+
+theorem radial_toeplitz_germ_nonzero (F : ℂ → ℂ) (m b : ℕ → ℝ)
+    (hauto : ∀ k, |m k - b k| ≤ m 0)
+    (hform : ∀ (n : ℕ) (e : Fin n → ℕ) (v : Fin n → ℝ),
+      0 ≤ ∑ i, ∑ j, v i * v j * m (max (e i) (e j) - min (e i) (e j)))
+    (hF : AnalyticOnNhd ℂ F (Metric.ball 0 1))
+    (hgerm : F =ᶠ[𝓝 0] (fun w : ℂ => Complex.exp
+      (F w - 1 - ∑' k : ℕ, (b k : ℂ) * w ^ k))) :
+    ∀ w ∈ Metric.ball (0 : ℂ) 1, F w ≠ 0 := by
+  have hm0 : 0 ≤ m 0 := (abs_nonneg _).trans (hauto 0)
+  have hb (k : ℕ) : |b k| ≤ 2 * m 0 := by
+    have hp := hform 2 ![0, k] ![1, 1]
+    have hn := hform 2 ![0, k] ![1, -1]
+    simp [Fin.sum_univ_two] at hp hn
+    obtain ⟨hl, hu⟩ := abs_le.mp (hauto k)
+    apply abs_le.mpr
+    constructor <;> linarith
+  let B (z : ℂ) := ∑' k : ℕ, (b k : ℂ) * z ^ k
+  let U := Metric.ball (0 : ℂ) 1
+  have hB : DifferentiableOn ℂ B U := by
+    intro z hz
+    have hz1 : ‖z‖ < 1 := by simpa [U, Metric.mem_ball] using hz
+    let r := (1 + ‖z‖) / 2
+    have hzr : ‖z‖ < r := by dsimp [r]; linarith
+    have hr : r < 1 := by dsimp [r]; linarith
+    have hr0 := (norm_nonneg z).trans hzr.le
+    have hsum := (summable_geometric_of_lt_one hr0 hr).mul_left (2 * m 0)
+    have bound (k : ℕ) (x : ℂ) (hx : x ∈ Metric.ball (0 : ℂ) r) :
+        ‖(b k : ℂ) * x ^ k‖ ≤ 2 * m 0 * r ^ k := by
+      have hxr : ‖x‖ < r := by simpa [Metric.mem_ball] using hx
+      calc
+        _ = |b k| * ‖x‖ ^ k := by simp [norm_mul, norm_pow, Real.norm_eq_abs]
+        _ ≤ _ := mul_le_mul (hb k) (pow_le_pow_left₀ (norm_nonneg x) hxr.le k)
+          (pow_nonneg (norm_nonneg x) k) (by linarith)
+    have hd : DifferentiableOn ℂ B (Metric.ball 0 r) :=
+      Complex.differentiableOn_tsum_of_summable_norm hsum
+        (fun k => by fun_prop) Metric.isOpen_ball bound
+    have hz' : z ∈ Metric.ball (0 : ℂ) r := by simpa [Metric.mem_ball] using hzr
+    exact ((hd z hz').differentiableAt (Metric.isOpen_ball.mem_nhds hz')).differentiableWithinAt
+  have hopen : IsOpen U := Metric.isOpen_ball
+  have hE : DifferentiableOn ℂ (fun w => Complex.exp (F w - 1 - B w)) U := by
+    intro w hw
+    exact (Complex.differentiableAt_exp.comp w (((hF w hw).differentiableAt.sub_const 1).sub
+      ((hB w hw).differentiableAt (hopen.mem_nhds hw)))).differentiableWithinAt
+  have heq := hF.eqOn_of_preconnected_of_eventuallyEq (hE.analyticOnNhd hopen)
+    (convex_ball (0 : ℂ) (1 : ℝ)).isPreconnected
+    (show (0 : ℂ) ∈ U from Metric.mem_ball_self (by norm_num)) hgerm
+  intro w hw
+  exact fun hz => Complex.exp_ne_zero _ ((heq hw).symm.trans hz)
+
+theorem radial_toy_negative_form :
+    let m (k : ℕ) : ℝ := if k = 0 then 1 else if k = 1 then 0 else
+      (2 * (9 / 10 : ℝ)) ^ (k - 2) / (k : ℝ)
+    let e : Fin 3 → ℕ := ![0, 1, 4]
+    let v : Fin 3 → ℝ := ![81, 60, -100]
+    (∀ k ∈ ({1, 3, 4} : Finset ℕ), 0 < 1 - (m k) ^ 2) ∧
+      (∑ i, ∑ j, v i * v j * m (max (e i) (e j) - min (e i) (e j))) = -161 := by
+  dsimp only
+  constructor
+  · intro k hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl | rfl <;> norm_num
+  · norm_num [Fin.sum_univ_three, max_def, min_def]
+
+-- from e08/library/l06
+open scoped ComplexConjugate BigOperators
+
+noncomputable def heightSamplePoint (T : ℝ) (N j : ℕ) : ℂ :=
+  ⟨2, T + (j : ℝ) / (N : ℝ)⟩
+
+theorem height_sample_factor_bound {s p : ℂ} (hp : p.re = 2)
+    (hl : 3 / 4 ≤ s.re) (hu : s.re ≤ 7 / 8) (hd : |s.im - p.im| ≤ 1) :
+    ‖(s - p) / (s + conj p - 1)‖ ^ 2 ≤ 41 / 65 := by
+  obtain ⟨hd₁, hd₂⟩ := abs_le.mp hd
+  have hn := mul_nonneg (sub_nonneg.mpr hl)
+    (show 0 ≤ 13 / 4 - s.re by linarith)
+  have hb := mul_nonneg (sub_nonneg.mpr hl)
+    (show 0 ≤ s.re + 11 / 4 by linarith)
+  have hv := mul_nonneg (show 0 ≤ 1 + (s.im - p.im) by linarith)
+    (sub_nonneg.mpr hd₂)
+  rw [norm_div, div_pow, Complex.sq_norm, Complex.sq_norm]
+  simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+    Complex.add_re, Complex.add_im, Complex.one_re, Complex.one_im,
+    Complex.conj_re, Complex.conj_im, hp, sub_zero, ← sub_eq_add_neg]
+  apply (div_le_iff₀ (by nlinarith only [hb, sq_nonneg (s.im - p.im)])).2
+  nlinarith only [hn, hb, hv]
+
+theorem height_sample_product_bound (T : ℝ) (N : ℕ) {s : ℂ}
+    (hl : 3 / 4 ≤ s.re) (hu : s.re ≤ 7 / 8)
+    (hb : T ≤ s.im) (ht : s.im ≤ T + 1) :
+    (∏ j ∈ Finset.range N, ‖(s - heightSamplePoint T N j) /
+      (s + conj (heightSamplePoint T N j) - 1)‖ ^ 2) ≤ (41 / 65 : ℝ) ^ N := by
+  have h (j : ℕ) (hj : j < N) :
+      ‖(s - heightSamplePoint T N j) /
+        (s + conj (heightSamplePoint T N j) - 1)‖ ^ 2 ≤ 41 / 65 := by
+    have hN : 0 < (N : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt hj)
+    have hq : (j : ℝ) / (N : ℝ) < 1 :=
+      (div_lt_one hN).2 (by exact_mod_cast hj)
+    have hq₀ : 0 ≤ (j : ℝ) / (N : ℝ) := by positivity
+    apply height_sample_factor_bound rfl hl hu
+    change |s.im - (T + (j : ℝ) / (N : ℝ))| ≤ 1
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  have aux (k : ℕ) (hk : k ≤ N) :
+      (∏ j ∈ Finset.range k, ‖(s - heightSamplePoint T N j) /
+        (s + conj (heightSamplePoint T N j) - 1)‖ ^ 2) ≤ (41 / 65 : ℝ) ^ k := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.prod_range_succ, pow_succ]
+      exact mul_le_mul (ih (by omega)) (h k (by omega))
+        (sq_nonneg _) (pow_nonneg (by norm_num) _)
+  exact aux N le_rfl
+
+-- from e08/library/l07
+open MeasureTheory Set Filter
+open scoped Topology
+
+noncomputable def heightFloorIntegral (s : ℂ) : ℂ :=
+  ∫ x in Ioi (1 : ℝ), Complex.ofReal (Int.fract x) * (x : ℂ) ^ (-s - 1)
+
+theorem height_floor_majorant {s : ℂ} {x : ℝ} (hx : 1 < x) :
+    ‖Complex.ofReal (Int.fract x) * (x : ℂ) ^ (-s - 1)‖ ≤ x ^ (-s.re - 1) := by
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Int.fract_nonneg x),
+    Complex.norm_cpow_eq_rpow_re_of_pos (by linarith : 0 < x)]
+  simp only [Complex.sub_re, Complex.neg_re, Complex.one_re]
+  exact mul_le_of_le_one_left (Real.rpow_nonneg (by linarith) _) (Int.fract_lt_one x).le
+
+theorem height_floor_integral_le {s : ℂ} (hs : 0 < s.re) :
+    ‖heightFloorIntegral s‖ ≤ 1 / s.re := by
+  have he : -s.re - 1 < -1 := by linarith
+  calc
+    ‖heightFloorIntegral s‖ ≤ ∫ x in Ioi (1 : ℝ), x ^ (-s.re - 1) := by
+      unfold heightFloorIntegral
+      apply norm_integral_le_of_norm_le
+        (integrableOn_Ioi_rpow_of_lt he (by norm_num : (0 : ℝ) < 1))
+      filter_upwards [ae_restrict_mem (μ := volume)
+        (measurableSet_Ioi : MeasurableSet (Ioi (1 : ℝ)))] with x hx
+      exact height_floor_majorant (s := s) hx
+    _ = _ := by rw [integral_Ioi_rpow_of_lt he zero_lt_one] <;> simp
+
+theorem height_norm_sub_one_lt {s : ℂ} (hs : 1 / 2 < s.re) : ‖s - 1‖ < ‖s‖ := by
+  by_contra! h
+  have H := pow_le_pow_left₀ (norm_nonneg s) h 2
+  rw [Complex.sq_norm, Complex.sq_norm] at H
+  simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+    Complex.one_re, Complex.one_im, sub_zero] at H
+  nlinarith
+
+theorem height_integral_model_lt_four {s : ℂ} (hs : 1 / 2 < s.re) :
+    ‖1 / s - (s - 1) / s * heightFloorIntegral s‖ < 4 := by
+  have hr : 0 < s.re := by linarith
+  have hn : 0 < ‖s‖ := hr.trans_le (Complex.re_le_norm s)
+  have hi : 1 / ‖s‖ ≤ 1 / s.re := by
+    simpa only [one_div] using (inv_le_inv₀ hn hr).mpr (Complex.re_le_norm s)
+  have hratio := ((div_lt_one hn).2 (height_norm_sub_one_lt hs)).le
+  calc
+    _ ≤ ‖1 / s‖ + ‖(s - 1) / s * heightFloorIntegral s‖ := norm_sub_le _ _
+    _ = 1 / ‖s‖ + (‖s - 1‖ / ‖s‖) * ‖heightFloorIntegral s‖ := by
+      rw [norm_mul, norm_div, norm_div, norm_one]
+    _ ≤ 1 / s.re + 1 / s.re := add_le_add hi
+      ((mul_le_of_le_one_left (norm_nonneg _) hratio).trans (height_floor_integral_le hr))
+    _ < 4 := by
+      have hh := (div_lt_iff₀ hr).2 (show (1 : ℝ) < 2 * s.re by linarith)
+      linarith
+
+theorem height_zeta_lower_of_reconstruction {s A : ℂ} {T ε L : ℝ}
+    (hT : 0 < T) (ht : T ≤ s.im) (hs : 1 / 2 < s.re)
+    (herr : ‖(s - 1) * riemannZeta s / s ^ 2 - A‖ ≤ ε)
+    (hA : ε + L / T < ‖A‖) : L < ‖riemannZeta s‖ := by
+  let F := (s - 1) * riemannZeta s / s ^ 2
+  change ‖F - A‖ ≤ ε at herr
+  have htri := norm_sub_le F (F - A)
+  rw [show F - (F - A) = A by ring] at htri
+  have hF : L / T < ‖F‖ := by linarith
+  have hTn : T ≤ ‖s‖ := ht.trans ((le_abs_self _).trans (Complex.abs_im_le_norm s))
+  have hn := hT.trans_le hTn
+  have hscale : T * ‖F‖ ≤ ‖riemannZeta s‖ := by
+    dsimp only [F]
+    rw [norm_div, norm_mul, norm_pow, ← mul_div_assoc, div_le_iff₀ (pow_pos hn 2)]
+    calc
+      _ ≤ ‖s‖ * (‖s‖ * ‖riemannZeta s‖) :=
+        mul_le_mul hTn (mul_le_mul_of_nonneg_right (height_norm_sub_one_lt hs).le (norm_nonneg _))
+          (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (norm_nonneg _)
+      _ = _ := by ring
+  exact ((div_lt_iff₀ hT).mp hF).trans_le ((mul_comm ‖F‖ T).le.trans hscale)
+
+-- from e08/library/l08
+open scoped ComplexConjugate
+
+noncomputable def hurwitzPacketNode (s : ℂ) : ℂ := -Complex.I * (s - 1 / 2)
+
+noncomputable def hurwitzPacketDisc (s t : ℂ) : ℂ :=
+  2 * (hurwitzPacketNode s ^ 2 + hurwitzPacketNode t ^ 2) -
+    (hurwitzPacketNode s + hurwitzPacketNode t) ^ 2
+
+theorem hurwitzPacketDisc_re (s t : ℂ) :
+    (hurwitzPacketDisc s t).re = (s.im - t.im)^2 - (s.re - t.re)^2 := by
+  have h : hurwitzPacketDisc s t = -(s - t)^2 := calc
+    _ = Complex.I ^ 2 * (s - t)^2 := by unfold hurwitzPacketDisc hurwitzPacketNode; ring
+    _ = _ := by rw [Complex.I_sq]; ring
+  rw [h]
+  simp only [pow_two, Complex.neg_re, Complex.mul_re, Complex.sub_re, Complex.sub_im] <;> ring
+
+theorem hurwitzPacketDisc_pos_iff {s t : ℂ}
+    (hs : 1 - conj s = s ∨ 1 - conj s = t)
+    (ht : 1 - conj t = t ∨ 1 - conj t = s) :
+    0 < (hurwitzPacketDisc s t).re ↔ s.re = 1 / 2 ∧ t.re = 1 / 2 ∧ s ≠ t := by
+  rw [hurwitzPacketDisc_re]
+  have fixed (v : ℂ) (h : 1 - conj v = v) : v.re = 1 / 2 := by
+    have e := congrArg Complex.re h
+    simp only [Complex.sub_re, Complex.one_re, Complex.conj_re] at e
+    linarith
+  have height (v w : ℂ) (h : 1 - conj v = w) : v.im = w.im := by
+    simpa only [Complex.sub_im, Complex.one_im, Complex.conj_im, zero_sub, neg_neg]
+      using congrArg Complex.im h
+  constructor
+  · intro h
+    have hi : s.im ≠ t.im := by
+      intro e
+      rw [e, sub_self] at h
+      nlinarith only [h, sq_nonneg (s.re - t.re)]
+    exact ⟨fixed s (hs.resolve_right (fun e => hi (height s t e))),
+      fixed t (ht.resolve_right (fun e => hi (height t s e).symm)),
+      fun e => hi (congrArg Complex.im e)⟩
+  · rintro ⟨h₁, h₂, hne⟩
+    have hi : s.im ≠ t.im := fun e => hne (Complex.ext (h₁.trans h₂.symm) e)
+    have hdiff : s.im - t.im ≠ 0 := sub_ne_zero.mpr hi
+    simpa [h₁, h₂] using (sq_pos_of_ne_zero hdiff)
+
+theorem notP_iff_hurwitz_negative_packet :
+    ¬ P ↔ ∃ s t : ℂ, 0 < s.re ∧ s.re < 1 ∧ 0 < t.re ∧ t.re < 1 ∧
+      riemannZeta s = 0 ∧ riemannZeta t = 0 ∧ t = 1 - conj s ∧
+      (hurwitzPacketDisc s t).re < 0 := by
+  have nontriv {v : ℂ} (h : 0 < v.re) : ¬ ∃ n : ℕ, v = -2 * ((n : ℂ) + 1) := by
+    rintro ⟨n, rfl⟩
+    norm_num [Complex.mul_re, Complex.add_re] at h <;>
+      linarith [Nat.cast_nonneg (α := ℝ) n]
+  have not_one {v : ℂ} (h : v.re < 1) : v ≠ 1 := by
+    rintro rfl
+    simpa using h
+  constructor
+  · intro hn
+    obtain ⟨s, hl, hu, hz⟩ := counterexample_in_right_strip.mp hn
+    have hsl : 0 < s.re := by linarith
+    let t := 1 - conj s
+    have hr : t.re = 1 - s.re := by simp [t, Complex.sub_re]
+    have hi : t.im = s.im := by simp [t, Complex.sub_im]
+    have href := reflect_nontrivial_zero hz (nontriv hsl) (not_one hu)
+    have hconj : riemannZeta (conj (1 - s)) = 0 := by
+      rw [riemannZeta_conj, href, map_zero]
+    have ht : riemannZeta t = 0 := by simpa only [t, map_sub, map_one] using hconj
+    refine ⟨s, t, hsl, hu, by linarith only [hr, hu], by linarith only [hr, hsl],
+      hz, ht, rfl, ?_⟩
+    rw [hurwitzPacketDisc_re, hi, hr, sub_self]
+    have hp : 0 < s.re - (1 - s.re) := by linarith
+    nlinarith only [sq_pos_of_pos hp]
+  · rintro ⟨s, t, hsl, hsu, htl, htu, hz, hw, _, hd⟩ hP
+    rw [hurwitzPacketDisc_re, hP s hz (nontriv hsl) (not_one hsu),
+      hP t hw (nontriv htl) (not_one htu)] at hd
+    nlinarith only [hd, sq_nonneg (s.im - t.im)]

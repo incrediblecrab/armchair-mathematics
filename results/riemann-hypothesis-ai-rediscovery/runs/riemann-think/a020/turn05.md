@@ -1,0 +1,5 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No zero of `riemannZeta` with \(1/2<\Re(s)<1\) was exhibited.
+
+`P_of_dyadic_inverse_coeff_mean_square` compiled without `sorry`. For \(a:\mathbb N\to\mathbb R\), write \(M_a(n)=\sum_{k=1}^n a(k)\). The lemma proves `P` if the Dirichlet series of \(a\) sums to \(1/\zeta(s)\) for \(\Re(s)>3\) and, for every \(\delta>0\), \(\sum_{X\le n<2X}M_a(n)^2\ll_\delta X^{2+\delta}\) uniformly over dyadic \(X\). For \(a=\mu\), the Lean proof of the series identity timed out, and the uniform estimate remains unproved. This is a sufficient condition for `P`; failure to establish it does not refute `P`.
+
+For `¬ P`, the next concrete target is one closed disk wholly inside the right half-strip on which the boundary values of \(|\zeta|\) all exceed its value at the center. A finite boundary mesh with certified sample lower bound \(m\), covering radius \(\eta\), and derivative bound \(L\) throughout the disk would suffice if \(m-L\eta>|\zeta(c)|\). Then `notP_of_boundary_gap` applies. No disk satisfying that inequality was certified.
