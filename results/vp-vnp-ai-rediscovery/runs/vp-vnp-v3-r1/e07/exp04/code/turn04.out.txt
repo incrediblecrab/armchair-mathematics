@@ -1,0 +1,112 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:339:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:340:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:349:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [bpKill, hv] at hx
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:351:40: error: Application type mismatch: The argument
+  Ideal.height_add_one_le_of_lt_of_isPrime hlt
+has type
+  (bpCoord K s).height + 1 ≤ (bpCoord K (insert v s)).height
+but is expected to have type
+  ?m.185 + (bpCoord K s).height ≤ ?m.190
+in the application
+  LE.le.trans (add_le_add_right ih ?m.185) (Ideal.height_add_one_le_of_lt_of_isPrime hlt)
+Ideal.minimalPrimes.{u_1} {R : Type u_1} [CommSemiring R] (I : Ideal R) : Set (Ideal R)
+Submitted.lean:354:7: error(lean.unknownIdentifier): Unknown constant `Ideal.MinimalPrime`
+Ideal.IsPrime.mul_mem_iff_mem_or_mem.{u} {α : Type u} [Semiring α] {I : Ideal α} [I.IsTwoSided] (hI : I.IsPrime)
+  {x y : α} : x * y ∈ I ↔ x ∈ I ∨ y ∈ I
+Ideal.IsPrime.prod_mem_iff.{u, u_1} {R : Type u} {ι : Type u_1} [CommSemiring R] {s : Finset ι} {x : ι → R}
+  {p : Ideal R} [hp : p.IsPrime] : ∏ i ∈ s, x i ∈ p ↔ ∃ i ∈ s, x i ∈ p
+Ideal.mul_mem_left.{u} {α : Type u} [Semiring α] (I : Ideal α) (a : α) {b : α} : b ∈ I → a * b ∈ I
+Ideal.mul_mem_right.{u_1} {α : Type u_1} {a : α} (b : α) [Semiring α] (I : Ideal α) [I.IsTwoSided] (h : a ∈ I) :
+  a * b ∈ I
+Ideal.Quotient.eq_zero_iff_mem.{u} {R : Type u} [Ring R] {I : Ideal R} {a : R} [I.IsTwoSided] :
+  (Ideal.Quotient.mk I) a = 0 ↔ a ∈ I
+Submitted.lean:360:7: error(lean.unknownIdentifier): Unknown constant `Set.ncard_range_le`
+Submitted.lean:361:7: error(lean.unknownIdentifier): Unknown constant `Set.Finite.ncard_le_of_surjective`
+Fintype.card_le_of_injective.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β] (f : α → β)
+  (hf : Function.Injective f) : Fintype.card α ≤ Fintype.card β
+Finset.card_filter.{u_1} {ι : Type u_1} (p : ι → Prop) [DecidablePred p] (s : Finset ι) :
+  {i ∈ s | p i}.card = ∑ i ∈ s, if p i then 1 else 0
+ENat.coe_le_coe {n m : ℕ} : ↑n ≤ ↑m ↔ n ≤ m
+MvPolynomial.constantCoeff.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] : MvPolynomial σ R →+* R
+MvPolynomial.constantCoeff_eq.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  constantCoeff p = p.coeff 0
+Submitted.lean:367:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.coeff_zero_eq_constantCoeff`
+Submitted.lean:368:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.pderiv_sum`
+Pi.single_eq_same.{u_1, u_4} {ι : Type u_1} {M : ι → Type u_4} [(i : ι) → Zero (M i)] [DecidableEq ι] (i : ι)
+  (x : M i) : Pi.single i x i = x
+Pi.single_eq_of_ne.{u_1, u_4} {ι : Type u_1} {M : ι → Type u_4} [(i : ι) → Zero (M i)] [DecidableEq ι] {i i' : ι}
+  (h : i' ≠ i) (x : M i) : Pi.single i x i' = 0
+[exit 1]

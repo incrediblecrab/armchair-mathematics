@@ -1,0 +1,117 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+MvPolynomial.C_mul_monomial.{u, u_1} {R : Type u} {σ : Type u_1} {a a' : R} {s : σ →₀ ℕ} [CommSemiring R] :
+  C a * (monomial s) a' = (monomial s) (a * a')
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((monomial n) a).coeff m = if n = m then a else 0
+MvPolynomial.coeff_sum.{u, u_1, u_2} {R : Type u} {σ : Type u_1} [CommSemiring R] {X : Type u_2} (s : Finset X)
+  (f : X → MvPolynomial σ R) (m : σ →₀ ℕ) : (∑ x ∈ s, f x).coeff m = ∑ x ∈ s, (f x).coeff m
+MvPolynomial.IsHomogeneous.sum.{u_1, u_3, u_5} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {ι : Type u_5}
+  (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : ℕ) (h : ∀ i ∈ s, (φ i).IsHomogeneous n) :
+  (∑ i ∈ s, φ i).IsHomogeneous n
+Submitted.lean:251:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isHomogeneous_sum`
+MvPolynomial.isHomogeneous_X.{u_1, u_3} {σ : Type u_1} (R : Type u_3) [CommSemiring R] (i : σ) : (X i).IsHomogeneous 1
+MvPolynomial.IsHomogeneous.mul.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R] {φ ψ : MvPolynomial σ R}
+  {m n : ℕ} (hφ : φ.IsHomogeneous m) (hψ : ψ.IsHomogeneous n) : (φ * ψ).IsHomogeneous (m + n)
+MvPolynomial.ext.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p q : MvPolynomial σ R) :
+  (∀ (m : σ →₀ ℕ), p.coeff m = q.coeff m) → p = q
+Fintype.sum_sigma'.{u_7, u_8, u_9} {ι : Type u_9} {α : ι → Type u_7} {M : Type u_8} [Fintype ι]
+  [(i : ι) → Fintype (α i)] [AddCommMonoid M] (f : (i : ι) → α i → M) : ∑ x, f x.fst x.snd = ∑ x, ∑ y, f x y
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+MvPolynomial.IsHomogeneous.coeff_eq_zero.{u_1, u_3} {σ : Type u_1} {R : Type u_3} [CommSemiring R]
+  {φ : MvPolynomial σ R} {n : ℕ} (hφ : φ.IsHomogeneous n) {d : σ →₀ ℕ} (hd : Finsupp.degree d ≠ n) : φ.coeff d = 0
+Matrix.rank_submatrix_le.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀}
+  {R : Type uR} [Fintype n] [CommSemiring R] [StrongRankCondition R] [Fintype n₀] (A : Matrix m n R) (r : m₀ → m)
+  (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank
+Submitted.lean:259:7: error(lean.unknownIdentifier): Unknown constant `Matrix.rank_eq_card_iff_isUnit_det`
+Submitted.lean:266:23: warning: `MvPolynomial.monomial_mul` has been deprecated: Use `MvPolynomial.monomial_mul_monomial` instead
+
+Hint: Replace the deprecated name:
+  monomial_mul_̲m̲o̲n̲o̲m̲i̲a̲l̲
+Submitted.lean:266:23: warning: This simp argument is unused:
+  monomial_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bpRead, bpMon, C_mul_monomial, coeff_sum, coeff_monomial, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:266:53: warning: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bpRead, bpMon, monomial_mul, C_mul_monomial, coeff_monomial, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:279:16: warning: This simp argument is unused:
+  Ne.symm hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:14: warning: This simp argument is unused:
+  Ne.symm hh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hh]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:7:31: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

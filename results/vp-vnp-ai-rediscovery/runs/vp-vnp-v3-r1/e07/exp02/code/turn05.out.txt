@@ -1,0 +1,170 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:256:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:262:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:269:59: error: unsolved goals
+case pos
+W F V : Type
+inst✝¹ : Fintype W
+inst✝ : CommRing F
+S : Finset (TgTriple W)
+w : W → F ⊕ V
+e : W → Bool
+a✝ : e ∈ Finset.univ
+ht :
+  ∀ (i : W), (aeval (tgCoords S w)) (if e i = true then X (Sum.inl i) else 1) = if e i = true then tgWeight w i else 1
+hc :
+  ∀ (c : TgTriple W),
+    (aeval (tgCoords S w)) (if tgHit e c then 1 else 1 - X (Sum.inr c)) =
+      if tgHit e c then 1 else 1 - if c ∈ S then 1 else 0
+h : ∀ c ∈ S, tgHit e c
+⊢ ((∏ x, if e x = true then tgWeight w x else 1) * ∏ x, if tgHit e x then 1 else 1 - if x ∈ S then 1 else 0) =
+    if
+        ∀ (a : W),
+          (∀ (a_1 : W),
+              (∀ (a_2 : W),
+                  (((a, false), (a_1, false), a_2, false) ∈ S → tgHit e ((a, false), (a_1, false), a_2, false)) ∧
+                    (((a, false), (a_1, false), a_2, true) ∈ S → tgHit e ((a, false), (a_1, false), a_2, true))) ∧
+                ∀ (a_2 : W),
+                  (((a, false), (a_1, true), a_2, false) ∈ S → tgHit e ((a, false), (a_1, true), a_2, false)) ∧
+                    (((a, false), (a_1, true), a_2, true) ∈ S → tgHit e ((a, false), (a_1, true), a_2, true))) ∧
+            ∀ (a_1 : W),
+              (∀ (a_2 : W),
+                  (((a, true), (a_1, false), a_2, false) ∈ S → tgHit e ((a, true), (a_1, false), a_2, false)) ∧
+                    (((a, true), (a_1, false), a_2, true) ∈ S → tgHit e ((a, true), (a_1, false), a_2, true))) ∧
+                ∀ (a_2 : W),
+                  (((a, true), (a_1, true), a_2, false) ∈ S → tgHit e ((a, true), (a_1, true), a_2, false)) ∧
+                    (((a, true), (a_1, true), a_2, true) ∈ S → tgHit e ((a, true), (a_1, true), a_2, true)) then
+      ∏ x, if e x = true then tgWeight w x else 1
+    else 0
+
+case neg
+W F V : Type
+inst✝¹ : Fintype W
+inst✝ : CommRing F
+S : Finset (TgTriple W)
+w : W → F ⊕ V
+e : W → Bool
+a✝ : e ∈ Finset.univ
+ht :
+  ∀ (i : W), (aeval (tgCoords S w)) (if e i = true then X (Sum.inl i) else 1) = if e i = true then tgWeight w i else 1
+hc :
+  ∀ (c : TgTriple W),
+    (aeval (tgCoords S w)) (if tgHit e c then 1 else 1 - X (Sum.inr c)) =
+      if tgHit e c then 1 else 1 - if c ∈ S then 1 else 0
+h : ¬∀ c ∈ S, tgHit e c
+⊢ ((∏ x, if e x = true then tgWeight w x else 1) * ∏ x, if tgHit e x then 1 else 1 - if x ∈ S then 1 else 0) =
+    if
+        ∀ (a : W),
+          (∀ (a_1 : W),
+              (∀ (a_2 : W),
+                  (((a, false), (a_1, false), a_2, false) ∈ S → tgHit e ((a, false), (a_1, false), a_2, false)) ∧
+                    (((a, false), (a_1, false), a_2, true) ∈ S → tgHit e ((a, false), (a_1, false), a_2, true))) ∧
+                ∀ (a_2 : W),
+                  (((a, false), (a_1, true), a_2, false) ∈ S → tgHit e ((a, false), (a_1, true), a_2, false)) ∧
+                    (((a, false), (a_1, true), a_2, true) ∈ S → tgHit e ((a, false), (a_1, true), a_2, true))) ∧
+            ∀ (a_1 : W),
+              (∀ (a_2 : W),
+                  (((a, true), (a_1, false), a_2, false) ∈ S → tgHit e ((a, true), (a_1, false), a_2, false)) ∧
+                    (((a, true), (a_1, false), a_2, true) ∈ S → tgHit e ((a, true), (a_1, false), a_2, true))) ∧
+                ∀ (a_2 : W),
+                  (((a, true), (a_1, true), a_2, false) ∈ S → tgHit e ((a, true), (a_1, true), a_2, false)) ∧
+                    (((a, true), (a_1, true), a_2, true) ∈ S → tgHit e ((a, true), (a_1, true), a_2, true)) then
+      ∏ x, if e x = true then tgWeight w x else 1
+    else 0
+Submitted.lean:278:29: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tgCoords]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:284:40: warning: This simp argument is unused:
+  tgMask_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_mul, map_prod, ht, hc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:285:44: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:376:2: error: 'change' tactic failed, pattern
+  (∑
+      s ∈
+        @Finset.univ (W ⊕ J → Bool)
+          (@Pi.instFintype (W ⊕ J) (fun a => Bool) (fun a b => instDecidableEqSum a b) (instFintypeSum W J) fun a =>
+            Bool.fintype),
+      if ∀ c ∈ tgCopied S src, tgHit s c then wt s else 0) =
+    ?m.291
+is not definitionally equal to target
+  (∑
+      e ∈
+        @Finset.univ (W ⊕ J → Bool)
+          (@Pi.instFintype (W ⊕ J) (fun a => Bool) (fun a b => Classical.propDecidable (a = b)) (instFintypeSum W J)
+            fun a => Bool.fintype),
+      if ∀ c ∈ tgCopied S src, tgHit e c then ∏ i, if e i = true then tgWeight (tgCopyTags w) i else 1 else 0) =
+    ∑ a, if ok a then ∏ j, if run a (src j) = true then tgWeight w j else 1 else 0
+[exit 1]

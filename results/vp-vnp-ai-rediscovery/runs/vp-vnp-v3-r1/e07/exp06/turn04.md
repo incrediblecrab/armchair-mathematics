@@ -1,0 +1,201 @@
+```lean
+def satPack : {k : ℕ} → (Fin k → ℕ) → ℕ → ℕ
+  | 0, _, t => t
+  | k + 1, d, t => d 0 + 16 * satPack (fun j : Fin k => d j.succ) t
+
+theorem satPack_unique {k : ℕ} (d e : Fin k → ℕ) (u v : ℕ)
+    (hd : ∀ i, d i < 16) (he : ∀ i, e i < 16)
+    (h : satPack d u = satPack e v) : d = e ∧ u = v := by
+  induction k with
+  | zero => exact ⟨Subsingleton.elim _ _, h⟩
+  | succ k ih =>
+    change d 0 + 16 * satPack (fun j : Fin k => d j.succ) u =
+      e 0 + 16 * satPack (fun j : Fin k => e j.succ) v at h
+    have hd0 := hd 0
+    have he0 := he 0
+    have h0 : d 0 = e 0 := by omega
+    have ht : satPack (fun j : Fin k => d j.succ) u =
+        satPack (fun j : Fin k => e j.succ) v := by omega
+    obtain ⟨hs, huv⟩ := ih _ _ (fun j => hd j.succ) (fun j => he j.succ) ht
+    exact ⟨funext (Fin.cases h0 (fun j => congrFun hs j)), huv⟩
+
+theorem satPack_add {k : ℕ} (d e : Fin k → ℕ) (u v : ℕ) :
+    satPack (fun i => d i + e i) (u + v) = satPack d u + satPack e v := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [satPack, ih]; omega
+
+theorem satPack_zero {k : ℕ} : satPack (fun _ : Fin k => 0) 0 = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [satPack, ih]
+
+abbrev SatDigits (n m : ℕ) := (Fin n ⊕ Fin m) → ℕ
+
+def satCode (n m : ℕ) : SatDigits n m →+ ℕ where
+  toFun f := satPack (fun i => f (.inl i)) (satPack (fun j => f (.inr j)) 0)
+  map_zero' := by
+    change satPack (fun _ : Fin n => 0) (satPack (fun _ : Fin m => 0) 0) = 0
+    rw [satPack_zero, satPack_zero]
+  map_add' f g := by
+    change satPack (fun i => f (.inl i) + g (.inl i))
+      (satPack (fun j => f (.inr j) + g (.inr j)) 0) = _
+    rw [show satPack (fun j => f (.inr j) + g (.inr j)) 0 =
+      satPack (fun j => f (.inr j)) 0 + satPack (fun j => g (.inr j)) 0 from
+        satPack_add _ _ 0 0, satPack_add]
+
+theorem satCode_inj {n m : ℕ} {d e : SatDigits n m}
+    (hd : ∀ i, d i < 16) (he : ∀ i, e i < 16)
+    (h : satCode n m d = satCode n m e) : d = e := by
+  obtain ⟨hl, ht⟩ := satPack_unique _ _ _ _
+    (fun i => hd (.inl i)) (fun i => he (.inl i)) h
+  obtain ⟨hr, _⟩ := satPack_unique _ _ 0 0
+    (fun j => hd (.inr j)) (fun j => he (.inr j)) ht
+  funext v
+  cases v with
+  | inl i => exact congrFun hl i
+  | inr j => exact congrFun hr j
+
+def satItem {n m : ℕ} (C : Fin n → Fin m → ℕ) (i : Fin n) : SatDigits n m :=
+  Sum.elim (fun k => if i = k then 1 else 0) (C i)
+
+def satPlace (n : ℕ) {m : ℕ} (j : Fin m) : SatDigits n m :=
+  Sum.elim (fun _ => 0) (fun k => if j = k then 1 else 0)
+
+def satSelected {n m : ℕ} (a : Fin n → Bool) (C : Fin n → Fin m → ℕ) :
+    SatDigits n m := ∑ i, if a i then satItem C i else 0
+
+def satSlackDigits (n : ℕ) {m : ℕ} (h : Fin m → Fin 8) : SatDigits n m :=
+  ∑ j, (h j).val • satPlace n j
+
+theorem satSelected_inl {n m : ℕ} (a : Fin n → Bool) (C : Fin n → Fin m → ℕ)
+    (k : Fin n) : satSelected a C (.inl k) = (if a k then 1 else 0) := by
+  rw [satSelected, Finset.sum_apply]
+  refine (Finset.sum_eq_single k ?_ ?_).trans ?_
+  · intro i _ hik
+    cases ha : a i <;> simp [satItem, hik]
+  · simp
+  · cases ha : a k <;> simp [satItem]
+
+theorem satSelected_inr {n m : ℕ} (a : Fin n → Bool) (C : Fin n → Fin m → ℕ)
+    (j : Fin m) : satSelected a C (.inr j) = ∑ i, if a i then C i j else 0 := by
+  rw [satSelected, Finset.sum_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases ha : a i <;> simp [satItem]
+
+theorem satSlackDigits_inl {n m : ℕ} (h : Fin m → Fin 8) (i : Fin n) :
+    satSlackDigits n h (.inl i) = 0 := by
+  simp [satSlackDigits, Finset.sum_apply, satPlace]
+
+theorem satSlackDigits_inr {n m : ℕ} (h : Fin m → Fin 8) (k : Fin m) :
+    satSlackDigits n h (.inr k) = (h k).val := by
+  rw [satSlackDigits, Finset.sum_apply]
+  refine (Finset.sum_eq_single k ?_ ?_).trans ?_
+  · intro j _ hjk
+    simp [Pi.smul_apply, satPlace, hjk]
+  · simp
+  · simp [Pi.smul_apply, satPlace]
+
+def satChosen {n : ℕ} (a : Fin n → Bool) (A : Fin n → ℕ) : ℕ :=
+  ∑ i, if a i then A i else 0
+
+def satTotal {n m : ℕ} (A B : Fin n → ℕ) (D : Fin m → ℕ)
+    (a b : Fin n → Bool) (h : Fin m → Fin 8) : ℕ :=
+  satChosen a A + satChosen b B + ∑ j, (h j).val * D j
+
+theorem satTotal_code {n m : ℕ} (C N : Fin n → Fin m → ℕ)
+    (a b : Fin n → Bool) (h : Fin m → Fin 8) :
+    satTotal (fun i => satCode n m (satItem C i))
+      (fun i => satCode n m (satItem N i)) (fun j => satCode n m (satPlace n j)) a b h =
+        satCode n m (satSelected a C + satSelected b N + satSlackDigits n h) := by
+  unfold satTotal satChosen satSelected satSlackDigits
+  simp only [map_add, map_sum, map_nsmul]
+  simp [apply_ite]
+
+def satCount {n m : ℕ} (C N : Fin n → Fin m → ℕ) (a : Fin n → Bool) (j : Fin m) :
+    ℕ := ∑ i, if a i then C i j else N i j
+
+theorem satCount_complement {n m : ℕ} (C N : Fin n → Fin m → ℕ)
+    (a : Fin n → Bool) (j : Fin m) :
+    satSelected a C (.inr j) + satSelected (fun i => !(a i)) N (.inr j) =
+      satCount C N a j := by
+  rw [satSelected_inr, satSelected_inr, ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases ha : a i <;> simp
+
+theorem satPair_le {n m : ℕ} (C N : Fin n → Fin m → ℕ)
+    (H : ∀ j, (∑ i, (C i j + N i j)) ≤ 3)
+    (a b : Fin n → Bool) (j : Fin m) :
+    satSelected a C (.inr j) + satSelected b N (.inr j) ≤ 3 := by
+  rw [satSelected_inr, satSelected_inr, ← Finset.sum_add_distrib]
+  apply le_trans _ (H j)
+  apply Finset.sum_le_sum
+  intro i _
+  cases ha : a i <;> cases hb : b i <;> simp
+
+def satTarget (n m : ℕ) : SatDigits n m := Sum.elim (fun _ => 1) (fun _ => 4)
+
+def satFill {n m : ℕ} (C N : Fin n → Fin m → ℕ) (a : Fin n → Bool) (j : Fin m) :
+    Fin 8 := ⟨4 - satCount C N a j, by omega⟩
+
+theorem satHits {n m : ℕ} (C N : Fin n → Fin m → ℕ)
+    (H : ∀ j, (∑ i, (C i j + N i j)) ≤ 3)
+    (a b : Fin n → Bool) (h : Fin m → Fin 8) :
+    satTotal (fun i => satCode n m (satItem C i))
+      (fun i => satCode n m (satItem N i)) (fun j => satCode n m (satPlace n j)) a b h =
+        satCode n m (satTarget n m) ↔
+      b = (fun i => !(a i)) ∧ h = satFill C N a := by
+  rw [satTotal_code]
+  have hd : ∀ v, (satSelected a C + satSelected b N + satSlackDigits n h) v < 16 := by
+    rintro (i | j)
+    · simp only [Pi.add_apply, satSelected_inl, satSlackDigits_inl]
+      cases ha : a i <;> cases hb : b i <;> decide
+    · simp only [Pi.add_apply, satSlackDigits_inr]
+      have hc := satPair_le C N H a b j
+      have hs := (h j).isLt
+      omega
+  have ht : ∀ v, satTarget n m v < 16 := by rintro (i | j) <;> decide
+  constructor
+  · intro hh
+    have d := satCode_inj hd ht hh
+    have hb : b = fun i => !(a i) := by
+      funext i
+      have hi := congrFun d (.inl i)
+      simp only [Pi.add_apply, satSelected_inl, satSlackDigits_inl, satTarget,
+        Sum.elim_inl, Nat.add_zero] at hi
+      cases ha : a i <;> cases hb : b i <;> simp_all
+    refine ⟨hb, ?_⟩
+    subst b
+    funext j
+    apply Fin.ext
+    have hj := congrFun d (.inr j)
+    simp only [Pi.add_apply, satCount_complement, satSlackDigits_inr, satTarget,
+      Sum.elim_inr] at hj
+    change (h j).val = 4 - satCount C N a j
+    omega
+  · rintro ⟨rfl, rfl⟩
+    apply congrArg (satCode n m)
+    funext v
+    cases v with
+    | inl i =>
+      simp only [Pi.add_apply, satSelected_inl, satSlackDigits_inl]
+      cases ha : a i <;> rfl
+    | inr j =>
+      simp only [Pi.add_apply, satCount_complement, satSlackDigits_inr]
+      have hc := satPair_le C N H a (fun i => !(a i)) j
+      rw [satCount_complement] at hc
+      change satCount C N a j + (4 - satCount C N a j) = 4
+      omega
+
+def satHigh {R : Type} [One R] (h : Fin 8) (q : R) : R :=
+  if 4 ≤ h.val then q else 1
+
+theorem satHigh_fill {R : Type} [One R] {n m : ℕ} (C N : Fin n → Fin m → ℕ)
+    (a : Fin n → Bool) (j : Fin m) (q : R) :
+    satHigh (satFill C N a j) q = if satCount C N a j = 0 then q else 1 := by
+  unfold satHigh satFill
+  have he : 4 ≤ 4 - satCount C N a j ↔ satCount C N a j = 0 := by omega
+  simp only [he]
+```

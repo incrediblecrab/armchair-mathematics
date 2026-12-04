@@ -1,0 +1,104 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:254:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:260:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:284:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:285:15: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:353:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:373:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ b, if ∀ c ∈ tgCopied S src, tgHit b c then wt b else 0
+in the target expression
+  (∑ s, if ∀ c ∈ tgCopied S src, tgHit s c then wt s else 0) =
+    ∑ a, if ok a then ∏ j, if run a (src j) = true then tgWeight w j else 1 else 0
+
+I W J F V : Type
+inst✝³ : Fintype I
+inst✝² : Fintype W
+inst✝¹ : Fintype J
+inst✝ : CommRing F
+S : Finset (TgTriple W)
+base : I → W
+run : (I → Bool) → W → Bool
+ok : (I → Bool) → Prop
+src : J → W
+w : J → F ⊕ V
+hf : ∀ (a : I → Bool) (s : W → Bool), (∀ c ∈ S, tgHit s c) ∧ (fun i => s (base i)) = a ↔ s = run a ∧ ok a
+this : DecidableEq (W ⊕ J) := fun x y => Classical.propDecidable (x = y)
+read : (W ⊕ J → Bool) → I → Bool := fun s i => s (Sum.inl (base i))
+ext : (I → Bool) → W ⊕ J → Bool := fun a => Sum.elim (run a) fun j => run a (src j)
+wt : (W ⊕ J → Bool) → MvPolynomial V F := fun s => ∏ i, if s i = true then tgWeight (tgCopyTags w) i else 1
+hs : ∀ (a : I → Bool) (s : W ⊕ J → Bool), (∀ c ∈ tgCopied S src, tgHit s c) ∧ read s = a ↔ s = ext a ∧ ok a
+⊢ (∑ s, if ∀ c ∈ tgCopied S src, tgHit s c then wt s else 0) =
+    ∑ a, if ok a then ∏ j, if run a (src j) = true then tgWeight w j else 1 else 0
+[exit 1]
