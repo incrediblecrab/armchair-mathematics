@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Search by the actual radius deficit k=n−2rad rather than the spanning-tree leaf count. A center forces long stretches of narrow distance layers to consist of two parallel paths. This makes the tight regime searchable without imposing an arbitrary bound on graph order.",
+  "hypothesis": {
+    "idea": "For fixed k, compress the distance layers around a center into finitely many templates and test whether any has Q>k, where Q=n−2R.",
+    "why": "Let L_i be the distance-i layer of a center c of radius r. For 1≤i<r, no neighbor of c can lie on shortest paths from c to every vertex of L_i: moving to that neighbor brings every outer vertex within r−1, and every inner vertex is then within i≤r−1. Thus |L_i|≥2, and k=(|L_r|−1)+Σ_{i=1}^{r−1}(|L_i|−2). Between consecutive two-vertex interior layers the edges must form a perfect matching: a parent hitting both children would give them a common first step from c. Moreover, a two-vertex layer with 2≤i≤r−2 has no internal edge: moving two steps toward one vertex would put both within i−1 and all inner vertices within i+1≤r−1. Hence all but O(k+1) layers belong to plain two-path stretches.",
+    "compute": "Enumerate layer-width excesses in increasing k, keeping the endpoint layers explicit. Compress each long plain stretch to a matching with degree-two collars and a shared integer length for its two paths. Lengthening this stretch adds only degree-(2,2) edges, so Q is unchanged. Reject templates with Q≤k by exact radical comparison. For survivors, do not assume compression preserved the radius: solve for lengths with ∀x ∃y dist(x,y)≥r, using integer positions on the paths and the finitely many routes through the template. Expand any witness and certify its radius by all eccentricities and its R by edge-degree counts."
+  }
+}

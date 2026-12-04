@@ -19,5 +19,33 @@
   "reason": "The maximum complement degree makes the next unrestricted window much smaller. Put q=n\u2212s=k+3 and F=\u1e20. In a least-s counterexample F has no isolates. Degree q\u22121 is impossible: for x of that degree, every edge xy needs a common K_s in G, forcing all s vertices outside N_F[x] to be isolated in F. Also, reversing one successful addition gives |E(F)|\u2264|E(P\u0304_k)|+1+3\u0394(F). For k=4, beating 16 missing edges therefore forces \u0394(F)=5 and 17\u2264|E(F)|\u226419, rather than the previous upper limit of 22.",
   "confirmed": false,
   "sandbox_runs": 6
+ },
+ {
+  "epoch": 4,
+  "action": "team",
+  "reason": "Two structural tests can exclude candidates for unbounded parameters, while the tightest remaining finite search has only one unit of slack. Run all three rather than spending another epoch on one small window.",
+  "confirmed": false,
+  "sandbox_runs": 9
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The (k,r)=(5,4) window now reduces to an exhaustive search on a nine-vertex core for every s\u22654. The key is to reverse a successful addition between two degree-six vertices, rather than an arbitrary addition. This makes all s vertices outside the core permanently retained in every witness.",
+  "confirmed": false,
+  "sandbox_runs": 10
+ },
+ {
+  "epoch": 6,
+  "action": "deepen",
+  "reason": "Test k=6 at its first admissible order, n=s+10. Unlike the next k=4 window, this slice has a permanent ten-vertex core in the main search branch. The other branch reduces to a small enumeration or a vertex-cover obstruction.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 7,
+  "action": "deepen",
+  "reason": "The remaining k=4, r=5 slice reduces to two small template families for every s\u22654. Rooting at a maximum-degree vertex avoids assuming that a repaired endpoint must lie on the path.",
+  "confirmed": false,
+  "sandbox_runs": 13
  }
 ]

@@ -1,0 +1,6 @@
+REPORT:
+**No avoiding coloring exists on \(K_{25}\).** The exact value is \(R_{\mathrm{ref}}(P_4^{\mathrm{alt}},C_9^{\mathrm{mon}})=25=\lfloor3(9-\tfrac12)\rfloor\). This rules out the proposed counterexample and confirms Conjecture 4.7 at \((4,9)\), not in general.
+
+**Upper bound:** All 300 edge colors were unrestricted; the near-witness supplied only solver phases. The encoding forbids both red traversals on every four-set and every blue edge closing an increasing eight-edge blue path. All 30,340 clauses were independently reconstructed. Glucose returned UNSAT, and MiniSat unit propagation independently verified the refutation: 34,044 RUP additions ending in the empty clause. The Turn 3 script regenerates the checked proof, SHA-256 `cb08a06754176c57358aee1a85df764f494273932585bc160f1a9092b2c58aa9`.
+
+**Lower bound:** On vertices \(0,\ldots,23\), color \(ij\) red exactly when \(\lfloor i/3\rfloor=\lfloor j/3\rfloor\), and blue otherwise. Every red component has only three vertices, and any nine increasing vertices contain two consecutive members of the same triple, so their perimeter cannot be blue. Exhaustive enumeration confirmed **0** red traversals of each orientation on 10,626 four-sets and **0** blue perimeters on 1,307,504 nine-sets.

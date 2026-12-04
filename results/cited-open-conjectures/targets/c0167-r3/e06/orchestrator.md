@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "The low-degree obstruction can be attacked by deleting a minimum-degree vertex. Combined with the trace screen, this gives a route to an effective upper bound on the order of a smallest counterexample, without assuming any clique structure.",
+  "hypothesis": {
+    "idea": "In a smallest counterexample, deletion forces the minimum degree to be a positive fraction of λ₁. The trace screen then forces almost all degrees to be near n/2. Treat the exceptional vertices separately in the compression bound instead of using the minimum degree on every edge.",
+    "why": "Write L=λ₁, t=λ₂ and E=2m−L²−t². A violation implies E+(L−t)²<2L. For a minimum-degree vertex v of degree δ, put H=G−v. AM–GM on the changes of retained edge weights gives R(G)−R(H)≥½√(δ/Δ), where Δ is maximum degree. For t>0 the one-vertex Schur complement gives t−λ₂(H)≤δ/t. Minimality therefore forces δ>t²/(4Δ); disconnected H is covered componentwise using 2R(C)≥λ₁(C)+1. Meanwhile 2m≥(A³)ᵤᵤ≥t dᵤ−(t+√E)E at every vertex, by separating the first two eigenvalues. Thus Δ≤(4+o(1))L and δ≥(1/16−o(1))L.",
+    "compute": "Make the cutoff effective. First use ‖A²−LA‖_F²=O(L³): each edge incident to a vertex of degree below (1−ε)L has codegree below (1−ε)L, so there are only O(ε⁻²) such vertices. Since mean degree ≤L and 2m∼2L², deduce n∼2L and degree concentration near L. Then split D=n/2−R by bulk–bulk, exceptional–bulk and exceptional–exception edges. In nD, charge bulk–bulk edges to bulk degree variance with asymptotic coefficient at most 1; charge the mixed edges at an exceptional vertex of degree pL to its variance with coefficient at most 2/(1+√p)². Since p is bounded away from zero, both coefficients are strictly below 2. Bound the error terms explicitly to obtain nD≤2 Var(d), which closes the compression proof above the cutoff. A cutoff alone is not a verdict on the remaining finite cases."
+  }
+}

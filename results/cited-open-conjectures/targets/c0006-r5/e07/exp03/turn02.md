@@ -1,0 +1,6 @@
+REPORT:
+**None of the 36 eight-block profiles admits a 30-vertex avoider at \((k,\ell)=(8,5)\).** The eight-consecutive-blue-clique hypothesis is exhausted. This is consistent with the conjectured value \(30\), but does not establish it.
+
+The search retained 874 inclusion-minimal Boolean products from block 2 to block 7, counted across profiles. Of these, 163 admitted end matrices with no blue \(\mathrm{AP}_5\) in any adjacent two-block union or in the union of blocks 1 and 8. All 163 came from the eight profiles with a deficient last block. **Zero** survived the remaining five-set checks on blocks \(1,2,7,8\), using exactly the four required blue edges \(ae,be,bd,cd\) for \(a<b<c<d<e\).
+
+The exclusion covers *any* colouring with such a partition. A red increasing eight-path must visit every block, so its reachable endpoint pairs are exactly the seven-matrix Boolean product. Those closing pairs must be blue; every other nonconsecutive pair can be made red without creating a red \(\mathrm{MC}_8\). In this colouring, every blue \(\mathrm{AP}_5\) not confined to two adjacent blocks lies in blocks \(1,2,7,8\). Thus, with the end matrices fixed, a smaller achievable middle product only removes forced blue closing edges, which justifies the pruning. Any 30-vertex counterexample must lack this block structure.

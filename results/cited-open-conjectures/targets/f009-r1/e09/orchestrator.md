@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Return to the dihedral matching example: its reflection-sign multiplicity is already −1. Changing its binary vertex orbits, rather than adding graph edges, can remove the obstructing square. For five coordinates the entire proposed family has only 256 candidates.",
+  "hypothesis": {
+    "idea": "Let D_p permute p coordinates cyclically and by reversal, fixing the last coordinate of Z^p ⊕ Z. Take P = conv({(0,−1),(1⃗,1)} ∪ {(x,0): x ∈ S}), where S is a union of dihedral orbits of binary vectors. The p=5 matching example is the seed where S consists of indicators of independent sets of the cycle: x records the shift-two edges, and the two apices are the constant shift-zero and shift-two matchings. Test whether orbit edits repair the square while retaining the negative sign multiplicity.",
+    "why": "Both apices are group-fixed, so only faces containing neither apex need screening. Such a face is exposed on S by a weight w exactly when max(x ∈ S) w·x > w·1⃗/2: the right side is the average weight of the apices, and the last-coordinate weight can equalize them. Every lattice point on that face is a selected binary vertex, so the whole-stabilizer test is exact.",
+    "compute": "Recover the seed traces (11,1,5) first. Enumerate all unions of the eight binary orbits for p=5, then try up to three orbit additions or deletions from the p=7 seed. Screen every required face orbit. For survivors count fixed lattice points N_m(g) by exact membership in mP for m=1,2, without assuming integer decomposition. With ξ the height-one representation character on the affine span, compute T_g=N₂(g)−ξ(g)N₁(g)+(ξ(g)²−ξ(g²))/2. Test the sign multiplicity [T_e+(p−1)T_r−pT_s]/(2p), where r is a rotation generator and s a reflection. For any negative, retain the orbit seeds, face witnesses and three fixed-count rows as the certificate."
+  }
+}

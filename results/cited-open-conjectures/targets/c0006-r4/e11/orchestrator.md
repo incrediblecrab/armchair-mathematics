@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At (3,14,33), every avoiding colouring has a red pentagon with total degree deficit at most two. This reduces the unrestricted search to at most three exceptional vertices, without fixing their positions or assuming the earlier marked template.",
+  "hypothesis": {
+    "idea": "Search all maximal triangle-free red graphs built around such a pentagon, then test their vertex orders. This is lossless: adding a red edge that creates no red triangle cannot create a blue path.",
+    "why": "Write δ(v)=13−d_R(v); the total deficit is at most 9. Deleting any six vertices leaves 27 vertices, hence a nonbipartite graph since α≤13. Its shortest odd cycle has length g. Each remaining vertex sees at most two cycle vertices, and each deleted vertex sees at most floor(g/2), so 13g−9≤54+6 floor(g/2), forcing g=5. If at most eight vertices are deficient, delete the six largest deficits: at most two deficit units remain. If nine are deficient, all have deficit one; retain an independent triple among those nine and delete the other six. A pentagon meets that triple at most twice. Thus some pentagon has deficit D≤2, and its anchor incidence count gives 2n₀+n₁=1+D≤3.",
+    "compute": "Enumerate the exceptional vertices with zero or one anchor neighbour. Every other vertex has type i if it sees anchors i−1 and i+1 modulo five. Record its type and its subset of exceptional neighbours. These data determine every ordinary pair: nonconsecutive types (including equal types) cannot be red; consecutive types are red exactly when they share no exceptional neighbour, by maximality. Enumerate signature multiplicities and exceptional edges up to symmetry, pruning by degrees, total deficit and α≤13. Test every surviving graph with unrestricted-order AP₁₄ SAT. For a witness, output the ordered red mask and exact counts of red triangles and blue AP₁₄; for exclusion, retain checkable enumeration and UNSAT certificates."
+  }
+}

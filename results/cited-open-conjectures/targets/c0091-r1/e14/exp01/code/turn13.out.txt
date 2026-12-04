@@ -1,0 +1,30 @@
+triangle-square exact proper xyz / valid middle / full extensions [4, 2, 0]
+s.cpp: In function ‘std::array<std::pair<unsigned int, unsigned int>, 120>& forms(H)’:
+s.cpp:114:17: error: reference to ‘transform’ is ambiguous
+  114 |  auto [it,new_]=transform.emplace(h,array<H,120>{});
+      |                 ^~~~~~~~~
+In file included from /usr/include/c++/15/algorithm:89,
+                 from s.cpp:2:
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:163:1: note: candidates are: ‘template<class _ExecutionPolicy, class _ForwardIterator1, class _ForwardIterator2, class _ForwardIterator, class _BinaryOperation> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, _ForwardIterator2> std::transform(_ExecutionPolicy&&, _ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _ForwardIterator, _BinaryOperation)’
+  163 | transform(_ExecutionPolicy&& __exec, _ForwardIterator1 __first1, _ForwardIterator1 __last1, _ForwardIterator2 __first2,
+      | ^~~~~~~~~
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:157:1: note:                 ‘template<class _ExecutionPolicy, class _ForwardIterator1, class _ForwardIterator2, class _UnaryOperation> __pstl::__internal::__enable_if_execution_policy<_ExecutionPolicy, _ForwardIterator2> std::transform(_ExecutionPolicy&&, _ForwardIterator1, _ForwardIterator1, _ForwardIterator2, _UnaryOperation)’
+  157 | transform(_ExecutionPolicy&& __exec, _ForwardIterator1 __first, _ForwardIterator1 __last, _ForwardIterator2 __result,
+      | ^~~~~~~~~
+In file included from /usr/include/c++/15/algorithm:63:
+/usr/include/c++/15/bits/stl_algo.h:4292:5: note:                 ‘template<class _IIter1, class _IIter2, class _OIter, class _BinaryOperation> _OIter std::transform(_IIter1, _IIter1, _IIter2, _OIter, _BinaryOperation)’
+ 4292 |     transform(_InputIterator1 __first1, _InputIterator1 __last1,
+      |     ^~~~~~~~~
+/usr/include/c++/15/bits/stl_algo.h:4254:5: note:                 ‘template<class _IIter, class _OIter, class _UnaryOperation> _OIter std::transform(_IIter, _IIter, _OIter, _UnaryOperation)’
+ 4254 |     transform(_InputIterator __first, _InputIterator __last,
+      |     ^~~~~~~~~
+s.cpp:112:21: note:                 ‘std::map<std::pair<unsigned int, unsigned int>, std::array<std::pair<unsigned int, unsigned int>, 120> > transform’
+  112 | map<H,array<H,120>> transform;
+      |                     ^~~~~~~~~
+Traceback (most recent call last):
+  File "/home/runner/work/_temp/w/script.py", line 110, in <module>
+    subprocess.run(["g++","-O3","-march=native","-std=c++17","s.cpp","-o","s"],cwd=p,check=True)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['g++', '-O3', '-march=native', '-std=c++17', 's.cpp', '-o', 's']' returned non-zero exit status 1.
+[exit 1]

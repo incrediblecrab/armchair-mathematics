@@ -1,0 +1,9 @@
+REPORT:
+
+**No counterexample was found.** Every open strip tested by the all-length transfer admits a coloring, as does every fully marked cyclic strip. The equality-versus-inequality constraint on a single tile is real, but it does not prevent a coloring of either family.
+
+**Open strips.** With poles colored \(0,1\), the doubly marked one-edge V tile allows exactly the terminal pairs \((2,3),(3,2)\); the fully marked two-edge H tile allows exactly \((2,2),(3,3)\). Allowing arbitrary face marks, the guarded-path tables reduced all path lengths at least two to 21 representative profiles. For V paths of length at least one and H paths of length at least two, the resulting 46 tile types generated just 15 reachable pairs of transfer states. Unequal poles accepted all 46 singleton cases and all 690 state extensions; equal poles accepted 21 and 300, respectively. Since the reachable states were exhausted, this rules out **every finite open word** in that family, not just words up to a length cutoff.
+
+**Cyclic strips.** For fully marked V/H paths of arbitrary positive length, five minimal transfer products sufficed for every cycle length at least three. All 15 generator extensions preserved acceptance: a walk returned to its starting separator and tip colors with at least three colors seen by the hub. This worked for every tested gap mode independently: no edge, a bare tip-to-tip edge, or that edge with an ear, a face mark, or both.
+
+The partially marked cyclic search remains incomplete. Its sufficient closed-walk test failed on \((V33,H0,H0)\), where `33` marks both faces of each of two path edges and `0` leaves one edge unmarked. Unrestricted SAT nevertheless found a coloring for **all \(5^3=125\) gap choices**, each checked directly against \(\lvert\varphi(N(v))\rvert\ge\min\{\deg(v),3\}\) at every vertex. Thus this word is a failure of the restricted test, not of Conjecture 1.4.

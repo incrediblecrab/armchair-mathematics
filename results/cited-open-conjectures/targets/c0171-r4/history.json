@@ -5,5 +5,96 @@
   "reason": "",
   "confirmed": false,
   "sandbox_runs": 7
+ },
+ {
+  "epoch": 2,
+  "action": "deepen",
+  "reason": "The tail reduction appears to extend to every degree-two chain, including chains inside cyclic blocks. This would turn the small-b search into a finite test covering graphs of arbitrary order, not just another size-limited sample.",
+  "confirmed": false,
+  "sandbox_runs": 12
+ },
+ {
+  "epoch": 3,
+  "action": "deepen",
+  "reason": "At the first open value, b=4, two bounds narrow the search: a counterexample must have at most two leaves and cycle rank at least 13. This targets a specific regime that the cap and chorded-cycle searches did not exhaust.",
+  "confirmed": false,
+  "sandbox_runs": 16
+ },
+ {
+  "epoch": 4,
+  "action": "deepen",
+  "reason": "A bridge reduction could exclude every graph with two cyclic components separated by a bridge, for all b. At b=5 it would narrow the search to one bridgeless core with at most two short pendant paths.",
+  "confirmed": false,
+  "sandbox_runs": 19
+ },
+ {
+  "epoch": 5,
+  "action": "deepen",
+  "reason": "The leaf-restoration gain and the core-edge deletion correction depend on the same root degrees. Bounding them together could exclude every remaining degree, rather than just \u0394=21. The evidence points toward the statement being true.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 6,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. Any minimal counterexample outside the even paths would have maximum degree \u0394\u22653 and would require n\u22122R>n\u22122rad\u2265\u0394\u22122. The leaf-gain and edge-deletion bounds instead give n\u22122R<\u0394\u22122: the exact finite certificate covers 3\u2264\u0394\u226435, and the analytic bound covers \u0394\u226536. The only failures are even paths of order at least four; P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 7,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. In a minimal counterexample outside the even paths, the spanning-tree bound gives n\u22122rad \u2265 \u0394\u22122, while the bridge reduction and coupled deletion and tail bounds give n\u22122R < \u0394\u22122. This would force R > rad, a contradiction. The only failures are even paths P\u2082\u2096 with k \u2265 2, for which rad\u2212R = 3/2\u2212\u221a2 > 0. P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 8,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. A minimal counterexample outside the even paths would have maximum degree \u0394\u22653 and satisfy n\u22122R>n\u22122rad\u2265\u0394\u22122. The bridge reduction and deletion and tail estimates give the opposite bound, n\u22122R<\u0394\u22122, for every \u0394\u22653. The only failures are even paths of order at least four, for which rad\u2212R=3/2\u2212\u221a2>0; P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 9,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. In the bridge comparison, the augmented side is connected and has diameter at least h+2, so the Yang\u2013Lu bound gives R \u2265 h/2+\u221a2 as required. The deletion and tail estimates then force any minimal counterexample outside the exception to satisfy n\u22122R < \u0394\u22122 \u2264 n\u22122rad, contradicting R < rad. The only failures are even paths of order at least four, for which rad\u2212R = 3/2\u2212\u221a2 > 0. P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 10,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. A minimal counterexample outside the even paths would have maximum degree \u0394\u22653. The deletion and tail bounds give n\u22122R<\u0394\u22122, while the spanning-tree bound gives \u0394\u22122\u2264n\u22122rad. Together they imply R>rad, contradicting failure. The only strict failures are even paths of order at least four, for which rad\u2212R=3/2\u2212\u221a2>0; P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 11,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. In a minimal counterexample outside the even paths, the deletion and tail estimates give n\u22122R < \u0394\u22122, while the spanning-tree bound gives \u0394\u22122 \u2264 n\u22122rad. Together they imply R > rad, contradicting failure. The only strict failures are P\u2082\u2096 for k \u2265 2: rad = k and R = k\u22123/2+\u221a2, so rad\u2212R = 3/2\u2212\u221a2 > 0. P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 12,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. A minimal counterexample outside the even paths would have maximum degree \u0394\u22653. The deletion and tail bounds then give n\u22122R<\u0394\u22122, while the spanning-tree bound gives \u0394\u22122\u2264n\u22122rad. Together they imply R>rad, contradicting failure. The only strict failures are the excluded paths P\u2082\u2096 with k\u22652, for which rad\u2212R=3/2\u2212\u221a2>0; P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 13,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. In a minimal counterexample outside the even paths, the deletion and tail estimates give n\u22122R < \u0394\u22122, while the spanning-tree bound gives \u0394\u22122 \u2264 n\u22122rad. Together they force R > rad, a contradiction. The strict failures are exactly the excluded paths P\u2082\u2096 with k \u2265 2: rad = k and R = k\u22123/2+\u221a2, so rad\u2212R = 3/2\u2212\u221a2 > 0. P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
+ },
+ {
+  "epoch": 14,
+  "action": "stop-claim-verified",
+  "reason": "The statement is true. A minimal counterexample outside the even paths would have maximum degree \u0394\u22653. The deletion and tail bounds give n\u22122R < \u0394\u22122, while the spanning-tree bound gives \u0394\u22122 \u2264 n\u22122rad. Together they imply R > rad, contradicting failure. The only strict failures are the excluded paths P\u2082\u2096 with k\u22652: rad\u2212R = k\u2212[\u221a2+(2k\u22123)/2] = 3/2\u2212\u221a2 > 0. P\u2082 has equality.",
+  "confirmed": false,
+  "sandbox_runs": 20
  }
 ]

@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Revisit the four-dimensional parity cube. Its known multiplicity is −1, and the offending square is a product of the axial interval with a reversed edge. Widening only the middle slice can replace that square by a single fixed vertex while leaving both end slices unchanged. At axial height one, the change in the failing multiplicity has an exact four-term formula.",
+  "hypothesis": {
+    "idea": "Let L={y∈ℤ³ : y₁≡y₂≡y₃ mod 2}, R=[−1,1]³, and K=C₂×S₃ act by global negation and coordinate permutations. Let a negate a separate integer coordinate x. Test P=conv(({0}×S)∪({−H,H}×R)) in ℤ⊕L, where S contains R. Start with S=conv(R∪K·(2,−2,0)): for each i≠j, the face maximizing yᵢ−yⱼ is now a single vertex at x=0, rather than the obstructing square.",
+    "why": "Write τ for permutation sign, trivial on global negation, and λ for τ times axial sign. At H=1, multλ(φ₂(P))=−1+multτ(χ_{S+R}−χ_{2R}−χ_S+χ_R), with χ taken on L. Indeed, the new degree-one points lie at x=0, and the only changed axial-odd contribution in degree two comes from the paired slices x=±1. Thus a repair retains the deficit exactly when the correction is ≤0; removing the old square alone is not a certificate.",
+    "compute": "Enumerate S obtained by adding one or two K-orbits from L∩[−3,3]³. Apply the height-one formula using actual Minkowski-sum lattice points. For each distinct hull, also test all positive axial heights without an arbitrary cutoff: if f_m(y) is the upper axial height over y in mP at H=1, the stretched fiber has 2⌊Hf_m(y)⌋+1 points, or just one fixed point for an axial flip over a fixed y. Through m=3 all multiplicities are therefore affine on residue classes of H. Check every required face orbit, including P, for a simultaneous stabilizer-fixed lattice point at any candidate height, and certify any negative by exact fixed counts."
+  }
+}

@@ -1,0 +1,7 @@
+REPORT:
+
+**The order-16 triple obstruction is ruled out.** The exhaustive search found one eligible eight-vertex core up to isomorphism: the cycle \(0,1,\ldots,7,0\) with chords \(04\) and \(37\). Its 106,225 legal labeled two-claw extensions form 338 isomorphism classes preserving the unordered center pair. Of these, 78 are planar: 54 have \(\alpha=7\), 18 have \(\alpha=8\), and 6 have \(\alpha=9\). None has the required \(\alpha=6\).
+
+There is a direct certificate for why the search fails. The core has only four degree-two vertices, each available for one attachment. Thus the three leaves on one side collectively touch at most two core vertices. Deleting those neighbors leaves at least six triangle-free core vertices, which contain an independent triple by \(R(3,3)=6\). That triple, the three chosen leaves, and the opposite center form an independent **seven-set**, regardless of the edges between opposite leaves.
+
+This exhausts the proposed obstruction, not just the chosen construction. Any obstructing triple in a tight 16-vertex graph contains a nonadjacent pair \(x,y\). Outside \(N[x]\cup N[y]\) there can be no independent four-set, since it would extend \(x,y\) to a maximum six-set. The proved \(3n/8\) bound therefore leaves at most eight vertices outside, while subcubicity leaves at least eight. Equality forces two disjoint cubic closed neighborhoods and an eight-vertex core of independence number three—exactly the case enumerated. **No counterexample was found; the fractional conjecture itself remains unsettled by this test.**
