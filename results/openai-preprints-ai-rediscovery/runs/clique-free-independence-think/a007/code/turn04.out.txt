@@ -1,0 +1,86 @@
+Submitted.lean:21:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:34:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:48:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:67:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:82:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:85:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:136:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:162:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:195:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (I → V → C)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:274:38: error: unsolved goals
+I : Type u_1
+V : Type u_2
+C : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype V
+inst✝ : Fintype C
+L : I → Finset (V × V)
+hL : ∀ (i : I), ∀ p ∈ L i, p.1 ≠ p.2
+w : C → C → ℕ
+F : Type (max (max u_1 u_2) u_3) := I → V → C
+W : ℕ := ∑ a, ∑ b, w a b
+budget : ℕ := (∑ i, (L i).card) * W
+cost : F → ℕ := fun f => Fintype.card C ^ 2 * ∑ i, ∑ p ∈ L i, w (f i p.1) (f i p.2)
+hpair : ∀ (i : I) (x y : V), x ≠ y → Fintype.card C ^ 2 * ∑ f, w (f i x) (f i y) = Fintype.card F * W
+hswap : ∑ f, ∑ i, ∑ p ∈ L i, w (f i p.1) (f i p.2) = ∑ i, ∑ p ∈ L i, ∑ f, w (f i p.1) (f i p.2)
+htotal : ∑ f, cost f = Fintype.card F * budget
+good : Finset F := {f | cost f ≤ 2 * budget}
+bad : Finset F := Finset.univ \ good
+hcards : bad.card + good.card = Fintype.card F
+⊢ bad.card * (2 * budget + 1) = bad.card * (2 * budget) + 1
+Submitted.lean:276:6: error: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_le_sum`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with the goal
+  ∑ _f ∈ bad, 2 * budget + 1 ≤ ∑ f ∈ bad, cost f
+
+Note: The full type of `@Finset.sum_le_sum` is
+  ∀ {ι : Type ?u.725} {N : Type ?u.724} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+
+I : Type u_1
+V : Type u_2
+C : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype V
+inst✝ : Fintype C
+L : I → Finset (V × V)
+hL : ∀ (i : I), ∀ p ∈ L i, p.1 ≠ p.2
+w : C → C → ℕ
+F : Type (max (max u_1 u_2) u_3) := I → V → C
+W : ℕ := ∑ a, ∑ b, w a b
+budget : ℕ := (∑ i, (L i).card) * W
+cost : F → ℕ := fun f => Fintype.card C ^ 2 * ∑ i, ∑ p ∈ L i, w (f i p.1) (f i p.2)
+hpair : ∀ (i : I) (x y : V), x ≠ y → Fintype.card C ^ 2 * ∑ f, w (f i x) (f i y) = Fintype.card F * W
+hswap : ∑ f, ∑ i, ∑ p ∈ L i, w (f i p.1) (f i p.2) = ∑ i, ∑ p ∈ L i, ∑ f, w (f i p.1) (f i p.2)
+htotal : ∑ f, cost f = Fintype.card F * budget
+good : Finset F := {f | cost f ≤ 2 * budget}
+bad : Finset F := Finset.univ \ good
+hcards : bad.card + good.card = Fintype.card F
+⊢ ∑ _f ∈ bad, 2 * budget + 1 ≤ ∑ f ∈ bad, cost f
+[exit 1]

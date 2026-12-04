@@ -1,0 +1,38 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MeasureTheory.Measure.euclideanHausdorffMeasure.{u_1} {X : Type u_1} [EMetricSpace X] [MeasurableSpace X] [BorelSpace X]
+  (d : ℕ) : Measure X
+MeasureTheory.Measure.addHaar_preimage_linearEquiv.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E ≃ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f ⁻¹' s) = ENNReal.ofReal |LinearMap.det ↑f.symm| * μ s
+Submitted.lean:89:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.addHaar_image_linearEquiv`
+Submitted.lean:90:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.map_linearMap_addHaar_pi`
+MeasureTheory.Measure.addHaar_image_linearMap.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure] (f : E →ₗ[ℝ] E)
+  (s : Set E) : μ (⇑f '' s) = ENNReal.ofReal |LinearMap.det f| * μ s
+Submitted.lean:92:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume`
+Submitted.lean:93:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.euclideanHausdorffMeasure_eq_volume_of_finrank`
+Isometry.euclideanHausdorffMeasure_image.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [EMetricSpace X] [MeasurableSpace X]
+  [BorelSpace X] [EMetricSpace Y] [MeasurableSpace Y] [BorelSpace Y] {f : X → Y} {d : ℕ} (hf : Isometry f) (s : Set X) :
+  μHE[d] (f '' s) = μHE[d] s
+Submitted.lean:95:7: error(lean.unknownIdentifier): Unknown constant `LinearIsometry.euclideanHausdorffMeasure_image`
+LinearEquiv.det.{u_1, u_2} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M] : (M ≃ₗ[R] M) →* Rˣ
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+ContinuousLinearMap.toLinearMap.{u_1, u_2, u_3, u_4} {R : Type u_1} {S : Type u_2} [Semiring R] [Semiring S]
+  {σ : R →+* S} {M : Type u_3} [TopologicalSpace M] [AddCommMonoid M] {M₂ : Type u_4} [TopologicalSpace M₂]
+  [AddCommMonoid M₂] [Module R M] [Module S M₂] (self : M →SL[σ] M₂) : M →ₛₗ[σ] M₂
+Submodule.orthogonalProjectionOnto.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] : E →L[𝕜] ↥K
+Submitted.lean:105:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+Submitted.lean:109:47: error: Type mismatch
+  volume
+has type
+  @Measure ?m.13 MeasureSpace.toMeasurableSpace
+but is expected to have type
+  @Measure E inst✝²
+[exit 1]

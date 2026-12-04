@@ -1,0 +1,21 @@
+Submitted.lean:168:27: error: Type mismatch
+  Finset.card_union_le
+has type
+  ∀ (s t : Finset ?m.204), (s ∪ t).card ≤ s.card + t.card
+but is expected to have type
+  (S ∪ T).card ≤ S.card + T.card
+Submitted.lean:187:51: error: Type mismatch
+  hw
+has type
+  ((∀ (x y : I → Bool), bdDeriv f i x = bdDeriv f i y) → bdSupp (bdDeriv f i) = Finset.univ) →
+    Fintype.card (I → Bool) ≤ 2 ^ d * (bdSupp (bdDeriv f i)).card
+but is expected to have type
+  ?m.112 ≤ 2 ^ d * (bdSupp (bdDeriv f i)).card
+Submitted.lean:191:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+[exit 1]

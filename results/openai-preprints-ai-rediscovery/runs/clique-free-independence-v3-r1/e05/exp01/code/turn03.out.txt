@@ -1,0 +1,188 @@
+Submitted.lean:20:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_choose_product`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:33:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_choose_tiles`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:47:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_exponential_certificate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:66:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.overlay_coeff_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:81:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6Q`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:84:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_numerator`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:105:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.wheel6_first_moment_rate`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:135:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Submitted.lean:161:2: warning: Unused tactic linter: `change (W.erase v).card < W.card` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:234:11: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+⊢ Std.Symm fun x y => ∃ B ∈ H.blocks, x ∈ B ∧ y ∈ B ∧ σ B x ≠ σ B y
+Submitted.lean:237:11: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+⊢ Std.Irrefl fun x y => ∃ B ∈ H.blocks, x ∈ B ∧ y ∈ B ∧ σ B x ≠ σ B y
+Submitted.lean:253:44: error: unsolved goals
+case false.false.false
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case false.false.true
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case false.true.false
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case false.true.true
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case true.false.false
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case true.false.true
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case true.true.false
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+
+case true.true.true
+V : Type
+H : Host V
+σ : Finset V → V → Bool
+a b c : V
+hab : (H.signed σ).Adj a b
+hac : (H.signed σ).Adj a c
+hbc : (H.signed σ).Adj b c
+B : Finset V
+hB : B ∈ H.blocks
+ha : a ∈ B
+hb : b ∈ B
+hc : c ∈ B
+h₁ : ¬σ B a = σ B b
+h₂ : ¬σ B a = σ B c
+h₃ : ¬σ B b = σ B c
+⊢ False
+[exit 1]

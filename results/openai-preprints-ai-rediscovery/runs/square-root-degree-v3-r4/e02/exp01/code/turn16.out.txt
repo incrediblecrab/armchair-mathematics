@@ -1,0 +1,146 @@
+Submitted.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:121:30: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+Submitted.lean:120:21: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [margin7, k, h1 x k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:223:18: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:268:69: error: unsolved goals
+ι : Type u_1
+inst✝ : DecidableEq ι
+s : Finset ι
+j : ι
+x : Cube ι
+hj : j ∈ s
+⊢ ∏ x_1 ∈ insert j s, sign (x x_1) = sign (x j) * ∏ x_1 ∈ s.erase j, sign (x x_1)
+Submitted.lean:271:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:270:23: warning: This simp argument is unused:
+  Finset.prod_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [character]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:279:58: error: unsolved goals
+ι : Type u_1
+s : Finset ι
+x : Cube ι
+b : Bool
+⊢ ∏ x_1 ∈ s,
+      sign
+        (match { toFun := some, inj' := ⋯ } x_1 with
+        | none => b
+        | some i => x i) =
+    ∏ i ∈ s, sign (x i)
+Submitted.lean:314:2: error: ring failed, ring expressions not equal
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+f : Cube (Option ι) → ℝ
+j : ι
+v : Bool
+s : Finset ι
+reindex : ∀ (F : Cube (Option ι) → ℝ), ∑ y, F y = ∑ x, (F (extend false x) + F (extend true x))
+hcard : ↑(Fintype.card (Cube (Option ι))) = 2 * ↑(Fintype.card (Cube ι))
+t : Finset (Option ι) := ⋯
+key :
+  ∀ (x : Cube ι),
+    2 * (folded f j v x * character s x) =
+      f (extend false x) * character (Finset.map emb s) (extend false x) +
+          f (extend true x) * character (Finset.map emb s) (extend true x) +
+        sign v * (f (extend false x) * character t (extend false x) + f (extend true x) * character t (extend true x))
+hsum :
+  2 * ∑ i, folded f j v i * character s i =
+    ∑ x, f (extend false x) * character (Finset.map emb s) (extend false x) +
+        ∑ x, f (extend true x) * character (Finset.map emb s) (extend true x) +
+      sign v *
+        (∑ x, f (extend false x) * character t (extend false x) + ∑ x, f (extend true x) * character t (extend true x))
+⊢ (↑(Fintype.card (Cube ι)))⁻¹ * ∑ x, folded f j v x * character s x +
+                  ((↑(Fintype.card (Cube ι)))⁻¹ *
+                      ∑ x, f (extend false x) * character (Finset.map emb s) (extend false x)) *
+                    (1 / 2) +
+                ((↑(Fintype.card (Cube ι)))⁻¹ * ∑ x, f (extend true x) * character (Finset.map emb s) (extend true x)) *
+                  (1 / 2) +
+              ((↑(Fintype.card (Cube ι)))⁻¹ * sign v * ∑ x, f (extend false x) * character t (extend false x)) *
+                (1 / 2) +
+            ((↑(Fintype.card (Cube ι)))⁻¹ * sign v * ∑ x, f (extend true x) * character t (extend true x)) * (1 / 2) -
+          (↑(Fintype.card (Cube ι)))⁻¹ * ∑ x, folded f j v x * character s x -
+        sign v * (↑(Fintype.card (Cube (Option ι))))⁻¹ * ∑ x, f x * character t x -
+      (↑(Fintype.card (Cube (Option ι))))⁻¹ * ∑ x, f x * character (Finset.map emb s) x =
+    0
+Submitted.lean:298:10: warning: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [splitCube, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:36: warning: This simp argument is unused:
+  reindex
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fourierCoeff, average, hcard, mul_inv_rev, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:45: warning: This simp argument is unused:
+  hcard
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fourierCoeff, average, reindex, mul_inv_rev, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:52: warning: This simp argument is unused:
+  mul_inv_rev
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fourierCoeff, average, reindex, hcard, Finset.sum_add_distrib]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:313:65: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fourierCoeff, average, reindex, hcard, mul_inv_rev]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:318:6: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Submitted.lean:348:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  fourierDegree f < s.card
+but is expected to have type
+  fourierDegree f ≤ s.card - 1
+Submitted.lean:349:54: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [toggle, hj, Finset.card_insert_of_notMem]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[exit 1]

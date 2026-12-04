@@ -1,0 +1,7 @@
+REPORT: Neither `answer_notP` nor `answer_P` was proved. No explicit polynomial was found with both a certified polynomial quotient and a proof that it is not a coordinate.
+
+Two criteria compiled without `sorry`. For a surjection \(q:\mathbb C[X_1,\ldots,X_{m+1}]\to\mathbb C[t_1,\ldots,t_m]\), `quotient_of_minimal_implicit_equation` certifies the required quotient from **any nonzero relation \(F\in\ker q\) of least total degree**. `quotient_of_irreducible_implicit_equation` gives the same conclusion from irreducibility instead of minimality. The critical-point obstruction was also formalized: a decomposition \(F= c+\sum_j U_jV_j\), with every \(U_j,V_j\) vanishing at one point, rules out every coordinate chart.
+
+Turn 4 ruled out this obstruction for a specific class: under the generic-pencil hypothesis of `pencil_all_translations`, every shift \(F\mapsto F+c\) is realized by an ambient automorphism, and `pencil_excludes_critical_decomposition` excludes the decomposition above on every fiber. The quotient hypothesis alone was not shown to supply such a pencil.
+
+The concrete remaining step for this route is to take a nonlinear generating triple of \(\mathbb C[u,v]\) with explicit formulas recovering \(u,v\), compute its first nonzero relation \(F\) by total degree, and exhibit a point \(z\) with \(\nabla F(z)=0\) and \(F(z)\ne0\). Minimality would certify the quotient; expansion about \(z\) would give the noncoordinate certificate. No triple meeting both tests was established.

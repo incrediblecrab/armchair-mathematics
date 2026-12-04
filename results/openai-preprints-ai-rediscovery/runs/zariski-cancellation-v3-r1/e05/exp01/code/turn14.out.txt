@@ -1,0 +1,61 @@
+Submitted.lean:591:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+Submitted.lean:596:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:600:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsJacobsonRing (MvPolynomial (Fin n) ℤ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+MvPolynomial.isEmptyAlgEquiv.{u, u_1} (R : Type u) (σ : Type u_1) [CommSemiring R] [IsEmpty σ] :
+  MvPolynomial σ R ≃ₐ[R] R
+MvPolynomial.finSuccEquiv.{u} (R : Type u) [CommSemiring R] (n : ℕ) :
+  MvPolynomial (Fin (n + 1)) R ≃ₐ[R] Polynomial (MvPolynomial (Fin n) R)
+Submitted.lean:604:7: error(lean.unknownIdentifier): Unknown constant `Ideal.bot_not_isMaximal`
+Ideal.bot_isMaximal.{u} {K : Type u} [DivisionSemiring K] : ⊥.IsMaximal
+Submitted.lean:606:7: error(lean.unknownIdentifier): Unknown constant `RingHom.ker_eq_bot`
+Submitted.lean:607:7: error(lean.unknownIdentifier): Unknown constant `CharP.castEquiv`
+ZMod.algebra.{u_1} (R : Type u_1) [Ring R] (p : ℕ) [CharP R p] : Algebra (ZMod p) R
+Algebra.FiniteType.of_restrictScalars_finiteType.{uR, uS, uA} (R : Type uR) (S : Type uS) (A : Type uA) [CommSemiring R]
+  [CommSemiring S] [Semiring A] [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
+  [hA : Algebra.FiniteType R A] : Algebra.FiniteType S A
+Submitted.lean:610:7: error(lean.unknownIdentifier): Unknown constant `Algebra.FiniteType.of_restrictScalars`
+Algebra.FiniteType.of_surjective.{uR, uA, uB} {R : Type uR} {A : Type uA} {B : Type uB} [CommSemiring R] [Semiring A]
+  [Semiring B] [Algebra R A] [Algebra R B] [Algebra.FiniteType R A] (f : A →ₐ[R] B) (hf : Function.Surjective ⇑f) :
+  Algebra.FiniteType R B
+Algebra.FiniteType.iff_quotient_mvPolynomial''.{uR, uS} {R : Type uR} {S : Type uS} [CommSemiring R] [CommSemiring S]
+  [Algebra R S] : Algebra.FiniteType R S ↔ ∃ n f, Function.Surjective ⇑f
+Submitted.lean:613:7: error(lean.unknownIdentifier): Unknown constant `Ideal.isMaximal_ker`
+RingHom.ker_isMaximal_of_surjective.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {F : Type u_3} [Ring R]
+  [DivisionRing K] [FunLike F R K] [RingHomClass F R K] (f : F) (hf : Function.Surjective ⇑f) :
+  (RingHom.ker f).IsMaximal
+Ideal.Quotient.mk_surjective.{u} {R : Type u} [Ring R] {I : Ideal R} [I.IsTwoSided] :
+  Function.Surjective ⇑(Ideal.Quotient.mk I)
+Submitted.lean:616:7: error(lean.unknownIdentifier): Unknown constant `Algebra.finiteType_of_finite`
+Submitted.lean:617:7: error(lean.unknownIdentifier): Unknown identifier `finiteDimensional_of_finiteType`
+Algebra.IsIntegral.finite: ∀ {R : Type ?u.1182} {A : Type ?u.1181} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] [Algebra.IsIntegral R A] [h' : Algebra.FiniteType R A], Module.Finite R A
+Module.finite_of_isArtinianRing: ∀ (R : Type ?u.1670) (A : Type ?u.1669) [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] [Algebra.FiniteType R A] [IsJacobsonRing R] [IsArtinianRing A], Module.Finite R A
+Module.finite_of_isSemisimpleRing: ∀ (R : Type ?u.1696) (A : Type ?u.1695) [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] [Algebra.FiniteType R A] [IsJacobsonRing R] [IsSemisimpleRing A], Module.Finite R A
+finite_of_finite_type_of_isJacobsonRing: ∀ (R : Type ?u.1806) (S : Type ?u.1805) [inst : CommRing R] [inst_1 : Field S]
+  [inst_2 : Algebra R S] [IsJacobsonRing R] [Algebra.FiniteType R S], Module.Finite R S
+finite_of_algHom_finiteType_of_isJacobsonRing: ∀ {K : Type ?u.2048} {L : Type ?u.2047} {A : Type ?u.2046}
+  [inst : CommRing K] [inst_1 : DivisionRing L] [inst_2 : CommRing A] [IsJacobsonRing K] [IsNoetherianRing K]
+  [Nontrivial A] [inst_6 : Algebra K L] [inst_7 : Algebra K A] [Algebra.FiniteType K A] (f : L →ₐ[K] A),
+  Module.Finite K L
+Ring.isField_iff_maximal_bot: ∀ {R : Type ?u.28174} [inst : CommSemiring R] [Nontrivial R], IsField R ↔ ⊥.IsMaximal
+Ideal.exists_maximal: ∀ (α : Type ?u.19476) [inst : Semiring α] [Nontrivial α], ∃ M, M.IsMaximal
+Try this:
+  [apply] exact finite_of_finite_type_of_isJacobsonRing k K
+[exit 1]

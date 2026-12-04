@@ -1,0 +1,29 @@
+Submitted.lean:700:51: error: typeclass instance problem is stuck
+  Algebra ?m.462 K
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Ideal.isMaximal_under_of_isIntegral_of_isMaximal: ∀ {R : Type ?u.358} [inst : CommRing R] {S : Type ?u.357}
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] [Algebra.IsIntegral R S] (I : Ideal S) [hI : I.IsMaximal],
+  (Ideal.under R I).IsMaximal
+Ideal.IsMaximal.under: ∀ (A : Type ?u.412) [inst : CommRing A] {B : Type ?u.411} [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) [P.IsMaximal], (Ideal.under A P).IsMaximal
+Submitted.lean:724:7: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.isMaximal_comap_C_of_isJacobsonRing`
+MvPolynomial.exists_fin_rename.{u_1, u_4} {σ : Type u_1} {R : Type u_4} [CommSemiring R] (p : MvPolynomial σ R) :
+  ∃ n f, ∃ (_ : Function.Injective f), ∃ q, p = (rename f) q
+MvPolynomial.mem_range_map_iff_coeffs_subset.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R]
+  [CommSemiring S₁] {f : R →+* S₁} {x : MvPolynomial σ S₁} : x ∈ Set.range ⇑(map f) ↔ ↑x.coeffs ⊆ Set.range ⇑f
+MvPolynomial.coeffs.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) : Finset R
+MvPolynomial.map_injective.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (hf : Function.Injective ⇑f) : Function.Injective ⇑(map f)
+Algebra.FiniteType.iff_quotient_mvPolynomial''.{uR, uS} {R : Type uR} {S : Type uS} [CommSemiring R] [CommSemiring S]
+  [Algebra R S] : Algebra.FiniteType R S ↔ ∃ n f, Function.Surjective ⇑f
+Submitted.lean:730:7: error(lean.unknownIdentifier): Unknown constant `Ideal.Quotient.finite_of_isMaximal`
+Ideal.Quotient.field.{u_4} {R : Type u_4} [CommRing R] (I : Ideal R) [I.IsMaximal] : Field (R ⧸ I)
+Submitted.lean:732:7: error(lean.unknownIdentifier): Unknown constant `Int.ideal_span_isPrincipal`
+Int.quotientSpanEquivZMod (a : ℤ) : ℤ ⧸ Ideal.span {a} ≃+* ZMod a.natAbs
+Module.finite_of_finite.{u_1, u_2} (R : Type u_1) {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] [Finite R]
+  [Module.Finite R M] : Finite M
+Module.finrank.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ
+[exit 1]

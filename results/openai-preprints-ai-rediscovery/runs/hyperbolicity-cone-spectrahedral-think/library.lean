@@ -248,3 +248,354 @@ theorem graphCubic_det (u v w z : ℝ) :
     (!![u + z, z, z; z, v + z, z; z, z, w + z] : Matrix (Fin 3) (Fin 3) ℝ).det =
       u * v * w + z * (u * v + u * w + v * w) := by
   simp [Matrix.det_fin_three] <;> ring
+
+-- from e04/library/l00
+theorem penalty_eventually_above {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
+    (f g : Z → ℝ) (hf : Continuous f) (hg : Continuous g)
+    (hg0 : ∀ z, 0 ≤ g z) {b m : ℝ} (hb : b < m)
+    (hzero : ∀ z, g z = 0 → m ≤ f z) :
+    ∀ᶠ R : ℝ in Filter.atTop, ∀ z, b < f z + R * g z := by
+  classical
+  let K : Set Z := {z | f z ≤ b}
+  have hK : IsCompact K := (isClosed_le hf continuous_const).isCompact
+  by_cases hk : K.Nonempty
+  · obtain ⟨u, hu, hgu⟩ := hK.exists_isMinOn hk hg.continuousOn
+    obtain ⟨v, _, hfv⟩ := hK.exists_isMinOn hk hf.continuousOn
+    have hu' : f u ≤ b := hu
+    have hd : 0 < g u := by
+      by_contra! h
+      have := hzero u (le_antisymm h (hg0 u))
+      linarith
+    filter_upwards [Filter.eventually_ge_atTop (max 0 ((b - f v + 1) / g u))] with R hR
+    intro z
+    have hR0 : 0 ≤ R := (le_max_left _ _).trans hR
+    by_cases hz : z ∈ K
+    · have h1 : g u ≤ g z := by
+        first | exact (isMinOn_iff.mp hgu) z hz | exact hgu hz
+      have h2 : f v ≤ f z := by
+        first | exact (isMinOn_iff.mp hfv) z hz | exact hfv hz
+      have h3 := mul_le_mul_of_nonneg_left h1 hR0
+      have h4 : b - f v + 1 ≤ R * g u :=
+        (div_le_iff₀ hd).mp ((le_max_right _ _).trans hR)
+      linarith
+    · have h1 : b < f z := lt_of_not_ge hz
+      linarith [mul_nonneg hR0 (hg0 z)]
+  · filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with R hR
+    intro z
+    have h : ¬ f z ≤ b := fun hz => hk ⟨z, hz⟩
+    linarith [lt_of_not_ge h, mul_nonneg hR (hg0 z)]
+
+theorem penalty_minimum_tendsto {Z : Type*} [TopologicalSpace Z] [CompactSpace Z]
+    (f g : Z → ℝ) (hf : Continuous f) (hg : Continuous g)
+    (hg0 : ∀ z, 0 ≤ g z) (u : Z) (hu : g u = 0)
+    (hzero : ∀ z, g z = 0 → f u ≤ f z)
+    (zmin : ℝ → Z) (hmin : ∀ R z,
+      f (zmin R) + R * g (zmin R) ≤ f z + R * g z) :
+    Filter.Tendsto (fun R => f (zmin R) + R * g (zmin R))
+      Filter.atTop (nhds (f u)) := by
+  apply tendsto_order.mpr
+  constructor
+  · intro b hb
+    filter_upwards [penalty_eventually_above f g hf hg hg0 hb hzero] with R hR
+    exact hR (zmin R)
+  · intro b hb
+    exact Filter.Eventually.of_forall fun R =>
+      lt_of_le_of_lt (by simpa only [hu, mul_zero, add_zero] using hmin R u) hb
+
+-- from e04/library/l01
+open Set Filter
+open scoped Topology BigOperators
+
+theorem contraction_avoid_compact_roots (F : ℝ × ℝ → ℝ) (hF : Continuous F)
+    {a b : ℝ} (h : ∀ t ∈ Set.Icc a b, F (0, t) ≠ 0) :
+    ∀ᶠ s in nhds (0 : ℝ), ∀ t ∈ Set.Icc a b, F (s, t) ≠ 0 := by
+  let K : Set (ℝ × ℝ) :=
+    (Set.Icc (-1 : ℝ) 1 ×ˢ Set.Icc a b) ∩ {z | F z = 0}
+  have hK : IsCompact K :=
+    (isCompact_Icc.prod isCompact_Icc).inter_right (isClosed_eq hF continuous_const)
+  have hc : IsClosed (Prod.fst '' K) := (hK.image continuous_fst).isClosed
+  have hn : (0 : ℝ) ∈ (Prod.fst '' K)ᶜ := by
+    rintro ⟨⟨s, t⟩, hz, he⟩
+    change s = 0 at he
+    subst s
+    exact h t hz.1.2 hz.2
+  filter_upwards [hc.isOpen_compl.mem_nhds hn,
+    Icc_mem_nhds (by norm_num : (-1 : ℝ) < 0) (by norm_num : (0 : ℝ) < 1)] with s hs hsb
+  intro t ht hz
+  exact hs ⟨(s, t), ⟨⟨hsb, ht⟩, hz⟩, rfl⟩
+
+theorem contraction_normalized_prod_gap {ι : Type*} [Fintype ι] (r : ι → ℝ)
+    {a m b : ℝ} (ham : a < m) (hmb : m < b) (hr : ∀ i, b ≤ r i) :
+    ((b - m) / (b - a)) ^ Fintype.card ι ≤ ∏ i, ((r i - m) / (r i - a)) := by
+  classical
+  let c := (b - m) / (b - a)
+  have hba : 0 < b - a := by linarith
+  have hc : 0 ≤ c := div_nonneg (by linarith) hba.le
+  have hterm (i : ι) : c ≤ (r i - m) / (r i - a) := by
+    have hi := hr i
+    apply (div_le_div_iff₀ hba (by linarith : 0 < r i - a)).2
+    nlinarith [mul_nonneg (sub_nonneg.mpr hi) (sub_nonneg.mpr ham.le)]
+  have hp (S : Finset ι) : c ^ S.card ≤ ∏ i ∈ S, ((r i - m) / (r i - a)) := by
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert i S hi ih =>
+      rw [Finset.card_insert_of_notMem hi, pow_succ', Finset.prod_insert hi]
+      exact mul_le_mul (hterm i) ih (pow_nonneg hc _) (hc.trans (hterm i))
+  simpa only [Finset.card_univ, c] using hp Finset.univ
+
+theorem contraction_least_root_tendsto {ι : Type*} [Fintype ι]
+    (F : ℝ × ℝ → ℝ) (hF : Continuous F)
+    (s : ℝ → ℝ) (hs : Filter.Tendsto s Filter.atTop (nhds 0))
+    (r : ℝ → ι → ℝ) (u : ℝ → ι) (hmin : ∀ R i, r R (u R) ≤ r R i)
+    {a m : ℝ} (ham : a < m) (hbound : ∀ᶠ R in Filter.atTop, a < r R (u R))
+    (hlim : F (0, m) = 0) (hleft : ∀ z, a ≤ z → z < m → F (0, z) ≠ 0)
+    (hrep : ∀ᶠ R in Filter.atTop, ∀ t,
+      F (s R, t) = F (s R, a) * ∏ i, ((r R i - t) / (r R i - a))) :
+    Filter.Tendsto (fun R => r R (u R)) Filter.atTop (nhds m) := by
+  classical
+  apply tendsto_order.mpr
+  constructor
+  · intro b hb
+    have h := contraction_avoid_compact_roots F hF (a := a) (b := b)
+      (fun t ht => hleft t ht.1 (ht.2.trans_lt hb))
+    filter_upwards [hs.eventually h, hbound, hrep] with R hno hR hprod
+    by_contra! hle
+    apply hno _ ⟨hR.le, hle⟩
+    have hh : (∏ i, ((r R i - r R (u R)) / (r R i - a))) = 0 :=
+      Finset.prod_eq_zero (Finset.mem_univ (u R)) (by simp)
+    rw [hprod, hh, mul_zero]
+  · intro b hb
+    have he (t : ℝ) : Filter.Tendsto (fun R => F (s R, t)) Filter.atTop (nhds (F (0, t))) :=
+      (hF.tendsto _).comp (hs.prodMk_nhds tendsto_const_nhds)
+    have h0 := hleft a le_rfl ham
+    have hratio : Filter.Tendsto (fun R => F (s R, m) / F (s R, a))
+        Filter.atTop (nhds 0) := by
+      have hd := (he m).div (he a) h0
+      rw [hlim, zero_div] at hd
+      exact hd.congr' (Filter.Eventually.of_forall fun R => rfl)
+    have hpos : 0 < ((b - m) / (b - a)) ^ Fintype.card ι :=
+      pow_pos (div_pos (by linarith) (by linarith)) _
+    filter_upwards [(tendsto_order.mp hratio).2 _ hpos, (he a).eventually_ne h0, hrep]
+      with R hsmall hne hprod
+    by_contra! hle
+    have hlarge := contraction_normalized_prod_gap (r R) ham hb
+      (fun i => hle.trans (hmin R i))
+    have heq : F (s R, m) / F (s R, a) = ∏ i, ((r R i - m) / (r R i - a)) := by
+      apply (div_eq_iff hne).2
+      rw [mul_comm]
+      exact hprod m
+    exact (not_lt_of_ge hlarge) (heq ▸ hsmall)
+
+-- from e04/library/l02
+noncomputable section
+open scoped Kronecker
+
+theorem glue_scalar_thresholds {V W : Type*}
+    (h a : V → ℝ) (j c : W → ℝ) (z : ℝ)
+    (ha : ∀ v, 0 ≤ a v) (hc : ∀ w, 0 ≤ c w)
+    (ha' : ∃ v, 0 < a v) (hc' : ∃ w, 0 < c w) :
+    (∀ v w, 0 ≤ h v * c w + a v * j w + z * a v * c w) ↔
+      ∃ s t : ℝ, s + t = z ∧ (∀ v, 0 ≤ h v + s * a v) ∧
+        (∀ w, 0 ≤ j w + t * c w) := by
+  constructor
+  · intro hp
+    obtain ⟨v₀, hv₀⟩ := ha'
+    obtain ⟨w₀, hw₀⟩ := hc'
+    let S : Set ℝ := {r | ∃ v, 0 < a v ∧ r = -h v / a v}
+    have hn : S.Nonempty := ⟨_, v₀, hv₀, rfl⟩
+    have hu (w : W) (hw : 0 < c w) :
+        (z * c w + j w) / c w ∈ upperBounds S := by
+      rintro r ⟨v, hv, rfl⟩
+      exact (div_le_div_iff₀ hv hw).2 (by nlinarith only [hp v w])
+    have hb : BddAbove S := ⟨_, hu w₀ hw₀⟩
+    refine ⟨sSup S, z - sSup S, by ring, ?_, ?_⟩
+    · intro v
+      obtain hv | hv := (ha v).eq_or_lt
+      · have hh := hp v w₀
+        rw [← hv] at hh ⊢
+        simpa using (nonneg_of_mul_nonneg_left (by simpa using hh : 0 ≤ h v * c w₀) hw₀)
+      · have he : -h v / a v ∈ S := ⟨v, hv, rfl⟩
+        linarith only [(div_le_iff₀ hv).1 (le_csSup hb he)]
+    · intro w
+      obtain hw | hw := (hc w).eq_or_lt
+      · have hh := hp v₀ w
+        rw [← hw] at hh ⊢
+        simpa using (nonneg_of_mul_nonneg_right (by simpa using hh : 0 ≤ a v₀ * j w) hv₀)
+      · have he := (le_div_iff₀ hw).1 (csSup_le hn (hu w hw))
+        nlinarith only [he]
+  · rintro ⟨s, t, rfl, hs, ht⟩ v w
+    nlinarith only [mul_nonneg (hs v) (hc w), mul_nonneg (ha v) (ht w)]
+
+def glueQ {n : Type*} [Fintype n] (M : Matrix n n ℝ) (v : n → ℝ) : ℝ :=
+  ∑ i, ∑ j, v i * M i j * v j
+
+theorem glueQ_eq {n : Type*} [Fintype n] (M : Matrix n n ℝ) (v : n → ℝ) :
+    glueQ M v = dotProduct (star v) (M.mulVec v) := by
+  simp [glueQ, dotProduct, Matrix.mulVec, Finset.mul_sum, mul_assoc]
+
+theorem glueQ_add {n : Type*} [Fintype n] (M N : Matrix n n ℝ) (v : n → ℝ) :
+    glueQ (M + N) v = glueQ M v + glueQ N v := by
+  simp [glueQ, mul_add, add_mul, Finset.sum_add_distrib]
+
+theorem glueQ_smul {n : Type*} [Fintype n] (s : ℝ) (M : Matrix n n ℝ) (v : n → ℝ) :
+    glueQ (s • M) v = s * glueQ M v := by
+  simp only [glueQ, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem glueQ_kron {n m : Type*} [Fintype n] [Fintype m]
+    (M : Matrix n n ℝ) (N : Matrix m m ℝ) (v : n → ℝ) (w : m → ℝ) :
+    glueQ (M ⊗ₖ N) (fun k => v k.1 * w k.2) = glueQ M v * glueQ N w := by
+  simp only [glueQ, Fintype.sum_prod_type, Matrix.kronecker_apply, Finset.sum_mul]
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  conv_lhs => rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro l _
+  ring
+
+theorem glueQ_exists_pos {n : Type*} [Fintype n] {A : Matrix n n ℝ}
+    (hA : A.PosSemidef) (hn : A ≠ 0) : ∃ v, 0 < glueQ A v := by
+  classical
+  by_contra! h
+  have hz (v : n → ℝ) : glueQ A v = 0 :=
+    le_antisymm (h v) (glueQ_eq A v ▸ hA.dotProduct_mulVec_nonneg v)
+  have hd (i : n) : A i i = 0 := by
+    simpa [glueQ, ite_mul, mul_ite] using hz (fun k => if k = i then 1 else 0)
+  apply hn
+  ext i j
+  have hij := hz (fun k => (if k = i then 1 else 0) + (if k = j then 1 else 0))
+  simp [glueQ, add_mul, mul_add, ite_mul, mul_ite, Finset.sum_add_distrib, hd] at hij
+  have hs := congrFun (congrFun hA.isHermitian i) j
+  change A j i = A i j at hs
+  change A i j = 0
+  linarith
+
+theorem glue_shift_psd {n : Type*} [Fintype n] {H A : Matrix n n ℝ}
+    (hH : H.IsSymm) (hA : A.PosSemidef) (s : ℝ)
+    (hp : ∀ v, 0 ≤ glueQ H v + s * glueQ A v) : (H + s • A).PosSemidef := by
+  apply Matrix.posSemidef_iff_dotProduct_mulVec.mpr
+  constructor
+  · ext i j
+    have hh := congrFun (congrFun hH i) j
+    have ha := congrFun (congrFun hA.isHermitian i) j
+    change H j i = H i j at hh
+    change A j i = A i j at ha
+    change H j i + s * A j i = H i j + s * A i j
+    rw [hh, ha]
+  · intro v
+    simpa only [← glueQ_eq, glueQ_add, glueQ_smul] using (show 0 ≤ glueQ (H + s • A) v by
+      simpa only [glueQ_add, glueQ_smul] using hp v)
+
+theorem marked_kronecker_psd_iff {n m : Type*} [Fintype n] [Fintype m]
+    (H A : Matrix n n ℝ) (J C : Matrix m m ℝ) (z : ℝ)
+    (hH : H.IsSymm) (hJ : J.IsSymm) (hA : A.PosSemidef) (hC : C.PosSemidef)
+    (hnA : A ≠ 0) (hnC : C ≠ 0) :
+    ((H ⊗ₖ C) + (A ⊗ₖ J) + z • (A ⊗ₖ C)).PosSemidef ↔
+      ∃ s t : ℝ, s + t = z ∧ (H + s • A).PosSemidef ∧ (J + t • C).PosSemidef := by
+  constructor
+  · intro hp
+    have hp' (v : n → ℝ) (w : m → ℝ) :
+        0 ≤ glueQ H v * glueQ C w + glueQ A v * glueQ J w + z * glueQ A v * glueQ C w := by
+      have he := hp.dotProduct_mulVec_nonneg (fun k => v k.1 * w k.2)
+      simpa only [← glueQ_eq, glueQ_add, glueQ_smul, glueQ_kron, mul_assoc] using he
+    obtain ⟨s,t,he,hs,ht⟩ := (glue_scalar_thresholds _ _ _ _ z
+      (fun v => glueQ_eq A v ▸ hA.dotProduct_mulVec_nonneg v)
+      (fun w => glueQ_eq C w ▸ hC.dotProduct_mulVec_nonneg w)
+      (glueQ_exists_pos hA hnA) (glueQ_exists_pos hC hnC)).1 hp'
+    exact ⟨s,t,he,glue_shift_psd hH hA s hs,glue_shift_psd hJ hC t ht⟩
+  · rintro ⟨s,t,rfl,hs,ht⟩
+    simpa only [Matrix.add_kronecker, Matrix.kronecker_add, Matrix.smul_kronecker,
+      Matrix.kronecker_smul, add_smul, add_assoc, add_left_comm, add_comm] using
+      (hs.kronecker hC).add (hA.kronecker ht)
+
+end
+
+-- from e04/library/l04
+theorem glue_root_distance_bound (u v : ℂ) (hu : 0 < u.im) (r : ℝ) :
+    ‖v - (r : ℂ)‖ ≤ (1 + ‖v - u‖ / u.im) * ‖u - (r : ℂ)‖ := by
+  have hi : u.im ≤ ‖u - (r : ℂ)‖ := by
+    simpa [abs_of_pos hu] using Complex.abs_im_le_norm (u - (r : ℂ))
+  have hm := mul_le_mul_of_nonneg_left hi (div_nonneg (norm_nonneg (v - u)) hu.le)
+  rw [div_mul_cancel₀ _ hu.ne'] at hm
+  calc
+    ‖v - (r : ℂ)‖ = ‖(v - u) + (u - (r : ℂ))‖ := by rw [sub_add_sub_cancel]
+    _ ≤ ‖v - u‖ + ‖u - (r : ℂ)‖ := norm_add_le _ _
+    _ ≤ _ := by linarith only [hm]
+
+theorem glue_marked_slope_nonzero {n : ℕ} (a b : ℂ → ℂ)
+    (hfactor : ∀ s : ℝ, ∃ k : ℂ, ∃ R : Fin n → ℝ, ∀ w : ℂ,
+      b w + (s : ℂ) * a w = k * ∏ i, (w - (R i : ℂ)))
+    (ha : ∃ v, a v ≠ 0) {u : ℂ} (hu : 0 < u.im) : a u ≠ 0 := by
+  classical
+  intro hz
+  obtain ⟨v, hv⟩ := ha
+  let K := 1 + ‖v - u‖ / u.im
+  have hK : 0 ≤ K := by dsimp [K]; positivity
+  let B := K ^ n * ‖b u‖
+  have hB : 0 ≤ B := mul_nonneg (pow_nonneg hK _) (norm_nonneg _)
+  have bound (s : ℝ) : ‖b v + (s : ℂ) * a v‖ ≤ B := by
+    obtain ⟨k, R, hR⟩ := hfactor s
+    have hu' : b u = k * ∏ i, (u - (R i : ℂ)) := by simpa [hz] using hR u
+    have aux (S : Finset (Fin n)) :
+        (∏ i ∈ S, ‖v - (R i : ℂ)‖) ≤ ∏ i ∈ S, (K * ‖u - (R i : ℂ)‖) := by
+      induction S using Finset.induction_on with
+      | empty => simp
+      | insert i S hi ih =>
+        rw [Finset.prod_insert hi, Finset.prod_insert hi]
+        exact mul_le_mul (glue_root_distance_bound u v hu (R i)) ih
+          (Finset.prod_nonneg (fun _ _ => norm_nonneg _)) (mul_nonneg hK (norm_nonneg _))
+    dsimp [B]
+    rw [hR v, hu']
+    simp only [norm_mul, norm_prod]
+    simpa [Finset.prod_mul_distrib, mul_left_comm, mul_comm, mul_assoc] using
+      mul_le_mul_of_nonneg_left (aux Finset.univ) (norm_nonneg k)
+  have hv' : 0 < ‖a v‖ := norm_pos_iff.mpr hv
+  let s := (B + ‖b v‖ + 1) / ‖a v‖
+  have hs : 0 ≤ s := by dsimp [s]; positivity
+  have he : s * ‖a v‖ = B + ‖b v‖ + 1 := div_mul_cancel₀ _ hv'.ne'
+  have hl : s * ‖a v‖ ≤ B + ‖b v‖ := calc
+    s * ‖a v‖ = ‖(s : ℂ) * a v‖ := by simp [abs_of_nonneg hs]
+    _ = ‖(b v + (s : ℂ) * a v) - b v‖ := by rw [add_sub_cancel_left]
+    _ ≤ ‖b v + (s : ℂ) * a v‖ + ‖b v‖ := norm_sub_le _ _
+    _ ≤ _ := add_le_add (bound s) le_rfl
+  linarith only [he, hl]
+
+theorem glue_marked_ratio_im_pos (a b : ℂ) (ha : a ≠ 0)
+    (h : ∀ w : ℂ, 0 ≤ w.im → b + w * a ≠ 0) : 0 < (b / a).im := by
+  by_contra! hle
+  apply h (-(b / a)) (by simpa using hle)
+  rw [neg_mul, div_mul_cancel₀ _ ha]
+  ring
+
+theorem glue_marked_no_upper_root {n m : ℕ} (a b c d : ℂ → ℂ)
+    (hF : ∀ s : ℝ, ∃ k : ℂ, ∃ R : Fin n → ℝ, ∀ w : ℂ,
+      b w + (s : ℂ) * a w = k * ∏ i, (w - (R i : ℂ)))
+    (hG : ∀ t : ℝ, ∃ k : ℂ, ∃ R : Fin m → ℝ, ∀ w : ℂ,
+      d w + (t : ℂ) * c w = k * ∏ i, (w - (R i : ℂ)))
+    (ha : ∃ v, a v ≠ 0) (hc : ∃ v, c v ≠ 0)
+    (hFst : ∀ u w : ℂ, 0 < u.im → 0 ≤ w.im → b u + w * a u ≠ 0)
+    (hGst : ∀ u w : ℂ, 0 < u.im → 0 ≤ w.im → d u + w * c u ≠ 0)
+    (z : ℂ) (hz : 0 ≤ z.im) {u : ℂ} (hu : 0 < u.im) :
+    z * a u * c u + b u * c u + a u * d u ≠ 0 := by
+  have hA := glue_marked_slope_nonzero a b hF ha hu
+  have hC := glue_marked_slope_nonzero c d hG hc hu
+  have h₁ := glue_marked_ratio_im_pos _ _ hA (fun w => hFst u w hu)
+  have h₂ := glue_marked_ratio_im_pos _ _ hC (fun w => hGst u w hu)
+  have he : z + b u / a u + d u / c u ≠ 0 := by
+    intro heq
+    have hi := congrArg Complex.im heq
+    simp only [Complex.add_im, Complex.zero_im] at hi
+    linarith
+  intro heq
+  apply he
+  field_simp [hA, hC]
+  linear_combination heq

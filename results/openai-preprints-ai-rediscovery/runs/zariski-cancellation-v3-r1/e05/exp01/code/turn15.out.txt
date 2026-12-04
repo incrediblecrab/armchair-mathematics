@@ -1,0 +1,167 @@
+Submitted.lean:576:0: error: failed to synthesize
+  IsJacobsonRing ℤ
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Int.not_isField: ¬IsField ℤ
+ModuleCat.finite_ext: ∀ (R : Type ?u.19) [inst : CommRing R] [inst_1 : Small.{?u.20, ?u.19} R] [IsNoetherianRing R]
+  (N M : ModuleCat R) [Module.Finite R ↑N] [Module.Finite R ↑M] (i : ℕ),
+  Module.Finite R (CategoryTheory.Abelian.Ext N M i)
+Module.Finite.prod: ∀ {R : Type ?u.46} {M : Type ?u.45} {N : Type ?u.44} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [inst_3 : AddCommMonoid N] [inst_4 : Module R N] [hM : Module.Finite R M]
+  [hN : Module.Finite R N], Module.Finite R (M × N)
+Module.Finite.finsupp: ∀ {R : Type ?u.70} {V : Type ?u.69} [inst : Semiring R] [inst_1 : AddCommMonoid V]
+  [inst_2 : Module R V] {ι : Type ?u.71} [Finite ι] [Module.Finite R V], Module.Finite R (ι →₀ V)
+Module.Finite.instLocalizationLocalizedModule: ∀ {R : Type ?u.83} [inst : CommSemiring R] (S : Submonoid R)
+  {M : Type ?u.82} [inst_1 : AddCommMonoid M] [inst_2 : Module R M] [Module.Finite R M],
+  Module.Finite (Localization S) (LocalizedModule S M)
+ContinuousLinearMap.instModuleFinite: ∀ {𝕜 : Type ?u.96} {E : Type ?u.95} {F : Type ?u.94} [inst : AddCommGroup E]
+  [inst_1 : TopologicalSpace E] [inst_2 : AddCommGroup F] [inst_3 : TopologicalSpace F]
+  [inst_4 : IsTopologicalAddGroup F] [inst_5 : CommRing 𝕜] [inst_6 : Module 𝕜 E] [Module.Finite 𝕜 E]
+  [inst_8 : Module 𝕜 F] [IsNoetherian 𝕜 F] [inst_10 : ContinuousConstSMul 𝕜 F], Module.Finite 𝕜 (E →L[𝕜] F)
+IsLocalRing.instFiniteResidueField_1: ∀ {R : Type ?u.108} {k : Type ?u.107} [inst : CommRing R] [inst_1 : IsLocalRing R]
+  [inst_2 : Field k] [inst_3 : Algebra R k] [inst_4 : Module.Finite R k], Module.Finite (IsLocalRing.ResidueField R) k
+Module.Finite.of_isComplemented_domain: ∀ {R : Type ?u.134} [inst : Ring R] {M : Type ?u.133} [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] {m : Submodule R M} (R₀ : Type ?u.132) (P : Type ?u.131) [inst_3 : Semiring R₀]
+  [inst_4 : AddCommMonoid P] [inst_5 : Module R P] [inst_6 : Module R₀ P] [inst_7 : SMulCommClass R R₀ P]
+  [Module.Finite R₀ (M →ₗ[R] P)], IsComplemented m → Module.Finite R₀ (↥m →ₗ[R] P)
+WithCStarModule.instModuleFinite: ∀ (R : Type ?u.147) (A : Type ?u.146) (E : Type ?u.145) [inst : Semiring R]
+  [inst_1 : AddCommGroup E] [inst_2 : Module R E] [Module.Finite R E], Module.Finite R (WithCStarModule A E)
+Module.dual_finite: ∀ {R : Type ?u.182} {M : Type ?u.181} [inst : CommSemiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [Module.Finite R M] [Module.Projective R M], Module.Finite R (Module.Dual R M)
+IsLocalRing.instFiniteResidueField: ∀ (R : Type ?u.245) [inst : CommRing R] [inst_1 : IsLocalRing R] {R₀ : Type ?u.244}
+  [inst_2 : CommRing R₀] [inst_3 : Algebra R₀ R] [Module.Finite R₀ R], Module.Finite R₀ (IsLocalRing.ResidueField R)
+Localization.finite_of_primesOver_eq_singleton: ∀ {R : Type ?u.257} {S : Type ?u.256} [inst : CommRing R]
+  [inst_1 : CommRing S] [inst_2 : Algebra R S] {p : Ideal R} [inst_3 : p.IsPrime] {q : Ideal S} [inst_4 : q.IsPrime],
+  p.primesOver S = {q} →
+    ∀ [Module.Finite R S] [inst_6 : Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
+      [IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime q)],
+      Module.Finite (Localization.AtPrime p) (Localization.AtPrime q)
+Module.Finite.instFractionRingLocalizationAlgebraMapSubmonoidNonZeroDivisors: ∀ {A : Type ?u.269} {C : Type ?u.268}
+  [inst : CommRing A] [inst_1 : CommRing C] [inst_2 : Algebra A C] [Module.Finite A C],
+  Module.Finite (FractionRing A) (Localization (Algebra.algebraMapSubmonoid C (nonZeroDivisors A)))
+Module.instFinitePolynomialAEval': ∀ {R : Type ?u.305} {M : Type ?u.304} [inst : CommSemiring R]
+  [inst_1 : AddCommMonoid M] [inst_2 : Module R M] (φ : M →ₗ[R] M) [Module.Finite R M],
+  Module.Finite (Polynomial R) (Module.AEval' φ)
+Module.Finite.equiv: ∀ {R : Type ?u.330} {M : Type ?u.329} {N : Type ?u.328} [inst : Semiring R]
+  [inst_1 : AddCommMonoid M] [inst_2 : Module R M] [inst_3 : AddCommMonoid N] [inst_4 : Module R N] [Module.Finite R M]
+  (e : M ≃ₗ[R] N), Module.Finite R N
+Submodule.finite_sup: ∀ {R : Type ?u.378} {V : Type ?u.377} [inst : Ring R] [inst_1 : AddCommGroup V]
+  [inst_2 : Module R V] (S₁ S₂ : Submodule R V) [h₁ : Module.Finite R ↥S₁] [h₂ : Module.Finite R ↥S₂],
+  Module.Finite R ↥(S₁ ⊔ S₂)
+Module.Finite.instLinearMapIdSubtypeMemSubmoduleOfIsSemisimpleModule_1: ∀ {R : Type ?u.450} [inst : Ring R]
+  {M : Type ?u.449} [inst_1 : AddCommGroup M] [inst_2 : Module R M] {m : Submodule R M} (R₀ : Type ?u.448)
+  (P : Type ?u.447) [inst_3 : Semiring R₀] [inst_4 : AddCommMonoid P] [inst_5 : Module R P] [inst_6 : Module R₀ M]
+  [inst_7 : SMulCommClass R R₀ M] [inst_8 : SMul R₀ R] [inst_9 : IsScalarTower R₀ R M] [Module.Finite R₀ (P →ₗ[R] M)]
+  [IsSemisimpleModule R M], Module.Finite R₀ (P →ₗ[R] ↥m)
+Module.Finite.of_finite_tensorProduct_of_faithfullyFlat: ∀ {R : Type ?u.477} [inst : CommRing R] (T : Type ?u.476)
+  [inst_1 : CommRing T] [inst_2 : Algebra R T] {M : Type ?u.475} [inst_3 : AddCommGroup M] [inst_4 : Module R M]
+  [Module.FaithfullyFlat R T] [Module.Finite T (TensorProduct R T M)], Module.Finite R M
+instFiniteLocalizationAlgebraMapSubmonoidPrimeCompl: ∀ {R : Type ?u.526} (S : Type ?u.525) (T : Type ?u.524)
+  [inst : CommRing R] [inst_1 : CommRing S] [inst_2 : CommRing T] [inst_3 : Algebra R S] {P : Ideal R}
+  [inst_4 : P.IsPrime] [inst_5 : Algebra S T] [inst_6 : Algebra R T] [inst_7 : IsScalarTower R S T] [Module.Finite S T],
+  Module.Finite (Localization (Algebra.algebraMapSubmonoid S P.primeCompl))
+    (Localization (Algebra.algebraMapSubmonoid T P.primeCompl))
+Module.Finite.instMulOpposite: ∀ {R : Type ?u.562} {M : Type ?u.561} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [Module.Finite R M], Module.Finite R Mᵐᵒᵖ
+WithVal.instFinite_1: ∀ {R : Type ?u.588} {Γ₀ : Type ?u.587} [inst : LinearOrderedCommGroupWithZero Γ₀]
+  [inst_1 : Ring R] {S : Type ?u.586} [inst_2 : Ring S] [inst_3 : Module R S] (v : Valuation S Γ₀) [Module.Finite R S],
+  Module.Finite R (WithVal v)
+maximum number of search results reached
+Module.Finite.of_restrictScalars_finite.{u_5, u_6, u_7} (R : Type u_5) (A : Type u_6) (M : Type u_7) [Semiring R]
+  [Semiring A] [AddCommMonoid M] [Module R M] [Module A M] [SMul R A] [IsScalarTower R A M] [hM : Module.Finite R M] :
+  Module.Finite A M
+ringChar.charP.{u_1} (R : Type u_1) [NonAssocSemiring R] : CharP R (ringChar R)
+CharP.charP_to_charZero.{u_1} (R : Type u_1) [AddGroupWithOne R] [CharP R 0] : CharZero R
+Ideal.under.{u_2, u_3} (A : Type u_2) [CommSemiring A] {B : Type u_3} [Semiring B] [Algebra A B] (P : Ideal B) : Ideal A
+Submitted.lean:583:7: error(lean.unknownIdentifier): Unknown constant `Algebra.FiniteType.of_subalgebra`
+Subalgebra.fg_iff_finiteType.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A]
+  (S : Subalgebra R A) : S.FG ↔ Algebra.FiniteType R ↥S
+Ideal.Quotient.mkₐ.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A] (I : Ideal A)
+  [I.IsTwoSided] : A →ₐ[R₁] A ⧸ I
+Ideal.Quotient.mkₐ_surjective.{u_1, u_3} (R₁ : Type u_1) {A : Type u_3} [CommSemiring R₁] [Ring A] [Algebra R₁ A]
+  (I : Ideal A) [I.IsTwoSided] : Function.Surjective ⇑(Ideal.Quotient.mkₐ R₁ I)
+Submitted.lean:591:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsJacobsonRing ℤ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:591:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:594:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact (CharP.charP_zero_iff_charZero K).mp this
+Submitted.lean:595:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Try this:
+  [apply] exact Int.not_isField
+Submitted.lean:606:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:607:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:608:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:616:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:617:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:618:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:620:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Algebra.FiniteType ℤ (B ⧸ I)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+[exit 1]

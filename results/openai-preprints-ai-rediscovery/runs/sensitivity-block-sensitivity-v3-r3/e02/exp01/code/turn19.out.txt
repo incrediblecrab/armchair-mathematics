@@ -1,0 +1,143 @@
+Submitted.lean:37:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.flip_erase`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:46:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.minimal_block_size`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:68:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.edgeMask`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:72:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.noThird`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:76:4: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.admissible`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:79:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.CubeSAT.sat_three`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:10: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S T : Finset I
+hdis : Disjoint T S
+hs : sensitivity f ≤ S.card
+hS : ∀ b ∈ S, f (flip x {b}) ≠ f x
+hT : ∀ i ∈ T, f (flip x {i}) = f x
+hp : ∀ i ∈ T, ∃ j ∈ T, i ≠ j ∧ f (flip x {i, j}) ≠ f x
+D : I → Finset I := fun b => (hits f (flip x {b})).erase b
+per : ∀ b ∈ S, (D b).card ≤ sensitivity f - 1
+i : I
+hi : i ∈ T
+j : I
+hj : j ∈ T
+hij : i ≠ j
+hpair : f (flip x {i, j}) ≠ f x
+hn : i ∉ S.biUnion D
+same : ∀ b ∈ S, f (flip (flip x {b}) {i}) = f (flip x {b})
+hb : j ∈ insert j S
+a : I
+h₁ : ¬a = i
+h₂ : a = j
+⊢ ¬j = i
+Submitted.lean:151:69: error: unsolved goals
+case pos
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S T : Finset I
+hdis : Disjoint T S
+hs : sensitivity f ≤ S.card
+hS : ∀ b ∈ S, f (flip x {b}) ≠ f x
+hT : ∀ i ∈ T, f (flip x {i}) = f x
+hp : ∀ i ∈ T, ∃ j ∈ T, i ≠ j ∧ f (flip x {i, j}) ≠ f x
+D : I → Finset I := fun b => (hits f (flip x {b})).erase b
+per : ∀ b ∈ S, (D b).card ≤ sensitivity f - 1
+i : I
+hi : i ∈ T
+j : I
+hj : j ∈ T
+hij : i ≠ j
+hpair : f (flip x {i, j}) ≠ f x
+hn : i ∉ S.biUnion D
+same : ∀ b ∈ S, f (flip (flip x {b}) {i}) = f (flip x {b})
+b : I
+hb✝ : b ∈ insert j S
+hb : b ∈ S
+a : I
+h₁ : a = i
+h₂ : a = b
+⊢ (if i = b then x i else !x i) = !if i = b then !x i else x i
+
+case neg
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S T : Finset I
+hdis : Disjoint T S
+hs : sensitivity f ≤ S.card
+hS : ∀ b ∈ S, f (flip x {b}) ≠ f x
+hT : ∀ i ∈ T, f (flip x {i}) = f x
+hp : ∀ i ∈ T, ∃ j ∈ T, i ≠ j ∧ f (flip x {i, j}) ≠ f x
+D : I → Finset I := fun b => (hits f (flip x {b})).erase b
+per : ∀ b ∈ S, (D b).card ≤ sensitivity f - 1
+i : I
+hi : i ∈ T
+j : I
+hj : j ∈ T
+hij : i ≠ j
+hpair : f (flip x {i, j}) ≠ f x
+hn : i ∉ S.biUnion D
+same : ∀ b ∈ S, f (flip (flip x {b}) {i}) = f (flip x {b})
+b : I
+hb✝ : b ∈ insert j S
+hb : b ∈ S
+a : I
+h₁ : a = i
+h₂ : ¬a = b
+⊢ (if i = b then x i else !x i) = !if i = b then !x i else x i
+
+case pos
+I : Type
+inst✝ : Fintype I
+f : (I → Bool) → Bool
+x : I → Bool
+S T : Finset I
+hdis : Disjoint T S
+hs : sensitivity f ≤ S.card
+hS : ∀ b ∈ S, f (flip x {b}) ≠ f x
+hT : ∀ i ∈ T, f (flip x {i}) = f x
+hp : ∀ i ∈ T, ∃ j ∈ T, i ≠ j ∧ f (flip x {i, j}) ≠ f x
+D : I → Finset I := fun b => (hits f (flip x {b})).erase b
+per : ∀ b ∈ S, (D b).card ≤ sensitivity f - 1
+i : I
+hi : i ∈ T
+j : I
+hj : j ∈ T
+hij : i ≠ j
+hpair : f (flip x {i, j}) ≠ f x
+hn : i ∉ S.biUnion D
+same : ∀ b ∈ S, f (flip (flip x {b}) {i}) = f (flip x {b})
+b : I
+hb✝ : b ∈ insert j S
+hb : b ∈ S
+a : I
+h₁ : ¬a = i
+h₂ : a = b
+⊢ (if b = i then !x b else x b) = !if b = i then x b else !x b
+Submitted.lean:216:50: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Submitted.lean:202:79: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+[exit 1]

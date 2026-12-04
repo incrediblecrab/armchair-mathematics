@@ -1,0 +1,21 @@
+Submitted.lean:189:23: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a => Fintype.decidableExistsFintype
+inferred
+  fun a => Classical.propDecidable (∃ z, g (z + H a) ≠ g z)
+Submitted.lean:204:21: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a => Fintype.decidableExistsFintype
+inferred
+  fun a => Classical.propDecidable (∃ z, g (z + H a) ≠ g z)
+Submitted.lean:243:6: error: Type mismatch: After simplification, term
+  syn_dense_column g H hcol q k cap hN i hi
+ has type
+  2 ^ (q + 1) * 2 ≤ {x | ¬g (x + H i) = g x}.card
+but is expected to have type
+  2 ^ (q + 1) * 2 ≤ ∑ x, if g (x + H i) = g x then 0 else 1
+Submitted.lean:252:6: error: Type mismatch: After simplification, term
+  cap z
+ has type
+  {x | ¬g (z + H x) = g z}.card ≤ k
+but is expected to have type
+  (∑ x, if g (z + H x) = g z then 0 else 1) ≤ k
+[exit 1]

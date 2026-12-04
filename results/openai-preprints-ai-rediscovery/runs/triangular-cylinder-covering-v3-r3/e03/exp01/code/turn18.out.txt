@@ -1,0 +1,54 @@
+Submitted.lean:80:25: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:80:25: warning: Unused tactic linter: `exact (intervalIntegrable_iff_integrableOn_Ioc_of_le hab).mp hi` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] exact InnerProductSpace.euclideanHausdorffMeasure_eq_volume
+Submitted.lean:102:13: error: expected token
+MeasureTheory.Measure.isAddHaarMeasure_map.{u_1, u_3} {G : Type u_1} [MeasurableSpace G] [AddGroup G]
+  [TopologicalSpace G] (μ : Measure G) [μ.IsAddHaarMeasure] [BorelSpace G] [ContinuousAdd G] {H : Type u_3} [AddGroup H]
+  [TopologicalSpace H] [MeasurableSpace H] [BorelSpace H] [IsTopologicalAddGroup H] (f : G →+ H) (hf : Continuous ⇑f)
+  (h_surj : Function.Surjective ⇑f) (h_prop : Filter.Tendsto (⇑f) (Filter.cocompact G) (Filter.cocompact H)) :
+  (Measure.map (⇑f) μ).IsAddHaarMeasure
+Submitted.lean:106:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.IsAddHaarMeasure.map`
+MeasureTheory.Measure.addHaarScalarFactor.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] (μ' μ : Measure G) [μ.IsAddHaarMeasure]
+  [IsFiniteMeasureOnCompacts μ'] [μ'.IsAddLeftInvariant] : NNReal
+MeasureTheory.Measure.addHaarMeasure_unique.{u_1} {G : Type u_1} [AddGroup G] [TopologicalSpace G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] (μ : Measure G)
+  [SigmaFinite μ] [μ.IsAddLeftInvariant] (K₀ : TopologicalSpace.PositiveCompacts G) :
+  μ = μ ↑K₀ • Measure.addHaarMeasure K₀
+MeasureTheory.Measure.isAddLeftInvariant_eq_smul.{u_1} {G : Type u_1} [TopologicalSpace G] [AddGroup G]
+  [IsTopologicalAddGroup G] [MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G] [SecondCountableTopology G]
+  (μ' μ : Measure G) [μ.IsAddHaarMeasure] [IsFiniteMeasureOnCompacts μ'] [μ'.IsAddLeftInvariant] :
+  μ' = μ'.addHaarScalarFactor μ • μ
+Submitted.lean:110:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.addHaarMeasure_unique_of_isAddHaarMeasure`
+ContinuousLinearEquiv.toHomeomorph.{u_1, u_2, u_4, u_5} {R₁ : Type u_1} {R₂ : Type u_2} [Semiring R₁] [Semiring R₂]
+  {σ₁₂ : R₁ →+* R₂} {σ₂₁ : R₂ →+* R₁} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {M₁ : Type u_4}
+  [TopologicalSpace M₁] [AddCommMonoid M₁] {M₂ : Type u_5} [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R₁ M₁]
+  [Module R₂ M₂] (e : M₁ ≃SL[σ₁₂] M₂) : M₁ ≃ₜ M₂
+Submitted.lean:112:7: error(lean.unknownIdentifier): Unknown constant `MeasureTheory.Measure.map_apply_of_injective`
+MeasureTheory.Measure.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {mα : MeasurableSpace α}
+  {mβ : MeasurableSpace β} {μ : Measure α} {f : α → β} (hf : Measurable f) {s : Set β} (hs : MeasurableSet s) :
+  (Measure.map f μ) s = μ (f ⁻¹' s)
+MeasurableEquiv.map_apply.{u_1, u_2} {α : Type u_1} {β : Type u_2} {x✝ : MeasurableSpace α} [MeasurableSpace β]
+  {μ : Measure α} (f : α ≃ᵐ β) (s : Set β) : (Measure.map (⇑f) μ) s = μ (⇑f ⁻¹' s)
+MeasureTheory.Measure.volume_eq_prod.{u_4, u_5} (α : Type u_4) (β : Type u_5) [MeasureSpace α] [MeasureSpace β] :
+  volume = volume.prod volume
+Submitted.lean:135:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Submitted.lean:146:43: error: Type mismatch
+  Finset.sum_mul
+has type
+  ∀ (s : Finset ?m.224) (f : ?m.224 → ?m.225) (a : ?m.225), (∑ i ∈ s, f i) * a = ∑ i ∈ s, f i * a
+but is expected to have type
+  (∑ i, medial i) * minShadowArea K = ∑ i, medial i * minShadowArea K
+[exit 1]

@@ -1,0 +1,39 @@
+Submitted.lean:662:25: error: Application type mismatch: The argument
+  Ideal.quotientMap ?m.10 ?m.13 ?m.14
+has type
+  @RingHom (?m.5 ⧸ ?m.9) (?m.7 ⧸ ?m.10)
+    (@Semiring.toNonAssocSemiring (?m.5 ⧸ ?m.9) (Ideal.Quotient.ring ?m.9).toSemiring)
+    (Ideal.Quotient.ring ?m.10).toNonAssocSemiring
+but is expected to have type
+  @RingHom ?m.1 ?m.2 (@Semiring.toNonAssocSemiring ?m.1 CommRing.toCommSemiring.toSemiring)
+    Ring.toSemiring.toNonAssocSemiring
+in the application
+  (Ideal.quotientMap ?m.10 ?m.13 ?m.14).IsIntegral
+instIsIntegralQuotientIdeal: ∀ {R : Type ?u.6} {A : Type ?u.5} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A], Algebra.IsIntegral R (A ⧸ I)
+Algebra.IsIntegral.quotient: ∀ {R : Type ?u.132} {A : Type ?u.131} [inst : CommRing R] [inst_1 : CommRing A]
+  [inst_2 : Algebra R A] {I : Ideal A} [Algebra.IsIntegral R A],
+  Algebra.IsIntegral (R ⧸ Ideal.comap (algebraMap R A) I) (A ⧸ I)
+Ideal.Quotient.algebra_isIntegral_of_liesOver: ∀ {A : Type ?u.182} [inst : CommRing A] {B : Type ?u.181}
+  [inst_1 : CommRing B] [inst_2 : Algebra A B] [Algebra.IsIntegral A B] (P : Ideal B) (p : Ideal A)
+  [inst_4 : P.LiesOver p], Algebra.IsIntegral (A ⧸ p) (B ⧸ P)
+ModN.instModuleFinite: ∀ {G : Type ?u.939} [inst : AddCommGroup G] {n : ℕ} [NeZero n] [Module.Finite ℤ G],
+  Module.Finite (ZMod n) (ModN G n)
+module_finite_of_liesOver: ∀ {A : Type ?u.949} {B : Type ?u.948} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (P : Ideal B) (p : Ideal A) [inst_3 : P.LiesOver p] [Module.Finite A B],
+  Module.Finite (A ⧸ p) (B ⧸ P)
+Ideal.Quotient.finite_of_isInvariant: ∀ {A : Type ?u.1200} {B : Type ?u.1199} [inst : CommRing A] [inst_1 : CommRing B]
+  [inst_2 : Algebra A B] (G : Type ?u.1198) [Finite G] [inst_4 : Group G] [inst_5 : MulSemiringAction G B]
+  [Algebra.IsInvariant A B G] (P : Ideal A) (Q : Ideal B) [inst_7 : Q.LiesOver P] [P.IsMaximal] [Q.IsMaximal]
+  [SMulCommClass G A B] [Algebra.IsSeparable (A ⧸ P) (B ⧸ Q)], Module.Finite (A ⧸ P) (B ⧸ Q)
+Submodule.instFiniteQuotientIdealHSMulTop: ∀ {R : Type ?u.1319} [inst : CommRing R] (M : Type ?u.1318)
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] [Module.Finite R M] (I : Ideal R), Module.Finite (R ⧸ I) (M ⧸ I • ⊤)
+Polynomial.Monic.finite_quotient: ∀ {R : Type ?u.1358} [inst : CommRing R] {g : Polynomial R},
+  g.Monic → Module.Finite R (Polynomial R ⧸ Ideal.span {g})
+Module.Finite.quotient: ∀ (R : Type ?u.1525) {A : Type ?u.1524} {M : Type ?u.1523} [inst : Semiring R]
+  [inst_1 : AddCommGroup M] [inst_2 : Ring A] [inst_3 : Module A M] [inst_4 : Module R M] [inst_5 : SMul R A]
+  [inst_6 : IsScalarTower R A M] [Module.Finite R M] (N : Submodule A M), Module.Finite R (M ⧸ N)
+Module.Grassmannian.finite_quotient: ∀ {R : Type ?u.1813} [inst : CommRing R] {M : Type ?u.1812}
+  [inst_1 : AddCommGroup M] [inst_2 : Module R M] {k : ℕ} (self : Module.Grassmannian R M k),
+  Module.Finite R (M ⧸ self.toSubmodule)
+[exit 1]

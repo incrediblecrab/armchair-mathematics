@@ -1382,3 +1382,234 @@ theorem coordinates {V : Type} [Fintype V] [DecidableEq V]
   ring
 
 end Problem.InsertionRefit
+
+-- from e08/library/l00
+namespace Problem.BatchInsertion
+
+open InsertionRefit
+attribute [local instance] Classical.propDecidable
+variable {I V : Type}
+
+def added (u v : I ↪ V) (H : Finset I) (a b : V) : Prop :=
+  ∃ i ∈ H, a = u i ∧ b = v i
+
+def augmented (r : V → V → Prop) (u v : I ↪ V) (H : Finset I) (a b : V) : Prop :=
+  r a b ∨ added u v H a b
+
+def paid (u v : I ↪ V) (s : Equiv.Perm I) (H : Finset I) (a b : V) : Prop :=
+  ∃ i, (i ∈ H ∨ s i ∈ H) ∧ a = u i ∧ b = v (s i)
+
+private theorem oriented (u v : I ↪ V) (H : Finset I) {r : V → V → Prop}
+    (hr : IsOriented r) (disj : ∀ i j, u i ≠ v j) (revMissing : ∀ i, ¬ r (v i) (u i)) :
+    IsOriented (augmented r u v H) := by
+  constructor
+  · intro a ha
+    rcases ha with old | ⟨i, _, h₁, h₂⟩
+    · exact hr.loopless a old
+    · exact disj i i (h₁.symm.trans h₂)
+  · intro a b hab hba
+    rcases hab with old | ⟨i, _, rfl, rfl⟩
+    · rcases hba with back | ⟨i, _, rfl, rfl⟩
+      · exact hr.asymmetric old back
+      · exact revMissing i old
+    · rcases hba with back | ⟨j, _, _, h₂⟩
+      · exact revMissing i back
+      · exact disj i j h₂
+
+private theorem sign_formula [Fintype V] {r : V → V → Prop} (hr : IsOriented r) (i j : V) :
+    signedNeighbor r i j = 2 * (if r i j then (1 : ℤ) else 0) -
+      (if reached r i j then 1 else 0) := by
+  by_cases ha : r i j
+  · simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha] <;> norm_num
+  · by_cases hp : ∃ k, r i k ∧ r k j
+    · have hn : j ≠ i := by
+        rintro rfl
+        obtain ⟨k, hik, hki⟩ := hp
+        exact hr.asymmetric hik hki
+      simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha, hp, hn]
+    · simp [signedNeighbor, firstNeighbors, secondNeighbors, reached, ha, hp]
+
+variable {r : V → V → Prop} (u v : I ↪ V) (s : Equiv.Perm I) (H : Finset I)
+variable (hK : ∀ i b, r (v i) b ∧ ¬ reached r (u i) b ↔ b = v (s i))
+variable (hL : ∀ i a, r a (u i) ∧ ¬ reached r a (v i) ↔ a = u (s.symm i))
+
+include hK hL in
+private theorem reached_batch (disj : ∀ i j, u i ≠ v j) (a b : V) :
+    reached (augmented r u v H) a b ↔ reached r a b ∨ added u v H a b ∨ paid u v s H a b := by
+  constructor
+  · rintro ((hab | hab) | ⟨k, hk, hkb⟩)
+    · exact Or.inl (Or.inl hab)
+    · exact Or.inr (Or.inl hab)
+    · rcases hk with old | ⟨i, hi, rfl, rfl⟩
+      · rcases hkb with back | ⟨i, hi, rfl, rfl⟩
+        · exact Or.inl (Or.inr ⟨k, old, back⟩)
+        · by_cases h : reached r a (v i)
+          · exact Or.inl h
+          · exact Or.inr (Or.inr ⟨s.symm i, Or.inr (by simpa using hi),
+              (hL i a).mp ⟨old, h⟩, by simp⟩)
+      · rcases hkb with back | ⟨j, _, hj, _⟩
+        · by_cases h : reached r (u i) b
+          · exact Or.inl h
+          · exact Or.inr (Or.inr ⟨i, Or.inl hi, rfl, (hK i b).mp ⟨back, h⟩⟩)
+        · exact (disj j i hj.symm).elim
+  · rintro (old | ha | ⟨i, hi, rfl, rfl⟩)
+    · rcases old with edge | ⟨k, hk, hb⟩
+      · exact Or.inl (Or.inl edge)
+      · exact Or.inr ⟨k, Or.inl hk, Or.inl hb⟩
+    · exact Or.inl (Or.inr ha)
+    · rcases hi with hi | hi
+      · exact Or.inr ⟨v i, Or.inr ⟨i, hi, rfl, rfl⟩, Or.inl (((hK i _).mpr rfl).1)⟩
+      · have hb : r (u i) (u (s i)) := ((hL (s i) (u i)).mpr (by simp)).1
+        exact Or.inr ⟨u (s i), Or.inl hb, Or.inr ⟨s i, hi, rfl, rfl⟩⟩
+
+include hK hL in
+theorem coeff_batch [Fintype V] (hr : IsOriented r)
+    (disj : ∀ i j, u i ≠ v j)
+    (missing : ∀ i, ¬ r (u i) (v i)) (revMissing : ∀ i, ¬ r (v i) (u i))
+    (a b : V) :
+    signedNeighbor (augmented r u v H) a b = signedNeighbor r a b +
+      (if added u v H a b then (if reached r a b then (2 : ℤ) else 1) else 0) -
+      (if paid u v s H a b then 1 else 0) := by
+  have ho := oriented u v H hr disj revMissing
+  simp only [sign_formula ho, sign_formula hr, reached_batch u v s H hK hL disj]
+  by_cases ha : added u v H a b
+  · have hn : ¬ r a b := by
+      obtain ⟨i, _, rfl, rfl⟩ := ha
+      exact missing i
+    have np : ¬ paid u v s H a b := by
+      obtain ⟨i, _, rfl, rfl⟩ := ha
+      rintro ⟨j, _, ej, fj⟩
+      have ij := u.injective ej
+      subst j
+      exact hr.loopless (v i) (((hK i (v i)).mpr fj).1)
+    by_cases old : reached r a b <;> simp [augmented, ha, hn, np, old] <;> ring
+  · by_cases hp : paid u v s H a b
+    · have no : ¬ reached r a b := by
+        obtain ⟨i, _, rfl, rfl⟩ := hp
+        exact ((hK i _).mpr rfl).2
+      have hn : ¬ r a b := fun h => no (Or.inl h)
+      simp [augmented, ha, hp, no, hn]
+    · simp [augmented, ha, hp]
+
+end Problem.BatchInsertion
+
+-- from e08/library/l01
+namespace Problem.BatchRefit
+
+open Matrix
+variable {V I : Type} [Fintype V] [Fintype I] [DecidableEq V]
+
+private theorem left_nonpos {S T : Type} [Fintype S] (v : S → ℚ) (A : Matrix S T ℚ)
+    (hv : ∀ i, v i ≤ 0) (hA : ∀ i j, 0 ≤ A i j) (j : T) : (v ᵥ* A) j ≤ 0 :=
+  Finset.sum_nonpos fun i _ => mul_nonpos_of_nonpos_of_nonneg (hv i) (hA i j)
+
+theorem projected_dual [DecidableEq I]
+    (M B : Matrix V V ℚ) (U Q : Matrix V I ℚ) (A : Matrix I I ℚ)
+    (hMB : M * B = 1) (hB : ∀ i j, 0 ≤ B i j) (hU : ∀ i j, 0 ≤ U i j)
+    (y : V → ℚ) (hy : ∀ i, 0 ≤ y i) (hpos : ∃ i, 0 < y i)
+    (hd : ∀ j, (y ᵥ* (M + U * A * Q.transpose)) j ≤ 0) :
+    let z := y ᵥ* U
+    (∀ i, 0 ≤ z i) ∧ (∃ i, 0 < z i) ∧
+    (∀ k, y k + ((z ᵥ* A) ᵥ* (Q.transpose * B)) k ≤ 0) ∧
+    (∀ k, (z ᵥ* (1 + A * (Q.transpose * B * U))) k ≤ 0) := by
+  let z := y ᵥ* U
+  have hz (i : I) : 0 ≤ z i :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (hy j) (hU j i)
+  have he : (y ᵥ* (M + U * A * Q.transpose)) ᵥ* B =
+      y + (z ᵥ* A) ᵥ* (Q.transpose * B) := by
+    rw [vecMul_vecMul, add_mul, hMB, vecMul_add, vecMul_one]
+    simp only [z, vecMul_vecMul, Matrix.mul_assoc]
+  have hfull (k : V) : (y + (z ᵥ* A) ᵥ* (Q.transpose * B)) k ≤ 0 := by
+    rw [← he]
+    exact left_nonpos _ B hd hB k
+  refine ⟨hz, ?_, hfull, ?_⟩
+  · by_contra! h
+    have e : z = 0 := funext fun i => le_antisymm (h i) (hz i)
+    obtain ⟨k, hk⟩ := hpos
+    have hh := hfull k
+    simp [e] at hh
+    exact hk.not_ge hh
+  · intro k
+    have hh := left_nonpos _ U hfull hU k
+    simpa only [add_vecMul, vecMul_vecMul, vecMul_add, vecMul_one, Matrix.mul_assoc, z]
+      using hh
+
+end Problem.BatchRefit
+
+-- from e08/library/l02
+namespace Problem.BatchTransfer
+
+open Matrix
+variable {K V J : Type} [Fintype K] [Fintype V] [Fintype J]
+
+def mix {S : Type} (μ : K → ℚ) (M : K → Matrix S S ℚ) : Matrix S S ℚ :=
+  fun i j => ∑ k, μ k * M k i j
+
+theorem strict_transfer (M : Matrix V V ℚ) (T : Matrix J J ℚ) (P Q : Matrix J V ℚ)
+    (hP : ∀ i j, 0 ≤ P i j) (hQ : ∀ i j, 0 ≤ Q i j)
+    (hrow : ∀ i, ∃ j, 0 < Q i j) (h : ∀ i j, (Q * M) i j ≤ (T * P) i j)
+    (w : V → ℚ) (hw : ∀ j, 0 < w j) (hg : ∀ j, 0 < (M *ᵥ w) j) :
+    ∃ z : J → ℚ, (∀ i, 0 < z i) ∧ ∀ i, 0 < (T *ᵥ z) i := by
+  classical
+  let z := P *ᵥ w
+  have hz (i : J) : 0 ≤ z i :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (hP i j) (hw j).le
+  have hg' (i : J) : 0 < (T *ᵥ z) i := by
+    obtain ⟨j, hj⟩ := hrow i
+    have hh : 0 < (Q *ᵥ (M *ᵥ w)) i :=
+      Finset.sum_pos' (fun k _ => mul_nonneg (hQ i k) (hg k).le)
+        ⟨j, Finset.mem_univ _, mul_pos hj (hg j)⟩
+    rw [Matrix.mulVec_mulVec] at hh
+    change 0 < (T *ᵥ (P *ᵥ w)) i
+    rw [Matrix.mulVec_mulVec]
+    exact hh.trans_le (Finset.sum_le_sum fun k _ =>
+      mul_le_mul_of_nonneg_right (h i k) (hw k).le)
+  let e : J → ℚ := fun _ => 1
+  let f : J → ℚ := fun i => |(T *ᵥ e) i| / (T *ᵥ z) i
+  have hf (i : J) : 0 ≤ f i := div_nonneg (abs_nonneg _) (hg' i).le
+  let C : ℚ := 1 + ∑ i, f i
+  have hC : 0 < C := add_pos_of_pos_of_nonneg zero_lt_one
+    (Finset.sum_nonneg (fun j _ => hf j))
+  refine ⟨C • z + e, fun i => ?_, fun i => ?_⟩
+  · change 0 < C * z i + 1
+    exact add_pos_of_nonneg_of_pos (mul_nonneg hC.le (hz i)) zero_lt_one
+  · have hs : f i ≤ ∑ j, f j :=
+      Finset.single_le_sum (s := Finset.univ) (fun j _ => hf j) (Finset.mem_univ i)
+    have hlt : f i < C := by dsimp only [C]; linarith only [hs]
+    have hb : |(T *ᵥ e) i| < C * (T *ᵥ z) i := (div_lt_iff₀ (hg' i)).mp hlt
+    have he : (T *ᵥ (C • z + e)) i = C * (T *ᵥ z) i + (T *ᵥ e) i := by
+      change (∑ j, T i j * (C * z j + e j)) =
+        C * (∑ j, T i j * z j) + ∑ j, T i j * e j
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    rw [he]
+    linarith only [hb, neg_le_abs ((T *ᵥ e) i)]
+
+theorem corner_transfer (μ : K → ℚ) (hμ : ∀ k, 0 ≤ μ k)
+    (M : K → Matrix V V ℚ) (T : K → Matrix J J ℚ) (P Q : Matrix J V ℚ)
+    (hP : ∀ i j, 0 ≤ P i j) (hQ : ∀ i j, 0 ≤ Q i j)
+    (hrow : ∀ i, ∃ j, 0 < Q i j)
+    (hcorner : ∀ k i j, (Q * M k) i j ≤ (T k * P) i j)
+    (w : V → ℚ) (hw : ∀ j, 0 < w j) (hg : ∀ j, 0 < (mix μ M *ᵥ w) j) :
+    ∃ z : J → ℚ, (∀ i, 0 < z i) ∧ ∀ i, 0 < (mix μ T *ᵥ z) i := by
+  classical
+  apply strict_transfer (mix μ M) (mix μ T) P Q hP hQ hrow _ w hw hg
+  intro i j
+  calc
+    (Q * mix μ M) i j = ∑ k, μ k * (Q * M k) i j := by
+      change (∑ a, Q i a * ∑ k, μ k * M k a j) =
+        ∑ k, μ k * ∑ a, Q i a * M k a j
+      simp only [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => by ring
+    _ ≤ ∑ k, μ k * (T k * P) i j :=
+      Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (hcorner k i j) (hμ k)
+    _ = (mix μ T * P) i j := by
+      symm
+      change (∑ a, (∑ k, μ k * T k i a) * P a j) =
+        ∑ k, μ k * ∑ a, T k i a * P a j
+      simp only [Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => by ring
+
+end Problem.BatchTransfer

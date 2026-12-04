@@ -1,0 +1,54 @@
+Submitted.lean:76:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQueryCell`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:83:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.orbitQuery_cutoff`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.seven_cycle_budget_contra`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:397:13: error: Tactic `subst` failed: 'j' occurs at
+  (i, j).1
+
+I J : Type
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : DecidableEq J
+g : Finset I → Bool
+V : Finset J
+a b : J → I
+k : ℕ
+ha : Function.Injective a
+hb : Function.Injective b
+hab : ∀ (i j : J), a i ≠ b j
+zero : g ∅ = false
+square : ∀ (z : Finset I) (i j : I), g (insert i z) = true → g (insert j z) = true → g (insert i (insert j z)) = true
+cap : ∀ (z : Finset I), g z = false → {i | i ∉ z ∧ g (insert i z) = true}.card ≤ k
+yes : ∀ j ∈ V, g {a j, b j} = true
+guards : ∀ j ∈ V, {i | g {i, a j, b j} = false}.card ≤ 2
+N : J → Finset I := fun j => {i | g {i, a j, b j} = false}
+ownA : ∀ j ∈ V, a j ∉ N j
+ownB : ∀ j ∈ V, b j ∉ N j
+grow : ∀ (T A : Finset I), g A = true → (∀ i ∈ T, g (insert i A) = true) → g (A ∪ T) = true
+cert : ∀ j ∈ V, ∀ (z : Finset I), a j ∈ z → b j ∈ z → Disjoint z (N j) → g z = true
+targets : (J → I) → J → Finset J := fun u i => {j ∈ V | u j ∈ N i}
+E : (J → I) → Finset (J × J) := fun u => V.biUnion fun i => {i} ×ˢ targets u i
+edge : ∀ (u : J → I) (i j : J), (i, j) ∈ E u ↔ i ∈ V ∧ j ∈ V ∧ u j ∈ N i
+bound : ∀ (u : J → I), (E u).card ≤ ∑ i ∈ V, (targets u i).card
+per : ∀ i ∈ V, (targets a i).card + (targets b i).card ≤ 2
+both : (E a).card + (E b).card ≤ 2 * V.card
+u v : J → I
+hu : Function.Injective u
+hv : Function.Injective v
+huv : ∀ (i j : J), u i ≠ v j
+nou : ∀ i ∈ V, u i ∉ N i
+nov : ∀ i ∈ V, v i ∉ N i
+hc : ∀ j ∈ V, ∀ (z : Finset I), u j ∈ z → v j ∈ z → Disjoint z (N j) → g z = true
+i j : J
+hp : (i, j) ∈ E u
+hi : i ∈ V
+hj : j ∈ V
+hn : u j ∈ N i
+a✝ : (i, j).1 = j
+⊢ False
+[exit 1]
