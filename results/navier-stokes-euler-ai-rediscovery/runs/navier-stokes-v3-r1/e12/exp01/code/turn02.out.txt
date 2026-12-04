@@ -1,0 +1,114 @@
+Submitted.lean:53:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_pointwise`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:78:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_continuous`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:126:64: error: Application type mismatch: The argument
+  hmajor
+has type
+  ∀ᵐ (x : Space3), ‖f x t‖ ≤ ‖(c • spatialWeight) x‖
+but is expected to have type
+  AEStronglyMeasurable ?m.329 ?m.326
+in the application
+  eLpNorm_mono_ae hmajor
+Submitted.lean:106:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.force_slice_L2_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:148:66: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:146:23: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:148:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:156:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:158:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:132:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.scalar_energy_bound`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:146:23: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:147:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:62: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:148:66: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:156:26: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:157:8: warning: Unused tactic linter: `rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:9: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:158:47: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:191:18: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.kineticEnergy`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:194:8: warning: The namespace `Problem` is duplicated in the declaration `Problem.Problem.bounded_energy_of_energy_inequality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+Submitted.lean:259:6: error: linarith failed to find a contradiction
+case inr
+X : Type u_1
+inst✝ : MeasurableSpace X
+μ : Measure X
+w r : X → ℝ
+l h : ℝ
+hl : 0 ≤ l
+hlh : l ≤ h
+hw : ∀ᵐ (x : X) ∂μ, 0 ≤ w x
+hsupp : ∀ᵐ (x : X) ∂μ, w x = 0 ∨ l ≤ r x ∧ r x ≤ h
+hA : Integrable w μ
+hZ : Integrable (fun x => w x * r x) μ
+hD : Integrable (fun x => w x * r x ^ 2) μ
+A : ℝ := ∫ (x : X), w x ∂μ
+Z : ℝ := ∫ (x : X), w x * r x ∂μ
+D : ℝ := ∫ (x : X), w x * r x ^ 2 ∂μ
+hi₁ : Integrable (fun x => (l + h) * (w x * r x)) μ
+hi₂ : Integrable (fun x => l * h * w x) μ
+x : X
+hx : 0 ≤ w x
+hx₁ : l ≤ r x
+hx₂ : r x ≤ h
+a✝ : ((fun x => (l + h) * (w x * r x)) - fun x => l * h * w x) x < w x * r x ^ 2
+⊢ False
+failed
+Submitted.lean:285:56: error(lean.invalidField): Invalid field `mpr`: The environment does not contain `Function.mpr`, so it is not possible to project the field `mpr` from an expression
+  Iff.mpr ?m.224
+of type
+  ?m.223 → (l + h) ^ 2 - (h - l) ^ 2
+Submitted.lean:285:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub ℝ ℝ Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Submitted.lean:285:8: error: Application type mismatch: The argument
+  le_div_iff₀ hAD
+has type
+  ?m.196 ≤ ?m.197 / (A * D) ↔ ?m.196 * (A * D) ≤ ?m.197
+but is expected to have type
+  (l + h) ^ 2 - (h - l) ^ 2 ↔ ?m.223
+in the application
+  (le_div_iff₀ hAD).mpr
+[exit 1]

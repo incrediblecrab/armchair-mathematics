@@ -1,0 +1,149 @@
+Submitted.lean:107:74: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:108:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:107:74: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:108:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:264:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:265:36: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:264:38: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:10: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:265:36: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:289:61: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:290:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:289:61: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:16: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:290:42: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:303:24: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Submitted.lean:303:24: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:429:2: error: Type mismatch: After simplification, term
+  d
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup
+    (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedCommRing.toCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun i => L (s i) * V ((coord 2) i))
+    ((L (s x) * v) • coord 2 + (V ((coord 2) x) * l) • ds x) x
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField X
+    (WithLp.instAddCommGroup 2 ((i : Fin 3) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 3) → (fun x => ℝ) i))
+    (PiLp.topologicalSpace 2 fun x => ℝ) ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (sep L V)
+    ((L (s x) * v) • coord 2 + (V ((coord 2) x) * l) • ds x) x
+Submitted.lean:444:50: error: unsolved goals
+L V : ℝ → ℝ
+hL : HasCompactSupport L
+hV : HasCompactSupport V
+R : ℝ
+hR : 0 < R
+h1 : ∀ (x : ℝ), R ≤ ‖x‖ → L x = 0
+Z : ℝ
+hZ : 0 < Z
+h2 : ∀ (x : ℝ), Z ≤ ‖x‖ → V x = 0
+x : X
+hx : x ∉ Metric.closedBall 0 (R + Z + 1)
+hn : R + Z + 1 < ‖x‖
+hs : ¬R ≤ ‖s x‖
+hz : ¬Z ≤ ‖(coord 2) x‖
+hs' : s x < R
+⊢ |x.ofLp 0| * |x.ofLp 0| + |x.ofLp 1| * |x.ofLp 1| + |x.ofLp 2| * |x.ofLp 2| =
+    x.ofLp 0 * x.ofLp 0 + x.ofLp 1 * x.ofLp 1 + x.ofLp 2 * x.ofLp 2
+Submitted.lean:447:35: warning: This simp argument is unused:
+  sq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.norm_eq_abs, pow_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:483:11: error: unexpected token 'have'; expected ')', ',' or ':'
+Submitted.lean:481:11: error: Function expected at
+  HasCompactSupport.add
+    (HasCompactSupport.add (HasCompactSupport.smul_right (HasCompactSupport.sub (cm 0 ha) (cm 1 hb)))
+      (HasCompactSupport.smul_right (HasCompactSupport.add (cm 1 ha) (cm 0 hb))))
+    (HasCompactSupport.smul_right hc) ?m.529
+but this term has type
+  ∃
+    x ∈
+      tsupport
+        (((fun x => (coord 0) x * sep (-K) (deriv V) x) - fun x => (coord 1) x * sep β η x) • ?m.484 +
+            ((fun x => (coord 1) x * sep (-K) (deriv V) x) + fun x => (coord 0) x * sep β η x) • ?m.511 +
+          sep (axialFactor K) V • ?m.526),
+    ClusterPt x ?m.527
+
+Note: Expected a function because this term is being applied to the argument
+  intro
+Submitted.lean:483:2: error: Application type mismatch: The argument
+  x✝
+has type
+  Filter X
+of sort `Type` but is expected to have type
+  ?m.527 ≤
+    Filter.principal
+      (tsupport
+        (((fun x => (coord 0) x * sep (-K) (deriv V) x) - fun x => (coord 1) x * sep β η x) • ?m.484 +
+            ((fun x => (coord 1) x * sep (-K) (deriv V) x) + fun x => (coord 0) x * sep β η x) • ?m.511 +
+          sep (axialFactor K) V • ?m.526))
+of sort `Prop` in the application
+  HasCompactSupport.add
+    (HasCompactSupport.add (HasCompactSupport.smul_right (HasCompactSupport.sub (cm 0 ha) (cm 1 hb)))
+      (HasCompactSupport.smul_right (HasCompactSupport.add (cm 1 ha) (cm 0 hb))))
+    (HasCompactSupport.smul_right hc) x✝
+Submitted.lean:463:39: error: unsolved goals
+case du
+K V β η : ℝ → ℝ
+cK : ContDiff ℝ ∞ K
+cV : ContDiff ℝ ∞ V
+cβ : ContDiff ℝ ∞ β
+cη : ContDiff ℝ ∞ η
+hK : HasCompactSupport K
+hV : HasCompactSupport V
+hβ : HasCompactSupport β
+hη : HasCompactSupport η
+cK' : ContDiff ℝ ∞ (deriv K)
+cV' : ContDiff ℝ ∞ (deriv V)
+cD : ContDiff ℝ ∞ (axialFactor K)
+hD : HasCompactSupport (axialFactor K)
+ca : ContDiff ℝ ∞ (sep (fun x => -K x) (deriv V))
+cb : ContDiff ℝ ∞ (sep β η)
+cc : ContDiff ℝ ∞ (sep (axialFactor K) V)
+ha : HasCompactSupport (sep (-K) (deriv V))
+hb : HasCompactSupport (sep β η)
+hc : HasCompactSupport (sep (axialFactor K) V)
+⊢ ∀ (x : EuclideanSpace ℝ (Fin 3)), divR (packet K V β η) x = 0
+[exit 1]

@@ -1,0 +1,24 @@
+{
+  "reduction": "Neither Lean target is proved. Analytically, a first finite breakdown requires sustained signed transfer between opposite helicities; large vorticity alone does not suffice. Set viscosity to one by rescaling. Write Λ = |∇|, u± = (u ± Λ⁻¹curl u)/2, a = Λu+, b = Λu−, A = ‖Λ¹ᐟ²u‖₂², D = ‖Λ³ᐟ²u‖₂², and S = 2∫u·(a×b) dx. Since curl u = a−b and Λu = a+b, testing momentum against Λu gives A′/2 + D = S + ⟨Λ¹ᐟ²u,Λ¹ᐟ²f⟩. For each fixed 0 < ε < 1 define Wε = [S−(1−ε)D]₊²/(AD), zero when AD = 0. Breakdown at T requires ∫₀ᵀ Wε dt = ∞ for every ε. Indeed, Young's inequality gives A′/2 + εD/2 ≤ AWε/(2ε) + √A‖Λ¹ᐟ²f‖₂. The force norm is bounded on finite intervals by admissibility. Finite exposure therefore bounds A and ∫D by Gronwall; then ‖u‖₆⁴ ≤ C‖∇u‖₂⁴ ≤ CAD gives the L⁴ₜL⁶ₓ continuation criterion.",
+  "extreme_profiles": "The smallest Fourier interaction contributing to S is a noncollinear triad with both helicities and unequal radii for the two modes of the repeated helicity. Having both signs present, even in comparable amounts, is not enough. There is a quantitative exclusion: at effective frequency n = D/‖∇u‖₂², suppose the relative radial widths within both helicities are O(n⁻ᵅ) and the minority fraction of D is O(n⁻ᵝ), as defined below. Then 2α+β ≥ 1 rules out breakdown, including equality. The regime left open has broad enough spectra within a helicity, enough of the opposite helicity at the same times, and enough spatial overlap with the correct sign. A core of radius n⁻¹, speed n and duration n⁻² can pay O(1) toward ∫Wε at an enstrophy cost of only O(n⁻¹). These costs are summable over dyadic n; this scaling is not a blowup construction.",
+  "families": [
+    {
+      "idea": "Use separate radial widths for the two helicities rather than the width of the whole velocity spectrum.",
+      "why": "Even two widely separated annuli suppress transfer if each helicity occupies only one sufficiently narrow annulus. In the u+ contribution to S one can replace a by (Λ−k+)u+ exactly, because u+·(u+×b) = 0. The u− contribution has its own independent subtraction.",
+      "compute": "Let A±, Z±, D± be the squared Fourier norms of u± with weights |ξ|, |ξ|², |ξ|³. Minimizing ‖Λ¹ᐟ²(Λ−k)u±‖₂² gives k = Z±/A± and minimum D±ρ±², where ρ±² = 1−Z±²/(A±D±); set an absent sector's width to zero. Hölder and Ḣ¹ᐟ² ⊂ L³ give |S| ≤ C√(D+D−)(√A+ ρ+ + √A− ρ−), where D+D− denotes the product of the two sector norms squared. Thus Wε ≤ C D m(ρ+²+ρ−²), with m = (D+/D)(D−/D).",
+      "progress_signal": "Put Z = Z+ + Z−, q = D/Z and eₙ = ∫_{n≤q<2n} Z dt for dyadic n ≥ 1. Energy gives Σeₙ < ∞. Under ρ± = O(n⁻ᵅ) and m = O(n⁻ᵝ), breakdown requires Σ n^(1−2α−β)eₙ = ∞. This proves the stated exclusion without assuming a self-similar core or a residence time at any frequency."
+    },
+    {
+      "idea": "Measure where the two helicities actually produce positive transfer in physical space.",
+      "why": "Broad, balanced Fourier spectra can still have spatially separated derivative fields, parallel polarizations, or the wrong sign of the scalar triple product. None of these pays toward positive transfer.",
+      "compute": "Set h = (|a|²+|b|²)¹ᐟ² and g = [u·(a×b)]₊/(|u|h), zero at a zero denominator. Then S₊ ≤ 2‖u‖₃‖h‖₃‖g‖₃ ≤ C√(AD)‖g‖₃, so Wε ≤ C‖g‖₃². On a time slab of length n⁻², a region of volume at most φₙ n⁻³ with g ≤ dₙ n² contributes at most C dₙ²φₙ²ᐟ³ to ∫‖g‖₃² dt.",
+      "progress_signal": "A summable bound on dₙ²φₙ²ᐟ³ over dyadic slabs, plus a summable bound for the complement, excludes that concentration profile. Unlike a vorticity maximum, this test discounts overlap that has the wrong orientation."
+    },
+    {
+      "idea": "For profiles surviving both exclusions, compute the net gain per parabolic scale, retaining the sign.",
+      "why": "Divergence of a positive-part budget is only necessary. A proposed cascade can pass it while losing on every cycle once negative transfer and viscosity are included.",
+      "compute": "On each dyadic slab t = T+s/n², −1 ≤ s ≤ −1/4, write u(x,t) = n c(s)U(n(x−x*),s) with A(U) = 1. The exact increment of log(1+A), apart from forcing, is 2∫ [c²/(1+c²)] [c S(U)−D(U)] ds. The absolute forcing errors are summable since 2√A/(1+A) ≤ 1. To evaluate S(U) in Fourier variables, pair each triad with its same-helicity inputs interchanged: their multiplier contains the difference of those two radial frequencies. Sum the signed pairs before taking any bound.",
+      "progress_signal": "A uniform upper bound for the partial sums on actual trajectories bounds A and hence L³, excluding breakdown by endpoint continuation. For the negative direction, positive divergent sums on prescribed snapshots do not suffice: the profiles must be realized by a solution of momentum with an admissible force."
+    }
+  ]
+}
