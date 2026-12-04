@@ -1,0 +1,263 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:242:18: error: simp_all made no progress
+Submitted.lean:240:8: error: (kernel) declaration has metavariables 'Problem.WireSchedule.Run.balance'
+Try this:
+  [apply] exact Finset.insert_val_of_notMem hi
+Submitted.lean:253:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:253:6: warning: Unused tactic linter: `simp [Finset.insert_def, Multiset.ndinsert_of_notMem, hi]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:341:15: error: don't know how to synthesize implicit argument `p`
+  @Exists.intro ℕ (fun g => (∀ p ∈ L, IsLeaf p) ∧ Run (pack id L) (pack l T) ?m.567 g ∧ g + L.card ≤ n + 1) ?m.570
+    ⟨hL, ⟨?m.575, ?m.576⟩⟩
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ ℕ → Prop
+Submitted.lean:341:15: error: don't know how to synthesize implicit argument `b`
+  @And.intro (∀ p ∈ L, IsLeaf p) (Run (pack id L) (pack l T) ?m.567 ?m.570 ∧ ?m.570 + L.card ≤ n + 1) hL
+    ⟨?m.575, ?m.576⟩
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ Prop
+Submitted.lean:341:15: error: don't know how to synthesize implicit argument `b`
+  @And.intro (Run (pack id L) (pack l T) ?m.567 ?m.570) (?m.570 + L.card ≤ n + 1) ?m.575 ?m.576
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ Prop
+Submitted.lean:341:15: error: don't know how to synthesize implicit argument `a`
+  @And.intro (Run (pack id L) (pack l T) ?m.567 ?m.570) (?m.570 + L.card ≤ n + 1) ?m.575 ?m.576
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ Prop
+Submitted.lean:341:22: error: don't know how to synthesize placeholder for argument `w`
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ ℕ
+Submitted.lean:341:19: error: don't know how to synthesize placeholder for argument `w`
+context:
+V F : Type
+inst✝ : CommSemiring F
+l : ℕ → Poly V F
+n : ℕ
+ih : Legal l n → ∀ (T : Finset ℕ), (∀ j ∈ T, j < n) → Trimmed l n T
+hl : Legal l (n + 1)
+T : Finset ℕ
+ht : ∀ j ∈ T, j < n + 1
+hl' : Legal l n
+hn : n ∈ T
+t : Finset ℕ := ⋯
+ht' : ∀ i ∈ t, i < n
+hout : pack l T = l n ::ₘ pack l t
+leaf : IsLeaf (l n) → Trimmed l (n + 1) T
+i j : ℕ
+hi : i < n
+hj : j < n
+op : ∀ (S : Multiset (Poly V F)), Run (l i ::ₘ l j ::ₘ S) (l n ::ₘ S) 0 1
+hreq : ∀ a ∈ insert i (insert j t), a < n
+L : Finset (Poly V F)
+k g : ℕ
+hL : ∀ p ∈ L, IsLeaf p
+hrun : Run (pack id L) (pack l (insert i (insert j t))) k g
+hbound : g + L.card ≤ n
+ci : ℕ
+hci : Run (pack l (insert i (insert j t))) (l i ::ₘ pack l (insert j t)) ci 0
+cj : ℕ
+hcj : Run (pack l (insert j t)) (l j ::ₘ pack l t) cj 0
+hlast : Run (pack id L) (l n ::ₘ pack l t) (k + ci + cj + 0) (g + 0 + 0 + 1)
+⊢ ℕ
+[exit 1]

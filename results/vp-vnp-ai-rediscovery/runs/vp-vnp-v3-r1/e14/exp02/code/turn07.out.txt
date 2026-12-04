@@ -1,0 +1,114 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:300:34: error(lean.unknownIdentifier): Unknown identifier `cap`
+Submitted.lean:297:58: error: unsolved goals
+α R Ω : Type
+inst✝³ : CommSemiring α
+inst✝² : CommSemiring R
+inst✝¹ : Fintype Ω
+φ : Ω → α →+* R
+K n : ℕ
+A : Type
+inst✝ : Fintype A
+red : ℕ → Fin K
+z : Fin (n + 1) → α
+u : A → Row R K (n + 1)
+ok : Represents φ z u
+d : Fin (n + 1 + 1) → Fin K
+i : Fin K := d 0
+j : Fin K := d (Fin.succ 0)
+ds : Fin n → Fin K := fun b => d b.succ.succ
+Z : Ω → R := fun o => ∏ b, (φ o) (z b.succ) ^ ↑(ds b)
+U : A → R := fun a => ∏ b, u a b.succ (ds b)
+H :
+  ∑ o, (φ o) (z 0) ^ ↑(red (↑i + ↑j)) * ∏ x, (φ o) (z x.succ) ^ ↑(ds x) =
+    ∑ a, u a 0 (red (↑i + ↑j)) * ∏ x, u a x.succ (ds x)
+o : Ω
+a✝ : o ∈ Finset.univ
+⊢ (φ o) (z 0) ^ (↑i + ↑j) * Z o = (φ o) (z 0) ^ ↑(red (↑i + ↑j)) * Z o
+Submitted.lean:342:10: error(lean.unknownIdentifier): Unknown identifier `cap`
+Submitted.lean:336:71: error: unsolved goals
+α R Ω : Type
+inst✝³ : CommSemiring α
+inst✝² : CommSemiring R
+inst✝¹ : Fintype Ω
+φ : Ω → α →+* R
+K n : ℕ
+A : Type
+inst✝ : Fintype A
+red : ℕ → Fin K
+z : Fin (n + 2) → α
+u : A → Row R K (n + 2)
+ok : Represents φ z u
+d : Fin (n + 1) → Fin K
+i : Fin K := d 0
+ds : Fin n → Fin K := fun b => d b.succ
+x : α := z 0
+y : α := z (Fin.succ 0)
+Z : Ω → R := fun o => ∏ b, (φ o) (z b.succ.succ) ^ ↑(ds b)
+U : A → R := fun a => ∏ b, u a b.succ.succ (ds b)
+v : A → Fin K → R := fun a => u a 0
+w : A → Fin K → R := fun a => u a (Fin.succ 0)
+c : ℕ → R := fun j => ↑((↑i).choose j)
+H : ∀ (p q : Fin K), ∑ o, (φ o) x ^ ↑p * ((φ o) y ^ ↑q * Z o) = ∑ a, v a p * (w a q * U a)
+o : Ω
+a✝¹ : o ∈ Finset.univ
+j : ℕ
+a✝ : j ∈ Finset.range (↑i + 1)
+⊢ (φ o) x ^ j * (φ o) y ^ (↑i - j) * ↑((↑i).choose j) * Z o =
+    c j * ((φ o) x ^ ↑(red j) * ((φ o) y ^ ↑(red (↑i - j)) * Z o))
+Submitted.lean:386:40: error(lean.unknownIdentifier): Unknown identifier `cap`
+Submitted.lean:389:34: error(lean.unknownIdentifier): Unknown identifier `cap`
+[exit 1]

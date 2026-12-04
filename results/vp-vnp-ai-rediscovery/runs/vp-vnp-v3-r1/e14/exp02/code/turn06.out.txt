@@ -1,0 +1,127 @@
+Submitted.lean:135:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Submitted.lean:144:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:179:46: error: Function expected at
+  coeff
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `coeff` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Submitted.lean:182:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:187:69: error: Function expected at
+  coeff
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:189:70: error: Function expected at
+  coeff
+but this term has type
+  x✝¹
+
+Note: Expected a function because this term is being applied to the argument
+  d
+Submitted.lean:218:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Submitted.lean:213:46: error: unsolved goals
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ Sort ?u.26
+
+V : Type
+r : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+hp : p.totalDegree < r
+⊢ ?m.24
+Submitted.lean:233:4: warning: Unused tactic linter: `change (Polynomial.eval 1 (scale (MvPolynomial.C c))) = _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:261:27: error(lean.unknownIdentifier): Unknown constant `Polynomial.finset_sum_coeff`
+Submitted.lean:261:6: error: Type mismatch: After simplification, term
+  congrArg (fun z => (scale z).coeff j) (as_sum p)
+ has type
+  (scale p).coeff j = (∑ x ∈ support p, scale ((monomial x) (p.coeff x))).coeff j
+but is expected to have type
+  (scale p).coeff j = ∑ d ∈ support p, (scale ((monomial d) (p.coeff d))).coeff j
+Submitted.lean:268:64: warning: This simp argument is unused:
+  hh.ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ha, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, hh.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Submitted.lean:297:8: error: Function expected at
+  AdjoinRoot.mk_self
+but this term has type
+  (AdjoinRoot.mk ?m.25) ?m.25 = 0
+
+Note: Expected a function because this term is being applied to the argument
+  _
+Submitted.lean:312:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:313:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:314:4: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Submitted.lean:312:4: warning: Unused tactic linter: `obtain ⟨a, ha⟩ := hd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:313:4: warning: Unused tactic linter: `rw [ha, mul_comm]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:314:4: warning: Unused tactic linter: `simp [Polynomial.coeff_mul_X_pow', Nat.not_le.mpr hj]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Submitted.lean:329:33: error: unsolved goals
+case inl
+V : Type
+r : ℕ
+e : Fin r → Bool
+k : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+B : ℕ := 2 ^ k
+f : T V →+* Jet V B := cut V B
+hB : B ≠ 0
+hpow : ∀ (z : T V), f z ^ B = f (z ^ B)
+hzero : f Polynomial.X ^ B = 0
+h : ∀ (q : MvPolynomial (V ⊕ Fin r) (ZMod 2)), f (scale ((plugBits e) q)) ^ B = 0 ∨ f (scale ((plugBits e) q)) ^ B = 1
+H : f (scale ((plugBits e) p)) ^ B = 0
+⊢ 0 = (cut V (2 ^ k)) (scale ((plugBits e) p)) ^ 2 ^ k
+
+case inr
+V : Type
+r : ℕ
+e : Fin r → Bool
+k : ℕ
+p : MvPolynomial (V ⊕ Fin r) (ZMod 2)
+B : ℕ := 2 ^ k
+f : T V →+* Jet V B := cut V B
+hB : B ≠ 0
+hpow : ∀ (z : T V), f z ^ B = f (z ^ B)
+hzero : f Polynomial.X ^ B = 0
+h : ∀ (q : MvPolynomial (V ⊕ Fin r) (ZMod 2)), f (scale ((plugBits e) q)) ^ B = 0 ∨ f (scale ((plugBits e) q)) ^ B = 1
+H : f (scale ((plugBits e) p)) ^ B = 1
+⊢ 1 = (cut V (2 ^ k)) (scale ((plugBits e) p)) ^ 2 ^ k
+[exit 1]
