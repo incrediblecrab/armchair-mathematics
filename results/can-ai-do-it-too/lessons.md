@@ -47,3 +47,33 @@ Lessons from preparing the version-3 targets, before any result ([preregistratio
 - **Give bound targets a floor.** For the zeta question every Lean-checked bound so far is the template's trivial κ = 0, which the runs keep re-proving and re-formalizing; a bound target should state the smallest κ worth recording.
 - **Shared infrastructure is a research resource.** The account's GitHub API quota ran out once, shared by two sessions polling job status; one shared job listing per machine and a quota reserve fixed it, and Actions job concurrency (about 20 for the account) is now the limit on how fast runs advance.
 - **Left alone, the solver drifts toward proving the conjecture.** After the clean reduction on the square-root degree question ("one violating function is enough", Lean-checked), its deep-think loops spent the next hours proving the bound for ever larger special classes; the block-sensitivity and cylinder-covering runs did the same, though all three published answers are refutations. "Either direction may be true" in the prompt was not enough, so strategy rounds, the orchestrator and deep-think attempts now have to cover both sides.
+
+## Counterexample sweeps and cross-field pilots (December 2–4, 2026)
+
+Lessons from the cited-open-conjectures sweep (913 triaged conjectures, 341 replicates, 38 verifier-confirmed claims, every one hand-checked), its follow-up rounds, and the cross-field experiment (physics, chemistry, economics, biology, operations research and every other arXiv field; [funnel](https://github.com/incrediblecrab/armchair-mathematics/blob/cross-field-conjectures/results/cross-field-conjectures/funnel.md) on its branch).
+
+**Novelty is where results die, so search for the object, not the paper.**
+- Three prior-work misses on one folder (normal complexes): an EJC paper (Holmes 2018) that contained the witness, citers screened by title only, and a Zenodo note (Ferudun, October 2026) that used the same object to answer a different question. Citation-graph searches cannot find a note that never cites the source.
+- Search the paper that first POSED the question, not only the paper it was extracted from; one cross-field lead had been answered in May 2026 via its origin paper.
+- `gh search issues` silently omits pull requests without `--include-prs`, and lefttosolve files its problems as pull requests. DataCite's default query requires every word and returns zero silently; use any-word queries. GitHub code search does not index some trackers at all.
+- High-volume Zenodo depositors post refutations without arXiv identifiers; search their records by object and phrasing. One pilot target (x002) was dropped before its run this way.
+- Recent problems are contested within weeks: 15 of 63 Lean-feasible cross-field statements were already settled, mostly by unrefereed AI-group notes. Most famous single-object problems (Hadamard orders, MIRUP, mutually unbiased bases in dimension 6) fell between August and December 2026.
+- Before any public post: an independent adversarial novelty pass per result (one Fable 5.2 reviewer each, given the claim but not our conclusions), then a quick recheck of arXiv versions, new deposits and new issues and pull requests right before posting. No search proves novelty; asking the source authors is the only stronger check.
+
+**Statement faithfulness needs an independent reader.**
+- A Fable 5.2 review of each formal statement against the rendered source pages caught real problems the hand checks missed: scope (a conjecture proved only in the paper's "regular regime", whose range the paper never states), an overstated title ("does not extend to cyclic orientations" read as "to none"), a missing randomised reading that answered the question positively, and credit wrongly claimed for steps that were the paper's own.
+- Corrected statements written by a person can leak hints: one follow-up's corrected statement named the seed and diagonals from an earlier result, and the run chose only the exponents. Record what the person supplied.
+- A statement-review gap reached a draft public post: "reviewed by Fable" was true for four of six results, not all six. Track per result which reviews actually ran.
+
+**Recent papers outside pure mathematics often have provable open claims.** Of ten preregistered cross-field targets, Astra settled four on the first replicate, three of them as PROOFS (a Gaussian thermometry bound, a Prisoner's Dilemma state-cost threshold, a quantum random-access-code sharing bound) and one as a counterexample. A run whose orchestrator stops "without a counterexample" must be read: three of those stops were written proofs, each later refereed as correct, and two were formalized in Lean within hours, far faster than estimated (weeks).
+
+**Lean is cheap; faithfulness and kernel cost are not.**
+- Proofs of 400 to 2,300 lines compiled within hours with the model drafting and a human-in-the-loop reviewer. The binding constraint was always the statement, not the proof.
+- Kernel cost decides feasibility: one 12-variable coefficient needed about 10⁸ kernel steps and could not be checked; it is computed and cross-checked against OEIS, but not Lean-validated.
+- Plant a defect in every Lean result (a changed constant, an acyclic case, a `sorry`) and confirm the theorem the change should break fails.
+
+**Infrastructure.**
+- A watcher that resets its list of already-seen claims from disk silently absorbs unreviewed claims: twice, a claim waited hours unreviewed. Only append claims that were actually reported.
+- Record token usage per model call from the start: the model tool's own usage records lasted only a few days, and later estimates had to be reconstructed from prompt sizes.
+- Use the cheapest adequate model for screens (GPT-6.1 Sol kept about 92% of what Astra kept on a cross-field first pass) and GPT-6.2 Astra for anything that feeds a result.
+- Bot-walled pages and Google Scholar go through the user's running Chrome over one remote-debugging connection per session, never a launched browser.
