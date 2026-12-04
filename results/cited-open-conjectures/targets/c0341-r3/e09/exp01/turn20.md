@@ -1,0 +1,12 @@
+REPORT:
+
+**No counterexample found.** At \(k=3\), the tight-cycle and global two-edge midpoint tests ruled out a failing integer-hull vertex in **all 45 three-unit and all 256 four-unit bipartite skeleton orbits**. The five-through-eight-unit search remains incomplete. Midpoint endpoints were tested even when they left the stratum, so the exhaustive conclusion is about **global hull vertices**, not every profile in those strata.
+
+Two searches priced **1,278** and **1,705** exposed vertex orbits, respectively, with exact primal and dual certificates checked against all 4,096 terminal masks. The counts are distinct within each run, not necessarily across runs. The largest \(\chi_f\) found was **\(23/10\)**, attained with both seven and eight unit edges. That is \(1/30\) below \(7/3\). The failing-vertex hypothesis looks unpromising, but it is not ruled out.
+
+**Rebuildable eight-unit record.** On `nx.icosahedral_graph()`, sort edges lexicographically with the smaller endpoint first. Assign the digits `332111344344331323434123411142` in that order, replacing each edge labeled \(p\) by two internally private paths of lengths \(2p\) and \(9-2p\). The expanded graph is planar, has 222 vertices and 270 edges, and has odd girth exactly 9.
+
+- **Lower certificate:** Give weight 1 to terminals \(\{1,2,4,6,7,8,9,10,11\}\) and to the interiors of paths \((u,v,L)=(1,2,7),(4,10,3),(7,11,2),(8,9,2),(10,11,5)\); give all other vertices weight 0. Total weight is \(W=23\). Maximizing on the private paths for each of the 4,096 terminal subsets gives \(A=10\), attained with terminals \(\{1,4\}\). Thus \(3W-7A=-1\), not positive.
+- **Upper certificate:** The 23 colors have terminal-incidence masks `158,158,534,534,564,785,816,865,865,1046,1046,1082,1512,2280,2889,2889,2889,3207,3207,3207,3304,3552,3561`, with bit \(v\) denoting terminal \(v\). These were extended along every private path and checked directly: every vertex received ten colors and every adjacent pair received disjoint sets. Hence \(\chi_f=23/10\) exactly.
+
+The search also strengthened the cut pruning: it excluded fractional failure for \(k=2\) residuals on the icosahedron and all its simple contraction minors with 9–12 terminals. Combined with the supplied smaller-core result, an original profile cannot fail if subtracting **any** cut gives an eligible residual in \(\{0,1,2,3\}\), even when zero labels require contracting endpoints.

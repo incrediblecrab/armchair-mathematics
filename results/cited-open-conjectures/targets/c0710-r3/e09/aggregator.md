@@ -1,0 +1,44 @@
+[
+  {
+    "idea": "Use one count of equal and opposite root classes to settle four proposed families before enumerating progressions.",
+    "why": "This gives exact exclusions, not a counterexample. It eliminates both five-prime endpoint searches, the comparable-seven-prime search at N=57, and the seven-prime-power search at N=100 without fixing two complementary factors. The evidence still favors equality.",
+    "compute": "Write q=DP with gcd(D,P)=1, P odd, W=N−1, and H the diameter of the winning roots. Then H²≤WDP. If P has r distinct prime factors, primitive roots occupy at most 2^(r−1) classes up to sign, so m hits give at least m−2^(r−1) equal-or-opposite pairs. For each such pair x<y, either y−x or y+x equals 2kP. Its index gap d satisfies (4kx)²≡D²d² mod P. If P>W², a fixed k determines d uniquely and hence determines the pair: its endpoints are |kP−Dd/(4k)| and kP+Dd/(4k). Differences allow at most floor(H/(2P)) values of k; sums allow at most 1+floor(H/P).",
+    "progress_signal": "At (N,D)=(247,120120) and (222,2042040), the smallest admissible five-factor P gives respectively H/P<3 and H/P<6: at most 4 and 8 pairs, versus 10 and 9 required. For q=24PC with seven ordered prime powers coprime to 6, take P as the four largest and C as the three smallest; P/C is at least the largest factor. At N=57, five required pairs force H/P≥3, so every factor is ≤149 and q≤24·149^7<10^17, already covered. At N=100, nine required pairs force H/P≥6, hence P/C≤66. This is impossible: in the ordered list [5,7,11,13,17,19,23,25,29,31,37,41,43,47,49,53,59,61], every consecutive seven satisfy b4·b5·b6·b7>66·b1·b2·b3. Consecutive neighbors minimize this ratio for a fixed fourth entry."
+  },
+  {
+    "idea": "Run one bounded triple reconstruction for the four-extra-factor family at N=92 and the six-extra-factor family at N=100.",
+    "why": "A single integer search covers both primitive families at every height. Choosing the largest half of the prime powers bounds the root increments; no 57- or 222-term result already decides these window lengths.",
+    "compute": "Let M=120120 and q=MBC, where B contains the largest half of the extra prime powers and all factors are pairwise coprime and coprime to M. Since B≥C, and 16>2·4 and 17>2·8, three roots share a class modulo B. Write them x,x+2Bu,x+2Bv at offsets 0,i,j. Enumerate 1≤u<v≤floor(sqrt((N−1)M)/2), at most 1653 or 1724 respectively. Discard M∤4uv(v−u). For 1≤i<j<N with ju>iv, reduce 4uv(v−u)/(ju−iv)=A/B in lowest terms; this equals q/B². Require A=MC and verify the specified factorization and ordering. Recover q=AB and x=iA/(4u)−Bu, requiring a positive integer.",
+    "progress_signal": "For each recovered triple, test every start a=x²−sq, 0≤s≤N−1−j, by integer square root. A list of 16 indexed roots at N=92 or 17 at N=100 wins against 15 or 16. An empty exhaustive pass excludes both stated families."
+  },
+  {
+    "idea": "Audit the named 57-term survivor, then test its forced 17-adic disks on the lowest-genus projections first.",
+    "why": "U=(0,1,3,11,22,25,32,36,41,42,48,49,55) was not certified to survive all historical cuts. If it does, its 11 occupied residues modulo 17 force 17|q; the hits at 0 and 1 ensure 17∤a after removing common square factors. This restricts a height-free calculation to two disks without relying on U's rank-at-least-two elliptic models.",
+    "compute": "First intersect U and its placements with the historical five-index, symmetric, reciprocal and join exclusions. If still open, set s=q/a and use y²=∏(1+is), first for i in (1,3,22,25,48,55), then for i in (1,3,11,22,25,32,36). Both have good reduction at 17. Compute certified descent bounds and the rational divisor logarithm span. At rank below genus, test for an integral annihilating differential nonzero modulo 17 at (0,±1).",
+    "progress_signal": "A unit differential leaves only the known s=0 point in each disk and excludes U at every height. A failed rank or differential test leaves U open. For a recovered positive s=u/v in lowest terms, count all 57 terms at (a,q)=(v²,uv); only 13 indexed integer roots beat 12."
+  },
+  {
+    "idea": "Move the complementary-pair reconstruction to N=100, where it tests every primitive q=8AB with at most eight distinct odd prime factors.",
+    "why": "The proposed N=57 reconstruction leads back inside the reported height sweep. At N=100, by contrast, 17 hits force a repeat in each of two complementary blocks of up to four prime powers. The resulting finite search covers more than the seven-factor family above, at the cost of a larger discriminant enumeration.",
+    "compute": "Partition the odd prime powers into coprime A,B. For repeated pairs with index gaps d,e≤99 and root differences 2kA,2lB, the smaller roots are x=2Bd/k−kA and z=2Ae/l−lB. Enumerate d,e, |f|≤99 and positive s with s²<4de. Solve (2et−s)²−(2d−st)²=8fst for positive rational t, including linear cases. The polynomial cannot vanish identically because that would require s=2d=2e. Only after a rational solution, factor s=kl, reduce A/B=lt/k, and verify q=8AB, integrality, positivity and z²−x²=fq.",
+    "progress_signal": "Scan a=x²−jq for 0≤j≤99−d, including placements where neither pair starts the window. Seventeen indexed roots certify a win against 16; a completed empty scan excludes the entire stated family at N=100."
+  },
+  {
+    "idea": "Search U directly by combining its forced-prime congruences with the curvature defect of its first four hits.",
+    "why": "This produces actual progressions rather than points satisfying only a product-square condition. Its finite bound is on the defect e, not on q, and prime assignments can prune the enumeration before large square tests.",
+    "compute": "For 1≤e≤1024 set v=3u−e, gcd(u,e)=1, F=v²−3u²>0, a=F² and q=4euv(v−u), with v>u>0. For each forced prime p>3 not dividing e, require u≡0,e/2 or e/3 mod p; at least 5,7,11,13,17 are forced by U. Put B=18u²+48eu−107e², R=880e³(12u−13e), and L=ceil(sqrt(294e³)). Test u≤L directly. Above L, a hit at 11 forces 9(a+11q)=B²+R and an integer 0<h=3sqrt(a+11q)−B≤L. Enumerate h instead and solve h(2B+h)=R for integral u by discriminant and divisibility.",
+    "progress_signal": "Test every reconstructed progression at all indices of U by integer square root. Thirteen roots give the certificate immediately. An empty pass excludes only e≤1024, not U at arbitrary height."
+  },
+  {
+    "idea": "Merge the three searches on the reciprocal seed (0,1,2,11,17,35) into one elliptic lift, with a two-disk height-free fallback.",
+    "why": "Testing one extra rational square enforces the common parameter more cheaply than comparing two lists of large elliptic points. The seed itself forces 13|q, so a certified disk calculation could go beyond the bounded lift without repeating the exhausted rank-zero census.",
+    "compute": "Use E:Y²=(X+24)(X+75)(X+200), P=(0,600). Sieve kP+T for 1≤k≤100000 and rational 2-torsion T at good primes, retaining poles and cases where 25−X is zero or square. Test 25−X=s² exactly, try both signs with −7<s<5, and put λ=(5−s)/(5(s+7)). For the height-free route use Y²=(49−s²)(100−s²)(225−s²). Since λ=q/a≡0 mod 13, only the disks of (5,±600) matter. If both elliptic quotient ranks are certified one, attempt bielliptic quadratic Chabauty there with certified local heights and zero counts.",
+    "progress_signal": "For λ=u/v>0 in lowest terms, verify all six seed terms v²+iuv, then count all 57 terms from each start a=v²−juv, 0≤j≤21, with q=uv. Only 13 actual roots win. An empty multiple search is bounded evidence; only a certified disk exclusion closes the seed."
+  },
+  {
+    "idea": "At N=70, join short four-hit blocks to non-isomorphic cyclically 4-isogenous partners.",
+    "why": "This targets a different benchmark jump and does not depend on U. Four disjoint groups of three gaps among 14 hits force a four-hit block of span at most 17. A 4-isogenous rank-one partner is not guaranteed, but when present its square degree turns the height comparison into a finite difference-of-squares calculation.",
+    "compute": "Index four-subsets of [0,69] by elliptic model and rational twist. From each block of span≤17, follow nondual rational 2-isogeny compositions and look up matching partners. For certified rank-one pairs, saturate generators, write φ(G_A)=kG_B modulo torsion, and certify |ĥ_A(P_A)−ĥ_B(P_B)|≤H using the two Möbius x-coordinates of the common parameter t. Factor the nonzero integer differences satisfying |(ku)²−(2v)²|≤4H/ĥ_B(G_B). For zero difference solve φ(P_A)=±2P_B+T at common t over rational torsion T.",
+    "progress_signal": "For each finite rational t and seed index j>t, reduce 1/(j−t)=c/d and count squares at q=cd, a=d²−jcd. Fourteen indexed roots beat 13 because 41²=1+24·70 lies just outside the window. A negative join excludes only its certified block unions."
+  }
+]
