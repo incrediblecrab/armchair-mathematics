@@ -60,7 +60,7 @@ The proof was found by GPT-6.2 Astra in run x011-r1 of the cross-field experimen
 | Certificates, even 10 ≤ n ≤ 98 | `CertQ.lean`, `CertSound.lean`, `CertTable.lean` | `smoothCert_of_certOK`, `ellipsoidBound_mid` |
 | The bound for 10 ≤ n ≤ 99 | `Final.lean` | `sharingBound_10_99`, `noSharedAdvantage_10_99` |
 
-**Audit.** The package has not been built as Lake modules yet (it is not wired into `lean/`; see the report). Its module files, concatenated in import order with each file in its own section, compiled as one file on GitHub Actions (the repository's Lean sandbox, Lean v4.36.0 with Mathlib v4.36.0, network off; run 47451161226 on December 4, 2026, 6 min 19 s including the 45 kernel certificate checks). Verbatim output of that file, whose last part is the list of `QuantumRACSharing/Audit.lean`:
+**Audit.** The package has not been built as Lake modules yet (it is not yet wired into the repository's `lean/` entry point or CI). Its module files, concatenated in import order with each file in its own section, compiled as one file on GitHub Actions (the repository's Lean sandbox, Lean v4.36.0 with Mathlib v4.36.0, network off; run 47451161226 on December 4, 2026, 6 min 19 s including the 45 kernel certificate checks). Verbatim output of that file, whose last part is the list of `QuantumRACSharing/Audit.lean`:
 
 ```
 QuantumRAC.noSharedAdvantage_of_sharingBound depends on: [propext, Classical.choice, Quot.sound]
