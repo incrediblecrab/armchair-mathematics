@@ -1,4 +1,4 @@
-# Two receivers cannot share a quantum advantage in the parallel (n, 2) random access code (arXiv:2611.12753): work in progress
+# Can two receivers share a quantum advantage in the parallel (n, 2) random access code? (arXiv:2611.12753): work in progress
 
 **A mathematical statement from a quantum information paper.** Satyaki Manna, Arindam Mitra and Sumit Mukherjee, *Sequential vs parallel Strategies for Sharing Quantum Advantage in Communication Tasks*, [arXiv:2611.12753v1](https://arxiv.org/abs/2611.12753v1) (quant-ph, November 9, 2026), Sections II-C and V-A (pages 3, 4, 9, 10 and 11).
 
@@ -8,7 +8,7 @@
 
 so min(S₁, S₂) ≤ S_C(n, 2): the two receivers cannot both beat the classical value. The bound is attained by sending the majority bit to both receivers.
 
-**Status.** Not finished. Lean proves the reduction of the quantum statement to a vector inequality, and the vector inequality for every even n from 10 to 98, hence the claim for every n from 10 to 99 (see [Lean](#lean) for the exact theorems and what is still missing). The cases n = 4 to 9 and n ≥ 100 are proved on paper (below) but not yet in Lean.
+**Status.** Not finished. Lean proves the reduction of the quantum statement to a vector inequality, and the vector inequality for every even n from 10 to 98, hence the claim for every n from 10 to 99 (see [Lean](#lean) for the exact theorems and what is still missing). The cases n = 4 to 9 and n ≥ 100 rest on the run record and the referee's check (below); they are not re-checked here and not yet in Lean.
 
 **In plain words.** Alice gets n random bits and sends one qubit. A channel turns that qubit into two qubits, one for each of two receivers. Each receiver is asked for one of the n bits, chosen at random, and must guess it. Classically, the best either receiver can do is S_C(n, 2), for example by Alice sending the majority bit. The paper shows that for n = 2 and n = 3 the two receivers cannot both do better than that, and leaves larger n open. The claim is that the same holds for every n ≥ 4: whatever the encoding, the channel and the measurements, the two success probabilities average at most S_C(n, 2).
 
@@ -49,7 +49,7 @@ The proof was found by GPT-6.2 Astra in run x011-r1 of the cross-field experimen
 
 `lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). It is **partial**: the formal statement is complete and faithful, and the layers below are proved, but `SharingBound` itself is not yet proved for n = 4 to 9 or n ≥ 100.
 
-**The formal statement** (`QuantumRACSharing/Statement.lean`). Qubit states are positive semidefinite 2×2 complex matrices of trace 1; a channel from one qubit to two is its Choi matrix J = Σ |a⟩⟨a′| ⊗ Λ(|a⟩⟨a′|), positive semidefinite with Tr_{B₁B₂} J = 𝟙 (Choi's theorem); Λ(ρ) = Σ ρ_{aa′} Λ(|a⟩⟨a′|); each receiver gets the partial trace and, for each query y, a two-outcome POVM; Sᵢ is Eq. (61). `SharingBound` says (S₁ + S₂)/2 ≤ S_C(n, 2) for every n ≥ 4 and every such strategy, and `NoSharedAdvantage` that the two cannot both exceed it. S_C(n, 2) is the closed form of Note (a); that it is the classical optimum is the paper's and is not formalized. `QuantumRACSharing/Sharp.lean` checks the conventions: the majority-and-copy strategy at n = 4 is admissible and both receivers score exactly 11/16.
+**The formal statement** (`QuantumRACSharing/Statement.lean`). Qubit states are positive semidefinite 2×2 complex matrices of trace 1; a channel from one qubit to two is its Choi matrix J = Σ |a⟩⟨a′| ⊗ Λ(|a⟩⟨a′|), positive semidefinite with Tr_{B₁B₂} J = 𝟙 (Choi's theorem); Λ(ρ) = Σ ρ_{aa′} Λ(|a⟩⟨a′|); each receiver gets the partial trace and, for each query y, a two-outcome POVM; Sᵢ is Eq. (61). `SharingBound` says (S₁ + S₂)/2 ≤ S_C(n, 2) for every n ≥ 4 and every such strategy, and `NoSharedAdvantage` that the two cannot both exceed it. S_C(n, 2) is the closed form of Note (a); that it is the classical optimum is the paper's and is not formalized. `QuantumRACSharing/Sharp.lean` checks the conventions: the majority-and-copy strategy at n = 4 is admissible and both receivers score exactly 11/16 (computational-basis data only), and the channel ρ ↦ ρ ⊗ |0⟩⟨0| is admissible and gives Bob₁ exactly ρ, not its transpose, for every ρ (`traceOutB2_append`).
 
 **Proved** (every theorem listed in `QuantumRACSharing/Audit.lean` depends only on `propext`, `Classical.choice` and `Quot.sound`):
 
@@ -60,7 +60,7 @@ The proof was found by GPT-6.2 Astra in run x011-r1 of the cross-field experimen
 | Certificates, even 10 ≤ n ≤ 98 | `CertQ.lean`, `CertSound.lean`, `CertTable.lean` | `smoothCert_of_certOK`, `ellipsoidBound_mid` |
 | The bound for 10 ≤ n ≤ 99 | `Final.lean` | `sharingBound_10_99`, `noSharedAdvantage_10_99` |
 
-**Audit.** The whole package, concatenated into one file, compiled on GitHub Actions (the repository's Lean sandbox, Lean v4.36.0 with Mathlib v4.36.0, network off; run 47449258703 on December 4, 2026, 6 min 33 s including the 45 kernel certificate checks). Verbatim output of `QuantumRACSharing/Audit.lean`:
+**Audit.** The package has not been built as Lake modules yet (it is not wired into `lean/`; see the report). Its module files, concatenated in import order with each file in its own section, compiled as one file on GitHub Actions (the repository's Lean sandbox, Lean v4.36.0 with Mathlib v4.36.0, network off; run 47451161226 on December 4, 2026, 6 min 19 s including the 45 kernel certificate checks). Verbatim output of that file, whose last part is the list of `QuantumRACSharing/Audit.lean`:
 
 ```
 QuantumRAC.noSharedAdvantage_of_sharingBound depends on: [propext, Classical.choice, Quot.sound]
@@ -86,6 +86,9 @@ QuantumRAC.smoothCert_of_certOK depends on: [propext, Classical.choice, Quot.sou
 QuantumRAC.ellipsoidBound_mid depends on: [propext, Classical.choice, Quot.sound]
 QuantumRAC.sharingBound_10_99 depends on: [propext, Classical.choice, Quot.sound]
 QuantumRAC.noSharedAdvantage_10_99 depends on: [propext, Classical.choice, Quot.sound]
+QuantumRAC.appendChoi_isChannel depends on: [propext, Classical.choice, Quot.sound]
+QuantumRAC.traceOutB2_append depends on: [propext, Classical.choice, Quot.sound]
+QuantumRAC.traceOutB1_append depends on: [propext, Classical.choice, Quot.sound]
 ```
 
 **Not yet proved in Lean:** `EllipsoidBound n` for n = 4, 6, 8 (the Cauchy–Schwarz certificates and the tie-shell estimate) and for even n ≥ 100 (the analytic bound). With them, `sharingBound_of_ellipsoidBound` gives `SharingBound`.

@@ -92,4 +92,36 @@ theorem sharp_four :
   rw [S₁_majority4, S₂_majority4]
   ring
 
+/-! ### A non-diagonal check: appending `|0⟩⟨0|`
+
+The channel `ρ ↦ ρ ⊗ |0⟩⟨0|` has Choi matrix `|Ω⟩⟨Ω|` with `|Ω⟩ = Σ_a |a⟩|a⟩|0⟩`. It is admissible,
+Bob₁ receives exactly `ρ` (not its transpose) for every qubit operator `ρ`, and Bob₂ receives
+`Tr ρ · |0⟩⟨0|`. -/
+
+/-- `⟨Ω|` as a row: `Ω (a, (b, c)) = [b = a ∧ c = 0]`. -/
+def omegaRow : Matrix (Fin 1) (Fin 2 × (Fin 2 × Fin 2)) ℂ :=
+  fun _ p => if p.2.1 = p.1 ∧ p.2.2 = 0 then 1 else 0
+
+/-- The Choi matrix of `ρ ↦ ρ ⊗ |0⟩⟨0|`. -/
+def appendChoi : Op3 := omegaRowᴴ * omegaRow
+
+lemma appendChoi_isChannel : IsChannel appendChoi := by
+  refine ⟨Matrix.posSemidef_conjTranspose_mul_self omegaRow, ?_⟩
+  intro a a'
+  simp only [Fintype.sum_prod_type, Fin.sum_univ_two]
+  fin_cases a <;> fin_cases a' <;>
+    simp [appendChoi, omegaRow, Matrix.mul_apply, Matrix.conjTranspose_apply]
+
+theorem traceOutB2_append (ρ : Op) : traceOutB2 (channel appendChoi ρ) = ρ := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [traceOutB2, channel, appendChoi, omegaRow, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, Fin.sum_univ_two]
+
+theorem traceOutB1_append (ρ : Op) : traceOutB1 (channel appendChoi ρ) = ρ.trace • proj 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [traceOutB1, channel, appendChoi, omegaRow, Matrix.mul_apply,
+      Matrix.conjTranspose_apply, Fin.sum_univ_two, Matrix.trace, proj]
+
 end QuantumRAC

@@ -46,3 +46,6 @@ end AxiomAudit
 #assert_standard_axioms QuantumRAC.ellipsoidBound_mid
 #assert_standard_axioms QuantumRAC.sharingBound_10_99
 #assert_standard_axioms QuantumRAC.noSharedAdvantage_10_99
+#assert_standard_axioms QuantumRAC.appendChoi_isChannel
+#assert_standard_axioms QuantumRAC.traceOutB2_append
+#assert_standard_axioms QuantumRAC.traceOutB1_append
