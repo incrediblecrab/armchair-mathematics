@@ -9,6 +9,10 @@ on:
       code:
         description: "One Lean file, gzip-compressed then base64-encoded"
         required: true
+      prebuild:
+        description: "Optional Lake targets of this ref to build before the file is compiled, separated by spaces (for a file that imports a problem's modules)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -45,6 +49,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.elan/bin:$PATH"
           cd lean && lake exe cache get > /dev/null
+      - name: Build the requested Lake targets, if any
+        if: ${{ inputs.prebuild != '' }}
+        env:
+          PREBUILD: ${{ inputs.prebuild }}
+        run: |
+          set -o pipefail
+          [[ "$PREBUILD" =~ ^[A-Za-z0-9_./\ -]+$ ]] || { echo "bad prebuild list"; exit 1; }
+          cd lean
+          # shellcheck disable=SC2086  # the list is split into targets on purpose
+          lake build $PREBUILD 2>&1 | tail -n 40
       - name: Compile the submitted file with networking switched off, 30-minute limit
         env:
           CODE: ${{ inputs.code }}
