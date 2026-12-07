@@ -27,7 +27,7 @@ jobs:
       - name: Build and audit the memory-heavy kernel computations one package at a time, after the others
         working-directory: lean
         run: |
-          for t in chen_cluster/ChenCluster normal_hirsch/NormalHirsch; do lake build "$t"; done
+          for t in chen_cluster/ChenCluster normal_hirsch/NormalHirsch quantum_rac_sharing/QuantumRACSharing; do lake build "$t"; done
       - name: The Caiolo–Ferroni–Hoster disproof uses only the three standard axioms
         working-directory: lean
         run: |
