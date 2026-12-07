@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "On an exposed moment face, an exact counterexample needs only a dictionary LP on two sides, not a dual certificate on the whole polygon. An ordering argument also removes the cross-cable variables from the search for an off-dictionary design.",
+  "hypothesis": {
+    "idea": "Test quadrilaterals formed by two rational segments on the rays x₁(s)=O+s(1,1) and x₂(t)=O+t(1,3), with O=(−1,−2), s,t>0, and 0 inside the hull. The slack product (v−u+1)(3u+1−v) gives 3A+B≤1, with equality exactly when all mass lies on the two rails. Search for the largest or smallest feasible A on that face, rather than merely testing whether the dictionary reaches the face.",
+    "why": "Write d₁=(1,1), d₂=(1,3) and Λxᵢ(z)=fᵢ(z)dᵢ−gᵢ(z)dⱼ for j≠i. For prescribed rail masses, balance fixes the marginals of πₛₜ=stJₛₜ to p₁(s)s g₁(s) and p₂(t)t g₂(t). Couple these marginals in increasing order. This simultaneously minimizes Σπₛₜ/t on every upper s-tail and Σπₛₜ/s on every upper t-tail. Thus if any cross-cables work, this coupling works: the remaining tangential loads have zero total and nonnegative upper-tail sums on each rail, exactly the condition for routing them through consecutive sites.",
+    "compute": "Vary rational segment endpoints and ρ. Compare the exact dictionary interval of A at 3A+B=1 with the interval after adding ordered rational rail sites; refine where a tangential tail constraint is tight. For a strict extension, recover cross-cables as πₛₜ/(st) and consecutive cables as tail load divided by site spacing. Certify the dictionary endpoint using every on-rail site from Definition 8.1, including roots from all four vertices. For a positive escaping pair (a,b), scale v by √(a/b): any dictionary design attaining min(A,B)≥a would have to realize exactly (a,b) before scaling, by 3A+B≤1. This makes the rail-face exclusion an exact certificate for the full conjecture."
+  }
+}

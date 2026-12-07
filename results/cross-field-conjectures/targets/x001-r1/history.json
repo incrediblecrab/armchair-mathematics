@@ -61,5 +61,40 @@
   "reason": "The split-clique tests used fixed coefficients. A weighted, signed version lets an LP choose the coefficients while retaining an exact classical bound, even with dozens of auxiliary settings. It can test finite tilts directly rather than extrapolating from rank-one curvature.",
   "confirmed": false,
   "sandbox_runs": 71
+ },
+ {
+  "epoch": 10,
+  "action": "deepen",
+  "reason": "Test whether several exactly saturated CHSH blocks admit one common sign distribution. Each block alone is local; the untested constraint is whether the same assignments reproduce the correlations between differently rotated blocks. Exact saturation removes all off-face assignments before the search.",
+  "confirmed": false,
+  "sandbox_runs": 87
+ },
+ {
+  "epoch": 11,
+  "action": "deepen",
+  "reason": "Epoch 8 fixed the pinned slopes before optimizing the Bell matrix. At quadratic order those slopes can instead be optimized exactly, leaving two independent searches over free settings. This tests whether any slopes beat CHSH on a given equality face, rather than whether a sampled list does.",
+  "confirmed": false,
+  "sandbox_runs": 91
+ },
+ {
+  "epoch": 12,
+  "action": "deepen",
+  "reason": "The threshold proof gives a way to locate exact quadratic ties rather than sample them. At a tie, every threshold cut realized on an open cell must be tight. Swapping the order of two projected points then constrains the pinned block P. This targets the first unresolved higher-order term.",
+  "confirmed": false,
+  "sandbox_runs": 92
+ },
+ {
+  "epoch": 13,
+  "action": "deepen",
+  "reason": "Split both settings of a single CHSH block into three copies. There is an explicit 6\u00d76 seed with classical bound 1 that cannot be decomposed by jointly choosing one copy of each setting. This bypasses the CHSH-mixture obstruction from epoch 12 without relying on a higher-order expansion.",
+  "confirmed": false,
+  "sandbox_runs": 104
+ },
+ {
+  "epoch": 14,
+  "action": "deepen",
+  "reason": "The ternary split-CHSH search is down to three nonjoint matrices. Each attains equality when the copies coincide, so sampling more directions cannot establish a uniform gap. Those exact equality cases can instead shrink a semidefinite certificate search.",
+  "confirmed": false,
+  "sandbox_runs": 113
  }
 ]

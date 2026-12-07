@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "Test a four-cycle with three polygon vertices and one strictly interior site. It has no leaves, so the leaf equation does not locate the missing site. Rather than hope a grid hits the critical rate, compute that rate exactly from the four sites.",
+  "hypothesis": {
+    "idea": "An asymmetric triangle may admit an interior four-cycle whose moments no dictionary design dominates. Start with vertices (1,1), (−a,b), (c,−d), with positive rational parameters and ad>bc, and take a rational interior point x. Test all three ways to omit two disjoint edges from the complete graph.",
+    "why": "For four sites with positive centered, uncorrelated masses, the kernel in the log describes every reversible generator with the prescribed coordinate eigenvectors: only the eigenvalue q on the one-dimensional orthogonal complement is free. The coefficients of q on an outer–outer edge and the disjoint outer–interior edge have opposite signs, because the affine dependence puts x on one side and all three vertices on the other. Setting both conductances to zero can therefore pinpoint the maximum feasible rate for that law. This targets a feasibility boundary directly rather than sampling near it.",
+    "compute": "Solve Σp=1 and Eu=Ev=Euv=0 over the rationals; retain unique positive solutions and compute A,B. Put q=1+s, ρ=1+t. For each omitted pair ij,kl solve the two linear equations 1+s(1+u_i u_j/A+v_i v_j/B)−t v_i v_j/B=0, one per edge. Keep nonsingular solutions with t>0 and all four remaining conductances positive. At that exact rate build the full dictionary and test whether its LP can attain A′≥A and B′≥B simultaneously. For any infeasible case, return the rational cycle and an exact separating dictionary dual; scaling v by √(A/B) then gives the required strict capacity gap. A positive cycle alone is not a counterexample."
+  }
+}
