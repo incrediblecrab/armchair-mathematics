@@ -1,0 +1,9 @@
+{
+  "action": "deepen",
+  "reason": "At order 24 and Δ=7, the remaining dominating bicliques have orders 5–9. Their guard-pair witnesses must coexist in one outside component. An induced-path constraint makes those witnesses compete for the same limited degree budget.",
+  "hypothesis": {
+    "idea": "Test whether one component U outside a minimum dominating biclique D=A join B can contain enough induced C4, C5 or C6 witnesses. For each such cycle H in U, let A0(H) and B0(H) be the anchors on each shore with no neighbor on H. The rectangles A0(H) × B0(H) must cover A × B: the guards can switch to any cross-pair without letting the robber leave U. If a pair is uncovered, parking it leaves only chordal components in U outside its closed neighborhoods, and the third cop wins.",
+    "why": "Each witness forces edges beyond those needed for domination. Suppose H misses anchors on both shores and an anchor z touches H but its neighbors do not cover every cycle edge. Then H has three consecutive vertices u,v,w of which z sees only u. For any same-shore misser a and opposite-shore misser b, a-b-z-u-v-w is an induced P6 unless az is present. Thus each anchor touching H must either see a vertex cover of H or be adjacent to every same-shore misser. The former consumes outside incidences; the latter consumes intra-shore edges.",
+    "compute": "Enumerate the remaining shore sizes at cap 7. When a cross-pair is uncovered, branch on an induced 4-, 5- or 6-cycle missing that pair in the same U, allowing cycles to overlap. Share forced edges across witnesses and prune when twice the number of intra-shore edges plus the sum of (deg_D(x)-1) over outsiders exceeds 8|D|-2|A||B|-24. Include distinct private outsiders for the minimum root. For any completion, exhaust induced paths and solve the unrestricted three-cop game; report a counterexample only with adjacency data and a placement-covering evasion relation."
+  }
+}
