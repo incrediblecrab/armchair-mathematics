@@ -1,7 +1,7 @@
 name = "learner_mistake_mean"
 defaultTargets = ["LearnerMistakeMean"]
 
-# Lean refutation of Daga and Ramu (arXiv:2611.28727v1), Section 11.1, problem (4), at m = 24: no learner for Int_24 makes at most Ldim(Int_24) mistakes against every adversary and averages no more mistakes than the natural learner on a uniformly random target in uniformly random order. LearnerMistakeMean/Audit.lean fails the build on sorryAx or any axiom other than propext, Classical.choice and Quot.sound. Same pin as the rest of the repository: Lean and Mathlib v4.36.0 (Mathlib fc4f59e577fe).
+# Lean refutation of Daga and Ramu (arXiv:2611.28727v1), Section 11.1, problem (4), at m = 24: no learner for Int_24 makes at most Ldim(Int_24) mistakes against every adversary and averages no more mistakes than the natural learner on a uniformly random target in uniformly random order. Two randomised variants posed here, not in the paper (Section 9's |p - y| model): LearnerMistakeMean/Randomised.lean (the Ldim bound held only in expectation, positive at m = 24) and LearnerMistakeMean/RandomisedRL.lean (an RL-optimal learner, refuted at m = 3). LearnerMistakeMean/Audit.lean fails the build on sorryAx or any axiom other than propext, Classical.choice and Quot.sound. Same pin as the rest of the repository: Lean and Mathlib v4.36.0 (Mathlib fc4f59e577fe).
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
