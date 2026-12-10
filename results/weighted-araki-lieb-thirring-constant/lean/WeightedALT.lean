@@ -1,5 +1,6 @@
 import WeightedALT.Main
 import WeightedALT.Sharp
+import WeightedALT.Subadditivity
 import WeightedALT.Audit
 
 /-!
@@ -15,6 +16,11 @@ with `B^{1/2}` Mathlib's `CFC.sqrt B`; both traces are nonnegative reals (`trace
 `trace_right_nonneg`), and `(a + b)²/(4ab) = 1/(1 − δ²) = G²` with `δ = (a − b)/(a + b)`
 (`kantorovich_eq`). `WeightedALT/Sharp.lean` proves that no smaller constant works, on `M₂(ℂ)`
 with a density fixed in advance (`sharp`). The supremum V_n of the paper is not defined here.
+
+`WeightedALT/Subadditivity.lean` is a second, smaller result from the same paper (item 12 at
+p = 1/2): Re Tr(ρ (A + B)^{1/2}) ≤ ((κ + 1)/(2√κ)) · (Re Tr(ρ A^{1/2}) + Re Tr(ρ B^{1/2})) with
+κ = a/b (`Subadditivity.subadd_sqrt`), so the paper's constant c_{1/2}^T(ρ) is at most the
+Kantorovich constant (`Subadditivity.cT_le`).
 
 `WeightedALT/Audit.lean` fails the build if a listed theorem depends on `sorryAx` or on an
 axiom other than `propext`, `Classical.choice` and `Quot.sound`.
