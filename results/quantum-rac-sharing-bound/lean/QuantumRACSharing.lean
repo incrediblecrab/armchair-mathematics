@@ -10,6 +10,9 @@ import QuantumRACSharing.CertQ
 import QuantumRACSharing.CertSound
 import QuantumRACSharing.CertTable
 import QuantumRACSharing.Final
+import QuantumRACSharing.Small
+import QuantumRACSharing.Large
+import QuantumRACSharing.Main
 import QuantumRACSharing.Audit
 
 /-!
@@ -30,7 +33,9 @@ is admissible and both receivers score exactly `11/16`.
 * `CertQ`, `CertSound`, `CertTable`: exact rational endpoint certificates, their soundness, and
   `EllipsoidBound n` for even `10 ≤ n ≤ 98`.
 * `Final`: `sharingBound_10_99`, the bound for every `10 ≤ n ≤ 99`.
+* `Small`: `ellipsoidBound_8` (smoothing cells below `ℓ = 7`, tangent bounds on the tie shell).
+* `Large`: `ellipsoidBound_large`, every even `n ≥ 100` (the analytic smoothing bound).
+* `Main`: `sharingBound_ge8`, the bound for every `n ≥ 8`.
 
-Not yet proved: `EllipsoidBound n` for `n = 4, 6, 8` and for even `n ≥ 100`, hence `SharingBound`
-itself; the folder README lists what remains.
+Not yet proved: `EllipsoidBound n` for `n = 4, 6`, hence `SharingBound` for `n = 4, 5, 6, 7`.
 -/

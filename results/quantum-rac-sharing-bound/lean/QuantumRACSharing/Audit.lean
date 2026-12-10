@@ -1,5 +1,6 @@
 import QuantumRACSharing.Sharp
 import QuantumRACSharing.Final
+import QuantumRACSharing.Main
 
 /-!
 # Axiom audit
@@ -49,3 +50,12 @@ end AxiomAudit
 #assert_standard_axioms QuantumRAC.appendChoi_isChannel
 #assert_standard_axioms QuantumRAC.traceOutB2_append
 #assert_standard_axioms QuantumRAC.traceOutB1_append
+#assert_standard_axioms QuantumRAC.ellipsoidBound_8
+#assert_standard_axioms QuantumRAC.ellipsoidBound_large
+#assert_standard_axioms QuantumRAC.ellipsoidBound_ge8
+#assert_standard_axioms QuantumRAC.sharingBound_ge8
+
+#print axioms QuantumRAC.ellipsoidBound_8
+#print axioms QuantumRAC.ellipsoidBound_large
+#print axioms QuantumRAC.ellipsoidBound_ge8
+#print axioms QuantumRAC.sharingBound_ge8
