@@ -15,7 +15,7 @@ So V_n ≤ G² − 1 for item 7. With the paper's Proposition 5.53, which proves
 
 The source has both ingredients in some form: its Lemma 3.3 (page 9) is "For every projection p on H, pTp ≤ cosh² OLC(T) T", followed on page 10 by "For matrices it is also the case A = p of Bourin's inequality AZA ≤ ((a+b)²/(4ab))Z for 0 ≤ A ≤ 1 and Z > 0 with extremal eigenvalues a, b [29, Cor. 1.5]", and its Remark 5.26 (page 25) notes that the rank-one case of a different inequality, its (6), follows in M_n(ℂ) "from the Cauchy–Schwarz inequality ⟨Xy, y⟩² ≤ ⟨ρXy, Xy⟩⟨ρ⁻¹y, y⟩ and the Kantorovich inequality". It does not combine them for item 7, for which it proves only G² − 1 ≤ V_n ≤ κ − 1 and conjectures G² − 1. The two steps above are not a substitution into a stated theorem (the lift to the Hilbert–Schmidt space and the choice of X and Y are needed), so we label the result partly known rather than known. Our own proof, below, is a different short route (a commutator identity, a quadratic form in the weight, and the Kantorovich constant); no new technique is claimed. We found no record that states the inequality or closes the clause (see [Prior work](#prior-work-checked-december-10-2026)); no search proves novelty.
 
-**Lean-validated.** The package compiles on GitHub Actions with only the three standard axioms, as one file in the repository's Lean sandbox (run 48652432729; see [Lean](#lean)). The package's own Lake build in `lean.yml` will run on this branch.
+**Lean-validated.** The package compiles on GitHub Actions with only the three standard axioms, as one file in the repository's Lean sandbox (run 48656038243; see [Lean](#lean)). The package's own Lake build in `lean.yml` will run on this branch. The folder also holds a [second, smaller result](#a-second-smaller-result-from-the-same-paper-item-12-at-p--½) from the same paper, on item 12.
 
 **In plain words.** A positive functional φ on matrices is a trace exactly when it satisfies certain inequalities; item 7 is the Araki–Lieb–Thirring inequality φ((B^{1/2}AB^{1/2})²) ≤ φ(BA²B). For φ = Tr(ρ ·) with a density ρ that is not a multiple of the identity, the inequality can fail, and the paper asks by how much: what is the best constant c with φ((B^{1/2}AB^{1/2})²) ≤ c · φ(BA²B), as a function of how far ρ is from the identity. The paper shows that c is at least G² = (a + b)²/(4ab), the square of the Kantorovich constant of ρ, and at most the condition number a/b, and conjectures G². This folder proves that G² is enough, so the conjecture holds for item 7. The argument is short and close to known inequalities, which is why the folder is labelled partly known.
 
@@ -58,6 +58,30 @@ Read with inverses, the same argument is: Tr(X²) ≤ Tr(YX) (step 1), Tr(YX)² 
 
 **Sharpness (the paper's).** The proof of Proposition 5.53 takes, in the eigenbasis f₁, f₂ of ρ in M₂, B = ηf₁f₁* + f₂f₂* and A = uu* with u = f₁ + sηf₂, and lets η → 0. Lean checks an equivalent family: ρ = [[p, q], [q, p]] with p = (a + b)/2 and q = (a − b)/2, C = diag(t, 1) and A = uuᵀ with u = (p, −qt²). On it Tr(ρ(CAC)²) = t⁴p(p² + q²t²)(p² − 2q²t + q²t²) and Tr(ρC²A·AC²) = t⁴p(p² + q²t⁴)(p² − q²), whose quotient tends to p²/(p² − q²) = G² as t → 0.
 
+## A second, smaller result from the same paper: item 12 at p = ½
+
+**Result.** For every n, every positive definite ρ in M_n(ℂ) with κ = λ_max(ρ)/λ_min(ρ), and all positive semidefinite A, B, we prove in Lean 4 with Mathlib that
+
+Tr(ρ(A + B)^{1/2}) ≤ ((κ + 1)/(2√κ)) · (Tr ρA^{1/2} + Tr ρB^{1/2}).
+
+On matrix algebras at p = ½ this lowers the upper bound (1 + κ)/2 of Theorem 5.40(c) in arXiv:2610.34388v1 to the Kantorovich constant, a bound the paper does not state. It follows from the paper's Theorem 5.1 (Bourin's inequality) by the argument the paper uses for Theorem 5.4, so the method is not new. The conjecture c_{1/2}^T = t_{1/2}(κ) of Section 11.2(4) remains open: numerically the two bounds agree to order δ² but differ for every κ > 1 that was evaluated, and other p and other finite von Neumann algebras are not formalised.
+
+**The statement in the paper.**
+
+- Page 10, Table 3, item 12: "φ((A + B)^{1/2}) ≤ φ(A^{1/2}) + φ(B^{1/2})", variables A, B, normalisation R, source "[80, Cor. 1]"; page 11: "Item 12 is the case f(t) = t^{1/2} of Tikhonov's characterisation by φ(f(A + B)) ≤ φ(f(A)) + φ(f(B)) for concave f with f(0) = 0 [80, Corollary 1]".
+- Page 30, Section 5.10: "For 0 < p < 1 let c_p^T(ρ) = sup_{A,B∈M₊} φ((A + B)^p)/(φ(A^p) + φ(B^p)), and t_p(κ) = max_{0≤x≤1} 2^{p−1}(κx^p + (1 − x)^p)/(κx + 1 − x)." Theorem 5.40 (Items 12 and 34), (c): "t_p(κ_Z) ≤ c_p^T(ρ) ≤ (1 + κ_Z)/2, and t_p(κ) > 1 for κ > 1."
+- Page 31, Remark 5.41: the upper bound (1 + κ_Z)/2 in (c) holds for every operator monotone f with f(0) = 0 in place of t^p. "Items 12 and 13. Item 12 is Theorem 5.40 with p = ½: t_{1/2}(κ_Z) ≤ c ≤ (1 + κ_Z)/2. … this supports the conjecture c_p^T = t_p(κ_Z) for p = ½." The table on page 5 lists items 12 and 34 as "in [t_p(κ_Z), (1 + κ_Z)/2] (Thm. 5.40)".
+- Pages 58 and 59, Section 11.2, problem (4): "Subadditivity. Is c_p^T = t_p(κ_Z)? Numerically (not used in the proofs) no configuration exceeding t_p(κ_Z) was found in M₂(ℂ), M₃(ℂ) or M₂(ℂ) ⊕ M₂(ℂ) for p ∈ {0.1, 0.25, 0.5, 0.75}."
+- Page 16, Theorem 5.1 (Item 1): sup |φ(X)|/φ(|X|) = G_Z, and "In M_n(ℂ) the supremum is G(ρ) = cosh OLC(ρ) = sec ψ(ρ) and is attained; for M_n(ℂ) cf. Bourin [29, Cor. 1.4, Rem. 1.9]". Page 18, Theorem 5.4 bounds φ(|A + B|) by writing |A + B| = U*A + U*B and applying Theorem 5.1 to each term.
+
+So on M_n(ℂ), where κ_Z = κ, the paper proves t_{1/2}(κ) ≤ c_{1/2}^T(ρ) ≤ (1 + κ)/2, and this section proves c_{1/2}^T(ρ) ≤ (κ + 1)/(2√κ) = G(ρ), which is smaller for every κ > 1 (`kantorovich_le`).
+
+**The proof.** Write S = A^{1/2}, T = B^{1/2}, X = (A + B)^{1/2}, so X² = S² + T², and m ≤ M for the extreme eigenvalues of ρ. Fix ε > 0, let L = S + T + ε (positive definite) and N = L⁻¹. Then Tr(SNS) ≤ Tr S, because S − SNS = SNT′NS + T′NSNT′ with T′ = T + ε; likewise Tr(TNT) ≤ Tr T. Completing a square, 0 ≤ Tr((ρ − √(mM) XN) L (ρ − √(mM) NX)) = Tr(ρLρ) − 2√(mM) Tr(ρX) + mM Tr(NX²), and Tr(NX²) = Tr(SNS) + Tr(TNT). The Kantorovich step (ρ − m)(M − ρ) ≥ 0 gives Tr(ρSρ) ≤ (m + M) Tr(ρS) − mM Tr S, and the same for T. Together, 2√(mM) Tr(ρX) ≤ (m + M)(Tr ρS + Tr ρT) + ε Tr(ρ²); let ε → 0. The shorter route through the paper's own tools: with contractions C₁, C₂ such that X = C₁*S + C₂*T, Theorem 5.1 gives φ(X) ≤ G(φ(|C₁*S|) + φ(|C₂*T|)) ≤ G(φ(S) + φ(T)), as in the proof of Theorem 5.4.
+
+**Lean** (`WeightedALT/Subadditivity.lean`, namespace `WeightedALT.Subadditivity`). `subadd_sqrt` is the inequality with Mathlib's `CFC.sqrt` and a, b the greatest and least eigenvalue of ρ, κ = a/b, written (a/b + 1)/(2√(a/b)); `subadd_of_sq` is the same with the three square roots given as any positive semidefinite S, T, X with S² = A, T² = B, X² = A + B. `cT ρ` is the paper's c_{1/2}^T(ρ), defined as the supremum of `quotients ρ`, the quotients over positive semidefinite A, B with nonzero denominator; `cT_le` is c_{1/2}^T(ρ) ≤ (κ + 1)/(2√κ), and `bddAbove_quotients`, `one_le_cT` and `cT_bounds` show that this supremum is a genuine one, with 1 ≤ cT ρ ≤ (κ + 1)/(2√κ) for every positive definite ρ. `constant_one_fails` proves that with constant 1 the inequality fails at ρ = diag(9, 1) (Tr(ρX) = 160 > 116 = Tr(ρS) + Tr(ρT)), which is the paper's lower-bound configuration, and `one_lt_cT` turns any such configuration into 1 < cT ρ. `kantorovich_le` is (κ + 1)/(2√κ) ≤ (1 + κ)/2 for κ ≥ 1, `spectrum_eq_range` identifies the eigenvalue range with `spectrum ℝ ρ`, and `trace_mul_im_eq_zero` shows that the traces compared are real. The audit lines are in [Lean](#lean).
+
+**Prior work.** The paper states only (1 + κ_Z)/2 for this constant (Theorem 5.40(c), Remark 5.41, pages 31, 58 and 59). A pattern search of December 10, 2026 through Bourin's papers (arXiv:math/0511734, arXiv:math/0601543) and the subadditivity literature around them found no statement of this bound. The nearest item, the inequality |A₁ + ⋯ + A_m| ≤ ((ω + 1)/(2√ω))(|A₁| + ⋯ + |A_m|) for invertible summands of condition number at most ω, quoted from Lee and from Zhang in the Bourin–Zhang survey [arXiv:2610.30538](https://arxiv.org/abs/2610.30538), has the same constant but no weight ρ and no square root of a sum. Tikhonov's paper [80] (Positivity 9 (2005)), the source of item 12, was not opened. No search proves novelty.
+
 ## Lean
 
 `lean/` is a Lake project on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). **It is full** for the upper bound, stated as in the paper, and it proves the sharpness of the constant on M₂ with a fixed density. It does not define the supremum V_n, and it does not pass the lower bound from M₂ to M_n.
@@ -97,10 +121,15 @@ theorem weighted_ALT {ρ A B : Matrix n n ℂ} (hρ : ρ.PosDef) (hA : A.PosSemi
 | | `ρ0_eig_top`, `ρ0_eig_bot` | ρ0(p, q) = [[p, q], [q, p]] has eigenvectors (1, 1) for p + q and (1, −1) for p − q, so ρ0((a + b)/2, (a − b)/2) has eigenvalues a and b |
 | | `sharp_pq` | the same as `sharp` for ρ0(p, q) and every c with c(p² − q²) < p² |
 | | `sharp_loewner` | the same with ρ constrained only by b ≤ ρ ≤ a (the hypotheses of `core`), ρ depending on c |
+| `Subadditivity.lean` | `subadd_sqrt`, `subadd_of_sq`, `cT_le` | item 12 at p = ½: Tr(ρ(A + B)^{1/2}) ≤ ((κ + 1)/(2√κ))(Tr ρA^{1/2} + Tr ρB^{1/2}), and c_{1/2}^T(ρ) ≤ (κ + 1)/(2√κ) (see the section on item 12) |
+| | `core` | the same for Hermitian ρ with (ρ − m)(M − ρ) ≥ 0, positive semidefinite S, T and Hermitian X with X² = S² + T² |
+| | `quotient_le`, `bddAbove_quotients`, `one_le_cT`, `cT_bounds`, `mem_quotients_of_sq`, `one_lt_cT` | the supremum c_{1/2}^T(ρ) is a genuine supremum, 1 ≤ c_{1/2}^T(ρ) ≤ (κ + 1)/(2√κ) |
+| | `constant_one_fails` | the constant 1 fails at ρ = diag(9, 1) |
+| | `kantorovich_le`, `const_symm`, `spectrum_eq_range`, `trace_mul_im_eq_zero` | (κ + 1)/(2√κ) ≤ (1 + κ)/2; the constant is unchanged under κ ↦ 1/κ; the eigenvalue range is the real spectrum; the traces are real |
 
 `sharp` is stated with C, not B; with B = C², `sqrt_eq_of_sq` gives B^{1/2} = C, so it says that `weighted_ALT` fails on M₂ for every constant below G². The eigenvalues of the density are given by the two eigenvector equations; Lean does not state `IsGreatest` and `IsLeast` for them.
 
-**Audit.** `WeightedALT/Audit.lean` fails the build on `sorryAx` or on any axiom other than the standard three. No proof uses `native_decide`. Its output on GitHub Actions (December 10, 2026), compiling the three modules `Main`, `Sharp` and `Audit` concatenated in import order as one file, each in its own section, in the repository's Lean sandbox (Lean and Mathlib v4.36.0, run 48652432729, exit 0):
+**Audit.** `WeightedALT/Audit.lean` fails the build on `sorryAx` or on any axiom other than the standard three. No proof uses `native_decide`. Its output on GitHub Actions (December 10, 2026), compiling the four modules `Main`, `Sharp`, `Subadditivity` and `Audit` concatenated in import order as one file, each in its own section, in the repository's Lean sandbox (Lean and Mathlib v4.36.0, run 48656038243, exit 0):
 
 ```
 WeightedALT.commutator_step depends on: [propext, Classical.choice, Quot.sound]
@@ -124,12 +153,31 @@ WeightedALT.ρ0_eig_top depends on: [propext, Classical.choice, Quot.sound]
 WeightedALT.ρ0_eig_bot depends on: [propext, Classical.choice, Quot.sound]
 WeightedALT.sharp_pq depends on: [propext, Classical.choice, Quot.sound]
 WeightedALT.sharp depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.core depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.subadd_of_sq depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.subadd_sqrt depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.quotient_le depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.bddAbove_quotients depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.cT_le depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.one_le_cT depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.trace_mul_im_eq_zero depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.constant_one_fails depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.spectrum_eq_range depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.exists_extremes depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.cT_bounds depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.mem_quotients_of_sq depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.one_lt_cT depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.kantorovich_le depends on: [propext, Classical.choice, Quot.sound]
+WeightedALT.Subadditivity.const_symm depends on: [propext, Classical.choice, Quot.sound]
 [exit 0]
 ```
 
 The package's own Lake build in `lean.yml` will run on this branch; until it has passed, the single-file check above is the Lean record.
 
-**Planted defect.** The same file with the constant of `core` lowered from (a + b)² to (a + b)² − (a − b)²/1000, in its statement and in its step `key`, was compiled in the same sandbox and failed, as it should (run 48652439703, exit 1). Lean rejects the step `key` of `core` ("linarith failed to find a contradiction") and, incidentally, the last step of `weighted_ALT_of_sq`, and the audit then reports `sorryAx` for `core`, `weighted_ALT_of_sq`, `weighted_ALT`, `violation_le` and `weighted_ALT_spectrum`; the other sixteen audited theorems keep the three standard axioms. A failing proof shows only that the proof depends on the change; the altered statement is false for a > b by `sharp_loewner`.
+**Planted defects.** Two altered copies were compiled in the same sandbox, and both failed, as they should. A failing proof shows only that the proof depends on the change; that each altered statement is false comes from the reason given.
+
+- **Item 7.** The file of the first three modules (`Main`, `Sharp`, `Audit`, before `Subadditivity` was added; unaltered, it passed in run 48652432729 with the same first 21 audit lines as above) with the constant of `core` lowered from (a + b)² to (a + b)² − (a − b)²/1000, in its statement and in its step `key`, was compiled in the same sandbox and failed, as it should (run 48652439703, exit 1). Lean rejects the step `key` of `core` ("linarith failed to find a contradiction") and, incidentally, the last step of `weighted_ALT_of_sq`, and the audit then reports `sorryAx` for `core`, `weighted_ALT_of_sq`, `weighted_ALT`, `violation_le` and `weighted_ALT_spectrum`; the other sixteen audited theorems keep the three standard axioms. The altered statement is false for a > b by `sharp_loewner`.
+- **Item 12.** The four-module file with the constant of `Subadditivity.core` halved, from (m + M)/(2√(mM)) to (m + M)/(4√(mM)), in its statement and in its last step, failed (run 48656043317, exit 1). Lean rejects the last step of `Subadditivity.core` ("linarith failed to find a contradiction") and, incidentally, `subadd_of_sq` (a type mismatch with the altered constant), and the audit reports `sorryAx` for `core`, `subadd_of_sq`, `subadd_sqrt`, `quotient_le`, `bddAbove_quotients`, `cT_le`, `one_le_cT`, `cT_bounds` and `one_lt_cT` in `Subadditivity`; the 28 other audited theorems keep the three standard axioms. The altered statement is false: m = M = 1, ρ = S = X = 1 and T = 0 give n ≤ n/2.
 
 ## Numerical checks
 
@@ -156,4 +204,4 @@ No record was found that states Tr(ρ(B^{1/2}AB^{1/2})²) ≤ ((a + b)²/(4ab)) 
 
 ## Credit
 
-The question, the lower bound and the family that approaches it are due to Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov. The two inequalities from which the result follows quickly are Jean-Christophe Bourin's Corollary 1.6 and the classical inequality he quotes. The proof and its Lean formalisation were written by Claude Fable 5.2 (Anthropic). An independent referee, Claude Fable 5.2 (Anthropic), reviewed the formal statement against the rendered pages, rechecked the result numerically, and wrote the fixed-density sharpness theorem (`sharp`, `sharp_pq`, `ρ0_eig_top`, `ρ0_eig_bot`) and the restatements `weighted_ALT_spectrum`, `sqrt_eq_of_sq`, `extremes_exist` and `sides_real`. The prior-work search, which found the route through Bourin, was made by Claude Fable 5.2 (Anthropic). The folder was assembled with Claude Opus 5.5 (Anthropic). Not refereed.
+The question, the lower bound and the family that approaches it are due to Sami Abdullah Abed, Irina Nikolaeva and Andrej Novikov. The two inequalities from which the result follows quickly are Jean-Christophe Bourin's Corollary 1.6 and the classical inequality he quotes. The proof and its Lean formalisation were written by Claude Fable 5.2 (Anthropic). An independent referee, Claude Fable 5.2 (Anthropic), reviewed the formal statement against the rendered pages, rechecked the result numerically, and wrote the fixed-density sharpness theorem (`sharp`, `sharp_pq`, `ρ0_eig_top`, `ρ0_eig_bot`) and the restatements `weighted_ALT_spectrum`, `sqrt_eq_of_sq`, `extremes_exist` and `sides_real`. The prior-work search, which found the route through Bourin, was made by Claude Fable 5.2 (Anthropic). For the second result (item 12), the proof and its Lean formalisation were written by Claude Fable 5.2 (Anthropic), and an independent referee, Claude Fable 5.2 (Anthropic), reviewed it and wrote `spectrum_eq_range`, `exists_extremes`, `cT_bounds`, `mem_quotients_of_sq`, `one_lt_cT`, `kantorovich_le` and `const_symm`. The folder was assembled with Claude Opus 5.5 (Anthropic). Not refereed.
