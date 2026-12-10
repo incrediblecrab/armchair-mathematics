@@ -1,10 +1,14 @@
 import QuantumRACSharing.CertSound
 
 /-!
-# The vector inequality for n = 8 (small sizes)
+# The vector inequality for n = 4, 6, 8 (small sizes)
 
-Cells `k < n − 1` of the smoothing certificate, the tie shell `n − 1 ≤ ℓ < n` by tangent bounds
-on and off the ties of `Σ_j s_j`, and the Jensen and endpoint cases as in `Cert.lean`.
+`n = 8`: cells `k < n − 1` of the smoothing certificate, the tie shell `n − 1 ≤ ℓ < n` by tangent
+bounds on and off the ties of `Σ_j s_j`, and the Jensen and endpoint cases as in `Cert.lean`.
+
+`n = 4, 6` (second half of the file), where smoothing fails: below the tie shell a tangent bound
+weighted by `1/|s₁ + ⋯ + s_{n−1}|`, with degree-two certificates on the sorted polytope, and the
+tie shell with its exact constants.
 -/
 
 namespace QuantumRAC
@@ -870,5 +874,1077 @@ theorem ellipsoidBound_8 : EllipsoidBound 8 := by
   intro q a t hq hq1 ha0 ha1 hlo hhi hbq hCS hE
   simp only [Nat.cast_ofNat] at hlo hhi hbq hCS hE
   exact small_tie8 a t hq hq1 ha0 ha1 (by linarith) hhi hbq hCS hE
+
+/-! ## The sizes n = 4 and n = 6
+
+Smoothing fails for these sizes. Below the tie shell (`ℓ ≤ n − 1`) the square root is bounded by
+its tangent at `m²`, where `m = |s₁ + ⋯ + s_{n−1}|` leaves out the smallest coordinate; the average
+is then a quadratic form, bounded on the sorted polytope by two degree-two certificates (`F1` at
+`q = 1`, `F3` at `q = q_U`) and by Jensen for `q < q_U`. On the tie shell `n − 1 < ℓ < n` the
+tangent bounds of `small_tie_point` are averaged with their exact constants. -/
+
+/-- The tangent of the square root at `m²`, written with the weight `w = 1/m`. -/
+private lemma small_cs_point {Z w m : ℝ} (hZ : 0 ≤ Z) (hm : 0 < m) (hw : w * m = 1) :
+    Real.sqrt Z ≤ (1 / 2) * (w * Z) + (1 / 2) * m := by
+  have hr := Real.sq_sqrt hZ
+  have hw0 : 0 < w := by
+    have e : w = 1 / m := eq_div_of_mul_eq hm.ne' hw
+    rw [e]
+    exact one_div_pos.mpr hm
+  have e : w * Z + m - 2 * Real.sqrt Z = w * (Real.sqrt Z - m) ^ 2 := by
+    linear_combination (-w) * hr + (2 * Real.sqrt Z - m) * hw
+  have h0 : 0 ≤ w * (Real.sqrt Z - m) ^ 2 := mul_nonneg hw0.le (sq_nonneg _)
+  linarith
+
+/-- `m` as a function of the value of `s₁ + ⋯ + s_{n−1}`, an odd integer of absolute value at
+most 5. -/
+private noncomputable def smallCm (z : ℝ) : ℝ :=
+  if z = 5 then 5 else if z = -5 then 5 else if z = 3 then 3 else if z = -3 then 3 else 1
+
+/-- The weight `1/m`. -/
+private noncomputable def smallCw (z : ℝ) : ℝ :=
+  if z = 5 then 1 / 5 else if z = -5 then 1 / 5 else if z = 3 then 1 / 3 else
+    if z = -3 then 1 / 3 else 1
+
+private lemma smallCm_pos (z : ℝ) : 0 < smallCm z := by
+  unfold smallCm
+  split_ifs <;> norm_num
+
+private lemma smallCw_mul (z : ℝ) : smallCw z * smallCm z = 1 := by
+  unfold smallCw smallCm
+  split_ifs <;> norm_num
+
+/-- Jensen with the second moment bound given directly. -/
+private lemma smc_jensen_direct {n : ℕ} (A Y : (Fin n → Fin 2) → ℝ) {q W B : ℝ}
+    (hq : 1 / 2 ≤ q) (hq1 : q ≤ 1) (hB : 0 ≤ B)
+    (hv : (1 - q) * n + (2 * q - 1) * W ≤ B ^ 2)
+    (hA : sAvg (fun x => A x ^ 2) = W) (hY : ∀ x, 0 ≤ Y x)
+    (hE : sAvg Y ≤ (n : ℝ) - W) :
+    sAvg (fun x => Real.sqrt (q * A x ^ 2 + (1 - q) * Y x)) ≤ B := by
+  have hq0 : 0 ≤ q := by linarith
+  calc
+    _ ≤ Real.sqrt (sAvg (fun x => q * A x ^ 2 + (1 - q) * Y x)) :=
+      mean_sqrt_le (fun x => q * A x ^ 2 + (1 - q) * Y x) fun x =>
+        add_nonneg (mul_nonneg hq0 (sq_nonneg _)) (mul_nonneg (sub_nonneg.mpr hq1) (hY x))
+    _ ≤ Real.sqrt (B ^ 2) := by
+      apply Real.sqrt_le_sqrt
+      simp only [sAvg_add, sAvg_scale, hA]
+      nlinarith only [hv, mul_le_mul_of_nonneg_left hE (sub_nonneg.mpr hq1)]
+    _ = B := Real.sqrt_sq hB
+
+/-- The quadratic form is affine in `q`: `F1` at `q = 1` and `F3` at `q = q_U` give `q ≥ q_U`;
+`F1` and `H ≤ β` give every `q`. -/
+private lemma small_cs_combine {q qU P H Pt β : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hqU1 : qU < 1)
+    (F1 : P ≤ β) (F3 : qU * P + (1 - qU) * H ≤ β) (hPt : Pt ≤ H) (hcase : qU ≤ q ∨ H ≤ β) :
+    q * P + (1 - q) * Pt ≤ β := by
+  have h1 : (1 - q) * Pt ≤ (1 - q) * H := mul_le_mul_of_nonneg_left hPt (sub_nonneg.mpr hq1)
+  rcases hcase with hc | hc
+  · have h2 : (q - qU) * P ≤ (q - qU) * β := mul_le_mul_of_nonneg_left F1 (sub_nonneg.mpr hc)
+    have h3 : (1 - q) * (qU * P + (1 - qU) * H) ≤ (1 - q) * β :=
+      mul_le_mul_of_nonneg_left F3 (sub_nonneg.mpr hq1)
+    have h4 : (1 - qU) * (q * P + (1 - q) * H) ≤ (1 - qU) * β := by
+      linear_combination h2 + h3
+    have h5 : q * P + (1 - q) * H ≤ β := le_of_mul_le_mul_left h4 (sub_pos.mpr hqU1)
+    linarith
+  · have h2 : q * P ≤ q * β := mul_le_mul_of_nonneg_left F1 hq0
+    have h3 : (1 - q) * H ≤ (1 - q) * β := mul_le_mul_of_nonneg_left hc (sub_nonneg.mpr hq1)
+    linear_combination h1 + h2 + h3
+
+set_option maxHeartbeats 1000000 in
+/-- The arithmetic of the tie shell `h = n − ℓ ∈ (0, 1]`: with `r = 1/(2h)`, `s = 1/(2(2 − h))`,
+`G' = n − 2h + h² − W ≥ 0` and `L = αr + (1 − α)s`, the averaged tangent bounds equal
+`β + G'(uL − αr) + u(α + (1 − 2α)h/2 − g) + g u` minus two nonnegative terms; `G'` is at most
+`(n − 1)h²/n`, and `hfin` is the resulting inequality at that endpoint, cleared of denominators. -/
+private lemma small_tie_arith {N α cV pN β g h W ℓ T Z u : ℝ}
+    (hh0 : 0 < h) (hh1 : h ≤ 1) (hℓ : ℓ = N - h) (hN : 1 ≤ N)
+    (hα0 : 0 ≤ α) (hα : α ≤ 1 / 2) (hcV : cV * N = α) (hpN : pN = cV * (N - 1))
+    (hβ : β = pN * N) (hg : 1 ≤ 2 * g)
+    (hG : W ≤ N - 2 * h + h ^ 2) (hCS : ℓ ^ 2 ≤ N * W) (hT : T ≤ N - W)
+    (hZ : Z ≤ α * T) (hu : 0 ≤ u)
+    (hfin : 0 ≤ N * (2 - h) * u * (2 * g - 2 * α - (1 - 2 * α) * h) -
+      (N - 1) * (u * (α * h * (2 - h) + (1 - α) * h ^ 2) - α * h * (2 - h))) :
+    (1 / (2 * h)) * (cV * (N * W - ℓ ^ 2)) + ((u / (2 * h)) * Z + ((h / 2) * pN + (pN * ℓ +
+      ((u / (2 * (2 - h))) * T + (-(u / (2 * (2 - h)))) * Z)))) ≤ β + g * u := by
+  subst hℓ
+  have hd : 0 < 2 - h := by linarith only [hh1]
+  obtain ⟨r, hrd⟩ : ∃ r, r = 1 / (2 * h) := ⟨_, rfl⟩
+  obtain ⟨s, hsd⟩ : ∃ s, s = 1 / (2 * (2 - h)) := ⟨_, rfl⟩
+  have hr : 2 * h * r = 1 := by
+    rw [hrd]
+    exact mul_one_div_cancel (mul_pos two_pos hh0).ne'
+  have hs : 2 * (2 - h) * s = 1 := by
+    rw [hsd]
+    exact mul_one_div_cancel (mul_pos two_pos hd).ne'
+  have hr0 : 0 < r := by
+    rw [hrd]
+    exact one_div_pos.mpr (mul_pos two_pos hh0)
+  have hs0 : 0 < s := by
+    rw [hsd]
+    exact one_div_pos.mpr (mul_pos two_pos hd)
+  have e : (1 / (2 * h)) * (cV * (N * W - (N - h) ^ 2)) + ((u / (2 * h)) * Z + ((h / 2) * pN +
+      (pN * (N - h) + ((u / (2 * (2 - h))) * T + (-(u / (2 * (2 - h)))) * Z)))) =
+      r * (cV * (N * W - (N - h) ^ 2)) + (u * r * Z + ((h / 2) * pN + (pN * (N - h) +
+        (u * s * T - u * s * Z)))) := by
+    rw [hrd, hsd]
+    ring
+  rw [e]
+  have hrs : s ≤ r := by
+    have h1 : r - s = 4 * (r * s) * (1 - h) := by linear_combination s * hr - r * hs
+    have h2 : 0 ≤ 4 * (r * s) * (1 - h) :=
+      mul_nonneg (mul_nonneg (by norm_num) (mul_nonneg hr0.le hs0.le)) (sub_nonneg.mpr hh1)
+    linarith only [h1, h2]
+  have hL0 : 0 ≤ α * r + (1 - α) * s :=
+    add_nonneg (mul_nonneg hα0 hr0.le) (mul_nonneg (by linarith only [hα]) hs0.le)
+  have k1 : 0 ≤ u * (r - s) * (α * T - Z) :=
+    mul_nonneg (mul_nonneg hu (sub_nonneg.mpr hrs)) (sub_nonneg.mpr hZ)
+  have k2 : 0 ≤ u * (α * r + (1 - α) * s) * (N - W - T) :=
+    mul_nonneg (mul_nonneg hu hL0) (sub_nonneg.mpr hT)
+  have key : (r * (cV * (N * W - (N - h) ^ 2)) + (u * r * Z + ((h / 2) * pN + (pN * (N - h) +
+      (u * s * T - u * s * Z))))) - (β + g * u) =
+      (N - 2 * h + h ^ 2 - W) * (u * (α * r + (1 - α) * s) - α * r) +
+        u * (α + (1 - 2 * α) * h / 2 - g) - u * (r - s) * (α * T - Z) -
+        u * (α * r + (1 - α) * s) * (N - W - T) := by
+    linear_combination (pN * h / 2 + u * α * (2 - h) / 2) * hr + (u * (1 - α) * h / 2) * hs -
+      (r * h ^ 2) * hpN - (r * (N - 2 * h + h ^ 2 - W)) * hcV - hβ
+  have hGp : 0 ≤ N - 2 * h + h ^ 2 - W := sub_nonneg.mpr hG
+  have hlast : (N - 2 * h + h ^ 2 - W) * (u * (α * r + (1 - α) * s) - α * r) +
+      u * (α + (1 - 2 * α) * h / 2 - g) ≤ 0 := by
+    rcases le_total (u * (α * r + (1 - α) * s)) (α * r) with hcase | hcase
+    · have h1 : (N - 2 * h + h ^ 2 - W) * (u * (α * r + (1 - α) * s) - α * r) ≤ 0 :=
+        mul_nonpos_of_nonneg_of_nonpos hGp (sub_nonpos.mpr hcase)
+      have h2 : α + (1 - 2 * α) * h / 2 - g ≤ 0 := by
+        have hp : 0 ≤ (1 - 2 * α) * (1 - h) :=
+          mul_nonneg (by linarith only [hα]) (sub_nonneg.mpr hh1)
+        linear_combination (1 / 2) * hp + (1 / 2) * hg
+      have h3 : u * (α + (1 - 2 * α) * h / 2 - g) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu h2
+      linarith only [h1, h3]
+    · have hV : 0 ≤ N * W - (N - h) ^ 2 := sub_nonneg.mpr hCS
+      have h3 : N * (N - 2 * h + h ^ 2 - W) ≤ (N - 1) * h ^ 2 := by
+        linear_combination hV
+      have h4 : N * (N - 2 * h + h ^ 2 - W) * (u * (α * r + (1 - α) * s) - α * r) ≤
+          (N - 1) * h ^ 2 * (u * (α * r + (1 - α) * s) - α * r) :=
+        mul_le_mul_of_nonneg_right h3 (sub_nonneg.mpr hcase)
+      have h5 : 2 * (2 - h) * ((N - 1) * h ^ 2 * (u * (α * r + (1 - α) * s) - α * r) +
+          N * (u * (α + (1 - 2 * α) * h / 2 - g))) =
+          -(N * (2 - h) * u * (2 * g - 2 * α - (1 - 2 * α) * h) -
+            (N - 1) * (u * (α * h * (2 - h) + (1 - α) * h ^ 2) - α * h * (2 - h))) := by
+        linear_combination ((N - 1) * (u - 1) * α * h * (2 - h)) * hr +
+          ((N - 1) * u * (1 - α) * h ^ 2) * hs
+      have h6 : (N - 1) * h ^ 2 * (u * (α * r + (1 - α) * s) - α * r) +
+          N * (u * (α + (1 - 2 * α) * h / 2 - g)) ≤ 0 := by
+        by_contra hpos
+        have hpos' := lt_of_not_ge hpos
+        have h7 := mul_pos (mul_pos two_pos hd) hpos'
+        linarith only [h5, h7, hfin]
+      have h8 : N * ((N - 2 * h + h ^ 2 - W) * (u * (α * r + (1 - α) * s) - α * r) +
+          u * (α + (1 - 2 * α) * h / 2 - g)) ≤ 0 := by
+        linear_combination h4 + h6
+      by_contra hpos
+      have hpos' := lt_of_not_ge hpos
+      have h9 := mul_pos (by linarith only [hN] : (0 : ℝ) < N) hpos'
+      linarith only [h8, h9]
+  linarith only [key, hlast, k1, k2]
+
+/-- The reduction for `n = 4, 6`: Jensen for `q n ≤ β²`, the endpoint `ℓ = n`, and two slots, the
+region `ℓ ≤ n − 1` (with `a` nonnegative and nondecreasing) and the tie shell. -/
+private theorem small_main_cs {n : ℕ} (hn : 0 < n) (hb : (n : ℝ) ≤ 2 * beta n ^ 2)
+    (hcs : ∀ (q : ℝ) (a : Fin n → ℝ) (t : Fin n → Fin 2 → ℝ), 1 / 2 ≤ q → q ≤ 1 →
+      (∀ j, a j ^ 2 + (t j 0 ^ 2 + t j 1 ^ 2) ≤ 1) → (∀ j, 0 ≤ a j) → Monotone a →
+      ∑ j, |a j| ≤ (n : ℝ) - 1 →
+      sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta n)
+    (htie : ∀ (q : ℝ) (a : Fin n → ℝ) (t : Fin n → Fin 2 → ℝ), 0 < q → q ≤ 1 →
+      (∀ j, 0 ≤ a j) → (∀ j, a j ≤ 1) → (n : ℝ) - 1 ≤ ∑ j, |a j| → ∑ j, |a j| < n →
+      beta n ^ 2 ≤ q * n → (∑ j, |a j|) ^ 2 ≤ n * ∑ j, a j ^ 2 →
+      sAvg (sY t) ≤ (n : ℝ) - ∑ j, a j ^ 2 →
+      sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta n) :
+    EllipsoidBound n := by
+  classical
+  apply small_reduce
+  intro q hq hq1 a t hat ha0 hmono
+  let ℓ := ∑ j, |a j|
+  let W := ∑ j, a j ^ 2
+  have hqpos : 0 < q := by linarith
+  have hN : (0 : ℝ) < n := by exact_mod_cast hn
+  have ht (j : Fin n) : a j ^ 2 + (t j 0 ^ 2 + t j 1 ^ 2) ≤ 1 := by
+    simpa only [dotProduct, Fin.sum_univ_two, pow_two] using hat j
+  have ha (j : Fin n) : |a j| ≤ 1 := (smc_coord_bound (ht j)).1
+  have hW : W ≤ ℓ := Finset.sum_le_sum fun j _ => (smc_coord_bound (ht j)).2
+  have hℓn : ℓ ≤ n := by
+    have h : (∑ j, |a j|) ≤ ∑ _j : Fin n, (1 : ℝ) := Finset.sum_le_sum fun j _ => ha j
+    simpa [ℓ] using h
+  have hCS : ℓ ^ 2 ≤ n * W := by
+    have h := smc_sum_sq_le (fun j => |a j|)
+    simpa [ℓ, W, sq_abs] using h
+  have hY (x : Fin n → Fin 2) : 0 ≤ sY t x := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hE : sAvg (sY t) ≤ (n : ℝ) - W := smc_Y_le a t ht
+  have hm : meanNorm n (ellVec q a t) =
+      sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) := by
+    simp only [meanNorm, sAvg, sY, sA, ellVec_sum_sq hqpos.le hq1]
+  rw [hm]
+  by_cases hs : q * n ≤ beta n ^ 2
+  · exact smc_jensen_region (sA a) (sY t) hq hq1 (beta_pos hn).le hb (hW.trans hℓn)
+      (Or.inr hs) (signMean_sq a) hY hE
+  by_cases he : ℓ = n
+  · have hNW : (n : ℝ) ≤ W := by
+      by_contra! h
+      rw [he] at hCS
+      nlinarith only [hCS, mul_lt_mul_of_pos_left h hN]
+    exact smc_endpoint hn a (sY t) hqpos.le hq1 ha he hY (by linarith only [hE, hNW])
+  have hbq : beta n ^ 2 < q * n := lt_of_not_ge hs
+  by_cases hl : ℓ ≤ (n : ℝ) - 1
+  · exact hcs q a t hq hq1 ht ha0 hmono hl
+  · exact htie q a t hqpos hq1 ha0 (fun j => (le_abs_self _).trans (ha j)) (lt_of_not_ge hl).le
+      (lt_of_le_of_ne hℓn he) hbq.le hCS hE
+
+/-! ### n = 4 -/
+
+private lemma small_beta4 : beta 4 = 3 / 2 := by
+  rw [beta, sum_abs_sgn 4 (by norm_num)]
+  rw [show (4 - 1 : ℕ).choose ((4 - 1) / 2) = 3 by decide]
+  norm_num
+
+private lemma small_parity4 (x : Fin 4 → Fin 2) :
+    (∑ j, sgn (x j)) = 0 ∨ 2 ≤ |∑ j, sgn (x j)| := by
+  have hsg : ∀ b : Fin 2, sgn b = 1 - 2 * ((b : ℕ) : ℝ) := by
+    rw [Fin.forall_fin_two]
+    constructor <;> norm_num [sgn]
+  have hS : (∑ j, sgn (x j)) = 4 - 2 * ((∑ j, ((x j : ℕ)) : ℕ) : ℝ) := by
+    simp only [hsg, Finset.sum_sub_distrib, ← Finset.mul_sum, Nat.cast_sum]
+    simp
+  rw [hS]
+  generalize (∑ j, ((x j : ℕ)) : ℕ) = K
+  rcases (show K ≤ 1 ∨ K = 2 ∨ 3 ≤ K by omega) with h | h | h
+  · right
+    have h' : (K : ℝ) ≤ 1 := by exact_mod_cast h
+    rw [abs_of_nonneg (by linarith)]
+    linarith
+  · left
+    rw [h]
+    norm_num
+  · right
+    have h' : (3 : ℝ) ≤ (K : ℝ) := by exact_mod_cast h
+    rw [abs_of_nonpos (by linarith)]
+    linarith
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_tie4 (b : Fin 4 → ℝ) :
+    ∑ x : Fin 4 → Fin 2, smallI x * (∑ j, sgn (x j) * b j) ^ 2 =
+      2 * (4 * ∑ j, b j ^ 2 - (∑ j, b j) ^ 2) := by
+  simp only [smallI, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_count4 : ∑ x : Fin 4 → Fin 2, smallI x = 6 := by
+  simp only [smallI, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_sign4 (b : Fin 4 → ℝ) :
+    ∑ x : Fin 4 → Fin 2, smallSg (∑ j, sgn (x j)) * (∑ j, sgn (x j) * b j) = 6 * ∑ j, b j := by
+  simp only [smallSg, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+/-- The weight `1/m` at a sign vector of length 4, `m = |s₁ + s₂ + s₃|` (index 0 left out). -/
+private noncomputable def smallCw4 (x : Fin 4 → Fin 2) : ℝ :=
+  smallCw (∑ j : Fin 3, sgn (x j.succ))
+
+/-- The weight `m` at a sign vector of length 4. -/
+private noncomputable def smallCm4 (x : Fin 4 → Fin 2) : ℝ :=
+  smallCm (∑ j : Fin 3, sgn (x j.succ))
+
+/-- The quadratic form `E[(Σ_j s_j b_j)²/m] = Σ b_j² − (Σ_{j≥1} b_j)²/6 − b₀²/6` for `n = 4`. -/
+private noncomputable def smallQ4 (b : Fin 4 → ℝ) : ℝ :=
+  (∑ j, b j ^ 2) - (1 / 6) * (∑ j : Fin 3, b j.succ) ^ 2 -
+    (1 / 6) * ((∑ j, b j) - ∑ j : Fin 3, b j.succ) ^ 2
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_cs4 (b : Fin 4 → ℝ) :
+    ∑ x : Fin 4 → Fin 2, smallCw4 x * (∑ j, sgn (x j) * b j) ^ 2 = 16 * smallQ4 b := by
+  simp only [smallCw4, smallCw, smallQ4, small_sum_cons, small_sum_zero, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_cm4 : ∑ x : Fin 4 → Fin 2, smallCm4 x = 24 := by
+  simp only [smallCm4, smallCm, small_sum_cons, small_sum_zero, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+
+/-- The quadratic form of `smallQ4` in coordinates. -/
+private noncomputable def smallP4 (b0 b1 b2 b3 : ℝ) : ℝ :=
+  (b0 ^ 2 + b1 ^ 2 + b2 ^ 2 + b3 ^ 2) - (1 / 6) * (b1 + b2 + b3) ^ 2 - (1 / 6) * b0 ^ 2
+
+/-- The bound on the transverse form: `κ(n − W) − γ(1 − a₀²)` with `κ = 1`, `γ = 1/6`. -/
+private noncomputable def smallH4 (a0 a1 a2 a3 : ℝ) : ℝ :=
+  (4 - (a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2)) - (1 / 6) * (1 - a0 ^ 2)
+
+private lemma smallQ4_eq (b : Fin 4 → ℝ) : smallQ4 b = smallP4 (b 0) (b 1) (b 2) (b 3) := by
+  have hT : (∑ j : Fin 3, b j.succ) = (∑ j, b j) - b 0 := by
+    have h := Fin.sum_univ_succ b
+    exact eq_sub_of_add_eq' h.symm
+  unfold smallQ4 smallP4
+  rw [hT]
+  simp only [Fin.sum_univ_four]
+  ring
+
+/-- `F1`: the axial form is at most `β₄` on the sorted polytope with `ℓ ≤ 3`. -/
+private lemma small_F1_4 {a0 a1 a2 a3 : ℝ} (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2)
+    (h3 : a2 ≤ a3) (h4 : a3 ≤ 1) (h5 : a0 + a1 + a2 + a3 ≤ 3) :
+    smallP4 a0 a1 a2 a3 ≤ 3 / 2 := by
+  have g0 : 0 ≤ a0 := h0
+  have g1 : 0 ≤ a1 - a0 := sub_nonneg.mpr h1
+  have g2 : 0 ≤ a2 - a1 := sub_nonneg.mpr h2
+  have g3 : 0 ≤ a3 - a2 := sub_nonneg.mpr h3
+  have g4 : 0 ≤ 1 - a3 := sub_nonneg.mpr h4
+  have g5 : 0 ≤ 3 - (a0 + a1 + a2 + a3) := sub_nonneg.mpr h5
+  unfold smallP4
+  linear_combination (1 / 3) * g3 + (2 / 3) * g4 + (1 / 6) * g5 + (1 / 6) * (mul_nonneg g0 g1) + (1 / 3) * (mul_nonneg g0 g2) + (1 / 6) * (mul_nonneg g0 g3) + (2 / 3) * (mul_nonneg g0 g5) + (5 / 6) * (mul_nonneg g1 g2) + (4 / 3) * (mul_nonneg g1 g3) + (11 / 6) * (mul_nonneg g1 g4) + (5 / 6) * (mul_nonneg g2 g3) + (5 / 3) * (mul_nonneg g2 g4) + (7 / 6) * (mul_nonneg g3 g4) + (1 / 3) * (mul_nonneg g4 g4)
+
+/-- `F3`: the form at `q_U = 3/4` is at most `β₄` on the same polytope. -/
+private lemma small_F3_4 {a0 a1 a2 a3 : ℝ} (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2)
+    (h3 : a2 ≤ a3) (h4 : a3 ≤ 1) (h5 : a0 + a1 + a2 + a3 ≤ 3) :
+    (3 / 4) * smallP4 a0 a1 a2 a3 + (1 - 3 / 4) * smallH4 a0 a1 a2 a3 ≤ 3 / 2 := by
+  have g0 : 0 ≤ a0 := h0
+  have g1 : 0 ≤ a1 - a0 := sub_nonneg.mpr h1
+  have g2 : 0 ≤ a2 - a1 := sub_nonneg.mpr h2
+  have g3 : 0 ≤ a3 - a2 := sub_nonneg.mpr h3
+  have g4 : 0 ≤ 1 - a3 := sub_nonneg.mpr h4
+  have g5 : 0 ≤ 3 - (a0 + a1 + a2 + a3) := sub_nonneg.mpr h5
+  unfold smallP4 smallH4
+  linear_combination (1 / 6) * g1 + (1 / 12) * g3 + (3 / 8) * g4 + (1 / 24) * g5 + (5 / 24) * (mul_nonneg g0 g1) + (3 / 8) * (mul_nonneg g0 g2) + (7 / 24) * (mul_nonneg g0 g3) + (5 / 24) * (mul_nonneg g0 g5) + (3 / 8) * (mul_nonneg g1 g2) + (1 / 2) * (mul_nonneg g1 g3) + (5 / 12) * (mul_nonneg g1 g4) + (3 / 8) * (mul_nonneg g2 g3) + (13 / 24) * (mul_nonneg g2 g4) + (5 / 12) * (mul_nonneg g3 g4) + (1 / 24) * (mul_nonneg g4 g4)
+
+/-- The quadratic bound below the tie shell for `n = 4`. -/
+private lemma small_cs4_arith {q a0 a1 a2 a3 x0 x1 x2 x3 y0 y1 y2 y3 : ℝ}
+    (hq : 1 / 2 ≤ q) (hq1 : q ≤ 1) (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2) (h3 : a2 ≤ a3)
+    (h4 : a3 ≤ 1) (h5 : a0 + a1 + a2 + a3 ≤ 3)
+    (t0 : a0 ^ 2 + (x0 ^ 2 + y0 ^ 2) ≤ 1) (t1 : a1 ^ 2 + (x1 ^ 2 + y1 ^ 2) ≤ 1)
+    (t2 : a2 ^ 2 + (x2 ^ 2 + y2 ^ 2) ≤ 1) (t3 : a3 ^ 2 + (x3 ^ 2 + y3 ^ 2) ≤ 1)
+    (hc : 3 / 4 ≤ q ∨ 5 / 2 ≤ a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2) :
+    q * smallP4 a0 a1 a2 a3 + (1 - q) * (smallP4 x0 x1 x2 x3 + smallP4 y0 y1 y2 y3) ≤ 3 / 2 := by
+  have F1 := small_F1_4 h0 h1 h2 h3 h4 h5
+  have F3 := small_F3_4 h0 h1 h2 h3 h4 h5
+  have hPt : smallP4 x0 x1 x2 x3 + smallP4 y0 y1 y2 y3 ≤ smallH4 a0 a1 a2 a3 := by
+    unfold smallP4 smallH4
+    nlinarith [t0, t1, t2, t3, sq_nonneg (x1 + x2 + x3), sq_nonneg (y1 + y2 + y3)]
+  refine small_cs_combine (qU := 3 / 4) (by linarith) hq1 (by norm_num) F1 F3 hPt ?_
+  rcases hc with h | h
+  · exact Or.inl h
+  · right
+    unfold smallH4
+    nlinarith [t0, sq_nonneg x0, sq_nonneg y0]
+
+set_option maxHeartbeats 1000000 in
+/-- Below the tie shell, `ℓ ≤ 3`, for `n = 4`. -/
+private lemma small_cs4 (a : Fin 4 → ℝ) (t : Fin 4 → Fin 2 → ℝ) {q : ℝ} (hq : 1 / 2 ≤ q)
+    (hq1 : q ≤ 1) (ht : ∀ j, a j ^ 2 + (t j 0 ^ 2 + t j 1 ^ 2) ≤ 1) (ha0 : ∀ j, 0 ≤ a j)
+    (hmono : Monotone a) (hℓ : ∑ j, a j ≤ 3) :
+    sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta 4 := by
+  have hY0 (x : Fin 4 → Fin 2) : 0 ≤ sY t x := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hb4 := small_beta4
+  have hq0 : 0 ≤ q := by linarith
+  by_cases hc : 3 / 4 ≤ q ∨ 5 / 2 ≤ ∑ j, a j ^ 2
+  · let Bnd : (Fin 4 → Fin 2) → ℝ := fun x =>
+      (q / 2) * (smallCw4 x * sA a x ^ 2) +
+        (((1 - q) / 2) * (smallCw4 x * sY t x) + (1 / 2) * smallCm4 x)
+    have hpt (x : Fin 4 → Fin 2) :
+        Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x) ≤ Bnd x := by
+      have h1 := small_cs_point (Z := q * sA a x ^ 2 + (1 - q) * sY t x)
+        (add_nonneg (mul_nonneg hq0 (sq_nonneg _)) (mul_nonneg (sub_nonneg.mpr hq1) (hY0 x)))
+        (smallCm_pos (∑ j : Fin 3, sgn (x j.succ))) (smallCw_mul (∑ j : Fin 3, sgn (x j.succ)))
+      have e : Bnd x = (1 / 2) * (smallCw (∑ j : Fin 3, sgn (x j.succ)) *
+          (q * sA a x ^ 2 + (1 - q) * sY t x)) +
+          (1 / 2) * smallCm (∑ j : Fin 3, sgn (x j.succ)) := by
+        simp only [Bnd, smallCw4, smallCm4]
+        ring
+      rw [e]
+      exact h1
+    have hWA : sAvg (fun x => smallCw4 x * sA a x ^ 2) = smallQ4 a := by
+      have h1 := small_id_cs4 a
+      unfold sAvg
+      simp only [sA]
+      rw [h1]
+      ring
+    have hWY : sAvg (fun x => smallCw4 x * sY t x) =
+        smallQ4 (fun j => t j 0) + smallQ4 (fun j => t j 1) := by
+      have h0 := small_id_cs4 (fun j => t j 0)
+      have h1 := small_id_cs4 (fun j => t j 1)
+      unfold sAvg
+      simp only [sY, sA, mul_add, Finset.sum_add_distrib]
+      rw [h0, h1]
+      ring
+    have hM : sAvg (fun x : Fin 4 → Fin 2 => smallCm4 x) = 3 / 2 := by
+      unfold sAvg
+      rw [small_id_cm4]
+      norm_num
+    have hexp : sAvg Bnd = (q / 2) * smallQ4 a +
+        (((1 - q) / 2) * (smallQ4 (fun j => t j 0) + smallQ4 (fun j => t j 1)) +
+          (1 / 2) * (3 / 2)) := by
+      simp only [Bnd, sAvg_add, sAvg_scale]
+      rw [hWA, hWY, hM]
+    have hℓ' : a 0 + a 1 + a 2 + a 3 ≤ 3 := by
+      simpa only [Fin.sum_univ_four] using hℓ
+    have hc' : 3 / 4 ≤ q ∨ 5 / 2 ≤ a 0 ^ 2 + a 1 ^ 2 + a 2 ^ 2 + a 3 ^ 2 := by
+      simpa only [Fin.sum_univ_four] using hc
+    have ha3 : a 3 ≤ 1 := (le_abs_self _).trans (smc_coord_bound (ht 3)).1
+    have key := small_cs4_arith hq hq1 (ha0 0) (hmono (by decide : (0 : Fin 4) ≤ 1))
+      (hmono (by decide : (1 : Fin 4) ≤ 2)) (hmono (by decide : (2 : Fin 4) ≤ 3)) ha3 hℓ'
+      (ht 0) (ht 1) (ht 2) (ht 3) hc'
+    have key' : q * smallQ4 a + (1 - q) * (smallQ4 (fun j => t j 0) + smallQ4 (fun j => t j 1)) ≤
+        3 / 2 := by
+      rw [smallQ4_eq a, smallQ4_eq (fun j => t j 0), smallQ4_eq (fun j => t j 1)]
+      exact key
+    calc sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x))
+        ≤ sAvg Bnd := sAvg_mono hpt
+      _ ≤ beta 4 := by
+        rw [hexp, hb4]
+        linarith
+  · have hc1 : q < 3 / 4 := lt_of_not_ge fun h => hc (Or.inl h)
+    have hc2 : ∑ j, a j ^ 2 < 5 / 2 := lt_of_not_ge fun h => hc (Or.inr h)
+    have hE : sAvg (sY t) ≤ ((4 : ℕ) : ℝ) - ∑ j, a j ^ 2 := smc_Y_le a t ht
+    have hv : (1 - q) * ((4 : ℕ) : ℝ) + (2 * q - 1) * ∑ j, a j ^ 2 ≤ beta 4 ^ 2 := by
+      rw [hb4]
+      push_cast
+      nlinarith [mul_le_mul_of_nonneg_left hc2.le (by linarith : (0 : ℝ) ≤ 2 * q - 1)]
+    exact smc_jensen_direct (sA a) (sY t) hq hq1 (by rw [hb4]; norm_num) hv (signMean_sq a)
+      hY0 hE
+
+set_option maxHeartbeats 2000000 in
+/-- The tie shell `3 ≤ ℓ < 4` for `n = 4`. -/
+private lemma small_tie4 (a : Fin 4 → ℝ) (t : Fin 4 → Fin 2 → ℝ) {q : ℝ} (hq : 0 < q)
+    (hq1 : q ≤ 1) (ha0 : ∀ j, 0 ≤ a j) (ha1 : ∀ j, a j ≤ 1)
+    (hlo : 3 ≤ ∑ j, |a j|) (hhi : ∑ j, |a j| < 4) (hbq : beta 4 ^ 2 ≤ q * 4)
+    (hCS : (∑ j, |a j|) ^ 2 ≤ 4 * ∑ j, a j ^ 2)
+    (hE : sAvg (sY t) ≤ (4 : ℝ) - ∑ j, a j ^ 2) :
+    sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta 4 := by
+  have habs : ∀ j, |a j| = a j := fun j => abs_of_nonneg (ha0 j)
+  simp only [habs] at hlo hhi hCS
+  obtain ⟨ℓ, hℓ⟩ : ∃ ℓ, ℓ = ∑ j, a j := ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W, W = ∑ j, a j ^ 2 := ⟨_, rfl⟩
+  rw [← hℓ] at hlo hhi hCS
+  rw [← hW] at hCS hE
+  obtain ⟨h, hh⟩ : ∃ h, h = 4 - ℓ := ⟨_, rfl⟩
+  have hh0 : 0 < h := by linarith
+  have hh1 : h ≤ 1 := by linarith
+  have hℓh : ℓ = 4 - h := by linarith
+  -- `Σ (1 - a_j)² ≤ h²`
+  have hG : W ≤ 4 - 2 * h + h ^ 2 := by
+    have he : ∑ i, (1 - a i) = h := by
+      rw [Finset.sum_sub_distrib, ← hℓ, hh]
+      simp
+    have hd : ∀ j, 1 - a j ≤ h := by
+      intro j
+      have hs : (1 - a j) ≤ ∑ i, (1 - a i) :=
+        Finset.single_le_sum (f := fun i => 1 - a i) (fun i _ => by linarith [ha1 i])
+          (Finset.mem_univ j)
+      linarith
+    have hsq : ∑ j, (1 - a j) ^ 2 ≤ ∑ j, h * (1 - a j) :=
+      Finset.sum_le_sum fun j _ => by
+        have h1 := hd j
+        have h2 := ha1 j
+        nlinarith
+    have e1 : ∑ j, (1 - a j) ^ 2 = 4 - 2 * ℓ + W := by
+      have hx : ∀ j, (1 - a j) ^ 2 = 1 - 2 * a j + a j ^ 2 := fun j => by ring
+      simp only [hx, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← hℓ, ← hW]
+      simp
+    have e2 : ∑ j, h * (1 - a j) = h * h := by
+      rw [← Finset.mul_sum, he]
+    rw [e1, e2] at hsq
+    nlinarith
+  set u := (1 - q) / q with hu
+  have hu0 : 0 ≤ u := div_nonneg (sub_nonneg.mpr hq1) hq.le
+  have hqu : q * u = 1 - q := by rw [hu]; field_simp
+  let S : (Fin 4 → Fin 2) → ℝ := fun x => ∑ j, sgn (x j)
+  let Bnd : (Fin 4 → Fin 2) → ℝ := fun x =>
+    (1 / (2 * h)) * (smallI x * sA a x ^ 2) +
+      ((u / (2 * h)) * (smallI x * sY t x) +
+        ((h / 2) * smallI x +
+          (smallSg (S x) * sA a x +
+            ((u / (2 * (2 - h))) * sY t x + (-(u / (2 * (2 - h)))) * (smallI x * sY t x)))))
+  have hY0 (x : Fin 4 → Fin 2) : 0 ≤ sY t x := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hpt (x : Fin 4 → Fin 2) : Real.sqrt (sA a x ^ 2 + u * sY t x) ≤ Bnd x := by
+    have hdev : |sA a x - S x| ≤ h := by
+      have h1 := small_dev a x ha0 ha1
+      simp only [habs, Nat.cast_ofNat] at h1
+      rw [hh, hℓ]
+      exact h1
+    have hP := small_tie_point hh0 hh1 hu0 (hY0 x) (small_parity4 x) hdev
+    by_cases h0 : S x = 0
+    · have hI : smallI x = 1 := by
+        simp only [smallI]
+        rw [if_pos (show (∑ j, sgn (x j)) = 0 from h0)]
+      have hs : smallSg (S x) = 0 := by simp [smallSg, h0]
+      rw [if_pos h0] at hP
+      simp only [Bnd, hI, hs]
+      have e : (1 / (2 * h)) * (1 * sA a x ^ 2) + ((u / (2 * h)) * (1 * sY t x) + ((h / 2) * 1 +
+          (0 * sA a x + ((u / (2 * (2 - h))) * sY t x + (-(u / (2 * (2 - h)))) * (1 * sY t x)))))
+          = (sA a x ^ 2 + u * sY t x) / (2 * h) + h / 2 := by
+        ring
+      rw [e]
+      exact hP
+    · have hI : smallI x = 0 := by
+        simp only [smallI]
+        rw [if_neg (show ¬ (∑ j, sgn (x j)) = 0 from h0)]
+      rw [if_neg h0] at hP
+      have h2 : 2 ≤ |S x| := (small_parity4 x).resolve_left h0
+      have hdv := abs_le.mp hdev
+      have habsA : |sA a x| = smallSg (S x) * sA a x := by
+        rcases le_or_gt 0 (S x) with hS | hS
+        · have hS2 : 2 ≤ S x := by rwa [abs_of_nonneg hS] at h2
+          have hpos : 0 < S x := by linarith
+          have hA : 0 ≤ sA a x := by linarith [hdv.1]
+          rw [abs_of_nonneg hA]
+          simp [smallSg, hpos]
+        · have hS2 : 2 ≤ -S x := by rwa [abs_of_neg hS] at h2
+          have hnp : ¬ 0 < S x := by linarith
+          have hA : sA a x ≤ 0 := by linarith [hdv.2]
+          rw [abs_of_nonpos hA]
+          simp [smallSg, hnp, hS]
+      simp only [Bnd, hI]
+      rw [habsA] at hP
+      have e : (1 / (2 * h)) * (0 * sA a x ^ 2) + ((u / (2 * h)) * (0 * sY t x) + ((h / 2) * 0 +
+          (smallSg (S x) * sA a x + ((u / (2 * (2 - h))) * sY t x +
+            (-(u / (2 * (2 - h)))) * (0 * sY t x)))))
+          = smallSg (S x) * sA a x + u * sY t x / (2 * (2 - h)) := by
+        ring
+      rw [e]
+      exact hP
+  -- the averages
+  have hsq (b : Fin 4 → ℝ) : sAvg (fun x => sA b x ^ 2) = ∑ j, b j ^ 2 := signMean_sq b
+  have hT : sAvg (sY t) = (∑ j, t j 0 ^ 2) + ∑ j, t j 1 ^ 2 := by
+    unfold sY
+    rw [sAvg_add, hsq, hsq]
+  have hV : sAvg (fun x => smallI x * sA a x ^ 2) = (2 / 16) * (4 * W - ℓ ^ 2) := by
+    have h1 := small_id_tie4 a
+    unfold sAvg
+    simp only [sA]
+    rw [h1, ← hℓ, ← hW]
+    ring
+  have hN : sAvg (fun x : Fin 4 → Fin 2 => smallI x) = 6 / 16 := by
+    unfold sAvg
+    rw [small_id_count4]
+    norm_num
+  have hSg : sAvg (fun x => smallSg (S x) * sA a x) = (6 / 16) * ℓ := by
+    have h1 := small_id_sign4 a
+    unfold sAvg
+    simp only [sA, S]
+    rw [h1, ← hℓ]
+    ring
+  have hZ : sAvg (fun x => smallI x * sY t x) = (2 / 16) *
+      ((4 * ∑ j, t j 0 ^ 2 - (∑ j, t j 0) ^ 2) + (4 * ∑ j, t j 1 ^ 2 - (∑ j, t j 1) ^ 2)) := by
+    have h0 := small_id_tie4 (fun j => t j 0)
+    have h1 := small_id_tie4 (fun j => t j 1)
+    unfold sAvg
+    simp only [sY, sA, mul_add, Finset.sum_add_distrib]
+    rw [h0, h1]
+    ring
+  obtain ⟨Z, hZd⟩ : ∃ Z, Z = sAvg (fun x => smallI x * sY t x) := ⟨_, rfl⟩
+  obtain ⟨T, hTd⟩ : ∃ T, T = sAvg (sY t) := ⟨_, rfl⟩
+  have hZle : Z ≤ (1 / 2) * T := by
+    rw [hZd, hZ, hTd, hT]
+    linarith [sq_nonneg (∑ j, t j 0), sq_nonneg (∑ j, t j 1)]
+  have hT' : T ≤ 4 - W := by
+    rw [hTd]
+    exact hE
+  have hexp : sAvg Bnd = (1 / (2 * h)) * ((2 / 16) * (4 * W - ℓ ^ 2)) + ((u / (2 * h)) * Z +
+      ((h / 2) * (6 / 16) + ((6 / 16) * ℓ + ((u / (2 * (2 - h))) * T +
+        (-(u / (2 * (2 - h)))) * Z)))) := by
+    simp only [Bnd, sAvg_add, sAvg_scale]
+    rw [hV, hN, hSg, ← hZd, ← hTd]
+  have hu1 : u ≤ 7 / 9 := by
+    by_contra hc
+    have hc' : 7 / 9 < u := lt_of_not_ge hc
+    have h1 := mul_lt_mul_of_pos_left hc' hq
+    rw [small_beta4] at hbq
+    nlinarith [hqu, h1, hbq]
+  have hfin : 0 ≤ (4 : ℝ) * (2 - h) * u * (2 * (71 / 112) - 2 * (1 / 2) - (1 - 2 * (1 / 2)) * h) -
+      (4 - 1) * (u * ((1 / 2) * h * (2 - h) + (1 - (1 / 2)) * h ^ 2) - (1 / 2) * h * (2 - h)) := by
+    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.mpr hu1) hh0.le) (by linarith : (0 : ℝ) ≤ 2 - h),
+      mul_nonneg (mul_nonneg hu0 (sub_nonneg.mpr hh1)) (by linarith : (0 : ℝ) ≤ 5 / 3 + 3 / 2 * h)]
+  have hA := small_tie_arith (N := 4) (α := 1 / 2) (cV := 2 / 16) (pN := 6 / 16) (β := 3 / 2)
+    (g := 71 / 112) hh0 hh1 hℓh (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hG hCS hT' hZle hu0 hfin
+  have hB : sAvg Bnd ≤ beta 4 + u / (2 * (56 / 71)) := by
+    rw [hexp, small_beta4]
+    have e : u / (2 * (56 / 71 : ℝ)) = (71 / 112) * u := by ring
+    rw [e]
+    exact hA
+  have hb4 := small_beta4
+  have hc : (beta 4 + Real.sqrt 4) / (2 * beta 4 ^ 2) ≤ 56 / 71 := by
+    have hs : Real.sqrt 4 ≤ 2 := by
+      have h1 := Real.sqrt_le_sqrt (show (4 : ℝ) ≤ (2) ^ 2 by norm_num)
+      rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)] at h1
+    rw [hb4, div_le_iff₀ (by norm_num)]
+    linarith
+  calc sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x))
+      = sAvg (fun x => Real.sqrt q * Real.sqrt (sA a x ^ 2 + u * sY t x)) := by
+        congr 1
+        funext x
+        rw [show q * sA a x ^ 2 + (1 - q) * sY t x = q * (sA a x ^ 2 + u * sY t x) by
+          rw [mul_add, ← mul_assoc, hqu], Real.sqrt_mul hq.le]
+    _ = Real.sqrt q * sAvg (fun x => Real.sqrt (sA a x ^ 2 + u * sY t x)) := sAvg_scale _ _
+    _ ≤ Real.sqrt q * sAvg Bnd :=
+        mul_le_mul_of_nonneg_left (sAvg_mono hpt) (Real.sqrt_nonneg _)
+    _ ≤ Real.sqrt q * (beta 4 + u / (2 * (56 / 71))) :=
+        mul_le_mul_of_nonneg_left hB (Real.sqrt_nonneg _)
+    _ ≤ beta 4 := by
+      rw [hb4] at hbq hc ⊢
+      have hfin2 := smc_finish (B := (3 / 2 : ℝ)) (N := 4) (q := q) (c := 56 / 71)
+        (by norm_num) (by norm_num) hq hq1 hbq hc
+      rw [hu]
+      exact hfin2
+
+/-- **The vector inequality for `n = 4`.** -/
+theorem ellipsoidBound_4 : EllipsoidBound 4 := by
+  have hb : ((4 : ℕ) : ℝ) ≤ 2 * beta 4 ^ 2 := by
+    rw [small_beta4]
+    norm_num
+  refine small_main_cs (by norm_num) hb ?_ ?_
+  · intro q a t hq hq1 ht ha0 hmono hl
+    have habs : ∀ j, |a j| = a j := fun j => abs_of_nonneg (ha0 j)
+    simp only [habs, Nat.cast_ofNat] at hl
+    exact small_cs4 a t hq hq1 ht ha0 hmono (by linarith)
+  · intro q a t hq hq1 ha0 ha1 hlo hhi hbq hCS hE
+    simp only [Nat.cast_ofNat] at hlo hhi hbq hCS hE
+    exact small_tie4 a t hq hq1 ha0 ha1 (by linarith) hhi hbq hCS hE
+
+/-! ### n = 6 -/
+
+private lemma small_beta6 : beta 6 = 15 / 8 := by
+  rw [beta, sum_abs_sgn 6 (by norm_num)]
+  rw [show (6 - 1 : ℕ).choose ((6 - 1) / 2) = 10 by decide]
+  norm_num
+
+private lemma small_parity6 (x : Fin 6 → Fin 2) :
+    (∑ j, sgn (x j)) = 0 ∨ 2 ≤ |∑ j, sgn (x j)| := by
+  have hsg : ∀ b : Fin 2, sgn b = 1 - 2 * ((b : ℕ) : ℝ) := by
+    rw [Fin.forall_fin_two]
+    constructor <;> norm_num [sgn]
+  have hS : (∑ j, sgn (x j)) = 6 - 2 * ((∑ j, ((x j : ℕ)) : ℕ) : ℝ) := by
+    simp only [hsg, Finset.sum_sub_distrib, ← Finset.mul_sum, Nat.cast_sum]
+    simp
+  rw [hS]
+  generalize (∑ j, ((x j : ℕ)) : ℕ) = K
+  rcases (show K ≤ 2 ∨ K = 3 ∨ 4 ≤ K by omega) with h | h | h
+  · right
+    have h' : (K : ℝ) ≤ 2 := by exact_mod_cast h
+    rw [abs_of_nonneg (by linarith)]
+    linarith
+  · left
+    rw [h]
+    norm_num
+  · right
+    have h' : (4 : ℝ) ≤ (K : ℝ) := by exact_mod_cast h
+    rw [abs_of_nonpos (by linarith)]
+    linarith
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_tie6 (b : Fin 6 → ℝ) :
+    ∑ x : Fin 6 → Fin 2, smallI x * (∑ j, sgn (x j) * b j) ^ 2 =
+      4 * (6 * ∑ j, b j ^ 2 - (∑ j, b j) ^ 2) := by
+  simp only [smallI, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_count6 : ∑ x : Fin 6 → Fin 2, smallI x = 20 := by
+  simp only [smallI, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_sign6 (b : Fin 6 → ℝ) :
+    ∑ x : Fin 6 → Fin 2, smallSg (∑ j, sgn (x j)) * (∑ j, sgn (x j) * b j) = 20 * ∑ j, b j := by
+  simp only [smallSg, small_sum_cons, small_sum_zero, Fin.sum_univ_succ, Fin.sum_univ_zero,
+    Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+/-- The weight `1/m` at a sign vector of length 6, `m = |s₁ + ⋯ + s₅|` (index 0 left out). -/
+private noncomputable def smallCw6 (x : Fin 6 → Fin 2) : ℝ :=
+  smallCw (∑ j : Fin 5, sgn (x j.succ))
+
+/-- The weight `m` at a sign vector of length 6. -/
+private noncomputable def smallCm6 (x : Fin 6 → Fin 2) : ℝ :=
+  smallCm (∑ j : Fin 5, sgn (x j.succ))
+
+/-- The quadratic form `E[(Σ_j s_j b_j)²/m] = (5/6) Σ b_j² − (11/120)(Σ_{j≥1} b_j)² − (11/120) b₀²`
+for `n = 6`. -/
+private noncomputable def smallQ6 (b : Fin 6 → ℝ) : ℝ :=
+  (5 / 6) * (∑ j, b j ^ 2) - (11 / 120) * (∑ j : Fin 5, b j.succ) ^ 2 -
+    (11 / 120) * ((∑ j, b j) - ∑ j : Fin 5, b j.succ) ^ 2
+
+set_option maxHeartbeats 8000000 in
+private lemma small_id_cs6 (b : Fin 6 → ℝ) :
+    ∑ x : Fin 6 → Fin 2, smallCw6 x * (∑ j, sgn (x j) * b j) ^ 2 = 64 * smallQ6 b := by
+  simp only [smallCw6, smallCw, smallQ6, small_sum_cons, small_sum_zero, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+  ring
+
+set_option maxHeartbeats 4000000 in
+private lemma small_id_cm6 : ∑ x : Fin 6 → Fin 2, smallCm6 x = 120 := by
+  simp only [smallCm6, smallCm, small_sum_cons, small_sum_zero, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, Fin.cons_zero, Fin.cons_succ, small_sgn0, small_sgn1]
+  norm_num
+
+/-- The quadratic form of `smallQ6` in coordinates. -/
+private noncomputable def smallP6 (b0 b1 b2 b3 b4 b5 : ℝ) : ℝ :=
+  (5 / 6) * (b0 ^ 2 + b1 ^ 2 + b2 ^ 2 + b3 ^ 2 + b4 ^ 2 + b5 ^ 2) -
+    (11 / 120) * (b1 + b2 + b3 + b4 + b5) ^ 2 - (11 / 120) * b0 ^ 2
+
+/-- The bound on the transverse form: `κ(n − W) − γ(1 − a₀²)` with `κ = 5/6`, `γ = 11/120`. -/
+private noncomputable def smallH6 (a0 a1 a2 a3 a4 a5 : ℝ) : ℝ :=
+  (5 / 6) * (6 - (a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + a4 ^ 2 + a5 ^ 2)) -
+    (11 / 120) * (1 - a0 ^ 2)
+
+private lemma smallQ6_eq (b : Fin 6 → ℝ) :
+    smallQ6 b = smallP6 (b 0) (b 1) (b 2) (b 3) (b 4) (b 5) := by
+  have hT : (∑ j : Fin 5, b j.succ) = (∑ j, b j) - b 0 := by
+    have h := Fin.sum_univ_succ b
+    exact eq_sub_of_add_eq' h.symm
+  unfold smallQ6 smallP6
+  rw [hT]
+  simp only [Fin.sum_univ_six]
+  ring
+
+/-- `F1`: the axial form is at most `β₆` on the sorted polytope with `ℓ ≤ 5`. -/
+private lemma small_F1_6 {a0 a1 a2 a3 a4 a5 : ℝ} (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2)
+    (h3 : a2 ≤ a3) (h4 : a3 ≤ a4) (h5 : a4 ≤ a5) (h6 : a5 ≤ 1)
+    (h7 : a0 + a1 + a2 + a3 + a4 + a5 ≤ 5) :
+    smallP6 a0 a1 a2 a3 a4 a5 ≤ 15 / 8 := by
+  have g0 : 0 ≤ a0 := h0
+  have g1 : 0 ≤ a1 - a0 := sub_nonneg.mpr h1
+  have g2 : 0 ≤ a2 - a1 := sub_nonneg.mpr h2
+  have g3 : 0 ≤ a3 - a2 := sub_nonneg.mpr h3
+  have g4 : 0 ≤ a4 - a3 := sub_nonneg.mpr h4
+  have g5 : 0 ≤ a5 - a4 := sub_nonneg.mpr h5
+  have g6 : 0 ≤ 1 - a5 := sub_nonneg.mpr h6
+  have g7 : 0 ≤ 5 - (a0 + a1 + a2 + a3 + a4 + a5) := sub_nonneg.mpr h7
+  unfold smallP6
+  linear_combination (1 / 40) * g3 + (1 / 30) * g4 + (1 / 24) * g5 + (1 / 20) * g6 + (1 / 120) * g7 + (1 / 120) * (mul_nonneg g0 g1) + (1 / 60) * (mul_nonneg g0 g2) + (11 / 15) * (mul_nonneg g0 g7) + (89 / 120) * (mul_nonneg g1 g2) + (35 / 24) * (mul_nonneg g1 g3) + (263 / 120) * (mul_nonneg g1 g4) + (117 / 40) * (mul_nonneg g1 g5) + (439 / 120) * (mul_nonneg g1 g6) + (9 / 10) * (mul_nonneg g2 g3) + (109 / 60) * (mul_nonneg g2 g4) + (41 / 15) * (mul_nonneg g2 g5) + (73 / 20) * (mul_nonneg g2 g6) + (19 / 120) * (mul_nonneg g3 g3) + (17 / 12) * (mul_nonneg g3 g4) + (151 / 60) * (mul_nonneg g3 g5) + (217 / 60) * (mul_nonneg g3 g6) + (31 / 60) * (mul_nonneg g4 g4) + (139 / 60) * (mul_nonneg g4 g5) + (18 / 5) * (mul_nonneg g4 g6) + (127 / 120) * (mul_nonneg g5 g5) + (43 / 12) * (mul_nonneg g5 g6) + (107 / 60) * (mul_nonneg g6 g6)
+
+/-- `F3`: the form at `q_U = 27/32` is at most `β₆` on the same polytope. -/
+private lemma small_F3_6 {a0 a1 a2 a3 a4 a5 : ℝ} (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2)
+    (h3 : a2 ≤ a3) (h4 : a3 ≤ a4) (h5 : a4 ≤ a5) (h6 : a5 ≤ 1)
+    (h7 : a0 + a1 + a2 + a3 + a4 + a5 ≤ 5) :
+    (27 / 32) * smallP6 a0 a1 a2 a3 a4 a5 + (1 - 27 / 32) * smallH6 a0 a1 a2 a3 a4 a5 ≤
+      15 / 8 := by
+  have g0 : 0 ≤ a0 := h0
+  have g1 : 0 ≤ a1 - a0 := sub_nonneg.mpr h1
+  have g2 : 0 ≤ a2 - a1 := sub_nonneg.mpr h2
+  have g3 : 0 ≤ a3 - a2 := sub_nonneg.mpr h3
+  have g4 : 0 ≤ a4 - a3 := sub_nonneg.mpr h4
+  have g5 : 0 ≤ a5 - a4 := sub_nonneg.mpr h5
+  have g6 : 0 ≤ 1 - a5 := sub_nonneg.mpr h6
+  have g7 : 0 ≤ 5 - (a0 + a1 + a2 + a3 + a4 + a5) := sub_nonneg.mpr h7
+  unfold smallP6 smallH6
+  linear_combination (17 / 96) * g1 + (43 / 3840) * g2 + (551 / 3840) * g4 + (53 / 120) * g5 + (571 / 960) * g6 + (41 / 960) * g7 + (211 / 960) * (mul_nonneg g0 g1) + (1633 / 3840) * (mul_nonneg g0 g2) + (457 / 960) * (mul_nonneg g0 g3) + (1429 / 3840) * (mul_nonneg g0 g4) + (109 / 960) * (mul_nonneg g0 g5) + (557 / 1920) * (mul_nonneg g0 g7) + (1903 / 3840) * (mul_nonneg g1 g2) + (803 / 960) * (mul_nonneg g1 g3) + (1309 / 1280) * (mul_nonneg g1 g4) + (253 / 240) * (mul_nonneg g1 g5) + (2363 / 1920) * (mul_nonneg g1 g6) + (1903 / 3840) * (mul_nonneg g2 g3) + (803 / 960) * (mul_nonneg g2 g4) + (1309 / 1280) * (mul_nonneg g2 g5) + (1733 / 1280) * (mul_nonneg g2 g6) + (1903 / 3840) * (mul_nonneg g3 g4) + (803 / 960) * (mul_nonneg g3 g5) + (2539 / 1920) * (mul_nonneg g3 g6) + (1903 / 3840) * (mul_nonneg g4 g5) + (4363 / 3840) * (mul_nonneg g4 g6) + (509 / 640) * (mul_nonneg g5 g6) + (1151 / 3840) * (mul_nonneg g6 g6)
+
+/-- The quadratic bound below the tie shell for `n = 6`. -/
+private lemma small_cs6_arith {q a0 a1 a2 a3 a4 a5 x0 x1 x2 x3 x4 x5 y0 y1 y2 y3 y4 y5 : ℝ}
+    (hq : 1 / 2 ≤ q) (hq1 : q ≤ 1) (h0 : 0 ≤ a0) (h1 : a0 ≤ a1) (h2 : a1 ≤ a2) (h3 : a2 ≤ a3)
+    (h4 : a3 ≤ a4) (h5 : a4 ≤ a5) (h6 : a5 ≤ 1) (h7 : a0 + a1 + a2 + a3 + a4 + a5 ≤ 5)
+    (t0 : a0 ^ 2 + (x0 ^ 2 + y0 ^ 2) ≤ 1) (t1 : a1 ^ 2 + (x1 ^ 2 + y1 ^ 2) ≤ 1)
+    (t2 : a2 ^ 2 + (x2 ^ 2 + y2 ^ 2) ≤ 1) (t3 : a3 ^ 2 + (x3 ^ 2 + y3 ^ 2) ≤ 1)
+    (t4 : a4 ^ 2 + (x4 ^ 2 + y4 ^ 2) ≤ 1) (t5 : a5 ^ 2 + (x5 ^ 2 + y5 ^ 2) ≤ 1)
+    (hc : 27 / 32 ≤ q ∨ 15 / 4 ≤ a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + a4 ^ 2 + a5 ^ 2) :
+    q * smallP6 a0 a1 a2 a3 a4 a5 +
+      (1 - q) * (smallP6 x0 x1 x2 x3 x4 x5 + smallP6 y0 y1 y2 y3 y4 y5) ≤ 15 / 8 := by
+  have F1 := small_F1_6 h0 h1 h2 h3 h4 h5 h6 h7
+  have F3 := small_F3_6 h0 h1 h2 h3 h4 h5 h6 h7
+  have hPt : smallP6 x0 x1 x2 x3 x4 x5 + smallP6 y0 y1 y2 y3 y4 y5 ≤
+      smallH6 a0 a1 a2 a3 a4 a5 := by
+    unfold smallP6 smallH6
+    nlinarith [t0, t1, t2, t3, t4, t5, sq_nonneg (x1 + x2 + x3 + x4 + x5),
+      sq_nonneg (y1 + y2 + y3 + y4 + y5)]
+  refine small_cs_combine (qU := 27 / 32) (by linarith) hq1 (by norm_num) F1 F3 hPt ?_
+  rcases hc with h | h
+  · exact Or.inl h
+  · right
+    unfold smallH6
+    nlinarith [t0, sq_nonneg x0, sq_nonneg y0]
+
+set_option maxHeartbeats 1000000 in
+/-- Below the tie shell, `ℓ ≤ 5`, for `n = 6`. -/
+private lemma small_cs6 (a : Fin 6 → ℝ) (t : Fin 6 → Fin 2 → ℝ) {q : ℝ} (hq : 1 / 2 ≤ q)
+    (hq1 : q ≤ 1) (ht : ∀ j, a j ^ 2 + (t j 0 ^ 2 + t j 1 ^ 2) ≤ 1) (ha0 : ∀ j, 0 ≤ a j)
+    (hmono : Monotone a) (hℓ : ∑ j, a j ≤ 5) :
+    sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta 6 := by
+  have hY0 (x : Fin 6 → Fin 2) : 0 ≤ sY t x := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hb6 := small_beta6
+  have hq0 : 0 ≤ q := by linarith
+  by_cases hc : 27 / 32 ≤ q ∨ 15 / 4 ≤ ∑ j, a j ^ 2
+  · let Bnd : (Fin 6 → Fin 2) → ℝ := fun x =>
+      (q / 2) * (smallCw6 x * sA a x ^ 2) +
+        (((1 - q) / 2) * (smallCw6 x * sY t x) + (1 / 2) * smallCm6 x)
+    have hpt (x : Fin 6 → Fin 2) :
+        Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x) ≤ Bnd x := by
+      have h1 := small_cs_point (Z := q * sA a x ^ 2 + (1 - q) * sY t x)
+        (add_nonneg (mul_nonneg hq0 (sq_nonneg _)) (mul_nonneg (sub_nonneg.mpr hq1) (hY0 x)))
+        (smallCm_pos (∑ j : Fin 5, sgn (x j.succ))) (smallCw_mul (∑ j : Fin 5, sgn (x j.succ)))
+      have e : Bnd x = (1 / 2) * (smallCw (∑ j : Fin 5, sgn (x j.succ)) *
+          (q * sA a x ^ 2 + (1 - q) * sY t x)) +
+          (1 / 2) * smallCm (∑ j : Fin 5, sgn (x j.succ)) := by
+        simp only [Bnd, smallCw6, smallCm6]
+        ring
+      rw [e]
+      exact h1
+    have hWA : sAvg (fun x => smallCw6 x * sA a x ^ 2) = smallQ6 a := by
+      have h1 := small_id_cs6 a
+      unfold sAvg
+      simp only [sA]
+      rw [h1]
+      ring
+    have hWY : sAvg (fun x => smallCw6 x * sY t x) =
+        smallQ6 (fun j => t j 0) + smallQ6 (fun j => t j 1) := by
+      have h0 := small_id_cs6 (fun j => t j 0)
+      have h1 := small_id_cs6 (fun j => t j 1)
+      unfold sAvg
+      simp only [sY, sA, mul_add, Finset.sum_add_distrib]
+      rw [h0, h1]
+      ring
+    have hM : sAvg (fun x : Fin 6 → Fin 2 => smallCm6 x) = 15 / 8 := by
+      unfold sAvg
+      rw [small_id_cm6]
+      norm_num
+    have hexp : sAvg Bnd = (q / 2) * smallQ6 a +
+        (((1 - q) / 2) * (smallQ6 (fun j => t j 0) + smallQ6 (fun j => t j 1)) +
+          (1 / 2) * (15 / 8)) := by
+      simp only [Bnd, sAvg_add, sAvg_scale]
+      rw [hWA, hWY, hM]
+    have hℓ' : a 0 + a 1 + a 2 + a 3 + a 4 + a 5 ≤ 5 := by
+      simpa only [Fin.sum_univ_six] using hℓ
+    have hc' : 27 / 32 ≤ q ∨
+        15 / 4 ≤ a 0 ^ 2 + a 1 ^ 2 + a 2 ^ 2 + a 3 ^ 2 + a 4 ^ 2 + a 5 ^ 2 := by
+      simpa only [Fin.sum_univ_six] using hc
+    have ha5 : a 5 ≤ 1 := (le_abs_self _).trans (smc_coord_bound (ht 5)).1
+    have key := small_cs6_arith hq hq1 (ha0 0) (hmono (by decide : (0 : Fin 6) ≤ 1))
+      (hmono (by decide : (1 : Fin 6) ≤ 2)) (hmono (by decide : (2 : Fin 6) ≤ 3))
+      (hmono (by decide : (3 : Fin 6) ≤ 4)) (hmono (by decide : (4 : Fin 6) ≤ 5)) ha5 hℓ'
+      (ht 0) (ht 1) (ht 2) (ht 3) (ht 4) (ht 5) hc'
+    have key' : q * smallQ6 a + (1 - q) * (smallQ6 (fun j => t j 0) + smallQ6 (fun j => t j 1)) ≤
+        15 / 8 := by
+      rw [smallQ6_eq a, smallQ6_eq (fun j => t j 0), smallQ6_eq (fun j => t j 1)]
+      exact key
+    calc sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x))
+        ≤ sAvg Bnd := sAvg_mono hpt
+      _ ≤ beta 6 := by
+        rw [hexp, hb6]
+        linarith
+  · have hc1 : q < 27 / 32 := lt_of_not_ge fun h => hc (Or.inl h)
+    have hc2 : ∑ j, a j ^ 2 < 15 / 4 := lt_of_not_ge fun h => hc (Or.inr h)
+    have hE : sAvg (sY t) ≤ ((6 : ℕ) : ℝ) - ∑ j, a j ^ 2 := smc_Y_le a t ht
+    have hv : (1 - q) * ((6 : ℕ) : ℝ) + (2 * q - 1) * ∑ j, a j ^ 2 ≤ beta 6 ^ 2 := by
+      rw [hb6]
+      push_cast
+      nlinarith [mul_le_mul_of_nonneg_left hc2.le (by linarith : (0 : ℝ) ≤ 2 * q - 1)]
+    exact smc_jensen_direct (sA a) (sY t) hq hq1 (by rw [hb6]; norm_num) hv (signMean_sq a)
+      hY0 hE
+
+set_option maxHeartbeats 2000000 in
+/-- The tie shell `5 ≤ ℓ < 6` for `n = 6`. -/
+private lemma small_tie6 (a : Fin 6 → ℝ) (t : Fin 6 → Fin 2 → ℝ) {q : ℝ} (hq : 0 < q)
+    (hq1 : q ≤ 1) (ha0 : ∀ j, 0 ≤ a j) (ha1 : ∀ j, a j ≤ 1)
+    (hlo : 5 ≤ ∑ j, |a j|) (hhi : ∑ j, |a j| < 6) (hbq : beta 6 ^ 2 ≤ q * 6)
+    (hCS : (∑ j, |a j|) ^ 2 ≤ 6 * ∑ j, a j ^ 2)
+    (hE : sAvg (sY t) ≤ (6 : ℝ) - ∑ j, a j ^ 2) :
+    sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x)) ≤ beta 6 := by
+  have habs : ∀ j, |a j| = a j := fun j => abs_of_nonneg (ha0 j)
+  simp only [habs] at hlo hhi hCS
+  obtain ⟨ℓ, hℓ⟩ : ∃ ℓ, ℓ = ∑ j, a j := ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W, W = ∑ j, a j ^ 2 := ⟨_, rfl⟩
+  rw [← hℓ] at hlo hhi hCS
+  rw [← hW] at hCS hE
+  obtain ⟨h, hh⟩ : ∃ h, h = 6 - ℓ := ⟨_, rfl⟩
+  have hh0 : 0 < h := by linarith
+  have hh1 : h ≤ 1 := by linarith
+  have hℓh : ℓ = 6 - h := by linarith
+  -- `Σ (1 - a_j)² ≤ h²`
+  have hG : W ≤ 6 - 2 * h + h ^ 2 := by
+    have he : ∑ i, (1 - a i) = h := by
+      rw [Finset.sum_sub_distrib, ← hℓ, hh]
+      simp
+    have hd : ∀ j, 1 - a j ≤ h := by
+      intro j
+      have hs : (1 - a j) ≤ ∑ i, (1 - a i) :=
+        Finset.single_le_sum (f := fun i => 1 - a i) (fun i _ => by linarith [ha1 i])
+          (Finset.mem_univ j)
+      linarith
+    have hsq : ∑ j, (1 - a j) ^ 2 ≤ ∑ j, h * (1 - a j) :=
+      Finset.sum_le_sum fun j _ => by
+        have h1 := hd j
+        have h2 := ha1 j
+        nlinarith
+    have e1 : ∑ j, (1 - a j) ^ 2 = 6 - 2 * ℓ + W := by
+      have hx : ∀ j, (1 - a j) ^ 2 = 1 - 2 * a j + a j ^ 2 := fun j => by ring
+      simp only [hx, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← hℓ, ← hW]
+      simp
+    have e2 : ∑ j, h * (1 - a j) = h * h := by
+      rw [← Finset.mul_sum, he]
+    rw [e1, e2] at hsq
+    nlinarith
+  set u := (1 - q) / q with hu
+  have hu0 : 0 ≤ u := div_nonneg (sub_nonneg.mpr hq1) hq.le
+  have hqu : q * u = 1 - q := by rw [hu]; field_simp
+  let S : (Fin 6 → Fin 2) → ℝ := fun x => ∑ j, sgn (x j)
+  let Bnd : (Fin 6 → Fin 2) → ℝ := fun x =>
+    (1 / (2 * h)) * (smallI x * sA a x ^ 2) +
+      ((u / (2 * h)) * (smallI x * sY t x) +
+        ((h / 2) * smallI x +
+          (smallSg (S x) * sA a x +
+            ((u / (2 * (2 - h))) * sY t x + (-(u / (2 * (2 - h)))) * (smallI x * sY t x)))))
+  have hY0 (x : Fin 6 → Fin 2) : 0 ≤ sY t x := add_nonneg (sq_nonneg _) (sq_nonneg _)
+  have hpt (x : Fin 6 → Fin 2) : Real.sqrt (sA a x ^ 2 + u * sY t x) ≤ Bnd x := by
+    have hdev : |sA a x - S x| ≤ h := by
+      have h1 := small_dev a x ha0 ha1
+      simp only [habs, Nat.cast_ofNat] at h1
+      rw [hh, hℓ]
+      exact h1
+    have hP := small_tie_point hh0 hh1 hu0 (hY0 x) (small_parity6 x) hdev
+    by_cases h0 : S x = 0
+    · have hI : smallI x = 1 := by
+        simp only [smallI]
+        rw [if_pos (show (∑ j, sgn (x j)) = 0 from h0)]
+      have hs : smallSg (S x) = 0 := by simp [smallSg, h0]
+      rw [if_pos h0] at hP
+      simp only [Bnd, hI, hs]
+      have e : (1 / (2 * h)) * (1 * sA a x ^ 2) + ((u / (2 * h)) * (1 * sY t x) + ((h / 2) * 1 +
+          (0 * sA a x + ((u / (2 * (2 - h))) * sY t x + (-(u / (2 * (2 - h)))) * (1 * sY t x)))))
+          = (sA a x ^ 2 + u * sY t x) / (2 * h) + h / 2 := by
+        ring
+      rw [e]
+      exact hP
+    · have hI : smallI x = 0 := by
+        simp only [smallI]
+        rw [if_neg (show ¬ (∑ j, sgn (x j)) = 0 from h0)]
+      rw [if_neg h0] at hP
+      have h2 : 2 ≤ |S x| := (small_parity6 x).resolve_left h0
+      have hdv := abs_le.mp hdev
+      have habsA : |sA a x| = smallSg (S x) * sA a x := by
+        rcases le_or_gt 0 (S x) with hS | hS
+        · have hS2 : 2 ≤ S x := by rwa [abs_of_nonneg hS] at h2
+          have hpos : 0 < S x := by linarith
+          have hA : 0 ≤ sA a x := by linarith [hdv.1]
+          rw [abs_of_nonneg hA]
+          simp [smallSg, hpos]
+        · have hS2 : 2 ≤ -S x := by rwa [abs_of_neg hS] at h2
+          have hnp : ¬ 0 < S x := by linarith
+          have hA : sA a x ≤ 0 := by linarith [hdv.2]
+          rw [abs_of_nonpos hA]
+          simp [smallSg, hnp, hS]
+      simp only [Bnd, hI]
+      rw [habsA] at hP
+      have e : (1 / (2 * h)) * (0 * sA a x ^ 2) + ((u / (2 * h)) * (0 * sY t x) + ((h / 2) * 0 +
+          (smallSg (S x) * sA a x + ((u / (2 * (2 - h))) * sY t x +
+            (-(u / (2 * (2 - h)))) * (0 * sY t x)))))
+          = smallSg (S x) * sA a x + u * sY t x / (2 * (2 - h)) := by
+        ring
+      rw [e]
+      exact hP
+  -- the averages
+  have hsq (b : Fin 6 → ℝ) : sAvg (fun x => sA b x ^ 2) = ∑ j, b j ^ 2 := signMean_sq b
+  have hT : sAvg (sY t) = (∑ j, t j 0 ^ 2) + ∑ j, t j 1 ^ 2 := by
+    unfold sY
+    rw [sAvg_add, hsq, hsq]
+  have hV : sAvg (fun x => smallI x * sA a x ^ 2) = (4 / 64) * (6 * W - ℓ ^ 2) := by
+    have h1 := small_id_tie6 a
+    unfold sAvg
+    simp only [sA]
+    rw [h1, ← hℓ, ← hW]
+    ring
+  have hN : sAvg (fun x : Fin 6 → Fin 2 => smallI x) = 20 / 64 := by
+    unfold sAvg
+    rw [small_id_count6]
+    norm_num
+  have hSg : sAvg (fun x => smallSg (S x) * sA a x) = (20 / 64) * ℓ := by
+    have h1 := small_id_sign6 a
+    unfold sAvg
+    simp only [sA, S]
+    rw [h1, ← hℓ]
+    ring
+  have hZ : sAvg (fun x => smallI x * sY t x) = (4 / 64) *
+      ((6 * ∑ j, t j 0 ^ 2 - (∑ j, t j 0) ^ 2) + (6 * ∑ j, t j 1 ^ 2 - (∑ j, t j 1) ^ 2)) := by
+    have h0 := small_id_tie6 (fun j => t j 0)
+    have h1 := small_id_tie6 (fun j => t j 1)
+    unfold sAvg
+    simp only [sY, sA, mul_add, Finset.sum_add_distrib]
+    rw [h0, h1]
+    ring
+  obtain ⟨Z, hZd⟩ : ∃ Z, Z = sAvg (fun x => smallI x * sY t x) := ⟨_, rfl⟩
+  obtain ⟨T, hTd⟩ : ∃ T, T = sAvg (sY t) := ⟨_, rfl⟩
+  have hZle : Z ≤ (3 / 8) * T := by
+    rw [hZd, hZ, hTd, hT]
+    linarith [sq_nonneg (∑ j, t j 0), sq_nonneg (∑ j, t j 1)]
+  have hT' : T ≤ 6 - W := by
+    rw [hTd]
+    exact hE
+  have hexp : sAvg Bnd = (1 / (2 * h)) * ((4 / 64) * (6 * W - ℓ ^ 2)) + ((u / (2 * h)) * Z +
+      ((h / 2) * (20 / 64) + ((20 / 64) * ℓ + ((u / (2 * (2 - h))) * T +
+        (-(u / (2 * (2 - h)))) * Z)))) := by
+    simp only [Bnd, sAvg_add, sAvg_scale]
+    rw [hV, hN, hSg, ← hZd, ← hTd]
+  have hu1 : u ≤ 53 / 75 := by
+    by_contra hc
+    have hc' : 53 / 75 < u := lt_of_not_ge hc
+    have h1 := mul_lt_mul_of_pos_left hc' hq
+    rw [small_beta6] at hbq
+    nlinarith [hqu, h1, hbq]
+  have hfin : 0 ≤ (6 : ℝ) * (2 - h) * u * (2 * (3539 / 5088) - 2 * (3 / 8) - (1 - 2 * (3 / 8)) * h) -
+      (6 - 1) * (u * ((3 / 8) * h * (2 - h) + (1 - (3 / 8)) * h ^ 2) - (3 / 8) * h * (2 - h)) := by
+    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.mpr hu1) hh0.le) (by linarith : (0 : ℝ) ≤ 2 - h),
+      mul_nonneg (mul_nonneg hu0 (sub_nonneg.mpr hh1)) (by linarith : (0 : ℝ) ≤ 3262 + 1019 * h)]
+  have hA := small_tie_arith (N := 6) (α := 3 / 8) (cV := 4 / 64) (pN := 20 / 64) (β := 15 / 8)
+    (g := 3539 / 5088) hh0 hh1 hℓh (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hG hCS hT' hZle hu0 hfin
+  have hB : sAvg Bnd ≤ beta 6 + u / (2 * (2544 / 3539)) := by
+    rw [hexp, small_beta6]
+    have e : u / (2 * (2544 / 3539 : ℝ)) = (3539 / 5088) * u := by ring
+    rw [e]
+    exact hA
+  have hb6 := small_beta6
+  have hc : (beta 6 + Real.sqrt 6) / (2 * beta 6 ^ 2) ≤ 2544 / 3539 := by
+    have hs : Real.sqrt 6 ≤ 49 / 20 := by
+      have h1 := Real.sqrt_le_sqrt (show (6 : ℝ) ≤ (49 / 20) ^ 2 by norm_num)
+      rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 49 / 20)] at h1
+    rw [hb6, div_le_iff₀ (by norm_num)]
+    linarith
+  calc sAvg (fun x => Real.sqrt (q * sA a x ^ 2 + (1 - q) * sY t x))
+      = sAvg (fun x => Real.sqrt q * Real.sqrt (sA a x ^ 2 + u * sY t x)) := by
+        congr 1
+        funext x
+        rw [show q * sA a x ^ 2 + (1 - q) * sY t x = q * (sA a x ^ 2 + u * sY t x) by
+          rw [mul_add, ← mul_assoc, hqu], Real.sqrt_mul hq.le]
+    _ = Real.sqrt q * sAvg (fun x => Real.sqrt (sA a x ^ 2 + u * sY t x)) := sAvg_scale _ _
+    _ ≤ Real.sqrt q * sAvg Bnd :=
+        mul_le_mul_of_nonneg_left (sAvg_mono hpt) (Real.sqrt_nonneg _)
+    _ ≤ Real.sqrt q * (beta 6 + u / (2 * (2544 / 3539))) :=
+        mul_le_mul_of_nonneg_left hB (Real.sqrt_nonneg _)
+    _ ≤ beta 6 := by
+      rw [hb6] at hbq hc ⊢
+      have hfin2 := smc_finish (B := (15 / 8 : ℝ)) (N := 6) (q := q) (c := 2544 / 3539)
+        (by norm_num) (by norm_num) hq hq1 hbq hc
+      rw [hu]
+      exact hfin2
+
+/-- **The vector inequality for `n = 6`.** -/
+theorem ellipsoidBound_6 : EllipsoidBound 6 := by
+  have hb : ((6 : ℕ) : ℝ) ≤ 2 * beta 6 ^ 2 := by
+    rw [small_beta6]
+    norm_num
+  refine small_main_cs (by norm_num) hb ?_ ?_
+  · intro q a t hq hq1 ht ha0 hmono hl
+    have habs : ∀ j, |a j| = a j := fun j => abs_of_nonneg (ha0 j)
+    simp only [habs, Nat.cast_ofNat] at hl
+    exact small_cs6 a t hq hq1 ht ha0 hmono (by linarith)
+  · intro q a t hq hq1 ha0 ha1 hlo hhi hbq hCS hE
+    simp only [Nat.cast_ofNat] at hlo hhi hbq hCS hE
+    exact small_tie6 a t hq hq1 ha0 ha1 (by linarith) hhi hbq hCS hE
 
 end QuantumRAC

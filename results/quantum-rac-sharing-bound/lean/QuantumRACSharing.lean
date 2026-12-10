@@ -18,7 +18,7 @@ import QuantumRACSharing.Audit
 /-!
 # Parallel sharing of the (n, 2) random access code with two receivers
 
-Root module (work in progress). `QuantumRACSharing/Statement.lean` builds the model of
+Root module. `QuantumRACSharing/Statement.lean` builds the model of
 arXiv:2611.12753v1 for d = 2 and two receivers (qubit states, a channel given by its Choi matrix,
 two-outcome measurements, Eq. (61)) and states `SharingBound`: for every `n ≥ 4`,
 `(S₁ + S₂)/2 ≤ S_C(n, 2) = 1/2 + C(n − 1, ⌊(n − 1)/2⌋) 2⁻ⁿ`.
@@ -33,9 +33,11 @@ is admissible and both receivers score exactly `11/16`.
 * `CertQ`, `CertSound`, `CertTable`: exact rational endpoint certificates, their soundness, and
   `EllipsoidBound n` for even `10 ≤ n ≤ 98`.
 * `Final`: `sharingBound_10_99`, the bound for every `10 ≤ n ≤ 99`.
-* `Small`: `ellipsoidBound_8` (smoothing cells below `ℓ = 7`, tangent bounds on the tie shell).
+* `Small`: `ellipsoidBound_8` (smoothing cells below `ℓ = 7`, tangent bounds on the tie shell) and
+  `ellipsoidBound_4`, `ellipsoidBound_6` (a weighted tangent bound with degree-two certificates on
+  the sorted polytope below the tie shell, and the tie shell with its exact constants).
 * `Large`: `ellipsoidBound_large`, every even `n ≥ 100` (the analytic smoothing bound).
-* `Main`: `sharingBound_ge8`, the bound for every `n ≥ 8`.
-
-Not yet proved: `EllipsoidBound n` for `n = 4, 6`, hence `SharingBound` for `n = 4, 5, 6, 7`.
+* `Main`: `ellipsoidBound_even` (every even `n ≥ 4`), `sharingBound : SharingBound` and
+  `noSharedAdvantage : NoSharedAdvantage`.
+* `Audit`: every theorem listed there depends only on `propext`, `Classical.choice`, `Quot.sound`.
 -/

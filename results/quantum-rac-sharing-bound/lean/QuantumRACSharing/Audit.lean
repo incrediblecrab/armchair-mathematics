@@ -54,8 +54,18 @@ end AxiomAudit
 #assert_standard_axioms QuantumRAC.ellipsoidBound_large
 #assert_standard_axioms QuantumRAC.ellipsoidBound_ge8
 #assert_standard_axioms QuantumRAC.sharingBound_ge8
+#assert_standard_axioms QuantumRAC.ellipsoidBound_4
+#assert_standard_axioms QuantumRAC.ellipsoidBound_6
+#assert_standard_axioms QuantumRAC.ellipsoidBound_even
+#assert_standard_axioms QuantumRAC.sharingBound
+#assert_standard_axioms QuantumRAC.noSharedAdvantage
 
 #print axioms QuantumRAC.ellipsoidBound_8
 #print axioms QuantumRAC.ellipsoidBound_large
 #print axioms QuantumRAC.ellipsoidBound_ge8
 #print axioms QuantumRAC.sharingBound_ge8
+#print axioms QuantumRAC.ellipsoidBound_4
+#print axioms QuantumRAC.ellipsoidBound_6
+#print axioms QuantumRAC.ellipsoidBound_even
+#print axioms QuantumRAC.sharingBound
+#print axioms QuantumRAC.noSharedAdvantage
