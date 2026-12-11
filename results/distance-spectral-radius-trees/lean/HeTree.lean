@@ -6,6 +6,8 @@ import HeTree.CompleteTree
 import HeTree.Iso
 import HeTree.Theorem1
 import HeTree.Referee
+import HeTree.MultiMove
+import HeTree.Theorem2
 import HeTree.Audit
 
 /-!
@@ -41,6 +43,10 @@ Modules, following the paper:
 * `HeTree/Iso.lean`: `iso_of_order` (the last step of the proof of Theorem 1).
 * `HeTree/Theorem1.lean`, Section 3: `minimiser_iso`, `he_theorem1`, `he_theorem1'`.
 * `HeTree/Referee.lean`: the statement review's checks.
+* `HeTree/MultiMove.lean`, Section 2.3: the move of `h` branches at once, `mm_isTree`, `mm_form`,
+  `mm_strict` (used only by Theorem 2).
+* `HeTree/Theorem2.lean`: `greedyTree` (Goubko's greedy breadth-first tree), `minimiser_iso2`,
+  `he_theorem2`, `he_theorem2'` (He's Theorem 2, Goubko's Conjecture 1).
 * `HeTree/Audit.lean`: fails the build if a listed theorem depends on `sorryAx` or on an axiom
   other than `propext`, `Classical.choice` and `Quot.sound`.
 
