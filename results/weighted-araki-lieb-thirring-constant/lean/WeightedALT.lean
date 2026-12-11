@@ -1,6 +1,7 @@
 import WeightedALT.Main
 import WeightedALT.Sharp
 import WeightedALT.Subadditivity
+import WeightedALT.SubadditivityM2
 import WeightedALT.Audit
 
 /-!
@@ -20,7 +21,9 @@ with a density fixed in advance (`sharp`). The supremum V_n of the paper is not 
 `WeightedALT/Subadditivity.lean` is a second, smaller result from the same paper (item 12 at
 p = 1/2): Re Tr(ρ (A + B)^{1/2}) ≤ ((κ + 1)/(2√κ)) · (Re Tr(ρ A^{1/2}) + Re Tr(ρ B^{1/2})) with
 κ = a/b (`Subadditivity.subadd_sqrt`), so the paper's constant c_{1/2}^T(ρ) is at most the
-Kantorovich constant (`Subadditivity.cT_le`).
+Kantorovich constant (`Subadditivity.cT_le`). `WeightedALT/SubadditivityM2.lean` proves the
+paper's conjecture for p = 1/2 on M₂(ℂ): c_{1/2}^T(ρ) = t_{1/2}(κ) for every positive definite
+ρ ∈ M₂(ℂ) (`SubadditivityM2.cT_eq_t`), with `cT` from `Subadditivity.lean`.
 
 `WeightedALT/Audit.lean` fails the build if a listed theorem depends on `sorryAx` or on an
 axiom other than `propext`, `Classical.choice` and `Quot.sound`.
