@@ -15,7 +15,7 @@ So V_n ≤ G² − 1 for item 7. With the paper's Proposition 5.53, which proves
 
 The source has both ingredients in some form: its Lemma 3.3 (page 9) is "For every projection p on H, pTp ≤ cosh² OLC(T) T", followed on page 10 by "For matrices it is also the case A = p of Bourin's inequality AZA ≤ ((a+b)²/(4ab))Z for 0 ≤ A ≤ 1 and Z > 0 with extremal eigenvalues a, b [29, Cor. 1.5]", and its Remark 5.26 (page 25) notes that the rank-one case of a different inequality, its (6), follows in M_n(ℂ) "from the Cauchy–Schwarz inequality ⟨Xy, y⟩² ≤ ⟨ρXy, Xy⟩⟨ρ⁻¹y, y⟩ and the Kantorovich inequality". It does not combine them for item 7, for which it proves only G² − 1 ≤ V_n ≤ κ − 1 and conjectures G² − 1. The two steps above are not a substitution into a stated theorem (the lift to the Hilbert–Schmidt space and the choice of X and Y are needed), so we label the result partly known rather than known. Our own proof, below, is a different short route (a commutator identity, a quadratic form in the weight, and the Kantorovich constant); no new technique is claimed. We found no record that states the inequality or closes the clause (see [Prior work](#prior-work-checked-december-10-2026)); no search proves novelty.
 
-**Lean-validated.** The package compiles on GitHub Actions with only the three standard axioms, as one file in the repository's Lean sandbox (run 48656038243; see [Lean](#lean)). The package's own Lake build in `lean.yml` will run on this branch. The folder also holds a [second, smaller result](#a-second-smaller-result-from-the-same-paper-item-12-at-p--½) from the same paper, on item 12.
+**Lean-validated.** The package compiles on GitHub Actions with only the three standard axioms, as one file in the repository's Lean sandbox (run 48656038243; see [Lean](#lean)). The package's own Lake build in `lean.yml` passed on its branch (run 48656803265) and on main after the merge (run 48690578347), with the same audit lines. The folder also holds a [second, smaller result](#a-second-smaller-result-from-the-same-paper-item-12-at-p--½) from the same paper, on item 12.
 
 **In plain words.** A positive functional φ on matrices is a trace exactly when it satisfies certain inequalities; item 7 is the Araki–Lieb–Thirring inequality φ((B^{1/2}AB^{1/2})²) ≤ φ(BA²B). For φ = Tr(ρ ·) with a density ρ that is not a multiple of the identity, the inequality can fail, and the paper asks by how much: what is the best constant c with φ((B^{1/2}AB^{1/2})²) ≤ c · φ(BA²B), as a function of how far ρ is from the identity. The paper shows that c is at least G² = (a + b)²/(4ab), the square of the Kantorovich constant of ρ, and at most the condition number a/b, and conjectures G². This folder proves that G² is enough, so the conjecture holds for item 7. The argument is short and close to known inequalities, which is why the folder is labelled partly known.
 
@@ -172,7 +172,7 @@ WeightedALT.Subadditivity.const_symm depends on: [propext, Classical.choice, Quo
 [exit 0]
 ```
 
-The package's own Lake build in `lean.yml` will run on this branch; until it has passed, the single-file check above is the Lean record.
+The package's own Lake build in `lean.yml` passed on its branch (run 48656803265) and on main after the merge (run 48690578347), with the same audit lines.
 
 **Planted defects.** Two altered copies were compiled in the same sandbox, and both failed, as they should. A failing proof shows only that the proof depends on the change; that each altered statement is false comes from the reason given.
 
