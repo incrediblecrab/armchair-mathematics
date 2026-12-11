@@ -1,6 +1,7 @@
 import WeightedALT.Main
 import WeightedALT.Sharp
 import WeightedALT.Subadditivity
+import WeightedALT.SubadditivityM2
 
 /-!
 # Axiom audit
@@ -12,7 +13,8 @@ theorems below use only Lean's three standard axioms. The inequality is
 `WeightedALT.weighted_ALT` in `WeightedALT/Main.lean`; the sharpness of its constant is
 `WeightedALT.sharp` in `WeightedALT/Sharp.lean`. The second result, the bound on the subadditivity
 constant of the square root (item 12 at p = 1/2), is `WeightedALT.Subadditivity.cT_le` in
-`WeightedALT/Subadditivity.lean`.
+`WeightedALT/Subadditivity.lean`; its value on M₂(ℂ), c_{1/2}^T(ρ) = t_{1/2}(κ), is
+`WeightedALT.SubadditivityM2.cT_eq_t` in `WeightedALT/SubadditivityM2.lean`.
 -/
 
 section AxiomAudit
@@ -66,3 +68,11 @@ end AxiomAudit
 #assert_standard_axioms WeightedALT.Subadditivity.one_lt_cT
 #assert_standard_axioms WeightedALT.Subadditivity.kantorovich_le
 #assert_standard_axioms WeightedALT.Subadditivity.const_symm
+#assert_standard_axioms WeightedALT.SubadditivityM2.real_main
+#assert_standard_axioms WeightedALT.SubadditivityM2.key2
+#assert_standard_axioms WeightedALT.SubadditivityM2.rank_one
+#assert_standard_axioms WeightedALT.SubadditivityM2.main_ineq
+#assert_standard_axioms WeightedALT.SubadditivityM2.bound_t
+#assert_standard_axioms WeightedALT.SubadditivityM2.cT_le_t
+#assert_standard_axioms WeightedALT.SubadditivityM2.t_le_cT
+#assert_standard_axioms WeightedALT.SubadditivityM2.cT_eq_t
