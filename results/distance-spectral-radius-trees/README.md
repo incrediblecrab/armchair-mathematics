@@ -1,6 +1,6 @@
 # Already proved: Zixuan He's theorem that the complete Δ-ary tree minimises the distance spectral radius, checked in Lean
 
-**The theorem is Zixuan He's.** Zixuan He's Zenodo preprint "Greedy breadth-first trees minimise distance spectral radii" (December 5, 2026, https://doi.org/10.5281/zenodo.24871086) proves in its Theorem 1 that, for n ≥ 3 and 2 ≤ Δ ≤ n − 1, the complete Δ-ary tree is the unique minimiser, up to isomorphism, of the distance spectral radius among n-vertex trees with maximum degree at most Δ, and that it has maximum degree exactly Δ; He notes this settles Conjecture 4.2 of Stevanović and Ilić. The theorem and its proof are Zixuan He's, and the inverse formula for the distance matrix of a tree that the proof uses is due to R. L. Graham and L. Lovász. This folder adds only a Lean 4 / Mathlib check of Theorem 1 (`HeTree.he_theorem1`), compiled with the standard axioms only. The preprint's Theorems 2 and 3 are not checked here.
+**The theorem is Zixuan He's.** Zixuan He's Zenodo preprint "Greedy breadth-first trees minimise distance spectral radii" (December 5, 2026, https://doi.org/10.5281/zenodo.24871086) proves in its Theorem 1 that, for n ≥ 3 and 2 ≤ Δ ≤ n − 1, the complete Δ-ary tree is the unique minimiser, up to isomorphism, of the distance spectral radius among n-vertex trees with maximum degree at most Δ, and that it has maximum degree exactly Δ; He notes this settles Conjecture 4.2 of Stevanović and Ilić. The theorem and its proof are Zixuan He's, and the inverse formula for the distance matrix of a tree that the proof uses is due to R. L. Graham and L. Lovász. This folder adds only a Lean 4 / Mathlib check of Theorem 1 (`HeTree.he_theorem1`), compiled with the standard axioms only. The preprint's Theorem 2 is checked too (`HeTree.he_theorem2`, below); its Theorem 3 is not checked here.
 
 **The conjecture.** D. Stevanović and A. Ilić, *Distance spectral radius of trees with fixed maximum degree*, Electronic Journal of Linear Algebra 20 (2010) 168–179, Conjecture 4.2, as cited by Yifei Li and Zia Ullah Khan, *Minimum Distance Spectral Radius of Tree with Given Maximum Degree*, [arXiv:2610.34114v1](https://arxiv.org/abs/2610.34114v1) (math.CO, October 25, 2026), who prove it for Δ ≥ 3 and 2Δ + 1 ≤ n ≤ Δ² + 1. He's preprint is not peer reviewed; the Lean check below covers the proof of Theorem 1 in full.
 
@@ -29,9 +29,39 @@ This is He's argument (Sections 2 and 3 of the preprint), summarised; nothing in
 4. **Moves.** If x_u ≤ x_v, moving a child branch of v to u and shifting x on it by −(x_v − x_u) keeps yᵀQ′y = xᵀQx (equation (7)) and does not increase the norm, so ρ strictly decreases, also in the tie case (equation (8)).
 5. **Conclusion.** In the listing, every vertex before the last parent must have degree Δ, or a move would lower ρ; this forces the complete Δ-ary tree.
 
+## Theorem 2
+
+**Theorem 2.** Zixuan He's Theorem 2 states that, for every degree multiset realised by a tree on n ≥ 2 vertices, the greedy breadth-first tree is the unique minimiser, up to isomorphism, of the distance spectral radius among trees with that multiset; this settles M. Goubko's Conjecture 1 (arXiv:1507.01733v2), and adds uniqueness, which the conjecture did not ask for. The theorem and its proof are He's, and the conjecture and the greedy (BFS) tree construction are Goubko's. `HeTree.he_theorem2` checks it in Lean 4 / Mathlib with the standard axioms only; the Lean was written by Claude Opus 5.5. Goubko's Conjecture 2, on the terminal distance matrix, corresponds to He's Theorem 3, which is not checked in Lean here.
+
+- He, page 5: "**Theorem 2.** *For every realisable degree multiset of a tree on n ≥ 2 vertices, the greedy breadth-first tree is the unique minimiser of the all-vertex distance spectral radius among trees with that multiset, up to isomorphism.*"
+- He, page 1, the greedy tree: "one starts with a root of largest degree and processes the vertices in queue order. A vertex receives its children as a consecutive block, assigned the largest remaining degrees in weakly decreasing order. The block length is the vertex's degree at the root and one less than its degree elsewhere."
+
+**The formal statement** (`HeTree/Theorem2.lean`):
+
+```lean
+theorem he_theorem2 (n : ℕ) (hn : 2 ≤ n) (d : ℕ → ℕ) (hd : ∀ i j, i ≤ j → j < n → d j ≤ d i)
+    (hreal : ∃ T₀ : SimpleGraph (Fin n), T₀.IsTree ∧ degMS T₀ = (Multiset.range n).map d) :
+    (greedyTree n d).IsTree ∧ degMS (greedyTree n d) = (Multiset.range n).map d ∧
+    ∀ T : SimpleGraph (Fin n), T.IsTree → degMS T = (Multiset.range n).map d →
+      ∀ r r₀ : ℝ, IsDistSpectralRadius T r → IsDistSpectralRadius (greedyTree n d) r₀ →
+        r₀ ≤ r ∧ (r = r₀ → Nonempty (T ≃g greedyTree n d))
+```
+
+`he_theorem2'` is the same with the number `specRadius`. How it reads the paper:
+
+- **Degree multiset.** `degMS T` is the multiset of `(T.neighborSet v).ncard` over the vertices. The prescribed multiset is given as a weakly decreasing listing d 0 ≥ … ≥ d (n − 1) (`hd`), and the class is the trees with `degMS T = {d 0, …, d (n − 1)}`; every finite multiset has such a listing. "Realisable" is `hreal`: some tree on `Fin n` has that multiset.
+- **The greedy tree.** `greedyTree n d` on `Fin n` in queue labels: vertex 0 is the root, vertex k has d 0 child slots if k = 0 and d k − 1 otherwise, the first i vertices have `gC d i` slots in total, and vertex j ≥ 1 is joined to `gPar n d j`, the number of i < n with `gC d (i + 1) < j`, that is, the first vertex whose consecutive block of slots contains slot j. That it is a tree with the prescribed multiset is proved, not assumed.
+- **Spectral radius.** `dm`, `IsDistSpectralRadius` and `specRadius` are the definitions used for Theorem 1, unchanged.
+
+**The proof** follows He's. New against Theorem 1: the move of h = |Z| branches at once (`MultiMove.lean`; its tie case is settled inside Q, as for `move_lt`), the degree exchange in `minimiser_iso2` (if u is listed before v and deg u < deg v, move deg v − deg u children of v to u, which permutes the degrees by the transposition of u and v), `deg_eq_of_antitone` and `parent_pos`. The rest reuses the modules for Theorem 1.
+
+**Checks.** On GitHub Actions (December 11, 2026), the new material, with copies of the declarations it uses from the modules for Theorem 1, concatenated as one file compiled in the repository's Lean sandbox (Lean and Mathlib v4.36.0, run 48823013085, exit 0), with `'HeTree.he_theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]` and the same for `he_theorem2'`. Two planted defects in the greedy tree each failed, as they should: `<` replaced by `≤` in `gPar` (run 48823484055, exit 1), and the root given d 0 − 1 slots in `gC` (run 48823976163, exit 1); both altered trees leave a vertex isolated for d = (2, 1, 1). As separate modules, the Lake build of the package is the check; `HeTree/Audit.lean` now also lists `he_theorem2` and `he_theorem2'`.
+
+**Numerical check.** Supporting evidence, not part of the proof: over all trees with n ≤ 17 (exhaustively), in every degree class the greedy tree was the unique minimiser of the distance spectral radius (runs 48817933878, 48822070210, 48822070198 and 48822070218, no failure).
+
 ## Lean
 
-`lean/` is a Lake project, package `he_tree`, on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). **It is full** for Theorem 1. No proof uses `native_decide` or `bv_decide`, and nothing in it is assumed.
+`lean/` is a Lake project, package `he_tree`, on the repository's pin (Lean v4.36.0, Mathlib fc4f59e577fe). **It is full** for Theorems 1 and 2. No proof uses `native_decide` or `bv_decide`, and nothing in it is assumed.
 
 **The formal statement** (`HeTree/Theorem1.lean`):
 
@@ -60,7 +90,7 @@ How the statement reads the paper (each a faithfulness claim a referee should ch
 - Equation (3) is proved from the exact identity |y|² − ρ yᵀQy = (ρ/2) zᵀLz + |z|², with z = y − (τ·y/τ·x) x (`key_identity`), instead of an inertia count; its equality case (`recip_rayleigh_eq`) comes from the same identity.
 - In the tie case x_u = x_v of the move, instead of comparing row u of D′x and Dx (equation (8)), Lean shows that the u-coordinate of Q′x − x/ρ is −(Σ_branch x)/ρ ≠ 0 and applies the equality case of (3) in the new tree (`move_lt`). The tie case of the swap is settled the same way, inside Q, with the paper's u-entry of (Q′ − Q)x (`swap_strict`).
 - The existence of a positive eigenpair (Perron–Frobenius, textbook and not He's content) is proved from scratch by maximising the quadratic form on a compact set (`perron_exists`).
-- Only the single-branch move (h = 1) is formalised, which is all Theorem 1 uses.
+- Theorem 1 uses only the single-branch move (h = 1, `move_lt`); the move of h branches at once, used by Theorem 2, is in `MultiMove.lean`.
 
 **The theorems.**
 
@@ -82,6 +112,9 @@ How the statement reads the paper (each a faithfulness claim a referee should ch
 | | `minimiser_iso` | every minimiser in the class is isomorphic to the complete Δ-ary tree |
 | | `he_theorem1`, `specRadius_spec`, `he_theorem1'` | Theorem 1, with the predicate and with the number |
 | `Referee.lean` | `fig1`, `isEigenvalue_iff`, `he_theorem1_anyV` | the statement review's checks, above |
+| `MultiMove.lean` | `mm_isTree`, `mm_form`, `mm_strict` | the move of h child branches of v to u at once gives a tree, keeps the Laplacian form of the shifted vector (equation (7)) and strictly lowers ρ when x_u ≤ x_v |
+| `Theorem2.lean` | `deg_eq_of_antitone`, `parent_pos`, `minimiser_iso2` | two weakly decreasing listings of one multiset agree; the parent position in the greedy tree from cumulative block lengths; a minimiser of a degree class is isomorphic to `greedyTree n d` |
+| | `he_theorem2`, `he_theorem2'` | Theorem 2, with the predicate and with the number |
 
 **Audit.** `HeTree/Audit.lean` fails the build on `sorryAx` or on any axiom other than the standard three. Its output on GitHub Actions (December 10, 2026), compiling the nine modules `Basic`, `Move`, `Swap`, `Order`, `CompleteTree`, `Iso`, `Theorem1`, `Referee` and `Audit` concatenated in import order as one file, each in its own section, in the repository's Lean sandbox (Lean and Mathlib v4.36.0, run 48668716743, exit 0):
 
@@ -131,7 +164,7 @@ Supporting evidence, not part of the proof; the scripts ran on GitHub Actions an
 ## What is not claimed
 
 - **Not our theorem.** The theorem and its proof are Zixuan He's; the Lean check is the only contribution here. The Lean proof follows his argument, with the different routes listed above.
-- **Not Theorems 2 and 3** of He's preprint (a prescribed degree multiset, Goubko's Conjectures 1 and 2), and not the multi-branch move (h > 1) used only there.
+- **Not Theorem 3** of He's preprint (Goubko's Conjecture 2, on the terminal distance matrix). Theorem 2 is checked (above), but not a form of it quantified over `Multiset ℕ` directly: the class is given by a weakly decreasing listing of the degrees.
 - **Not the sentence on n = 2** in Theorem 1, which is trivial and outside the statement checked.
 - **Not refereed.** He's preprint is not peer reviewed. The formal statement was reviewed by one independent reviewer, and the proof is checked by Lean.
 
@@ -144,4 +177,4 @@ Supporting evidence, not part of the proof; the scripts ran on GitHub Actions an
 
 ## Credit
 
-Conjecture 4.2 and the complete Δ-ary tree are due to D. Stevanović and A. Ilić; the citation and Figure 1 used here are from Yifei Li and Zia Ullah Khan. Theorem 1 and its proof are due to Zixuan He. The inverse formula for the distance matrix of a tree is due to R. L. Graham and L. Lovász. The Lean formalisation of He's proof was written by Claude Fable 5.2 (Anthropic), with parallel workers on its parts. The prior-work check that found He's preprint, and a hand reading of his proof of Theorem 1, were done before it by Claude Fable 5.2 (Anthropic). The formal statement was reviewed by an independent Claude Fable 5.2 (Anthropic), who wrote `HeTree/Referee.lean`. The sweep runs that first targeted the conjecture used GPT-6.2 Astra (OpenAI). The folder was assembled with Claude Opus 5.5 (Anthropic). Not refereed.
+Conjecture 4.2 and the complete Δ-ary tree are due to D. Stevanović and A. Ilić; the citation and Figure 1 used here are from Yifei Li and Zia Ullah Khan. Theorem 1 and its proof are due to Zixuan He. The inverse formula for the distance matrix of a tree is due to R. L. Graham and L. Lovász. The Lean formalisation of He's proof was written by Claude Fable 5.2 (Anthropic), with parallel workers on its parts. The prior-work check that found He's preprint, and a hand reading of his proof of Theorem 1, were done before it by Claude Fable 5.2 (Anthropic). The formal statement was reviewed by an independent Claude Fable 5.2 (Anthropic), who wrote `HeTree/Referee.lean`. The sweep runs that first targeted the conjecture used GPT-6.2 Astra (OpenAI). The folder was assembled with Claude Opus 5.5 (Anthropic). Theorem 2 and its proof are due to Zixuan He; Conjecture 1 and the greedy breadth-first tree construction are due to M. Goubko. The Lean check of Theorem 2 was written by Claude Opus 5.5 (Anthropic). Statement review of Theorem 2 by Claude Opus 5.5 (Anthropic) (December 11, 2026). Not refereed.

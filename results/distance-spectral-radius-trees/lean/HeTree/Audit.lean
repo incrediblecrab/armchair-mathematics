@@ -1,5 +1,6 @@
 import HeTree.Theorem1
 import HeTree.Referee
+import HeTree.Theorem2
 
 /-!
 # Axiom audit
@@ -56,3 +57,11 @@ end AxiomAudit
 #assert_standard_axioms HeTree.Referee.fig1
 #assert_standard_axioms HeTree.Referee.isEigenvalue_iff
 #assert_standard_axioms HeTree.Referee.he_theorem1_anyV
+#assert_standard_axioms HeTree.mm_isTree
+#assert_standard_axioms HeTree.mm_form
+#assert_standard_axioms HeTree.mm_strict
+#assert_standard_axioms HeTree.deg_eq_of_antitone
+#assert_standard_axioms HeTree.parent_pos
+#assert_standard_axioms HeTree.minimiser_iso2
+#assert_standard_axioms HeTree.he_theorem2
+#assert_standard_axioms HeTree.he_theorem2'
