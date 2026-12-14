@@ -8,6 +8,9 @@ import HeTree.Theorem1
 import HeTree.Referee
 import HeTree.MultiMove
 import HeTree.Theorem2
+import HeTree.Terminal
+import HeTree.TermMove
+import HeTree.Theorem3
 import HeTree.Audit
 
 /-!
@@ -47,6 +50,15 @@ Modules, following the paper:
   `mm_strict` (used only by Theorem 2).
 * `HeTree/Theorem2.lean`: `greedyTree` (Goubko's greedy breadth-first tree), `minimiser_iso2`,
   `he_theorem2`, `he_theorem2'` (He's Theorem 2, Goubko's Conjecture 1).
+* `HeTree/Terminal.lean`, Section 5: `leaves`, `tdm` (`C = D_FF`), `IsTermSpectralRadius`;
+  `term_rayleigh`, `term_rayleigh_eq` (equation (11)), `term_test_vector`, `term_perron`,
+  `leaf_half` (equation (12)), `two_leaves_term` (the two-leaf class).
+* `HeTree/TermMove.lean`, Section 6: `term_swap_strict` (the terminal swap (6)), `term_mm_strict`
+  (the exchange (13) and its equality case), `term_F2`, `term_F3`.
+* `HeTree/Theorem3.lean`: `minimiser_iso3`, `he_theorem3` (He's Theorem 3, Goubko's Conjecture 2:
+  the greedy tree attains the minimum terminal distance spectral radius) and, beyond He's
+  statement, `he_theorem3_unique` (with at least three leaves every minimiser is isomorphic to the
+  greedy tree).
 * `HeTree/Audit.lean`: fails the build if a listed theorem depends on `sorryAx` or on an axiom
   other than `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -55,5 +67,8 @@ the reciprocal Rayleigh bound (3) is proved by an exact identity instead of an i
 the tie case of the move (equation (8)) is settled inside `Q` (the `u`-coordinate of `Q'x - x/ρ`
 is `-(Σ_{branch} x)/ρ ≠ 0`) instead of comparing rows of `D'x` and `Dx`; the existence of a
 positive eigenpair (Perron–Frobenius, textbook) is proved from scratch by maximising the
-quadratic form on a compact set.
+quadratic form on a compact set.  For Theorem 3, equation (11) and its equality case come from an
+exact identity instead of an inertia argument, and the exchange step replaces He's lexicographic
+choice of a minimiser and his internal-root step with a direct analysis of the equality case
+(`term_mm_strict`), which also yields `he_theorem3_unique`.
 -/

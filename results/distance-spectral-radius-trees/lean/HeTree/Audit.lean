@@ -1,6 +1,7 @@
 import HeTree.Theorem1
 import HeTree.Referee
 import HeTree.Theorem2
+import HeTree.Theorem3
 
 /-!
 # Axiom audit
@@ -65,3 +66,19 @@ end AxiomAudit
 #assert_standard_axioms HeTree.minimiser_iso2
 #assert_standard_axioms HeTree.he_theorem2
 #assert_standard_axioms HeTree.he_theorem2'
+#assert_standard_axioms HeTree.term_rayleigh
+#assert_standard_axioms HeTree.term_rayleigh_eq
+#assert_standard_axioms HeTree.term_test_vector
+#assert_standard_axioms HeTree.isTerm_of_pair
+#assert_standard_axioms HeTree.term_perron
+#assert_standard_axioms HeTree.exists_isTermSpectralRadius
+#assert_standard_axioms HeTree.leaf_half
+#assert_standard_axioms HeTree.iso_isTermSpectralRadius
+#assert_standard_axioms HeTree.two_leaves_term
+#assert_standard_axioms HeTree.term_swap_strict
+#assert_standard_axioms HeTree.term_mm_strict
+#assert_standard_axioms HeTree.term_F2
+#assert_standard_axioms HeTree.term_F3
+#assert_standard_axioms HeTree.minimiser_iso3
+#assert_standard_axioms HeTree.he_theorem3
+#assert_standard_axioms HeTree.he_theorem3_unique
