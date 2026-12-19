@@ -61,7 +61,7 @@ The bound 10k − 11 is sharp for this coloring: on [10k − 10], 5 + 5 + (k −
 - `Extremal12.lean`: `single_test_not_preserving_extremal_12 : ¬ SingleTestPreservesExtremal 12 103`.
 - `Audit.lean` fails the build if any of these theorems depends on `sorryAx` or on an axiom other than `propext`, `Classical.choice` and `Quot.sound`.
 
-Output of the audit, from a GitHub Actions run of `lean-sandbox.yml` (run 50542003309, December 19, 2026, Lean v4.36.0) on a single file that concatenates the package's modules in import order:
+The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50546437682 (December 19, 2026), its audit printing the same axioms for every theorem below. Output of the audit, from a GitHub Actions run of `lean-sandbox.yml` (run 50542003309, December 19, 2026, Lean v4.36.0) on a single file that concatenates the package's modules in import order:
 
 ```
 SchurSingleTest.Uniform.core depends on: [propext, Classical.choice, Quot.sound]
