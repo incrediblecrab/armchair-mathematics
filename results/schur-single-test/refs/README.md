@@ -1,0 +1,11 @@
+# refs/
+
+**Objective.** Identify the sources and the third-party tool behind this folder. **Inputs.** `sh refs/fetch.sh` downloads the paper and drat-trim here and checks their SHA-256. Nothing is redistributed: the folder's `.gitignore` excludes everything here but this file and `fetch.sh`. The gate, `src/final_check.py`, needs none of these files.
+
+| source | link | used for |
+|---|---|---|
+| Tanbir Ahmed, Luis Boza, M. Pastora Revuelta, *Exact values and extremal colorings for the three-color off-diagonal generalized Schur numbers S(3; 2, 2, k)* | [arXiv:2612.27463v1](https://arxiv.org/abs/2612.27463v1) (December 16, 2026) | the question (Section 8, page 23), the definitions (pages 1–3), Theorem 1.1 (the value of S(3;2,2,k), cited and not re-derived here), Lemma 7.2 and Theorem 1.4 (the cases the paper settles) |
+| drat-trim, by Marijn Heule and Nathan Wetzler | [github.com/marijnheule/drat-trim](https://github.com/marijnheule/drat-trim), commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`, MIT licence | the tool that checked the DRAT proofs and wrote the committed LRAT certificates in `src/lrat/`; `drat-trim.c` at that commit has SHA-256 `d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee`. Only `src/regenerate.py` uses it; the gate checks the LRAT with this folder's own checker, `src/lrat_check.py` |
+| CaDiCaL 1.5.3 by Armin Biere and others, through python-sat 1.9.dev17 (Alexey Ignatiev, Antonio Morgado, Joao Marques-Silva) | [pysathq.github.io](https://pysathq.github.io) | the SAT solver that wrote the DRAT proofs and found the explicit colorings; installed from PyPI at the version pinned in `.github/requirements.txt`, not fetched here |
+
+Prior work read for the README's "Prior work" section (links only; not fetched by `fetch.sh`): the Discrete Math Days 2022 extended abstract of Ahmed, Boza, Revuelta and Sanz (DOI [10.22429/euc2022.016](https://doi.org/10.22429/euc2022.016)), F. Arevalo's note *Eleven new generalized Schur numbers, the first since 2016* (August 7, 2026, [fabianarevalo.com/generalized-schur](https://fabianarevalo.com/generalized-schur)), Chang, De Loera and Wesley ([arXiv:2210.03262](https://arxiv.org/abs/2210.03262)) and Khamseh and Safareh ([arXiv:2611.01714](https://arxiv.org/abs/2611.01714)).

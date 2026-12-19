@@ -1,34 +1,22 @@
-/-
-Pending (December 19, 2026): single green test for S(3;2,2,k) (arXiv:2612.27463v1): not sufficient for every k ≥ 13 with k mod 11 ∉ {6,...,9} (uniform construction for k ≥ 21). Compiled on lean-sandbox.yml (schur_uniform run 50537156635, schur_from13 run 50537569010, standard axioms; planted defects fail). NOT YET a result: review under way. Construction, proof and Lean by Claude Opus 5.5.
--/
-import Mathlib
+import SchurSingleTest.Defs
 
 /-!
 # The single green test never gives the threshold of S(3;2,2,k) for k ≥ 21
 
-Source: T. Ahmed, L. Boza, M. P. Revuelta, "Exact values and extremal colorings for the three-color
-off-diagonal generalized Schur numbers S(3; 2, 2, k)", arXiv:2612.27463v1 (December 16, 2026). Their final
-question: "For k ≥ 6 with k mod 11 ∉ {6,7,8,9}, determine when the single equation x+y+(k-2)z=t in green
-gives the correct threshold." A test family is *sufficient* if every coloring of [S(3;2,2,k)] with red and blue
-sum-free has a green solution of one of its tests (variables need not be distinct). By their Theorem 1.1,
-S(3;2,2,k) = 9k-4, or 9k-5 if k ≡ 1 (mod 5); that value is cited here, not formalized.
-
 Construction (Claude Opus 5.5, December 19, 2026): let L ≥ 6, m ∈ {6L+4, 6L+5} with 5 ∤ m, and w with
 5w ≡ 1 (mod m). Color n by the residue r(n) = w n mod m: green if r ∈ [0, L] ∪ [m-L, m-1], blue if
 r ∈ [L+1, 2L+1] ∪ [m-2L-1, m-L-1], red otherwise. For 3L+3 ≤ k ≤ 3L+5 this coloring of [N], N ≤ 10k-11, has red
-and blue sum-free and no green solution of x + y + (k-2) z = t. Every k ≥ 21 is covered by L = (k-3)/3.
+and blue sum-free and no green solution of x + y + (k-2) z = t (`core`). Every k ≥ 21 is covered by
+L = (k-3)/3, with m = 6L+5 when L ≡ 1 (mod 5) and m = 6L+4 otherwise (`single_test_not_sufficient_ge21`). Since
+`Sval k ≤ 9k - 4 ≤ 10k - 11`, the test fails at the cited threshold (`single_test_fails_at_threshold`).
+
+Proof outline: w n mod m is additive, so red and blue are sum-free arcs of ℤ/m. Because 5 r(n) ≡ n (mod m) and
+L ≥ 6, the only green integer in [1, 9] is 5, with r(5) = 1 (`small_green`). So every green integer is ≥ 5, a green
+z ≥ 10 would give x + y + (k-2) z ≥ 10k - 10 > N, and z = 5 leaves the residue r(x) + r(y) + (k-2), which lies
+strictly between the two green arcs (`green_res`).
 -/
 
-/-- The paper's notion: the single green test `x + y + (k-2) z = t` is sufficient on `[N] = {1,…,N}`. -/
-def SingleTestSufficient (k N : ℕ) : Prop :=
-  ∀ R B G : Finset ℕ, R ∪ B ∪ G = Finset.Icc 1 N → Disjoint R B → Disjoint R G → Disjoint B G →
-    (∀ x ∈ R, ∀ y ∈ R, x + y ∉ R) → (∀ x ∈ B, ∀ y ∈ B, x + y ∉ B) →
-    ∃ x ∈ G, ∃ y ∈ G, ∃ z ∈ G, x + y + (k - 2) * z ∈ G
-
-/-- The value of S(3;2,2,k) from arXiv:2612.27463, Theorem 1.1 (cited, not proved here). -/
-def Sval (k : ℕ) : ℕ := if k % 5 = 1 then 9 * k - 5 else 9 * k - 4
-
-namespace SchurUniform
+namespace SchurSingleTest.Uniform
 
 lemma mod_cases3 {a m : ℕ} (h : a < 3 * m) :
     (a < m ∧ a % m = a) ∨ (m ≤ a ∧ a < 2 * m ∧ a % m = a - m) ∨ (2 * m ≤ a ∧ a % m = a - 2 * m) := by
@@ -256,8 +244,4 @@ theorem single_test_fails_at_threshold (k : ℕ) (hk : 21 ≤ k) : ¬ SingleTest
   unfold Sval
   split_ifs <;> omega
 
-end SchurUniform
-
-#print axioms SchurUniform.core
-#print axioms SchurUniform.single_test_not_sufficient_ge21
-#print axioms SchurUniform.single_test_fails_at_threshold
+end SchurSingleTest.Uniform
