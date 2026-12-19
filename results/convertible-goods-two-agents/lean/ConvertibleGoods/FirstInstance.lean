@@ -1,14 +1,9 @@
-/-
-Pending (December 19, 2026): two agents, conversion rate α, model of Luan, Li and Bei, arXiv:2612.18418. Compiled on lean-sandbox.yml (ConvertibleInterval run 50530800746, Convertible724 run 50530800743, exit 0, standard axioms; planted defects 50530035992, 50530787700, 50530787752, 50529724943 exit 1). NOT YET a result: the independent statement review and novelty pass are under way. Instance and Lean by Claude Opus 5.5.
--/
 import Mathlib
 
 /-!
-Fair division with convertible goods (Luan, Li, Bei, arXiv:2612.18418), two agents, goods; same model and encoding
-as `Convertible724.lean`. One instance, three goods valued `1, 83/100, 107/200` by both agents, in which every
-envy-free allocation converts all three goods, for every conversion rate `0 < α < 107/366 (≈ 0.2923)`.
-Since the paper's upper bound (Proposition 5) `⌈(1+α)/(2α)⌉` equals 3 for `1/5 ≤ α < 1/3`, the worst-case two-agent number of
-conversions is exactly 3 for every `α ∈ [1/5, 107/366)`.
+# The first explicit instance (superseded by `ConvertibleGoods.Vt`)
+
+The earliest Lean result of this folder, kept as it was compiled (run 50530800746) apart from this comment and the `#print axioms` lines, which `ConvertibleGoods/Audit.lean` replaces. Same model and encoding as `ConvertibleGoods/Model.lean`, written for three goods (`Fin 3`) in its own namespace. One instance, three goods valued `1, 83/100, 107/200` by both agents, in which every envy-free allocation converts all three goods, for every conversion rate `0 < α < 107/366 (≈ 0.2923)`; 107/366 is this instance's breakpoint, not a limit of the method. The instance `ConvertibleGoods.Vt t` (`ConvertibleGoods/Threshold.lean`) needs three conversions on the larger range `0 < α < t`, `t ≈ 0.2956`, which is the exact threshold.
 -/
 
 namespace ConvertibleInterval
@@ -66,7 +61,3 @@ theorem three_suffice (α : ℝ) : EF α V (fun _ => true) (fun _ => true) (fun 
   cases i <;> cases j <;> simp [bundleVal, share, V, Fin.sum_univ_three] <;> nlinarith
 
 end ConvertibleInterval
-
-#print axioms ConvertibleInterval.bound_eq_three
-#print axioms ConvertibleInterval.needs_three
-#print axioms ConvertibleInterval.three_suffice
