@@ -103,7 +103,7 @@ PRW2.unique_critical depends on: [propext, Classical.choice, Quot.sound]
 [exit 0]
 ```
 
-The same proofs, as one earlier file with `#print axioms` in place of the audit and a different module comment, compiled in the same sandbox in runs 50529879813 and 50531738993 (an independent recompile of the same bytes), both with `[propext, Classical.choice, Quot.sound]` for `det_formula` and `unique_critical`. The package's own Lake build in `lean.yml` has not run yet.
+The same proofs, as one earlier file with `#print axioms` in place of the audit and a different module comment, compiled in the same sandbox in runs 50529879813 and 50531738993 (an independent recompile of the same bytes), both with `[propext, Classical.choice, Quot.sound]` for `det_formula` and `unique_critical`. The package's own Lake build, with the repository's other Lean, passed in `lean.yml` run 50541098065 (December 19, 2026), its audit printing `[propext, Classical.choice, Quot.sound]` for all five audited theorems.
 
 **Planted defects.** Three altered copies were compiled in the same sandbox, and all three failed, as they should. A failing proof shows only that the proof depends on the change; that each altered statement is false comes from the reason given.
 
